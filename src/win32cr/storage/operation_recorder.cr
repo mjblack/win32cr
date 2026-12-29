@@ -1,4 +1,5 @@
 require "./../foundation.cr"
+require "./../libc_bridge.cr"
 
 module Win32cr::Storage::OperationRecorder
   extend self
@@ -32,13 +33,13 @@ module Win32cr::Storage::OperationRecorder
 
   def operationStart(operation_start_params : Win32cr::Storage::OperationRecorder::OPERATION_START_PARAMETERS*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.OperationStart(operation_start_params)
+    Win32cr::LibCBridge.call C.OperationStart(operation_start_params), "advapi32.dll"
     {% end %}
   end
 
   def operationEnd(operation_end_params : Win32cr::Storage::OperationRecorder::OPERATION_END_PARAMETERS*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.OperationEnd(operation_end_params)
+    Win32cr::LibCBridge.call C.OperationEnd(operation_end_params), "advapi32.dll"
     {% end %}
   end
 

@@ -2,6 +2,7 @@ require "./../foundation.cr"
 require "./../graphics/gdi.cr"
 require "./../security.cr"
 require "./../ui/windows_and_messaging.cr"
+require "./../libc_bridge.cr"
 
 module Win32cr::System::StationsAndDesktops
   extend self
@@ -85,187 +86,187 @@ module Win32cr::System::StationsAndDesktops
 
   def createDesktopA(lpszDesktop : Win32cr::Foundation::PSTR, lpszDevice : Win32cr::Foundation::PSTR, pDevmode : Win32cr::Graphics::Gdi::DEVMODEA*, dwFlags : Win32cr::System::StationsAndDesktops::DESKTOP_CONTROL_FLAGS, dwDesiredAccess : UInt32, lpsa : Win32cr::Security::SECURITY_ATTRIBUTES*) : Win32cr::System::StationsAndDesktops::HDESK
     {% if !flag?(:docs) %}
-    C.CreateDesktopA(lpszDesktop, lpszDevice, pDevmode, dwFlags, dwDesiredAccess, lpsa)
+    Win32cr::LibCBridge.call C.CreateDesktopA(lpszDesktop, lpszDevice, pDevmode, dwFlags, dwDesiredAccess, lpsa), "user32.dll"
     {% end %}
   end
 
   def createDesktopW(lpszDesktop : Win32cr::Foundation::PWSTR, lpszDevice : Win32cr::Foundation::PWSTR, pDevmode : Win32cr::Graphics::Gdi::DEVMODEW*, dwFlags : Win32cr::System::StationsAndDesktops::DESKTOP_CONTROL_FLAGS, dwDesiredAccess : UInt32, lpsa : Win32cr::Security::SECURITY_ATTRIBUTES*) : Win32cr::System::StationsAndDesktops::HDESK
     {% if !flag?(:docs) %}
-    C.CreateDesktopW(lpszDesktop, lpszDevice, pDevmode, dwFlags, dwDesiredAccess, lpsa)
+    Win32cr::LibCBridge.call C.CreateDesktopW(lpszDesktop, lpszDevice, pDevmode, dwFlags, dwDesiredAccess, lpsa), "user32.dll"
     {% end %}
   end
 
   def createDesktopExA(lpszDesktop : Win32cr::Foundation::PSTR, lpszDevice : Win32cr::Foundation::PSTR, pDevmode : Win32cr::Graphics::Gdi::DEVMODEA*, dwFlags : Win32cr::System::StationsAndDesktops::DESKTOP_CONTROL_FLAGS, dwDesiredAccess : UInt32, lpsa : Win32cr::Security::SECURITY_ATTRIBUTES*, ulHeapSize : UInt32, pvoid : Void*) : Win32cr::System::StationsAndDesktops::HDESK
     {% if !flag?(:docs) %}
-    C.CreateDesktopExA(lpszDesktop, lpszDevice, pDevmode, dwFlags, dwDesiredAccess, lpsa, ulHeapSize, pvoid)
+    Win32cr::LibCBridge.call C.CreateDesktopExA(lpszDesktop, lpszDevice, pDevmode, dwFlags, dwDesiredAccess, lpsa, ulHeapSize, pvoid), "user32.dll"
     {% end %}
   end
 
   def createDesktopExW(lpszDesktop : Win32cr::Foundation::PWSTR, lpszDevice : Win32cr::Foundation::PWSTR, pDevmode : Win32cr::Graphics::Gdi::DEVMODEW*, dwFlags : Win32cr::System::StationsAndDesktops::DESKTOP_CONTROL_FLAGS, dwDesiredAccess : UInt32, lpsa : Win32cr::Security::SECURITY_ATTRIBUTES*, ulHeapSize : UInt32, pvoid : Void*) : Win32cr::System::StationsAndDesktops::HDESK
     {% if !flag?(:docs) %}
-    C.CreateDesktopExW(lpszDesktop, lpszDevice, pDevmode, dwFlags, dwDesiredAccess, lpsa, ulHeapSize, pvoid)
+    Win32cr::LibCBridge.call C.CreateDesktopExW(lpszDesktop, lpszDevice, pDevmode, dwFlags, dwDesiredAccess, lpsa, ulHeapSize, pvoid), "user32.dll"
     {% end %}
   end
 
   def openDesktopA(lpszDesktop : Win32cr::Foundation::PSTR, dwFlags : Win32cr::System::StationsAndDesktops::DESKTOP_CONTROL_FLAGS, fInherit : Win32cr::Foundation::BOOL, dwDesiredAccess : UInt32) : Win32cr::System::StationsAndDesktops::HDESK
     {% if !flag?(:docs) %}
-    C.OpenDesktopA(lpszDesktop, dwFlags, fInherit, dwDesiredAccess)
+    Win32cr::LibCBridge.call C.OpenDesktopA(lpszDesktop, dwFlags, fInherit, dwDesiredAccess), "user32.dll"
     {% end %}
   end
 
   def openDesktopW(lpszDesktop : Win32cr::Foundation::PWSTR, dwFlags : Win32cr::System::StationsAndDesktops::DESKTOP_CONTROL_FLAGS, fInherit : Win32cr::Foundation::BOOL, dwDesiredAccess : UInt32) : Win32cr::System::StationsAndDesktops::HDESK
     {% if !flag?(:docs) %}
-    C.OpenDesktopW(lpszDesktop, dwFlags, fInherit, dwDesiredAccess)
+    Win32cr::LibCBridge.call C.OpenDesktopW(lpszDesktop, dwFlags, fInherit, dwDesiredAccess), "user32.dll"
     {% end %}
   end
 
   def openInputDesktop(dwFlags : Win32cr::System::StationsAndDesktops::DESKTOP_CONTROL_FLAGS, fInherit : Win32cr::Foundation::BOOL, dwDesiredAccess : Win32cr::System::StationsAndDesktops::DESKTOP_ACCESS_FLAGS) : Win32cr::System::StationsAndDesktops::HDESK
     {% if !flag?(:docs) %}
-    C.OpenInputDesktop(dwFlags, fInherit, dwDesiredAccess)
+    Win32cr::LibCBridge.call C.OpenInputDesktop(dwFlags, fInherit, dwDesiredAccess), "user32.dll"
     {% end %}
   end
 
   def enumDesktopsA(hwinsta : Win32cr::System::StationsAndDesktops::HWINSTA, lpEnumFunc : Win32cr::System::StationsAndDesktops::DESKTOPENUMPROCA, lParam : Win32cr::Foundation::LPARAM) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.EnumDesktopsA(hwinsta, lpEnumFunc, lParam)
+    Win32cr::LibCBridge.call C.EnumDesktopsA(hwinsta, lpEnumFunc, lParam), "user32.dll"
     {% end %}
   end
 
   def enumDesktopsW(hwinsta : Win32cr::System::StationsAndDesktops::HWINSTA, lpEnumFunc : Win32cr::System::StationsAndDesktops::DESKTOPENUMPROCW, lParam : Win32cr::Foundation::LPARAM) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.EnumDesktopsW(hwinsta, lpEnumFunc, lParam)
+    Win32cr::LibCBridge.call C.EnumDesktopsW(hwinsta, lpEnumFunc, lParam), "user32.dll"
     {% end %}
   end
 
   def enumDesktopWindows(hDesktop : Win32cr::System::StationsAndDesktops::HDESK, lpfn : Win32cr::UI::WindowsAndMessaging::WNDENUMPROC, lParam : Win32cr::Foundation::LPARAM) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.EnumDesktopWindows(hDesktop, lpfn, lParam)
+    Win32cr::LibCBridge.call C.EnumDesktopWindows(hDesktop, lpfn, lParam), "user32.dll"
     {% end %}
   end
 
   def switchDesktop(hDesktop : Win32cr::System::StationsAndDesktops::HDESK) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SwitchDesktop(hDesktop)
+    Win32cr::LibCBridge.call C.SwitchDesktop(hDesktop), "user32.dll"
     {% end %}
   end
 
   def setThreadDesktop(hDesktop : Win32cr::System::StationsAndDesktops::HDESK) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetThreadDesktop(hDesktop)
+    Win32cr::LibCBridge.call C.SetThreadDesktop(hDesktop), "user32.dll"
     {% end %}
   end
 
   def closeDesktop(hDesktop : Win32cr::System::StationsAndDesktops::HDESK) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.CloseDesktop(hDesktop)
+    Win32cr::LibCBridge.call C.CloseDesktop(hDesktop), "user32.dll"
     {% end %}
   end
 
   def getThreadDesktop(dwThreadId : UInt32) : Win32cr::System::StationsAndDesktops::HDESK
     {% if !flag?(:docs) %}
-    C.GetThreadDesktop(dwThreadId)
+    Win32cr::LibCBridge.call C.GetThreadDesktop(dwThreadId), "user32.dll"
     {% end %}
   end
 
   def createWindowStationA(lpwinsta : Win32cr::Foundation::PSTR, dwFlags : UInt32, dwDesiredAccess : UInt32, lpsa : Win32cr::Security::SECURITY_ATTRIBUTES*) : Win32cr::System::StationsAndDesktops::HWINSTA
     {% if !flag?(:docs) %}
-    C.CreateWindowStationA(lpwinsta, dwFlags, dwDesiredAccess, lpsa)
+    Win32cr::LibCBridge.call C.CreateWindowStationA(lpwinsta, dwFlags, dwDesiredAccess, lpsa), "user32.dll"
     {% end %}
   end
 
   def createWindowStationW(lpwinsta : Win32cr::Foundation::PWSTR, dwFlags : UInt32, dwDesiredAccess : UInt32, lpsa : Win32cr::Security::SECURITY_ATTRIBUTES*) : Win32cr::System::StationsAndDesktops::HWINSTA
     {% if !flag?(:docs) %}
-    C.CreateWindowStationW(lpwinsta, dwFlags, dwDesiredAccess, lpsa)
+    Win32cr::LibCBridge.call C.CreateWindowStationW(lpwinsta, dwFlags, dwDesiredAccess, lpsa), "user32.dll"
     {% end %}
   end
 
   def openWindowStationA(lpszWinSta : Win32cr::Foundation::PSTR, fInherit : Win32cr::Foundation::BOOL, dwDesiredAccess : UInt32) : Win32cr::System::StationsAndDesktops::HWINSTA
     {% if !flag?(:docs) %}
-    C.OpenWindowStationA(lpszWinSta, fInherit, dwDesiredAccess)
+    Win32cr::LibCBridge.call C.OpenWindowStationA(lpszWinSta, fInherit, dwDesiredAccess), "user32.dll"
     {% end %}
   end
 
   def openWindowStationW(lpszWinSta : Win32cr::Foundation::PWSTR, fInherit : Win32cr::Foundation::BOOL, dwDesiredAccess : UInt32) : Win32cr::System::StationsAndDesktops::HWINSTA
     {% if !flag?(:docs) %}
-    C.OpenWindowStationW(lpszWinSta, fInherit, dwDesiredAccess)
+    Win32cr::LibCBridge.call C.OpenWindowStationW(lpszWinSta, fInherit, dwDesiredAccess), "user32.dll"
     {% end %}
   end
 
   def enumWindowStationsA(lpEnumFunc : Win32cr::System::StationsAndDesktops::WINSTAENUMPROCA, lParam : Win32cr::Foundation::LPARAM) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.EnumWindowStationsA(lpEnumFunc, lParam)
+    Win32cr::LibCBridge.call C.EnumWindowStationsA(lpEnumFunc, lParam), "user32.dll"
     {% end %}
   end
 
   def enumWindowStationsW(lpEnumFunc : Win32cr::System::StationsAndDesktops::WINSTAENUMPROCW, lParam : Win32cr::Foundation::LPARAM) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.EnumWindowStationsW(lpEnumFunc, lParam)
+    Win32cr::LibCBridge.call C.EnumWindowStationsW(lpEnumFunc, lParam), "user32.dll"
     {% end %}
   end
 
   def closeWindowStation(hWinSta : Win32cr::System::StationsAndDesktops::HWINSTA) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.CloseWindowStation(hWinSta)
+    Win32cr::LibCBridge.call C.CloseWindowStation(hWinSta), "user32.dll"
     {% end %}
   end
 
   def setProcessWindowStation(hWinSta : Win32cr::System::StationsAndDesktops::HWINSTA) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetProcessWindowStation(hWinSta)
+    Win32cr::LibCBridge.call C.SetProcessWindowStation(hWinSta), "user32.dll"
     {% end %}
   end
 
   def getProcessWindowStation : Win32cr::System::StationsAndDesktops::HWINSTA
     {% if !flag?(:docs) %}
-    C.GetProcessWindowStation
+    Win32cr::LibCBridge.call C.GetProcessWindowStation, "user32.dll"
     {% end %}
   end
 
   def getUserObjectInformationA(hObj : Win32cr::Foundation::HANDLE, nIndex : Win32cr::System::StationsAndDesktops::USER_OBJECT_INFORMATION_INDEX, pvInfo : Void*, nLength : UInt32, lpnLengthNeeded : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetUserObjectInformationA(hObj, nIndex, pvInfo, nLength, lpnLengthNeeded)
+    Win32cr::LibCBridge.call C.GetUserObjectInformationA(hObj, nIndex, pvInfo, nLength, lpnLengthNeeded), "user32.dll"
     {% end %}
   end
 
   def getUserObjectInformationW(hObj : Win32cr::Foundation::HANDLE, nIndex : Win32cr::System::StationsAndDesktops::USER_OBJECT_INFORMATION_INDEX, pvInfo : Void*, nLength : UInt32, lpnLengthNeeded : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetUserObjectInformationW(hObj, nIndex, pvInfo, nLength, lpnLengthNeeded)
+    Win32cr::LibCBridge.call C.GetUserObjectInformationW(hObj, nIndex, pvInfo, nLength, lpnLengthNeeded), "user32.dll"
     {% end %}
   end
 
   def setUserObjectInformationA(hObj : Win32cr::Foundation::HANDLE, nIndex : Int32, pvInfo : Void*, nLength : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetUserObjectInformationA(hObj, nIndex, pvInfo, nLength)
+    Win32cr::LibCBridge.call C.SetUserObjectInformationA(hObj, nIndex, pvInfo, nLength), "user32.dll"
     {% end %}
   end
 
   def setUserObjectInformationW(hObj : Win32cr::Foundation::HANDLE, nIndex : Int32, pvInfo : Void*, nLength : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetUserObjectInformationW(hObj, nIndex, pvInfo, nLength)
+    Win32cr::LibCBridge.call C.SetUserObjectInformationW(hObj, nIndex, pvInfo, nLength), "user32.dll"
     {% end %}
   end
 
   def broadcastSystemMessageExA(flags : Win32cr::System::StationsAndDesktops::BROADCAST_SYSTEM_MESSAGE_FLAGS, lpInfo : Win32cr::System::StationsAndDesktops::BROADCAST_SYSTEM_MESSAGE_INFO*, msg : UInt32, wParam : Win32cr::Foundation::WPARAM, lParam : Win32cr::Foundation::LPARAM, pbsmInfo : Win32cr::System::StationsAndDesktops::BSMINFO*) : Int32
     {% if !flag?(:docs) %}
-    C.BroadcastSystemMessageExA(flags, lpInfo, msg, wParam, lParam, pbsmInfo)
+    Win32cr::LibCBridge.call C.BroadcastSystemMessageExA(flags, lpInfo, msg, wParam, lParam, pbsmInfo), "user32.dll"
     {% end %}
   end
 
   def broadcastSystemMessageExW(flags : Win32cr::System::StationsAndDesktops::BROADCAST_SYSTEM_MESSAGE_FLAGS, lpInfo : Win32cr::System::StationsAndDesktops::BROADCAST_SYSTEM_MESSAGE_INFO*, msg : UInt32, wParam : Win32cr::Foundation::WPARAM, lParam : Win32cr::Foundation::LPARAM, pbsmInfo : Win32cr::System::StationsAndDesktops::BSMINFO*) : Int32
     {% if !flag?(:docs) %}
-    C.BroadcastSystemMessageExW(flags, lpInfo, msg, wParam, lParam, pbsmInfo)
+    Win32cr::LibCBridge.call C.BroadcastSystemMessageExW(flags, lpInfo, msg, wParam, lParam, pbsmInfo), "user32.dll"
     {% end %}
   end
 
   def broadcastSystemMessageA(flags : UInt32, lpInfo : UInt32*, msg : UInt32, wParam : Win32cr::Foundation::WPARAM, lParam : Win32cr::Foundation::LPARAM) : Int32
     {% if !flag?(:docs) %}
-    C.BroadcastSystemMessageA(flags, lpInfo, msg, wParam, lParam)
+    Win32cr::LibCBridge.call C.BroadcastSystemMessageA(flags, lpInfo, msg, wParam, lParam), "user32.dll"
     {% end %}
   end
 
   def broadcastSystemMessageW(flags : Win32cr::System::StationsAndDesktops::BROADCAST_SYSTEM_MESSAGE_FLAGS, lpInfo : Win32cr::System::StationsAndDesktops::BROADCAST_SYSTEM_MESSAGE_INFO*, msg : UInt32, wParam : Win32cr::Foundation::WPARAM, lParam : Win32cr::Foundation::LPARAM) : Int32
     {% if !flag?(:docs) %}
-    C.BroadcastSystemMessageW(flags, lpInfo, msg, wParam, lParam)
+    Win32cr::LibCBridge.call C.BroadcastSystemMessageW(flags, lpInfo, msg, wParam, lParam), "user32.dll"
     {% end %}
   end
 

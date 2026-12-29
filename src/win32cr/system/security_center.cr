@@ -1,6 +1,7 @@
 require "./com.cr"
 require "./../foundation.cr"
 require "./threading.cr"
+require "./../libc_bridge.cr"
 
 module Win32cr::System::SecurityCenter
   extend self
@@ -417,37 +418,37 @@ module Win32cr::System::SecurityCenter
 
   def wscRegisterForChanges(reserved : Void*, phCallbackRegistration : Win32cr::Foundation::HANDLE*, lpCallbackAddress : Win32cr::System::Threading::LPTHREAD_START_ROUTINE, pContext : Void*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WscRegisterForChanges(reserved, phCallbackRegistration, lpCallbackAddress, pContext)
+    Win32cr::LibCBridge.call C.WscRegisterForChanges(reserved, phCallbackRegistration, lpCallbackAddress, pContext), "wscapi.dll"
     {% end %}
   end
 
   def wscUnRegisterChanges(hRegistrationHandle : Win32cr::Foundation::HANDLE) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WscUnRegisterChanges(hRegistrationHandle)
+    Win32cr::LibCBridge.call C.WscUnRegisterChanges(hRegistrationHandle), "wscapi.dll"
     {% end %}
   end
 
   def wscRegisterForUserNotifications : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WscRegisterForUserNotifications
+    Win32cr::LibCBridge.call C.WscRegisterForUserNotifications, "wscapi.dll"
     {% end %}
   end
 
   def wscGetSecurityProviderHealth(providers : UInt32, pHealth : Win32cr::System::SecurityCenter::WSC_SECURITY_PROVIDER_HEALTH*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WscGetSecurityProviderHealth(providers, pHealth)
+    Win32cr::LibCBridge.call C.WscGetSecurityProviderHealth(providers, pHealth), "wscapi.dll"
     {% end %}
   end
 
   def wscQueryAntiMalwareUri : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WscQueryAntiMalwareUri
+    Win32cr::LibCBridge.call C.WscQueryAntiMalwareUri, "wscapi.dll"
     {% end %}
   end
 
   def wscGetAntiMalwareUri(ppszUri : Win32cr::Foundation::PWSTR*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WscGetAntiMalwareUri(ppszUri)
+    Win32cr::LibCBridge.call C.WscGetAntiMalwareUri(ppszUri), "wscapi.dll"
     {% end %}
   end
 

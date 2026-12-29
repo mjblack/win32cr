@@ -1,4 +1,5 @@
 require "./../foundation.cr"
+require "./../libc_bridge.cr"
 
 module Win32cr::System::Shutdown
   extend self
@@ -110,85 +111,85 @@ module Win32cr::System::Shutdown
 
   def initiateSystemShutdownA(lpMachineName : Win32cr::Foundation::PSTR, lpMessage : Win32cr::Foundation::PSTR, dwTimeout : UInt32, bForceAppsClosed : Win32cr::Foundation::BOOL, bRebootAfterShutdown : Win32cr::Foundation::BOOL) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.InitiateSystemShutdownA(lpMachineName, lpMessage, dwTimeout, bForceAppsClosed, bRebootAfterShutdown)
+    Win32cr::LibCBridge.call C.InitiateSystemShutdownA(lpMachineName, lpMessage, dwTimeout, bForceAppsClosed, bRebootAfterShutdown), "advapi32.dll"
     {% end %}
   end
 
   def initiateSystemShutdownW(lpMachineName : Win32cr::Foundation::PWSTR, lpMessage : Win32cr::Foundation::PWSTR, dwTimeout : UInt32, bForceAppsClosed : Win32cr::Foundation::BOOL, bRebootAfterShutdown : Win32cr::Foundation::BOOL) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.InitiateSystemShutdownW(lpMachineName, lpMessage, dwTimeout, bForceAppsClosed, bRebootAfterShutdown)
+    Win32cr::LibCBridge.call C.InitiateSystemShutdownW(lpMachineName, lpMessage, dwTimeout, bForceAppsClosed, bRebootAfterShutdown), "advapi32.dll"
     {% end %}
   end
 
   def abortSystemShutdownA(lpMachineName : Win32cr::Foundation::PSTR) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.AbortSystemShutdownA(lpMachineName)
+    Win32cr::LibCBridge.call C.AbortSystemShutdownA(lpMachineName), "advapi32.dll"
     {% end %}
   end
 
   def abortSystemShutdownW(lpMachineName : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.AbortSystemShutdownW(lpMachineName)
+    Win32cr::LibCBridge.call C.AbortSystemShutdownW(lpMachineName), "advapi32.dll"
     {% end %}
   end
 
   def initiateSystemShutdownExA(lpMachineName : Win32cr::Foundation::PSTR, lpMessage : Win32cr::Foundation::PSTR, dwTimeout : UInt32, bForceAppsClosed : Win32cr::Foundation::BOOL, bRebootAfterShutdown : Win32cr::Foundation::BOOL, dwReason : Win32cr::System::Shutdown::SHUTDOWN_REASON) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.InitiateSystemShutdownExA(lpMachineName, lpMessage, dwTimeout, bForceAppsClosed, bRebootAfterShutdown, dwReason)
+    Win32cr::LibCBridge.call C.InitiateSystemShutdownExA(lpMachineName, lpMessage, dwTimeout, bForceAppsClosed, bRebootAfterShutdown, dwReason), "advapi32.dll"
     {% end %}
   end
 
   def initiateSystemShutdownExW(lpMachineName : Win32cr::Foundation::PWSTR, lpMessage : Win32cr::Foundation::PWSTR, dwTimeout : UInt32, bForceAppsClosed : Win32cr::Foundation::BOOL, bRebootAfterShutdown : Win32cr::Foundation::BOOL, dwReason : Win32cr::System::Shutdown::SHUTDOWN_REASON) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.InitiateSystemShutdownExW(lpMachineName, lpMessage, dwTimeout, bForceAppsClosed, bRebootAfterShutdown, dwReason)
+    Win32cr::LibCBridge.call C.InitiateSystemShutdownExW(lpMachineName, lpMessage, dwTimeout, bForceAppsClosed, bRebootAfterShutdown, dwReason), "advapi32.dll"
     {% end %}
   end
 
   def initiateShutdownA(lpMachineName : Win32cr::Foundation::PSTR, lpMessage : Win32cr::Foundation::PSTR, dwGracePeriod : UInt32, dwShutdownFlags : Win32cr::System::Shutdown::SHUTDOWN_FLAGS, dwReason : Win32cr::System::Shutdown::SHUTDOWN_REASON) : UInt32
     {% if !flag?(:docs) %}
-    C.InitiateShutdownA(lpMachineName, lpMessage, dwGracePeriod, dwShutdownFlags, dwReason)
+    Win32cr::LibCBridge.call C.InitiateShutdownA(lpMachineName, lpMessage, dwGracePeriod, dwShutdownFlags, dwReason), "advapi32.dll"
     {% end %}
   end
 
   def initiateShutdownW(lpMachineName : Win32cr::Foundation::PWSTR, lpMessage : Win32cr::Foundation::PWSTR, dwGracePeriod : UInt32, dwShutdownFlags : Win32cr::System::Shutdown::SHUTDOWN_FLAGS, dwReason : Win32cr::System::Shutdown::SHUTDOWN_REASON) : UInt32
     {% if !flag?(:docs) %}
-    C.InitiateShutdownW(lpMachineName, lpMessage, dwGracePeriod, dwShutdownFlags, dwReason)
+    Win32cr::LibCBridge.call C.InitiateShutdownW(lpMachineName, lpMessage, dwGracePeriod, dwShutdownFlags, dwReason), "advapi32.dll"
     {% end %}
   end
 
   def checkForHiberboot(pHiberboot : Win32cr::Foundation::BOOLEAN*, bClearFlag : Win32cr::Foundation::BOOLEAN) : UInt32
     {% if !flag?(:docs) %}
-    C.CheckForHiberboot(pHiberboot, bClearFlag)
+    Win32cr::LibCBridge.call C.CheckForHiberboot(pHiberboot, bClearFlag), "advapi32.dll"
     {% end %}
   end
 
   def exitWindowsEx(uFlags : Win32cr::System::Shutdown::EXIT_WINDOWS_FLAGS, dwReason : Win32cr::System::Shutdown::SHUTDOWN_REASON) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.ExitWindowsEx(uFlags, dwReason)
+    Win32cr::LibCBridge.call C.ExitWindowsEx(uFlags, dwReason), "user32.dll"
     {% end %}
   end
 
   def lockWorkStation : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.LockWorkStation
+    Win32cr::LibCBridge.call C.LockWorkStation, "user32.dll"
     {% end %}
   end
 
   def shutdownBlockReasonCreate(hWnd : Win32cr::Foundation::HWND, pwszReason : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.ShutdownBlockReasonCreate(hWnd, pwszReason)
+    Win32cr::LibCBridge.call C.ShutdownBlockReasonCreate(hWnd, pwszReason), "user32.dll"
     {% end %}
   end
 
   def shutdownBlockReasonQuery(hWnd : Win32cr::Foundation::HWND, pwszBuff : Win32cr::Foundation::PWSTR, pcchBuff : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.ShutdownBlockReasonQuery(hWnd, pwszBuff, pcchBuff)
+    Win32cr::LibCBridge.call C.ShutdownBlockReasonQuery(hWnd, pwszBuff, pcchBuff), "user32.dll"
     {% end %}
   end
 
   def shutdownBlockReasonDestroy(hWnd : Win32cr::Foundation::HWND) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.ShutdownBlockReasonDestroy(hWnd)
+    Win32cr::LibCBridge.call C.ShutdownBlockReasonDestroy(hWnd), "user32.dll"
     {% end %}
   end
 

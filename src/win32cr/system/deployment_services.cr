@@ -1,6 +1,7 @@
 require "./../foundation.cr"
 require "./registry.cr"
 require "./com.cr"
+require "./../libc_bridge.cr"
 
 module Win32cr::System::DeploymentServices
   extend self
@@ -2679,565 +2680,565 @@ module Win32cr::System::DeploymentServices
 
   def wdsCliClose(handle : Win32cr::Foundation::HANDLE) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WdsCliClose(handle)
+    Win32cr::LibCBridge.call C.WdsCliClose(handle), "wdsclientapi.dll"
     {% end %}
   end
 
   def wdsCliRegisterTrace(pfn : Win32cr::System::DeploymentServices::PFN_WdsCliTraceFunction) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WdsCliRegisterTrace(pfn)
+    Win32cr::LibCBridge.call C.WdsCliRegisterTrace(pfn), "wdsclientapi.dll"
     {% end %}
   end
 
   def wdsCliFreeStringArray(ppwszArray : Win32cr::Foundation::PWSTR*, ulCount : UInt32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WdsCliFreeStringArray(ppwszArray, ulCount)
+    Win32cr::LibCBridge.call C.WdsCliFreeStringArray(ppwszArray, ulCount), "wdsclientapi.dll"
     {% end %}
   end
 
   def wdsCliFindFirstImage(hSession : Win32cr::Foundation::HANDLE, phFindHandle : Win32cr::Foundation::HANDLE*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WdsCliFindFirstImage(hSession, phFindHandle)
+    Win32cr::LibCBridge.call C.WdsCliFindFirstImage(hSession, phFindHandle), "wdsclientapi.dll"
     {% end %}
   end
 
   def wdsCliFindNextImage(handle : Win32cr::Foundation::HANDLE) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WdsCliFindNextImage(handle)
+    Win32cr::LibCBridge.call C.WdsCliFindNextImage(handle), "wdsclientapi.dll"
     {% end %}
   end
 
   def wdsCliGetEnumerationFlags(handle : Win32cr::Foundation::HANDLE, pdwFlags : UInt32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WdsCliGetEnumerationFlags(handle, pdwFlags)
+    Win32cr::LibCBridge.call C.WdsCliGetEnumerationFlags(handle, pdwFlags), "wdsclientapi.dll"
     {% end %}
   end
 
   def wdsCliGetImageHandleFromFindHandle(find_handle : Win32cr::Foundation::HANDLE, phImageHandle : Win32cr::Foundation::HANDLE*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WdsCliGetImageHandleFromFindHandle(find_handle, phImageHandle)
+    Win32cr::LibCBridge.call C.WdsCliGetImageHandleFromFindHandle(find_handle, phImageHandle), "wdsclientapi.dll"
     {% end %}
   end
 
   def wdsCliGetImageHandleFromTransferHandle(hTransfer : Win32cr::Foundation::HANDLE, phImageHandle : Win32cr::Foundation::HANDLE*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WdsCliGetImageHandleFromTransferHandle(hTransfer, phImageHandle)
+    Win32cr::LibCBridge.call C.WdsCliGetImageHandleFromTransferHandle(hTransfer, phImageHandle), "wdsclientapi.dll"
     {% end %}
   end
 
   def wdsCliCreateSession(pwszServer : Win32cr::Foundation::PWSTR, pCred : Win32cr::System::DeploymentServices::WDS_CLI_CRED*, phSession : Win32cr::Foundation::HANDLE*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WdsCliCreateSession(pwszServer, pCred, phSession)
+    Win32cr::LibCBridge.call C.WdsCliCreateSession(pwszServer, pCred, phSession), "wdsclientapi.dll"
     {% end %}
   end
 
   def wdsCliAuthorizeSession(hSession : Win32cr::Foundation::HANDLE, pCred : Win32cr::System::DeploymentServices::WDS_CLI_CRED*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WdsCliAuthorizeSession(hSession, pCred)
+    Win32cr::LibCBridge.call C.WdsCliAuthorizeSession(hSession, pCred), "wdsclientapi.dll"
     {% end %}
   end
 
   def wdsCliInitializeLog(hSession : Win32cr::Foundation::HANDLE, ulClientArchitecture : Win32cr::System::DeploymentServices::CPU_ARCHITECTURE, pwszClientId : Win32cr::Foundation::PWSTR, pwszClientAddress : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WdsCliInitializeLog(hSession, ulClientArchitecture, pwszClientId, pwszClientAddress)
+    Win32cr::LibCBridge.call C.WdsCliInitializeLog(hSession, ulClientArchitecture, pwszClientId, pwszClientAddress), "wdsclientapi.dll"
     {% end %}
   end
 
   def wdsCliLog(hSession : Win32cr::Foundation::HANDLE, ulLogLevel : UInt32, ulMessageCode : UInt32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WdsCliLog(hSession, ulLogLevel, ulMessageCode)
+    Win32cr::LibCBridge.call C.WdsCliLog(hSession, ulLogLevel, ulMessageCode), "wdsclientapi.dll"
     {% end %}
   end
 
   def wdsCliGetImageName(hIfh : Win32cr::Foundation::HANDLE, ppwszValue : Win32cr::Foundation::PWSTR*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WdsCliGetImageName(hIfh, ppwszValue)
+    Win32cr::LibCBridge.call C.WdsCliGetImageName(hIfh, ppwszValue), "wdsclientapi.dll"
     {% end %}
   end
 
   def wdsCliGetImageDescription(hIfh : Win32cr::Foundation::HANDLE, ppwszValue : Win32cr::Foundation::PWSTR*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WdsCliGetImageDescription(hIfh, ppwszValue)
+    Win32cr::LibCBridge.call C.WdsCliGetImageDescription(hIfh, ppwszValue), "wdsclientapi.dll"
     {% end %}
   end
 
   def wdsCliGetImageType(hIfh : Win32cr::Foundation::HANDLE, pImageType : Win32cr::System::DeploymentServices::WDS_CLI_IMAGE_TYPE*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WdsCliGetImageType(hIfh, pImageType)
+    Win32cr::LibCBridge.call C.WdsCliGetImageType(hIfh, pImageType), "wdsclientapi.dll"
     {% end %}
   end
 
   def wdsCliGetImageFiles(hIfh : Win32cr::Foundation::HANDLE, pppwszFiles : Win32cr::Foundation::PWSTR**, pdwCount : UInt32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WdsCliGetImageFiles(hIfh, pppwszFiles, pdwCount)
+    Win32cr::LibCBridge.call C.WdsCliGetImageFiles(hIfh, pppwszFiles, pdwCount), "wdsclientapi.dll"
     {% end %}
   end
 
   def wdsCliGetImageLanguage(hIfh : Win32cr::Foundation::HANDLE, ppwszValue : Win32cr::Foundation::PWSTR*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WdsCliGetImageLanguage(hIfh, ppwszValue)
+    Win32cr::LibCBridge.call C.WdsCliGetImageLanguage(hIfh, ppwszValue), "wdsclientapi.dll"
     {% end %}
   end
 
   def wdsCliGetImageLanguages(hIfh : Win32cr::Foundation::HANDLE, pppszValues : Int8***, pdwNumValues : UInt32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WdsCliGetImageLanguages(hIfh, pppszValues, pdwNumValues)
+    Win32cr::LibCBridge.call C.WdsCliGetImageLanguages(hIfh, pppszValues, pdwNumValues), "wdsclientapi.dll"
     {% end %}
   end
 
   def wdsCliGetImageVersion(hIfh : Win32cr::Foundation::HANDLE, ppwszValue : Win32cr::Foundation::PWSTR*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WdsCliGetImageVersion(hIfh, ppwszValue)
+    Win32cr::LibCBridge.call C.WdsCliGetImageVersion(hIfh, ppwszValue), "wdsclientapi.dll"
     {% end %}
   end
 
   def wdsCliGetImagePath(hIfh : Win32cr::Foundation::HANDLE, ppwszValue : Win32cr::Foundation::PWSTR*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WdsCliGetImagePath(hIfh, ppwszValue)
+    Win32cr::LibCBridge.call C.WdsCliGetImagePath(hIfh, ppwszValue), "wdsclientapi.dll"
     {% end %}
   end
 
   def wdsCliGetImageIndex(hIfh : Win32cr::Foundation::HANDLE, pdwValue : UInt32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WdsCliGetImageIndex(hIfh, pdwValue)
+    Win32cr::LibCBridge.call C.WdsCliGetImageIndex(hIfh, pdwValue), "wdsclientapi.dll"
     {% end %}
   end
 
   def wdsCliGetImageArchitecture(hIfh : Win32cr::Foundation::HANDLE, pdwValue : Win32cr::System::DeploymentServices::CPU_ARCHITECTURE*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WdsCliGetImageArchitecture(hIfh, pdwValue)
+    Win32cr::LibCBridge.call C.WdsCliGetImageArchitecture(hIfh, pdwValue), "wdsclientapi.dll"
     {% end %}
   end
 
   def wdsCliGetImageLastModifiedTime(hIfh : Win32cr::Foundation::HANDLE, ppSysTimeValue : Win32cr::Foundation::SYSTEMTIME**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WdsCliGetImageLastModifiedTime(hIfh, ppSysTimeValue)
+    Win32cr::LibCBridge.call C.WdsCliGetImageLastModifiedTime(hIfh, ppSysTimeValue), "wdsclientapi.dll"
     {% end %}
   end
 
   def wdsCliGetImageSize(hIfh : Win32cr::Foundation::HANDLE, pullValue : UInt64*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WdsCliGetImageSize(hIfh, pullValue)
+    Win32cr::LibCBridge.call C.WdsCliGetImageSize(hIfh, pullValue), "wdsclientapi.dll"
     {% end %}
   end
 
   def wdsCliGetImageHalName(hIfh : Win32cr::Foundation::HANDLE, ppwszValue : Win32cr::Foundation::PWSTR*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WdsCliGetImageHalName(hIfh, ppwszValue)
+    Win32cr::LibCBridge.call C.WdsCliGetImageHalName(hIfh, ppwszValue), "wdsclientapi.dll"
     {% end %}
   end
 
   def wdsCliGetImageGroup(hIfh : Win32cr::Foundation::HANDLE, ppwszValue : Win32cr::Foundation::PWSTR*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WdsCliGetImageGroup(hIfh, ppwszValue)
+    Win32cr::LibCBridge.call C.WdsCliGetImageGroup(hIfh, ppwszValue), "wdsclientapi.dll"
     {% end %}
   end
 
   def wdsCliGetImageNamespace(hIfh : Win32cr::Foundation::HANDLE, ppwszValue : Win32cr::Foundation::PWSTR*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WdsCliGetImageNamespace(hIfh, ppwszValue)
+    Win32cr::LibCBridge.call C.WdsCliGetImageNamespace(hIfh, ppwszValue), "wdsclientapi.dll"
     {% end %}
   end
 
   def wdsCliGetImageParameter(hIfh : Win32cr::Foundation::HANDLE, param_type : Win32cr::System::DeploymentServices::WDS_CLI_IMAGE_PARAM_TYPE, pResponse : Void*, uResponseLen : UInt32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WdsCliGetImageParameter(hIfh, param_type, pResponse, uResponseLen)
+    Win32cr::LibCBridge.call C.WdsCliGetImageParameter(hIfh, param_type, pResponse, uResponseLen), "wdsclientapi.dll"
     {% end %}
   end
 
   def wdsCliGetTransferSize(hIfh : Win32cr::Foundation::HANDLE, pullValue : UInt64*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WdsCliGetTransferSize(hIfh, pullValue)
+    Win32cr::LibCBridge.call C.WdsCliGetTransferSize(hIfh, pullValue), "wdsclientapi.dll"
     {% end %}
   end
 
   def wdsCliSetTransferBufferSize(ulSizeInBytes : UInt32) : Void
     {% if !flag?(:docs) %}
-    C.WdsCliSetTransferBufferSize(ulSizeInBytes)
+    Win32cr::LibCBridge.call C.WdsCliSetTransferBufferSize(ulSizeInBytes), "wdsclientapi.dll"
     {% end %}
   end
 
   def wdsCliTransferImage(hImage : Win32cr::Foundation::HANDLE, pwszLocalPath : Win32cr::Foundation::PWSTR, dwFlags : UInt32, dwReserved : UInt32, pfnWdsCliCallback : Win32cr::System::DeploymentServices::PFN_WdsCliCallback, pvUserData : Void*, phTransfer : Win32cr::Foundation::HANDLE*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WdsCliTransferImage(hImage, pwszLocalPath, dwFlags, dwReserved, pfnWdsCliCallback, pvUserData, phTransfer)
+    Win32cr::LibCBridge.call C.WdsCliTransferImage(hImage, pwszLocalPath, dwFlags, dwReserved, pfnWdsCliCallback, pvUserData, phTransfer), "wdsclientapi.dll"
     {% end %}
   end
 
   def wdsCliTransferFile(pwszServer : Win32cr::Foundation::PWSTR, pwszNamespace : Win32cr::Foundation::PWSTR, pwszRemoteFilePath : Win32cr::Foundation::PWSTR, pwszLocalFilePath : Win32cr::Foundation::PWSTR, dwFlags : UInt32, dwReserved : UInt32, pfnWdsCliCallback : Win32cr::System::DeploymentServices::PFN_WdsCliCallback, pvUserData : Void*, phTransfer : Win32cr::Foundation::HANDLE*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WdsCliTransferFile(pwszServer, pwszNamespace, pwszRemoteFilePath, pwszLocalFilePath, dwFlags, dwReserved, pfnWdsCliCallback, pvUserData, phTransfer)
+    Win32cr::LibCBridge.call C.WdsCliTransferFile(pwszServer, pwszNamespace, pwszRemoteFilePath, pwszLocalFilePath, dwFlags, dwReserved, pfnWdsCliCallback, pvUserData, phTransfer), "wdsclientapi.dll"
     {% end %}
   end
 
   def wdsCliCancelTransfer(hTransfer : Win32cr::Foundation::HANDLE) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WdsCliCancelTransfer(hTransfer)
+    Win32cr::LibCBridge.call C.WdsCliCancelTransfer(hTransfer), "wdsclientapi.dll"
     {% end %}
   end
 
   def wdsCliWaitForTransfer(hTransfer : Win32cr::Foundation::HANDLE) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WdsCliWaitForTransfer(hTransfer)
+    Win32cr::LibCBridge.call C.WdsCliWaitForTransfer(hTransfer), "wdsclientapi.dll"
     {% end %}
   end
 
   def wdsCliObtainDriverPackages(hImage : Win32cr::Foundation::HANDLE, ppwszServerName : Win32cr::Foundation::PWSTR*, pppwszDriverPackages : Win32cr::Foundation::PWSTR**, pulCount : UInt32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WdsCliObtainDriverPackages(hImage, ppwszServerName, pppwszDriverPackages, pulCount)
+    Win32cr::LibCBridge.call C.WdsCliObtainDriverPackages(hImage, ppwszServerName, pppwszDriverPackages, pulCount), "wdsclientapi.dll"
     {% end %}
   end
 
   def wdsCliObtainDriverPackagesEx(hSession : Win32cr::Foundation::HANDLE, pwszMachineInfo : Win32cr::Foundation::PWSTR, ppwszServerName : Win32cr::Foundation::PWSTR*, pppwszDriverPackages : Win32cr::Foundation::PWSTR**, pulCount : UInt32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WdsCliObtainDriverPackagesEx(hSession, pwszMachineInfo, ppwszServerName, pppwszDriverPackages, pulCount)
+    Win32cr::LibCBridge.call C.WdsCliObtainDriverPackagesEx(hSession, pwszMachineInfo, ppwszServerName, pppwszDriverPackages, pulCount), "wdsclientapi.dll"
     {% end %}
   end
 
   def wdsCliGetDriverQueryXml(pwszWinDirPath : Win32cr::Foundation::PWSTR, ppwszDriverQuery : Win32cr::Foundation::PWSTR*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WdsCliGetDriverQueryXml(pwszWinDirPath, ppwszDriverQuery)
+    Win32cr::LibCBridge.call C.WdsCliGetDriverQueryXml(pwszWinDirPath, ppwszDriverQuery), "wdsclientapi.dll"
     {% end %}
   end
 
   def pxeProviderRegister(pszProviderName : Win32cr::Foundation::PWSTR, pszModulePath : Win32cr::Foundation::PWSTR, index : UInt32, bIsCritical : Win32cr::Foundation::BOOL, phProviderKey : Win32cr::System::Registry::HKEY*) : UInt32
     {% if !flag?(:docs) %}
-    C.PxeProviderRegister(pszProviderName, pszModulePath, index, bIsCritical, phProviderKey)
+    Win32cr::LibCBridge.call C.PxeProviderRegister(pszProviderName, pszModulePath, index, bIsCritical, phProviderKey), "wdspxe.dll"
     {% end %}
   end
 
   def pxeProviderUnRegister(pszProviderName : Win32cr::Foundation::PWSTR) : UInt32
     {% if !flag?(:docs) %}
-    C.PxeProviderUnRegister(pszProviderName)
+    Win32cr::LibCBridge.call C.PxeProviderUnRegister(pszProviderName), "wdspxe.dll"
     {% end %}
   end
 
   def pxeProviderQueryIndex(pszProviderName : Win32cr::Foundation::PWSTR, puIndex : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.PxeProviderQueryIndex(pszProviderName, puIndex)
+    Win32cr::LibCBridge.call C.PxeProviderQueryIndex(pszProviderName, puIndex), "wdspxe.dll"
     {% end %}
   end
 
   def pxeProviderEnumFirst(phEnum : Win32cr::Foundation::HANDLE*) : UInt32
     {% if !flag?(:docs) %}
-    C.PxeProviderEnumFirst(phEnum)
+    Win32cr::LibCBridge.call C.PxeProviderEnumFirst(phEnum), "wdspxe.dll"
     {% end %}
   end
 
   def pxeProviderEnumNext(hEnum : Win32cr::Foundation::HANDLE, ppProvider : Win32cr::System::DeploymentServices::PXE_PROVIDER**) : UInt32
     {% if !flag?(:docs) %}
-    C.PxeProviderEnumNext(hEnum, ppProvider)
+    Win32cr::LibCBridge.call C.PxeProviderEnumNext(hEnum, ppProvider), "wdspxe.dll"
     {% end %}
   end
 
   def pxeProviderEnumClose(hEnum : Win32cr::Foundation::HANDLE) : UInt32
     {% if !flag?(:docs) %}
-    C.PxeProviderEnumClose(hEnum)
+    Win32cr::LibCBridge.call C.PxeProviderEnumClose(hEnum), "wdspxe.dll"
     {% end %}
   end
 
   def pxeProviderFreeInfo(pProvider : Win32cr::System::DeploymentServices::PXE_PROVIDER*) : UInt32
     {% if !flag?(:docs) %}
-    C.PxeProviderFreeInfo(pProvider)
+    Win32cr::LibCBridge.call C.PxeProviderFreeInfo(pProvider), "wdspxe.dll"
     {% end %}
   end
 
   def pxeRegisterCallback(hProvider : Win32cr::Foundation::HANDLE, callback_type : UInt32, pCallbackFunction : Void*, pContext : Void*) : UInt32
     {% if !flag?(:docs) %}
-    C.PxeRegisterCallback(hProvider, callback_type, pCallbackFunction, pContext)
+    Win32cr::LibCBridge.call C.PxeRegisterCallback(hProvider, callback_type, pCallbackFunction, pContext), "wdspxe.dll"
     {% end %}
   end
 
   def pxeSendReply(hClientRequest : Win32cr::Foundation::HANDLE, pPacket : Void*, uPacketLen : UInt32, pAddress : Win32cr::System::DeploymentServices::PXE_ADDRESS*) : UInt32
     {% if !flag?(:docs) %}
-    C.PxeSendReply(hClientRequest, pPacket, uPacketLen, pAddress)
+    Win32cr::LibCBridge.call C.PxeSendReply(hClientRequest, pPacket, uPacketLen, pAddress), "wdspxe.dll"
     {% end %}
   end
 
   def pxeAsyncRecvDone(hClientRequest : Win32cr::Foundation::HANDLE, action : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.PxeAsyncRecvDone(hClientRequest, action)
+    Win32cr::LibCBridge.call C.PxeAsyncRecvDone(hClientRequest, action), "wdspxe.dll"
     {% end %}
   end
 
   def pxeTrace(hProvider : Win32cr::Foundation::HANDLE, severity : UInt32, pszFormat : Win32cr::Foundation::PWSTR) : UInt32
     {% if !flag?(:docs) %}
-    C.PxeTrace(hProvider, severity, pszFormat)
+    Win32cr::LibCBridge.call C.PxeTrace(hProvider, severity, pszFormat), "wdspxe.dll"
     {% end %}
   end
 
   def pxeTraceV(hProvider : Win32cr::Foundation::HANDLE, severity : UInt32, pszFormat : Win32cr::Foundation::PWSTR, params : Int8*) : UInt32
     {% if !flag?(:docs) %}
-    C.PxeTraceV(hProvider, severity, pszFormat, params)
+    Win32cr::LibCBridge.call C.PxeTraceV(hProvider, severity, pszFormat, params), "wdspxe.dll"
     {% end %}
   end
 
   def pxePacketAllocate(hProvider : Win32cr::Foundation::HANDLE, hClientRequest : Win32cr::Foundation::HANDLE, uSize : UInt32) : Void*
     {% if !flag?(:docs) %}
-    C.PxePacketAllocate(hProvider, hClientRequest, uSize)
+    Win32cr::LibCBridge.call C.PxePacketAllocate(hProvider, hClientRequest, uSize), "wdspxe.dll"
     {% end %}
   end
 
   def pxePacketFree(hProvider : Win32cr::Foundation::HANDLE, hClientRequest : Win32cr::Foundation::HANDLE, pPacket : Void*) : UInt32
     {% if !flag?(:docs) %}
-    C.PxePacketFree(hProvider, hClientRequest, pPacket)
+    Win32cr::LibCBridge.call C.PxePacketFree(hProvider, hClientRequest, pPacket), "wdspxe.dll"
     {% end %}
   end
 
   def pxeProviderSetAttribute(hProvider : Win32cr::Foundation::HANDLE, attribute : UInt32, pParameterBuffer : Void*, uParamLen : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.PxeProviderSetAttribute(hProvider, attribute, pParameterBuffer, uParamLen)
+    Win32cr::LibCBridge.call C.PxeProviderSetAttribute(hProvider, attribute, pParameterBuffer, uParamLen), "wdspxe.dll"
     {% end %}
   end
 
   def pxeDhcpInitialize(pRecvPacket : Void*, uRecvPacketLen : UInt32, pReplyPacket : Void*, uMaxReplyPacketLen : UInt32, puReplyPacketLen : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.PxeDhcpInitialize(pRecvPacket, uRecvPacketLen, pReplyPacket, uMaxReplyPacketLen, puReplyPacketLen)
+    Win32cr::LibCBridge.call C.PxeDhcpInitialize(pRecvPacket, uRecvPacketLen, pReplyPacket, uMaxReplyPacketLen, puReplyPacketLen), "wdspxe.dll"
     {% end %}
   end
 
   def pxeDhcpv6Initialize(pRequest : Void*, cbRequest : UInt32, pReply : Void*, cbReply : UInt32, pcbReplyUsed : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.PxeDhcpv6Initialize(pRequest, cbRequest, pReply, cbReply, pcbReplyUsed)
+    Win32cr::LibCBridge.call C.PxeDhcpv6Initialize(pRequest, cbRequest, pReply, cbReply, pcbReplyUsed), "wdspxe.dll"
     {% end %}
   end
 
   def pxeDhcpAppendOption(pReplyPacket : Void*, uMaxReplyPacketLen : UInt32, puReplyPacketLen : UInt32*, bOption : UInt8, bOptionLen : UInt8, pValue : Void*) : UInt32
     {% if !flag?(:docs) %}
-    C.PxeDhcpAppendOption(pReplyPacket, uMaxReplyPacketLen, puReplyPacketLen, bOption, bOptionLen, pValue)
+    Win32cr::LibCBridge.call C.PxeDhcpAppendOption(pReplyPacket, uMaxReplyPacketLen, puReplyPacketLen, bOption, bOptionLen, pValue), "wdspxe.dll"
     {% end %}
   end
 
   def pxeDhcpv6AppendOption(pReply : Void*, cbReply : UInt32, pcbReplyUsed : UInt32*, wOptionType : UInt16, cbOption : UInt16, pOption : Void*) : UInt32
     {% if !flag?(:docs) %}
-    C.PxeDhcpv6AppendOption(pReply, cbReply, pcbReplyUsed, wOptionType, cbOption, pOption)
+    Win32cr::LibCBridge.call C.PxeDhcpv6AppendOption(pReply, cbReply, pcbReplyUsed, wOptionType, cbOption, pOption), "wdspxe.dll"
     {% end %}
   end
 
   def pxeDhcpAppendOptionRaw(pReplyPacket : Void*, uMaxReplyPacketLen : UInt32, puReplyPacketLen : UInt32*, uBufferLen : UInt16, pBuffer : Void*) : UInt32
     {% if !flag?(:docs) %}
-    C.PxeDhcpAppendOptionRaw(pReplyPacket, uMaxReplyPacketLen, puReplyPacketLen, uBufferLen, pBuffer)
+    Win32cr::LibCBridge.call C.PxeDhcpAppendOptionRaw(pReplyPacket, uMaxReplyPacketLen, puReplyPacketLen, uBufferLen, pBuffer), "wdspxe.dll"
     {% end %}
   end
 
   def pxeDhcpv6AppendOptionRaw(pReply : Void*, cbReply : UInt32, pcbReplyUsed : UInt32*, cbBuffer : UInt16, pBuffer : Void*) : UInt32
     {% if !flag?(:docs) %}
-    C.PxeDhcpv6AppendOptionRaw(pReply, cbReply, pcbReplyUsed, cbBuffer, pBuffer)
+    Win32cr::LibCBridge.call C.PxeDhcpv6AppendOptionRaw(pReply, cbReply, pcbReplyUsed, cbBuffer, pBuffer), "wdspxe.dll"
     {% end %}
   end
 
   def pxeDhcpIsValid(pPacket : Void*, uPacketLen : UInt32, bRequestPacket : Win32cr::Foundation::BOOL, pbPxeOptionPresent : Win32cr::Foundation::BOOL*) : UInt32
     {% if !flag?(:docs) %}
-    C.PxeDhcpIsValid(pPacket, uPacketLen, bRequestPacket, pbPxeOptionPresent)
+    Win32cr::LibCBridge.call C.PxeDhcpIsValid(pPacket, uPacketLen, bRequestPacket, pbPxeOptionPresent), "wdspxe.dll"
     {% end %}
   end
 
   def pxeDhcpv6IsValid(pPacket : Void*, uPacketLen : UInt32, bRequestPacket : Win32cr::Foundation::BOOL, pbPxeOptionPresent : Win32cr::Foundation::BOOL*) : UInt32
     {% if !flag?(:docs) %}
-    C.PxeDhcpv6IsValid(pPacket, uPacketLen, bRequestPacket, pbPxeOptionPresent)
+    Win32cr::LibCBridge.call C.PxeDhcpv6IsValid(pPacket, uPacketLen, bRequestPacket, pbPxeOptionPresent), "wdspxe.dll"
     {% end %}
   end
 
   def pxeDhcpGetOptionValue(pPacket : Void*, uPacketLen : UInt32, uInstance : UInt32, bOption : UInt8, pbOptionLen : UInt8*, ppOptionValue : Void**) : UInt32
     {% if !flag?(:docs) %}
-    C.PxeDhcpGetOptionValue(pPacket, uPacketLen, uInstance, bOption, pbOptionLen, ppOptionValue)
+    Win32cr::LibCBridge.call C.PxeDhcpGetOptionValue(pPacket, uPacketLen, uInstance, bOption, pbOptionLen, ppOptionValue), "wdspxe.dll"
     {% end %}
   end
 
   def pxeDhcpv6GetOptionValue(pPacket : Void*, uPacketLen : UInt32, uInstance : UInt32, wOption : UInt16, pwOptionLen : UInt16*, ppOptionValue : Void**) : UInt32
     {% if !flag?(:docs) %}
-    C.PxeDhcpv6GetOptionValue(pPacket, uPacketLen, uInstance, wOption, pwOptionLen, ppOptionValue)
+    Win32cr::LibCBridge.call C.PxeDhcpv6GetOptionValue(pPacket, uPacketLen, uInstance, wOption, pwOptionLen, ppOptionValue), "wdspxe.dll"
     {% end %}
   end
 
   def pxeDhcpGetVendorOptionValue(pPacket : Void*, uPacketLen : UInt32, bOption : UInt8, uInstance : UInt32, pbOptionLen : UInt8*, ppOptionValue : Void**) : UInt32
     {% if !flag?(:docs) %}
-    C.PxeDhcpGetVendorOptionValue(pPacket, uPacketLen, bOption, uInstance, pbOptionLen, ppOptionValue)
+    Win32cr::LibCBridge.call C.PxeDhcpGetVendorOptionValue(pPacket, uPacketLen, bOption, uInstance, pbOptionLen, ppOptionValue), "wdspxe.dll"
     {% end %}
   end
 
   def pxeDhcpv6GetVendorOptionValue(pPacket : Void*, uPacketLen : UInt32, dwEnterpriseNumber : UInt32, wOption : UInt16, uInstance : UInt32, pwOptionLen : UInt16*, ppOptionValue : Void**) : UInt32
     {% if !flag?(:docs) %}
-    C.PxeDhcpv6GetVendorOptionValue(pPacket, uPacketLen, dwEnterpriseNumber, wOption, uInstance, pwOptionLen, ppOptionValue)
+    Win32cr::LibCBridge.call C.PxeDhcpv6GetVendorOptionValue(pPacket, uPacketLen, dwEnterpriseNumber, wOption, uInstance, pwOptionLen, ppOptionValue), "wdspxe.dll"
     {% end %}
   end
 
   def pxeDhcpv6ParseRelayForw(pRelayForwPacket : Void*, uRelayForwPacketLen : UInt32, pRelayMessages : Win32cr::System::DeploymentServices::PXE_DHCPV6_NESTED_RELAY_MESSAGE*, nRelayMessages : UInt32, pnRelayMessages : UInt32*, ppInnerPacket : UInt8**, pcbInnerPacket : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.PxeDhcpv6ParseRelayForw(pRelayForwPacket, uRelayForwPacketLen, pRelayMessages, nRelayMessages, pnRelayMessages, ppInnerPacket, pcbInnerPacket)
+    Win32cr::LibCBridge.call C.PxeDhcpv6ParseRelayForw(pRelayForwPacket, uRelayForwPacketLen, pRelayMessages, nRelayMessages, pnRelayMessages, ppInnerPacket, pcbInnerPacket), "wdspxe.dll"
     {% end %}
   end
 
   def pxeDhcpv6CreateRelayRepl(pRelayMessages : Win32cr::System::DeploymentServices::PXE_DHCPV6_NESTED_RELAY_MESSAGE*, nRelayMessages : UInt32, pInnerPacket : UInt8*, cbInnerPacket : UInt32, pReplyBuffer : Void*, cbReplyBuffer : UInt32, pcbReplyBuffer : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.PxeDhcpv6CreateRelayRepl(pRelayMessages, nRelayMessages, pInnerPacket, cbInnerPacket, pReplyBuffer, cbReplyBuffer, pcbReplyBuffer)
+    Win32cr::LibCBridge.call C.PxeDhcpv6CreateRelayRepl(pRelayMessages, nRelayMessages, pInnerPacket, cbInnerPacket, pReplyBuffer, cbReplyBuffer, pcbReplyBuffer), "wdspxe.dll"
     {% end %}
   end
 
   def pxeGetServerInfo(uInfoType : UInt32, pBuffer : Void*, uBufferLen : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.PxeGetServerInfo(uInfoType, pBuffer, uBufferLen)
+    Win32cr::LibCBridge.call C.PxeGetServerInfo(uInfoType, pBuffer, uBufferLen), "wdspxe.dll"
     {% end %}
   end
 
   def pxeGetServerInfoEx(uInfoType : UInt32, pBuffer : Void*, uBufferLen : UInt32, puBufferUsed : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.PxeGetServerInfoEx(uInfoType, pBuffer, uBufferLen, puBufferUsed)
+    Win32cr::LibCBridge.call C.PxeGetServerInfoEx(uInfoType, pBuffer, uBufferLen, puBufferUsed), "wdspxe.dll"
     {% end %}
   end
 
   def wdsTransportServerRegisterCallback(hProvider : Win32cr::Foundation::HANDLE, callback_id : Win32cr::System::DeploymentServices::TRANSPORTPROVIDER_CALLBACK_ID, pfnCallback : Void*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WdsTransportServerRegisterCallback(hProvider, callback_id, pfnCallback)
+    Win32cr::LibCBridge.call C.WdsTransportServerRegisterCallback(hProvider, callback_id, pfnCallback), "wdsmc.dll"
     {% end %}
   end
 
   def wdsTransportServerCompleteRead(hProvider : Win32cr::Foundation::HANDLE, ulBytesRead : UInt32, pvUserData : Void*, hReadResult : Win32cr::Foundation::HRESULT) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WdsTransportServerCompleteRead(hProvider, ulBytesRead, pvUserData, hReadResult)
+    Win32cr::LibCBridge.call C.WdsTransportServerCompleteRead(hProvider, ulBytesRead, pvUserData, hReadResult), "wdsmc.dll"
     {% end %}
   end
 
   def wdsTransportServerTrace(hProvider : Win32cr::Foundation::HANDLE, severity : UInt32, pwszFormat : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WdsTransportServerTrace(hProvider, severity, pwszFormat)
+    Win32cr::LibCBridge.call C.WdsTransportServerTrace(hProvider, severity, pwszFormat), "wdsmc.dll"
     {% end %}
   end
 
   def wdsTransportServerTraceV(hProvider : Win32cr::Foundation::HANDLE, severity : UInt32, pwszFormat : Win32cr::Foundation::PWSTR, params : Int8*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WdsTransportServerTraceV(hProvider, severity, pwszFormat, params)
+    Win32cr::LibCBridge.call C.WdsTransportServerTraceV(hProvider, severity, pwszFormat, params), "wdsmc.dll"
     {% end %}
   end
 
   def wdsTransportServerAllocateBuffer(hProvider : Win32cr::Foundation::HANDLE, ulBufferSize : UInt32) : Void*
     {% if !flag?(:docs) %}
-    C.WdsTransportServerAllocateBuffer(hProvider, ulBufferSize)
+    Win32cr::LibCBridge.call C.WdsTransportServerAllocateBuffer(hProvider, ulBufferSize), "wdsmc.dll"
     {% end %}
   end
 
   def wdsTransportServerFreeBuffer(hProvider : Win32cr::Foundation::HANDLE, pvBuffer : Void*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WdsTransportServerFreeBuffer(hProvider, pvBuffer)
+    Win32cr::LibCBridge.call C.WdsTransportServerFreeBuffer(hProvider, pvBuffer), "wdsmc.dll"
     {% end %}
   end
 
   def wdsTransportClientInitialize : UInt32
     {% if !flag?(:docs) %}
-    C.WdsTransportClientInitialize
+    Win32cr::LibCBridge.call C.WdsTransportClientInitialize, "wdstptc.dll"
     {% end %}
   end
 
   def wdsTransportClientInitializeSession(pSessionRequest : Win32cr::System::DeploymentServices::WDS_TRANSPORTCLIENT_REQUEST*, pCallerData : Void*, hSessionKey : Win32cr::Foundation::HANDLE*) : UInt32
     {% if !flag?(:docs) %}
-    C.WdsTransportClientInitializeSession(pSessionRequest, pCallerData, hSessionKey)
+    Win32cr::LibCBridge.call C.WdsTransportClientInitializeSession(pSessionRequest, pCallerData, hSessionKey), "wdstptc.dll"
     {% end %}
   end
 
   def wdsTransportClientRegisterCallback(hSessionKey : Win32cr::Foundation::HANDLE, callback_id : Win32cr::System::DeploymentServices::TRANSPORTCLIENT_CALLBACK_ID, pfnCallback : Void*) : UInt32
     {% if !flag?(:docs) %}
-    C.WdsTransportClientRegisterCallback(hSessionKey, callback_id, pfnCallback)
+    Win32cr::LibCBridge.call C.WdsTransportClientRegisterCallback(hSessionKey, callback_id, pfnCallback), "wdstptc.dll"
     {% end %}
   end
 
   def wdsTransportClientStartSession(hSessionKey : Win32cr::Foundation::HANDLE) : UInt32
     {% if !flag?(:docs) %}
-    C.WdsTransportClientStartSession(hSessionKey)
+    Win32cr::LibCBridge.call C.WdsTransportClientStartSession(hSessionKey), "wdstptc.dll"
     {% end %}
   end
 
   def wdsTransportClientCompleteReceive(hSessionKey : Win32cr::Foundation::HANDLE, ulSize : UInt32, pullOffset : UInt64*) : UInt32
     {% if !flag?(:docs) %}
-    C.WdsTransportClientCompleteReceive(hSessionKey, ulSize, pullOffset)
+    Win32cr::LibCBridge.call C.WdsTransportClientCompleteReceive(hSessionKey, ulSize, pullOffset), "wdstptc.dll"
     {% end %}
   end
 
   def wdsTransportClientCancelSession(hSessionKey : Win32cr::Foundation::HANDLE) : UInt32
     {% if !flag?(:docs) %}
-    C.WdsTransportClientCancelSession(hSessionKey)
+    Win32cr::LibCBridge.call C.WdsTransportClientCancelSession(hSessionKey), "wdstptc.dll"
     {% end %}
   end
 
   def wdsTransportClientCancelSessionEx(hSessionKey : Win32cr::Foundation::HANDLE, dwErrorCode : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.WdsTransportClientCancelSessionEx(hSessionKey, dwErrorCode)
+    Win32cr::LibCBridge.call C.WdsTransportClientCancelSessionEx(hSessionKey, dwErrorCode), "wdstptc.dll"
     {% end %}
   end
 
   def wdsTransportClientWaitForCompletion(hSessionKey : Win32cr::Foundation::HANDLE, uTimeout : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.WdsTransportClientWaitForCompletion(hSessionKey, uTimeout)
+    Win32cr::LibCBridge.call C.WdsTransportClientWaitForCompletion(hSessionKey, uTimeout), "wdstptc.dll"
     {% end %}
   end
 
   def wdsTransportClientQueryStatus(hSessionKey : Win32cr::Foundation::HANDLE, puStatus : UInt32*, puErrorCode : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.WdsTransportClientQueryStatus(hSessionKey, puStatus, puErrorCode)
+    Win32cr::LibCBridge.call C.WdsTransportClientQueryStatus(hSessionKey, puStatus, puErrorCode), "wdstptc.dll"
     {% end %}
   end
 
   def wdsTransportClientCloseSession(hSessionKey : Win32cr::Foundation::HANDLE) : UInt32
     {% if !flag?(:docs) %}
-    C.WdsTransportClientCloseSession(hSessionKey)
+    Win32cr::LibCBridge.call C.WdsTransportClientCloseSession(hSessionKey), "wdstptc.dll"
     {% end %}
   end
 
   def wdsTransportClientAddRefBuffer(pvBuffer : Void*) : UInt32
     {% if !flag?(:docs) %}
-    C.WdsTransportClientAddRefBuffer(pvBuffer)
+    Win32cr::LibCBridge.call C.WdsTransportClientAddRefBuffer(pvBuffer), "wdstptc.dll"
     {% end %}
   end
 
   def wdsTransportClientReleaseBuffer(pvBuffer : Void*) : UInt32
     {% if !flag?(:docs) %}
-    C.WdsTransportClientReleaseBuffer(pvBuffer)
+    Win32cr::LibCBridge.call C.WdsTransportClientReleaseBuffer(pvBuffer), "wdstptc.dll"
     {% end %}
   end
 
   def wdsTransportClientShutdown : UInt32
     {% if !flag?(:docs) %}
-    C.WdsTransportClientShutdown
+    Win32cr::LibCBridge.call C.WdsTransportClientShutdown, "wdstptc.dll"
     {% end %}
   end
 
   def wdsBpParseInitialize(pPacket : Void*, uPacketLen : UInt32, pbPacketType : UInt8*, phHandle : Win32cr::Foundation::HANDLE*) : UInt32
     {% if !flag?(:docs) %}
-    C.WdsBpParseInitialize(pPacket, uPacketLen, pbPacketType, phHandle)
+    Win32cr::LibCBridge.call C.WdsBpParseInitialize(pPacket, uPacketLen, pbPacketType, phHandle), "wdsbp.dll"
     {% end %}
   end
 
   def wdsBpParseInitializev6(pPacket : Void*, uPacketLen : UInt32, pbPacketType : UInt8*, phHandle : Win32cr::Foundation::HANDLE*) : UInt32
     {% if !flag?(:docs) %}
-    C.WdsBpParseInitializev6(pPacket, uPacketLen, pbPacketType, phHandle)
+    Win32cr::LibCBridge.call C.WdsBpParseInitializev6(pPacket, uPacketLen, pbPacketType, phHandle), "wdsbp.dll"
     {% end %}
   end
 
   def wdsBpInitialize(bPacketType : UInt8, phHandle : Win32cr::Foundation::HANDLE*) : UInt32
     {% if !flag?(:docs) %}
-    C.WdsBpInitialize(bPacketType, phHandle)
+    Win32cr::LibCBridge.call C.WdsBpInitialize(bPacketType, phHandle), "wdsbp.dll"
     {% end %}
   end
 
   def wdsBpCloseHandle(hHandle : Win32cr::Foundation::HANDLE) : UInt32
     {% if !flag?(:docs) %}
-    C.WdsBpCloseHandle(hHandle)
+    Win32cr::LibCBridge.call C.WdsBpCloseHandle(hHandle), "wdsbp.dll"
     {% end %}
   end
 
   def wdsBpQueryOption(hHandle : Win32cr::Foundation::HANDLE, uOption : UInt32, uValueLen : UInt32, pValue : Void*, puBytes : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.WdsBpQueryOption(hHandle, uOption, uValueLen, pValue, puBytes)
+    Win32cr::LibCBridge.call C.WdsBpQueryOption(hHandle, uOption, uValueLen, pValue, puBytes), "wdsbp.dll"
     {% end %}
   end
 
   def wdsBpAddOption(hHandle : Win32cr::Foundation::HANDLE, uOption : UInt32, uValueLen : UInt32, pValue : Void*) : UInt32
     {% if !flag?(:docs) %}
-    C.WdsBpAddOption(hHandle, uOption, uValueLen, pValue)
+    Win32cr::LibCBridge.call C.WdsBpAddOption(hHandle, uOption, uValueLen, pValue), "wdsbp.dll"
     {% end %}
   end
 
   def wdsBpGetOptionBuffer(hHandle : Win32cr::Foundation::HANDLE, uBufferLen : UInt32, pBuffer : Void*, puBytes : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.WdsBpGetOptionBuffer(hHandle, uBufferLen, pBuffer, puBytes)
+    Win32cr::LibCBridge.call C.WdsBpGetOptionBuffer(hHandle, uBufferLen, pBuffer, puBytes), "wdsbp.dll"
     {% end %}
   end
 

@@ -1,4 +1,5 @@
 require "./../foundation.cr"
+require "./../libc_bridge.cr"
 
 module Win32cr::Data::RightsManagement
   extend self
@@ -179,505 +180,505 @@ module Win32cr::Data::RightsManagement
 
   def dRMSetGlobalOptions(eGlobalOptions : Win32cr::Data::RightsManagement::DRMGLOBALOPTIONS, pvdata : Void*, dwlen : UInt32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.DRMSetGlobalOptions(eGlobalOptions, pvdata, dwlen)
+    Win32cr::LibCBridge.call C.DRMSetGlobalOptions(eGlobalOptions, pvdata, dwlen), "msdrm.dll"
     {% end %}
   end
 
   def dRMGetClientVersion(pDRMClientVersionInfo : Win32cr::Data::RightsManagement::DRM_CLIENT_VERSION_INFO*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.DRMGetClientVersion(pDRMClientVersionInfo)
+    Win32cr::LibCBridge.call C.DRMGetClientVersion(pDRMClientVersionInfo), "msdrm.dll"
     {% end %}
   end
 
   def dRMInitEnvironment(eSecurityProviderType : Win32cr::Data::RightsManagement::DRMSECURITYPROVIDERTYPE, eSpecification : Win32cr::Data::RightsManagement::DRMSPECTYPE, wszSecurityProvider : Win32cr::Foundation::PWSTR, wszManifestCredentials : Win32cr::Foundation::PWSTR, wszMachineCredentials : Win32cr::Foundation::PWSTR, phEnv : UInt32*, phDefaultLibrary : UInt32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.DRMInitEnvironment(eSecurityProviderType, eSpecification, wszSecurityProvider, wszManifestCredentials, wszMachineCredentials, phEnv, phDefaultLibrary)
+    Win32cr::LibCBridge.call C.DRMInitEnvironment(eSecurityProviderType, eSpecification, wszSecurityProvider, wszManifestCredentials, wszMachineCredentials, phEnv, phDefaultLibrary), "msdrm.dll"
     {% end %}
   end
 
   def dRMLoadLibrary(hEnv : UInt32, eSpecification : Win32cr::Data::RightsManagement::DRMSPECTYPE, wszLibraryProvider : Win32cr::Foundation::PWSTR, wszCredentials : Win32cr::Foundation::PWSTR, phLibrary : UInt32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.DRMLoadLibrary(hEnv, eSpecification, wszLibraryProvider, wszCredentials, phLibrary)
+    Win32cr::LibCBridge.call C.DRMLoadLibrary(hEnv, eSpecification, wszLibraryProvider, wszCredentials, phLibrary), "msdrm.dll"
     {% end %}
   end
 
   def dRMCreateEnablingPrincipal(hEnv : UInt32, hLibrary : UInt32, wszObject : Win32cr::Foundation::PWSTR, pidPrincipal : Win32cr::Data::RightsManagement::DRMID*, wszCredentials : Win32cr::Foundation::PWSTR, phEnablingPrincipal : UInt32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.DRMCreateEnablingPrincipal(hEnv, hLibrary, wszObject, pidPrincipal, wszCredentials, phEnablingPrincipal)
+    Win32cr::LibCBridge.call C.DRMCreateEnablingPrincipal(hEnv, hLibrary, wszObject, pidPrincipal, wszCredentials, phEnablingPrincipal), "msdrm.dll"
     {% end %}
   end
 
   def dRMCloseHandle(handle : UInt32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.DRMCloseHandle(handle)
+    Win32cr::LibCBridge.call C.DRMCloseHandle(handle), "msdrm.dll"
     {% end %}
   end
 
   def dRMCloseEnvironmentHandle(hEnv : UInt32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.DRMCloseEnvironmentHandle(hEnv)
+    Win32cr::LibCBridge.call C.DRMCloseEnvironmentHandle(hEnv), "msdrm.dll"
     {% end %}
   end
 
   def dRMDuplicateHandle(hToCopy : UInt32, phCopy : UInt32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.DRMDuplicateHandle(hToCopy, phCopy)
+    Win32cr::LibCBridge.call C.DRMDuplicateHandle(hToCopy, phCopy), "msdrm.dll"
     {% end %}
   end
 
   def dRMDuplicateEnvironmentHandle(hToCopy : UInt32, phCopy : UInt32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.DRMDuplicateEnvironmentHandle(hToCopy, phCopy)
+    Win32cr::LibCBridge.call C.DRMDuplicateEnvironmentHandle(hToCopy, phCopy), "msdrm.dll"
     {% end %}
   end
 
   def dRMRegisterRevocationList(hEnv : UInt32, wszRevocationList : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.DRMRegisterRevocationList(hEnv, wszRevocationList)
+    Win32cr::LibCBridge.call C.DRMRegisterRevocationList(hEnv, wszRevocationList), "msdrm.dll"
     {% end %}
   end
 
   def dRMCheckSecurity(hEnv : UInt32, cLevel : UInt32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.DRMCheckSecurity(hEnv, cLevel)
+    Win32cr::LibCBridge.call C.DRMCheckSecurity(hEnv, cLevel), "msdrm.dll"
     {% end %}
   end
 
   def dRMRegisterContent(fRegister : Win32cr::Foundation::BOOL) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.DRMRegisterContent(fRegister)
+    Win32cr::LibCBridge.call C.DRMRegisterContent(fRegister), "msdrm.dll"
     {% end %}
   end
 
   def dRMEncrypt(hCryptoProvider : UInt32, iPosition : UInt32, cNumInBytes : UInt32, pbInData : UInt8*, pcNumOutBytes : UInt32*, pbOutData : UInt8*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.DRMEncrypt(hCryptoProvider, iPosition, cNumInBytes, pbInData, pcNumOutBytes, pbOutData)
+    Win32cr::LibCBridge.call C.DRMEncrypt(hCryptoProvider, iPosition, cNumInBytes, pbInData, pcNumOutBytes, pbOutData), "msdrm.dll"
     {% end %}
   end
 
   def dRMDecrypt(hCryptoProvider : UInt32, iPosition : UInt32, cNumInBytes : UInt32, pbInData : UInt8*, pcNumOutBytes : UInt32*, pbOutData : UInt8*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.DRMDecrypt(hCryptoProvider, iPosition, cNumInBytes, pbInData, pcNumOutBytes, pbOutData)
+    Win32cr::LibCBridge.call C.DRMDecrypt(hCryptoProvider, iPosition, cNumInBytes, pbInData, pcNumOutBytes, pbOutData), "msdrm.dll"
     {% end %}
   end
 
   def dRMCreateBoundLicense(hEnv : UInt32, pParams : Win32cr::Data::RightsManagement::DRMBOUNDLICENSEPARAMS*, wszLicenseChain : Win32cr::Foundation::PWSTR, phBoundLicense : UInt32*, phErrorLog : UInt32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.DRMCreateBoundLicense(hEnv, pParams, wszLicenseChain, phBoundLicense, phErrorLog)
+    Win32cr::LibCBridge.call C.DRMCreateBoundLicense(hEnv, pParams, wszLicenseChain, phBoundLicense, phErrorLog), "msdrm.dll"
     {% end %}
   end
 
   def dRMCreateEnablingBitsDecryptor(hBoundLicense : UInt32, wszRight : Win32cr::Foundation::PWSTR, hAuxLib : UInt32, wszAuxPlug : Win32cr::Foundation::PWSTR, phDecryptor : UInt32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.DRMCreateEnablingBitsDecryptor(hBoundLicense, wszRight, hAuxLib, wszAuxPlug, phDecryptor)
+    Win32cr::LibCBridge.call C.DRMCreateEnablingBitsDecryptor(hBoundLicense, wszRight, hAuxLib, wszAuxPlug, phDecryptor), "msdrm.dll"
     {% end %}
   end
 
   def dRMCreateEnablingBitsEncryptor(hBoundLicense : UInt32, wszRight : Win32cr::Foundation::PWSTR, hAuxLib : UInt32, wszAuxPlug : Win32cr::Foundation::PWSTR, phEncryptor : UInt32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.DRMCreateEnablingBitsEncryptor(hBoundLicense, wszRight, hAuxLib, wszAuxPlug, phEncryptor)
+    Win32cr::LibCBridge.call C.DRMCreateEnablingBitsEncryptor(hBoundLicense, wszRight, hAuxLib, wszAuxPlug, phEncryptor), "msdrm.dll"
     {% end %}
   end
 
   def dRMAttest(hEnablingPrincipal : UInt32, wszData : Win32cr::Foundation::PWSTR, eType : Win32cr::Data::RightsManagement::DRMATTESTTYPE, pcAttestedBlob : UInt32*, wszAttestedBlob : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.DRMAttest(hEnablingPrincipal, wszData, eType, pcAttestedBlob, wszAttestedBlob)
+    Win32cr::LibCBridge.call C.DRMAttest(hEnablingPrincipal, wszData, eType, pcAttestedBlob, wszAttestedBlob), "msdrm.dll"
     {% end %}
   end
 
   def dRMGetTime(hEnv : UInt32, eTimerIdType : Win32cr::Data::RightsManagement::DRMTIMETYPE, poTimeObject : Win32cr::Foundation::SYSTEMTIME*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.DRMGetTime(hEnv, eTimerIdType, poTimeObject)
+    Win32cr::LibCBridge.call C.DRMGetTime(hEnv, eTimerIdType, poTimeObject), "msdrm.dll"
     {% end %}
   end
 
   def dRMGetInfo(handle : UInt32, wszAttribute : Win32cr::Foundation::PWSTR, peEncoding : Win32cr::Data::RightsManagement::DRMENCODINGTYPE*, pcBuffer : UInt32*, pbBuffer : UInt8*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.DRMGetInfo(handle, wszAttribute, peEncoding, pcBuffer, pbBuffer)
+    Win32cr::LibCBridge.call C.DRMGetInfo(handle, wszAttribute, peEncoding, pcBuffer, pbBuffer), "msdrm.dll"
     {% end %}
   end
 
   def dRMGetEnvironmentInfo(handle : UInt32, wszAttribute : Win32cr::Foundation::PWSTR, peEncoding : Win32cr::Data::RightsManagement::DRMENCODINGTYPE*, pcBuffer : UInt32*, pbBuffer : UInt8*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.DRMGetEnvironmentInfo(handle, wszAttribute, peEncoding, pcBuffer, pbBuffer)
+    Win32cr::LibCBridge.call C.DRMGetEnvironmentInfo(handle, wszAttribute, peEncoding, pcBuffer, pbBuffer), "msdrm.dll"
     {% end %}
   end
 
   def dRMGetProcAddress(hLibrary : UInt32, wszProcName : Win32cr::Foundation::PWSTR, ppfnProcAddress : Win32cr::Foundation::FARPROC*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.DRMGetProcAddress(hLibrary, wszProcName, ppfnProcAddress)
+    Win32cr::LibCBridge.call C.DRMGetProcAddress(hLibrary, wszProcName, ppfnProcAddress), "msdrm.dll"
     {% end %}
   end
 
   def dRMGetBoundLicenseObjectCount(hQueryRoot : UInt32, wszSubObjectType : Win32cr::Foundation::PWSTR, pcSubObjects : UInt32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.DRMGetBoundLicenseObjectCount(hQueryRoot, wszSubObjectType, pcSubObjects)
+    Win32cr::LibCBridge.call C.DRMGetBoundLicenseObjectCount(hQueryRoot, wszSubObjectType, pcSubObjects), "msdrm.dll"
     {% end %}
   end
 
   def dRMGetBoundLicenseObject(hQueryRoot : UInt32, wszSubObjectType : Win32cr::Foundation::PWSTR, iWhich : UInt32, phSubObject : UInt32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.DRMGetBoundLicenseObject(hQueryRoot, wszSubObjectType, iWhich, phSubObject)
+    Win32cr::LibCBridge.call C.DRMGetBoundLicenseObject(hQueryRoot, wszSubObjectType, iWhich, phSubObject), "msdrm.dll"
     {% end %}
   end
 
   def dRMGetBoundLicenseAttributeCount(hQueryRoot : UInt32, wszAttribute : Win32cr::Foundation::PWSTR, pcAttributes : UInt32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.DRMGetBoundLicenseAttributeCount(hQueryRoot, wszAttribute, pcAttributes)
+    Win32cr::LibCBridge.call C.DRMGetBoundLicenseAttributeCount(hQueryRoot, wszAttribute, pcAttributes), "msdrm.dll"
     {% end %}
   end
 
   def dRMGetBoundLicenseAttribute(hQueryRoot : UInt32, wszAttribute : Win32cr::Foundation::PWSTR, iWhich : UInt32, peEncoding : Win32cr::Data::RightsManagement::DRMENCODINGTYPE*, pcBuffer : UInt32*, pbBuffer : UInt8*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.DRMGetBoundLicenseAttribute(hQueryRoot, wszAttribute, iWhich, peEncoding, pcBuffer, pbBuffer)
+    Win32cr::LibCBridge.call C.DRMGetBoundLicenseAttribute(hQueryRoot, wszAttribute, iWhich, peEncoding, pcBuffer, pbBuffer), "msdrm.dll"
     {% end %}
   end
 
   def dRMCreateClientSession(pfnCallback : Win32cr::Data::RightsManagement::DRMCALLBACK, uCallbackVersion : UInt32, wszGroupIDProviderType : Win32cr::Foundation::PWSTR, wszGroupID : Win32cr::Foundation::PWSTR, phClient : UInt32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.DRMCreateClientSession(pfnCallback, uCallbackVersion, wszGroupIDProviderType, wszGroupID, phClient)
+    Win32cr::LibCBridge.call C.DRMCreateClientSession(pfnCallback, uCallbackVersion, wszGroupIDProviderType, wszGroupID, phClient), "msdrm.dll"
     {% end %}
   end
 
   def dRMIsActivated(hClient : UInt32, uFlags : UInt32, pActServInfo : Win32cr::Data::RightsManagement::DRM_ACTSERV_INFO*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.DRMIsActivated(hClient, uFlags, pActServInfo)
+    Win32cr::LibCBridge.call C.DRMIsActivated(hClient, uFlags, pActServInfo), "msdrm.dll"
     {% end %}
   end
 
   def dRMActivate(hClient : UInt32, uFlags : UInt32, uLangID : UInt32, pActServInfo : Win32cr::Data::RightsManagement::DRM_ACTSERV_INFO*, pvContext : Void*, hParentWnd : Win32cr::Foundation::HWND) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.DRMActivate(hClient, uFlags, uLangID, pActServInfo, pvContext, hParentWnd)
+    Win32cr::LibCBridge.call C.DRMActivate(hClient, uFlags, uLangID, pActServInfo, pvContext, hParentWnd), "msdrm.dll"
     {% end %}
   end
 
   def dRMGetServiceLocation(hClient : UInt32, uServiceType : UInt32, uServiceLocation : UInt32, wszIssuanceLicense : Win32cr::Foundation::PWSTR, puServiceURLLength : UInt32*, wszServiceURL : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.DRMGetServiceLocation(hClient, uServiceType, uServiceLocation, wszIssuanceLicense, puServiceURLLength, wszServiceURL)
+    Win32cr::LibCBridge.call C.DRMGetServiceLocation(hClient, uServiceType, uServiceLocation, wszIssuanceLicense, puServiceURLLength, wszServiceURL), "msdrm.dll"
     {% end %}
   end
 
   def dRMCreateLicenseStorageSession(hEnv : UInt32, hDefaultLibrary : UInt32, hClient : UInt32, uFlags : UInt32, wszIssuanceLicense : Win32cr::Foundation::PWSTR, phLicenseStorage : UInt32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.DRMCreateLicenseStorageSession(hEnv, hDefaultLibrary, hClient, uFlags, wszIssuanceLicense, phLicenseStorage)
+    Win32cr::LibCBridge.call C.DRMCreateLicenseStorageSession(hEnv, hDefaultLibrary, hClient, uFlags, wszIssuanceLicense, phLicenseStorage), "msdrm.dll"
     {% end %}
   end
 
   def dRMAddLicense(hLicenseStorage : UInt32, uFlags : UInt32, wszLicense : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.DRMAddLicense(hLicenseStorage, uFlags, wszLicense)
+    Win32cr::LibCBridge.call C.DRMAddLicense(hLicenseStorage, uFlags, wszLicense), "msdrm.dll"
     {% end %}
   end
 
   def dRMAcquireAdvisories(hLicenseStorage : UInt32, wszLicense : Win32cr::Foundation::PWSTR, wszURL : Win32cr::Foundation::PWSTR, pvContext : Void*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.DRMAcquireAdvisories(hLicenseStorage, wszLicense, wszURL, pvContext)
+    Win32cr::LibCBridge.call C.DRMAcquireAdvisories(hLicenseStorage, wszLicense, wszURL, pvContext), "msdrm.dll"
     {% end %}
   end
 
   def dRMEnumerateLicense(hSession : UInt32, uFlags : UInt32, uIndex : UInt32, pfSharedFlag : Win32cr::Foundation::BOOL*, puCertificateDataLen : UInt32*, wszCertificateData : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.DRMEnumerateLicense(hSession, uFlags, uIndex, pfSharedFlag, puCertificateDataLen, wszCertificateData)
+    Win32cr::LibCBridge.call C.DRMEnumerateLicense(hSession, uFlags, uIndex, pfSharedFlag, puCertificateDataLen, wszCertificateData), "msdrm.dll"
     {% end %}
   end
 
   def dRMAcquireLicense(hSession : UInt32, uFlags : UInt32, wszGroupIdentityCredential : Win32cr::Foundation::PWSTR, wszRequestedRights : Win32cr::Foundation::PWSTR, wszCustomData : Win32cr::Foundation::PWSTR, wszURL : Win32cr::Foundation::PWSTR, pvContext : Void*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.DRMAcquireLicense(hSession, uFlags, wszGroupIdentityCredential, wszRequestedRights, wszCustomData, wszURL, pvContext)
+    Win32cr::LibCBridge.call C.DRMAcquireLicense(hSession, uFlags, wszGroupIdentityCredential, wszRequestedRights, wszCustomData, wszURL, pvContext), "msdrm.dll"
     {% end %}
   end
 
   def dRMDeleteLicense(hSession : UInt32, wszLicenseId : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.DRMDeleteLicense(hSession, wszLicenseId)
+    Win32cr::LibCBridge.call C.DRMDeleteLicense(hSession, wszLicenseId), "msdrm.dll"
     {% end %}
   end
 
   def dRMCloseSession(hSession : UInt32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.DRMCloseSession(hSession)
+    Win32cr::LibCBridge.call C.DRMCloseSession(hSession), "msdrm.dll"
     {% end %}
   end
 
   def dRMDuplicateSession(hSessionIn : UInt32, phSessionOut : UInt32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.DRMDuplicateSession(hSessionIn, phSessionOut)
+    Win32cr::LibCBridge.call C.DRMDuplicateSession(hSessionIn, phSessionOut), "msdrm.dll"
     {% end %}
   end
 
   def dRMGetSecurityProvider(uFlags : UInt32, puTypeLen : UInt32*, wszType : Win32cr::Foundation::PWSTR, puPathLen : UInt32*, wszPath : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.DRMGetSecurityProvider(uFlags, puTypeLen, wszType, puPathLen, wszPath)
+    Win32cr::LibCBridge.call C.DRMGetSecurityProvider(uFlags, puTypeLen, wszType, puPathLen, wszPath), "msdrm.dll"
     {% end %}
   end
 
   def dRMEncode(wszAlgID : Win32cr::Foundation::PWSTR, uDataLen : UInt32, pbDecodedData : UInt8*, puEncodedStringLen : UInt32*, wszEncodedString : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.DRMEncode(wszAlgID, uDataLen, pbDecodedData, puEncodedStringLen, wszEncodedString)
+    Win32cr::LibCBridge.call C.DRMEncode(wszAlgID, uDataLen, pbDecodedData, puEncodedStringLen, wszEncodedString), "msdrm.dll"
     {% end %}
   end
 
   def dRMDecode(wszAlgID : Win32cr::Foundation::PWSTR, wszEncodedString : Win32cr::Foundation::PWSTR, puDecodedDataLen : UInt32*, pbDecodedData : UInt8*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.DRMDecode(wszAlgID, wszEncodedString, puDecodedDataLen, pbDecodedData)
+    Win32cr::LibCBridge.call C.DRMDecode(wszAlgID, wszEncodedString, puDecodedDataLen, pbDecodedData), "msdrm.dll"
     {% end %}
   end
 
   def dRMConstructCertificateChain(cCertificates : UInt32, rgwszCertificates : Win32cr::Foundation::PWSTR*, pcChain : UInt32*, wszChain : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.DRMConstructCertificateChain(cCertificates, rgwszCertificates, pcChain, wszChain)
+    Win32cr::LibCBridge.call C.DRMConstructCertificateChain(cCertificates, rgwszCertificates, pcChain, wszChain), "msdrm.dll"
     {% end %}
   end
 
   def dRMParseUnboundLicense(wszCertificate : Win32cr::Foundation::PWSTR, phQueryRoot : UInt32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.DRMParseUnboundLicense(wszCertificate, phQueryRoot)
+    Win32cr::LibCBridge.call C.DRMParseUnboundLicense(wszCertificate, phQueryRoot), "msdrm.dll"
     {% end %}
   end
 
   def dRMCloseQueryHandle(hQuery : UInt32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.DRMCloseQueryHandle(hQuery)
+    Win32cr::LibCBridge.call C.DRMCloseQueryHandle(hQuery), "msdrm.dll"
     {% end %}
   end
 
   def dRMGetUnboundLicenseObjectCount(hQueryRoot : UInt32, wszSubObjectType : Win32cr::Foundation::PWSTR, pcSubObjects : UInt32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.DRMGetUnboundLicenseObjectCount(hQueryRoot, wszSubObjectType, pcSubObjects)
+    Win32cr::LibCBridge.call C.DRMGetUnboundLicenseObjectCount(hQueryRoot, wszSubObjectType, pcSubObjects), "msdrm.dll"
     {% end %}
   end
 
   def dRMGetUnboundLicenseObject(hQueryRoot : UInt32, wszSubObjectType : Win32cr::Foundation::PWSTR, iIndex : UInt32, phSubQuery : UInt32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.DRMGetUnboundLicenseObject(hQueryRoot, wszSubObjectType, iIndex, phSubQuery)
+    Win32cr::LibCBridge.call C.DRMGetUnboundLicenseObject(hQueryRoot, wszSubObjectType, iIndex, phSubQuery), "msdrm.dll"
     {% end %}
   end
 
   def dRMGetUnboundLicenseAttributeCount(hQueryRoot : UInt32, wszAttributeType : Win32cr::Foundation::PWSTR, pcAttributes : UInt32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.DRMGetUnboundLicenseAttributeCount(hQueryRoot, wszAttributeType, pcAttributes)
+    Win32cr::LibCBridge.call C.DRMGetUnboundLicenseAttributeCount(hQueryRoot, wszAttributeType, pcAttributes), "msdrm.dll"
     {% end %}
   end
 
   def dRMGetUnboundLicenseAttribute(hQueryRoot : UInt32, wszAttributeType : Win32cr::Foundation::PWSTR, iWhich : UInt32, peEncoding : Win32cr::Data::RightsManagement::DRMENCODINGTYPE*, pcBuffer : UInt32*, pbBuffer : UInt8*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.DRMGetUnboundLicenseAttribute(hQueryRoot, wszAttributeType, iWhich, peEncoding, pcBuffer, pbBuffer)
+    Win32cr::LibCBridge.call C.DRMGetUnboundLicenseAttribute(hQueryRoot, wszAttributeType, iWhich, peEncoding, pcBuffer, pbBuffer), "msdrm.dll"
     {% end %}
   end
 
   def dRMGetCertificateChainCount(wszChain : Win32cr::Foundation::PWSTR, pcCertCount : UInt32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.DRMGetCertificateChainCount(wszChain, pcCertCount)
+    Win32cr::LibCBridge.call C.DRMGetCertificateChainCount(wszChain, pcCertCount), "msdrm.dll"
     {% end %}
   end
 
   def dRMDeconstructCertificateChain(wszChain : Win32cr::Foundation::PWSTR, iWhich : UInt32, pcCert : UInt32*, wszCert : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.DRMDeconstructCertificateChain(wszChain, iWhich, pcCert, wszCert)
+    Win32cr::LibCBridge.call C.DRMDeconstructCertificateChain(wszChain, iWhich, pcCert, wszCert), "msdrm.dll"
     {% end %}
   end
 
   def dRMVerify(wszData : Win32cr::Foundation::PWSTR, pcAttestedData : UInt32*, wszAttestedData : Win32cr::Foundation::PWSTR, peType : Win32cr::Data::RightsManagement::DRMATTESTTYPE*, pcPrincipal : UInt32*, wszPrincipal : Win32cr::Foundation::PWSTR, pcManifest : UInt32*, wszManifest : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.DRMVerify(wszData, pcAttestedData, wszAttestedData, peType, pcPrincipal, wszPrincipal, pcManifest, wszManifest)
+    Win32cr::LibCBridge.call C.DRMVerify(wszData, pcAttestedData, wszAttestedData, peType, pcPrincipal, wszPrincipal, pcManifest, wszManifest), "msdrm.dll"
     {% end %}
   end
 
   def dRMCreateUser(wszUserName : Win32cr::Foundation::PWSTR, wszUserId : Win32cr::Foundation::PWSTR, wszUserIdType : Win32cr::Foundation::PWSTR, phUser : UInt32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.DRMCreateUser(wszUserName, wszUserId, wszUserIdType, phUser)
+    Win32cr::LibCBridge.call C.DRMCreateUser(wszUserName, wszUserId, wszUserIdType, phUser), "msdrm.dll"
     {% end %}
   end
 
   def dRMCreateRight(wszRightName : Win32cr::Foundation::PWSTR, pstFrom : Win32cr::Foundation::SYSTEMTIME*, pstUntil : Win32cr::Foundation::SYSTEMTIME*, cExtendedInfo : UInt32, pwszExtendedInfoName : Win32cr::Foundation::PWSTR*, pwszExtendedInfoValue : Win32cr::Foundation::PWSTR*, phRight : UInt32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.DRMCreateRight(wszRightName, pstFrom, pstUntil, cExtendedInfo, pwszExtendedInfoName, pwszExtendedInfoValue, phRight)
+    Win32cr::LibCBridge.call C.DRMCreateRight(wszRightName, pstFrom, pstUntil, cExtendedInfo, pwszExtendedInfoName, pwszExtendedInfoValue, phRight), "msdrm.dll"
     {% end %}
   end
 
   def dRMCreateIssuanceLicense(pstTimeFrom : Win32cr::Foundation::SYSTEMTIME*, pstTimeUntil : Win32cr::Foundation::SYSTEMTIME*, wszReferralInfoName : Win32cr::Foundation::PWSTR, wszReferralInfoURL : Win32cr::Foundation::PWSTR, hOwner : UInt32, wszIssuanceLicense : Win32cr::Foundation::PWSTR, hBoundLicense : UInt32, phIssuanceLicense : UInt32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.DRMCreateIssuanceLicense(pstTimeFrom, pstTimeUntil, wszReferralInfoName, wszReferralInfoURL, hOwner, wszIssuanceLicense, hBoundLicense, phIssuanceLicense)
+    Win32cr::LibCBridge.call C.DRMCreateIssuanceLicense(pstTimeFrom, pstTimeUntil, wszReferralInfoName, wszReferralInfoURL, hOwner, wszIssuanceLicense, hBoundLicense, phIssuanceLicense), "msdrm.dll"
     {% end %}
   end
 
   def dRMAddRightWithUser(hIssuanceLicense : UInt32, hRight : UInt32, hUser : UInt32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.DRMAddRightWithUser(hIssuanceLicense, hRight, hUser)
+    Win32cr::LibCBridge.call C.DRMAddRightWithUser(hIssuanceLicense, hRight, hUser), "msdrm.dll"
     {% end %}
   end
 
   def dRMClearAllRights(hIssuanceLicense : UInt32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.DRMClearAllRights(hIssuanceLicense)
+    Win32cr::LibCBridge.call C.DRMClearAllRights(hIssuanceLicense), "msdrm.dll"
     {% end %}
   end
 
   def dRMSetMetaData(hIssuanceLicense : UInt32, wszContentId : Win32cr::Foundation::PWSTR, wszContentIdType : Win32cr::Foundation::PWSTR, wszSKUId : Win32cr::Foundation::PWSTR, wszSKUIdType : Win32cr::Foundation::PWSTR, wszContentType : Win32cr::Foundation::PWSTR, wszContentName : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.DRMSetMetaData(hIssuanceLicense, wszContentId, wszContentIdType, wszSKUId, wszSKUIdType, wszContentType, wszContentName)
+    Win32cr::LibCBridge.call C.DRMSetMetaData(hIssuanceLicense, wszContentId, wszContentIdType, wszSKUId, wszSKUIdType, wszContentType, wszContentName), "msdrm.dll"
     {% end %}
   end
 
   def dRMSetUsagePolicy(hIssuanceLicense : UInt32, eUsagePolicyType : Win32cr::Data::RightsManagement::DRM_USAGEPOLICY_TYPE, fDelete : Win32cr::Foundation::BOOL, fExclusion : Win32cr::Foundation::BOOL, wszName : Win32cr::Foundation::PWSTR, wszMinVersion : Win32cr::Foundation::PWSTR, wszMaxVersion : Win32cr::Foundation::PWSTR, wszPublicKey : Win32cr::Foundation::PWSTR, wszDigestAlgorithm : Win32cr::Foundation::PWSTR, pbDigest : UInt8*, cbDigest : UInt32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.DRMSetUsagePolicy(hIssuanceLicense, eUsagePolicyType, fDelete, fExclusion, wszName, wszMinVersion, wszMaxVersion, wszPublicKey, wszDigestAlgorithm, pbDigest, cbDigest)
+    Win32cr::LibCBridge.call C.DRMSetUsagePolicy(hIssuanceLicense, eUsagePolicyType, fDelete, fExclusion, wszName, wszMinVersion, wszMaxVersion, wszPublicKey, wszDigestAlgorithm, pbDigest, cbDigest), "msdrm.dll"
     {% end %}
   end
 
   def dRMSetRevocationPoint(hIssuanceLicense : UInt32, fDelete : Win32cr::Foundation::BOOL, wszId : Win32cr::Foundation::PWSTR, wszIdType : Win32cr::Foundation::PWSTR, wszURL : Win32cr::Foundation::PWSTR, pstFrequency : Win32cr::Foundation::SYSTEMTIME*, wszName : Win32cr::Foundation::PWSTR, wszPublicKey : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.DRMSetRevocationPoint(hIssuanceLicense, fDelete, wszId, wszIdType, wszURL, pstFrequency, wszName, wszPublicKey)
+    Win32cr::LibCBridge.call C.DRMSetRevocationPoint(hIssuanceLicense, fDelete, wszId, wszIdType, wszURL, pstFrequency, wszName, wszPublicKey), "msdrm.dll"
     {% end %}
   end
 
   def dRMSetApplicationSpecificData(hIssuanceLicense : UInt32, fDelete : Win32cr::Foundation::BOOL, wszName : Win32cr::Foundation::PWSTR, wszValue : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.DRMSetApplicationSpecificData(hIssuanceLicense, fDelete, wszName, wszValue)
+    Win32cr::LibCBridge.call C.DRMSetApplicationSpecificData(hIssuanceLicense, fDelete, wszName, wszValue), "msdrm.dll"
     {% end %}
   end
 
   def dRMSetNameAndDescription(hIssuanceLicense : UInt32, fDelete : Win32cr::Foundation::BOOL, lcid : UInt32, wszName : Win32cr::Foundation::PWSTR, wszDescription : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.DRMSetNameAndDescription(hIssuanceLicense, fDelete, lcid, wszName, wszDescription)
+    Win32cr::LibCBridge.call C.DRMSetNameAndDescription(hIssuanceLicense, fDelete, lcid, wszName, wszDescription), "msdrm.dll"
     {% end %}
   end
 
   def dRMSetIntervalTime(hIssuanceLicense : UInt32, cDays : UInt32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.DRMSetIntervalTime(hIssuanceLicense, cDays)
+    Win32cr::LibCBridge.call C.DRMSetIntervalTime(hIssuanceLicense, cDays), "msdrm.dll"
     {% end %}
   end
 
   def dRMGetIssuanceLicenseTemplate(hIssuanceLicense : UInt32, puIssuanceLicenseTemplateLength : UInt32*, wszIssuanceLicenseTemplate : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.DRMGetIssuanceLicenseTemplate(hIssuanceLicense, puIssuanceLicenseTemplateLength, wszIssuanceLicenseTemplate)
+    Win32cr::LibCBridge.call C.DRMGetIssuanceLicenseTemplate(hIssuanceLicense, puIssuanceLicenseTemplateLength, wszIssuanceLicenseTemplate), "msdrm.dll"
     {% end %}
   end
 
   def dRMGetSignedIssuanceLicense(hEnv : UInt32, hIssuanceLicense : UInt32, uFlags : UInt32, pbSymKey : UInt8*, cbSymKey : UInt32, wszSymKeyType : Win32cr::Foundation::PWSTR, wszClientLicensorCertificate : Win32cr::Foundation::PWSTR, pfnCallback : Win32cr::Data::RightsManagement::DRMCALLBACK, wszURL : Win32cr::Foundation::PWSTR, pvContext : Void*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.DRMGetSignedIssuanceLicense(hEnv, hIssuanceLicense, uFlags, pbSymKey, cbSymKey, wszSymKeyType, wszClientLicensorCertificate, pfnCallback, wszURL, pvContext)
+    Win32cr::LibCBridge.call C.DRMGetSignedIssuanceLicense(hEnv, hIssuanceLicense, uFlags, pbSymKey, cbSymKey, wszSymKeyType, wszClientLicensorCertificate, pfnCallback, wszURL, pvContext), "msdrm.dll"
     {% end %}
   end
 
   def dRMGetSignedIssuanceLicenseEx(hEnv : UInt32, hIssuanceLicense : UInt32, uFlags : UInt32, pbSymKey : UInt8*, cbSymKey : UInt32, wszSymKeyType : Win32cr::Foundation::PWSTR, pvReserved : Void*, hEnablingPrincipal : UInt32, hBoundLicenseCLC : UInt32, pfnCallback : Win32cr::Data::RightsManagement::DRMCALLBACK, pvContext : Void*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.DRMGetSignedIssuanceLicenseEx(hEnv, hIssuanceLicense, uFlags, pbSymKey, cbSymKey, wszSymKeyType, pvReserved, hEnablingPrincipal, hBoundLicenseCLC, pfnCallback, pvContext)
+    Win32cr::LibCBridge.call C.DRMGetSignedIssuanceLicenseEx(hEnv, hIssuanceLicense, uFlags, pbSymKey, cbSymKey, wszSymKeyType, pvReserved, hEnablingPrincipal, hBoundLicenseCLC, pfnCallback, pvContext), "msdrm.dll"
     {% end %}
   end
 
   def dRMClosePubHandle(hPub : UInt32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.DRMClosePubHandle(hPub)
+    Win32cr::LibCBridge.call C.DRMClosePubHandle(hPub), "msdrm.dll"
     {% end %}
   end
 
   def dRMDuplicatePubHandle(hPubIn : UInt32, phPubOut : UInt32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.DRMDuplicatePubHandle(hPubIn, phPubOut)
+    Win32cr::LibCBridge.call C.DRMDuplicatePubHandle(hPubIn, phPubOut), "msdrm.dll"
     {% end %}
   end
 
   def dRMGetUserInfo(hUser : UInt32, puUserNameLength : UInt32*, wszUserName : Win32cr::Foundation::PWSTR, puUserIdLength : UInt32*, wszUserId : Win32cr::Foundation::PWSTR, puUserIdTypeLength : UInt32*, wszUserIdType : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.DRMGetUserInfo(hUser, puUserNameLength, wszUserName, puUserIdLength, wszUserId, puUserIdTypeLength, wszUserIdType)
+    Win32cr::LibCBridge.call C.DRMGetUserInfo(hUser, puUserNameLength, wszUserName, puUserIdLength, wszUserId, puUserIdTypeLength, wszUserIdType), "msdrm.dll"
     {% end %}
   end
 
   def dRMGetRightInfo(hRight : UInt32, puRightNameLength : UInt32*, wszRightName : Win32cr::Foundation::PWSTR, pstFrom : Win32cr::Foundation::SYSTEMTIME*, pstUntil : Win32cr::Foundation::SYSTEMTIME*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.DRMGetRightInfo(hRight, puRightNameLength, wszRightName, pstFrom, pstUntil)
+    Win32cr::LibCBridge.call C.DRMGetRightInfo(hRight, puRightNameLength, wszRightName, pstFrom, pstUntil), "msdrm.dll"
     {% end %}
   end
 
   def dRMGetRightExtendedInfo(hRight : UInt32, uIndex : UInt32, puExtendedInfoNameLength : UInt32*, wszExtendedInfoName : Win32cr::Foundation::PWSTR, puExtendedInfoValueLength : UInt32*, wszExtendedInfoValue : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.DRMGetRightExtendedInfo(hRight, uIndex, puExtendedInfoNameLength, wszExtendedInfoName, puExtendedInfoValueLength, wszExtendedInfoValue)
+    Win32cr::LibCBridge.call C.DRMGetRightExtendedInfo(hRight, uIndex, puExtendedInfoNameLength, wszExtendedInfoName, puExtendedInfoValueLength, wszExtendedInfoValue), "msdrm.dll"
     {% end %}
   end
 
   def dRMGetUsers(hIssuanceLicense : UInt32, uIndex : UInt32, phUser : UInt32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.DRMGetUsers(hIssuanceLicense, uIndex, phUser)
+    Win32cr::LibCBridge.call C.DRMGetUsers(hIssuanceLicense, uIndex, phUser), "msdrm.dll"
     {% end %}
   end
 
   def dRMGetUserRights(hIssuanceLicense : UInt32, hUser : UInt32, uIndex : UInt32, phRight : UInt32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.DRMGetUserRights(hIssuanceLicense, hUser, uIndex, phRight)
+    Win32cr::LibCBridge.call C.DRMGetUserRights(hIssuanceLicense, hUser, uIndex, phRight), "msdrm.dll"
     {% end %}
   end
 
   def dRMGetMetaData(hIssuanceLicense : UInt32, puContentIdLength : UInt32*, wszContentId : Win32cr::Foundation::PWSTR, puContentIdTypeLength : UInt32*, wszContentIdType : Win32cr::Foundation::PWSTR, puSKUIdLength : UInt32*, wszSKUId : Win32cr::Foundation::PWSTR, puSKUIdTypeLength : UInt32*, wszSKUIdType : Win32cr::Foundation::PWSTR, puContentTypeLength : UInt32*, wszContentType : Win32cr::Foundation::PWSTR, puContentNameLength : UInt32*, wszContentName : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.DRMGetMetaData(hIssuanceLicense, puContentIdLength, wszContentId, puContentIdTypeLength, wszContentIdType, puSKUIdLength, wszSKUId, puSKUIdTypeLength, wszSKUIdType, puContentTypeLength, wszContentType, puContentNameLength, wszContentName)
+    Win32cr::LibCBridge.call C.DRMGetMetaData(hIssuanceLicense, puContentIdLength, wszContentId, puContentIdTypeLength, wszContentIdType, puSKUIdLength, wszSKUId, puSKUIdTypeLength, wszSKUIdType, puContentTypeLength, wszContentType, puContentNameLength, wszContentName), "msdrm.dll"
     {% end %}
   end
 
   def dRMGetApplicationSpecificData(hIssuanceLicense : UInt32, uIndex : UInt32, puNameLength : UInt32*, wszName : Win32cr::Foundation::PWSTR, puValueLength : UInt32*, wszValue : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.DRMGetApplicationSpecificData(hIssuanceLicense, uIndex, puNameLength, wszName, puValueLength, wszValue)
+    Win32cr::LibCBridge.call C.DRMGetApplicationSpecificData(hIssuanceLicense, uIndex, puNameLength, wszName, puValueLength, wszValue), "msdrm.dll"
     {% end %}
   end
 
   def dRMGetIssuanceLicenseInfo(hIssuanceLicense : UInt32, pstTimeFrom : Win32cr::Foundation::SYSTEMTIME*, pstTimeUntil : Win32cr::Foundation::SYSTEMTIME*, uFlags : UInt32, puDistributionPointNameLength : UInt32*, wszDistributionPointName : Win32cr::Foundation::PWSTR, puDistributionPointURLLength : UInt32*, wszDistributionPointURL : Win32cr::Foundation::PWSTR, phOwner : UInt32*, pfOfficial : Win32cr::Foundation::BOOL*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.DRMGetIssuanceLicenseInfo(hIssuanceLicense, pstTimeFrom, pstTimeUntil, uFlags, puDistributionPointNameLength, wszDistributionPointName, puDistributionPointURLLength, wszDistributionPointURL, phOwner, pfOfficial)
+    Win32cr::LibCBridge.call C.DRMGetIssuanceLicenseInfo(hIssuanceLicense, pstTimeFrom, pstTimeUntil, uFlags, puDistributionPointNameLength, wszDistributionPointName, puDistributionPointURLLength, wszDistributionPointURL, phOwner, pfOfficial), "msdrm.dll"
     {% end %}
   end
 
   def dRMGetRevocationPoint(hIssuanceLicense : UInt32, puIdLength : UInt32*, wszId : Win32cr::Foundation::PWSTR, puIdTypeLength : UInt32*, wszIdType : Win32cr::Foundation::PWSTR, puURLLength : UInt32*, wszRL : Win32cr::Foundation::PWSTR, pstFrequency : Win32cr::Foundation::SYSTEMTIME*, puNameLength : UInt32*, wszName : Win32cr::Foundation::PWSTR, puPublicKeyLength : UInt32*, wszPublicKey : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.DRMGetRevocationPoint(hIssuanceLicense, puIdLength, wszId, puIdTypeLength, wszIdType, puURLLength, wszRL, pstFrequency, puNameLength, wszName, puPublicKeyLength, wszPublicKey)
+    Win32cr::LibCBridge.call C.DRMGetRevocationPoint(hIssuanceLicense, puIdLength, wszId, puIdTypeLength, wszIdType, puURLLength, wszRL, pstFrequency, puNameLength, wszName, puPublicKeyLength, wszPublicKey), "msdrm.dll"
     {% end %}
   end
 
   def dRMGetUsagePolicy(hIssuanceLicense : UInt32, uIndex : UInt32, peUsagePolicyType : Win32cr::Data::RightsManagement::DRM_USAGEPOLICY_TYPE*, pfExclusion : Win32cr::Foundation::BOOL*, puNameLength : UInt32*, wszName : Win32cr::Foundation::PWSTR, puMinVersionLength : UInt32*, wszMinVersion : Win32cr::Foundation::PWSTR, puMaxVersionLength : UInt32*, wszMaxVersion : Win32cr::Foundation::PWSTR, puPublicKeyLength : UInt32*, wszPublicKey : Win32cr::Foundation::PWSTR, puDigestAlgorithmLength : UInt32*, wszDigestAlgorithm : Win32cr::Foundation::PWSTR, pcbDigest : UInt32*, pbDigest : UInt8*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.DRMGetUsagePolicy(hIssuanceLicense, uIndex, peUsagePolicyType, pfExclusion, puNameLength, wszName, puMinVersionLength, wszMinVersion, puMaxVersionLength, wszMaxVersion, puPublicKeyLength, wszPublicKey, puDigestAlgorithmLength, wszDigestAlgorithm, pcbDigest, pbDigest)
+    Win32cr::LibCBridge.call C.DRMGetUsagePolicy(hIssuanceLicense, uIndex, peUsagePolicyType, pfExclusion, puNameLength, wszName, puMinVersionLength, wszMinVersion, puMaxVersionLength, wszMaxVersion, puPublicKeyLength, wszPublicKey, puDigestAlgorithmLength, wszDigestAlgorithm, pcbDigest, pbDigest), "msdrm.dll"
     {% end %}
   end
 
   def dRMGetNameAndDescription(hIssuanceLicense : UInt32, uIndex : UInt32, pulcid : UInt32*, puNameLength : UInt32*, wszName : Win32cr::Foundation::PWSTR, puDescriptionLength : UInt32*, wszDescription : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.DRMGetNameAndDescription(hIssuanceLicense, uIndex, pulcid, puNameLength, wszName, puDescriptionLength, wszDescription)
+    Win32cr::LibCBridge.call C.DRMGetNameAndDescription(hIssuanceLicense, uIndex, pulcid, puNameLength, wszName, puDescriptionLength, wszDescription), "msdrm.dll"
     {% end %}
   end
 
   def dRMGetOwnerLicense(hIssuanceLicense : UInt32, puOwnerLicenseLength : UInt32*, wszOwnerLicense : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.DRMGetOwnerLicense(hIssuanceLicense, puOwnerLicenseLength, wszOwnerLicense)
+    Win32cr::LibCBridge.call C.DRMGetOwnerLicense(hIssuanceLicense, puOwnerLicenseLength, wszOwnerLicense), "msdrm.dll"
     {% end %}
   end
 
   def dRMGetIntervalTime(hIssuanceLicense : UInt32, pcDays : UInt32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.DRMGetIntervalTime(hIssuanceLicense, pcDays)
+    Win32cr::LibCBridge.call C.DRMGetIntervalTime(hIssuanceLicense, pcDays), "msdrm.dll"
     {% end %}
   end
 
   def dRMRepair : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.DRMRepair
+    Win32cr::LibCBridge.call C.DRMRepair, "msdrm.dll"
     {% end %}
   end
 
   def dRMRegisterProtectedWindow(hEnv : UInt32, hwnd : Win32cr::Foundation::HWND) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.DRMRegisterProtectedWindow(hEnv, hwnd)
+    Win32cr::LibCBridge.call C.DRMRegisterProtectedWindow(hEnv, hwnd), "msdrm.dll"
     {% end %}
   end
 
   def dRMIsWindowProtected(hwnd : Win32cr::Foundation::HWND, pfProtected : Win32cr::Foundation::BOOL*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.DRMIsWindowProtected(hwnd, pfProtected)
+    Win32cr::LibCBridge.call C.DRMIsWindowProtected(hwnd, pfProtected), "msdrm.dll"
     {% end %}
   end
 
   def dRMAcquireIssuanceLicenseTemplate(hClient : UInt32, uFlags : UInt32, pvReserved : Void*, cTemplates : UInt32, pwszTemplateIds : Win32cr::Foundation::PWSTR*, wszUrl : Win32cr::Foundation::PWSTR, pvContext : Void*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.DRMAcquireIssuanceLicenseTemplate(hClient, uFlags, pvReserved, cTemplates, pwszTemplateIds, wszUrl, pvContext)
+    Win32cr::LibCBridge.call C.DRMAcquireIssuanceLicenseTemplate(hClient, uFlags, pvReserved, cTemplates, pwszTemplateIds, wszUrl, pvContext), "msdrm.dll"
     {% end %}
   end
 

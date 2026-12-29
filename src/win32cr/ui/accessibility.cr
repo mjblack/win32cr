@@ -2,6 +2,7 @@ require "./../foundation.cr"
 require "./../system/com.cr"
 require "./../system/variant.cr"
 require "./windows_and_messaging.cr"
+require "./../libc_bridge.cr"
 
 module Win32cr::UI::Accessibility
   extend self
@@ -13444,739 +13445,739 @@ module Win32cr::UI::Accessibility
 
   def lresultFromObject(riid : LibC::GUID*, wParam : Win32cr::Foundation::WPARAM, punk : Void*) : Win32cr::Foundation::LRESULT
     {% if !flag?(:docs) %}
-    C.LresultFromObject(riid, wParam, punk)
+    Win32cr::LibCBridge.call C.LresultFromObject(riid, wParam, punk), "oleacc.dll"
     {% end %}
   end
 
   def objectFromLresult(lResult : Win32cr::Foundation::LRESULT, riid : LibC::GUID*, wParam : Win32cr::Foundation::WPARAM, ppvObject : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.ObjectFromLresult(lResult, riid, wParam, ppvObject)
+    Win32cr::LibCBridge.call C.ObjectFromLresult(lResult, riid, wParam, ppvObject), "oleacc.dll"
     {% end %}
   end
 
   def windowFromAccessibleObject(param0 : Void*, phwnd : Win32cr::Foundation::HWND*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WindowFromAccessibleObject(param0, phwnd)
+    Win32cr::LibCBridge.call C.WindowFromAccessibleObject(param0, phwnd), "oleacc.dll"
     {% end %}
   end
 
   def accessibleObjectFromWindow(hwnd : Win32cr::Foundation::HWND, dwId : UInt32, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.AccessibleObjectFromWindow(hwnd, dwId, riid, ppvObject)
+    Win32cr::LibCBridge.call C.AccessibleObjectFromWindow(hwnd, dwId, riid, ppvObject), "oleacc.dll"
     {% end %}
   end
 
   def accessibleObjectFromEvent(hwnd : Win32cr::Foundation::HWND, dwId : UInt32, dwChildId : UInt32, ppacc : Void**, pvarChild : Win32cr::System::Variant::VARIANT*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.AccessibleObjectFromEvent(hwnd, dwId, dwChildId, ppacc, pvarChild)
+    Win32cr::LibCBridge.call C.AccessibleObjectFromEvent(hwnd, dwId, dwChildId, ppacc, pvarChild), "oleacc.dll"
     {% end %}
   end
 
   def accessibleObjectFromPoint(ptScreen : Win32cr::Foundation::POINT, ppacc : Void**, pvarChild : Win32cr::System::Variant::VARIANT*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.AccessibleObjectFromPoint(ptScreen, ppacc, pvarChild)
+    Win32cr::LibCBridge.call C.AccessibleObjectFromPoint(ptScreen, ppacc, pvarChild), "oleacc.dll"
     {% end %}
   end
 
   def accessibleChildren(paccContainer : Void*, iChildStart : Int32, cChildren : Int32, rgvarChildren : Win32cr::System::Variant::VARIANT*, pcObtained : Int32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.AccessibleChildren(paccContainer, iChildStart, cChildren, rgvarChildren, pcObtained)
+    Win32cr::LibCBridge.call C.AccessibleChildren(paccContainer, iChildStart, cChildren, rgvarChildren, pcObtained), "oleacc.dll"
     {% end %}
   end
 
   def getRoleTextA(lRole : UInt32, lpszRole : Win32cr::Foundation::PSTR, cchRoleMax : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.GetRoleTextA(lRole, lpszRole, cchRoleMax)
+    Win32cr::LibCBridge.call C.GetRoleTextA(lRole, lpszRole, cchRoleMax), "oleacc.dll"
     {% end %}
   end
 
   def getRoleTextW(lRole : UInt32, lpszRole : Win32cr::Foundation::PWSTR, cchRoleMax : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.GetRoleTextW(lRole, lpszRole, cchRoleMax)
+    Win32cr::LibCBridge.call C.GetRoleTextW(lRole, lpszRole, cchRoleMax), "oleacc.dll"
     {% end %}
   end
 
   def getStateTextA(lStateBit : UInt32, lpszState : Win32cr::Foundation::PSTR, cchState : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.GetStateTextA(lStateBit, lpszState, cchState)
+    Win32cr::LibCBridge.call C.GetStateTextA(lStateBit, lpszState, cchState), "oleacc.dll"
     {% end %}
   end
 
   def getStateTextW(lStateBit : UInt32, lpszState : Win32cr::Foundation::PWSTR, cchState : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.GetStateTextW(lStateBit, lpszState, cchState)
+    Win32cr::LibCBridge.call C.GetStateTextW(lStateBit, lpszState, cchState), "oleacc.dll"
     {% end %}
   end
 
   def getOleaccVersionInfo(pVer : UInt32*, pBuild : UInt32*) : Void
     {% if !flag?(:docs) %}
-    C.GetOleaccVersionInfo(pVer, pBuild)
+    Win32cr::LibCBridge.call C.GetOleaccVersionInfo(pVer, pBuild), "oleacc.dll"
     {% end %}
   end
 
   def createStdAccessibleObject(hwnd : Win32cr::Foundation::HWND, idObject : Int32, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.CreateStdAccessibleObject(hwnd, idObject, riid, ppvObject)
+    Win32cr::LibCBridge.call C.CreateStdAccessibleObject(hwnd, idObject, riid, ppvObject), "oleacc.dll"
     {% end %}
   end
 
   def createStdAccessibleProxyA(hwnd : Win32cr::Foundation::HWND, pClassName : Win32cr::Foundation::PSTR, idObject : Int32, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.CreateStdAccessibleProxyA(hwnd, pClassName, idObject, riid, ppvObject)
+    Win32cr::LibCBridge.call C.CreateStdAccessibleProxyA(hwnd, pClassName, idObject, riid, ppvObject), "oleacc.dll"
     {% end %}
   end
 
   def createStdAccessibleProxyW(hwnd : Win32cr::Foundation::HWND, pClassName : Win32cr::Foundation::PWSTR, idObject : Int32, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.CreateStdAccessibleProxyW(hwnd, pClassName, idObject, riid, ppvObject)
+    Win32cr::LibCBridge.call C.CreateStdAccessibleProxyW(hwnd, pClassName, idObject, riid, ppvObject), "oleacc.dll"
     {% end %}
   end
 
   def accSetRunningUtilityState(hwndApp : Win32cr::Foundation::HWND, dwUtilityStateMask : UInt32, dwUtilityState : Win32cr::UI::Accessibility::ACC_UTILITY_STATE_FLAGS) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.AccSetRunningUtilityState(hwndApp, dwUtilityStateMask, dwUtilityState)
+    Win32cr::LibCBridge.call C.AccSetRunningUtilityState(hwndApp, dwUtilityStateMask, dwUtilityState), "oleacc.dll"
     {% end %}
   end
 
   def accNotifyTouchInteraction(hwndApp : Win32cr::Foundation::HWND, hwndTarget : Win32cr::Foundation::HWND, ptTarget : Win32cr::Foundation::POINT) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.AccNotifyTouchInteraction(hwndApp, hwndTarget, ptTarget)
+    Win32cr::LibCBridge.call C.AccNotifyTouchInteraction(hwndApp, hwndTarget, ptTarget), "oleacc.dll"
     {% end %}
   end
 
   def uiaGetErrorDescription(pDescription : Win32cr::Foundation::BSTR*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.UiaGetErrorDescription(pDescription)
+    Win32cr::LibCBridge.call C.UiaGetErrorDescription(pDescription), "uiautomationcore.dll"
     {% end %}
   end
 
   def uiaHUiaNodeFromVariant(pvar : Win32cr::System::Variant::VARIANT*, phnode : Win32cr::UI::Accessibility::HUIANODE*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.UiaHUiaNodeFromVariant(pvar, phnode)
+    Win32cr::LibCBridge.call C.UiaHUiaNodeFromVariant(pvar, phnode), "uiautomationcore.dll"
     {% end %}
   end
 
   def uiaHPatternObjectFromVariant(pvar : Win32cr::System::Variant::VARIANT*, phobj : Win32cr::UI::Accessibility::HUIAPATTERNOBJECT*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.UiaHPatternObjectFromVariant(pvar, phobj)
+    Win32cr::LibCBridge.call C.UiaHPatternObjectFromVariant(pvar, phobj), "uiautomationcore.dll"
     {% end %}
   end
 
   def uiaHTextRangeFromVariant(pvar : Win32cr::System::Variant::VARIANT*, phtextrange : Win32cr::UI::Accessibility::HUIATEXTRANGE*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.UiaHTextRangeFromVariant(pvar, phtextrange)
+    Win32cr::LibCBridge.call C.UiaHTextRangeFromVariant(pvar, phtextrange), "uiautomationcore.dll"
     {% end %}
   end
 
   def uiaNodeRelease(hnode : Win32cr::UI::Accessibility::HUIANODE) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.UiaNodeRelease(hnode)
+    Win32cr::LibCBridge.call C.UiaNodeRelease(hnode), "uiautomationcore.dll"
     {% end %}
   end
 
   def uiaGetPropertyValue(hnode : Win32cr::UI::Accessibility::HUIANODE, propertyId : Int32, pValue : Win32cr::System::Variant::VARIANT*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.UiaGetPropertyValue(hnode, propertyId, pValue)
+    Win32cr::LibCBridge.call C.UiaGetPropertyValue(hnode, propertyId, pValue), "uiautomationcore.dll"
     {% end %}
   end
 
   def uiaGetPatternProvider(hnode : Win32cr::UI::Accessibility::HUIANODE, patternId : Int32, phobj : Win32cr::UI::Accessibility::HUIAPATTERNOBJECT*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.UiaGetPatternProvider(hnode, patternId, phobj)
+    Win32cr::LibCBridge.call C.UiaGetPatternProvider(hnode, patternId, phobj), "uiautomationcore.dll"
     {% end %}
   end
 
   def uiaGetRuntimeId(hnode : Win32cr::UI::Accessibility::HUIANODE, pruntimeId : Win32cr::System::Com::SAFEARRAY**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.UiaGetRuntimeId(hnode, pruntimeId)
+    Win32cr::LibCBridge.call C.UiaGetRuntimeId(hnode, pruntimeId), "uiautomationcore.dll"
     {% end %}
   end
 
   def uiaSetFocus(hnode : Win32cr::UI::Accessibility::HUIANODE) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.UiaSetFocus(hnode)
+    Win32cr::LibCBridge.call C.UiaSetFocus(hnode), "uiautomationcore.dll"
     {% end %}
   end
 
   def uiaNavigate(hnode : Win32cr::UI::Accessibility::HUIANODE, direction : Win32cr::UI::Accessibility::NavigateDirection, pCondition : Win32cr::UI::Accessibility::UiaCondition*, pRequest : Win32cr::UI::Accessibility::UiaCacheRequest*, ppRequestedData : Win32cr::System::Com::SAFEARRAY**, ppTreeStructure : Win32cr::Foundation::BSTR*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.UiaNavigate(hnode, direction, pCondition, pRequest, ppRequestedData, ppTreeStructure)
+    Win32cr::LibCBridge.call C.UiaNavigate(hnode, direction, pCondition, pRequest, ppRequestedData, ppTreeStructure), "uiautomationcore.dll"
     {% end %}
   end
 
   def uiaGetUpdatedCache(hnode : Win32cr::UI::Accessibility::HUIANODE, pRequest : Win32cr::UI::Accessibility::UiaCacheRequest*, normalizeState : Win32cr::UI::Accessibility::NormalizeState, pNormalizeCondition : Win32cr::UI::Accessibility::UiaCondition*, ppRequestedData : Win32cr::System::Com::SAFEARRAY**, ppTreeStructure : Win32cr::Foundation::BSTR*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.UiaGetUpdatedCache(hnode, pRequest, normalizeState, pNormalizeCondition, ppRequestedData, ppTreeStructure)
+    Win32cr::LibCBridge.call C.UiaGetUpdatedCache(hnode, pRequest, normalizeState, pNormalizeCondition, ppRequestedData, ppTreeStructure), "uiautomationcore.dll"
     {% end %}
   end
 
   def uiaFind(hnode : Win32cr::UI::Accessibility::HUIANODE, pParams : Win32cr::UI::Accessibility::UiaFindParams*, pRequest : Win32cr::UI::Accessibility::UiaCacheRequest*, ppRequestedData : Win32cr::System::Com::SAFEARRAY**, ppOffsets : Win32cr::System::Com::SAFEARRAY**, ppTreeStructures : Win32cr::System::Com::SAFEARRAY**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.UiaFind(hnode, pParams, pRequest, ppRequestedData, ppOffsets, ppTreeStructures)
+    Win32cr::LibCBridge.call C.UiaFind(hnode, pParams, pRequest, ppRequestedData, ppOffsets, ppTreeStructures), "uiautomationcore.dll"
     {% end %}
   end
 
   def uiaNodeFromPoint(x : Float64, y : Float64, pRequest : Win32cr::UI::Accessibility::UiaCacheRequest*, ppRequestedData : Win32cr::System::Com::SAFEARRAY**, ppTreeStructure : Win32cr::Foundation::BSTR*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.UiaNodeFromPoint(x, y, pRequest, ppRequestedData, ppTreeStructure)
+    Win32cr::LibCBridge.call C.UiaNodeFromPoint(x, y, pRequest, ppRequestedData, ppTreeStructure), "uiautomationcore.dll"
     {% end %}
   end
 
   def uiaNodeFromFocus(pRequest : Win32cr::UI::Accessibility::UiaCacheRequest*, ppRequestedData : Win32cr::System::Com::SAFEARRAY**, ppTreeStructure : Win32cr::Foundation::BSTR*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.UiaNodeFromFocus(pRequest, ppRequestedData, ppTreeStructure)
+    Win32cr::LibCBridge.call C.UiaNodeFromFocus(pRequest, ppRequestedData, ppTreeStructure), "uiautomationcore.dll"
     {% end %}
   end
 
   def uiaNodeFromHandle(hwnd : Win32cr::Foundation::HWND, phnode : Win32cr::UI::Accessibility::HUIANODE*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.UiaNodeFromHandle(hwnd, phnode)
+    Win32cr::LibCBridge.call C.UiaNodeFromHandle(hwnd, phnode), "uiautomationcore.dll"
     {% end %}
   end
 
   def uiaNodeFromProvider(pProvider : Void*, phnode : Win32cr::UI::Accessibility::HUIANODE*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.UiaNodeFromProvider(pProvider, phnode)
+    Win32cr::LibCBridge.call C.UiaNodeFromProvider(pProvider, phnode), "uiautomationcore.dll"
     {% end %}
   end
 
   def uiaGetRootNode(phnode : Win32cr::UI::Accessibility::HUIANODE*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.UiaGetRootNode(phnode)
+    Win32cr::LibCBridge.call C.UiaGetRootNode(phnode), "uiautomationcore.dll"
     {% end %}
   end
 
   def uiaRegisterProviderCallback(pCallback : Win32cr::UI::Accessibility::UiaProviderCallback) : Void
     {% if !flag?(:docs) %}
-    C.UiaRegisterProviderCallback(pCallback)
+    Win32cr::LibCBridge.call C.UiaRegisterProviderCallback(pCallback), "uiautomationcore.dll"
     {% end %}
   end
 
   def uiaLookupId(type__ : Win32cr::UI::Accessibility::AutomationIdentifierType, pGuid : LibC::GUID*) : Int32
     {% if !flag?(:docs) %}
-    C.UiaLookupId(type__, pGuid)
+    Win32cr::LibCBridge.call C.UiaLookupId(type__, pGuid), "uiautomationcore.dll"
     {% end %}
   end
 
   def uiaGetReservedNotSupportedValue(punkNotSupportedValue : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.UiaGetReservedNotSupportedValue(punkNotSupportedValue)
+    Win32cr::LibCBridge.call C.UiaGetReservedNotSupportedValue(punkNotSupportedValue), "uiautomationcore.dll"
     {% end %}
   end
 
   def uiaGetReservedMixedAttributeValue(punkMixedAttributeValue : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.UiaGetReservedMixedAttributeValue(punkMixedAttributeValue)
+    Win32cr::LibCBridge.call C.UiaGetReservedMixedAttributeValue(punkMixedAttributeValue), "uiautomationcore.dll"
     {% end %}
   end
 
   def uiaClientsAreListening : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.UiaClientsAreListening
+    Win32cr::LibCBridge.call C.UiaClientsAreListening, "uiautomationcore.dll"
     {% end %}
   end
 
   def uiaRaiseAutomationPropertyChangedEvent(pProvider : Void*, id : Win32cr::UI::Accessibility::UIA_PROPERTY_ID, oldValue : Win32cr::System::Variant::VARIANT, newValue : Win32cr::System::Variant::VARIANT) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.UiaRaiseAutomationPropertyChangedEvent(pProvider, id, oldValue, newValue)
+    Win32cr::LibCBridge.call C.UiaRaiseAutomationPropertyChangedEvent(pProvider, id, oldValue, newValue), "uiautomationcore.dll"
     {% end %}
   end
 
   def uiaRaiseAutomationEvent(pProvider : Void*, id : Win32cr::UI::Accessibility::UIA_EVENT_ID) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.UiaRaiseAutomationEvent(pProvider, id)
+    Win32cr::LibCBridge.call C.UiaRaiseAutomationEvent(pProvider, id), "uiautomationcore.dll"
     {% end %}
   end
 
   def uiaRaiseStructureChangedEvent(pProvider : Void*, structureChangeType : Win32cr::UI::Accessibility::StructureChangeType, pRuntimeId : Int32*, cRuntimeIdLen : Int32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.UiaRaiseStructureChangedEvent(pProvider, structureChangeType, pRuntimeId, cRuntimeIdLen)
+    Win32cr::LibCBridge.call C.UiaRaiseStructureChangedEvent(pProvider, structureChangeType, pRuntimeId, cRuntimeIdLen), "uiautomationcore.dll"
     {% end %}
   end
 
   def uiaRaiseAsyncContentLoadedEvent(pProvider : Void*, asyncContentLoadedState : Win32cr::UI::Accessibility::AsyncContentLoadedState, percentComplete : Float64) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.UiaRaiseAsyncContentLoadedEvent(pProvider, asyncContentLoadedState, percentComplete)
+    Win32cr::LibCBridge.call C.UiaRaiseAsyncContentLoadedEvent(pProvider, asyncContentLoadedState, percentComplete), "uiautomationcore.dll"
     {% end %}
   end
 
   def uiaRaiseTextEditTextChangedEvent(pProvider : Void*, textEditChangeType : Win32cr::UI::Accessibility::TextEditChangeType, pChangedData : Win32cr::System::Com::SAFEARRAY*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.UiaRaiseTextEditTextChangedEvent(pProvider, textEditChangeType, pChangedData)
+    Win32cr::LibCBridge.call C.UiaRaiseTextEditTextChangedEvent(pProvider, textEditChangeType, pChangedData), "uiautomationcore.dll"
     {% end %}
   end
 
   def uiaRaiseChangesEvent(pProvider : Void*, eventIdCount : Int32, pUiaChanges : Win32cr::UI::Accessibility::UiaChangeInfo*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.UiaRaiseChangesEvent(pProvider, eventIdCount, pUiaChanges)
+    Win32cr::LibCBridge.call C.UiaRaiseChangesEvent(pProvider, eventIdCount, pUiaChanges), "uiautomationcore.dll"
     {% end %}
   end
 
   def uiaRaiseNotificationEvent(provider : Void*, notificationKind : Win32cr::UI::Accessibility::NotificationKind, notificationProcessing : Win32cr::UI::Accessibility::NotificationProcessing, displayString : Win32cr::Foundation::BSTR, activityId : Win32cr::Foundation::BSTR) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.UiaRaiseNotificationEvent(provider, notificationKind, notificationProcessing, displayString, activityId)
+    Win32cr::LibCBridge.call C.UiaRaiseNotificationEvent(provider, notificationKind, notificationProcessing, displayString, activityId), "uiautomationcore.dll"
     {% end %}
   end
 
   def uiaRaiseActiveTextPositionChangedEvent(provider : Void*, textRange : Void*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.UiaRaiseActiveTextPositionChangedEvent(provider, textRange)
+    Win32cr::LibCBridge.call C.UiaRaiseActiveTextPositionChangedEvent(provider, textRange), "uiautomationcore.dll"
     {% end %}
   end
 
   def uiaAddEvent(hnode : Win32cr::UI::Accessibility::HUIANODE, eventId : Int32, pCallback : Win32cr::UI::Accessibility::UiaEventCallback, scope : Win32cr::UI::Accessibility::TreeScope, pProperties : Int32*, cProperties : Int32, pRequest : Win32cr::UI::Accessibility::UiaCacheRequest*, phEvent : Win32cr::UI::Accessibility::HUIAEVENT*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.UiaAddEvent(hnode, eventId, pCallback, scope, pProperties, cProperties, pRequest, phEvent)
+    Win32cr::LibCBridge.call C.UiaAddEvent(hnode, eventId, pCallback, scope, pProperties, cProperties, pRequest, phEvent), "uiautomationcore.dll"
     {% end %}
   end
 
   def uiaRemoveEvent(hEvent : Win32cr::UI::Accessibility::HUIAEVENT) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.UiaRemoveEvent(hEvent)
+    Win32cr::LibCBridge.call C.UiaRemoveEvent(hEvent), "uiautomationcore.dll"
     {% end %}
   end
 
   def uiaEventAddWindow(hEvent : Win32cr::UI::Accessibility::HUIAEVENT, hwnd : Win32cr::Foundation::HWND) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.UiaEventAddWindow(hEvent, hwnd)
+    Win32cr::LibCBridge.call C.UiaEventAddWindow(hEvent, hwnd), "uiautomationcore.dll"
     {% end %}
   end
 
   def uiaEventRemoveWindow(hEvent : Win32cr::UI::Accessibility::HUIAEVENT, hwnd : Win32cr::Foundation::HWND) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.UiaEventRemoveWindow(hEvent, hwnd)
+    Win32cr::LibCBridge.call C.UiaEventRemoveWindow(hEvent, hwnd), "uiautomationcore.dll"
     {% end %}
   end
 
   def dockPatternSetDockPosition(hobj : Win32cr::UI::Accessibility::HUIAPATTERNOBJECT, dockPosition : Win32cr::UI::Accessibility::DockPosition) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.DockPattern_SetDockPosition(hobj, dockPosition)
+    Win32cr::LibCBridge.call C.DockPattern_SetDockPosition(hobj, dockPosition), "uiautomationcore.dll"
     {% end %}
   end
 
   def expandCollapsePatternCollapse(hobj : Win32cr::UI::Accessibility::HUIAPATTERNOBJECT) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.ExpandCollapsePattern_Collapse(hobj)
+    Win32cr::LibCBridge.call C.ExpandCollapsePattern_Collapse(hobj), "uiautomationcore.dll"
     {% end %}
   end
 
   def expandCollapsePatternExpand(hobj : Win32cr::UI::Accessibility::HUIAPATTERNOBJECT) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.ExpandCollapsePattern_Expand(hobj)
+    Win32cr::LibCBridge.call C.ExpandCollapsePattern_Expand(hobj), "uiautomationcore.dll"
     {% end %}
   end
 
   def gridPatternGetItem(hobj : Win32cr::UI::Accessibility::HUIAPATTERNOBJECT, row : Int32, column : Int32, pResult : Win32cr::UI::Accessibility::HUIANODE*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.GridPattern_GetItem(hobj, row, column, pResult)
+    Win32cr::LibCBridge.call C.GridPattern_GetItem(hobj, row, column, pResult), "uiautomationcore.dll"
     {% end %}
   end
 
   def invokePatternInvoke(hobj : Win32cr::UI::Accessibility::HUIAPATTERNOBJECT) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.InvokePattern_Invoke(hobj)
+    Win32cr::LibCBridge.call C.InvokePattern_Invoke(hobj), "uiautomationcore.dll"
     {% end %}
   end
 
   def multipleViewPatternGetViewName(hobj : Win32cr::UI::Accessibility::HUIAPATTERNOBJECT, viewId : Int32, ppStr : Win32cr::Foundation::BSTR*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.MultipleViewPattern_GetViewName(hobj, viewId, ppStr)
+    Win32cr::LibCBridge.call C.MultipleViewPattern_GetViewName(hobj, viewId, ppStr), "uiautomationcore.dll"
     {% end %}
   end
 
   def multipleViewPatternSetCurrentView(hobj : Win32cr::UI::Accessibility::HUIAPATTERNOBJECT, viewId : Int32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.MultipleViewPattern_SetCurrentView(hobj, viewId)
+    Win32cr::LibCBridge.call C.MultipleViewPattern_SetCurrentView(hobj, viewId), "uiautomationcore.dll"
     {% end %}
   end
 
   def rangeValuePatternSetValue(hobj : Win32cr::UI::Accessibility::HUIAPATTERNOBJECT, val : Float64) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.RangeValuePattern_SetValue(hobj, val)
+    Win32cr::LibCBridge.call C.RangeValuePattern_SetValue(hobj, val), "uiautomationcore.dll"
     {% end %}
   end
 
   def scrollItemPatternScrollIntoView(hobj : Win32cr::UI::Accessibility::HUIAPATTERNOBJECT) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.ScrollItemPattern_ScrollIntoView(hobj)
+    Win32cr::LibCBridge.call C.ScrollItemPattern_ScrollIntoView(hobj), "uiautomationcore.dll"
     {% end %}
   end
 
   def scrollPatternScroll(hobj : Win32cr::UI::Accessibility::HUIAPATTERNOBJECT, horizontalAmount : Win32cr::UI::Accessibility::ScrollAmount, verticalAmount : Win32cr::UI::Accessibility::ScrollAmount) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.ScrollPattern_Scroll(hobj, horizontalAmount, verticalAmount)
+    Win32cr::LibCBridge.call C.ScrollPattern_Scroll(hobj, horizontalAmount, verticalAmount), "uiautomationcore.dll"
     {% end %}
   end
 
   def scrollPatternSetScrollPercent(hobj : Win32cr::UI::Accessibility::HUIAPATTERNOBJECT, horizontalPercent : Float64, verticalPercent : Float64) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.ScrollPattern_SetScrollPercent(hobj, horizontalPercent, verticalPercent)
+    Win32cr::LibCBridge.call C.ScrollPattern_SetScrollPercent(hobj, horizontalPercent, verticalPercent), "uiautomationcore.dll"
     {% end %}
   end
 
   def selectionItemPatternAddToSelection(hobj : Win32cr::UI::Accessibility::HUIAPATTERNOBJECT) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.SelectionItemPattern_AddToSelection(hobj)
+    Win32cr::LibCBridge.call C.SelectionItemPattern_AddToSelection(hobj), "uiautomationcore.dll"
     {% end %}
   end
 
   def selectionItemPatternRemoveFromSelection(hobj : Win32cr::UI::Accessibility::HUIAPATTERNOBJECT) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.SelectionItemPattern_RemoveFromSelection(hobj)
+    Win32cr::LibCBridge.call C.SelectionItemPattern_RemoveFromSelection(hobj), "uiautomationcore.dll"
     {% end %}
   end
 
   def selectionItemPatternSelect(hobj : Win32cr::UI::Accessibility::HUIAPATTERNOBJECT) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.SelectionItemPattern_Select(hobj)
+    Win32cr::LibCBridge.call C.SelectionItemPattern_Select(hobj), "uiautomationcore.dll"
     {% end %}
   end
 
   def togglePatternToggle(hobj : Win32cr::UI::Accessibility::HUIAPATTERNOBJECT) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.TogglePattern_Toggle(hobj)
+    Win32cr::LibCBridge.call C.TogglePattern_Toggle(hobj), "uiautomationcore.dll"
     {% end %}
   end
 
   def transformPatternMove(hobj : Win32cr::UI::Accessibility::HUIAPATTERNOBJECT, x : Float64, y : Float64) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.TransformPattern_Move(hobj, x, y)
+    Win32cr::LibCBridge.call C.TransformPattern_Move(hobj, x, y), "uiautomationcore.dll"
     {% end %}
   end
 
   def transformPatternResize(hobj : Win32cr::UI::Accessibility::HUIAPATTERNOBJECT, width : Float64, height : Float64) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.TransformPattern_Resize(hobj, width, height)
+    Win32cr::LibCBridge.call C.TransformPattern_Resize(hobj, width, height), "uiautomationcore.dll"
     {% end %}
   end
 
   def transformPatternRotate(hobj : Win32cr::UI::Accessibility::HUIAPATTERNOBJECT, degrees : Float64) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.TransformPattern_Rotate(hobj, degrees)
+    Win32cr::LibCBridge.call C.TransformPattern_Rotate(hobj, degrees), "uiautomationcore.dll"
     {% end %}
   end
 
   def valuePatternSetValue(hobj : Win32cr::UI::Accessibility::HUIAPATTERNOBJECT, pVal : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.ValuePattern_SetValue(hobj, pVal)
+    Win32cr::LibCBridge.call C.ValuePattern_SetValue(hobj, pVal), "uiautomationcore.dll"
     {% end %}
   end
 
   def windowPatternClose(hobj : Win32cr::UI::Accessibility::HUIAPATTERNOBJECT) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WindowPattern_Close(hobj)
+    Win32cr::LibCBridge.call C.WindowPattern_Close(hobj), "uiautomationcore.dll"
     {% end %}
   end
 
   def windowPatternSetWindowVisualState(hobj : Win32cr::UI::Accessibility::HUIAPATTERNOBJECT, state : Win32cr::UI::Accessibility::WindowVisualState) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WindowPattern_SetWindowVisualState(hobj, state)
+    Win32cr::LibCBridge.call C.WindowPattern_SetWindowVisualState(hobj, state), "uiautomationcore.dll"
     {% end %}
   end
 
   def windowPatternWaitForInputIdle(hobj : Win32cr::UI::Accessibility::HUIAPATTERNOBJECT, milliseconds : Int32, pResult : Win32cr::Foundation::BOOL*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WindowPattern_WaitForInputIdle(hobj, milliseconds, pResult)
+    Win32cr::LibCBridge.call C.WindowPattern_WaitForInputIdle(hobj, milliseconds, pResult), "uiautomationcore.dll"
     {% end %}
   end
 
   def textPatternGetSelection(hobj : Win32cr::UI::Accessibility::HUIAPATTERNOBJECT, pRetVal : Win32cr::System::Com::SAFEARRAY**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.TextPattern_GetSelection(hobj, pRetVal)
+    Win32cr::LibCBridge.call C.TextPattern_GetSelection(hobj, pRetVal), "uiautomationcore.dll"
     {% end %}
   end
 
   def textPatternGetVisibleRanges(hobj : Win32cr::UI::Accessibility::HUIAPATTERNOBJECT, pRetVal : Win32cr::System::Com::SAFEARRAY**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.TextPattern_GetVisibleRanges(hobj, pRetVal)
+    Win32cr::LibCBridge.call C.TextPattern_GetVisibleRanges(hobj, pRetVal), "uiautomationcore.dll"
     {% end %}
   end
 
   def textPatternRangeFromChild(hobj : Win32cr::UI::Accessibility::HUIAPATTERNOBJECT, hnodeChild : Win32cr::UI::Accessibility::HUIANODE, pRetVal : Win32cr::UI::Accessibility::HUIATEXTRANGE*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.TextPattern_RangeFromChild(hobj, hnodeChild, pRetVal)
+    Win32cr::LibCBridge.call C.TextPattern_RangeFromChild(hobj, hnodeChild, pRetVal), "uiautomationcore.dll"
     {% end %}
   end
 
   def textPatternRangeFromPoint(hobj : Win32cr::UI::Accessibility::HUIAPATTERNOBJECT, point : Win32cr::UI::Accessibility::UiaPoint, pRetVal : Win32cr::UI::Accessibility::HUIATEXTRANGE*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.TextPattern_RangeFromPoint(hobj, point, pRetVal)
+    Win32cr::LibCBridge.call C.TextPattern_RangeFromPoint(hobj, point, pRetVal), "uiautomationcore.dll"
     {% end %}
   end
 
   def textPatternGetDocumentRange(hobj : Win32cr::UI::Accessibility::HUIAPATTERNOBJECT, pRetVal : Win32cr::UI::Accessibility::HUIATEXTRANGE*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.TextPattern_get_DocumentRange(hobj, pRetVal)
+    Win32cr::LibCBridge.call C.TextPattern_get_DocumentRange(hobj, pRetVal), "uiautomationcore.dll"
     {% end %}
   end
 
   def textPatternGetSupportedTextSelection(hobj : Win32cr::UI::Accessibility::HUIAPATTERNOBJECT, pRetVal : Win32cr::UI::Accessibility::SupportedTextSelection*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.TextPattern_get_SupportedTextSelection(hobj, pRetVal)
+    Win32cr::LibCBridge.call C.TextPattern_get_SupportedTextSelection(hobj, pRetVal), "uiautomationcore.dll"
     {% end %}
   end
 
   def textRangeClone(hobj : Win32cr::UI::Accessibility::HUIATEXTRANGE, pRetVal : Win32cr::UI::Accessibility::HUIATEXTRANGE*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.TextRange_Clone(hobj, pRetVal)
+    Win32cr::LibCBridge.call C.TextRange_Clone(hobj, pRetVal), "uiautomationcore.dll"
     {% end %}
   end
 
   def textRangeCompare(hobj : Win32cr::UI::Accessibility::HUIATEXTRANGE, range : Win32cr::UI::Accessibility::HUIATEXTRANGE, pRetVal : Win32cr::Foundation::BOOL*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.TextRange_Compare(hobj, range, pRetVal)
+    Win32cr::LibCBridge.call C.TextRange_Compare(hobj, range, pRetVal), "uiautomationcore.dll"
     {% end %}
   end
 
   def textRangeCompareEndpoints(hobj : Win32cr::UI::Accessibility::HUIATEXTRANGE, endpoint : Win32cr::UI::Accessibility::TextPatternRangeEndpoint, targetRange : Win32cr::UI::Accessibility::HUIATEXTRANGE, targetEndpoint : Win32cr::UI::Accessibility::TextPatternRangeEndpoint, pRetVal : Int32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.TextRange_CompareEndpoints(hobj, endpoint, targetRange, targetEndpoint, pRetVal)
+    Win32cr::LibCBridge.call C.TextRange_CompareEndpoints(hobj, endpoint, targetRange, targetEndpoint, pRetVal), "uiautomationcore.dll"
     {% end %}
   end
 
   def textRangeExpandToEnclosingUnit(hobj : Win32cr::UI::Accessibility::HUIATEXTRANGE, unit : Win32cr::UI::Accessibility::TextUnit) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.TextRange_ExpandToEnclosingUnit(hobj, unit)
+    Win32cr::LibCBridge.call C.TextRange_ExpandToEnclosingUnit(hobj, unit), "uiautomationcore.dll"
     {% end %}
   end
 
   def textRangeGetAttributeValue(hobj : Win32cr::UI::Accessibility::HUIATEXTRANGE, attributeId : Int32, pRetVal : Win32cr::System::Variant::VARIANT*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.TextRange_GetAttributeValue(hobj, attributeId, pRetVal)
+    Win32cr::LibCBridge.call C.TextRange_GetAttributeValue(hobj, attributeId, pRetVal), "uiautomationcore.dll"
     {% end %}
   end
 
   def textRangeFindAttribute(hobj : Win32cr::UI::Accessibility::HUIATEXTRANGE, attributeId : Int32, val : Win32cr::System::Variant::VARIANT, backward : Win32cr::Foundation::BOOL, pRetVal : Win32cr::UI::Accessibility::HUIATEXTRANGE*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.TextRange_FindAttribute(hobj, attributeId, val, backward, pRetVal)
+    Win32cr::LibCBridge.call C.TextRange_FindAttribute(hobj, attributeId, val, backward, pRetVal), "uiautomationcore.dll"
     {% end %}
   end
 
   def textRangeFindText(hobj : Win32cr::UI::Accessibility::HUIATEXTRANGE, text : Win32cr::Foundation::BSTR, backward : Win32cr::Foundation::BOOL, ignoreCase : Win32cr::Foundation::BOOL, pRetVal : Win32cr::UI::Accessibility::HUIATEXTRANGE*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.TextRange_FindText(hobj, text, backward, ignoreCase, pRetVal)
+    Win32cr::LibCBridge.call C.TextRange_FindText(hobj, text, backward, ignoreCase, pRetVal), "uiautomationcore.dll"
     {% end %}
   end
 
   def textRangeGetBoundingRectangles(hobj : Win32cr::UI::Accessibility::HUIATEXTRANGE, pRetVal : Win32cr::System::Com::SAFEARRAY**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.TextRange_GetBoundingRectangles(hobj, pRetVal)
+    Win32cr::LibCBridge.call C.TextRange_GetBoundingRectangles(hobj, pRetVal), "uiautomationcore.dll"
     {% end %}
   end
 
   def textRangeGetEnclosingElement(hobj : Win32cr::UI::Accessibility::HUIATEXTRANGE, pRetVal : Win32cr::UI::Accessibility::HUIANODE*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.TextRange_GetEnclosingElement(hobj, pRetVal)
+    Win32cr::LibCBridge.call C.TextRange_GetEnclosingElement(hobj, pRetVal), "uiautomationcore.dll"
     {% end %}
   end
 
   def textRangeGetText(hobj : Win32cr::UI::Accessibility::HUIATEXTRANGE, maxLength : Int32, pRetVal : Win32cr::Foundation::BSTR*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.TextRange_GetText(hobj, maxLength, pRetVal)
+    Win32cr::LibCBridge.call C.TextRange_GetText(hobj, maxLength, pRetVal), "uiautomationcore.dll"
     {% end %}
   end
 
   def textRangeMove(hobj : Win32cr::UI::Accessibility::HUIATEXTRANGE, unit : Win32cr::UI::Accessibility::TextUnit, count : Int32, pRetVal : Int32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.TextRange_Move(hobj, unit, count, pRetVal)
+    Win32cr::LibCBridge.call C.TextRange_Move(hobj, unit, count, pRetVal), "uiautomationcore.dll"
     {% end %}
   end
 
   def textRangeMoveEndpointByUnit(hobj : Win32cr::UI::Accessibility::HUIATEXTRANGE, endpoint : Win32cr::UI::Accessibility::TextPatternRangeEndpoint, unit : Win32cr::UI::Accessibility::TextUnit, count : Int32, pRetVal : Int32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.TextRange_MoveEndpointByUnit(hobj, endpoint, unit, count, pRetVal)
+    Win32cr::LibCBridge.call C.TextRange_MoveEndpointByUnit(hobj, endpoint, unit, count, pRetVal), "uiautomationcore.dll"
     {% end %}
   end
 
   def textRangeMoveEndpointByRange(hobj : Win32cr::UI::Accessibility::HUIATEXTRANGE, endpoint : Win32cr::UI::Accessibility::TextPatternRangeEndpoint, targetRange : Win32cr::UI::Accessibility::HUIATEXTRANGE, targetEndpoint : Win32cr::UI::Accessibility::TextPatternRangeEndpoint) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.TextRange_MoveEndpointByRange(hobj, endpoint, targetRange, targetEndpoint)
+    Win32cr::LibCBridge.call C.TextRange_MoveEndpointByRange(hobj, endpoint, targetRange, targetEndpoint), "uiautomationcore.dll"
     {% end %}
   end
 
   def textRangeSelect(hobj : Win32cr::UI::Accessibility::HUIATEXTRANGE) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.TextRange_Select(hobj)
+    Win32cr::LibCBridge.call C.TextRange_Select(hobj), "uiautomationcore.dll"
     {% end %}
   end
 
   def textRangeAddToSelection(hobj : Win32cr::UI::Accessibility::HUIATEXTRANGE) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.TextRange_AddToSelection(hobj)
+    Win32cr::LibCBridge.call C.TextRange_AddToSelection(hobj), "uiautomationcore.dll"
     {% end %}
   end
 
   def textRangeRemoveFromSelection(hobj : Win32cr::UI::Accessibility::HUIATEXTRANGE) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.TextRange_RemoveFromSelection(hobj)
+    Win32cr::LibCBridge.call C.TextRange_RemoveFromSelection(hobj), "uiautomationcore.dll"
     {% end %}
   end
 
   def textRangeScrollIntoView(hobj : Win32cr::UI::Accessibility::HUIATEXTRANGE, alignToTop : Win32cr::Foundation::BOOL) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.TextRange_ScrollIntoView(hobj, alignToTop)
+    Win32cr::LibCBridge.call C.TextRange_ScrollIntoView(hobj, alignToTop), "uiautomationcore.dll"
     {% end %}
   end
 
   def textRangeGetChildren(hobj : Win32cr::UI::Accessibility::HUIATEXTRANGE, pRetVal : Win32cr::System::Com::SAFEARRAY**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.TextRange_GetChildren(hobj, pRetVal)
+    Win32cr::LibCBridge.call C.TextRange_GetChildren(hobj, pRetVal), "uiautomationcore.dll"
     {% end %}
   end
 
   def itemContainerPatternFindItemByProperty(hobj : Win32cr::UI::Accessibility::HUIAPATTERNOBJECT, hnodeStartAfter : Win32cr::UI::Accessibility::HUIANODE, propertyId : Int32, value : Win32cr::System::Variant::VARIANT, pFound : Win32cr::UI::Accessibility::HUIANODE*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.ItemContainerPattern_FindItemByProperty(hobj, hnodeStartAfter, propertyId, value, pFound)
+    Win32cr::LibCBridge.call C.ItemContainerPattern_FindItemByProperty(hobj, hnodeStartAfter, propertyId, value, pFound), "uiautomationcore.dll"
     {% end %}
   end
 
   def legacyIAccessiblePatternSelect(hobj : Win32cr::UI::Accessibility::HUIAPATTERNOBJECT, flagsSelect : Int32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.LegacyIAccessiblePattern_Select(hobj, flagsSelect)
+    Win32cr::LibCBridge.call C.LegacyIAccessiblePattern_Select(hobj, flagsSelect), "uiautomationcore.dll"
     {% end %}
   end
 
   def legacyIAccessiblePatternDoDefaultAction(hobj : Win32cr::UI::Accessibility::HUIAPATTERNOBJECT) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.LegacyIAccessiblePattern_DoDefaultAction(hobj)
+    Win32cr::LibCBridge.call C.LegacyIAccessiblePattern_DoDefaultAction(hobj), "uiautomationcore.dll"
     {% end %}
   end
 
   def legacyIAccessiblePatternSetValue(hobj : Win32cr::UI::Accessibility::HUIAPATTERNOBJECT, szValue : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.LegacyIAccessiblePattern_SetValue(hobj, szValue)
+    Win32cr::LibCBridge.call C.LegacyIAccessiblePattern_SetValue(hobj, szValue), "uiautomationcore.dll"
     {% end %}
   end
 
   def legacyIAccessiblePatternGetIAccessible(hobj : Win32cr::UI::Accessibility::HUIAPATTERNOBJECT, pAccessible : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.LegacyIAccessiblePattern_GetIAccessible(hobj, pAccessible)
+    Win32cr::LibCBridge.call C.LegacyIAccessiblePattern_GetIAccessible(hobj, pAccessible), "uiautomationcore.dll"
     {% end %}
   end
 
   def synchronizedInputPatternStartListening(hobj : Win32cr::UI::Accessibility::HUIAPATTERNOBJECT, inputType : Win32cr::UI::Accessibility::SynchronizedInputType) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.SynchronizedInputPattern_StartListening(hobj, inputType)
+    Win32cr::LibCBridge.call C.SynchronizedInputPattern_StartListening(hobj, inputType), "uiautomationcore.dll"
     {% end %}
   end
 
   def synchronizedInputPatternCancel(hobj : Win32cr::UI::Accessibility::HUIAPATTERNOBJECT) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.SynchronizedInputPattern_Cancel(hobj)
+    Win32cr::LibCBridge.call C.SynchronizedInputPattern_Cancel(hobj), "uiautomationcore.dll"
     {% end %}
   end
 
   def virtualizedItemPatternRealize(hobj : Win32cr::UI::Accessibility::HUIAPATTERNOBJECT) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.VirtualizedItemPattern_Realize(hobj)
+    Win32cr::LibCBridge.call C.VirtualizedItemPattern_Realize(hobj), "uiautomationcore.dll"
     {% end %}
   end
 
   def uiaPatternRelease(hobj : Win32cr::UI::Accessibility::HUIAPATTERNOBJECT) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.UiaPatternRelease(hobj)
+    Win32cr::LibCBridge.call C.UiaPatternRelease(hobj), "uiautomationcore.dll"
     {% end %}
   end
 
   def uiaTextRangeRelease(hobj : Win32cr::UI::Accessibility::HUIATEXTRANGE) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.UiaTextRangeRelease(hobj)
+    Win32cr::LibCBridge.call C.UiaTextRangeRelease(hobj), "uiautomationcore.dll"
     {% end %}
   end
 
   def uiaReturnRawElementProvider(hwnd : Win32cr::Foundation::HWND, wParam : Win32cr::Foundation::WPARAM, lParam : Win32cr::Foundation::LPARAM, el : Void*) : Win32cr::Foundation::LRESULT
     {% if !flag?(:docs) %}
-    C.UiaReturnRawElementProvider(hwnd, wParam, lParam, el)
+    Win32cr::LibCBridge.call C.UiaReturnRawElementProvider(hwnd, wParam, lParam, el), "uiautomationcore.dll"
     {% end %}
   end
 
   def uiaHostProviderFromHwnd(hwnd : Win32cr::Foundation::HWND, ppProvider : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.UiaHostProviderFromHwnd(hwnd, ppProvider)
+    Win32cr::LibCBridge.call C.UiaHostProviderFromHwnd(hwnd, ppProvider), "uiautomationcore.dll"
     {% end %}
   end
 
   def uiaProviderForNonClient(hwnd : Win32cr::Foundation::HWND, idObject : Int32, idChild : Int32, ppProvider : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.UiaProviderForNonClient(hwnd, idObject, idChild, ppProvider)
+    Win32cr::LibCBridge.call C.UiaProviderForNonClient(hwnd, idObject, idChild, ppProvider), "uiautomationcore.dll"
     {% end %}
   end
 
   def uiaIAccessibleFromProvider(pProvider : Void*, dwFlags : UInt32, ppAccessible : Void**, pvarChild : Win32cr::System::Variant::VARIANT*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.UiaIAccessibleFromProvider(pProvider, dwFlags, ppAccessible, pvarChild)
+    Win32cr::LibCBridge.call C.UiaIAccessibleFromProvider(pProvider, dwFlags, ppAccessible, pvarChild), "uiautomationcore.dll"
     {% end %}
   end
 
   def uiaProviderFromIAccessible(pAccessible : Void*, idChild : Int32, dwFlags : UInt32, ppProvider : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.UiaProviderFromIAccessible(pAccessible, idChild, dwFlags, ppProvider)
+    Win32cr::LibCBridge.call C.UiaProviderFromIAccessible(pAccessible, idChild, dwFlags, ppProvider), "uiautomationcore.dll"
     {% end %}
   end
 
   def uiaDisconnectAllProviders : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.UiaDisconnectAllProviders
+    Win32cr::LibCBridge.call C.UiaDisconnectAllProviders, "uiautomationcore.dll"
     {% end %}
   end
 
   def uiaDisconnectProvider(pProvider : Void*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.UiaDisconnectProvider(pProvider)
+    Win32cr::LibCBridge.call C.UiaDisconnectProvider(pProvider), "uiautomationcore.dll"
     {% end %}
   end
 
   def uiaHasServerSideProvider(hwnd : Win32cr::Foundation::HWND) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.UiaHasServerSideProvider(hwnd)
+    Win32cr::LibCBridge.call C.UiaHasServerSideProvider(hwnd), "uiautomationcore.dll"
     {% end %}
   end
 
   def registerPointerInputTarget(hwnd : Win32cr::Foundation::HWND, pointerType : Win32cr::UI::WindowsAndMessaging::POINTER_INPUT_TYPE) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.RegisterPointerInputTarget(hwnd, pointerType)
+    Win32cr::LibCBridge.call C.RegisterPointerInputTarget(hwnd, pointerType), "user32.dll"
     {% end %}
   end
 
   def unregisterPointerInputTarget(hwnd : Win32cr::Foundation::HWND, pointerType : Win32cr::UI::WindowsAndMessaging::POINTER_INPUT_TYPE) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.UnregisterPointerInputTarget(hwnd, pointerType)
+    Win32cr::LibCBridge.call C.UnregisterPointerInputTarget(hwnd, pointerType), "user32.dll"
     {% end %}
   end
 
   def registerPointerInputTargetEx(hwnd : Win32cr::Foundation::HWND, pointerType : Win32cr::UI::WindowsAndMessaging::POINTER_INPUT_TYPE, fObserve : Win32cr::Foundation::BOOL) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.RegisterPointerInputTargetEx(hwnd, pointerType, fObserve)
+    Win32cr::LibCBridge.call C.RegisterPointerInputTargetEx(hwnd, pointerType, fObserve), "user32.dll"
     {% end %}
   end
 
   def unregisterPointerInputTargetEx(hwnd : Win32cr::Foundation::HWND, pointerType : Win32cr::UI::WindowsAndMessaging::POINTER_INPUT_TYPE) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.UnregisterPointerInputTargetEx(hwnd, pointerType)
+    Win32cr::LibCBridge.call C.UnregisterPointerInputTargetEx(hwnd, pointerType), "user32.dll"
     {% end %}
   end
 
   def notifyWinEvent(event : UInt32, hwnd : Win32cr::Foundation::HWND, idObject : Int32, idChild : Int32) : Void
     {% if !flag?(:docs) %}
-    C.NotifyWinEvent(event, hwnd, idObject, idChild)
+    Win32cr::LibCBridge.call C.NotifyWinEvent(event, hwnd, idObject, idChild), "user32.dll"
     {% end %}
   end
 
   def setWinEventHook(eventMin : UInt32, eventMax : UInt32, hmodWinEventProc : Win32cr::Foundation::HMODULE, pfnWinEventProc : Win32cr::UI::Accessibility::WINEVENTPROC, idProcess : UInt32, idThread : UInt32, dwFlags : UInt32) : Win32cr::UI::Accessibility::HWINEVENTHOOK
     {% if !flag?(:docs) %}
-    C.SetWinEventHook(eventMin, eventMax, hmodWinEventProc, pfnWinEventProc, idProcess, idThread, dwFlags)
+    Win32cr::LibCBridge.call C.SetWinEventHook(eventMin, eventMax, hmodWinEventProc, pfnWinEventProc, idProcess, idThread, dwFlags), "user32.dll"
     {% end %}
   end
 
   def isWinEventHookInstalled(event : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.IsWinEventHookInstalled(event)
+    Win32cr::LibCBridge.call C.IsWinEventHookInstalled(event), "user32.dll"
     {% end %}
   end
 
   def unhookWinEvent(hWinEventHook : Win32cr::UI::Accessibility::HWINEVENTHOOK) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.UnhookWinEvent(hWinEventHook)
+    Win32cr::LibCBridge.call C.UnhookWinEvent(hWinEventHook), "user32.dll"
     {% end %}
   end
 

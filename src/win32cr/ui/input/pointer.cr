@@ -1,6 +1,7 @@
 require "./../windows_and_messaging.cr"
 require "./../../foundation.cr"
 require "./../../graphics/gdi.cr"
+require "./../../libc_bridge.cr"
 
 module Win32cr::UI::Input::Pointer
   extend self
@@ -233,205 +234,205 @@ module Win32cr::UI::Input::Pointer
 
   def getUnpredictedMessagePos : UInt32
     {% if !flag?(:docs) %}
-    C.GetUnpredictedMessagePos
+    Win32cr::LibCBridge.call C.GetUnpredictedMessagePos, "user32.dll"
     {% end %}
   end
 
   def initializeTouchInjection(maxCount : UInt32, dwMode : Win32cr::UI::Input::Pointer::TOUCH_FEEDBACK_MODE) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.InitializeTouchInjection(maxCount, dwMode)
+    Win32cr::LibCBridge.call C.InitializeTouchInjection(maxCount, dwMode), "user32.dll"
     {% end %}
   end
 
   def injectTouchInput(count : UInt32, contacts : Win32cr::UI::Input::Pointer::POINTER_TOUCH_INFO*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.InjectTouchInput(count, contacts)
+    Win32cr::LibCBridge.call C.InjectTouchInput(count, contacts), "user32.dll"
     {% end %}
   end
 
   def getPointerType(pointerId : UInt32, pointerType : Win32cr::UI::WindowsAndMessaging::POINTER_INPUT_TYPE*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetPointerType(pointerId, pointerType)
+    Win32cr::LibCBridge.call C.GetPointerType(pointerId, pointerType), "user32.dll"
     {% end %}
   end
 
   def getPointerCursorId(pointerId : UInt32, cursorId : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetPointerCursorId(pointerId, cursorId)
+    Win32cr::LibCBridge.call C.GetPointerCursorId(pointerId, cursorId), "user32.dll"
     {% end %}
   end
 
   def getPointerInfo(pointerId : UInt32, pointerInfo : Win32cr::UI::Input::Pointer::POINTER_INFO*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetPointerInfo(pointerId, pointerInfo)
+    Win32cr::LibCBridge.call C.GetPointerInfo(pointerId, pointerInfo), "user32.dll"
     {% end %}
   end
 
   def getPointerInfoHistory(pointerId : UInt32, entriesCount : UInt32*, pointerInfo : Win32cr::UI::Input::Pointer::POINTER_INFO*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetPointerInfoHistory(pointerId, entriesCount, pointerInfo)
+    Win32cr::LibCBridge.call C.GetPointerInfoHistory(pointerId, entriesCount, pointerInfo), "user32.dll"
     {% end %}
   end
 
   def getPointerFrameInfo(pointerId : UInt32, pointerCount : UInt32*, pointerInfo : Win32cr::UI::Input::Pointer::POINTER_INFO*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetPointerFrameInfo(pointerId, pointerCount, pointerInfo)
+    Win32cr::LibCBridge.call C.GetPointerFrameInfo(pointerId, pointerCount, pointerInfo), "user32.dll"
     {% end %}
   end
 
   def getPointerFrameInfoHistory(pointerId : UInt32, entriesCount : UInt32*, pointerCount : UInt32*, pointerInfo : Win32cr::UI::Input::Pointer::POINTER_INFO*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetPointerFrameInfoHistory(pointerId, entriesCount, pointerCount, pointerInfo)
+    Win32cr::LibCBridge.call C.GetPointerFrameInfoHistory(pointerId, entriesCount, pointerCount, pointerInfo), "user32.dll"
     {% end %}
   end
 
   def getPointerTouchInfo(pointerId : UInt32, touchInfo : Win32cr::UI::Input::Pointer::POINTER_TOUCH_INFO*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetPointerTouchInfo(pointerId, touchInfo)
+    Win32cr::LibCBridge.call C.GetPointerTouchInfo(pointerId, touchInfo), "user32.dll"
     {% end %}
   end
 
   def getPointerTouchInfoHistory(pointerId : UInt32, entriesCount : UInt32*, touchInfo : Win32cr::UI::Input::Pointer::POINTER_TOUCH_INFO*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetPointerTouchInfoHistory(pointerId, entriesCount, touchInfo)
+    Win32cr::LibCBridge.call C.GetPointerTouchInfoHistory(pointerId, entriesCount, touchInfo), "user32.dll"
     {% end %}
   end
 
   def getPointerFrameTouchInfo(pointerId : UInt32, pointerCount : UInt32*, touchInfo : Win32cr::UI::Input::Pointer::POINTER_TOUCH_INFO*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetPointerFrameTouchInfo(pointerId, pointerCount, touchInfo)
+    Win32cr::LibCBridge.call C.GetPointerFrameTouchInfo(pointerId, pointerCount, touchInfo), "user32.dll"
     {% end %}
   end
 
   def getPointerFrameTouchInfoHistory(pointerId : UInt32, entriesCount : UInt32*, pointerCount : UInt32*, touchInfo : Win32cr::UI::Input::Pointer::POINTER_TOUCH_INFO*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetPointerFrameTouchInfoHistory(pointerId, entriesCount, pointerCount, touchInfo)
+    Win32cr::LibCBridge.call C.GetPointerFrameTouchInfoHistory(pointerId, entriesCount, pointerCount, touchInfo), "user32.dll"
     {% end %}
   end
 
   def getPointerPenInfo(pointerId : UInt32, penInfo : Win32cr::UI::Input::Pointer::POINTER_PEN_INFO*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetPointerPenInfo(pointerId, penInfo)
+    Win32cr::LibCBridge.call C.GetPointerPenInfo(pointerId, penInfo), "user32.dll"
     {% end %}
   end
 
   def getPointerPenInfoHistory(pointerId : UInt32, entriesCount : UInt32*, penInfo : Win32cr::UI::Input::Pointer::POINTER_PEN_INFO*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetPointerPenInfoHistory(pointerId, entriesCount, penInfo)
+    Win32cr::LibCBridge.call C.GetPointerPenInfoHistory(pointerId, entriesCount, penInfo), "user32.dll"
     {% end %}
   end
 
   def getPointerFramePenInfo(pointerId : UInt32, pointerCount : UInt32*, penInfo : Win32cr::UI::Input::Pointer::POINTER_PEN_INFO*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetPointerFramePenInfo(pointerId, pointerCount, penInfo)
+    Win32cr::LibCBridge.call C.GetPointerFramePenInfo(pointerId, pointerCount, penInfo), "user32.dll"
     {% end %}
   end
 
   def getPointerFramePenInfoHistory(pointerId : UInt32, entriesCount : UInt32*, pointerCount : UInt32*, penInfo : Win32cr::UI::Input::Pointer::POINTER_PEN_INFO*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetPointerFramePenInfoHistory(pointerId, entriesCount, pointerCount, penInfo)
+    Win32cr::LibCBridge.call C.GetPointerFramePenInfoHistory(pointerId, entriesCount, pointerCount, penInfo), "user32.dll"
     {% end %}
   end
 
   def getPointerTouchpadInfo(pointerId : UInt32, touchpadInfo : Win32cr::UI::Input::Pointer::POINTER_TOUCH_INFO*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetPointerTouchpadInfo(pointerId, touchpadInfo)
+    Win32cr::LibCBridge.call C.GetPointerTouchpadInfo(pointerId, touchpadInfo), "user32.dll"
     {% end %}
   end
 
   def getPointerTouchpadInfoHistory(pointerId : UInt32, entriesCount : UInt32*, touchpadInfo : Win32cr::UI::Input::Pointer::POINTER_TOUCH_INFO*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetPointerTouchpadInfoHistory(pointerId, entriesCount, touchpadInfo)
+    Win32cr::LibCBridge.call C.GetPointerTouchpadInfoHistory(pointerId, entriesCount, touchpadInfo), "user32.dll"
     {% end %}
   end
 
   def getPointerFrameTouchpadInfo(pointerId : UInt32, pointerCount : UInt32*, touchpadInfo : Win32cr::UI::Input::Pointer::POINTER_TOUCH_INFO*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetPointerFrameTouchpadInfo(pointerId, pointerCount, touchpadInfo)
+    Win32cr::LibCBridge.call C.GetPointerFrameTouchpadInfo(pointerId, pointerCount, touchpadInfo), "user32.dll"
     {% end %}
   end
 
   def getPointerFrameTouchpadInfoHistory(pointerId : UInt32, entriesCount : UInt32*, pointerCount : UInt32*, touchpadInfo : Win32cr::UI::Input::Pointer::POINTER_TOUCH_INFO*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetPointerFrameTouchpadInfoHistory(pointerId, entriesCount, pointerCount, touchpadInfo)
+    Win32cr::LibCBridge.call C.GetPointerFrameTouchpadInfoHistory(pointerId, entriesCount, pointerCount, touchpadInfo), "user32.dll"
     {% end %}
   end
 
   def skipPointerFrameMessages(pointerId : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SkipPointerFrameMessages(pointerId)
+    Win32cr::LibCBridge.call C.SkipPointerFrameMessages(pointerId), "user32.dll"
     {% end %}
   end
 
   def injectSyntheticPointerInput(device : Win32cr::UI::Input::Pointer::HSYNTHETICPOINTERDEVICE, pointerInfo : Win32cr::UI::Input::Pointer::POINTER_TYPE_INFO*, count : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.InjectSyntheticPointerInput(device, pointerInfo, count)
+    Win32cr::LibCBridge.call C.InjectSyntheticPointerInput(device, pointerInfo, count), "user32.dll"
     {% end %}
   end
 
   def destroySyntheticPointerDevice(device : Win32cr::UI::Input::Pointer::HSYNTHETICPOINTERDEVICE) : Void
     {% if !flag?(:docs) %}
-    C.DestroySyntheticPointerDevice(device)
+    Win32cr::LibCBridge.call C.DestroySyntheticPointerDevice(device), "user32.dll"
     {% end %}
   end
 
   def injectTouchpadAction(hDevice : Win32cr::UI::Input::Pointer::HSYNTHETICPOINTERDEVICE, action : Win32cr::UI::Input::Pointer::TOUCHPAD_ACTION) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.InjectTouchpadAction(hDevice, action)
+    Win32cr::LibCBridge.call C.InjectTouchpadAction(hDevice, action), "user32.dll"
     {% end %}
   end
 
   def enableMouseInPointer(fEnable : Win32cr::Foundation::BOOL) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.EnableMouseInPointer(fEnable)
+    Win32cr::LibCBridge.call C.EnableMouseInPointer(fEnable), "user32.dll"
     {% end %}
   end
 
   def isMouseInPointerEnabled : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.IsMouseInPointerEnabled
+    Win32cr::LibCBridge.call C.IsMouseInPointerEnabled, "user32.dll"
     {% end %}
   end
 
   def getPointerInputTransform(pointerId : UInt32, historyCount : UInt32, inputTransform : Win32cr::UI::Input::Pointer::INPUT_TRANSFORM*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetPointerInputTransform(pointerId, historyCount, inputTransform)
+    Win32cr::LibCBridge.call C.GetPointerInputTransform(pointerId, historyCount, inputTransform), "user32.dll"
     {% end %}
   end
 
   def getPointerDevices(deviceCount : UInt32*, pointerDevices : Win32cr::UI::Input::Pointer::POINTER_DEVICE_INFO*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetPointerDevices(deviceCount, pointerDevices)
+    Win32cr::LibCBridge.call C.GetPointerDevices(deviceCount, pointerDevices), "user32.dll"
     {% end %}
   end
 
   def getPointerDevice(device : Win32cr::Foundation::HANDLE, pointerDevice : Win32cr::UI::Input::Pointer::POINTER_DEVICE_INFO*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetPointerDevice(device, pointerDevice)
+    Win32cr::LibCBridge.call C.GetPointerDevice(device, pointerDevice), "user32.dll"
     {% end %}
   end
 
   def getPointerDeviceProperties(device : Win32cr::Foundation::HANDLE, propertyCount : UInt32*, pointerProperties : Win32cr::UI::Input::Pointer::POINTER_DEVICE_PROPERTY*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetPointerDeviceProperties(device, propertyCount, pointerProperties)
+    Win32cr::LibCBridge.call C.GetPointerDeviceProperties(device, propertyCount, pointerProperties), "user32.dll"
     {% end %}
   end
 
   def getPointerDeviceRects(device : Win32cr::Foundation::HANDLE, pointerDeviceRect : Win32cr::Foundation::RECT*, displayRect : Win32cr::Foundation::RECT*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetPointerDeviceRects(device, pointerDeviceRect, displayRect)
+    Win32cr::LibCBridge.call C.GetPointerDeviceRects(device, pointerDeviceRect, displayRect), "user32.dll"
     {% end %}
   end
 
   def getPointerDeviceCursors(device : Win32cr::Foundation::HANDLE, cursorCount : UInt32*, deviceCursors : Win32cr::UI::Input::Pointer::POINTER_DEVICE_CURSOR_INFO*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetPointerDeviceCursors(device, cursorCount, deviceCursors)
+    Win32cr::LibCBridge.call C.GetPointerDeviceCursors(device, cursorCount, deviceCursors), "user32.dll"
     {% end %}
   end
 
   def getRawPointerDeviceData(pointerId : UInt32, historyCount : UInt32, propertiesCount : UInt32, pProperties : Win32cr::UI::Input::Pointer::POINTER_DEVICE_PROPERTY*, pValues : Int32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetRawPointerDeviceData(pointerId, historyCount, propertiesCount, pProperties, pValues)
+    Win32cr::LibCBridge.call C.GetRawPointerDeviceData(pointerId, historyCount, propertiesCount, pProperties, pValues), "user32.dll"
     {% end %}
   end
 

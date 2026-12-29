@@ -5,6 +5,7 @@ require "./../graphics/gdi.cr"
 require "./../security.cr"
 require "./system_information.cr"
 require "./power.cr"
+require "./../libc_bridge.cr"
 
 module Win32cr::System::SystemServices
   extend self
@@ -5915,7 +5916,7 @@ module Win32cr::System::SystemServices
 
   def rtlGetImageFileMachines(dos_file_name : Win32cr::Foundation::PWSTR, machine_type_flags : Win32cr::System::SystemServices::IMAGE_FILE_MACHINES*) : UInt32
     {% if !flag?(:docs) %}
-    C.RtlGetImageFileMachines(dos_file_name, machine_type_flags)
+    Win32cr::LibCBridge.call C.RtlGetImageFileMachines(dos_file_name, machine_type_flags), "ntdll.dll"
     {% end %}
   end
 

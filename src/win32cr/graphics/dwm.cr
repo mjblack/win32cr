@@ -1,6 +1,7 @@
 require "./../foundation.cr"
 require "./gdi.cr"
 require "./../ui/controls.cr"
+require "./../libc_bridge.cr"
 
 module Win32cr::Graphics::Dwm
   extend self
@@ -230,187 +231,187 @@ module Win32cr::Graphics::Dwm
 
   def dwmDefWindowProc(hWnd : Win32cr::Foundation::HWND, msg : UInt32, wParam : Win32cr::Foundation::WPARAM, lParam : Win32cr::Foundation::LPARAM, plResult : Win32cr::Foundation::LRESULT*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.DwmDefWindowProc(hWnd, msg, wParam, lParam, plResult)
+    Win32cr::LibCBridge.call C.DwmDefWindowProc(hWnd, msg, wParam, lParam, plResult), "dwmapi.dll"
     {% end %}
   end
 
   def dwmEnableBlurBehindWindow(hWnd : Win32cr::Foundation::HWND, pBlurBehind : Win32cr::Graphics::Dwm::DWM_BLURBEHIND*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.DwmEnableBlurBehindWindow(hWnd, pBlurBehind)
+    Win32cr::LibCBridge.call C.DwmEnableBlurBehindWindow(hWnd, pBlurBehind), "dwmapi.dll"
     {% end %}
   end
 
   def dwmEnableComposition(uCompositionAction : UInt32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.DwmEnableComposition(uCompositionAction)
+    Win32cr::LibCBridge.call C.DwmEnableComposition(uCompositionAction), "dwmapi.dll"
     {% end %}
   end
 
   def dwmEnableMMCSS(fEnableMMCSS : Win32cr::Foundation::BOOL) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.DwmEnableMMCSS(fEnableMMCSS)
+    Win32cr::LibCBridge.call C.DwmEnableMMCSS(fEnableMMCSS), "dwmapi.dll"
     {% end %}
   end
 
   def dwmExtendFrameIntoClientArea(hWnd : Win32cr::Foundation::HWND, pMarInset : Win32cr::UI::Controls::MARGINS*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.DwmExtendFrameIntoClientArea(hWnd, pMarInset)
+    Win32cr::LibCBridge.call C.DwmExtendFrameIntoClientArea(hWnd, pMarInset), "dwmapi.dll"
     {% end %}
   end
 
   def dwmGetColorizationColor(pcrColorization : UInt32*, pfOpaqueBlend : Win32cr::Foundation::BOOL*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.DwmGetColorizationColor(pcrColorization, pfOpaqueBlend)
+    Win32cr::LibCBridge.call C.DwmGetColorizationColor(pcrColorization, pfOpaqueBlend), "dwmapi.dll"
     {% end %}
   end
 
   def dwmGetCompositionTimingInfo(hwnd : Win32cr::Foundation::HWND, pTimingInfo : Win32cr::Graphics::Dwm::DWM_TIMING_INFO*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.DwmGetCompositionTimingInfo(hwnd, pTimingInfo)
+    Win32cr::LibCBridge.call C.DwmGetCompositionTimingInfo(hwnd, pTimingInfo), "dwmapi.dll"
     {% end %}
   end
 
   def dwmGetWindowAttribute(hwnd : Win32cr::Foundation::HWND, dwAttribute : Win32cr::Graphics::Dwm::DWMWINDOWATTRIBUTE, pvAttribute : Void*, cbAttribute : UInt32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.DwmGetWindowAttribute(hwnd, dwAttribute, pvAttribute, cbAttribute)
+    Win32cr::LibCBridge.call C.DwmGetWindowAttribute(hwnd, dwAttribute, pvAttribute, cbAttribute), "dwmapi.dll"
     {% end %}
   end
 
   def dwmIsCompositionEnabled(pfEnabled : Win32cr::Foundation::BOOL*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.DwmIsCompositionEnabled(pfEnabled)
+    Win32cr::LibCBridge.call C.DwmIsCompositionEnabled(pfEnabled), "dwmapi.dll"
     {% end %}
   end
 
   def dwmModifyPreviousDxFrameDuration(hwnd : Win32cr::Foundation::HWND, cRefreshes : Int32, fRelative : Win32cr::Foundation::BOOL) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.DwmModifyPreviousDxFrameDuration(hwnd, cRefreshes, fRelative)
+    Win32cr::LibCBridge.call C.DwmModifyPreviousDxFrameDuration(hwnd, cRefreshes, fRelative), "dwmapi.dll"
     {% end %}
   end
 
   def dwmQueryThumbnailSourceSize(hThumbnail : LibC::IntPtrT, pSize : Win32cr::Foundation::SIZE*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.DwmQueryThumbnailSourceSize(hThumbnail, pSize)
+    Win32cr::LibCBridge.call C.DwmQueryThumbnailSourceSize(hThumbnail, pSize), "dwmapi.dll"
     {% end %}
   end
 
   def dwmRegisterThumbnail(hwndDestination : Win32cr::Foundation::HWND, hwndSource : Win32cr::Foundation::HWND, phThumbnailId : LibC::IntPtrT*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.DwmRegisterThumbnail(hwndDestination, hwndSource, phThumbnailId)
+    Win32cr::LibCBridge.call C.DwmRegisterThumbnail(hwndDestination, hwndSource, phThumbnailId), "dwmapi.dll"
     {% end %}
   end
 
   def dwmSetDxFrameDuration(hwnd : Win32cr::Foundation::HWND, cRefreshes : Int32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.DwmSetDxFrameDuration(hwnd, cRefreshes)
+    Win32cr::LibCBridge.call C.DwmSetDxFrameDuration(hwnd, cRefreshes), "dwmapi.dll"
     {% end %}
   end
 
   def dwmSetPresentParameters(hwnd : Win32cr::Foundation::HWND, pPresentParams : Win32cr::Graphics::Dwm::DWM_PRESENT_PARAMETERS*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.DwmSetPresentParameters(hwnd, pPresentParams)
+    Win32cr::LibCBridge.call C.DwmSetPresentParameters(hwnd, pPresentParams), "dwmapi.dll"
     {% end %}
   end
 
   def dwmSetWindowAttribute(hwnd : Win32cr::Foundation::HWND, dwAttribute : Win32cr::Graphics::Dwm::DWMWINDOWATTRIBUTE, pvAttribute : Void*, cbAttribute : UInt32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.DwmSetWindowAttribute(hwnd, dwAttribute, pvAttribute, cbAttribute)
+    Win32cr::LibCBridge.call C.DwmSetWindowAttribute(hwnd, dwAttribute, pvAttribute, cbAttribute), "dwmapi.dll"
     {% end %}
   end
 
   def dwmUnregisterThumbnail(hThumbnailId : LibC::IntPtrT) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.DwmUnregisterThumbnail(hThumbnailId)
+    Win32cr::LibCBridge.call C.DwmUnregisterThumbnail(hThumbnailId), "dwmapi.dll"
     {% end %}
   end
 
   def dwmUpdateThumbnailProperties(hThumbnailId : LibC::IntPtrT, ptnProperties : Win32cr::Graphics::Dwm::DWM_THUMBNAIL_PROPERTIES*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.DwmUpdateThumbnailProperties(hThumbnailId, ptnProperties)
+    Win32cr::LibCBridge.call C.DwmUpdateThumbnailProperties(hThumbnailId, ptnProperties), "dwmapi.dll"
     {% end %}
   end
 
   def dwmSetIconicThumbnail(hwnd : Win32cr::Foundation::HWND, hbmp : Win32cr::Graphics::Gdi::HBITMAP, dwSITFlags : UInt32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.DwmSetIconicThumbnail(hwnd, hbmp, dwSITFlags)
+    Win32cr::LibCBridge.call C.DwmSetIconicThumbnail(hwnd, hbmp, dwSITFlags), "dwmapi.dll"
     {% end %}
   end
 
   def dwmSetIconicLivePreviewBitmap(hwnd : Win32cr::Foundation::HWND, hbmp : Win32cr::Graphics::Gdi::HBITMAP, pptClient : Win32cr::Foundation::POINT*, dwSITFlags : UInt32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.DwmSetIconicLivePreviewBitmap(hwnd, hbmp, pptClient, dwSITFlags)
+    Win32cr::LibCBridge.call C.DwmSetIconicLivePreviewBitmap(hwnd, hbmp, pptClient, dwSITFlags), "dwmapi.dll"
     {% end %}
   end
 
   def dwmInvalidateIconicBitmaps(hwnd : Win32cr::Foundation::HWND) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.DwmInvalidateIconicBitmaps(hwnd)
+    Win32cr::LibCBridge.call C.DwmInvalidateIconicBitmaps(hwnd), "dwmapi.dll"
     {% end %}
   end
 
   def dwmAttachMilContent(hwnd : Win32cr::Foundation::HWND) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.DwmAttachMilContent(hwnd)
+    Win32cr::LibCBridge.call C.DwmAttachMilContent(hwnd), "dwmapi.dll"
     {% end %}
   end
 
   def dwmDetachMilContent(hwnd : Win32cr::Foundation::HWND) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.DwmDetachMilContent(hwnd)
+    Win32cr::LibCBridge.call C.DwmDetachMilContent(hwnd), "dwmapi.dll"
     {% end %}
   end
 
   def dwmFlush : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.DwmFlush
+    Win32cr::LibCBridge.call C.DwmFlush, "dwmapi.dll"
     {% end %}
   end
 
   def dwmGetGraphicsStreamTransformHint(uIndex : UInt32, pTransform : Win32cr::Graphics::Dwm::MilMatrix3x2D*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.DwmGetGraphicsStreamTransformHint(uIndex, pTransform)
+    Win32cr::LibCBridge.call C.DwmGetGraphicsStreamTransformHint(uIndex, pTransform), "dwmapi.dll"
     {% end %}
   end
 
   def dwmGetGraphicsStreamClient(uIndex : UInt32, pClientUuid : LibC::GUID*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.DwmGetGraphicsStreamClient(uIndex, pClientUuid)
+    Win32cr::LibCBridge.call C.DwmGetGraphicsStreamClient(uIndex, pClientUuid), "dwmapi.dll"
     {% end %}
   end
 
   def dwmGetTransportAttributes(pfIsRemoting : Win32cr::Foundation::BOOL*, pfIsConnected : Win32cr::Foundation::BOOL*, pDwGeneration : UInt32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.DwmGetTransportAttributes(pfIsRemoting, pfIsConnected, pDwGeneration)
+    Win32cr::LibCBridge.call C.DwmGetTransportAttributes(pfIsRemoting, pfIsConnected, pDwGeneration), "dwmapi.dll"
     {% end %}
   end
 
   def dwmTransitionOwnedWindow(hwnd : Win32cr::Foundation::HWND, target : Win32cr::Graphics::Dwm::DWMTRANSITION_OWNEDWINDOW_TARGET) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.DwmTransitionOwnedWindow(hwnd, target)
+    Win32cr::LibCBridge.call C.DwmTransitionOwnedWindow(hwnd, target), "dwmapi.dll"
     {% end %}
   end
 
   def dwmRenderGesture(gt : Win32cr::Graphics::Dwm::GESTURE_TYPE, cContacts : UInt32, pdwPointerID : UInt32*, pPoints : Win32cr::Foundation::POINT*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.DwmRenderGesture(gt, cContacts, pdwPointerID, pPoints)
+    Win32cr::LibCBridge.call C.DwmRenderGesture(gt, cContacts, pdwPointerID, pPoints), "dwmapi.dll"
     {% end %}
   end
 
   def dwmTetherContact(dwPointerID : UInt32, fEnable : Win32cr::Foundation::BOOL, ptTether : Win32cr::Foundation::POINT) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.DwmTetherContact(dwPointerID, fEnable, ptTether)
+    Win32cr::LibCBridge.call C.DwmTetherContact(dwPointerID, fEnable, ptTether), "dwmapi.dll"
     {% end %}
   end
 
   def dwmShowContact(dwPointerID : UInt32, eShowContact : Win32cr::Graphics::Dwm::DWM_SHOWCONTACT) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.DwmShowContact(dwPointerID, eShowContact)
+    Win32cr::LibCBridge.call C.DwmShowContact(dwPointerID, eShowContact), "dwmapi.dll"
     {% end %}
   end
 
   def dwmGetUnmetTabRequirements(appWindow : Win32cr::Foundation::HWND, value : Win32cr::Graphics::Dwm::DWM_TAB_WINDOW_REQUIREMENTS*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.DwmGetUnmetTabRequirements(appWindow, value)
+    Win32cr::LibCBridge.call C.DwmGetUnmetTabRequirements(appWindow, value), "dwmapi.dll"
     {% end %}
   end
 

@@ -2,6 +2,7 @@ require "./../security/cryptography.cr"
 require "./../foundation.cr"
 require "./../system/com.cr"
 require "./../networking/win_sock.cr"
+require "./../libc_bridge.cr"
 
 module Win32cr::Devices::WebServicesOnDevices
   extend self
@@ -2387,193 +2388,193 @@ module Win32cr::Devices::WebServicesOnDevices
 
   def wSDCreateUdpMessageParameters(ppTxParams : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WSDCreateUdpMessageParameters(ppTxParams)
+    Win32cr::LibCBridge.call C.WSDCreateUdpMessageParameters(ppTxParams), "wsdapi.dll"
     {% end %}
   end
 
   def wSDCreateUdpAddress(ppAddress : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WSDCreateUdpAddress(ppAddress)
+    Win32cr::LibCBridge.call C.WSDCreateUdpAddress(ppAddress), "wsdapi.dll"
     {% end %}
   end
 
   def wSDCreateHttpMessageParameters(ppTxParams : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WSDCreateHttpMessageParameters(ppTxParams)
+    Win32cr::LibCBridge.call C.WSDCreateHttpMessageParameters(ppTxParams), "wsdapi.dll"
     {% end %}
   end
 
   def wSDCreateHttpAddress(ppAddress : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WSDCreateHttpAddress(ppAddress)
+    Win32cr::LibCBridge.call C.WSDCreateHttpAddress(ppAddress), "wsdapi.dll"
     {% end %}
   end
 
   def wSDCreateOutboundAttachment(ppAttachment : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WSDCreateOutboundAttachment(ppAttachment)
+    Win32cr::LibCBridge.call C.WSDCreateOutboundAttachment(ppAttachment), "wsdapi.dll"
     {% end %}
   end
 
   def wSDXMLGetNameFromBuiltinNamespace(pszNamespace : Win32cr::Foundation::PWSTR, pszName : Win32cr::Foundation::PWSTR, ppName : Win32cr::Devices::WebServicesOnDevices::WSDXML_NAME**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WSDXMLGetNameFromBuiltinNamespace(pszNamespace, pszName, ppName)
+    Win32cr::LibCBridge.call C.WSDXMLGetNameFromBuiltinNamespace(pszNamespace, pszName, ppName), "wsdapi.dll"
     {% end %}
   end
 
   def wSDXMLCreateContext(ppContext : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WSDXMLCreateContext(ppContext)
+    Win32cr::LibCBridge.call C.WSDXMLCreateContext(ppContext), "wsdapi.dll"
     {% end %}
   end
 
   def wSDCreateDiscoveryProvider(pContext : Void*, ppProvider : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WSDCreateDiscoveryProvider(pContext, ppProvider)
+    Win32cr::LibCBridge.call C.WSDCreateDiscoveryProvider(pContext, ppProvider), "wsdapi.dll"
     {% end %}
   end
 
   def wSDCreateDiscoveryProvider2(pContext : Void*, pConfigParams : Win32cr::Devices::WebServicesOnDevices::WSD_CONFIG_PARAM*, dwConfigParamCount : UInt32, ppProvider : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WSDCreateDiscoveryProvider2(pContext, pConfigParams, dwConfigParamCount, ppProvider)
+    Win32cr::LibCBridge.call C.WSDCreateDiscoveryProvider2(pContext, pConfigParams, dwConfigParamCount, ppProvider), "wsdapi.dll"
     {% end %}
   end
 
   def wSDCreateDiscoveryPublisher(pContext : Void*, ppPublisher : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WSDCreateDiscoveryPublisher(pContext, ppPublisher)
+    Win32cr::LibCBridge.call C.WSDCreateDiscoveryPublisher(pContext, ppPublisher), "wsdapi.dll"
     {% end %}
   end
 
   def wSDCreateDiscoveryPublisher2(pContext : Void*, pConfigParams : Win32cr::Devices::WebServicesOnDevices::WSD_CONFIG_PARAM*, dwConfigParamCount : UInt32, ppPublisher : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WSDCreateDiscoveryPublisher2(pContext, pConfigParams, dwConfigParamCount, ppPublisher)
+    Win32cr::LibCBridge.call C.WSDCreateDiscoveryPublisher2(pContext, pConfigParams, dwConfigParamCount, ppPublisher), "wsdapi.dll"
     {% end %}
   end
 
   def wSDCreateDeviceProxy(pszDeviceId : Win32cr::Foundation::PWSTR, pszLocalId : Win32cr::Foundation::PWSTR, pContext : Void*, ppDeviceProxy : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WSDCreateDeviceProxy(pszDeviceId, pszLocalId, pContext, ppDeviceProxy)
+    Win32cr::LibCBridge.call C.WSDCreateDeviceProxy(pszDeviceId, pszLocalId, pContext, ppDeviceProxy), "wsdapi.dll"
     {% end %}
   end
 
   def wSDCreateDeviceProxyAdvanced(pszDeviceId : Win32cr::Foundation::PWSTR, pDeviceAddress : Void*, pszLocalId : Win32cr::Foundation::PWSTR, pContext : Void*, ppDeviceProxy : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WSDCreateDeviceProxyAdvanced(pszDeviceId, pDeviceAddress, pszLocalId, pContext, ppDeviceProxy)
+    Win32cr::LibCBridge.call C.WSDCreateDeviceProxyAdvanced(pszDeviceId, pDeviceAddress, pszLocalId, pContext, ppDeviceProxy), "wsdapi.dll"
     {% end %}
   end
 
   def wSDCreateDeviceProxy2(pszDeviceId : Win32cr::Foundation::PWSTR, pszLocalId : Win32cr::Foundation::PWSTR, pContext : Void*, pConfigParams : Win32cr::Devices::WebServicesOnDevices::WSD_CONFIG_PARAM*, dwConfigParamCount : UInt32, ppDeviceProxy : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WSDCreateDeviceProxy2(pszDeviceId, pszLocalId, pContext, pConfigParams, dwConfigParamCount, ppDeviceProxy)
+    Win32cr::LibCBridge.call C.WSDCreateDeviceProxy2(pszDeviceId, pszLocalId, pContext, pConfigParams, dwConfigParamCount, ppDeviceProxy), "wsdapi.dll"
     {% end %}
   end
 
   def wSDCreateDeviceHost(pszLocalId : Win32cr::Foundation::PWSTR, pContext : Void*, ppDeviceHost : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WSDCreateDeviceHost(pszLocalId, pContext, ppDeviceHost)
+    Win32cr::LibCBridge.call C.WSDCreateDeviceHost(pszLocalId, pContext, ppDeviceHost), "wsdapi.dll"
     {% end %}
   end
 
   def wSDCreateDeviceHostAdvanced(pszLocalId : Win32cr::Foundation::PWSTR, pContext : Void*, ppHostAddresses : Void**, dwHostAddressCount : UInt32, ppDeviceHost : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WSDCreateDeviceHostAdvanced(pszLocalId, pContext, ppHostAddresses, dwHostAddressCount, ppDeviceHost)
+    Win32cr::LibCBridge.call C.WSDCreateDeviceHostAdvanced(pszLocalId, pContext, ppHostAddresses, dwHostAddressCount, ppDeviceHost), "wsdapi.dll"
     {% end %}
   end
 
   def wSDCreateDeviceHost2(pszLocalId : Win32cr::Foundation::PWSTR, pContext : Void*, pConfigParams : Win32cr::Devices::WebServicesOnDevices::WSD_CONFIG_PARAM*, dwConfigParamCount : UInt32, ppDeviceHost : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WSDCreateDeviceHost2(pszLocalId, pContext, pConfigParams, dwConfigParamCount, ppDeviceHost)
+    Win32cr::LibCBridge.call C.WSDCreateDeviceHost2(pszLocalId, pContext, pConfigParams, dwConfigParamCount, ppDeviceHost), "wsdapi.dll"
     {% end %}
   end
 
   def wSDSetConfigurationOption(dwOption : UInt32, pVoid : Void*, cbInBuffer : UInt32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WSDSetConfigurationOption(dwOption, pVoid, cbInBuffer)
+    Win32cr::LibCBridge.call C.WSDSetConfigurationOption(dwOption, pVoid, cbInBuffer), "wsdapi.dll"
     {% end %}
   end
 
   def wSDGetConfigurationOption(dwOption : UInt32, pVoid : Void*, cbOutBuffer : UInt32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WSDGetConfigurationOption(dwOption, pVoid, cbOutBuffer)
+    Win32cr::LibCBridge.call C.WSDGetConfigurationOption(dwOption, pVoid, cbOutBuffer), "wsdapi.dll"
     {% end %}
   end
 
   def wSDAllocateLinkedMemory(pParent : Void*, cbSize : LibC::UIntPtrT) : Void*
     {% if !flag?(:docs) %}
-    C.WSDAllocateLinkedMemory(pParent, cbSize)
+    Win32cr::LibCBridge.call C.WSDAllocateLinkedMemory(pParent, cbSize), "wsdapi.dll"
     {% end %}
   end
 
   def wSDFreeLinkedMemory(pVoid : Void*) : Void
     {% if !flag?(:docs) %}
-    C.WSDFreeLinkedMemory(pVoid)
+    Win32cr::LibCBridge.call C.WSDFreeLinkedMemory(pVoid), "wsdapi.dll"
     {% end %}
   end
 
   def wSDAttachLinkedMemory(pParent : Void*, pChild : Void*) : Void
     {% if !flag?(:docs) %}
-    C.WSDAttachLinkedMemory(pParent, pChild)
+    Win32cr::LibCBridge.call C.WSDAttachLinkedMemory(pParent, pChild), "wsdapi.dll"
     {% end %}
   end
 
   def wSDDetachLinkedMemory(pVoid : Void*) : Void
     {% if !flag?(:docs) %}
-    C.WSDDetachLinkedMemory(pVoid)
+    Win32cr::LibCBridge.call C.WSDDetachLinkedMemory(pVoid), "wsdapi.dll"
     {% end %}
   end
 
   def wSDXMLBuildAnyForSingleElement(pElementName : Win32cr::Devices::WebServicesOnDevices::WSDXML_NAME*, pszText : Win32cr::Foundation::PWSTR, ppAny : Win32cr::Devices::WebServicesOnDevices::WSDXML_ELEMENT**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WSDXMLBuildAnyForSingleElement(pElementName, pszText, ppAny)
+    Win32cr::LibCBridge.call C.WSDXMLBuildAnyForSingleElement(pElementName, pszText, ppAny), "wsdapi.dll"
     {% end %}
   end
 
   def wSDXMLGetValueFromAny(pszNamespace : Win32cr::Foundation::PWSTR, pszName : Win32cr::Foundation::PWSTR, pAny : Win32cr::Devices::WebServicesOnDevices::WSDXML_ELEMENT*, ppszValue : Win32cr::Foundation::PWSTR*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WSDXMLGetValueFromAny(pszNamespace, pszName, pAny, ppszValue)
+    Win32cr::LibCBridge.call C.WSDXMLGetValueFromAny(pszNamespace, pszName, pAny, ppszValue), "wsdapi.dll"
     {% end %}
   end
 
   def wSDXMLAddSibling(pFirst : Win32cr::Devices::WebServicesOnDevices::WSDXML_ELEMENT*, pSecond : Win32cr::Devices::WebServicesOnDevices::WSDXML_ELEMENT*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WSDXMLAddSibling(pFirst, pSecond)
+    Win32cr::LibCBridge.call C.WSDXMLAddSibling(pFirst, pSecond), "wsdapi.dll"
     {% end %}
   end
 
   def wSDXMLAddChild(pParent : Win32cr::Devices::WebServicesOnDevices::WSDXML_ELEMENT*, pChild : Win32cr::Devices::WebServicesOnDevices::WSDXML_ELEMENT*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WSDXMLAddChild(pParent, pChild)
+    Win32cr::LibCBridge.call C.WSDXMLAddChild(pParent, pChild), "wsdapi.dll"
     {% end %}
   end
 
   def wSDXMLCleanupElement(pAny : Win32cr::Devices::WebServicesOnDevices::WSDXML_ELEMENT*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WSDXMLCleanupElement(pAny)
+    Win32cr::LibCBridge.call C.WSDXMLCleanupElement(pAny), "wsdapi.dll"
     {% end %}
   end
 
   def wSDGenerateFault(pszCode : Win32cr::Foundation::PWSTR, pszSubCode : Win32cr::Foundation::PWSTR, pszReason : Win32cr::Foundation::PWSTR, pszDetail : Win32cr::Foundation::PWSTR, pContext : Void*, ppFault : Win32cr::Devices::WebServicesOnDevices::WSD_SOAP_FAULT**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WSDGenerateFault(pszCode, pszSubCode, pszReason, pszDetail, pContext, ppFault)
+    Win32cr::LibCBridge.call C.WSDGenerateFault(pszCode, pszSubCode, pszReason, pszDetail, pContext, ppFault), "wsdapi.dll"
     {% end %}
   end
 
   def wSDGenerateFaultEx(pCode : Win32cr::Devices::WebServicesOnDevices::WSDXML_NAME*, pSubCode : Win32cr::Devices::WebServicesOnDevices::WSDXML_NAME*, pReasons : Win32cr::Devices::WebServicesOnDevices::WSD_LOCALIZED_STRING_LIST*, pszDetail : Win32cr::Foundation::PWSTR, ppFault : Win32cr::Devices::WebServicesOnDevices::WSD_SOAP_FAULT**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WSDGenerateFaultEx(pCode, pSubCode, pReasons, pszDetail, ppFault)
+    Win32cr::LibCBridge.call C.WSDGenerateFaultEx(pCode, pSubCode, pReasons, pszDetail, ppFault), "wsdapi.dll"
     {% end %}
   end
 
   def wSDUriEncode(source : Win32cr::Foundation::PWSTR, cchSource : UInt32, destOut : Win32cr::Foundation::PWSTR*, cchDestOut : UInt32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WSDUriEncode(source, cchSource, destOut, cchDestOut)
+    Win32cr::LibCBridge.call C.WSDUriEncode(source, cchSource, destOut, cchDestOut), "wsdapi.dll"
     {% end %}
   end
 
   def wSDUriDecode(source : Win32cr::Foundation::PWSTR, cchSource : UInt32, destOut : Win32cr::Foundation::PWSTR*, cchDestOut : UInt32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WSDUriDecode(source, cchSource, destOut, cchDestOut)
+    Win32cr::LibCBridge.call C.WSDUriDecode(source, cchSource, destOut, cchDestOut), "wsdapi.dll"
     {% end %}
   end
 

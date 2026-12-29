@@ -179,5 +179,515 @@
       "type": "architectures",
       "architectures": ["X64"]
     }
+  },
+  {
+    "name": "SetThreadPreferredUILanguages2",
+    "namespace": "Win32cr::Globalization",
+    "type": "function",
+    "rule": {
+      "description": "kernel32.dll does not export it",
+      "type": "dll",
+      "value": "api-ms-win-core-localization-l1-2-4"
+    }
+  },
+  {
+    "name": "RestoreThreadPreferredUILanguages",
+    "namespace": "Win32cr::Globalization",
+    "type": "function",
+    "rule": {
+      "description": "kernel32.dll does not export it",
+      "type": "dll",
+      "value": "api-ms-win-core-localization-l1-2-4"
+    }
+  },
+  {
+    "name": "CheckIsMSIXPackage",
+    "namespace": "Win32cr::Storage::Packaging::Appx",
+    "type": "function",
+    "rule": {
+      "description": "kernel32.dll does not export it",
+      "type": "dll",
+      "value": "api-ms-win-appmodel-runtime-l1-1-4"
+    }
+  },
+  {
+    "name": "GetCurrentPackageInfo3",
+    "namespace": "Win32cr::Storage::Packaging::Appx",
+    "type": "function",
+    "rule": {
+      "description": "kernel32.dll does not export it",
+      "type": "dll",
+      "value": "kernelbase"
+    }
+  },
+  {
+    "name": "CoRegisterDeviceCatalog",
+    "namespace": "Win32cr::System::Com",
+    "type": "function",
+    "rule": {
+      "description": "ole32.dll does not export it",
+      "type": "dll",
+      "value": "api-ms-win-core-com-l1-1-3"
+    }
+  },
+  {
+    "name": "CoRevokeDeviceCatalog",
+    "namespace": "Win32cr::System::Com",
+    "type": "function",
+    "rule": {
+      "description": "ole32.dll does not export it",
+      "type": "dll",
+      "value": "api-ms-win-core-com-l1-1-3"
+    }
+  },
+  {
+    "name": "GetConsoleKeyboardLayoutNameA",
+    "namespace": "Win32cr::System::Console",
+    "type": "function",
+    "rule": {
+      "description": "user32.dll does not export it",
+      "type": "dll",
+      "value": "kernel32"
+    }
+  },
+  {
+    "name": "GetConsoleKeyboardLayoutNameW",
+    "namespace": "Win32cr::System::Console",
+    "type": "function",
+    "rule": {
+      "description": "user32.dll does not export it",
+      "type": "dll",
+      "value": "kernel32"
+    }
+  },
+  {
+    "name": "GetSystemLeapSecondInformation",
+    "namespace": "Win32cr::System::SystemInformation",
+    "type": "function",
+    "rule": {
+      "description": "kernel32.dll does not export it",
+      "type": "dll",
+      "value": "api-ms-win-core-sysinfo-l1-2-5"
+    }
+  },
+  {
+    "name": "GetRuntimeAttestationReport",
+    "namespace": "Win32cr::System::SystemInformation",
+    "type": "function",
+    "rule": {
+      "description": "kernel32.dll does not export it",
+      "type": "dll",
+      "value": "api-ms-win-core-sysinfo-l1-2-8"
+    }
+  },
+  {
+    "name": "EncodeRemotePointer",
+    "namespace": "Win32cr::System::Diagnostics::Debug",
+    "type": "function",
+    "rule": {
+      "description": "Windows maps the API set to kernel32.dll, which does not export it",
+      "type": "dll",
+      "value": "kernelbase"
+    }
+  },
+  {
+    "name": "DecodeRemotePointer",
+    "namespace": "Win32cr::System::Diagnostics::Debug",
+    "type": "function",
+    "rule": {
+      "description": "Windows maps the API set to kernel32.dll, which does not export it",
+      "type": "dll",
+      "value": "kernelbase"
+    }
+  },
+  {
+    "name": "TraceConfigureLastBranchRecord",
+    "namespace": "Win32cr::System::Diagnostics::Etw",
+    "type": "function",
+    "rule": {
+      "description": "advapi32.dll does not export it",
+      "type": "dll",
+      "value": "api-ms-win-eventing-controller-l1-1-1"
+    }
+  },
+  {
+    "name": "OpenTraceFromBufferStream",
+    "namespace": "Win32cr::System::Diagnostics::Etw",
+    "type": "function",
+    "rule": {
+      "description": "advapi32.dll does not export it",
+      "type": "dll",
+      "value": "api-ms-win-eventing-consumer-l1-1-2"
+    }
+  },
+  {
+    "name": "OpenTraceFromRealTimeLogger",
+    "namespace": "Win32cr::System::Diagnostics::Etw",
+    "type": "function",
+    "rule": {
+      "description": "advapi32.dll does not export it",
+      "type": "dll",
+      "value": "api-ms-win-eventing-consumer-l1-1-2"
+    }
+  },
+  {
+    "name": "OpenTraceFromRealTimeLoggerWithAllocationOptions",
+    "namespace": "Win32cr::System::Diagnostics::Etw",
+    "type": "function",
+    "rule": {
+      "description": "advapi32.dll does not export it",
+      "type": "dll",
+      "value": "api-ms-win-eventing-consumer-l1-1-2"
+    }
+  },
+  {
+    "name": "OpenTraceFromFile",
+    "namespace": "Win32cr::System::Diagnostics::Etw",
+    "type": "function",
+    "rule": {
+      "description": "advapi32.dll does not export it",
+      "type": "dll",
+      "value": "api-ms-win-eventing-consumer-l1-1-2"
+    }
+  },
+  {
+    "name": "ProcessTraceBufferIncrementReference",
+    "namespace": "Win32cr::System::Diagnostics::Etw",
+    "type": "function",
+    "rule": {
+      "description": "advapi32.dll does not export it",
+      "type": "dll",
+      "value": "api-ms-win-eventing-consumer-l1-1-2"
+    }
+  },
+  {
+    "name": "ProcessTraceBufferDecrementReference",
+    "namespace": "Win32cr::System::Diagnostics::Etw",
+    "type": "function",
+    "rule": {
+      "description": "advapi32.dll does not export it",
+      "type": "dll",
+      "value": "api-ms-win-eventing-consumer-l1-1-2"
+    }
+  },
+  {
+    "name": "ProcessTraceAddBufferToBufferStream",
+    "namespace": "Win32cr::System::Diagnostics::Etw",
+    "type": "function",
+    "rule": {
+      "description": "advapi32.dll does not export it",
+      "type": "dll",
+      "value": "api-ms-win-eventing-consumer-l1-1-2"
+    }
+  },
+  {
+    "name": "RtlCaptureContext2",
+    "namespace": "Win32cr::System::Diagnostics::Debug",
+    "type": "function",
+    "rule": {
+      "description": "Only x64 has this function",
+      "type": "architectures",
+      "architectures": ["X64"]
+    }
+  },
+  {
+    "name": "SHGlobalCounterGetValue",
+    "namespace": "Win32cr::UI::Shell",
+    "type": "function",
+    "rule": {
+      "description": "The DLL exports it by number only",
+      "type": "export_name",
+      "value": "#632"
+    }
+  },
+  {
+    "name": "SHGlobalCounterIncrement",
+    "namespace": "Win32cr::UI::Shell",
+    "type": "function",
+    "rule": {
+      "description": "The DLL exports it by number only",
+      "type": "export_name",
+      "value": "#633"
+    }
+  },
+  {
+    "name": "SHGlobalCounterDecrement",
+    "namespace": "Win32cr::UI::Shell",
+    "type": "function",
+    "rule": {
+      "description": "The DLL exports it by number only",
+      "type": "export_name",
+      "value": "#634"
+    }
+  },
+  {
+    "name": "RouterFreeBidiResponseContainer",
+    "namespace": "Win32cr::Graphics::Printing",
+    "type": "function",
+    "rule": {
+      "description": "winspool.drv does not export it",
+      "type": "dll",
+      "value": "spoolss"
+    }
+  },
+  {
+    "name": "FindP3PPolicySymbol",
+    "namespace": "Win32cr::Networking::WinInet",
+    "type": "function",
+    "rule": {
+      "description": "The DLL exports it by number only",
+      "type": "export_name",
+      "value": "#118"
+    }
+  },
+  {
+    "name": "HttpCheckDavComplianceA",
+    "namespace": "Win32cr::Networking::WinInet",
+    "type": "function",
+    "rule": {
+      "description": "The DLL exports it by number only",
+      "type": "export_name",
+      "value": "#104"
+    }
+  },
+  {
+    "name": "HttpCheckDavComplianceW",
+    "namespace": "Win32cr::Networking::WinInet",
+    "type": "function",
+    "rule": {
+      "description": "The DLL exports it by number only",
+      "type": "export_name",
+      "value": "#105"
+    }
+  },
+  {
+    "name": "ReadGuidsForConnectedNetworks",
+    "namespace": "Win32cr::Networking::WinInet",
+    "type": "function",
+    "rule": {
+      "description": "The DLL exports it by number only",
+      "type": "export_name",
+      "value": "#401"
+    }
+  },
+  {
+    "name": "DoConnectoidsExist",
+    "namespace": "Win32cr::Networking::WinInet",
+    "type": "function",
+    "rule": {
+      "description": "The DLL exports it by number only",
+      "type": "export_name",
+      "value": "#101"
+    }
+  },
+  {
+    "name": "GetDiskInfoA",
+    "namespace": "Win32cr::Networking::WinInet",
+    "type": "function",
+    "rule": {
+      "description": "The DLL exports it by number only",
+      "type": "export_name",
+      "value": "#102"
+    }
+  },
+  {
+    "name": "PerformOperationOverUrlCacheA",
+    "namespace": "Win32cr::Networking::WinInet",
+    "type": "function",
+    "rule": {
+      "description": "The DLL exports it by number only",
+      "type": "export_name",
+      "value": "#103"
+    }
+  },
+  {
+    "name": "IsProfilesEnabled",
+    "namespace": "Win32cr::Networking::WinInet",
+    "type": "function",
+    "rule": {
+      "description": "The DLL exports it by number only",
+      "type": "export_name",
+      "value": "#112"
+    }
+  },
+  {
+    "name": "InternalInternetGetCookie",
+    "namespace": "Win32cr::Networking::WinInet",
+    "type": "function",
+    "rule": {
+      "description": "The DLL exports it by number only",
+      "type": "export_name",
+      "value": "#346"
+    }
+  },
+  {
+    "name": "ImportCookieFileA",
+    "namespace": "Win32cr::Networking::WinInet",
+    "type": "function",
+    "rule": {
+      "description": "The DLL exports it by number only",
+      "type": "export_name",
+      "value": "#108"
+    }
+  },
+  {
+    "name": "ImportCookieFileW",
+    "namespace": "Win32cr::Networking::WinInet",
+    "type": "function",
+    "rule": {
+      "description": "The DLL exports it by number only",
+      "type": "export_name",
+      "value": "#110"
+    }
+  },
+  {
+    "name": "ExportCookieFileA",
+    "namespace": "Win32cr::Networking::WinInet",
+    "type": "function",
+    "rule": {
+      "description": "The DLL exports it by number only",
+      "type": "export_name",
+      "value": "#109"
+    }
+  },
+  {
+    "name": "ExportCookieFileW",
+    "namespace": "Win32cr::Networking::WinInet",
+    "type": "function",
+    "rule": {
+      "description": "The DLL exports it by number only",
+      "type": "export_name",
+      "value": "#111"
+    }
+  },
+  {
+    "name": "IsDomainLegalCookieDomainA",
+    "namespace": "Win32cr::Networking::WinInet",
+    "type": "function",
+    "rule": {
+      "description": "The DLL exports it by number only",
+      "type": "export_name",
+      "value": "#116"
+    }
+  },
+  {
+    "name": "IsDomainLegalCookieDomainW",
+    "namespace": "Win32cr::Networking::WinInet",
+    "type": "function",
+    "rule": {
+      "description": "The DLL exports it by number only",
+      "type": "export_name",
+      "value": "#117"
+    }
+  },
+  {
+    "name": "MatchEnumTag",
+    "namespace": "Win32cr::NetworkManagement::NetShell",
+    "type": "function",
+    "rule": {
+      "description": "netsh.exe exports it, for the helper DLLs that it loads",
+      "type": "dll",
+      "value": "netsh.exe"
+    }
+  },
+  {
+    "name": "MatchToken",
+    "namespace": "Win32cr::NetworkManagement::NetShell",
+    "type": "function",
+    "rule": {
+      "description": "netsh.exe exports it, for the helper DLLs that it loads",
+      "type": "dll",
+      "value": "netsh.exe"
+    }
+  },
+  {
+    "name": "PreprocessCommand",
+    "namespace": "Win32cr::NetworkManagement::NetShell",
+    "type": "function",
+    "rule": {
+      "description": "netsh.exe exports it, for the helper DLLs that it loads",
+      "type": "dll",
+      "value": "netsh.exe"
+    }
+  },
+  {
+    "name": "PrintError",
+    "namespace": "Win32cr::NetworkManagement::NetShell",
+    "type": "function",
+    "rule": {
+      "description": "netsh.exe exports it, for the helper DLLs that it loads",
+      "type": "dll",
+      "value": "netsh.exe"
+    }
+  },
+  {
+    "name": "PrintMessageFromModule",
+    "namespace": "Win32cr::NetworkManagement::NetShell",
+    "type": "function",
+    "rule": {
+      "description": "netsh.exe exports it, for the helper DLLs that it loads",
+      "type": "dll",
+      "value": "netsh.exe"
+    }
+  },
+  {
+    "name": "PrintMessage",
+    "namespace": "Win32cr::NetworkManagement::NetShell",
+    "type": "function",
+    "rule": {
+      "description": "netsh.exe exports it, for the helper DLLs that it loads",
+      "type": "dll",
+      "value": "netsh.exe"
+    }
+  },
+  {
+    "name": "RegisterContext",
+    "namespace": "Win32cr::NetworkManagement::NetShell",
+    "type": "function",
+    "rule": {
+      "description": "netsh.exe exports it, for the helper DLLs that it loads",
+      "type": "dll",
+      "value": "netsh.exe"
+    }
+  },
+  {
+    "name": "RegisterHelper",
+    "namespace": "Win32cr::NetworkManagement::NetShell",
+    "type": "function",
+    "rule": {
+      "description": "netsh.exe exports it, for the helper DLLs that it loads",
+      "type": "dll",
+      "value": "netsh.exe"
+    }
+  },
+  {
+    "name": "IEGetWriteableLowHKCU",
+    "namespace": "Win32cr::Web::InternetExplorer",
+    "type": "function",
+    "rule": {
+      "description": "ieframe.dll exports it under another name, which iepmapi.lib also uses",
+      "type": "export_name",
+      "value": "IEGetWriteableHKCU"
+    }
+  },
+  {
+    "name": "RtlCaptureContext2",
+    "namespace": "Win32cr::System::Diagnostics::Debug",
+    "type": "function",
+    "rule": {
+      "description": "kernel32.dll does not export it",
+      "type": "dll",
+      "value": "ntdll"
+    }
+  },
+  {
+    "name": "RtlRaiseException",
+    "namespace": "Win32cr::System::Diagnostics::Debug",
+    "type": "function",
+    "rule": {
+      "description": "The ARM64 library kernel32.lib does not have it",
+      "type": "dll",
+      "value": "ntdll"
+    }
   }
 ]

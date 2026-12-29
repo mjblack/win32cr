@@ -1,5 +1,6 @@
 require "./../../foundation.cr"
 require "./../../system/com.cr"
+require "./../../libc_bridge.cr"
 
 module Win32cr::Security::Authentication::WebAuthn
   extend self
@@ -1141,253 +1142,280 @@ module Win32cr::Security::Authentication::WebAuthn
 
   def webAuthNGetApiVersionNumber : UInt32
     {% if !flag?(:docs) %}
-    C.WebAuthNGetApiVersionNumber
+    Win32cr::LibCBridge.call C.WebAuthNGetApiVersionNumber, "webauthn.dll"
     {% end %}
   end
 
   def webAuthNIsUserVerifyingPlatformAuthenticatorAvailable(pbIsUserVerifyingPlatformAuthenticatorAvailable : Win32cr::Foundation::BOOL*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WebAuthNIsUserVerifyingPlatformAuthenticatorAvailable(pbIsUserVerifyingPlatformAuthenticatorAvailable)
+    Win32cr::LibCBridge.call C.WebAuthNIsUserVerifyingPlatformAuthenticatorAvailable(pbIsUserVerifyingPlatformAuthenticatorAvailable), "webauthn.dll"
     {% end %}
   end
 
   def webAuthNAuthenticatorMakeCredential(hWnd : Win32cr::Foundation::HWND, pRpInformation : Win32cr::Security::Authentication::WebAuthn::WEBAUTHN_RP_ENTITY_INFORMATION*, pUserInformation : Win32cr::Security::Authentication::WebAuthn::WEBAUTHN_USER_ENTITY_INFORMATION*, pPubKeyCredParams : Win32cr::Security::Authentication::WebAuthn::WEBAUTHN_COSE_CREDENTIAL_PARAMETERS*, pWebAuthNClientData : Win32cr::Security::Authentication::WebAuthn::WEBAUTHN_CLIENT_DATA*, pWebAuthNMakeCredentialOptions : Win32cr::Security::Authentication::WebAuthn::WEBAUTHN_AUTHENTICATOR_MAKE_CREDENTIAL_OPTIONS*, ppWebAuthNCredentialAttestation : Win32cr::Security::Authentication::WebAuthn::WEBAUTHN_CREDENTIAL_ATTESTATION**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WebAuthNAuthenticatorMakeCredential(hWnd, pRpInformation, pUserInformation, pPubKeyCredParams, pWebAuthNClientData, pWebAuthNMakeCredentialOptions, ppWebAuthNCredentialAttestation)
+    Win32cr::LibCBridge.call C.WebAuthNAuthenticatorMakeCredential(hWnd, pRpInformation, pUserInformation, pPubKeyCredParams, pWebAuthNClientData, pWebAuthNMakeCredentialOptions, ppWebAuthNCredentialAttestation), "webauthn.dll"
     {% end %}
   end
 
   def webAuthNAuthenticatorGetAssertion(hWnd : Win32cr::Foundation::HWND, pwszRpId : Win32cr::Foundation::PWSTR, pWebAuthNClientData : Win32cr::Security::Authentication::WebAuthn::WEBAUTHN_CLIENT_DATA*, pWebAuthNGetAssertionOptions : Win32cr::Security::Authentication::WebAuthn::WEBAUTHN_AUTHENTICATOR_GET_ASSERTION_OPTIONS*, ppWebAuthNAssertion : Win32cr::Security::Authentication::WebAuthn::WEBAUTHN_ASSERTION**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WebAuthNAuthenticatorGetAssertion(hWnd, pwszRpId, pWebAuthNClientData, pWebAuthNGetAssertionOptions, ppWebAuthNAssertion)
+    Win32cr::LibCBridge.call C.WebAuthNAuthenticatorGetAssertion(hWnd, pwszRpId, pWebAuthNClientData, pWebAuthNGetAssertionOptions, ppWebAuthNAssertion), "webauthn.dll"
     {% end %}
   end
 
   def webAuthNFreeCredentialAttestation(pWebAuthNCredentialAttestation : Win32cr::Security::Authentication::WebAuthn::WEBAUTHN_CREDENTIAL_ATTESTATION*) : Void
     {% if !flag?(:docs) %}
-    C.WebAuthNFreeCredentialAttestation(pWebAuthNCredentialAttestation)
+    Win32cr::LibCBridge.call C.WebAuthNFreeCredentialAttestation(pWebAuthNCredentialAttestation), "webauthn.dll"
     {% end %}
   end
 
   def webAuthNFreeAssertion(pWebAuthNAssertion : Win32cr::Security::Authentication::WebAuthn::WEBAUTHN_ASSERTION*) : Void
     {% if !flag?(:docs) %}
-    C.WebAuthNFreeAssertion(pWebAuthNAssertion)
+    Win32cr::LibCBridge.call C.WebAuthNFreeAssertion(pWebAuthNAssertion), "webauthn.dll"
     {% end %}
   end
 
   def webAuthNGetCancellationId(pCancellationId : LibC::GUID*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WebAuthNGetCancellationId(pCancellationId)
+    Win32cr::LibCBridge.call C.WebAuthNGetCancellationId(pCancellationId), "webauthn.dll"
     {% end %}
   end
 
   def webAuthNCancelCurrentOperation(pCancellationId : LibC::GUID*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WebAuthNCancelCurrentOperation(pCancellationId)
+    Win32cr::LibCBridge.call C.WebAuthNCancelCurrentOperation(pCancellationId), "webauthn.dll"
     {% end %}
   end
 
   def webAuthNGetPlatformCredentialList(pGetCredentialsOptions : Win32cr::Security::Authentication::WebAuthn::WEBAUTHN_GET_CREDENTIALS_OPTIONS*, ppCredentialDetailsList : Win32cr::Security::Authentication::WebAuthn::WEBAUTHN_CREDENTIAL_DETAILS_LIST**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WebAuthNGetPlatformCredentialList(pGetCredentialsOptions, ppCredentialDetailsList)
+    Win32cr::LibCBridge.call C.WebAuthNGetPlatformCredentialList(pGetCredentialsOptions, ppCredentialDetailsList), "webauthn.dll"
     {% end %}
   end
 
   def webAuthNFreePlatformCredentialList(pCredentialDetailsList : Win32cr::Security::Authentication::WebAuthn::WEBAUTHN_CREDENTIAL_DETAILS_LIST*) : Void
     {% if !flag?(:docs) %}
-    C.WebAuthNFreePlatformCredentialList(pCredentialDetailsList)
+    Win32cr::LibCBridge.call C.WebAuthNFreePlatformCredentialList(pCredentialDetailsList), "webauthn.dll"
     {% end %}
   end
 
   def webAuthNDeletePlatformCredential(cbCredentialId : UInt32, pbCredentialId : UInt8*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WebAuthNDeletePlatformCredential(cbCredentialId, pbCredentialId)
+    Win32cr::LibCBridge.call C.WebAuthNDeletePlatformCredential(cbCredentialId, pbCredentialId), "webauthn.dll"
     {% end %}
   end
 
   def webAuthNGetAuthenticatorList(pWebAuthNGetAuthenticatorListOptions : Win32cr::Security::Authentication::WebAuthn::WEBAUTHN_AUTHENTICATOR_DETAILS_OPTIONS*, ppAuthenticatorDetailsList : Win32cr::Security::Authentication::WebAuthn::WEBAUTHN_AUTHENTICATOR_DETAILS_LIST**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WebAuthNGetAuthenticatorList(pWebAuthNGetAuthenticatorListOptions, ppAuthenticatorDetailsList)
+    Win32cr::LibCBridge.call C.WebAuthNGetAuthenticatorList(pWebAuthNGetAuthenticatorListOptions, ppAuthenticatorDetailsList), "webauthn.dll"
     {% end %}
   end
 
   def webAuthNFreeAuthenticatorList(pAuthenticatorDetailsList : Win32cr::Security::Authentication::WebAuthn::WEBAUTHN_AUTHENTICATOR_DETAILS_LIST*) : Void
     {% if !flag?(:docs) %}
-    C.WebAuthNFreeAuthenticatorList(pAuthenticatorDetailsList)
+    Win32cr::LibCBridge.call C.WebAuthNFreeAuthenticatorList(pAuthenticatorDetailsList), "webauthn.dll"
     {% end %}
   end
 
   def webAuthNGetErrorName(hr : Win32cr::Foundation::HRESULT) : Win32cr::Foundation::PWSTR
     {% if !flag?(:docs) %}
-    C.WebAuthNGetErrorName(hr)
+    Win32cr::LibCBridge.call C.WebAuthNGetErrorName(hr), "webauthn.dll"
     {% end %}
   end
 
   def webAuthNGetW3CExceptionDOMError(hr : Win32cr::Foundation::HRESULT) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WebAuthNGetW3CExceptionDOMError(hr)
+    Win32cr::LibCBridge.call C.WebAuthNGetW3CExceptionDOMError(hr), "webauthn.dll"
     {% end %}
   end
 
+  # Loaded from `webauthn.dll` at runtime: there is no import library for it.
   def webAuthNPluginGetAuthenticatorState(rclsid : LibC::GUID*, pluginAuthenticatorState : Win32cr::Security::Authentication::WebAuthn::AUTHENTICATOR_STATE*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WebAuthNPluginGetAuthenticatorState(rclsid, pluginAuthenticatorState)
+    Win32cr::LibCBridge.call C.WebAuthNPluginGetAuthenticatorState(rclsid, pluginAuthenticatorState), "webauthn.dll", link: false
     {% end %}
   end
 
+  # Loaded from `webauthn.dll` at runtime: there is no import library for it.
   def webAuthNPluginAddAuthenticator(pPluginAddAuthenticatorOptions : Win32cr::Security::Authentication::WebAuthn::WEBAUTHN_PLUGIN_ADD_AUTHENTICATOR_OPTIONS*, ppPluginAddAuthenticatorResponse : Win32cr::Security::Authentication::WebAuthn::WEBAUTHN_PLUGIN_ADD_AUTHENTICATOR_RESPONSE**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WebAuthNPluginAddAuthenticator(pPluginAddAuthenticatorOptions, ppPluginAddAuthenticatorResponse)
+    Win32cr::LibCBridge.call C.WebAuthNPluginAddAuthenticator(pPluginAddAuthenticatorOptions, ppPluginAddAuthenticatorResponse), "webauthn.dll", link: false
     {% end %}
   end
 
+  # Loaded from `webauthn.dll` at runtime: there is no import library for it.
   def webAuthNPluginAddAuthenticator2(pPluginAddAuthenticatorOptions : Win32cr::Security::Authentication::WebAuthn::WEBAUTHN_PLUGIN_ADD_AUTHENTICATOR_OPTIONS_2*, ppPluginAddAuthenticatorResponse : Win32cr::Security::Authentication::WebAuthn::WEBAUTHN_PLUGIN_ADD_AUTHENTICATOR_RESPONSE**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WebAuthNPluginAddAuthenticator2(pPluginAddAuthenticatorOptions, ppPluginAddAuthenticatorResponse)
+    Win32cr::LibCBridge.call C.WebAuthNPluginAddAuthenticator2(pPluginAddAuthenticatorOptions, ppPluginAddAuthenticatorResponse), "webauthn.dll", link: false
     {% end %}
   end
 
+  # Loaded from `webauthn.dll` at runtime: there is no import library for it.
   def webAuthNPluginFreeAddAuthenticatorResponse(pPluginAddAuthenticatorResponse : Win32cr::Security::Authentication::WebAuthn::WEBAUTHN_PLUGIN_ADD_AUTHENTICATOR_RESPONSE*) : Void
     {% if !flag?(:docs) %}
-    C.WebAuthNPluginFreeAddAuthenticatorResponse(pPluginAddAuthenticatorResponse)
+    Win32cr::LibCBridge.call C.WebAuthNPluginFreeAddAuthenticatorResponse(pPluginAddAuthenticatorResponse), "webauthn.dll", link: false
     {% end %}
   end
 
+  # Loaded from `webauthn.dll` at runtime: there is no import library for it.
   def webAuthNPluginRemoveAuthenticator(rclsid : LibC::GUID*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WebAuthNPluginRemoveAuthenticator(rclsid)
+    Win32cr::LibCBridge.call C.WebAuthNPluginRemoveAuthenticator(rclsid), "webauthn.dll", link: false
     {% end %}
   end
 
+  # Loaded from `webauthn.dll` at runtime: there is no import library for it.
   def webAuthNPluginUpdateAuthenticatorDetails(pPluginUpdateAuthenticatorDetails : Win32cr::Security::Authentication::WebAuthn::WEBAUTHN_PLUGIN_UPDATE_AUTHENTICATOR_DETAILS*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WebAuthNPluginUpdateAuthenticatorDetails(pPluginUpdateAuthenticatorDetails)
+    Win32cr::LibCBridge.call C.WebAuthNPluginUpdateAuthenticatorDetails(pPluginUpdateAuthenticatorDetails), "webauthn.dll", link: false
     {% end %}
   end
 
+  # Loaded from `webauthn.dll` at runtime: there is no import library for it.
   def webAuthNPluginUpdateAuthenticatorDetails2(pPluginUpdateAuthenticatorDetails : Win32cr::Security::Authentication::WebAuthn::WEBAUTHN_PLUGIN_UPDATE_AUTHENTICATOR_DETAILS_2*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WebAuthNPluginUpdateAuthenticatorDetails2(pPluginUpdateAuthenticatorDetails)
+    Win32cr::LibCBridge.call C.WebAuthNPluginUpdateAuthenticatorDetails2(pPluginUpdateAuthenticatorDetails), "webauthn.dll", link: false
     {% end %}
   end
 
+  # Loaded from `webauthn.dll` at runtime: there is no import library for it.
   def webAuthNPluginAuthenticatorAddCredentials(rclsid : LibC::GUID*, cCredentialDetails : UInt32, pCredentialDetails : Win32cr::Security::Authentication::WebAuthn::WEBAUTHN_PLUGIN_CREDENTIAL_DETAILS*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WebAuthNPluginAuthenticatorAddCredentials(rclsid, cCredentialDetails, pCredentialDetails)
+    Win32cr::LibCBridge.call C.WebAuthNPluginAuthenticatorAddCredentials(rclsid, cCredentialDetails, pCredentialDetails), "webauthn.dll", link: false
     {% end %}
   end
 
+  # Loaded from `webauthn.dll` at runtime: there is no import library for it.
   def webAuthNPluginAuthenticatorRemoveCredentials(rclsid : LibC::GUID*, cCredentialDetails : UInt32, pCredentialDetails : Win32cr::Security::Authentication::WebAuthn::WEBAUTHN_PLUGIN_CREDENTIAL_DETAILS*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WebAuthNPluginAuthenticatorRemoveCredentials(rclsid, cCredentialDetails, pCredentialDetails)
+    Win32cr::LibCBridge.call C.WebAuthNPluginAuthenticatorRemoveCredentials(rclsid, cCredentialDetails, pCredentialDetails), "webauthn.dll", link: false
     {% end %}
   end
 
+  # Loaded from `webauthn.dll` at runtime: there is no import library for it.
   def webAuthNPluginAuthenticatorRemoveAllCredentials(rclsid : LibC::GUID*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WebAuthNPluginAuthenticatorRemoveAllCredentials(rclsid)
+    Win32cr::LibCBridge.call C.WebAuthNPluginAuthenticatorRemoveAllCredentials(rclsid), "webauthn.dll", link: false
     {% end %}
   end
 
+  # Loaded from `webauthn.dll` at runtime: there is no import library for it.
   def webAuthNPluginAuthenticatorGetAllCredentials(rclsid : LibC::GUID*, pcCredentialDetails : UInt32*, ppCredentialDetailsArray : Win32cr::Security::Authentication::WebAuthn::WEBAUTHN_PLUGIN_CREDENTIAL_DETAILS**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WebAuthNPluginAuthenticatorGetAllCredentials(rclsid, pcCredentialDetails, ppCredentialDetailsArray)
+    Win32cr::LibCBridge.call C.WebAuthNPluginAuthenticatorGetAllCredentials(rclsid, pcCredentialDetails, ppCredentialDetailsArray), "webauthn.dll", link: false
     {% end %}
   end
 
+  # Loaded from `webauthn.dll` at runtime: there is no import library for it.
   def webAuthNPluginAuthenticatorFreeCredentialDetailsArray(cCredentialDetails : UInt32, pCredentialDetailsArray : Win32cr::Security::Authentication::WebAuthn::WEBAUTHN_PLUGIN_CREDENTIAL_DETAILS*) : Void
     {% if !flag?(:docs) %}
-    C.WebAuthNPluginAuthenticatorFreeCredentialDetailsArray(cCredentialDetails, pCredentialDetailsArray)
+    Win32cr::LibCBridge.call C.WebAuthNPluginAuthenticatorFreeCredentialDetailsArray(cCredentialDetails, pCredentialDetailsArray), "webauthn.dll", link: false
     {% end %}
   end
 
+  # Loaded from `webauthn.dll` at runtime: there is no import library for it.
   def webAuthNPluginPerformUserVerification(pPluginUserVerification : Win32cr::Security::Authentication::WebAuthn::WEBAUTHN_PLUGIN_USER_VERIFICATION_REQUEST*, pcbResponse : UInt32*, ppbResponse : UInt8**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WebAuthNPluginPerformUserVerification(pPluginUserVerification, pcbResponse, ppbResponse)
+    Win32cr::LibCBridge.call C.WebAuthNPluginPerformUserVerification(pPluginUserVerification, pcbResponse, ppbResponse), "webauthn.dll", link: false
     {% end %}
   end
 
+  # Loaded from `webauthn.dll` at runtime: there is no import library for it.
   def webAuthNPluginPerformUserVerification2(pPluginUserVerification : Win32cr::Security::Authentication::WebAuthn::WEBAUTHN_PLUGIN_USER_VERIFICATION_REQUEST_2*, pcbResponse : UInt32*, ppbResponse : UInt8**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WebAuthNPluginPerformUserVerification2(pPluginUserVerification, pcbResponse, ppbResponse)
+    Win32cr::LibCBridge.call C.WebAuthNPluginPerformUserVerification2(pPluginUserVerification, pcbResponse, ppbResponse), "webauthn.dll", link: false
     {% end %}
   end
 
+  # Loaded from `webauthn.dll` at runtime: there is no import library for it.
   def webAuthNPluginFreeUserVerificationResponse(ppbResponse : UInt8*) : Void
     {% if !flag?(:docs) %}
-    C.WebAuthNPluginFreeUserVerificationResponse(ppbResponse)
+    Win32cr::LibCBridge.call C.WebAuthNPluginFreeUserVerificationResponse(ppbResponse), "webauthn.dll", link: false
     {% end %}
   end
 
+  # Loaded from `webauthn.dll` at runtime: there is no import library for it.
   def webAuthNPluginGetUserVerificationCount(rclsid : LibC::GUID*, pdwVerificationCount : UInt32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WebAuthNPluginGetUserVerificationCount(rclsid, pdwVerificationCount)
+    Win32cr::LibCBridge.call C.WebAuthNPluginGetUserVerificationCount(rclsid, pdwVerificationCount), "webauthn.dll", link: false
     {% end %}
   end
 
+  # Loaded from `webauthn.dll` at runtime: there is no import library for it.
   def webAuthNPluginGetUserVerificationPublicKey(rclsid : LibC::GUID*, pcbPublicKey : UInt32*, ppbPublicKey : UInt8**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WebAuthNPluginGetUserVerificationPublicKey(rclsid, pcbPublicKey, ppbPublicKey)
+    Win32cr::LibCBridge.call C.WebAuthNPluginGetUserVerificationPublicKey(rclsid, pcbPublicKey, ppbPublicKey), "webauthn.dll", link: false
     {% end %}
   end
 
+  # Loaded from `webauthn.dll` at runtime: there is no import library for it.
   def webAuthNPluginGetOperationSigningPublicKey(rclsid : LibC::GUID*, pcbOpSignPubKey : UInt32*, ppbOpSignPubKey : UInt8**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WebAuthNPluginGetOperationSigningPublicKey(rclsid, pcbOpSignPubKey, ppbOpSignPubKey)
+    Win32cr::LibCBridge.call C.WebAuthNPluginGetOperationSigningPublicKey(rclsid, pcbOpSignPubKey, ppbOpSignPubKey), "webauthn.dll", link: false
     {% end %}
   end
 
+  # Loaded from `webauthn.dll` at runtime: there is no import library for it.
   def webAuthNPluginFreePublicKeyResponse(pbOpSignPubKey : UInt8*) : Void
     {% if !flag?(:docs) %}
-    C.WebAuthNPluginFreePublicKeyResponse(pbOpSignPubKey)
+    Win32cr::LibCBridge.call C.WebAuthNPluginFreePublicKeyResponse(pbOpSignPubKey), "webauthn.dll", link: false
     {% end %}
   end
 
+  # Loaded from `webauthn.dll` at runtime: there is no import library for it.
   def webAuthNEncodeMakeCredentialResponse(pCredentialAttestation : Win32cr::Security::Authentication::WebAuthn::WEBAUTHN_CREDENTIAL_ATTESTATION*, pcbResp : UInt32*, ppbResp : UInt8**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WebAuthNEncodeMakeCredentialResponse(pCredentialAttestation, pcbResp, ppbResp)
+    Win32cr::LibCBridge.call C.WebAuthNEncodeMakeCredentialResponse(pCredentialAttestation, pcbResp, ppbResp), "webauthn.dll", link: false
     {% end %}
   end
 
+  # Loaded from `webauthn.dll` at runtime: there is no import library for it.
   def webAuthNDecodeMakeCredentialRequest(cbEncoded : UInt32, pbEncoded : UInt8*, ppMakeCredentialRequest : Win32cr::Security::Authentication::WebAuthn::WEBAUTHN_CTAPCBOR_MAKE_CREDENTIAL_REQUEST**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WebAuthNDecodeMakeCredentialRequest(cbEncoded, pbEncoded, ppMakeCredentialRequest)
+    Win32cr::LibCBridge.call C.WebAuthNDecodeMakeCredentialRequest(cbEncoded, pbEncoded, ppMakeCredentialRequest), "webauthn.dll", link: false
     {% end %}
   end
 
+  # Loaded from `webauthn.dll` at runtime: there is no import library for it.
   def webAuthNFreeDecodedMakeCredentialRequest(pMakeCredentialRequest : Win32cr::Security::Authentication::WebAuthn::WEBAUTHN_CTAPCBOR_MAKE_CREDENTIAL_REQUEST*) : Void
     {% if !flag?(:docs) %}
-    C.WebAuthNFreeDecodedMakeCredentialRequest(pMakeCredentialRequest)
+    Win32cr::LibCBridge.call C.WebAuthNFreeDecodedMakeCredentialRequest(pMakeCredentialRequest), "webauthn.dll", link: false
     {% end %}
   end
 
+  # Loaded from `webauthn.dll` at runtime: there is no import library for it.
   def webAuthNDecodeGetAssertionRequest(cbEncoded : UInt32, pbEncoded : UInt8*, ppGetAssertionRequest : Win32cr::Security::Authentication::WebAuthn::WEBAUTHN_CTAPCBOR_GET_ASSERTION_REQUEST**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WebAuthNDecodeGetAssertionRequest(cbEncoded, pbEncoded, ppGetAssertionRequest)
+    Win32cr::LibCBridge.call C.WebAuthNDecodeGetAssertionRequest(cbEncoded, pbEncoded, ppGetAssertionRequest), "webauthn.dll", link: false
     {% end %}
   end
 
+  # Loaded from `webauthn.dll` at runtime: there is no import library for it.
   def webAuthNFreeDecodedGetAssertionRequest(pGetAssertionRequest : Win32cr::Security::Authentication::WebAuthn::WEBAUTHN_CTAPCBOR_GET_ASSERTION_REQUEST*) : Void
     {% if !flag?(:docs) %}
-    C.WebAuthNFreeDecodedGetAssertionRequest(pGetAssertionRequest)
+    Win32cr::LibCBridge.call C.WebAuthNFreeDecodedGetAssertionRequest(pGetAssertionRequest), "webauthn.dll", link: false
     {% end %}
   end
 
+  # Loaded from `webauthn.dll` at runtime: there is no import library for it.
   def webAuthNEncodeGetAssertionResponse(pGetAssertionResponse : Win32cr::Security::Authentication::WebAuthn::WEBAUTHN_CTAPCBOR_GET_ASSERTION_RESPONSE*, pcbResp : UInt32*, ppbResp : UInt8**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WebAuthNEncodeGetAssertionResponse(pGetAssertionResponse, pcbResp, ppbResp)
+    Win32cr::LibCBridge.call C.WebAuthNEncodeGetAssertionResponse(pGetAssertionResponse, pcbResp, ppbResp), "webauthn.dll", link: false
     {% end %}
   end
 
+  # Loaded from `webauthn.dll` at runtime: there is no import library for it.
   def webAuthNPluginRegisterStatusChangeCallback(callback : Win32cr::Security::Authentication::WebAuthn::WEBAUTHN_PLUGIN_STATUS_CHANGE_CALLBACK, context : Void*, rclsid : LibC::GUID*, pdwRegister : UInt32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WebAuthNPluginRegisterStatusChangeCallback(callback, context, rclsid, pdwRegister)
+    Win32cr::LibCBridge.call C.WebAuthNPluginRegisterStatusChangeCallback(callback, context, rclsid, pdwRegister), "webauthn.dll", link: false
     {% end %}
   end
 
+  # Loaded from `webauthn.dll` at runtime: there is no import library for it.
   def webAuthNPluginUnregisterStatusChangeCallback(pdwRegister : UInt32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WebAuthNPluginUnregisterStatusChangeCallback(pdwRegister)
+    Win32cr::LibCBridge.call C.WebAuthNPluginUnregisterStatusChangeCallback(pdwRegister), "webauthn.dll", link: false
     {% end %}
   end
 
@@ -1439,86 +1467,59 @@ module Win32cr::Security::Authentication::WebAuthn
     # :nodoc:
     fun WebAuthNGetW3CExceptionDOMError(hr : Win32cr::Foundation::HRESULT) : Win32cr::Foundation::HRESULT
 
-    # :nodoc:
-    fun WebAuthNPluginGetAuthenticatorState(rclsid : LibC::GUID*, pluginAuthenticatorState : Win32cr::Security::Authentication::WebAuthn::AUTHENTICATOR_STATE*) : Win32cr::Foundation::HRESULT
+    # WebAuthNPluginGetAuthenticatorState is loaded from webauthn.dll at runtime; there is no import library for it.
 
-    # :nodoc:
-    fun WebAuthNPluginAddAuthenticator(pPluginAddAuthenticatorOptions : Win32cr::Security::Authentication::WebAuthn::WEBAUTHN_PLUGIN_ADD_AUTHENTICATOR_OPTIONS*, ppPluginAddAuthenticatorResponse : Win32cr::Security::Authentication::WebAuthn::WEBAUTHN_PLUGIN_ADD_AUTHENTICATOR_RESPONSE**) : Win32cr::Foundation::HRESULT
+    # WebAuthNPluginAddAuthenticator is loaded from webauthn.dll at runtime; there is no import library for it.
 
-    # :nodoc:
-    fun WebAuthNPluginAddAuthenticator2(pPluginAddAuthenticatorOptions : Win32cr::Security::Authentication::WebAuthn::WEBAUTHN_PLUGIN_ADD_AUTHENTICATOR_OPTIONS_2*, ppPluginAddAuthenticatorResponse : Win32cr::Security::Authentication::WebAuthn::WEBAUTHN_PLUGIN_ADD_AUTHENTICATOR_RESPONSE**) : Win32cr::Foundation::HRESULT
+    # WebAuthNPluginAddAuthenticator2 is loaded from webauthn.dll at runtime; there is no import library for it.
 
-    # :nodoc:
-    fun WebAuthNPluginFreeAddAuthenticatorResponse(pPluginAddAuthenticatorResponse : Win32cr::Security::Authentication::WebAuthn::WEBAUTHN_PLUGIN_ADD_AUTHENTICATOR_RESPONSE*) : Void
+    # WebAuthNPluginFreeAddAuthenticatorResponse is loaded from webauthn.dll at runtime; there is no import library for it.
 
-    # :nodoc:
-    fun WebAuthNPluginRemoveAuthenticator(rclsid : LibC::GUID*) : Win32cr::Foundation::HRESULT
+    # WebAuthNPluginRemoveAuthenticator is loaded from webauthn.dll at runtime; there is no import library for it.
 
-    # :nodoc:
-    fun WebAuthNPluginUpdateAuthenticatorDetails(pPluginUpdateAuthenticatorDetails : Win32cr::Security::Authentication::WebAuthn::WEBAUTHN_PLUGIN_UPDATE_AUTHENTICATOR_DETAILS*) : Win32cr::Foundation::HRESULT
+    # WebAuthNPluginUpdateAuthenticatorDetails is loaded from webauthn.dll at runtime; there is no import library for it.
 
-    # :nodoc:
-    fun WebAuthNPluginUpdateAuthenticatorDetails2(pPluginUpdateAuthenticatorDetails : Win32cr::Security::Authentication::WebAuthn::WEBAUTHN_PLUGIN_UPDATE_AUTHENTICATOR_DETAILS_2*) : Win32cr::Foundation::HRESULT
+    # WebAuthNPluginUpdateAuthenticatorDetails2 is loaded from webauthn.dll at runtime; there is no import library for it.
 
-    # :nodoc:
-    fun WebAuthNPluginAuthenticatorAddCredentials(rclsid : LibC::GUID*, cCredentialDetails : UInt32, pCredentialDetails : Win32cr::Security::Authentication::WebAuthn::WEBAUTHN_PLUGIN_CREDENTIAL_DETAILS*) : Win32cr::Foundation::HRESULT
+    # WebAuthNPluginAuthenticatorAddCredentials is loaded from webauthn.dll at runtime; there is no import library for it.
 
-    # :nodoc:
-    fun WebAuthNPluginAuthenticatorRemoveCredentials(rclsid : LibC::GUID*, cCredentialDetails : UInt32, pCredentialDetails : Win32cr::Security::Authentication::WebAuthn::WEBAUTHN_PLUGIN_CREDENTIAL_DETAILS*) : Win32cr::Foundation::HRESULT
+    # WebAuthNPluginAuthenticatorRemoveCredentials is loaded from webauthn.dll at runtime; there is no import library for it.
 
-    # :nodoc:
-    fun WebAuthNPluginAuthenticatorRemoveAllCredentials(rclsid : LibC::GUID*) : Win32cr::Foundation::HRESULT
+    # WebAuthNPluginAuthenticatorRemoveAllCredentials is loaded from webauthn.dll at runtime; there is no import library for it.
 
-    # :nodoc:
-    fun WebAuthNPluginAuthenticatorGetAllCredentials(rclsid : LibC::GUID*, pcCredentialDetails : UInt32*, ppCredentialDetailsArray : Win32cr::Security::Authentication::WebAuthn::WEBAUTHN_PLUGIN_CREDENTIAL_DETAILS**) : Win32cr::Foundation::HRESULT
+    # WebAuthNPluginAuthenticatorGetAllCredentials is loaded from webauthn.dll at runtime; there is no import library for it.
 
-    # :nodoc:
-    fun WebAuthNPluginAuthenticatorFreeCredentialDetailsArray(cCredentialDetails : UInt32, pCredentialDetailsArray : Win32cr::Security::Authentication::WebAuthn::WEBAUTHN_PLUGIN_CREDENTIAL_DETAILS*) : Void
+    # WebAuthNPluginAuthenticatorFreeCredentialDetailsArray is loaded from webauthn.dll at runtime; there is no import library for it.
 
-    # :nodoc:
-    fun WebAuthNPluginPerformUserVerification(pPluginUserVerification : Win32cr::Security::Authentication::WebAuthn::WEBAUTHN_PLUGIN_USER_VERIFICATION_REQUEST*, pcbResponse : UInt32*, ppbResponse : UInt8**) : Win32cr::Foundation::HRESULT
+    # WebAuthNPluginPerformUserVerification is loaded from webauthn.dll at runtime; there is no import library for it.
 
-    # :nodoc:
-    fun WebAuthNPluginPerformUserVerification2(pPluginUserVerification : Win32cr::Security::Authentication::WebAuthn::WEBAUTHN_PLUGIN_USER_VERIFICATION_REQUEST_2*, pcbResponse : UInt32*, ppbResponse : UInt8**) : Win32cr::Foundation::HRESULT
+    # WebAuthNPluginPerformUserVerification2 is loaded from webauthn.dll at runtime; there is no import library for it.
 
-    # :nodoc:
-    fun WebAuthNPluginFreeUserVerificationResponse(ppbResponse : UInt8*) : Void
+    # WebAuthNPluginFreeUserVerificationResponse is loaded from webauthn.dll at runtime; there is no import library for it.
 
-    # :nodoc:
-    fun WebAuthNPluginGetUserVerificationCount(rclsid : LibC::GUID*, pdwVerificationCount : UInt32*) : Win32cr::Foundation::HRESULT
+    # WebAuthNPluginGetUserVerificationCount is loaded from webauthn.dll at runtime; there is no import library for it.
 
-    # :nodoc:
-    fun WebAuthNPluginGetUserVerificationPublicKey(rclsid : LibC::GUID*, pcbPublicKey : UInt32*, ppbPublicKey : UInt8**) : Win32cr::Foundation::HRESULT
+    # WebAuthNPluginGetUserVerificationPublicKey is loaded from webauthn.dll at runtime; there is no import library for it.
 
-    # :nodoc:
-    fun WebAuthNPluginGetOperationSigningPublicKey(rclsid : LibC::GUID*, pcbOpSignPubKey : UInt32*, ppbOpSignPubKey : UInt8**) : Win32cr::Foundation::HRESULT
+    # WebAuthNPluginGetOperationSigningPublicKey is loaded from webauthn.dll at runtime; there is no import library for it.
 
-    # :nodoc:
-    fun WebAuthNPluginFreePublicKeyResponse(pbOpSignPubKey : UInt8*) : Void
+    # WebAuthNPluginFreePublicKeyResponse is loaded from webauthn.dll at runtime; there is no import library for it.
 
-    # :nodoc:
-    fun WebAuthNEncodeMakeCredentialResponse(pCredentialAttestation : Win32cr::Security::Authentication::WebAuthn::WEBAUTHN_CREDENTIAL_ATTESTATION*, pcbResp : UInt32*, ppbResp : UInt8**) : Win32cr::Foundation::HRESULT
+    # WebAuthNEncodeMakeCredentialResponse is loaded from webauthn.dll at runtime; there is no import library for it.
 
-    # :nodoc:
-    fun WebAuthNDecodeMakeCredentialRequest(cbEncoded : UInt32, pbEncoded : UInt8*, ppMakeCredentialRequest : Win32cr::Security::Authentication::WebAuthn::WEBAUTHN_CTAPCBOR_MAKE_CREDENTIAL_REQUEST**) : Win32cr::Foundation::HRESULT
+    # WebAuthNDecodeMakeCredentialRequest is loaded from webauthn.dll at runtime; there is no import library for it.
 
-    # :nodoc:
-    fun WebAuthNFreeDecodedMakeCredentialRequest(pMakeCredentialRequest : Win32cr::Security::Authentication::WebAuthn::WEBAUTHN_CTAPCBOR_MAKE_CREDENTIAL_REQUEST*) : Void
+    # WebAuthNFreeDecodedMakeCredentialRequest is loaded from webauthn.dll at runtime; there is no import library for it.
 
-    # :nodoc:
-    fun WebAuthNDecodeGetAssertionRequest(cbEncoded : UInt32, pbEncoded : UInt8*, ppGetAssertionRequest : Win32cr::Security::Authentication::WebAuthn::WEBAUTHN_CTAPCBOR_GET_ASSERTION_REQUEST**) : Win32cr::Foundation::HRESULT
+    # WebAuthNDecodeGetAssertionRequest is loaded from webauthn.dll at runtime; there is no import library for it.
 
-    # :nodoc:
-    fun WebAuthNFreeDecodedGetAssertionRequest(pGetAssertionRequest : Win32cr::Security::Authentication::WebAuthn::WEBAUTHN_CTAPCBOR_GET_ASSERTION_REQUEST*) : Void
+    # WebAuthNFreeDecodedGetAssertionRequest is loaded from webauthn.dll at runtime; there is no import library for it.
 
-    # :nodoc:
-    fun WebAuthNEncodeGetAssertionResponse(pGetAssertionResponse : Win32cr::Security::Authentication::WebAuthn::WEBAUTHN_CTAPCBOR_GET_ASSERTION_RESPONSE*, pcbResp : UInt32*, ppbResp : UInt8**) : Win32cr::Foundation::HRESULT
+    # WebAuthNEncodeGetAssertionResponse is loaded from webauthn.dll at runtime; there is no import library for it.
 
-    # :nodoc:
-    fun WebAuthNPluginRegisterStatusChangeCallback(callback : Win32cr::Security::Authentication::WebAuthn::WEBAUTHN_PLUGIN_STATUS_CHANGE_CALLBACK, context : Void*, rclsid : LibC::GUID*, pdwRegister : UInt32*) : Win32cr::Foundation::HRESULT
+    # WebAuthNPluginRegisterStatusChangeCallback is loaded from webauthn.dll at runtime; there is no import library for it.
 
-    # :nodoc:
-    fun WebAuthNPluginUnregisterStatusChangeCallback(pdwRegister : UInt32*) : Win32cr::Foundation::HRESULT
+    # WebAuthNPluginUnregisterStatusChangeCallback is loaded from webauthn.dll at runtime; there is no import library for it.
 
   end
   {% end %}

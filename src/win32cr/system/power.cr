@@ -2,6 +2,7 @@ require "./../foundation.cr"
 require "./../ui/windows_and_messaging.cr"
 require "./registry.cr"
 require "./threading.cr"
+require "./../libc_bridge.cr"
 
 module Win32cr::System::Power
   extend self
@@ -1562,607 +1563,607 @@ module Win32cr::System::Power
 
   def callNtPowerInformation(information_level : Win32cr::System::Power::POWER_INFORMATION_LEVEL, input_buffer : Void*, input_buffer_length : UInt32, output_buffer : Void*, output_buffer_length : UInt32) : Win32cr::Foundation::NTSTATUS
     {% if !flag?(:docs) %}
-    C.CallNtPowerInformation(information_level, input_buffer, input_buffer_length, output_buffer, output_buffer_length)
+    Win32cr::LibCBridge.call C.CallNtPowerInformation(information_level, input_buffer, input_buffer_length, output_buffer, output_buffer_length), "powrprof.dll"
     {% end %}
   end
 
   def getPwrCapabilities(lpspc : Win32cr::System::Power::SYSTEM_POWER_CAPABILITIES*) : Win32cr::Foundation::BOOLEAN
     {% if !flag?(:docs) %}
-    C.GetPwrCapabilities(lpspc)
+    Win32cr::LibCBridge.call C.GetPwrCapabilities(lpspc), "powrprof.dll"
     {% end %}
   end
 
   def powerDeterminePlatformRoleEx(version : Win32cr::System::Power::POWER_PLATFORM_ROLE_VERSION) : Win32cr::System::Power::POWER_PLATFORM_ROLE
     {% if !flag?(:docs) %}
-    C.PowerDeterminePlatformRoleEx(version)
+    Win32cr::LibCBridge.call C.PowerDeterminePlatformRoleEx(version), "powrprof.dll"
     {% end %}
   end
 
   def powerRegisterSuspendResumeNotification(flags : Win32cr::UI::WindowsAndMessaging::REGISTER_NOTIFICATION_FLAGS, recipient : Win32cr::Foundation::HANDLE, registration_handle : Void**) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.PowerRegisterSuspendResumeNotification(flags, recipient, registration_handle)
+    Win32cr::LibCBridge.call C.PowerRegisterSuspendResumeNotification(flags, recipient, registration_handle), "powrprof.dll"
     {% end %}
   end
 
   def powerUnregisterSuspendResumeNotification(registration_handle : Win32cr::System::Power::HPOWERNOTIFY) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.PowerUnregisterSuspendResumeNotification(registration_handle)
+    Win32cr::LibCBridge.call C.PowerUnregisterSuspendResumeNotification(registration_handle), "powrprof.dll"
     {% end %}
   end
 
   def powerReadACValue(root_power_key : Win32cr::System::Registry::HKEY, scheme_guid : LibC::GUID*, sub_group_of_power_settings_guid : LibC::GUID*, power_setting_guid : LibC::GUID*, type__ : UInt32*, buffer : UInt8*, buffer_size : UInt32*) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.PowerReadACValue(root_power_key, scheme_guid, sub_group_of_power_settings_guid, power_setting_guid, type__, buffer, buffer_size)
+    Win32cr::LibCBridge.call C.PowerReadACValue(root_power_key, scheme_guid, sub_group_of_power_settings_guid, power_setting_guid, type__, buffer, buffer_size), "powrprof.dll"
     {% end %}
   end
 
   def powerReadDCValue(root_power_key : Win32cr::System::Registry::HKEY, scheme_guid : LibC::GUID*, sub_group_of_power_settings_guid : LibC::GUID*, power_setting_guid : LibC::GUID*, type__ : UInt32*, buffer : UInt8*, buffer_size : UInt32*) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.PowerReadDCValue(root_power_key, scheme_guid, sub_group_of_power_settings_guid, power_setting_guid, type__, buffer, buffer_size)
+    Win32cr::LibCBridge.call C.PowerReadDCValue(root_power_key, scheme_guid, sub_group_of_power_settings_guid, power_setting_guid, type__, buffer, buffer_size), "powrprof.dll"
     {% end %}
   end
 
   def powerWriteACValueIndex(root_power_key : Win32cr::System::Registry::HKEY, scheme_guid : LibC::GUID*, sub_group_of_power_settings_guid : LibC::GUID*, power_setting_guid : LibC::GUID*, ac_value_index : UInt32) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.PowerWriteACValueIndex(root_power_key, scheme_guid, sub_group_of_power_settings_guid, power_setting_guid, ac_value_index)
+    Win32cr::LibCBridge.call C.PowerWriteACValueIndex(root_power_key, scheme_guid, sub_group_of_power_settings_guid, power_setting_guid, ac_value_index), "powrprof.dll"
     {% end %}
   end
 
   def powerWriteDCValueIndex(root_power_key : Win32cr::System::Registry::HKEY, scheme_guid : LibC::GUID*, sub_group_of_power_settings_guid : LibC::GUID*, power_setting_guid : LibC::GUID*, dc_value_index : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.PowerWriteDCValueIndex(root_power_key, scheme_guid, sub_group_of_power_settings_guid, power_setting_guid, dc_value_index)
+    Win32cr::LibCBridge.call C.PowerWriteDCValueIndex(root_power_key, scheme_guid, sub_group_of_power_settings_guid, power_setting_guid, dc_value_index), "powrprof.dll"
     {% end %}
   end
 
   def powerGetActiveScheme(user_root_power_key : Win32cr::System::Registry::HKEY, active_policy_guid : LibC::GUID**) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.PowerGetActiveScheme(user_root_power_key, active_policy_guid)
+    Win32cr::LibCBridge.call C.PowerGetActiveScheme(user_root_power_key, active_policy_guid), "powrprof.dll"
     {% end %}
   end
 
   def powerSetActiveScheme(user_root_power_key : Win32cr::System::Registry::HKEY, scheme_guid : LibC::GUID*) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.PowerSetActiveScheme(user_root_power_key, scheme_guid)
+    Win32cr::LibCBridge.call C.PowerSetActiveScheme(user_root_power_key, scheme_guid), "powrprof.dll"
     {% end %}
   end
 
   def powerSettingRegisterNotification(setting_guid : LibC::GUID*, flags : Win32cr::UI::WindowsAndMessaging::REGISTER_NOTIFICATION_FLAGS, recipient : Win32cr::Foundation::HANDLE, registration_handle : Void**) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.PowerSettingRegisterNotification(setting_guid, flags, recipient, registration_handle)
+    Win32cr::LibCBridge.call C.PowerSettingRegisterNotification(setting_guid, flags, recipient, registration_handle), "powrprof.dll"
     {% end %}
   end
 
   def powerSettingUnregisterNotification(registration_handle : Win32cr::System::Power::HPOWERNOTIFY) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.PowerSettingUnregisterNotification(registration_handle)
+    Win32cr::LibCBridge.call C.PowerSettingUnregisterNotification(registration_handle), "powrprof.dll"
     {% end %}
   end
 
   def powerRegisterForEffectivePowerModeNotifications(version : UInt32, callback : Win32cr::System::Power::EFFECTIVE_POWER_MODE_CALLBACK, context : Void*, registration_handle : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.PowerRegisterForEffectivePowerModeNotifications(version, callback, context, registration_handle)
+    Win32cr::LibCBridge.call C.PowerRegisterForEffectivePowerModeNotifications(version, callback, context, registration_handle), "powrprof.dll"
     {% end %}
   end
 
   def powerUnregisterFromEffectivePowerModeNotifications(registration_handle : Void*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.PowerUnregisterFromEffectivePowerModeNotifications(registration_handle)
+    Win32cr::LibCBridge.call C.PowerUnregisterFromEffectivePowerModeNotifications(registration_handle), "powrprof.dll"
     {% end %}
   end
 
   def getPwrDiskSpindownRange(puiMax : UInt32*, puiMin : UInt32*) : Win32cr::Foundation::BOOLEAN
     {% if !flag?(:docs) %}
-    C.GetPwrDiskSpindownRange(puiMax, puiMin)
+    Win32cr::LibCBridge.call C.GetPwrDiskSpindownRange(puiMax, puiMin), "powrprof.dll"
     {% end %}
   end
 
   def enumPwrSchemes(lpfn : Win32cr::System::Power::PWRSCHEMESENUMPROC, lParam : Win32cr::Foundation::LPARAM) : Win32cr::Foundation::BOOLEAN
     {% if !flag?(:docs) %}
-    C.EnumPwrSchemes(lpfn, lParam)
+    Win32cr::LibCBridge.call C.EnumPwrSchemes(lpfn, lParam), "powrprof.dll"
     {% end %}
   end
 
   def readGlobalPwrPolicy(pGlobalPowerPolicy : Win32cr::System::Power::GLOBAL_POWER_POLICY*) : Win32cr::Foundation::BOOLEAN
     {% if !flag?(:docs) %}
-    C.ReadGlobalPwrPolicy(pGlobalPowerPolicy)
+    Win32cr::LibCBridge.call C.ReadGlobalPwrPolicy(pGlobalPowerPolicy), "powrprof.dll"
     {% end %}
   end
 
   def readPwrScheme(uiID : UInt32, pPowerPolicy : Win32cr::System::Power::POWER_POLICY*) : Win32cr::Foundation::BOOLEAN
     {% if !flag?(:docs) %}
-    C.ReadPwrScheme(uiID, pPowerPolicy)
+    Win32cr::LibCBridge.call C.ReadPwrScheme(uiID, pPowerPolicy), "powrprof.dll"
     {% end %}
   end
 
   def writePwrScheme(puiID : UInt32*, lpszSchemeName : Win32cr::Foundation::PWSTR, lpszDescription : Win32cr::Foundation::PWSTR, lpScheme : Win32cr::System::Power::POWER_POLICY*) : Win32cr::Foundation::BOOLEAN
     {% if !flag?(:docs) %}
-    C.WritePwrScheme(puiID, lpszSchemeName, lpszDescription, lpScheme)
+    Win32cr::LibCBridge.call C.WritePwrScheme(puiID, lpszSchemeName, lpszDescription, lpScheme), "powrprof.dll"
     {% end %}
   end
 
   def writeGlobalPwrPolicy(pGlobalPowerPolicy : Win32cr::System::Power::GLOBAL_POWER_POLICY*) : Win32cr::Foundation::BOOLEAN
     {% if !flag?(:docs) %}
-    C.WriteGlobalPwrPolicy(pGlobalPowerPolicy)
+    Win32cr::LibCBridge.call C.WriteGlobalPwrPolicy(pGlobalPowerPolicy), "powrprof.dll"
     {% end %}
   end
 
   def deletePwrScheme(uiID : UInt32) : Win32cr::Foundation::BOOLEAN
     {% if !flag?(:docs) %}
-    C.DeletePwrScheme(uiID)
+    Win32cr::LibCBridge.call C.DeletePwrScheme(uiID), "powrprof.dll"
     {% end %}
   end
 
   def getActivePwrScheme(puiID : UInt32*) : Win32cr::Foundation::BOOLEAN
     {% if !flag?(:docs) %}
-    C.GetActivePwrScheme(puiID)
+    Win32cr::LibCBridge.call C.GetActivePwrScheme(puiID), "powrprof.dll"
     {% end %}
   end
 
   def setActivePwrScheme(uiID : UInt32, pGlobalPowerPolicy : Win32cr::System::Power::GLOBAL_POWER_POLICY*, pPowerPolicy : Win32cr::System::Power::POWER_POLICY*) : Win32cr::Foundation::BOOLEAN
     {% if !flag?(:docs) %}
-    C.SetActivePwrScheme(uiID, pGlobalPowerPolicy, pPowerPolicy)
+    Win32cr::LibCBridge.call C.SetActivePwrScheme(uiID, pGlobalPowerPolicy, pPowerPolicy), "powrprof.dll"
     {% end %}
   end
 
   def isPwrSuspendAllowed : Win32cr::Foundation::BOOLEAN
     {% if !flag?(:docs) %}
-    C.IsPwrSuspendAllowed
+    Win32cr::LibCBridge.call C.IsPwrSuspendAllowed, "powrprof.dll"
     {% end %}
   end
 
   def isPwrHibernateAllowed : Win32cr::Foundation::BOOLEAN
     {% if !flag?(:docs) %}
-    C.IsPwrHibernateAllowed
+    Win32cr::LibCBridge.call C.IsPwrHibernateAllowed, "powrprof.dll"
     {% end %}
   end
 
   def isPwrShutdownAllowed : Win32cr::Foundation::BOOLEAN
     {% if !flag?(:docs) %}
-    C.IsPwrShutdownAllowed
+    Win32cr::LibCBridge.call C.IsPwrShutdownAllowed, "powrprof.dll"
     {% end %}
   end
 
   def isAdminOverrideActive(papp : Win32cr::System::Power::ADMINISTRATOR_POWER_POLICY*) : Win32cr::Foundation::BOOLEAN
     {% if !flag?(:docs) %}
-    C.IsAdminOverrideActive(papp)
+    Win32cr::LibCBridge.call C.IsAdminOverrideActive(papp), "powrprof.dll"
     {% end %}
   end
 
   def setSuspendState(bHibernate : Win32cr::Foundation::BOOLEAN, bForce : Win32cr::Foundation::BOOLEAN, bWakeupEventsDisabled : Win32cr::Foundation::BOOLEAN) : Win32cr::Foundation::BOOLEAN
     {% if !flag?(:docs) %}
-    C.SetSuspendState(bHibernate, bForce, bWakeupEventsDisabled)
+    Win32cr::LibCBridge.call C.SetSuspendState(bHibernate, bForce, bWakeupEventsDisabled), "powrprof.dll"
     {% end %}
   end
 
   def getCurrentPowerPolicies(pGlobalPowerPolicy : Win32cr::System::Power::GLOBAL_POWER_POLICY*, pPowerPolicy : Win32cr::System::Power::POWER_POLICY*) : Win32cr::Foundation::BOOLEAN
     {% if !flag?(:docs) %}
-    C.GetCurrentPowerPolicies(pGlobalPowerPolicy, pPowerPolicy)
+    Win32cr::LibCBridge.call C.GetCurrentPowerPolicies(pGlobalPowerPolicy, pPowerPolicy), "powrprof.dll"
     {% end %}
   end
 
   def canUserWritePwrScheme : Win32cr::Foundation::BOOLEAN
     {% if !flag?(:docs) %}
-    C.CanUserWritePwrScheme
+    Win32cr::LibCBridge.call C.CanUserWritePwrScheme, "powrprof.dll"
     {% end %}
   end
 
   def readProcessorPwrScheme(uiID : UInt32, pMachineProcessorPowerPolicy : Win32cr::System::Power::MACHINE_PROCESSOR_POWER_POLICY*) : Win32cr::Foundation::BOOLEAN
     {% if !flag?(:docs) %}
-    C.ReadProcessorPwrScheme(uiID, pMachineProcessorPowerPolicy)
+    Win32cr::LibCBridge.call C.ReadProcessorPwrScheme(uiID, pMachineProcessorPowerPolicy), "powrprof.dll"
     {% end %}
   end
 
   def writeProcessorPwrScheme(uiID : UInt32, pMachineProcessorPowerPolicy : Win32cr::System::Power::MACHINE_PROCESSOR_POWER_POLICY*) : Win32cr::Foundation::BOOLEAN
     {% if !flag?(:docs) %}
-    C.WriteProcessorPwrScheme(uiID, pMachineProcessorPowerPolicy)
+    Win32cr::LibCBridge.call C.WriteProcessorPwrScheme(uiID, pMachineProcessorPowerPolicy), "powrprof.dll"
     {% end %}
   end
 
   def validatePowerPolicies(pGlobalPowerPolicy : Win32cr::System::Power::GLOBAL_POWER_POLICY*, pPowerPolicy : Win32cr::System::Power::POWER_POLICY*) : Win32cr::Foundation::BOOLEAN
     {% if !flag?(:docs) %}
-    C.ValidatePowerPolicies(pGlobalPowerPolicy, pPowerPolicy)
+    Win32cr::LibCBridge.call C.ValidatePowerPolicies(pGlobalPowerPolicy, pPowerPolicy), "powrprof.dll"
     {% end %}
   end
 
   def powerIsSettingRangeDefined(sub_key_guid : LibC::GUID*, setting_guid : LibC::GUID*) : Win32cr::Foundation::BOOLEAN
     {% if !flag?(:docs) %}
-    C.PowerIsSettingRangeDefined(sub_key_guid, setting_guid)
+    Win32cr::LibCBridge.call C.PowerIsSettingRangeDefined(sub_key_guid, setting_guid), "powrprof.dll"
     {% end %}
   end
 
   def powerSettingAccessCheckEx(access_flags : Win32cr::System::Power::POWER_DATA_ACCESSOR, power_guid : LibC::GUID*, access_type : Win32cr::System::Registry::REG_SAM_FLAGS) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.PowerSettingAccessCheckEx(access_flags, power_guid, access_type)
+    Win32cr::LibCBridge.call C.PowerSettingAccessCheckEx(access_flags, power_guid, access_type), "powrprof.dll"
     {% end %}
   end
 
   def powerSettingAccessCheck(access_flags : Win32cr::System::Power::POWER_DATA_ACCESSOR, power_guid : LibC::GUID*) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.PowerSettingAccessCheck(access_flags, power_guid)
+    Win32cr::LibCBridge.call C.PowerSettingAccessCheck(access_flags, power_guid), "powrprof.dll"
     {% end %}
   end
 
   def powerGetUserConfiguredACPowerMode(power_mode_guid : LibC::GUID*) : UInt32
     {% if !flag?(:docs) %}
-    C.PowerGetUserConfiguredACPowerMode(power_mode_guid)
+    Win32cr::LibCBridge.call C.PowerGetUserConfiguredACPowerMode(power_mode_guid), "powrprof.dll"
     {% end %}
   end
 
   def powerGetUserConfiguredDCPowerMode(power_mode_guid : LibC::GUID*) : UInt32
     {% if !flag?(:docs) %}
-    C.PowerGetUserConfiguredDCPowerMode(power_mode_guid)
+    Win32cr::LibCBridge.call C.PowerGetUserConfiguredDCPowerMode(power_mode_guid), "powrprof.dll"
     {% end %}
   end
 
   def powerSetUserConfiguredACPowerMode(power_mode_guid : LibC::GUID*) : UInt32
     {% if !flag?(:docs) %}
-    C.PowerSetUserConfiguredACPowerMode(power_mode_guid)
+    Win32cr::LibCBridge.call C.PowerSetUserConfiguredACPowerMode(power_mode_guid), "powrprof.dll"
     {% end %}
   end
 
   def powerSetUserConfiguredDCPowerMode(power_mode_guid : LibC::GUID*) : UInt32
     {% if !flag?(:docs) %}
-    C.PowerSetUserConfiguredDCPowerMode(power_mode_guid)
+    Win32cr::LibCBridge.call C.PowerSetUserConfiguredDCPowerMode(power_mode_guid), "powrprof.dll"
     {% end %}
   end
 
   def powerReadACValueIndex(root_power_key : Win32cr::System::Registry::HKEY, scheme_guid : LibC::GUID*, sub_group_of_power_settings_guid : LibC::GUID*, power_setting_guid : LibC::GUID*, ac_value_index : UInt32*) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.PowerReadACValueIndex(root_power_key, scheme_guid, sub_group_of_power_settings_guid, power_setting_guid, ac_value_index)
+    Win32cr::LibCBridge.call C.PowerReadACValueIndex(root_power_key, scheme_guid, sub_group_of_power_settings_guid, power_setting_guid, ac_value_index), "powrprof.dll"
     {% end %}
   end
 
   def powerReadDCValueIndex(root_power_key : Win32cr::System::Registry::HKEY, scheme_guid : LibC::GUID*, sub_group_of_power_settings_guid : LibC::GUID*, power_setting_guid : LibC::GUID*, dc_value_index : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.PowerReadDCValueIndex(root_power_key, scheme_guid, sub_group_of_power_settings_guid, power_setting_guid, dc_value_index)
+    Win32cr::LibCBridge.call C.PowerReadDCValueIndex(root_power_key, scheme_guid, sub_group_of_power_settings_guid, power_setting_guid, dc_value_index), "powrprof.dll"
     {% end %}
   end
 
   def powerReadFriendlyName(root_power_key : Win32cr::System::Registry::HKEY, scheme_guid : LibC::GUID*, sub_group_of_power_settings_guid : LibC::GUID*, power_setting_guid : LibC::GUID*, buffer : UInt8*, buffer_size : UInt32*) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.PowerReadFriendlyName(root_power_key, scheme_guid, sub_group_of_power_settings_guid, power_setting_guid, buffer, buffer_size)
+    Win32cr::LibCBridge.call C.PowerReadFriendlyName(root_power_key, scheme_guid, sub_group_of_power_settings_guid, power_setting_guid, buffer, buffer_size), "powrprof.dll"
     {% end %}
   end
 
   def powerReadDescription(root_power_key : Win32cr::System::Registry::HKEY, scheme_guid : LibC::GUID*, sub_group_of_power_settings_guid : LibC::GUID*, power_setting_guid : LibC::GUID*, buffer : UInt8*, buffer_size : UInt32*) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.PowerReadDescription(root_power_key, scheme_guid, sub_group_of_power_settings_guid, power_setting_guid, buffer, buffer_size)
+    Win32cr::LibCBridge.call C.PowerReadDescription(root_power_key, scheme_guid, sub_group_of_power_settings_guid, power_setting_guid, buffer, buffer_size), "powrprof.dll"
     {% end %}
   end
 
   def powerReadPossibleValue(root_power_key : Win32cr::System::Registry::HKEY, sub_group_of_power_settings_guid : LibC::GUID*, power_setting_guid : LibC::GUID*, type__ : UInt32*, possible_setting_index : UInt32, buffer : UInt8*, buffer_size : UInt32*) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.PowerReadPossibleValue(root_power_key, sub_group_of_power_settings_guid, power_setting_guid, type__, possible_setting_index, buffer, buffer_size)
+    Win32cr::LibCBridge.call C.PowerReadPossibleValue(root_power_key, sub_group_of_power_settings_guid, power_setting_guid, type__, possible_setting_index, buffer, buffer_size), "powrprof.dll"
     {% end %}
   end
 
   def powerReadPossibleFriendlyName(root_power_key : Win32cr::System::Registry::HKEY, sub_group_of_power_settings_guid : LibC::GUID*, power_setting_guid : LibC::GUID*, possible_setting_index : UInt32, buffer : UInt8*, buffer_size : UInt32*) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.PowerReadPossibleFriendlyName(root_power_key, sub_group_of_power_settings_guid, power_setting_guid, possible_setting_index, buffer, buffer_size)
+    Win32cr::LibCBridge.call C.PowerReadPossibleFriendlyName(root_power_key, sub_group_of_power_settings_guid, power_setting_guid, possible_setting_index, buffer, buffer_size), "powrprof.dll"
     {% end %}
   end
 
   def powerReadPossibleDescription(root_power_key : Win32cr::System::Registry::HKEY, sub_group_of_power_settings_guid : LibC::GUID*, power_setting_guid : LibC::GUID*, possible_setting_index : UInt32, buffer : UInt8*, buffer_size : UInt32*) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.PowerReadPossibleDescription(root_power_key, sub_group_of_power_settings_guid, power_setting_guid, possible_setting_index, buffer, buffer_size)
+    Win32cr::LibCBridge.call C.PowerReadPossibleDescription(root_power_key, sub_group_of_power_settings_guid, power_setting_guid, possible_setting_index, buffer, buffer_size), "powrprof.dll"
     {% end %}
   end
 
   def powerReadValueMin(root_power_key : Win32cr::System::Registry::HKEY, sub_group_of_power_settings_guid : LibC::GUID*, power_setting_guid : LibC::GUID*, value_minimum : UInt32*) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.PowerReadValueMin(root_power_key, sub_group_of_power_settings_guid, power_setting_guid, value_minimum)
+    Win32cr::LibCBridge.call C.PowerReadValueMin(root_power_key, sub_group_of_power_settings_guid, power_setting_guid, value_minimum), "powrprof.dll"
     {% end %}
   end
 
   def powerReadValueMax(root_power_key : Win32cr::System::Registry::HKEY, sub_group_of_power_settings_guid : LibC::GUID*, power_setting_guid : LibC::GUID*, value_maximum : UInt32*) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.PowerReadValueMax(root_power_key, sub_group_of_power_settings_guid, power_setting_guid, value_maximum)
+    Win32cr::LibCBridge.call C.PowerReadValueMax(root_power_key, sub_group_of_power_settings_guid, power_setting_guid, value_maximum), "powrprof.dll"
     {% end %}
   end
 
   def powerReadValueIncrement(root_power_key : Win32cr::System::Registry::HKEY, sub_group_of_power_settings_guid : LibC::GUID*, power_setting_guid : LibC::GUID*, value_increment : UInt32*) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.PowerReadValueIncrement(root_power_key, sub_group_of_power_settings_guid, power_setting_guid, value_increment)
+    Win32cr::LibCBridge.call C.PowerReadValueIncrement(root_power_key, sub_group_of_power_settings_guid, power_setting_guid, value_increment), "powrprof.dll"
     {% end %}
   end
 
   def powerReadValueUnitsSpecifier(root_power_key : Win32cr::System::Registry::HKEY, sub_group_of_power_settings_guid : LibC::GUID*, power_setting_guid : LibC::GUID*, buffer : UInt8*, buffer_size : UInt32*) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.PowerReadValueUnitsSpecifier(root_power_key, sub_group_of_power_settings_guid, power_setting_guid, buffer, buffer_size)
+    Win32cr::LibCBridge.call C.PowerReadValueUnitsSpecifier(root_power_key, sub_group_of_power_settings_guid, power_setting_guid, buffer, buffer_size), "powrprof.dll"
     {% end %}
   end
 
   def powerReadACDefaultIndex(root_power_key : Win32cr::System::Registry::HKEY, scheme_personality_guid : LibC::GUID*, sub_group_of_power_settings_guid : LibC::GUID*, power_setting_guid : LibC::GUID*, ac_default_index : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.PowerReadACDefaultIndex(root_power_key, scheme_personality_guid, sub_group_of_power_settings_guid, power_setting_guid, ac_default_index)
+    Win32cr::LibCBridge.call C.PowerReadACDefaultIndex(root_power_key, scheme_personality_guid, sub_group_of_power_settings_guid, power_setting_guid, ac_default_index), "powrprof.dll"
     {% end %}
   end
 
   def powerReadDCDefaultIndex(root_power_key : Win32cr::System::Registry::HKEY, scheme_personality_guid : LibC::GUID*, sub_group_of_power_settings_guid : LibC::GUID*, power_setting_guid : LibC::GUID*, dc_default_index : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.PowerReadDCDefaultIndex(root_power_key, scheme_personality_guid, sub_group_of_power_settings_guid, power_setting_guid, dc_default_index)
+    Win32cr::LibCBridge.call C.PowerReadDCDefaultIndex(root_power_key, scheme_personality_guid, sub_group_of_power_settings_guid, power_setting_guid, dc_default_index), "powrprof.dll"
     {% end %}
   end
 
   def powerReadIconResourceSpecifier(root_power_key : Win32cr::System::Registry::HKEY, scheme_guid : LibC::GUID*, sub_group_of_power_settings_guid : LibC::GUID*, power_setting_guid : LibC::GUID*, buffer : UInt8*, buffer_size : UInt32*) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.PowerReadIconResourceSpecifier(root_power_key, scheme_guid, sub_group_of_power_settings_guid, power_setting_guid, buffer, buffer_size)
+    Win32cr::LibCBridge.call C.PowerReadIconResourceSpecifier(root_power_key, scheme_guid, sub_group_of_power_settings_guid, power_setting_guid, buffer, buffer_size), "powrprof.dll"
     {% end %}
   end
 
   def powerReadSettingAttributes(sub_group_guid : LibC::GUID*, power_setting_guid : LibC::GUID*) : UInt32
     {% if !flag?(:docs) %}
-    C.PowerReadSettingAttributes(sub_group_guid, power_setting_guid)
+    Win32cr::LibCBridge.call C.PowerReadSettingAttributes(sub_group_guid, power_setting_guid), "powrprof.dll"
     {% end %}
   end
 
   def powerWriteFriendlyName(root_power_key : Win32cr::System::Registry::HKEY, scheme_guid : LibC::GUID*, sub_group_of_power_settings_guid : LibC::GUID*, power_setting_guid : LibC::GUID*, buffer : UInt8*, buffer_size : UInt32) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.PowerWriteFriendlyName(root_power_key, scheme_guid, sub_group_of_power_settings_guid, power_setting_guid, buffer, buffer_size)
+    Win32cr::LibCBridge.call C.PowerWriteFriendlyName(root_power_key, scheme_guid, sub_group_of_power_settings_guid, power_setting_guid, buffer, buffer_size), "powrprof.dll"
     {% end %}
   end
 
   def powerWriteDescription(root_power_key : Win32cr::System::Registry::HKEY, scheme_guid : LibC::GUID*, sub_group_of_power_settings_guid : LibC::GUID*, power_setting_guid : LibC::GUID*, buffer : UInt8*, buffer_size : UInt32) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.PowerWriteDescription(root_power_key, scheme_guid, sub_group_of_power_settings_guid, power_setting_guid, buffer, buffer_size)
+    Win32cr::LibCBridge.call C.PowerWriteDescription(root_power_key, scheme_guid, sub_group_of_power_settings_guid, power_setting_guid, buffer, buffer_size), "powrprof.dll"
     {% end %}
   end
 
   def powerWritePossibleValue(root_power_key : Win32cr::System::Registry::HKEY, sub_group_of_power_settings_guid : LibC::GUID*, power_setting_guid : LibC::GUID*, type__ : UInt32, possible_setting_index : UInt32, buffer : UInt8*, buffer_size : UInt32) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.PowerWritePossibleValue(root_power_key, sub_group_of_power_settings_guid, power_setting_guid, type__, possible_setting_index, buffer, buffer_size)
+    Win32cr::LibCBridge.call C.PowerWritePossibleValue(root_power_key, sub_group_of_power_settings_guid, power_setting_guid, type__, possible_setting_index, buffer, buffer_size), "powrprof.dll"
     {% end %}
   end
 
   def powerWritePossibleFriendlyName(root_power_key : Win32cr::System::Registry::HKEY, sub_group_of_power_settings_guid : LibC::GUID*, power_setting_guid : LibC::GUID*, possible_setting_index : UInt32, buffer : UInt8*, buffer_size : UInt32) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.PowerWritePossibleFriendlyName(root_power_key, sub_group_of_power_settings_guid, power_setting_guid, possible_setting_index, buffer, buffer_size)
+    Win32cr::LibCBridge.call C.PowerWritePossibleFriendlyName(root_power_key, sub_group_of_power_settings_guid, power_setting_guid, possible_setting_index, buffer, buffer_size), "powrprof.dll"
     {% end %}
   end
 
   def powerWritePossibleDescription(root_power_key : Win32cr::System::Registry::HKEY, sub_group_of_power_settings_guid : LibC::GUID*, power_setting_guid : LibC::GUID*, possible_setting_index : UInt32, buffer : UInt8*, buffer_size : UInt32) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.PowerWritePossibleDescription(root_power_key, sub_group_of_power_settings_guid, power_setting_guid, possible_setting_index, buffer, buffer_size)
+    Win32cr::LibCBridge.call C.PowerWritePossibleDescription(root_power_key, sub_group_of_power_settings_guid, power_setting_guid, possible_setting_index, buffer, buffer_size), "powrprof.dll"
     {% end %}
   end
 
   def powerWriteValueMin(root_power_key : Win32cr::System::Registry::HKEY, sub_group_of_power_settings_guid : LibC::GUID*, power_setting_guid : LibC::GUID*, value_minimum : UInt32) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.PowerWriteValueMin(root_power_key, sub_group_of_power_settings_guid, power_setting_guid, value_minimum)
+    Win32cr::LibCBridge.call C.PowerWriteValueMin(root_power_key, sub_group_of_power_settings_guid, power_setting_guid, value_minimum), "powrprof.dll"
     {% end %}
   end
 
   def powerWriteValueMax(root_power_key : Win32cr::System::Registry::HKEY, sub_group_of_power_settings_guid : LibC::GUID*, power_setting_guid : LibC::GUID*, value_maximum : UInt32) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.PowerWriteValueMax(root_power_key, sub_group_of_power_settings_guid, power_setting_guid, value_maximum)
+    Win32cr::LibCBridge.call C.PowerWriteValueMax(root_power_key, sub_group_of_power_settings_guid, power_setting_guid, value_maximum), "powrprof.dll"
     {% end %}
   end
 
   def powerWriteValueIncrement(root_power_key : Win32cr::System::Registry::HKEY, sub_group_of_power_settings_guid : LibC::GUID*, power_setting_guid : LibC::GUID*, value_increment : UInt32) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.PowerWriteValueIncrement(root_power_key, sub_group_of_power_settings_guid, power_setting_guid, value_increment)
+    Win32cr::LibCBridge.call C.PowerWriteValueIncrement(root_power_key, sub_group_of_power_settings_guid, power_setting_guid, value_increment), "powrprof.dll"
     {% end %}
   end
 
   def powerWriteValueUnitsSpecifier(root_power_key : Win32cr::System::Registry::HKEY, sub_group_of_power_settings_guid : LibC::GUID*, power_setting_guid : LibC::GUID*, buffer : UInt8*, buffer_size : UInt32) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.PowerWriteValueUnitsSpecifier(root_power_key, sub_group_of_power_settings_guid, power_setting_guid, buffer, buffer_size)
+    Win32cr::LibCBridge.call C.PowerWriteValueUnitsSpecifier(root_power_key, sub_group_of_power_settings_guid, power_setting_guid, buffer, buffer_size), "powrprof.dll"
     {% end %}
   end
 
   def powerWriteACDefaultIndex(root_system_power_key : Win32cr::System::Registry::HKEY, scheme_personality_guid : LibC::GUID*, sub_group_of_power_settings_guid : LibC::GUID*, power_setting_guid : LibC::GUID*, default_ac_index : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.PowerWriteACDefaultIndex(root_system_power_key, scheme_personality_guid, sub_group_of_power_settings_guid, power_setting_guid, default_ac_index)
+    Win32cr::LibCBridge.call C.PowerWriteACDefaultIndex(root_system_power_key, scheme_personality_guid, sub_group_of_power_settings_guid, power_setting_guid, default_ac_index), "powrprof.dll"
     {% end %}
   end
 
   def powerWriteDCDefaultIndex(root_system_power_key : Win32cr::System::Registry::HKEY, scheme_personality_guid : LibC::GUID*, sub_group_of_power_settings_guid : LibC::GUID*, power_setting_guid : LibC::GUID*, default_dc_index : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.PowerWriteDCDefaultIndex(root_system_power_key, scheme_personality_guid, sub_group_of_power_settings_guid, power_setting_guid, default_dc_index)
+    Win32cr::LibCBridge.call C.PowerWriteDCDefaultIndex(root_system_power_key, scheme_personality_guid, sub_group_of_power_settings_guid, power_setting_guid, default_dc_index), "powrprof.dll"
     {% end %}
   end
 
   def powerWriteIconResourceSpecifier(root_power_key : Win32cr::System::Registry::HKEY, scheme_guid : LibC::GUID*, sub_group_of_power_settings_guid : LibC::GUID*, power_setting_guid : LibC::GUID*, buffer : UInt8*, buffer_size : UInt32) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.PowerWriteIconResourceSpecifier(root_power_key, scheme_guid, sub_group_of_power_settings_guid, power_setting_guid, buffer, buffer_size)
+    Win32cr::LibCBridge.call C.PowerWriteIconResourceSpecifier(root_power_key, scheme_guid, sub_group_of_power_settings_guid, power_setting_guid, buffer, buffer_size), "powrprof.dll"
     {% end %}
   end
 
   def powerWriteSettingAttributes(sub_group_guid : LibC::GUID*, power_setting_guid : LibC::GUID*, attributes : UInt32) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.PowerWriteSettingAttributes(sub_group_guid, power_setting_guid, attributes)
+    Win32cr::LibCBridge.call C.PowerWriteSettingAttributes(sub_group_guid, power_setting_guid, attributes), "powrprof.dll"
     {% end %}
   end
 
   def powerDuplicateScheme(root_power_key : Win32cr::System::Registry::HKEY, source_scheme_guid : LibC::GUID*, destination_scheme_guid : LibC::GUID**) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.PowerDuplicateScheme(root_power_key, source_scheme_guid, destination_scheme_guid)
+    Win32cr::LibCBridge.call C.PowerDuplicateScheme(root_power_key, source_scheme_guid, destination_scheme_guid), "powrprof.dll"
     {% end %}
   end
 
   def powerImportPowerScheme(root_power_key : Win32cr::System::Registry::HKEY, import_file_name_path : Win32cr::Foundation::PWSTR, destination_scheme_guid : LibC::GUID**) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.PowerImportPowerScheme(root_power_key, import_file_name_path, destination_scheme_guid)
+    Win32cr::LibCBridge.call C.PowerImportPowerScheme(root_power_key, import_file_name_path, destination_scheme_guid), "powrprof.dll"
     {% end %}
   end
 
   def powerDeleteScheme(root_power_key : Win32cr::System::Registry::HKEY, scheme_guid : LibC::GUID*) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.PowerDeleteScheme(root_power_key, scheme_guid)
+    Win32cr::LibCBridge.call C.PowerDeleteScheme(root_power_key, scheme_guid), "powrprof.dll"
     {% end %}
   end
 
   def powerRemovePowerSetting(power_setting_sub_key_guid : LibC::GUID*, power_setting_guid : LibC::GUID*) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.PowerRemovePowerSetting(power_setting_sub_key_guid, power_setting_guid)
+    Win32cr::LibCBridge.call C.PowerRemovePowerSetting(power_setting_sub_key_guid, power_setting_guid), "powrprof.dll"
     {% end %}
   end
 
   def powerCreateSetting(root_system_power_key : Win32cr::System::Registry::HKEY, sub_group_of_power_settings_guid : LibC::GUID*, power_setting_guid : LibC::GUID*) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.PowerCreateSetting(root_system_power_key, sub_group_of_power_settings_guid, power_setting_guid)
+    Win32cr::LibCBridge.call C.PowerCreateSetting(root_system_power_key, sub_group_of_power_settings_guid, power_setting_guid), "powrprof.dll"
     {% end %}
   end
 
   def powerCreatePossibleSetting(root_system_power_key : Win32cr::System::Registry::HKEY, sub_group_of_power_settings_guid : LibC::GUID*, power_setting_guid : LibC::GUID*, possible_setting_index : UInt32) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.PowerCreatePossibleSetting(root_system_power_key, sub_group_of_power_settings_guid, power_setting_guid, possible_setting_index)
+    Win32cr::LibCBridge.call C.PowerCreatePossibleSetting(root_system_power_key, sub_group_of_power_settings_guid, power_setting_guid, possible_setting_index), "powrprof.dll"
     {% end %}
   end
 
   def powerEnumerate(root_power_key : Win32cr::System::Registry::HKEY, scheme_guid : LibC::GUID*, sub_group_of_power_settings_guid : LibC::GUID*, access_flags : Win32cr::System::Power::POWER_DATA_ACCESSOR, index : UInt32, buffer : UInt8*, buffer_size : UInt32*) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.PowerEnumerate(root_power_key, scheme_guid, sub_group_of_power_settings_guid, access_flags, index, buffer, buffer_size)
+    Win32cr::LibCBridge.call C.PowerEnumerate(root_power_key, scheme_guid, sub_group_of_power_settings_guid, access_flags, index, buffer, buffer_size), "powrprof.dll"
     {% end %}
   end
 
   def powerOpenUserPowerKey(phUserPowerKey : Win32cr::System::Registry::HKEY*, access : UInt32, open_existing : Win32cr::Foundation::BOOL) : UInt32
     {% if !flag?(:docs) %}
-    C.PowerOpenUserPowerKey(phUserPowerKey, access, open_existing)
+    Win32cr::LibCBridge.call C.PowerOpenUserPowerKey(phUserPowerKey, access, open_existing), "powrprof.dll"
     {% end %}
   end
 
   def powerOpenSystemPowerKey(phSystemPowerKey : Win32cr::System::Registry::HKEY*, access : UInt32, open_existing : Win32cr::Foundation::BOOL) : UInt32
     {% if !flag?(:docs) %}
-    C.PowerOpenSystemPowerKey(phSystemPowerKey, access, open_existing)
+    Win32cr::LibCBridge.call C.PowerOpenSystemPowerKey(phSystemPowerKey, access, open_existing), "powrprof.dll"
     {% end %}
   end
 
   def powerCanRestoreIndividualDefaultPowerScheme(scheme_guid : LibC::GUID*) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.PowerCanRestoreIndividualDefaultPowerScheme(scheme_guid)
+    Win32cr::LibCBridge.call C.PowerCanRestoreIndividualDefaultPowerScheme(scheme_guid), "powrprof.dll"
     {% end %}
   end
 
   def powerRestoreIndividualDefaultPowerScheme(scheme_guid : LibC::GUID*) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.PowerRestoreIndividualDefaultPowerScheme(scheme_guid)
+    Win32cr::LibCBridge.call C.PowerRestoreIndividualDefaultPowerScheme(scheme_guid), "powrprof.dll"
     {% end %}
   end
 
   def powerRestoreDefaultPowerSchemes : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.PowerRestoreDefaultPowerSchemes
+    Win32cr::LibCBridge.call C.PowerRestoreDefaultPowerSchemes, "powrprof.dll"
     {% end %}
   end
 
   def powerReplaceDefaultPowerSchemes : UInt32
     {% if !flag?(:docs) %}
-    C.PowerReplaceDefaultPowerSchemes
+    Win32cr::LibCBridge.call C.PowerReplaceDefaultPowerSchemes, "powrprof.dll"
     {% end %}
   end
 
   def powerDeterminePlatformRole : Win32cr::System::Power::POWER_PLATFORM_ROLE
     {% if !flag?(:docs) %}
-    C.PowerDeterminePlatformRole
+    Win32cr::LibCBridge.call C.PowerDeterminePlatformRole, "powrprof.dll"
     {% end %}
   end
 
   def devicePowerEnumDevices(query_index : UInt32, query_interpretation_flags : UInt32, query_flags : UInt32, pReturnBuffer : UInt8*, pBufferSize : UInt32*) : Win32cr::Foundation::BOOLEAN
     {% if !flag?(:docs) %}
-    C.DevicePowerEnumDevices(query_index, query_interpretation_flags, query_flags, pReturnBuffer, pBufferSize)
+    Win32cr::LibCBridge.call C.DevicePowerEnumDevices(query_index, query_interpretation_flags, query_flags, pReturnBuffer, pBufferSize), "powrprof.dll"
     {% end %}
   end
 
   def devicePowerSetDeviceState(device_description : Win32cr::Foundation::PWSTR, set_flags : UInt32, set_data : Void*) : UInt32
     {% if !flag?(:docs) %}
-    C.DevicePowerSetDeviceState(device_description, set_flags, set_data)
+    Win32cr::LibCBridge.call C.DevicePowerSetDeviceState(device_description, set_flags, set_data), "powrprof.dll"
     {% end %}
   end
 
   def devicePowerOpen(debug_mask : UInt32) : Win32cr::Foundation::BOOLEAN
     {% if !flag?(:docs) %}
-    C.DevicePowerOpen(debug_mask)
+    Win32cr::LibCBridge.call C.DevicePowerOpen(debug_mask), "powrprof.dll"
     {% end %}
   end
 
   def devicePowerClose : Win32cr::Foundation::BOOLEAN
     {% if !flag?(:docs) %}
-    C.DevicePowerClose
+    Win32cr::LibCBridge.call C.DevicePowerClose, "powrprof.dll"
     {% end %}
   end
 
   def powerReportThermalEvent(event : Win32cr::System::Power::THERMAL_EVENT*) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.PowerReportThermalEvent(event)
+    Win32cr::LibCBridge.call C.PowerReportThermalEvent(event), "powrprof.dll"
     {% end %}
   end
 
   def registerPowerSettingNotification(hRecipient : Win32cr::Foundation::HANDLE, power_setting_guid : LibC::GUID*, flags : Win32cr::UI::WindowsAndMessaging::REGISTER_NOTIFICATION_FLAGS) : Win32cr::System::Power::HPOWERNOTIFY
     {% if !flag?(:docs) %}
-    C.RegisterPowerSettingNotification(hRecipient, power_setting_guid, flags)
+    Win32cr::LibCBridge.call C.RegisterPowerSettingNotification(hRecipient, power_setting_guid, flags), "user32.dll"
     {% end %}
   end
 
   def unregisterPowerSettingNotification(handle : Win32cr::System::Power::HPOWERNOTIFY) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.UnregisterPowerSettingNotification(handle)
+    Win32cr::LibCBridge.call C.UnregisterPowerSettingNotification(handle), "user32.dll"
     {% end %}
   end
 
   def registerSuspendResumeNotification(hRecipient : Win32cr::Foundation::HANDLE, flags : Win32cr::UI::WindowsAndMessaging::REGISTER_NOTIFICATION_FLAGS) : Win32cr::System::Power::HPOWERNOTIFY
     {% if !flag?(:docs) %}
-    C.RegisterSuspendResumeNotification(hRecipient, flags)
+    Win32cr::LibCBridge.call C.RegisterSuspendResumeNotification(hRecipient, flags), "user32.dll"
     {% end %}
   end
 
   def unregisterSuspendResumeNotification(handle : Win32cr::System::Power::HPOWERNOTIFY) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.UnregisterSuspendResumeNotification(handle)
+    Win32cr::LibCBridge.call C.UnregisterSuspendResumeNotification(handle), "user32.dll"
     {% end %}
   end
 
   def requestWakeupLatency(latency : Win32cr::System::Power::LATENCY_TIME) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.RequestWakeupLatency(latency)
+    Win32cr::LibCBridge.call C.RequestWakeupLatency(latency), "kernel32.dll"
     {% end %}
   end
 
   def isSystemResumeAutomatic : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.IsSystemResumeAutomatic
+    Win32cr::LibCBridge.call C.IsSystemResumeAutomatic, "kernel32.dll"
     {% end %}
   end
 
   def setThreadExecutionState(esFlags : Win32cr::System::Power::EXECUTION_STATE) : Win32cr::System::Power::EXECUTION_STATE
     {% if !flag?(:docs) %}
-    C.SetThreadExecutionState(esFlags)
+    Win32cr::LibCBridge.call C.SetThreadExecutionState(esFlags), "kernel32.dll"
     {% end %}
   end
 
   def powerCreateRequest(context : Win32cr::System::Threading::REASON_CONTEXT*) : Win32cr::Foundation::HANDLE
     {% if !flag?(:docs) %}
-    C.PowerCreateRequest(context)
+    Win32cr::LibCBridge.call C.PowerCreateRequest(context), "kernel32.dll"
     {% end %}
   end
 
   def powerSetRequest(power_request : Win32cr::Foundation::HANDLE, request_type : Win32cr::System::Power::POWER_REQUEST_TYPE) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.PowerSetRequest(power_request, request_type)
+    Win32cr::LibCBridge.call C.PowerSetRequest(power_request, request_type), "kernel32.dll"
     {% end %}
   end
 
   def powerClearRequest(power_request : Win32cr::Foundation::HANDLE, request_type : Win32cr::System::Power::POWER_REQUEST_TYPE) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.PowerClearRequest(power_request, request_type)
+    Win32cr::LibCBridge.call C.PowerClearRequest(power_request, request_type), "kernel32.dll"
     {% end %}
   end
 
   def getDevicePowerState(hDevice : Win32cr::Foundation::HANDLE, pfOn : Win32cr::Foundation::BOOL*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetDevicePowerState(hDevice, pfOn)
+    Win32cr::LibCBridge.call C.GetDevicePowerState(hDevice, pfOn), "kernel32.dll"
     {% end %}
   end
 
   def setSystemPowerState(fSuspend : Win32cr::Foundation::BOOL, fForce : Win32cr::Foundation::BOOL) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetSystemPowerState(fSuspend, fForce)
+    Win32cr::LibCBridge.call C.SetSystemPowerState(fSuspend, fForce), "kernel32.dll"
     {% end %}
   end
 
   def getSystemPowerStatus(lpSystemPowerStatus : Win32cr::System::Power::SYSTEM_POWER_STATUS*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetSystemPowerStatus(lpSystemPowerStatus)
+    Win32cr::LibCBridge.call C.GetSystemPowerStatus(lpSystemPowerStatus), "kernel32.dll"
     {% end %}
   end
 

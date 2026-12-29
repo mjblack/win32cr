@@ -1,5 +1,6 @@
 require "./com.cr"
 require "./../foundation.cr"
+require "./../libc_bridge.cr"
 
 module Win32cr::System::EventNotificationService
   extend self
@@ -297,19 +298,19 @@ module Win32cr::System::EventNotificationService
 
   def isDestinationReachableA(lpszDestination : Win32cr::Foundation::PSTR, lpQOCInfo : Win32cr::System::EventNotificationService::QOCINFO*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.IsDestinationReachableA(lpszDestination, lpQOCInfo)
+    Win32cr::LibCBridge.call C.IsDestinationReachableA(lpszDestination, lpQOCInfo), "sensapi.dll"
     {% end %}
   end
 
   def isDestinationReachableW(lpszDestination : Win32cr::Foundation::PWSTR, lpQOCInfo : Win32cr::System::EventNotificationService::QOCINFO*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.IsDestinationReachableW(lpszDestination, lpQOCInfo)
+    Win32cr::LibCBridge.call C.IsDestinationReachableW(lpszDestination, lpQOCInfo), "sensapi.dll"
     {% end %}
   end
 
   def isNetworkAlive(lpdwFlags : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.IsNetworkAlive(lpdwFlags)
+    Win32cr::LibCBridge.call C.IsNetworkAlive(lpdwFlags), "sensapi.dll"
     {% end %}
   end
 

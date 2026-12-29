@@ -20612,13 +20612,13 @@ module Win32cr::Media::DirectShow
 
   def aMGetErrorTextA(hr : Win32cr::Foundation::HRESULT, pbuffer : Win32cr::Foundation::PSTR, max_len : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.AMGetErrorTextA(hr, pbuffer, max_len)
+    Win32cr::LibCBridge.call C.AMGetErrorTextA(hr, pbuffer, max_len), "quartz.dll"
     {% end %}
   end
 
   def aMGetErrorTextW(hr : Win32cr::Foundation::HRESULT, pbuffer : Win32cr::Foundation::PWSTR, max_len : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.AMGetErrorTextW(hr, pbuffer, max_len)
+    Win32cr::LibCBridge.call C.AMGetErrorTextW(hr, pbuffer, max_len), "quartz.dll"
     {% end %}
   end
 

@@ -6392,13 +6392,13 @@ module Win32cr::NetworkManagement::NetManagement
 
   def netUserAdd(servername : Win32cr::Foundation::PWSTR, level : UInt32, buf : UInt8*, parm_err : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.NetUserAdd(servername, level, buf, parm_err)
+    Win32cr::LibCBridge.call C.NetUserAdd(servername, level, buf, parm_err), "netapi32.dll"
     {% end %}
   end
 
   def netUserEnum(servername : Win32cr::Foundation::PWSTR, level : UInt32, filter : Win32cr::NetworkManagement::NetManagement::NET_USER_ENUM_FILTER_FLAGS, bufptr : UInt8**, prefmaxlen : UInt32, entriesread : UInt32*, totalentries : UInt32*, resume_handle : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.NetUserEnum(servername, level, filter, bufptr, prefmaxlen, entriesread, totalentries, resume_handle)
+    Win32cr::LibCBridge.call C.NetUserEnum(servername, level, filter, bufptr, prefmaxlen, entriesread, totalentries, resume_handle), "netapi32.dll"
     {% end %}
   end
 
@@ -6411,589 +6411,589 @@ module Win32cr::NetworkManagement::NetManagement
 
   def netUserSetInfo(servername : Win32cr::Foundation::PWSTR, username : Win32cr::Foundation::PWSTR, level : UInt32, buf : UInt8*, parm_err : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.NetUserSetInfo(servername, username, level, buf, parm_err)
+    Win32cr::LibCBridge.call C.NetUserSetInfo(servername, username, level, buf, parm_err), "netapi32.dll"
     {% end %}
   end
 
   def netUserDel(servername : Win32cr::Foundation::PWSTR, username : Win32cr::Foundation::PWSTR) : UInt32
     {% if !flag?(:docs) %}
-    C.NetUserDel(servername, username)
+    Win32cr::LibCBridge.call C.NetUserDel(servername, username), "netapi32.dll"
     {% end %}
   end
 
   def netUserGetGroups(servername : Win32cr::Foundation::PWSTR, username : Win32cr::Foundation::PWSTR, level : UInt32, bufptr : UInt8**, prefmaxlen : UInt32, entriesread : UInt32*, totalentries : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.NetUserGetGroups(servername, username, level, bufptr, prefmaxlen, entriesread, totalentries)
+    Win32cr::LibCBridge.call C.NetUserGetGroups(servername, username, level, bufptr, prefmaxlen, entriesread, totalentries), "netapi32.dll"
     {% end %}
   end
 
   def netUserSetGroups(servername : Win32cr::Foundation::PWSTR, username : Win32cr::Foundation::PWSTR, level : UInt32, buf : UInt8*, num_entries : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.NetUserSetGroups(servername, username, level, buf, num_entries)
+    Win32cr::LibCBridge.call C.NetUserSetGroups(servername, username, level, buf, num_entries), "netapi32.dll"
     {% end %}
   end
 
   def netUserGetLocalGroups(servername : Win32cr::Foundation::PWSTR, username : Win32cr::Foundation::PWSTR, level : UInt32, flags : UInt32, bufptr : UInt8**, prefmaxlen : UInt32, entriesread : UInt32*, totalentries : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.NetUserGetLocalGroups(servername, username, level, flags, bufptr, prefmaxlen, entriesread, totalentries)
+    Win32cr::LibCBridge.call C.NetUserGetLocalGroups(servername, username, level, flags, bufptr, prefmaxlen, entriesread, totalentries), "netapi32.dll"
     {% end %}
   end
 
   def netUserModalsGet(servername : Win32cr::Foundation::PWSTR, level : UInt32, bufptr : UInt8**) : UInt32
     {% if !flag?(:docs) %}
-    C.NetUserModalsGet(servername, level, bufptr)
+    Win32cr::LibCBridge.call C.NetUserModalsGet(servername, level, bufptr), "netapi32.dll"
     {% end %}
   end
 
   def netUserModalsSet(servername : Win32cr::Foundation::PWSTR, level : UInt32, buf : UInt8*, parm_err : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.NetUserModalsSet(servername, level, buf, parm_err)
+    Win32cr::LibCBridge.call C.NetUserModalsSet(servername, level, buf, parm_err), "netapi32.dll"
     {% end %}
   end
 
   def netUserChangePassword(domainname : Win32cr::Foundation::PWSTR, username : Win32cr::Foundation::PWSTR, oldpassword : Win32cr::Foundation::PWSTR, newpassword : Win32cr::Foundation::PWSTR) : UInt32
     {% if !flag?(:docs) %}
-    C.NetUserChangePassword(domainname, username, oldpassword, newpassword)
+    Win32cr::LibCBridge.call C.NetUserChangePassword(domainname, username, oldpassword, newpassword), "netapi32.dll"
     {% end %}
   end
 
   def netGroupAdd(servername : Win32cr::Foundation::PWSTR, level : UInt32, buf : UInt8*, parm_err : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.NetGroupAdd(servername, level, buf, parm_err)
+    Win32cr::LibCBridge.call C.NetGroupAdd(servername, level, buf, parm_err), "netapi32.dll"
     {% end %}
   end
 
   def netGroupAddUser(servername : Win32cr::Foundation::PWSTR, group_name : Win32cr::Foundation::PWSTR, username : Win32cr::Foundation::PWSTR) : UInt32
     {% if !flag?(:docs) %}
-    C.NetGroupAddUser(servername, group_name, username)
+    Win32cr::LibCBridge.call C.NetGroupAddUser(servername, group_name, username), "netapi32.dll"
     {% end %}
   end
 
   def netGroupEnum(servername : Win32cr::Foundation::PWSTR, level : UInt32, bufptr : UInt8**, prefmaxlen : UInt32, entriesread : UInt32*, totalentries : UInt32*, resume_handle : LibC::UIntPtrT*) : UInt32
     {% if !flag?(:docs) %}
-    C.NetGroupEnum(servername, level, bufptr, prefmaxlen, entriesread, totalentries, resume_handle)
+    Win32cr::LibCBridge.call C.NetGroupEnum(servername, level, bufptr, prefmaxlen, entriesread, totalentries, resume_handle), "netapi32.dll"
     {% end %}
   end
 
   def netGroupGetInfo(servername : Win32cr::Foundation::PWSTR, groupname : Win32cr::Foundation::PWSTR, level : UInt32, bufptr : UInt8**) : UInt32
     {% if !flag?(:docs) %}
-    C.NetGroupGetInfo(servername, groupname, level, bufptr)
+    Win32cr::LibCBridge.call C.NetGroupGetInfo(servername, groupname, level, bufptr), "netapi32.dll"
     {% end %}
   end
 
   def netGroupSetInfo(servername : Win32cr::Foundation::PWSTR, groupname : Win32cr::Foundation::PWSTR, level : UInt32, buf : UInt8*, parm_err : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.NetGroupSetInfo(servername, groupname, level, buf, parm_err)
+    Win32cr::LibCBridge.call C.NetGroupSetInfo(servername, groupname, level, buf, parm_err), "netapi32.dll"
     {% end %}
   end
 
   def netGroupDel(servername : Win32cr::Foundation::PWSTR, groupname : Win32cr::Foundation::PWSTR) : UInt32
     {% if !flag?(:docs) %}
-    C.NetGroupDel(servername, groupname)
+    Win32cr::LibCBridge.call C.NetGroupDel(servername, groupname), "netapi32.dll"
     {% end %}
   end
 
   def netGroupDelUser(servername : Win32cr::Foundation::PWSTR, group_name : Win32cr::Foundation::PWSTR, username : Win32cr::Foundation::PWSTR) : UInt32
     {% if !flag?(:docs) %}
-    C.NetGroupDelUser(servername, group_name, username)
+    Win32cr::LibCBridge.call C.NetGroupDelUser(servername, group_name, username), "netapi32.dll"
     {% end %}
   end
 
   def netGroupGetUsers(servername : Win32cr::Foundation::PWSTR, groupname : Win32cr::Foundation::PWSTR, level : UInt32, bufptr : UInt8**, prefmaxlen : UInt32, entriesread : UInt32*, totalentries : UInt32*, resume_handle : LibC::UIntPtrT*) : UInt32
     {% if !flag?(:docs) %}
-    C.NetGroupGetUsers(servername, groupname, level, bufptr, prefmaxlen, entriesread, totalentries, resume_handle)
+    Win32cr::LibCBridge.call C.NetGroupGetUsers(servername, groupname, level, bufptr, prefmaxlen, entriesread, totalentries, resume_handle), "netapi32.dll"
     {% end %}
   end
 
   def netGroupSetUsers(servername : Win32cr::Foundation::PWSTR, groupname : Win32cr::Foundation::PWSTR, level : UInt32, buf : UInt8*, totalentries : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.NetGroupSetUsers(servername, groupname, level, buf, totalentries)
+    Win32cr::LibCBridge.call C.NetGroupSetUsers(servername, groupname, level, buf, totalentries), "netapi32.dll"
     {% end %}
   end
 
   def netLocalGroupAdd(servername : Win32cr::Foundation::PWSTR, level : UInt32, buf : UInt8*, parm_err : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.NetLocalGroupAdd(servername, level, buf, parm_err)
+    Win32cr::LibCBridge.call C.NetLocalGroupAdd(servername, level, buf, parm_err), "netapi32.dll"
     {% end %}
   end
 
   def netLocalGroupAddMember(servername : Win32cr::Foundation::PWSTR, groupname : Win32cr::Foundation::PWSTR, membersid : Win32cr::Security::PSID) : UInt32
     {% if !flag?(:docs) %}
-    C.NetLocalGroupAddMember(servername, groupname, membersid)
+    Win32cr::LibCBridge.call C.NetLocalGroupAddMember(servername, groupname, membersid), "netapi32.dll"
     {% end %}
   end
 
   def netLocalGroupEnum(servername : Win32cr::Foundation::PWSTR, level : UInt32, bufptr : UInt8**, prefmaxlen : UInt32, entriesread : UInt32*, totalentries : UInt32*, resumehandle : LibC::UIntPtrT*) : UInt32
     {% if !flag?(:docs) %}
-    C.NetLocalGroupEnum(servername, level, bufptr, prefmaxlen, entriesread, totalentries, resumehandle)
+    Win32cr::LibCBridge.call C.NetLocalGroupEnum(servername, level, bufptr, prefmaxlen, entriesread, totalentries, resumehandle), "netapi32.dll"
     {% end %}
   end
 
   def netLocalGroupGetInfo(servername : Win32cr::Foundation::PWSTR, groupname : Win32cr::Foundation::PWSTR, level : UInt32, bufptr : UInt8**) : UInt32
     {% if !flag?(:docs) %}
-    C.NetLocalGroupGetInfo(servername, groupname, level, bufptr)
+    Win32cr::LibCBridge.call C.NetLocalGroupGetInfo(servername, groupname, level, bufptr), "netapi32.dll"
     {% end %}
   end
 
   def netLocalGroupSetInfo(servername : Win32cr::Foundation::PWSTR, groupname : Win32cr::Foundation::PWSTR, level : UInt32, buf : UInt8*, parm_err : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.NetLocalGroupSetInfo(servername, groupname, level, buf, parm_err)
+    Win32cr::LibCBridge.call C.NetLocalGroupSetInfo(servername, groupname, level, buf, parm_err), "netapi32.dll"
     {% end %}
   end
 
   def netLocalGroupDel(servername : Win32cr::Foundation::PWSTR, groupname : Win32cr::Foundation::PWSTR) : UInt32
     {% if !flag?(:docs) %}
-    C.NetLocalGroupDel(servername, groupname)
+    Win32cr::LibCBridge.call C.NetLocalGroupDel(servername, groupname), "netapi32.dll"
     {% end %}
   end
 
   def netLocalGroupDelMember(servername : Win32cr::Foundation::PWSTR, groupname : Win32cr::Foundation::PWSTR, membersid : Win32cr::Security::PSID) : UInt32
     {% if !flag?(:docs) %}
-    C.NetLocalGroupDelMember(servername, groupname, membersid)
+    Win32cr::LibCBridge.call C.NetLocalGroupDelMember(servername, groupname, membersid), "netapi32.dll"
     {% end %}
   end
 
   def netLocalGroupGetMembers(servername : Win32cr::Foundation::PWSTR, localgroupname : Win32cr::Foundation::PWSTR, level : UInt32, bufptr : UInt8**, prefmaxlen : UInt32, entriesread : UInt32*, totalentries : UInt32*, resumehandle : LibC::UIntPtrT*) : UInt32
     {% if !flag?(:docs) %}
-    C.NetLocalGroupGetMembers(servername, localgroupname, level, bufptr, prefmaxlen, entriesread, totalentries, resumehandle)
+    Win32cr::LibCBridge.call C.NetLocalGroupGetMembers(servername, localgroupname, level, bufptr, prefmaxlen, entriesread, totalentries, resumehandle), "netapi32.dll"
     {% end %}
   end
 
   def netLocalGroupSetMembers(servername : Win32cr::Foundation::PWSTR, groupname : Win32cr::Foundation::PWSTR, level : UInt32, buf : UInt8*, totalentries : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.NetLocalGroupSetMembers(servername, groupname, level, buf, totalentries)
+    Win32cr::LibCBridge.call C.NetLocalGroupSetMembers(servername, groupname, level, buf, totalentries), "netapi32.dll"
     {% end %}
   end
 
   def netLocalGroupAddMembers(servername : Win32cr::Foundation::PWSTR, groupname : Win32cr::Foundation::PWSTR, level : UInt32, buf : UInt8*, totalentries : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.NetLocalGroupAddMembers(servername, groupname, level, buf, totalentries)
+    Win32cr::LibCBridge.call C.NetLocalGroupAddMembers(servername, groupname, level, buf, totalentries), "netapi32.dll"
     {% end %}
   end
 
   def netLocalGroupDelMembers(servername : Win32cr::Foundation::PWSTR, groupname : Win32cr::Foundation::PWSTR, level : UInt32, buf : UInt8*, totalentries : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.NetLocalGroupDelMembers(servername, groupname, level, buf, totalentries)
+    Win32cr::LibCBridge.call C.NetLocalGroupDelMembers(servername, groupname, level, buf, totalentries), "netapi32.dll"
     {% end %}
   end
 
   def netQueryDisplayInformation(server_name : Win32cr::Foundation::PWSTR, level : UInt32, index : UInt32, entries_requested : UInt32, preferred_maximum_length : UInt32, returned_entry_count : UInt32*, sorted_buffer : Void**) : UInt32
     {% if !flag?(:docs) %}
-    C.NetQueryDisplayInformation(server_name, level, index, entries_requested, preferred_maximum_length, returned_entry_count, sorted_buffer)
+    Win32cr::LibCBridge.call C.NetQueryDisplayInformation(server_name, level, index, entries_requested, preferred_maximum_length, returned_entry_count, sorted_buffer), "netapi32.dll"
     {% end %}
   end
 
   def netGetDisplayInformationIndex(server_name : Win32cr::Foundation::PWSTR, level : UInt32, prefix : Win32cr::Foundation::PWSTR, index : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.NetGetDisplayInformationIndex(server_name, level, prefix, index)
+    Win32cr::LibCBridge.call C.NetGetDisplayInformationIndex(server_name, level, prefix, index), "netapi32.dll"
     {% end %}
   end
 
   def netAccessAdd(servername : Win32cr::Foundation::PWSTR, level : UInt32, buf : UInt8*, parm_err : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.NetAccessAdd(servername, level, buf, parm_err)
+    Win32cr::LibCBridge.call C.NetAccessAdd(servername, level, buf, parm_err), "netapi32.dll"
     {% end %}
   end
 
   def netAccessEnum(servername : Win32cr::Foundation::PWSTR, base_path : Win32cr::Foundation::PWSTR, recursive : UInt32, level : UInt32, bufptr : UInt8**, prefmaxlen : UInt32, entriesread : UInt32*, totalentries : UInt32*, resume_handle : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.NetAccessEnum(servername, base_path, recursive, level, bufptr, prefmaxlen, entriesread, totalentries, resume_handle)
+    Win32cr::LibCBridge.call C.NetAccessEnum(servername, base_path, recursive, level, bufptr, prefmaxlen, entriesread, totalentries, resume_handle), "netapi32.dll"
     {% end %}
   end
 
   def netAccessGetInfo(servername : Win32cr::Foundation::PWSTR, resource : Win32cr::Foundation::PWSTR, level : UInt32, bufptr : UInt8**) : UInt32
     {% if !flag?(:docs) %}
-    C.NetAccessGetInfo(servername, resource, level, bufptr)
+    Win32cr::LibCBridge.call C.NetAccessGetInfo(servername, resource, level, bufptr), "netapi32.dll"
     {% end %}
   end
 
   def netAccessSetInfo(servername : Win32cr::Foundation::PWSTR, resource : Win32cr::Foundation::PWSTR, level : UInt32, buf : UInt8*, parm_err : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.NetAccessSetInfo(servername, resource, level, buf, parm_err)
+    Win32cr::LibCBridge.call C.NetAccessSetInfo(servername, resource, level, buf, parm_err), "netapi32.dll"
     {% end %}
   end
 
   def netAccessDel(servername : Win32cr::Foundation::PWSTR, resource : Win32cr::Foundation::PWSTR) : UInt32
     {% if !flag?(:docs) %}
-    C.NetAccessDel(servername, resource)
+    Win32cr::LibCBridge.call C.NetAccessDel(servername, resource), "netapi32.dll"
     {% end %}
   end
 
   def netAccessGetUserPerms(servername : Win32cr::Foundation::PWSTR, u_gname : Win32cr::Foundation::PWSTR, resource : Win32cr::Foundation::PWSTR, perms : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.NetAccessGetUserPerms(servername, u_gname, resource, perms)
+    Win32cr::LibCBridge.call C.NetAccessGetUserPerms(servername, u_gname, resource, perms), "netapi32.dll"
     {% end %}
   end
 
   def netValidatePasswordPolicy(server_name : Win32cr::Foundation::PWSTR, qualifier : Void*, validation_type : Win32cr::NetworkManagement::NetManagement::NET_VALIDATE_PASSWORD_TYPE, input_arg : Void*, output_arg : Void**) : UInt32
     {% if !flag?(:docs) %}
-    C.NetValidatePasswordPolicy(server_name, qualifier, validation_type, input_arg, output_arg)
+    Win32cr::LibCBridge.call C.NetValidatePasswordPolicy(server_name, qualifier, validation_type, input_arg, output_arg), "netapi32.dll"
     {% end %}
   end
 
   def netValidatePasswordPolicyFree(output_arg : Void**) : UInt32
     {% if !flag?(:docs) %}
-    C.NetValidatePasswordPolicyFree(output_arg)
+    Win32cr::LibCBridge.call C.NetValidatePasswordPolicyFree(output_arg), "netapi32.dll"
     {% end %}
   end
 
   def netGetDCName(server_name : Win32cr::Foundation::PWSTR, domain_name : Win32cr::Foundation::PWSTR, buffer : UInt8**) : UInt32
     {% if !flag?(:docs) %}
-    C.NetGetDCName(server_name, domain_name, buffer)
+    Win32cr::LibCBridge.call C.NetGetDCName(server_name, domain_name, buffer), "netapi32.dll"
     {% end %}
   end
 
   def netGetAnyDCName(server_name : Win32cr::Foundation::PWSTR, domain_name : Win32cr::Foundation::PWSTR, buffer : UInt8**) : UInt32
     {% if !flag?(:docs) %}
-    C.NetGetAnyDCName(server_name, domain_name, buffer)
+    Win32cr::LibCBridge.call C.NetGetAnyDCName(server_name, domain_name, buffer), "netapi32.dll"
     {% end %}
   end
 
   def iNetLogonControl2(server_name : Win32cr::Foundation::PWSTR, function_code : UInt32, query_level : UInt32, data : UInt8*, buffer : UInt8**) : UInt32
     {% if !flag?(:docs) %}
-    C.I_NetLogonControl2(server_name, function_code, query_level, data, buffer)
+    Win32cr::LibCBridge.call C.I_NetLogonControl2(server_name, function_code, query_level, data, buffer), "netapi32.dll"
     {% end %}
   end
 
   def netAddServiceAccount(server_name : Win32cr::Foundation::PWSTR, account_name : Win32cr::Foundation::PWSTR, password : Win32cr::Foundation::PWSTR, flags : UInt32) : Win32cr::Foundation::NTSTATUS
     {% if !flag?(:docs) %}
-    C.NetAddServiceAccount(server_name, account_name, password, flags)
+    Win32cr::LibCBridge.call C.NetAddServiceAccount(server_name, account_name, password, flags), "netapi32.dll"
     {% end %}
   end
 
   def netRemoveServiceAccount(server_name : Win32cr::Foundation::PWSTR, account_name : Win32cr::Foundation::PWSTR, flags : UInt32) : Win32cr::Foundation::NTSTATUS
     {% if !flag?(:docs) %}
-    C.NetRemoveServiceAccount(server_name, account_name, flags)
+    Win32cr::LibCBridge.call C.NetRemoveServiceAccount(server_name, account_name, flags), "netapi32.dll"
     {% end %}
   end
 
   def netEnumerateServiceAccounts(server_name : Win32cr::Foundation::PWSTR, flags : UInt32, accounts_count : UInt32*, accounts : UInt16***) : Win32cr::Foundation::NTSTATUS
     {% if !flag?(:docs) %}
-    C.NetEnumerateServiceAccounts(server_name, flags, accounts_count, accounts)
+    Win32cr::LibCBridge.call C.NetEnumerateServiceAccounts(server_name, flags, accounts_count, accounts), "netapi32.dll"
     {% end %}
   end
 
   def netIsServiceAccount(server_name : Win32cr::Foundation::PWSTR, account_name : Win32cr::Foundation::PWSTR, is_service : Win32cr::Foundation::BOOL*) : Win32cr::Foundation::NTSTATUS
     {% if !flag?(:docs) %}
-    C.NetIsServiceAccount(server_name, account_name, is_service)
+    Win32cr::LibCBridge.call C.NetIsServiceAccount(server_name, account_name, is_service), "netapi32.dll"
     {% end %}
   end
 
   def netIsServiceAccount2(server_name : Win32cr::Foundation::PWSTR, account_name : Win32cr::Foundation::PWSTR, is_service : Win32cr::Foundation::BOOL*, account_type : Win32cr::NetworkManagement::NetManagement::MSA_INFO_ACCOUNT_TYPE*) : Win32cr::Foundation::NTSTATUS
     {% if !flag?(:docs) %}
-    C.NetIsServiceAccount2(server_name, account_name, is_service, account_type)
+    Win32cr::LibCBridge.call C.NetIsServiceAccount2(server_name, account_name, is_service, account_type), "netapi32.dll"
     {% end %}
   end
 
   def netQueryServiceAccount(server_name : Win32cr::Foundation::PWSTR, account_name : Win32cr::Foundation::PWSTR, info_level : UInt32, buffer : UInt8**) : Win32cr::Foundation::NTSTATUS
     {% if !flag?(:docs) %}
-    C.NetQueryServiceAccount(server_name, account_name, info_level, buffer)
+    Win32cr::LibCBridge.call C.NetQueryServiceAccount(server_name, account_name, info_level, buffer), "netapi32.dll"
     {% end %}
   end
 
   def netAlertRaise(alert_type : Win32cr::Foundation::PWSTR, buffer : Void*, buffer_size : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.NetAlertRaise(alert_type, buffer, buffer_size)
+    Win32cr::LibCBridge.call C.NetAlertRaise(alert_type, buffer, buffer_size), "netapi32.dll"
     {% end %}
   end
 
   def netAlertRaiseEx(alert_type : Win32cr::Foundation::PWSTR, variable_info : Void*, variable_info_size : UInt32, service_name : Win32cr::Foundation::PWSTR) : UInt32
     {% if !flag?(:docs) %}
-    C.NetAlertRaiseEx(alert_type, variable_info, variable_info_size, service_name)
+    Win32cr::LibCBridge.call C.NetAlertRaiseEx(alert_type, variable_info, variable_info_size, service_name), "netapi32.dll"
     {% end %}
   end
 
   def netMessageNameAdd(servername : Win32cr::Foundation::PWSTR, msgname : Win32cr::Foundation::PWSTR) : UInt32
     {% if !flag?(:docs) %}
-    C.NetMessageNameAdd(servername, msgname)
+    Win32cr::LibCBridge.call C.NetMessageNameAdd(servername, msgname), "netapi32.dll"
     {% end %}
   end
 
   def netMessageNameEnum(servername : Win32cr::Foundation::PWSTR, level : UInt32, bufptr : UInt8**, prefmaxlen : UInt32, entriesread : UInt32*, totalentries : UInt32*, resume_handle : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.NetMessageNameEnum(servername, level, bufptr, prefmaxlen, entriesread, totalentries, resume_handle)
+    Win32cr::LibCBridge.call C.NetMessageNameEnum(servername, level, bufptr, prefmaxlen, entriesread, totalentries, resume_handle), "netapi32.dll"
     {% end %}
   end
 
   def netMessageNameGetInfo(servername : Win32cr::Foundation::PWSTR, msgname : Win32cr::Foundation::PWSTR, level : UInt32, bufptr : UInt8**) : UInt32
     {% if !flag?(:docs) %}
-    C.NetMessageNameGetInfo(servername, msgname, level, bufptr)
+    Win32cr::LibCBridge.call C.NetMessageNameGetInfo(servername, msgname, level, bufptr), "netapi32.dll"
     {% end %}
   end
 
   def netMessageNameDel(servername : Win32cr::Foundation::PWSTR, msgname : Win32cr::Foundation::PWSTR) : UInt32
     {% if !flag?(:docs) %}
-    C.NetMessageNameDel(servername, msgname)
+    Win32cr::LibCBridge.call C.NetMessageNameDel(servername, msgname), "netapi32.dll"
     {% end %}
   end
 
   def netMessageBufferSend(servername : Win32cr::Foundation::PWSTR, msgname : Win32cr::Foundation::PWSTR, fromname : Win32cr::Foundation::PWSTR, buf : UInt8*, buflen : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.NetMessageBufferSend(servername, msgname, fromname, buf, buflen)
+    Win32cr::LibCBridge.call C.NetMessageBufferSend(servername, msgname, fromname, buf, buflen), "netapi32.dll"
     {% end %}
   end
 
   def netRemoteTOD(unc_server_name : Win32cr::Foundation::PWSTR, buffer_ptr : UInt8**) : UInt32
     {% if !flag?(:docs) %}
-    C.NetRemoteTOD(unc_server_name, buffer_ptr)
+    Win32cr::LibCBridge.call C.NetRemoteTOD(unc_server_name, buffer_ptr), "netapi32.dll"
     {% end %}
   end
 
   def netRemoteComputerSupports(unc_server_name : Win32cr::Foundation::PWSTR, options_wanted : Win32cr::NetworkManagement::NetManagement::NET_REMOTE_COMPUTER_SUPPORTS_OPTIONS, options_supported : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.NetRemoteComputerSupports(unc_server_name, options_wanted, options_supported)
+    Win32cr::LibCBridge.call C.NetRemoteComputerSupports(unc_server_name, options_wanted, options_supported), "netapi32.dll"
     {% end %}
   end
 
   def netReplGetInfo(servername : Win32cr::Foundation::PWSTR, level : UInt32, bufptr : UInt8**) : UInt32
     {% if !flag?(:docs) %}
-    C.NetReplGetInfo(servername, level, bufptr)
+    Win32cr::LibCBridge.call C.NetReplGetInfo(servername, level, bufptr), "netapi32.dll"
     {% end %}
   end
 
   def netReplSetInfo(servername : Win32cr::Foundation::PWSTR, level : UInt32, buf : UInt8*, parm_err : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.NetReplSetInfo(servername, level, buf, parm_err)
+    Win32cr::LibCBridge.call C.NetReplSetInfo(servername, level, buf, parm_err), "netapi32.dll"
     {% end %}
   end
 
   def netReplExportDirAdd(servername : Win32cr::Foundation::PWSTR, level : UInt32, buf : UInt8*, parm_err : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.NetReplExportDirAdd(servername, level, buf, parm_err)
+    Win32cr::LibCBridge.call C.NetReplExportDirAdd(servername, level, buf, parm_err), "netapi32.dll"
     {% end %}
   end
 
   def netReplExportDirDel(servername : Win32cr::Foundation::PWSTR, dirname : Win32cr::Foundation::PWSTR) : UInt32
     {% if !flag?(:docs) %}
-    C.NetReplExportDirDel(servername, dirname)
+    Win32cr::LibCBridge.call C.NetReplExportDirDel(servername, dirname), "netapi32.dll"
     {% end %}
   end
 
   def netReplExportDirEnum(servername : Win32cr::Foundation::PWSTR, level : UInt32, bufptr : UInt8**, prefmaxlen : UInt32, entriesread : UInt32*, totalentries : UInt32*, resumehandle : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.NetReplExportDirEnum(servername, level, bufptr, prefmaxlen, entriesread, totalentries, resumehandle)
+    Win32cr::LibCBridge.call C.NetReplExportDirEnum(servername, level, bufptr, prefmaxlen, entriesread, totalentries, resumehandle), "netapi32.dll"
     {% end %}
   end
 
   def netReplExportDirGetInfo(servername : Win32cr::Foundation::PWSTR, dirname : Win32cr::Foundation::PWSTR, level : UInt32, bufptr : UInt8**) : UInt32
     {% if !flag?(:docs) %}
-    C.NetReplExportDirGetInfo(servername, dirname, level, bufptr)
+    Win32cr::LibCBridge.call C.NetReplExportDirGetInfo(servername, dirname, level, bufptr), "netapi32.dll"
     {% end %}
   end
 
   def netReplExportDirSetInfo(servername : Win32cr::Foundation::PWSTR, dirname : Win32cr::Foundation::PWSTR, level : UInt32, buf : UInt8*, parm_err : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.NetReplExportDirSetInfo(servername, dirname, level, buf, parm_err)
+    Win32cr::LibCBridge.call C.NetReplExportDirSetInfo(servername, dirname, level, buf, parm_err), "netapi32.dll"
     {% end %}
   end
 
   def netReplExportDirLock(servername : Win32cr::Foundation::PWSTR, dirname : Win32cr::Foundation::PWSTR) : UInt32
     {% if !flag?(:docs) %}
-    C.NetReplExportDirLock(servername, dirname)
+    Win32cr::LibCBridge.call C.NetReplExportDirLock(servername, dirname), "netapi32.dll"
     {% end %}
   end
 
   def netReplExportDirUnlock(servername : Win32cr::Foundation::PWSTR, dirname : Win32cr::Foundation::PWSTR, unlockforce : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.NetReplExportDirUnlock(servername, dirname, unlockforce)
+    Win32cr::LibCBridge.call C.NetReplExportDirUnlock(servername, dirname, unlockforce), "netapi32.dll"
     {% end %}
   end
 
   def netReplImportDirAdd(servername : Win32cr::Foundation::PWSTR, level : UInt32, buf : UInt8*, parm_err : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.NetReplImportDirAdd(servername, level, buf, parm_err)
+    Win32cr::LibCBridge.call C.NetReplImportDirAdd(servername, level, buf, parm_err), "netapi32.dll"
     {% end %}
   end
 
   def netReplImportDirDel(servername : Win32cr::Foundation::PWSTR, dirname : Win32cr::Foundation::PWSTR) : UInt32
     {% if !flag?(:docs) %}
-    C.NetReplImportDirDel(servername, dirname)
+    Win32cr::LibCBridge.call C.NetReplImportDirDel(servername, dirname), "netapi32.dll"
     {% end %}
   end
 
   def netReplImportDirEnum(servername : Win32cr::Foundation::PWSTR, level : UInt32, bufptr : UInt8**, prefmaxlen : UInt32, entriesread : UInt32*, totalentries : UInt32*, resumehandle : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.NetReplImportDirEnum(servername, level, bufptr, prefmaxlen, entriesread, totalentries, resumehandle)
+    Win32cr::LibCBridge.call C.NetReplImportDirEnum(servername, level, bufptr, prefmaxlen, entriesread, totalentries, resumehandle), "netapi32.dll"
     {% end %}
   end
 
   def netReplImportDirGetInfo(servername : Win32cr::Foundation::PWSTR, dirname : Win32cr::Foundation::PWSTR, level : UInt32, bufptr : UInt8**) : UInt32
     {% if !flag?(:docs) %}
-    C.NetReplImportDirGetInfo(servername, dirname, level, bufptr)
+    Win32cr::LibCBridge.call C.NetReplImportDirGetInfo(servername, dirname, level, bufptr), "netapi32.dll"
     {% end %}
   end
 
   def netReplImportDirLock(servername : Win32cr::Foundation::PWSTR, dirname : Win32cr::Foundation::PWSTR) : UInt32
     {% if !flag?(:docs) %}
-    C.NetReplImportDirLock(servername, dirname)
+    Win32cr::LibCBridge.call C.NetReplImportDirLock(servername, dirname), "netapi32.dll"
     {% end %}
   end
 
   def netReplImportDirUnlock(servername : Win32cr::Foundation::PWSTR, dirname : Win32cr::Foundation::PWSTR, unlockforce : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.NetReplImportDirUnlock(servername, dirname, unlockforce)
+    Win32cr::LibCBridge.call C.NetReplImportDirUnlock(servername, dirname, unlockforce), "netapi32.dll"
     {% end %}
   end
 
   def netServerEnum(servername : Win32cr::Foundation::PWSTR, level : UInt32, bufptr : UInt8**, prefmaxlen : UInt32, entriesread : UInt32*, totalentries : UInt32*, servertype : Win32cr::NetworkManagement::NetManagement::NET_SERVER_TYPE, domain : Win32cr::Foundation::PWSTR, resume_handle : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.NetServerEnum(servername, level, bufptr, prefmaxlen, entriesread, totalentries, servertype, domain, resume_handle)
+    Win32cr::LibCBridge.call C.NetServerEnum(servername, level, bufptr, prefmaxlen, entriesread, totalentries, servertype, domain, resume_handle), "netapi32.dll"
     {% end %}
   end
 
   def netServerGetInfo(servername : Win32cr::Foundation::PWSTR, level : UInt32, bufptr : UInt8**) : UInt32
     {% if !flag?(:docs) %}
-    C.NetServerGetInfo(servername, level, bufptr)
+    Win32cr::LibCBridge.call C.NetServerGetInfo(servername, level, bufptr), "netapi32.dll"
     {% end %}
   end
 
   def netServerSetInfo(servername : Win32cr::Foundation::PWSTR, level : UInt32, buf : UInt8*, parm_error : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.NetServerSetInfo(servername, level, buf, parm_error)
+    Win32cr::LibCBridge.call C.NetServerSetInfo(servername, level, buf, parm_error), "netapi32.dll"
     {% end %}
   end
 
   def netServerDiskEnum(servername : Win32cr::Foundation::PWSTR, level : UInt32, bufptr : UInt8**, prefmaxlen : UInt32, entriesread : UInt32*, totalentries : UInt32*, resume_handle : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.NetServerDiskEnum(servername, level, bufptr, prefmaxlen, entriesread, totalentries, resume_handle)
+    Win32cr::LibCBridge.call C.NetServerDiskEnum(servername, level, bufptr, prefmaxlen, entriesread, totalentries, resume_handle), "netapi32.dll"
     {% end %}
   end
 
   def netServerComputerNameAdd(server_name : Win32cr::Foundation::PWSTR, emulated_domain_name : Win32cr::Foundation::PWSTR, emulated_server_name : Win32cr::Foundation::PWSTR) : UInt32
     {% if !flag?(:docs) %}
-    C.NetServerComputerNameAdd(server_name, emulated_domain_name, emulated_server_name)
+    Win32cr::LibCBridge.call C.NetServerComputerNameAdd(server_name, emulated_domain_name, emulated_server_name), "netapi32.dll"
     {% end %}
   end
 
   def netServerComputerNameDel(server_name : Win32cr::Foundation::PWSTR, emulated_server_name : Win32cr::Foundation::PWSTR) : UInt32
     {% if !flag?(:docs) %}
-    C.NetServerComputerNameDel(server_name, emulated_server_name)
+    Win32cr::LibCBridge.call C.NetServerComputerNameDel(server_name, emulated_server_name), "netapi32.dll"
     {% end %}
   end
 
   def netServerTransportAdd(servername : Win32cr::Foundation::PWSTR, level : UInt32, bufptr : UInt8*) : UInt32
     {% if !flag?(:docs) %}
-    C.NetServerTransportAdd(servername, level, bufptr)
+    Win32cr::LibCBridge.call C.NetServerTransportAdd(servername, level, bufptr), "netapi32.dll"
     {% end %}
   end
 
   def netServerTransportAddEx(servername : Win32cr::Foundation::PWSTR, level : UInt32, bufptr : UInt8*) : UInt32
     {% if !flag?(:docs) %}
-    C.NetServerTransportAddEx(servername, level, bufptr)
+    Win32cr::LibCBridge.call C.NetServerTransportAddEx(servername, level, bufptr), "netapi32.dll"
     {% end %}
   end
 
   def netServerTransportDel(servername : Win32cr::Foundation::PWSTR, level : UInt32, bufptr : UInt8*) : UInt32
     {% if !flag?(:docs) %}
-    C.NetServerTransportDel(servername, level, bufptr)
+    Win32cr::LibCBridge.call C.NetServerTransportDel(servername, level, bufptr), "netapi32.dll"
     {% end %}
   end
 
   def netServerTransportEnum(servername : Win32cr::Foundation::PWSTR, level : UInt32, bufptr : UInt8**, prefmaxlen : UInt32, entriesread : UInt32*, totalentries : UInt32*, resume_handle : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.NetServerTransportEnum(servername, level, bufptr, prefmaxlen, entriesread, totalentries, resume_handle)
+    Win32cr::LibCBridge.call C.NetServerTransportEnum(servername, level, bufptr, prefmaxlen, entriesread, totalentries, resume_handle), "netapi32.dll"
     {% end %}
   end
 
   def netServiceControl(servername : Win32cr::Foundation::PWSTR, service : Win32cr::Foundation::PWSTR, opcode : UInt32, arg : UInt32, bufptr : UInt8**) : UInt32
     {% if !flag?(:docs) %}
-    C.NetServiceControl(servername, service, opcode, arg, bufptr)
+    Win32cr::LibCBridge.call C.NetServiceControl(servername, service, opcode, arg, bufptr), "netapi32.dll"
     {% end %}
   end
 
   def netServiceEnum(servername : Win32cr::Foundation::PWSTR, level : UInt32, bufptr : UInt8**, prefmaxlen : UInt32, entriesread : UInt32*, totalentries : UInt32*, resume_handle : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.NetServiceEnum(servername, level, bufptr, prefmaxlen, entriesread, totalentries, resume_handle)
+    Win32cr::LibCBridge.call C.NetServiceEnum(servername, level, bufptr, prefmaxlen, entriesread, totalentries, resume_handle), "netapi32.dll"
     {% end %}
   end
 
   def netServiceGetInfo(servername : Win32cr::Foundation::PWSTR, service : Win32cr::Foundation::PWSTR, level : UInt32, bufptr : UInt8**) : UInt32
     {% if !flag?(:docs) %}
-    C.NetServiceGetInfo(servername, service, level, bufptr)
+    Win32cr::LibCBridge.call C.NetServiceGetInfo(servername, service, level, bufptr), "netapi32.dll"
     {% end %}
   end
 
   def netServiceInstall(servername : Win32cr::Foundation::PWSTR, service : Win32cr::Foundation::PWSTR, argc : UInt32, argv : Win32cr::Foundation::PWSTR*, bufptr : UInt8**) : UInt32
     {% if !flag?(:docs) %}
-    C.NetServiceInstall(servername, service, argc, argv, bufptr)
+    Win32cr::LibCBridge.call C.NetServiceInstall(servername, service, argc, argv, bufptr), "netapi32.dll"
     {% end %}
   end
 
   def netUseAdd(servername : Int8*, level_flags : UInt32, buf : UInt8*, parm_err : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.NetUseAdd(servername, level_flags, buf, parm_err)
+    Win32cr::LibCBridge.call C.NetUseAdd(servername, level_flags, buf, parm_err), "netapi32.dll"
     {% end %}
   end
 
   def netUseDel(unc_server_name : Win32cr::Foundation::PWSTR, use_name : Win32cr::Foundation::PWSTR, force_level_flags : Win32cr::NetworkManagement::NetManagement::FORCE_LEVEL_FLAGS) : UInt32
     {% if !flag?(:docs) %}
-    C.NetUseDel(unc_server_name, use_name, force_level_flags)
+    Win32cr::LibCBridge.call C.NetUseDel(unc_server_name, use_name, force_level_flags), "netapi32.dll"
     {% end %}
   end
 
   def netUseEnum(unc_server_name : Win32cr::Foundation::PWSTR, level_flags : UInt32, buf_ptr : UInt8**, prefered_maximum_size : UInt32, entries_read : UInt32*, total_entries : UInt32*, resume_handle : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.NetUseEnum(unc_server_name, level_flags, buf_ptr, prefered_maximum_size, entries_read, total_entries, resume_handle)
+    Win32cr::LibCBridge.call C.NetUseEnum(unc_server_name, level_flags, buf_ptr, prefered_maximum_size, entries_read, total_entries, resume_handle), "netapi32.dll"
     {% end %}
   end
 
   def netUseGetInfo(unc_server_name : Win32cr::Foundation::PWSTR, use_name : Win32cr::Foundation::PWSTR, level_flags : UInt32, bufptr : UInt8**) : UInt32
     {% if !flag?(:docs) %}
-    C.NetUseGetInfo(unc_server_name, use_name, level_flags, bufptr)
+    Win32cr::LibCBridge.call C.NetUseGetInfo(unc_server_name, use_name, level_flags, bufptr), "netapi32.dll"
     {% end %}
   end
 
   def netWkstaGetInfo(servername : Win32cr::Foundation::PWSTR, level : UInt32, bufptr : UInt8**) : UInt32
     {% if !flag?(:docs) %}
-    C.NetWkstaGetInfo(servername, level, bufptr)
+    Win32cr::LibCBridge.call C.NetWkstaGetInfo(servername, level, bufptr), "netapi32.dll"
     {% end %}
   end
 
   def netWkstaSetInfo(servername : Win32cr::Foundation::PWSTR, level : UInt32, buffer : UInt8*, parm_err : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.NetWkstaSetInfo(servername, level, buffer, parm_err)
+    Win32cr::LibCBridge.call C.NetWkstaSetInfo(servername, level, buffer, parm_err), "netapi32.dll"
     {% end %}
   end
 
   def netWkstaUserGetInfo(reserved : Win32cr::Foundation::PWSTR, level : UInt32, bufptr : UInt8**) : UInt32
     {% if !flag?(:docs) %}
-    C.NetWkstaUserGetInfo(reserved, level, bufptr)
+    Win32cr::LibCBridge.call C.NetWkstaUserGetInfo(reserved, level, bufptr), "netapi32.dll"
     {% end %}
   end
 
   def netWkstaUserSetInfo(reserved : Win32cr::Foundation::PWSTR, level : UInt32, buf : UInt8*, parm_err : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.NetWkstaUserSetInfo(reserved, level, buf, parm_err)
+    Win32cr::LibCBridge.call C.NetWkstaUserSetInfo(reserved, level, buf, parm_err), "netapi32.dll"
     {% end %}
   end
 
   def netWkstaUserEnum(servername : Win32cr::Foundation::PWSTR, level : UInt32, bufptr : UInt8**, prefmaxlen : UInt32, entriesread : UInt32*, totalentries : UInt32*, resumehandle : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.NetWkstaUserEnum(servername, level, bufptr, prefmaxlen, entriesread, totalentries, resumehandle)
+    Win32cr::LibCBridge.call C.NetWkstaUserEnum(servername, level, bufptr, prefmaxlen, entriesread, totalentries, resumehandle), "netapi32.dll"
     {% end %}
   end
 
   def netWkstaTransportAdd(servername : Int8*, level : UInt32, buf : UInt8*, parm_err : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.NetWkstaTransportAdd(servername, level, buf, parm_err)
+    Win32cr::LibCBridge.call C.NetWkstaTransportAdd(servername, level, buf, parm_err), "netapi32.dll"
     {% end %}
   end
 
   def netWkstaTransportDel(servername : Win32cr::Foundation::PWSTR, transportname : Win32cr::Foundation::PWSTR, ucond : Win32cr::NetworkManagement::NetManagement::FORCE_LEVEL_FLAGS) : UInt32
     {% if !flag?(:docs) %}
-    C.NetWkstaTransportDel(servername, transportname, ucond)
+    Win32cr::LibCBridge.call C.NetWkstaTransportDel(servername, transportname, ucond), "netapi32.dll"
     {% end %}
   end
 
   def netWkstaTransportEnum(servername : Int8*, level : UInt32, bufptr : UInt8**, prefmaxlen : UInt32, entriesread : UInt32*, totalentries : UInt32*, resume_handle : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.NetWkstaTransportEnum(servername, level, bufptr, prefmaxlen, entriesread, totalentries, resume_handle)
+    Win32cr::LibCBridge.call C.NetWkstaTransportEnum(servername, level, bufptr, prefmaxlen, entriesread, totalentries, resume_handle), "netapi32.dll"
     {% end %}
   end
 
   def netApiBufferAllocate(byte_count : UInt32, buffer : Void**) : UInt32
     {% if !flag?(:docs) %}
-    C.NetApiBufferAllocate(byte_count, buffer)
+    Win32cr::LibCBridge.call C.NetApiBufferAllocate(byte_count, buffer), "netapi32.dll"
     {% end %}
   end
 
@@ -7006,157 +7006,157 @@ module Win32cr::NetworkManagement::NetManagement
 
   def netApiBufferReallocate(old_buffer : Void*, new_byte_count : UInt32, new_buffer : Void**) : UInt32
     {% if !flag?(:docs) %}
-    C.NetApiBufferReallocate(old_buffer, new_byte_count, new_buffer)
+    Win32cr::LibCBridge.call C.NetApiBufferReallocate(old_buffer, new_byte_count, new_buffer), "netapi32.dll"
     {% end %}
   end
 
   def netApiBufferSize(buffer : Void*, byte_count : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.NetApiBufferSize(buffer, byte_count)
+    Win32cr::LibCBridge.call C.NetApiBufferSize(buffer, byte_count), "netapi32.dll"
     {% end %}
   end
 
   def netErrorLogClear(unc_server_name : Win32cr::Foundation::PWSTR, backup_file : Win32cr::Foundation::PWSTR, reserved : UInt8*) : UInt32
     {% if !flag?(:docs) %}
-    C.NetErrorLogClear(unc_server_name, backup_file, reserved)
+    Win32cr::LibCBridge.call C.NetErrorLogClear(unc_server_name, backup_file, reserved), "netapi32.dll"
     {% end %}
   end
 
   def netErrorLogRead(unc_server_name : Win32cr::Foundation::PWSTR, reserved1 : Win32cr::Foundation::PWSTR, error_log_handle : Win32cr::NetworkManagement::NetManagement::HLOG*, offset : UInt32, reserved2 : UInt32*, reserved3 : UInt32, offset_flag : UInt32, buf_ptr : UInt8**, pref_max_size : UInt32, bytes_read : UInt32*, total_available : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.NetErrorLogRead(unc_server_name, reserved1, error_log_handle, offset, reserved2, reserved3, offset_flag, buf_ptr, pref_max_size, bytes_read, total_available)
+    Win32cr::LibCBridge.call C.NetErrorLogRead(unc_server_name, reserved1, error_log_handle, offset, reserved2, reserved3, offset_flag, buf_ptr, pref_max_size, bytes_read, total_available), "netapi32.dll"
     {% end %}
   end
 
   def netErrorLogWrite(reserved1 : UInt8*, code : UInt32, component : Win32cr::Foundation::PWSTR, buffer : UInt8*, num_bytes : UInt32, msg_buf : UInt8*, str_count : UInt32, reserved2 : UInt8*) : UInt32
     {% if !flag?(:docs) %}
-    C.NetErrorLogWrite(reserved1, code, component, buffer, num_bytes, msg_buf, str_count, reserved2)
+    Win32cr::LibCBridge.call C.NetErrorLogWrite(reserved1, code, component, buffer, num_bytes, msg_buf, str_count, reserved2), "netapi32.dll"
     {% end %}
   end
 
   def netConfigGet(server : Win32cr::Foundation::PWSTR, component : Win32cr::Foundation::PWSTR, parameter : Win32cr::Foundation::PWSTR, bufptr : UInt8**) : UInt32
     {% if !flag?(:docs) %}
-    C.NetConfigGet(server, component, parameter, bufptr)
+    Win32cr::LibCBridge.call C.NetConfigGet(server, component, parameter, bufptr), "netapi32.dll"
     {% end %}
   end
 
   def netConfigGetAll(server : Win32cr::Foundation::PWSTR, component : Win32cr::Foundation::PWSTR, bufptr : UInt8**) : UInt32
     {% if !flag?(:docs) %}
-    C.NetConfigGetAll(server, component, bufptr)
+    Win32cr::LibCBridge.call C.NetConfigGetAll(server, component, bufptr), "netapi32.dll"
     {% end %}
   end
 
   def netConfigSet(server : Win32cr::Foundation::PWSTR, reserved1 : Win32cr::Foundation::PWSTR, component : Win32cr::Foundation::PWSTR, level : UInt32, reserved2 : UInt32, buf : UInt8*, reserved3 : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.NetConfigSet(server, reserved1, component, level, reserved2, buf, reserved3)
+    Win32cr::LibCBridge.call C.NetConfigSet(server, reserved1, component, level, reserved2, buf, reserved3), "netapi32.dll"
     {% end %}
   end
 
   def netAuditClear(server : Win32cr::Foundation::PWSTR, backupfile : Win32cr::Foundation::PWSTR, service : Win32cr::Foundation::PWSTR) : UInt32
     {% if !flag?(:docs) %}
-    C.NetAuditClear(server, backupfile, service)
+    Win32cr::LibCBridge.call C.NetAuditClear(server, backupfile, service), "netapi32.dll"
     {% end %}
   end
 
   def netAuditRead(server : Win32cr::Foundation::PWSTR, service : Win32cr::Foundation::PWSTR, auditloghandle : Win32cr::NetworkManagement::NetManagement::HLOG*, offset : UInt32, reserved1 : UInt32*, reserved2 : UInt32, offsetflag : UInt32, bufptr : UInt8**, prefmaxlen : UInt32, bytesread : UInt32*, totalavailable : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.NetAuditRead(server, service, auditloghandle, offset, reserved1, reserved2, offsetflag, bufptr, prefmaxlen, bytesread, totalavailable)
+    Win32cr::LibCBridge.call C.NetAuditRead(server, service, auditloghandle, offset, reserved1, reserved2, offsetflag, bufptr, prefmaxlen, bytesread, totalavailable), "netapi32.dll"
     {% end %}
   end
 
   def netAuditWrite(type__ : UInt32, buf : UInt8*, numbytes : UInt32, service : Win32cr::Foundation::PWSTR, reserved : UInt8*) : UInt32
     {% if !flag?(:docs) %}
-    C.NetAuditWrite(type__, buf, numbytes, service, reserved)
+    Win32cr::LibCBridge.call C.NetAuditWrite(type__, buf, numbytes, service, reserved), "netapi32.dll"
     {% end %}
   end
 
   def netJoinDomain(lpServer : Win32cr::Foundation::PWSTR, lpDomain : Win32cr::Foundation::PWSTR, lpMachineAccountOU : Win32cr::Foundation::PWSTR, lpAccount : Win32cr::Foundation::PWSTR, lpPassword : Win32cr::Foundation::PWSTR, fJoinOptions : Win32cr::NetworkManagement::NetManagement::NET_JOIN_DOMAIN_JOIN_OPTIONS) : UInt32
     {% if !flag?(:docs) %}
-    C.NetJoinDomain(lpServer, lpDomain, lpMachineAccountOU, lpAccount, lpPassword, fJoinOptions)
+    Win32cr::LibCBridge.call C.NetJoinDomain(lpServer, lpDomain, lpMachineAccountOU, lpAccount, lpPassword, fJoinOptions), "netapi32.dll"
     {% end %}
   end
 
   def netUnjoinDomain(lpServer : Win32cr::Foundation::PWSTR, lpAccount : Win32cr::Foundation::PWSTR, lpPassword : Win32cr::Foundation::PWSTR, fUnjoinOptions : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.NetUnjoinDomain(lpServer, lpAccount, lpPassword, fUnjoinOptions)
+    Win32cr::LibCBridge.call C.NetUnjoinDomain(lpServer, lpAccount, lpPassword, fUnjoinOptions), "netapi32.dll"
     {% end %}
   end
 
   def netRenameMachineInDomain(lpServer : Win32cr::Foundation::PWSTR, lpNewMachineName : Win32cr::Foundation::PWSTR, lpAccount : Win32cr::Foundation::PWSTR, lpPassword : Win32cr::Foundation::PWSTR, fRenameOptions : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.NetRenameMachineInDomain(lpServer, lpNewMachineName, lpAccount, lpPassword, fRenameOptions)
+    Win32cr::LibCBridge.call C.NetRenameMachineInDomain(lpServer, lpNewMachineName, lpAccount, lpPassword, fRenameOptions), "netapi32.dll"
     {% end %}
   end
 
   def netValidateName(lpServer : Win32cr::Foundation::PWSTR, lpName : Win32cr::Foundation::PWSTR, lpAccount : Win32cr::Foundation::PWSTR, lpPassword : Win32cr::Foundation::PWSTR, name_type : Win32cr::NetworkManagement::NetManagement::NETSETUP_NAME_TYPE) : UInt32
     {% if !flag?(:docs) %}
-    C.NetValidateName(lpServer, lpName, lpAccount, lpPassword, name_type)
+    Win32cr::LibCBridge.call C.NetValidateName(lpServer, lpName, lpAccount, lpPassword, name_type), "netapi32.dll"
     {% end %}
   end
 
   def netGetJoinableOUs(lpServer : Win32cr::Foundation::PWSTR, lpDomain : Win32cr::Foundation::PWSTR, lpAccount : Win32cr::Foundation::PWSTR, lpPassword : Win32cr::Foundation::PWSTR, ou_count : UInt32*, o_us : Win32cr::Foundation::PWSTR**) : UInt32
     {% if !flag?(:docs) %}
-    C.NetGetJoinableOUs(lpServer, lpDomain, lpAccount, lpPassword, ou_count, o_us)
+    Win32cr::LibCBridge.call C.NetGetJoinableOUs(lpServer, lpDomain, lpAccount, lpPassword, ou_count, o_us), "netapi32.dll"
     {% end %}
   end
 
   def netAddAlternateComputerName(server : Win32cr::Foundation::PWSTR, alternate_name : Win32cr::Foundation::PWSTR, domain_account : Win32cr::Foundation::PWSTR, domain_account_password : Win32cr::Foundation::PWSTR, reserved : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.NetAddAlternateComputerName(server, alternate_name, domain_account, domain_account_password, reserved)
+    Win32cr::LibCBridge.call C.NetAddAlternateComputerName(server, alternate_name, domain_account, domain_account_password, reserved), "netapi32.dll"
     {% end %}
   end
 
   def netRemoveAlternateComputerName(server : Win32cr::Foundation::PWSTR, alternate_name : Win32cr::Foundation::PWSTR, domain_account : Win32cr::Foundation::PWSTR, domain_account_password : Win32cr::Foundation::PWSTR, reserved : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.NetRemoveAlternateComputerName(server, alternate_name, domain_account, domain_account_password, reserved)
+    Win32cr::LibCBridge.call C.NetRemoveAlternateComputerName(server, alternate_name, domain_account, domain_account_password, reserved), "netapi32.dll"
     {% end %}
   end
 
   def netSetPrimaryComputerName(server : Win32cr::Foundation::PWSTR, primary_name : Win32cr::Foundation::PWSTR, domain_account : Win32cr::Foundation::PWSTR, domain_account_password : Win32cr::Foundation::PWSTR, reserved : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.NetSetPrimaryComputerName(server, primary_name, domain_account, domain_account_password, reserved)
+    Win32cr::LibCBridge.call C.NetSetPrimaryComputerName(server, primary_name, domain_account, domain_account_password, reserved), "netapi32.dll"
     {% end %}
   end
 
   def netEnumerateComputerNames(server : Win32cr::Foundation::PWSTR, name_type : Win32cr::NetworkManagement::NetManagement::NET_COMPUTER_NAME_TYPE, reserved : UInt32, entry_count : UInt32*, computer_names : Win32cr::Foundation::PWSTR**) : UInt32
     {% if !flag?(:docs) %}
-    C.NetEnumerateComputerNames(server, name_type, reserved, entry_count, computer_names)
+    Win32cr::LibCBridge.call C.NetEnumerateComputerNames(server, name_type, reserved, entry_count, computer_names), "netapi32.dll"
     {% end %}
   end
 
   def netProvisionComputerAccount(lpDomain : Win32cr::Foundation::PWSTR, lpMachineName : Win32cr::Foundation::PWSTR, lpMachineAccountOU : Win32cr::Foundation::PWSTR, lpDcName : Win32cr::Foundation::PWSTR, dwOptions : Win32cr::NetworkManagement::NetManagement::NETSETUP_PROVISION, pProvisionBinData : UInt8**, pdwProvisionBinDataSize : UInt32*, pProvisionTextData : Win32cr::Foundation::PWSTR*) : UInt32
     {% if !flag?(:docs) %}
-    C.NetProvisionComputerAccount(lpDomain, lpMachineName, lpMachineAccountOU, lpDcName, dwOptions, pProvisionBinData, pdwProvisionBinDataSize, pProvisionTextData)
+    Win32cr::LibCBridge.call C.NetProvisionComputerAccount(lpDomain, lpMachineName, lpMachineAccountOU, lpDcName, dwOptions, pProvisionBinData, pdwProvisionBinDataSize, pProvisionTextData), "netapi32.dll"
     {% end %}
   end
 
   def netRequestOfflineDomainJoin(pProvisionBinData : UInt8*, cbProvisionBinDataSize : UInt32, dwOptions : Win32cr::NetworkManagement::NetManagement::NET_REQUEST_PROVISION_OPTIONS, lpWindowsPath : Win32cr::Foundation::PWSTR) : UInt32
     {% if !flag?(:docs) %}
-    C.NetRequestOfflineDomainJoin(pProvisionBinData, cbProvisionBinDataSize, dwOptions, lpWindowsPath)
+    Win32cr::LibCBridge.call C.NetRequestOfflineDomainJoin(pProvisionBinData, cbProvisionBinDataSize, dwOptions, lpWindowsPath), "netapi32.dll"
     {% end %}
   end
 
   def netCreateProvisioningPackage(pProvisioningParams : Win32cr::NetworkManagement::NetManagement::NETSETUP_PROVISIONING_PARAMS*, ppPackageBinData : UInt8**, pdwPackageBinDataSize : UInt32*, ppPackageTextData : Win32cr::Foundation::PWSTR*) : UInt32
     {% if !flag?(:docs) %}
-    C.NetCreateProvisioningPackage(pProvisioningParams, ppPackageBinData, pdwPackageBinDataSize, ppPackageTextData)
+    Win32cr::LibCBridge.call C.NetCreateProvisioningPackage(pProvisioningParams, ppPackageBinData, pdwPackageBinDataSize, ppPackageTextData), "netapi32.dll"
     {% end %}
   end
 
   def netRequestProvisioningPackageInstall(pPackageBinData : UInt8*, dwPackageBinDataSize : UInt32, dwProvisionOptions : Win32cr::NetworkManagement::NetManagement::NET_REQUEST_PROVISION_OPTIONS, lpWindowsPath : Win32cr::Foundation::PWSTR, pvReserved : Void*) : UInt32
     {% if !flag?(:docs) %}
-    C.NetRequestProvisioningPackageInstall(pPackageBinData, dwPackageBinDataSize, dwProvisionOptions, lpWindowsPath, pvReserved)
+    Win32cr::LibCBridge.call C.NetRequestProvisioningPackageInstall(pPackageBinData, dwPackageBinDataSize, dwProvisionOptions, lpWindowsPath, pvReserved), "netapi32.dll"
     {% end %}
   end
 
   def netGetAadJoinInformation(pcszTenantId : Win32cr::Foundation::PWSTR, ppJoinInfo : Win32cr::NetworkManagement::NetManagement::DSREG_JOIN_INFO**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.NetGetAadJoinInformation(pcszTenantId, ppJoinInfo)
+    Win32cr::LibCBridge.call C.NetGetAadJoinInformation(pcszTenantId, ppJoinInfo), "netapi32.dll"
     {% end %}
   end
 
   def netFreeAadJoinInformation(pJoinInfo : Win32cr::NetworkManagement::NetManagement::DSREG_JOIN_INFO*) : Void
     {% if !flag?(:docs) %}
-    C.NetFreeAadJoinInformation(pJoinInfo)
+    Win32cr::LibCBridge.call C.NetFreeAadJoinInformation(pJoinInfo), "netapi32.dll"
     {% end %}
   end
 
@@ -7169,283 +7169,283 @@ module Win32cr::NetworkManagement::NetManagement
 
   def getNetScheduleAccountInformation(pwszServerName : Win32cr::Foundation::PWSTR, ccAccount : UInt32, wszAccount : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.GetNetScheduleAccountInformation(pwszServerName, ccAccount, wszAccount)
+    Win32cr::LibCBridge.call C.GetNetScheduleAccountInformation(pwszServerName, ccAccount, wszAccount), "mstask.dll"
     {% end %}
   end
 
   def setNetScheduleAccountInformation(pwszServerName : Win32cr::Foundation::PWSTR, pwszAccount : Win32cr::Foundation::PWSTR, pwszPassword : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.SetNetScheduleAccountInformation(pwszServerName, pwszAccount, pwszPassword)
+    Win32cr::LibCBridge.call C.SetNetScheduleAccountInformation(pwszServerName, pwszAccount, pwszPassword), "mstask.dll"
     {% end %}
   end
 
   def netScheduleJobAdd(servername : Win32cr::Foundation::PWSTR, buffer : UInt8*, job_id : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.NetScheduleJobAdd(servername, buffer, job_id)
+    Win32cr::LibCBridge.call C.NetScheduleJobAdd(servername, buffer, job_id), "netapi32.dll"
     {% end %}
   end
 
   def netScheduleJobDel(servername : Win32cr::Foundation::PWSTR, min_job_id : UInt32, max_job_id : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.NetScheduleJobDel(servername, min_job_id, max_job_id)
+    Win32cr::LibCBridge.call C.NetScheduleJobDel(servername, min_job_id, max_job_id), "netapi32.dll"
     {% end %}
   end
 
   def netScheduleJobEnum(servername : Win32cr::Foundation::PWSTR, pointer_to_buffer : UInt8**, preffered_maximum_length : UInt32, entries_read : UInt32*, total_entries : UInt32*, resume_handle : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.NetScheduleJobEnum(servername, pointer_to_buffer, preffered_maximum_length, entries_read, total_entries, resume_handle)
+    Win32cr::LibCBridge.call C.NetScheduleJobEnum(servername, pointer_to_buffer, preffered_maximum_length, entries_read, total_entries, resume_handle), "netapi32.dll"
     {% end %}
   end
 
   def netScheduleJobGetInfo(servername : Win32cr::Foundation::PWSTR, job_id : UInt32, pointer_to_buffer : UInt8**) : UInt32
     {% if !flag?(:docs) %}
-    C.NetScheduleJobGetInfo(servername, job_id, pointer_to_buffer)
+    Win32cr::LibCBridge.call C.NetScheduleJobGetInfo(servername, job_id, pointer_to_buffer), "netapi32.dll"
     {% end %}
   end
 
   def traceRegisterExA(lpszCallerName : Win32cr::Foundation::PSTR, dwFlags : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.TraceRegisterExA(lpszCallerName, dwFlags)
+    Win32cr::LibCBridge.call C.TraceRegisterExA(lpszCallerName, dwFlags), "rtutils.dll"
     {% end %}
   end
 
   def traceDeregisterA(dwTraceID : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.TraceDeregisterA(dwTraceID)
+    Win32cr::LibCBridge.call C.TraceDeregisterA(dwTraceID), "rtutils.dll"
     {% end %}
   end
 
   def traceDeregisterExA(dwTraceID : UInt32, dwFlags : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.TraceDeregisterExA(dwTraceID, dwFlags)
+    Win32cr::LibCBridge.call C.TraceDeregisterExA(dwTraceID, dwFlags), "rtutils.dll"
     {% end %}
   end
 
   def traceGetConsoleA(dwTraceID : UInt32, lphConsole : Win32cr::Foundation::HANDLE*) : UInt32
     {% if !flag?(:docs) %}
-    C.TraceGetConsoleA(dwTraceID, lphConsole)
+    Win32cr::LibCBridge.call C.TraceGetConsoleA(dwTraceID, lphConsole), "rtutils.dll"
     {% end %}
   end
 
   def tracePrintfA(dwTraceID : UInt32, lpszFormat : Win32cr::Foundation::PSTR) : UInt32
     {% if !flag?(:docs) %}
-    C.TracePrintfA(dwTraceID, lpszFormat)
+    Win32cr::LibCBridge.call C.TracePrintfA(dwTraceID, lpszFormat), "rtutils.dll"
     {% end %}
   end
 
   def tracePrintfExA(dwTraceID : UInt32, dwFlags : UInt32, lpszFormat : Win32cr::Foundation::PSTR) : UInt32
     {% if !flag?(:docs) %}
-    C.TracePrintfExA(dwTraceID, dwFlags, lpszFormat)
+    Win32cr::LibCBridge.call C.TracePrintfExA(dwTraceID, dwFlags, lpszFormat), "rtutils.dll"
     {% end %}
   end
 
   def traceVprintfExA(dwTraceID : UInt32, dwFlags : UInt32, lpszFormat : Win32cr::Foundation::PSTR, arglist : Int8*) : UInt32
     {% if !flag?(:docs) %}
-    C.TraceVprintfExA(dwTraceID, dwFlags, lpszFormat, arglist)
+    Win32cr::LibCBridge.call C.TraceVprintfExA(dwTraceID, dwFlags, lpszFormat, arglist), "rtutils.dll"
     {% end %}
   end
 
   def tracePutsExA(dwTraceID : UInt32, dwFlags : UInt32, lpszString : Win32cr::Foundation::PSTR) : UInt32
     {% if !flag?(:docs) %}
-    C.TracePutsExA(dwTraceID, dwFlags, lpszString)
+    Win32cr::LibCBridge.call C.TracePutsExA(dwTraceID, dwFlags, lpszString), "rtutils.dll"
     {% end %}
   end
 
   def traceDumpExA(dwTraceID : UInt32, dwFlags : UInt32, lpbBytes : UInt8*, dwByteCount : UInt32, dwGroupSize : UInt32, bAddressPrefix : Win32cr::Foundation::BOOL, lpszPrefix : Win32cr::Foundation::PSTR) : UInt32
     {% if !flag?(:docs) %}
-    C.TraceDumpExA(dwTraceID, dwFlags, lpbBytes, dwByteCount, dwGroupSize, bAddressPrefix, lpszPrefix)
+    Win32cr::LibCBridge.call C.TraceDumpExA(dwTraceID, dwFlags, lpbBytes, dwByteCount, dwGroupSize, bAddressPrefix, lpszPrefix), "rtutils.dll"
     {% end %}
   end
 
   def traceRegisterExW(lpszCallerName : Win32cr::Foundation::PWSTR, dwFlags : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.TraceRegisterExW(lpszCallerName, dwFlags)
+    Win32cr::LibCBridge.call C.TraceRegisterExW(lpszCallerName, dwFlags), "rtutils.dll"
     {% end %}
   end
 
   def traceDeregisterW(dwTraceID : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.TraceDeregisterW(dwTraceID)
+    Win32cr::LibCBridge.call C.TraceDeregisterW(dwTraceID), "rtutils.dll"
     {% end %}
   end
 
   def traceDeregisterExW(dwTraceID : UInt32, dwFlags : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.TraceDeregisterExW(dwTraceID, dwFlags)
+    Win32cr::LibCBridge.call C.TraceDeregisterExW(dwTraceID, dwFlags), "rtutils.dll"
     {% end %}
   end
 
   def traceGetConsoleW(dwTraceID : UInt32, lphConsole : Win32cr::Foundation::HANDLE*) : UInt32
     {% if !flag?(:docs) %}
-    C.TraceGetConsoleW(dwTraceID, lphConsole)
+    Win32cr::LibCBridge.call C.TraceGetConsoleW(dwTraceID, lphConsole), "rtutils.dll"
     {% end %}
   end
 
   def tracePrintfW(dwTraceID : UInt32, lpszFormat : Win32cr::Foundation::PWSTR) : UInt32
     {% if !flag?(:docs) %}
-    C.TracePrintfW(dwTraceID, lpszFormat)
+    Win32cr::LibCBridge.call C.TracePrintfW(dwTraceID, lpszFormat), "rtutils.dll"
     {% end %}
   end
 
   def tracePrintfExW(dwTraceID : UInt32, dwFlags : UInt32, lpszFormat : Win32cr::Foundation::PWSTR) : UInt32
     {% if !flag?(:docs) %}
-    C.TracePrintfExW(dwTraceID, dwFlags, lpszFormat)
+    Win32cr::LibCBridge.call C.TracePrintfExW(dwTraceID, dwFlags, lpszFormat), "rtutils.dll"
     {% end %}
   end
 
   def traceVprintfExW(dwTraceID : UInt32, dwFlags : UInt32, lpszFormat : Win32cr::Foundation::PWSTR, arglist : Int8*) : UInt32
     {% if !flag?(:docs) %}
-    C.TraceVprintfExW(dwTraceID, dwFlags, lpszFormat, arglist)
+    Win32cr::LibCBridge.call C.TraceVprintfExW(dwTraceID, dwFlags, lpszFormat, arglist), "rtutils.dll"
     {% end %}
   end
 
   def tracePutsExW(dwTraceID : UInt32, dwFlags : UInt32, lpszString : Win32cr::Foundation::PWSTR) : UInt32
     {% if !flag?(:docs) %}
-    C.TracePutsExW(dwTraceID, dwFlags, lpszString)
+    Win32cr::LibCBridge.call C.TracePutsExW(dwTraceID, dwFlags, lpszString), "rtutils.dll"
     {% end %}
   end
 
   def traceDumpExW(dwTraceID : UInt32, dwFlags : UInt32, lpbBytes : UInt8*, dwByteCount : UInt32, dwGroupSize : UInt32, bAddressPrefix : Win32cr::Foundation::BOOL, lpszPrefix : Win32cr::Foundation::PWSTR) : UInt32
     {% if !flag?(:docs) %}
-    C.TraceDumpExW(dwTraceID, dwFlags, lpbBytes, dwByteCount, dwGroupSize, bAddressPrefix, lpszPrefix)
+    Win32cr::LibCBridge.call C.TraceDumpExW(dwTraceID, dwFlags, lpbBytes, dwByteCount, dwGroupSize, bAddressPrefix, lpszPrefix), "rtutils.dll"
     {% end %}
   end
 
   def logErrorA(dwMessageId : UInt32, cNumberOfSubStrings : UInt32, plpwsSubStrings : Win32cr::Foundation::PSTR*, dwErrorCode : UInt32) : Void
     {% if !flag?(:docs) %}
-    C.LogErrorA(dwMessageId, cNumberOfSubStrings, plpwsSubStrings, dwErrorCode)
+    Win32cr::LibCBridge.call C.LogErrorA(dwMessageId, cNumberOfSubStrings, plpwsSubStrings, dwErrorCode), "rtutils.dll"
     {% end %}
   end
 
   def logEventA(wEventType : UInt32, dwMessageId : UInt32, cNumberOfSubStrings : UInt32, plpwsSubStrings : Win32cr::Foundation::PSTR*) : Void
     {% if !flag?(:docs) %}
-    C.LogEventA(wEventType, dwMessageId, cNumberOfSubStrings, plpwsSubStrings)
+    Win32cr::LibCBridge.call C.LogEventA(wEventType, dwMessageId, cNumberOfSubStrings, plpwsSubStrings), "rtutils.dll"
     {% end %}
   end
 
   def logErrorW(dwMessageId : UInt32, cNumberOfSubStrings : UInt32, plpwsSubStrings : Win32cr::Foundation::PWSTR*, dwErrorCode : UInt32) : Void
     {% if !flag?(:docs) %}
-    C.LogErrorW(dwMessageId, cNumberOfSubStrings, plpwsSubStrings, dwErrorCode)
+    Win32cr::LibCBridge.call C.LogErrorW(dwMessageId, cNumberOfSubStrings, plpwsSubStrings, dwErrorCode), "rtutils.dll"
     {% end %}
   end
 
   def logEventW(wEventType : UInt32, dwMessageId : UInt32, cNumberOfSubStrings : UInt32, plpwsSubStrings : Win32cr::Foundation::PWSTR*) : Void
     {% if !flag?(:docs) %}
-    C.LogEventW(wEventType, dwMessageId, cNumberOfSubStrings, plpwsSubStrings)
+    Win32cr::LibCBridge.call C.LogEventW(wEventType, dwMessageId, cNumberOfSubStrings, plpwsSubStrings), "rtutils.dll"
     {% end %}
   end
 
   def routerLogRegisterA(lpszSource : Win32cr::Foundation::PSTR) : Win32cr::Foundation::HANDLE
     {% if !flag?(:docs) %}
-    C.RouterLogRegisterA(lpszSource)
+    Win32cr::LibCBridge.call C.RouterLogRegisterA(lpszSource), "rtutils.dll"
     {% end %}
   end
 
   def routerLogDeregisterA(hLogHandle : Win32cr::Foundation::HANDLE) : Void
     {% if !flag?(:docs) %}
-    C.RouterLogDeregisterA(hLogHandle)
+    Win32cr::LibCBridge.call C.RouterLogDeregisterA(hLogHandle), "rtutils.dll"
     {% end %}
   end
 
   def routerLogEventA(hLogHandle : Win32cr::Foundation::HANDLE, dwEventType : UInt32, dwMessageId : UInt32, dwSubStringCount : UInt32, plpszSubStringArray : Win32cr::Foundation::PSTR*, dwErrorCode : UInt32) : Void
     {% if !flag?(:docs) %}
-    C.RouterLogEventA(hLogHandle, dwEventType, dwMessageId, dwSubStringCount, plpszSubStringArray, dwErrorCode)
+    Win32cr::LibCBridge.call C.RouterLogEventA(hLogHandle, dwEventType, dwMessageId, dwSubStringCount, plpszSubStringArray, dwErrorCode), "rtutils.dll"
     {% end %}
   end
 
   def routerLogEventDataA(hLogHandle : Win32cr::Foundation::HANDLE, dwEventType : UInt32, dwMessageId : UInt32, dwSubStringCount : UInt32, plpszSubStringArray : Win32cr::Foundation::PSTR*, dwDataBytes : UInt32, lpDataBytes : UInt8*) : Void
     {% if !flag?(:docs) %}
-    C.RouterLogEventDataA(hLogHandle, dwEventType, dwMessageId, dwSubStringCount, plpszSubStringArray, dwDataBytes, lpDataBytes)
+    Win32cr::LibCBridge.call C.RouterLogEventDataA(hLogHandle, dwEventType, dwMessageId, dwSubStringCount, plpszSubStringArray, dwDataBytes, lpDataBytes), "rtutils.dll"
     {% end %}
   end
 
   def routerLogEventStringA(hLogHandle : Win32cr::Foundation::HANDLE, dwEventType : UInt32, dwMessageId : UInt32, dwSubStringCount : UInt32, plpszSubStringArray : Win32cr::Foundation::PSTR*, dwErrorCode : UInt32, dwErrorIndex : UInt32) : Void
     {% if !flag?(:docs) %}
-    C.RouterLogEventStringA(hLogHandle, dwEventType, dwMessageId, dwSubStringCount, plpszSubStringArray, dwErrorCode, dwErrorIndex)
+    Win32cr::LibCBridge.call C.RouterLogEventStringA(hLogHandle, dwEventType, dwMessageId, dwSubStringCount, plpszSubStringArray, dwErrorCode, dwErrorIndex), "rtutils.dll"
     {% end %}
   end
 
   def routerLogEventExA(hLogHandle : Win32cr::Foundation::HANDLE, dwEventType : UInt32, dwErrorCode : UInt32, dwMessageId : UInt32, ptszFormat : Win32cr::Foundation::PSTR) : Void
     {% if !flag?(:docs) %}
-    C.RouterLogEventExA(hLogHandle, dwEventType, dwErrorCode, dwMessageId, ptszFormat)
+    Win32cr::LibCBridge.call C.RouterLogEventExA(hLogHandle, dwEventType, dwErrorCode, dwMessageId, ptszFormat), "rtutils.dll"
     {% end %}
   end
 
   def routerLogEventValistExA(hLogHandle : Win32cr::Foundation::HANDLE, dwEventType : UInt32, dwErrorCode : UInt32, dwMessageId : UInt32, ptszFormat : Win32cr::Foundation::PSTR, arglist : Int8*) : Void
     {% if !flag?(:docs) %}
-    C.RouterLogEventValistExA(hLogHandle, dwEventType, dwErrorCode, dwMessageId, ptszFormat, arglist)
+    Win32cr::LibCBridge.call C.RouterLogEventValistExA(hLogHandle, dwEventType, dwErrorCode, dwMessageId, ptszFormat, arglist), "rtutils.dll"
     {% end %}
   end
 
   def routerGetErrorStringA(dwErrorCode : UInt32, lplpszErrorString : Win32cr::Foundation::PSTR*) : UInt32
     {% if !flag?(:docs) %}
-    C.RouterGetErrorStringA(dwErrorCode, lplpszErrorString)
+    Win32cr::LibCBridge.call C.RouterGetErrorStringA(dwErrorCode, lplpszErrorString), "rtutils.dll"
     {% end %}
   end
 
   def routerLogRegisterW(lpszSource : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::HANDLE
     {% if !flag?(:docs) %}
-    C.RouterLogRegisterW(lpszSource)
+    Win32cr::LibCBridge.call C.RouterLogRegisterW(lpszSource), "rtutils.dll"
     {% end %}
   end
 
   def routerLogDeregisterW(hLogHandle : Win32cr::Foundation::HANDLE) : Void
     {% if !flag?(:docs) %}
-    C.RouterLogDeregisterW(hLogHandle)
+    Win32cr::LibCBridge.call C.RouterLogDeregisterW(hLogHandle), "rtutils.dll"
     {% end %}
   end
 
   def routerLogEventW(hLogHandle : Win32cr::Foundation::HANDLE, dwEventType : UInt32, dwMessageId : UInt32, dwSubStringCount : UInt32, plpszSubStringArray : Win32cr::Foundation::PWSTR*, dwErrorCode : UInt32) : Void
     {% if !flag?(:docs) %}
-    C.RouterLogEventW(hLogHandle, dwEventType, dwMessageId, dwSubStringCount, plpszSubStringArray, dwErrorCode)
+    Win32cr::LibCBridge.call C.RouterLogEventW(hLogHandle, dwEventType, dwMessageId, dwSubStringCount, plpszSubStringArray, dwErrorCode), "rtutils.dll"
     {% end %}
   end
 
   def routerLogEventDataW(hLogHandle : Win32cr::Foundation::HANDLE, dwEventType : UInt32, dwMessageId : UInt32, dwSubStringCount : UInt32, plpszSubStringArray : Win32cr::Foundation::PWSTR*, dwDataBytes : UInt32, lpDataBytes : UInt8*) : Void
     {% if !flag?(:docs) %}
-    C.RouterLogEventDataW(hLogHandle, dwEventType, dwMessageId, dwSubStringCount, plpszSubStringArray, dwDataBytes, lpDataBytes)
+    Win32cr::LibCBridge.call C.RouterLogEventDataW(hLogHandle, dwEventType, dwMessageId, dwSubStringCount, plpszSubStringArray, dwDataBytes, lpDataBytes), "rtutils.dll"
     {% end %}
   end
 
   def routerLogEventStringW(hLogHandle : Win32cr::Foundation::HANDLE, dwEventType : UInt32, dwMessageId : UInt32, dwSubStringCount : UInt32, plpszSubStringArray : Win32cr::Foundation::PWSTR*, dwErrorCode : UInt32, dwErrorIndex : UInt32) : Void
     {% if !flag?(:docs) %}
-    C.RouterLogEventStringW(hLogHandle, dwEventType, dwMessageId, dwSubStringCount, plpszSubStringArray, dwErrorCode, dwErrorIndex)
+    Win32cr::LibCBridge.call C.RouterLogEventStringW(hLogHandle, dwEventType, dwMessageId, dwSubStringCount, plpszSubStringArray, dwErrorCode, dwErrorIndex), "rtutils.dll"
     {% end %}
   end
 
   def routerLogEventExW(hLogHandle : Win32cr::Foundation::HANDLE, dwEventType : UInt32, dwErrorCode : UInt32, dwMessageId : UInt32, ptszFormat : Win32cr::Foundation::PWSTR) : Void
     {% if !flag?(:docs) %}
-    C.RouterLogEventExW(hLogHandle, dwEventType, dwErrorCode, dwMessageId, ptszFormat)
+    Win32cr::LibCBridge.call C.RouterLogEventExW(hLogHandle, dwEventType, dwErrorCode, dwMessageId, ptszFormat), "rtutils.dll"
     {% end %}
   end
 
   def routerLogEventValistExW(hLogHandle : Win32cr::Foundation::HANDLE, dwEventType : UInt32, dwErrorCode : UInt32, dwMessageId : UInt32, ptszFormat : Win32cr::Foundation::PWSTR, arglist : Int8*) : Void
     {% if !flag?(:docs) %}
-    C.RouterLogEventValistExW(hLogHandle, dwEventType, dwErrorCode, dwMessageId, ptszFormat, arglist)
+    Win32cr::LibCBridge.call C.RouterLogEventValistExW(hLogHandle, dwEventType, dwErrorCode, dwMessageId, ptszFormat, arglist), "rtutils.dll"
     {% end %}
   end
 
   def routerGetErrorStringW(dwErrorCode : UInt32, lplpwszErrorString : Win32cr::Foundation::PWSTR*) : UInt32
     {% if !flag?(:docs) %}
-    C.RouterGetErrorStringW(dwErrorCode, lplpwszErrorString)
+    Win32cr::LibCBridge.call C.RouterGetErrorStringW(dwErrorCode, lplpwszErrorString), "rtutils.dll"
     {% end %}
   end
 
   def routerAssert(pszFailedAssertion : Win32cr::Foundation::PSTR, pszFileName : Win32cr::Foundation::PSTR, dwLineNumber : UInt32, pszMessage : Win32cr::Foundation::PSTR) : Void
     {% if !flag?(:docs) %}
-    C.RouterAssert(pszFailedAssertion, pszFileName, dwLineNumber, pszMessage)
+    Win32cr::LibCBridge.call C.RouterAssert(pszFailedAssertion, pszFileName, dwLineNumber, pszMessage), "rtutils.dll"
     {% end %}
   end
 
   def mprSetupProtocolEnum(dwTransportId : UInt32, lplpBuffer : UInt8**, lpdwEntriesRead : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.MprSetupProtocolEnum(dwTransportId, lplpBuffer, lpdwEntriesRead)
+    Win32cr::LibCBridge.call C.MprSetupProtocolEnum(dwTransportId, lplpBuffer, lpdwEntriesRead), "rtutils.dll"
     {% end %}
   end
 
   def mprSetupProtocolFree(lpBuffer : Void*) : UInt32
     {% if !flag?(:docs) %}
-    C.MprSetupProtocolFree(lpBuffer)
+    Win32cr::LibCBridge.call C.MprSetupProtocolFree(lpBuffer), "rtutils.dll"
     {% end %}
   end
 

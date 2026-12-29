@@ -13,7 +13,7 @@ teststr = "test string"
 dwWritten = 0_u32
 dwRead = 0_u32
 chbuf = Pointer(UInt8).malloc(MAX_BUF)
-result = Win32cr::System::Pipes::C.CreatePipe(pointerof(readSide), pointerof(writeSide), nil, 0)
+result = Win32cr::System::Pipes.createPipe(pointerof(readSide), pointerof(writeSide), Pointer(Win32cr::Security::SECURITY_ATTRIBUTES).null, 0_u32)
 sleep 120
 puts "Result is #{result}"
 unless result > 0

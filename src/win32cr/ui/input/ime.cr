@@ -2898,493 +2898,493 @@ module Win32cr::UI::Input::Ime
 
   def immInstallIMEA(lpszIMEFileName : Win32cr::Foundation::PSTR, lpszLayoutText : Win32cr::Foundation::PSTR) : Win32cr::UI::Input::KeyboardAndMouse::HKL
     {% if !flag?(:docs) %}
-    C.ImmInstallIMEA(lpszIMEFileName, lpszLayoutText)
+    Win32cr::LibCBridge.call C.ImmInstallIMEA(lpszIMEFileName, lpszLayoutText), "imm32.dll"
     {% end %}
   end
 
   def immInstallIMEW(lpszIMEFileName : Win32cr::Foundation::PWSTR, lpszLayoutText : Win32cr::Foundation::PWSTR) : Win32cr::UI::Input::KeyboardAndMouse::HKL
     {% if !flag?(:docs) %}
-    C.ImmInstallIMEW(lpszIMEFileName, lpszLayoutText)
+    Win32cr::LibCBridge.call C.ImmInstallIMEW(lpszIMEFileName, lpszLayoutText), "imm32.dll"
     {% end %}
   end
 
   def immGetDefaultIMEWnd(param0 : Win32cr::Foundation::HWND) : Win32cr::Foundation::HWND
     {% if !flag?(:docs) %}
-    C.ImmGetDefaultIMEWnd(param0)
+    Win32cr::LibCBridge.call C.ImmGetDefaultIMEWnd(param0), "imm32.dll"
     {% end %}
   end
 
   def immGetDescriptionA(param0 : Win32cr::UI::Input::KeyboardAndMouse::HKL, lpszDescription : Win32cr::Foundation::PSTR, uBufLen : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.ImmGetDescriptionA(param0, lpszDescription, uBufLen)
+    Win32cr::LibCBridge.call C.ImmGetDescriptionA(param0, lpszDescription, uBufLen), "imm32.dll"
     {% end %}
   end
 
   def immGetDescriptionW(param0 : Win32cr::UI::Input::KeyboardAndMouse::HKL, lpszDescription : Win32cr::Foundation::PWSTR, uBufLen : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.ImmGetDescriptionW(param0, lpszDescription, uBufLen)
+    Win32cr::LibCBridge.call C.ImmGetDescriptionW(param0, lpszDescription, uBufLen), "imm32.dll"
     {% end %}
   end
 
   def immGetIMEFileNameA(param0 : Win32cr::UI::Input::KeyboardAndMouse::HKL, lpszFileName : Win32cr::Foundation::PSTR, uBufLen : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.ImmGetIMEFileNameA(param0, lpszFileName, uBufLen)
+    Win32cr::LibCBridge.call C.ImmGetIMEFileNameA(param0, lpszFileName, uBufLen), "imm32.dll"
     {% end %}
   end
 
   def immGetIMEFileNameW(param0 : Win32cr::UI::Input::KeyboardAndMouse::HKL, lpszFileName : Win32cr::Foundation::PWSTR, uBufLen : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.ImmGetIMEFileNameW(param0, lpszFileName, uBufLen)
+    Win32cr::LibCBridge.call C.ImmGetIMEFileNameW(param0, lpszFileName, uBufLen), "imm32.dll"
     {% end %}
   end
 
   def immGetProperty(param0 : Win32cr::UI::Input::KeyboardAndMouse::HKL, param1 : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.ImmGetProperty(param0, param1)
+    Win32cr::LibCBridge.call C.ImmGetProperty(param0, param1), "imm32.dll"
     {% end %}
   end
 
   def immIsIME(param0 : Win32cr::UI::Input::KeyboardAndMouse::HKL) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.ImmIsIME(param0)
+    Win32cr::LibCBridge.call C.ImmIsIME(param0), "imm32.dll"
     {% end %}
   end
 
   def immSimulateHotKey(param0 : Win32cr::Foundation::HWND, param1 : Win32cr::UI::Input::Ime::IME_HOTKEY_IDENTIFIER) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.ImmSimulateHotKey(param0, param1)
+    Win32cr::LibCBridge.call C.ImmSimulateHotKey(param0, param1), "imm32.dll"
     {% end %}
   end
 
   def immCreateContext : Win32cr::UI::Input::Ime::HIMC
     {% if !flag?(:docs) %}
-    C.ImmCreateContext
+    Win32cr::LibCBridge.call C.ImmCreateContext, "imm32.dll"
     {% end %}
   end
 
   def immDestroyContext(param0 : Win32cr::UI::Input::Ime::HIMC) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.ImmDestroyContext(param0)
+    Win32cr::LibCBridge.call C.ImmDestroyContext(param0), "imm32.dll"
     {% end %}
   end
 
   def immGetContext(param0 : Win32cr::Foundation::HWND) : Win32cr::UI::Input::Ime::HIMC
     {% if !flag?(:docs) %}
-    C.ImmGetContext(param0)
+    Win32cr::LibCBridge.call C.ImmGetContext(param0), "imm32.dll"
     {% end %}
   end
 
   def immReleaseContext(param0 : Win32cr::Foundation::HWND, param1 : Win32cr::UI::Input::Ime::HIMC) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.ImmReleaseContext(param0, param1)
+    Win32cr::LibCBridge.call C.ImmReleaseContext(param0, param1), "imm32.dll"
     {% end %}
   end
 
   def immAssociateContext(param0 : Win32cr::Foundation::HWND, param1 : Win32cr::UI::Input::Ime::HIMC) : Win32cr::UI::Input::Ime::HIMC
     {% if !flag?(:docs) %}
-    C.ImmAssociateContext(param0, param1)
+    Win32cr::LibCBridge.call C.ImmAssociateContext(param0, param1), "imm32.dll"
     {% end %}
   end
 
   def immAssociateContextEx(param0 : Win32cr::Foundation::HWND, param1 : Win32cr::UI::Input::Ime::HIMC, param2 : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.ImmAssociateContextEx(param0, param1, param2)
+    Win32cr::LibCBridge.call C.ImmAssociateContextEx(param0, param1, param2), "imm32.dll"
     {% end %}
   end
 
   def immGetCompositionStringA(param0 : Win32cr::UI::Input::Ime::HIMC, param1 : Win32cr::UI::Input::Ime::IME_COMPOSITION_STRING, lpBuf : Void*, dwBufLen : UInt32) : Int32
     {% if !flag?(:docs) %}
-    C.ImmGetCompositionStringA(param0, param1, lpBuf, dwBufLen)
+    Win32cr::LibCBridge.call C.ImmGetCompositionStringA(param0, param1, lpBuf, dwBufLen), "imm32.dll"
     {% end %}
   end
 
   def immGetCompositionStringW(param0 : Win32cr::UI::Input::Ime::HIMC, param1 : Win32cr::UI::Input::Ime::IME_COMPOSITION_STRING, lpBuf : Void*, dwBufLen : UInt32) : Int32
     {% if !flag?(:docs) %}
-    C.ImmGetCompositionStringW(param0, param1, lpBuf, dwBufLen)
+    Win32cr::LibCBridge.call C.ImmGetCompositionStringW(param0, param1, lpBuf, dwBufLen), "imm32.dll"
     {% end %}
   end
 
   def immSetCompositionStringA(param0 : Win32cr::UI::Input::Ime::HIMC, dwIndex : Win32cr::UI::Input::Ime::SET_COMPOSITION_STRING_TYPE, lpComp : Void*, dwCompLen : UInt32, lpRead : Void*, dwReadLen : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.ImmSetCompositionStringA(param0, dwIndex, lpComp, dwCompLen, lpRead, dwReadLen)
+    Win32cr::LibCBridge.call C.ImmSetCompositionStringA(param0, dwIndex, lpComp, dwCompLen, lpRead, dwReadLen), "imm32.dll"
     {% end %}
   end
 
   def immSetCompositionStringW(param0 : Win32cr::UI::Input::Ime::HIMC, dwIndex : Win32cr::UI::Input::Ime::SET_COMPOSITION_STRING_TYPE, lpComp : Void*, dwCompLen : UInt32, lpRead : Void*, dwReadLen : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.ImmSetCompositionStringW(param0, dwIndex, lpComp, dwCompLen, lpRead, dwReadLen)
+    Win32cr::LibCBridge.call C.ImmSetCompositionStringW(param0, dwIndex, lpComp, dwCompLen, lpRead, dwReadLen), "imm32.dll"
     {% end %}
   end
 
   def immGetCandidateListCountA(param0 : Win32cr::UI::Input::Ime::HIMC, lpdwListCount : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.ImmGetCandidateListCountA(param0, lpdwListCount)
+    Win32cr::LibCBridge.call C.ImmGetCandidateListCountA(param0, lpdwListCount), "imm32.dll"
     {% end %}
   end
 
   def immGetCandidateListCountW(param0 : Win32cr::UI::Input::Ime::HIMC, lpdwListCount : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.ImmGetCandidateListCountW(param0, lpdwListCount)
+    Win32cr::LibCBridge.call C.ImmGetCandidateListCountW(param0, lpdwListCount), "imm32.dll"
     {% end %}
   end
 
   def immGetCandidateListA(param0 : Win32cr::UI::Input::Ime::HIMC, deIndex : UInt32, lpCandList : Win32cr::UI::Input::Ime::CANDIDATELIST*, dwBufLen : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.ImmGetCandidateListA(param0, deIndex, lpCandList, dwBufLen)
+    Win32cr::LibCBridge.call C.ImmGetCandidateListA(param0, deIndex, lpCandList, dwBufLen), "imm32.dll"
     {% end %}
   end
 
   def immGetCandidateListW(param0 : Win32cr::UI::Input::Ime::HIMC, deIndex : UInt32, lpCandList : Win32cr::UI::Input::Ime::CANDIDATELIST*, dwBufLen : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.ImmGetCandidateListW(param0, deIndex, lpCandList, dwBufLen)
+    Win32cr::LibCBridge.call C.ImmGetCandidateListW(param0, deIndex, lpCandList, dwBufLen), "imm32.dll"
     {% end %}
   end
 
   def immGetGuideLineA(param0 : Win32cr::UI::Input::Ime::HIMC, dwIndex : Win32cr::UI::Input::Ime::GET_GUIDE_LINE_TYPE, lpBuf : Win32cr::Foundation::PSTR, dwBufLen : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.ImmGetGuideLineA(param0, dwIndex, lpBuf, dwBufLen)
+    Win32cr::LibCBridge.call C.ImmGetGuideLineA(param0, dwIndex, lpBuf, dwBufLen), "imm32.dll"
     {% end %}
   end
 
   def immGetGuideLineW(param0 : Win32cr::UI::Input::Ime::HIMC, dwIndex : Win32cr::UI::Input::Ime::GET_GUIDE_LINE_TYPE, lpBuf : Win32cr::Foundation::PWSTR, dwBufLen : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.ImmGetGuideLineW(param0, dwIndex, lpBuf, dwBufLen)
+    Win32cr::LibCBridge.call C.ImmGetGuideLineW(param0, dwIndex, lpBuf, dwBufLen), "imm32.dll"
     {% end %}
   end
 
   def immGetConversionStatus(param0 : Win32cr::UI::Input::Ime::HIMC, lpfdwConversion : Win32cr::UI::Input::Ime::IME_CONVERSION_MODE*, lpfdwSentence : Win32cr::UI::Input::Ime::IME_SENTENCE_MODE*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.ImmGetConversionStatus(param0, lpfdwConversion, lpfdwSentence)
+    Win32cr::LibCBridge.call C.ImmGetConversionStatus(param0, lpfdwConversion, lpfdwSentence), "imm32.dll"
     {% end %}
   end
 
   def immSetConversionStatus(param0 : Win32cr::UI::Input::Ime::HIMC, param1 : Win32cr::UI::Input::Ime::IME_CONVERSION_MODE, param2 : Win32cr::UI::Input::Ime::IME_SENTENCE_MODE) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.ImmSetConversionStatus(param0, param1, param2)
+    Win32cr::LibCBridge.call C.ImmSetConversionStatus(param0, param1, param2), "imm32.dll"
     {% end %}
   end
 
   def immGetOpenStatus(param0 : Win32cr::UI::Input::Ime::HIMC) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.ImmGetOpenStatus(param0)
+    Win32cr::LibCBridge.call C.ImmGetOpenStatus(param0), "imm32.dll"
     {% end %}
   end
 
   def immSetOpenStatus(param0 : Win32cr::UI::Input::Ime::HIMC, param1 : Win32cr::Foundation::BOOL) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.ImmSetOpenStatus(param0, param1)
+    Win32cr::LibCBridge.call C.ImmSetOpenStatus(param0, param1), "imm32.dll"
     {% end %}
   end
 
   def immGetCompositionFontA(param0 : Win32cr::UI::Input::Ime::HIMC, lplf : Win32cr::Graphics::Gdi::LOGFONTA*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.ImmGetCompositionFontA(param0, lplf)
+    Win32cr::LibCBridge.call C.ImmGetCompositionFontA(param0, lplf), "imm32.dll"
     {% end %}
   end
 
   def immGetCompositionFontW(param0 : Win32cr::UI::Input::Ime::HIMC, lplf : Win32cr::Graphics::Gdi::LOGFONTW*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.ImmGetCompositionFontW(param0, lplf)
+    Win32cr::LibCBridge.call C.ImmGetCompositionFontW(param0, lplf), "imm32.dll"
     {% end %}
   end
 
   def immSetCompositionFontA(param0 : Win32cr::UI::Input::Ime::HIMC, lplf : Win32cr::Graphics::Gdi::LOGFONTA*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.ImmSetCompositionFontA(param0, lplf)
+    Win32cr::LibCBridge.call C.ImmSetCompositionFontA(param0, lplf), "imm32.dll"
     {% end %}
   end
 
   def immSetCompositionFontW(param0 : Win32cr::UI::Input::Ime::HIMC, lplf : Win32cr::Graphics::Gdi::LOGFONTW*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.ImmSetCompositionFontW(param0, lplf)
+    Win32cr::LibCBridge.call C.ImmSetCompositionFontW(param0, lplf), "imm32.dll"
     {% end %}
   end
 
   def immConfigureIMEA(param0 : Win32cr::UI::Input::KeyboardAndMouse::HKL, param1 : Win32cr::Foundation::HWND, param2 : UInt32, param3 : Void*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.ImmConfigureIMEA(param0, param1, param2, param3)
+    Win32cr::LibCBridge.call C.ImmConfigureIMEA(param0, param1, param2, param3), "imm32.dll"
     {% end %}
   end
 
   def immConfigureIMEW(param0 : Win32cr::UI::Input::KeyboardAndMouse::HKL, param1 : Win32cr::Foundation::HWND, param2 : UInt32, param3 : Void*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.ImmConfigureIMEW(param0, param1, param2, param3)
+    Win32cr::LibCBridge.call C.ImmConfigureIMEW(param0, param1, param2, param3), "imm32.dll"
     {% end %}
   end
 
   def immEscapeA(param0 : Win32cr::UI::Input::KeyboardAndMouse::HKL, param1 : Win32cr::UI::Input::Ime::HIMC, param2 : Win32cr::UI::Input::Ime::IME_ESCAPE, param3 : Void*) : Win32cr::Foundation::LRESULT
     {% if !flag?(:docs) %}
-    C.ImmEscapeA(param0, param1, param2, param3)
+    Win32cr::LibCBridge.call C.ImmEscapeA(param0, param1, param2, param3), "imm32.dll"
     {% end %}
   end
 
   def immEscapeW(param0 : Win32cr::UI::Input::KeyboardAndMouse::HKL, param1 : Win32cr::UI::Input::Ime::HIMC, param2 : Win32cr::UI::Input::Ime::IME_ESCAPE, param3 : Void*) : Win32cr::Foundation::LRESULT
     {% if !flag?(:docs) %}
-    C.ImmEscapeW(param0, param1, param2, param3)
+    Win32cr::LibCBridge.call C.ImmEscapeW(param0, param1, param2, param3), "imm32.dll"
     {% end %}
   end
 
   def immGetConversionListA(param0 : Win32cr::UI::Input::KeyboardAndMouse::HKL, param1 : Win32cr::UI::Input::Ime::HIMC, lpSrc : Win32cr::Foundation::PSTR, lpDst : Win32cr::UI::Input::Ime::CANDIDATELIST*, dwBufLen : UInt32, uFlag : Win32cr::UI::Input::Ime::GET_CONVERSION_LIST_FLAG) : UInt32
     {% if !flag?(:docs) %}
-    C.ImmGetConversionListA(param0, param1, lpSrc, lpDst, dwBufLen, uFlag)
+    Win32cr::LibCBridge.call C.ImmGetConversionListA(param0, param1, lpSrc, lpDst, dwBufLen, uFlag), "imm32.dll"
     {% end %}
   end
 
   def immGetConversionListW(param0 : Win32cr::UI::Input::KeyboardAndMouse::HKL, param1 : Win32cr::UI::Input::Ime::HIMC, lpSrc : Win32cr::Foundation::PWSTR, lpDst : Win32cr::UI::Input::Ime::CANDIDATELIST*, dwBufLen : UInt32, uFlag : Win32cr::UI::Input::Ime::GET_CONVERSION_LIST_FLAG) : UInt32
     {% if !flag?(:docs) %}
-    C.ImmGetConversionListW(param0, param1, lpSrc, lpDst, dwBufLen, uFlag)
+    Win32cr::LibCBridge.call C.ImmGetConversionListW(param0, param1, lpSrc, lpDst, dwBufLen, uFlag), "imm32.dll"
     {% end %}
   end
 
   def immNotifyIME(param0 : Win32cr::UI::Input::Ime::HIMC, dwAction : Win32cr::UI::Input::Ime::NOTIFY_IME_ACTION, dwIndex : Win32cr::UI::Input::Ime::NOTIFY_IME_INDEX, dwValue : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.ImmNotifyIME(param0, dwAction, dwIndex, dwValue)
+    Win32cr::LibCBridge.call C.ImmNotifyIME(param0, dwAction, dwIndex, dwValue), "imm32.dll"
     {% end %}
   end
 
   def immGetStatusWindowPos(param0 : Win32cr::UI::Input::Ime::HIMC, lpptPos : Win32cr::Foundation::POINT*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.ImmGetStatusWindowPos(param0, lpptPos)
+    Win32cr::LibCBridge.call C.ImmGetStatusWindowPos(param0, lpptPos), "imm32.dll"
     {% end %}
   end
 
   def immSetStatusWindowPos(param0 : Win32cr::UI::Input::Ime::HIMC, lpptPos : Win32cr::Foundation::POINT*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.ImmSetStatusWindowPos(param0, lpptPos)
+    Win32cr::LibCBridge.call C.ImmSetStatusWindowPos(param0, lpptPos), "imm32.dll"
     {% end %}
   end
 
   def immGetCompositionWindow(param0 : Win32cr::UI::Input::Ime::HIMC, lpCompForm : Win32cr::UI::Input::Ime::COMPOSITIONFORM*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.ImmGetCompositionWindow(param0, lpCompForm)
+    Win32cr::LibCBridge.call C.ImmGetCompositionWindow(param0, lpCompForm), "imm32.dll"
     {% end %}
   end
 
   def immSetCompositionWindow(param0 : Win32cr::UI::Input::Ime::HIMC, lpCompForm : Win32cr::UI::Input::Ime::COMPOSITIONFORM*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.ImmSetCompositionWindow(param0, lpCompForm)
+    Win32cr::LibCBridge.call C.ImmSetCompositionWindow(param0, lpCompForm), "imm32.dll"
     {% end %}
   end
 
   def immGetCandidateWindow(param0 : Win32cr::UI::Input::Ime::HIMC, param1 : UInt32, lpCandidate : Win32cr::UI::Input::Ime::CANDIDATEFORM*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.ImmGetCandidateWindow(param0, param1, lpCandidate)
+    Win32cr::LibCBridge.call C.ImmGetCandidateWindow(param0, param1, lpCandidate), "imm32.dll"
     {% end %}
   end
 
   def immSetCandidateWindow(param0 : Win32cr::UI::Input::Ime::HIMC, lpCandidate : Win32cr::UI::Input::Ime::CANDIDATEFORM*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.ImmSetCandidateWindow(param0, lpCandidate)
+    Win32cr::LibCBridge.call C.ImmSetCandidateWindow(param0, lpCandidate), "imm32.dll"
     {% end %}
   end
 
   def immIsUIMessageA(param0 : Win32cr::Foundation::HWND, param1 : UInt32, param2 : Win32cr::Foundation::WPARAM, param3 : Win32cr::Foundation::LPARAM) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.ImmIsUIMessageA(param0, param1, param2, param3)
+    Win32cr::LibCBridge.call C.ImmIsUIMessageA(param0, param1, param2, param3), "imm32.dll"
     {% end %}
   end
 
   def immIsUIMessageW(param0 : Win32cr::Foundation::HWND, param1 : UInt32, param2 : Win32cr::Foundation::WPARAM, param3 : Win32cr::Foundation::LPARAM) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.ImmIsUIMessageW(param0, param1, param2, param3)
+    Win32cr::LibCBridge.call C.ImmIsUIMessageW(param0, param1, param2, param3), "imm32.dll"
     {% end %}
   end
 
   def immGetVirtualKey(param0 : Win32cr::Foundation::HWND) : UInt32
     {% if !flag?(:docs) %}
-    C.ImmGetVirtualKey(param0)
+    Win32cr::LibCBridge.call C.ImmGetVirtualKey(param0), "imm32.dll"
     {% end %}
   end
 
   def immRegisterWordA(param0 : Win32cr::UI::Input::KeyboardAndMouse::HKL, lpszReading : Win32cr::Foundation::PSTR, param2 : UInt32, lpszRegister : Win32cr::Foundation::PSTR) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.ImmRegisterWordA(param0, lpszReading, param2, lpszRegister)
+    Win32cr::LibCBridge.call C.ImmRegisterWordA(param0, lpszReading, param2, lpszRegister), "imm32.dll"
     {% end %}
   end
 
   def immRegisterWordW(param0 : Win32cr::UI::Input::KeyboardAndMouse::HKL, lpszReading : Win32cr::Foundation::PWSTR, param2 : UInt32, lpszRegister : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.ImmRegisterWordW(param0, lpszReading, param2, lpszRegister)
+    Win32cr::LibCBridge.call C.ImmRegisterWordW(param0, lpszReading, param2, lpszRegister), "imm32.dll"
     {% end %}
   end
 
   def immUnregisterWordA(param0 : Win32cr::UI::Input::KeyboardAndMouse::HKL, lpszReading : Win32cr::Foundation::PSTR, param2 : UInt32, lpszUnregister : Win32cr::Foundation::PSTR) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.ImmUnregisterWordA(param0, lpszReading, param2, lpszUnregister)
+    Win32cr::LibCBridge.call C.ImmUnregisterWordA(param0, lpszReading, param2, lpszUnregister), "imm32.dll"
     {% end %}
   end
 
   def immUnregisterWordW(param0 : Win32cr::UI::Input::KeyboardAndMouse::HKL, lpszReading : Win32cr::Foundation::PWSTR, param2 : UInt32, lpszUnregister : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.ImmUnregisterWordW(param0, lpszReading, param2, lpszUnregister)
+    Win32cr::LibCBridge.call C.ImmUnregisterWordW(param0, lpszReading, param2, lpszUnregister), "imm32.dll"
     {% end %}
   end
 
   def immGetRegisterWordStyleA(param0 : Win32cr::UI::Input::KeyboardAndMouse::HKL, nItem : UInt32, lpStyleBuf : Win32cr::UI::Input::Ime::STYLEBUFA*) : UInt32
     {% if !flag?(:docs) %}
-    C.ImmGetRegisterWordStyleA(param0, nItem, lpStyleBuf)
+    Win32cr::LibCBridge.call C.ImmGetRegisterWordStyleA(param0, nItem, lpStyleBuf), "imm32.dll"
     {% end %}
   end
 
   def immGetRegisterWordStyleW(param0 : Win32cr::UI::Input::KeyboardAndMouse::HKL, nItem : UInt32, lpStyleBuf : Win32cr::UI::Input::Ime::STYLEBUFW*) : UInt32
     {% if !flag?(:docs) %}
-    C.ImmGetRegisterWordStyleW(param0, nItem, lpStyleBuf)
+    Win32cr::LibCBridge.call C.ImmGetRegisterWordStyleW(param0, nItem, lpStyleBuf), "imm32.dll"
     {% end %}
   end
 
   def immEnumRegisterWordA(param0 : Win32cr::UI::Input::KeyboardAndMouse::HKL, param1 : Win32cr::UI::Input::Ime::REGISTERWORDENUMPROCA, lpszReading : Win32cr::Foundation::PSTR, param3 : UInt32, lpszRegister : Win32cr::Foundation::PSTR, param5 : Void*) : UInt32
     {% if !flag?(:docs) %}
-    C.ImmEnumRegisterWordA(param0, param1, lpszReading, param3, lpszRegister, param5)
+    Win32cr::LibCBridge.call C.ImmEnumRegisterWordA(param0, param1, lpszReading, param3, lpszRegister, param5), "imm32.dll"
     {% end %}
   end
 
   def immEnumRegisterWordW(param0 : Win32cr::UI::Input::KeyboardAndMouse::HKL, param1 : Win32cr::UI::Input::Ime::REGISTERWORDENUMPROCW, lpszReading : Win32cr::Foundation::PWSTR, param3 : UInt32, lpszRegister : Win32cr::Foundation::PWSTR, param5 : Void*) : UInt32
     {% if !flag?(:docs) %}
-    C.ImmEnumRegisterWordW(param0, param1, lpszReading, param3, lpszRegister, param5)
+    Win32cr::LibCBridge.call C.ImmEnumRegisterWordW(param0, param1, lpszReading, param3, lpszRegister, param5), "imm32.dll"
     {% end %}
   end
 
   def immDisableIME(param0 : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.ImmDisableIME(param0)
+    Win32cr::LibCBridge.call C.ImmDisableIME(param0), "imm32.dll"
     {% end %}
   end
 
   def immEnumInputContext(idThread : UInt32, lpfn : Win32cr::UI::Input::Ime::IMCENUMPROC, lParam : Win32cr::Foundation::LPARAM) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.ImmEnumInputContext(idThread, lpfn, lParam)
+    Win32cr::LibCBridge.call C.ImmEnumInputContext(idThread, lpfn, lParam), "imm32.dll"
     {% end %}
   end
 
   def immGetImeMenuItemsA(param0 : Win32cr::UI::Input::Ime::HIMC, param1 : UInt32, param2 : UInt32, lpImeParentMenu : Win32cr::UI::Input::Ime::IMEMENUITEMINFOA*, lpImeMenu : Win32cr::UI::Input::Ime::IMEMENUITEMINFOA*, dwSize : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.ImmGetImeMenuItemsA(param0, param1, param2, lpImeParentMenu, lpImeMenu, dwSize)
+    Win32cr::LibCBridge.call C.ImmGetImeMenuItemsA(param0, param1, param2, lpImeParentMenu, lpImeMenu, dwSize), "imm32.dll"
     {% end %}
   end
 
   def immGetImeMenuItemsW(param0 : Win32cr::UI::Input::Ime::HIMC, param1 : UInt32, param2 : UInt32, lpImeParentMenu : Win32cr::UI::Input::Ime::IMEMENUITEMINFOW*, lpImeMenu : Win32cr::UI::Input::Ime::IMEMENUITEMINFOW*, dwSize : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.ImmGetImeMenuItemsW(param0, param1, param2, lpImeParentMenu, lpImeMenu, dwSize)
+    Win32cr::LibCBridge.call C.ImmGetImeMenuItemsW(param0, param1, param2, lpImeParentMenu, lpImeMenu, dwSize), "imm32.dll"
     {% end %}
   end
 
   def immDisableTextFrameService(idThread : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.ImmDisableTextFrameService(idThread)
+    Win32cr::LibCBridge.call C.ImmDisableTextFrameService(idThread), "imm32.dll"
     {% end %}
   end
 
   def immDisableLegacyIME : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.ImmDisableLegacyIME
+    Win32cr::LibCBridge.call C.ImmDisableLegacyIME, "imm32.dll"
     {% end %}
   end
 
   def immGetHotKey(param0 : UInt32, lpuModifiers : UInt32*, lpuVKey : UInt32*, phKL : Win32cr::UI::Input::KeyboardAndMouse::HKL*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.ImmGetHotKey(param0, lpuModifiers, lpuVKey, phKL)
+    Win32cr::LibCBridge.call C.ImmGetHotKey(param0, lpuModifiers, lpuVKey, phKL), "imm32.dll"
     {% end %}
   end
 
   def immSetHotKey(param0 : UInt32, param1 : UInt32, param2 : UInt32, param3 : Win32cr::UI::Input::KeyboardAndMouse::HKL) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.ImmSetHotKey(param0, param1, param2, param3)
+    Win32cr::LibCBridge.call C.ImmSetHotKey(param0, param1, param2, param3), "imm32.dll"
     {% end %}
   end
 
   def immGenerateMessage(param0 : Win32cr::UI::Input::Ime::HIMC) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.ImmGenerateMessage(param0)
+    Win32cr::LibCBridge.call C.ImmGenerateMessage(param0), "imm32.dll"
     {% end %}
   end
 
   def immRequestMessageA(param0 : Win32cr::UI::Input::Ime::HIMC, param1 : Win32cr::Foundation::WPARAM, param2 : Win32cr::Foundation::LPARAM) : Win32cr::Foundation::LRESULT
     {% if !flag?(:docs) %}
-    C.ImmRequestMessageA(param0, param1, param2)
+    Win32cr::LibCBridge.call C.ImmRequestMessageA(param0, param1, param2), "imm32.dll"
     {% end %}
   end
 
   def immRequestMessageW(param0 : Win32cr::UI::Input::Ime::HIMC, param1 : Win32cr::Foundation::WPARAM, param2 : Win32cr::Foundation::LPARAM) : Win32cr::Foundation::LRESULT
     {% if !flag?(:docs) %}
-    C.ImmRequestMessageW(param0, param1, param2)
+    Win32cr::LibCBridge.call C.ImmRequestMessageW(param0, param1, param2), "imm32.dll"
     {% end %}
   end
 
   def immCreateSoftKeyboard(param0 : UInt32, param1 : Win32cr::Foundation::HWND, param2 : Int32, param3 : Int32) : Win32cr::Foundation::HWND
     {% if !flag?(:docs) %}
-    C.ImmCreateSoftKeyboard(param0, param1, param2, param3)
+    Win32cr::LibCBridge.call C.ImmCreateSoftKeyboard(param0, param1, param2, param3), "imm32.dll"
     {% end %}
   end
 
   def immDestroySoftKeyboard(param0 : Win32cr::Foundation::HWND) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.ImmDestroySoftKeyboard(param0)
+    Win32cr::LibCBridge.call C.ImmDestroySoftKeyboard(param0), "imm32.dll"
     {% end %}
   end
 
   def immShowSoftKeyboard(param0 : Win32cr::Foundation::HWND, param1 : Int32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.ImmShowSoftKeyboard(param0, param1)
+    Win32cr::LibCBridge.call C.ImmShowSoftKeyboard(param0, param1), "imm32.dll"
     {% end %}
   end
 
   def immLockIMC(param0 : Win32cr::UI::Input::Ime::HIMC) : Win32cr::UI::Input::Ime::INPUTCONTEXT*
     {% if !flag?(:docs) %}
-    C.ImmLockIMC(param0)
+    Win32cr::LibCBridge.call C.ImmLockIMC(param0), "imm32.dll"
     {% end %}
   end
 
   def immUnlockIMC(param0 : Win32cr::UI::Input::Ime::HIMC) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.ImmUnlockIMC(param0)
+    Win32cr::LibCBridge.call C.ImmUnlockIMC(param0), "imm32.dll"
     {% end %}
   end
 
   def immGetIMCLockCount(param0 : Win32cr::UI::Input::Ime::HIMC) : UInt32
     {% if !flag?(:docs) %}
-    C.ImmGetIMCLockCount(param0)
+    Win32cr::LibCBridge.call C.ImmGetIMCLockCount(param0), "imm32.dll"
     {% end %}
   end
 
   def immCreateIMCC(param0 : UInt32) : Win32cr::UI::Input::Ime::HIMCC
     {% if !flag?(:docs) %}
-    C.ImmCreateIMCC(param0)
+    Win32cr::LibCBridge.call C.ImmCreateIMCC(param0), "imm32.dll"
     {% end %}
   end
 
   def immDestroyIMCC(param0 : Win32cr::UI::Input::Ime::HIMCC) : Win32cr::UI::Input::Ime::HIMCC
     {% if !flag?(:docs) %}
-    C.ImmDestroyIMCC(param0)
+    Win32cr::LibCBridge.call C.ImmDestroyIMCC(param0), "imm32.dll"
     {% end %}
   end
 
   def immLockIMCC(param0 : Win32cr::UI::Input::Ime::HIMCC) : Void*
     {% if !flag?(:docs) %}
-    C.ImmLockIMCC(param0)
+    Win32cr::LibCBridge.call C.ImmLockIMCC(param0), "imm32.dll"
     {% end %}
   end
 
   def immUnlockIMCC(param0 : Win32cr::UI::Input::Ime::HIMCC) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.ImmUnlockIMCC(param0)
+    Win32cr::LibCBridge.call C.ImmUnlockIMCC(param0), "imm32.dll"
     {% end %}
   end
 
   def immGetIMCCLockCount(param0 : Win32cr::UI::Input::Ime::HIMCC) : UInt32
     {% if !flag?(:docs) %}
-    C.ImmGetIMCCLockCount(param0)
+    Win32cr::LibCBridge.call C.ImmGetIMCCLockCount(param0), "imm32.dll"
     {% end %}
   end
 
   def immReSizeIMCC(param0 : Win32cr::UI::Input::Ime::HIMCC, param1 : UInt32) : Win32cr::UI::Input::Ime::HIMCC
     {% if !flag?(:docs) %}
-    C.ImmReSizeIMCC(param0, param1)
+    Win32cr::LibCBridge.call C.ImmReSizeIMCC(param0, param1), "imm32.dll"
     {% end %}
   end
 
   def immGetIMCCSize(param0 : Win32cr::UI::Input::Ime::HIMCC) : UInt32
     {% if !flag?(:docs) %}
-    C.ImmGetIMCCSize(param0)
+    Win32cr::LibCBridge.call C.ImmGetIMCCSize(param0), "imm32.dll"
     {% end %}
   end
 

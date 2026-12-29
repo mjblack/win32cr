@@ -1,5 +1,6 @@
 require "./../foundation.cr"
 require "./../security.cr"
+require "./../libc_bridge.cr"
 
 module Win32cr::System::HostComputeSystem
   extend self
@@ -138,439 +139,439 @@ module Win32cr::System::HostComputeSystem
 
   def hcsEnumerateComputeSystems(query : Win32cr::Foundation::PWSTR, operation : Win32cr::System::HostComputeSystem::HCS_OPERATION) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.HcsEnumerateComputeSystems(query, operation)
+    Win32cr::LibCBridge.call C.HcsEnumerateComputeSystems(query, operation), "computecore.dll"
     {% end %}
   end
 
   def hcsEnumerateComputeSystemsInNamespace(idNamespace : Win32cr::Foundation::PWSTR, query : Win32cr::Foundation::PWSTR, operation : Win32cr::System::HostComputeSystem::HCS_OPERATION) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.HcsEnumerateComputeSystemsInNamespace(idNamespace, query, operation)
+    Win32cr::LibCBridge.call C.HcsEnumerateComputeSystemsInNamespace(idNamespace, query, operation), "computecore.dll"
     {% end %}
   end
 
   def hcsCreateOperation(context : Void*, callback : Win32cr::System::HostComputeSystem::HCS_OPERATION_COMPLETION) : Win32cr::System::HostComputeSystem::HCS_OPERATION
     {% if !flag?(:docs) %}
-    C.HcsCreateOperation(context, callback)
+    Win32cr::LibCBridge.call C.HcsCreateOperation(context, callback), "computecore.dll"
     {% end %}
   end
 
   def hcsCreateOperationWithNotifications(eventTypes : Win32cr::System::HostComputeSystem::HCS_OPERATION_OPTIONS, context : Void*, callback : Win32cr::System::HostComputeSystem::HCS_EVENT_CALLBACK) : Win32cr::System::HostComputeSystem::HCS_OPERATION
     {% if !flag?(:docs) %}
-    C.HcsCreateOperationWithNotifications(eventTypes, context, callback)
+    Win32cr::LibCBridge.call C.HcsCreateOperationWithNotifications(eventTypes, context, callback), "computecore.dll"
     {% end %}
   end
 
   def hcsCloseOperation(operation : Win32cr::System::HostComputeSystem::HCS_OPERATION) : Void
     {% if !flag?(:docs) %}
-    C.HcsCloseOperation(operation)
+    Win32cr::LibCBridge.call C.HcsCloseOperation(operation), "computecore.dll"
     {% end %}
   end
 
   def hcsGetOperationContext(operation : Win32cr::System::HostComputeSystem::HCS_OPERATION) : Void*
     {% if !flag?(:docs) %}
-    C.HcsGetOperationContext(operation)
+    Win32cr::LibCBridge.call C.HcsGetOperationContext(operation), "computecore.dll"
     {% end %}
   end
 
   def hcsSetOperationContext(operation : Win32cr::System::HostComputeSystem::HCS_OPERATION, context : Void*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.HcsSetOperationContext(operation, context)
+    Win32cr::LibCBridge.call C.HcsSetOperationContext(operation, context), "computecore.dll"
     {% end %}
   end
 
   def hcsGetComputeSystemFromOperation(operation : Win32cr::System::HostComputeSystem::HCS_OPERATION) : Win32cr::System::HostComputeSystem::HCS_SYSTEM
     {% if !flag?(:docs) %}
-    C.HcsGetComputeSystemFromOperation(operation)
+    Win32cr::LibCBridge.call C.HcsGetComputeSystemFromOperation(operation), "computecore.dll"
     {% end %}
   end
 
   def hcsGetProcessFromOperation(operation : Win32cr::System::HostComputeSystem::HCS_OPERATION) : Win32cr::System::HostComputeSystem::HCS_PROCESS
     {% if !flag?(:docs) %}
-    C.HcsGetProcessFromOperation(operation)
+    Win32cr::LibCBridge.call C.HcsGetProcessFromOperation(operation), "computecore.dll"
     {% end %}
   end
 
   def hcsGetOperationType(operation : Win32cr::System::HostComputeSystem::HCS_OPERATION) : Win32cr::System::HostComputeSystem::HCS_OPERATION_TYPE
     {% if !flag?(:docs) %}
-    C.HcsGetOperationType(operation)
+    Win32cr::LibCBridge.call C.HcsGetOperationType(operation), "computecore.dll"
     {% end %}
   end
 
   def hcsGetOperationId(operation : Win32cr::System::HostComputeSystem::HCS_OPERATION) : UInt64
     {% if !flag?(:docs) %}
-    C.HcsGetOperationId(operation)
+    Win32cr::LibCBridge.call C.HcsGetOperationId(operation), "computecore.dll"
     {% end %}
   end
 
   def hcsGetOperationResult(operation : Win32cr::System::HostComputeSystem::HCS_OPERATION, resultDocument : Win32cr::Foundation::PWSTR*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.HcsGetOperationResult(operation, resultDocument)
+    Win32cr::LibCBridge.call C.HcsGetOperationResult(operation, resultDocument), "computecore.dll"
     {% end %}
   end
 
   def hcsGetOperationResultAndProcessInfo(operation : Win32cr::System::HostComputeSystem::HCS_OPERATION, processInformation : Win32cr::System::HostComputeSystem::HCS_PROCESS_INFORMATION*, resultDocument : Win32cr::Foundation::PWSTR*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.HcsGetOperationResultAndProcessInfo(operation, processInformation, resultDocument)
+    Win32cr::LibCBridge.call C.HcsGetOperationResultAndProcessInfo(operation, processInformation, resultDocument), "computecore.dll"
     {% end %}
   end
 
   def hcsAddResourceToOperation(operation : Win32cr::System::HostComputeSystem::HCS_OPERATION, type__ : Win32cr::System::HostComputeSystem::HCS_RESOURCE_TYPE, uri : Win32cr::Foundation::PWSTR, handle : Win32cr::Foundation::HANDLE) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.HcsAddResourceToOperation(operation, type__, uri, handle)
+    Win32cr::LibCBridge.call C.HcsAddResourceToOperation(operation, type__, uri, handle), "computecore.dll"
     {% end %}
   end
 
   def hcsGetProcessorCompatibilityFromSavedState(runtime_file_name : Win32cr::Foundation::PWSTR, processor_features_string : Win32cr::Foundation::PWSTR*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.HcsGetProcessorCompatibilityFromSavedState(runtime_file_name, processor_features_string)
+    Win32cr::LibCBridge.call C.HcsGetProcessorCompatibilityFromSavedState(runtime_file_name, processor_features_string), "computecore.dll"
     {% end %}
   end
 
   def hcsWaitForOperationResult(operation : Win32cr::System::HostComputeSystem::HCS_OPERATION, timeoutMs : UInt32, resultDocument : Win32cr::Foundation::PWSTR*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.HcsWaitForOperationResult(operation, timeoutMs, resultDocument)
+    Win32cr::LibCBridge.call C.HcsWaitForOperationResult(operation, timeoutMs, resultDocument), "computecore.dll"
     {% end %}
   end
 
   def hcsWaitForOperationResultAndProcessInfo(operation : Win32cr::System::HostComputeSystem::HCS_OPERATION, timeoutMs : UInt32, processInformation : Win32cr::System::HostComputeSystem::HCS_PROCESS_INFORMATION*, resultDocument : Win32cr::Foundation::PWSTR*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.HcsWaitForOperationResultAndProcessInfo(operation, timeoutMs, processInformation, resultDocument)
+    Win32cr::LibCBridge.call C.HcsWaitForOperationResultAndProcessInfo(operation, timeoutMs, processInformation, resultDocument), "computecore.dll"
     {% end %}
   end
 
   def hcsSetOperationCallback(operation : Win32cr::System::HostComputeSystem::HCS_OPERATION, context : Void*, callback : Win32cr::System::HostComputeSystem::HCS_OPERATION_COMPLETION) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.HcsSetOperationCallback(operation, context, callback)
+    Win32cr::LibCBridge.call C.HcsSetOperationCallback(operation, context, callback), "computecore.dll"
     {% end %}
   end
 
   def hcsCancelOperation(operation : Win32cr::System::HostComputeSystem::HCS_OPERATION) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.HcsCancelOperation(operation)
+    Win32cr::LibCBridge.call C.HcsCancelOperation(operation), "computecore.dll"
     {% end %}
   end
 
   def hcsGetOperationProperties(operation : Win32cr::System::HostComputeSystem::HCS_OPERATION, options : Win32cr::Foundation::PWSTR, resultDocument : Win32cr::Foundation::PWSTR*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.HcsGetOperationProperties(operation, options, resultDocument)
+    Win32cr::LibCBridge.call C.HcsGetOperationProperties(operation, options, resultDocument), "computecore.dll"
     {% end %}
   end
 
   def hcsCreateComputeSystem(id : Win32cr::Foundation::PWSTR, configuration : Win32cr::Foundation::PWSTR, operation : Win32cr::System::HostComputeSystem::HCS_OPERATION, securityDescriptor : Win32cr::Security::SECURITY_DESCRIPTOR*, computeSystem : Win32cr::System::HostComputeSystem::HCS_SYSTEM*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.HcsCreateComputeSystem(id, configuration, operation, securityDescriptor, computeSystem)
+    Win32cr::LibCBridge.call C.HcsCreateComputeSystem(id, configuration, operation, securityDescriptor, computeSystem), "computecore.dll"
     {% end %}
   end
 
   def hcsCreateComputeSystemInNamespace(idNamespace : Win32cr::Foundation::PWSTR, id : Win32cr::Foundation::PWSTR, configuration : Win32cr::Foundation::PWSTR, operation : Win32cr::System::HostComputeSystem::HCS_OPERATION, options : Win32cr::System::HostComputeSystem::HCS_CREATE_OPTIONS*, computeSystem : Win32cr::System::HostComputeSystem::HCS_SYSTEM*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.HcsCreateComputeSystemInNamespace(idNamespace, id, configuration, operation, options, computeSystem)
+    Win32cr::LibCBridge.call C.HcsCreateComputeSystemInNamespace(idNamespace, id, configuration, operation, options, computeSystem), "computecore.dll"
     {% end %}
   end
 
   def hcsOpenComputeSystem(id : Win32cr::Foundation::PWSTR, requestedAccess : UInt32, computeSystem : Win32cr::System::HostComputeSystem::HCS_SYSTEM*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.HcsOpenComputeSystem(id, requestedAccess, computeSystem)
+    Win32cr::LibCBridge.call C.HcsOpenComputeSystem(id, requestedAccess, computeSystem), "computecore.dll"
     {% end %}
   end
 
   def hcsOpenComputeSystemInNamespace(idNamespace : Win32cr::Foundation::PWSTR, id : Win32cr::Foundation::PWSTR, requestedAccess : UInt32, computeSystem : Win32cr::System::HostComputeSystem::HCS_SYSTEM*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.HcsOpenComputeSystemInNamespace(idNamespace, id, requestedAccess, computeSystem)
+    Win32cr::LibCBridge.call C.HcsOpenComputeSystemInNamespace(idNamespace, id, requestedAccess, computeSystem), "computecore.dll"
     {% end %}
   end
 
   def hcsCloseComputeSystem(computeSystem : Win32cr::System::HostComputeSystem::HCS_SYSTEM) : Void
     {% if !flag?(:docs) %}
-    C.HcsCloseComputeSystem(computeSystem)
+    Win32cr::LibCBridge.call C.HcsCloseComputeSystem(computeSystem), "computecore.dll"
     {% end %}
   end
 
   def hcsStartComputeSystem(computeSystem : Win32cr::System::HostComputeSystem::HCS_SYSTEM, operation : Win32cr::System::HostComputeSystem::HCS_OPERATION, options : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.HcsStartComputeSystem(computeSystem, operation, options)
+    Win32cr::LibCBridge.call C.HcsStartComputeSystem(computeSystem, operation, options), "computecore.dll"
     {% end %}
   end
 
   def hcsShutDownComputeSystem(computeSystem : Win32cr::System::HostComputeSystem::HCS_SYSTEM, operation : Win32cr::System::HostComputeSystem::HCS_OPERATION, options : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.HcsShutDownComputeSystem(computeSystem, operation, options)
+    Win32cr::LibCBridge.call C.HcsShutDownComputeSystem(computeSystem, operation, options), "computecore.dll"
     {% end %}
   end
 
   def hcsTerminateComputeSystem(computeSystem : Win32cr::System::HostComputeSystem::HCS_SYSTEM, operation : Win32cr::System::HostComputeSystem::HCS_OPERATION, options : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.HcsTerminateComputeSystem(computeSystem, operation, options)
+    Win32cr::LibCBridge.call C.HcsTerminateComputeSystem(computeSystem, operation, options), "computecore.dll"
     {% end %}
   end
 
   def hcsCrashComputeSystem(computeSystem : Win32cr::System::HostComputeSystem::HCS_SYSTEM, operation : Win32cr::System::HostComputeSystem::HCS_OPERATION, options : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.HcsCrashComputeSystem(computeSystem, operation, options)
+    Win32cr::LibCBridge.call C.HcsCrashComputeSystem(computeSystem, operation, options), "computecore.dll"
     {% end %}
   end
 
   def hcsPauseComputeSystem(computeSystem : Win32cr::System::HostComputeSystem::HCS_SYSTEM, operation : Win32cr::System::HostComputeSystem::HCS_OPERATION, options : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.HcsPauseComputeSystem(computeSystem, operation, options)
+    Win32cr::LibCBridge.call C.HcsPauseComputeSystem(computeSystem, operation, options), "computecore.dll"
     {% end %}
   end
 
   def hcsResumeComputeSystem(computeSystem : Win32cr::System::HostComputeSystem::HCS_SYSTEM, operation : Win32cr::System::HostComputeSystem::HCS_OPERATION, options : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.HcsResumeComputeSystem(computeSystem, operation, options)
+    Win32cr::LibCBridge.call C.HcsResumeComputeSystem(computeSystem, operation, options), "computecore.dll"
     {% end %}
   end
 
   def hcsSaveComputeSystem(computeSystem : Win32cr::System::HostComputeSystem::HCS_SYSTEM, operation : Win32cr::System::HostComputeSystem::HCS_OPERATION, options : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.HcsSaveComputeSystem(computeSystem, operation, options)
+    Win32cr::LibCBridge.call C.HcsSaveComputeSystem(computeSystem, operation, options), "computecore.dll"
     {% end %}
   end
 
   def hcsGetComputeSystemProperties(computeSystem : Win32cr::System::HostComputeSystem::HCS_SYSTEM, operation : Win32cr::System::HostComputeSystem::HCS_OPERATION, propertyQuery : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.HcsGetComputeSystemProperties(computeSystem, operation, propertyQuery)
+    Win32cr::LibCBridge.call C.HcsGetComputeSystemProperties(computeSystem, operation, propertyQuery), "computecore.dll"
     {% end %}
   end
 
   def hcsModifyComputeSystem(computeSystem : Win32cr::System::HostComputeSystem::HCS_SYSTEM, operation : Win32cr::System::HostComputeSystem::HCS_OPERATION, configuration : Win32cr::Foundation::PWSTR, identity : Win32cr::Foundation::HANDLE) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.HcsModifyComputeSystem(computeSystem, operation, configuration, identity)
+    Win32cr::LibCBridge.call C.HcsModifyComputeSystem(computeSystem, operation, configuration, identity), "computecore.dll"
     {% end %}
   end
 
   def hcsWaitForComputeSystemExit(computeSystem : Win32cr::System::HostComputeSystem::HCS_SYSTEM, timeoutMs : UInt32, result : Win32cr::Foundation::PWSTR*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.HcsWaitForComputeSystemExit(computeSystem, timeoutMs, result)
+    Win32cr::LibCBridge.call C.HcsWaitForComputeSystemExit(computeSystem, timeoutMs, result), "computecore.dll"
     {% end %}
   end
 
   def hcsSetComputeSystemCallback(computeSystem : Win32cr::System::HostComputeSystem::HCS_SYSTEM, callbackOptions : Win32cr::System::HostComputeSystem::HCS_EVENT_OPTIONS, context : Void*, callback : Win32cr::System::HostComputeSystem::HCS_EVENT_CALLBACK) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.HcsSetComputeSystemCallback(computeSystem, callbackOptions, context, callback)
+    Win32cr::LibCBridge.call C.HcsSetComputeSystemCallback(computeSystem, callbackOptions, context, callback), "computecore.dll"
     {% end %}
   end
 
   def hcsInitializeLiveMigrationOnSource(computeSystem : Win32cr::System::HostComputeSystem::HCS_SYSTEM, operation : Win32cr::System::HostComputeSystem::HCS_OPERATION, options : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.HcsInitializeLiveMigrationOnSource(computeSystem, operation, options)
+    Win32cr::LibCBridge.call C.HcsInitializeLiveMigrationOnSource(computeSystem, operation, options), "computecore.dll"
     {% end %}
   end
 
   def hcsStartLiveMigrationOnSource(computeSystem : Win32cr::System::HostComputeSystem::HCS_SYSTEM, operation : Win32cr::System::HostComputeSystem::HCS_OPERATION, options : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.HcsStartLiveMigrationOnSource(computeSystem, operation, options)
+    Win32cr::LibCBridge.call C.HcsStartLiveMigrationOnSource(computeSystem, operation, options), "computecore.dll"
     {% end %}
   end
 
   def hcsStartLiveMigrationTransfer(computeSystem : Win32cr::System::HostComputeSystem::HCS_SYSTEM, operation : Win32cr::System::HostComputeSystem::HCS_OPERATION, options : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.HcsStartLiveMigrationTransfer(computeSystem, operation, options)
+    Win32cr::LibCBridge.call C.HcsStartLiveMigrationTransfer(computeSystem, operation, options), "computecore.dll"
     {% end %}
   end
 
   def hcsFinalizeLiveMigration(computeSystem : Win32cr::System::HostComputeSystem::HCS_SYSTEM, operation : Win32cr::System::HostComputeSystem::HCS_OPERATION, options : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.HcsFinalizeLiveMigration(computeSystem, operation, options)
+    Win32cr::LibCBridge.call C.HcsFinalizeLiveMigration(computeSystem, operation, options), "computecore.dll"
     {% end %}
   end
 
   def hcsCreateProcess(computeSystem : Win32cr::System::HostComputeSystem::HCS_SYSTEM, processParameters : Win32cr::Foundation::PWSTR, operation : Win32cr::System::HostComputeSystem::HCS_OPERATION, securityDescriptor : Win32cr::Security::SECURITY_DESCRIPTOR*, process : Win32cr::System::HostComputeSystem::HCS_PROCESS*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.HcsCreateProcess(computeSystem, processParameters, operation, securityDescriptor, process)
+    Win32cr::LibCBridge.call C.HcsCreateProcess(computeSystem, processParameters, operation, securityDescriptor, process), "computecore.dll"
     {% end %}
   end
 
   def hcsOpenProcess(computeSystem : Win32cr::System::HostComputeSystem::HCS_SYSTEM, processId : UInt32, requestedAccess : UInt32, process : Win32cr::System::HostComputeSystem::HCS_PROCESS*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.HcsOpenProcess(computeSystem, processId, requestedAccess, process)
+    Win32cr::LibCBridge.call C.HcsOpenProcess(computeSystem, processId, requestedAccess, process), "computecore.dll"
     {% end %}
   end
 
   def hcsCloseProcess(process : Win32cr::System::HostComputeSystem::HCS_PROCESS) : Void
     {% if !flag?(:docs) %}
-    C.HcsCloseProcess(process)
+    Win32cr::LibCBridge.call C.HcsCloseProcess(process), "computecore.dll"
     {% end %}
   end
 
   def hcsTerminateProcess(process : Win32cr::System::HostComputeSystem::HCS_PROCESS, operation : Win32cr::System::HostComputeSystem::HCS_OPERATION, options : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.HcsTerminateProcess(process, operation, options)
+    Win32cr::LibCBridge.call C.HcsTerminateProcess(process, operation, options), "computecore.dll"
     {% end %}
   end
 
   def hcsSignalProcess(process : Win32cr::System::HostComputeSystem::HCS_PROCESS, operation : Win32cr::System::HostComputeSystem::HCS_OPERATION, options : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.HcsSignalProcess(process, operation, options)
+    Win32cr::LibCBridge.call C.HcsSignalProcess(process, operation, options), "computecore.dll"
     {% end %}
   end
 
   def hcsGetProcessInfo(process : Win32cr::System::HostComputeSystem::HCS_PROCESS, operation : Win32cr::System::HostComputeSystem::HCS_OPERATION) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.HcsGetProcessInfo(process, operation)
+    Win32cr::LibCBridge.call C.HcsGetProcessInfo(process, operation), "computecore.dll"
     {% end %}
   end
 
   def hcsGetProcessProperties(process : Win32cr::System::HostComputeSystem::HCS_PROCESS, operation : Win32cr::System::HostComputeSystem::HCS_OPERATION, propertyQuery : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.HcsGetProcessProperties(process, operation, propertyQuery)
+    Win32cr::LibCBridge.call C.HcsGetProcessProperties(process, operation, propertyQuery), "computecore.dll"
     {% end %}
   end
 
   def hcsModifyProcess(process : Win32cr::System::HostComputeSystem::HCS_PROCESS, operation : Win32cr::System::HostComputeSystem::HCS_OPERATION, settings : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.HcsModifyProcess(process, operation, settings)
+    Win32cr::LibCBridge.call C.HcsModifyProcess(process, operation, settings), "computecore.dll"
     {% end %}
   end
 
   def hcsSetProcessCallback(process : Win32cr::System::HostComputeSystem::HCS_PROCESS, callbackOptions : Win32cr::System::HostComputeSystem::HCS_EVENT_OPTIONS, context : Void*, callback : Win32cr::System::HostComputeSystem::HCS_EVENT_CALLBACK) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.HcsSetProcessCallback(process, callbackOptions, context, callback)
+    Win32cr::LibCBridge.call C.HcsSetProcessCallback(process, callbackOptions, context, callback), "computecore.dll"
     {% end %}
   end
 
   def hcsWaitForProcessExit(computeSystem : Win32cr::System::HostComputeSystem::HCS_PROCESS, timeoutMs : UInt32, result : Win32cr::Foundation::PWSTR*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.HcsWaitForProcessExit(computeSystem, timeoutMs, result)
+    Win32cr::LibCBridge.call C.HcsWaitForProcessExit(computeSystem, timeoutMs, result), "computecore.dll"
     {% end %}
   end
 
   def hcsGetServiceProperties(propertyQuery : Win32cr::Foundation::PWSTR, result : Win32cr::Foundation::PWSTR*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.HcsGetServiceProperties(propertyQuery, result)
+    Win32cr::LibCBridge.call C.HcsGetServiceProperties(propertyQuery, result), "computecore.dll"
     {% end %}
   end
 
   def hcsModifyServiceSettings(settings : Win32cr::Foundation::PWSTR, result : Win32cr::Foundation::PWSTR*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.HcsModifyServiceSettings(settings, result)
+    Win32cr::LibCBridge.call C.HcsModifyServiceSettings(settings, result), "computecore.dll"
     {% end %}
   end
 
   def hcsSubmitWerReport(settings : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.HcsSubmitWerReport(settings)
+    Win32cr::LibCBridge.call C.HcsSubmitWerReport(settings), "computecore.dll"
     {% end %}
   end
 
   def hcsCreateEmptyGuestStateFile(guestStateFilePath : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.HcsCreateEmptyGuestStateFile(guestStateFilePath)
+    Win32cr::LibCBridge.call C.HcsCreateEmptyGuestStateFile(guestStateFilePath), "computecore.dll"
     {% end %}
   end
 
   def hcsCreateEmptyRuntimeStateFile(runtimeStateFilePath : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.HcsCreateEmptyRuntimeStateFile(runtimeStateFilePath)
+    Win32cr::LibCBridge.call C.HcsCreateEmptyRuntimeStateFile(runtimeStateFilePath), "computecore.dll"
     {% end %}
   end
 
   def hcsGrantVmAccess(vmId : Win32cr::Foundation::PWSTR, filePath : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.HcsGrantVmAccess(vmId, filePath)
+    Win32cr::LibCBridge.call C.HcsGrantVmAccess(vmId, filePath), "computecore.dll"
     {% end %}
   end
 
   def hcsRevokeVmAccess(vmId : Win32cr::Foundation::PWSTR, filePath : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.HcsRevokeVmAccess(vmId, filePath)
+    Win32cr::LibCBridge.call C.HcsRevokeVmAccess(vmId, filePath), "computecore.dll"
     {% end %}
   end
 
   def hcsGrantVmGroupAccess(filePath : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.HcsGrantVmGroupAccess(filePath)
+    Win32cr::LibCBridge.call C.HcsGrantVmGroupAccess(filePath), "computecore.dll"
     {% end %}
   end
 
   def hcsRevokeVmGroupAccess(filePath : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.HcsRevokeVmGroupAccess(filePath)
+    Win32cr::LibCBridge.call C.HcsRevokeVmGroupAccess(filePath), "computecore.dll"
     {% end %}
   end
 
   def hcsImportLayer(layerPath : Win32cr::Foundation::PWSTR, sourceFolderPath : Win32cr::Foundation::PWSTR, layerData : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.HcsImportLayer(layerPath, sourceFolderPath, layerData)
+    Win32cr::LibCBridge.call C.HcsImportLayer(layerPath, sourceFolderPath, layerData), "computestorage.dll"
     {% end %}
   end
 
   def hcsExportLayer(layerPath : Win32cr::Foundation::PWSTR, exportFolderPath : Win32cr::Foundation::PWSTR, layerData : Win32cr::Foundation::PWSTR, options : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.HcsExportLayer(layerPath, exportFolderPath, layerData, options)
+    Win32cr::LibCBridge.call C.HcsExportLayer(layerPath, exportFolderPath, layerData, options), "computestorage.dll"
     {% end %}
   end
 
   def hcsExportLegacyWritableLayer(writableLayerMountPath : Win32cr::Foundation::PWSTR, writableLayerFolderPath : Win32cr::Foundation::PWSTR, exportFolderPath : Win32cr::Foundation::PWSTR, layerData : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.HcsExportLegacyWritableLayer(writableLayerMountPath, writableLayerFolderPath, exportFolderPath, layerData)
+    Win32cr::LibCBridge.call C.HcsExportLegacyWritableLayer(writableLayerMountPath, writableLayerFolderPath, exportFolderPath, layerData), "computestorage.dll"
     {% end %}
   end
 
   def hcsDestroyLayer(layerPath : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.HcsDestroyLayer(layerPath)
+    Win32cr::LibCBridge.call C.HcsDestroyLayer(layerPath), "computestorage.dll"
     {% end %}
   end
 
   def hcsSetupBaseOSLayer(layerPath : Win32cr::Foundation::PWSTR, vhdHandle : Win32cr::Foundation::HANDLE, options : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.HcsSetupBaseOSLayer(layerPath, vhdHandle, options)
+    Win32cr::LibCBridge.call C.HcsSetupBaseOSLayer(layerPath, vhdHandle, options), "computestorage.dll"
     {% end %}
   end
 
   def hcsInitializeWritableLayer(writableLayerPath : Win32cr::Foundation::PWSTR, layerData : Win32cr::Foundation::PWSTR, options : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.HcsInitializeWritableLayer(writableLayerPath, layerData, options)
+    Win32cr::LibCBridge.call C.HcsInitializeWritableLayer(writableLayerPath, layerData, options), "computestorage.dll"
     {% end %}
   end
 
   def hcsInitializeLegacyWritableLayer(writableLayerMountPath : Win32cr::Foundation::PWSTR, writableLayerFolderPath : Win32cr::Foundation::PWSTR, layerData : Win32cr::Foundation::PWSTR, options : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.HcsInitializeLegacyWritableLayer(writableLayerMountPath, writableLayerFolderPath, layerData, options)
+    Win32cr::LibCBridge.call C.HcsInitializeLegacyWritableLayer(writableLayerMountPath, writableLayerFolderPath, layerData, options), "computestorage.dll"
     {% end %}
   end
 
   def hcsAttachLayerStorageFilter(layerPath : Win32cr::Foundation::PWSTR, layerData : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.HcsAttachLayerStorageFilter(layerPath, layerData)
+    Win32cr::LibCBridge.call C.HcsAttachLayerStorageFilter(layerPath, layerData), "computestorage.dll"
     {% end %}
   end
 
   def hcsDetachLayerStorageFilter(layerPath : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.HcsDetachLayerStorageFilter(layerPath)
+    Win32cr::LibCBridge.call C.HcsDetachLayerStorageFilter(layerPath), "computestorage.dll"
     {% end %}
   end
 
   def hcsFormatWritableLayerVhd(vhdHandle : Win32cr::Foundation::HANDLE) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.HcsFormatWritableLayerVhd(vhdHandle)
+    Win32cr::LibCBridge.call C.HcsFormatWritableLayerVhd(vhdHandle), "computestorage.dll"
     {% end %}
   end
 
   def hcsGetLayerVhdMountPath(vhdHandle : Win32cr::Foundation::HANDLE, mountPath : Win32cr::Foundation::PWSTR*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.HcsGetLayerVhdMountPath(vhdHandle, mountPath)
+    Win32cr::LibCBridge.call C.HcsGetLayerVhdMountPath(vhdHandle, mountPath), "computestorage.dll"
     {% end %}
   end
 
   def hcsSetupBaseOSVolume(layerPath : Win32cr::Foundation::PWSTR, volumePath : Win32cr::Foundation::PWSTR, options : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.HcsSetupBaseOSVolume(layerPath, volumePath, options)
+    Win32cr::LibCBridge.call C.HcsSetupBaseOSVolume(layerPath, volumePath, options), "computestorage.dll"
     {% end %}
   end
 
   def hcsAttachOverlayFilter(volume_mount_point : Win32cr::Foundation::PWSTR, layer_data : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.HcsAttachOverlayFilter(volume_mount_point, layer_data)
+    Win32cr::LibCBridge.call C.HcsAttachOverlayFilter(volume_mount_point, layer_data), "computestorage.dll"
     {% end %}
   end
 
   def hcsDetachOverlayFilter(volume_mount_point : Win32cr::Foundation::PWSTR, layer_data : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.HcsDetachOverlayFilter(volume_mount_point, layer_data)
+    Win32cr::LibCBridge.call C.HcsDetachOverlayFilter(volume_mount_point, layer_data), "computestorage.dll"
     {% end %}
   end
 

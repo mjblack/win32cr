@@ -5,6 +5,7 @@ require "./direct2_d/common.cr"
 require "./direct3_d.cr"
 require "./dxgi.cr"
 require "./../security.cr"
+require "./../libc_bridge.cr"
 
 module Win32cr::Graphics::DirectComposition
   extend self
@@ -3449,67 +3450,67 @@ module Win32cr::Graphics::DirectComposition
 
   def dCompositionCreateDevice(dxgiDevice : Void*, iid : LibC::GUID*, dcompositionDevice : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.DCompositionCreateDevice(dxgiDevice, iid, dcompositionDevice)
+    Win32cr::LibCBridge.call C.DCompositionCreateDevice(dxgiDevice, iid, dcompositionDevice), "dcomp.dll"
     {% end %}
   end
 
   def dCompositionCreateDevice2(renderingDevice : Void*, iid : LibC::GUID*, dcompositionDevice : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.DCompositionCreateDevice2(renderingDevice, iid, dcompositionDevice)
+    Win32cr::LibCBridge.call C.DCompositionCreateDevice2(renderingDevice, iid, dcompositionDevice), "dcomp.dll"
     {% end %}
   end
 
   def dCompositionCreateDevice3(renderingDevice : Void*, iid : LibC::GUID*, dcompositionDevice : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.DCompositionCreateDevice3(renderingDevice, iid, dcompositionDevice)
+    Win32cr::LibCBridge.call C.DCompositionCreateDevice3(renderingDevice, iid, dcompositionDevice), "dcomp.dll"
     {% end %}
   end
 
   def dCompositionCreateSurfaceHandle(desiredAccess : UInt32, securityAttributes : Win32cr::Security::SECURITY_ATTRIBUTES*, surfaceHandle : Win32cr::Foundation::HANDLE*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.DCompositionCreateSurfaceHandle(desiredAccess, securityAttributes, surfaceHandle)
+    Win32cr::LibCBridge.call C.DCompositionCreateSurfaceHandle(desiredAccess, securityAttributes, surfaceHandle), "dcomp.dll"
     {% end %}
   end
 
   def dCompositionAttachMouseWheelToHwnd(visual : Void*, hwnd : Win32cr::Foundation::HWND, enable : Win32cr::Foundation::BOOL) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.DCompositionAttachMouseWheelToHwnd(visual, hwnd, enable)
+    Win32cr::LibCBridge.call C.DCompositionAttachMouseWheelToHwnd(visual, hwnd, enable), "dcomp.dll"
     {% end %}
   end
 
   def dCompositionAttachMouseDragToHwnd(visual : Void*, hwnd : Win32cr::Foundation::HWND, enable : Win32cr::Foundation::BOOL) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.DCompositionAttachMouseDragToHwnd(visual, hwnd, enable)
+    Win32cr::LibCBridge.call C.DCompositionAttachMouseDragToHwnd(visual, hwnd, enable), "dcomp.dll"
     {% end %}
   end
 
   def dCompositionGetFrameId(frameIdType : Win32cr::Graphics::DirectComposition::COMPOSITION_FRAME_ID_TYPE, frameId : UInt64*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.DCompositionGetFrameId(frameIdType, frameId)
+    Win32cr::LibCBridge.call C.DCompositionGetFrameId(frameIdType, frameId), "dcomp.dll"
     {% end %}
   end
 
   def dCompositionGetStatistics(frameId : UInt64, frameStats : Win32cr::Graphics::DirectComposition::COMPOSITION_FRAME_STATS*, targetIdCount : UInt32, targetIds : Win32cr::Graphics::DirectComposition::COMPOSITION_TARGET_ID*, actualTargetIdCount : UInt32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.DCompositionGetStatistics(frameId, frameStats, targetIdCount, targetIds, actualTargetIdCount)
+    Win32cr::LibCBridge.call C.DCompositionGetStatistics(frameId, frameStats, targetIdCount, targetIds, actualTargetIdCount), "dcomp.dll"
     {% end %}
   end
 
   def dCompositionGetTargetStatistics(frameId : UInt64, targetId : Win32cr::Graphics::DirectComposition::COMPOSITION_TARGET_ID*, targetStats : Win32cr::Graphics::DirectComposition::COMPOSITION_TARGET_STATS*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.DCompositionGetTargetStatistics(frameId, targetId, targetStats)
+    Win32cr::LibCBridge.call C.DCompositionGetTargetStatistics(frameId, targetId, targetStats), "dcomp.dll"
     {% end %}
   end
 
   def dCompositionBoostCompositorClock(enable : Win32cr::Foundation::BOOL) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.DCompositionBoostCompositorClock(enable)
+    Win32cr::LibCBridge.call C.DCompositionBoostCompositorClock(enable), "dcomp.dll"
     {% end %}
   end
 
   def dCompositionWaitForCompositorClock(count : UInt32, handles : Win32cr::Foundation::HANDLE*, timeoutInMs : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.DCompositionWaitForCompositorClock(count, handles, timeoutInMs)
+    Win32cr::LibCBridge.call C.DCompositionWaitForCompositorClock(count, handles, timeoutInMs), "dcomp.dll"
     {% end %}
   end
 

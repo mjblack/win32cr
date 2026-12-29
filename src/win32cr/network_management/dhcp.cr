@@ -1,4 +1,5 @@
 require "./../foundation.cr"
+require "./../libc_bridge.cr"
 
 module Win32cr::NetworkManagement::Dhcp
   extend self
@@ -2065,1261 +2066,1261 @@ module Win32cr::NetworkManagement::Dhcp
 
   def dhcpv6CApiInitialize(version : UInt32*) : Void
     {% if !flag?(:docs) %}
-    C.Dhcpv6CApiInitialize(version)
+    Win32cr::LibCBridge.call C.Dhcpv6CApiInitialize(version), "dhcpcsvc6.dll"
     {% end %}
   end
 
   def dhcpv6CApiCleanup : Void
     {% if !flag?(:docs) %}
-    C.Dhcpv6CApiCleanup
+    Win32cr::LibCBridge.call C.Dhcpv6CApiCleanup, "dhcpcsvc6.dll"
     {% end %}
   end
 
   def dhcpv6RequestParams(forceNewInform : Win32cr::Foundation::BOOL, reserved : Void*, adapterName : Win32cr::Foundation::PWSTR, classId : Win32cr::NetworkManagement::Dhcp::DHCPV6CAPI_CLASSID*, recdParams : Win32cr::NetworkManagement::Dhcp::DHCPV6CAPI_PARAMS_ARRAY, buffer : UInt8*, pSize : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.Dhcpv6RequestParams(forceNewInform, reserved, adapterName, classId, recdParams, buffer, pSize)
+    Win32cr::LibCBridge.call C.Dhcpv6RequestParams(forceNewInform, reserved, adapterName, classId, recdParams, buffer, pSize), "dhcpcsvc6.dll"
     {% end %}
   end
 
   def dhcpv6RequestPrefix(adapterName : Win32cr::Foundation::PWSTR, pclassId : Win32cr::NetworkManagement::Dhcp::DHCPV6CAPI_CLASSID*, prefixleaseInfo : Win32cr::NetworkManagement::Dhcp::DHCPV6PrefixLeaseInformation*, pdwTimeToWait : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.Dhcpv6RequestPrefix(adapterName, pclassId, prefixleaseInfo, pdwTimeToWait)
+    Win32cr::LibCBridge.call C.Dhcpv6RequestPrefix(adapterName, pclassId, prefixleaseInfo, pdwTimeToWait), "dhcpcsvc6.dll"
     {% end %}
   end
 
   def dhcpv6RenewPrefix(adapterName : Win32cr::Foundation::PWSTR, pclassId : Win32cr::NetworkManagement::Dhcp::DHCPV6CAPI_CLASSID*, prefixleaseInfo : Win32cr::NetworkManagement::Dhcp::DHCPV6PrefixLeaseInformation*, pdwTimeToWait : UInt32*, bValidatePrefix : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.Dhcpv6RenewPrefix(adapterName, pclassId, prefixleaseInfo, pdwTimeToWait, bValidatePrefix)
+    Win32cr::LibCBridge.call C.Dhcpv6RenewPrefix(adapterName, pclassId, prefixleaseInfo, pdwTimeToWait, bValidatePrefix), "dhcpcsvc6.dll"
     {% end %}
   end
 
   def dhcpv6ReleasePrefix(adapterName : Win32cr::Foundation::PWSTR, classId : Win32cr::NetworkManagement::Dhcp::DHCPV6CAPI_CLASSID*, leaseInfo : Win32cr::NetworkManagement::Dhcp::DHCPV6PrefixLeaseInformation*) : UInt32
     {% if !flag?(:docs) %}
-    C.Dhcpv6ReleasePrefix(adapterName, classId, leaseInfo)
+    Win32cr::LibCBridge.call C.Dhcpv6ReleasePrefix(adapterName, classId, leaseInfo), "dhcpcsvc6.dll"
     {% end %}
   end
 
   def dhcpCApiInitialize(version : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.DhcpCApiInitialize(version)
+    Win32cr::LibCBridge.call C.DhcpCApiInitialize(version), "dhcpcsvc.dll"
     {% end %}
   end
 
   def dhcpCApiCleanup : Void
     {% if !flag?(:docs) %}
-    C.DhcpCApiCleanup
+    Win32cr::LibCBridge.call C.DhcpCApiCleanup, "dhcpcsvc.dll"
     {% end %}
   end
 
   def dhcpRequestParams(flags : UInt32, reserved : Void*, adapter_name : Win32cr::Foundation::PWSTR, class_id : Win32cr::NetworkManagement::Dhcp::DHCPCAPI_CLASSID*, send_params : Win32cr::NetworkManagement::Dhcp::DHCPCAPI_PARAMS_ARRAY, recd_params : Win32cr::NetworkManagement::Dhcp::DHCPCAPI_PARAMS_ARRAY, buffer : UInt8*, pSize : UInt32*, request_id_str : Win32cr::Foundation::PWSTR) : UInt32
     {% if !flag?(:docs) %}
-    C.DhcpRequestParams(flags, reserved, adapter_name, class_id, send_params, recd_params, buffer, pSize, request_id_str)
+    Win32cr::LibCBridge.call C.DhcpRequestParams(flags, reserved, adapter_name, class_id, send_params, recd_params, buffer, pSize, request_id_str), "dhcpcsvc.dll"
     {% end %}
   end
 
   def dhcpUndoRequestParams(flags : UInt32, reserved : Void*, adapter_name : Win32cr::Foundation::PWSTR, request_id_str : Win32cr::Foundation::PWSTR) : UInt32
     {% if !flag?(:docs) %}
-    C.DhcpUndoRequestParams(flags, reserved, adapter_name, request_id_str)
+    Win32cr::LibCBridge.call C.DhcpUndoRequestParams(flags, reserved, adapter_name, request_id_str), "dhcpcsvc.dll"
     {% end %}
   end
 
   def dhcpRegisterParamChange(flags : UInt32, reserved : Void*, adapter_name : Win32cr::Foundation::PWSTR, class_id : Win32cr::NetworkManagement::Dhcp::DHCPCAPI_CLASSID*, params : Win32cr::NetworkManagement::Dhcp::DHCPCAPI_PARAMS_ARRAY, handle : Void*) : UInt32
     {% if !flag?(:docs) %}
-    C.DhcpRegisterParamChange(flags, reserved, adapter_name, class_id, params, handle)
+    Win32cr::LibCBridge.call C.DhcpRegisterParamChange(flags, reserved, adapter_name, class_id, params, handle), "dhcpcsvc.dll"
     {% end %}
   end
 
   def dhcpDeRegisterParamChange(flags : UInt32, reserved : Void*, event : Void*) : UInt32
     {% if !flag?(:docs) %}
-    C.DhcpDeRegisterParamChange(flags, reserved, event)
+    Win32cr::LibCBridge.call C.DhcpDeRegisterParamChange(flags, reserved, event), "dhcpcsvc.dll"
     {% end %}
   end
 
   def dhcpRemoveDNSRegistrations : UInt32
     {% if !flag?(:docs) %}
-    C.DhcpRemoveDNSRegistrations
+    Win32cr::LibCBridge.call C.DhcpRemoveDNSRegistrations, "dhcpcsvc.dll"
     {% end %}
   end
 
   def dhcpGetOriginalSubnetMask(sAdapterName : Win32cr::Foundation::PWSTR, dwSubnetMask : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.DhcpGetOriginalSubnetMask(sAdapterName, dwSubnetMask)
+    Win32cr::LibCBridge.call C.DhcpGetOriginalSubnetMask(sAdapterName, dwSubnetMask), "dhcpcsvc.dll"
     {% end %}
   end
 
   def dhcpAddFilterV4(server_ip_address : Win32cr::Foundation::PWSTR, add_filter_info : Win32cr::NetworkManagement::Dhcp::DHCP_FILTER_ADD_INFO*, force_flag : Win32cr::Foundation::BOOL) : UInt32
     {% if !flag?(:docs) %}
-    C.DhcpAddFilterV4(server_ip_address, add_filter_info, force_flag)
+    Win32cr::LibCBridge.call C.DhcpAddFilterV4(server_ip_address, add_filter_info, force_flag), "dhcpsapi.dll"
     {% end %}
   end
 
   def dhcpDeleteFilterV4(server_ip_address : Win32cr::Foundation::PWSTR, delete_filter_info : Win32cr::NetworkManagement::Dhcp::DHCP_ADDR_PATTERN*) : UInt32
     {% if !flag?(:docs) %}
-    C.DhcpDeleteFilterV4(server_ip_address, delete_filter_info)
+    Win32cr::LibCBridge.call C.DhcpDeleteFilterV4(server_ip_address, delete_filter_info), "dhcpsapi.dll"
     {% end %}
   end
 
   def dhcpSetFilterV4(server_ip_address : Win32cr::Foundation::PWSTR, global_filter_info : Win32cr::NetworkManagement::Dhcp::DHCP_FILTER_GLOBAL_INFO*) : UInt32
     {% if !flag?(:docs) %}
-    C.DhcpSetFilterV4(server_ip_address, global_filter_info)
+    Win32cr::LibCBridge.call C.DhcpSetFilterV4(server_ip_address, global_filter_info), "dhcpsapi.dll"
     {% end %}
   end
 
   def dhcpGetFilterV4(server_ip_address : Win32cr::Foundation::PWSTR, global_filter_info : Win32cr::NetworkManagement::Dhcp::DHCP_FILTER_GLOBAL_INFO*) : UInt32
     {% if !flag?(:docs) %}
-    C.DhcpGetFilterV4(server_ip_address, global_filter_info)
+    Win32cr::LibCBridge.call C.DhcpGetFilterV4(server_ip_address, global_filter_info), "dhcpsapi.dll"
     {% end %}
   end
 
   def dhcpEnumFilterV4(server_ip_address : Win32cr::Foundation::PWSTR, resume_handle : Win32cr::NetworkManagement::Dhcp::DHCP_ADDR_PATTERN*, preferred_maximum : UInt32, list_type : Win32cr::NetworkManagement::Dhcp::DHCP_FILTER_LIST_TYPE, enum_filter_info : Win32cr::NetworkManagement::Dhcp::DHCP_FILTER_ENUM_INFO**, elements_read : UInt32*, elements_total : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.DhcpEnumFilterV4(server_ip_address, resume_handle, preferred_maximum, list_type, enum_filter_info, elements_read, elements_total)
+    Win32cr::LibCBridge.call C.DhcpEnumFilterV4(server_ip_address, resume_handle, preferred_maximum, list_type, enum_filter_info, elements_read, elements_total), "dhcpsapi.dll"
     {% end %}
   end
 
   def dhcpCreateSubnet(server_ip_address : Win32cr::Foundation::PWSTR, subnet_address : UInt32, subnet_info : Win32cr::NetworkManagement::Dhcp::DHCP_SUBNET_INFO*) : UInt32
     {% if !flag?(:docs) %}
-    C.DhcpCreateSubnet(server_ip_address, subnet_address, subnet_info)
+    Win32cr::LibCBridge.call C.DhcpCreateSubnet(server_ip_address, subnet_address, subnet_info), "dhcpsapi.dll"
     {% end %}
   end
 
   def dhcpSetSubnetInfo(server_ip_address : Win32cr::Foundation::PWSTR, subnet_address : UInt32, subnet_info : Win32cr::NetworkManagement::Dhcp::DHCP_SUBNET_INFO*) : UInt32
     {% if !flag?(:docs) %}
-    C.DhcpSetSubnetInfo(server_ip_address, subnet_address, subnet_info)
+    Win32cr::LibCBridge.call C.DhcpSetSubnetInfo(server_ip_address, subnet_address, subnet_info), "dhcpsapi.dll"
     {% end %}
   end
 
   def dhcpGetSubnetInfo(server_ip_address : Win32cr::Foundation::PWSTR, subnet_address : UInt32, subnet_info : Win32cr::NetworkManagement::Dhcp::DHCP_SUBNET_INFO**) : UInt32
     {% if !flag?(:docs) %}
-    C.DhcpGetSubnetInfo(server_ip_address, subnet_address, subnet_info)
+    Win32cr::LibCBridge.call C.DhcpGetSubnetInfo(server_ip_address, subnet_address, subnet_info), "dhcpsapi.dll"
     {% end %}
   end
 
   def dhcpEnumSubnets(server_ip_address : Win32cr::Foundation::PWSTR, resume_handle : UInt32*, preferred_maximum : UInt32, enum_info : Win32cr::NetworkManagement::Dhcp::DHCP_IP_ARRAY**, elements_read : UInt32*, elements_total : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.DhcpEnumSubnets(server_ip_address, resume_handle, preferred_maximum, enum_info, elements_read, elements_total)
+    Win32cr::LibCBridge.call C.DhcpEnumSubnets(server_ip_address, resume_handle, preferred_maximum, enum_info, elements_read, elements_total), "dhcpsapi.dll"
     {% end %}
   end
 
   def dhcpAddSubnetElement(server_ip_address : Win32cr::Foundation::PWSTR, subnet_address : UInt32, add_element_info : Win32cr::NetworkManagement::Dhcp::DHCP_SUBNET_ELEMENT_DATA*) : UInt32
     {% if !flag?(:docs) %}
-    C.DhcpAddSubnetElement(server_ip_address, subnet_address, add_element_info)
+    Win32cr::LibCBridge.call C.DhcpAddSubnetElement(server_ip_address, subnet_address, add_element_info), "dhcpsapi.dll"
     {% end %}
   end
 
   def dhcpEnumSubnetElements(server_ip_address : Win32cr::Foundation::PWSTR, subnet_address : UInt32, enum_element_type : Win32cr::NetworkManagement::Dhcp::DHCP_SUBNET_ELEMENT_TYPE, resume_handle : UInt32*, preferred_maximum : UInt32, enum_element_info : Win32cr::NetworkManagement::Dhcp::DHCP_SUBNET_ELEMENT_INFO_ARRAY**, elements_read : UInt32*, elements_total : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.DhcpEnumSubnetElements(server_ip_address, subnet_address, enum_element_type, resume_handle, preferred_maximum, enum_element_info, elements_read, elements_total)
+    Win32cr::LibCBridge.call C.DhcpEnumSubnetElements(server_ip_address, subnet_address, enum_element_type, resume_handle, preferred_maximum, enum_element_info, elements_read, elements_total), "dhcpsapi.dll"
     {% end %}
   end
 
   def dhcpRemoveSubnetElement(server_ip_address : Win32cr::Foundation::PWSTR, subnet_address : UInt32, remove_element_info : Win32cr::NetworkManagement::Dhcp::DHCP_SUBNET_ELEMENT_DATA*, force_flag : Win32cr::NetworkManagement::Dhcp::DHCP_FORCE_FLAG) : UInt32
     {% if !flag?(:docs) %}
-    C.DhcpRemoveSubnetElement(server_ip_address, subnet_address, remove_element_info, force_flag)
+    Win32cr::LibCBridge.call C.DhcpRemoveSubnetElement(server_ip_address, subnet_address, remove_element_info, force_flag), "dhcpsapi.dll"
     {% end %}
   end
 
   def dhcpDeleteSubnet(server_ip_address : Win32cr::Foundation::PWSTR, subnet_address : UInt32, force_flag : Win32cr::NetworkManagement::Dhcp::DHCP_FORCE_FLAG) : UInt32
     {% if !flag?(:docs) %}
-    C.DhcpDeleteSubnet(server_ip_address, subnet_address, force_flag)
+    Win32cr::LibCBridge.call C.DhcpDeleteSubnet(server_ip_address, subnet_address, force_flag), "dhcpsapi.dll"
     {% end %}
   end
 
   def dhcpCreateOption(server_ip_address : Win32cr::Foundation::PWSTR, option_id : UInt32, option_info : Win32cr::NetworkManagement::Dhcp::DHCP_OPTION*) : UInt32
     {% if !flag?(:docs) %}
-    C.DhcpCreateOption(server_ip_address, option_id, option_info)
+    Win32cr::LibCBridge.call C.DhcpCreateOption(server_ip_address, option_id, option_info), "dhcpsapi.dll"
     {% end %}
   end
 
   def dhcpSetOptionInfo(server_ip_address : Win32cr::Foundation::PWSTR, option_id : UInt32, option_info : Win32cr::NetworkManagement::Dhcp::DHCP_OPTION*) : UInt32
     {% if !flag?(:docs) %}
-    C.DhcpSetOptionInfo(server_ip_address, option_id, option_info)
+    Win32cr::LibCBridge.call C.DhcpSetOptionInfo(server_ip_address, option_id, option_info), "dhcpsapi.dll"
     {% end %}
   end
 
   def dhcpGetOptionInfo(server_ip_address : Win32cr::Foundation::PWSTR, option_id : UInt32, option_info : Win32cr::NetworkManagement::Dhcp::DHCP_OPTION**) : UInt32
     {% if !flag?(:docs) %}
-    C.DhcpGetOptionInfo(server_ip_address, option_id, option_info)
+    Win32cr::LibCBridge.call C.DhcpGetOptionInfo(server_ip_address, option_id, option_info), "dhcpsapi.dll"
     {% end %}
   end
 
   def dhcpEnumOptions(server_ip_address : Win32cr::Foundation::PWSTR, resume_handle : UInt32*, preferred_maximum : UInt32, options : Win32cr::NetworkManagement::Dhcp::DHCP_OPTION_ARRAY**, options_read : UInt32*, options_total : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.DhcpEnumOptions(server_ip_address, resume_handle, preferred_maximum, options, options_read, options_total)
+    Win32cr::LibCBridge.call C.DhcpEnumOptions(server_ip_address, resume_handle, preferred_maximum, options, options_read, options_total), "dhcpsapi.dll"
     {% end %}
   end
 
   def dhcpRemoveOption(server_ip_address : Win32cr::Foundation::PWSTR, option_id : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.DhcpRemoveOption(server_ip_address, option_id)
+    Win32cr::LibCBridge.call C.DhcpRemoveOption(server_ip_address, option_id), "dhcpsapi.dll"
     {% end %}
   end
 
   def dhcpSetOptionValue(server_ip_address : Win32cr::Foundation::PWSTR, option_id : UInt32, scope_info : Win32cr::NetworkManagement::Dhcp::DHCP_OPTION_SCOPE_INFO*, option_value : Win32cr::NetworkManagement::Dhcp::DHCP_OPTION_DATA*) : UInt32
     {% if !flag?(:docs) %}
-    C.DhcpSetOptionValue(server_ip_address, option_id, scope_info, option_value)
+    Win32cr::LibCBridge.call C.DhcpSetOptionValue(server_ip_address, option_id, scope_info, option_value), "dhcpsapi.dll"
     {% end %}
   end
 
   def dhcpSetOptionValues(server_ip_address : Win32cr::Foundation::PWSTR, scope_info : Win32cr::NetworkManagement::Dhcp::DHCP_OPTION_SCOPE_INFO*, option_values : Win32cr::NetworkManagement::Dhcp::DHCP_OPTION_VALUE_ARRAY*) : UInt32
     {% if !flag?(:docs) %}
-    C.DhcpSetOptionValues(server_ip_address, scope_info, option_values)
+    Win32cr::LibCBridge.call C.DhcpSetOptionValues(server_ip_address, scope_info, option_values), "dhcpsapi.dll"
     {% end %}
   end
 
   def dhcpGetOptionValue(server_ip_address : Win32cr::Foundation::PWSTR, option_id : UInt32, scope_info : Win32cr::NetworkManagement::Dhcp::DHCP_OPTION_SCOPE_INFO*, option_value : Win32cr::NetworkManagement::Dhcp::DHCP_OPTION_VALUE**) : UInt32
     {% if !flag?(:docs) %}
-    C.DhcpGetOptionValue(server_ip_address, option_id, scope_info, option_value)
+    Win32cr::LibCBridge.call C.DhcpGetOptionValue(server_ip_address, option_id, scope_info, option_value), "dhcpsapi.dll"
     {% end %}
   end
 
   def dhcpEnumOptionValues(server_ip_address : Win32cr::Foundation::PWSTR, scope_info : Win32cr::NetworkManagement::Dhcp::DHCP_OPTION_SCOPE_INFO*, resume_handle : UInt32*, preferred_maximum : UInt32, option_values : Win32cr::NetworkManagement::Dhcp::DHCP_OPTION_VALUE_ARRAY**, options_read : UInt32*, options_total : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.DhcpEnumOptionValues(server_ip_address, scope_info, resume_handle, preferred_maximum, option_values, options_read, options_total)
+    Win32cr::LibCBridge.call C.DhcpEnumOptionValues(server_ip_address, scope_info, resume_handle, preferred_maximum, option_values, options_read, options_total), "dhcpsapi.dll"
     {% end %}
   end
 
   def dhcpRemoveOptionValue(server_ip_address : Win32cr::Foundation::PWSTR, option_id : UInt32, scope_info : Win32cr::NetworkManagement::Dhcp::DHCP_OPTION_SCOPE_INFO*) : UInt32
     {% if !flag?(:docs) %}
-    C.DhcpRemoveOptionValue(server_ip_address, option_id, scope_info)
+    Win32cr::LibCBridge.call C.DhcpRemoveOptionValue(server_ip_address, option_id, scope_info), "dhcpsapi.dll"
     {% end %}
   end
 
   def dhcpCreateClientInfoVQ(server_ip_address : Win32cr::Foundation::PWSTR, client_info : Win32cr::NetworkManagement::Dhcp::DHCP_CLIENT_INFO_VQ*) : UInt32
     {% if !flag?(:docs) %}
-    C.DhcpCreateClientInfoVQ(server_ip_address, client_info)
+    Win32cr::LibCBridge.call C.DhcpCreateClientInfoVQ(server_ip_address, client_info), "dhcpsapi.dll"
     {% end %}
   end
 
   def dhcpSetClientInfoVQ(server_ip_address : Win32cr::Foundation::PWSTR, client_info : Win32cr::NetworkManagement::Dhcp::DHCP_CLIENT_INFO_VQ*) : UInt32
     {% if !flag?(:docs) %}
-    C.DhcpSetClientInfoVQ(server_ip_address, client_info)
+    Win32cr::LibCBridge.call C.DhcpSetClientInfoVQ(server_ip_address, client_info), "dhcpsapi.dll"
     {% end %}
   end
 
   def dhcpGetClientInfoVQ(server_ip_address : Win32cr::Foundation::PWSTR, search_info : Win32cr::NetworkManagement::Dhcp::DHCP_SEARCH_INFO*, client_info : Win32cr::NetworkManagement::Dhcp::DHCP_CLIENT_INFO_VQ**) : UInt32
     {% if !flag?(:docs) %}
-    C.DhcpGetClientInfoVQ(server_ip_address, search_info, client_info)
+    Win32cr::LibCBridge.call C.DhcpGetClientInfoVQ(server_ip_address, search_info, client_info), "dhcpsapi.dll"
     {% end %}
   end
 
   def dhcpEnumSubnetClientsVQ(server_ip_address : Win32cr::Foundation::PWSTR, subnet_address : UInt32, resume_handle : UInt32*, preferred_maximum : UInt32, client_info : Win32cr::NetworkManagement::Dhcp::DHCP_CLIENT_INFO_ARRAY_VQ**, clients_read : UInt32*, clients_total : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.DhcpEnumSubnetClientsVQ(server_ip_address, subnet_address, resume_handle, preferred_maximum, client_info, clients_read, clients_total)
+    Win32cr::LibCBridge.call C.DhcpEnumSubnetClientsVQ(server_ip_address, subnet_address, resume_handle, preferred_maximum, client_info, clients_read, clients_total), "dhcpsapi.dll"
     {% end %}
   end
 
   def dhcpEnumSubnetClientsFilterStatusInfo(server_ip_address : Win32cr::Foundation::PWSTR, subnet_address : UInt32, resume_handle : UInt32*, preferred_maximum : UInt32, client_info : Win32cr::NetworkManagement::Dhcp::DHCP_CLIENT_FILTER_STATUS_INFO_ARRAY**, clients_read : UInt32*, clients_total : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.DhcpEnumSubnetClientsFilterStatusInfo(server_ip_address, subnet_address, resume_handle, preferred_maximum, client_info, clients_read, clients_total)
+    Win32cr::LibCBridge.call C.DhcpEnumSubnetClientsFilterStatusInfo(server_ip_address, subnet_address, resume_handle, preferred_maximum, client_info, clients_read, clients_total), "dhcpsapi.dll"
     {% end %}
   end
 
   def dhcpCreateClientInfo(server_ip_address : Win32cr::Foundation::PWSTR, client_info : Win32cr::NetworkManagement::Dhcp::DHCP_CLIENT_INFO*) : UInt32
     {% if !flag?(:docs) %}
-    C.DhcpCreateClientInfo(server_ip_address, client_info)
+    Win32cr::LibCBridge.call C.DhcpCreateClientInfo(server_ip_address, client_info), "dhcpsapi.dll"
     {% end %}
   end
 
   def dhcpSetClientInfo(server_ip_address : Win32cr::Foundation::PWSTR, client_info : Win32cr::NetworkManagement::Dhcp::DHCP_CLIENT_INFO*) : UInt32
     {% if !flag?(:docs) %}
-    C.DhcpSetClientInfo(server_ip_address, client_info)
+    Win32cr::LibCBridge.call C.DhcpSetClientInfo(server_ip_address, client_info), "dhcpsapi.dll"
     {% end %}
   end
 
   def dhcpGetClientInfo(server_ip_address : Win32cr::Foundation::PWSTR, search_info : Win32cr::NetworkManagement::Dhcp::DHCP_SEARCH_INFO*, client_info : Win32cr::NetworkManagement::Dhcp::DHCP_CLIENT_INFO**) : UInt32
     {% if !flag?(:docs) %}
-    C.DhcpGetClientInfo(server_ip_address, search_info, client_info)
+    Win32cr::LibCBridge.call C.DhcpGetClientInfo(server_ip_address, search_info, client_info), "dhcpsapi.dll"
     {% end %}
   end
 
   def dhcpDeleteClientInfo(server_ip_address : Win32cr::Foundation::PWSTR, client_info : Win32cr::NetworkManagement::Dhcp::DHCP_SEARCH_INFO*) : UInt32
     {% if !flag?(:docs) %}
-    C.DhcpDeleteClientInfo(server_ip_address, client_info)
+    Win32cr::LibCBridge.call C.DhcpDeleteClientInfo(server_ip_address, client_info), "dhcpsapi.dll"
     {% end %}
   end
 
   def dhcpEnumSubnetClients(server_ip_address : Win32cr::Foundation::PWSTR, subnet_address : UInt32, resume_handle : UInt32*, preferred_maximum : UInt32, client_info : Win32cr::NetworkManagement::Dhcp::DHCP_CLIENT_INFO_ARRAY**, clients_read : UInt32*, clients_total : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.DhcpEnumSubnetClients(server_ip_address, subnet_address, resume_handle, preferred_maximum, client_info, clients_read, clients_total)
+    Win32cr::LibCBridge.call C.DhcpEnumSubnetClients(server_ip_address, subnet_address, resume_handle, preferred_maximum, client_info, clients_read, clients_total), "dhcpsapi.dll"
     {% end %}
   end
 
   def dhcpGetClientOptions(server_ip_address : Win32cr::Foundation::PWSTR, client_ip_address : UInt32, client_subnet_mask : UInt32, client_options : Win32cr::NetworkManagement::Dhcp::DHCP_OPTION_LIST**) : UInt32
     {% if !flag?(:docs) %}
-    C.DhcpGetClientOptions(server_ip_address, client_ip_address, client_subnet_mask, client_options)
+    Win32cr::LibCBridge.call C.DhcpGetClientOptions(server_ip_address, client_ip_address, client_subnet_mask, client_options), "dhcpsapi.dll"
     {% end %}
   end
 
   def dhcpGetMibInfo(server_ip_address : Win32cr::Foundation::PWSTR, mib_info : Win32cr::NetworkManagement::Dhcp::DHCP_MIB_INFO**) : UInt32
     {% if !flag?(:docs) %}
-    C.DhcpGetMibInfo(server_ip_address, mib_info)
+    Win32cr::LibCBridge.call C.DhcpGetMibInfo(server_ip_address, mib_info), "dhcpsapi.dll"
     {% end %}
   end
 
   def dhcpServerSetConfig(server_ip_address : Win32cr::Foundation::PWSTR, fields_to_set : UInt32, config_info : Win32cr::NetworkManagement::Dhcp::DHCP_SERVER_CONFIG_INFO*) : UInt32
     {% if !flag?(:docs) %}
-    C.DhcpServerSetConfig(server_ip_address, fields_to_set, config_info)
+    Win32cr::LibCBridge.call C.DhcpServerSetConfig(server_ip_address, fields_to_set, config_info), "dhcpsapi.dll"
     {% end %}
   end
 
   def dhcpServerGetConfig(server_ip_address : Win32cr::Foundation::PWSTR, config_info : Win32cr::NetworkManagement::Dhcp::DHCP_SERVER_CONFIG_INFO**) : UInt32
     {% if !flag?(:docs) %}
-    C.DhcpServerGetConfig(server_ip_address, config_info)
+    Win32cr::LibCBridge.call C.DhcpServerGetConfig(server_ip_address, config_info), "dhcpsapi.dll"
     {% end %}
   end
 
   def dhcpScanDatabase(server_ip_address : Win32cr::Foundation::PWSTR, subnet_address : UInt32, fix_flag : UInt32, scan_list : Win32cr::NetworkManagement::Dhcp::DHCP_SCAN_LIST**) : UInt32
     {% if !flag?(:docs) %}
-    C.DhcpScanDatabase(server_ip_address, subnet_address, fix_flag, scan_list)
+    Win32cr::LibCBridge.call C.DhcpScanDatabase(server_ip_address, subnet_address, fix_flag, scan_list), "dhcpsapi.dll"
     {% end %}
   end
 
   def dhcpRpcFreeMemory(buffer_pointer : Void*) : Void
     {% if !flag?(:docs) %}
-    C.DhcpRpcFreeMemory(buffer_pointer)
+    Win32cr::LibCBridge.call C.DhcpRpcFreeMemory(buffer_pointer), "dhcpsapi.dll"
     {% end %}
   end
 
   def dhcpGetVersion(server_ip_address : Win32cr::Foundation::PWSTR, major_version : UInt32*, minor_version : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.DhcpGetVersion(server_ip_address, major_version, minor_version)
+    Win32cr::LibCBridge.call C.DhcpGetVersion(server_ip_address, major_version, minor_version), "dhcpsapi.dll"
     {% end %}
   end
 
   def dhcpAddSubnetElementV4(server_ip_address : Win32cr::Foundation::PWSTR, subnet_address : UInt32, add_element_info : Win32cr::NetworkManagement::Dhcp::DHCP_SUBNET_ELEMENT_DATA_V4*) : UInt32
     {% if !flag?(:docs) %}
-    C.DhcpAddSubnetElementV4(server_ip_address, subnet_address, add_element_info)
+    Win32cr::LibCBridge.call C.DhcpAddSubnetElementV4(server_ip_address, subnet_address, add_element_info), "dhcpsapi.dll"
     {% end %}
   end
 
   def dhcpEnumSubnetElementsV4(server_ip_address : Win32cr::Foundation::PWSTR, subnet_address : UInt32, enum_element_type : Win32cr::NetworkManagement::Dhcp::DHCP_SUBNET_ELEMENT_TYPE, resume_handle : UInt32*, preferred_maximum : UInt32, enum_element_info : Win32cr::NetworkManagement::Dhcp::DHCP_SUBNET_ELEMENT_INFO_ARRAY_V4**, elements_read : UInt32*, elements_total : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.DhcpEnumSubnetElementsV4(server_ip_address, subnet_address, enum_element_type, resume_handle, preferred_maximum, enum_element_info, elements_read, elements_total)
+    Win32cr::LibCBridge.call C.DhcpEnumSubnetElementsV4(server_ip_address, subnet_address, enum_element_type, resume_handle, preferred_maximum, enum_element_info, elements_read, elements_total), "dhcpsapi.dll"
     {% end %}
   end
 
   def dhcpRemoveSubnetElementV4(server_ip_address : Win32cr::Foundation::PWSTR, subnet_address : UInt32, remove_element_info : Win32cr::NetworkManagement::Dhcp::DHCP_SUBNET_ELEMENT_DATA_V4*, force_flag : Win32cr::NetworkManagement::Dhcp::DHCP_FORCE_FLAG) : UInt32
     {% if !flag?(:docs) %}
-    C.DhcpRemoveSubnetElementV4(server_ip_address, subnet_address, remove_element_info, force_flag)
+    Win32cr::LibCBridge.call C.DhcpRemoveSubnetElementV4(server_ip_address, subnet_address, remove_element_info, force_flag), "dhcpsapi.dll"
     {% end %}
   end
 
   def dhcpCreateClientInfoV4(server_ip_address : Win32cr::Foundation::PWSTR, client_info : Win32cr::NetworkManagement::Dhcp::DHCP_CLIENT_INFO_V4*) : UInt32
     {% if !flag?(:docs) %}
-    C.DhcpCreateClientInfoV4(server_ip_address, client_info)
+    Win32cr::LibCBridge.call C.DhcpCreateClientInfoV4(server_ip_address, client_info), "dhcpsapi.dll"
     {% end %}
   end
 
   def dhcpSetClientInfoV4(server_ip_address : Win32cr::Foundation::PWSTR, client_info : Win32cr::NetworkManagement::Dhcp::DHCP_CLIENT_INFO_V4*) : UInt32
     {% if !flag?(:docs) %}
-    C.DhcpSetClientInfoV4(server_ip_address, client_info)
+    Win32cr::LibCBridge.call C.DhcpSetClientInfoV4(server_ip_address, client_info), "dhcpsapi.dll"
     {% end %}
   end
 
   def dhcpGetClientInfoV4(server_ip_address : Win32cr::Foundation::PWSTR, search_info : Win32cr::NetworkManagement::Dhcp::DHCP_SEARCH_INFO*, client_info : Win32cr::NetworkManagement::Dhcp::DHCP_CLIENT_INFO_V4**) : UInt32
     {% if !flag?(:docs) %}
-    C.DhcpGetClientInfoV4(server_ip_address, search_info, client_info)
+    Win32cr::LibCBridge.call C.DhcpGetClientInfoV4(server_ip_address, search_info, client_info), "dhcpsapi.dll"
     {% end %}
   end
 
   def dhcpEnumSubnetClientsV4(server_ip_address : Win32cr::Foundation::PWSTR, subnet_address : UInt32, resume_handle : UInt32*, preferred_maximum : UInt32, client_info : Win32cr::NetworkManagement::Dhcp::DHCP_CLIENT_INFO_ARRAY_V4**, clients_read : UInt32*, clients_total : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.DhcpEnumSubnetClientsV4(server_ip_address, subnet_address, resume_handle, preferred_maximum, client_info, clients_read, clients_total)
+    Win32cr::LibCBridge.call C.DhcpEnumSubnetClientsV4(server_ip_address, subnet_address, resume_handle, preferred_maximum, client_info, clients_read, clients_total), "dhcpsapi.dll"
     {% end %}
   end
 
   def dhcpServerSetConfigV4(server_ip_address : Win32cr::Foundation::PWSTR, fields_to_set : UInt32, config_info : Win32cr::NetworkManagement::Dhcp::DHCP_SERVER_CONFIG_INFO_V4*) : UInt32
     {% if !flag?(:docs) %}
-    C.DhcpServerSetConfigV4(server_ip_address, fields_to_set, config_info)
+    Win32cr::LibCBridge.call C.DhcpServerSetConfigV4(server_ip_address, fields_to_set, config_info), "dhcpsapi.dll"
     {% end %}
   end
 
   def dhcpServerGetConfigV4(server_ip_address : Win32cr::Foundation::PWSTR, config_info : Win32cr::NetworkManagement::Dhcp::DHCP_SERVER_CONFIG_INFO_V4**) : UInt32
     {% if !flag?(:docs) %}
-    C.DhcpServerGetConfigV4(server_ip_address, config_info)
+    Win32cr::LibCBridge.call C.DhcpServerGetConfigV4(server_ip_address, config_info), "dhcpsapi.dll"
     {% end %}
   end
 
   def dhcpSetSuperScopeV4(server_ip_address : Win32cr::Foundation::PWSTR, subnet_address : UInt32, super_scope_name : Win32cr::Foundation::PWSTR, change_existing : Win32cr::Foundation::BOOL) : UInt32
     {% if !flag?(:docs) %}
-    C.DhcpSetSuperScopeV4(server_ip_address, subnet_address, super_scope_name, change_existing)
+    Win32cr::LibCBridge.call C.DhcpSetSuperScopeV4(server_ip_address, subnet_address, super_scope_name, change_existing), "dhcpsapi.dll"
     {% end %}
   end
 
   def dhcpDeleteSuperScopeV4(server_ip_address : Win32cr::Foundation::PWSTR, super_scope_name : Win32cr::Foundation::PWSTR) : UInt32
     {% if !flag?(:docs) %}
-    C.DhcpDeleteSuperScopeV4(server_ip_address, super_scope_name)
+    Win32cr::LibCBridge.call C.DhcpDeleteSuperScopeV4(server_ip_address, super_scope_name), "dhcpsapi.dll"
     {% end %}
   end
 
   def dhcpGetSuperScopeInfoV4(server_ip_address : Win32cr::Foundation::PWSTR, super_scope_table : Win32cr::NetworkManagement::Dhcp::DHCP_SUPER_SCOPE_TABLE**) : UInt32
     {% if !flag?(:docs) %}
-    C.DhcpGetSuperScopeInfoV4(server_ip_address, super_scope_table)
+    Win32cr::LibCBridge.call C.DhcpGetSuperScopeInfoV4(server_ip_address, super_scope_table), "dhcpsapi.dll"
     {% end %}
   end
 
   def dhcpEnumSubnetClientsV5(server_ip_address : Win32cr::Foundation::PWSTR, subnet_address : UInt32, resume_handle : UInt32*, preferred_maximum : UInt32, client_info : Win32cr::NetworkManagement::Dhcp::DHCP_CLIENT_INFO_ARRAY_V5**, clients_read : UInt32*, clients_total : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.DhcpEnumSubnetClientsV5(server_ip_address, subnet_address, resume_handle, preferred_maximum, client_info, clients_read, clients_total)
+    Win32cr::LibCBridge.call C.DhcpEnumSubnetClientsV5(server_ip_address, subnet_address, resume_handle, preferred_maximum, client_info, clients_read, clients_total), "dhcpsapi.dll"
     {% end %}
   end
 
   def dhcpCreateOptionV5(server_ip_address : Win32cr::Foundation::PWSTR, flags : UInt32, option_id : UInt32, class_name : Win32cr::Foundation::PWSTR, vendor_name : Win32cr::Foundation::PWSTR, option_info : Win32cr::NetworkManagement::Dhcp::DHCP_OPTION*) : UInt32
     {% if !flag?(:docs) %}
-    C.DhcpCreateOptionV5(server_ip_address, flags, option_id, class_name, vendor_name, option_info)
+    Win32cr::LibCBridge.call C.DhcpCreateOptionV5(server_ip_address, flags, option_id, class_name, vendor_name, option_info), "dhcpsapi.dll"
     {% end %}
   end
 
   def dhcpSetOptionInfoV5(server_ip_address : Win32cr::Foundation::PWSTR, flags : UInt32, option_id : UInt32, class_name : Win32cr::Foundation::PWSTR, vendor_name : Win32cr::Foundation::PWSTR, option_info : Win32cr::NetworkManagement::Dhcp::DHCP_OPTION*) : UInt32
     {% if !flag?(:docs) %}
-    C.DhcpSetOptionInfoV5(server_ip_address, flags, option_id, class_name, vendor_name, option_info)
+    Win32cr::LibCBridge.call C.DhcpSetOptionInfoV5(server_ip_address, flags, option_id, class_name, vendor_name, option_info), "dhcpsapi.dll"
     {% end %}
   end
 
   def dhcpGetOptionInfoV5(server_ip_address : Win32cr::Foundation::PWSTR, flags : UInt32, option_id : UInt32, class_name : Win32cr::Foundation::PWSTR, vendor_name : Win32cr::Foundation::PWSTR, option_info : Win32cr::NetworkManagement::Dhcp::DHCP_OPTION**) : UInt32
     {% if !flag?(:docs) %}
-    C.DhcpGetOptionInfoV5(server_ip_address, flags, option_id, class_name, vendor_name, option_info)
+    Win32cr::LibCBridge.call C.DhcpGetOptionInfoV5(server_ip_address, flags, option_id, class_name, vendor_name, option_info), "dhcpsapi.dll"
     {% end %}
   end
 
   def dhcpEnumOptionsV5(server_ip_address : Win32cr::Foundation::PWSTR, flags : UInt32, class_name : Win32cr::Foundation::PWSTR, vendor_name : Win32cr::Foundation::PWSTR, resume_handle : UInt32*, preferred_maximum : UInt32, options : Win32cr::NetworkManagement::Dhcp::DHCP_OPTION_ARRAY**, options_read : UInt32*, options_total : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.DhcpEnumOptionsV5(server_ip_address, flags, class_name, vendor_name, resume_handle, preferred_maximum, options, options_read, options_total)
+    Win32cr::LibCBridge.call C.DhcpEnumOptionsV5(server_ip_address, flags, class_name, vendor_name, resume_handle, preferred_maximum, options, options_read, options_total), "dhcpsapi.dll"
     {% end %}
   end
 
   def dhcpRemoveOptionV5(server_ip_address : Win32cr::Foundation::PWSTR, flags : UInt32, option_id : UInt32, class_name : Win32cr::Foundation::PWSTR, vendor_name : Win32cr::Foundation::PWSTR) : UInt32
     {% if !flag?(:docs) %}
-    C.DhcpRemoveOptionV5(server_ip_address, flags, option_id, class_name, vendor_name)
+    Win32cr::LibCBridge.call C.DhcpRemoveOptionV5(server_ip_address, flags, option_id, class_name, vendor_name), "dhcpsapi.dll"
     {% end %}
   end
 
   def dhcpSetOptionValueV5(server_ip_address : Win32cr::Foundation::PWSTR, flags : UInt32, option_id : UInt32, class_name : Win32cr::Foundation::PWSTR, vendor_name : Win32cr::Foundation::PWSTR, scope_info : Win32cr::NetworkManagement::Dhcp::DHCP_OPTION_SCOPE_INFO*, option_value : Win32cr::NetworkManagement::Dhcp::DHCP_OPTION_DATA*) : UInt32
     {% if !flag?(:docs) %}
-    C.DhcpSetOptionValueV5(server_ip_address, flags, option_id, class_name, vendor_name, scope_info, option_value)
+    Win32cr::LibCBridge.call C.DhcpSetOptionValueV5(server_ip_address, flags, option_id, class_name, vendor_name, scope_info, option_value), "dhcpsapi.dll"
     {% end %}
   end
 
   def dhcpSetOptionValuesV5(server_ip_address : Win32cr::Foundation::PWSTR, flags : UInt32, class_name : Win32cr::Foundation::PWSTR, vendor_name : Win32cr::Foundation::PWSTR, scope_info : Win32cr::NetworkManagement::Dhcp::DHCP_OPTION_SCOPE_INFO*, option_values : Win32cr::NetworkManagement::Dhcp::DHCP_OPTION_VALUE_ARRAY*) : UInt32
     {% if !flag?(:docs) %}
-    C.DhcpSetOptionValuesV5(server_ip_address, flags, class_name, vendor_name, scope_info, option_values)
+    Win32cr::LibCBridge.call C.DhcpSetOptionValuesV5(server_ip_address, flags, class_name, vendor_name, scope_info, option_values), "dhcpsapi.dll"
     {% end %}
   end
 
   def dhcpGetOptionValueV5(server_ip_address : Win32cr::Foundation::PWSTR, flags : UInt32, option_id : UInt32, class_name : Win32cr::Foundation::PWSTR, vendor_name : Win32cr::Foundation::PWSTR, scope_info : Win32cr::NetworkManagement::Dhcp::DHCP_OPTION_SCOPE_INFO*, option_value : Win32cr::NetworkManagement::Dhcp::DHCP_OPTION_VALUE**) : UInt32
     {% if !flag?(:docs) %}
-    C.DhcpGetOptionValueV5(server_ip_address, flags, option_id, class_name, vendor_name, scope_info, option_value)
+    Win32cr::LibCBridge.call C.DhcpGetOptionValueV5(server_ip_address, flags, option_id, class_name, vendor_name, scope_info, option_value), "dhcpsapi.dll"
     {% end %}
   end
 
   def dhcpGetOptionValueV6(server_ip_address : Win32cr::Foundation::PWSTR, flags : UInt32, option_id : UInt32, class_name : Win32cr::Foundation::PWSTR, vendor_name : Win32cr::Foundation::PWSTR, scope_info : Win32cr::NetworkManagement::Dhcp::DHCP_OPTION_SCOPE_INFO6*, option_value : Win32cr::NetworkManagement::Dhcp::DHCP_OPTION_VALUE**) : UInt32
     {% if !flag?(:docs) %}
-    C.DhcpGetOptionValueV6(server_ip_address, flags, option_id, class_name, vendor_name, scope_info, option_value)
+    Win32cr::LibCBridge.call C.DhcpGetOptionValueV6(server_ip_address, flags, option_id, class_name, vendor_name, scope_info, option_value), "dhcpsapi.dll"
     {% end %}
   end
 
   def dhcpEnumOptionValuesV5(server_ip_address : Win32cr::Foundation::PWSTR, flags : UInt32, class_name : Win32cr::Foundation::PWSTR, vendor_name : Win32cr::Foundation::PWSTR, scope_info : Win32cr::NetworkManagement::Dhcp::DHCP_OPTION_SCOPE_INFO*, resume_handle : UInt32*, preferred_maximum : UInt32, option_values : Win32cr::NetworkManagement::Dhcp::DHCP_OPTION_VALUE_ARRAY**, options_read : UInt32*, options_total : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.DhcpEnumOptionValuesV5(server_ip_address, flags, class_name, vendor_name, scope_info, resume_handle, preferred_maximum, option_values, options_read, options_total)
+    Win32cr::LibCBridge.call C.DhcpEnumOptionValuesV5(server_ip_address, flags, class_name, vendor_name, scope_info, resume_handle, preferred_maximum, option_values, options_read, options_total), "dhcpsapi.dll"
     {% end %}
   end
 
   def dhcpRemoveOptionValueV5(server_ip_address : Win32cr::Foundation::PWSTR, flags : UInt32, option_id : UInt32, class_name : Win32cr::Foundation::PWSTR, vendor_name : Win32cr::Foundation::PWSTR, scope_info : Win32cr::NetworkManagement::Dhcp::DHCP_OPTION_SCOPE_INFO*) : UInt32
     {% if !flag?(:docs) %}
-    C.DhcpRemoveOptionValueV5(server_ip_address, flags, option_id, class_name, vendor_name, scope_info)
+    Win32cr::LibCBridge.call C.DhcpRemoveOptionValueV5(server_ip_address, flags, option_id, class_name, vendor_name, scope_info), "dhcpsapi.dll"
     {% end %}
   end
 
   def dhcpCreateClass(server_ip_address : Win32cr::Foundation::PWSTR, reserved_must_be_zero : UInt32, class_info : Win32cr::NetworkManagement::Dhcp::DHCP_CLASS_INFO*) : UInt32
     {% if !flag?(:docs) %}
-    C.DhcpCreateClass(server_ip_address, reserved_must_be_zero, class_info)
+    Win32cr::LibCBridge.call C.DhcpCreateClass(server_ip_address, reserved_must_be_zero, class_info), "dhcpsapi.dll"
     {% end %}
   end
 
   def dhcpModifyClass(server_ip_address : Win32cr::Foundation::PWSTR, reserved_must_be_zero : UInt32, class_info : Win32cr::NetworkManagement::Dhcp::DHCP_CLASS_INFO*) : UInt32
     {% if !flag?(:docs) %}
-    C.DhcpModifyClass(server_ip_address, reserved_must_be_zero, class_info)
+    Win32cr::LibCBridge.call C.DhcpModifyClass(server_ip_address, reserved_must_be_zero, class_info), "dhcpsapi.dll"
     {% end %}
   end
 
   def dhcpDeleteClass(server_ip_address : Win32cr::Foundation::PWSTR, reserved_must_be_zero : UInt32, class_name : Win32cr::Foundation::PWSTR) : UInt32
     {% if !flag?(:docs) %}
-    C.DhcpDeleteClass(server_ip_address, reserved_must_be_zero, class_name)
+    Win32cr::LibCBridge.call C.DhcpDeleteClass(server_ip_address, reserved_must_be_zero, class_name), "dhcpsapi.dll"
     {% end %}
   end
 
   def dhcpGetClassInfo(server_ip_address : Win32cr::Foundation::PWSTR, reserved_must_be_zero : UInt32, partial_class_info : Win32cr::NetworkManagement::Dhcp::DHCP_CLASS_INFO*, filled_class_info : Win32cr::NetworkManagement::Dhcp::DHCP_CLASS_INFO**) : UInt32
     {% if !flag?(:docs) %}
-    C.DhcpGetClassInfo(server_ip_address, reserved_must_be_zero, partial_class_info, filled_class_info)
+    Win32cr::LibCBridge.call C.DhcpGetClassInfo(server_ip_address, reserved_must_be_zero, partial_class_info, filled_class_info), "dhcpsapi.dll"
     {% end %}
   end
 
   def dhcpEnumClasses(server_ip_address : Win32cr::Foundation::PWSTR, reserved_must_be_zero : UInt32, resume_handle : UInt32*, preferred_maximum : UInt32, class_info_array : Win32cr::NetworkManagement::Dhcp::DHCP_CLASS_INFO_ARRAY**, nRead : UInt32*, nTotal : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.DhcpEnumClasses(server_ip_address, reserved_must_be_zero, resume_handle, preferred_maximum, class_info_array, nRead, nTotal)
+    Win32cr::LibCBridge.call C.DhcpEnumClasses(server_ip_address, reserved_must_be_zero, resume_handle, preferred_maximum, class_info_array, nRead, nTotal), "dhcpsapi.dll"
     {% end %}
   end
 
   def dhcpGetAllOptions(server_ip_address : Win32cr::Foundation::PWSTR, flags : UInt32, option_struct : Win32cr::NetworkManagement::Dhcp::DHCP_ALL_OPTIONS**) : UInt32
     {% if !flag?(:docs) %}
-    C.DhcpGetAllOptions(server_ip_address, flags, option_struct)
+    Win32cr::LibCBridge.call C.DhcpGetAllOptions(server_ip_address, flags, option_struct), "dhcpsapi.dll"
     {% end %}
   end
 
   def dhcpGetAllOptionsV6(server_ip_address : Win32cr::Foundation::PWSTR, flags : UInt32, option_struct : Win32cr::NetworkManagement::Dhcp::DHCP_ALL_OPTIONS**) : UInt32
     {% if !flag?(:docs) %}
-    C.DhcpGetAllOptionsV6(server_ip_address, flags, option_struct)
+    Win32cr::LibCBridge.call C.DhcpGetAllOptionsV6(server_ip_address, flags, option_struct), "dhcpsapi.dll"
     {% end %}
   end
 
   def dhcpGetAllOptionValues(server_ip_address : Win32cr::Foundation::PWSTR, flags : UInt32, scope_info : Win32cr::NetworkManagement::Dhcp::DHCP_OPTION_SCOPE_INFO*, values : Win32cr::NetworkManagement::Dhcp::DHCP_ALL_OPTION_VALUES**) : UInt32
     {% if !flag?(:docs) %}
-    C.DhcpGetAllOptionValues(server_ip_address, flags, scope_info, values)
+    Win32cr::LibCBridge.call C.DhcpGetAllOptionValues(server_ip_address, flags, scope_info, values), "dhcpsapi.dll"
     {% end %}
   end
 
   def dhcpGetAllOptionValuesV6(server_ip_address : Win32cr::Foundation::PWSTR, flags : UInt32, scope_info : Win32cr::NetworkManagement::Dhcp::DHCP_OPTION_SCOPE_INFO6*, values : Win32cr::NetworkManagement::Dhcp::DHCP_ALL_OPTION_VALUES**) : UInt32
     {% if !flag?(:docs) %}
-    C.DhcpGetAllOptionValuesV6(server_ip_address, flags, scope_info, values)
+    Win32cr::LibCBridge.call C.DhcpGetAllOptionValuesV6(server_ip_address, flags, scope_info, values), "dhcpsapi.dll"
     {% end %}
   end
 
   def dhcpEnumServers(flags : UInt32, id_info : Void*, servers : Win32cr::NetworkManagement::Dhcp::DHCPDS_SERVERS**, callback_fn : Void*, callback_data : Void*) : UInt32
     {% if !flag?(:docs) %}
-    C.DhcpEnumServers(flags, id_info, servers, callback_fn, callback_data)
+    Win32cr::LibCBridge.call C.DhcpEnumServers(flags, id_info, servers, callback_fn, callback_data), "dhcpsapi.dll"
     {% end %}
   end
 
   def dhcpAddServer(flags : UInt32, id_info : Void*, new_server : Win32cr::NetworkManagement::Dhcp::DHCPDS_SERVER*, callback_fn : Void*, callback_data : Void*) : UInt32
     {% if !flag?(:docs) %}
-    C.DhcpAddServer(flags, id_info, new_server, callback_fn, callback_data)
+    Win32cr::LibCBridge.call C.DhcpAddServer(flags, id_info, new_server, callback_fn, callback_data), "dhcpsapi.dll"
     {% end %}
   end
 
   def dhcpDeleteServer(flags : UInt32, id_info : Void*, new_server : Win32cr::NetworkManagement::Dhcp::DHCPDS_SERVER*, callback_fn : Void*, callback_data : Void*) : UInt32
     {% if !flag?(:docs) %}
-    C.DhcpDeleteServer(flags, id_info, new_server, callback_fn, callback_data)
+    Win32cr::LibCBridge.call C.DhcpDeleteServer(flags, id_info, new_server, callback_fn, callback_data), "dhcpsapi.dll"
     {% end %}
   end
 
   def dhcpGetServerBindingInfo(server_ip_address : Win32cr::Foundation::PWSTR, flags : UInt32, bind_elements_info : Win32cr::NetworkManagement::Dhcp::DHCP_BIND_ELEMENT_ARRAY**) : UInt32
     {% if !flag?(:docs) %}
-    C.DhcpGetServerBindingInfo(server_ip_address, flags, bind_elements_info)
+    Win32cr::LibCBridge.call C.DhcpGetServerBindingInfo(server_ip_address, flags, bind_elements_info), "dhcpsapi.dll"
     {% end %}
   end
 
   def dhcpSetServerBindingInfo(server_ip_address : Win32cr::Foundation::PWSTR, flags : UInt32, bind_element_info : Win32cr::NetworkManagement::Dhcp::DHCP_BIND_ELEMENT_ARRAY*) : UInt32
     {% if !flag?(:docs) %}
-    C.DhcpSetServerBindingInfo(server_ip_address, flags, bind_element_info)
+    Win32cr::LibCBridge.call C.DhcpSetServerBindingInfo(server_ip_address, flags, bind_element_info), "dhcpsapi.dll"
     {% end %}
   end
 
   def dhcpAddSubnetElementV5(server_ip_address : Win32cr::Foundation::PWSTR, subnet_address : UInt32, add_element_info : Win32cr::NetworkManagement::Dhcp::DHCP_SUBNET_ELEMENT_DATA_V5*) : UInt32
     {% if !flag?(:docs) %}
-    C.DhcpAddSubnetElementV5(server_ip_address, subnet_address, add_element_info)
+    Win32cr::LibCBridge.call C.DhcpAddSubnetElementV5(server_ip_address, subnet_address, add_element_info), "dhcpsapi.dll"
     {% end %}
   end
 
   def dhcpEnumSubnetElementsV5(server_ip_address : Win32cr::Foundation::PWSTR, subnet_address : UInt32, enum_element_type : Win32cr::NetworkManagement::Dhcp::DHCP_SUBNET_ELEMENT_TYPE, resume_handle : UInt32*, preferred_maximum : UInt32, enum_element_info : Win32cr::NetworkManagement::Dhcp::DHCP_SUBNET_ELEMENT_INFO_ARRAY_V5**, elements_read : UInt32*, elements_total : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.DhcpEnumSubnetElementsV5(server_ip_address, subnet_address, enum_element_type, resume_handle, preferred_maximum, enum_element_info, elements_read, elements_total)
+    Win32cr::LibCBridge.call C.DhcpEnumSubnetElementsV5(server_ip_address, subnet_address, enum_element_type, resume_handle, preferred_maximum, enum_element_info, elements_read, elements_total), "dhcpsapi.dll"
     {% end %}
   end
 
   def dhcpRemoveSubnetElementV5(server_ip_address : Win32cr::Foundation::PWSTR, subnet_address : UInt32, remove_element_info : Win32cr::NetworkManagement::Dhcp::DHCP_SUBNET_ELEMENT_DATA_V5*, force_flag : Win32cr::NetworkManagement::Dhcp::DHCP_FORCE_FLAG) : UInt32
     {% if !flag?(:docs) %}
-    C.DhcpRemoveSubnetElementV5(server_ip_address, subnet_address, remove_element_info, force_flag)
+    Win32cr::LibCBridge.call C.DhcpRemoveSubnetElementV5(server_ip_address, subnet_address, remove_element_info, force_flag), "dhcpsapi.dll"
     {% end %}
   end
 
   def dhcpV4EnumSubnetReservations(server_ip_address : Win32cr::Foundation::PWSTR, subnet_address : UInt32, resume_handle : UInt32*, preferred_maximum : UInt32, enum_element_info : Win32cr::NetworkManagement::Dhcp::DHCP_RESERVATION_INFO_ARRAY**, elements_read : UInt32*, elements_total : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.DhcpV4EnumSubnetReservations(server_ip_address, subnet_address, resume_handle, preferred_maximum, enum_element_info, elements_read, elements_total)
+    Win32cr::LibCBridge.call C.DhcpV4EnumSubnetReservations(server_ip_address, subnet_address, resume_handle, preferred_maximum, enum_element_info, elements_read, elements_total), "dhcpsapi.dll"
     {% end %}
   end
 
   def dhcpCreateOptionV6(server_ip_address : Win32cr::Foundation::PWSTR, flags : UInt32, option_id : UInt32, class_name : Win32cr::Foundation::PWSTR, vendor_name : Win32cr::Foundation::PWSTR, option_info : Win32cr::NetworkManagement::Dhcp::DHCP_OPTION*) : UInt32
     {% if !flag?(:docs) %}
-    C.DhcpCreateOptionV6(server_ip_address, flags, option_id, class_name, vendor_name, option_info)
+    Win32cr::LibCBridge.call C.DhcpCreateOptionV6(server_ip_address, flags, option_id, class_name, vendor_name, option_info), "dhcpsapi.dll"
     {% end %}
   end
 
   def dhcpRemoveOptionV6(server_ip_address : Win32cr::Foundation::PWSTR, flags : UInt32, option_id : UInt32, class_name : Win32cr::Foundation::PWSTR, vendor_name : Win32cr::Foundation::PWSTR) : UInt32
     {% if !flag?(:docs) %}
-    C.DhcpRemoveOptionV6(server_ip_address, flags, option_id, class_name, vendor_name)
+    Win32cr::LibCBridge.call C.DhcpRemoveOptionV6(server_ip_address, flags, option_id, class_name, vendor_name), "dhcpsapi.dll"
     {% end %}
   end
 
   def dhcpEnumOptionsV6(server_ip_address : Win32cr::Foundation::PWSTR, flags : UInt32, class_name : Win32cr::Foundation::PWSTR, vendor_name : Win32cr::Foundation::PWSTR, resume_handle : UInt32*, preferred_maximum : UInt32, options : Win32cr::NetworkManagement::Dhcp::DHCP_OPTION_ARRAY**, options_read : UInt32*, options_total : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.DhcpEnumOptionsV6(server_ip_address, flags, class_name, vendor_name, resume_handle, preferred_maximum, options, options_read, options_total)
+    Win32cr::LibCBridge.call C.DhcpEnumOptionsV6(server_ip_address, flags, class_name, vendor_name, resume_handle, preferred_maximum, options, options_read, options_total), "dhcpsapi.dll"
     {% end %}
   end
 
   def dhcpRemoveOptionValueV6(server_ip_address : Win32cr::Foundation::PWSTR, flags : UInt32, option_id : UInt32, class_name : Win32cr::Foundation::PWSTR, vendor_name : Win32cr::Foundation::PWSTR, scope_info : Win32cr::NetworkManagement::Dhcp::DHCP_OPTION_SCOPE_INFO6*) : UInt32
     {% if !flag?(:docs) %}
-    C.DhcpRemoveOptionValueV6(server_ip_address, flags, option_id, class_name, vendor_name, scope_info)
+    Win32cr::LibCBridge.call C.DhcpRemoveOptionValueV6(server_ip_address, flags, option_id, class_name, vendor_name, scope_info), "dhcpsapi.dll"
     {% end %}
   end
 
   def dhcpGetOptionInfoV6(server_ip_address : Win32cr::Foundation::PWSTR, flags : UInt32, option_id : UInt32, class_name : Win32cr::Foundation::PWSTR, vendor_name : Win32cr::Foundation::PWSTR, option_info : Win32cr::NetworkManagement::Dhcp::DHCP_OPTION**) : UInt32
     {% if !flag?(:docs) %}
-    C.DhcpGetOptionInfoV6(server_ip_address, flags, option_id, class_name, vendor_name, option_info)
+    Win32cr::LibCBridge.call C.DhcpGetOptionInfoV6(server_ip_address, flags, option_id, class_name, vendor_name, option_info), "dhcpsapi.dll"
     {% end %}
   end
 
   def dhcpSetOptionInfoV6(server_ip_address : Win32cr::Foundation::PWSTR, flags : UInt32, option_id : UInt32, class_name : Win32cr::Foundation::PWSTR, vendor_name : Win32cr::Foundation::PWSTR, option_info : Win32cr::NetworkManagement::Dhcp::DHCP_OPTION*) : UInt32
     {% if !flag?(:docs) %}
-    C.DhcpSetOptionInfoV6(server_ip_address, flags, option_id, class_name, vendor_name, option_info)
+    Win32cr::LibCBridge.call C.DhcpSetOptionInfoV6(server_ip_address, flags, option_id, class_name, vendor_name, option_info), "dhcpsapi.dll"
     {% end %}
   end
 
   def dhcpSetOptionValueV6(server_ip_address : Win32cr::Foundation::PWSTR, flags : UInt32, option_id : UInt32, class_name : Win32cr::Foundation::PWSTR, vendor_name : Win32cr::Foundation::PWSTR, scope_info : Win32cr::NetworkManagement::Dhcp::DHCP_OPTION_SCOPE_INFO6*, option_value : Win32cr::NetworkManagement::Dhcp::DHCP_OPTION_DATA*) : UInt32
     {% if !flag?(:docs) %}
-    C.DhcpSetOptionValueV6(server_ip_address, flags, option_id, class_name, vendor_name, scope_info, option_value)
+    Win32cr::LibCBridge.call C.DhcpSetOptionValueV6(server_ip_address, flags, option_id, class_name, vendor_name, scope_info, option_value), "dhcpsapi.dll"
     {% end %}
   end
 
   def dhcpGetSubnetInfoVQ(server_ip_address : Win32cr::Foundation::PWSTR, subnet_address : UInt32, subnet_info : Win32cr::NetworkManagement::Dhcp::DHCP_SUBNET_INFO_VQ**) : UInt32
     {% if !flag?(:docs) %}
-    C.DhcpGetSubnetInfoVQ(server_ip_address, subnet_address, subnet_info)
+    Win32cr::LibCBridge.call C.DhcpGetSubnetInfoVQ(server_ip_address, subnet_address, subnet_info), "dhcpsapi.dll"
     {% end %}
   end
 
   def dhcpCreateSubnetVQ(server_ip_address : Win32cr::Foundation::PWSTR, subnet_address : UInt32, subnet_info : Win32cr::NetworkManagement::Dhcp::DHCP_SUBNET_INFO_VQ*) : UInt32
     {% if !flag?(:docs) %}
-    C.DhcpCreateSubnetVQ(server_ip_address, subnet_address, subnet_info)
+    Win32cr::LibCBridge.call C.DhcpCreateSubnetVQ(server_ip_address, subnet_address, subnet_info), "dhcpsapi.dll"
     {% end %}
   end
 
   def dhcpSetSubnetInfoVQ(server_ip_address : Win32cr::Foundation::PWSTR, subnet_address : UInt32, subnet_info : Win32cr::NetworkManagement::Dhcp::DHCP_SUBNET_INFO_VQ*) : UInt32
     {% if !flag?(:docs) %}
-    C.DhcpSetSubnetInfoVQ(server_ip_address, subnet_address, subnet_info)
+    Win32cr::LibCBridge.call C.DhcpSetSubnetInfoVQ(server_ip_address, subnet_address, subnet_info), "dhcpsapi.dll"
     {% end %}
   end
 
   def dhcpEnumOptionValuesV6(server_ip_address : Win32cr::Foundation::PWSTR, flags : UInt32, class_name : Win32cr::Foundation::PWSTR, vendor_name : Win32cr::Foundation::PWSTR, scope_info : Win32cr::NetworkManagement::Dhcp::DHCP_OPTION_SCOPE_INFO6*, resume_handle : UInt32*, preferred_maximum : UInt32, option_values : Win32cr::NetworkManagement::Dhcp::DHCP_OPTION_VALUE_ARRAY**, options_read : UInt32*, options_total : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.DhcpEnumOptionValuesV6(server_ip_address, flags, class_name, vendor_name, scope_info, resume_handle, preferred_maximum, option_values, options_read, options_total)
+    Win32cr::LibCBridge.call C.DhcpEnumOptionValuesV6(server_ip_address, flags, class_name, vendor_name, scope_info, resume_handle, preferred_maximum, option_values, options_read, options_total), "dhcpsapi.dll"
     {% end %}
   end
 
   def dhcpDsInit : UInt32
     {% if !flag?(:docs) %}
-    C.DhcpDsInit
+    Win32cr::LibCBridge.call C.DhcpDsInit, "dhcpsapi.dll"
     {% end %}
   end
 
   def dhcpDsCleanup : Void
     {% if !flag?(:docs) %}
-    C.DhcpDsCleanup
+    Win32cr::LibCBridge.call C.DhcpDsCleanup, "dhcpsapi.dll"
     {% end %}
   end
 
   def dhcpSetThreadOptions(flags : UInt32, reserved : Void*) : UInt32
     {% if !flag?(:docs) %}
-    C.DhcpSetThreadOptions(flags, reserved)
+    Win32cr::LibCBridge.call C.DhcpSetThreadOptions(flags, reserved), "dhcpsapi.dll"
     {% end %}
   end
 
   def dhcpGetThreadOptions(pFlags : UInt32*, reserved : Void*) : UInt32
     {% if !flag?(:docs) %}
-    C.DhcpGetThreadOptions(pFlags, reserved)
+    Win32cr::LibCBridge.call C.DhcpGetThreadOptions(pFlags, reserved), "dhcpsapi.dll"
     {% end %}
   end
 
   def dhcpServerQueryAttribute(server_ip_addr : Win32cr::Foundation::PWSTR, dwReserved : UInt32, dhcp_attrib_id : UInt32, pDhcpAttrib : Win32cr::NetworkManagement::Dhcp::DHCP_ATTRIB**) : UInt32
     {% if !flag?(:docs) %}
-    C.DhcpServerQueryAttribute(server_ip_addr, dwReserved, dhcp_attrib_id, pDhcpAttrib)
+    Win32cr::LibCBridge.call C.DhcpServerQueryAttribute(server_ip_addr, dwReserved, dhcp_attrib_id, pDhcpAttrib), "dhcpsapi.dll"
     {% end %}
   end
 
   def dhcpServerQueryAttributes(server_ip_addr : Win32cr::Foundation::PWSTR, dwReserved : UInt32, dwAttribCount : UInt32, pDhcpAttribs : UInt32*, pDhcpAttribArr : Win32cr::NetworkManagement::Dhcp::DHCP_ATTRIB_ARRAY**) : UInt32
     {% if !flag?(:docs) %}
-    C.DhcpServerQueryAttributes(server_ip_addr, dwReserved, dwAttribCount, pDhcpAttribs, pDhcpAttribArr)
+    Win32cr::LibCBridge.call C.DhcpServerQueryAttributes(server_ip_addr, dwReserved, dwAttribCount, pDhcpAttribs, pDhcpAttribArr), "dhcpsapi.dll"
     {% end %}
   end
 
   def dhcpServerRedoAuthorization(server_ip_addr : Win32cr::Foundation::PWSTR, dwReserved : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.DhcpServerRedoAuthorization(server_ip_addr, dwReserved)
+    Win32cr::LibCBridge.call C.DhcpServerRedoAuthorization(server_ip_addr, dwReserved), "dhcpsapi.dll"
     {% end %}
   end
 
   def dhcpAuditLogSetParams(server_ip_address : Win32cr::Foundation::PWSTR, flags : UInt32, audit_log_dir : Win32cr::Foundation::PWSTR, disk_check_interval : UInt32, max_log_files_size : UInt32, min_space_on_disk : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.DhcpAuditLogSetParams(server_ip_address, flags, audit_log_dir, disk_check_interval, max_log_files_size, min_space_on_disk)
+    Win32cr::LibCBridge.call C.DhcpAuditLogSetParams(server_ip_address, flags, audit_log_dir, disk_check_interval, max_log_files_size, min_space_on_disk), "dhcpsapi.dll"
     {% end %}
   end
 
   def dhcpAuditLogGetParams(server_ip_address : Win32cr::Foundation::PWSTR, flags : UInt32, audit_log_dir : Win32cr::Foundation::PWSTR*, disk_check_interval : UInt32*, max_log_files_size : UInt32*, min_space_on_disk : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.DhcpAuditLogGetParams(server_ip_address, flags, audit_log_dir, disk_check_interval, max_log_files_size, min_space_on_disk)
+    Win32cr::LibCBridge.call C.DhcpAuditLogGetParams(server_ip_address, flags, audit_log_dir, disk_check_interval, max_log_files_size, min_space_on_disk), "dhcpsapi.dll"
     {% end %}
   end
 
   def dhcpServerQueryDnsRegCredentials(server_ip_address : Win32cr::Foundation::PWSTR, uname_size : UInt32, uname : Win32cr::Foundation::PWSTR, domain_size : UInt32, domain : Win32cr::Foundation::PWSTR) : UInt32
     {% if !flag?(:docs) %}
-    C.DhcpServerQueryDnsRegCredentials(server_ip_address, uname_size, uname, domain_size, domain)
+    Win32cr::LibCBridge.call C.DhcpServerQueryDnsRegCredentials(server_ip_address, uname_size, uname, domain_size, domain), "dhcpsapi.dll"
     {% end %}
   end
 
   def dhcpServerSetDnsRegCredentials(server_ip_address : Win32cr::Foundation::PWSTR, uname : Win32cr::Foundation::PWSTR, domain : Win32cr::Foundation::PWSTR, passwd : Win32cr::Foundation::PWSTR) : UInt32
     {% if !flag?(:docs) %}
-    C.DhcpServerSetDnsRegCredentials(server_ip_address, uname, domain, passwd)
+    Win32cr::LibCBridge.call C.DhcpServerSetDnsRegCredentials(server_ip_address, uname, domain, passwd), "dhcpsapi.dll"
     {% end %}
   end
 
   def dhcpServerSetDnsRegCredentialsV5(server_ip_address : Win32cr::Foundation::PWSTR, uname : Win32cr::Foundation::PWSTR, domain : Win32cr::Foundation::PWSTR, passwd : Win32cr::Foundation::PWSTR) : UInt32
     {% if !flag?(:docs) %}
-    C.DhcpServerSetDnsRegCredentialsV5(server_ip_address, uname, domain, passwd)
+    Win32cr::LibCBridge.call C.DhcpServerSetDnsRegCredentialsV5(server_ip_address, uname, domain, passwd), "dhcpsapi.dll"
     {% end %}
   end
 
   def dhcpServerBackupDatabase(server_ip_address : Win32cr::Foundation::PWSTR, path : Win32cr::Foundation::PWSTR) : UInt32
     {% if !flag?(:docs) %}
-    C.DhcpServerBackupDatabase(server_ip_address, path)
+    Win32cr::LibCBridge.call C.DhcpServerBackupDatabase(server_ip_address, path), "dhcpsapi.dll"
     {% end %}
   end
 
   def dhcpServerRestoreDatabase(server_ip_address : Win32cr::Foundation::PWSTR, path : Win32cr::Foundation::PWSTR) : UInt32
     {% if !flag?(:docs) %}
-    C.DhcpServerRestoreDatabase(server_ip_address, path)
+    Win32cr::LibCBridge.call C.DhcpServerRestoreDatabase(server_ip_address, path), "dhcpsapi.dll"
     {% end %}
   end
 
   def dhcpServerSetConfigVQ(server_ip_address : Win32cr::Foundation::PWSTR, fields_to_set : UInt32, config_info : Win32cr::NetworkManagement::Dhcp::DHCP_SERVER_CONFIG_INFO_VQ*) : UInt32
     {% if !flag?(:docs) %}
-    C.DhcpServerSetConfigVQ(server_ip_address, fields_to_set, config_info)
+    Win32cr::LibCBridge.call C.DhcpServerSetConfigVQ(server_ip_address, fields_to_set, config_info), "dhcpsapi.dll"
     {% end %}
   end
 
   def dhcpServerGetConfigVQ(server_ip_address : Win32cr::Foundation::PWSTR, config_info : Win32cr::NetworkManagement::Dhcp::DHCP_SERVER_CONFIG_INFO_VQ**) : UInt32
     {% if !flag?(:docs) %}
-    C.DhcpServerGetConfigVQ(server_ip_address, config_info)
+    Win32cr::LibCBridge.call C.DhcpServerGetConfigVQ(server_ip_address, config_info), "dhcpsapi.dll"
     {% end %}
   end
 
   def dhcpGetServerSpecificStrings(server_ip_address : Win32cr::Foundation::PWSTR, server_specific_strings : Win32cr::NetworkManagement::Dhcp::DHCP_SERVER_SPECIFIC_STRINGS**) : UInt32
     {% if !flag?(:docs) %}
-    C.DhcpGetServerSpecificStrings(server_ip_address, server_specific_strings)
+    Win32cr::LibCBridge.call C.DhcpGetServerSpecificStrings(server_ip_address, server_specific_strings), "dhcpsapi.dll"
     {% end %}
   end
 
   def dhcpServerAuditlogParamsFree(config_info : Win32cr::NetworkManagement::Dhcp::DHCP_SERVER_CONFIG_INFO_VQ*) : Void
     {% if !flag?(:docs) %}
-    C.DhcpServerAuditlogParamsFree(config_info)
+    Win32cr::LibCBridge.call C.DhcpServerAuditlogParamsFree(config_info), "dhcpsapi.dll"
     {% end %}
   end
 
   def dhcpCreateSubnetV6(server_ip_address : Win32cr::Foundation::PWSTR, subnet_address : Win32cr::NetworkManagement::Dhcp::DHCP_IPV6_ADDRESS, subnet_info : Win32cr::NetworkManagement::Dhcp::DHCP_SUBNET_INFO_V6*) : UInt32
     {% if !flag?(:docs) %}
-    C.DhcpCreateSubnetV6(server_ip_address, subnet_address, subnet_info)
+    Win32cr::LibCBridge.call C.DhcpCreateSubnetV6(server_ip_address, subnet_address, subnet_info), "dhcpsapi.dll"
     {% end %}
   end
 
   def dhcpDeleteSubnetV6(server_ip_address : Win32cr::Foundation::PWSTR, subnet_address : Win32cr::NetworkManagement::Dhcp::DHCP_IPV6_ADDRESS, force_flag : Win32cr::NetworkManagement::Dhcp::DHCP_FORCE_FLAG) : UInt32
     {% if !flag?(:docs) %}
-    C.DhcpDeleteSubnetV6(server_ip_address, subnet_address, force_flag)
+    Win32cr::LibCBridge.call C.DhcpDeleteSubnetV6(server_ip_address, subnet_address, force_flag), "dhcpsapi.dll"
     {% end %}
   end
 
   def dhcpEnumSubnetsV6(server_ip_address : Win32cr::Foundation::PWSTR, resume_handle : UInt32*, preferred_maximum : UInt32, enum_info : Win32cr::NetworkManagement::Dhcp::DHCPV6_IP_ARRAY**, elements_read : UInt32*, elements_total : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.DhcpEnumSubnetsV6(server_ip_address, resume_handle, preferred_maximum, enum_info, elements_read, elements_total)
+    Win32cr::LibCBridge.call C.DhcpEnumSubnetsV6(server_ip_address, resume_handle, preferred_maximum, enum_info, elements_read, elements_total), "dhcpsapi.dll"
     {% end %}
   end
 
   def dhcpAddSubnetElementV6(server_ip_address : Win32cr::Foundation::PWSTR, subnet_address : Win32cr::NetworkManagement::Dhcp::DHCP_IPV6_ADDRESS, add_element_info : Win32cr::NetworkManagement::Dhcp::DHCP_SUBNET_ELEMENT_DATA_V6*) : UInt32
     {% if !flag?(:docs) %}
-    C.DhcpAddSubnetElementV6(server_ip_address, subnet_address, add_element_info)
+    Win32cr::LibCBridge.call C.DhcpAddSubnetElementV6(server_ip_address, subnet_address, add_element_info), "dhcpsapi.dll"
     {% end %}
   end
 
   def dhcpRemoveSubnetElementV6(server_ip_address : Win32cr::Foundation::PWSTR, subnet_address : Win32cr::NetworkManagement::Dhcp::DHCP_IPV6_ADDRESS, remove_element_info : Win32cr::NetworkManagement::Dhcp::DHCP_SUBNET_ELEMENT_DATA_V6*, force_flag : Win32cr::NetworkManagement::Dhcp::DHCP_FORCE_FLAG) : UInt32
     {% if !flag?(:docs) %}
-    C.DhcpRemoveSubnetElementV6(server_ip_address, subnet_address, remove_element_info, force_flag)
+    Win32cr::LibCBridge.call C.DhcpRemoveSubnetElementV6(server_ip_address, subnet_address, remove_element_info, force_flag), "dhcpsapi.dll"
     {% end %}
   end
 
   def dhcpEnumSubnetElementsV6(server_ip_address : Win32cr::Foundation::PWSTR, subnet_address : Win32cr::NetworkManagement::Dhcp::DHCP_IPV6_ADDRESS, enum_element_type : Win32cr::NetworkManagement::Dhcp::DHCP_SUBNET_ELEMENT_TYPE_V6, resume_handle : UInt32*, preferred_maximum : UInt32, enum_element_info : Win32cr::NetworkManagement::Dhcp::DHCP_SUBNET_ELEMENT_INFO_ARRAY_V6**, elements_read : UInt32*, elements_total : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.DhcpEnumSubnetElementsV6(server_ip_address, subnet_address, enum_element_type, resume_handle, preferred_maximum, enum_element_info, elements_read, elements_total)
+    Win32cr::LibCBridge.call C.DhcpEnumSubnetElementsV6(server_ip_address, subnet_address, enum_element_type, resume_handle, preferred_maximum, enum_element_info, elements_read, elements_total), "dhcpsapi.dll"
     {% end %}
   end
 
   def dhcpGetSubnetInfoV6(server_ip_address : Win32cr::Foundation::PWSTR, subnet_address : Win32cr::NetworkManagement::Dhcp::DHCP_IPV6_ADDRESS, subnet_info : Win32cr::NetworkManagement::Dhcp::DHCP_SUBNET_INFO_V6**) : UInt32
     {% if !flag?(:docs) %}
-    C.DhcpGetSubnetInfoV6(server_ip_address, subnet_address, subnet_info)
+    Win32cr::LibCBridge.call C.DhcpGetSubnetInfoV6(server_ip_address, subnet_address, subnet_info), "dhcpsapi.dll"
     {% end %}
   end
 
   def dhcpEnumSubnetClientsV6(server_ip_address : Win32cr::Foundation::PWSTR, subnet_address : Win32cr::NetworkManagement::Dhcp::DHCP_IPV6_ADDRESS, resume_handle : Win32cr::NetworkManagement::Dhcp::DHCP_IPV6_ADDRESS*, preferred_maximum : UInt32, client_info : Win32cr::NetworkManagement::Dhcp::DHCP_CLIENT_INFO_ARRAY_V6**, clients_read : UInt32*, clients_total : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.DhcpEnumSubnetClientsV6(server_ip_address, subnet_address, resume_handle, preferred_maximum, client_info, clients_read, clients_total)
+    Win32cr::LibCBridge.call C.DhcpEnumSubnetClientsV6(server_ip_address, subnet_address, resume_handle, preferred_maximum, client_info, clients_read, clients_total), "dhcpsapi.dll"
     {% end %}
   end
 
   def dhcpServerGetConfigV6(server_ip_address : Win32cr::Foundation::PWSTR, scope_info : Win32cr::NetworkManagement::Dhcp::DHCP_OPTION_SCOPE_INFO6*, config_info : Win32cr::NetworkManagement::Dhcp::DHCP_SERVER_CONFIG_INFO_V6**) : UInt32
     {% if !flag?(:docs) %}
-    C.DhcpServerGetConfigV6(server_ip_address, scope_info, config_info)
+    Win32cr::LibCBridge.call C.DhcpServerGetConfigV6(server_ip_address, scope_info, config_info), "dhcpsapi.dll"
     {% end %}
   end
 
   def dhcpServerSetConfigV6(server_ip_address : Win32cr::Foundation::PWSTR, scope_info : Win32cr::NetworkManagement::Dhcp::DHCP_OPTION_SCOPE_INFO6*, fields_to_set : UInt32, config_info : Win32cr::NetworkManagement::Dhcp::DHCP_SERVER_CONFIG_INFO_V6*) : UInt32
     {% if !flag?(:docs) %}
-    C.DhcpServerSetConfigV6(server_ip_address, scope_info, fields_to_set, config_info)
+    Win32cr::LibCBridge.call C.DhcpServerSetConfigV6(server_ip_address, scope_info, fields_to_set, config_info), "dhcpsapi.dll"
     {% end %}
   end
 
   def dhcpSetSubnetInfoV6(server_ip_address : Win32cr::Foundation::PWSTR, subnet_address : Win32cr::NetworkManagement::Dhcp::DHCP_IPV6_ADDRESS, subnet_info : Win32cr::NetworkManagement::Dhcp::DHCP_SUBNET_INFO_V6*) : UInt32
     {% if !flag?(:docs) %}
-    C.DhcpSetSubnetInfoV6(server_ip_address, subnet_address, subnet_info)
+    Win32cr::LibCBridge.call C.DhcpSetSubnetInfoV6(server_ip_address, subnet_address, subnet_info), "dhcpsapi.dll"
     {% end %}
   end
 
   def dhcpGetMibInfoV6(server_ip_address : Win32cr::Foundation::PWSTR, mib_info : Win32cr::NetworkManagement::Dhcp::DHCP_MIB_INFO_V6**) : UInt32
     {% if !flag?(:docs) %}
-    C.DhcpGetMibInfoV6(server_ip_address, mib_info)
+    Win32cr::LibCBridge.call C.DhcpGetMibInfoV6(server_ip_address, mib_info), "dhcpsapi.dll"
     {% end %}
   end
 
   def dhcpGetServerBindingInfoV6(server_ip_address : Win32cr::Foundation::PWSTR, flags : UInt32, bind_elements_info : Win32cr::NetworkManagement::Dhcp::DHCPV6_BIND_ELEMENT_ARRAY**) : UInt32
     {% if !flag?(:docs) %}
-    C.DhcpGetServerBindingInfoV6(server_ip_address, flags, bind_elements_info)
+    Win32cr::LibCBridge.call C.DhcpGetServerBindingInfoV6(server_ip_address, flags, bind_elements_info), "dhcpsapi.dll"
     {% end %}
   end
 
   def dhcpSetServerBindingInfoV6(server_ip_address : Win32cr::Foundation::PWSTR, flags : UInt32, bind_element_info : Win32cr::NetworkManagement::Dhcp::DHCPV6_BIND_ELEMENT_ARRAY*) : UInt32
     {% if !flag?(:docs) %}
-    C.DhcpSetServerBindingInfoV6(server_ip_address, flags, bind_element_info)
+    Win32cr::LibCBridge.call C.DhcpSetServerBindingInfoV6(server_ip_address, flags, bind_element_info), "dhcpsapi.dll"
     {% end %}
   end
 
   def dhcpSetClientInfoV6(server_ip_address : Win32cr::Foundation::PWSTR, client_info : Win32cr::NetworkManagement::Dhcp::DHCP_CLIENT_INFO_V6*) : UInt32
     {% if !flag?(:docs) %}
-    C.DhcpSetClientInfoV6(server_ip_address, client_info)
+    Win32cr::LibCBridge.call C.DhcpSetClientInfoV6(server_ip_address, client_info), "dhcpsapi.dll"
     {% end %}
   end
 
   def dhcpGetClientInfoV6(server_ip_address : Win32cr::Foundation::PWSTR, search_info : Win32cr::NetworkManagement::Dhcp::DHCP_SEARCH_INFO_V6*, client_info : Win32cr::NetworkManagement::Dhcp::DHCP_CLIENT_INFO_V6**) : UInt32
     {% if !flag?(:docs) %}
-    C.DhcpGetClientInfoV6(server_ip_address, search_info, client_info)
+    Win32cr::LibCBridge.call C.DhcpGetClientInfoV6(server_ip_address, search_info, client_info), "dhcpsapi.dll"
     {% end %}
   end
 
   def dhcpDeleteClientInfoV6(server_ip_address : Win32cr::Foundation::PWSTR, client_info : Win32cr::NetworkManagement::Dhcp::DHCP_SEARCH_INFO_V6*) : UInt32
     {% if !flag?(:docs) %}
-    C.DhcpDeleteClientInfoV6(server_ip_address, client_info)
+    Win32cr::LibCBridge.call C.DhcpDeleteClientInfoV6(server_ip_address, client_info), "dhcpsapi.dll"
     {% end %}
   end
 
   def dhcpCreateClassV6(server_ip_address : Win32cr::Foundation::PWSTR, reserved_must_be_zero : UInt32, class_info : Win32cr::NetworkManagement::Dhcp::DHCP_CLASS_INFO_V6*) : UInt32
     {% if !flag?(:docs) %}
-    C.DhcpCreateClassV6(server_ip_address, reserved_must_be_zero, class_info)
+    Win32cr::LibCBridge.call C.DhcpCreateClassV6(server_ip_address, reserved_must_be_zero, class_info), "dhcpsapi.dll"
     {% end %}
   end
 
   def dhcpModifyClassV6(server_ip_address : Win32cr::Foundation::PWSTR, reserved_must_be_zero : UInt32, class_info : Win32cr::NetworkManagement::Dhcp::DHCP_CLASS_INFO_V6*) : UInt32
     {% if !flag?(:docs) %}
-    C.DhcpModifyClassV6(server_ip_address, reserved_must_be_zero, class_info)
+    Win32cr::LibCBridge.call C.DhcpModifyClassV6(server_ip_address, reserved_must_be_zero, class_info), "dhcpsapi.dll"
     {% end %}
   end
 
   def dhcpDeleteClassV6(server_ip_address : Win32cr::Foundation::PWSTR, reserved_must_be_zero : UInt32, class_name : Win32cr::Foundation::PWSTR) : UInt32
     {% if !flag?(:docs) %}
-    C.DhcpDeleteClassV6(server_ip_address, reserved_must_be_zero, class_name)
+    Win32cr::LibCBridge.call C.DhcpDeleteClassV6(server_ip_address, reserved_must_be_zero, class_name), "dhcpsapi.dll"
     {% end %}
   end
 
   def dhcpEnumClassesV6(server_ip_address : Win32cr::Foundation::PWSTR, reserved_must_be_zero : UInt32, resume_handle : UInt32*, preferred_maximum : UInt32, class_info_array : Win32cr::NetworkManagement::Dhcp::DHCP_CLASS_INFO_ARRAY_V6**, nRead : UInt32*, nTotal : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.DhcpEnumClassesV6(server_ip_address, reserved_must_be_zero, resume_handle, preferred_maximum, class_info_array, nRead, nTotal)
+    Win32cr::LibCBridge.call C.DhcpEnumClassesV6(server_ip_address, reserved_must_be_zero, resume_handle, preferred_maximum, class_info_array, nRead, nTotal), "dhcpsapi.dll"
     {% end %}
   end
 
   def dhcpSetSubnetDelayOffer(server_ip_address : Win32cr::Foundation::PWSTR, subnet_address : UInt32, time_delay_in_milliseconds : UInt16) : UInt32
     {% if !flag?(:docs) %}
-    C.DhcpSetSubnetDelayOffer(server_ip_address, subnet_address, time_delay_in_milliseconds)
+    Win32cr::LibCBridge.call C.DhcpSetSubnetDelayOffer(server_ip_address, subnet_address, time_delay_in_milliseconds), "dhcpsapi.dll"
     {% end %}
   end
 
   def dhcpGetSubnetDelayOffer(server_ip_address : Win32cr::Foundation::PWSTR, subnet_address : UInt32, time_delay_in_milliseconds : UInt16*) : UInt32
     {% if !flag?(:docs) %}
-    C.DhcpGetSubnetDelayOffer(server_ip_address, subnet_address, time_delay_in_milliseconds)
+    Win32cr::LibCBridge.call C.DhcpGetSubnetDelayOffer(server_ip_address, subnet_address, time_delay_in_milliseconds), "dhcpsapi.dll"
     {% end %}
   end
 
   def dhcpGetMibInfoV5(server_ip_address : Win32cr::Foundation::PWSTR, mib_info : Win32cr::NetworkManagement::Dhcp::DHCP_MIB_INFO_V5**) : UInt32
     {% if !flag?(:docs) %}
-    C.DhcpGetMibInfoV5(server_ip_address, mib_info)
+    Win32cr::LibCBridge.call C.DhcpGetMibInfoV5(server_ip_address, mib_info), "dhcpsapi.dll"
     {% end %}
   end
 
   def dhcpAddSecurityGroup(pServer : Win32cr::Foundation::PWSTR) : UInt32
     {% if !flag?(:docs) %}
-    C.DhcpAddSecurityGroup(pServer)
+    Win32cr::LibCBridge.call C.DhcpAddSecurityGroup(pServer), "dhcpsapi.dll"
     {% end %}
   end
 
   def dhcpV4GetOptionValue(server_ip_address : Win32cr::Foundation::PWSTR, flags : UInt32, option_id : UInt32, policy_name : Win32cr::Foundation::PWSTR, vendor_name : Win32cr::Foundation::PWSTR, scope_info : Win32cr::NetworkManagement::Dhcp::DHCP_OPTION_SCOPE_INFO*, option_value : Win32cr::NetworkManagement::Dhcp::DHCP_OPTION_VALUE**) : UInt32
     {% if !flag?(:docs) %}
-    C.DhcpV4GetOptionValue(server_ip_address, flags, option_id, policy_name, vendor_name, scope_info, option_value)
+    Win32cr::LibCBridge.call C.DhcpV4GetOptionValue(server_ip_address, flags, option_id, policy_name, vendor_name, scope_info, option_value), "dhcpsapi.dll"
     {% end %}
   end
 
   def dhcpV4SetOptionValue(server_ip_address : Win32cr::Foundation::PWSTR, flags : UInt32, option_id : UInt32, policy_name : Win32cr::Foundation::PWSTR, vendor_name : Win32cr::Foundation::PWSTR, scope_info : Win32cr::NetworkManagement::Dhcp::DHCP_OPTION_SCOPE_INFO*, option_value : Win32cr::NetworkManagement::Dhcp::DHCP_OPTION_DATA*) : UInt32
     {% if !flag?(:docs) %}
-    C.DhcpV4SetOptionValue(server_ip_address, flags, option_id, policy_name, vendor_name, scope_info, option_value)
+    Win32cr::LibCBridge.call C.DhcpV4SetOptionValue(server_ip_address, flags, option_id, policy_name, vendor_name, scope_info, option_value), "dhcpsapi.dll"
     {% end %}
   end
 
   def dhcpV4SetOptionValues(server_ip_address : Win32cr::Foundation::PWSTR, flags : UInt32, policy_name : Win32cr::Foundation::PWSTR, vendor_name : Win32cr::Foundation::PWSTR, scope_info : Win32cr::NetworkManagement::Dhcp::DHCP_OPTION_SCOPE_INFO*, option_values : Win32cr::NetworkManagement::Dhcp::DHCP_OPTION_VALUE_ARRAY*) : UInt32
     {% if !flag?(:docs) %}
-    C.DhcpV4SetOptionValues(server_ip_address, flags, policy_name, vendor_name, scope_info, option_values)
+    Win32cr::LibCBridge.call C.DhcpV4SetOptionValues(server_ip_address, flags, policy_name, vendor_name, scope_info, option_values), "dhcpsapi.dll"
     {% end %}
   end
 
   def dhcpV4RemoveOptionValue(server_ip_address : Win32cr::Foundation::PWSTR, flags : UInt32, option_id : UInt32, policy_name : Win32cr::Foundation::PWSTR, vendor_name : Win32cr::Foundation::PWSTR, scope_info : Win32cr::NetworkManagement::Dhcp::DHCP_OPTION_SCOPE_INFO*) : UInt32
     {% if !flag?(:docs) %}
-    C.DhcpV4RemoveOptionValue(server_ip_address, flags, option_id, policy_name, vendor_name, scope_info)
+    Win32cr::LibCBridge.call C.DhcpV4RemoveOptionValue(server_ip_address, flags, option_id, policy_name, vendor_name, scope_info), "dhcpsapi.dll"
     {% end %}
   end
 
   def dhcpV4GetAllOptionValues(server_ip_address : Win32cr::Foundation::PWSTR, flags : UInt32, scope_info : Win32cr::NetworkManagement::Dhcp::DHCP_OPTION_SCOPE_INFO*, values : Win32cr::NetworkManagement::Dhcp::DHCP_ALL_OPTION_VALUES_PB**) : UInt32
     {% if !flag?(:docs) %}
-    C.DhcpV4GetAllOptionValues(server_ip_address, flags, scope_info, values)
+    Win32cr::LibCBridge.call C.DhcpV4GetAllOptionValues(server_ip_address, flags, scope_info, values), "dhcpsapi.dll"
     {% end %}
   end
 
   def dhcpV4FailoverCreateRelationship(server_ip_address : Win32cr::Foundation::PWSTR, pRelationship : Win32cr::NetworkManagement::Dhcp::DHCP_FAILOVER_RELATIONSHIP*) : UInt32
     {% if !flag?(:docs) %}
-    C.DhcpV4FailoverCreateRelationship(server_ip_address, pRelationship)
+    Win32cr::LibCBridge.call C.DhcpV4FailoverCreateRelationship(server_ip_address, pRelationship), "dhcpsapi.dll"
     {% end %}
   end
 
   def dhcpV4FailoverSetRelationship(server_ip_address : Win32cr::Foundation::PWSTR, flags : UInt32, pRelationship : Win32cr::NetworkManagement::Dhcp::DHCP_FAILOVER_RELATIONSHIP*) : UInt32
     {% if !flag?(:docs) %}
-    C.DhcpV4FailoverSetRelationship(server_ip_address, flags, pRelationship)
+    Win32cr::LibCBridge.call C.DhcpV4FailoverSetRelationship(server_ip_address, flags, pRelationship), "dhcpsapi.dll"
     {% end %}
   end
 
   def dhcpV4FailoverDeleteRelationship(server_ip_address : Win32cr::Foundation::PWSTR, pRelationshipName : Win32cr::Foundation::PWSTR) : UInt32
     {% if !flag?(:docs) %}
-    C.DhcpV4FailoverDeleteRelationship(server_ip_address, pRelationshipName)
+    Win32cr::LibCBridge.call C.DhcpV4FailoverDeleteRelationship(server_ip_address, pRelationshipName), "dhcpsapi.dll"
     {% end %}
   end
 
   def dhcpV4FailoverGetRelationship(server_ip_address : Win32cr::Foundation::PWSTR, pRelationshipName : Win32cr::Foundation::PWSTR, pRelationship : Win32cr::NetworkManagement::Dhcp::DHCP_FAILOVER_RELATIONSHIP**) : UInt32
     {% if !flag?(:docs) %}
-    C.DhcpV4FailoverGetRelationship(server_ip_address, pRelationshipName, pRelationship)
+    Win32cr::LibCBridge.call C.DhcpV4FailoverGetRelationship(server_ip_address, pRelationshipName, pRelationship), "dhcpsapi.dll"
     {% end %}
   end
 
   def dhcpV4FailoverEnumRelationship(server_ip_address : Win32cr::Foundation::PWSTR, resume_handle : UInt32*, preferred_maximum : UInt32, pRelationship : Win32cr::NetworkManagement::Dhcp::DHCP_FAILOVER_RELATIONSHIP_ARRAY**, relationship_read : UInt32*, relationship_total : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.DhcpV4FailoverEnumRelationship(server_ip_address, resume_handle, preferred_maximum, pRelationship, relationship_read, relationship_total)
+    Win32cr::LibCBridge.call C.DhcpV4FailoverEnumRelationship(server_ip_address, resume_handle, preferred_maximum, pRelationship, relationship_read, relationship_total), "dhcpsapi.dll"
     {% end %}
   end
 
   def dhcpV4FailoverAddScopeToRelationship(server_ip_address : Win32cr::Foundation::PWSTR, pRelationship : Win32cr::NetworkManagement::Dhcp::DHCP_FAILOVER_RELATIONSHIP*) : UInt32
     {% if !flag?(:docs) %}
-    C.DhcpV4FailoverAddScopeToRelationship(server_ip_address, pRelationship)
+    Win32cr::LibCBridge.call C.DhcpV4FailoverAddScopeToRelationship(server_ip_address, pRelationship), "dhcpsapi.dll"
     {% end %}
   end
 
   def dhcpV4FailoverDeleteScopeFromRelationship(server_ip_address : Win32cr::Foundation::PWSTR, pRelationship : Win32cr::NetworkManagement::Dhcp::DHCP_FAILOVER_RELATIONSHIP*) : UInt32
     {% if !flag?(:docs) %}
-    C.DhcpV4FailoverDeleteScopeFromRelationship(server_ip_address, pRelationship)
+    Win32cr::LibCBridge.call C.DhcpV4FailoverDeleteScopeFromRelationship(server_ip_address, pRelationship), "dhcpsapi.dll"
     {% end %}
   end
 
   def dhcpV4FailoverGetScopeRelationship(server_ip_address : Win32cr::Foundation::PWSTR, scope_id : UInt32, pRelationship : Win32cr::NetworkManagement::Dhcp::DHCP_FAILOVER_RELATIONSHIP**) : UInt32
     {% if !flag?(:docs) %}
-    C.DhcpV4FailoverGetScopeRelationship(server_ip_address, scope_id, pRelationship)
+    Win32cr::LibCBridge.call C.DhcpV4FailoverGetScopeRelationship(server_ip_address, scope_id, pRelationship), "dhcpsapi.dll"
     {% end %}
   end
 
   def dhcpV4FailoverGetScopeStatistics(server_ip_address : Win32cr::Foundation::PWSTR, scope_id : UInt32, pStats : Win32cr::NetworkManagement::Dhcp::DHCP_FAILOVER_STATISTICS**) : UInt32
     {% if !flag?(:docs) %}
-    C.DhcpV4FailoverGetScopeStatistics(server_ip_address, scope_id, pStats)
+    Win32cr::LibCBridge.call C.DhcpV4FailoverGetScopeStatistics(server_ip_address, scope_id, pStats), "dhcpsapi.dll"
     {% end %}
   end
 
   def dhcpV4FailoverGetClientInfo(server_ip_address : Win32cr::Foundation::PWSTR, search_info : Win32cr::NetworkManagement::Dhcp::DHCP_SEARCH_INFO*, client_info : Win32cr::NetworkManagement::Dhcp::DHCPV4_FAILOVER_CLIENT_INFO**) : UInt32
     {% if !flag?(:docs) %}
-    C.DhcpV4FailoverGetClientInfo(server_ip_address, search_info, client_info)
+    Win32cr::LibCBridge.call C.DhcpV4FailoverGetClientInfo(server_ip_address, search_info, client_info), "dhcpsapi.dll"
     {% end %}
   end
 
   def dhcpV4FailoverGetSystemTime(server_ip_address : Win32cr::Foundation::PWSTR, pTime : UInt32*, pMaxAllowedDeltaTime : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.DhcpV4FailoverGetSystemTime(server_ip_address, pTime, pMaxAllowedDeltaTime)
+    Win32cr::LibCBridge.call C.DhcpV4FailoverGetSystemTime(server_ip_address, pTime, pMaxAllowedDeltaTime), "dhcpsapi.dll"
     {% end %}
   end
 
   def dhcpV4FailoverGetAddressStatus(server_ip_address : Win32cr::Foundation::PWSTR, subnet_address : UInt32, pStatus : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.DhcpV4FailoverGetAddressStatus(server_ip_address, subnet_address, pStatus)
+    Win32cr::LibCBridge.call C.DhcpV4FailoverGetAddressStatus(server_ip_address, subnet_address, pStatus), "dhcpsapi.dll"
     {% end %}
   end
 
   def dhcpV4FailoverTriggerAddrAllocation(server_ip_address : Win32cr::Foundation::PWSTR, pFailRelName : Win32cr::Foundation::PWSTR) : UInt32
     {% if !flag?(:docs) %}
-    C.DhcpV4FailoverTriggerAddrAllocation(server_ip_address, pFailRelName)
+    Win32cr::LibCBridge.call C.DhcpV4FailoverTriggerAddrAllocation(server_ip_address, pFailRelName), "dhcpsapi.dll"
     {% end %}
   end
 
   def dhcpHlprCreateV4Policy(policy_name : Win32cr::Foundation::PWSTR, fGlobalPolicy : Win32cr::Foundation::BOOL, subnet : UInt32, processing_order : UInt32, root_operator : Win32cr::NetworkManagement::Dhcp::DHCP_POL_LOGIC_OPER, description : Win32cr::Foundation::PWSTR, enabled : Win32cr::Foundation::BOOL, policy : Win32cr::NetworkManagement::Dhcp::DHCP_POLICY**) : UInt32
     {% if !flag?(:docs) %}
-    C.DhcpHlprCreateV4Policy(policy_name, fGlobalPolicy, subnet, processing_order, root_operator, description, enabled, policy)
+    Win32cr::LibCBridge.call C.DhcpHlprCreateV4Policy(policy_name, fGlobalPolicy, subnet, processing_order, root_operator, description, enabled, policy), "dhcpsapi.dll"
     {% end %}
   end
 
   def dhcpHlprCreateV4PolicyEx(policy_name : Win32cr::Foundation::PWSTR, fGlobalPolicy : Win32cr::Foundation::BOOL, subnet : UInt32, processing_order : UInt32, root_operator : Win32cr::NetworkManagement::Dhcp::DHCP_POL_LOGIC_OPER, description : Win32cr::Foundation::PWSTR, enabled : Win32cr::Foundation::BOOL, policy : Win32cr::NetworkManagement::Dhcp::DHCP_POLICY_EX**) : UInt32
     {% if !flag?(:docs) %}
-    C.DhcpHlprCreateV4PolicyEx(policy_name, fGlobalPolicy, subnet, processing_order, root_operator, description, enabled, policy)
+    Win32cr::LibCBridge.call C.DhcpHlprCreateV4PolicyEx(policy_name, fGlobalPolicy, subnet, processing_order, root_operator, description, enabled, policy), "dhcpsapi.dll"
     {% end %}
   end
 
   def dhcpHlprAddV4PolicyExpr(policy : Win32cr::NetworkManagement::Dhcp::DHCP_POLICY*, parent_expr : UInt32, operator : Win32cr::NetworkManagement::Dhcp::DHCP_POL_LOGIC_OPER, expr_index : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.DhcpHlprAddV4PolicyExpr(policy, parent_expr, operator, expr_index)
+    Win32cr::LibCBridge.call C.DhcpHlprAddV4PolicyExpr(policy, parent_expr, operator, expr_index), "dhcpsapi.dll"
     {% end %}
   end
 
   def dhcpHlprAddV4PolicyCondition(policy : Win32cr::NetworkManagement::Dhcp::DHCP_POLICY*, parent_expr : UInt32, type__ : Win32cr::NetworkManagement::Dhcp::DHCP_POL_ATTR_TYPE, option_id : UInt32, sub_option_id : UInt32, vendor_name : Win32cr::Foundation::PWSTR, operator : Win32cr::NetworkManagement::Dhcp::DHCP_POL_COMPARATOR, value : UInt8*, value_length : UInt32, condition_index : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.DhcpHlprAddV4PolicyCondition(policy, parent_expr, type__, option_id, sub_option_id, vendor_name, operator, value, value_length, condition_index)
+    Win32cr::LibCBridge.call C.DhcpHlprAddV4PolicyCondition(policy, parent_expr, type__, option_id, sub_option_id, vendor_name, operator, value, value_length, condition_index), "dhcpsapi.dll"
     {% end %}
   end
 
   def dhcpHlprAddV4PolicyRange(policy : Win32cr::NetworkManagement::Dhcp::DHCP_POLICY*, range : Win32cr::NetworkManagement::Dhcp::DHCP_IP_RANGE*) : UInt32
     {% if !flag?(:docs) %}
-    C.DhcpHlprAddV4PolicyRange(policy, range)
+    Win32cr::LibCBridge.call C.DhcpHlprAddV4PolicyRange(policy, range), "dhcpsapi.dll"
     {% end %}
   end
 
   def dhcpHlprResetV4PolicyExpr(policy : Win32cr::NetworkManagement::Dhcp::DHCP_POLICY*) : UInt32
     {% if !flag?(:docs) %}
-    C.DhcpHlprResetV4PolicyExpr(policy)
+    Win32cr::LibCBridge.call C.DhcpHlprResetV4PolicyExpr(policy), "dhcpsapi.dll"
     {% end %}
   end
 
   def dhcpHlprModifyV4PolicyExpr(policy : Win32cr::NetworkManagement::Dhcp::DHCP_POLICY*, operator : Win32cr::NetworkManagement::Dhcp::DHCP_POL_LOGIC_OPER) : UInt32
     {% if !flag?(:docs) %}
-    C.DhcpHlprModifyV4PolicyExpr(policy, operator)
+    Win32cr::LibCBridge.call C.DhcpHlprModifyV4PolicyExpr(policy, operator), "dhcpsapi.dll"
     {% end %}
   end
 
   def dhcpHlprFreeV4Policy(policy : Win32cr::NetworkManagement::Dhcp::DHCP_POLICY*) : Void
     {% if !flag?(:docs) %}
-    C.DhcpHlprFreeV4Policy(policy)
+    Win32cr::LibCBridge.call C.DhcpHlprFreeV4Policy(policy), "dhcpsapi.dll"
     {% end %}
   end
 
   def dhcpHlprFreeV4PolicyArray(policy_array : Win32cr::NetworkManagement::Dhcp::DHCP_POLICY_ARRAY*) : Void
     {% if !flag?(:docs) %}
-    C.DhcpHlprFreeV4PolicyArray(policy_array)
+    Win32cr::LibCBridge.call C.DhcpHlprFreeV4PolicyArray(policy_array), "dhcpsapi.dll"
     {% end %}
   end
 
   def dhcpHlprFreeV4PolicyEx(policy_ex : Win32cr::NetworkManagement::Dhcp::DHCP_POLICY_EX*) : Void
     {% if !flag?(:docs) %}
-    C.DhcpHlprFreeV4PolicyEx(policy_ex)
+    Win32cr::LibCBridge.call C.DhcpHlprFreeV4PolicyEx(policy_ex), "dhcpsapi.dll"
     {% end %}
   end
 
   def dhcpHlprFreeV4PolicyExArray(policy_ex_array : Win32cr::NetworkManagement::Dhcp::DHCP_POLICY_EX_ARRAY*) : Void
     {% if !flag?(:docs) %}
-    C.DhcpHlprFreeV4PolicyExArray(policy_ex_array)
+    Win32cr::LibCBridge.call C.DhcpHlprFreeV4PolicyExArray(policy_ex_array), "dhcpsapi.dll"
     {% end %}
   end
 
   def dhcpHlprFreeV4DhcpProperty(property : Win32cr::NetworkManagement::Dhcp::DHCP_PROPERTY*) : Void
     {% if !flag?(:docs) %}
-    C.DhcpHlprFreeV4DhcpProperty(property)
+    Win32cr::LibCBridge.call C.DhcpHlprFreeV4DhcpProperty(property), "dhcpsapi.dll"
     {% end %}
   end
 
   def dhcpHlprFreeV4DhcpPropertyArray(property_array : Win32cr::NetworkManagement::Dhcp::DHCP_PROPERTY_ARRAY*) : Void
     {% if !flag?(:docs) %}
-    C.DhcpHlprFreeV4DhcpPropertyArray(property_array)
+    Win32cr::LibCBridge.call C.DhcpHlprFreeV4DhcpPropertyArray(property_array), "dhcpsapi.dll"
     {% end %}
   end
 
   def dhcpHlprFindV4DhcpProperty(property_array : Win32cr::NetworkManagement::Dhcp::DHCP_PROPERTY_ARRAY*, id : Win32cr::NetworkManagement::Dhcp::DHCP_PROPERTY_ID, type__ : Win32cr::NetworkManagement::Dhcp::DHCP_PROPERTY_TYPE) : Win32cr::NetworkManagement::Dhcp::DHCP_PROPERTY*
     {% if !flag?(:docs) %}
-    C.DhcpHlprFindV4DhcpProperty(property_array, id, type__)
+    Win32cr::LibCBridge.call C.DhcpHlprFindV4DhcpProperty(property_array, id, type__), "dhcpsapi.dll"
     {% end %}
   end
 
   def dhcpHlprIsV4PolicySingleUC(policy : Win32cr::NetworkManagement::Dhcp::DHCP_POLICY*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.DhcpHlprIsV4PolicySingleUC(policy)
+    Win32cr::LibCBridge.call C.DhcpHlprIsV4PolicySingleUC(policy), "dhcpsapi.dll"
     {% end %}
   end
 
   def dhcpV4QueryPolicyEnforcement(server_ip_address : Win32cr::Foundation::PWSTR, fGlobalPolicy : Win32cr::Foundation::BOOL, subnet_address : UInt32, enabled : Win32cr::Foundation::BOOL*) : UInt32
     {% if !flag?(:docs) %}
-    C.DhcpV4QueryPolicyEnforcement(server_ip_address, fGlobalPolicy, subnet_address, enabled)
+    Win32cr::LibCBridge.call C.DhcpV4QueryPolicyEnforcement(server_ip_address, fGlobalPolicy, subnet_address, enabled), "dhcpsapi.dll"
     {% end %}
   end
 
   def dhcpV4SetPolicyEnforcement(server_ip_address : Win32cr::Foundation::PWSTR, fGlobalPolicy : Win32cr::Foundation::BOOL, subnet_address : UInt32, enable : Win32cr::Foundation::BOOL) : UInt32
     {% if !flag?(:docs) %}
-    C.DhcpV4SetPolicyEnforcement(server_ip_address, fGlobalPolicy, subnet_address, enable)
+    Win32cr::LibCBridge.call C.DhcpV4SetPolicyEnforcement(server_ip_address, fGlobalPolicy, subnet_address, enable), "dhcpsapi.dll"
     {% end %}
   end
 
   def dhcpHlprIsV4PolicyWellFormed(pPolicy : Win32cr::NetworkManagement::Dhcp::DHCP_POLICY*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.DhcpHlprIsV4PolicyWellFormed(pPolicy)
+    Win32cr::LibCBridge.call C.DhcpHlprIsV4PolicyWellFormed(pPolicy), "dhcpsapi.dll"
     {% end %}
   end
 
   def dhcpHlprIsV4PolicyValid(pPolicy : Win32cr::NetworkManagement::Dhcp::DHCP_POLICY*) : UInt32
     {% if !flag?(:docs) %}
-    C.DhcpHlprIsV4PolicyValid(pPolicy)
+    Win32cr::LibCBridge.call C.DhcpHlprIsV4PolicyValid(pPolicy), "dhcpsapi.dll"
     {% end %}
   end
 
   def dhcpV4CreatePolicy(server_ip_address : Win32cr::Foundation::PWSTR, pPolicy : Win32cr::NetworkManagement::Dhcp::DHCP_POLICY*) : UInt32
     {% if !flag?(:docs) %}
-    C.DhcpV4CreatePolicy(server_ip_address, pPolicy)
+    Win32cr::LibCBridge.call C.DhcpV4CreatePolicy(server_ip_address, pPolicy), "dhcpsapi.dll"
     {% end %}
   end
 
   def dhcpV4GetPolicy(server_ip_address : Win32cr::Foundation::PWSTR, fGlobalPolicy : Win32cr::Foundation::BOOL, subnet_address : UInt32, policy_name : Win32cr::Foundation::PWSTR, policy : Win32cr::NetworkManagement::Dhcp::DHCP_POLICY**) : UInt32
     {% if !flag?(:docs) %}
-    C.DhcpV4GetPolicy(server_ip_address, fGlobalPolicy, subnet_address, policy_name, policy)
+    Win32cr::LibCBridge.call C.DhcpV4GetPolicy(server_ip_address, fGlobalPolicy, subnet_address, policy_name, policy), "dhcpsapi.dll"
     {% end %}
   end
 
   def dhcpV4SetPolicy(server_ip_address : Win32cr::Foundation::PWSTR, fields_modified : UInt32, fGlobalPolicy : Win32cr::Foundation::BOOL, subnet_address : UInt32, policy_name : Win32cr::Foundation::PWSTR, policy : Win32cr::NetworkManagement::Dhcp::DHCP_POLICY*) : UInt32
     {% if !flag?(:docs) %}
-    C.DhcpV4SetPolicy(server_ip_address, fields_modified, fGlobalPolicy, subnet_address, policy_name, policy)
+    Win32cr::LibCBridge.call C.DhcpV4SetPolicy(server_ip_address, fields_modified, fGlobalPolicy, subnet_address, policy_name, policy), "dhcpsapi.dll"
     {% end %}
   end
 
   def dhcpV4DeletePolicy(server_ip_address : Win32cr::Foundation::PWSTR, fGlobalPolicy : Win32cr::Foundation::BOOL, subnet_address : UInt32, policy_name : Win32cr::Foundation::PWSTR) : UInt32
     {% if !flag?(:docs) %}
-    C.DhcpV4DeletePolicy(server_ip_address, fGlobalPolicy, subnet_address, policy_name)
+    Win32cr::LibCBridge.call C.DhcpV4DeletePolicy(server_ip_address, fGlobalPolicy, subnet_address, policy_name), "dhcpsapi.dll"
     {% end %}
   end
 
   def dhcpV4EnumPolicies(server_ip_address : Win32cr::Foundation::PWSTR, resume_handle : UInt32*, preferred_maximum : UInt32, fGlobalPolicy : Win32cr::Foundation::BOOL, subnet_address : UInt32, enum_info : Win32cr::NetworkManagement::Dhcp::DHCP_POLICY_ARRAY**, elements_read : UInt32*, elements_total : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.DhcpV4EnumPolicies(server_ip_address, resume_handle, preferred_maximum, fGlobalPolicy, subnet_address, enum_info, elements_read, elements_total)
+    Win32cr::LibCBridge.call C.DhcpV4EnumPolicies(server_ip_address, resume_handle, preferred_maximum, fGlobalPolicy, subnet_address, enum_info, elements_read, elements_total), "dhcpsapi.dll"
     {% end %}
   end
 
   def dhcpV4AddPolicyRange(server_ip_address : Win32cr::Foundation::PWSTR, subnet_address : UInt32, policy_name : Win32cr::Foundation::PWSTR, range : Win32cr::NetworkManagement::Dhcp::DHCP_IP_RANGE*) : UInt32
     {% if !flag?(:docs) %}
-    C.DhcpV4AddPolicyRange(server_ip_address, subnet_address, policy_name, range)
+    Win32cr::LibCBridge.call C.DhcpV4AddPolicyRange(server_ip_address, subnet_address, policy_name, range), "dhcpsapi.dll"
     {% end %}
   end
 
   def dhcpV4RemovePolicyRange(server_ip_address : Win32cr::Foundation::PWSTR, subnet_address : UInt32, policy_name : Win32cr::Foundation::PWSTR, range : Win32cr::NetworkManagement::Dhcp::DHCP_IP_RANGE*) : UInt32
     {% if !flag?(:docs) %}
-    C.DhcpV4RemovePolicyRange(server_ip_address, subnet_address, policy_name, range)
+    Win32cr::LibCBridge.call C.DhcpV4RemovePolicyRange(server_ip_address, subnet_address, policy_name, range), "dhcpsapi.dll"
     {% end %}
   end
 
   def dhcpV6SetStatelessStoreParams(server_ip_address : Win32cr::Foundation::PWSTR, fServerLevel : Win32cr::Foundation::BOOL, subnet_address : Win32cr::NetworkManagement::Dhcp::DHCP_IPV6_ADDRESS, field_modified : UInt32, params : Win32cr::NetworkManagement::Dhcp::DHCPV6_STATELESS_PARAMS*) : UInt32
     {% if !flag?(:docs) %}
-    C.DhcpV6SetStatelessStoreParams(server_ip_address, fServerLevel, subnet_address, field_modified, params)
+    Win32cr::LibCBridge.call C.DhcpV6SetStatelessStoreParams(server_ip_address, fServerLevel, subnet_address, field_modified, params), "dhcpsapi.dll"
     {% end %}
   end
 
   def dhcpV6GetStatelessStoreParams(server_ip_address : Win32cr::Foundation::PWSTR, fServerLevel : Win32cr::Foundation::BOOL, subnet_address : Win32cr::NetworkManagement::Dhcp::DHCP_IPV6_ADDRESS, params : Win32cr::NetworkManagement::Dhcp::DHCPV6_STATELESS_PARAMS**) : UInt32
     {% if !flag?(:docs) %}
-    C.DhcpV6GetStatelessStoreParams(server_ip_address, fServerLevel, subnet_address, params)
+    Win32cr::LibCBridge.call C.DhcpV6GetStatelessStoreParams(server_ip_address, fServerLevel, subnet_address, params), "dhcpsapi.dll"
     {% end %}
   end
 
   def dhcpV6GetStatelessStatistics(server_ip_address : Win32cr::Foundation::PWSTR, stateless_stats : Win32cr::NetworkManagement::Dhcp::DHCPV6_STATELESS_STATS**) : UInt32
     {% if !flag?(:docs) %}
-    C.DhcpV6GetStatelessStatistics(server_ip_address, stateless_stats)
+    Win32cr::LibCBridge.call C.DhcpV6GetStatelessStatistics(server_ip_address, stateless_stats), "dhcpsapi.dll"
     {% end %}
   end
 
   def dhcpV4CreateClientInfo(server_ip_address : Win32cr::Foundation::PWSTR, client_info : Win32cr::NetworkManagement::Dhcp::DHCP_CLIENT_INFO_PB*) : UInt32
     {% if !flag?(:docs) %}
-    C.DhcpV4CreateClientInfo(server_ip_address, client_info)
+    Win32cr::LibCBridge.call C.DhcpV4CreateClientInfo(server_ip_address, client_info), "dhcpsapi.dll"
     {% end %}
   end
 
   def dhcpV4EnumSubnetClients(server_ip_address : Win32cr::Foundation::PWSTR, subnet_address : UInt32, resume_handle : UInt32*, preferred_maximum : UInt32, client_info : Win32cr::NetworkManagement::Dhcp::DHCP_CLIENT_INFO_PB_ARRAY**, clients_read : UInt32*, clients_total : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.DhcpV4EnumSubnetClients(server_ip_address, subnet_address, resume_handle, preferred_maximum, client_info, clients_read, clients_total)
+    Win32cr::LibCBridge.call C.DhcpV4EnumSubnetClients(server_ip_address, subnet_address, resume_handle, preferred_maximum, client_info, clients_read, clients_total), "dhcpsapi.dll"
     {% end %}
   end
 
   def dhcpV4GetClientInfo(server_ip_address : Win32cr::Foundation::PWSTR, search_info : Win32cr::NetworkManagement::Dhcp::DHCP_SEARCH_INFO*, client_info : Win32cr::NetworkManagement::Dhcp::DHCP_CLIENT_INFO_PB**) : UInt32
     {% if !flag?(:docs) %}
-    C.DhcpV4GetClientInfo(server_ip_address, search_info, client_info)
+    Win32cr::LibCBridge.call C.DhcpV4GetClientInfo(server_ip_address, search_info, client_info), "dhcpsapi.dll"
     {% end %}
   end
 
   def dhcpV6CreateClientInfo(server_ip_address : Win32cr::Foundation::PWSTR, client_info : Win32cr::NetworkManagement::Dhcp::DHCP_CLIENT_INFO_V6*) : UInt32
     {% if !flag?(:docs) %}
-    C.DhcpV6CreateClientInfo(server_ip_address, client_info)
+    Win32cr::LibCBridge.call C.DhcpV6CreateClientInfo(server_ip_address, client_info), "dhcpsapi.dll"
     {% end %}
   end
 
   def dhcpV4GetFreeIPAddress(server_ip_address : Win32cr::Foundation::PWSTR, scope_id : UInt32, start_ip : UInt32, end_ip : UInt32, num_free_addr_req : UInt32, ip_addr_list : Win32cr::NetworkManagement::Dhcp::DHCP_IP_ARRAY**) : UInt32
     {% if !flag?(:docs) %}
-    C.DhcpV4GetFreeIPAddress(server_ip_address, scope_id, start_ip, end_ip, num_free_addr_req, ip_addr_list)
+    Win32cr::LibCBridge.call C.DhcpV4GetFreeIPAddress(server_ip_address, scope_id, start_ip, end_ip, num_free_addr_req, ip_addr_list), "dhcpsapi.dll"
     {% end %}
   end
 
   def dhcpV6GetFreeIPAddress(server_ip_address : Win32cr::Foundation::PWSTR, scope_id : Win32cr::NetworkManagement::Dhcp::DHCP_IPV6_ADDRESS, start_ip : Win32cr::NetworkManagement::Dhcp::DHCP_IPV6_ADDRESS, end_ip : Win32cr::NetworkManagement::Dhcp::DHCP_IPV6_ADDRESS, num_free_addr_req : UInt32, ip_addr_list : Win32cr::NetworkManagement::Dhcp::DHCPV6_IP_ARRAY**) : UInt32
     {% if !flag?(:docs) %}
-    C.DhcpV6GetFreeIPAddress(server_ip_address, scope_id, start_ip, end_ip, num_free_addr_req, ip_addr_list)
+    Win32cr::LibCBridge.call C.DhcpV6GetFreeIPAddress(server_ip_address, scope_id, start_ip, end_ip, num_free_addr_req, ip_addr_list), "dhcpsapi.dll"
     {% end %}
   end
 
   def dhcpV4CreateClientInfoEx(server_ip_address : Win32cr::Foundation::PWSTR, client_info : Win32cr::NetworkManagement::Dhcp::DHCP_CLIENT_INFO_EX*) : UInt32
     {% if !flag?(:docs) %}
-    C.DhcpV4CreateClientInfoEx(server_ip_address, client_info)
+    Win32cr::LibCBridge.call C.DhcpV4CreateClientInfoEx(server_ip_address, client_info), "dhcpsapi.dll"
     {% end %}
   end
 
   def dhcpV4EnumSubnetClientsEx(server_ip_address : Win32cr::Foundation::PWSTR, subnet_address : UInt32, resume_handle : UInt32*, preferred_maximum : UInt32, client_info : Win32cr::NetworkManagement::Dhcp::DHCP_CLIENT_INFO_EX_ARRAY**, clients_read : UInt32*, clients_total : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.DhcpV4EnumSubnetClientsEx(server_ip_address, subnet_address, resume_handle, preferred_maximum, client_info, clients_read, clients_total)
+    Win32cr::LibCBridge.call C.DhcpV4EnumSubnetClientsEx(server_ip_address, subnet_address, resume_handle, preferred_maximum, client_info, clients_read, clients_total), "dhcpsapi.dll"
     {% end %}
   end
 
   def dhcpV4GetClientInfoEx(server_ip_address : Win32cr::Foundation::PWSTR, search_info : Win32cr::NetworkManagement::Dhcp::DHCP_SEARCH_INFO*, client_info : Win32cr::NetworkManagement::Dhcp::DHCP_CLIENT_INFO_EX**) : UInt32
     {% if !flag?(:docs) %}
-    C.DhcpV4GetClientInfoEx(server_ip_address, search_info, client_info)
+    Win32cr::LibCBridge.call C.DhcpV4GetClientInfoEx(server_ip_address, search_info, client_info), "dhcpsapi.dll"
     {% end %}
   end
 
   def dhcpV4CreatePolicyEx(server_ip_address : Win32cr::Foundation::PWSTR, policy_ex : Win32cr::NetworkManagement::Dhcp::DHCP_POLICY_EX*) : UInt32
     {% if !flag?(:docs) %}
-    C.DhcpV4CreatePolicyEx(server_ip_address, policy_ex)
+    Win32cr::LibCBridge.call C.DhcpV4CreatePolicyEx(server_ip_address, policy_ex), "dhcpsapi.dll"
     {% end %}
   end
 
   def dhcpV4GetPolicyEx(server_ip_address : Win32cr::Foundation::PWSTR, global_policy : Win32cr::Foundation::BOOL, subnet_address : UInt32, policy_name : Win32cr::Foundation::PWSTR, policy : Win32cr::NetworkManagement::Dhcp::DHCP_POLICY_EX**) : UInt32
     {% if !flag?(:docs) %}
-    C.DhcpV4GetPolicyEx(server_ip_address, global_policy, subnet_address, policy_name, policy)
+    Win32cr::LibCBridge.call C.DhcpV4GetPolicyEx(server_ip_address, global_policy, subnet_address, policy_name, policy), "dhcpsapi.dll"
     {% end %}
   end
 
   def dhcpV4SetPolicyEx(server_ip_address : Win32cr::Foundation::PWSTR, fields_modified : UInt32, global_policy : Win32cr::Foundation::BOOL, subnet_address : UInt32, policy_name : Win32cr::Foundation::PWSTR, policy : Win32cr::NetworkManagement::Dhcp::DHCP_POLICY_EX*) : UInt32
     {% if !flag?(:docs) %}
-    C.DhcpV4SetPolicyEx(server_ip_address, fields_modified, global_policy, subnet_address, policy_name, policy)
+    Win32cr::LibCBridge.call C.DhcpV4SetPolicyEx(server_ip_address, fields_modified, global_policy, subnet_address, policy_name, policy), "dhcpsapi.dll"
     {% end %}
   end
 
   def dhcpV4EnumPoliciesEx(server_ip_address : Win32cr::Foundation::PWSTR, resume_handle : UInt32*, preferred_maximum : UInt32, global_policy : Win32cr::Foundation::BOOL, subnet_address : UInt32, enum_info : Win32cr::NetworkManagement::Dhcp::DHCP_POLICY_EX_ARRAY**, elements_read : UInt32*, elements_total : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.DhcpV4EnumPoliciesEx(server_ip_address, resume_handle, preferred_maximum, global_policy, subnet_address, enum_info, elements_read, elements_total)
+    Win32cr::LibCBridge.call C.DhcpV4EnumPoliciesEx(server_ip_address, resume_handle, preferred_maximum, global_policy, subnet_address, enum_info, elements_read, elements_total), "dhcpsapi.dll"
     {% end %}
   end
 

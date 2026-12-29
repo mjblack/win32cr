@@ -5666,499 +5666,499 @@ module Win32cr::Security::Authorization
 
   def authzAccessCheck(flags : Win32cr::Security::Authorization::AUTHZ_ACCESS_CHECK_FLAGS, hAuthzClientContext : Win32cr::Security::Authorization::AUTHZ_CLIENT_CONTEXT_HANDLE, pRequest : Win32cr::Security::Authorization::AUTHZ_ACCESS_REQUEST*, hAuditEvent : Win32cr::Security::Authorization::AUTHZ_AUDIT_EVENT_HANDLE, pSecurityDescriptor : Win32cr::Security::PSECURITY_DESCRIPTOR, optional_security_descriptor_array : Win32cr::Security::PSECURITY_DESCRIPTOR*, optional_security_descriptor_count : UInt32, pReply : Win32cr::Security::Authorization::AUTHZ_ACCESS_REPLY*, phAccessCheckResults : Win32cr::Security::Authorization::AUTHZ_ACCESS_CHECK_RESULTS_HANDLE*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.AuthzAccessCheck(flags, hAuthzClientContext, pRequest, hAuditEvent, pSecurityDescriptor, optional_security_descriptor_array, optional_security_descriptor_count, pReply, phAccessCheckResults)
+    Win32cr::LibCBridge.call C.AuthzAccessCheck(flags, hAuthzClientContext, pRequest, hAuditEvent, pSecurityDescriptor, optional_security_descriptor_array, optional_security_descriptor_count, pReply, phAccessCheckResults), "authz.dll"
     {% end %}
   end
 
   def authzCachedAccessCheck(flags : UInt32, hAccessCheckResults : Win32cr::Security::Authorization::AUTHZ_ACCESS_CHECK_RESULTS_HANDLE, pRequest : Win32cr::Security::Authorization::AUTHZ_ACCESS_REQUEST*, hAuditEvent : Win32cr::Security::Authorization::AUTHZ_AUDIT_EVENT_HANDLE, pReply : Win32cr::Security::Authorization::AUTHZ_ACCESS_REPLY*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.AuthzCachedAccessCheck(flags, hAccessCheckResults, pRequest, hAuditEvent, pReply)
+    Win32cr::LibCBridge.call C.AuthzCachedAccessCheck(flags, hAccessCheckResults, pRequest, hAuditEvent, pReply), "authz.dll"
     {% end %}
   end
 
   def authzOpenObjectAudit(flags : UInt32, hAuthzClientContext : Win32cr::Security::Authorization::AUTHZ_CLIENT_CONTEXT_HANDLE, pRequest : Win32cr::Security::Authorization::AUTHZ_ACCESS_REQUEST*, hAuditEvent : Win32cr::Security::Authorization::AUTHZ_AUDIT_EVENT_HANDLE, pSecurityDescriptor : Win32cr::Security::PSECURITY_DESCRIPTOR, optional_security_descriptor_array : Win32cr::Security::PSECURITY_DESCRIPTOR*, optional_security_descriptor_count : UInt32, pReply : Win32cr::Security::Authorization::AUTHZ_ACCESS_REPLY*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.AuthzOpenObjectAudit(flags, hAuthzClientContext, pRequest, hAuditEvent, pSecurityDescriptor, optional_security_descriptor_array, optional_security_descriptor_count, pReply)
+    Win32cr::LibCBridge.call C.AuthzOpenObjectAudit(flags, hAuthzClientContext, pRequest, hAuditEvent, pSecurityDescriptor, optional_security_descriptor_array, optional_security_descriptor_count, pReply), "authz.dll"
     {% end %}
   end
 
   def authzFreeHandle(hAccessCheckResults : Win32cr::Security::Authorization::AUTHZ_ACCESS_CHECK_RESULTS_HANDLE) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.AuthzFreeHandle(hAccessCheckResults)
+    Win32cr::LibCBridge.call C.AuthzFreeHandle(hAccessCheckResults), "authz.dll"
     {% end %}
   end
 
   def authzInitializeResourceManager(flags : UInt32, pfnDynamicAccessCheck : Win32cr::Security::Authorization::PFN_AUTHZ_DYNAMIC_ACCESS_CHECK, pfnComputeDynamicGroups : Win32cr::Security::Authorization::PFN_AUTHZ_COMPUTE_DYNAMIC_GROUPS, pfnFreeDynamicGroups : Win32cr::Security::Authorization::PFN_AUTHZ_FREE_DYNAMIC_GROUPS, szResourceManagerName : Win32cr::Foundation::PWSTR, phAuthzResourceManager : Win32cr::Security::Authorization::AUTHZ_RESOURCE_MANAGER_HANDLE*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.AuthzInitializeResourceManager(flags, pfnDynamicAccessCheck, pfnComputeDynamicGroups, pfnFreeDynamicGroups, szResourceManagerName, phAuthzResourceManager)
+    Win32cr::LibCBridge.call C.AuthzInitializeResourceManager(flags, pfnDynamicAccessCheck, pfnComputeDynamicGroups, pfnFreeDynamicGroups, szResourceManagerName, phAuthzResourceManager), "authz.dll"
     {% end %}
   end
 
   def authzInitializeResourceManagerEx(flags : Win32cr::Security::Authorization::AUTHZ_RESOURCE_MANAGER_FLAGS, pAuthzInitInfo : Win32cr::Security::Authorization::AUTHZ_INIT_INFO*, phAuthzResourceManager : Win32cr::Security::Authorization::AUTHZ_RESOURCE_MANAGER_HANDLE*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.AuthzInitializeResourceManagerEx(flags, pAuthzInitInfo, phAuthzResourceManager)
+    Win32cr::LibCBridge.call C.AuthzInitializeResourceManagerEx(flags, pAuthzInitInfo, phAuthzResourceManager), "authz.dll"
     {% end %}
   end
 
   def authzInitializeRemoteResourceManager(pRpcInitInfo : Win32cr::Security::Authorization::AUTHZ_RPC_INIT_INFO_CLIENT*, phAuthzResourceManager : Win32cr::Security::Authorization::AUTHZ_RESOURCE_MANAGER_HANDLE*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.AuthzInitializeRemoteResourceManager(pRpcInitInfo, phAuthzResourceManager)
+    Win32cr::LibCBridge.call C.AuthzInitializeRemoteResourceManager(pRpcInitInfo, phAuthzResourceManager), "authz.dll"
     {% end %}
   end
 
   def authzFreeResourceManager(hAuthzResourceManager : Win32cr::Security::Authorization::AUTHZ_RESOURCE_MANAGER_HANDLE) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.AuthzFreeResourceManager(hAuthzResourceManager)
+    Win32cr::LibCBridge.call C.AuthzFreeResourceManager(hAuthzResourceManager), "authz.dll"
     {% end %}
   end
 
   def authzInitializeContextFromToken(flags : UInt32, token_handle : Win32cr::Foundation::HANDLE, hAuthzResourceManager : Win32cr::Security::Authorization::AUTHZ_RESOURCE_MANAGER_HANDLE, pExpirationTime : Int64*, identifier : Win32cr::Foundation::LUID, dynamic_group_args : Void*, phAuthzClientContext : Win32cr::Security::Authorization::AUTHZ_CLIENT_CONTEXT_HANDLE*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.AuthzInitializeContextFromToken(flags, token_handle, hAuthzResourceManager, pExpirationTime, identifier, dynamic_group_args, phAuthzClientContext)
+    Win32cr::LibCBridge.call C.AuthzInitializeContextFromToken(flags, token_handle, hAuthzResourceManager, pExpirationTime, identifier, dynamic_group_args, phAuthzClientContext), "authz.dll"
     {% end %}
   end
 
   def authzInitializeContextFromSid(flags : UInt32, user_sid : Win32cr::Security::PSID, hAuthzResourceManager : Win32cr::Security::Authorization::AUTHZ_RESOURCE_MANAGER_HANDLE, pExpirationTime : Int64*, identifier : Win32cr::Foundation::LUID, dynamic_group_args : Void*, phAuthzClientContext : Win32cr::Security::Authorization::AUTHZ_CLIENT_CONTEXT_HANDLE*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.AuthzInitializeContextFromSid(flags, user_sid, hAuthzResourceManager, pExpirationTime, identifier, dynamic_group_args, phAuthzClientContext)
+    Win32cr::LibCBridge.call C.AuthzInitializeContextFromSid(flags, user_sid, hAuthzResourceManager, pExpirationTime, identifier, dynamic_group_args, phAuthzClientContext), "authz.dll"
     {% end %}
   end
 
   def authzInitializeContextFromAuthzContext(flags : UInt32, hAuthzClientContext : Win32cr::Security::Authorization::AUTHZ_CLIENT_CONTEXT_HANDLE, pExpirationTime : Int64*, identifier : Win32cr::Foundation::LUID, dynamic_group_args : Void*, phNewAuthzClientContext : Win32cr::Security::Authorization::AUTHZ_CLIENT_CONTEXT_HANDLE*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.AuthzInitializeContextFromAuthzContext(flags, hAuthzClientContext, pExpirationTime, identifier, dynamic_group_args, phNewAuthzClientContext)
+    Win32cr::LibCBridge.call C.AuthzInitializeContextFromAuthzContext(flags, hAuthzClientContext, pExpirationTime, identifier, dynamic_group_args, phNewAuthzClientContext), "authz.dll"
     {% end %}
   end
 
   def authzInitializeCompoundContext(user_context : Win32cr::Security::Authorization::AUTHZ_CLIENT_CONTEXT_HANDLE, device_context : Win32cr::Security::Authorization::AUTHZ_CLIENT_CONTEXT_HANDLE, phCompoundContext : Win32cr::Security::Authorization::AUTHZ_CLIENT_CONTEXT_HANDLE*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.AuthzInitializeCompoundContext(user_context, device_context, phCompoundContext)
+    Win32cr::LibCBridge.call C.AuthzInitializeCompoundContext(user_context, device_context, phCompoundContext), "authz.dll"
     {% end %}
   end
 
   def authzAddSidsToContext(hAuthzClientContext : Win32cr::Security::Authorization::AUTHZ_CLIENT_CONTEXT_HANDLE, sids : Win32cr::Security::SID_AND_ATTRIBUTES*, sid_count : UInt32, restricted_sids : Win32cr::Security::SID_AND_ATTRIBUTES*, restricted_sid_count : UInt32, phNewAuthzClientContext : Win32cr::Security::Authorization::AUTHZ_CLIENT_CONTEXT_HANDLE*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.AuthzAddSidsToContext(hAuthzClientContext, sids, sid_count, restricted_sids, restricted_sid_count, phNewAuthzClientContext)
+    Win32cr::LibCBridge.call C.AuthzAddSidsToContext(hAuthzClientContext, sids, sid_count, restricted_sids, restricted_sid_count, phNewAuthzClientContext), "authz.dll"
     {% end %}
   end
 
   def authzModifySecurityAttributes(hAuthzClientContext : Win32cr::Security::Authorization::AUTHZ_CLIENT_CONTEXT_HANDLE, pOperations : Win32cr::Security::Authorization::AUTHZ_SECURITY_ATTRIBUTE_OPERATION*, pAttributes : Win32cr::Security::Authorization::AUTHZ_SECURITY_ATTRIBUTES_INFORMATION*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.AuthzModifySecurityAttributes(hAuthzClientContext, pOperations, pAttributes)
+    Win32cr::LibCBridge.call C.AuthzModifySecurityAttributes(hAuthzClientContext, pOperations, pAttributes), "authz.dll"
     {% end %}
   end
 
   def authzModifyClaims(hAuthzClientContext : Win32cr::Security::Authorization::AUTHZ_CLIENT_CONTEXT_HANDLE, claim_class : Win32cr::Security::Authorization::AUTHZ_CONTEXT_INFORMATION_CLASS, pClaimOperations : Win32cr::Security::Authorization::AUTHZ_SECURITY_ATTRIBUTE_OPERATION*, pClaims : Win32cr::Security::Authorization::AUTHZ_SECURITY_ATTRIBUTES_INFORMATION*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.AuthzModifyClaims(hAuthzClientContext, claim_class, pClaimOperations, pClaims)
+    Win32cr::LibCBridge.call C.AuthzModifyClaims(hAuthzClientContext, claim_class, pClaimOperations, pClaims), "authz.dll"
     {% end %}
   end
 
   def authzModifySids(hAuthzClientContext : Win32cr::Security::Authorization::AUTHZ_CLIENT_CONTEXT_HANDLE, sid_class : Win32cr::Security::Authorization::AUTHZ_CONTEXT_INFORMATION_CLASS, pSidOperations : Win32cr::Security::Authorization::AUTHZ_SID_OPERATION*, pSids : Win32cr::Security::TOKEN_GROUPS*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.AuthzModifySids(hAuthzClientContext, sid_class, pSidOperations, pSids)
+    Win32cr::LibCBridge.call C.AuthzModifySids(hAuthzClientContext, sid_class, pSidOperations, pSids), "authz.dll"
     {% end %}
   end
 
   def authzSetAppContainerInformation(hAuthzClientContext : Win32cr::Security::Authorization::AUTHZ_CLIENT_CONTEXT_HANDLE, pAppContainerSid : Win32cr::Security::PSID, capability_count : UInt32, pCapabilitySids : Win32cr::Security::SID_AND_ATTRIBUTES*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.AuthzSetAppContainerInformation(hAuthzClientContext, pAppContainerSid, capability_count, pCapabilitySids)
+    Win32cr::LibCBridge.call C.AuthzSetAppContainerInformation(hAuthzClientContext, pAppContainerSid, capability_count, pCapabilitySids), "authz.dll"
     {% end %}
   end
 
   def authzGetInformationFromContext(hAuthzClientContext : Win32cr::Security::Authorization::AUTHZ_CLIENT_CONTEXT_HANDLE, info_class : Win32cr::Security::Authorization::AUTHZ_CONTEXT_INFORMATION_CLASS, buffer_size : UInt32, pSizeRequired : UInt32*, buffer : Void*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.AuthzGetInformationFromContext(hAuthzClientContext, info_class, buffer_size, pSizeRequired, buffer)
+    Win32cr::LibCBridge.call C.AuthzGetInformationFromContext(hAuthzClientContext, info_class, buffer_size, pSizeRequired, buffer), "authz.dll"
     {% end %}
   end
 
   def authzFreeContext(hAuthzClientContext : Win32cr::Security::Authorization::AUTHZ_CLIENT_CONTEXT_HANDLE) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.AuthzFreeContext(hAuthzClientContext)
+    Win32cr::LibCBridge.call C.AuthzFreeContext(hAuthzClientContext), "authz.dll"
     {% end %}
   end
 
   def authzInitializeObjectAccessAuditEvent(flags : Win32cr::Security::Authorization::AUTHZ_INITIALIZE_OBJECT_ACCESS_AUDIT_EVENT_FLAGS, hAuditEventType : Win32cr::Security::Authorization::AUTHZ_AUDIT_EVENT_TYPE_HANDLE, szOperationType : Win32cr::Foundation::PWSTR, szObjectType : Win32cr::Foundation::PWSTR, szObjectName : Win32cr::Foundation::PWSTR, szAdditionalInfo : Win32cr::Foundation::PWSTR, phAuditEvent : Win32cr::Security::Authorization::AUTHZ_AUDIT_EVENT_HANDLE*, dwAdditionalParameterCount : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.AuthzInitializeObjectAccessAuditEvent(flags, hAuditEventType, szOperationType, szObjectType, szObjectName, szAdditionalInfo, phAuditEvent, dwAdditionalParameterCount)
+    Win32cr::LibCBridge.call C.AuthzInitializeObjectAccessAuditEvent(flags, hAuditEventType, szOperationType, szObjectType, szObjectName, szAdditionalInfo, phAuditEvent, dwAdditionalParameterCount), "authz.dll"
     {% end %}
   end
 
   def authzInitializeObjectAccessAuditEvent2(flags : UInt32, hAuditEventType : Win32cr::Security::Authorization::AUTHZ_AUDIT_EVENT_TYPE_HANDLE, szOperationType : Win32cr::Foundation::PWSTR, szObjectType : Win32cr::Foundation::PWSTR, szObjectName : Win32cr::Foundation::PWSTR, szAdditionalInfo : Win32cr::Foundation::PWSTR, szAdditionalInfo2 : Win32cr::Foundation::PWSTR, phAuditEvent : Win32cr::Security::Authorization::AUTHZ_AUDIT_EVENT_HANDLE*, dwAdditionalParameterCount : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.AuthzInitializeObjectAccessAuditEvent2(flags, hAuditEventType, szOperationType, szObjectType, szObjectName, szAdditionalInfo, szAdditionalInfo2, phAuditEvent, dwAdditionalParameterCount)
+    Win32cr::LibCBridge.call C.AuthzInitializeObjectAccessAuditEvent2(flags, hAuditEventType, szOperationType, szObjectType, szObjectName, szAdditionalInfo, szAdditionalInfo2, phAuditEvent, dwAdditionalParameterCount), "authz.dll"
     {% end %}
   end
 
   def authzFreeAuditEvent(hAuditEvent : Win32cr::Security::Authorization::AUTHZ_AUDIT_EVENT_HANDLE) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.AuthzFreeAuditEvent(hAuditEvent)
+    Win32cr::LibCBridge.call C.AuthzFreeAuditEvent(hAuditEvent), "authz.dll"
     {% end %}
   end
 
   def authzEvaluateSacl(authz_client_context : Win32cr::Security::Authorization::AUTHZ_CLIENT_CONTEXT_HANDLE, pRequest : Win32cr::Security::Authorization::AUTHZ_ACCESS_REQUEST*, sacl : Win32cr::Security::ACL*, granted_access : UInt32, access_granted : Win32cr::Foundation::BOOL, pbGenerateAudit : Win32cr::Foundation::BOOL*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.AuthzEvaluateSacl(authz_client_context, pRequest, sacl, granted_access, access_granted, pbGenerateAudit)
+    Win32cr::LibCBridge.call C.AuthzEvaluateSacl(authz_client_context, pRequest, sacl, granted_access, access_granted, pbGenerateAudit), "authz.dll"
     {% end %}
   end
 
   def authzInstallSecurityEventSource(dwFlags : UInt32, pRegistration : Win32cr::Security::Authorization::AUTHZ_SOURCE_SCHEMA_REGISTRATION*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.AuthzInstallSecurityEventSource(dwFlags, pRegistration)
+    Win32cr::LibCBridge.call C.AuthzInstallSecurityEventSource(dwFlags, pRegistration), "authz.dll"
     {% end %}
   end
 
   def authzUninstallSecurityEventSource(dwFlags : UInt32, szEventSourceName : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.AuthzUninstallSecurityEventSource(dwFlags, szEventSourceName)
+    Win32cr::LibCBridge.call C.AuthzUninstallSecurityEventSource(dwFlags, szEventSourceName), "authz.dll"
     {% end %}
   end
 
   def authzEnumerateSecurityEventSources(dwFlags : UInt32, buffer : Win32cr::Security::Authorization::AUTHZ_SOURCE_SCHEMA_REGISTRATION*, pdwCount : UInt32*, pdwLength : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.AuthzEnumerateSecurityEventSources(dwFlags, buffer, pdwCount, pdwLength)
+    Win32cr::LibCBridge.call C.AuthzEnumerateSecurityEventSources(dwFlags, buffer, pdwCount, pdwLength), "authz.dll"
     {% end %}
   end
 
   def authzRegisterSecurityEventSource(dwFlags : UInt32, szEventSourceName : Win32cr::Foundation::PWSTR, phEventProvider : Win32cr::Security::Authorization::AUTHZ_SECURITY_EVENT_PROVIDER_HANDLE*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.AuthzRegisterSecurityEventSource(dwFlags, szEventSourceName, phEventProvider)
+    Win32cr::LibCBridge.call C.AuthzRegisterSecurityEventSource(dwFlags, szEventSourceName, phEventProvider), "authz.dll"
     {% end %}
   end
 
   def authzUnregisterSecurityEventSource(dwFlags : UInt32, phEventProvider : Win32cr::Security::Authorization::AUTHZ_SECURITY_EVENT_PROVIDER_HANDLE*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.AuthzUnregisterSecurityEventSource(dwFlags, phEventProvider)
+    Win32cr::LibCBridge.call C.AuthzUnregisterSecurityEventSource(dwFlags, phEventProvider), "authz.dll"
     {% end %}
   end
 
   def authzReportSecurityEvent(dwFlags : UInt32, hEventProvider : Win32cr::Security::Authorization::AUTHZ_SECURITY_EVENT_PROVIDER_HANDLE, dwAuditId : UInt32, pUserSid : Win32cr::Security::PSID, dwCount : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.AuthzReportSecurityEvent(dwFlags, hEventProvider, dwAuditId, pUserSid, dwCount)
+    Win32cr::LibCBridge.call C.AuthzReportSecurityEvent(dwFlags, hEventProvider, dwAuditId, pUserSid, dwCount), "authz.dll"
     {% end %}
   end
 
   def authzReportSecurityEventFromParams(dwFlags : UInt32, hEventProvider : Win32cr::Security::Authorization::AUTHZ_SECURITY_EVENT_PROVIDER_HANDLE, dwAuditId : UInt32, pUserSid : Win32cr::Security::PSID, pParams : Win32cr::Security::Authorization::AUDIT_PARAMS*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.AuthzReportSecurityEventFromParams(dwFlags, hEventProvider, dwAuditId, pUserSid, pParams)
+    Win32cr::LibCBridge.call C.AuthzReportSecurityEventFromParams(dwFlags, hEventProvider, dwAuditId, pUserSid, pParams), "authz.dll"
     {% end %}
   end
 
   def authzRegisterCapChangeNotification(phCapChangeSubscription : Win32cr::Security::Authorization::AUTHZ_CAP_CHANGE_SUBSCRIPTION_HANDLE*, pfnCapChangeCallback : Win32cr::System::Threading::LPTHREAD_START_ROUTINE, pCallbackContext : Void*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.AuthzRegisterCapChangeNotification(phCapChangeSubscription, pfnCapChangeCallback, pCallbackContext)
+    Win32cr::LibCBridge.call C.AuthzRegisterCapChangeNotification(phCapChangeSubscription, pfnCapChangeCallback, pCallbackContext), "authz.dll"
     {% end %}
   end
 
   def authzUnregisterCapChangeNotification(hCapChangeSubscription : Win32cr::Security::Authorization::AUTHZ_CAP_CHANGE_SUBSCRIPTION_HANDLE) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.AuthzUnregisterCapChangeNotification(hCapChangeSubscription)
+    Win32cr::LibCBridge.call C.AuthzUnregisterCapChangeNotification(hCapChangeSubscription), "authz.dll"
     {% end %}
   end
 
   def authzFreeCentralAccessPolicyCache : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.AuthzFreeCentralAccessPolicyCache
+    Win32cr::LibCBridge.call C.AuthzFreeCentralAccessPolicyCache, "authz.dll"
     {% end %}
   end
 
   def setEntriesInAclA(cCountOfExplicitEntries : UInt32, pListOfExplicitEntries : Win32cr::Security::Authorization::EXPLICIT_ACCESS_A*, old_acl : Win32cr::Security::ACL*, new_acl : Win32cr::Security::ACL**) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.SetEntriesInAclA(cCountOfExplicitEntries, pListOfExplicitEntries, old_acl, new_acl)
+    Win32cr::LibCBridge.call C.SetEntriesInAclA(cCountOfExplicitEntries, pListOfExplicitEntries, old_acl, new_acl), "advapi32.dll"
     {% end %}
   end
 
   def setEntriesInAclW(cCountOfExplicitEntries : UInt32, pListOfExplicitEntries : Win32cr::Security::Authorization::EXPLICIT_ACCESS_W*, old_acl : Win32cr::Security::ACL*, new_acl : Win32cr::Security::ACL**) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.SetEntriesInAclW(cCountOfExplicitEntries, pListOfExplicitEntries, old_acl, new_acl)
+    Win32cr::LibCBridge.call C.SetEntriesInAclW(cCountOfExplicitEntries, pListOfExplicitEntries, old_acl, new_acl), "advapi32.dll"
     {% end %}
   end
 
   def getExplicitEntriesFromAclA(pacl : Win32cr::Security::ACL*, pcCountOfExplicitEntries : UInt32*, pListOfExplicitEntries : Win32cr::Security::Authorization::EXPLICIT_ACCESS_A**) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.GetExplicitEntriesFromAclA(pacl, pcCountOfExplicitEntries, pListOfExplicitEntries)
+    Win32cr::LibCBridge.call C.GetExplicitEntriesFromAclA(pacl, pcCountOfExplicitEntries, pListOfExplicitEntries), "advapi32.dll"
     {% end %}
   end
 
   def getExplicitEntriesFromAclW(pacl : Win32cr::Security::ACL*, pcCountOfExplicitEntries : UInt32*, pListOfExplicitEntries : Win32cr::Security::Authorization::EXPLICIT_ACCESS_W**) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.GetExplicitEntriesFromAclW(pacl, pcCountOfExplicitEntries, pListOfExplicitEntries)
+    Win32cr::LibCBridge.call C.GetExplicitEntriesFromAclW(pacl, pcCountOfExplicitEntries, pListOfExplicitEntries), "advapi32.dll"
     {% end %}
   end
 
   def getEffectiveRightsFromAclA(pacl : Win32cr::Security::ACL*, pTrustee : Win32cr::Security::Authorization::TRUSTEE_A*, pAccessRights : UInt32*) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.GetEffectiveRightsFromAclA(pacl, pTrustee, pAccessRights)
+    Win32cr::LibCBridge.call C.GetEffectiveRightsFromAclA(pacl, pTrustee, pAccessRights), "advapi32.dll"
     {% end %}
   end
 
   def getEffectiveRightsFromAclW(pacl : Win32cr::Security::ACL*, pTrustee : Win32cr::Security::Authorization::TRUSTEE_W*, pAccessRights : UInt32*) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.GetEffectiveRightsFromAclW(pacl, pTrustee, pAccessRights)
+    Win32cr::LibCBridge.call C.GetEffectiveRightsFromAclW(pacl, pTrustee, pAccessRights), "advapi32.dll"
     {% end %}
   end
 
   def getAuditedPermissionsFromAclA(pacl : Win32cr::Security::ACL*, pTrustee : Win32cr::Security::Authorization::TRUSTEE_A*, pSuccessfulAuditedRights : UInt32*, pFailedAuditRights : UInt32*) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.GetAuditedPermissionsFromAclA(pacl, pTrustee, pSuccessfulAuditedRights, pFailedAuditRights)
+    Win32cr::LibCBridge.call C.GetAuditedPermissionsFromAclA(pacl, pTrustee, pSuccessfulAuditedRights, pFailedAuditRights), "advapi32.dll"
     {% end %}
   end
 
   def getAuditedPermissionsFromAclW(pacl : Win32cr::Security::ACL*, pTrustee : Win32cr::Security::Authorization::TRUSTEE_W*, pSuccessfulAuditedRights : UInt32*, pFailedAuditRights : UInt32*) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.GetAuditedPermissionsFromAclW(pacl, pTrustee, pSuccessfulAuditedRights, pFailedAuditRights)
+    Win32cr::LibCBridge.call C.GetAuditedPermissionsFromAclW(pacl, pTrustee, pSuccessfulAuditedRights, pFailedAuditRights), "advapi32.dll"
     {% end %}
   end
 
   def getNamedSecurityInfoA(pObjectName : Win32cr::Foundation::PSTR, object_type : Win32cr::Security::Authorization::SE_OBJECT_TYPE, security_info : Win32cr::Security::OBJECT_SECURITY_INFORMATION, ppsidOwner : Win32cr::Security::PSID*, ppsidGroup : Win32cr::Security::PSID*, ppDacl : Win32cr::Security::ACL**, ppSacl : Win32cr::Security::ACL**, ppSecurityDescriptor : Win32cr::Security::PSECURITY_DESCRIPTOR*) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.GetNamedSecurityInfoA(pObjectName, object_type, security_info, ppsidOwner, ppsidGroup, ppDacl, ppSacl, ppSecurityDescriptor)
+    Win32cr::LibCBridge.call C.GetNamedSecurityInfoA(pObjectName, object_type, security_info, ppsidOwner, ppsidGroup, ppDacl, ppSacl, ppSecurityDescriptor), "advapi32.dll"
     {% end %}
   end
 
   def getNamedSecurityInfoW(pObjectName : Win32cr::Foundation::PWSTR, object_type : Win32cr::Security::Authorization::SE_OBJECT_TYPE, security_info : Win32cr::Security::OBJECT_SECURITY_INFORMATION, ppsidOwner : Win32cr::Security::PSID*, ppsidGroup : Win32cr::Security::PSID*, ppDacl : Win32cr::Security::ACL**, ppSacl : Win32cr::Security::ACL**, ppSecurityDescriptor : Win32cr::Security::PSECURITY_DESCRIPTOR*) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.GetNamedSecurityInfoW(pObjectName, object_type, security_info, ppsidOwner, ppsidGroup, ppDacl, ppSacl, ppSecurityDescriptor)
+    Win32cr::LibCBridge.call C.GetNamedSecurityInfoW(pObjectName, object_type, security_info, ppsidOwner, ppsidGroup, ppDacl, ppSacl, ppSecurityDescriptor), "advapi32.dll"
     {% end %}
   end
 
   def getSecurityInfo(handle : Win32cr::Foundation::HANDLE, object_type : Win32cr::Security::Authorization::SE_OBJECT_TYPE, security_info : Win32cr::Security::OBJECT_SECURITY_INFORMATION, ppsidOwner : Win32cr::Security::PSID*, ppsidGroup : Win32cr::Security::PSID*, ppDacl : Win32cr::Security::ACL**, ppSacl : Win32cr::Security::ACL**, ppSecurityDescriptor : Win32cr::Security::PSECURITY_DESCRIPTOR*) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.GetSecurityInfo(handle, object_type, security_info, ppsidOwner, ppsidGroup, ppDacl, ppSacl, ppSecurityDescriptor)
+    Win32cr::LibCBridge.call C.GetSecurityInfo(handle, object_type, security_info, ppsidOwner, ppsidGroup, ppDacl, ppSacl, ppSecurityDescriptor), "advapi32.dll"
     {% end %}
   end
 
   def setNamedSecurityInfoA(pObjectName : Win32cr::Foundation::PSTR, object_type : Win32cr::Security::Authorization::SE_OBJECT_TYPE, security_info : Win32cr::Security::OBJECT_SECURITY_INFORMATION, psidOwner : Win32cr::Security::PSID, psidGroup : Win32cr::Security::PSID, pDacl : Win32cr::Security::ACL*, pSacl : Win32cr::Security::ACL*) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.SetNamedSecurityInfoA(pObjectName, object_type, security_info, psidOwner, psidGroup, pDacl, pSacl)
+    Win32cr::LibCBridge.call C.SetNamedSecurityInfoA(pObjectName, object_type, security_info, psidOwner, psidGroup, pDacl, pSacl), "advapi32.dll"
     {% end %}
   end
 
   def setNamedSecurityInfoW(pObjectName : Win32cr::Foundation::PWSTR, object_type : Win32cr::Security::Authorization::SE_OBJECT_TYPE, security_info : Win32cr::Security::OBJECT_SECURITY_INFORMATION, psidOwner : Win32cr::Security::PSID, psidGroup : Win32cr::Security::PSID, pDacl : Win32cr::Security::ACL*, pSacl : Win32cr::Security::ACL*) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.SetNamedSecurityInfoW(pObjectName, object_type, security_info, psidOwner, psidGroup, pDacl, pSacl)
+    Win32cr::LibCBridge.call C.SetNamedSecurityInfoW(pObjectName, object_type, security_info, psidOwner, psidGroup, pDacl, pSacl), "advapi32.dll"
     {% end %}
   end
 
   def setSecurityInfo(handle : Win32cr::Foundation::HANDLE, object_type : Win32cr::Security::Authorization::SE_OBJECT_TYPE, security_info : Win32cr::Security::OBJECT_SECURITY_INFORMATION, psidOwner : Win32cr::Security::PSID, psidGroup : Win32cr::Security::PSID, pDacl : Win32cr::Security::ACL*, pSacl : Win32cr::Security::ACL*) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.SetSecurityInfo(handle, object_type, security_info, psidOwner, psidGroup, pDacl, pSacl)
+    Win32cr::LibCBridge.call C.SetSecurityInfo(handle, object_type, security_info, psidOwner, psidGroup, pDacl, pSacl), "advapi32.dll"
     {% end %}
   end
 
   def getInheritanceSourceA(pObjectName : Win32cr::Foundation::PSTR, object_type : Win32cr::Security::Authorization::SE_OBJECT_TYPE, security_info : Win32cr::Security::OBJECT_SECURITY_INFORMATION, container : Win32cr::Foundation::BOOL, pObjectClassGuids : LibC::GUID**, guid_count : UInt32, pAcl : Win32cr::Security::ACL*, pfnArray : Win32cr::Security::Authorization::FN_OBJECT_MGR_FUNCTS*, pGenericMapping : Win32cr::Security::GENERIC_MAPPING*, pInheritArray : Win32cr::Security::Authorization::INHERITED_FROMA*) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.GetInheritanceSourceA(pObjectName, object_type, security_info, container, pObjectClassGuids, guid_count, pAcl, pfnArray, pGenericMapping, pInheritArray)
+    Win32cr::LibCBridge.call C.GetInheritanceSourceA(pObjectName, object_type, security_info, container, pObjectClassGuids, guid_count, pAcl, pfnArray, pGenericMapping, pInheritArray), "advapi32.dll"
     {% end %}
   end
 
   def getInheritanceSourceW(pObjectName : Win32cr::Foundation::PWSTR, object_type : Win32cr::Security::Authorization::SE_OBJECT_TYPE, security_info : Win32cr::Security::OBJECT_SECURITY_INFORMATION, container : Win32cr::Foundation::BOOL, pObjectClassGuids : LibC::GUID**, guid_count : UInt32, pAcl : Win32cr::Security::ACL*, pfnArray : Win32cr::Security::Authorization::FN_OBJECT_MGR_FUNCTS*, pGenericMapping : Win32cr::Security::GENERIC_MAPPING*, pInheritArray : Win32cr::Security::Authorization::INHERITED_FROMW*) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.GetInheritanceSourceW(pObjectName, object_type, security_info, container, pObjectClassGuids, guid_count, pAcl, pfnArray, pGenericMapping, pInheritArray)
+    Win32cr::LibCBridge.call C.GetInheritanceSourceW(pObjectName, object_type, security_info, container, pObjectClassGuids, guid_count, pAcl, pfnArray, pGenericMapping, pInheritArray), "advapi32.dll"
     {% end %}
   end
 
   def freeInheritedFromArray(pInheritArray : Win32cr::Security::Authorization::INHERITED_FROMW*, ace_cnt : UInt16, pfnArray : Win32cr::Security::Authorization::FN_OBJECT_MGR_FUNCTS*) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.FreeInheritedFromArray(pInheritArray, ace_cnt, pfnArray)
+    Win32cr::LibCBridge.call C.FreeInheritedFromArray(pInheritArray, ace_cnt, pfnArray), "advapi32.dll"
     {% end %}
   end
 
   def treeResetNamedSecurityInfoA(pObjectName : Win32cr::Foundation::PSTR, object_type : Win32cr::Security::Authorization::SE_OBJECT_TYPE, security_info : Win32cr::Security::OBJECT_SECURITY_INFORMATION, pOwner : Win32cr::Security::PSID, pGroup : Win32cr::Security::PSID, pDacl : Win32cr::Security::ACL*, pSacl : Win32cr::Security::ACL*, keep_explicit : Win32cr::Foundation::BOOL, fnProgress : Win32cr::Security::Authorization::FN_PROGRESS, progress_invoke_setting : Win32cr::Security::Authorization::PROG_INVOKE_SETTING, args : Void*) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.TreeResetNamedSecurityInfoA(pObjectName, object_type, security_info, pOwner, pGroup, pDacl, pSacl, keep_explicit, fnProgress, progress_invoke_setting, args)
+    Win32cr::LibCBridge.call C.TreeResetNamedSecurityInfoA(pObjectName, object_type, security_info, pOwner, pGroup, pDacl, pSacl, keep_explicit, fnProgress, progress_invoke_setting, args), "advapi32.dll"
     {% end %}
   end
 
   def treeResetNamedSecurityInfoW(pObjectName : Win32cr::Foundation::PWSTR, object_type : Win32cr::Security::Authorization::SE_OBJECT_TYPE, security_info : Win32cr::Security::OBJECT_SECURITY_INFORMATION, pOwner : Win32cr::Security::PSID, pGroup : Win32cr::Security::PSID, pDacl : Win32cr::Security::ACL*, pSacl : Win32cr::Security::ACL*, keep_explicit : Win32cr::Foundation::BOOL, fnProgress : Win32cr::Security::Authorization::FN_PROGRESS, progress_invoke_setting : Win32cr::Security::Authorization::PROG_INVOKE_SETTING, args : Void*) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.TreeResetNamedSecurityInfoW(pObjectName, object_type, security_info, pOwner, pGroup, pDacl, pSacl, keep_explicit, fnProgress, progress_invoke_setting, args)
+    Win32cr::LibCBridge.call C.TreeResetNamedSecurityInfoW(pObjectName, object_type, security_info, pOwner, pGroup, pDacl, pSacl, keep_explicit, fnProgress, progress_invoke_setting, args), "advapi32.dll"
     {% end %}
   end
 
   def treeSetNamedSecurityInfoA(pObjectName : Win32cr::Foundation::PSTR, object_type : Win32cr::Security::Authorization::SE_OBJECT_TYPE, security_info : Win32cr::Security::OBJECT_SECURITY_INFORMATION, pOwner : Win32cr::Security::PSID, pGroup : Win32cr::Security::PSID, pDacl : Win32cr::Security::ACL*, pSacl : Win32cr::Security::ACL*, dwAction : Win32cr::Security::Authorization::TREE_SEC_INFO, fnProgress : Win32cr::Security::Authorization::FN_PROGRESS, progress_invoke_setting : Win32cr::Security::Authorization::PROG_INVOKE_SETTING, args : Void*) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.TreeSetNamedSecurityInfoA(pObjectName, object_type, security_info, pOwner, pGroup, pDacl, pSacl, dwAction, fnProgress, progress_invoke_setting, args)
+    Win32cr::LibCBridge.call C.TreeSetNamedSecurityInfoA(pObjectName, object_type, security_info, pOwner, pGroup, pDacl, pSacl, dwAction, fnProgress, progress_invoke_setting, args), "advapi32.dll"
     {% end %}
   end
 
   def treeSetNamedSecurityInfoW(pObjectName : Win32cr::Foundation::PWSTR, object_type : Win32cr::Security::Authorization::SE_OBJECT_TYPE, security_info : Win32cr::Security::OBJECT_SECURITY_INFORMATION, pOwner : Win32cr::Security::PSID, pGroup : Win32cr::Security::PSID, pDacl : Win32cr::Security::ACL*, pSacl : Win32cr::Security::ACL*, dwAction : Win32cr::Security::Authorization::TREE_SEC_INFO, fnProgress : Win32cr::Security::Authorization::FN_PROGRESS, progress_invoke_setting : Win32cr::Security::Authorization::PROG_INVOKE_SETTING, args : Void*) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.TreeSetNamedSecurityInfoW(pObjectName, object_type, security_info, pOwner, pGroup, pDacl, pSacl, dwAction, fnProgress, progress_invoke_setting, args)
+    Win32cr::LibCBridge.call C.TreeSetNamedSecurityInfoW(pObjectName, object_type, security_info, pOwner, pGroup, pDacl, pSacl, dwAction, fnProgress, progress_invoke_setting, args), "advapi32.dll"
     {% end %}
   end
 
   def buildSecurityDescriptorA(pOwner : Win32cr::Security::Authorization::TRUSTEE_A*, pGroup : Win32cr::Security::Authorization::TRUSTEE_A*, cCountOfAccessEntries : UInt32, pListOfAccessEntries : Win32cr::Security::Authorization::EXPLICIT_ACCESS_A*, cCountOfAuditEntries : UInt32, pListOfAuditEntries : Win32cr::Security::Authorization::EXPLICIT_ACCESS_A*, pOldSD : Win32cr::Security::PSECURITY_DESCRIPTOR, pSizeNewSD : UInt32*, pNewSD : Win32cr::Security::PSECURITY_DESCRIPTOR*) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.BuildSecurityDescriptorA(pOwner, pGroup, cCountOfAccessEntries, pListOfAccessEntries, cCountOfAuditEntries, pListOfAuditEntries, pOldSD, pSizeNewSD, pNewSD)
+    Win32cr::LibCBridge.call C.BuildSecurityDescriptorA(pOwner, pGroup, cCountOfAccessEntries, pListOfAccessEntries, cCountOfAuditEntries, pListOfAuditEntries, pOldSD, pSizeNewSD, pNewSD), "advapi32.dll"
     {% end %}
   end
 
   def buildSecurityDescriptorW(pOwner : Win32cr::Security::Authorization::TRUSTEE_W*, pGroup : Win32cr::Security::Authorization::TRUSTEE_W*, cCountOfAccessEntries : UInt32, pListOfAccessEntries : Win32cr::Security::Authorization::EXPLICIT_ACCESS_W*, cCountOfAuditEntries : UInt32, pListOfAuditEntries : Win32cr::Security::Authorization::EXPLICIT_ACCESS_W*, pOldSD : Win32cr::Security::PSECURITY_DESCRIPTOR, pSizeNewSD : UInt32*, pNewSD : Win32cr::Security::PSECURITY_DESCRIPTOR*) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.BuildSecurityDescriptorW(pOwner, pGroup, cCountOfAccessEntries, pListOfAccessEntries, cCountOfAuditEntries, pListOfAuditEntries, pOldSD, pSizeNewSD, pNewSD)
+    Win32cr::LibCBridge.call C.BuildSecurityDescriptorW(pOwner, pGroup, cCountOfAccessEntries, pListOfAccessEntries, cCountOfAuditEntries, pListOfAuditEntries, pOldSD, pSizeNewSD, pNewSD), "advapi32.dll"
     {% end %}
   end
 
   def lookupSecurityDescriptorPartsA(ppOwner : Win32cr::Security::Authorization::TRUSTEE_A**, ppGroup : Win32cr::Security::Authorization::TRUSTEE_A**, pcCountOfAccessEntries : UInt32*, ppListOfAccessEntries : Win32cr::Security::Authorization::EXPLICIT_ACCESS_A**, pcCountOfAuditEntries : UInt32*, ppListOfAuditEntries : Win32cr::Security::Authorization::EXPLICIT_ACCESS_A**, pSD : Win32cr::Security::PSECURITY_DESCRIPTOR) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.LookupSecurityDescriptorPartsA(ppOwner, ppGroup, pcCountOfAccessEntries, ppListOfAccessEntries, pcCountOfAuditEntries, ppListOfAuditEntries, pSD)
+    Win32cr::LibCBridge.call C.LookupSecurityDescriptorPartsA(ppOwner, ppGroup, pcCountOfAccessEntries, ppListOfAccessEntries, pcCountOfAuditEntries, ppListOfAuditEntries, pSD), "advapi32.dll"
     {% end %}
   end
 
   def lookupSecurityDescriptorPartsW(ppOwner : Win32cr::Security::Authorization::TRUSTEE_W**, ppGroup : Win32cr::Security::Authorization::TRUSTEE_W**, pcCountOfAccessEntries : UInt32*, ppListOfAccessEntries : Win32cr::Security::Authorization::EXPLICIT_ACCESS_W**, pcCountOfAuditEntries : UInt32*, ppListOfAuditEntries : Win32cr::Security::Authorization::EXPLICIT_ACCESS_W**, pSD : Win32cr::Security::PSECURITY_DESCRIPTOR) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.LookupSecurityDescriptorPartsW(ppOwner, ppGroup, pcCountOfAccessEntries, ppListOfAccessEntries, pcCountOfAuditEntries, ppListOfAuditEntries, pSD)
+    Win32cr::LibCBridge.call C.LookupSecurityDescriptorPartsW(ppOwner, ppGroup, pcCountOfAccessEntries, ppListOfAccessEntries, pcCountOfAuditEntries, ppListOfAuditEntries, pSD), "advapi32.dll"
     {% end %}
   end
 
   def buildExplicitAccessWithNameA(pExplicitAccess : Win32cr::Security::Authorization::EXPLICIT_ACCESS_A*, pTrusteeName : Win32cr::Foundation::PSTR, access_permissions : UInt32, access_mode : Win32cr::Security::Authorization::ACCESS_MODE, inheritance : Win32cr::Security::ACE_FLAGS) : Void
     {% if !flag?(:docs) %}
-    C.BuildExplicitAccessWithNameA(pExplicitAccess, pTrusteeName, access_permissions, access_mode, inheritance)
+    Win32cr::LibCBridge.call C.BuildExplicitAccessWithNameA(pExplicitAccess, pTrusteeName, access_permissions, access_mode, inheritance), "advapi32.dll"
     {% end %}
   end
 
   def buildExplicitAccessWithNameW(pExplicitAccess : Win32cr::Security::Authorization::EXPLICIT_ACCESS_W*, pTrusteeName : Win32cr::Foundation::PWSTR, access_permissions : UInt32, access_mode : Win32cr::Security::Authorization::ACCESS_MODE, inheritance : Win32cr::Security::ACE_FLAGS) : Void
     {% if !flag?(:docs) %}
-    C.BuildExplicitAccessWithNameW(pExplicitAccess, pTrusteeName, access_permissions, access_mode, inheritance)
+    Win32cr::LibCBridge.call C.BuildExplicitAccessWithNameW(pExplicitAccess, pTrusteeName, access_permissions, access_mode, inheritance), "advapi32.dll"
     {% end %}
   end
 
   def buildImpersonateExplicitAccessWithNameA(pExplicitAccess : Win32cr::Security::Authorization::EXPLICIT_ACCESS_A*, pTrusteeName : Win32cr::Foundation::PSTR, pTrustee : Win32cr::Security::Authorization::TRUSTEE_A*, access_permissions : UInt32, access_mode : Win32cr::Security::Authorization::ACCESS_MODE, inheritance : UInt32) : Void
     {% if !flag?(:docs) %}
-    C.BuildImpersonateExplicitAccessWithNameA(pExplicitAccess, pTrusteeName, pTrustee, access_permissions, access_mode, inheritance)
+    Win32cr::LibCBridge.call C.BuildImpersonateExplicitAccessWithNameA(pExplicitAccess, pTrusteeName, pTrustee, access_permissions, access_mode, inheritance), "advapi32.dll"
     {% end %}
   end
 
   def buildImpersonateExplicitAccessWithNameW(pExplicitAccess : Win32cr::Security::Authorization::EXPLICIT_ACCESS_W*, pTrusteeName : Win32cr::Foundation::PWSTR, pTrustee : Win32cr::Security::Authorization::TRUSTEE_W*, access_permissions : UInt32, access_mode : Win32cr::Security::Authorization::ACCESS_MODE, inheritance : UInt32) : Void
     {% if !flag?(:docs) %}
-    C.BuildImpersonateExplicitAccessWithNameW(pExplicitAccess, pTrusteeName, pTrustee, access_permissions, access_mode, inheritance)
+    Win32cr::LibCBridge.call C.BuildImpersonateExplicitAccessWithNameW(pExplicitAccess, pTrusteeName, pTrustee, access_permissions, access_mode, inheritance), "advapi32.dll"
     {% end %}
   end
 
   def buildTrusteeWithNameA(pTrustee : Win32cr::Security::Authorization::TRUSTEE_A*, pName : Win32cr::Foundation::PSTR) : Void
     {% if !flag?(:docs) %}
-    C.BuildTrusteeWithNameA(pTrustee, pName)
+    Win32cr::LibCBridge.call C.BuildTrusteeWithNameA(pTrustee, pName), "advapi32.dll"
     {% end %}
   end
 
   def buildTrusteeWithNameW(pTrustee : Win32cr::Security::Authorization::TRUSTEE_W*, pName : Win32cr::Foundation::PWSTR) : Void
     {% if !flag?(:docs) %}
-    C.BuildTrusteeWithNameW(pTrustee, pName)
+    Win32cr::LibCBridge.call C.BuildTrusteeWithNameW(pTrustee, pName), "advapi32.dll"
     {% end %}
   end
 
   def buildImpersonateTrusteeA(pTrustee : Win32cr::Security::Authorization::TRUSTEE_A*, pImpersonateTrustee : Win32cr::Security::Authorization::TRUSTEE_A*) : Void
     {% if !flag?(:docs) %}
-    C.BuildImpersonateTrusteeA(pTrustee, pImpersonateTrustee)
+    Win32cr::LibCBridge.call C.BuildImpersonateTrusteeA(pTrustee, pImpersonateTrustee), "advapi32.dll"
     {% end %}
   end
 
   def buildImpersonateTrusteeW(pTrustee : Win32cr::Security::Authorization::TRUSTEE_W*, pImpersonateTrustee : Win32cr::Security::Authorization::TRUSTEE_W*) : Void
     {% if !flag?(:docs) %}
-    C.BuildImpersonateTrusteeW(pTrustee, pImpersonateTrustee)
+    Win32cr::LibCBridge.call C.BuildImpersonateTrusteeW(pTrustee, pImpersonateTrustee), "advapi32.dll"
     {% end %}
   end
 
   def buildTrusteeWithSidA(pTrustee : Win32cr::Security::Authorization::TRUSTEE_A*, pSid : Win32cr::Security::PSID) : Void
     {% if !flag?(:docs) %}
-    C.BuildTrusteeWithSidA(pTrustee, pSid)
+    Win32cr::LibCBridge.call C.BuildTrusteeWithSidA(pTrustee, pSid), "advapi32.dll"
     {% end %}
   end
 
   def buildTrusteeWithSidW(pTrustee : Win32cr::Security::Authorization::TRUSTEE_W*, pSid : Win32cr::Security::PSID) : Void
     {% if !flag?(:docs) %}
-    C.BuildTrusteeWithSidW(pTrustee, pSid)
+    Win32cr::LibCBridge.call C.BuildTrusteeWithSidW(pTrustee, pSid), "advapi32.dll"
     {% end %}
   end
 
   def buildTrusteeWithObjectsAndSidA(pTrustee : Win32cr::Security::Authorization::TRUSTEE_A*, pObjSid : Win32cr::Security::Authorization::OBJECTS_AND_SID*, pObjectGuid : LibC::GUID*, pInheritedObjectGuid : LibC::GUID*, pSid : Win32cr::Security::PSID) : Void
     {% if !flag?(:docs) %}
-    C.BuildTrusteeWithObjectsAndSidA(pTrustee, pObjSid, pObjectGuid, pInheritedObjectGuid, pSid)
+    Win32cr::LibCBridge.call C.BuildTrusteeWithObjectsAndSidA(pTrustee, pObjSid, pObjectGuid, pInheritedObjectGuid, pSid), "advapi32.dll"
     {% end %}
   end
 
   def buildTrusteeWithObjectsAndSidW(pTrustee : Win32cr::Security::Authorization::TRUSTEE_W*, pObjSid : Win32cr::Security::Authorization::OBJECTS_AND_SID*, pObjectGuid : LibC::GUID*, pInheritedObjectGuid : LibC::GUID*, pSid : Win32cr::Security::PSID) : Void
     {% if !flag?(:docs) %}
-    C.BuildTrusteeWithObjectsAndSidW(pTrustee, pObjSid, pObjectGuid, pInheritedObjectGuid, pSid)
+    Win32cr::LibCBridge.call C.BuildTrusteeWithObjectsAndSidW(pTrustee, pObjSid, pObjectGuid, pInheritedObjectGuid, pSid), "advapi32.dll"
     {% end %}
   end
 
   def buildTrusteeWithObjectsAndNameA(pTrustee : Win32cr::Security::Authorization::TRUSTEE_A*, pObjName : Win32cr::Security::Authorization::OBJECTS_AND_NAME_A*, object_type : Win32cr::Security::Authorization::SE_OBJECT_TYPE, object_type_name : Win32cr::Foundation::PSTR, inherited_object_type_name : Win32cr::Foundation::PSTR, name : Win32cr::Foundation::PSTR) : Void
     {% if !flag?(:docs) %}
-    C.BuildTrusteeWithObjectsAndNameA(pTrustee, pObjName, object_type, object_type_name, inherited_object_type_name, name)
+    Win32cr::LibCBridge.call C.BuildTrusteeWithObjectsAndNameA(pTrustee, pObjName, object_type, object_type_name, inherited_object_type_name, name), "advapi32.dll"
     {% end %}
   end
 
   def buildTrusteeWithObjectsAndNameW(pTrustee : Win32cr::Security::Authorization::TRUSTEE_W*, pObjName : Win32cr::Security::Authorization::OBJECTS_AND_NAME_W*, object_type : Win32cr::Security::Authorization::SE_OBJECT_TYPE, object_type_name : Win32cr::Foundation::PWSTR, inherited_object_type_name : Win32cr::Foundation::PWSTR, name : Win32cr::Foundation::PWSTR) : Void
     {% if !flag?(:docs) %}
-    C.BuildTrusteeWithObjectsAndNameW(pTrustee, pObjName, object_type, object_type_name, inherited_object_type_name, name)
+    Win32cr::LibCBridge.call C.BuildTrusteeWithObjectsAndNameW(pTrustee, pObjName, object_type, object_type_name, inherited_object_type_name, name), "advapi32.dll"
     {% end %}
   end
 
   def getTrusteeNameA(pTrustee : Win32cr::Security::Authorization::TRUSTEE_A*) : Win32cr::Foundation::PSTR
     {% if !flag?(:docs) %}
-    C.GetTrusteeNameA(pTrustee)
+    Win32cr::LibCBridge.call C.GetTrusteeNameA(pTrustee), "advapi32.dll"
     {% end %}
   end
 
   def getTrusteeNameW(pTrustee : Win32cr::Security::Authorization::TRUSTEE_W*) : Win32cr::Foundation::PWSTR
     {% if !flag?(:docs) %}
-    C.GetTrusteeNameW(pTrustee)
+    Win32cr::LibCBridge.call C.GetTrusteeNameW(pTrustee), "advapi32.dll"
     {% end %}
   end
 
   def getTrusteeTypeA(pTrustee : Win32cr::Security::Authorization::TRUSTEE_A*) : Win32cr::Security::Authorization::TRUSTEE_TYPE
     {% if !flag?(:docs) %}
-    C.GetTrusteeTypeA(pTrustee)
+    Win32cr::LibCBridge.call C.GetTrusteeTypeA(pTrustee), "advapi32.dll"
     {% end %}
   end
 
   def getTrusteeTypeW(pTrustee : Win32cr::Security::Authorization::TRUSTEE_W*) : Win32cr::Security::Authorization::TRUSTEE_TYPE
     {% if !flag?(:docs) %}
-    C.GetTrusteeTypeW(pTrustee)
+    Win32cr::LibCBridge.call C.GetTrusteeTypeW(pTrustee), "advapi32.dll"
     {% end %}
   end
 
   def getTrusteeFormA(pTrustee : Win32cr::Security::Authorization::TRUSTEE_A*) : Win32cr::Security::Authorization::TRUSTEE_FORM
     {% if !flag?(:docs) %}
-    C.GetTrusteeFormA(pTrustee)
+    Win32cr::LibCBridge.call C.GetTrusteeFormA(pTrustee), "advapi32.dll"
     {% end %}
   end
 
   def getTrusteeFormW(pTrustee : Win32cr::Security::Authorization::TRUSTEE_W*) : Win32cr::Security::Authorization::TRUSTEE_FORM
     {% if !flag?(:docs) %}
-    C.GetTrusteeFormW(pTrustee)
+    Win32cr::LibCBridge.call C.GetTrusteeFormW(pTrustee), "advapi32.dll"
     {% end %}
   end
 
   def getMultipleTrusteeOperationA(pTrustee : Win32cr::Security::Authorization::TRUSTEE_A*) : Win32cr::Security::Authorization::MULTIPLE_TRUSTEE_OPERATION
     {% if !flag?(:docs) %}
-    C.GetMultipleTrusteeOperationA(pTrustee)
+    Win32cr::LibCBridge.call C.GetMultipleTrusteeOperationA(pTrustee), "advapi32.dll"
     {% end %}
   end
 
   def getMultipleTrusteeOperationW(pTrustee : Win32cr::Security::Authorization::TRUSTEE_W*) : Win32cr::Security::Authorization::MULTIPLE_TRUSTEE_OPERATION
     {% if !flag?(:docs) %}
-    C.GetMultipleTrusteeOperationW(pTrustee)
+    Win32cr::LibCBridge.call C.GetMultipleTrusteeOperationW(pTrustee), "advapi32.dll"
     {% end %}
   end
 
   def getMultipleTrusteeA(pTrustee : Win32cr::Security::Authorization::TRUSTEE_A*) : Win32cr::Security::Authorization::TRUSTEE_A*
     {% if !flag?(:docs) %}
-    C.GetMultipleTrusteeA(pTrustee)
+    Win32cr::LibCBridge.call C.GetMultipleTrusteeA(pTrustee), "advapi32.dll"
     {% end %}
   end
 
   def getMultipleTrusteeW(pTrustee : Win32cr::Security::Authorization::TRUSTEE_W*) : Win32cr::Security::Authorization::TRUSTEE_W*
     {% if !flag?(:docs) %}
-    C.GetMultipleTrusteeW(pTrustee)
+    Win32cr::LibCBridge.call C.GetMultipleTrusteeW(pTrustee), "advapi32.dll"
     {% end %}
   end
 
   def convertSidToStringSidA(sid : Win32cr::Security::PSID, string_sid : Win32cr::Foundation::PSTR*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.ConvertSidToStringSidA(sid, string_sid)
+    Win32cr::LibCBridge.call C.ConvertSidToStringSidA(sid, string_sid), "advapi32.dll"
     {% end %}
   end
 
@@ -6171,7 +6171,7 @@ module Win32cr::Security::Authorization
 
   def convertStringSidToSidA(string_sid : Win32cr::Foundation::PSTR, sid : Win32cr::Security::PSID*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.ConvertStringSidToSidA(string_sid, sid)
+    Win32cr::LibCBridge.call C.ConvertStringSidToSidA(string_sid, sid), "advapi32.dll"
     {% end %}
   end
 
@@ -6184,25 +6184,25 @@ module Win32cr::Security::Authorization
 
   def convertStringSecurityDescriptorToSecurityDescriptorA(string_security_descriptor : Win32cr::Foundation::PSTR, string_sd_revision : UInt32, security_descriptor : Win32cr::Security::PSECURITY_DESCRIPTOR*, security_descriptor_size : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.ConvertStringSecurityDescriptorToSecurityDescriptorA(string_security_descriptor, string_sd_revision, security_descriptor, security_descriptor_size)
+    Win32cr::LibCBridge.call C.ConvertStringSecurityDescriptorToSecurityDescriptorA(string_security_descriptor, string_sd_revision, security_descriptor, security_descriptor_size), "advapi32.dll"
     {% end %}
   end
 
   def convertStringSecurityDescriptorToSecurityDescriptorW(string_security_descriptor : Win32cr::Foundation::PWSTR, string_sd_revision : UInt32, security_descriptor : Win32cr::Security::PSECURITY_DESCRIPTOR*, security_descriptor_size : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.ConvertStringSecurityDescriptorToSecurityDescriptorW(string_security_descriptor, string_sd_revision, security_descriptor, security_descriptor_size)
+    Win32cr::LibCBridge.call C.ConvertStringSecurityDescriptorToSecurityDescriptorW(string_security_descriptor, string_sd_revision, security_descriptor, security_descriptor_size), "advapi32.dll"
     {% end %}
   end
 
   def convertSecurityDescriptorToStringSecurityDescriptorA(security_descriptor : Win32cr::Security::PSECURITY_DESCRIPTOR, requested_string_sd_revision : UInt32, security_information : Win32cr::Security::OBJECT_SECURITY_INFORMATION, string_security_descriptor : Win32cr::Foundation::PSTR*, string_security_descriptor_len : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.ConvertSecurityDescriptorToStringSecurityDescriptorA(security_descriptor, requested_string_sd_revision, security_information, string_security_descriptor, string_security_descriptor_len)
+    Win32cr::LibCBridge.call C.ConvertSecurityDescriptorToStringSecurityDescriptorA(security_descriptor, requested_string_sd_revision, security_information, string_security_descriptor, string_security_descriptor_len), "advapi32.dll"
     {% end %}
   end
 
   def convertSecurityDescriptorToStringSecurityDescriptorW(security_descriptor : Win32cr::Security::PSECURITY_DESCRIPTOR, requested_string_sd_revision : UInt32, security_information : Win32cr::Security::OBJECT_SECURITY_INFORMATION, string_security_descriptor : Win32cr::Foundation::PWSTR*, string_security_descriptor_len : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.ConvertSecurityDescriptorToStringSecurityDescriptorW(security_descriptor, requested_string_sd_revision, security_information, string_security_descriptor, string_security_descriptor_len)
+    Win32cr::LibCBridge.call C.ConvertSecurityDescriptorToStringSecurityDescriptorW(security_descriptor, requested_string_sd_revision, security_information, string_security_descriptor, string_security_descriptor_len), "advapi32.dll"
     {% end %}
   end
 

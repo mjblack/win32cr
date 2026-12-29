@@ -3,6 +3,7 @@ require "./../system/com.cr"
 require "./../system/com/structured_storage.cr"
 require "./portable_devices.cr"
 require "./properties.cr"
+require "./../libc_bridge.cr"
 
 module Win32cr::Devices::Sensors
   extend self
@@ -851,241 +852,241 @@ module Win32cr::Devices::Sensors
 
   def getPerformanceTime(time_ms : UInt32*) : Win32cr::Foundation::NTSTATUS
     {% if !flag?(:docs) %}
-    C.GetPerformanceTime(time_ms)
+    Win32cr::LibCBridge.call C.GetPerformanceTime(time_ms), "sensorsutilsv2.dll"
     {% end %}
   end
 
   def initPropVariantFromFloat(fltVal : Float32, ppropvar : Win32cr::System::Com::StructuredStorage::PROPVARIANT*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.InitPropVariantFromFloat(fltVal, ppropvar)
+    Win32cr::LibCBridge.call C.InitPropVariantFromFloat(fltVal, ppropvar), "sensorsutilsv2.dll"
     {% end %}
   end
 
   def propKeyFindKeyGetPropVariant(pList : Win32cr::Devices::Sensors::SENSOR_COLLECTION_LIST*, pKey : Win32cr::Foundation::PROPERTYKEY*, type_check : Win32cr::Foundation::BOOLEAN, pValue : Win32cr::System::Com::StructuredStorage::PROPVARIANT*) : Win32cr::Foundation::NTSTATUS
     {% if !flag?(:docs) %}
-    C.PropKeyFindKeyGetPropVariant(pList, pKey, type_check, pValue)
+    Win32cr::LibCBridge.call C.PropKeyFindKeyGetPropVariant(pList, pKey, type_check, pValue), "sensorsutilsv2.dll"
     {% end %}
   end
 
   def propKeyFindKeySetPropVariant(pList : Win32cr::Devices::Sensors::SENSOR_COLLECTION_LIST*, pKey : Win32cr::Foundation::PROPERTYKEY*, type_check : Win32cr::Foundation::BOOLEAN, pValue : Win32cr::System::Com::StructuredStorage::PROPVARIANT*) : Win32cr::Foundation::NTSTATUS
     {% if !flag?(:docs) %}
-    C.PropKeyFindKeySetPropVariant(pList, pKey, type_check, pValue)
+    Win32cr::LibCBridge.call C.PropKeyFindKeySetPropVariant(pList, pKey, type_check, pValue), "sensorsutilsv2.dll"
     {% end %}
   end
 
   def propKeyFindKeyGetFileTime(pList : Win32cr::Devices::Sensors::SENSOR_COLLECTION_LIST*, pKey : Win32cr::Foundation::PROPERTYKEY*, pRetValue : Win32cr::Foundation::FILETIME*) : Win32cr::Foundation::NTSTATUS
     {% if !flag?(:docs) %}
-    C.PropKeyFindKeyGetFileTime(pList, pKey, pRetValue)
+    Win32cr::LibCBridge.call C.PropKeyFindKeyGetFileTime(pList, pKey, pRetValue), "sensorsutilsv2.dll"
     {% end %}
   end
 
   def propKeyFindKeyGetGuid(pList : Win32cr::Devices::Sensors::SENSOR_COLLECTION_LIST*, pKey : Win32cr::Foundation::PROPERTYKEY*, pRetValue : LibC::GUID*) : Win32cr::Foundation::NTSTATUS
     {% if !flag?(:docs) %}
-    C.PropKeyFindKeyGetGuid(pList, pKey, pRetValue)
+    Win32cr::LibCBridge.call C.PropKeyFindKeyGetGuid(pList, pKey, pRetValue), "sensorsutilsv2.dll"
     {% end %}
   end
 
   def propKeyFindKeyGetBool(pList : Win32cr::Devices::Sensors::SENSOR_COLLECTION_LIST*, pKey : Win32cr::Foundation::PROPERTYKEY*, pRetValue : Win32cr::Foundation::BOOL*) : Win32cr::Foundation::NTSTATUS
     {% if !flag?(:docs) %}
-    C.PropKeyFindKeyGetBool(pList, pKey, pRetValue)
+    Win32cr::LibCBridge.call C.PropKeyFindKeyGetBool(pList, pKey, pRetValue), "sensorsutilsv2.dll"
     {% end %}
   end
 
   def propKeyFindKeyGetUlong(pList : Win32cr::Devices::Sensors::SENSOR_COLLECTION_LIST*, pKey : Win32cr::Foundation::PROPERTYKEY*, pRetValue : UInt32*) : Win32cr::Foundation::NTSTATUS
     {% if !flag?(:docs) %}
-    C.PropKeyFindKeyGetUlong(pList, pKey, pRetValue)
+    Win32cr::LibCBridge.call C.PropKeyFindKeyGetUlong(pList, pKey, pRetValue), "sensorsutilsv2.dll"
     {% end %}
   end
 
   def propKeyFindKeyGetUshort(pList : Win32cr::Devices::Sensors::SENSOR_COLLECTION_LIST*, pKey : Win32cr::Foundation::PROPERTYKEY*, pRetValue : UInt16*) : Win32cr::Foundation::NTSTATUS
     {% if !flag?(:docs) %}
-    C.PropKeyFindKeyGetUshort(pList, pKey, pRetValue)
+    Win32cr::LibCBridge.call C.PropKeyFindKeyGetUshort(pList, pKey, pRetValue), "sensorsutilsv2.dll"
     {% end %}
   end
 
   def propKeyFindKeyGetFloat(pList : Win32cr::Devices::Sensors::SENSOR_COLLECTION_LIST*, pKey : Win32cr::Foundation::PROPERTYKEY*, pRetValue : Float32*) : Win32cr::Foundation::NTSTATUS
     {% if !flag?(:docs) %}
-    C.PropKeyFindKeyGetFloat(pList, pKey, pRetValue)
+    Win32cr::LibCBridge.call C.PropKeyFindKeyGetFloat(pList, pKey, pRetValue), "sensorsutilsv2.dll"
     {% end %}
   end
 
   def propKeyFindKeyGetDouble(pList : Win32cr::Devices::Sensors::SENSOR_COLLECTION_LIST*, pKey : Win32cr::Foundation::PROPERTYKEY*, pRetValue : Float64*) : Win32cr::Foundation::NTSTATUS
     {% if !flag?(:docs) %}
-    C.PropKeyFindKeyGetDouble(pList, pKey, pRetValue)
+    Win32cr::LibCBridge.call C.PropKeyFindKeyGetDouble(pList, pKey, pRetValue), "sensorsutilsv2.dll"
     {% end %}
   end
 
   def propKeyFindKeyGetInt32(pList : Win32cr::Devices::Sensors::SENSOR_COLLECTION_LIST*, pKey : Win32cr::Foundation::PROPERTYKEY*, pRetValue : Int32*) : Win32cr::Foundation::NTSTATUS
     {% if !flag?(:docs) %}
-    C.PropKeyFindKeyGetInt32(pList, pKey, pRetValue)
+    Win32cr::LibCBridge.call C.PropKeyFindKeyGetInt32(pList, pKey, pRetValue), "sensorsutilsv2.dll"
     {% end %}
   end
 
   def propKeyFindKeyGetInt64(pList : Win32cr::Devices::Sensors::SENSOR_COLLECTION_LIST*, pKey : Win32cr::Foundation::PROPERTYKEY*, pRetValue : Int64*) : Win32cr::Foundation::NTSTATUS
     {% if !flag?(:docs) %}
-    C.PropKeyFindKeyGetInt64(pList, pKey, pRetValue)
+    Win32cr::LibCBridge.call C.PropKeyFindKeyGetInt64(pList, pKey, pRetValue), "sensorsutilsv2.dll"
     {% end %}
   end
 
   def propKeyFindKeyGetNthUlong(pList : Win32cr::Devices::Sensors::SENSOR_COLLECTION_LIST*, pKey : Win32cr::Foundation::PROPERTYKEY*, occurrence : UInt32, pRetValue : UInt32*) : Win32cr::Foundation::NTSTATUS
     {% if !flag?(:docs) %}
-    C.PropKeyFindKeyGetNthUlong(pList, pKey, occurrence, pRetValue)
+    Win32cr::LibCBridge.call C.PropKeyFindKeyGetNthUlong(pList, pKey, occurrence, pRetValue), "sensorsutilsv2.dll"
     {% end %}
   end
 
   def propKeyFindKeyGetNthUshort(pList : Win32cr::Devices::Sensors::SENSOR_COLLECTION_LIST*, pKey : Win32cr::Foundation::PROPERTYKEY*, occurrence : UInt32, pRetValue : UInt16*) : Win32cr::Foundation::NTSTATUS
     {% if !flag?(:docs) %}
-    C.PropKeyFindKeyGetNthUshort(pList, pKey, occurrence, pRetValue)
+    Win32cr::LibCBridge.call C.PropKeyFindKeyGetNthUshort(pList, pKey, occurrence, pRetValue), "sensorsutilsv2.dll"
     {% end %}
   end
 
   def propKeyFindKeyGetNthInt64(pList : Win32cr::Devices::Sensors::SENSOR_COLLECTION_LIST*, pKey : Win32cr::Foundation::PROPERTYKEY*, occurrence : UInt32, pRetValue : Int64*) : Win32cr::Foundation::NTSTATUS
     {% if !flag?(:docs) %}
-    C.PropKeyFindKeyGetNthInt64(pList, pKey, occurrence, pRetValue)
+    Win32cr::LibCBridge.call C.PropKeyFindKeyGetNthInt64(pList, pKey, occurrence, pRetValue), "sensorsutilsv2.dll"
     {% end %}
   end
 
   def isKeyPresentInPropertyList(pList : Win32cr::Devices::Sensors::SENSOR_PROPERTY_LIST*, pKey : Win32cr::Foundation::PROPERTYKEY*) : Win32cr::Foundation::BOOLEAN
     {% if !flag?(:docs) %}
-    C.IsKeyPresentInPropertyList(pList, pKey)
+    Win32cr::LibCBridge.call C.IsKeyPresentInPropertyList(pList, pKey), "sensorsutilsv2.dll"
     {% end %}
   end
 
   def isKeyPresentInCollectionList(pList : Win32cr::Devices::Sensors::SENSOR_COLLECTION_LIST*, pKey : Win32cr::Foundation::PROPERTYKEY*) : Win32cr::Foundation::BOOLEAN
     {% if !flag?(:docs) %}
-    C.IsKeyPresentInCollectionList(pList, pKey)
+    Win32cr::LibCBridge.call C.IsKeyPresentInCollectionList(pList, pKey), "sensorsutilsv2.dll"
     {% end %}
   end
 
   def isCollectionListSame(list_a : Win32cr::Devices::Sensors::SENSOR_COLLECTION_LIST*, list_b : Win32cr::Devices::Sensors::SENSOR_COLLECTION_LIST*) : Win32cr::Foundation::BOOLEAN
     {% if !flag?(:docs) %}
-    C.IsCollectionListSame(list_a, list_b)
+    Win32cr::LibCBridge.call C.IsCollectionListSame(list_a, list_b), "sensorsutilsv2.dll"
     {% end %}
   end
 
   def propVariantGetInformation(prop_variant_value : Win32cr::System::Com::StructuredStorage::PROPVARIANT*, prop_variant_offset : UInt32*, prop_variant_size : UInt32*, prop_variant_pointer : Void**, remapped_type : Win32cr::Devices::Properties::DEVPROPTYPE*) : Win32cr::Foundation::NTSTATUS
     {% if !flag?(:docs) %}
-    C.PropVariantGetInformation(prop_variant_value, prop_variant_offset, prop_variant_size, prop_variant_pointer, remapped_type)
+    Win32cr::LibCBridge.call C.PropVariantGetInformation(prop_variant_value, prop_variant_offset, prop_variant_size, prop_variant_pointer, remapped_type), "sensorsutilsv2.dll"
     {% end %}
   end
 
   def propertiesListCopy(target : Win32cr::Devices::Sensors::SENSOR_PROPERTY_LIST*, source : Win32cr::Devices::Sensors::SENSOR_PROPERTY_LIST*) : Win32cr::Foundation::NTSTATUS
     {% if !flag?(:docs) %}
-    C.PropertiesListCopy(target, source)
+    Win32cr::LibCBridge.call C.PropertiesListCopy(target, source), "sensorsutilsv2.dll"
     {% end %}
   end
 
   def propertiesListGetFillableCount(buffer_size_bytes : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.PropertiesListGetFillableCount(buffer_size_bytes)
+    Win32cr::LibCBridge.call C.PropertiesListGetFillableCount(buffer_size_bytes), "sensorsutilsv2.dll"
     {% end %}
   end
 
   def collectionsListGetMarshalledSize(collection : Win32cr::Devices::Sensors::SENSOR_COLLECTION_LIST*) : UInt32
     {% if !flag?(:docs) %}
-    C.CollectionsListGetMarshalledSize(collection)
+    Win32cr::LibCBridge.call C.CollectionsListGetMarshalledSize(collection), "sensorsutilsv2.dll"
     {% end %}
   end
 
   def collectionsListCopyAndMarshall(target : Win32cr::Devices::Sensors::SENSOR_COLLECTION_LIST*, source : Win32cr::Devices::Sensors::SENSOR_COLLECTION_LIST*) : Win32cr::Foundation::NTSTATUS
     {% if !flag?(:docs) %}
-    C.CollectionsListCopyAndMarshall(target, source)
+    Win32cr::LibCBridge.call C.CollectionsListCopyAndMarshall(target, source), "sensorsutilsv2.dll"
     {% end %}
   end
 
   def collectionsListMarshall(target : Win32cr::Devices::Sensors::SENSOR_COLLECTION_LIST*) : Win32cr::Foundation::NTSTATUS
     {% if !flag?(:docs) %}
-    C.CollectionsListMarshall(target)
+    Win32cr::LibCBridge.call C.CollectionsListMarshall(target), "sensorsutilsv2.dll"
     {% end %}
   end
 
   def collectionsListGetMarshalledSizeWithoutSerialization(collection : Win32cr::Devices::Sensors::SENSOR_COLLECTION_LIST*) : UInt32
     {% if !flag?(:docs) %}
-    C.CollectionsListGetMarshalledSizeWithoutSerialization(collection)
+    Win32cr::LibCBridge.call C.CollectionsListGetMarshalledSizeWithoutSerialization(collection), "sensorsutilsv2.dll"
     {% end %}
   end
 
   def collectionsListUpdateMarshalledPointer(collection : Win32cr::Devices::Sensors::SENSOR_COLLECTION_LIST*) : Win32cr::Foundation::NTSTATUS
     {% if !flag?(:docs) %}
-    C.CollectionsListUpdateMarshalledPointer(collection)
+    Win32cr::LibCBridge.call C.CollectionsListUpdateMarshalledPointer(collection), "sensorsutilsv2.dll"
     {% end %}
   end
 
   def serializationBufferAllocate(size_in_bytes : UInt32, pBuffer : UInt8**) : Win32cr::Foundation::NTSTATUS
     {% if !flag?(:docs) %}
-    C.SerializationBufferAllocate(size_in_bytes, pBuffer)
+    Win32cr::LibCBridge.call C.SerializationBufferAllocate(size_in_bytes, pBuffer), "sensorsutilsv2.dll"
     {% end %}
   end
 
   def serializationBufferFree(buffer : UInt8*) : Void
     {% if !flag?(:docs) %}
-    C.SerializationBufferFree(buffer)
+    Win32cr::LibCBridge.call C.SerializationBufferFree(buffer), "sensorsutilsv2.dll"
     {% end %}
   end
 
   def collectionsListGetSerializedSize(collection : Win32cr::Devices::Sensors::SENSOR_COLLECTION_LIST*) : UInt32
     {% if !flag?(:docs) %}
-    C.CollectionsListGetSerializedSize(collection)
+    Win32cr::LibCBridge.call C.CollectionsListGetSerializedSize(collection), "sensorsutilsv2.dll"
     {% end %}
   end
 
   def collectionsListSerializeToBuffer(source_collection : Win32cr::Devices::Sensors::SENSOR_COLLECTION_LIST*, target_buffer_size_in_bytes : UInt32, target_buffer : UInt8*) : Win32cr::Foundation::NTSTATUS
     {% if !flag?(:docs) %}
-    C.CollectionsListSerializeToBuffer(source_collection, target_buffer_size_in_bytes, target_buffer)
+    Win32cr::LibCBridge.call C.CollectionsListSerializeToBuffer(source_collection, target_buffer_size_in_bytes, target_buffer), "sensorsutilsv2.dll"
     {% end %}
   end
 
   def collectionsListAllocateBufferAndSerialize(source_collection : Win32cr::Devices::Sensors::SENSOR_COLLECTION_LIST*, pTargetBufferSizeInBytes : UInt32*, pTargetBuffer : UInt8**) : Win32cr::Foundation::NTSTATUS
     {% if !flag?(:docs) %}
-    C.CollectionsListAllocateBufferAndSerialize(source_collection, pTargetBufferSizeInBytes, pTargetBuffer)
+    Win32cr::LibCBridge.call C.CollectionsListAllocateBufferAndSerialize(source_collection, pTargetBufferSizeInBytes, pTargetBuffer), "sensorsutilsv2.dll"
     {% end %}
   end
 
   def collectionsListDeserializeFromBuffer(source_buffer_size_in_bytes : UInt32, source_buffer : UInt8*, target_collection : Win32cr::Devices::Sensors::SENSOR_COLLECTION_LIST*) : Win32cr::Foundation::NTSTATUS
     {% if !flag?(:docs) %}
-    C.CollectionsListDeserializeFromBuffer(source_buffer_size_in_bytes, source_buffer, target_collection)
+    Win32cr::LibCBridge.call C.CollectionsListDeserializeFromBuffer(source_buffer_size_in_bytes, source_buffer, target_collection), "sensorsutilsv2.dll"
     {% end %}
   end
 
   def sensorCollectionGetAt(index : UInt32, pSensorsList : Win32cr::Devices::Sensors::SENSOR_COLLECTION_LIST*, pKey : Win32cr::Foundation::PROPERTYKEY*, pValue : Win32cr::System::Com::StructuredStorage::PROPVARIANT*) : Win32cr::Foundation::NTSTATUS
     {% if !flag?(:docs) %}
-    C.SensorCollectionGetAt(index, pSensorsList, pKey, pValue)
+    Win32cr::LibCBridge.call C.SensorCollectionGetAt(index, pSensorsList, pKey, pValue), "sensorsutilsv2.dll"
     {% end %}
   end
 
   def collectionsListGetFillableCount(buffer_size_bytes : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.CollectionsListGetFillableCount(buffer_size_bytes)
+    Win32cr::LibCBridge.call C.CollectionsListGetFillableCount(buffer_size_bytes), "sensorsutilsv2.dll"
     {% end %}
   end
 
   def evaluateActivityThresholds(newSample : Win32cr::Devices::Sensors::SENSOR_COLLECTION_LIST*, oldSample : Win32cr::Devices::Sensors::SENSOR_COLLECTION_LIST*, thresholds : Win32cr::Devices::Sensors::SENSOR_COLLECTION_LIST*) : Win32cr::Foundation::BOOLEAN
     {% if !flag?(:docs) %}
-    C.EvaluateActivityThresholds(newSample, oldSample, thresholds)
+    Win32cr::LibCBridge.call C.EvaluateActivityThresholds(newSample, oldSample, thresholds), "sensorsutilsv2.dll"
     {% end %}
   end
 
   def collectionsListSortSubscribedActivitiesByConfidence(thresholds : Win32cr::Devices::Sensors::SENSOR_COLLECTION_LIST*, pCollection : Win32cr::Devices::Sensors::SENSOR_COLLECTION_LIST*) : Win32cr::Foundation::NTSTATUS
     {% if !flag?(:docs) %}
-    C.CollectionsListSortSubscribedActivitiesByConfidence(thresholds, pCollection)
+    Win32cr::LibCBridge.call C.CollectionsListSortSubscribedActivitiesByConfidence(thresholds, pCollection), "sensorsutilsv2.dll"
     {% end %}
   end
 
   def initPropVariantFromCLSIDArray(members : LibC::GUID*, size : UInt32, ppropvar : Win32cr::System::Com::StructuredStorage::PROPVARIANT*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.InitPropVariantFromCLSIDArray(members, size, ppropvar)
+    Win32cr::LibCBridge.call C.InitPropVariantFromCLSIDArray(members, size, ppropvar), "sensorsutilsv2.dll"
     {% end %}
   end
 
   def isSensorSubscribed(subscriptionList : Win32cr::Devices::Sensors::SENSOR_COLLECTION_LIST*, currentType : LibC::GUID) : Win32cr::Foundation::BOOLEAN
     {% if !flag?(:docs) %}
-    C.IsSensorSubscribed(subscriptionList, currentType)
+    Win32cr::LibCBridge.call C.IsSensorSubscribed(subscriptionList, currentType), "sensorsutilsv2.dll"
     {% end %}
   end
 
   def isGUIDPresentInList(guidArray : LibC::GUID*, arrayLength : UInt32, guidElem : LibC::GUID*) : Win32cr::Foundation::BOOLEAN
     {% if !flag?(:docs) %}
-    C.IsGUIDPresentInList(guidArray, arrayLength, guidElem)
+    Win32cr::LibCBridge.call C.IsGUIDPresentInList(guidArray, arrayLength, guidElem), "sensorsutilsv2.dll"
     {% end %}
   end
 

@@ -1,6 +1,7 @@
 require "./../security.cr"
 require "./../foundation.cr"
 require "./../system/rpc.cr"
+require "./../libc_bridge.cr"
 
 module Win32cr::NetworkManagement::WindowsFilteringPlatform
   extend self
@@ -4331,1129 +4332,1129 @@ module Win32cr::NetworkManagement::WindowsFilteringPlatform
 
   def fwpmFreeMemory0(p : Void**) : Void
     {% if !flag?(:docs) %}
-    C.FwpmFreeMemory0(p)
+    Win32cr::LibCBridge.call C.FwpmFreeMemory0(p), "fwpuclnt.dll"
     {% end %}
   end
 
   def fwpmEngineOpen0(serverName : Win32cr::Foundation::PWSTR, authnService : UInt32, authIdentity : Win32cr::System::Rpc::SEC_WINNT_AUTH_IDENTITY_W*, session : Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_SESSION0*, engineHandle : Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_ENGINE_HANDLE*) : UInt32
     {% if !flag?(:docs) %}
-    C.FwpmEngineOpen0(serverName, authnService, authIdentity, session, engineHandle)
+    Win32cr::LibCBridge.call C.FwpmEngineOpen0(serverName, authnService, authIdentity, session, engineHandle), "fwpuclnt.dll"
     {% end %}
   end
 
   def fwpmEngineClose0(engineHandle : Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_ENGINE_HANDLE) : UInt32
     {% if !flag?(:docs) %}
-    C.FwpmEngineClose0(engineHandle)
+    Win32cr::LibCBridge.call C.FwpmEngineClose0(engineHandle), "fwpuclnt.dll"
     {% end %}
   end
 
   def fwpmEngineGetOption0(engineHandle : Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_ENGINE_HANDLE, option : Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_ENGINE_OPTION, value : Win32cr::NetworkManagement::WindowsFilteringPlatform::FWP_VALUE0**) : UInt32
     {% if !flag?(:docs) %}
-    C.FwpmEngineGetOption0(engineHandle, option, value)
+    Win32cr::LibCBridge.call C.FwpmEngineGetOption0(engineHandle, option, value), "fwpuclnt.dll"
     {% end %}
   end
 
   def fwpmEngineSetOption0(engineHandle : Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_ENGINE_HANDLE, option : Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_ENGINE_OPTION, newValue : Win32cr::NetworkManagement::WindowsFilteringPlatform::FWP_VALUE0*) : UInt32
     {% if !flag?(:docs) %}
-    C.FwpmEngineSetOption0(engineHandle, option, newValue)
+    Win32cr::LibCBridge.call C.FwpmEngineSetOption0(engineHandle, option, newValue), "fwpuclnt.dll"
     {% end %}
   end
 
   def fwpmEngineGetSecurityInfo0(engineHandle : Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_ENGINE_HANDLE, securityInfo : UInt32, sidOwner : Win32cr::Security::PSID*, sidGroup : Win32cr::Security::PSID*, dacl : Win32cr::Security::ACL**, sacl : Win32cr::Security::ACL**, securityDescriptor : Win32cr::Security::PSECURITY_DESCRIPTOR*) : UInt32
     {% if !flag?(:docs) %}
-    C.FwpmEngineGetSecurityInfo0(engineHandle, securityInfo, sidOwner, sidGroup, dacl, sacl, securityDescriptor)
+    Win32cr::LibCBridge.call C.FwpmEngineGetSecurityInfo0(engineHandle, securityInfo, sidOwner, sidGroup, dacl, sacl, securityDescriptor), "fwpuclnt.dll"
     {% end %}
   end
 
   def fwpmEngineSetSecurityInfo0(engineHandle : Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_ENGINE_HANDLE, securityInfo : UInt32, sidOwner : Win32cr::Security::SID*, sidGroup : Win32cr::Security::SID*, dacl : Win32cr::Security::ACL*, sacl : Win32cr::Security::ACL*) : UInt32
     {% if !flag?(:docs) %}
-    C.FwpmEngineSetSecurityInfo0(engineHandle, securityInfo, sidOwner, sidGroup, dacl, sacl)
+    Win32cr::LibCBridge.call C.FwpmEngineSetSecurityInfo0(engineHandle, securityInfo, sidOwner, sidGroup, dacl, sacl), "fwpuclnt.dll"
     {% end %}
   end
 
   def fwpmSessionCreateEnumHandle0(engineHandle : Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_ENGINE_HANDLE, enumTemplate : Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_SESSION_ENUM_TEMPLATE0*, enumHandle : Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_SESSION_ENUM_HANDLE*) : UInt32
     {% if !flag?(:docs) %}
-    C.FwpmSessionCreateEnumHandle0(engineHandle, enumTemplate, enumHandle)
+    Win32cr::LibCBridge.call C.FwpmSessionCreateEnumHandle0(engineHandle, enumTemplate, enumHandle), "fwpuclnt.dll"
     {% end %}
   end
 
   def fwpmSessionEnum0(engineHandle : Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_ENGINE_HANDLE, enumHandle : Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_SESSION_ENUM_HANDLE, numEntriesRequested : UInt32, entries : Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_SESSION0***, numEntriesReturned : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.FwpmSessionEnum0(engineHandle, enumHandle, numEntriesRequested, entries, numEntriesReturned)
+    Win32cr::LibCBridge.call C.FwpmSessionEnum0(engineHandle, enumHandle, numEntriesRequested, entries, numEntriesReturned), "fwpuclnt.dll"
     {% end %}
   end
 
   def fwpmSessionDestroyEnumHandle0(engineHandle : Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_ENGINE_HANDLE, enumHandle : Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_SESSION_ENUM_HANDLE) : UInt32
     {% if !flag?(:docs) %}
-    C.FwpmSessionDestroyEnumHandle0(engineHandle, enumHandle)
+    Win32cr::LibCBridge.call C.FwpmSessionDestroyEnumHandle0(engineHandle, enumHandle), "fwpuclnt.dll"
     {% end %}
   end
 
   def fwpmTransactionBegin0(engineHandle : Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_ENGINE_HANDLE, flags : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.FwpmTransactionBegin0(engineHandle, flags)
+    Win32cr::LibCBridge.call C.FwpmTransactionBegin0(engineHandle, flags), "fwpuclnt.dll"
     {% end %}
   end
 
   def fwpmTransactionCommit0(engineHandle : Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_ENGINE_HANDLE) : UInt32
     {% if !flag?(:docs) %}
-    C.FwpmTransactionCommit0(engineHandle)
+    Win32cr::LibCBridge.call C.FwpmTransactionCommit0(engineHandle), "fwpuclnt.dll"
     {% end %}
   end
 
   def fwpmTransactionAbort0(engineHandle : Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_ENGINE_HANDLE) : UInt32
     {% if !flag?(:docs) %}
-    C.FwpmTransactionAbort0(engineHandle)
+    Win32cr::LibCBridge.call C.FwpmTransactionAbort0(engineHandle), "fwpuclnt.dll"
     {% end %}
   end
 
   def fwpmProviderAdd0(engineHandle : Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_ENGINE_HANDLE, provider : Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_PROVIDER0*, sd : Win32cr::Security::PSECURITY_DESCRIPTOR) : UInt32
     {% if !flag?(:docs) %}
-    C.FwpmProviderAdd0(engineHandle, provider, sd)
+    Win32cr::LibCBridge.call C.FwpmProviderAdd0(engineHandle, provider, sd), "fwpuclnt.dll"
     {% end %}
   end
 
   def fwpmProviderDeleteByKey0(engineHandle : Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_ENGINE_HANDLE, key : LibC::GUID*) : UInt32
     {% if !flag?(:docs) %}
-    C.FwpmProviderDeleteByKey0(engineHandle, key)
+    Win32cr::LibCBridge.call C.FwpmProviderDeleteByKey0(engineHandle, key), "fwpuclnt.dll"
     {% end %}
   end
 
   def fwpmProviderGetByKey0(engineHandle : Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_ENGINE_HANDLE, key : LibC::GUID*, provider : Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_PROVIDER0**) : UInt32
     {% if !flag?(:docs) %}
-    C.FwpmProviderGetByKey0(engineHandle, key, provider)
+    Win32cr::LibCBridge.call C.FwpmProviderGetByKey0(engineHandle, key, provider), "fwpuclnt.dll"
     {% end %}
   end
 
   def fwpmProviderCreateEnumHandle0(engineHandle : Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_ENGINE_HANDLE, enumTemplate : Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_PROVIDER_ENUM_TEMPLATE0*, enumHandle : Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_PROVIDER_ENUM_HANDLE*) : UInt32
     {% if !flag?(:docs) %}
-    C.FwpmProviderCreateEnumHandle0(engineHandle, enumTemplate, enumHandle)
+    Win32cr::LibCBridge.call C.FwpmProviderCreateEnumHandle0(engineHandle, enumTemplate, enumHandle), "fwpuclnt.dll"
     {% end %}
   end
 
   def fwpmProviderEnum0(engineHandle : Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_ENGINE_HANDLE, enumHandle : Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_PROVIDER_ENUM_HANDLE, numEntriesRequested : UInt32, entries : Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_PROVIDER0***, numEntriesReturned : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.FwpmProviderEnum0(engineHandle, enumHandle, numEntriesRequested, entries, numEntriesReturned)
+    Win32cr::LibCBridge.call C.FwpmProviderEnum0(engineHandle, enumHandle, numEntriesRequested, entries, numEntriesReturned), "fwpuclnt.dll"
     {% end %}
   end
 
   def fwpmProviderDestroyEnumHandle0(engineHandle : Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_ENGINE_HANDLE, enumHandle : Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_PROVIDER_ENUM_HANDLE) : UInt32
     {% if !flag?(:docs) %}
-    C.FwpmProviderDestroyEnumHandle0(engineHandle, enumHandle)
+    Win32cr::LibCBridge.call C.FwpmProviderDestroyEnumHandle0(engineHandle, enumHandle), "fwpuclnt.dll"
     {% end %}
   end
 
   def fwpmProviderGetSecurityInfoByKey0(engineHandle : Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_ENGINE_HANDLE, key : LibC::GUID*, securityInfo : UInt32, sidOwner : Win32cr::Security::PSID*, sidGroup : Win32cr::Security::PSID*, dacl : Win32cr::Security::ACL**, sacl : Win32cr::Security::ACL**, securityDescriptor : Win32cr::Security::PSECURITY_DESCRIPTOR*) : UInt32
     {% if !flag?(:docs) %}
-    C.FwpmProviderGetSecurityInfoByKey0(engineHandle, key, securityInfo, sidOwner, sidGroup, dacl, sacl, securityDescriptor)
+    Win32cr::LibCBridge.call C.FwpmProviderGetSecurityInfoByKey0(engineHandle, key, securityInfo, sidOwner, sidGroup, dacl, sacl, securityDescriptor), "fwpuclnt.dll"
     {% end %}
   end
 
   def fwpmProviderSetSecurityInfoByKey0(engineHandle : Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_ENGINE_HANDLE, key : LibC::GUID*, securityInfo : UInt32, sidOwner : Win32cr::Security::SID*, sidGroup : Win32cr::Security::SID*, dacl : Win32cr::Security::ACL*, sacl : Win32cr::Security::ACL*) : UInt32
     {% if !flag?(:docs) %}
-    C.FwpmProviderSetSecurityInfoByKey0(engineHandle, key, securityInfo, sidOwner, sidGroup, dacl, sacl)
+    Win32cr::LibCBridge.call C.FwpmProviderSetSecurityInfoByKey0(engineHandle, key, securityInfo, sidOwner, sidGroup, dacl, sacl), "fwpuclnt.dll"
     {% end %}
   end
 
   def fwpmProviderSubscribeChanges0(engineHandle : Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_ENGINE_HANDLE, subscription : Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_PROVIDER_SUBSCRIPTION0*, callback : Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_PROVIDER_CHANGE_CALLBACK0, context : Void*, changeHandle : Win32cr::Foundation::HANDLE*) : UInt32
     {% if !flag?(:docs) %}
-    C.FwpmProviderSubscribeChanges0(engineHandle, subscription, callback, context, changeHandle)
+    Win32cr::LibCBridge.call C.FwpmProviderSubscribeChanges0(engineHandle, subscription, callback, context, changeHandle), "fwpuclnt.dll"
     {% end %}
   end
 
   def fwpmProviderUnsubscribeChanges0(engineHandle : Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_ENGINE_HANDLE, changeHandle : Win32cr::Foundation::HANDLE) : UInt32
     {% if !flag?(:docs) %}
-    C.FwpmProviderUnsubscribeChanges0(engineHandle, changeHandle)
+    Win32cr::LibCBridge.call C.FwpmProviderUnsubscribeChanges0(engineHandle, changeHandle), "fwpuclnt.dll"
     {% end %}
   end
 
   def fwpmProviderSubscriptionsGet0(engineHandle : Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_ENGINE_HANDLE, entries : Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_PROVIDER_SUBSCRIPTION0***, numEntries : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.FwpmProviderSubscriptionsGet0(engineHandle, entries, numEntries)
+    Win32cr::LibCBridge.call C.FwpmProviderSubscriptionsGet0(engineHandle, entries, numEntries), "fwpuclnt.dll"
     {% end %}
   end
 
   def fwpmProviderContextAdd0(engineHandle : Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_ENGINE_HANDLE, providerContext : Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_PROVIDER_CONTEXT0*, sd : Win32cr::Security::PSECURITY_DESCRIPTOR, id : UInt64*) : UInt32
     {% if !flag?(:docs) %}
-    C.FwpmProviderContextAdd0(engineHandle, providerContext, sd, id)
+    Win32cr::LibCBridge.call C.FwpmProviderContextAdd0(engineHandle, providerContext, sd, id), "fwpuclnt.dll"
     {% end %}
   end
 
   def fwpmProviderContextAdd1(engineHandle : Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_ENGINE_HANDLE, providerContext : Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_PROVIDER_CONTEXT1*, sd : Win32cr::Security::PSECURITY_DESCRIPTOR, id : UInt64*) : UInt32
     {% if !flag?(:docs) %}
-    C.FwpmProviderContextAdd1(engineHandle, providerContext, sd, id)
+    Win32cr::LibCBridge.call C.FwpmProviderContextAdd1(engineHandle, providerContext, sd, id), "fwpuclnt.dll"
     {% end %}
   end
 
   def fwpmProviderContextAdd2(engineHandle : Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_ENGINE_HANDLE, providerContext : Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_PROVIDER_CONTEXT2*, sd : Win32cr::Security::PSECURITY_DESCRIPTOR, id : UInt64*) : UInt32
     {% if !flag?(:docs) %}
-    C.FwpmProviderContextAdd2(engineHandle, providerContext, sd, id)
+    Win32cr::LibCBridge.call C.FwpmProviderContextAdd2(engineHandle, providerContext, sd, id), "fwpuclnt.dll"
     {% end %}
   end
 
   def fwpmProviderContextAdd3(engineHandle : Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_ENGINE_HANDLE, providerContext : Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_PROVIDER_CONTEXT3*, sd : Win32cr::Security::PSECURITY_DESCRIPTOR, id : UInt64*) : UInt32
     {% if !flag?(:docs) %}
-    C.FwpmProviderContextAdd3(engineHandle, providerContext, sd, id)
+    Win32cr::LibCBridge.call C.FwpmProviderContextAdd3(engineHandle, providerContext, sd, id), "fwpuclnt.dll"
     {% end %}
   end
 
   def fwpmProviderContextDeleteById0(engineHandle : Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_ENGINE_HANDLE, id : UInt64) : UInt32
     {% if !flag?(:docs) %}
-    C.FwpmProviderContextDeleteById0(engineHandle, id)
+    Win32cr::LibCBridge.call C.FwpmProviderContextDeleteById0(engineHandle, id), "fwpuclnt.dll"
     {% end %}
   end
 
   def fwpmProviderContextDeleteByKey0(engineHandle : Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_ENGINE_HANDLE, key : LibC::GUID*) : UInt32
     {% if !flag?(:docs) %}
-    C.FwpmProviderContextDeleteByKey0(engineHandle, key)
+    Win32cr::LibCBridge.call C.FwpmProviderContextDeleteByKey0(engineHandle, key), "fwpuclnt.dll"
     {% end %}
   end
 
   def fwpmProviderContextGetById0(engineHandle : Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_ENGINE_HANDLE, id : UInt64, providerContext : Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_PROVIDER_CONTEXT0**) : UInt32
     {% if !flag?(:docs) %}
-    C.FwpmProviderContextGetById0(engineHandle, id, providerContext)
+    Win32cr::LibCBridge.call C.FwpmProviderContextGetById0(engineHandle, id, providerContext), "fwpuclnt.dll"
     {% end %}
   end
 
   def fwpmProviderContextGetById1(engineHandle : Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_ENGINE_HANDLE, id : UInt64, providerContext : Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_PROVIDER_CONTEXT1**) : UInt32
     {% if !flag?(:docs) %}
-    C.FwpmProviderContextGetById1(engineHandle, id, providerContext)
+    Win32cr::LibCBridge.call C.FwpmProviderContextGetById1(engineHandle, id, providerContext), "fwpuclnt.dll"
     {% end %}
   end
 
   def fwpmProviderContextGetById2(engineHandle : Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_ENGINE_HANDLE, id : UInt64, providerContext : Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_PROVIDER_CONTEXT2**) : UInt32
     {% if !flag?(:docs) %}
-    C.FwpmProviderContextGetById2(engineHandle, id, providerContext)
+    Win32cr::LibCBridge.call C.FwpmProviderContextGetById2(engineHandle, id, providerContext), "fwpuclnt.dll"
     {% end %}
   end
 
   def fwpmProviderContextGetById3(engineHandle : Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_ENGINE_HANDLE, id : UInt64, providerContext : Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_PROVIDER_CONTEXT3**) : UInt32
     {% if !flag?(:docs) %}
-    C.FwpmProviderContextGetById3(engineHandle, id, providerContext)
+    Win32cr::LibCBridge.call C.FwpmProviderContextGetById3(engineHandle, id, providerContext), "fwpuclnt.dll"
     {% end %}
   end
 
   def fwpmProviderContextGetByKey0(engineHandle : Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_ENGINE_HANDLE, key : LibC::GUID*, providerContext : Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_PROVIDER_CONTEXT0**) : UInt32
     {% if !flag?(:docs) %}
-    C.FwpmProviderContextGetByKey0(engineHandle, key, providerContext)
+    Win32cr::LibCBridge.call C.FwpmProviderContextGetByKey0(engineHandle, key, providerContext), "fwpuclnt.dll"
     {% end %}
   end
 
   def fwpmProviderContextGetByKey1(engineHandle : Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_ENGINE_HANDLE, key : LibC::GUID*, providerContext : Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_PROVIDER_CONTEXT1**) : UInt32
     {% if !flag?(:docs) %}
-    C.FwpmProviderContextGetByKey1(engineHandle, key, providerContext)
+    Win32cr::LibCBridge.call C.FwpmProviderContextGetByKey1(engineHandle, key, providerContext), "fwpuclnt.dll"
     {% end %}
   end
 
   def fwpmProviderContextGetByKey2(engineHandle : Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_ENGINE_HANDLE, key : LibC::GUID*, providerContext : Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_PROVIDER_CONTEXT2**) : UInt32
     {% if !flag?(:docs) %}
-    C.FwpmProviderContextGetByKey2(engineHandle, key, providerContext)
+    Win32cr::LibCBridge.call C.FwpmProviderContextGetByKey2(engineHandle, key, providerContext), "fwpuclnt.dll"
     {% end %}
   end
 
   def fwpmProviderContextGetByKey3(engineHandle : Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_ENGINE_HANDLE, key : LibC::GUID*, providerContext : Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_PROVIDER_CONTEXT3**) : UInt32
     {% if !flag?(:docs) %}
-    C.FwpmProviderContextGetByKey3(engineHandle, key, providerContext)
+    Win32cr::LibCBridge.call C.FwpmProviderContextGetByKey3(engineHandle, key, providerContext), "fwpuclnt.dll"
     {% end %}
   end
 
   def fwpmProviderContextCreateEnumHandle0(engineHandle : Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_ENGINE_HANDLE, enumTemplate : Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_PROVIDER_CONTEXT_ENUM_TEMPLATE0*, enumHandle : Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_PROVIDER_CONTEXT_ENUM_HANDLE*) : UInt32
     {% if !flag?(:docs) %}
-    C.FwpmProviderContextCreateEnumHandle0(engineHandle, enumTemplate, enumHandle)
+    Win32cr::LibCBridge.call C.FwpmProviderContextCreateEnumHandle0(engineHandle, enumTemplate, enumHandle), "fwpuclnt.dll"
     {% end %}
   end
 
   def fwpmProviderContextEnum0(engineHandle : Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_ENGINE_HANDLE, enumHandle : Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_PROVIDER_CONTEXT_ENUM_HANDLE, numEntriesRequested : UInt32, entries : Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_PROVIDER_CONTEXT0***, numEntriesReturned : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.FwpmProviderContextEnum0(engineHandle, enumHandle, numEntriesRequested, entries, numEntriesReturned)
+    Win32cr::LibCBridge.call C.FwpmProviderContextEnum0(engineHandle, enumHandle, numEntriesRequested, entries, numEntriesReturned), "fwpuclnt.dll"
     {% end %}
   end
 
   def fwpmProviderContextEnum1(engineHandle : Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_ENGINE_HANDLE, enumHandle : Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_PROVIDER_CONTEXT_ENUM_HANDLE, numEntriesRequested : UInt32, entries : Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_PROVIDER_CONTEXT1***, numEntriesReturned : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.FwpmProviderContextEnum1(engineHandle, enumHandle, numEntriesRequested, entries, numEntriesReturned)
+    Win32cr::LibCBridge.call C.FwpmProviderContextEnum1(engineHandle, enumHandle, numEntriesRequested, entries, numEntriesReturned), "fwpuclnt.dll"
     {% end %}
   end
 
   def fwpmProviderContextEnum2(engineHandle : Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_ENGINE_HANDLE, enumHandle : Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_PROVIDER_CONTEXT_ENUM_HANDLE, numEntriesRequested : UInt32, entries : Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_PROVIDER_CONTEXT2***, numEntriesReturned : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.FwpmProviderContextEnum2(engineHandle, enumHandle, numEntriesRequested, entries, numEntriesReturned)
+    Win32cr::LibCBridge.call C.FwpmProviderContextEnum2(engineHandle, enumHandle, numEntriesRequested, entries, numEntriesReturned), "fwpuclnt.dll"
     {% end %}
   end
 
   def fwpmProviderContextEnum3(engineHandle : Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_ENGINE_HANDLE, enumHandle : Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_PROVIDER_CONTEXT_ENUM_HANDLE, numEntriesRequested : UInt32, entries : Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_PROVIDER_CONTEXT3***, numEntriesReturned : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.FwpmProviderContextEnum3(engineHandle, enumHandle, numEntriesRequested, entries, numEntriesReturned)
+    Win32cr::LibCBridge.call C.FwpmProviderContextEnum3(engineHandle, enumHandle, numEntriesRequested, entries, numEntriesReturned), "fwpuclnt.dll"
     {% end %}
   end
 
   def fwpmProviderContextDestroyEnumHandle0(engineHandle : Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_ENGINE_HANDLE, enumHandle : Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_PROVIDER_CONTEXT_ENUM_HANDLE) : UInt32
     {% if !flag?(:docs) %}
-    C.FwpmProviderContextDestroyEnumHandle0(engineHandle, enumHandle)
+    Win32cr::LibCBridge.call C.FwpmProviderContextDestroyEnumHandle0(engineHandle, enumHandle), "fwpuclnt.dll"
     {% end %}
   end
 
   def fwpmProviderContextGetSecurityInfoByKey0(engineHandle : Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_ENGINE_HANDLE, key : LibC::GUID*, securityInfo : UInt32, sidOwner : Win32cr::Security::PSID*, sidGroup : Win32cr::Security::PSID*, dacl : Win32cr::Security::ACL**, sacl : Win32cr::Security::ACL**, securityDescriptor : Win32cr::Security::PSECURITY_DESCRIPTOR*) : UInt32
     {% if !flag?(:docs) %}
-    C.FwpmProviderContextGetSecurityInfoByKey0(engineHandle, key, securityInfo, sidOwner, sidGroup, dacl, sacl, securityDescriptor)
+    Win32cr::LibCBridge.call C.FwpmProviderContextGetSecurityInfoByKey0(engineHandle, key, securityInfo, sidOwner, sidGroup, dacl, sacl, securityDescriptor), "fwpuclnt.dll"
     {% end %}
   end
 
   def fwpmProviderContextSetSecurityInfoByKey0(engineHandle : Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_ENGINE_HANDLE, key : LibC::GUID*, securityInfo : UInt32, sidOwner : Win32cr::Security::SID*, sidGroup : Win32cr::Security::SID*, dacl : Win32cr::Security::ACL*, sacl : Win32cr::Security::ACL*) : UInt32
     {% if !flag?(:docs) %}
-    C.FwpmProviderContextSetSecurityInfoByKey0(engineHandle, key, securityInfo, sidOwner, sidGroup, dacl, sacl)
+    Win32cr::LibCBridge.call C.FwpmProviderContextSetSecurityInfoByKey0(engineHandle, key, securityInfo, sidOwner, sidGroup, dacl, sacl), "fwpuclnt.dll"
     {% end %}
   end
 
   def fwpmProviderContextSubscribeChanges0(engineHandle : Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_ENGINE_HANDLE, subscription : Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_PROVIDER_CONTEXT_SUBSCRIPTION0*, callback : Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_PROVIDER_CONTEXT_CHANGE_CALLBACK0, context : Void*, changeHandle : Win32cr::Foundation::HANDLE*) : UInt32
     {% if !flag?(:docs) %}
-    C.FwpmProviderContextSubscribeChanges0(engineHandle, subscription, callback, context, changeHandle)
+    Win32cr::LibCBridge.call C.FwpmProviderContextSubscribeChanges0(engineHandle, subscription, callback, context, changeHandle), "fwpuclnt.dll"
     {% end %}
   end
 
   def fwpmProviderContextUnsubscribeChanges0(engineHandle : Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_ENGINE_HANDLE, changeHandle : Win32cr::Foundation::HANDLE) : UInt32
     {% if !flag?(:docs) %}
-    C.FwpmProviderContextUnsubscribeChanges0(engineHandle, changeHandle)
+    Win32cr::LibCBridge.call C.FwpmProviderContextUnsubscribeChanges0(engineHandle, changeHandle), "fwpuclnt.dll"
     {% end %}
   end
 
   def fwpmProviderContextSubscriptionsGet0(engineHandle : Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_ENGINE_HANDLE, entries : Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_PROVIDER_CONTEXT_SUBSCRIPTION0***, numEntries : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.FwpmProviderContextSubscriptionsGet0(engineHandle, entries, numEntries)
+    Win32cr::LibCBridge.call C.FwpmProviderContextSubscriptionsGet0(engineHandle, entries, numEntries), "fwpuclnt.dll"
     {% end %}
   end
 
   def fwpmSubLayerAdd0(engineHandle : Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_ENGINE_HANDLE, subLayer : Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_SUBLAYER0*, sd : Win32cr::Security::PSECURITY_DESCRIPTOR) : UInt32
     {% if !flag?(:docs) %}
-    C.FwpmSubLayerAdd0(engineHandle, subLayer, sd)
+    Win32cr::LibCBridge.call C.FwpmSubLayerAdd0(engineHandle, subLayer, sd), "fwpuclnt.dll"
     {% end %}
   end
 
   def fwpmSubLayerDeleteByKey0(engineHandle : Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_ENGINE_HANDLE, key : LibC::GUID*) : UInt32
     {% if !flag?(:docs) %}
-    C.FwpmSubLayerDeleteByKey0(engineHandle, key)
+    Win32cr::LibCBridge.call C.FwpmSubLayerDeleteByKey0(engineHandle, key), "fwpuclnt.dll"
     {% end %}
   end
 
   def fwpmSubLayerGetByKey0(engineHandle : Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_ENGINE_HANDLE, key : LibC::GUID*, subLayer : Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_SUBLAYER0**) : UInt32
     {% if !flag?(:docs) %}
-    C.FwpmSubLayerGetByKey0(engineHandle, key, subLayer)
+    Win32cr::LibCBridge.call C.FwpmSubLayerGetByKey0(engineHandle, key, subLayer), "fwpuclnt.dll"
     {% end %}
   end
 
   def fwpmSubLayerCreateEnumHandle0(engineHandle : Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_ENGINE_HANDLE, enumTemplate : Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_SUBLAYER_ENUM_TEMPLATE0*, enumHandle : Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_SUBLAYER_ENUM_HANDLE*) : UInt32
     {% if !flag?(:docs) %}
-    C.FwpmSubLayerCreateEnumHandle0(engineHandle, enumTemplate, enumHandle)
+    Win32cr::LibCBridge.call C.FwpmSubLayerCreateEnumHandle0(engineHandle, enumTemplate, enumHandle), "fwpuclnt.dll"
     {% end %}
   end
 
   def fwpmSubLayerEnum0(engineHandle : Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_ENGINE_HANDLE, enumHandle : Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_SUBLAYER_ENUM_HANDLE, numEntriesRequested : UInt32, entries : Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_SUBLAYER0***, numEntriesReturned : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.FwpmSubLayerEnum0(engineHandle, enumHandle, numEntriesRequested, entries, numEntriesReturned)
+    Win32cr::LibCBridge.call C.FwpmSubLayerEnum0(engineHandle, enumHandle, numEntriesRequested, entries, numEntriesReturned), "fwpuclnt.dll"
     {% end %}
   end
 
   def fwpmSubLayerDestroyEnumHandle0(engineHandle : Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_ENGINE_HANDLE, enumHandle : Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_SUBLAYER_ENUM_HANDLE) : UInt32
     {% if !flag?(:docs) %}
-    C.FwpmSubLayerDestroyEnumHandle0(engineHandle, enumHandle)
+    Win32cr::LibCBridge.call C.FwpmSubLayerDestroyEnumHandle0(engineHandle, enumHandle), "fwpuclnt.dll"
     {% end %}
   end
 
   def fwpmSubLayerGetSecurityInfoByKey0(engineHandle : Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_ENGINE_HANDLE, key : LibC::GUID*, securityInfo : UInt32, sidOwner : Win32cr::Security::PSID*, sidGroup : Win32cr::Security::PSID*, dacl : Win32cr::Security::ACL**, sacl : Win32cr::Security::ACL**, securityDescriptor : Win32cr::Security::PSECURITY_DESCRIPTOR*) : UInt32
     {% if !flag?(:docs) %}
-    C.FwpmSubLayerGetSecurityInfoByKey0(engineHandle, key, securityInfo, sidOwner, sidGroup, dacl, sacl, securityDescriptor)
+    Win32cr::LibCBridge.call C.FwpmSubLayerGetSecurityInfoByKey0(engineHandle, key, securityInfo, sidOwner, sidGroup, dacl, sacl, securityDescriptor), "fwpuclnt.dll"
     {% end %}
   end
 
   def fwpmSubLayerSetSecurityInfoByKey0(engineHandle : Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_ENGINE_HANDLE, key : LibC::GUID*, securityInfo : UInt32, sidOwner : Win32cr::Security::SID*, sidGroup : Win32cr::Security::SID*, dacl : Win32cr::Security::ACL*, sacl : Win32cr::Security::ACL*) : UInt32
     {% if !flag?(:docs) %}
-    C.FwpmSubLayerSetSecurityInfoByKey0(engineHandle, key, securityInfo, sidOwner, sidGroup, dacl, sacl)
+    Win32cr::LibCBridge.call C.FwpmSubLayerSetSecurityInfoByKey0(engineHandle, key, securityInfo, sidOwner, sidGroup, dacl, sacl), "fwpuclnt.dll"
     {% end %}
   end
 
   def fwpmSubLayerSubscribeChanges0(engineHandle : Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_ENGINE_HANDLE, subscription : Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_SUBLAYER_SUBSCRIPTION0*, callback : Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_SUBLAYER_CHANGE_CALLBACK0, context : Void*, changeHandle : Win32cr::Foundation::HANDLE*) : UInt32
     {% if !flag?(:docs) %}
-    C.FwpmSubLayerSubscribeChanges0(engineHandle, subscription, callback, context, changeHandle)
+    Win32cr::LibCBridge.call C.FwpmSubLayerSubscribeChanges0(engineHandle, subscription, callback, context, changeHandle), "fwpuclnt.dll"
     {% end %}
   end
 
   def fwpmSubLayerUnsubscribeChanges0(engineHandle : Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_ENGINE_HANDLE, changeHandle : Win32cr::Foundation::HANDLE) : UInt32
     {% if !flag?(:docs) %}
-    C.FwpmSubLayerUnsubscribeChanges0(engineHandle, changeHandle)
+    Win32cr::LibCBridge.call C.FwpmSubLayerUnsubscribeChanges0(engineHandle, changeHandle), "fwpuclnt.dll"
     {% end %}
   end
 
   def fwpmSubLayerSubscriptionsGet0(engineHandle : Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_ENGINE_HANDLE, entries : Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_SUBLAYER_SUBSCRIPTION0***, numEntries : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.FwpmSubLayerSubscriptionsGet0(engineHandle, entries, numEntries)
+    Win32cr::LibCBridge.call C.FwpmSubLayerSubscriptionsGet0(engineHandle, entries, numEntries), "fwpuclnt.dll"
     {% end %}
   end
 
   def fwpmLayerGetById0(engineHandle : Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_ENGINE_HANDLE, id : UInt16, layer : Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_LAYER0**) : UInt32
     {% if !flag?(:docs) %}
-    C.FwpmLayerGetById0(engineHandle, id, layer)
+    Win32cr::LibCBridge.call C.FwpmLayerGetById0(engineHandle, id, layer), "fwpuclnt.dll"
     {% end %}
   end
 
   def fwpmLayerGetByKey0(engineHandle : Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_ENGINE_HANDLE, key : LibC::GUID*, layer : Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_LAYER0**) : UInt32
     {% if !flag?(:docs) %}
-    C.FwpmLayerGetByKey0(engineHandle, key, layer)
+    Win32cr::LibCBridge.call C.FwpmLayerGetByKey0(engineHandle, key, layer), "fwpuclnt.dll"
     {% end %}
   end
 
   def fwpmLayerCreateEnumHandle0(engineHandle : Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_ENGINE_HANDLE, enumTemplate : Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_LAYER_ENUM_TEMPLATE0*, enumHandle : Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_LAYER_ENUM_HANDLE*) : UInt32
     {% if !flag?(:docs) %}
-    C.FwpmLayerCreateEnumHandle0(engineHandle, enumTemplate, enumHandle)
+    Win32cr::LibCBridge.call C.FwpmLayerCreateEnumHandle0(engineHandle, enumTemplate, enumHandle), "fwpuclnt.dll"
     {% end %}
   end
 
   def fwpmLayerEnum0(engineHandle : Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_ENGINE_HANDLE, enumHandle : Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_LAYER_ENUM_HANDLE, numEntriesRequested : UInt32, entries : Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_LAYER0***, numEntriesReturned : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.FwpmLayerEnum0(engineHandle, enumHandle, numEntriesRequested, entries, numEntriesReturned)
+    Win32cr::LibCBridge.call C.FwpmLayerEnum0(engineHandle, enumHandle, numEntriesRequested, entries, numEntriesReturned), "fwpuclnt.dll"
     {% end %}
   end
 
   def fwpmLayerDestroyEnumHandle0(engineHandle : Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_ENGINE_HANDLE, enumHandle : Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_LAYER_ENUM_HANDLE) : UInt32
     {% if !flag?(:docs) %}
-    C.FwpmLayerDestroyEnumHandle0(engineHandle, enumHandle)
+    Win32cr::LibCBridge.call C.FwpmLayerDestroyEnumHandle0(engineHandle, enumHandle), "fwpuclnt.dll"
     {% end %}
   end
 
   def fwpmLayerGetSecurityInfoByKey0(engineHandle : Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_ENGINE_HANDLE, key : LibC::GUID*, securityInfo : UInt32, sidOwner : Win32cr::Security::PSID*, sidGroup : Win32cr::Security::PSID*, dacl : Win32cr::Security::ACL**, sacl : Win32cr::Security::ACL**, securityDescriptor : Win32cr::Security::PSECURITY_DESCRIPTOR*) : UInt32
     {% if !flag?(:docs) %}
-    C.FwpmLayerGetSecurityInfoByKey0(engineHandle, key, securityInfo, sidOwner, sidGroup, dacl, sacl, securityDescriptor)
+    Win32cr::LibCBridge.call C.FwpmLayerGetSecurityInfoByKey0(engineHandle, key, securityInfo, sidOwner, sidGroup, dacl, sacl, securityDescriptor), "fwpuclnt.dll"
     {% end %}
   end
 
   def fwpmLayerSetSecurityInfoByKey0(engineHandle : Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_ENGINE_HANDLE, key : LibC::GUID*, securityInfo : UInt32, sidOwner : Win32cr::Security::SID*, sidGroup : Win32cr::Security::SID*, dacl : Win32cr::Security::ACL*, sacl : Win32cr::Security::ACL*) : UInt32
     {% if !flag?(:docs) %}
-    C.FwpmLayerSetSecurityInfoByKey0(engineHandle, key, securityInfo, sidOwner, sidGroup, dacl, sacl)
+    Win32cr::LibCBridge.call C.FwpmLayerSetSecurityInfoByKey0(engineHandle, key, securityInfo, sidOwner, sidGroup, dacl, sacl), "fwpuclnt.dll"
     {% end %}
   end
 
   def fwpmCalloutAdd0(engineHandle : Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_ENGINE_HANDLE, callout : Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_CALLOUT0*, sd : Win32cr::Security::PSECURITY_DESCRIPTOR, id : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.FwpmCalloutAdd0(engineHandle, callout, sd, id)
+    Win32cr::LibCBridge.call C.FwpmCalloutAdd0(engineHandle, callout, sd, id), "fwpuclnt.dll"
     {% end %}
   end
 
   def fwpmCalloutDeleteById0(engineHandle : Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_ENGINE_HANDLE, id : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.FwpmCalloutDeleteById0(engineHandle, id)
+    Win32cr::LibCBridge.call C.FwpmCalloutDeleteById0(engineHandle, id), "fwpuclnt.dll"
     {% end %}
   end
 
   def fwpmCalloutDeleteByKey0(engineHandle : Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_ENGINE_HANDLE, key : LibC::GUID*) : UInt32
     {% if !flag?(:docs) %}
-    C.FwpmCalloutDeleteByKey0(engineHandle, key)
+    Win32cr::LibCBridge.call C.FwpmCalloutDeleteByKey0(engineHandle, key), "fwpuclnt.dll"
     {% end %}
   end
 
   def fwpmCalloutGetById0(engineHandle : Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_ENGINE_HANDLE, id : UInt32, callout : Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_CALLOUT0**) : UInt32
     {% if !flag?(:docs) %}
-    C.FwpmCalloutGetById0(engineHandle, id, callout)
+    Win32cr::LibCBridge.call C.FwpmCalloutGetById0(engineHandle, id, callout), "fwpuclnt.dll"
     {% end %}
   end
 
   def fwpmCalloutGetByKey0(engineHandle : Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_ENGINE_HANDLE, key : LibC::GUID*, callout : Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_CALLOUT0**) : UInt32
     {% if !flag?(:docs) %}
-    C.FwpmCalloutGetByKey0(engineHandle, key, callout)
+    Win32cr::LibCBridge.call C.FwpmCalloutGetByKey0(engineHandle, key, callout), "fwpuclnt.dll"
     {% end %}
   end
 
   def fwpmCalloutCreateEnumHandle0(engineHandle : Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_ENGINE_HANDLE, enumTemplate : Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_CALLOUT_ENUM_TEMPLATE0*, enumHandle : Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_CALLOUT_ENUM_HANDLE*) : UInt32
     {% if !flag?(:docs) %}
-    C.FwpmCalloutCreateEnumHandle0(engineHandle, enumTemplate, enumHandle)
+    Win32cr::LibCBridge.call C.FwpmCalloutCreateEnumHandle0(engineHandle, enumTemplate, enumHandle), "fwpuclnt.dll"
     {% end %}
   end
 
   def fwpmCalloutEnum0(engineHandle : Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_ENGINE_HANDLE, enumHandle : Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_CALLOUT_ENUM_HANDLE, numEntriesRequested : UInt32, entries : Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_CALLOUT0***, numEntriesReturned : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.FwpmCalloutEnum0(engineHandle, enumHandle, numEntriesRequested, entries, numEntriesReturned)
+    Win32cr::LibCBridge.call C.FwpmCalloutEnum0(engineHandle, enumHandle, numEntriesRequested, entries, numEntriesReturned), "fwpuclnt.dll"
     {% end %}
   end
 
   def fwpmCalloutDestroyEnumHandle0(engineHandle : Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_ENGINE_HANDLE, enumHandle : Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_CALLOUT_ENUM_HANDLE) : UInt32
     {% if !flag?(:docs) %}
-    C.FwpmCalloutDestroyEnumHandle0(engineHandle, enumHandle)
+    Win32cr::LibCBridge.call C.FwpmCalloutDestroyEnumHandle0(engineHandle, enumHandle), "fwpuclnt.dll"
     {% end %}
   end
 
   def fwpmCalloutGetSecurityInfoByKey0(engineHandle : Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_ENGINE_HANDLE, key : LibC::GUID*, securityInfo : UInt32, sidOwner : Win32cr::Security::PSID*, sidGroup : Win32cr::Security::PSID*, dacl : Win32cr::Security::ACL**, sacl : Win32cr::Security::ACL**, securityDescriptor : Win32cr::Security::PSECURITY_DESCRIPTOR*) : UInt32
     {% if !flag?(:docs) %}
-    C.FwpmCalloutGetSecurityInfoByKey0(engineHandle, key, securityInfo, sidOwner, sidGroup, dacl, sacl, securityDescriptor)
+    Win32cr::LibCBridge.call C.FwpmCalloutGetSecurityInfoByKey0(engineHandle, key, securityInfo, sidOwner, sidGroup, dacl, sacl, securityDescriptor), "fwpuclnt.dll"
     {% end %}
   end
 
   def fwpmCalloutSetSecurityInfoByKey0(engineHandle : Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_ENGINE_HANDLE, key : LibC::GUID*, securityInfo : UInt32, sidOwner : Win32cr::Security::SID*, sidGroup : Win32cr::Security::SID*, dacl : Win32cr::Security::ACL*, sacl : Win32cr::Security::ACL*) : UInt32
     {% if !flag?(:docs) %}
-    C.FwpmCalloutSetSecurityInfoByKey0(engineHandle, key, securityInfo, sidOwner, sidGroup, dacl, sacl)
+    Win32cr::LibCBridge.call C.FwpmCalloutSetSecurityInfoByKey0(engineHandle, key, securityInfo, sidOwner, sidGroup, dacl, sacl), "fwpuclnt.dll"
     {% end %}
   end
 
   def fwpmCalloutSubscribeChanges0(engineHandle : Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_ENGINE_HANDLE, subscription : Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_CALLOUT_SUBSCRIPTION0*, callback : Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_CALLOUT_CHANGE_CALLBACK0, context : Void*, changeHandle : Win32cr::Foundation::HANDLE*) : UInt32
     {% if !flag?(:docs) %}
-    C.FwpmCalloutSubscribeChanges0(engineHandle, subscription, callback, context, changeHandle)
+    Win32cr::LibCBridge.call C.FwpmCalloutSubscribeChanges0(engineHandle, subscription, callback, context, changeHandle), "fwpuclnt.dll"
     {% end %}
   end
 
   def fwpmCalloutUnsubscribeChanges0(engineHandle : Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_ENGINE_HANDLE, changeHandle : Win32cr::Foundation::HANDLE) : UInt32
     {% if !flag?(:docs) %}
-    C.FwpmCalloutUnsubscribeChanges0(engineHandle, changeHandle)
+    Win32cr::LibCBridge.call C.FwpmCalloutUnsubscribeChanges0(engineHandle, changeHandle), "fwpuclnt.dll"
     {% end %}
   end
 
   def fwpmCalloutSubscriptionsGet0(engineHandle : Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_ENGINE_HANDLE, entries : Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_CALLOUT_SUBSCRIPTION0***, numEntries : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.FwpmCalloutSubscriptionsGet0(engineHandle, entries, numEntries)
+    Win32cr::LibCBridge.call C.FwpmCalloutSubscriptionsGet0(engineHandle, entries, numEntries), "fwpuclnt.dll"
     {% end %}
   end
 
   def fwpmFilterAdd0(engineHandle : Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_ENGINE_HANDLE, filter : Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_FILTER0*, sd : Win32cr::Security::PSECURITY_DESCRIPTOR, id : UInt64*) : UInt32
     {% if !flag?(:docs) %}
-    C.FwpmFilterAdd0(engineHandle, filter, sd, id)
+    Win32cr::LibCBridge.call C.FwpmFilterAdd0(engineHandle, filter, sd, id), "fwpuclnt.dll"
     {% end %}
   end
 
   def fwpmFilterDeleteById0(engineHandle : Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_ENGINE_HANDLE, id : UInt64) : UInt32
     {% if !flag?(:docs) %}
-    C.FwpmFilterDeleteById0(engineHandle, id)
+    Win32cr::LibCBridge.call C.FwpmFilterDeleteById0(engineHandle, id), "fwpuclnt.dll"
     {% end %}
   end
 
   def fwpmFilterDeleteByKey0(engineHandle : Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_ENGINE_HANDLE, key : LibC::GUID*) : UInt32
     {% if !flag?(:docs) %}
-    C.FwpmFilterDeleteByKey0(engineHandle, key)
+    Win32cr::LibCBridge.call C.FwpmFilterDeleteByKey0(engineHandle, key), "fwpuclnt.dll"
     {% end %}
   end
 
   def fwpmFilterGetById0(engineHandle : Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_ENGINE_HANDLE, id : UInt64, filter : Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_FILTER0**) : UInt32
     {% if !flag?(:docs) %}
-    C.FwpmFilterGetById0(engineHandle, id, filter)
+    Win32cr::LibCBridge.call C.FwpmFilterGetById0(engineHandle, id, filter), "fwpuclnt.dll"
     {% end %}
   end
 
   def fwpmFilterGetByKey0(engineHandle : Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_ENGINE_HANDLE, key : LibC::GUID*, filter : Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_FILTER0**) : UInt32
     {% if !flag?(:docs) %}
-    C.FwpmFilterGetByKey0(engineHandle, key, filter)
+    Win32cr::LibCBridge.call C.FwpmFilterGetByKey0(engineHandle, key, filter), "fwpuclnt.dll"
     {% end %}
   end
 
   def fwpmFilterCreateEnumHandle0(engineHandle : Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_ENGINE_HANDLE, enumTemplate : Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_FILTER_ENUM_TEMPLATE0*, enumHandle : Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_FILTER_ENUM_HANDLE*) : UInt32
     {% if !flag?(:docs) %}
-    C.FwpmFilterCreateEnumHandle0(engineHandle, enumTemplate, enumHandle)
+    Win32cr::LibCBridge.call C.FwpmFilterCreateEnumHandle0(engineHandle, enumTemplate, enumHandle), "fwpuclnt.dll"
     {% end %}
   end
 
   def fwpmFilterEnum0(engineHandle : Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_ENGINE_HANDLE, enumHandle : Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_FILTER_ENUM_HANDLE, numEntriesRequested : UInt32, entries : Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_FILTER0***, numEntriesReturned : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.FwpmFilterEnum0(engineHandle, enumHandle, numEntriesRequested, entries, numEntriesReturned)
+    Win32cr::LibCBridge.call C.FwpmFilterEnum0(engineHandle, enumHandle, numEntriesRequested, entries, numEntriesReturned), "fwpuclnt.dll"
     {% end %}
   end
 
   def fwpmFilterDestroyEnumHandle0(engineHandle : Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_ENGINE_HANDLE, enumHandle : Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_FILTER_ENUM_HANDLE) : UInt32
     {% if !flag?(:docs) %}
-    C.FwpmFilterDestroyEnumHandle0(engineHandle, enumHandle)
+    Win32cr::LibCBridge.call C.FwpmFilterDestroyEnumHandle0(engineHandle, enumHandle), "fwpuclnt.dll"
     {% end %}
   end
 
   def fwpmFilterGetSecurityInfoByKey0(engineHandle : Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_ENGINE_HANDLE, key : LibC::GUID*, securityInfo : UInt32, sidOwner : Win32cr::Security::PSID*, sidGroup : Win32cr::Security::PSID*, dacl : Win32cr::Security::ACL**, sacl : Win32cr::Security::ACL**, securityDescriptor : Win32cr::Security::PSECURITY_DESCRIPTOR*) : UInt32
     {% if !flag?(:docs) %}
-    C.FwpmFilterGetSecurityInfoByKey0(engineHandle, key, securityInfo, sidOwner, sidGroup, dacl, sacl, securityDescriptor)
+    Win32cr::LibCBridge.call C.FwpmFilterGetSecurityInfoByKey0(engineHandle, key, securityInfo, sidOwner, sidGroup, dacl, sacl, securityDescriptor), "fwpuclnt.dll"
     {% end %}
   end
 
   def fwpmFilterSetSecurityInfoByKey0(engineHandle : Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_ENGINE_HANDLE, key : LibC::GUID*, securityInfo : UInt32, sidOwner : Win32cr::Security::SID*, sidGroup : Win32cr::Security::SID*, dacl : Win32cr::Security::ACL*, sacl : Win32cr::Security::ACL*) : UInt32
     {% if !flag?(:docs) %}
-    C.FwpmFilterSetSecurityInfoByKey0(engineHandle, key, securityInfo, sidOwner, sidGroup, dacl, sacl)
+    Win32cr::LibCBridge.call C.FwpmFilterSetSecurityInfoByKey0(engineHandle, key, securityInfo, sidOwner, sidGroup, dacl, sacl), "fwpuclnt.dll"
     {% end %}
   end
 
   def fwpmFilterSubscribeChanges0(engineHandle : Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_ENGINE_HANDLE, subscription : Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_FILTER_SUBSCRIPTION0*, callback : Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_FILTER_CHANGE_CALLBACK0, context : Void*, changeHandle : Win32cr::Foundation::HANDLE*) : UInt32
     {% if !flag?(:docs) %}
-    C.FwpmFilterSubscribeChanges0(engineHandle, subscription, callback, context, changeHandle)
+    Win32cr::LibCBridge.call C.FwpmFilterSubscribeChanges0(engineHandle, subscription, callback, context, changeHandle), "fwpuclnt.dll"
     {% end %}
   end
 
   def fwpmFilterUnsubscribeChanges0(engineHandle : Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_ENGINE_HANDLE, changeHandle : Win32cr::Foundation::HANDLE) : UInt32
     {% if !flag?(:docs) %}
-    C.FwpmFilterUnsubscribeChanges0(engineHandle, changeHandle)
+    Win32cr::LibCBridge.call C.FwpmFilterUnsubscribeChanges0(engineHandle, changeHandle), "fwpuclnt.dll"
     {% end %}
   end
 
   def fwpmFilterSubscriptionsGet0(engineHandle : Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_ENGINE_HANDLE, entries : Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_FILTER_SUBSCRIPTION0***, numEntries : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.FwpmFilterSubscriptionsGet0(engineHandle, entries, numEntries)
+    Win32cr::LibCBridge.call C.FwpmFilterSubscriptionsGet0(engineHandle, entries, numEntries), "fwpuclnt.dll"
     {% end %}
   end
 
   def fwpmGetAppIdFromFileName0(fileName : Win32cr::Foundation::PWSTR, appId : Win32cr::NetworkManagement::WindowsFilteringPlatform::FWP_BYTE_BLOB**) : UInt32
     {% if !flag?(:docs) %}
-    C.FwpmGetAppIdFromFileName0(fileName, appId)
+    Win32cr::LibCBridge.call C.FwpmGetAppIdFromFileName0(fileName, appId), "fwpuclnt.dll"
     {% end %}
   end
 
   def fwpmIPsecTunnelAdd0(engineHandle : Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_ENGINE_HANDLE, flags : UInt32, mainModePolicy : Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_PROVIDER_CONTEXT0*, tunnelPolicy : Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_PROVIDER_CONTEXT0*, numFilterConditions : UInt32, filterConditions : Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_FILTER_CONDITION0*, sd : Win32cr::Security::PSECURITY_DESCRIPTOR) : UInt32
     {% if !flag?(:docs) %}
-    C.FwpmIPsecTunnelAdd0(engineHandle, flags, mainModePolicy, tunnelPolicy, numFilterConditions, filterConditions, sd)
+    Win32cr::LibCBridge.call C.FwpmIPsecTunnelAdd0(engineHandle, flags, mainModePolicy, tunnelPolicy, numFilterConditions, filterConditions, sd), "fwpuclnt.dll"
     {% end %}
   end
 
   def fwpmIPsecTunnelAdd1(engineHandle : Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_ENGINE_HANDLE, flags : UInt32, mainModePolicy : Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_PROVIDER_CONTEXT1*, tunnelPolicy : Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_PROVIDER_CONTEXT1*, numFilterConditions : UInt32, filterConditions : Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_FILTER_CONDITION0*, keyModKey : LibC::GUID*, sd : Win32cr::Security::PSECURITY_DESCRIPTOR) : UInt32
     {% if !flag?(:docs) %}
-    C.FwpmIPsecTunnelAdd1(engineHandle, flags, mainModePolicy, tunnelPolicy, numFilterConditions, filterConditions, keyModKey, sd)
+    Win32cr::LibCBridge.call C.FwpmIPsecTunnelAdd1(engineHandle, flags, mainModePolicy, tunnelPolicy, numFilterConditions, filterConditions, keyModKey, sd), "fwpuclnt.dll"
     {% end %}
   end
 
   def fwpmIPsecTunnelAdd2(engineHandle : Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_ENGINE_HANDLE, flags : UInt32, mainModePolicy : Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_PROVIDER_CONTEXT2*, tunnelPolicy : Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_PROVIDER_CONTEXT2*, numFilterConditions : UInt32, filterConditions : Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_FILTER_CONDITION0*, keyModKey : LibC::GUID*, sd : Win32cr::Security::PSECURITY_DESCRIPTOR) : UInt32
     {% if !flag?(:docs) %}
-    C.FwpmIPsecTunnelAdd2(engineHandle, flags, mainModePolicy, tunnelPolicy, numFilterConditions, filterConditions, keyModKey, sd)
+    Win32cr::LibCBridge.call C.FwpmIPsecTunnelAdd2(engineHandle, flags, mainModePolicy, tunnelPolicy, numFilterConditions, filterConditions, keyModKey, sd), "fwpuclnt.dll"
     {% end %}
   end
 
   def fwpmIPsecTunnelAdd3(engineHandle : Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_ENGINE_HANDLE, flags : UInt32, mainModePolicy : Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_PROVIDER_CONTEXT3*, tunnelPolicy : Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_PROVIDER_CONTEXT3*, numFilterConditions : UInt32, filterConditions : Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_FILTER_CONDITION0*, keyModKey : LibC::GUID*, sd : Win32cr::Security::PSECURITY_DESCRIPTOR) : UInt32
     {% if !flag?(:docs) %}
-    C.FwpmIPsecTunnelAdd3(engineHandle, flags, mainModePolicy, tunnelPolicy, numFilterConditions, filterConditions, keyModKey, sd)
+    Win32cr::LibCBridge.call C.FwpmIPsecTunnelAdd3(engineHandle, flags, mainModePolicy, tunnelPolicy, numFilterConditions, filterConditions, keyModKey, sd), "fwpuclnt.dll"
     {% end %}
   end
 
   def fwpmIPsecTunnelDeleteByKey0(engineHandle : Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_ENGINE_HANDLE, key : LibC::GUID*) : UInt32
     {% if !flag?(:docs) %}
-    C.FwpmIPsecTunnelDeleteByKey0(engineHandle, key)
+    Win32cr::LibCBridge.call C.FwpmIPsecTunnelDeleteByKey0(engineHandle, key), "fwpuclnt.dll"
     {% end %}
   end
 
   def iPsecGetStatistics0(engineHandle : Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_ENGINE_HANDLE, ipsecStatistics : Win32cr::NetworkManagement::WindowsFilteringPlatform::IPSEC_STATISTICS0*) : UInt32
     {% if !flag?(:docs) %}
-    C.IPsecGetStatistics0(engineHandle, ipsecStatistics)
+    Win32cr::LibCBridge.call C.IPsecGetStatistics0(engineHandle, ipsecStatistics), "fwpuclnt.dll"
     {% end %}
   end
 
   def iPsecGetStatistics1(engineHandle : Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_ENGINE_HANDLE, ipsecStatistics : Win32cr::NetworkManagement::WindowsFilteringPlatform::IPSEC_STATISTICS1*) : UInt32
     {% if !flag?(:docs) %}
-    C.IPsecGetStatistics1(engineHandle, ipsecStatistics)
+    Win32cr::LibCBridge.call C.IPsecGetStatistics1(engineHandle, ipsecStatistics), "fwpuclnt.dll"
     {% end %}
   end
 
   def iPsecSaContextCreate0(engineHandle : Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_ENGINE_HANDLE, outboundTraffic : Win32cr::NetworkManagement::WindowsFilteringPlatform::IPSEC_TRAFFIC0*, inboundFilterId : UInt64*, id : UInt64*) : UInt32
     {% if !flag?(:docs) %}
-    C.IPsecSaContextCreate0(engineHandle, outboundTraffic, inboundFilterId, id)
+    Win32cr::LibCBridge.call C.IPsecSaContextCreate0(engineHandle, outboundTraffic, inboundFilterId, id), "fwpuclnt.dll"
     {% end %}
   end
 
   def iPsecSaContextCreate1(engineHandle : Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_ENGINE_HANDLE, outboundTraffic : Win32cr::NetworkManagement::WindowsFilteringPlatform::IPSEC_TRAFFIC1*, virtualIfTunnelInfo : Win32cr::NetworkManagement::WindowsFilteringPlatform::IPSEC_VIRTUAL_IF_TUNNEL_INFO0*, inboundFilterId : UInt64*, id : UInt64*) : UInt32
     {% if !flag?(:docs) %}
-    C.IPsecSaContextCreate1(engineHandle, outboundTraffic, virtualIfTunnelInfo, inboundFilterId, id)
+    Win32cr::LibCBridge.call C.IPsecSaContextCreate1(engineHandle, outboundTraffic, virtualIfTunnelInfo, inboundFilterId, id), "fwpuclnt.dll"
     {% end %}
   end
 
   def iPsecSaContextDeleteById0(engineHandle : Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_ENGINE_HANDLE, id : UInt64) : UInt32
     {% if !flag?(:docs) %}
-    C.IPsecSaContextDeleteById0(engineHandle, id)
+    Win32cr::LibCBridge.call C.IPsecSaContextDeleteById0(engineHandle, id), "fwpuclnt.dll"
     {% end %}
   end
 
   def iPsecSaContextGetById0(engineHandle : Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_ENGINE_HANDLE, id : UInt64, saContext : Win32cr::NetworkManagement::WindowsFilteringPlatform::IPSEC_SA_CONTEXT0**) : UInt32
     {% if !flag?(:docs) %}
-    C.IPsecSaContextGetById0(engineHandle, id, saContext)
+    Win32cr::LibCBridge.call C.IPsecSaContextGetById0(engineHandle, id, saContext), "fwpuclnt.dll"
     {% end %}
   end
 
   def iPsecSaContextGetById1(engineHandle : Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_ENGINE_HANDLE, id : UInt64, saContext : Win32cr::NetworkManagement::WindowsFilteringPlatform::IPSEC_SA_CONTEXT1**) : UInt32
     {% if !flag?(:docs) %}
-    C.IPsecSaContextGetById1(engineHandle, id, saContext)
+    Win32cr::LibCBridge.call C.IPsecSaContextGetById1(engineHandle, id, saContext), "fwpuclnt.dll"
     {% end %}
   end
 
   def iPsecSaContextGetSpi0(engineHandle : Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_ENGINE_HANDLE, id : UInt64, getSpi : Win32cr::NetworkManagement::WindowsFilteringPlatform::IPSEC_GETSPI0*, inboundSpi : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.IPsecSaContextGetSpi0(engineHandle, id, getSpi, inboundSpi)
+    Win32cr::LibCBridge.call C.IPsecSaContextGetSpi0(engineHandle, id, getSpi, inboundSpi), "fwpuclnt.dll"
     {% end %}
   end
 
   def iPsecSaContextGetSpi1(engineHandle : Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_ENGINE_HANDLE, id : UInt64, getSpi : Win32cr::NetworkManagement::WindowsFilteringPlatform::IPSEC_GETSPI1*, inboundSpi : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.IPsecSaContextGetSpi1(engineHandle, id, getSpi, inboundSpi)
+    Win32cr::LibCBridge.call C.IPsecSaContextGetSpi1(engineHandle, id, getSpi, inboundSpi), "fwpuclnt.dll"
     {% end %}
   end
 
   def iPsecSaContextSetSpi0(engineHandle : Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_ENGINE_HANDLE, id : UInt64, getSpi : Win32cr::NetworkManagement::WindowsFilteringPlatform::IPSEC_GETSPI1*, inboundSpi : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.IPsecSaContextSetSpi0(engineHandle, id, getSpi, inboundSpi)
+    Win32cr::LibCBridge.call C.IPsecSaContextSetSpi0(engineHandle, id, getSpi, inboundSpi), "fwpuclnt.dll"
     {% end %}
   end
 
   def iPsecSaContextAddInbound0(engineHandle : Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_ENGINE_HANDLE, id : UInt64, inboundBundle : Win32cr::NetworkManagement::WindowsFilteringPlatform::IPSEC_SA_BUNDLE0*) : UInt32
     {% if !flag?(:docs) %}
-    C.IPsecSaContextAddInbound0(engineHandle, id, inboundBundle)
+    Win32cr::LibCBridge.call C.IPsecSaContextAddInbound0(engineHandle, id, inboundBundle), "fwpuclnt.dll"
     {% end %}
   end
 
   def iPsecSaContextAddOutbound0(engineHandle : Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_ENGINE_HANDLE, id : UInt64, outboundBundle : Win32cr::NetworkManagement::WindowsFilteringPlatform::IPSEC_SA_BUNDLE0*) : UInt32
     {% if !flag?(:docs) %}
-    C.IPsecSaContextAddOutbound0(engineHandle, id, outboundBundle)
+    Win32cr::LibCBridge.call C.IPsecSaContextAddOutbound0(engineHandle, id, outboundBundle), "fwpuclnt.dll"
     {% end %}
   end
 
   def iPsecSaContextAddInbound1(engineHandle : Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_ENGINE_HANDLE, id : UInt64, inboundBundle : Win32cr::NetworkManagement::WindowsFilteringPlatform::IPSEC_SA_BUNDLE1*) : UInt32
     {% if !flag?(:docs) %}
-    C.IPsecSaContextAddInbound1(engineHandle, id, inboundBundle)
+    Win32cr::LibCBridge.call C.IPsecSaContextAddInbound1(engineHandle, id, inboundBundle), "fwpuclnt.dll"
     {% end %}
   end
 
   def iPsecSaContextAddOutbound1(engineHandle : Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_ENGINE_HANDLE, id : UInt64, outboundBundle : Win32cr::NetworkManagement::WindowsFilteringPlatform::IPSEC_SA_BUNDLE1*) : UInt32
     {% if !flag?(:docs) %}
-    C.IPsecSaContextAddOutbound1(engineHandle, id, outboundBundle)
+    Win32cr::LibCBridge.call C.IPsecSaContextAddOutbound1(engineHandle, id, outboundBundle), "fwpuclnt.dll"
     {% end %}
   end
 
   def iPsecSaContextExpire0(engineHandle : Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_ENGINE_HANDLE, id : UInt64) : UInt32
     {% if !flag?(:docs) %}
-    C.IPsecSaContextExpire0(engineHandle, id)
+    Win32cr::LibCBridge.call C.IPsecSaContextExpire0(engineHandle, id), "fwpuclnt.dll"
     {% end %}
   end
 
   def iPsecSaContextUpdate0(engineHandle : Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_ENGINE_HANDLE, flags : UInt64, newValues : Win32cr::NetworkManagement::WindowsFilteringPlatform::IPSEC_SA_CONTEXT1*) : UInt32
     {% if !flag?(:docs) %}
-    C.IPsecSaContextUpdate0(engineHandle, flags, newValues)
+    Win32cr::LibCBridge.call C.IPsecSaContextUpdate0(engineHandle, flags, newValues), "fwpuclnt.dll"
     {% end %}
   end
 
   def iPsecSaContextCreateEnumHandle0(engineHandle : Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_ENGINE_HANDLE, enumTemplate : Win32cr::NetworkManagement::WindowsFilteringPlatform::IPSEC_SA_CONTEXT_ENUM_TEMPLATE0*, enumHandle : Win32cr::NetworkManagement::WindowsFilteringPlatform::IPSEC_SA_CONTEXT_ENUM_HANDLE*) : UInt32
     {% if !flag?(:docs) %}
-    C.IPsecSaContextCreateEnumHandle0(engineHandle, enumTemplate, enumHandle)
+    Win32cr::LibCBridge.call C.IPsecSaContextCreateEnumHandle0(engineHandle, enumTemplate, enumHandle), "fwpuclnt.dll"
     {% end %}
   end
 
   def iPsecSaContextEnum0(engineHandle : Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_ENGINE_HANDLE, enumHandle : Win32cr::NetworkManagement::WindowsFilteringPlatform::IPSEC_SA_CONTEXT_ENUM_HANDLE, numEntriesRequested : UInt32, entries : Win32cr::NetworkManagement::WindowsFilteringPlatform::IPSEC_SA_CONTEXT0***, numEntriesReturned : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.IPsecSaContextEnum0(engineHandle, enumHandle, numEntriesRequested, entries, numEntriesReturned)
+    Win32cr::LibCBridge.call C.IPsecSaContextEnum0(engineHandle, enumHandle, numEntriesRequested, entries, numEntriesReturned), "fwpuclnt.dll"
     {% end %}
   end
 
   def iPsecSaContextEnum1(engineHandle : Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_ENGINE_HANDLE, enumHandle : Win32cr::NetworkManagement::WindowsFilteringPlatform::IPSEC_SA_CONTEXT_ENUM_HANDLE, numEntriesRequested : UInt32, entries : Win32cr::NetworkManagement::WindowsFilteringPlatform::IPSEC_SA_CONTEXT1***, numEntriesReturned : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.IPsecSaContextEnum1(engineHandle, enumHandle, numEntriesRequested, entries, numEntriesReturned)
+    Win32cr::LibCBridge.call C.IPsecSaContextEnum1(engineHandle, enumHandle, numEntriesRequested, entries, numEntriesReturned), "fwpuclnt.dll"
     {% end %}
   end
 
   def iPsecSaContextDestroyEnumHandle0(engineHandle : Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_ENGINE_HANDLE, enumHandle : Win32cr::NetworkManagement::WindowsFilteringPlatform::IPSEC_SA_CONTEXT_ENUM_HANDLE) : UInt32
     {% if !flag?(:docs) %}
-    C.IPsecSaContextDestroyEnumHandle0(engineHandle, enumHandle)
+    Win32cr::LibCBridge.call C.IPsecSaContextDestroyEnumHandle0(engineHandle, enumHandle), "fwpuclnt.dll"
     {% end %}
   end
 
   def iPsecSaContextSubscribe0(engineHandle : Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_ENGINE_HANDLE, subscription : Win32cr::NetworkManagement::WindowsFilteringPlatform::IPSEC_SA_CONTEXT_SUBSCRIPTION0*, callback : Win32cr::NetworkManagement::WindowsFilteringPlatform::IPSEC_SA_CONTEXT_CALLBACK0, context : Void*, eventsHandle : Win32cr::Foundation::HANDLE*) : UInt32
     {% if !flag?(:docs) %}
-    C.IPsecSaContextSubscribe0(engineHandle, subscription, callback, context, eventsHandle)
+    Win32cr::LibCBridge.call C.IPsecSaContextSubscribe0(engineHandle, subscription, callback, context, eventsHandle), "fwpuclnt.dll"
     {% end %}
   end
 
   def iPsecSaContextUnsubscribe0(engineHandle : Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_ENGINE_HANDLE, eventsHandle : Win32cr::Foundation::HANDLE) : UInt32
     {% if !flag?(:docs) %}
-    C.IPsecSaContextUnsubscribe0(engineHandle, eventsHandle)
+    Win32cr::LibCBridge.call C.IPsecSaContextUnsubscribe0(engineHandle, eventsHandle), "fwpuclnt.dll"
     {% end %}
   end
 
   def iPsecSaContextSubscriptionsGet0(engineHandle : Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_ENGINE_HANDLE, entries : Win32cr::NetworkManagement::WindowsFilteringPlatform::IPSEC_SA_CONTEXT_SUBSCRIPTION0***, numEntries : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.IPsecSaContextSubscriptionsGet0(engineHandle, entries, numEntries)
+    Win32cr::LibCBridge.call C.IPsecSaContextSubscriptionsGet0(engineHandle, entries, numEntries), "fwpuclnt.dll"
     {% end %}
   end
 
   def iPsecSaCreateEnumHandle0(engineHandle : Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_ENGINE_HANDLE, enumTemplate : Win32cr::NetworkManagement::WindowsFilteringPlatform::IPSEC_SA_ENUM_TEMPLATE0*, enumHandle : Win32cr::NetworkManagement::WindowsFilteringPlatform::IPSEC_SA_ENUM_HANDLE*) : UInt32
     {% if !flag?(:docs) %}
-    C.IPsecSaCreateEnumHandle0(engineHandle, enumTemplate, enumHandle)
+    Win32cr::LibCBridge.call C.IPsecSaCreateEnumHandle0(engineHandle, enumTemplate, enumHandle), "fwpuclnt.dll"
     {% end %}
   end
 
   def iPsecSaEnum0(engineHandle : Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_ENGINE_HANDLE, enumHandle : Win32cr::NetworkManagement::WindowsFilteringPlatform::IPSEC_SA_ENUM_HANDLE, numEntriesRequested : UInt32, entries : Win32cr::NetworkManagement::WindowsFilteringPlatform::IPSEC_SA_DETAILS0***, numEntriesReturned : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.IPsecSaEnum0(engineHandle, enumHandle, numEntriesRequested, entries, numEntriesReturned)
+    Win32cr::LibCBridge.call C.IPsecSaEnum0(engineHandle, enumHandle, numEntriesRequested, entries, numEntriesReturned), "fwpuclnt.dll"
     {% end %}
   end
 
   def iPsecSaEnum1(engineHandle : Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_ENGINE_HANDLE, enumHandle : Win32cr::NetworkManagement::WindowsFilteringPlatform::IPSEC_SA_ENUM_HANDLE, numEntriesRequested : UInt32, entries : Win32cr::NetworkManagement::WindowsFilteringPlatform::IPSEC_SA_DETAILS1***, numEntriesReturned : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.IPsecSaEnum1(engineHandle, enumHandle, numEntriesRequested, entries, numEntriesReturned)
+    Win32cr::LibCBridge.call C.IPsecSaEnum1(engineHandle, enumHandle, numEntriesRequested, entries, numEntriesReturned), "fwpuclnt.dll"
     {% end %}
   end
 
   def iPsecSaDestroyEnumHandle0(engineHandle : Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_ENGINE_HANDLE, enumHandle : Win32cr::NetworkManagement::WindowsFilteringPlatform::IPSEC_SA_ENUM_HANDLE) : UInt32
     {% if !flag?(:docs) %}
-    C.IPsecSaDestroyEnumHandle0(engineHandle, enumHandle)
+    Win32cr::LibCBridge.call C.IPsecSaDestroyEnumHandle0(engineHandle, enumHandle), "fwpuclnt.dll"
     {% end %}
   end
 
   def iPsecSaDbGetSecurityInfo0(engineHandle : Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_ENGINE_HANDLE, securityInfo : UInt32, sidOwner : Win32cr::Security::PSID*, sidGroup : Win32cr::Security::PSID*, dacl : Win32cr::Security::ACL**, sacl : Win32cr::Security::ACL**, securityDescriptor : Win32cr::Security::PSECURITY_DESCRIPTOR*) : UInt32
     {% if !flag?(:docs) %}
-    C.IPsecSaDbGetSecurityInfo0(engineHandle, securityInfo, sidOwner, sidGroup, dacl, sacl, securityDescriptor)
+    Win32cr::LibCBridge.call C.IPsecSaDbGetSecurityInfo0(engineHandle, securityInfo, sidOwner, sidGroup, dacl, sacl, securityDescriptor), "fwpuclnt.dll"
     {% end %}
   end
 
   def iPsecSaDbSetSecurityInfo0(engineHandle : Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_ENGINE_HANDLE, securityInfo : UInt32, sidOwner : Win32cr::Security::SID*, sidGroup : Win32cr::Security::SID*, dacl : Win32cr::Security::ACL*, sacl : Win32cr::Security::ACL*) : UInt32
     {% if !flag?(:docs) %}
-    C.IPsecSaDbSetSecurityInfo0(engineHandle, securityInfo, sidOwner, sidGroup, dacl, sacl)
+    Win32cr::LibCBridge.call C.IPsecSaDbSetSecurityInfo0(engineHandle, securityInfo, sidOwner, sidGroup, dacl, sacl), "fwpuclnt.dll"
     {% end %}
   end
 
   def iPsecDospGetStatistics0(engineHandle : Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_ENGINE_HANDLE, idpStatistics : Win32cr::NetworkManagement::WindowsFilteringPlatform::IPSEC_DOSP_STATISTICS0*) : UInt32
     {% if !flag?(:docs) %}
-    C.IPsecDospGetStatistics0(engineHandle, idpStatistics)
+    Win32cr::LibCBridge.call C.IPsecDospGetStatistics0(engineHandle, idpStatistics), "fwpuclnt.dll"
     {% end %}
   end
 
   def iPsecDospStateCreateEnumHandle0(engineHandle : Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_ENGINE_HANDLE, enumTemplate : Win32cr::NetworkManagement::WindowsFilteringPlatform::IPSEC_DOSP_STATE_ENUM_TEMPLATE0*, enumHandle : Win32cr::NetworkManagement::WindowsFilteringPlatform::IPSEC_DOSP_STATE_ENUM_HANDLE*) : UInt32
     {% if !flag?(:docs) %}
-    C.IPsecDospStateCreateEnumHandle0(engineHandle, enumTemplate, enumHandle)
+    Win32cr::LibCBridge.call C.IPsecDospStateCreateEnumHandle0(engineHandle, enumTemplate, enumHandle), "fwpuclnt.dll"
     {% end %}
   end
 
   def iPsecDospStateEnum0(engineHandle : Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_ENGINE_HANDLE, enumHandle : Win32cr::NetworkManagement::WindowsFilteringPlatform::IPSEC_DOSP_STATE_ENUM_HANDLE, numEntriesRequested : UInt32, entries : Win32cr::NetworkManagement::WindowsFilteringPlatform::IPSEC_DOSP_STATE0***, numEntries : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.IPsecDospStateEnum0(engineHandle, enumHandle, numEntriesRequested, entries, numEntries)
+    Win32cr::LibCBridge.call C.IPsecDospStateEnum0(engineHandle, enumHandle, numEntriesRequested, entries, numEntries), "fwpuclnt.dll"
     {% end %}
   end
 
   def iPsecDospStateDestroyEnumHandle0(engineHandle : Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_ENGINE_HANDLE, enumHandle : Win32cr::NetworkManagement::WindowsFilteringPlatform::IPSEC_DOSP_STATE_ENUM_HANDLE) : UInt32
     {% if !flag?(:docs) %}
-    C.IPsecDospStateDestroyEnumHandle0(engineHandle, enumHandle)
+    Win32cr::LibCBridge.call C.IPsecDospStateDestroyEnumHandle0(engineHandle, enumHandle), "fwpuclnt.dll"
     {% end %}
   end
 
   def iPsecDospGetSecurityInfo0(engineHandle : Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_ENGINE_HANDLE, securityInfo : UInt32, sidOwner : Win32cr::Security::PSID*, sidGroup : Win32cr::Security::PSID*, dacl : Win32cr::Security::ACL**, sacl : Win32cr::Security::ACL**, securityDescriptor : Win32cr::Security::PSECURITY_DESCRIPTOR*) : UInt32
     {% if !flag?(:docs) %}
-    C.IPsecDospGetSecurityInfo0(engineHandle, securityInfo, sidOwner, sidGroup, dacl, sacl, securityDescriptor)
+    Win32cr::LibCBridge.call C.IPsecDospGetSecurityInfo0(engineHandle, securityInfo, sidOwner, sidGroup, dacl, sacl, securityDescriptor), "fwpuclnt.dll"
     {% end %}
   end
 
   def iPsecDospSetSecurityInfo0(engineHandle : Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_ENGINE_HANDLE, securityInfo : UInt32, sidOwner : Win32cr::Security::SID*, sidGroup : Win32cr::Security::SID*, dacl : Win32cr::Security::ACL*, sacl : Win32cr::Security::ACL*) : UInt32
     {% if !flag?(:docs) %}
-    C.IPsecDospSetSecurityInfo0(engineHandle, securityInfo, sidOwner, sidGroup, dacl, sacl)
+    Win32cr::LibCBridge.call C.IPsecDospSetSecurityInfo0(engineHandle, securityInfo, sidOwner, sidGroup, dacl, sacl), "fwpuclnt.dll"
     {% end %}
   end
 
   def iPsecKeyManagerAddAndRegister0(engineHandle : Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_ENGINE_HANDLE, keyManager : Win32cr::NetworkManagement::WindowsFilteringPlatform::IPSEC_KEY_MANAGER0*, keyManagerCallbacks : Win32cr::NetworkManagement::WindowsFilteringPlatform::IPSEC_KEY_MANAGER_CALLBACKS0*, keyMgmtHandle : Win32cr::Foundation::HANDLE*) : UInt32
     {% if !flag?(:docs) %}
-    C.IPsecKeyManagerAddAndRegister0(engineHandle, keyManager, keyManagerCallbacks, keyMgmtHandle)
+    Win32cr::LibCBridge.call C.IPsecKeyManagerAddAndRegister0(engineHandle, keyManager, keyManagerCallbacks, keyMgmtHandle), "fwpuclnt.dll"
     {% end %}
   end
 
   def iPsecKeyManagerUnregisterAndDelete0(engineHandle : Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_ENGINE_HANDLE, keyMgmtHandle : Win32cr::Foundation::HANDLE) : UInt32
     {% if !flag?(:docs) %}
-    C.IPsecKeyManagerUnregisterAndDelete0(engineHandle, keyMgmtHandle)
+    Win32cr::LibCBridge.call C.IPsecKeyManagerUnregisterAndDelete0(engineHandle, keyMgmtHandle), "fwpuclnt.dll"
     {% end %}
   end
 
   def iPsecKeyManagersGet0(engineHandle : Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_ENGINE_HANDLE, entries : Win32cr::NetworkManagement::WindowsFilteringPlatform::IPSEC_KEY_MANAGER0***, numEntries : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.IPsecKeyManagersGet0(engineHandle, entries, numEntries)
+    Win32cr::LibCBridge.call C.IPsecKeyManagersGet0(engineHandle, entries, numEntries), "fwpuclnt.dll"
     {% end %}
   end
 
   def iPsecKeyManagerGetSecurityInfoByKey0(engineHandle : Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_ENGINE_HANDLE, reserved : Void*, securityInfo : UInt32, sidOwner : Win32cr::Security::PSID*, sidGroup : Win32cr::Security::PSID*, dacl : Win32cr::Security::ACL**, sacl : Win32cr::Security::ACL**, securityDescriptor : Win32cr::Security::PSECURITY_DESCRIPTOR*) : UInt32
     {% if !flag?(:docs) %}
-    C.IPsecKeyManagerGetSecurityInfoByKey0(engineHandle, reserved, securityInfo, sidOwner, sidGroup, dacl, sacl, securityDescriptor)
+    Win32cr::LibCBridge.call C.IPsecKeyManagerGetSecurityInfoByKey0(engineHandle, reserved, securityInfo, sidOwner, sidGroup, dacl, sacl, securityDescriptor), "fwpuclnt.dll"
     {% end %}
   end
 
   def iPsecKeyManagerSetSecurityInfoByKey0(engineHandle : Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_ENGINE_HANDLE, reserved : Void*, securityInfo : UInt32, sidOwner : Win32cr::Security::SID*, sidGroup : Win32cr::Security::SID*, dacl : Win32cr::Security::ACL*, sacl : Win32cr::Security::ACL*) : UInt32
     {% if !flag?(:docs) %}
-    C.IPsecKeyManagerSetSecurityInfoByKey0(engineHandle, reserved, securityInfo, sidOwner, sidGroup, dacl, sacl)
+    Win32cr::LibCBridge.call C.IPsecKeyManagerSetSecurityInfoByKey0(engineHandle, reserved, securityInfo, sidOwner, sidGroup, dacl, sacl), "fwpuclnt.dll"
     {% end %}
   end
 
   def ikeextGetStatistics0(engineHandle : Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_ENGINE_HANDLE, ikeextStatistics : Win32cr::NetworkManagement::WindowsFilteringPlatform::IKEEXT_STATISTICS0*) : UInt32
     {% if !flag?(:docs) %}
-    C.IkeextGetStatistics0(engineHandle, ikeextStatistics)
+    Win32cr::LibCBridge.call C.IkeextGetStatistics0(engineHandle, ikeextStatistics), "fwpuclnt.dll"
     {% end %}
   end
 
   def ikeextGetStatistics1(engineHandle : Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_ENGINE_HANDLE, ikeextStatistics : Win32cr::NetworkManagement::WindowsFilteringPlatform::IKEEXT_STATISTICS1*) : UInt32
     {% if !flag?(:docs) %}
-    C.IkeextGetStatistics1(engineHandle, ikeextStatistics)
+    Win32cr::LibCBridge.call C.IkeextGetStatistics1(engineHandle, ikeextStatistics), "fwpuclnt.dll"
     {% end %}
   end
 
   def ikeextSaDeleteById0(engineHandle : Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_ENGINE_HANDLE, id : UInt64) : UInt32
     {% if !flag?(:docs) %}
-    C.IkeextSaDeleteById0(engineHandle, id)
+    Win32cr::LibCBridge.call C.IkeextSaDeleteById0(engineHandle, id), "fwpuclnt.dll"
     {% end %}
   end
 
   def ikeextSaGetById0(engineHandle : Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_ENGINE_HANDLE, id : UInt64, sa : Win32cr::NetworkManagement::WindowsFilteringPlatform::IKEEXT_SA_DETAILS0**) : UInt32
     {% if !flag?(:docs) %}
-    C.IkeextSaGetById0(engineHandle, id, sa)
+    Win32cr::LibCBridge.call C.IkeextSaGetById0(engineHandle, id, sa), "fwpuclnt.dll"
     {% end %}
   end
 
   def ikeextSaGetById1(engineHandle : Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_ENGINE_HANDLE, id : UInt64, saLookupContext : LibC::GUID*, sa : Win32cr::NetworkManagement::WindowsFilteringPlatform::IKEEXT_SA_DETAILS1**) : UInt32
     {% if !flag?(:docs) %}
-    C.IkeextSaGetById1(engineHandle, id, saLookupContext, sa)
+    Win32cr::LibCBridge.call C.IkeextSaGetById1(engineHandle, id, saLookupContext, sa), "fwpuclnt.dll"
     {% end %}
   end
 
   def ikeextSaGetById2(engineHandle : Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_ENGINE_HANDLE, id : UInt64, saLookupContext : LibC::GUID*, sa : Win32cr::NetworkManagement::WindowsFilteringPlatform::IKEEXT_SA_DETAILS2**) : UInt32
     {% if !flag?(:docs) %}
-    C.IkeextSaGetById2(engineHandle, id, saLookupContext, sa)
+    Win32cr::LibCBridge.call C.IkeextSaGetById2(engineHandle, id, saLookupContext, sa), "fwpuclnt.dll"
     {% end %}
   end
 
   def ikeextSaCreateEnumHandle0(engineHandle : Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_ENGINE_HANDLE, enumTemplate : Win32cr::NetworkManagement::WindowsFilteringPlatform::IKEEXT_SA_ENUM_TEMPLATE0*, enumHandle : Win32cr::NetworkManagement::WindowsFilteringPlatform::IKEEXT_SA_ENUM_HANDLE*) : UInt32
     {% if !flag?(:docs) %}
-    C.IkeextSaCreateEnumHandle0(engineHandle, enumTemplate, enumHandle)
+    Win32cr::LibCBridge.call C.IkeextSaCreateEnumHandle0(engineHandle, enumTemplate, enumHandle), "fwpuclnt.dll"
     {% end %}
   end
 
   def ikeextSaEnum0(engineHandle : Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_ENGINE_HANDLE, enumHandle : Win32cr::NetworkManagement::WindowsFilteringPlatform::IKEEXT_SA_ENUM_HANDLE, numEntriesRequested : UInt32, entries : Win32cr::NetworkManagement::WindowsFilteringPlatform::IKEEXT_SA_DETAILS0***, numEntriesReturned : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.IkeextSaEnum0(engineHandle, enumHandle, numEntriesRequested, entries, numEntriesReturned)
+    Win32cr::LibCBridge.call C.IkeextSaEnum0(engineHandle, enumHandle, numEntriesRequested, entries, numEntriesReturned), "fwpuclnt.dll"
     {% end %}
   end
 
   def ikeextSaEnum1(engineHandle : Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_ENGINE_HANDLE, enumHandle : Win32cr::NetworkManagement::WindowsFilteringPlatform::IKEEXT_SA_ENUM_HANDLE, numEntriesRequested : UInt32, entries : Win32cr::NetworkManagement::WindowsFilteringPlatform::IKEEXT_SA_DETAILS1***, numEntriesReturned : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.IkeextSaEnum1(engineHandle, enumHandle, numEntriesRequested, entries, numEntriesReturned)
+    Win32cr::LibCBridge.call C.IkeextSaEnum1(engineHandle, enumHandle, numEntriesRequested, entries, numEntriesReturned), "fwpuclnt.dll"
     {% end %}
   end
 
   def ikeextSaEnum2(engineHandle : Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_ENGINE_HANDLE, enumHandle : Win32cr::NetworkManagement::WindowsFilteringPlatform::IKEEXT_SA_ENUM_HANDLE, numEntriesRequested : UInt32, entries : Win32cr::NetworkManagement::WindowsFilteringPlatform::IKEEXT_SA_DETAILS2***, numEntriesReturned : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.IkeextSaEnum2(engineHandle, enumHandle, numEntriesRequested, entries, numEntriesReturned)
+    Win32cr::LibCBridge.call C.IkeextSaEnum2(engineHandle, enumHandle, numEntriesRequested, entries, numEntriesReturned), "fwpuclnt.dll"
     {% end %}
   end
 
   def ikeextSaDestroyEnumHandle0(engineHandle : Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_ENGINE_HANDLE, enumHandle : Win32cr::NetworkManagement::WindowsFilteringPlatform::IKEEXT_SA_ENUM_HANDLE) : UInt32
     {% if !flag?(:docs) %}
-    C.IkeextSaDestroyEnumHandle0(engineHandle, enumHandle)
+    Win32cr::LibCBridge.call C.IkeextSaDestroyEnumHandle0(engineHandle, enumHandle), "fwpuclnt.dll"
     {% end %}
   end
 
   def ikeextSaDbGetSecurityInfo0(engineHandle : Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_ENGINE_HANDLE, securityInfo : UInt32, sidOwner : Win32cr::Security::PSID*, sidGroup : Win32cr::Security::PSID*, dacl : Win32cr::Security::ACL**, sacl : Win32cr::Security::ACL**, securityDescriptor : Win32cr::Security::PSECURITY_DESCRIPTOR*) : UInt32
     {% if !flag?(:docs) %}
-    C.IkeextSaDbGetSecurityInfo0(engineHandle, securityInfo, sidOwner, sidGroup, dacl, sacl, securityDescriptor)
+    Win32cr::LibCBridge.call C.IkeextSaDbGetSecurityInfo0(engineHandle, securityInfo, sidOwner, sidGroup, dacl, sacl, securityDescriptor), "fwpuclnt.dll"
     {% end %}
   end
 
   def ikeextSaDbSetSecurityInfo0(engineHandle : Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_ENGINE_HANDLE, securityInfo : UInt32, sidOwner : Win32cr::Security::SID*, sidGroup : Win32cr::Security::SID*, dacl : Win32cr::Security::ACL*, sacl : Win32cr::Security::ACL*) : UInt32
     {% if !flag?(:docs) %}
-    C.IkeextSaDbSetSecurityInfo0(engineHandle, securityInfo, sidOwner, sidGroup, dacl, sacl)
+    Win32cr::LibCBridge.call C.IkeextSaDbSetSecurityInfo0(engineHandle, securityInfo, sidOwner, sidGroup, dacl, sacl), "fwpuclnt.dll"
     {% end %}
   end
 
   def fwpmNetEventCreateEnumHandle0(engineHandle : Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_ENGINE_HANDLE, enumTemplate : Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_NET_EVENT_ENUM_TEMPLATE0*, enumHandle : Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_NET_EVENT_ENUM_HANDLE*) : UInt32
     {% if !flag?(:docs) %}
-    C.FwpmNetEventCreateEnumHandle0(engineHandle, enumTemplate, enumHandle)
+    Win32cr::LibCBridge.call C.FwpmNetEventCreateEnumHandle0(engineHandle, enumTemplate, enumHandle), "fwpuclnt.dll"
     {% end %}
   end
 
   def fwpmNetEventEnum0(engineHandle : Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_ENGINE_HANDLE, enumHandle : Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_NET_EVENT_ENUM_HANDLE, numEntriesRequested : UInt32, entries : Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_NET_EVENT0***, numEntriesReturned : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.FwpmNetEventEnum0(engineHandle, enumHandle, numEntriesRequested, entries, numEntriesReturned)
+    Win32cr::LibCBridge.call C.FwpmNetEventEnum0(engineHandle, enumHandle, numEntriesRequested, entries, numEntriesReturned), "fwpuclnt.dll"
     {% end %}
   end
 
   def fwpmNetEventEnum1(engineHandle : Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_ENGINE_HANDLE, enumHandle : Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_NET_EVENT_ENUM_HANDLE, numEntriesRequested : UInt32, entries : Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_NET_EVENT1***, numEntriesReturned : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.FwpmNetEventEnum1(engineHandle, enumHandle, numEntriesRequested, entries, numEntriesReturned)
+    Win32cr::LibCBridge.call C.FwpmNetEventEnum1(engineHandle, enumHandle, numEntriesRequested, entries, numEntriesReturned), "fwpuclnt.dll"
     {% end %}
   end
 
   def fwpmNetEventEnum2(engineHandle : Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_ENGINE_HANDLE, enumHandle : Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_NET_EVENT_ENUM_HANDLE, numEntriesRequested : UInt32, entries : Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_NET_EVENT2***, numEntriesReturned : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.FwpmNetEventEnum2(engineHandle, enumHandle, numEntriesRequested, entries, numEntriesReturned)
+    Win32cr::LibCBridge.call C.FwpmNetEventEnum2(engineHandle, enumHandle, numEntriesRequested, entries, numEntriesReturned), "fwpuclnt.dll"
     {% end %}
   end
 
   def fwpmNetEventEnum3(engineHandle : Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_ENGINE_HANDLE, enumHandle : Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_NET_EVENT_ENUM_HANDLE, numEntriesRequested : UInt32, entries : Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_NET_EVENT3***, numEntriesReturned : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.FwpmNetEventEnum3(engineHandle, enumHandle, numEntriesRequested, entries, numEntriesReturned)
+    Win32cr::LibCBridge.call C.FwpmNetEventEnum3(engineHandle, enumHandle, numEntriesRequested, entries, numEntriesReturned), "fwpuclnt.dll"
     {% end %}
   end
 
   def fwpmNetEventEnum4(engineHandle : Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_ENGINE_HANDLE, enumHandle : Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_NET_EVENT_ENUM_HANDLE, numEntriesRequested : UInt32, entries : Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_NET_EVENT4***, numEntriesReturned : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.FwpmNetEventEnum4(engineHandle, enumHandle, numEntriesRequested, entries, numEntriesReturned)
+    Win32cr::LibCBridge.call C.FwpmNetEventEnum4(engineHandle, enumHandle, numEntriesRequested, entries, numEntriesReturned), "fwpuclnt.dll"
     {% end %}
   end
 
   def fwpmNetEventEnum5(engineHandle : Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_ENGINE_HANDLE, enumHandle : Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_NET_EVENT_ENUM_HANDLE, numEntriesRequested : UInt32, entries : Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_NET_EVENT5***, numEntriesReturned : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.FwpmNetEventEnum5(engineHandle, enumHandle, numEntriesRequested, entries, numEntriesReturned)
+    Win32cr::LibCBridge.call C.FwpmNetEventEnum5(engineHandle, enumHandle, numEntriesRequested, entries, numEntriesReturned), "fwpuclnt.dll"
     {% end %}
   end
 
   def fwpmNetEventDestroyEnumHandle0(engineHandle : Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_ENGINE_HANDLE, enumHandle : Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_NET_EVENT_ENUM_HANDLE) : UInt32
     {% if !flag?(:docs) %}
-    C.FwpmNetEventDestroyEnumHandle0(engineHandle, enumHandle)
+    Win32cr::LibCBridge.call C.FwpmNetEventDestroyEnumHandle0(engineHandle, enumHandle), "fwpuclnt.dll"
     {% end %}
   end
 
   def fwpmNetEventsGetSecurityInfo0(engineHandle : Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_ENGINE_HANDLE, securityInfo : UInt32, sidOwner : Win32cr::Security::PSID*, sidGroup : Win32cr::Security::PSID*, dacl : Win32cr::Security::ACL**, sacl : Win32cr::Security::ACL**, securityDescriptor : Win32cr::Security::PSECURITY_DESCRIPTOR*) : UInt32
     {% if !flag?(:docs) %}
-    C.FwpmNetEventsGetSecurityInfo0(engineHandle, securityInfo, sidOwner, sidGroup, dacl, sacl, securityDescriptor)
+    Win32cr::LibCBridge.call C.FwpmNetEventsGetSecurityInfo0(engineHandle, securityInfo, sidOwner, sidGroup, dacl, sacl, securityDescriptor), "fwpuclnt.dll"
     {% end %}
   end
 
   def fwpmNetEventsSetSecurityInfo0(engineHandle : Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_ENGINE_HANDLE, securityInfo : UInt32, sidOwner : Win32cr::Security::SID*, sidGroup : Win32cr::Security::SID*, dacl : Win32cr::Security::ACL*, sacl : Win32cr::Security::ACL*) : UInt32
     {% if !flag?(:docs) %}
-    C.FwpmNetEventsSetSecurityInfo0(engineHandle, securityInfo, sidOwner, sidGroup, dacl, sacl)
+    Win32cr::LibCBridge.call C.FwpmNetEventsSetSecurityInfo0(engineHandle, securityInfo, sidOwner, sidGroup, dacl, sacl), "fwpuclnt.dll"
     {% end %}
   end
 
   def fwpmNetEventSubscribe0(engineHandle : Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_ENGINE_HANDLE, subscription : Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_NET_EVENT_SUBSCRIPTION0*, callback : Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_NET_EVENT_CALLBACK0, context : Void*, eventsHandle : Win32cr::Foundation::HANDLE*) : UInt32
     {% if !flag?(:docs) %}
-    C.FwpmNetEventSubscribe0(engineHandle, subscription, callback, context, eventsHandle)
+    Win32cr::LibCBridge.call C.FwpmNetEventSubscribe0(engineHandle, subscription, callback, context, eventsHandle), "fwpuclnt.dll"
     {% end %}
   end
 
   def fwpmNetEventUnsubscribe0(engineHandle : Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_ENGINE_HANDLE, eventsHandle : Win32cr::Foundation::HANDLE) : UInt32
     {% if !flag?(:docs) %}
-    C.FwpmNetEventUnsubscribe0(engineHandle, eventsHandle)
+    Win32cr::LibCBridge.call C.FwpmNetEventUnsubscribe0(engineHandle, eventsHandle), "fwpuclnt.dll"
     {% end %}
   end
 
   def fwpmNetEventSubscriptionsGet0(engineHandle : Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_ENGINE_HANDLE, entries : Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_NET_EVENT_SUBSCRIPTION0***, numEntries : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.FwpmNetEventSubscriptionsGet0(engineHandle, entries, numEntries)
+    Win32cr::LibCBridge.call C.FwpmNetEventSubscriptionsGet0(engineHandle, entries, numEntries), "fwpuclnt.dll"
     {% end %}
   end
 
   def fwpmNetEventSubscribe1(engineHandle : Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_ENGINE_HANDLE, subscription : Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_NET_EVENT_SUBSCRIPTION0*, callback : Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_NET_EVENT_CALLBACK1, context : Void*, eventsHandle : Win32cr::Foundation::HANDLE*) : UInt32
     {% if !flag?(:docs) %}
-    C.FwpmNetEventSubscribe1(engineHandle, subscription, callback, context, eventsHandle)
+    Win32cr::LibCBridge.call C.FwpmNetEventSubscribe1(engineHandle, subscription, callback, context, eventsHandle), "fwpuclnt.dll"
     {% end %}
   end
 
   def fwpmNetEventSubscribe2(engineHandle : Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_ENGINE_HANDLE, subscription : Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_NET_EVENT_SUBSCRIPTION0*, callback : Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_NET_EVENT_CALLBACK2, context : Void*, eventsHandle : Win32cr::Foundation::HANDLE*) : UInt32
     {% if !flag?(:docs) %}
-    C.FwpmNetEventSubscribe2(engineHandle, subscription, callback, context, eventsHandle)
+    Win32cr::LibCBridge.call C.FwpmNetEventSubscribe2(engineHandle, subscription, callback, context, eventsHandle), "fwpuclnt.dll"
     {% end %}
   end
 
   def fwpmNetEventSubscribe3(engineHandle : Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_ENGINE_HANDLE, subscription : Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_NET_EVENT_SUBSCRIPTION0*, callback : Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_NET_EVENT_CALLBACK3, context : Void*, eventsHandle : Win32cr::Foundation::HANDLE*) : UInt32
     {% if !flag?(:docs) %}
-    C.FwpmNetEventSubscribe3(engineHandle, subscription, callback, context, eventsHandle)
+    Win32cr::LibCBridge.call C.FwpmNetEventSubscribe3(engineHandle, subscription, callback, context, eventsHandle), "fwpuclnt.dll"
     {% end %}
   end
 
   def fwpmNetEventSubscribe4(engineHandle : Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_ENGINE_HANDLE, subscription : Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_NET_EVENT_SUBSCRIPTION0*, callback : Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_NET_EVENT_CALLBACK4, context : Void*, eventsHandle : Win32cr::Foundation::HANDLE*) : UInt32
     {% if !flag?(:docs) %}
-    C.FwpmNetEventSubscribe4(engineHandle, subscription, callback, context, eventsHandle)
+    Win32cr::LibCBridge.call C.FwpmNetEventSubscribe4(engineHandle, subscription, callback, context, eventsHandle), "fwpuclnt.dll"
     {% end %}
   end
 
   def fwpmDynamicKeywordSubscribe0(flags : UInt32, callback : Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_DYNAMIC_KEYWORD_CALLBACK0, context : Void*, subscriptionHandle : Win32cr::Foundation::HANDLE*) : UInt32
     {% if !flag?(:docs) %}
-    C.FwpmDynamicKeywordSubscribe0(flags, callback, context, subscriptionHandle)
+    Win32cr::LibCBridge.call C.FwpmDynamicKeywordSubscribe0(flags, callback, context, subscriptionHandle), "fwpuclnt.dll"
     {% end %}
   end
 
   def fwpmDynamicKeywordUnsubscribe0(subscriptionHandle : Win32cr::Foundation::HANDLE) : UInt32
     {% if !flag?(:docs) %}
-    C.FwpmDynamicKeywordUnsubscribe0(subscriptionHandle)
+    Win32cr::LibCBridge.call C.FwpmDynamicKeywordUnsubscribe0(subscriptionHandle), "fwpuclnt.dll"
     {% end %}
   end
 
   def fwpmSystemPortsGet0(engineHandle : Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_ENGINE_HANDLE, sysPorts : Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_SYSTEM_PORTS0**) : UInt32
     {% if !flag?(:docs) %}
-    C.FwpmSystemPortsGet0(engineHandle, sysPorts)
+    Win32cr::LibCBridge.call C.FwpmSystemPortsGet0(engineHandle, sysPorts), "fwpuclnt.dll"
     {% end %}
   end
 
   def fwpmSystemPortsSubscribe0(engineHandle : Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_ENGINE_HANDLE, reserved : Void*, callback : Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_SYSTEM_PORTS_CALLBACK0, context : Void*, sysPortsHandle : Win32cr::Foundation::HANDLE*) : UInt32
     {% if !flag?(:docs) %}
-    C.FwpmSystemPortsSubscribe0(engineHandle, reserved, callback, context, sysPortsHandle)
+    Win32cr::LibCBridge.call C.FwpmSystemPortsSubscribe0(engineHandle, reserved, callback, context, sysPortsHandle), "fwpuclnt.dll"
     {% end %}
   end
 
   def fwpmSystemPortsUnsubscribe0(engineHandle : Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_ENGINE_HANDLE, sysPortsHandle : Win32cr::Foundation::HANDLE) : UInt32
     {% if !flag?(:docs) %}
-    C.FwpmSystemPortsUnsubscribe0(engineHandle, sysPortsHandle)
+    Win32cr::LibCBridge.call C.FwpmSystemPortsUnsubscribe0(engineHandle, sysPortsHandle), "fwpuclnt.dll"
     {% end %}
   end
 
   def fwpmConnectionGetById0(engineHandle : Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_ENGINE_HANDLE, id : UInt64, connection : Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_CONNECTION0**) : UInt32
     {% if !flag?(:docs) %}
-    C.FwpmConnectionGetById0(engineHandle, id, connection)
+    Win32cr::LibCBridge.call C.FwpmConnectionGetById0(engineHandle, id, connection), "fwpuclnt.dll"
     {% end %}
   end
 
   def fwpmConnectionEnum0(engineHandle : Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_ENGINE_HANDLE, enumHandle : Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_CONNECTION_ENUM_HANDLE, numEntriesRequested : UInt32, entries : Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_CONNECTION0***, numEntriesReturned : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.FwpmConnectionEnum0(engineHandle, enumHandle, numEntriesRequested, entries, numEntriesReturned)
+    Win32cr::LibCBridge.call C.FwpmConnectionEnum0(engineHandle, enumHandle, numEntriesRequested, entries, numEntriesReturned), "fwpuclnt.dll"
     {% end %}
   end
 
   def fwpmConnectionCreateEnumHandle0(engineHandle : Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_ENGINE_HANDLE, enumTemplate : Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_CONNECTION_ENUM_TEMPLATE0*, enumHandle : Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_CONNECTION_ENUM_HANDLE*) : UInt32
     {% if !flag?(:docs) %}
-    C.FwpmConnectionCreateEnumHandle0(engineHandle, enumTemplate, enumHandle)
+    Win32cr::LibCBridge.call C.FwpmConnectionCreateEnumHandle0(engineHandle, enumTemplate, enumHandle), "fwpuclnt.dll"
     {% end %}
   end
 
   def fwpmConnectionDestroyEnumHandle0(engineHandle : Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_ENGINE_HANDLE, enumHandle : Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_CONNECTION_ENUM_HANDLE) : UInt32
     {% if !flag?(:docs) %}
-    C.FwpmConnectionDestroyEnumHandle0(engineHandle, enumHandle)
+    Win32cr::LibCBridge.call C.FwpmConnectionDestroyEnumHandle0(engineHandle, enumHandle), "fwpuclnt.dll"
     {% end %}
   end
 
   def fwpmConnectionGetSecurityInfo0(engineHandle : Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_ENGINE_HANDLE, securityInfo : UInt32, sidOwner : Win32cr::Security::PSID*, sidGroup : Win32cr::Security::PSID*, dacl : Win32cr::Security::ACL**, sacl : Win32cr::Security::ACL**, securityDescriptor : Win32cr::Security::PSECURITY_DESCRIPTOR*) : UInt32
     {% if !flag?(:docs) %}
-    C.FwpmConnectionGetSecurityInfo0(engineHandle, securityInfo, sidOwner, sidGroup, dacl, sacl, securityDescriptor)
+    Win32cr::LibCBridge.call C.FwpmConnectionGetSecurityInfo0(engineHandle, securityInfo, sidOwner, sidGroup, dacl, sacl, securityDescriptor), "fwpuclnt.dll"
     {% end %}
   end
 
   def fwpmConnectionSetSecurityInfo0(engineHandle : Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_ENGINE_HANDLE, securityInfo : UInt32, sidOwner : Win32cr::Security::SID*, sidGroup : Win32cr::Security::SID*, dacl : Win32cr::Security::ACL*, sacl : Win32cr::Security::ACL*) : UInt32
     {% if !flag?(:docs) %}
-    C.FwpmConnectionSetSecurityInfo0(engineHandle, securityInfo, sidOwner, sidGroup, dacl, sacl)
+    Win32cr::LibCBridge.call C.FwpmConnectionSetSecurityInfo0(engineHandle, securityInfo, sidOwner, sidGroup, dacl, sacl), "fwpuclnt.dll"
     {% end %}
   end
 
   def fwpmConnectionSubscribe0(engineHandle : Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_ENGINE_HANDLE, subscription : Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_CONNECTION_SUBSCRIPTION0*, callback : Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_CONNECTION_CALLBACK0, context : Void*, eventsHandle : Win32cr::Foundation::HANDLE*) : UInt32
     {% if !flag?(:docs) %}
-    C.FwpmConnectionSubscribe0(engineHandle, subscription, callback, context, eventsHandle)
+    Win32cr::LibCBridge.call C.FwpmConnectionSubscribe0(engineHandle, subscription, callback, context, eventsHandle), "fwpuclnt.dll"
     {% end %}
   end
 
   def fwpmConnectionUnsubscribe0(engineHandle : Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_ENGINE_HANDLE, eventsHandle : Win32cr::Foundation::HANDLE) : UInt32
     {% if !flag?(:docs) %}
-    C.FwpmConnectionUnsubscribe0(engineHandle, eventsHandle)
+    Win32cr::LibCBridge.call C.FwpmConnectionUnsubscribe0(engineHandle, eventsHandle), "fwpuclnt.dll"
     {% end %}
   end
 
   def fwpmvSwitchEventSubscribe0(engineHandle : Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_ENGINE_HANDLE, subscription : Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_VSWITCH_EVENT_SUBSCRIPTION0*, callback : Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_VSWITCH_EVENT_CALLBACK0, context : Void*, subscriptionHandle : Win32cr::Foundation::HANDLE*) : UInt32
     {% if !flag?(:docs) %}
-    C.FwpmvSwitchEventSubscribe0(engineHandle, subscription, callback, context, subscriptionHandle)
+    Win32cr::LibCBridge.call C.FwpmvSwitchEventSubscribe0(engineHandle, subscription, callback, context, subscriptionHandle), "fwpuclnt.dll"
     {% end %}
   end
 
   def fwpmvSwitchEventUnsubscribe0(engineHandle : Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_ENGINE_HANDLE, subscriptionHandle : Win32cr::Foundation::HANDLE) : UInt32
     {% if !flag?(:docs) %}
-    C.FwpmvSwitchEventUnsubscribe0(engineHandle, subscriptionHandle)
+    Win32cr::LibCBridge.call C.FwpmvSwitchEventUnsubscribe0(engineHandle, subscriptionHandle), "fwpuclnt.dll"
     {% end %}
   end
 
   def fwpmvSwitchEventsGetSecurityInfo0(engineHandle : Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_ENGINE_HANDLE, securityInfo : UInt32, sidOwner : Win32cr::Security::PSID*, sidGroup : Win32cr::Security::PSID*, dacl : Win32cr::Security::ACL**, sacl : Win32cr::Security::ACL**, securityDescriptor : Win32cr::Security::PSECURITY_DESCRIPTOR*) : UInt32
     {% if !flag?(:docs) %}
-    C.FwpmvSwitchEventsGetSecurityInfo0(engineHandle, securityInfo, sidOwner, sidGroup, dacl, sacl, securityDescriptor)
+    Win32cr::LibCBridge.call C.FwpmvSwitchEventsGetSecurityInfo0(engineHandle, securityInfo, sidOwner, sidGroup, dacl, sacl, securityDescriptor), "fwpuclnt.dll"
     {% end %}
   end
 
   def fwpmvSwitchEventsSetSecurityInfo0(engineHandle : Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_ENGINE_HANDLE, securityInfo : UInt32, sidOwner : Win32cr::Security::SID*, sidGroup : Win32cr::Security::SID*, dacl : Win32cr::Security::ACL*, sacl : Win32cr::Security::ACL*) : UInt32
     {% if !flag?(:docs) %}
-    C.FwpmvSwitchEventsSetSecurityInfo0(engineHandle, securityInfo, sidOwner, sidGroup, dacl, sacl)
+    Win32cr::LibCBridge.call C.FwpmvSwitchEventsSetSecurityInfo0(engineHandle, securityInfo, sidOwner, sidGroup, dacl, sacl), "fwpuclnt.dll"
     {% end %}
   end
 
   def fwpmConnectionPolicyAdd0(engineHandle : Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_ENGINE_HANDLE, connectionPolicy : Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_PROVIDER_CONTEXT3*, ipVersion : Win32cr::NetworkManagement::WindowsFilteringPlatform::FWP_IP_VERSION, weight : UInt64, numFilterConditions : UInt32, filterConditions : Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_FILTER_CONDITION0*, sd : Win32cr::Security::PSECURITY_DESCRIPTOR) : UInt32
     {% if !flag?(:docs) %}
-    C.FwpmConnectionPolicyAdd0(engineHandle, connectionPolicy, ipVersion, weight, numFilterConditions, filterConditions, sd)
+    Win32cr::LibCBridge.call C.FwpmConnectionPolicyAdd0(engineHandle, connectionPolicy, ipVersion, weight, numFilterConditions, filterConditions, sd), "fwpuclnt.dll"
     {% end %}
   end
 
   def fwpmConnectionPolicyDeleteByKey0(engineHandle : Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_ENGINE_HANDLE, key : LibC::GUID*) : UInt32
     {% if !flag?(:docs) %}
-    C.FwpmConnectionPolicyDeleteByKey0(engineHandle, key)
+    Win32cr::LibCBridge.call C.FwpmConnectionPolicyDeleteByKey0(engineHandle, key), "fwpuclnt.dll"
     {% end %}
   end
 

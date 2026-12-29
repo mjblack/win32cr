@@ -3,6 +3,7 @@ require "./../../foundation.cr"
 require "./../../system/variant.cr"
 require "./../cryptography.cr"
 require "./../authentication/identity.cr"
+require "./../../libc_bridge.cr"
 
 module Win32cr::Security::Cryptography::Certificates
   extend self
@@ -18297,157 +18298,157 @@ module Win32cr::Security::Cryptography::Certificates
 
   def certSrvIsServerOnlineW(pwszServerName : Win32cr::Foundation::PWSTR, pfServerOnline : Win32cr::Foundation::BOOL*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.CertSrvIsServerOnlineW(pwszServerName, pfServerOnline)
+    Win32cr::LibCBridge.call C.CertSrvIsServerOnlineW(pwszServerName, pfServerOnline), "certadm.dll"
     {% end %}
   end
 
   def certSrvBackupGetDynamicFileListW(hbc : Void*, ppwszzFileList : Win32cr::Foundation::PWSTR*, pcbSize : UInt32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.CertSrvBackupGetDynamicFileListW(hbc, ppwszzFileList, pcbSize)
+    Win32cr::LibCBridge.call C.CertSrvBackupGetDynamicFileListW(hbc, ppwszzFileList, pcbSize), "certadm.dll"
     {% end %}
   end
 
   def certSrvBackupPrepareW(pwszServerName : Win32cr::Foundation::PWSTR, grbitJet : UInt32, dwBackupFlags : Win32cr::Security::Cryptography::Certificates::CSBACKUP_TYPE, phbc : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.CertSrvBackupPrepareW(pwszServerName, grbitJet, dwBackupFlags, phbc)
+    Win32cr::LibCBridge.call C.CertSrvBackupPrepareW(pwszServerName, grbitJet, dwBackupFlags, phbc), "certadm.dll"
     {% end %}
   end
 
   def certSrvBackupGetDatabaseNamesW(hbc : Void*, ppwszzAttachmentInformation : Win32cr::Foundation::PWSTR*, pcbSize : UInt32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.CertSrvBackupGetDatabaseNamesW(hbc, ppwszzAttachmentInformation, pcbSize)
+    Win32cr::LibCBridge.call C.CertSrvBackupGetDatabaseNamesW(hbc, ppwszzAttachmentInformation, pcbSize), "certadm.dll"
     {% end %}
   end
 
   def certSrvBackupOpenFileW(hbc : Void*, pwszAttachmentName : Win32cr::Foundation::PWSTR, cbReadHintSize : UInt32, pliFileSize : Int64*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.CertSrvBackupOpenFileW(hbc, pwszAttachmentName, cbReadHintSize, pliFileSize)
+    Win32cr::LibCBridge.call C.CertSrvBackupOpenFileW(hbc, pwszAttachmentName, cbReadHintSize, pliFileSize), "certadm.dll"
     {% end %}
   end
 
   def certSrvBackupRead(hbc : Void*, pvBuffer : Void*, cbBuffer : UInt32, pcbRead : UInt32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.CertSrvBackupRead(hbc, pvBuffer, cbBuffer, pcbRead)
+    Win32cr::LibCBridge.call C.CertSrvBackupRead(hbc, pvBuffer, cbBuffer, pcbRead), "certadm.dll"
     {% end %}
   end
 
   def certSrvBackupClose(hbc : Void*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.CertSrvBackupClose(hbc)
+    Win32cr::LibCBridge.call C.CertSrvBackupClose(hbc), "certadm.dll"
     {% end %}
   end
 
   def certSrvBackupGetBackupLogsW(hbc : Void*, ppwszzBackupLogFiles : Win32cr::Foundation::PWSTR*, pcbSize : UInt32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.CertSrvBackupGetBackupLogsW(hbc, ppwszzBackupLogFiles, pcbSize)
+    Win32cr::LibCBridge.call C.CertSrvBackupGetBackupLogsW(hbc, ppwszzBackupLogFiles, pcbSize), "certadm.dll"
     {% end %}
   end
 
   def certSrvBackupTruncateLogs(hbc : Void*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.CertSrvBackupTruncateLogs(hbc)
+    Win32cr::LibCBridge.call C.CertSrvBackupTruncateLogs(hbc), "certadm.dll"
     {% end %}
   end
 
   def certSrvBackupEnd(hbc : Void*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.CertSrvBackupEnd(hbc)
+    Win32cr::LibCBridge.call C.CertSrvBackupEnd(hbc), "certadm.dll"
     {% end %}
   end
 
   def certSrvBackupFree(pv : Void*) : Void
     {% if !flag?(:docs) %}
-    C.CertSrvBackupFree(pv)
+    Win32cr::LibCBridge.call C.CertSrvBackupFree(pv), "certadm.dll"
     {% end %}
   end
 
   def certSrvRestoreGetDatabaseLocationsW(hbc : Void*, ppwszzDatabaseLocationList : Win32cr::Foundation::PWSTR*, pcbSize : UInt32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.CertSrvRestoreGetDatabaseLocationsW(hbc, ppwszzDatabaseLocationList, pcbSize)
+    Win32cr::LibCBridge.call C.CertSrvRestoreGetDatabaseLocationsW(hbc, ppwszzDatabaseLocationList, pcbSize), "certadm.dll"
     {% end %}
   end
 
   def certSrvRestorePrepareW(pwszServerName : Win32cr::Foundation::PWSTR, dwRestoreFlags : UInt32, phbc : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.CertSrvRestorePrepareW(pwszServerName, dwRestoreFlags, phbc)
+    Win32cr::LibCBridge.call C.CertSrvRestorePrepareW(pwszServerName, dwRestoreFlags, phbc), "certadm.dll"
     {% end %}
   end
 
   def certSrvRestoreRegisterW(hbc : Void*, pwszCheckPointFilePath : Win32cr::Foundation::PWSTR, pwszLogPath : Win32cr::Foundation::PWSTR, rgrstmap : Win32cr::Security::Cryptography::Certificates::CSEDB_RSTMAPW*, crstmap : Int32, pwszBackupLogPath : Win32cr::Foundation::PWSTR, genLow : UInt32, genHigh : UInt32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.CertSrvRestoreRegisterW(hbc, pwszCheckPointFilePath, pwszLogPath, rgrstmap, crstmap, pwszBackupLogPath, genLow, genHigh)
+    Win32cr::LibCBridge.call C.CertSrvRestoreRegisterW(hbc, pwszCheckPointFilePath, pwszLogPath, rgrstmap, crstmap, pwszBackupLogPath, genLow, genHigh), "certadm.dll"
     {% end %}
   end
 
   def certSrvRestoreRegisterThroughFile(hbc : Void*, pwszCheckPointFilePath : Win32cr::Foundation::PWSTR, pwszLogPath : Win32cr::Foundation::PWSTR, rgrstmap : Win32cr::Security::Cryptography::Certificates::CSEDB_RSTMAPW*, crstmap : Int32, pwszBackupLogPath : Win32cr::Foundation::PWSTR, genLow : UInt32, genHigh : UInt32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.CertSrvRestoreRegisterThroughFile(hbc, pwszCheckPointFilePath, pwszLogPath, rgrstmap, crstmap, pwszBackupLogPath, genLow, genHigh)
+    Win32cr::LibCBridge.call C.CertSrvRestoreRegisterThroughFile(hbc, pwszCheckPointFilePath, pwszLogPath, rgrstmap, crstmap, pwszBackupLogPath, genLow, genHigh), "certadm.dll"
     {% end %}
   end
 
   def certSrvRestoreRegisterComplete(hbc : Void*, hrRestoreState : Win32cr::Foundation::HRESULT) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.CertSrvRestoreRegisterComplete(hbc, hrRestoreState)
+    Win32cr::LibCBridge.call C.CertSrvRestoreRegisterComplete(hbc, hrRestoreState), "certadm.dll"
     {% end %}
   end
 
   def certSrvRestoreEnd(hbc : Void*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.CertSrvRestoreEnd(hbc)
+    Win32cr::LibCBridge.call C.CertSrvRestoreEnd(hbc), "certadm.dll"
     {% end %}
   end
 
   def certSrvServerControlW(pwszServerName : Win32cr::Foundation::PWSTR, dwControlFlags : UInt32, pcbOut : UInt32*, ppbOut : UInt8**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.CertSrvServerControlW(pwszServerName, dwControlFlags, pcbOut, ppbOut)
+    Win32cr::LibCBridge.call C.CertSrvServerControlW(pwszServerName, dwControlFlags, pcbOut, ppbOut), "certadm.dll"
     {% end %}
   end
 
   def pstGetTrustAnchors(pTargetName : Win32cr::Foundation::UNICODE_STRING*, cCriteria : UInt32, rgpCriteria : Win32cr::Security::Cryptography::CERT_SELECT_CRITERIA*, ppTrustedIssuers : Win32cr::Security::Authentication::Identity::SecPkgContext_IssuerListInfoEx**) : Win32cr::Foundation::NTSTATUS
     {% if !flag?(:docs) %}
-    C.PstGetTrustAnchors(pTargetName, cCriteria, rgpCriteria, ppTrustedIssuers)
+    Win32cr::LibCBridge.call C.PstGetTrustAnchors(pTargetName, cCriteria, rgpCriteria, ppTrustedIssuers), "certpoleng.dll"
     {% end %}
   end
 
   def pstGetTrustAnchorsEx(pTargetName : Win32cr::Foundation::UNICODE_STRING*, cCriteria : UInt32, rgpCriteria : Win32cr::Security::Cryptography::CERT_SELECT_CRITERIA*, pCertContext : Win32cr::Security::Cryptography::CERT_CONTEXT*, ppTrustedIssuers : Win32cr::Security::Authentication::Identity::SecPkgContext_IssuerListInfoEx**) : Win32cr::Foundation::NTSTATUS
     {% if !flag?(:docs) %}
-    C.PstGetTrustAnchorsEx(pTargetName, cCriteria, rgpCriteria, pCertContext, ppTrustedIssuers)
+    Win32cr::LibCBridge.call C.PstGetTrustAnchorsEx(pTargetName, cCriteria, rgpCriteria, pCertContext, ppTrustedIssuers), "certpoleng.dll"
     {% end %}
   end
 
   def pstGetCertificateChain(pCert : Win32cr::Security::Cryptography::CERT_CONTEXT*, pTrustedIssuers : Win32cr::Security::Authentication::Identity::SecPkgContext_IssuerListInfoEx*, ppCertChainContext : Win32cr::Security::Cryptography::CERT_CHAIN_CONTEXT**) : Win32cr::Foundation::NTSTATUS
     {% if !flag?(:docs) %}
-    C.PstGetCertificateChain(pCert, pTrustedIssuers, ppCertChainContext)
+    Win32cr::LibCBridge.call C.PstGetCertificateChain(pCert, pTrustedIssuers, ppCertChainContext), "certpoleng.dll"
     {% end %}
   end
 
   def pstGetCertificates(pTargetName : Win32cr::Foundation::UNICODE_STRING*, cCriteria : UInt32, rgpCriteria : Win32cr::Security::Cryptography::CERT_SELECT_CRITERIA*, bIsClient : Win32cr::Foundation::BOOL, pdwCertChainContextCount : UInt32*, ppCertChainContexts : Win32cr::Security::Cryptography::CERT_CHAIN_CONTEXT***) : Win32cr::Foundation::NTSTATUS
     {% if !flag?(:docs) %}
-    C.PstGetCertificates(pTargetName, cCriteria, rgpCriteria, bIsClient, pdwCertChainContextCount, ppCertChainContexts)
+    Win32cr::LibCBridge.call C.PstGetCertificates(pTargetName, cCriteria, rgpCriteria, bIsClient, pdwCertChainContextCount, ppCertChainContexts), "certpoleng.dll"
     {% end %}
   end
 
   def pstAcquirePrivateKey(pCert : Win32cr::Security::Cryptography::CERT_CONTEXT*) : Win32cr::Foundation::NTSTATUS
     {% if !flag?(:docs) %}
-    C.PstAcquirePrivateKey(pCert)
+    Win32cr::LibCBridge.call C.PstAcquirePrivateKey(pCert), "certpoleng.dll"
     {% end %}
   end
 
   def pstValidate(pTargetName : Win32cr::Foundation::UNICODE_STRING*, bIsClient : Win32cr::Foundation::BOOL, pRequestedIssuancePolicy : Win32cr::Security::Cryptography::CERT_USAGE_MATCH*, phAdditionalCertStore : Win32cr::Security::Cryptography::HCERTSTORE*, pCert : Win32cr::Security::Cryptography::CERT_CONTEXT*, pProvGUID : LibC::GUID*) : Win32cr::Foundation::NTSTATUS
     {% if !flag?(:docs) %}
-    C.PstValidate(pTargetName, bIsClient, pRequestedIssuancePolicy, phAdditionalCertStore, pCert, pProvGUID)
+    Win32cr::LibCBridge.call C.PstValidate(pTargetName, bIsClient, pRequestedIssuancePolicy, phAdditionalCertStore, pCert, pProvGUID), "certpoleng.dll"
     {% end %}
   end
 
   def pstMapCertificate(pCert : Win32cr::Security::Cryptography::CERT_CONTEXT*, pTokenInformationType : Win32cr::Security::Authentication::Identity::LSA_TOKEN_INFORMATION_TYPE*, ppTokenInformation : Void**) : Win32cr::Foundation::NTSTATUS
     {% if !flag?(:docs) %}
-    C.PstMapCertificate(pCert, pTokenInformationType, ppTokenInformation)
+    Win32cr::LibCBridge.call C.PstMapCertificate(pCert, pTokenInformationType, ppTokenInformation), "certpoleng.dll"
     {% end %}
   end
 
   def pstGetUserNameForCertificate(pCertContext : Win32cr::Security::Cryptography::CERT_CONTEXT*, user_name : Win32cr::Foundation::UNICODE_STRING*) : Win32cr::Foundation::NTSTATUS
     {% if !flag?(:docs) %}
-    C.PstGetUserNameForCertificate(pCertContext, user_name)
+    Win32cr::LibCBridge.call C.PstGetUserNameForCertificate(pCertContext, user_name), "certpoleng.dll"
     {% end %}
   end
 

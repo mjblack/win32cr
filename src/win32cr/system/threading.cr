@@ -1300,97 +1300,97 @@ module Win32cr::System::Threading
 
   def getProcessWorkingSetSize(hProcess : Win32cr::Foundation::HANDLE, lpMinimumWorkingSetSize : LibC::UIntPtrT*, lpMaximumWorkingSetSize : LibC::UIntPtrT*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetProcessWorkingSetSize(hProcess, lpMinimumWorkingSetSize, lpMaximumWorkingSetSize)
+    Win32cr::LibCBridge.call C.GetProcessWorkingSetSize(hProcess, lpMinimumWorkingSetSize, lpMaximumWorkingSetSize), "kernel32.dll"
     {% end %}
   end
 
   def setProcessWorkingSetSize(hProcess : Win32cr::Foundation::HANDLE, dwMinimumWorkingSetSize : LibC::UIntPtrT, dwMaximumWorkingSetSize : LibC::UIntPtrT) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetProcessWorkingSetSize(hProcess, dwMinimumWorkingSetSize, dwMaximumWorkingSetSize)
+    Win32cr::LibCBridge.call C.SetProcessWorkingSetSize(hProcess, dwMinimumWorkingSetSize, dwMaximumWorkingSetSize), "kernel32.dll"
     {% end %}
   end
 
   def flsAlloc(lpCallback : Win32cr::System::Threading::PFLS_CALLBACK_FUNCTION) : UInt32
     {% if !flag?(:docs) %}
-    C.FlsAlloc(lpCallback)
+    Win32cr::LibCBridge.call C.FlsAlloc(lpCallback), "kernel32.dll"
     {% end %}
   end
 
   def flsGetValue(dwFlsIndex : UInt32) : Void*
     {% if !flag?(:docs) %}
-    C.FlsGetValue(dwFlsIndex)
+    Win32cr::LibCBridge.call C.FlsGetValue(dwFlsIndex), "kernel32.dll"
     {% end %}
   end
 
   def flsSetValue(dwFlsIndex : UInt32, lpFlsData : Void*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.FlsSetValue(dwFlsIndex, lpFlsData)
+    Win32cr::LibCBridge.call C.FlsSetValue(dwFlsIndex, lpFlsData), "kernel32.dll"
     {% end %}
   end
 
   def flsFree(dwFlsIndex : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.FlsFree(dwFlsIndex)
+    Win32cr::LibCBridge.call C.FlsFree(dwFlsIndex), "kernel32.dll"
     {% end %}
   end
 
   def isThreadAFiber : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.IsThreadAFiber
+    Win32cr::LibCBridge.call C.IsThreadAFiber, "kernel32.dll"
     {% end %}
   end
 
   def flsGetValue2(dwTlsIndex : UInt32) : Void*
     {% if !flag?(:docs) %}
-    C.FlsGetValue2(dwTlsIndex)
+    Win32cr::LibCBridge.call C.FlsGetValue2(dwTlsIndex), "kernel32.dll"
     {% end %}
   end
 
   def initializeSRWLock(srw_lock : Win32cr::System::Threading::SRWLOCK*) : Void
     {% if !flag?(:docs) %}
-    C.InitializeSRWLock(srw_lock)
+    Win32cr::LibCBridge.call C.InitializeSRWLock(srw_lock), "kernel32.dll"
     {% end %}
   end
 
   def releaseSRWLockExclusive(srw_lock : Win32cr::System::Threading::SRWLOCK*) : Void
     {% if !flag?(:docs) %}
-    C.ReleaseSRWLockExclusive(srw_lock)
+    Win32cr::LibCBridge.call C.ReleaseSRWLockExclusive(srw_lock), "kernel32.dll"
     {% end %}
   end
 
   def releaseSRWLockShared(srw_lock : Win32cr::System::Threading::SRWLOCK*) : Void
     {% if !flag?(:docs) %}
-    C.ReleaseSRWLockShared(srw_lock)
+    Win32cr::LibCBridge.call C.ReleaseSRWLockShared(srw_lock), "kernel32.dll"
     {% end %}
   end
 
   def acquireSRWLockExclusive(srw_lock : Win32cr::System::Threading::SRWLOCK*) : Void
     {% if !flag?(:docs) %}
-    C.AcquireSRWLockExclusive(srw_lock)
+    Win32cr::LibCBridge.call C.AcquireSRWLockExclusive(srw_lock), "kernel32.dll"
     {% end %}
   end
 
   def acquireSRWLockShared(srw_lock : Win32cr::System::Threading::SRWLOCK*) : Void
     {% if !flag?(:docs) %}
-    C.AcquireSRWLockShared(srw_lock)
+    Win32cr::LibCBridge.call C.AcquireSRWLockShared(srw_lock), "kernel32.dll"
     {% end %}
   end
 
   def tryAcquireSRWLockExclusive(srw_lock : Win32cr::System::Threading::SRWLOCK*) : Win32cr::Foundation::BOOLEAN
     {% if !flag?(:docs) %}
-    C.TryAcquireSRWLockExclusive(srw_lock)
+    Win32cr::LibCBridge.call C.TryAcquireSRWLockExclusive(srw_lock), "kernel32.dll"
     {% end %}
   end
 
   def tryAcquireSRWLockShared(srw_lock : Win32cr::System::Threading::SRWLOCK*) : Win32cr::Foundation::BOOLEAN
     {% if !flag?(:docs) %}
-    C.TryAcquireSRWLockShared(srw_lock)
+    Win32cr::LibCBridge.call C.TryAcquireSRWLockShared(srw_lock), "kernel32.dll"
     {% end %}
   end
 
   def initializeCriticalSection(lpCriticalSection : Win32cr::System::Threading::CRITICAL_SECTION*) : Void
     {% if !flag?(:docs) %}
-    C.InitializeCriticalSection(lpCriticalSection)
+    Win32cr::LibCBridge.call C.InitializeCriticalSection(lpCriticalSection), "kernel32.dll"
     {% end %}
   end
 
@@ -1417,13 +1417,13 @@ module Win32cr::System::Threading
 
   def initializeCriticalSectionEx(lpCriticalSection : Win32cr::System::Threading::CRITICAL_SECTION*, dwSpinCount : UInt32, flags : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.InitializeCriticalSectionEx(lpCriticalSection, dwSpinCount, flags)
+    Win32cr::LibCBridge.call C.InitializeCriticalSectionEx(lpCriticalSection, dwSpinCount, flags), "kernel32.dll"
     {% end %}
   end
 
   def setCriticalSectionSpinCount(lpCriticalSection : Win32cr::System::Threading::CRITICAL_SECTION*, dwSpinCount : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.SetCriticalSectionSpinCount(lpCriticalSection, dwSpinCount)
+    Win32cr::LibCBridge.call C.SetCriticalSectionSpinCount(lpCriticalSection, dwSpinCount), "kernel32.dll"
     {% end %}
   end
 
@@ -1443,25 +1443,25 @@ module Win32cr::System::Threading
 
   def initOnceInitialize(init_once : Win32cr::System::Threading::INIT_ONCE*) : Void
     {% if !flag?(:docs) %}
-    C.InitOnceInitialize(init_once)
+    Win32cr::LibCBridge.call C.InitOnceInitialize(init_once), "kernel32.dll"
     {% end %}
   end
 
   def initOnceExecuteOnce(init_once : Win32cr::System::Threading::INIT_ONCE*, init_fn : Win32cr::System::Threading::PINIT_ONCE_FN, parameter : Void*, context : Void**) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.InitOnceExecuteOnce(init_once, init_fn, parameter, context)
+    Win32cr::LibCBridge.call C.InitOnceExecuteOnce(init_once, init_fn, parameter, context), "kernel32.dll"
     {% end %}
   end
 
   def initOnceBeginInitialize(lpInitOnce : Win32cr::System::Threading::INIT_ONCE*, dwFlags : UInt32, fPending : Win32cr::Foundation::BOOL*, lpContext : Void**) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.InitOnceBeginInitialize(lpInitOnce, dwFlags, fPending, lpContext)
+    Win32cr::LibCBridge.call C.InitOnceBeginInitialize(lpInitOnce, dwFlags, fPending, lpContext), "kernel32.dll"
     {% end %}
   end
 
   def initOnceComplete(lpInitOnce : Win32cr::System::Threading::INIT_ONCE*, dwFlags : UInt32, lpContext : Void*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.InitOnceComplete(lpInitOnce, dwFlags, lpContext)
+    Win32cr::LibCBridge.call C.InitOnceComplete(lpInitOnce, dwFlags, lpContext), "kernel32.dll"
     {% end %}
   end
 
@@ -1495,19 +1495,19 @@ module Win32cr::System::Threading
 
   def sleepConditionVariableSRW(condition_variable : Win32cr::System::Threading::CONDITION_VARIABLE*, srw_lock : Win32cr::System::Threading::SRWLOCK*, dwMilliseconds : UInt32, flags : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SleepConditionVariableSRW(condition_variable, srw_lock, dwMilliseconds, flags)
+    Win32cr::LibCBridge.call C.SleepConditionVariableSRW(condition_variable, srw_lock, dwMilliseconds, flags), "kernel32.dll"
     {% end %}
   end
 
   def setEvent(hEvent : Win32cr::Foundation::HANDLE) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetEvent(hEvent)
+    Win32cr::LibCBridge.call C.SetEvent(hEvent), "kernel32.dll"
     {% end %}
   end
 
   def resetEvent(hEvent : Win32cr::Foundation::HANDLE) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.ResetEvent(hEvent)
+    Win32cr::LibCBridge.call C.ResetEvent(hEvent), "kernel32.dll"
     {% end %}
   end
 
@@ -1520,7 +1520,7 @@ module Win32cr::System::Threading
 
   def releaseMutex(hMutex : Win32cr::Foundation::HANDLE) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.ReleaseMutex(hMutex)
+    Win32cr::LibCBridge.call C.ReleaseMutex(hMutex), "kernel32.dll"
     {% end %}
   end
 
@@ -1533,79 +1533,79 @@ module Win32cr::System::Threading
 
   def sleepEx(dwMilliseconds : UInt32, bAlertable : Win32cr::Foundation::BOOL) : UInt32
     {% if !flag?(:docs) %}
-    C.SleepEx(dwMilliseconds, bAlertable)
+    Win32cr::LibCBridge.call C.SleepEx(dwMilliseconds, bAlertable), "kernel32.dll"
     {% end %}
   end
 
   def waitForSingleObjectEx(hHandle : Win32cr::Foundation::HANDLE, dwMilliseconds : UInt32, bAlertable : Win32cr::Foundation::BOOL) : Win32cr::Foundation::WAIT_EVENT
     {% if !flag?(:docs) %}
-    C.WaitForSingleObjectEx(hHandle, dwMilliseconds, bAlertable)
+    Win32cr::LibCBridge.call C.WaitForSingleObjectEx(hHandle, dwMilliseconds, bAlertable), "kernel32.dll"
     {% end %}
   end
 
   def waitForMultipleObjectsEx(nCount : UInt32, lpHandles : Win32cr::Foundation::HANDLE*, bWaitAll : Win32cr::Foundation::BOOL, dwMilliseconds : UInt32, bAlertable : Win32cr::Foundation::BOOL) : Win32cr::Foundation::WAIT_EVENT
     {% if !flag?(:docs) %}
-    C.WaitForMultipleObjectsEx(nCount, lpHandles, bWaitAll, dwMilliseconds, bAlertable)
+    Win32cr::LibCBridge.call C.WaitForMultipleObjectsEx(nCount, lpHandles, bWaitAll, dwMilliseconds, bAlertable), "kernel32.dll"
     {% end %}
   end
 
   def createMutexA(lpMutexAttributes : Win32cr::Security::SECURITY_ATTRIBUTES*, bInitialOwner : Win32cr::Foundation::BOOL, lpName : Win32cr::Foundation::PSTR) : Win32cr::Foundation::HANDLE
     {% if !flag?(:docs) %}
-    C.CreateMutexA(lpMutexAttributes, bInitialOwner, lpName)
+    Win32cr::LibCBridge.call C.CreateMutexA(lpMutexAttributes, bInitialOwner, lpName), "kernel32.dll"
     {% end %}
   end
 
   def createMutexW(lpMutexAttributes : Win32cr::Security::SECURITY_ATTRIBUTES*, bInitialOwner : Win32cr::Foundation::BOOL, lpName : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::HANDLE
     {% if !flag?(:docs) %}
-    C.CreateMutexW(lpMutexAttributes, bInitialOwner, lpName)
+    Win32cr::LibCBridge.call C.CreateMutexW(lpMutexAttributes, bInitialOwner, lpName), "kernel32.dll"
     {% end %}
   end
 
   def openMutexW(dwDesiredAccess : Win32cr::System::Threading::SYNCHRONIZATION_ACCESS_RIGHTS, bInheritHandle : Win32cr::Foundation::BOOL, lpName : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::HANDLE
     {% if !flag?(:docs) %}
-    C.OpenMutexW(dwDesiredAccess, bInheritHandle, lpName)
+    Win32cr::LibCBridge.call C.OpenMutexW(dwDesiredAccess, bInheritHandle, lpName), "kernel32.dll"
     {% end %}
   end
 
   def createEventA(lpEventAttributes : Win32cr::Security::SECURITY_ATTRIBUTES*, bManualReset : Win32cr::Foundation::BOOL, bInitialState : Win32cr::Foundation::BOOL, lpName : Win32cr::Foundation::PSTR) : Win32cr::Foundation::HANDLE
     {% if !flag?(:docs) %}
-    C.CreateEventA(lpEventAttributes, bManualReset, bInitialState, lpName)
+    Win32cr::LibCBridge.call C.CreateEventA(lpEventAttributes, bManualReset, bInitialState, lpName), "kernel32.dll"
     {% end %}
   end
 
   def createEventW(lpEventAttributes : Win32cr::Security::SECURITY_ATTRIBUTES*, bManualReset : Win32cr::Foundation::BOOL, bInitialState : Win32cr::Foundation::BOOL, lpName : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::HANDLE
     {% if !flag?(:docs) %}
-    C.CreateEventW(lpEventAttributes, bManualReset, bInitialState, lpName)
+    Win32cr::LibCBridge.call C.CreateEventW(lpEventAttributes, bManualReset, bInitialState, lpName), "kernel32.dll"
     {% end %}
   end
 
   def openEventA(dwDesiredAccess : Win32cr::System::Threading::SYNCHRONIZATION_ACCESS_RIGHTS, bInheritHandle : Win32cr::Foundation::BOOL, lpName : Win32cr::Foundation::PSTR) : Win32cr::Foundation::HANDLE
     {% if !flag?(:docs) %}
-    C.OpenEventA(dwDesiredAccess, bInheritHandle, lpName)
+    Win32cr::LibCBridge.call C.OpenEventA(dwDesiredAccess, bInheritHandle, lpName), "kernel32.dll"
     {% end %}
   end
 
   def openEventW(dwDesiredAccess : Win32cr::System::Threading::SYNCHRONIZATION_ACCESS_RIGHTS, bInheritHandle : Win32cr::Foundation::BOOL, lpName : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::HANDLE
     {% if !flag?(:docs) %}
-    C.OpenEventW(dwDesiredAccess, bInheritHandle, lpName)
+    Win32cr::LibCBridge.call C.OpenEventW(dwDesiredAccess, bInheritHandle, lpName), "kernel32.dll"
     {% end %}
   end
 
   def openSemaphoreW(dwDesiredAccess : Win32cr::System::Threading::SYNCHRONIZATION_ACCESS_RIGHTS, bInheritHandle : Win32cr::Foundation::BOOL, lpName : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::HANDLE
     {% if !flag?(:docs) %}
-    C.OpenSemaphoreW(dwDesiredAccess, bInheritHandle, lpName)
+    Win32cr::LibCBridge.call C.OpenSemaphoreW(dwDesiredAccess, bInheritHandle, lpName), "kernel32.dll"
     {% end %}
   end
 
   def openWaitableTimerW(dwDesiredAccess : Win32cr::System::Threading::SYNCHRONIZATION_ACCESS_RIGHTS, bInheritHandle : Win32cr::Foundation::BOOL, lpTimerName : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::HANDLE
     {% if !flag?(:docs) %}
-    C.OpenWaitableTimerW(dwDesiredAccess, bInheritHandle, lpTimerName)
+    Win32cr::LibCBridge.call C.OpenWaitableTimerW(dwDesiredAccess, bInheritHandle, lpTimerName), "kernel32.dll"
     {% end %}
   end
 
   def setWaitableTimerEx(hTimer : Win32cr::Foundation::HANDLE, lpDueTime : Int64*, lPeriod : Int32, pfnCompletionRoutine : Win32cr::System::Threading::PTIMERAPCROUTINE, lpArgToCompletionRoutine : Void*, wake_context : Win32cr::System::Threading::REASON_CONTEXT*, tolerable_delay : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetWaitableTimerEx(hTimer, lpDueTime, lPeriod, pfnCompletionRoutine, lpArgToCompletionRoutine, wake_context, tolerable_delay)
+    Win32cr::LibCBridge.call C.SetWaitableTimerEx(hTimer, lpDueTime, lPeriod, pfnCompletionRoutine, lpArgToCompletionRoutine, wake_context, tolerable_delay), "kernel32.dll"
     {% end %}
   end
 
@@ -1625,31 +1625,31 @@ module Win32cr::System::Threading
 
   def createMutexExA(lpMutexAttributes : Win32cr::Security::SECURITY_ATTRIBUTES*, lpName : Win32cr::Foundation::PSTR, dwFlags : UInt32, dwDesiredAccess : UInt32) : Win32cr::Foundation::HANDLE
     {% if !flag?(:docs) %}
-    C.CreateMutexExA(lpMutexAttributes, lpName, dwFlags, dwDesiredAccess)
+    Win32cr::LibCBridge.call C.CreateMutexExA(lpMutexAttributes, lpName, dwFlags, dwDesiredAccess), "kernel32.dll"
     {% end %}
   end
 
   def createMutexExW(lpMutexAttributes : Win32cr::Security::SECURITY_ATTRIBUTES*, lpName : Win32cr::Foundation::PWSTR, dwFlags : UInt32, dwDesiredAccess : UInt32) : Win32cr::Foundation::HANDLE
     {% if !flag?(:docs) %}
-    C.CreateMutexExW(lpMutexAttributes, lpName, dwFlags, dwDesiredAccess)
+    Win32cr::LibCBridge.call C.CreateMutexExW(lpMutexAttributes, lpName, dwFlags, dwDesiredAccess), "kernel32.dll"
     {% end %}
   end
 
   def createEventExA(lpEventAttributes : Win32cr::Security::SECURITY_ATTRIBUTES*, lpName : Win32cr::Foundation::PSTR, dwFlags : Win32cr::System::Threading::CREATE_EVENT, dwDesiredAccess : UInt32) : Win32cr::Foundation::HANDLE
     {% if !flag?(:docs) %}
-    C.CreateEventExA(lpEventAttributes, lpName, dwFlags, dwDesiredAccess)
+    Win32cr::LibCBridge.call C.CreateEventExA(lpEventAttributes, lpName, dwFlags, dwDesiredAccess), "kernel32.dll"
     {% end %}
   end
 
   def createEventExW(lpEventAttributes : Win32cr::Security::SECURITY_ATTRIBUTES*, lpName : Win32cr::Foundation::PWSTR, dwFlags : Win32cr::System::Threading::CREATE_EVENT, dwDesiredAccess : UInt32) : Win32cr::Foundation::HANDLE
     {% if !flag?(:docs) %}
-    C.CreateEventExW(lpEventAttributes, lpName, dwFlags, dwDesiredAccess)
+    Win32cr::LibCBridge.call C.CreateEventExW(lpEventAttributes, lpName, dwFlags, dwDesiredAccess), "kernel32.dll"
     {% end %}
   end
 
   def createSemaphoreExW(lpSemaphoreAttributes : Win32cr::Security::SECURITY_ATTRIBUTES*, lInitialCount : Int32, lMaximumCount : Int32, lpName : Win32cr::Foundation::PWSTR, dwFlags : UInt32, dwDesiredAccess : UInt32) : Win32cr::Foundation::HANDLE
     {% if !flag?(:docs) %}
-    C.CreateSemaphoreExW(lpSemaphoreAttributes, lInitialCount, lMaximumCount, lpName, dwFlags, dwDesiredAccess)
+    Win32cr::LibCBridge.call C.CreateSemaphoreExW(lpSemaphoreAttributes, lInitialCount, lMaximumCount, lpName, dwFlags, dwDesiredAccess), "kernel32.dll"
     {% end %}
   end
 
@@ -1662,19 +1662,19 @@ module Win32cr::System::Threading
 
   def enterSynchronizationBarrier(lpBarrier : Win32cr::System::Threading::SYNCHRONIZATION_BARRIER*, dwFlags : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.EnterSynchronizationBarrier(lpBarrier, dwFlags)
+    Win32cr::LibCBridge.call C.EnterSynchronizationBarrier(lpBarrier, dwFlags), "kernel32.dll"
     {% end %}
   end
 
   def initializeSynchronizationBarrier(lpBarrier : Win32cr::System::Threading::SYNCHRONIZATION_BARRIER*, lTotalThreads : Int32, lSpinCount : Int32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.InitializeSynchronizationBarrier(lpBarrier, lTotalThreads, lSpinCount)
+    Win32cr::LibCBridge.call C.InitializeSynchronizationBarrier(lpBarrier, lTotalThreads, lSpinCount), "kernel32.dll"
     {% end %}
   end
 
   def deleteSynchronizationBarrier(lpBarrier : Win32cr::System::Threading::SYNCHRONIZATION_BARRIER*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.DeleteSynchronizationBarrier(lpBarrier)
+    Win32cr::LibCBridge.call C.DeleteSynchronizationBarrier(lpBarrier), "kernel32.dll"
     {% end %}
   end
 
@@ -1687,73 +1687,73 @@ module Win32cr::System::Threading
 
   def waitOnAddress(address : Void*, compare_address : Void*, address_size : LibC::UIntPtrT, dwMilliseconds : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.WaitOnAddress(address, compare_address, address_size, dwMilliseconds)
+    Win32cr::LibCBridge.call C.WaitOnAddress(address, compare_address, address_size, dwMilliseconds), "api-ms-win-core-synch-l1-2-0.dll"
     {% end %}
   end
 
   def wakeByAddressSingle(address : Void*) : Void
     {% if !flag?(:docs) %}
-    C.WakeByAddressSingle(address)
+    Win32cr::LibCBridge.call C.WakeByAddressSingle(address), "api-ms-win-core-synch-l1-2-0.dll"
     {% end %}
   end
 
   def wakeByAddressAll(address : Void*) : Void
     {% if !flag?(:docs) %}
-    C.WakeByAddressAll(address)
+    Win32cr::LibCBridge.call C.WakeByAddressAll(address), "api-ms-win-core-synch-l1-2-0.dll"
     {% end %}
   end
 
   def waitForMultipleObjects(nCount : UInt32, lpHandles : Win32cr::Foundation::HANDLE*, bWaitAll : Win32cr::Foundation::BOOL, dwMilliseconds : UInt32) : Win32cr::Foundation::WAIT_EVENT
     {% if !flag?(:docs) %}
-    C.WaitForMultipleObjects(nCount, lpHandles, bWaitAll, dwMilliseconds)
+    Win32cr::LibCBridge.call C.WaitForMultipleObjects(nCount, lpHandles, bWaitAll, dwMilliseconds), "kernel32.dll"
     {% end %}
   end
 
   def createSemaphoreW(lpSemaphoreAttributes : Win32cr::Security::SECURITY_ATTRIBUTES*, lInitialCount : Int32, lMaximumCount : Int32, lpName : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::HANDLE
     {% if !flag?(:docs) %}
-    C.CreateSemaphoreW(lpSemaphoreAttributes, lInitialCount, lMaximumCount, lpName)
+    Win32cr::LibCBridge.call C.CreateSemaphoreW(lpSemaphoreAttributes, lInitialCount, lMaximumCount, lpName), "kernel32.dll"
     {% end %}
   end
 
   def createWaitableTimerW(lpTimerAttributes : Win32cr::Security::SECURITY_ATTRIBUTES*, bManualReset : Win32cr::Foundation::BOOL, lpTimerName : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::HANDLE
     {% if !flag?(:docs) %}
-    C.CreateWaitableTimerW(lpTimerAttributes, bManualReset, lpTimerName)
+    Win32cr::LibCBridge.call C.CreateWaitableTimerW(lpTimerAttributes, bManualReset, lpTimerName), "kernel32.dll"
     {% end %}
   end
 
   def initializeSListHead(list_head : Win32cr::System::Kernel::SLIST_HEADER*) : Void
     {% if !flag?(:docs) %}
-    C.InitializeSListHead(list_head)
+    Win32cr::LibCBridge.call C.InitializeSListHead(list_head), "kernel32.dll"
     {% end %}
   end
 
   def interlockedPopEntrySList(list_head : Win32cr::System::Kernel::SLIST_HEADER*) : Win32cr::System::Kernel::SLIST_ENTRY*
     {% if !flag?(:docs) %}
-    C.InterlockedPopEntrySList(list_head)
+    Win32cr::LibCBridge.call C.InterlockedPopEntrySList(list_head), "kernel32.dll"
     {% end %}
   end
 
   def interlockedPushEntrySList(list_head : Win32cr::System::Kernel::SLIST_HEADER*, list_entry : Win32cr::System::Kernel::SLIST_ENTRY*) : Win32cr::System::Kernel::SLIST_ENTRY*
     {% if !flag?(:docs) %}
-    C.InterlockedPushEntrySList(list_head, list_entry)
+    Win32cr::LibCBridge.call C.InterlockedPushEntrySList(list_head, list_entry), "kernel32.dll"
     {% end %}
   end
 
   def interlockedPushListSListEx(list_head : Win32cr::System::Kernel::SLIST_HEADER*, list : Win32cr::System::Kernel::SLIST_ENTRY*, list_end : Win32cr::System::Kernel::SLIST_ENTRY*, count : UInt32) : Win32cr::System::Kernel::SLIST_ENTRY*
     {% if !flag?(:docs) %}
-    C.InterlockedPushListSListEx(list_head, list, list_end, count)
+    Win32cr::LibCBridge.call C.InterlockedPushListSListEx(list_head, list, list_end, count), "kernel32.dll"
     {% end %}
   end
 
   def interlockedFlushSList(list_head : Win32cr::System::Kernel::SLIST_HEADER*) : Win32cr::System::Kernel::SLIST_ENTRY*
     {% if !flag?(:docs) %}
-    C.InterlockedFlushSList(list_head)
+    Win32cr::LibCBridge.call C.InterlockedFlushSList(list_head), "kernel32.dll"
     {% end %}
   end
 
   def queryDepthSList(list_head : Win32cr::System::Kernel::SLIST_HEADER*) : UInt16
     {% if !flag?(:docs) %}
-    C.QueryDepthSList(list_head)
+    Win32cr::LibCBridge.call C.QueryDepthSList(list_head), "kernel32.dll"
     {% end %}
   end
 
@@ -1766,7 +1766,7 @@ module Win32cr::System::Threading
 
   def queueUserAPC2(apc_routine : Win32cr::Foundation::PAPCFUNC, thread : Win32cr::Foundation::HANDLE, data : LibC::UIntPtrT, flags : Win32cr::System::Threading::QUEUE_USER_APC_FLAGS) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.QueueUserAPC2(apc_routine, thread, data, flags)
+    Win32cr::LibCBridge.call C.QueueUserAPC2(apc_routine, thread, data, flags), "kernel32.dll"
     {% end %}
   end
 
@@ -1821,13 +1821,13 @@ module Win32cr::System::Threading
 
   def createThread(lpThreadAttributes : Win32cr::Security::SECURITY_ATTRIBUTES*, dwStackSize : LibC::UIntPtrT, lpStartAddress : Win32cr::System::Threading::LPTHREAD_START_ROUTINE, lpParameter : Void*, dwCreationFlags : Win32cr::System::Threading::THREAD_CREATION_FLAGS, lpThreadId : UInt32*) : Win32cr::Foundation::HANDLE
     {% if !flag?(:docs) %}
-    C.CreateThread(lpThreadAttributes, dwStackSize, lpStartAddress, lpParameter, dwCreationFlags, lpThreadId)
+    Win32cr::LibCBridge.call C.CreateThread(lpThreadAttributes, dwStackSize, lpStartAddress, lpParameter, dwCreationFlags, lpThreadId), "kernel32.dll"
     {% end %}
   end
 
   def createRemoteThread(hProcess : Win32cr::Foundation::HANDLE, lpThreadAttributes : Win32cr::Security::SECURITY_ATTRIBUTES*, dwStackSize : LibC::UIntPtrT, lpStartAddress : Win32cr::System::Threading::LPTHREAD_START_ROUTINE, lpParameter : Void*, dwCreationFlags : UInt32, lpThreadId : UInt32*) : Win32cr::Foundation::HANDLE
     {% if !flag?(:docs) %}
-    C.CreateRemoteThread(hProcess, lpThreadAttributes, dwStackSize, lpStartAddress, lpParameter, dwCreationFlags, lpThreadId)
+    Win32cr::LibCBridge.call C.CreateRemoteThread(hProcess, lpThreadAttributes, dwStackSize, lpStartAddress, lpParameter, dwCreationFlags, lpThreadId), "kernel32.dll"
     {% end %}
   end
 
@@ -1847,49 +1847,49 @@ module Win32cr::System::Threading
 
   def openThread(dwDesiredAccess : Win32cr::System::Threading::THREAD_ACCESS_RIGHTS, bInheritHandle : Win32cr::Foundation::BOOL, dwThreadId : UInt32) : Win32cr::Foundation::HANDLE
     {% if !flag?(:docs) %}
-    C.OpenThread(dwDesiredAccess, bInheritHandle, dwThreadId)
+    Win32cr::LibCBridge.call C.OpenThread(dwDesiredAccess, bInheritHandle, dwThreadId), "kernel32.dll"
     {% end %}
   end
 
   def setThreadPriority(hThread : Win32cr::Foundation::HANDLE, nPriority : Win32cr::System::Threading::THREAD_PRIORITY) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetThreadPriority(hThread, nPriority)
+    Win32cr::LibCBridge.call C.SetThreadPriority(hThread, nPriority), "kernel32.dll"
     {% end %}
   end
 
   def setThreadPriorityBoost(hThread : Win32cr::Foundation::HANDLE, bDisablePriorityBoost : Win32cr::Foundation::BOOL) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetThreadPriorityBoost(hThread, bDisablePriorityBoost)
+    Win32cr::LibCBridge.call C.SetThreadPriorityBoost(hThread, bDisablePriorityBoost), "kernel32.dll"
     {% end %}
   end
 
   def getThreadPriorityBoost(hThread : Win32cr::Foundation::HANDLE, pDisablePriorityBoost : Win32cr::Foundation::BOOL*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetThreadPriorityBoost(hThread, pDisablePriorityBoost)
+    Win32cr::LibCBridge.call C.GetThreadPriorityBoost(hThread, pDisablePriorityBoost), "kernel32.dll"
     {% end %}
   end
 
   def getThreadPriority(hThread : Win32cr::Foundation::HANDLE) : Int32
     {% if !flag?(:docs) %}
-    C.GetThreadPriority(hThread)
+    Win32cr::LibCBridge.call C.GetThreadPriority(hThread), "kernel32.dll"
     {% end %}
   end
 
   def exitThread(dwExitCode : UInt32) : Void
     {% if !flag?(:docs) %}
-    C.ExitThread(dwExitCode)
+    Win32cr::LibCBridge.call C.ExitThread(dwExitCode), "kernel32.dll"
     {% end %}
   end
 
   def terminateThread(hThread : Win32cr::Foundation::HANDLE, dwExitCode : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.TerminateThread(hThread, dwExitCode)
+    Win32cr::LibCBridge.call C.TerminateThread(hThread, dwExitCode), "kernel32.dll"
     {% end %}
   end
 
   def getExitCodeThread(hThread : Win32cr::Foundation::HANDLE, lpExitCode : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetExitCodeThread(hThread, lpExitCode)
+    Win32cr::LibCBridge.call C.GetExitCodeThread(hThread, lpExitCode), "kernel32.dll"
     {% end %}
   end
 
@@ -1930,13 +1930,13 @@ module Win32cr::System::Threading
 
   def tlsFree(dwTlsIndex : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.TlsFree(dwTlsIndex)
+    Win32cr::LibCBridge.call C.TlsFree(dwTlsIndex), "kernel32.dll"
     {% end %}
   end
 
   def createProcessA(lpApplicationName : Win32cr::Foundation::PSTR, lpCommandLine : Win32cr::Foundation::PSTR, lpProcessAttributes : Win32cr::Security::SECURITY_ATTRIBUTES*, lpThreadAttributes : Win32cr::Security::SECURITY_ATTRIBUTES*, bInheritHandles : Win32cr::Foundation::BOOL, dwCreationFlags : Win32cr::System::Threading::PROCESS_CREATION_FLAGS, lpEnvironment : Void*, lpCurrentDirectory : Win32cr::Foundation::PSTR, lpStartupInfo : Win32cr::System::Threading::STARTUPINFOA*, lpProcessInformation : Win32cr::System::Threading::PROCESS_INFORMATION*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.CreateProcessA(lpApplicationName, lpCommandLine, lpProcessAttributes, lpThreadAttributes, bInheritHandles, dwCreationFlags, lpEnvironment, lpCurrentDirectory, lpStartupInfo, lpProcessInformation)
+    Win32cr::LibCBridge.call C.CreateProcessA(lpApplicationName, lpCommandLine, lpProcessAttributes, lpThreadAttributes, bInheritHandles, dwCreationFlags, lpEnvironment, lpCurrentDirectory, lpStartupInfo, lpProcessInformation), "kernel32.dll"
     {% end %}
   end
 
@@ -1949,55 +1949,55 @@ module Win32cr::System::Threading
 
   def setProcessShutdownParameters(dwLevel : UInt32, dwFlags : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetProcessShutdownParameters(dwLevel, dwFlags)
+    Win32cr::LibCBridge.call C.SetProcessShutdownParameters(dwLevel, dwFlags), "kernel32.dll"
     {% end %}
   end
 
   def getProcessVersion(process_id : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.GetProcessVersion(process_id)
+    Win32cr::LibCBridge.call C.GetProcessVersion(process_id), "kernel32.dll"
     {% end %}
   end
 
   def getStartupInfoW(lpStartupInfo : Win32cr::System::Threading::STARTUPINFOW*) : Void
     {% if !flag?(:docs) %}
-    C.GetStartupInfoW(lpStartupInfo)
+    Win32cr::LibCBridge.call C.GetStartupInfoW(lpStartupInfo), "kernel32.dll"
     {% end %}
   end
 
   def createProcessAsUserW(hToken : Win32cr::Foundation::HANDLE, lpApplicationName : Win32cr::Foundation::PWSTR, lpCommandLine : Win32cr::Foundation::PWSTR, lpProcessAttributes : Win32cr::Security::SECURITY_ATTRIBUTES*, lpThreadAttributes : Win32cr::Security::SECURITY_ATTRIBUTES*, bInheritHandles : Win32cr::Foundation::BOOL, dwCreationFlags : Win32cr::System::Threading::PROCESS_CREATION_FLAGS, lpEnvironment : Void*, lpCurrentDirectory : Win32cr::Foundation::PWSTR, lpStartupInfo : Win32cr::System::Threading::STARTUPINFOW*, lpProcessInformation : Win32cr::System::Threading::PROCESS_INFORMATION*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.CreateProcessAsUserW(hToken, lpApplicationName, lpCommandLine, lpProcessAttributes, lpThreadAttributes, bInheritHandles, dwCreationFlags, lpEnvironment, lpCurrentDirectory, lpStartupInfo, lpProcessInformation)
+    Win32cr::LibCBridge.call C.CreateProcessAsUserW(hToken, lpApplicationName, lpCommandLine, lpProcessAttributes, lpThreadAttributes, bInheritHandles, dwCreationFlags, lpEnvironment, lpCurrentDirectory, lpStartupInfo, lpProcessInformation), "advapi32.dll"
     {% end %}
   end
 
   def setThreadToken(thread : Win32cr::Foundation::HANDLE*, token : Win32cr::Foundation::HANDLE) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetThreadToken(thread, token)
+    Win32cr::LibCBridge.call C.SetThreadToken(thread, token), "advapi32.dll"
     {% end %}
   end
 
   def openProcessToken(process_handle : Win32cr::Foundation::HANDLE, desired_access : Win32cr::Security::TOKEN_ACCESS_MASK, token_handle : Win32cr::Foundation::HANDLE*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.OpenProcessToken(process_handle, desired_access, token_handle)
+    Win32cr::LibCBridge.call C.OpenProcessToken(process_handle, desired_access, token_handle), "advapi32.dll"
     {% end %}
   end
 
   def openThreadToken(thread_handle : Win32cr::Foundation::HANDLE, desired_access : Win32cr::Security::TOKEN_ACCESS_MASK, open_as_self : Win32cr::Foundation::BOOL, token_handle : Win32cr::Foundation::HANDLE*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.OpenThreadToken(thread_handle, desired_access, open_as_self, token_handle)
+    Win32cr::LibCBridge.call C.OpenThreadToken(thread_handle, desired_access, open_as_self, token_handle), "advapi32.dll"
     {% end %}
   end
 
   def setPriorityClass(hProcess : Win32cr::Foundation::HANDLE, dwPriorityClass : Win32cr::System::Threading::PROCESS_CREATION_FLAGS) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetPriorityClass(hProcess, dwPriorityClass)
+    Win32cr::LibCBridge.call C.SetPriorityClass(hProcess, dwPriorityClass), "kernel32.dll"
     {% end %}
   end
 
   def getPriorityClass(hProcess : Win32cr::Foundation::HANDLE) : UInt32
     {% if !flag?(:docs) %}
-    C.GetPriorityClass(hProcess)
+    Win32cr::LibCBridge.call C.GetPriorityClass(hProcess), "kernel32.dll"
     {% end %}
   end
 
@@ -2010,73 +2010,73 @@ module Win32cr::System::Threading
 
   def getProcessId(process : Win32cr::Foundation::HANDLE) : UInt32
     {% if !flag?(:docs) %}
-    C.GetProcessId(process)
+    Win32cr::LibCBridge.call C.GetProcessId(process), "kernel32.dll"
     {% end %}
   end
 
   def getThreadId(thread : Win32cr::Foundation::HANDLE) : UInt32
     {% if !flag?(:docs) %}
-    C.GetThreadId(thread)
+    Win32cr::LibCBridge.call C.GetThreadId(thread), "kernel32.dll"
     {% end %}
   end
 
   def flushProcessWriteBuffers : Void
     {% if !flag?(:docs) %}
-    C.FlushProcessWriteBuffers
+    Win32cr::LibCBridge.call C.FlushProcessWriteBuffers, "kernel32.dll"
     {% end %}
   end
 
   def getProcessIdOfThread(thread : Win32cr::Foundation::HANDLE) : UInt32
     {% if !flag?(:docs) %}
-    C.GetProcessIdOfThread(thread)
+    Win32cr::LibCBridge.call C.GetProcessIdOfThread(thread), "kernel32.dll"
     {% end %}
   end
 
   def initializeProcThreadAttributeList(lpAttributeList : Win32cr::System::Threading::LPPROC_THREAD_ATTRIBUTE_LIST, dwAttributeCount : UInt32, dwFlags : UInt32, lpSize : LibC::UIntPtrT*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.InitializeProcThreadAttributeList(lpAttributeList, dwAttributeCount, dwFlags, lpSize)
+    Win32cr::LibCBridge.call C.InitializeProcThreadAttributeList(lpAttributeList, dwAttributeCount, dwFlags, lpSize), "kernel32.dll"
     {% end %}
   end
 
   def deleteProcThreadAttributeList(lpAttributeList : Win32cr::System::Threading::LPPROC_THREAD_ATTRIBUTE_LIST) : Void
     {% if !flag?(:docs) %}
-    C.DeleteProcThreadAttributeList(lpAttributeList)
+    Win32cr::LibCBridge.call C.DeleteProcThreadAttributeList(lpAttributeList), "kernel32.dll"
     {% end %}
   end
 
   def updateProcThreadAttribute(lpAttributeList : Win32cr::System::Threading::LPPROC_THREAD_ATTRIBUTE_LIST, dwFlags : UInt32, attribute : LibC::UIntPtrT, lpValue : Void*, cbSize : LibC::UIntPtrT, lpPreviousValue : Void*, lpReturnSize : LibC::UIntPtrT*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.UpdateProcThreadAttribute(lpAttributeList, dwFlags, attribute, lpValue, cbSize, lpPreviousValue, lpReturnSize)
+    Win32cr::LibCBridge.call C.UpdateProcThreadAttribute(lpAttributeList, dwFlags, attribute, lpValue, cbSize, lpPreviousValue, lpReturnSize), "kernel32.dll"
     {% end %}
   end
 
   def setProcessDynamicEHContinuationTargets(process : Win32cr::Foundation::HANDLE, number_of_targets : UInt16, targets : Win32cr::System::Threading::PROCESS_DYNAMIC_EH_CONTINUATION_TARGET*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetProcessDynamicEHContinuationTargets(process, number_of_targets, targets)
+    Win32cr::LibCBridge.call C.SetProcessDynamicEHContinuationTargets(process, number_of_targets, targets), "kernel32.dll"
     {% end %}
   end
 
   def setProcessDynamicEnforcedCetCompatibleRanges(process : Win32cr::Foundation::HANDLE, number_of_ranges : UInt16, ranges : Win32cr::System::Threading::PROCESS_DYNAMIC_ENFORCED_ADDRESS_RANGE*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetProcessDynamicEnforcedCetCompatibleRanges(process, number_of_ranges, ranges)
+    Win32cr::LibCBridge.call C.SetProcessDynamicEnforcedCetCompatibleRanges(process, number_of_ranges, ranges), "kernel32.dll"
     {% end %}
   end
 
   def setProcessAffinityUpdateMode(hProcess : Win32cr::Foundation::HANDLE, dwFlags : Win32cr::System::Threading::PROCESS_AFFINITY_AUTO_UPDATE_FLAGS) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetProcessAffinityUpdateMode(hProcess, dwFlags)
+    Win32cr::LibCBridge.call C.SetProcessAffinityUpdateMode(hProcess, dwFlags), "kernel32.dll"
     {% end %}
   end
 
   def queryProcessAffinityUpdateMode(hProcess : Win32cr::Foundation::HANDLE, lpdwFlags : Win32cr::System::Threading::PROCESS_AFFINITY_AUTO_UPDATE_FLAGS*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.QueryProcessAffinityUpdateMode(hProcess, lpdwFlags)
+    Win32cr::LibCBridge.call C.QueryProcessAffinityUpdateMode(hProcess, lpdwFlags), "kernel32.dll"
     {% end %}
   end
 
   def createRemoteThreadEx(hProcess : Win32cr::Foundation::HANDLE, lpThreadAttributes : Win32cr::Security::SECURITY_ATTRIBUTES*, dwStackSize : LibC::UIntPtrT, lpStartAddress : Win32cr::System::Threading::LPTHREAD_START_ROUTINE, lpParameter : Void*, dwCreationFlags : UInt32, lpAttributeList : Win32cr::System::Threading::LPPROC_THREAD_ATTRIBUTE_LIST, lpThreadId : UInt32*) : Win32cr::Foundation::HANDLE
     {% if !flag?(:docs) %}
-    C.CreateRemoteThreadEx(hProcess, lpThreadAttributes, dwStackSize, lpStartAddress, lpParameter, dwCreationFlags, lpAttributeList, lpThreadId)
+    Win32cr::LibCBridge.call C.CreateRemoteThreadEx(hProcess, lpThreadAttributes, dwStackSize, lpStartAddress, lpParameter, dwCreationFlags, lpAttributeList, lpThreadId), "kernel32.dll"
     {% end %}
   end
 
@@ -2089,19 +2089,19 @@ module Win32cr::System::Threading
 
   def getProcessMitigationPolicy(hProcess : Win32cr::Foundation::HANDLE, mitigation_policy : Win32cr::System::Threading::PROCESS_MITIGATION_POLICY, lpBuffer : Void*, dwLength : LibC::UIntPtrT) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetProcessMitigationPolicy(hProcess, mitigation_policy, lpBuffer, dwLength)
+    Win32cr::LibCBridge.call C.GetProcessMitigationPolicy(hProcess, mitigation_policy, lpBuffer, dwLength), "kernel32.dll"
     {% end %}
   end
 
   def setProcessMitigationPolicy(mitigation_policy : Win32cr::System::Threading::PROCESS_MITIGATION_POLICY, lpBuffer : Void*, dwLength : LibC::UIntPtrT) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetProcessMitigationPolicy(mitigation_policy, lpBuffer, dwLength)
+    Win32cr::LibCBridge.call C.SetProcessMitigationPolicy(mitigation_policy, lpBuffer, dwLength), "kernel32.dll"
     {% end %}
   end
 
   def getThreadTimes(hThread : Win32cr::Foundation::HANDLE, lpCreationTime : Win32cr::Foundation::FILETIME*, lpExitTime : Win32cr::Foundation::FILETIME*, lpKernelTime : Win32cr::Foundation::FILETIME*, lpUserTime : Win32cr::Foundation::FILETIME*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetThreadTimes(hThread, lpCreationTime, lpExitTime, lpKernelTime, lpUserTime)
+    Win32cr::LibCBridge.call C.GetThreadTimes(hThread, lpCreationTime, lpExitTime, lpKernelTime, lpUserTime), "kernel32.dll"
     {% end %}
   end
 
@@ -2114,175 +2114,175 @@ module Win32cr::System::Threading
 
   def isProcessorFeaturePresent(processor_feature : Win32cr::System::Threading::PROCESSOR_FEATURE_ID) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.IsProcessorFeaturePresent(processor_feature)
+    Win32cr::LibCBridge.call C.IsProcessorFeaturePresent(processor_feature), "kernel32.dll"
     {% end %}
   end
 
   def getProcessHandleCount(hProcess : Win32cr::Foundation::HANDLE, pdwHandleCount : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetProcessHandleCount(hProcess, pdwHandleCount)
+    Win32cr::LibCBridge.call C.GetProcessHandleCount(hProcess, pdwHandleCount), "kernel32.dll"
     {% end %}
   end
 
   def getCurrentProcessorNumber : UInt32
     {% if !flag?(:docs) %}
-    C.GetCurrentProcessorNumber
+    Win32cr::LibCBridge.call C.GetCurrentProcessorNumber, "kernel32.dll"
     {% end %}
   end
 
   def setThreadIdealProcessorEx(hThread : Win32cr::Foundation::HANDLE, lpIdealProcessor : Win32cr::System::Kernel::PROCESSOR_NUMBER*, lpPreviousIdealProcessor : Win32cr::System::Kernel::PROCESSOR_NUMBER*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetThreadIdealProcessorEx(hThread, lpIdealProcessor, lpPreviousIdealProcessor)
+    Win32cr::LibCBridge.call C.SetThreadIdealProcessorEx(hThread, lpIdealProcessor, lpPreviousIdealProcessor), "kernel32.dll"
     {% end %}
   end
 
   def getThreadIdealProcessorEx(hThread : Win32cr::Foundation::HANDLE, lpIdealProcessor : Win32cr::System::Kernel::PROCESSOR_NUMBER*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetThreadIdealProcessorEx(hThread, lpIdealProcessor)
+    Win32cr::LibCBridge.call C.GetThreadIdealProcessorEx(hThread, lpIdealProcessor), "kernel32.dll"
     {% end %}
   end
 
   def getCurrentProcessorNumberEx(proc_number : Win32cr::System::Kernel::PROCESSOR_NUMBER*) : Void
     {% if !flag?(:docs) %}
-    C.GetCurrentProcessorNumberEx(proc_number)
+    Win32cr::LibCBridge.call C.GetCurrentProcessorNumberEx(proc_number), "kernel32.dll"
     {% end %}
   end
 
   def getProcessPriorityBoost(hProcess : Win32cr::Foundation::HANDLE, pDisablePriorityBoost : Win32cr::Foundation::BOOL*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetProcessPriorityBoost(hProcess, pDisablePriorityBoost)
+    Win32cr::LibCBridge.call C.GetProcessPriorityBoost(hProcess, pDisablePriorityBoost), "kernel32.dll"
     {% end %}
   end
 
   def setProcessPriorityBoost(hProcess : Win32cr::Foundation::HANDLE, bDisablePriorityBoost : Win32cr::Foundation::BOOL) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetProcessPriorityBoost(hProcess, bDisablePriorityBoost)
+    Win32cr::LibCBridge.call C.SetProcessPriorityBoost(hProcess, bDisablePriorityBoost), "kernel32.dll"
     {% end %}
   end
 
   def getThreadIOPendingFlag(hThread : Win32cr::Foundation::HANDLE, lpIOIsPending : Win32cr::Foundation::BOOL*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetThreadIOPendingFlag(hThread, lpIOIsPending)
+    Win32cr::LibCBridge.call C.GetThreadIOPendingFlag(hThread, lpIOIsPending), "kernel32.dll"
     {% end %}
   end
 
   def getSystemTimes(lpIdleTime : Win32cr::Foundation::FILETIME*, lpKernelTime : Win32cr::Foundation::FILETIME*, lpUserTime : Win32cr::Foundation::FILETIME*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetSystemTimes(lpIdleTime, lpKernelTime, lpUserTime)
+    Win32cr::LibCBridge.call C.GetSystemTimes(lpIdleTime, lpKernelTime, lpUserTime), "kernel32.dll"
     {% end %}
   end
 
   def getThreadInformation(hThread : Win32cr::Foundation::HANDLE, thread_information_class : Win32cr::System::Threading::THREAD_INFORMATION_CLASS, thread_information : Void*, thread_information_size : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetThreadInformation(hThread, thread_information_class, thread_information, thread_information_size)
+    Win32cr::LibCBridge.call C.GetThreadInformation(hThread, thread_information_class, thread_information, thread_information_size), "kernel32.dll"
     {% end %}
   end
 
   def setThreadInformation(hThread : Win32cr::Foundation::HANDLE, thread_information_class : Win32cr::System::Threading::THREAD_INFORMATION_CLASS, thread_information : Void*, thread_information_size : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetThreadInformation(hThread, thread_information_class, thread_information, thread_information_size)
+    Win32cr::LibCBridge.call C.SetThreadInformation(hThread, thread_information_class, thread_information, thread_information_size), "kernel32.dll"
     {% end %}
   end
 
   def isProcessCritical(hProcess : Win32cr::Foundation::HANDLE, critical : Win32cr::Foundation::BOOL*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.IsProcessCritical(hProcess, critical)
+    Win32cr::LibCBridge.call C.IsProcessCritical(hProcess, critical), "kernel32.dll"
     {% end %}
   end
 
   def setProtectedPolicy(policy_guid : LibC::GUID*, policy_value : LibC::UIntPtrT, old_policy_value : LibC::UIntPtrT*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetProtectedPolicy(policy_guid, policy_value, old_policy_value)
+    Win32cr::LibCBridge.call C.SetProtectedPolicy(policy_guid, policy_value, old_policy_value), "kernel32.dll"
     {% end %}
   end
 
   def queryProtectedPolicy(policy_guid : LibC::GUID*, policy_value : LibC::UIntPtrT*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.QueryProtectedPolicy(policy_guid, policy_value)
+    Win32cr::LibCBridge.call C.QueryProtectedPolicy(policy_guid, policy_value), "kernel32.dll"
     {% end %}
   end
 
   def setThreadIdealProcessor(hThread : Win32cr::Foundation::HANDLE, dwIdealProcessor : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.SetThreadIdealProcessor(hThread, dwIdealProcessor)
+    Win32cr::LibCBridge.call C.SetThreadIdealProcessor(hThread, dwIdealProcessor), "kernel32.dll"
     {% end %}
   end
 
   def setProcessInformation(hProcess : Win32cr::Foundation::HANDLE, process_information_class : Win32cr::System::Threading::PROCESS_INFORMATION_CLASS, process_information : Void*, process_information_size : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetProcessInformation(hProcess, process_information_class, process_information, process_information_size)
+    Win32cr::LibCBridge.call C.SetProcessInformation(hProcess, process_information_class, process_information, process_information_size), "kernel32.dll"
     {% end %}
   end
 
   def getProcessInformation(hProcess : Win32cr::Foundation::HANDLE, process_information_class : Win32cr::System::Threading::PROCESS_INFORMATION_CLASS, process_information : Void*, process_information_size : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetProcessInformation(hProcess, process_information_class, process_information, process_information_size)
+    Win32cr::LibCBridge.call C.GetProcessInformation(hProcess, process_information_class, process_information, process_information_size), "kernel32.dll"
     {% end %}
   end
 
   def getProcessDefaultCpuSets(process : Win32cr::Foundation::HANDLE, cpu_set_ids : UInt32*, cpu_set_id_count : UInt32, required_id_count : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetProcessDefaultCpuSets(process, cpu_set_ids, cpu_set_id_count, required_id_count)
+    Win32cr::LibCBridge.call C.GetProcessDefaultCpuSets(process, cpu_set_ids, cpu_set_id_count, required_id_count), "kernel32.dll"
     {% end %}
   end
 
   def setProcessDefaultCpuSets(process : Win32cr::Foundation::HANDLE, cpu_set_ids : UInt32*, cpu_set_id_count : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetProcessDefaultCpuSets(process, cpu_set_ids, cpu_set_id_count)
+    Win32cr::LibCBridge.call C.SetProcessDefaultCpuSets(process, cpu_set_ids, cpu_set_id_count), "kernel32.dll"
     {% end %}
   end
 
   def getThreadSelectedCpuSets(thread : Win32cr::Foundation::HANDLE, cpu_set_ids : UInt32*, cpu_set_id_count : UInt32, required_id_count : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetThreadSelectedCpuSets(thread, cpu_set_ids, cpu_set_id_count, required_id_count)
+    Win32cr::LibCBridge.call C.GetThreadSelectedCpuSets(thread, cpu_set_ids, cpu_set_id_count, required_id_count), "kernel32.dll"
     {% end %}
   end
 
   def setThreadSelectedCpuSets(thread : Win32cr::Foundation::HANDLE, cpu_set_ids : UInt32*, cpu_set_id_count : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetThreadSelectedCpuSets(thread, cpu_set_ids, cpu_set_id_count)
+    Win32cr::LibCBridge.call C.SetThreadSelectedCpuSets(thread, cpu_set_ids, cpu_set_id_count), "kernel32.dll"
     {% end %}
   end
 
   def createProcessAsUserA(hToken : Win32cr::Foundation::HANDLE, lpApplicationName : Win32cr::Foundation::PSTR, lpCommandLine : Win32cr::Foundation::PSTR, lpProcessAttributes : Win32cr::Security::SECURITY_ATTRIBUTES*, lpThreadAttributes : Win32cr::Security::SECURITY_ATTRIBUTES*, bInheritHandles : Win32cr::Foundation::BOOL, dwCreationFlags : Win32cr::System::Threading::PROCESS_CREATION_FLAGS, lpEnvironment : Void*, lpCurrentDirectory : Win32cr::Foundation::PSTR, lpStartupInfo : Win32cr::System::Threading::STARTUPINFOA*, lpProcessInformation : Win32cr::System::Threading::PROCESS_INFORMATION*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.CreateProcessAsUserA(hToken, lpApplicationName, lpCommandLine, lpProcessAttributes, lpThreadAttributes, bInheritHandles, dwCreationFlags, lpEnvironment, lpCurrentDirectory, lpStartupInfo, lpProcessInformation)
+    Win32cr::LibCBridge.call C.CreateProcessAsUserA(hToken, lpApplicationName, lpCommandLine, lpProcessAttributes, lpThreadAttributes, bInheritHandles, dwCreationFlags, lpEnvironment, lpCurrentDirectory, lpStartupInfo, lpProcessInformation), "advapi32.dll"
     {% end %}
   end
 
   def getProcessShutdownParameters(lpdwLevel : UInt32*, lpdwFlags : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetProcessShutdownParameters(lpdwLevel, lpdwFlags)
+    Win32cr::LibCBridge.call C.GetProcessShutdownParameters(lpdwLevel, lpdwFlags), "kernel32.dll"
     {% end %}
   end
 
   def getProcessDefaultCpuSetMasks(process : Win32cr::Foundation::HANDLE, cpu_set_masks : Win32cr::System::SystemInformation::GROUP_AFFINITY*, cpu_set_mask_count : UInt16, required_mask_count : UInt16*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetProcessDefaultCpuSetMasks(process, cpu_set_masks, cpu_set_mask_count, required_mask_count)
+    Win32cr::LibCBridge.call C.GetProcessDefaultCpuSetMasks(process, cpu_set_masks, cpu_set_mask_count, required_mask_count), "kernel32.dll"
     {% end %}
   end
 
   def setProcessDefaultCpuSetMasks(process : Win32cr::Foundation::HANDLE, cpu_set_masks : Win32cr::System::SystemInformation::GROUP_AFFINITY*, cpu_set_mask_count : UInt16) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetProcessDefaultCpuSetMasks(process, cpu_set_masks, cpu_set_mask_count)
+    Win32cr::LibCBridge.call C.SetProcessDefaultCpuSetMasks(process, cpu_set_masks, cpu_set_mask_count), "kernel32.dll"
     {% end %}
   end
 
   def getThreadSelectedCpuSetMasks(thread : Win32cr::Foundation::HANDLE, cpu_set_masks : Win32cr::System::SystemInformation::GROUP_AFFINITY*, cpu_set_mask_count : UInt16, required_mask_count : UInt16*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetThreadSelectedCpuSetMasks(thread, cpu_set_masks, cpu_set_mask_count, required_mask_count)
+    Win32cr::LibCBridge.call C.GetThreadSelectedCpuSetMasks(thread, cpu_set_masks, cpu_set_mask_count, required_mask_count), "kernel32.dll"
     {% end %}
   end
 
   def setThreadSelectedCpuSetMasks(thread : Win32cr::Foundation::HANDLE, cpu_set_masks : Win32cr::System::SystemInformation::GROUP_AFFINITY*, cpu_set_mask_count : UInt16) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetThreadSelectedCpuSetMasks(thread, cpu_set_masks, cpu_set_mask_count)
+    Win32cr::LibCBridge.call C.SetThreadSelectedCpuSetMasks(thread, cpu_set_masks, cpu_set_mask_count), "kernel32.dll"
     {% end %}
   end
 
   def getMachineTypeAttributes(machine : UInt16, machine_type_attributes : Win32cr::System::Threading::MACHINE_ATTRIBUTES*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.GetMachineTypeAttributes(machine, machine_type_attributes)
+    Win32cr::LibCBridge.call C.GetMachineTypeAttributes(machine, machine_type_attributes), "kernel32.dll"
     {% end %}
   end
 
@@ -2295,19 +2295,19 @@ module Win32cr::System::Threading
 
   def getThreadDescription(hThread : Win32cr::Foundation::HANDLE, ppszThreadDescription : Win32cr::Foundation::PWSTR*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.GetThreadDescription(hThread, ppszThreadDescription)
+    Win32cr::LibCBridge.call C.GetThreadDescription(hThread, ppszThreadDescription), "kernel32.dll"
     {% end %}
   end
 
   def tlsGetValue2(dwTlsIndex : UInt32) : Void*
     {% if !flag?(:docs) %}
-    C.TlsGetValue2(dwTlsIndex)
+    Win32cr::LibCBridge.call C.TlsGetValue2(dwTlsIndex), "kernel32.dll"
     {% end %}
   end
 
   def queueUserWorkItem(function : Win32cr::System::Threading::LPTHREAD_START_ROUTINE, context : Void*, flags : Win32cr::System::Threading::WORKER_THREAD_FLAGS) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.QueueUserWorkItem(function, context, flags)
+    Win32cr::LibCBridge.call C.QueueUserWorkItem(function, context, flags), "kernel32.dll"
     {% end %}
   end
 
@@ -2320,679 +2320,680 @@ module Win32cr::System::Threading
 
   def createTimerQueue : Win32cr::Foundation::HANDLE
     {% if !flag?(:docs) %}
-    C.CreateTimerQueue
+    Win32cr::LibCBridge.call C.CreateTimerQueue, "kernel32.dll"
     {% end %}
   end
 
   def createTimerQueueTimer(phNewTimer : Win32cr::Foundation::HANDLE*, timer_queue : Win32cr::Foundation::HANDLE, callback : Win32cr::System::Threading::WAITORTIMERCALLBACK, parameter : Void*, due_time : UInt32, period : UInt32, flags : Win32cr::System::Threading::WORKER_THREAD_FLAGS) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.CreateTimerQueueTimer(phNewTimer, timer_queue, callback, parameter, due_time, period, flags)
+    Win32cr::LibCBridge.call C.CreateTimerQueueTimer(phNewTimer, timer_queue, callback, parameter, due_time, period, flags), "kernel32.dll"
     {% end %}
   end
 
   def changeTimerQueueTimer(timer_queue : Win32cr::Foundation::HANDLE, timer : Win32cr::Foundation::HANDLE, due_time : UInt32, period : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.ChangeTimerQueueTimer(timer_queue, timer, due_time, period)
+    Win32cr::LibCBridge.call C.ChangeTimerQueueTimer(timer_queue, timer, due_time, period), "kernel32.dll"
     {% end %}
   end
 
   def deleteTimerQueueTimer(timer_queue : Win32cr::Foundation::HANDLE, timer : Win32cr::Foundation::HANDLE, completion_event : Win32cr::Foundation::HANDLE) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.DeleteTimerQueueTimer(timer_queue, timer, completion_event)
+    Win32cr::LibCBridge.call C.DeleteTimerQueueTimer(timer_queue, timer, completion_event), "kernel32.dll"
     {% end %}
   end
 
   def deleteTimerQueue(timer_queue : Win32cr::Foundation::HANDLE) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.DeleteTimerQueue(timer_queue)
+    Win32cr::LibCBridge.call C.DeleteTimerQueue(timer_queue), "kernel32.dll"
     {% end %}
   end
 
   def deleteTimerQueueEx(timer_queue : Win32cr::Foundation::HANDLE, completion_event : Win32cr::Foundation::HANDLE) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.DeleteTimerQueueEx(timer_queue, completion_event)
+    Win32cr::LibCBridge.call C.DeleteTimerQueueEx(timer_queue, completion_event), "kernel32.dll"
     {% end %}
   end
 
   def createThreadpool(reserved : Void*) : Win32cr::System::Threading::PTP_POOL
     {% if !flag?(:docs) %}
-    C.CreateThreadpool(reserved)
+    Win32cr::LibCBridge.call C.CreateThreadpool(reserved), "kernel32.dll"
     {% end %}
   end
 
   def setThreadpoolThreadMaximum(ptpp : Win32cr::System::Threading::PTP_POOL, cthrdMost : UInt32) : Void
     {% if !flag?(:docs) %}
-    C.SetThreadpoolThreadMaximum(ptpp, cthrdMost)
+    Win32cr::LibCBridge.call C.SetThreadpoolThreadMaximum(ptpp, cthrdMost), "kernel32.dll"
     {% end %}
   end
 
   def setThreadpoolThreadMinimum(ptpp : Win32cr::System::Threading::PTP_POOL, cthrdMic : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetThreadpoolThreadMinimum(ptpp, cthrdMic)
+    Win32cr::LibCBridge.call C.SetThreadpoolThreadMinimum(ptpp, cthrdMic), "kernel32.dll"
     {% end %}
   end
 
   def setThreadpoolStackInformation(ptpp : Win32cr::System::Threading::PTP_POOL, ptpsi : Win32cr::System::Threading::TP_POOL_STACK_INFORMATION*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetThreadpoolStackInformation(ptpp, ptpsi)
+    Win32cr::LibCBridge.call C.SetThreadpoolStackInformation(ptpp, ptpsi), "kernel32.dll"
     {% end %}
   end
 
   def queryThreadpoolStackInformation(ptpp : Win32cr::System::Threading::PTP_POOL, ptpsi : Win32cr::System::Threading::TP_POOL_STACK_INFORMATION*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.QueryThreadpoolStackInformation(ptpp, ptpsi)
+    Win32cr::LibCBridge.call C.QueryThreadpoolStackInformation(ptpp, ptpsi), "kernel32.dll"
     {% end %}
   end
 
   def closeThreadpool(ptpp : Win32cr::System::Threading::PTP_POOL) : Void
     {% if !flag?(:docs) %}
-    C.CloseThreadpool(ptpp)
+    Win32cr::LibCBridge.call C.CloseThreadpool(ptpp), "kernel32.dll"
     {% end %}
   end
 
   def createThreadpoolCleanupGroup : Win32cr::System::Threading::PTP_CLEANUP_GROUP
     {% if !flag?(:docs) %}
-    C.CreateThreadpoolCleanupGroup
+    Win32cr::LibCBridge.call C.CreateThreadpoolCleanupGroup, "kernel32.dll"
     {% end %}
   end
 
   def closeThreadpoolCleanupGroupMembers(ptpcg : Win32cr::System::Threading::PTP_CLEANUP_GROUP, fCancelPendingCallbacks : Win32cr::Foundation::BOOL, pvCleanupContext : Void*) : Void
     {% if !flag?(:docs) %}
-    C.CloseThreadpoolCleanupGroupMembers(ptpcg, fCancelPendingCallbacks, pvCleanupContext)
+    Win32cr::LibCBridge.call C.CloseThreadpoolCleanupGroupMembers(ptpcg, fCancelPendingCallbacks, pvCleanupContext), "kernel32.dll"
     {% end %}
   end
 
   def closeThreadpoolCleanupGroup(ptpcg : Win32cr::System::Threading::PTP_CLEANUP_GROUP) : Void
     {% if !flag?(:docs) %}
-    C.CloseThreadpoolCleanupGroup(ptpcg)
+    Win32cr::LibCBridge.call C.CloseThreadpoolCleanupGroup(ptpcg), "kernel32.dll"
     {% end %}
   end
 
   def setEventWhenCallbackReturns(pci : Win32cr::System::Threading::PTP_CALLBACK_INSTANCE, evt : Win32cr::Foundation::HANDLE) : Void
     {% if !flag?(:docs) %}
-    C.SetEventWhenCallbackReturns(pci, evt)
+    Win32cr::LibCBridge.call C.SetEventWhenCallbackReturns(pci, evt), "kernel32.dll"
     {% end %}
   end
 
   def releaseSemaphoreWhenCallbackReturns(pci : Win32cr::System::Threading::PTP_CALLBACK_INSTANCE, sem : Win32cr::Foundation::HANDLE, crel : UInt32) : Void
     {% if !flag?(:docs) %}
-    C.ReleaseSemaphoreWhenCallbackReturns(pci, sem, crel)
+    Win32cr::LibCBridge.call C.ReleaseSemaphoreWhenCallbackReturns(pci, sem, crel), "kernel32.dll"
     {% end %}
   end
 
   def releaseMutexWhenCallbackReturns(pci : Win32cr::System::Threading::PTP_CALLBACK_INSTANCE, mut : Win32cr::Foundation::HANDLE) : Void
     {% if !flag?(:docs) %}
-    C.ReleaseMutexWhenCallbackReturns(pci, mut)
+    Win32cr::LibCBridge.call C.ReleaseMutexWhenCallbackReturns(pci, mut), "kernel32.dll"
     {% end %}
   end
 
   def leaveCriticalSectionWhenCallbackReturns(pci : Win32cr::System::Threading::PTP_CALLBACK_INSTANCE, pcs : Win32cr::System::Threading::CRITICAL_SECTION*) : Void
     {% if !flag?(:docs) %}
-    C.LeaveCriticalSectionWhenCallbackReturns(pci, pcs)
+    Win32cr::LibCBridge.call C.LeaveCriticalSectionWhenCallbackReturns(pci, pcs), "kernel32.dll"
     {% end %}
   end
 
   def freeLibraryWhenCallbackReturns(pci : Win32cr::System::Threading::PTP_CALLBACK_INSTANCE, mod : Win32cr::Foundation::HMODULE) : Void
     {% if !flag?(:docs) %}
-    C.FreeLibraryWhenCallbackReturns(pci, mod)
+    Win32cr::LibCBridge.call C.FreeLibraryWhenCallbackReturns(pci, mod), "kernel32.dll"
     {% end %}
   end
 
   def callbackMayRunLong(pci : Win32cr::System::Threading::PTP_CALLBACK_INSTANCE) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.CallbackMayRunLong(pci)
+    Win32cr::LibCBridge.call C.CallbackMayRunLong(pci), "kernel32.dll"
     {% end %}
   end
 
   def disassociateCurrentThreadFromCallback(pci : Win32cr::System::Threading::PTP_CALLBACK_INSTANCE) : Void
     {% if !flag?(:docs) %}
-    C.DisassociateCurrentThreadFromCallback(pci)
+    Win32cr::LibCBridge.call C.DisassociateCurrentThreadFromCallback(pci), "kernel32.dll"
     {% end %}
   end
 
   def trySubmitThreadpoolCallback(pfns : Win32cr::System::Threading::PTP_SIMPLE_CALLBACK, pv : Void*, pcbe : Win32cr::System::Threading::TP_CALLBACK_ENVIRON_V3*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.TrySubmitThreadpoolCallback(pfns, pv, pcbe)
+    Win32cr::LibCBridge.call C.TrySubmitThreadpoolCallback(pfns, pv, pcbe), "kernel32.dll"
     {% end %}
   end
 
   def createThreadpoolWork(pfnwk : Win32cr::System::Threading::PTP_WORK_CALLBACK, pv : Void*, pcbe : Win32cr::System::Threading::TP_CALLBACK_ENVIRON_V3*) : Win32cr::System::Threading::PTP_WORK
     {% if !flag?(:docs) %}
-    C.CreateThreadpoolWork(pfnwk, pv, pcbe)
+    Win32cr::LibCBridge.call C.CreateThreadpoolWork(pfnwk, pv, pcbe), "kernel32.dll"
     {% end %}
   end
 
   def submitThreadpoolWork(pwk : Win32cr::System::Threading::PTP_WORK) : Void
     {% if !flag?(:docs) %}
-    C.SubmitThreadpoolWork(pwk)
+    Win32cr::LibCBridge.call C.SubmitThreadpoolWork(pwk), "kernel32.dll"
     {% end %}
   end
 
   def waitForThreadpoolWorkCallbacks(pwk : Win32cr::System::Threading::PTP_WORK, fCancelPendingCallbacks : Win32cr::Foundation::BOOL) : Void
     {% if !flag?(:docs) %}
-    C.WaitForThreadpoolWorkCallbacks(pwk, fCancelPendingCallbacks)
+    Win32cr::LibCBridge.call C.WaitForThreadpoolWorkCallbacks(pwk, fCancelPendingCallbacks), "kernel32.dll"
     {% end %}
   end
 
   def closeThreadpoolWork(pwk : Win32cr::System::Threading::PTP_WORK) : Void
     {% if !flag?(:docs) %}
-    C.CloseThreadpoolWork(pwk)
+    Win32cr::LibCBridge.call C.CloseThreadpoolWork(pwk), "kernel32.dll"
     {% end %}
   end
 
   def createThreadpoolTimer(pfnti : Win32cr::System::Threading::PTP_TIMER_CALLBACK, pv : Void*, pcbe : Win32cr::System::Threading::TP_CALLBACK_ENVIRON_V3*) : Win32cr::System::Threading::PTP_TIMER
     {% if !flag?(:docs) %}
-    C.CreateThreadpoolTimer(pfnti, pv, pcbe)
+    Win32cr::LibCBridge.call C.CreateThreadpoolTimer(pfnti, pv, pcbe), "kernel32.dll"
     {% end %}
   end
 
   def setThreadpoolTimer(pti : Win32cr::System::Threading::PTP_TIMER, pftDueTime : Win32cr::Foundation::FILETIME*, msPeriod : UInt32, msWindowLength : UInt32) : Void
     {% if !flag?(:docs) %}
-    C.SetThreadpoolTimer(pti, pftDueTime, msPeriod, msWindowLength)
+    Win32cr::LibCBridge.call C.SetThreadpoolTimer(pti, pftDueTime, msPeriod, msWindowLength), "kernel32.dll"
     {% end %}
   end
 
   def isThreadpoolTimerSet(pti : Win32cr::System::Threading::PTP_TIMER) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.IsThreadpoolTimerSet(pti)
+    Win32cr::LibCBridge.call C.IsThreadpoolTimerSet(pti), "kernel32.dll"
     {% end %}
   end
 
   def waitForThreadpoolTimerCallbacks(pti : Win32cr::System::Threading::PTP_TIMER, fCancelPendingCallbacks : Win32cr::Foundation::BOOL) : Void
     {% if !flag?(:docs) %}
-    C.WaitForThreadpoolTimerCallbacks(pti, fCancelPendingCallbacks)
+    Win32cr::LibCBridge.call C.WaitForThreadpoolTimerCallbacks(pti, fCancelPendingCallbacks), "kernel32.dll"
     {% end %}
   end
 
   def closeThreadpoolTimer(pti : Win32cr::System::Threading::PTP_TIMER) : Void
     {% if !flag?(:docs) %}
-    C.CloseThreadpoolTimer(pti)
+    Win32cr::LibCBridge.call C.CloseThreadpoolTimer(pti), "kernel32.dll"
     {% end %}
   end
 
   def createThreadpoolWait(pfnwa : Win32cr::System::Threading::PTP_WAIT_CALLBACK, pv : Void*, pcbe : Win32cr::System::Threading::TP_CALLBACK_ENVIRON_V3*) : Win32cr::System::Threading::PTP_WAIT
     {% if !flag?(:docs) %}
-    C.CreateThreadpoolWait(pfnwa, pv, pcbe)
+    Win32cr::LibCBridge.call C.CreateThreadpoolWait(pfnwa, pv, pcbe), "kernel32.dll"
     {% end %}
   end
 
   def setThreadpoolWait(pwa : Win32cr::System::Threading::PTP_WAIT, h : Win32cr::Foundation::HANDLE, pftTimeout : Win32cr::Foundation::FILETIME*) : Void
     {% if !flag?(:docs) %}
-    C.SetThreadpoolWait(pwa, h, pftTimeout)
+    Win32cr::LibCBridge.call C.SetThreadpoolWait(pwa, h, pftTimeout), "kernel32.dll"
     {% end %}
   end
 
   def waitForThreadpoolWaitCallbacks(pwa : Win32cr::System::Threading::PTP_WAIT, fCancelPendingCallbacks : Win32cr::Foundation::BOOL) : Void
     {% if !flag?(:docs) %}
-    C.WaitForThreadpoolWaitCallbacks(pwa, fCancelPendingCallbacks)
+    Win32cr::LibCBridge.call C.WaitForThreadpoolWaitCallbacks(pwa, fCancelPendingCallbacks), "kernel32.dll"
     {% end %}
   end
 
   def closeThreadpoolWait(pwa : Win32cr::System::Threading::PTP_WAIT) : Void
     {% if !flag?(:docs) %}
-    C.CloseThreadpoolWait(pwa)
+    Win32cr::LibCBridge.call C.CloseThreadpoolWait(pwa), "kernel32.dll"
     {% end %}
   end
 
   def createThreadpoolIo(fl : Win32cr::Foundation::HANDLE, pfnio : Win32cr::System::Threading::PTP_WIN32_IO_CALLBACK, pv : Void*, pcbe : Win32cr::System::Threading::TP_CALLBACK_ENVIRON_V3*) : Win32cr::System::Threading::PTP_IO
     {% if !flag?(:docs) %}
-    C.CreateThreadpoolIo(fl, pfnio, pv, pcbe)
+    Win32cr::LibCBridge.call C.CreateThreadpoolIo(fl, pfnio, pv, pcbe), "kernel32.dll"
     {% end %}
   end
 
   def startThreadpoolIo(pio : Win32cr::System::Threading::PTP_IO) : Void
     {% if !flag?(:docs) %}
-    C.StartThreadpoolIo(pio)
+    Win32cr::LibCBridge.call C.StartThreadpoolIo(pio), "kernel32.dll"
     {% end %}
   end
 
   def cancelThreadpoolIo(pio : Win32cr::System::Threading::PTP_IO) : Void
     {% if !flag?(:docs) %}
-    C.CancelThreadpoolIo(pio)
+    Win32cr::LibCBridge.call C.CancelThreadpoolIo(pio), "kernel32.dll"
     {% end %}
   end
 
   def waitForThreadpoolIoCallbacks(pio : Win32cr::System::Threading::PTP_IO, fCancelPendingCallbacks : Win32cr::Foundation::BOOL) : Void
     {% if !flag?(:docs) %}
-    C.WaitForThreadpoolIoCallbacks(pio, fCancelPendingCallbacks)
+    Win32cr::LibCBridge.call C.WaitForThreadpoolIoCallbacks(pio, fCancelPendingCallbacks), "kernel32.dll"
     {% end %}
   end
 
   def closeThreadpoolIo(pio : Win32cr::System::Threading::PTP_IO) : Void
     {% if !flag?(:docs) %}
-    C.CloseThreadpoolIo(pio)
+    Win32cr::LibCBridge.call C.CloseThreadpoolIo(pio), "kernel32.dll"
     {% end %}
   end
 
   def setThreadpoolTimerEx(pti : Win32cr::System::Threading::PTP_TIMER, pftDueTime : Win32cr::Foundation::FILETIME*, msPeriod : UInt32, msWindowLength : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetThreadpoolTimerEx(pti, pftDueTime, msPeriod, msWindowLength)
+    Win32cr::LibCBridge.call C.SetThreadpoolTimerEx(pti, pftDueTime, msPeriod, msWindowLength), "kernel32.dll"
     {% end %}
   end
 
   def setThreadpoolWaitEx(pwa : Win32cr::System::Threading::PTP_WAIT, h : Win32cr::Foundation::HANDLE, pftTimeout : Win32cr::Foundation::FILETIME*, reserved : Void*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetThreadpoolWaitEx(pwa, h, pftTimeout, reserved)
+    Win32cr::LibCBridge.call C.SetThreadpoolWaitEx(pwa, h, pftTimeout, reserved), "kernel32.dll"
     {% end %}
   end
 
   def isWow64Process(hProcess : Win32cr::Foundation::HANDLE, wow64_process : Win32cr::Foundation::BOOL*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.IsWow64Process(hProcess, wow64_process)
+    Win32cr::LibCBridge.call C.IsWow64Process(hProcess, wow64_process), "kernel32.dll"
     {% end %}
   end
 
+  # Loaded from `api-ms-win-core-wow64-l1-1-1.dll` at runtime: there is no import library for it.
   def wow64SetThreadDefaultGuestMachine(machine : UInt16) : UInt16
     {% if !flag?(:docs) %}
-    C.Wow64SetThreadDefaultGuestMachine(machine)
+    Win32cr::LibCBridge.call C.Wow64SetThreadDefaultGuestMachine(machine), "api-ms-win-core-wow64-l1-1-1.dll", link: false
     {% end %}
   end
 
   def isWow64Process2(hProcess : Win32cr::Foundation::HANDLE, pProcessMachine : Win32cr::System::SystemInformation::IMAGE_FILE_MACHINE*, pNativeMachine : Win32cr::System::SystemInformation::IMAGE_FILE_MACHINE*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.IsWow64Process2(hProcess, pProcessMachine, pNativeMachine)
+    Win32cr::LibCBridge.call C.IsWow64Process2(hProcess, pProcessMachine, pNativeMachine), "kernel32.dll"
     {% end %}
   end
 
   def wow64SuspendThread(hThread : Win32cr::Foundation::HANDLE) : UInt32
     {% if !flag?(:docs) %}
-    C.Wow64SuspendThread(hThread)
+    Win32cr::LibCBridge.call C.Wow64SuspendThread(hThread), "kernel32.dll"
     {% end %}
   end
 
   def createPrivateNamespaceW(lpPrivateNamespaceAttributes : Win32cr::Security::SECURITY_ATTRIBUTES*, lpBoundaryDescriptor : Void*, lpAliasPrefix : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::HANDLE
     {% if !flag?(:docs) %}
-    C.CreatePrivateNamespaceW(lpPrivateNamespaceAttributes, lpBoundaryDescriptor, lpAliasPrefix)
+    Win32cr::LibCBridge.call C.CreatePrivateNamespaceW(lpPrivateNamespaceAttributes, lpBoundaryDescriptor, lpAliasPrefix), "kernel32.dll"
     {% end %}
   end
 
   def openPrivateNamespaceW(lpBoundaryDescriptor : Void*, lpAliasPrefix : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::HANDLE
     {% if !flag?(:docs) %}
-    C.OpenPrivateNamespaceW(lpBoundaryDescriptor, lpAliasPrefix)
+    Win32cr::LibCBridge.call C.OpenPrivateNamespaceW(lpBoundaryDescriptor, lpAliasPrefix), "kernel32.dll"
     {% end %}
   end
 
   def closePrivateNamespace(handle : Win32cr::Foundation::HANDLE, flags : UInt32) : Win32cr::Foundation::BOOLEAN
     {% if !flag?(:docs) %}
-    C.ClosePrivateNamespace(handle, flags)
+    Win32cr::LibCBridge.call C.ClosePrivateNamespace(handle, flags), "kernel32.dll"
     {% end %}
   end
 
   def createBoundaryDescriptorW(name : Win32cr::Foundation::PWSTR, flags : UInt32) : Win32cr::Foundation::HANDLE
     {% if !flag?(:docs) %}
-    C.CreateBoundaryDescriptorW(name, flags)
+    Win32cr::LibCBridge.call C.CreateBoundaryDescriptorW(name, flags), "kernel32.dll"
     {% end %}
   end
 
   def addSIDToBoundaryDescriptor(boundary_descriptor : Win32cr::Foundation::HANDLE*, required_sid : Win32cr::Security::PSID) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.AddSIDToBoundaryDescriptor(boundary_descriptor, required_sid)
+    Win32cr::LibCBridge.call C.AddSIDToBoundaryDescriptor(boundary_descriptor, required_sid), "kernel32.dll"
     {% end %}
   end
 
   def deleteBoundaryDescriptor(boundary_descriptor : Win32cr::Foundation::HANDLE) : Void
     {% if !flag?(:docs) %}
-    C.DeleteBoundaryDescriptor(boundary_descriptor)
+    Win32cr::LibCBridge.call C.DeleteBoundaryDescriptor(boundary_descriptor), "kernel32.dll"
     {% end %}
   end
 
   def getNumaHighestNodeNumber(highest_node_number : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetNumaHighestNodeNumber(highest_node_number)
+    Win32cr::LibCBridge.call C.GetNumaHighestNodeNumber(highest_node_number), "kernel32.dll"
     {% end %}
   end
 
   def getNumaNodeProcessorMaskEx(node : UInt16, processor_mask : Win32cr::System::SystemInformation::GROUP_AFFINITY*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetNumaNodeProcessorMaskEx(node, processor_mask)
+    Win32cr::LibCBridge.call C.GetNumaNodeProcessorMaskEx(node, processor_mask), "kernel32.dll"
     {% end %}
   end
 
   def getNumaNodeProcessorMask2(node_number : UInt16, processor_masks : Win32cr::System::SystemInformation::GROUP_AFFINITY*, processor_mask_count : UInt16, required_mask_count : UInt16*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetNumaNodeProcessorMask2(node_number, processor_masks, processor_mask_count, required_mask_count)
+    Win32cr::LibCBridge.call C.GetNumaNodeProcessorMask2(node_number, processor_masks, processor_mask_count, required_mask_count), "kernel32.dll"
     {% end %}
   end
 
   def getNumaProximityNodeEx(proximity_id : UInt32, node_number : UInt16*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetNumaProximityNodeEx(proximity_id, node_number)
+    Win32cr::LibCBridge.call C.GetNumaProximityNodeEx(proximity_id, node_number), "kernel32.dll"
     {% end %}
   end
 
   def getProcessGroupAffinity(hProcess : Win32cr::Foundation::HANDLE, group_count : UInt16*, group_array : UInt16*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetProcessGroupAffinity(hProcess, group_count, group_array)
+    Win32cr::LibCBridge.call C.GetProcessGroupAffinity(hProcess, group_count, group_array), "kernel32.dll"
     {% end %}
   end
 
   def getThreadGroupAffinity(hThread : Win32cr::Foundation::HANDLE, group_affinity : Win32cr::System::SystemInformation::GROUP_AFFINITY*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetThreadGroupAffinity(hThread, group_affinity)
+    Win32cr::LibCBridge.call C.GetThreadGroupAffinity(hThread, group_affinity), "kernel32.dll"
     {% end %}
   end
 
   def setThreadGroupAffinity(hThread : Win32cr::Foundation::HANDLE, group_affinity : Win32cr::System::SystemInformation::GROUP_AFFINITY*, previous_group_affinity : Win32cr::System::SystemInformation::GROUP_AFFINITY*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetThreadGroupAffinity(hThread, group_affinity, previous_group_affinity)
+    Win32cr::LibCBridge.call C.SetThreadGroupAffinity(hThread, group_affinity, previous_group_affinity), "kernel32.dll"
     {% end %}
   end
 
   def avSetMmThreadCharacteristicsA(task_name : Win32cr::Foundation::PSTR, task_index : UInt32*) : Win32cr::System::Threading::AVRT_TASK_HANDLE
     {% if !flag?(:docs) %}
-    C.AvSetMmThreadCharacteristicsA(task_name, task_index)
+    Win32cr::LibCBridge.call C.AvSetMmThreadCharacteristicsA(task_name, task_index), "avrt.dll"
     {% end %}
   end
 
   def avSetMmThreadCharacteristicsW(task_name : Win32cr::Foundation::PWSTR, task_index : UInt32*) : Win32cr::System::Threading::AVRT_TASK_HANDLE
     {% if !flag?(:docs) %}
-    C.AvSetMmThreadCharacteristicsW(task_name, task_index)
+    Win32cr::LibCBridge.call C.AvSetMmThreadCharacteristicsW(task_name, task_index), "avrt.dll"
     {% end %}
   end
 
   def avSetMmMaxThreadCharacteristicsA(first_task : Win32cr::Foundation::PSTR, second_task : Win32cr::Foundation::PSTR, task_index : UInt32*) : Win32cr::System::Threading::AVRT_TASK_HANDLE
     {% if !flag?(:docs) %}
-    C.AvSetMmMaxThreadCharacteristicsA(first_task, second_task, task_index)
+    Win32cr::LibCBridge.call C.AvSetMmMaxThreadCharacteristicsA(first_task, second_task, task_index), "avrt.dll"
     {% end %}
   end
 
   def avSetMmMaxThreadCharacteristicsW(first_task : Win32cr::Foundation::PWSTR, second_task : Win32cr::Foundation::PWSTR, task_index : UInt32*) : Win32cr::System::Threading::AVRT_TASK_HANDLE
     {% if !flag?(:docs) %}
-    C.AvSetMmMaxThreadCharacteristicsW(first_task, second_task, task_index)
+    Win32cr::LibCBridge.call C.AvSetMmMaxThreadCharacteristicsW(first_task, second_task, task_index), "avrt.dll"
     {% end %}
   end
 
   def avRevertMmThreadCharacteristics(avrt_handle : Win32cr::System::Threading::AVRT_TASK_HANDLE) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.AvRevertMmThreadCharacteristics(avrt_handle)
+    Win32cr::LibCBridge.call C.AvRevertMmThreadCharacteristics(avrt_handle), "avrt.dll"
     {% end %}
   end
 
   def avSetMmThreadPriority(avrt_handle : Win32cr::System::Threading::AVRT_TASK_HANDLE, priority : Win32cr::System::Threading::AVRT_PRIORITY) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.AvSetMmThreadPriority(avrt_handle, priority)
+    Win32cr::LibCBridge.call C.AvSetMmThreadPriority(avrt_handle, priority), "avrt.dll"
     {% end %}
   end
 
   def avRtCreateThreadOrderingGroup(context : Win32cr::System::Threading::AVRT_THREAD_ORDERING_GROUP_HANDLE*, period : Int64*, thread_ordering_guid : LibC::GUID*, timeout : Int64*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.AvRtCreateThreadOrderingGroup(context, period, thread_ordering_guid, timeout)
+    Win32cr::LibCBridge.call C.AvRtCreateThreadOrderingGroup(context, period, thread_ordering_guid, timeout), "avrt.dll"
     {% end %}
   end
 
   def avRtCreateThreadOrderingGroupExA(context : Win32cr::System::Threading::AVRT_THREAD_ORDERING_GROUP_HANDLE*, period : Int64*, thread_ordering_guid : LibC::GUID*, timeout : Int64*, task_name : Win32cr::Foundation::PSTR) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.AvRtCreateThreadOrderingGroupExA(context, period, thread_ordering_guid, timeout, task_name)
+    Win32cr::LibCBridge.call C.AvRtCreateThreadOrderingGroupExA(context, period, thread_ordering_guid, timeout, task_name), "avrt.dll"
     {% end %}
   end
 
   def avRtCreateThreadOrderingGroupExW(context : Win32cr::System::Threading::AVRT_THREAD_ORDERING_GROUP_HANDLE*, period : Int64*, thread_ordering_guid : LibC::GUID*, timeout : Int64*, task_name : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.AvRtCreateThreadOrderingGroupExW(context, period, thread_ordering_guid, timeout, task_name)
+    Win32cr::LibCBridge.call C.AvRtCreateThreadOrderingGroupExW(context, period, thread_ordering_guid, timeout, task_name), "avrt.dll"
     {% end %}
   end
 
   def avRtJoinThreadOrderingGroup(context : Win32cr::System::Threading::AVRT_THREAD_ORDERING_GROUP_HANDLE*, thread_ordering_guid : LibC::GUID*, before : Win32cr::Foundation::BOOL) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.AvRtJoinThreadOrderingGroup(context, thread_ordering_guid, before)
+    Win32cr::LibCBridge.call C.AvRtJoinThreadOrderingGroup(context, thread_ordering_guid, before), "avrt.dll"
     {% end %}
   end
 
   def avRtWaitOnThreadOrderingGroup(context : Win32cr::System::Threading::AVRT_THREAD_ORDERING_GROUP_HANDLE) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.AvRtWaitOnThreadOrderingGroup(context)
+    Win32cr::LibCBridge.call C.AvRtWaitOnThreadOrderingGroup(context), "avrt.dll"
     {% end %}
   end
 
   def avRtLeaveThreadOrderingGroup(context : Win32cr::System::Threading::AVRT_THREAD_ORDERING_GROUP_HANDLE) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.AvRtLeaveThreadOrderingGroup(context)
+    Win32cr::LibCBridge.call C.AvRtLeaveThreadOrderingGroup(context), "avrt.dll"
     {% end %}
   end
 
   def avRtDeleteThreadOrderingGroup(context : Win32cr::System::Threading::AVRT_THREAD_ORDERING_GROUP_HANDLE) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.AvRtDeleteThreadOrderingGroup(context)
+    Win32cr::LibCBridge.call C.AvRtDeleteThreadOrderingGroup(context), "avrt.dll"
     {% end %}
   end
 
   def avQuerySystemResponsiveness(avrt_handle : Win32cr::System::Threading::AVRT_TASK_HANDLE, system_responsiveness_value : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.AvQuerySystemResponsiveness(avrt_handle, system_responsiveness_value)
+    Win32cr::LibCBridge.call C.AvQuerySystemResponsiveness(avrt_handle, system_responsiveness_value), "avrt.dll"
     {% end %}
   end
 
   def rtwqStartup : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.RtwqStartup
+    Win32cr::LibCBridge.call C.RtwqStartup, "rtworkq.dll"
     {% end %}
   end
 
   def rtwqShutdown : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.RtwqShutdown
+    Win32cr::LibCBridge.call C.RtwqShutdown, "rtworkq.dll"
     {% end %}
   end
 
   def rtwqLockWorkQueue(workQueueId : UInt32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.RtwqLockWorkQueue(workQueueId)
+    Win32cr::LibCBridge.call C.RtwqLockWorkQueue(workQueueId), "rtworkq.dll"
     {% end %}
   end
 
   def rtwqUnlockWorkQueue(workQueueId : UInt32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.RtwqUnlockWorkQueue(workQueueId)
+    Win32cr::LibCBridge.call C.RtwqUnlockWorkQueue(workQueueId), "rtworkq.dll"
     {% end %}
   end
 
   def rtwqLockSharedWorkQueue(usageClass : Win32cr::Foundation::PWSTR, basePriority : Int32, taskId : UInt32*, id : UInt32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.RtwqLockSharedWorkQueue(usageClass, basePriority, taskId, id)
+    Win32cr::LibCBridge.call C.RtwqLockSharedWorkQueue(usageClass, basePriority, taskId, id), "rtworkq.dll"
     {% end %}
   end
 
   def rtwqJoinWorkQueue(workQueueId : UInt32, hFile : Win32cr::Foundation::HANDLE, out__ : Win32cr::Foundation::HANDLE*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.RtwqJoinWorkQueue(workQueueId, hFile, out__)
+    Win32cr::LibCBridge.call C.RtwqJoinWorkQueue(workQueueId, hFile, out__), "rtworkq.dll"
     {% end %}
   end
 
   def rtwqUnjoinWorkQueue(workQueueId : UInt32, hFile : Win32cr::Foundation::HANDLE) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.RtwqUnjoinWorkQueue(workQueueId, hFile)
+    Win32cr::LibCBridge.call C.RtwqUnjoinWorkQueue(workQueueId, hFile), "rtworkq.dll"
     {% end %}
   end
 
   def rtwqCreateAsyncResult(appObject : Void*, callback : Void*, appState : Void*, asyncResult : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.RtwqCreateAsyncResult(appObject, callback, appState, asyncResult)
+    Win32cr::LibCBridge.call C.RtwqCreateAsyncResult(appObject, callback, appState, asyncResult), "rtworkq.dll"
     {% end %}
   end
 
   def rtwqInvokeCallback(result : Void*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.RtwqInvokeCallback(result)
+    Win32cr::LibCBridge.call C.RtwqInvokeCallback(result), "rtworkq.dll"
     {% end %}
   end
 
   def rtwqLockPlatform : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.RtwqLockPlatform
+    Win32cr::LibCBridge.call C.RtwqLockPlatform, "rtworkq.dll"
     {% end %}
   end
 
   def rtwqUnlockPlatform : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.RtwqUnlockPlatform
+    Win32cr::LibCBridge.call C.RtwqUnlockPlatform, "rtworkq.dll"
     {% end %}
   end
 
   def rtwqRegisterPlatformWithMMCSS(usageClass : Win32cr::Foundation::PWSTR, taskId : UInt32*, lPriority : Int32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.RtwqRegisterPlatformWithMMCSS(usageClass, taskId, lPriority)
+    Win32cr::LibCBridge.call C.RtwqRegisterPlatformWithMMCSS(usageClass, taskId, lPriority), "rtworkq.dll"
     {% end %}
   end
 
   def rtwqUnregisterPlatformFromMMCSS : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.RtwqUnregisterPlatformFromMMCSS
+    Win32cr::LibCBridge.call C.RtwqUnregisterPlatformFromMMCSS, "rtworkq.dll"
     {% end %}
   end
 
   def rtwqPutWorkItem(dwQueue : UInt32, lPriority : Int32, result : Void*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.RtwqPutWorkItem(dwQueue, lPriority, result)
+    Win32cr::LibCBridge.call C.RtwqPutWorkItem(dwQueue, lPriority, result), "rtworkq.dll"
     {% end %}
   end
 
   def rtwqPutWaitingWorkItem(hEvent : Win32cr::Foundation::HANDLE, lPriority : Int32, result : Void*, key : UInt64*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.RtwqPutWaitingWorkItem(hEvent, lPriority, result, key)
+    Win32cr::LibCBridge.call C.RtwqPutWaitingWorkItem(hEvent, lPriority, result, key), "rtworkq.dll"
     {% end %}
   end
 
   def rtwqAllocateSerialWorkQueue(workQueueIdIn : UInt32, workQueueIdOut : UInt32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.RtwqAllocateSerialWorkQueue(workQueueIdIn, workQueueIdOut)
+    Win32cr::LibCBridge.call C.RtwqAllocateSerialWorkQueue(workQueueIdIn, workQueueIdOut), "rtworkq.dll"
     {% end %}
   end
 
   def rtwqScheduleWorkItem(result : Void*, timeout : Int64, key : UInt64*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.RtwqScheduleWorkItem(result, timeout, key)
+    Win32cr::LibCBridge.call C.RtwqScheduleWorkItem(result, timeout, key), "rtworkq.dll"
     {% end %}
   end
 
   def rtwqAddPeriodicCallback(callback : Win32cr::System::Threading::RTWQPERIODICCALLBACK, context : Void*, key : UInt32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.RtwqAddPeriodicCallback(callback, context, key)
+    Win32cr::LibCBridge.call C.RtwqAddPeriodicCallback(callback, context, key), "rtworkq.dll"
     {% end %}
   end
 
   def rtwqRemovePeriodicCallback(dwKey : UInt32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.RtwqRemovePeriodicCallback(dwKey)
+    Win32cr::LibCBridge.call C.RtwqRemovePeriodicCallback(dwKey), "rtworkq.dll"
     {% end %}
   end
 
   def rtwqCancelWorkItem(key : UInt64) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.RtwqCancelWorkItem(key)
+    Win32cr::LibCBridge.call C.RtwqCancelWorkItem(key), "rtworkq.dll"
     {% end %}
   end
 
   def rtwqAllocateWorkQueue(work_queue_type : Win32cr::System::Threading::RTWQ_WORKQUEUE_TYPE, workQueueId : UInt32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.RtwqAllocateWorkQueue(work_queue_type, workQueueId)
+    Win32cr::LibCBridge.call C.RtwqAllocateWorkQueue(work_queue_type, workQueueId), "rtworkq.dll"
     {% end %}
   end
 
   def rtwqBeginRegisterWorkQueueWithMMCSS(workQueueId : UInt32, usageClass : Win32cr::Foundation::PWSTR, dwTaskId : UInt32, lPriority : Int32, doneCallback : Void*, doneState : Void*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.RtwqBeginRegisterWorkQueueWithMMCSS(workQueueId, usageClass, dwTaskId, lPriority, doneCallback, doneState)
+    Win32cr::LibCBridge.call C.RtwqBeginRegisterWorkQueueWithMMCSS(workQueueId, usageClass, dwTaskId, lPriority, doneCallback, doneState), "rtworkq.dll"
     {% end %}
   end
 
   def rtwqBeginUnregisterWorkQueueWithMMCSS(workQueueId : UInt32, doneCallback : Void*, doneState : Void*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.RtwqBeginUnregisterWorkQueueWithMMCSS(workQueueId, doneCallback, doneState)
+    Win32cr::LibCBridge.call C.RtwqBeginUnregisterWorkQueueWithMMCSS(workQueueId, doneCallback, doneState), "rtworkq.dll"
     {% end %}
   end
 
   def rtwqEndRegisterWorkQueueWithMMCSS(result : Void*, taskId : UInt32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.RtwqEndRegisterWorkQueueWithMMCSS(result, taskId)
+    Win32cr::LibCBridge.call C.RtwqEndRegisterWorkQueueWithMMCSS(result, taskId), "rtworkq.dll"
     {% end %}
   end
 
   def rtwqGetWorkQueueMMCSSClass(workQueueId : UInt32, usageClass : Win32cr::Foundation::PWSTR, usageClassLength : UInt32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.RtwqGetWorkQueueMMCSSClass(workQueueId, usageClass, usageClassLength)
+    Win32cr::LibCBridge.call C.RtwqGetWorkQueueMMCSSClass(workQueueId, usageClass, usageClassLength), "rtworkq.dll"
     {% end %}
   end
 
   def rtwqGetWorkQueueMMCSSTaskId(workQueueId : UInt32, taskId : UInt32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.RtwqGetWorkQueueMMCSSTaskId(workQueueId, taskId)
+    Win32cr::LibCBridge.call C.RtwqGetWorkQueueMMCSSTaskId(workQueueId, taskId), "rtworkq.dll"
     {% end %}
   end
 
   def rtwqGetWorkQueueMMCSSPriority(workQueueId : UInt32, priority : Int32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.RtwqGetWorkQueueMMCSSPriority(workQueueId, priority)
+    Win32cr::LibCBridge.call C.RtwqGetWorkQueueMMCSSPriority(workQueueId, priority), "rtworkq.dll"
     {% end %}
   end
 
   def rtwqRegisterPlatformEvents(platformEvents : Void*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.RtwqRegisterPlatformEvents(platformEvents)
+    Win32cr::LibCBridge.call C.RtwqRegisterPlatformEvents(platformEvents), "rtworkq.dll"
     {% end %}
   end
 
   def rtwqUnregisterPlatformEvents(platformEvents : Void*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.RtwqUnregisterPlatformEvents(platformEvents)
+    Win32cr::LibCBridge.call C.RtwqUnregisterPlatformEvents(platformEvents), "rtworkq.dll"
     {% end %}
   end
 
   def rtwqSetLongRunning(workQueueId : UInt32, enable : Win32cr::Foundation::BOOL) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.RtwqSetLongRunning(workQueueId, enable)
+    Win32cr::LibCBridge.call C.RtwqSetLongRunning(workQueueId, enable), "rtworkq.dll"
     {% end %}
   end
 
   def rtwqSetDeadline(workQueueId : UInt32, deadlineInHNS : Int64, pRequest : Win32cr::Foundation::HANDLE*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.RtwqSetDeadline(workQueueId, deadlineInHNS, pRequest)
+    Win32cr::LibCBridge.call C.RtwqSetDeadline(workQueueId, deadlineInHNS, pRequest), "rtworkq.dll"
     {% end %}
   end
 
   def rtwqSetDeadline2(workQueueId : UInt32, deadlineInHNS : Int64, preDeadlineInHNS : Int64, pRequest : Win32cr::Foundation::HANDLE*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.RtwqSetDeadline2(workQueueId, deadlineInHNS, preDeadlineInHNS, pRequest)
+    Win32cr::LibCBridge.call C.RtwqSetDeadline2(workQueueId, deadlineInHNS, preDeadlineInHNS, pRequest), "rtworkq.dll"
     {% end %}
   end
 
   def rtwqCancelDeadline(pRequest : Win32cr::Foundation::HANDLE) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.RtwqCancelDeadline(pRequest)
+    Win32cr::LibCBridge.call C.RtwqCancelDeadline(pRequest), "rtworkq.dll"
     {% end %}
   end
 
   def getProcessHandleFromHwnd(hwnd : Win32cr::Foundation::HWND) : Win32cr::Foundation::HANDLE
     {% if !flag?(:docs) %}
-    C.GetProcessHandleFromHwnd(hwnd)
+    Win32cr::LibCBridge.call C.GetProcessHandleFromHwnd(hwnd), "oleacc.dll"
     {% end %}
   end
 
   def attachThreadInput(idAttach : UInt32, idAttachTo : UInt32, fAttach : Win32cr::Foundation::BOOL) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.AttachThreadInput(idAttach, idAttachTo, fAttach)
+    Win32cr::LibCBridge.call C.AttachThreadInput(idAttach, idAttachTo, fAttach), "user32.dll"
     {% end %}
   end
 
   def waitForInputIdle(hProcess : Win32cr::Foundation::HANDLE, dwMilliseconds : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.WaitForInputIdle(hProcess, dwMilliseconds)
+    Win32cr::LibCBridge.call C.WaitForInputIdle(hProcess, dwMilliseconds), "user32.dll"
     {% end %}
   end
 
   def getGuiResources(hProcess : Win32cr::Foundation::HANDLE, uiFlags : Win32cr::System::Threading::GET_GUI_RESOURCES_FLAGS) : UInt32
     {% if !flag?(:docs) %}
-    C.GetGuiResources(hProcess, uiFlags)
+    Win32cr::LibCBridge.call C.GetGuiResources(hProcess, uiFlags), "user32.dll"
     {% end %}
   end
 
   def isImmersiveProcess(hProcess : Win32cr::Foundation::HANDLE) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.IsImmersiveProcess(hProcess)
+    Win32cr::LibCBridge.call C.IsImmersiveProcess(hProcess), "user32.dll"
     {% end %}
   end
 
   def setProcessRestrictionExemption(fEnableExemption : Win32cr::Foundation::BOOL) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetProcessRestrictionExemption(fEnableExemption)
+    Win32cr::LibCBridge.call C.SetProcessRestrictionExemption(fEnableExemption), "user32.dll"
     {% end %}
   end
 
@@ -3005,175 +3006,175 @@ module Win32cr::System::Threading
 
   def setProcessAffinityMask(hProcess : Win32cr::Foundation::HANDLE, dwProcessAffinityMask : LibC::UIntPtrT) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetProcessAffinityMask(hProcess, dwProcessAffinityMask)
+    Win32cr::LibCBridge.call C.SetProcessAffinityMask(hProcess, dwProcessAffinityMask), "kernel32.dll"
     {% end %}
   end
 
   def getProcessIoCounters(hProcess : Win32cr::Foundation::HANDLE, lpIoCounters : Win32cr::System::Threading::IO_COUNTERS*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetProcessIoCounters(hProcess, lpIoCounters)
+    Win32cr::LibCBridge.call C.GetProcessIoCounters(hProcess, lpIoCounters), "kernel32.dll"
     {% end %}
   end
 
   def switchToFiber(lpFiber : Void*) : Void
     {% if !flag?(:docs) %}
-    C.SwitchToFiber(lpFiber)
+    Win32cr::LibCBridge.call C.SwitchToFiber(lpFiber), "kernel32.dll"
     {% end %}
   end
 
   def deleteFiber(lpFiber : Void*) : Void
     {% if !flag?(:docs) %}
-    C.DeleteFiber(lpFiber)
+    Win32cr::LibCBridge.call C.DeleteFiber(lpFiber), "kernel32.dll"
     {% end %}
   end
 
   def convertFiberToThread : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.ConvertFiberToThread
+    Win32cr::LibCBridge.call C.ConvertFiberToThread, "kernel32.dll"
     {% end %}
   end
 
   def createFiberEx(dwStackCommitSize : LibC::UIntPtrT, dwStackReserveSize : LibC::UIntPtrT, dwFlags : UInt32, lpStartAddress : Win32cr::System::Threading::LPFIBER_START_ROUTINE, lpParameter : Void*) : Void*
     {% if !flag?(:docs) %}
-    C.CreateFiberEx(dwStackCommitSize, dwStackReserveSize, dwFlags, lpStartAddress, lpParameter)
+    Win32cr::LibCBridge.call C.CreateFiberEx(dwStackCommitSize, dwStackReserveSize, dwFlags, lpStartAddress, lpParameter), "kernel32.dll"
     {% end %}
   end
 
   def convertThreadToFiberEx(lpParameter : Void*, dwFlags : UInt32) : Void*
     {% if !flag?(:docs) %}
-    C.ConvertThreadToFiberEx(lpParameter, dwFlags)
+    Win32cr::LibCBridge.call C.ConvertThreadToFiberEx(lpParameter, dwFlags), "kernel32.dll"
     {% end %}
   end
 
   def createFiber(dwStackSize : LibC::UIntPtrT, lpStartAddress : Win32cr::System::Threading::LPFIBER_START_ROUTINE, lpParameter : Void*) : Void*
     {% if !flag?(:docs) %}
-    C.CreateFiber(dwStackSize, lpStartAddress, lpParameter)
+    Win32cr::LibCBridge.call C.CreateFiber(dwStackSize, lpStartAddress, lpParameter), "kernel32.dll"
     {% end %}
   end
 
   def convertThreadToFiber(lpParameter : Void*) : Void*
     {% if !flag?(:docs) %}
-    C.ConvertThreadToFiber(lpParameter)
+    Win32cr::LibCBridge.call C.ConvertThreadToFiber(lpParameter), "kernel32.dll"
     {% end %}
   end
 
   def createUmsCompletionList(ums_completion_list : Void**) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.CreateUmsCompletionList(ums_completion_list)
+    Win32cr::LibCBridge.call C.CreateUmsCompletionList(ums_completion_list), "kernel32.dll"
     {% end %}
   end
 
   def dequeueUmsCompletionListItems(ums_completion_list : Void*, wait_time_out : UInt32, ums_thread_list : Void**) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.DequeueUmsCompletionListItems(ums_completion_list, wait_time_out, ums_thread_list)
+    Win32cr::LibCBridge.call C.DequeueUmsCompletionListItems(ums_completion_list, wait_time_out, ums_thread_list), "kernel32.dll"
     {% end %}
   end
 
   def getUmsCompletionListEvent(ums_completion_list : Void*, ums_completion_event : Win32cr::Foundation::HANDLE*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetUmsCompletionListEvent(ums_completion_list, ums_completion_event)
+    Win32cr::LibCBridge.call C.GetUmsCompletionListEvent(ums_completion_list, ums_completion_event), "kernel32.dll"
     {% end %}
   end
 
   def executeUmsThread(ums_thread : Void*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.ExecuteUmsThread(ums_thread)
+    Win32cr::LibCBridge.call C.ExecuteUmsThread(ums_thread), "kernel32.dll"
     {% end %}
   end
 
   def umsThreadYield(scheduler_param : Void*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.UmsThreadYield(scheduler_param)
+    Win32cr::LibCBridge.call C.UmsThreadYield(scheduler_param), "kernel32.dll"
     {% end %}
   end
 
   def deleteUmsCompletionList(ums_completion_list : Void*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.DeleteUmsCompletionList(ums_completion_list)
+    Win32cr::LibCBridge.call C.DeleteUmsCompletionList(ums_completion_list), "kernel32.dll"
     {% end %}
   end
 
   def getCurrentUmsThread : Void*
     {% if !flag?(:docs) %}
-    C.GetCurrentUmsThread
+    Win32cr::LibCBridge.call C.GetCurrentUmsThread, "kernel32.dll"
     {% end %}
   end
 
   def getNextUmsListItem(ums_context : Void*) : Void*
     {% if !flag?(:docs) %}
-    C.GetNextUmsListItem(ums_context)
+    Win32cr::LibCBridge.call C.GetNextUmsListItem(ums_context), "kernel32.dll"
     {% end %}
   end
 
   def queryUmsThreadInformation(ums_thread : Void*, ums_thread_info_class : Win32cr::System::Threading::UMS_THREAD_INFO_CLASS, ums_thread_information : Void*, ums_thread_information_length : UInt32, return_length : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.QueryUmsThreadInformation(ums_thread, ums_thread_info_class, ums_thread_information, ums_thread_information_length, return_length)
+    Win32cr::LibCBridge.call C.QueryUmsThreadInformation(ums_thread, ums_thread_info_class, ums_thread_information, ums_thread_information_length, return_length), "kernel32.dll"
     {% end %}
   end
 
   def setUmsThreadInformation(ums_thread : Void*, ums_thread_info_class : Win32cr::System::Threading::UMS_THREAD_INFO_CLASS, ums_thread_information : Void*, ums_thread_information_length : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetUmsThreadInformation(ums_thread, ums_thread_info_class, ums_thread_information, ums_thread_information_length)
+    Win32cr::LibCBridge.call C.SetUmsThreadInformation(ums_thread, ums_thread_info_class, ums_thread_information, ums_thread_information_length), "kernel32.dll"
     {% end %}
   end
 
   def deleteUmsThreadContext(ums_thread : Void*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.DeleteUmsThreadContext(ums_thread)
+    Win32cr::LibCBridge.call C.DeleteUmsThreadContext(ums_thread), "kernel32.dll"
     {% end %}
   end
 
   def createUmsThreadContext(lpUmsThread : Void**) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.CreateUmsThreadContext(lpUmsThread)
+    Win32cr::LibCBridge.call C.CreateUmsThreadContext(lpUmsThread), "kernel32.dll"
     {% end %}
   end
 
   def enterUmsSchedulingMode(scheduler_startup_info : Win32cr::System::Threading::UMS_SCHEDULER_STARTUP_INFO*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.EnterUmsSchedulingMode(scheduler_startup_info)
+    Win32cr::LibCBridge.call C.EnterUmsSchedulingMode(scheduler_startup_info), "kernel32.dll"
     {% end %}
   end
 
   def getUmsSystemThreadInformation(thread_handle : Win32cr::Foundation::HANDLE, system_thread_info : Win32cr::System::Threading::UMS_SYSTEM_THREAD_INFORMATION*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetUmsSystemThreadInformation(thread_handle, system_thread_info)
+    Win32cr::LibCBridge.call C.GetUmsSystemThreadInformation(thread_handle, system_thread_info), "kernel32.dll"
     {% end %}
   end
 
   def setThreadAffinityMask(hThread : Win32cr::Foundation::HANDLE, dwThreadAffinityMask : LibC::UIntPtrT) : LibC::UIntPtrT
     {% if !flag?(:docs) %}
-    C.SetThreadAffinityMask(hThread, dwThreadAffinityMask)
+    Win32cr::LibCBridge.call C.SetThreadAffinityMask(hThread, dwThreadAffinityMask), "kernel32.dll"
     {% end %}
   end
 
   def setProcessDEPPolicy(dwFlags : Win32cr::System::Threading::PROCESS_DEP_FLAGS) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetProcessDEPPolicy(dwFlags)
+    Win32cr::LibCBridge.call C.SetProcessDEPPolicy(dwFlags), "kernel32.dll"
     {% end %}
   end
 
   def getProcessDEPPolicy(hProcess : Win32cr::Foundation::HANDLE, lpFlags : UInt32*, lpPermanent : Win32cr::Foundation::BOOL*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetProcessDEPPolicy(hProcess, lpFlags, lpPermanent)
+    Win32cr::LibCBridge.call C.GetProcessDEPPolicy(hProcess, lpFlags, lpPermanent), "kernel32.dll"
     {% end %}
   end
 
   def pulseEvent(hEvent : Win32cr::Foundation::HANDLE) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.PulseEvent(hEvent)
+    Win32cr::LibCBridge.call C.PulseEvent(hEvent), "kernel32.dll"
     {% end %}
   end
 
   def winExec(lpCmdLine : Win32cr::Foundation::PSTR, uCmdShow : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.WinExec(lpCmdLine, uCmdShow)
+    Win32cr::LibCBridge.call C.WinExec(lpCmdLine, uCmdShow), "kernel32.dll"
     {% end %}
   end
 
   def signalObjectAndWait(hObjectToSignal : Win32cr::Foundation::HANDLE, hObjectToWaitOn : Win32cr::Foundation::HANDLE, dwMilliseconds : UInt32, bAlertable : Win32cr::Foundation::BOOL) : Win32cr::Foundation::WAIT_EVENT
     {% if !flag?(:docs) %}
-    C.SignalObjectAndWait(hObjectToSignal, hObjectToWaitOn, dwMilliseconds, bAlertable)
+    Win32cr::LibCBridge.call C.SignalObjectAndWait(hObjectToSignal, hObjectToWaitOn, dwMilliseconds, bAlertable), "kernel32.dll"
     {% end %}
   end
 
@@ -3186,55 +3187,55 @@ module Win32cr::System::Threading
 
   def createWaitableTimerA(lpTimerAttributes : Win32cr::Security::SECURITY_ATTRIBUTES*, bManualReset : Win32cr::Foundation::BOOL, lpTimerName : Win32cr::Foundation::PSTR) : Win32cr::Foundation::HANDLE
     {% if !flag?(:docs) %}
-    C.CreateWaitableTimerA(lpTimerAttributes, bManualReset, lpTimerName)
+    Win32cr::LibCBridge.call C.CreateWaitableTimerA(lpTimerAttributes, bManualReset, lpTimerName), "kernel32.dll"
     {% end %}
   end
 
   def openWaitableTimerA(dwDesiredAccess : UInt32, bInheritHandle : Win32cr::Foundation::BOOL, lpTimerName : Win32cr::Foundation::PSTR) : Win32cr::Foundation::HANDLE
     {% if !flag?(:docs) %}
-    C.OpenWaitableTimerA(dwDesiredAccess, bInheritHandle, lpTimerName)
+    Win32cr::LibCBridge.call C.OpenWaitableTimerA(dwDesiredAccess, bInheritHandle, lpTimerName), "kernel32.dll"
     {% end %}
   end
 
   def createSemaphoreExA(lpSemaphoreAttributes : Win32cr::Security::SECURITY_ATTRIBUTES*, lInitialCount : Int32, lMaximumCount : Int32, lpName : Win32cr::Foundation::PSTR, dwFlags : UInt32, dwDesiredAccess : UInt32) : Win32cr::Foundation::HANDLE
     {% if !flag?(:docs) %}
-    C.CreateSemaphoreExA(lpSemaphoreAttributes, lInitialCount, lMaximumCount, lpName, dwFlags, dwDesiredAccess)
+    Win32cr::LibCBridge.call C.CreateSemaphoreExA(lpSemaphoreAttributes, lInitialCount, lMaximumCount, lpName, dwFlags, dwDesiredAccess), "kernel32.dll"
     {% end %}
   end
 
   def createWaitableTimerExA(lpTimerAttributes : Win32cr::Security::SECURITY_ATTRIBUTES*, lpTimerName : Win32cr::Foundation::PSTR, dwFlags : UInt32, dwDesiredAccess : UInt32) : Win32cr::Foundation::HANDLE
     {% if !flag?(:docs) %}
-    C.CreateWaitableTimerExA(lpTimerAttributes, lpTimerName, dwFlags, dwDesiredAccess)
+    Win32cr::LibCBridge.call C.CreateWaitableTimerExA(lpTimerAttributes, lpTimerName, dwFlags, dwDesiredAccess), "kernel32.dll"
     {% end %}
   end
 
   def queryFullProcessImageNameA(hProcess : Win32cr::Foundation::HANDLE, dwFlags : Win32cr::System::Threading::PROCESS_NAME_FORMAT, lpExeName : Win32cr::Foundation::PSTR, lpdwSize : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.QueryFullProcessImageNameA(hProcess, dwFlags, lpExeName, lpdwSize)
+    Win32cr::LibCBridge.call C.QueryFullProcessImageNameA(hProcess, dwFlags, lpExeName, lpdwSize), "kernel32.dll"
     {% end %}
   end
 
   def queryFullProcessImageNameW(hProcess : Win32cr::Foundation::HANDLE, dwFlags : Win32cr::System::Threading::PROCESS_NAME_FORMAT, lpExeName : Win32cr::Foundation::PWSTR, lpdwSize : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.QueryFullProcessImageNameW(hProcess, dwFlags, lpExeName, lpdwSize)
+    Win32cr::LibCBridge.call C.QueryFullProcessImageNameW(hProcess, dwFlags, lpExeName, lpdwSize), "kernel32.dll"
     {% end %}
   end
 
   def getStartupInfoA(lpStartupInfo : Win32cr::System::Threading::STARTUPINFOA*) : Void
     {% if !flag?(:docs) %}
-    C.GetStartupInfoA(lpStartupInfo)
+    Win32cr::LibCBridge.call C.GetStartupInfoA(lpStartupInfo), "kernel32.dll"
     {% end %}
   end
 
   def createProcessWithLogonW(lpUsername : Win32cr::Foundation::PWSTR, lpDomain : Win32cr::Foundation::PWSTR, lpPassword : Win32cr::Foundation::PWSTR, dwLogonFlags : Win32cr::System::Threading::CREATE_PROCESS_LOGON_FLAGS, lpApplicationName : Win32cr::Foundation::PWSTR, lpCommandLine : Win32cr::Foundation::PWSTR, dwCreationFlags : Win32cr::System::Threading::PROCESS_CREATION_FLAGS, lpEnvironment : Void*, lpCurrentDirectory : Win32cr::Foundation::PWSTR, lpStartupInfo : Win32cr::System::Threading::STARTUPINFOW*, lpProcessInformation : Win32cr::System::Threading::PROCESS_INFORMATION*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.CreateProcessWithLogonW(lpUsername, lpDomain, lpPassword, dwLogonFlags, lpApplicationName, lpCommandLine, dwCreationFlags, lpEnvironment, lpCurrentDirectory, lpStartupInfo, lpProcessInformation)
+    Win32cr::LibCBridge.call C.CreateProcessWithLogonW(lpUsername, lpDomain, lpPassword, dwLogonFlags, lpApplicationName, lpCommandLine, dwCreationFlags, lpEnvironment, lpCurrentDirectory, lpStartupInfo, lpProcessInformation), "advapi32.dll"
     {% end %}
   end
 
   def createProcessWithTokenW(hToken : Win32cr::Foundation::HANDLE, dwLogonFlags : Win32cr::System::Threading::CREATE_PROCESS_LOGON_FLAGS, lpApplicationName : Win32cr::Foundation::PWSTR, lpCommandLine : Win32cr::Foundation::PWSTR, dwCreationFlags : Win32cr::System::Threading::PROCESS_CREATION_FLAGS, lpEnvironment : Void*, lpCurrentDirectory : Win32cr::Foundation::PWSTR, lpStartupInfo : Win32cr::System::Threading::STARTUPINFOW*, lpProcessInformation : Win32cr::System::Threading::PROCESS_INFORMATION*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.CreateProcessWithTokenW(hToken, dwLogonFlags, lpApplicationName, lpCommandLine, dwCreationFlags, lpEnvironment, lpCurrentDirectory, lpStartupInfo, lpProcessInformation)
+    Win32cr::LibCBridge.call C.CreateProcessWithTokenW(hToken, dwLogonFlags, lpApplicationName, lpCommandLine, dwCreationFlags, lpEnvironment, lpCurrentDirectory, lpStartupInfo, lpProcessInformation), "advapi32.dll"
     {% end %}
   end
 
@@ -3247,113 +3248,114 @@ module Win32cr::System::Threading
 
   def unregisterWait(wait_handle : Win32cr::Foundation::HANDLE) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.UnregisterWait(wait_handle)
+    Win32cr::LibCBridge.call C.UnregisterWait(wait_handle), "kernel32.dll"
     {% end %}
   end
 
   def setTimerQueueTimer(timer_queue : Win32cr::Foundation::HANDLE, callback : Win32cr::System::Threading::WAITORTIMERCALLBACK, parameter : Void*, due_time : UInt32, period : UInt32, prefer_io : Win32cr::Foundation::BOOL) : Win32cr::Foundation::HANDLE
     {% if !flag?(:docs) %}
-    C.SetTimerQueueTimer(timer_queue, callback, parameter, due_time, period, prefer_io)
+    Win32cr::LibCBridge.call C.SetTimerQueueTimer(timer_queue, callback, parameter, due_time, period, prefer_io), "kernel32.dll"
     {% end %}
   end
 
   def cancelTimerQueueTimer(timer_queue : Win32cr::Foundation::HANDLE, timer : Win32cr::Foundation::HANDLE) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.CancelTimerQueueTimer(timer_queue, timer)
+    Win32cr::LibCBridge.call C.CancelTimerQueueTimer(timer_queue, timer), "kernel32.dll"
     {% end %}
   end
 
   def createPrivateNamespaceA(lpPrivateNamespaceAttributes : Win32cr::Security::SECURITY_ATTRIBUTES*, lpBoundaryDescriptor : Void*, lpAliasPrefix : Win32cr::Foundation::PSTR) : Win32cr::Foundation::HANDLE
     {% if !flag?(:docs) %}
-    C.CreatePrivateNamespaceA(lpPrivateNamespaceAttributes, lpBoundaryDescriptor, lpAliasPrefix)
+    Win32cr::LibCBridge.call C.CreatePrivateNamespaceA(lpPrivateNamespaceAttributes, lpBoundaryDescriptor, lpAliasPrefix), "kernel32.dll"
     {% end %}
   end
 
   def openPrivateNamespaceA(lpBoundaryDescriptor : Void*, lpAliasPrefix : Win32cr::Foundation::PSTR) : Win32cr::Foundation::HANDLE
     {% if !flag?(:docs) %}
-    C.OpenPrivateNamespaceA(lpBoundaryDescriptor, lpAliasPrefix)
+    Win32cr::LibCBridge.call C.OpenPrivateNamespaceA(lpBoundaryDescriptor, lpAliasPrefix), "kernel32.dll"
     {% end %}
   end
 
   def createBoundaryDescriptorA(name : Win32cr::Foundation::PSTR, flags : UInt32) : Win32cr::Foundation::HANDLE
     {% if !flag?(:docs) %}
-    C.CreateBoundaryDescriptorA(name, flags)
+    Win32cr::LibCBridge.call C.CreateBoundaryDescriptorA(name, flags), "kernel32.dll"
     {% end %}
   end
 
   def addIntegrityLabelToBoundaryDescriptor(boundary_descriptor : Win32cr::Foundation::HANDLE*, integrity_label : Win32cr::Security::PSID) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.AddIntegrityLabelToBoundaryDescriptor(boundary_descriptor, integrity_label)
+    Win32cr::LibCBridge.call C.AddIntegrityLabelToBoundaryDescriptor(boundary_descriptor, integrity_label), "kernel32.dll"
     {% end %}
   end
 
   def getActiveProcessorGroupCount : UInt16
     {% if !flag?(:docs) %}
-    C.GetActiveProcessorGroupCount
+    Win32cr::LibCBridge.call C.GetActiveProcessorGroupCount, "kernel32.dll"
     {% end %}
   end
 
   def getMaximumProcessorGroupCount : UInt16
     {% if !flag?(:docs) %}
-    C.GetMaximumProcessorGroupCount
+    Win32cr::LibCBridge.call C.GetMaximumProcessorGroupCount, "kernel32.dll"
     {% end %}
   end
 
   def getActiveProcessorCount(group_number : UInt16) : UInt32
     {% if !flag?(:docs) %}
-    C.GetActiveProcessorCount(group_number)
+    Win32cr::LibCBridge.call C.GetActiveProcessorCount(group_number), "kernel32.dll"
     {% end %}
   end
 
   def getMaximumProcessorCount(group_number : UInt16) : UInt32
     {% if !flag?(:docs) %}
-    C.GetMaximumProcessorCount(group_number)
+    Win32cr::LibCBridge.call C.GetMaximumProcessorCount(group_number), "kernel32.dll"
     {% end %}
   end
 
   def getNumaProcessorNode(processor : UInt8, node_number : UInt8*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetNumaProcessorNode(processor, node_number)
+    Win32cr::LibCBridge.call C.GetNumaProcessorNode(processor, node_number), "kernel32.dll"
     {% end %}
   end
 
   def getNumaNodeNumberFromHandle(hFile : Win32cr::Foundation::HANDLE, node_number : UInt16*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetNumaNodeNumberFromHandle(hFile, node_number)
+    Win32cr::LibCBridge.call C.GetNumaNodeNumberFromHandle(hFile, node_number), "kernel32.dll"
     {% end %}
   end
 
   def getNumaProcessorNodeEx(processor : Win32cr::System::Kernel::PROCESSOR_NUMBER*, node_number : UInt16*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetNumaProcessorNodeEx(processor, node_number)
+    Win32cr::LibCBridge.call C.GetNumaProcessorNodeEx(processor, node_number), "kernel32.dll"
     {% end %}
   end
 
   def getNumaNodeProcessorMask(node : UInt8, processor_mask : UInt64*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetNumaNodeProcessorMask(node, processor_mask)
+    Win32cr::LibCBridge.call C.GetNumaNodeProcessorMask(node, processor_mask), "kernel32.dll"
     {% end %}
   end
 
   def getNumaAvailableMemoryNode(node : UInt8, available_bytes : UInt64*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetNumaAvailableMemoryNode(node, available_bytes)
+    Win32cr::LibCBridge.call C.GetNumaAvailableMemoryNode(node, available_bytes), "kernel32.dll"
     {% end %}
   end
 
   def getNumaAvailableMemoryNodeEx(node : UInt16, available_bytes : UInt64*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetNumaAvailableMemoryNodeEx(node, available_bytes)
+    Win32cr::LibCBridge.call C.GetNumaAvailableMemoryNodeEx(node, available_bytes), "kernel32.dll"
     {% end %}
   end
 
   def getNumaProximityNode(proximity_id : UInt32, node_number : UInt8*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetNumaProximityNode(proximity_id, node_number)
+    Win32cr::LibCBridge.call C.GetNumaProximityNode(proximity_id, node_number), "kernel32.dll"
     {% end %}
   end
 
   @[Link("kernel32")]
+  @[Link("synchronization")]
   @[Link("advapi32")]
   @[Link("avrt")]
   @[Link("rtworkq")]
@@ -4021,8 +4023,7 @@ module Win32cr::System::Threading
     # :nodoc:
     fun IsWow64Process(hProcess : Win32cr::Foundation::HANDLE, wow64_process : Win32cr::Foundation::BOOL*) : Win32cr::Foundation::BOOL
 
-    # :nodoc:
-    fun Wow64SetThreadDefaultGuestMachine(machine : UInt16) : UInt16
+    # Wow64SetThreadDefaultGuestMachine is loaded from api-ms-win-core-wow64-l1-1-1.dll at runtime; there is no import library for it.
 
     # :nodoc:
     fun IsWow64Process2(hProcess : Win32cr::Foundation::HANDLE, pProcessMachine : Win32cr::System::SystemInformation::IMAGE_FILE_MACHINE*, pNativeMachine : Win32cr::System::SystemInformation::IMAGE_FILE_MACHINE*) : Win32cr::Foundation::BOOL

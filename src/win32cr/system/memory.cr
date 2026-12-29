@@ -481,13 +481,13 @@ module Win32cr::System::Memory
 
   def heapCreate(flOptions : Win32cr::System::Memory::HEAP_FLAGS, dwInitialSize : LibC::UIntPtrT, dwMaximumSize : LibC::UIntPtrT) : Win32cr::Foundation::HANDLE
     {% if !flag?(:docs) %}
-    C.HeapCreate(flOptions, dwInitialSize, dwMaximumSize)
+    Win32cr::LibCBridge.call C.HeapCreate(flOptions, dwInitialSize, dwMaximumSize), "kernel32.dll"
     {% end %}
   end
 
   def heapDestroy(hHeap : Win32cr::Foundation::HANDLE) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.HeapDestroy(hHeap)
+    Win32cr::LibCBridge.call C.HeapDestroy(hHeap), "kernel32.dll"
     {% end %}
   end
 
@@ -514,7 +514,7 @@ module Win32cr::System::Memory
 
   def heapSize(hHeap : Win32cr::Foundation::HANDLE, dwFlags : Win32cr::System::Memory::HEAP_FLAGS, lpMem : Void*) : LibC::UIntPtrT
     {% if !flag?(:docs) %}
-    C.HeapSize(hHeap, dwFlags, lpMem)
+    Win32cr::LibCBridge.call C.HeapSize(hHeap, dwFlags, lpMem), "kernel32.dll"
     {% end %}
   end
 
@@ -527,55 +527,55 @@ module Win32cr::System::Memory
 
   def heapCompact(hHeap : Win32cr::Foundation::HANDLE, dwFlags : Win32cr::System::Memory::HEAP_FLAGS) : LibC::UIntPtrT
     {% if !flag?(:docs) %}
-    C.HeapCompact(hHeap, dwFlags)
+    Win32cr::LibCBridge.call C.HeapCompact(hHeap, dwFlags), "kernel32.dll"
     {% end %}
   end
 
   def heapSetInformation(heap_handle : Win32cr::Foundation::HANDLE, heap_information_class : Win32cr::System::Memory::HEAP_INFORMATION_CLASS, heap_information : Void*, heap_information_length : LibC::UIntPtrT) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.HeapSetInformation(heap_handle, heap_information_class, heap_information, heap_information_length)
+    Win32cr::LibCBridge.call C.HeapSetInformation(heap_handle, heap_information_class, heap_information, heap_information_length), "kernel32.dll"
     {% end %}
   end
 
   def heapValidate(hHeap : Win32cr::Foundation::HANDLE, dwFlags : Win32cr::System::Memory::HEAP_FLAGS, lpMem : Void*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.HeapValidate(hHeap, dwFlags, lpMem)
+    Win32cr::LibCBridge.call C.HeapValidate(hHeap, dwFlags, lpMem), "kernel32.dll"
     {% end %}
   end
 
   def heapSummary(hHeap : Win32cr::Foundation::HANDLE, dwFlags : UInt32, lpSummary : Win32cr::System::Memory::HEAP_SUMMARY*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.HeapSummary(hHeap, dwFlags, lpSummary)
+    Win32cr::LibCBridge.call C.HeapSummary(hHeap, dwFlags, lpSummary), "kernel32.dll"
     {% end %}
   end
 
   def getProcessHeaps(number_of_heaps : UInt32, process_heaps : Win32cr::Foundation::HANDLE*) : UInt32
     {% if !flag?(:docs) %}
-    C.GetProcessHeaps(number_of_heaps, process_heaps)
+    Win32cr::LibCBridge.call C.GetProcessHeaps(number_of_heaps, process_heaps), "kernel32.dll"
     {% end %}
   end
 
   def heapLock(hHeap : Win32cr::Foundation::HANDLE) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.HeapLock(hHeap)
+    Win32cr::LibCBridge.call C.HeapLock(hHeap), "kernel32.dll"
     {% end %}
   end
 
   def heapUnlock(hHeap : Win32cr::Foundation::HANDLE) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.HeapUnlock(hHeap)
+    Win32cr::LibCBridge.call C.HeapUnlock(hHeap), "kernel32.dll"
     {% end %}
   end
 
   def heapWalk(hHeap : Win32cr::Foundation::HANDLE, lpEntry : Win32cr::System::Memory::PROCESS_HEAP_ENTRY*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.HeapWalk(hHeap, lpEntry)
+    Win32cr::LibCBridge.call C.HeapWalk(hHeap, lpEntry), "kernel32.dll"
     {% end %}
   end
 
   def heapQueryInformation(heap_handle : Win32cr::Foundation::HANDLE, heap_information_class : Win32cr::System::Memory::HEAP_INFORMATION_CLASS, heap_information : Void*, heap_information_length : LibC::UIntPtrT, return_length : LibC::UIntPtrT*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.HeapQueryInformation(heap_handle, heap_information_class, heap_information, heap_information_length, return_length)
+    Win32cr::LibCBridge.call C.HeapQueryInformation(heap_handle, heap_information_class, heap_information, heap_information_length, return_length), "kernel32.dll"
     {% end %}
   end
 
@@ -609,31 +609,31 @@ module Win32cr::System::Memory
 
   def virtualAllocEx(hProcess : Win32cr::Foundation::HANDLE, lpAddress : Void*, dwSize : LibC::UIntPtrT, flAllocationType : Win32cr::System::Memory::VIRTUAL_ALLOCATION_TYPE, flProtect : Win32cr::System::Memory::PAGE_PROTECTION_FLAGS) : Void*
     {% if !flag?(:docs) %}
-    C.VirtualAllocEx(hProcess, lpAddress, dwSize, flAllocationType, flProtect)
+    Win32cr::LibCBridge.call C.VirtualAllocEx(hProcess, lpAddress, dwSize, flAllocationType, flProtect), "kernel32.dll"
     {% end %}
   end
 
   def virtualProtectEx(hProcess : Win32cr::Foundation::HANDLE, lpAddress : Void*, dwSize : LibC::UIntPtrT, flNewProtect : Win32cr::System::Memory::PAGE_PROTECTION_FLAGS, lpflOldProtect : Win32cr::System::Memory::PAGE_PROTECTION_FLAGS*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.VirtualProtectEx(hProcess, lpAddress, dwSize, flNewProtect, lpflOldProtect)
+    Win32cr::LibCBridge.call C.VirtualProtectEx(hProcess, lpAddress, dwSize, flNewProtect, lpflOldProtect), "kernel32.dll"
     {% end %}
   end
 
   def virtualQueryEx(hProcess : Win32cr::Foundation::HANDLE, lpAddress : Void*, lpBuffer : Win32cr::System::Memory::MEMORY_BASIC_INFORMATION*, dwLength : LibC::UIntPtrT) : LibC::UIntPtrT
     {% if !flag?(:docs) %}
-    C.VirtualQueryEx(hProcess, lpAddress, lpBuffer, dwLength)
+    Win32cr::LibCBridge.call C.VirtualQueryEx(hProcess, lpAddress, lpBuffer, dwLength), "kernel32.dll"
     {% end %}
   end
 
   def createFileMappingW(hFile : Win32cr::Foundation::HANDLE, lpFileMappingAttributes : Win32cr::Security::SECURITY_ATTRIBUTES*, flProtect : Win32cr::System::Memory::PAGE_PROTECTION_FLAGS, dwMaximumSizeHigh : UInt32, dwMaximumSizeLow : UInt32, lpName : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::HANDLE
     {% if !flag?(:docs) %}
-    C.CreateFileMappingW(hFile, lpFileMappingAttributes, flProtect, dwMaximumSizeHigh, dwMaximumSizeLow, lpName)
+    Win32cr::LibCBridge.call C.CreateFileMappingW(hFile, lpFileMappingAttributes, flProtect, dwMaximumSizeHigh, dwMaximumSizeLow, lpName), "kernel32.dll"
     {% end %}
   end
 
   def openFileMappingW(dwDesiredAccess : UInt32, bInheritHandle : Win32cr::Foundation::BOOL, lpName : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::HANDLE
     {% if !flag?(:docs) %}
-    C.OpenFileMappingW(dwDesiredAccess, bInheritHandle, lpName)
+    Win32cr::LibCBridge.call C.OpenFileMappingW(dwDesiredAccess, bInheritHandle, lpName), "kernel32.dll"
     {% end %}
   end
 
@@ -646,19 +646,19 @@ module Win32cr::System::Memory
 
   def mapViewOfFileEx(hFileMappingObject : Win32cr::Foundation::HANDLE, dwDesiredAccess : Win32cr::System::Memory::FILE_MAP, dwFileOffsetHigh : UInt32, dwFileOffsetLow : UInt32, dwNumberOfBytesToMap : LibC::UIntPtrT, lpBaseAddress : Void*) : Win32cr::System::Memory::MEMORY_MAPPED_VIEW_ADDRESS
     {% if !flag?(:docs) %}
-    C.MapViewOfFileEx(hFileMappingObject, dwDesiredAccess, dwFileOffsetHigh, dwFileOffsetLow, dwNumberOfBytesToMap, lpBaseAddress)
+    Win32cr::LibCBridge.call C.MapViewOfFileEx(hFileMappingObject, dwDesiredAccess, dwFileOffsetHigh, dwFileOffsetLow, dwNumberOfBytesToMap, lpBaseAddress), "kernel32.dll"
     {% end %}
   end
 
   def virtualFreeEx(hProcess : Win32cr::Foundation::HANDLE, lpAddress : Void*, dwSize : LibC::UIntPtrT, dwFreeType : Win32cr::System::Memory::VIRTUAL_FREE_TYPE) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.VirtualFreeEx(hProcess, lpAddress, dwSize, dwFreeType)
+    Win32cr::LibCBridge.call C.VirtualFreeEx(hProcess, lpAddress, dwSize, dwFreeType), "kernel32.dll"
     {% end %}
   end
 
   def flushViewOfFile(lpBaseAddress : Void*, dwNumberOfBytesToFlush : LibC::UIntPtrT) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.FlushViewOfFile(lpBaseAddress, dwNumberOfBytesToFlush)
+    Win32cr::LibCBridge.call C.FlushViewOfFile(lpBaseAddress, dwNumberOfBytesToFlush), "kernel32.dll"
     {% end %}
   end
 
@@ -671,403 +671,425 @@ module Win32cr::System::Memory
 
   def getLargePageMinimum : LibC::UIntPtrT
     {% if !flag?(:docs) %}
-    C.GetLargePageMinimum
+    Win32cr::LibCBridge.call C.GetLargePageMinimum, "kernel32.dll"
     {% end %}
   end
 
   def getProcessWorkingSetSizeEx(hProcess : Win32cr::Foundation::HANDLE, lpMinimumWorkingSetSize : LibC::UIntPtrT*, lpMaximumWorkingSetSize : LibC::UIntPtrT*, flags : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetProcessWorkingSetSizeEx(hProcess, lpMinimumWorkingSetSize, lpMaximumWorkingSetSize, flags)
+    Win32cr::LibCBridge.call C.GetProcessWorkingSetSizeEx(hProcess, lpMinimumWorkingSetSize, lpMaximumWorkingSetSize, flags), "kernel32.dll"
     {% end %}
   end
 
   def setProcessWorkingSetSizeEx(hProcess : Win32cr::Foundation::HANDLE, dwMinimumWorkingSetSize : LibC::UIntPtrT, dwMaximumWorkingSetSize : LibC::UIntPtrT, flags : Win32cr::System::Memory::SETPROCESSWORKINGSETSIZEEX_FLAGS) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetProcessWorkingSetSizeEx(hProcess, dwMinimumWorkingSetSize, dwMaximumWorkingSetSize, flags)
+    Win32cr::LibCBridge.call C.SetProcessWorkingSetSizeEx(hProcess, dwMinimumWorkingSetSize, dwMaximumWorkingSetSize, flags), "kernel32.dll"
     {% end %}
   end
 
   def virtualLock(lpAddress : Void*, dwSize : LibC::UIntPtrT) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.VirtualLock(lpAddress, dwSize)
+    Win32cr::LibCBridge.call C.VirtualLock(lpAddress, dwSize), "kernel32.dll"
     {% end %}
   end
 
   def virtualUnlock(lpAddress : Void*, dwSize : LibC::UIntPtrT) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.VirtualUnlock(lpAddress, dwSize)
+    Win32cr::LibCBridge.call C.VirtualUnlock(lpAddress, dwSize), "kernel32.dll"
     {% end %}
   end
 
   def getWriteWatch(dwFlags : UInt32, lpBaseAddress : Void*, dwRegionSize : LibC::UIntPtrT, lpAddresses : Void**, lpdwCount : LibC::UIntPtrT*, lpdwGranularity : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.GetWriteWatch(dwFlags, lpBaseAddress, dwRegionSize, lpAddresses, lpdwCount, lpdwGranularity)
+    Win32cr::LibCBridge.call C.GetWriteWatch(dwFlags, lpBaseAddress, dwRegionSize, lpAddresses, lpdwCount, lpdwGranularity), "kernel32.dll"
     {% end %}
   end
 
   def resetWriteWatch(lpBaseAddress : Void*, dwRegionSize : LibC::UIntPtrT) : UInt32
     {% if !flag?(:docs) %}
-    C.ResetWriteWatch(lpBaseAddress, dwRegionSize)
+    Win32cr::LibCBridge.call C.ResetWriteWatch(lpBaseAddress, dwRegionSize), "kernel32.dll"
     {% end %}
   end
 
   def createMemoryResourceNotification(notification_type : Win32cr::System::Memory::MEMORY_RESOURCE_NOTIFICATION_TYPE) : Win32cr::Foundation::HANDLE
     {% if !flag?(:docs) %}
-    C.CreateMemoryResourceNotification(notification_type)
+    Win32cr::LibCBridge.call C.CreateMemoryResourceNotification(notification_type), "kernel32.dll"
     {% end %}
   end
 
   def queryMemoryResourceNotification(resource_notification_handle : Win32cr::Foundation::HANDLE, resource_state : Win32cr::Foundation::BOOL*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.QueryMemoryResourceNotification(resource_notification_handle, resource_state)
+    Win32cr::LibCBridge.call C.QueryMemoryResourceNotification(resource_notification_handle, resource_state), "kernel32.dll"
     {% end %}
   end
 
   def getSystemFileCacheSize(lpMinimumFileCacheSize : LibC::UIntPtrT*, lpMaximumFileCacheSize : LibC::UIntPtrT*, lpFlags : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetSystemFileCacheSize(lpMinimumFileCacheSize, lpMaximumFileCacheSize, lpFlags)
+    Win32cr::LibCBridge.call C.GetSystemFileCacheSize(lpMinimumFileCacheSize, lpMaximumFileCacheSize, lpFlags), "kernel32.dll"
     {% end %}
   end
 
   def setSystemFileCacheSize(minimum_file_cache_size : LibC::UIntPtrT, maximum_file_cache_size : LibC::UIntPtrT, flags : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetSystemFileCacheSize(minimum_file_cache_size, maximum_file_cache_size, flags)
+    Win32cr::LibCBridge.call C.SetSystemFileCacheSize(minimum_file_cache_size, maximum_file_cache_size, flags), "kernel32.dll"
     {% end %}
   end
 
   def createFileMappingNumaW(hFile : Win32cr::Foundation::HANDLE, lpFileMappingAttributes : Win32cr::Security::SECURITY_ATTRIBUTES*, flProtect : Win32cr::System::Memory::PAGE_PROTECTION_FLAGS, dwMaximumSizeHigh : UInt32, dwMaximumSizeLow : UInt32, lpName : Win32cr::Foundation::PWSTR, nndPreferred : UInt32) : Win32cr::Foundation::HANDLE
     {% if !flag?(:docs) %}
-    C.CreateFileMappingNumaW(hFile, lpFileMappingAttributes, flProtect, dwMaximumSizeHigh, dwMaximumSizeLow, lpName, nndPreferred)
+    Win32cr::LibCBridge.call C.CreateFileMappingNumaW(hFile, lpFileMappingAttributes, flProtect, dwMaximumSizeHigh, dwMaximumSizeLow, lpName, nndPreferred), "kernel32.dll"
     {% end %}
   end
 
   def prefetchVirtualMemory(hProcess : Win32cr::Foundation::HANDLE, number_of_entries : LibC::UIntPtrT, virtual_addresses : Win32cr::System::Memory::WIN32_MEMORY_RANGE_ENTRY*, flags : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.PrefetchVirtualMemory(hProcess, number_of_entries, virtual_addresses, flags)
+    Win32cr::LibCBridge.call C.PrefetchVirtualMemory(hProcess, number_of_entries, virtual_addresses, flags), "kernel32.dll"
     {% end %}
   end
 
   def createFileMappingFromApp(hFile : Win32cr::Foundation::HANDLE, security_attributes : Win32cr::Security::SECURITY_ATTRIBUTES*, page_protection : Win32cr::System::Memory::PAGE_PROTECTION_FLAGS, maximum_size : UInt64, name : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::HANDLE
     {% if !flag?(:docs) %}
-    C.CreateFileMappingFromApp(hFile, security_attributes, page_protection, maximum_size, name)
+    Win32cr::LibCBridge.call C.CreateFileMappingFromApp(hFile, security_attributes, page_protection, maximum_size, name), "kernel32.dll"
     {% end %}
   end
 
   def mapViewOfFileFromApp(hFileMappingObject : Win32cr::Foundation::HANDLE, desired_access : Win32cr::System::Memory::FILE_MAP, file_offset : UInt64, number_of_bytes_to_map : LibC::UIntPtrT) : Win32cr::System::Memory::MEMORY_MAPPED_VIEW_ADDRESS
     {% if !flag?(:docs) %}
-    C.MapViewOfFileFromApp(hFileMappingObject, desired_access, file_offset, number_of_bytes_to_map)
+    Win32cr::LibCBridge.call C.MapViewOfFileFromApp(hFileMappingObject, desired_access, file_offset, number_of_bytes_to_map), "kernel32.dll"
     {% end %}
   end
 
   def unmapViewOfFileEx(base_address : Win32cr::System::Memory::MEMORY_MAPPED_VIEW_ADDRESS, unmap_flags : Win32cr::System::Memory::UNMAP_VIEW_OF_FILE_FLAGS) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.UnmapViewOfFileEx(base_address, unmap_flags)
+    Win32cr::LibCBridge.call C.UnmapViewOfFileEx(base_address, unmap_flags), "kernel32.dll"
     {% end %}
   end
 
   def allocateUserPhysicalPages(hProcess : Win32cr::Foundation::HANDLE, number_of_pages : LibC::UIntPtrT*, page_array : LibC::UIntPtrT*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.AllocateUserPhysicalPages(hProcess, number_of_pages, page_array)
+    Win32cr::LibCBridge.call C.AllocateUserPhysicalPages(hProcess, number_of_pages, page_array), "kernel32.dll"
     {% end %}
   end
 
   def freeUserPhysicalPages(hProcess : Win32cr::Foundation::HANDLE, number_of_pages : LibC::UIntPtrT*, page_array : LibC::UIntPtrT*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.FreeUserPhysicalPages(hProcess, number_of_pages, page_array)
+    Win32cr::LibCBridge.call C.FreeUserPhysicalPages(hProcess, number_of_pages, page_array), "kernel32.dll"
     {% end %}
   end
 
   def mapUserPhysicalPages(virtual_address : Void*, number_of_pages : LibC::UIntPtrT, page_array : LibC::UIntPtrT*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.MapUserPhysicalPages(virtual_address, number_of_pages, page_array)
+    Win32cr::LibCBridge.call C.MapUserPhysicalPages(virtual_address, number_of_pages, page_array), "kernel32.dll"
     {% end %}
   end
 
   def allocateUserPhysicalPagesNuma(hProcess : Win32cr::Foundation::HANDLE, number_of_pages : LibC::UIntPtrT*, page_array : LibC::UIntPtrT*, nndPreferred : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.AllocateUserPhysicalPagesNuma(hProcess, number_of_pages, page_array, nndPreferred)
+    Win32cr::LibCBridge.call C.AllocateUserPhysicalPagesNuma(hProcess, number_of_pages, page_array, nndPreferred), "kernel32.dll"
     {% end %}
   end
 
   def virtualAllocExNuma(hProcess : Win32cr::Foundation::HANDLE, lpAddress : Void*, dwSize : LibC::UIntPtrT, flAllocationType : Win32cr::System::Memory::VIRTUAL_ALLOCATION_TYPE, flProtect : UInt32, nndPreferred : UInt32) : Void*
     {% if !flag?(:docs) %}
-    C.VirtualAllocExNuma(hProcess, lpAddress, dwSize, flAllocationType, flProtect, nndPreferred)
+    Win32cr::LibCBridge.call C.VirtualAllocExNuma(hProcess, lpAddress, dwSize, flAllocationType, flProtect, nndPreferred), "kernel32.dll"
     {% end %}
   end
 
   def getMemoryErrorHandlingCapabilities(capabilities : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetMemoryErrorHandlingCapabilities(capabilities)
+    Win32cr::LibCBridge.call C.GetMemoryErrorHandlingCapabilities(capabilities), "kernel32.dll"
     {% end %}
   end
 
   def registerBadMemoryNotification(callback : Win32cr::System::Memory::PBAD_MEMORY_CALLBACK_ROUTINE) : Void*
     {% if !flag?(:docs) %}
-    C.RegisterBadMemoryNotification(callback)
+    Win32cr::LibCBridge.call C.RegisterBadMemoryNotification(callback), "kernel32.dll"
     {% end %}
   end
 
   def unregisterBadMemoryNotification(registration_handle : Void*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.UnregisterBadMemoryNotification(registration_handle)
+    Win32cr::LibCBridge.call C.UnregisterBadMemoryNotification(registration_handle), "kernel32.dll"
     {% end %}
   end
 
   def offerVirtualMemory(virtual_address : Void*, size : LibC::UIntPtrT, priority : Win32cr::System::Memory::OFFER_PRIORITY) : UInt32
     {% if !flag?(:docs) %}
-    C.OfferVirtualMemory(virtual_address, size, priority)
+    Win32cr::LibCBridge.call C.OfferVirtualMemory(virtual_address, size, priority), "kernel32.dll"
     {% end %}
   end
 
   def reclaimVirtualMemory(virtual_address : Void*, size : LibC::UIntPtrT) : UInt32
     {% if !flag?(:docs) %}
-    C.ReclaimVirtualMemory(virtual_address, size)
+    Win32cr::LibCBridge.call C.ReclaimVirtualMemory(virtual_address, size), "kernel32.dll"
     {% end %}
   end
 
   def discardVirtualMemory(virtual_address : Void*, size : LibC::UIntPtrT) : UInt32
     {% if !flag?(:docs) %}
-    C.DiscardVirtualMemory(virtual_address, size)
+    Win32cr::LibCBridge.call C.DiscardVirtualMemory(virtual_address, size), "kernel32.dll"
     {% end %}
   end
 
+  # Loaded from `api-ms-win-core-memory-l1-1-3.dll` at runtime: there is no import library for it.
   def setProcessValidCallTargets(hProcess : Win32cr::Foundation::HANDLE, virtual_address : Void*, region_size : LibC::UIntPtrT, number_of_offsets : UInt32, offset_information : Win32cr::System::Memory::CFG_CALL_TARGET_INFO*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetProcessValidCallTargets(hProcess, virtual_address, region_size, number_of_offsets, offset_information)
+    Win32cr::LibCBridge.call C.SetProcessValidCallTargets(hProcess, virtual_address, region_size, number_of_offsets, offset_information), "api-ms-win-core-memory-l1-1-3.dll", link: false
     {% end %}
   end
 
+  # Loaded from `api-ms-win-core-memory-l1-1-7.dll` at runtime: there is no import library for it.
   def setProcessValidCallTargetsForMappedView(process : Win32cr::Foundation::HANDLE, virtual_address : Void*, region_size : LibC::UIntPtrT, number_of_offsets : UInt32, offset_information : Win32cr::System::Memory::CFG_CALL_TARGET_INFO*, section : Win32cr::Foundation::HANDLE, expected_file_offset : UInt64) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetProcessValidCallTargetsForMappedView(process, virtual_address, region_size, number_of_offsets, offset_information, section, expected_file_offset)
+    Win32cr::LibCBridge.call C.SetProcessValidCallTargetsForMappedView(process, virtual_address, region_size, number_of_offsets, offset_information, section, expected_file_offset), "api-ms-win-core-memory-l1-1-7.dll", link: false
     {% end %}
   end
 
+  # Loaded from `api-ms-win-core-memory-l1-1-3.dll` at runtime: there is no import library for it.
   def virtualAllocFromApp(base_address : Void*, size : LibC::UIntPtrT, allocation_type : Win32cr::System::Memory::VIRTUAL_ALLOCATION_TYPE, protection : UInt32) : Void*
     {% if !flag?(:docs) %}
-    C.VirtualAllocFromApp(base_address, size, allocation_type, protection)
+    Win32cr::LibCBridge.call C.VirtualAllocFromApp(base_address, size, allocation_type, protection), "api-ms-win-core-memory-l1-1-3.dll", link: false
     {% end %}
   end
 
+  # Loaded from `api-ms-win-core-memory-l1-1-3.dll` at runtime: there is no import library for it.
   def virtualProtectFromApp(address : Void*, size : LibC::UIntPtrT, new_protection : UInt32, old_protection : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.VirtualProtectFromApp(address, size, new_protection, old_protection)
+    Win32cr::LibCBridge.call C.VirtualProtectFromApp(address, size, new_protection, old_protection), "api-ms-win-core-memory-l1-1-3.dll", link: false
     {% end %}
   end
 
+  # Loaded from `api-ms-win-core-memory-l1-1-3.dll` at runtime: there is no import library for it.
   def openFileMappingFromApp(desired_access : UInt32, inherit_handle : Win32cr::Foundation::BOOL, name : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::HANDLE
     {% if !flag?(:docs) %}
-    C.OpenFileMappingFromApp(desired_access, inherit_handle, name)
+    Win32cr::LibCBridge.call C.OpenFileMappingFromApp(desired_access, inherit_handle, name), "api-ms-win-core-memory-l1-1-3.dll", link: false
     {% end %}
   end
 
+  # Loaded from `api-ms-win-core-memory-l1-1-4.dll` at runtime: there is no import library for it.
   def queryVirtualMemoryInformation(process : Win32cr::Foundation::HANDLE, virtual_address : Void*, memory_information_class : Win32cr::System::Memory::WIN32_MEMORY_INFORMATION_CLASS, memory_information : Void*, memory_information_size : LibC::UIntPtrT, return_size : LibC::UIntPtrT*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.QueryVirtualMemoryInformation(process, virtual_address, memory_information_class, memory_information, memory_information_size, return_size)
+    Win32cr::LibCBridge.call C.QueryVirtualMemoryInformation(process, virtual_address, memory_information_class, memory_information, memory_information_size, return_size), "api-ms-win-core-memory-l1-1-4.dll", link: false
     {% end %}
   end
 
+  # Loaded from `api-ms-win-core-memory-l1-1-5.dll` at runtime: there is no import library for it.
   def mapViewOfFileNuma2(file_mapping_handle : Win32cr::Foundation::HANDLE, process_handle : Win32cr::Foundation::HANDLE, offset : UInt64, base_address : Void*, view_size : LibC::UIntPtrT, allocation_type : UInt32, page_protection : UInt32, preferred_node : UInt32) : Win32cr::System::Memory::MEMORY_MAPPED_VIEW_ADDRESS
     {% if !flag?(:docs) %}
-    C.MapViewOfFileNuma2(file_mapping_handle, process_handle, offset, base_address, view_size, allocation_type, page_protection, preferred_node)
+    Win32cr::LibCBridge.call C.MapViewOfFileNuma2(file_mapping_handle, process_handle, offset, base_address, view_size, allocation_type, page_protection, preferred_node), "api-ms-win-core-memory-l1-1-5.dll", link: false
     {% end %}
   end
 
+  # Loaded from `api-ms-win-core-memory-l1-1-5.dll` at runtime: there is no import library for it.
   def unmapViewOfFile2(process : Win32cr::Foundation::HANDLE, base_address : Win32cr::System::Memory::MEMORY_MAPPED_VIEW_ADDRESS, unmap_flags : Win32cr::System::Memory::UNMAP_VIEW_OF_FILE_FLAGS) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.UnmapViewOfFile2(process, base_address, unmap_flags)
+    Win32cr::LibCBridge.call C.UnmapViewOfFile2(process, base_address, unmap_flags), "api-ms-win-core-memory-l1-1-5.dll", link: false
     {% end %}
   end
 
+  # Loaded from `api-ms-win-core-memory-l1-1-5.dll` at runtime: there is no import library for it.
   def virtualUnlockEx(process : Win32cr::Foundation::HANDLE, address : Void*, size : LibC::UIntPtrT) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.VirtualUnlockEx(process, address, size)
+    Win32cr::LibCBridge.call C.VirtualUnlockEx(process, address, size), "api-ms-win-core-memory-l1-1-5.dll", link: false
     {% end %}
   end
 
+  # Loaded from `api-ms-win-core-memory-l1-1-6.dll` at runtime: there is no import library for it.
   def virtualAlloc2(process : Win32cr::Foundation::HANDLE, base_address : Void*, size : LibC::UIntPtrT, allocation_type : Win32cr::System::Memory::VIRTUAL_ALLOCATION_TYPE, page_protection : UInt32, extended_parameters : Win32cr::System::Memory::MEM_EXTENDED_PARAMETER*, parameter_count : UInt32) : Void*
     {% if !flag?(:docs) %}
-    C.VirtualAlloc2(process, base_address, size, allocation_type, page_protection, extended_parameters, parameter_count)
+    Win32cr::LibCBridge.call C.VirtualAlloc2(process, base_address, size, allocation_type, page_protection, extended_parameters, parameter_count), "api-ms-win-core-memory-l1-1-6.dll", link: false
     {% end %}
   end
 
+  # Loaded from `api-ms-win-core-memory-l1-1-6.dll` at runtime: there is no import library for it.
   def mapViewOfFile3(file_mapping : Win32cr::Foundation::HANDLE, process : Win32cr::Foundation::HANDLE, base_address : Void*, offset : UInt64, view_size : LibC::UIntPtrT, allocation_type : Win32cr::System::Memory::VIRTUAL_ALLOCATION_TYPE, page_protection : UInt32, extended_parameters : Win32cr::System::Memory::MEM_EXTENDED_PARAMETER*, parameter_count : UInt32) : Win32cr::System::Memory::MEMORY_MAPPED_VIEW_ADDRESS
     {% if !flag?(:docs) %}
-    C.MapViewOfFile3(file_mapping, process, base_address, offset, view_size, allocation_type, page_protection, extended_parameters, parameter_count)
+    Win32cr::LibCBridge.call C.MapViewOfFile3(file_mapping, process, base_address, offset, view_size, allocation_type, page_protection, extended_parameters, parameter_count), "api-ms-win-core-memory-l1-1-6.dll", link: false
     {% end %}
   end
 
+  # Loaded from `api-ms-win-core-memory-l1-1-6.dll` at runtime: there is no import library for it.
   def virtualAlloc2FromApp(process : Win32cr::Foundation::HANDLE, base_address : Void*, size : LibC::UIntPtrT, allocation_type : Win32cr::System::Memory::VIRTUAL_ALLOCATION_TYPE, page_protection : UInt32, extended_parameters : Win32cr::System::Memory::MEM_EXTENDED_PARAMETER*, parameter_count : UInt32) : Void*
     {% if !flag?(:docs) %}
-    C.VirtualAlloc2FromApp(process, base_address, size, allocation_type, page_protection, extended_parameters, parameter_count)
+    Win32cr::LibCBridge.call C.VirtualAlloc2FromApp(process, base_address, size, allocation_type, page_protection, extended_parameters, parameter_count), "api-ms-win-core-memory-l1-1-6.dll", link: false
     {% end %}
   end
 
+  # Loaded from `api-ms-win-core-memory-l1-1-6.dll` at runtime: there is no import library for it.
   def mapViewOfFile3FromApp(file_mapping : Win32cr::Foundation::HANDLE, process : Win32cr::Foundation::HANDLE, base_address : Void*, offset : UInt64, view_size : LibC::UIntPtrT, allocation_type : Win32cr::System::Memory::VIRTUAL_ALLOCATION_TYPE, page_protection : UInt32, extended_parameters : Win32cr::System::Memory::MEM_EXTENDED_PARAMETER*, parameter_count : UInt32) : Win32cr::System::Memory::MEMORY_MAPPED_VIEW_ADDRESS
     {% if !flag?(:docs) %}
-    C.MapViewOfFile3FromApp(file_mapping, process, base_address, offset, view_size, allocation_type, page_protection, extended_parameters, parameter_count)
+    Win32cr::LibCBridge.call C.MapViewOfFile3FromApp(file_mapping, process, base_address, offset, view_size, allocation_type, page_protection, extended_parameters, parameter_count), "api-ms-win-core-memory-l1-1-6.dll", link: false
     {% end %}
   end
 
+  # Loaded from `api-ms-win-core-memory-l1-1-7.dll` at runtime: there is no import library for it.
   def createFileMapping2(file : Win32cr::Foundation::HANDLE, security_attributes : Win32cr::Security::SECURITY_ATTRIBUTES*, desired_access : UInt32, page_protection : Win32cr::System::Memory::PAGE_PROTECTION_FLAGS, allocation_attributes : UInt32, maximum_size : UInt64, name : Win32cr::Foundation::PWSTR, extended_parameters : Win32cr::System::Memory::MEM_EXTENDED_PARAMETER*, parameter_count : UInt32) : Win32cr::Foundation::HANDLE
     {% if !flag?(:docs) %}
-    C.CreateFileMapping2(file, security_attributes, desired_access, page_protection, allocation_attributes, maximum_size, name, extended_parameters, parameter_count)
+    Win32cr::LibCBridge.call C.CreateFileMapping2(file, security_attributes, desired_access, page_protection, allocation_attributes, maximum_size, name, extended_parameters, parameter_count), "api-ms-win-core-memory-l1-1-7.dll", link: false
     {% end %}
   end
 
+  # Loaded from `api-ms-win-core-memory-l1-1-8.dll` at runtime: there is no import library for it.
   def allocateUserPhysicalPages2(object_handle : Win32cr::Foundation::HANDLE, number_of_pages : LibC::UIntPtrT*, page_array : LibC::UIntPtrT*, extended_parameters : Win32cr::System::Memory::MEM_EXTENDED_PARAMETER*, extended_parameter_count : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.AllocateUserPhysicalPages2(object_handle, number_of_pages, page_array, extended_parameters, extended_parameter_count)
+    Win32cr::LibCBridge.call C.AllocateUserPhysicalPages2(object_handle, number_of_pages, page_array, extended_parameters, extended_parameter_count), "api-ms-win-core-memory-l1-1-8.dll", link: false
     {% end %}
   end
 
+  # Loaded from `api-ms-win-core-memory-l1-1-8.dll` at runtime: there is no import library for it.
   def openDedicatedMemoryPartition(partition : Win32cr::Foundation::HANDLE, dedicated_memory_type_id : UInt64, desired_access : UInt32, inherit_handle : Win32cr::Foundation::BOOL) : Win32cr::Foundation::HANDLE
     {% if !flag?(:docs) %}
-    C.OpenDedicatedMemoryPartition(partition, dedicated_memory_type_id, desired_access, inherit_handle)
+    Win32cr::LibCBridge.call C.OpenDedicatedMemoryPartition(partition, dedicated_memory_type_id, desired_access, inherit_handle), "api-ms-win-core-memory-l1-1-8.dll", link: false
     {% end %}
   end
 
+  # Loaded from `api-ms-win-core-memory-l1-1-8.dll` at runtime: there is no import library for it.
   def queryPartitionInformation(partition : Win32cr::Foundation::HANDLE, partition_information_class : Win32cr::System::Memory::WIN32_MEMORY_PARTITION_INFORMATION_CLASS, partition_information : Void*, partition_information_length : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.QueryPartitionInformation(partition, partition_information_class, partition_information, partition_information_length)
+    Win32cr::LibCBridge.call C.QueryPartitionInformation(partition, partition_information_class, partition_information, partition_information_length), "api-ms-win-core-memory-l1-1-8.dll", link: false
     {% end %}
   end
 
+  # Loaded from `api-ms-win-core-memory-l1-1-9.dll` at runtime: there is no import library for it.
   def getNumaNodeMemoryClosestInitiatorNode(target_node_number : UInt16, initiator_node_number : UInt16*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetNumaNodeMemoryClosestInitiatorNode(target_node_number, initiator_node_number)
+    Win32cr::LibCBridge.call C.GetNumaNodeMemoryClosestInitiatorNode(target_node_number, initiator_node_number), "api-ms-win-core-memory-l1-1-9.dll", link: false
     {% end %}
   end
 
+  # Loaded from `api-ms-win-core-memory-l1-1-9.dll` at runtime: there is no import library for it.
   def getNumaNodeMemoryReadLatency(target_node_number : UInt16, initiator_node_number : UInt16, latency : Win32cr::System::Memory::NUMA_NODE_MEMORY_PERFORMANCE_LATENCY*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetNumaNodeMemoryReadLatency(target_node_number, initiator_node_number, latency)
+    Win32cr::LibCBridge.call C.GetNumaNodeMemoryReadLatency(target_node_number, initiator_node_number, latency), "api-ms-win-core-memory-l1-1-9.dll", link: false
     {% end %}
   end
 
+  # Loaded from `api-ms-win-core-memory-l1-1-9.dll` at runtime: there is no import library for it.
   def getNumaNodeMemoryWriteLatency(target_node_number : UInt16, initiator_node_number : UInt16, latency : Win32cr::System::Memory::NUMA_NODE_MEMORY_PERFORMANCE_LATENCY*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetNumaNodeMemoryWriteLatency(target_node_number, initiator_node_number, latency)
+    Win32cr::LibCBridge.call C.GetNumaNodeMemoryWriteLatency(target_node_number, initiator_node_number, latency), "api-ms-win-core-memory-l1-1-9.dll", link: false
     {% end %}
   end
 
+  # Loaded from `api-ms-win-core-memory-l1-1-9.dll` at runtime: there is no import library for it.
   def getNumaNodeMemoryReadBandwidth(target_node_number : UInt16, initiator_node_number : UInt16, bandwidth : Win32cr::System::Memory::NUMA_NODE_MEMORY_PERFORMANCE_BANDWIDTH*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetNumaNodeMemoryReadBandwidth(target_node_number, initiator_node_number, bandwidth)
+    Win32cr::LibCBridge.call C.GetNumaNodeMemoryReadBandwidth(target_node_number, initiator_node_number, bandwidth), "api-ms-win-core-memory-l1-1-9.dll", link: false
     {% end %}
   end
 
+  # Loaded from `api-ms-win-core-memory-l1-1-9.dll` at runtime: there is no import library for it.
   def getNumaNodeMemoryWriteBandwidth(target_node_number : UInt16, initiator_node_number : UInt16, bandwidth : Win32cr::System::Memory::NUMA_NODE_MEMORY_PERFORMANCE_BANDWIDTH*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetNumaNodeMemoryWriteBandwidth(target_node_number, initiator_node_number, bandwidth)
+    Win32cr::LibCBridge.call C.GetNumaNodeMemoryWriteBandwidth(target_node_number, initiator_node_number, bandwidth), "api-ms-win-core-memory-l1-1-9.dll", link: false
     {% end %}
   end
 
   def rtlCompareMemory(source1 : Void*, source2 : Void*, length : LibC::UIntPtrT) : LibC::UIntPtrT
     {% if !flag?(:docs) %}
-    C.RtlCompareMemory(source1, source2, length)
+    Win32cr::LibCBridge.call C.RtlCompareMemory(source1, source2, length), "kernel32.dll"
     {% end %}
   end
 
   def rtlCrc32(buffer : Void*, size : LibC::UIntPtrT, initial_crc : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.RtlCrc32(buffer, size, initial_crc)
+    Win32cr::LibCBridge.call C.RtlCrc32(buffer, size, initial_crc), "ntdll.dll"
     {% end %}
   end
 
   def rtlCrc64(buffer : Void*, size : LibC::UIntPtrT, initial_crc : UInt64) : UInt64
     {% if !flag?(:docs) %}
-    C.RtlCrc64(buffer, size, initial_crc)
+    Win32cr::LibCBridge.call C.RtlCrc64(buffer, size, initial_crc), "ntdll.dll"
     {% end %}
   end
 
   def rtlIsZeroMemory(buffer : Void*, length : LibC::UIntPtrT) : Win32cr::Foundation::BOOLEAN
     {% if !flag?(:docs) %}
-    C.RtlIsZeroMemory(buffer, length)
+    Win32cr::LibCBridge.call C.RtlIsZeroMemory(buffer, length), "ntdll.dll"
     {% end %}
   end
 
   def globalAlloc(uFlags : Win32cr::System::Memory::GLOBAL_ALLOC_FLAGS, dwBytes : LibC::UIntPtrT) : Win32cr::Foundation::HGLOBAL
     {% if !flag?(:docs) %}
-    C.GlobalAlloc(uFlags, dwBytes)
+    Win32cr::LibCBridge.call C.GlobalAlloc(uFlags, dwBytes), "kernel32.dll"
     {% end %}
   end
 
   def globalReAlloc(hMem : Win32cr::Foundation::HGLOBAL, dwBytes : LibC::UIntPtrT, uFlags : UInt32) : Win32cr::Foundation::HGLOBAL
     {% if !flag?(:docs) %}
-    C.GlobalReAlloc(hMem, dwBytes, uFlags)
+    Win32cr::LibCBridge.call C.GlobalReAlloc(hMem, dwBytes, uFlags), "kernel32.dll"
     {% end %}
   end
 
   def globalSize(hMem : Win32cr::Foundation::HGLOBAL) : LibC::UIntPtrT
     {% if !flag?(:docs) %}
-    C.GlobalSize(hMem)
+    Win32cr::LibCBridge.call C.GlobalSize(hMem), "kernel32.dll"
     {% end %}
   end
 
   def globalUnlock(hMem : Win32cr::Foundation::HGLOBAL) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GlobalUnlock(hMem)
+    Win32cr::LibCBridge.call C.GlobalUnlock(hMem), "kernel32.dll"
     {% end %}
   end
 
   def globalLock(hMem : Win32cr::Foundation::HGLOBAL) : Void*
     {% if !flag?(:docs) %}
-    C.GlobalLock(hMem)
+    Win32cr::LibCBridge.call C.GlobalLock(hMem), "kernel32.dll"
     {% end %}
   end
 
   def globalFlags(hMem : Win32cr::Foundation::HGLOBAL) : UInt32
     {% if !flag?(:docs) %}
-    C.GlobalFlags(hMem)
+    Win32cr::LibCBridge.call C.GlobalFlags(hMem), "kernel32.dll"
     {% end %}
   end
 
   def globalHandle(pMem : Void*) : Win32cr::Foundation::HGLOBAL
     {% if !flag?(:docs) %}
-    C.GlobalHandle(pMem)
+    Win32cr::LibCBridge.call C.GlobalHandle(pMem), "kernel32.dll"
     {% end %}
   end
 
   def localAlloc(uFlags : Win32cr::System::Memory::LOCAL_ALLOC_FLAGS, uBytes : LibC::UIntPtrT) : Win32cr::Foundation::HLOCAL
     {% if !flag?(:docs) %}
-    C.LocalAlloc(uFlags, uBytes)
+    Win32cr::LibCBridge.call C.LocalAlloc(uFlags, uBytes), "kernel32.dll"
     {% end %}
   end
 
   def localReAlloc(hMem : Win32cr::Foundation::HLOCAL, uBytes : LibC::UIntPtrT, uFlags : UInt32) : Win32cr::Foundation::HLOCAL
     {% if !flag?(:docs) %}
-    C.LocalReAlloc(hMem, uBytes, uFlags)
+    Win32cr::LibCBridge.call C.LocalReAlloc(hMem, uBytes, uFlags), "kernel32.dll"
     {% end %}
   end
 
   def localLock(hMem : Win32cr::Foundation::HLOCAL) : Void*
     {% if !flag?(:docs) %}
-    C.LocalLock(hMem)
+    Win32cr::LibCBridge.call C.LocalLock(hMem), "kernel32.dll"
     {% end %}
   end
 
   def localHandle(pMem : Void*) : Win32cr::Foundation::HLOCAL
     {% if !flag?(:docs) %}
-    C.LocalHandle(pMem)
+    Win32cr::LibCBridge.call C.LocalHandle(pMem), "kernel32.dll"
     {% end %}
   end
 
   def localUnlock(hMem : Win32cr::Foundation::HLOCAL) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.LocalUnlock(hMem)
+    Win32cr::LibCBridge.call C.LocalUnlock(hMem), "kernel32.dll"
     {% end %}
   end
 
   def localSize(hMem : Win32cr::Foundation::HLOCAL) : LibC::UIntPtrT
     {% if !flag?(:docs) %}
-    C.LocalSize(hMem)
+    Win32cr::LibCBridge.call C.LocalSize(hMem), "kernel32.dll"
     {% end %}
   end
 
   def localFlags(hMem : Win32cr::Foundation::HLOCAL) : UInt32
     {% if !flag?(:docs) %}
-    C.LocalFlags(hMem)
+    Win32cr::LibCBridge.call C.LocalFlags(hMem), "kernel32.dll"
     {% end %}
   end
 
@@ -1080,67 +1102,67 @@ module Win32cr::System::Memory
 
   def createFileMappingNumaA(hFile : Win32cr::Foundation::HANDLE, lpFileMappingAttributes : Win32cr::Security::SECURITY_ATTRIBUTES*, flProtect : Win32cr::System::Memory::PAGE_PROTECTION_FLAGS, dwMaximumSizeHigh : UInt32, dwMaximumSizeLow : UInt32, lpName : Win32cr::Foundation::PSTR, nndPreferred : UInt32) : Win32cr::Foundation::HANDLE
     {% if !flag?(:docs) %}
-    C.CreateFileMappingNumaA(hFile, lpFileMappingAttributes, flProtect, dwMaximumSizeHigh, dwMaximumSizeLow, lpName, nndPreferred)
+    Win32cr::LibCBridge.call C.CreateFileMappingNumaA(hFile, lpFileMappingAttributes, flProtect, dwMaximumSizeHigh, dwMaximumSizeLow, lpName, nndPreferred), "kernel32.dll"
     {% end %}
   end
 
   def openFileMappingA(dwDesiredAccess : UInt32, bInheritHandle : Win32cr::Foundation::BOOL, lpName : Win32cr::Foundation::PSTR) : Win32cr::Foundation::HANDLE
     {% if !flag?(:docs) %}
-    C.OpenFileMappingA(dwDesiredAccess, bInheritHandle, lpName)
+    Win32cr::LibCBridge.call C.OpenFileMappingA(dwDesiredAccess, bInheritHandle, lpName), "kernel32.dll"
     {% end %}
   end
 
   def mapViewOfFileExNuma(hFileMappingObject : Win32cr::Foundation::HANDLE, dwDesiredAccess : Win32cr::System::Memory::FILE_MAP, dwFileOffsetHigh : UInt32, dwFileOffsetLow : UInt32, dwNumberOfBytesToMap : LibC::UIntPtrT, lpBaseAddress : Void*, nndPreferred : UInt32) : Win32cr::System::Memory::MEMORY_MAPPED_VIEW_ADDRESS
     {% if !flag?(:docs) %}
-    C.MapViewOfFileExNuma(hFileMappingObject, dwDesiredAccess, dwFileOffsetHigh, dwFileOffsetLow, dwNumberOfBytesToMap, lpBaseAddress, nndPreferred)
+    Win32cr::LibCBridge.call C.MapViewOfFileExNuma(hFileMappingObject, dwDesiredAccess, dwFileOffsetHigh, dwFileOffsetLow, dwNumberOfBytesToMap, lpBaseAddress, nndPreferred), "kernel32.dll"
     {% end %}
   end
 
   def isBadReadPtr(lp : Void*, ucb : LibC::UIntPtrT) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.IsBadReadPtr(lp, ucb)
+    Win32cr::LibCBridge.call C.IsBadReadPtr(lp, ucb), "kernel32.dll"
     {% end %}
   end
 
   def isBadWritePtr(lp : Void*, ucb : LibC::UIntPtrT) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.IsBadWritePtr(lp, ucb)
+    Win32cr::LibCBridge.call C.IsBadWritePtr(lp, ucb), "kernel32.dll"
     {% end %}
   end
 
   def isBadCodePtr(lpfn : Win32cr::Foundation::FARPROC) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.IsBadCodePtr(lpfn)
+    Win32cr::LibCBridge.call C.IsBadCodePtr(lpfn), "kernel32.dll"
     {% end %}
   end
 
   def isBadStringPtrA(lpsz : Win32cr::Foundation::PSTR, ucchMax : LibC::UIntPtrT) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.IsBadStringPtrA(lpsz, ucchMax)
+    Win32cr::LibCBridge.call C.IsBadStringPtrA(lpsz, ucchMax), "kernel32.dll"
     {% end %}
   end
 
   def isBadStringPtrW(lpsz : Win32cr::Foundation::PWSTR, ucchMax : LibC::UIntPtrT) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.IsBadStringPtrW(lpsz, ucchMax)
+    Win32cr::LibCBridge.call C.IsBadStringPtrW(lpsz, ucchMax), "kernel32.dll"
     {% end %}
   end
 
   def mapUserPhysicalPagesScatter(virtual_addresses : Void**, number_of_pages : LibC::UIntPtrT, page_array : LibC::UIntPtrT*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.MapUserPhysicalPagesScatter(virtual_addresses, number_of_pages, page_array)
+    Win32cr::LibCBridge.call C.MapUserPhysicalPagesScatter(virtual_addresses, number_of_pages, page_array), "kernel32.dll"
     {% end %}
   end
 
   def addSecureMemoryCacheCallback(pfnCallBack : Win32cr::System::Memory::PSECURE_MEMORY_CACHE_CALLBACK) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.AddSecureMemoryCacheCallback(pfnCallBack)
+    Win32cr::LibCBridge.call C.AddSecureMemoryCacheCallback(pfnCallBack), "kernel32.dll"
     {% end %}
   end
 
   def removeSecureMemoryCacheCallback(pfnCallBack : Win32cr::System::Memory::PSECURE_MEMORY_CACHE_CALLBACK) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.RemoveSecureMemoryCacheCallback(pfnCallBack)
+    Win32cr::LibCBridge.call C.RemoveSecureMemoryCacheCallback(pfnCallBack), "kernel32.dll"
     {% end %}
   end
 
@@ -1329,71 +1351,49 @@ module Win32cr::System::Memory
     # :nodoc:
     fun DiscardVirtualMemory(virtual_address : Void*, size : LibC::UIntPtrT) : UInt32
 
-    # :nodoc:
-    fun SetProcessValidCallTargets(hProcess : Win32cr::Foundation::HANDLE, virtual_address : Void*, region_size : LibC::UIntPtrT, number_of_offsets : UInt32, offset_information : Win32cr::System::Memory::CFG_CALL_TARGET_INFO*) : Win32cr::Foundation::BOOL
+    # SetProcessValidCallTargets is loaded from api-ms-win-core-memory-l1-1-3.dll at runtime; there is no import library for it.
 
-    # :nodoc:
-    fun SetProcessValidCallTargetsForMappedView(process : Win32cr::Foundation::HANDLE, virtual_address : Void*, region_size : LibC::UIntPtrT, number_of_offsets : UInt32, offset_information : Win32cr::System::Memory::CFG_CALL_TARGET_INFO*, section : Win32cr::Foundation::HANDLE, expected_file_offset : UInt64) : Win32cr::Foundation::BOOL
+    # SetProcessValidCallTargetsForMappedView is loaded from api-ms-win-core-memory-l1-1-7.dll at runtime; there is no import library for it.
 
-    # :nodoc:
-    fun VirtualAllocFromApp(base_address : Void*, size : LibC::UIntPtrT, allocation_type : Win32cr::System::Memory::VIRTUAL_ALLOCATION_TYPE, protection : UInt32) : Void*
+    # VirtualAllocFromApp is loaded from api-ms-win-core-memory-l1-1-3.dll at runtime; there is no import library for it.
 
-    # :nodoc:
-    fun VirtualProtectFromApp(address : Void*, size : LibC::UIntPtrT, new_protection : UInt32, old_protection : UInt32*) : Win32cr::Foundation::BOOL
+    # VirtualProtectFromApp is loaded from api-ms-win-core-memory-l1-1-3.dll at runtime; there is no import library for it.
 
-    # :nodoc:
-    fun OpenFileMappingFromApp(desired_access : UInt32, inherit_handle : Win32cr::Foundation::BOOL, name : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::HANDLE
+    # OpenFileMappingFromApp is loaded from api-ms-win-core-memory-l1-1-3.dll at runtime; there is no import library for it.
 
-    # :nodoc:
-    fun QueryVirtualMemoryInformation(process : Win32cr::Foundation::HANDLE, virtual_address : Void*, memory_information_class : Win32cr::System::Memory::WIN32_MEMORY_INFORMATION_CLASS, memory_information : Void*, memory_information_size : LibC::UIntPtrT, return_size : LibC::UIntPtrT*) : Win32cr::Foundation::BOOL
+    # QueryVirtualMemoryInformation is loaded from api-ms-win-core-memory-l1-1-4.dll at runtime; there is no import library for it.
 
-    # :nodoc:
-    fun MapViewOfFileNuma2(file_mapping_handle : Win32cr::Foundation::HANDLE, process_handle : Win32cr::Foundation::HANDLE, offset : UInt64, base_address : Void*, view_size : LibC::UIntPtrT, allocation_type : UInt32, page_protection : UInt32, preferred_node : UInt32) : Win32cr::System::Memory::MEMORY_MAPPED_VIEW_ADDRESS
+    # MapViewOfFileNuma2 is loaded from api-ms-win-core-memory-l1-1-5.dll at runtime; there is no import library for it.
 
-    # :nodoc:
-    fun UnmapViewOfFile2(process : Win32cr::Foundation::HANDLE, base_address : Win32cr::System::Memory::MEMORY_MAPPED_VIEW_ADDRESS, unmap_flags : Win32cr::System::Memory::UNMAP_VIEW_OF_FILE_FLAGS) : Win32cr::Foundation::BOOL
+    # UnmapViewOfFile2 is loaded from api-ms-win-core-memory-l1-1-5.dll at runtime; there is no import library for it.
 
-    # :nodoc:
-    fun VirtualUnlockEx(process : Win32cr::Foundation::HANDLE, address : Void*, size : LibC::UIntPtrT) : Win32cr::Foundation::BOOL
+    # VirtualUnlockEx is loaded from api-ms-win-core-memory-l1-1-5.dll at runtime; there is no import library for it.
 
-    # :nodoc:
-    fun VirtualAlloc2(process : Win32cr::Foundation::HANDLE, base_address : Void*, size : LibC::UIntPtrT, allocation_type : Win32cr::System::Memory::VIRTUAL_ALLOCATION_TYPE, page_protection : UInt32, extended_parameters : Win32cr::System::Memory::MEM_EXTENDED_PARAMETER*, parameter_count : UInt32) : Void*
+    # VirtualAlloc2 is loaded from api-ms-win-core-memory-l1-1-6.dll at runtime; there is no import library for it.
 
-    # :nodoc:
-    fun MapViewOfFile3(file_mapping : Win32cr::Foundation::HANDLE, process : Win32cr::Foundation::HANDLE, base_address : Void*, offset : UInt64, view_size : LibC::UIntPtrT, allocation_type : Win32cr::System::Memory::VIRTUAL_ALLOCATION_TYPE, page_protection : UInt32, extended_parameters : Win32cr::System::Memory::MEM_EXTENDED_PARAMETER*, parameter_count : UInt32) : Win32cr::System::Memory::MEMORY_MAPPED_VIEW_ADDRESS
+    # MapViewOfFile3 is loaded from api-ms-win-core-memory-l1-1-6.dll at runtime; there is no import library for it.
 
-    # :nodoc:
-    fun VirtualAlloc2FromApp(process : Win32cr::Foundation::HANDLE, base_address : Void*, size : LibC::UIntPtrT, allocation_type : Win32cr::System::Memory::VIRTUAL_ALLOCATION_TYPE, page_protection : UInt32, extended_parameters : Win32cr::System::Memory::MEM_EXTENDED_PARAMETER*, parameter_count : UInt32) : Void*
+    # VirtualAlloc2FromApp is loaded from api-ms-win-core-memory-l1-1-6.dll at runtime; there is no import library for it.
 
-    # :nodoc:
-    fun MapViewOfFile3FromApp(file_mapping : Win32cr::Foundation::HANDLE, process : Win32cr::Foundation::HANDLE, base_address : Void*, offset : UInt64, view_size : LibC::UIntPtrT, allocation_type : Win32cr::System::Memory::VIRTUAL_ALLOCATION_TYPE, page_protection : UInt32, extended_parameters : Win32cr::System::Memory::MEM_EXTENDED_PARAMETER*, parameter_count : UInt32) : Win32cr::System::Memory::MEMORY_MAPPED_VIEW_ADDRESS
+    # MapViewOfFile3FromApp is loaded from api-ms-win-core-memory-l1-1-6.dll at runtime; there is no import library for it.
 
-    # :nodoc:
-    fun CreateFileMapping2(file : Win32cr::Foundation::HANDLE, security_attributes : Win32cr::Security::SECURITY_ATTRIBUTES*, desired_access : UInt32, page_protection : Win32cr::System::Memory::PAGE_PROTECTION_FLAGS, allocation_attributes : UInt32, maximum_size : UInt64, name : Win32cr::Foundation::PWSTR, extended_parameters : Win32cr::System::Memory::MEM_EXTENDED_PARAMETER*, parameter_count : UInt32) : Win32cr::Foundation::HANDLE
+    # CreateFileMapping2 is loaded from api-ms-win-core-memory-l1-1-7.dll at runtime; there is no import library for it.
 
-    # :nodoc:
-    fun AllocateUserPhysicalPages2(object_handle : Win32cr::Foundation::HANDLE, number_of_pages : LibC::UIntPtrT*, page_array : LibC::UIntPtrT*, extended_parameters : Win32cr::System::Memory::MEM_EXTENDED_PARAMETER*, extended_parameter_count : UInt32) : Win32cr::Foundation::BOOL
+    # AllocateUserPhysicalPages2 is loaded from api-ms-win-core-memory-l1-1-8.dll at runtime; there is no import library for it.
 
-    # :nodoc:
-    fun OpenDedicatedMemoryPartition(partition : Win32cr::Foundation::HANDLE, dedicated_memory_type_id : UInt64, desired_access : UInt32, inherit_handle : Win32cr::Foundation::BOOL) : Win32cr::Foundation::HANDLE
+    # OpenDedicatedMemoryPartition is loaded from api-ms-win-core-memory-l1-1-8.dll at runtime; there is no import library for it.
 
-    # :nodoc:
-    fun QueryPartitionInformation(partition : Win32cr::Foundation::HANDLE, partition_information_class : Win32cr::System::Memory::WIN32_MEMORY_PARTITION_INFORMATION_CLASS, partition_information : Void*, partition_information_length : UInt32) : Win32cr::Foundation::BOOL
+    # QueryPartitionInformation is loaded from api-ms-win-core-memory-l1-1-8.dll at runtime; there is no import library for it.
 
-    # :nodoc:
-    fun GetNumaNodeMemoryClosestInitiatorNode(target_node_number : UInt16, initiator_node_number : UInt16*) : Win32cr::Foundation::BOOL
+    # GetNumaNodeMemoryClosestInitiatorNode is loaded from api-ms-win-core-memory-l1-1-9.dll at runtime; there is no import library for it.
 
-    # :nodoc:
-    fun GetNumaNodeMemoryReadLatency(target_node_number : UInt16, initiator_node_number : UInt16, latency : Win32cr::System::Memory::NUMA_NODE_MEMORY_PERFORMANCE_LATENCY*) : Win32cr::Foundation::BOOL
+    # GetNumaNodeMemoryReadLatency is loaded from api-ms-win-core-memory-l1-1-9.dll at runtime; there is no import library for it.
 
-    # :nodoc:
-    fun GetNumaNodeMemoryWriteLatency(target_node_number : UInt16, initiator_node_number : UInt16, latency : Win32cr::System::Memory::NUMA_NODE_MEMORY_PERFORMANCE_LATENCY*) : Win32cr::Foundation::BOOL
+    # GetNumaNodeMemoryWriteLatency is loaded from api-ms-win-core-memory-l1-1-9.dll at runtime; there is no import library for it.
 
-    # :nodoc:
-    fun GetNumaNodeMemoryReadBandwidth(target_node_number : UInt16, initiator_node_number : UInt16, bandwidth : Win32cr::System::Memory::NUMA_NODE_MEMORY_PERFORMANCE_BANDWIDTH*) : Win32cr::Foundation::BOOL
+    # GetNumaNodeMemoryReadBandwidth is loaded from api-ms-win-core-memory-l1-1-9.dll at runtime; there is no import library for it.
 
-    # :nodoc:
-    fun GetNumaNodeMemoryWriteBandwidth(target_node_number : UInt16, initiator_node_number : UInt16, bandwidth : Win32cr::System::Memory::NUMA_NODE_MEMORY_PERFORMANCE_BANDWIDTH*) : Win32cr::Foundation::BOOL
+    # GetNumaNodeMemoryWriteBandwidth is loaded from api-ms-win-core-memory-l1-1-9.dll at runtime; there is no import library for it.
 
     # :nodoc:
     fun RtlCompareMemory(source1 : Void*, source2 : Void*, length : LibC::UIntPtrT) : LibC::UIntPtrT

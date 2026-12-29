@@ -5,6 +5,7 @@ require "./com/structured_storage.cr"
 require "./io.cr"
 require "./../security.cr"
 require "./distributed_transaction_coordinator.cr"
+require "./../libc_bridge.cr"
 
 module Win32cr::System::MessageQueuing
   extend self
@@ -5293,205 +5294,205 @@ module Win32cr::System::MessageQueuing
 
   def mQCreateQueue(pSecurityDescriptor : Win32cr::Security::PSECURITY_DESCRIPTOR, pQueueProps : Win32cr::System::MessageQueuing::MQQUEUEPROPS*, lpwcsFormatName : Win32cr::Foundation::PWSTR, lpdwFormatNameLength : UInt32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.MQCreateQueue(pSecurityDescriptor, pQueueProps, lpwcsFormatName, lpdwFormatNameLength)
+    Win32cr::LibCBridge.call C.MQCreateQueue(pSecurityDescriptor, pQueueProps, lpwcsFormatName, lpdwFormatNameLength), "mqrt.dll"
     {% end %}
   end
 
   def mQDeleteQueue(lpwcsFormatName : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.MQDeleteQueue(lpwcsFormatName)
+    Win32cr::LibCBridge.call C.MQDeleteQueue(lpwcsFormatName), "mqrt.dll"
     {% end %}
   end
 
   def mQLocateBegin(lpwcsContext : Win32cr::Foundation::PWSTR, pRestriction : Win32cr::System::MessageQueuing::MQRESTRICTION*, pColumns : Win32cr::System::MessageQueuing::MQCOLUMNSET*, pSort : Win32cr::System::MessageQueuing::MQSORTSET*, phEnum : Win32cr::Foundation::HANDLE*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.MQLocateBegin(lpwcsContext, pRestriction, pColumns, pSort, phEnum)
+    Win32cr::LibCBridge.call C.MQLocateBegin(lpwcsContext, pRestriction, pColumns, pSort, phEnum), "mqrt.dll"
     {% end %}
   end
 
   def mQLocateNext(hEnum : Win32cr::Foundation::HANDLE, pcProps : UInt32*, aPropVar : Win32cr::System::Com::StructuredStorage::PROPVARIANT*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.MQLocateNext(hEnum, pcProps, aPropVar)
+    Win32cr::LibCBridge.call C.MQLocateNext(hEnum, pcProps, aPropVar), "mqrt.dll"
     {% end %}
   end
 
   def mQLocateEnd(hEnum : Win32cr::Foundation::HANDLE) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.MQLocateEnd(hEnum)
+    Win32cr::LibCBridge.call C.MQLocateEnd(hEnum), "mqrt.dll"
     {% end %}
   end
 
   def mQOpenQueue(lpwcsFormatName : Win32cr::Foundation::PWSTR, dwAccess : UInt32, dwShareMode : UInt32, phQueue : LibC::IntPtrT*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.MQOpenQueue(lpwcsFormatName, dwAccess, dwShareMode, phQueue)
+    Win32cr::LibCBridge.call C.MQOpenQueue(lpwcsFormatName, dwAccess, dwShareMode, phQueue), "mqrt.dll"
     {% end %}
   end
 
   def mQSendMessage(hDestinationQueue : LibC::IntPtrT, pMessageProps : Win32cr::System::MessageQueuing::MQMSGPROPS*, pTransaction : Void*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.MQSendMessage(hDestinationQueue, pMessageProps, pTransaction)
+    Win32cr::LibCBridge.call C.MQSendMessage(hDestinationQueue, pMessageProps, pTransaction), "mqrt.dll"
     {% end %}
   end
 
   def mQReceiveMessage(hSource : LibC::IntPtrT, dwTimeout : UInt32, dwAction : UInt32, pMessageProps : Win32cr::System::MessageQueuing::MQMSGPROPS*, lpOverlapped : Win32cr::System::IO::OVERLAPPED*, fnReceiveCallback : Win32cr::System::MessageQueuing::PMQRECEIVECALLBACK, hCursor : Win32cr::Foundation::HANDLE, pTransaction : Void*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.MQReceiveMessage(hSource, dwTimeout, dwAction, pMessageProps, lpOverlapped, fnReceiveCallback, hCursor, pTransaction)
+    Win32cr::LibCBridge.call C.MQReceiveMessage(hSource, dwTimeout, dwAction, pMessageProps, lpOverlapped, fnReceiveCallback, hCursor, pTransaction), "mqrt.dll"
     {% end %}
   end
 
   def mQReceiveMessageByLookupId(hSource : LibC::IntPtrT, ullLookupId : UInt64, dwLookupAction : UInt32, pMessageProps : Win32cr::System::MessageQueuing::MQMSGPROPS*, lpOverlapped : Win32cr::System::IO::OVERLAPPED*, fnReceiveCallback : Win32cr::System::MessageQueuing::PMQRECEIVECALLBACK, pTransaction : Void*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.MQReceiveMessageByLookupId(hSource, ullLookupId, dwLookupAction, pMessageProps, lpOverlapped, fnReceiveCallback, pTransaction)
+    Win32cr::LibCBridge.call C.MQReceiveMessageByLookupId(hSource, ullLookupId, dwLookupAction, pMessageProps, lpOverlapped, fnReceiveCallback, pTransaction), "mqrt.dll"
     {% end %}
   end
 
   def mQCreateCursor(hQueue : LibC::IntPtrT, phCursor : Win32cr::Foundation::HANDLE*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.MQCreateCursor(hQueue, phCursor)
+    Win32cr::LibCBridge.call C.MQCreateCursor(hQueue, phCursor), "mqrt.dll"
     {% end %}
   end
 
   def mQCloseCursor(hCursor : Win32cr::Foundation::HANDLE) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.MQCloseCursor(hCursor)
+    Win32cr::LibCBridge.call C.MQCloseCursor(hCursor), "mqrt.dll"
     {% end %}
   end
 
   def mQCloseQueue(hQueue : LibC::IntPtrT) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.MQCloseQueue(hQueue)
+    Win32cr::LibCBridge.call C.MQCloseQueue(hQueue), "mqrt.dll"
     {% end %}
   end
 
   def mQSetQueueProperties(lpwcsFormatName : Win32cr::Foundation::PWSTR, pQueueProps : Win32cr::System::MessageQueuing::MQQUEUEPROPS*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.MQSetQueueProperties(lpwcsFormatName, pQueueProps)
+    Win32cr::LibCBridge.call C.MQSetQueueProperties(lpwcsFormatName, pQueueProps), "mqrt.dll"
     {% end %}
   end
 
   def mQGetQueueProperties(lpwcsFormatName : Win32cr::Foundation::PWSTR, pQueueProps : Win32cr::System::MessageQueuing::MQQUEUEPROPS*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.MQGetQueueProperties(lpwcsFormatName, pQueueProps)
+    Win32cr::LibCBridge.call C.MQGetQueueProperties(lpwcsFormatName, pQueueProps), "mqrt.dll"
     {% end %}
   end
 
   def mQGetQueueSecurity(lpwcsFormatName : Win32cr::Foundation::PWSTR, requested_information : UInt32, pSecurityDescriptor : Win32cr::Security::PSECURITY_DESCRIPTOR, nLength : UInt32, lpnLengthNeeded : UInt32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.MQGetQueueSecurity(lpwcsFormatName, requested_information, pSecurityDescriptor, nLength, lpnLengthNeeded)
+    Win32cr::LibCBridge.call C.MQGetQueueSecurity(lpwcsFormatName, requested_information, pSecurityDescriptor, nLength, lpnLengthNeeded), "mqrt.dll"
     {% end %}
   end
 
   def mQSetQueueSecurity(lpwcsFormatName : Win32cr::Foundation::PWSTR, security_information : Win32cr::Security::OBJECT_SECURITY_INFORMATION, pSecurityDescriptor : Win32cr::Security::PSECURITY_DESCRIPTOR) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.MQSetQueueSecurity(lpwcsFormatName, security_information, pSecurityDescriptor)
+    Win32cr::LibCBridge.call C.MQSetQueueSecurity(lpwcsFormatName, security_information, pSecurityDescriptor), "mqrt.dll"
     {% end %}
   end
 
   def mQPathNameToFormatName(lpwcsPathName : Win32cr::Foundation::PWSTR, lpwcsFormatName : Win32cr::Foundation::PWSTR, lpdwFormatNameLength : UInt32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.MQPathNameToFormatName(lpwcsPathName, lpwcsFormatName, lpdwFormatNameLength)
+    Win32cr::LibCBridge.call C.MQPathNameToFormatName(lpwcsPathName, lpwcsFormatName, lpdwFormatNameLength), "mqrt.dll"
     {% end %}
   end
 
   def mQHandleToFormatName(hQueue : LibC::IntPtrT, lpwcsFormatName : Win32cr::Foundation::PWSTR, lpdwFormatNameLength : UInt32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.MQHandleToFormatName(hQueue, lpwcsFormatName, lpdwFormatNameLength)
+    Win32cr::LibCBridge.call C.MQHandleToFormatName(hQueue, lpwcsFormatName, lpdwFormatNameLength), "mqrt.dll"
     {% end %}
   end
 
   def mQInstanceToFormatName(pGuid : LibC::GUID*, lpwcsFormatName : Win32cr::Foundation::PWSTR, lpdwFormatNameLength : UInt32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.MQInstanceToFormatName(pGuid, lpwcsFormatName, lpdwFormatNameLength)
+    Win32cr::LibCBridge.call C.MQInstanceToFormatName(pGuid, lpwcsFormatName, lpdwFormatNameLength), "mqrt.dll"
     {% end %}
   end
 
   def mQADsPathToFormatName(lpwcsADsPath : Win32cr::Foundation::PWSTR, lpwcsFormatName : Win32cr::Foundation::PWSTR, lpdwFormatNameLength : UInt32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.MQADsPathToFormatName(lpwcsADsPath, lpwcsFormatName, lpdwFormatNameLength)
+    Win32cr::LibCBridge.call C.MQADsPathToFormatName(lpwcsADsPath, lpwcsFormatName, lpdwFormatNameLength), "mqrt.dll"
     {% end %}
   end
 
   def mQFreeMemory(pvMemory : Void*) : Void
     {% if !flag?(:docs) %}
-    C.MQFreeMemory(pvMemory)
+    Win32cr::LibCBridge.call C.MQFreeMemory(pvMemory), "mqrt.dll"
     {% end %}
   end
 
   def mQGetMachineProperties(lpwcsMachineName : Win32cr::Foundation::PWSTR, pguidMachineId : LibC::GUID*, pQMProps : Win32cr::System::MessageQueuing::MQQMPROPS*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.MQGetMachineProperties(lpwcsMachineName, pguidMachineId, pQMProps)
+    Win32cr::LibCBridge.call C.MQGetMachineProperties(lpwcsMachineName, pguidMachineId, pQMProps), "mqrt.dll"
     {% end %}
   end
 
   def mQGetSecurityContext(lpCertBuffer : Void*, dwCertBufferLength : UInt32, phSecurityContext : Win32cr::Foundation::HANDLE*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.MQGetSecurityContext(lpCertBuffer, dwCertBufferLength, phSecurityContext)
+    Win32cr::LibCBridge.call C.MQGetSecurityContext(lpCertBuffer, dwCertBufferLength, phSecurityContext), "mqrt.dll"
     {% end %}
   end
 
   def mQGetSecurityContextEx(lpCertBuffer : Void*, dwCertBufferLength : UInt32, phSecurityContext : Win32cr::Foundation::HANDLE*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.MQGetSecurityContextEx(lpCertBuffer, dwCertBufferLength, phSecurityContext)
+    Win32cr::LibCBridge.call C.MQGetSecurityContextEx(lpCertBuffer, dwCertBufferLength, phSecurityContext), "mqrt.dll"
     {% end %}
   end
 
   def mQFreeSecurityContext(hSecurityContext : Win32cr::Foundation::HANDLE) : Void
     {% if !flag?(:docs) %}
-    C.MQFreeSecurityContext(hSecurityContext)
+    Win32cr::LibCBridge.call C.MQFreeSecurityContext(hSecurityContext), "mqrt.dll"
     {% end %}
   end
 
   def mQRegisterCertificate(dwFlags : UInt32, lpCertBuffer : Void*, dwCertBufferLength : UInt32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.MQRegisterCertificate(dwFlags, lpCertBuffer, dwCertBufferLength)
+    Win32cr::LibCBridge.call C.MQRegisterCertificate(dwFlags, lpCertBuffer, dwCertBufferLength), "mqrt.dll"
     {% end %}
   end
 
   def mQBeginTransaction(ppTransaction : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.MQBeginTransaction(ppTransaction)
+    Win32cr::LibCBridge.call C.MQBeginTransaction(ppTransaction), "mqrt.dll"
     {% end %}
   end
 
   def mQGetOverlappedResult(lpOverlapped : Win32cr::System::IO::OVERLAPPED*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.MQGetOverlappedResult(lpOverlapped)
+    Win32cr::LibCBridge.call C.MQGetOverlappedResult(lpOverlapped), "mqrt.dll"
     {% end %}
   end
 
   def mQGetPrivateComputerInformation(lpwcsComputerName : Win32cr::Foundation::PWSTR, pPrivateProps : Win32cr::System::MessageQueuing::MQPRIVATEPROPS*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.MQGetPrivateComputerInformation(lpwcsComputerName, pPrivateProps)
+    Win32cr::LibCBridge.call C.MQGetPrivateComputerInformation(lpwcsComputerName, pPrivateProps), "mqrt.dll"
     {% end %}
   end
 
   def mQPurgeQueue(hQueue : LibC::IntPtrT) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.MQPurgeQueue(hQueue)
+    Win32cr::LibCBridge.call C.MQPurgeQueue(hQueue), "mqrt.dll"
     {% end %}
   end
 
   def mQMgmtGetInfo(pComputerName : Win32cr::Foundation::PWSTR, pObjectName : Win32cr::Foundation::PWSTR, pMgmtProps : Win32cr::System::MessageQueuing::MQMGMTPROPS*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.MQMgmtGetInfo(pComputerName, pObjectName, pMgmtProps)
+    Win32cr::LibCBridge.call C.MQMgmtGetInfo(pComputerName, pObjectName, pMgmtProps), "mqrt.dll"
     {% end %}
   end
 
   def mQMgmtAction(pComputerName : Win32cr::Foundation::PWSTR, pObjectName : Win32cr::Foundation::PWSTR, pAction : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.MQMgmtAction(pComputerName, pObjectName, pAction)
+    Win32cr::LibCBridge.call C.MQMgmtAction(pComputerName, pObjectName, pAction), "mqrt.dll"
     {% end %}
   end
 
   def mQMarkMessageRejected(hQueue : Win32cr::Foundation::HANDLE, ullLookupId : UInt64) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.MQMarkMessageRejected(hQueue, ullLookupId)
+    Win32cr::LibCBridge.call C.MQMarkMessageRejected(hQueue, ullLookupId), "mqrt.dll"
     {% end %}
   end
 
   def mQMoveMessage(hSourceQueue : LibC::IntPtrT, hDestinationQueue : LibC::IntPtrT, ullLookupId : UInt64, pTransaction : Void*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.MQMoveMessage(hSourceQueue, hDestinationQueue, ullLookupId, pTransaction)
+    Win32cr::LibCBridge.call C.MQMoveMessage(hSourceQueue, hDestinationQueue, ullLookupId, pTransaction), "mqrt.dll"
     {% end %}
   end
 

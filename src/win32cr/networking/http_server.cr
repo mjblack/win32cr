@@ -2,6 +2,7 @@ require "./../foundation.cr"
 require "./../security.cr"
 require "./win_sock.cr"
 require "./../system/io.cr"
+require "./../libc_bridge.cr"
 
 module Win32cr::Networking::HttpServer
   extend self
@@ -1522,265 +1523,265 @@ module Win32cr::Networking::HttpServer
 
   def httpInitialize(version : Win32cr::Networking::HttpServer::HTTPAPI_VERSION, flags : Win32cr::Networking::HttpServer::HTTP_INITIALIZE, pReserved : Void*) : UInt32
     {% if !flag?(:docs) %}
-    C.HttpInitialize(version, flags, pReserved)
+    Win32cr::LibCBridge.call C.HttpInitialize(version, flags, pReserved), "httpapi.dll"
     {% end %}
   end
 
   def httpTerminate(flags : Win32cr::Networking::HttpServer::HTTP_INITIALIZE, pReserved : Void*) : UInt32
     {% if !flag?(:docs) %}
-    C.HttpTerminate(flags, pReserved)
+    Win32cr::LibCBridge.call C.HttpTerminate(flags, pReserved), "httpapi.dll"
     {% end %}
   end
 
   def httpCreateHttpHandle(request_queue_handle : Win32cr::Foundation::HANDLE*, reserved : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.HttpCreateHttpHandle(request_queue_handle, reserved)
+    Win32cr::LibCBridge.call C.HttpCreateHttpHandle(request_queue_handle, reserved), "httpapi.dll"
     {% end %}
   end
 
   def httpCreateRequestQueue(version : Win32cr::Networking::HttpServer::HTTPAPI_VERSION, name : Win32cr::Foundation::PWSTR, security_attributes : Win32cr::Security::SECURITY_ATTRIBUTES*, flags : UInt32, request_queue_handle : Win32cr::Networking::HttpServer::HTTP_REQUEST_QUEUE_HANDLE*) : UInt32
     {% if !flag?(:docs) %}
-    C.HttpCreateRequestQueue(version, name, security_attributes, flags, request_queue_handle)
+    Win32cr::LibCBridge.call C.HttpCreateRequestQueue(version, name, security_attributes, flags, request_queue_handle), "httpapi.dll"
     {% end %}
   end
 
   def httpCloseRequestQueue(request_queue_handle : Win32cr::Networking::HttpServer::HTTP_REQUEST_QUEUE_HANDLE) : UInt32
     {% if !flag?(:docs) %}
-    C.HttpCloseRequestQueue(request_queue_handle)
+    Win32cr::LibCBridge.call C.HttpCloseRequestQueue(request_queue_handle), "httpapi.dll"
     {% end %}
   end
 
   def httpSetRequestQueueProperty(request_queue_handle : Win32cr::Foundation::HANDLE, property : Win32cr::Networking::HttpServer::HTTP_SERVER_PROPERTY, property_information : Void*, property_information_length : UInt32, reserved1 : UInt32, reserved2 : Void*) : UInt32
     {% if !flag?(:docs) %}
-    C.HttpSetRequestQueueProperty(request_queue_handle, property, property_information, property_information_length, reserved1, reserved2)
+    Win32cr::LibCBridge.call C.HttpSetRequestQueueProperty(request_queue_handle, property, property_information, property_information_length, reserved1, reserved2), "httpapi.dll"
     {% end %}
   end
 
   def httpQueryRequestQueueProperty(request_queue_handle : Win32cr::Foundation::HANDLE, property : Win32cr::Networking::HttpServer::HTTP_SERVER_PROPERTY, property_information : Void*, property_information_length : UInt32, reserved1 : UInt32, return_length : UInt32*, reserved2 : Void*) : UInt32
     {% if !flag?(:docs) %}
-    C.HttpQueryRequestQueueProperty(request_queue_handle, property, property_information, property_information_length, reserved1, return_length, reserved2)
+    Win32cr::LibCBridge.call C.HttpQueryRequestQueueProperty(request_queue_handle, property, property_information, property_information_length, reserved1, return_length, reserved2), "httpapi.dll"
     {% end %}
   end
 
   def httpSetRequestProperty(request_queue_handle : Win32cr::Foundation::HANDLE, id : UInt64, property_id : Win32cr::Networking::HttpServer::HTTP_REQUEST_PROPERTY, input : Void*, input_property_size : UInt32, overlapped : Win32cr::System::IO::OVERLAPPED*) : UInt32
     {% if !flag?(:docs) %}
-    C.HttpSetRequestProperty(request_queue_handle, id, property_id, input, input_property_size, overlapped)
+    Win32cr::LibCBridge.call C.HttpSetRequestProperty(request_queue_handle, id, property_id, input, input_property_size, overlapped), "httpapi.dll"
     {% end %}
   end
 
   def httpQueryRequestProperty(request_queue_handle : Win32cr::Foundation::HANDLE, id : UInt64, property_id : Win32cr::Networking::HttpServer::HTTP_REQUEST_PROPERTY, qualifier : Void*, qualifier_size : UInt32, output : Void*, output_buffer_size : UInt32, bytes_returned : UInt32*, overlapped : Win32cr::System::IO::OVERLAPPED*) : UInt32
     {% if !flag?(:docs) %}
-    C.HttpQueryRequestProperty(request_queue_handle, id, property_id, qualifier, qualifier_size, output, output_buffer_size, bytes_returned, overlapped)
+    Win32cr::LibCBridge.call C.HttpQueryRequestProperty(request_queue_handle, id, property_id, qualifier, qualifier_size, output, output_buffer_size, bytes_returned, overlapped), "httpapi.dll"
     {% end %}
   end
 
   def httpShutdownRequestQueue(request_queue_handle : Win32cr::Foundation::HANDLE) : UInt32
     {% if !flag?(:docs) %}
-    C.HttpShutdownRequestQueue(request_queue_handle)
+    Win32cr::LibCBridge.call C.HttpShutdownRequestQueue(request_queue_handle), "httpapi.dll"
     {% end %}
   end
 
   def httpReceiveClientCertificate(request_queue_handle : Win32cr::Foundation::HANDLE, connection_id : UInt64, flags : UInt32, ssl_client_cert_info : Win32cr::Networking::HttpServer::HTTP_SSL_CLIENT_CERT_INFO*, ssl_client_cert_info_size : UInt32, bytes_received : UInt32*, overlapped : Win32cr::System::IO::OVERLAPPED*) : UInt32
     {% if !flag?(:docs) %}
-    C.HttpReceiveClientCertificate(request_queue_handle, connection_id, flags, ssl_client_cert_info, ssl_client_cert_info_size, bytes_received, overlapped)
+    Win32cr::LibCBridge.call C.HttpReceiveClientCertificate(request_queue_handle, connection_id, flags, ssl_client_cert_info, ssl_client_cert_info_size, bytes_received, overlapped), "httpapi.dll"
     {% end %}
   end
 
   def httpCreateServerSession(version : Win32cr::Networking::HttpServer::HTTPAPI_VERSION, server_session_id : UInt64*, reserved : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.HttpCreateServerSession(version, server_session_id, reserved)
+    Win32cr::LibCBridge.call C.HttpCreateServerSession(version, server_session_id, reserved), "httpapi.dll"
     {% end %}
   end
 
   def httpCloseServerSession(server_session_id : UInt64) : UInt32
     {% if !flag?(:docs) %}
-    C.HttpCloseServerSession(server_session_id)
+    Win32cr::LibCBridge.call C.HttpCloseServerSession(server_session_id), "httpapi.dll"
     {% end %}
   end
 
   def httpQueryServerSessionProperty(server_session_id : UInt64, property : Win32cr::Networking::HttpServer::HTTP_SERVER_PROPERTY, property_information : Void*, property_information_length : UInt32, return_length : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.HttpQueryServerSessionProperty(server_session_id, property, property_information, property_information_length, return_length)
+    Win32cr::LibCBridge.call C.HttpQueryServerSessionProperty(server_session_id, property, property_information, property_information_length, return_length), "httpapi.dll"
     {% end %}
   end
 
   def httpSetServerSessionProperty(server_session_id : UInt64, property : Win32cr::Networking::HttpServer::HTTP_SERVER_PROPERTY, property_information : Void*, property_information_length : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.HttpSetServerSessionProperty(server_session_id, property, property_information, property_information_length)
+    Win32cr::LibCBridge.call C.HttpSetServerSessionProperty(server_session_id, property, property_information, property_information_length), "httpapi.dll"
     {% end %}
   end
 
   def httpAddUrl(request_queue_handle : Win32cr::Foundation::HANDLE, fully_qualified_url : Win32cr::Foundation::PWSTR, reserved : Void*) : UInt32
     {% if !flag?(:docs) %}
-    C.HttpAddUrl(request_queue_handle, fully_qualified_url, reserved)
+    Win32cr::LibCBridge.call C.HttpAddUrl(request_queue_handle, fully_qualified_url, reserved), "httpapi.dll"
     {% end %}
   end
 
   def httpRemoveUrl(request_queue_handle : Win32cr::Foundation::HANDLE, fully_qualified_url : Win32cr::Foundation::PWSTR) : UInt32
     {% if !flag?(:docs) %}
-    C.HttpRemoveUrl(request_queue_handle, fully_qualified_url)
+    Win32cr::LibCBridge.call C.HttpRemoveUrl(request_queue_handle, fully_qualified_url), "httpapi.dll"
     {% end %}
   end
 
   def httpCreateUrlGroup(server_session_id : UInt64, pUrlGroupId : UInt64*, reserved : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.HttpCreateUrlGroup(server_session_id, pUrlGroupId, reserved)
+    Win32cr::LibCBridge.call C.HttpCreateUrlGroup(server_session_id, pUrlGroupId, reserved), "httpapi.dll"
     {% end %}
   end
 
   def httpCloseUrlGroup(url_group_id : UInt64) : UInt32
     {% if !flag?(:docs) %}
-    C.HttpCloseUrlGroup(url_group_id)
+    Win32cr::LibCBridge.call C.HttpCloseUrlGroup(url_group_id), "httpapi.dll"
     {% end %}
   end
 
   def httpAddUrlToUrlGroup(url_group_id : UInt64, pFullyQualifiedUrl : Win32cr::Foundation::PWSTR, url_context : UInt64, reserved : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.HttpAddUrlToUrlGroup(url_group_id, pFullyQualifiedUrl, url_context, reserved)
+    Win32cr::LibCBridge.call C.HttpAddUrlToUrlGroup(url_group_id, pFullyQualifiedUrl, url_context, reserved), "httpapi.dll"
     {% end %}
   end
 
   def httpRemoveUrlFromUrlGroup(url_group_id : UInt64, pFullyQualifiedUrl : Win32cr::Foundation::PWSTR, flags : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.HttpRemoveUrlFromUrlGroup(url_group_id, pFullyQualifiedUrl, flags)
+    Win32cr::LibCBridge.call C.HttpRemoveUrlFromUrlGroup(url_group_id, pFullyQualifiedUrl, flags), "httpapi.dll"
     {% end %}
   end
 
   def httpSetUrlGroupProperty(url_group_id : UInt64, property : Win32cr::Networking::HttpServer::HTTP_SERVER_PROPERTY, property_information : Void*, property_information_length : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.HttpSetUrlGroupProperty(url_group_id, property, property_information, property_information_length)
+    Win32cr::LibCBridge.call C.HttpSetUrlGroupProperty(url_group_id, property, property_information, property_information_length), "httpapi.dll"
     {% end %}
   end
 
   def httpQueryUrlGroupProperty(url_group_id : UInt64, property : Win32cr::Networking::HttpServer::HTTP_SERVER_PROPERTY, property_information : Void*, property_information_length : UInt32, return_length : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.HttpQueryUrlGroupProperty(url_group_id, property, property_information, property_information_length, return_length)
+    Win32cr::LibCBridge.call C.HttpQueryUrlGroupProperty(url_group_id, property, property_information, property_information_length, return_length), "httpapi.dll"
     {% end %}
   end
 
   def httpPrepareUrl(reserved : Void*, flags : UInt32, url : Win32cr::Foundation::PWSTR, prepared_url : Win32cr::Foundation::PWSTR*) : UInt32
     {% if !flag?(:docs) %}
-    C.HttpPrepareUrl(reserved, flags, url, prepared_url)
+    Win32cr::LibCBridge.call C.HttpPrepareUrl(reserved, flags, url, prepared_url), "httpapi.dll"
     {% end %}
   end
 
   def httpReceiveHttpRequest(request_queue_handle : Win32cr::Foundation::HANDLE, request_id : UInt64, flags : Win32cr::Networking::HttpServer::HTTP_RECEIVE_HTTP_REQUEST_FLAGS, request_buffer : Win32cr::Networking::HttpServer::HTTP_REQUEST_V2*, request_buffer_length : UInt32, bytes_returned : UInt32*, overlapped : Win32cr::System::IO::OVERLAPPED*) : UInt32
     {% if !flag?(:docs) %}
-    C.HttpReceiveHttpRequest(request_queue_handle, request_id, flags, request_buffer, request_buffer_length, bytes_returned, overlapped)
+    Win32cr::LibCBridge.call C.HttpReceiveHttpRequest(request_queue_handle, request_id, flags, request_buffer, request_buffer_length, bytes_returned, overlapped), "httpapi.dll"
     {% end %}
   end
 
   def httpReceiveRequestEntityBody(request_queue_handle : Win32cr::Foundation::HANDLE, request_id : UInt64, flags : UInt32, entity_buffer : Void*, entity_buffer_length : UInt32, bytes_returned : UInt32*, overlapped : Win32cr::System::IO::OVERLAPPED*) : UInt32
     {% if !flag?(:docs) %}
-    C.HttpReceiveRequestEntityBody(request_queue_handle, request_id, flags, entity_buffer, entity_buffer_length, bytes_returned, overlapped)
+    Win32cr::LibCBridge.call C.HttpReceiveRequestEntityBody(request_queue_handle, request_id, flags, entity_buffer, entity_buffer_length, bytes_returned, overlapped), "httpapi.dll"
     {% end %}
   end
 
   def httpSendHttpResponse(request_queue_handle : Win32cr::Foundation::HANDLE, request_id : UInt64, flags : UInt32, http_response : Win32cr::Networking::HttpServer::HTTP_RESPONSE_V2*, cache_policy : Win32cr::Networking::HttpServer::HTTP_CACHE_POLICY*, bytes_sent : UInt32*, reserved1 : Void*, reserved2 : UInt32, overlapped : Win32cr::System::IO::OVERLAPPED*, log_data : Win32cr::Networking::HttpServer::HTTP_LOG_DATA*) : UInt32
     {% if !flag?(:docs) %}
-    C.HttpSendHttpResponse(request_queue_handle, request_id, flags, http_response, cache_policy, bytes_sent, reserved1, reserved2, overlapped, log_data)
+    Win32cr::LibCBridge.call C.HttpSendHttpResponse(request_queue_handle, request_id, flags, http_response, cache_policy, bytes_sent, reserved1, reserved2, overlapped, log_data), "httpapi.dll"
     {% end %}
   end
 
   def httpSendResponseEntityBody(request_queue_handle : Win32cr::Foundation::HANDLE, request_id : UInt64, flags : UInt32, entity_chunk_count : UInt16, entity_chunks : Win32cr::Networking::HttpServer::HTTP_DATA_CHUNK*, bytes_sent : UInt32*, reserved1 : Void*, reserved2 : UInt32, overlapped : Win32cr::System::IO::OVERLAPPED*, log_data : Win32cr::Networking::HttpServer::HTTP_LOG_DATA*) : UInt32
     {% if !flag?(:docs) %}
-    C.HttpSendResponseEntityBody(request_queue_handle, request_id, flags, entity_chunk_count, entity_chunks, bytes_sent, reserved1, reserved2, overlapped, log_data)
+    Win32cr::LibCBridge.call C.HttpSendResponseEntityBody(request_queue_handle, request_id, flags, entity_chunk_count, entity_chunks, bytes_sent, reserved1, reserved2, overlapped, log_data), "httpapi.dll"
     {% end %}
   end
 
   def httpDeclarePush(request_queue_handle : Win32cr::Foundation::HANDLE, request_id : UInt64, verb : Win32cr::Networking::HttpServer::HTTP_VERB, path : Win32cr::Foundation::PWSTR, query : Win32cr::Foundation::PSTR, headers : Win32cr::Networking::HttpServer::HTTP_REQUEST_HEADERS*) : UInt32
     {% if !flag?(:docs) %}
-    C.HttpDeclarePush(request_queue_handle, request_id, verb, path, query, headers)
+    Win32cr::LibCBridge.call C.HttpDeclarePush(request_queue_handle, request_id, verb, path, query, headers), "httpapi.dll"
     {% end %}
   end
 
   def httpWaitForDisconnect(request_queue_handle : Win32cr::Foundation::HANDLE, connection_id : UInt64, overlapped : Win32cr::System::IO::OVERLAPPED*) : UInt32
     {% if !flag?(:docs) %}
-    C.HttpWaitForDisconnect(request_queue_handle, connection_id, overlapped)
+    Win32cr::LibCBridge.call C.HttpWaitForDisconnect(request_queue_handle, connection_id, overlapped), "httpapi.dll"
     {% end %}
   end
 
   def httpWaitForDisconnectEx(request_queue_handle : Win32cr::Foundation::HANDLE, connection_id : UInt64, reserved : UInt32, overlapped : Win32cr::System::IO::OVERLAPPED*) : UInt32
     {% if !flag?(:docs) %}
-    C.HttpWaitForDisconnectEx(request_queue_handle, connection_id, reserved, overlapped)
+    Win32cr::LibCBridge.call C.HttpWaitForDisconnectEx(request_queue_handle, connection_id, reserved, overlapped), "httpapi.dll"
     {% end %}
   end
 
   def httpCancelHttpRequest(request_queue_handle : Win32cr::Foundation::HANDLE, request_id : UInt64, overlapped : Win32cr::System::IO::OVERLAPPED*) : UInt32
     {% if !flag?(:docs) %}
-    C.HttpCancelHttpRequest(request_queue_handle, request_id, overlapped)
+    Win32cr::LibCBridge.call C.HttpCancelHttpRequest(request_queue_handle, request_id, overlapped), "httpapi.dll"
     {% end %}
   end
 
   def httpWaitForDemandStart(request_queue_handle : Win32cr::Foundation::HANDLE, overlapped : Win32cr::System::IO::OVERLAPPED*) : UInt32
     {% if !flag?(:docs) %}
-    C.HttpWaitForDemandStart(request_queue_handle, overlapped)
+    Win32cr::LibCBridge.call C.HttpWaitForDemandStart(request_queue_handle, overlapped), "httpapi.dll"
     {% end %}
   end
 
   def httpIsFeatureSupported(feature_id : Win32cr::Networking::HttpServer::HTTP_FEATURE_ID) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.HttpIsFeatureSupported(feature_id)
+    Win32cr::LibCBridge.call C.HttpIsFeatureSupported(feature_id), "httpapi.dll"
     {% end %}
   end
 
   def httpDelegateRequestEx(request_queue_handle : Win32cr::Foundation::HANDLE, delegate_queue_handle : Win32cr::Foundation::HANDLE, request_id : UInt64, delegate_url_group_id : UInt64, property_info_set_size : UInt32, property_info_set : Win32cr::Networking::HttpServer::HTTP_DELEGATE_REQUEST_PROPERTY_INFO*) : UInt32
     {% if !flag?(:docs) %}
-    C.HttpDelegateRequestEx(request_queue_handle, delegate_queue_handle, request_id, delegate_url_group_id, property_info_set_size, property_info_set)
+    Win32cr::LibCBridge.call C.HttpDelegateRequestEx(request_queue_handle, delegate_queue_handle, request_id, delegate_url_group_id, property_info_set_size, property_info_set), "httpapi.dll"
     {% end %}
   end
 
   def httpFindUrlGroupId(fully_qualified_url : Win32cr::Foundation::PWSTR, request_queue_handle : Win32cr::Foundation::HANDLE, url_group_id : UInt64*) : UInt32
     {% if !flag?(:docs) %}
-    C.HttpFindUrlGroupId(fully_qualified_url, request_queue_handle, url_group_id)
+    Win32cr::LibCBridge.call C.HttpFindUrlGroupId(fully_qualified_url, request_queue_handle, url_group_id), "httpapi.dll"
     {% end %}
   end
 
   def httpFlushResponseCache(request_queue_handle : Win32cr::Foundation::HANDLE, url_prefix : Win32cr::Foundation::PWSTR, flags : UInt32, overlapped : Win32cr::System::IO::OVERLAPPED*) : UInt32
     {% if !flag?(:docs) %}
-    C.HttpFlushResponseCache(request_queue_handle, url_prefix, flags, overlapped)
+    Win32cr::LibCBridge.call C.HttpFlushResponseCache(request_queue_handle, url_prefix, flags, overlapped), "httpapi.dll"
     {% end %}
   end
 
   def httpAddFragmentToCache(request_queue_handle : Win32cr::Foundation::HANDLE, url_prefix : Win32cr::Foundation::PWSTR, data_chunk : Win32cr::Networking::HttpServer::HTTP_DATA_CHUNK*, cache_policy : Win32cr::Networking::HttpServer::HTTP_CACHE_POLICY*, overlapped : Win32cr::System::IO::OVERLAPPED*) : UInt32
     {% if !flag?(:docs) %}
-    C.HttpAddFragmentToCache(request_queue_handle, url_prefix, data_chunk, cache_policy, overlapped)
+    Win32cr::LibCBridge.call C.HttpAddFragmentToCache(request_queue_handle, url_prefix, data_chunk, cache_policy, overlapped), "httpapi.dll"
     {% end %}
   end
 
   def httpReadFragmentFromCache(request_queue_handle : Win32cr::Foundation::HANDLE, url_prefix : Win32cr::Foundation::PWSTR, byte_range : Win32cr::Networking::HttpServer::HTTP_BYTE_RANGE*, buffer : Void*, buffer_length : UInt32, bytes_read : UInt32*, overlapped : Win32cr::System::IO::OVERLAPPED*) : UInt32
     {% if !flag?(:docs) %}
-    C.HttpReadFragmentFromCache(request_queue_handle, url_prefix, byte_range, buffer, buffer_length, bytes_read, overlapped)
+    Win32cr::LibCBridge.call C.HttpReadFragmentFromCache(request_queue_handle, url_prefix, byte_range, buffer, buffer_length, bytes_read, overlapped), "httpapi.dll"
     {% end %}
   end
 
   def httpSetServiceConfiguration(service_handle : Win32cr::Foundation::HANDLE, config_id : Win32cr::Networking::HttpServer::HTTP_SERVICE_CONFIG_ID, pConfigInformation : Void*, config_information_length : UInt32, pOverlapped : Win32cr::System::IO::OVERLAPPED*) : UInt32
     {% if !flag?(:docs) %}
-    C.HttpSetServiceConfiguration(service_handle, config_id, pConfigInformation, config_information_length, pOverlapped)
+    Win32cr::LibCBridge.call C.HttpSetServiceConfiguration(service_handle, config_id, pConfigInformation, config_information_length, pOverlapped), "httpapi.dll"
     {% end %}
   end
 
   def httpUpdateServiceConfiguration(handle : Win32cr::Foundation::HANDLE, config_id : Win32cr::Networking::HttpServer::HTTP_SERVICE_CONFIG_ID, config_info : Void*, config_info_length : UInt32, overlapped : Win32cr::System::IO::OVERLAPPED*) : UInt32
     {% if !flag?(:docs) %}
-    C.HttpUpdateServiceConfiguration(handle, config_id, config_info, config_info_length, overlapped)
+    Win32cr::LibCBridge.call C.HttpUpdateServiceConfiguration(handle, config_id, config_info, config_info_length, overlapped), "httpapi.dll"
     {% end %}
   end
 
   def httpDeleteServiceConfiguration(service_handle : Win32cr::Foundation::HANDLE, config_id : Win32cr::Networking::HttpServer::HTTP_SERVICE_CONFIG_ID, pConfigInformation : Void*, config_information_length : UInt32, pOverlapped : Win32cr::System::IO::OVERLAPPED*) : UInt32
     {% if !flag?(:docs) %}
-    C.HttpDeleteServiceConfiguration(service_handle, config_id, pConfigInformation, config_information_length, pOverlapped)
+    Win32cr::LibCBridge.call C.HttpDeleteServiceConfiguration(service_handle, config_id, pConfigInformation, config_information_length, pOverlapped), "httpapi.dll"
     {% end %}
   end
 
   def httpQueryServiceConfiguration(service_handle : Win32cr::Foundation::HANDLE, config_id : Win32cr::Networking::HttpServer::HTTP_SERVICE_CONFIG_ID, pInput : Void*, input_length : UInt32, pOutput : Void*, output_length : UInt32, pReturnLength : UInt32*, pOverlapped : Win32cr::System::IO::OVERLAPPED*) : UInt32
     {% if !flag?(:docs) %}
-    C.HttpQueryServiceConfiguration(service_handle, config_id, pInput, input_length, pOutput, output_length, pReturnLength, pOverlapped)
+    Win32cr::LibCBridge.call C.HttpQueryServiceConfiguration(service_handle, config_id, pInput, input_length, pOutput, output_length, pReturnLength, pOverlapped), "httpapi.dll"
     {% end %}
   end
 
   def httpGetExtension(version : Win32cr::Networking::HttpServer::HTTPAPI_VERSION, extension : UInt32, buffer : Void*, buffer_size : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.HttpGetExtension(version, extension, buffer, buffer_size)
+    Win32cr::LibCBridge.call C.HttpGetExtension(version, extension, buffer, buffer_size), "httpapi.dll"
     {% end %}
   end
 

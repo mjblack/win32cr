@@ -1,4 +1,5 @@
 require "./../foundation.cr"
+require "./../libc_bridge.cr"
 
 module Win32cr::System::EventCollector
   extend self
@@ -123,91 +124,91 @@ module Win32cr::System::EventCollector
 
   def ecOpenSubscriptionEnum(flags : UInt32) : LibC::IntPtrT
     {% if !flag?(:docs) %}
-    C.EcOpenSubscriptionEnum(flags)
+    Win32cr::LibCBridge.call C.EcOpenSubscriptionEnum(flags), "wecapi.dll"
     {% end %}
   end
 
   def ecEnumNextSubscription(subscription_enum : LibC::IntPtrT, subscription_name_buffer_size : UInt32, subscription_name_buffer : Win32cr::Foundation::PWSTR, subscription_name_buffer_used : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.EcEnumNextSubscription(subscription_enum, subscription_name_buffer_size, subscription_name_buffer, subscription_name_buffer_used)
+    Win32cr::LibCBridge.call C.EcEnumNextSubscription(subscription_enum, subscription_name_buffer_size, subscription_name_buffer, subscription_name_buffer_used), "wecapi.dll"
     {% end %}
   end
 
   def ecOpenSubscription(subscription_name : Win32cr::Foundation::PWSTR, access_mask : UInt32, flags : UInt32) : LibC::IntPtrT
     {% if !flag?(:docs) %}
-    C.EcOpenSubscription(subscription_name, access_mask, flags)
+    Win32cr::LibCBridge.call C.EcOpenSubscription(subscription_name, access_mask, flags), "wecapi.dll"
     {% end %}
   end
 
   def ecSetSubscriptionProperty(subscription : LibC::IntPtrT, property_id : Win32cr::System::EventCollector::EC_SUBSCRIPTION_PROPERTY_ID, flags : UInt32, property_value : Win32cr::System::EventCollector::EC_VARIANT*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.EcSetSubscriptionProperty(subscription, property_id, flags, property_value)
+    Win32cr::LibCBridge.call C.EcSetSubscriptionProperty(subscription, property_id, flags, property_value), "wecapi.dll"
     {% end %}
   end
 
   def ecGetSubscriptionProperty(subscription : LibC::IntPtrT, property_id : Win32cr::System::EventCollector::EC_SUBSCRIPTION_PROPERTY_ID, flags : UInt32, property_value_buffer_size : UInt32, property_value_buffer : Win32cr::System::EventCollector::EC_VARIANT*, property_value_buffer_used : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.EcGetSubscriptionProperty(subscription, property_id, flags, property_value_buffer_size, property_value_buffer, property_value_buffer_used)
+    Win32cr::LibCBridge.call C.EcGetSubscriptionProperty(subscription, property_id, flags, property_value_buffer_size, property_value_buffer, property_value_buffer_used), "wecapi.dll"
     {% end %}
   end
 
   def ecSaveSubscription(subscription : LibC::IntPtrT, flags : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.EcSaveSubscription(subscription, flags)
+    Win32cr::LibCBridge.call C.EcSaveSubscription(subscription, flags), "wecapi.dll"
     {% end %}
   end
 
   def ecDeleteSubscription(subscription_name : Win32cr::Foundation::PWSTR, flags : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.EcDeleteSubscription(subscription_name, flags)
+    Win32cr::LibCBridge.call C.EcDeleteSubscription(subscription_name, flags), "wecapi.dll"
     {% end %}
   end
 
   def ecGetObjectArraySize(object_array : LibC::IntPtrT, object_array_size : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.EcGetObjectArraySize(object_array, object_array_size)
+    Win32cr::LibCBridge.call C.EcGetObjectArraySize(object_array, object_array_size), "wecapi.dll"
     {% end %}
   end
 
   def ecSetObjectArrayProperty(object_array : LibC::IntPtrT, property_id : Win32cr::System::EventCollector::EC_SUBSCRIPTION_PROPERTY_ID, array_index : UInt32, flags : UInt32, property_value : Win32cr::System::EventCollector::EC_VARIANT*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.EcSetObjectArrayProperty(object_array, property_id, array_index, flags, property_value)
+    Win32cr::LibCBridge.call C.EcSetObjectArrayProperty(object_array, property_id, array_index, flags, property_value), "wecapi.dll"
     {% end %}
   end
 
   def ecGetObjectArrayProperty(object_array : LibC::IntPtrT, property_id : Win32cr::System::EventCollector::EC_SUBSCRIPTION_PROPERTY_ID, array_index : UInt32, flags : UInt32, property_value_buffer_size : UInt32, property_value_buffer : Win32cr::System::EventCollector::EC_VARIANT*, property_value_buffer_used : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.EcGetObjectArrayProperty(object_array, property_id, array_index, flags, property_value_buffer_size, property_value_buffer, property_value_buffer_used)
+    Win32cr::LibCBridge.call C.EcGetObjectArrayProperty(object_array, property_id, array_index, flags, property_value_buffer_size, property_value_buffer, property_value_buffer_used), "wecapi.dll"
     {% end %}
   end
 
   def ecInsertObjectArrayElement(object_array : LibC::IntPtrT, array_index : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.EcInsertObjectArrayElement(object_array, array_index)
+    Win32cr::LibCBridge.call C.EcInsertObjectArrayElement(object_array, array_index), "wecapi.dll"
     {% end %}
   end
 
   def ecRemoveObjectArrayElement(object_array : LibC::IntPtrT, array_index : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.EcRemoveObjectArrayElement(object_array, array_index)
+    Win32cr::LibCBridge.call C.EcRemoveObjectArrayElement(object_array, array_index), "wecapi.dll"
     {% end %}
   end
 
   def ecGetSubscriptionRunTimeStatus(subscription_name : Win32cr::Foundation::PWSTR, status_info_id : Win32cr::System::EventCollector::EC_SUBSCRIPTION_RUNTIME_STATUS_INFO_ID, event_source_name : Win32cr::Foundation::PWSTR, flags : UInt32, status_value_buffer_size : UInt32, status_value_buffer : Win32cr::System::EventCollector::EC_VARIANT*, status_value_buffer_used : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.EcGetSubscriptionRunTimeStatus(subscription_name, status_info_id, event_source_name, flags, status_value_buffer_size, status_value_buffer, status_value_buffer_used)
+    Win32cr::LibCBridge.call C.EcGetSubscriptionRunTimeStatus(subscription_name, status_info_id, event_source_name, flags, status_value_buffer_size, status_value_buffer, status_value_buffer_used), "wecapi.dll"
     {% end %}
   end
 
   def ecRetrySubscription(subscription_name : Win32cr::Foundation::PWSTR, event_source_name : Win32cr::Foundation::PWSTR, flags : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.EcRetrySubscription(subscription_name, event_source_name, flags)
+    Win32cr::LibCBridge.call C.EcRetrySubscription(subscription_name, event_source_name, flags), "wecapi.dll"
     {% end %}
   end
 
   def ecClose(object : LibC::IntPtrT) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.EcClose(object)
+    Win32cr::LibCBridge.call C.EcClose(object), "wecapi.dll"
     {% end %}
   end
 

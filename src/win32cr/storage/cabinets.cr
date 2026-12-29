@@ -1,4 +1,5 @@
 require "./../foundation.cr"
+require "./../libc_bridge.cr"
 
 module Win32cr::Storage::Cabinets
   extend self
@@ -264,61 +265,61 @@ module Win32cr::Storage::Cabinets
 
   def fCICreate(perf : Win32cr::Storage::Cabinets::ERF*, pfnfcifp : Win32cr::Storage::Cabinets::PFNFCIFILEPLACED, pfna : Win32cr::Storage::Cabinets::PFNFCIALLOC, pfnf : Win32cr::Storage::Cabinets::PFNFCIFREE, pfnopen : Win32cr::Storage::Cabinets::PFNFCIOPEN, pfnread : Win32cr::Storage::Cabinets::PFNFCIREAD, pfnwrite : Win32cr::Storage::Cabinets::PFNFCIWRITE, pfnclose : Win32cr::Storage::Cabinets::PFNFCICLOSE, pfnseek : Win32cr::Storage::Cabinets::PFNFCISEEK, pfndelete : Win32cr::Storage::Cabinets::PFNFCIDELETE, pfnfcigtf : Win32cr::Storage::Cabinets::PFNFCIGETTEMPFILE, pccab : Win32cr::Storage::Cabinets::CCAB*, pv : Void*) : Void*
     {% if !flag?(:docs) %}
-    C.FCICreate(perf, pfnfcifp, pfna, pfnf, pfnopen, pfnread, pfnwrite, pfnclose, pfnseek, pfndelete, pfnfcigtf, pccab, pv)
+    Win32cr::LibCBridge.call C.FCICreate(perf, pfnfcifp, pfna, pfnf, pfnopen, pfnread, pfnwrite, pfnclose, pfnseek, pfndelete, pfnfcigtf, pccab, pv), "cabinet.dll"
     {% end %}
   end
 
   def fCIAddFile(hfci : Void*, pszSourceFile : Win32cr::Foundation::PSTR, pszFileName : Win32cr::Foundation::PSTR, fExecute : Win32cr::Foundation::BOOL, pfnfcignc : Win32cr::Storage::Cabinets::PFNFCIGETNEXTCABINET, pfnfcis : Win32cr::Storage::Cabinets::PFNFCISTATUS, pfnfcigoi : Win32cr::Storage::Cabinets::PFNFCIGETOPENINFO, typeCompress : UInt16) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.FCIAddFile(hfci, pszSourceFile, pszFileName, fExecute, pfnfcignc, pfnfcis, pfnfcigoi, typeCompress)
+    Win32cr::LibCBridge.call C.FCIAddFile(hfci, pszSourceFile, pszFileName, fExecute, pfnfcignc, pfnfcis, pfnfcigoi, typeCompress), "cabinet.dll"
     {% end %}
   end
 
   def fCIFlushCabinet(hfci : Void*, fGetNextCab : Win32cr::Foundation::BOOL, pfnfcignc : Win32cr::Storage::Cabinets::PFNFCIGETNEXTCABINET, pfnfcis : Win32cr::Storage::Cabinets::PFNFCISTATUS) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.FCIFlushCabinet(hfci, fGetNextCab, pfnfcignc, pfnfcis)
+    Win32cr::LibCBridge.call C.FCIFlushCabinet(hfci, fGetNextCab, pfnfcignc, pfnfcis), "cabinet.dll"
     {% end %}
   end
 
   def fCIFlushFolder(hfci : Void*, pfnfcignc : Win32cr::Storage::Cabinets::PFNFCIGETNEXTCABINET, pfnfcis : Win32cr::Storage::Cabinets::PFNFCISTATUS) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.FCIFlushFolder(hfci, pfnfcignc, pfnfcis)
+    Win32cr::LibCBridge.call C.FCIFlushFolder(hfci, pfnfcignc, pfnfcis), "cabinet.dll"
     {% end %}
   end
 
   def fCIDestroy(hfci : Void*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.FCIDestroy(hfci)
+    Win32cr::LibCBridge.call C.FCIDestroy(hfci), "cabinet.dll"
     {% end %}
   end
 
   def fDICreate(pfnalloc : Win32cr::Storage::Cabinets::PFNALLOC, pfnfree : Win32cr::Storage::Cabinets::PFNFREE, pfnopen : Win32cr::Storage::Cabinets::PFNOPEN, pfnread : Win32cr::Storage::Cabinets::PFNREAD, pfnwrite : Win32cr::Storage::Cabinets::PFNWRITE, pfnclose : Win32cr::Storage::Cabinets::PFNCLOSE, pfnseek : Win32cr::Storage::Cabinets::PFNSEEK, cpuType : Win32cr::Storage::Cabinets::FDICREATE_CPU_TYPE, perf : Win32cr::Storage::Cabinets::ERF*) : Void*
     {% if !flag?(:docs) %}
-    C.FDICreate(pfnalloc, pfnfree, pfnopen, pfnread, pfnwrite, pfnclose, pfnseek, cpuType, perf)
+    Win32cr::LibCBridge.call C.FDICreate(pfnalloc, pfnfree, pfnopen, pfnread, pfnwrite, pfnclose, pfnseek, cpuType, perf), "cabinet.dll"
     {% end %}
   end
 
   def fDIIsCabinet(hfdi : Void*, hf : LibC::IntPtrT, pfdici : Win32cr::Storage::Cabinets::FDICABINETINFO*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.FDIIsCabinet(hfdi, hf, pfdici)
+    Win32cr::LibCBridge.call C.FDIIsCabinet(hfdi, hf, pfdici), "cabinet.dll"
     {% end %}
   end
 
   def fDICopy(hfdi : Void*, pszCabinet : Win32cr::Foundation::PSTR, pszCabPath : Win32cr::Foundation::PSTR, flags : Int32, pfnfdin : Win32cr::Storage::Cabinets::PFNFDINOTIFY, pfnfdid : Win32cr::Storage::Cabinets::PFNFDIDECRYPT, pvUser : Void*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.FDICopy(hfdi, pszCabinet, pszCabPath, flags, pfnfdin, pfnfdid, pvUser)
+    Win32cr::LibCBridge.call C.FDICopy(hfdi, pszCabinet, pszCabPath, flags, pfnfdin, pfnfdid, pvUser), "cabinet.dll"
     {% end %}
   end
 
   def fDIDestroy(hfdi : Void*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.FDIDestroy(hfdi)
+    Win32cr::LibCBridge.call C.FDIDestroy(hfdi), "cabinet.dll"
     {% end %}
   end
 
   def fDITruncateCabinet(hfdi : Void*, pszCabinetName : Win32cr::Foundation::PSTR, iFolderToDelete : UInt16) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.FDITruncateCabinet(hfdi, pszCabinetName, iFolderToDelete)
+    Win32cr::LibCBridge.call C.FDITruncateCabinet(hfdi, pszCabinetName, iFolderToDelete), "cabinet.dll"
     {% end %}
   end
 

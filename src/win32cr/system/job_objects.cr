@@ -523,7 +523,7 @@ module Win32cr::System::JobObjects
 
   def isProcessInJob(process_handle : Win32cr::Foundation::HANDLE, job_handle : Win32cr::Foundation::HANDLE, result : Win32cr::Foundation::BOOL*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.IsProcessInJob(process_handle, job_handle, result)
+    Win32cr::LibCBridge.call C.IsProcessInJob(process_handle, job_handle, result), "kernel32.dll"
     {% end %}
   end
 
@@ -536,13 +536,13 @@ module Win32cr::System::JobObjects
 
   def freeMemoryJobObject(buffer : Void*) : Void
     {% if !flag?(:docs) %}
-    C.FreeMemoryJobObject(buffer)
+    Win32cr::LibCBridge.call C.FreeMemoryJobObject(buffer), "kernel32.dll"
     {% end %}
   end
 
   def openJobObjectW(dwDesiredAccess : UInt32, bInheritHandle : Win32cr::Foundation::BOOL, lpName : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::HANDLE
     {% if !flag?(:docs) %}
-    C.OpenJobObjectW(dwDesiredAccess, bInheritHandle, lpName)
+    Win32cr::LibCBridge.call C.OpenJobObjectW(dwDesiredAccess, bInheritHandle, lpName), "kernel32.dll"
     {% end %}
   end
 
@@ -555,7 +555,7 @@ module Win32cr::System::JobObjects
 
   def terminateJobObject(hJob : Win32cr::Foundation::HANDLE, uExitCode : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.TerminateJobObject(hJob, uExitCode)
+    Win32cr::LibCBridge.call C.TerminateJobObject(hJob, uExitCode), "kernel32.dll"
     {% end %}
   end
 
@@ -568,43 +568,43 @@ module Win32cr::System::JobObjects
 
   def setIoRateControlInformationJobObject(hJob : Win32cr::Foundation::HANDLE, io_rate_control_info : Win32cr::System::JobObjects::JOBOBJECT_IO_RATE_CONTROL_INFORMATION*) : UInt32
     {% if !flag?(:docs) %}
-    C.SetIoRateControlInformationJobObject(hJob, io_rate_control_info)
+    Win32cr::LibCBridge.call C.SetIoRateControlInformationJobObject(hJob, io_rate_control_info), "kernel32.dll"
     {% end %}
   end
 
   def queryInformationJobObject(hJob : Win32cr::Foundation::HANDLE, job_object_information_class : Win32cr::System::JobObjects::JOBOBJECTINFOCLASS, lpJobObjectInformation : Void*, cbJobObjectInformationLength : UInt32, lpReturnLength : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.QueryInformationJobObject(hJob, job_object_information_class, lpJobObjectInformation, cbJobObjectInformationLength, lpReturnLength)
+    Win32cr::LibCBridge.call C.QueryInformationJobObject(hJob, job_object_information_class, lpJobObjectInformation, cbJobObjectInformationLength, lpReturnLength), "kernel32.dll"
     {% end %}
   end
 
   def queryIoRateControlInformationJobObject(hJob : Win32cr::Foundation::HANDLE, volume_name : Win32cr::Foundation::PWSTR, info_blocks : Win32cr::System::JobObjects::JOBOBJECT_IO_RATE_CONTROL_INFORMATION**, info_block_count : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.QueryIoRateControlInformationJobObject(hJob, volume_name, info_blocks, info_block_count)
+    Win32cr::LibCBridge.call C.QueryIoRateControlInformationJobObject(hJob, volume_name, info_blocks, info_block_count), "kernel32.dll"
     {% end %}
   end
 
   def userHandleGrantAccess(hUserHandle : Win32cr::Foundation::HANDLE, hJob : Win32cr::Foundation::HANDLE, bGrant : Win32cr::Foundation::BOOL) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.UserHandleGrantAccess(hUserHandle, hJob, bGrant)
+    Win32cr::LibCBridge.call C.UserHandleGrantAccess(hUserHandle, hJob, bGrant), "user32.dll"
     {% end %}
   end
 
   def createJobObjectA(lpJobAttributes : Win32cr::Security::SECURITY_ATTRIBUTES*, lpName : Win32cr::Foundation::PSTR) : Win32cr::Foundation::HANDLE
     {% if !flag?(:docs) %}
-    C.CreateJobObjectA(lpJobAttributes, lpName)
+    Win32cr::LibCBridge.call C.CreateJobObjectA(lpJobAttributes, lpName), "kernel32.dll"
     {% end %}
   end
 
   def openJobObjectA(dwDesiredAccess : UInt32, bInheritHandle : Win32cr::Foundation::BOOL, lpName : Win32cr::Foundation::PSTR) : Win32cr::Foundation::HANDLE
     {% if !flag?(:docs) %}
-    C.OpenJobObjectA(dwDesiredAccess, bInheritHandle, lpName)
+    Win32cr::LibCBridge.call C.OpenJobObjectA(dwDesiredAccess, bInheritHandle, lpName), "kernel32.dll"
     {% end %}
   end
 
   def createJobSet(num_job : UInt32, user_job_set : Win32cr::System::JobObjects::JOB_SET_ARRAY*, flags : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.CreateJobSet(num_job, user_job_set, flags)
+    Win32cr::LibCBridge.call C.CreateJobSet(num_job, user_job_set, flags), "kernel32.dll"
     {% end %}
   end
 

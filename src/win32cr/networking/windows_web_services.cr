@@ -2,6 +2,7 @@ require "./../foundation.cr"
 require "./../security/cryptography.cr"
 require "./../security/authentication/identity.cr"
 require "./../system/win_rt.cr"
+require "./../libc_bridge.cr"
 
 module Win32cr::Networking::WindowsWebServices
   extend self
@@ -3636,1159 +3637,1159 @@ alias WS_SECURITY_ALGORITHM_PROPERTY_ID = LibC::Int
 
   def wsStartReaderCanonicalization(reader : Win32cr::Networking::WindowsWebServices::WS_XML_READER*, writeCallback : Win32cr::Networking::WindowsWebServices::WS_WRITE_CALLBACK, writeCallbackState : Void*, properties : Win32cr::Networking::WindowsWebServices::WS_XML_CANONICALIZATION_PROPERTY*, propertyCount : UInt32, error : Win32cr::Networking::WindowsWebServices::WS_ERROR*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WsStartReaderCanonicalization(reader, writeCallback, writeCallbackState, properties, propertyCount, error)
+    Win32cr::LibCBridge.call C.WsStartReaderCanonicalization(reader, writeCallback, writeCallbackState, properties, propertyCount, error), "webservices.dll"
     {% end %}
   end
 
   def wsEndReaderCanonicalization(reader : Win32cr::Networking::WindowsWebServices::WS_XML_READER*, error : Win32cr::Networking::WindowsWebServices::WS_ERROR*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WsEndReaderCanonicalization(reader, error)
+    Win32cr::LibCBridge.call C.WsEndReaderCanonicalization(reader, error), "webservices.dll"
     {% end %}
   end
 
   def wsStartWriterCanonicalization(writer : Win32cr::Networking::WindowsWebServices::WS_XML_WRITER*, writeCallback : Win32cr::Networking::WindowsWebServices::WS_WRITE_CALLBACK, writeCallbackState : Void*, properties : Win32cr::Networking::WindowsWebServices::WS_XML_CANONICALIZATION_PROPERTY*, propertyCount : UInt32, error : Win32cr::Networking::WindowsWebServices::WS_ERROR*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WsStartWriterCanonicalization(writer, writeCallback, writeCallbackState, properties, propertyCount, error)
+    Win32cr::LibCBridge.call C.WsStartWriterCanonicalization(writer, writeCallback, writeCallbackState, properties, propertyCount, error), "webservices.dll"
     {% end %}
   end
 
   def wsEndWriterCanonicalization(writer : Win32cr::Networking::WindowsWebServices::WS_XML_WRITER*, error : Win32cr::Networking::WindowsWebServices::WS_ERROR*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WsEndWriterCanonicalization(writer, error)
+    Win32cr::LibCBridge.call C.WsEndWriterCanonicalization(writer, error), "webservices.dll"
     {% end %}
   end
 
   def wsCreateXmlBuffer(heap : Win32cr::Networking::WindowsWebServices::WS_HEAP*, properties : Win32cr::Networking::WindowsWebServices::WS_XML_BUFFER_PROPERTY*, propertyCount : UInt32, buffer : Win32cr::Networking::WindowsWebServices::WS_XML_BUFFER**, error : Win32cr::Networking::WindowsWebServices::WS_ERROR*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WsCreateXmlBuffer(heap, properties, propertyCount, buffer, error)
+    Win32cr::LibCBridge.call C.WsCreateXmlBuffer(heap, properties, propertyCount, buffer, error), "webservices.dll"
     {% end %}
   end
 
   def wsRemoveNode(nodePosition : Win32cr::Networking::WindowsWebServices::WS_XML_NODE_POSITION*, error : Win32cr::Networking::WindowsWebServices::WS_ERROR*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WsRemoveNode(nodePosition, error)
+    Win32cr::LibCBridge.call C.WsRemoveNode(nodePosition, error), "webservices.dll"
     {% end %}
   end
 
   def wsCreateReader(properties : Win32cr::Networking::WindowsWebServices::WS_XML_READER_PROPERTY*, propertyCount : UInt32, reader : Win32cr::Networking::WindowsWebServices::WS_XML_READER**, error : Win32cr::Networking::WindowsWebServices::WS_ERROR*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WsCreateReader(properties, propertyCount, reader, error)
+    Win32cr::LibCBridge.call C.WsCreateReader(properties, propertyCount, reader, error), "webservices.dll"
     {% end %}
   end
 
   def wsSetInput(reader : Win32cr::Networking::WindowsWebServices::WS_XML_READER*, encoding : Win32cr::Networking::WindowsWebServices::WS_XML_READER_ENCODING*, input : Win32cr::Networking::WindowsWebServices::WS_XML_READER_INPUT*, properties : Win32cr::Networking::WindowsWebServices::WS_XML_READER_PROPERTY*, propertyCount : UInt32, error : Win32cr::Networking::WindowsWebServices::WS_ERROR*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WsSetInput(reader, encoding, input, properties, propertyCount, error)
+    Win32cr::LibCBridge.call C.WsSetInput(reader, encoding, input, properties, propertyCount, error), "webservices.dll"
     {% end %}
   end
 
   def wsSetInputToBuffer(reader : Win32cr::Networking::WindowsWebServices::WS_XML_READER*, buffer : Win32cr::Networking::WindowsWebServices::WS_XML_BUFFER*, properties : Win32cr::Networking::WindowsWebServices::WS_XML_READER_PROPERTY*, propertyCount : UInt32, error : Win32cr::Networking::WindowsWebServices::WS_ERROR*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WsSetInputToBuffer(reader, buffer, properties, propertyCount, error)
+    Win32cr::LibCBridge.call C.WsSetInputToBuffer(reader, buffer, properties, propertyCount, error), "webservices.dll"
     {% end %}
   end
 
   def wsFreeReader(reader : Win32cr::Networking::WindowsWebServices::WS_XML_READER*) : Void
     {% if !flag?(:docs) %}
-    C.WsFreeReader(reader)
+    Win32cr::LibCBridge.call C.WsFreeReader(reader), "webservices.dll"
     {% end %}
   end
 
   def wsGetReaderProperty(reader : Win32cr::Networking::WindowsWebServices::WS_XML_READER*, id : Win32cr::Networking::WindowsWebServices::WS_XML_READER_PROPERTY_ID, value : Void*, valueSize : UInt32, error : Win32cr::Networking::WindowsWebServices::WS_ERROR*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WsGetReaderProperty(reader, id, value, valueSize, error)
+    Win32cr::LibCBridge.call C.WsGetReaderProperty(reader, id, value, valueSize, error), "webservices.dll"
     {% end %}
   end
 
   def wsGetReaderNode(xmlReader : Win32cr::Networking::WindowsWebServices::WS_XML_READER*, node : Win32cr::Networking::WindowsWebServices::WS_XML_NODE**, error : Win32cr::Networking::WindowsWebServices::WS_ERROR*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WsGetReaderNode(xmlReader, node, error)
+    Win32cr::LibCBridge.call C.WsGetReaderNode(xmlReader, node, error), "webservices.dll"
     {% end %}
   end
 
   def wsFillReader(reader : Win32cr::Networking::WindowsWebServices::WS_XML_READER*, minSize : UInt32, asyncContext : Win32cr::Networking::WindowsWebServices::WS_ASYNC_CONTEXT*, error : Win32cr::Networking::WindowsWebServices::WS_ERROR*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WsFillReader(reader, minSize, asyncContext, error)
+    Win32cr::LibCBridge.call C.WsFillReader(reader, minSize, asyncContext, error), "webservices.dll"
     {% end %}
   end
 
   def wsReadStartElement(reader : Win32cr::Networking::WindowsWebServices::WS_XML_READER*, error : Win32cr::Networking::WindowsWebServices::WS_ERROR*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WsReadStartElement(reader, error)
+    Win32cr::LibCBridge.call C.WsReadStartElement(reader, error), "webservices.dll"
     {% end %}
   end
 
   def wsReadToStartElement(reader : Win32cr::Networking::WindowsWebServices::WS_XML_READER*, localName : Win32cr::Networking::WindowsWebServices::WS_XML_STRING*, ns : Win32cr::Networking::WindowsWebServices::WS_XML_STRING*, found : Win32cr::Foundation::BOOL*, error : Win32cr::Networking::WindowsWebServices::WS_ERROR*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WsReadToStartElement(reader, localName, ns, found, error)
+    Win32cr::LibCBridge.call C.WsReadToStartElement(reader, localName, ns, found, error), "webservices.dll"
     {% end %}
   end
 
   def wsReadStartAttribute(reader : Win32cr::Networking::WindowsWebServices::WS_XML_READER*, attributeIndex : UInt32, error : Win32cr::Networking::WindowsWebServices::WS_ERROR*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WsReadStartAttribute(reader, attributeIndex, error)
+    Win32cr::LibCBridge.call C.WsReadStartAttribute(reader, attributeIndex, error), "webservices.dll"
     {% end %}
   end
 
   def wsReadEndAttribute(reader : Win32cr::Networking::WindowsWebServices::WS_XML_READER*, error : Win32cr::Networking::WindowsWebServices::WS_ERROR*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WsReadEndAttribute(reader, error)
+    Win32cr::LibCBridge.call C.WsReadEndAttribute(reader, error), "webservices.dll"
     {% end %}
   end
 
   def wsReadNode(reader : Win32cr::Networking::WindowsWebServices::WS_XML_READER*, error : Win32cr::Networking::WindowsWebServices::WS_ERROR*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WsReadNode(reader, error)
+    Win32cr::LibCBridge.call C.WsReadNode(reader, error), "webservices.dll"
     {% end %}
   end
 
   def wsSkipNode(reader : Win32cr::Networking::WindowsWebServices::WS_XML_READER*, error : Win32cr::Networking::WindowsWebServices::WS_ERROR*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WsSkipNode(reader, error)
+    Win32cr::LibCBridge.call C.WsSkipNode(reader, error), "webservices.dll"
     {% end %}
   end
 
   def wsReadEndElement(reader : Win32cr::Networking::WindowsWebServices::WS_XML_READER*, error : Win32cr::Networking::WindowsWebServices::WS_ERROR*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WsReadEndElement(reader, error)
+    Win32cr::LibCBridge.call C.WsReadEndElement(reader, error), "webservices.dll"
     {% end %}
   end
 
   def wsFindAttribute(reader : Win32cr::Networking::WindowsWebServices::WS_XML_READER*, localName : Win32cr::Networking::WindowsWebServices::WS_XML_STRING*, ns : Win32cr::Networking::WindowsWebServices::WS_XML_STRING*, required : Win32cr::Foundation::BOOL, attributeIndex : UInt32*, error : Win32cr::Networking::WindowsWebServices::WS_ERROR*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WsFindAttribute(reader, localName, ns, required, attributeIndex, error)
+    Win32cr::LibCBridge.call C.WsFindAttribute(reader, localName, ns, required, attributeIndex, error), "webservices.dll"
     {% end %}
   end
 
   def wsReadValue(reader : Win32cr::Networking::WindowsWebServices::WS_XML_READER*, valueType : Win32cr::Networking::WindowsWebServices::WS_VALUE_TYPE, value : Void*, valueSize : UInt32, error : Win32cr::Networking::WindowsWebServices::WS_ERROR*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WsReadValue(reader, valueType, value, valueSize, error)
+    Win32cr::LibCBridge.call C.WsReadValue(reader, valueType, value, valueSize, error), "webservices.dll"
     {% end %}
   end
 
   def wsReadChars(reader : Win32cr::Networking::WindowsWebServices::WS_XML_READER*, chars : Win32cr::Foundation::PWSTR, maxCharCount : UInt32, actualCharCount : UInt32*, error : Win32cr::Networking::WindowsWebServices::WS_ERROR*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WsReadChars(reader, chars, maxCharCount, actualCharCount, error)
+    Win32cr::LibCBridge.call C.WsReadChars(reader, chars, maxCharCount, actualCharCount, error), "webservices.dll"
     {% end %}
   end
 
   def wsReadCharsUtf8(reader : Win32cr::Networking::WindowsWebServices::WS_XML_READER*, bytes : UInt8*, maxByteCount : UInt32, actualByteCount : UInt32*, error : Win32cr::Networking::WindowsWebServices::WS_ERROR*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WsReadCharsUtf8(reader, bytes, maxByteCount, actualByteCount, error)
+    Win32cr::LibCBridge.call C.WsReadCharsUtf8(reader, bytes, maxByteCount, actualByteCount, error), "webservices.dll"
     {% end %}
   end
 
   def wsReadBytes(reader : Win32cr::Networking::WindowsWebServices::WS_XML_READER*, bytes : Void*, maxByteCount : UInt32, actualByteCount : UInt32*, error : Win32cr::Networking::WindowsWebServices::WS_ERROR*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WsReadBytes(reader, bytes, maxByteCount, actualByteCount, error)
+    Win32cr::LibCBridge.call C.WsReadBytes(reader, bytes, maxByteCount, actualByteCount, error), "webservices.dll"
     {% end %}
   end
 
   def wsReadArray(reader : Win32cr::Networking::WindowsWebServices::WS_XML_READER*, localName : Win32cr::Networking::WindowsWebServices::WS_XML_STRING*, ns : Win32cr::Networking::WindowsWebServices::WS_XML_STRING*, valueType : Win32cr::Networking::WindowsWebServices::WS_VALUE_TYPE, array : Void*, arraySize : UInt32, itemOffset : UInt32, itemCount : UInt32, actualItemCount : UInt32*, error : Win32cr::Networking::WindowsWebServices::WS_ERROR*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WsReadArray(reader, localName, ns, valueType, array, arraySize, itemOffset, itemCount, actualItemCount, error)
+    Win32cr::LibCBridge.call C.WsReadArray(reader, localName, ns, valueType, array, arraySize, itemOffset, itemCount, actualItemCount, error), "webservices.dll"
     {% end %}
   end
 
   def wsGetReaderPosition(reader : Win32cr::Networking::WindowsWebServices::WS_XML_READER*, nodePosition : Win32cr::Networking::WindowsWebServices::WS_XML_NODE_POSITION*, error : Win32cr::Networking::WindowsWebServices::WS_ERROR*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WsGetReaderPosition(reader, nodePosition, error)
+    Win32cr::LibCBridge.call C.WsGetReaderPosition(reader, nodePosition, error), "webservices.dll"
     {% end %}
   end
 
   def wsSetReaderPosition(reader : Win32cr::Networking::WindowsWebServices::WS_XML_READER*, nodePosition : Win32cr::Networking::WindowsWebServices::WS_XML_NODE_POSITION*, error : Win32cr::Networking::WindowsWebServices::WS_ERROR*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WsSetReaderPosition(reader, nodePosition, error)
+    Win32cr::LibCBridge.call C.WsSetReaderPosition(reader, nodePosition, error), "webservices.dll"
     {% end %}
   end
 
   def wsMoveReader(reader : Win32cr::Networking::WindowsWebServices::WS_XML_READER*, moveTo : Win32cr::Networking::WindowsWebServices::WS_MOVE_TO, found : Win32cr::Foundation::BOOL*, error : Win32cr::Networking::WindowsWebServices::WS_ERROR*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WsMoveReader(reader, moveTo, found, error)
+    Win32cr::LibCBridge.call C.WsMoveReader(reader, moveTo, found, error), "webservices.dll"
     {% end %}
   end
 
   def wsCreateWriter(properties : Win32cr::Networking::WindowsWebServices::WS_XML_WRITER_PROPERTY*, propertyCount : UInt32, writer : Win32cr::Networking::WindowsWebServices::WS_XML_WRITER**, error : Win32cr::Networking::WindowsWebServices::WS_ERROR*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WsCreateWriter(properties, propertyCount, writer, error)
+    Win32cr::LibCBridge.call C.WsCreateWriter(properties, propertyCount, writer, error), "webservices.dll"
     {% end %}
   end
 
   def wsFreeWriter(writer : Win32cr::Networking::WindowsWebServices::WS_XML_WRITER*) : Void
     {% if !flag?(:docs) %}
-    C.WsFreeWriter(writer)
+    Win32cr::LibCBridge.call C.WsFreeWriter(writer), "webservices.dll"
     {% end %}
   end
 
   def wsSetOutput(writer : Win32cr::Networking::WindowsWebServices::WS_XML_WRITER*, encoding : Win32cr::Networking::WindowsWebServices::WS_XML_WRITER_ENCODING*, output : Win32cr::Networking::WindowsWebServices::WS_XML_WRITER_OUTPUT*, properties : Win32cr::Networking::WindowsWebServices::WS_XML_WRITER_PROPERTY*, propertyCount : UInt32, error : Win32cr::Networking::WindowsWebServices::WS_ERROR*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WsSetOutput(writer, encoding, output, properties, propertyCount, error)
+    Win32cr::LibCBridge.call C.WsSetOutput(writer, encoding, output, properties, propertyCount, error), "webservices.dll"
     {% end %}
   end
 
   def wsSetOutputToBuffer(writer : Win32cr::Networking::WindowsWebServices::WS_XML_WRITER*, buffer : Win32cr::Networking::WindowsWebServices::WS_XML_BUFFER*, properties : Win32cr::Networking::WindowsWebServices::WS_XML_WRITER_PROPERTY*, propertyCount : UInt32, error : Win32cr::Networking::WindowsWebServices::WS_ERROR*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WsSetOutputToBuffer(writer, buffer, properties, propertyCount, error)
+    Win32cr::LibCBridge.call C.WsSetOutputToBuffer(writer, buffer, properties, propertyCount, error), "webservices.dll"
     {% end %}
   end
 
   def wsGetWriterProperty(writer : Win32cr::Networking::WindowsWebServices::WS_XML_WRITER*, id : Win32cr::Networking::WindowsWebServices::WS_XML_WRITER_PROPERTY_ID, value : Void*, valueSize : UInt32, error : Win32cr::Networking::WindowsWebServices::WS_ERROR*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WsGetWriterProperty(writer, id, value, valueSize, error)
+    Win32cr::LibCBridge.call C.WsGetWriterProperty(writer, id, value, valueSize, error), "webservices.dll"
     {% end %}
   end
 
   def wsFlushWriter(writer : Win32cr::Networking::WindowsWebServices::WS_XML_WRITER*, minSize : UInt32, asyncContext : Win32cr::Networking::WindowsWebServices::WS_ASYNC_CONTEXT*, error : Win32cr::Networking::WindowsWebServices::WS_ERROR*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WsFlushWriter(writer, minSize, asyncContext, error)
+    Win32cr::LibCBridge.call C.WsFlushWriter(writer, minSize, asyncContext, error), "webservices.dll"
     {% end %}
   end
 
   def wsWriteStartElement(writer : Win32cr::Networking::WindowsWebServices::WS_XML_WRITER*, prefix : Win32cr::Networking::WindowsWebServices::WS_XML_STRING*, localName : Win32cr::Networking::WindowsWebServices::WS_XML_STRING*, ns : Win32cr::Networking::WindowsWebServices::WS_XML_STRING*, error : Win32cr::Networking::WindowsWebServices::WS_ERROR*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WsWriteStartElement(writer, prefix, localName, ns, error)
+    Win32cr::LibCBridge.call C.WsWriteStartElement(writer, prefix, localName, ns, error), "webservices.dll"
     {% end %}
   end
 
   def wsWriteEndStartElement(writer : Win32cr::Networking::WindowsWebServices::WS_XML_WRITER*, error : Win32cr::Networking::WindowsWebServices::WS_ERROR*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WsWriteEndStartElement(writer, error)
+    Win32cr::LibCBridge.call C.WsWriteEndStartElement(writer, error), "webservices.dll"
     {% end %}
   end
 
   def wsWriteXmlnsAttribute(writer : Win32cr::Networking::WindowsWebServices::WS_XML_WRITER*, prefix : Win32cr::Networking::WindowsWebServices::WS_XML_STRING*, ns : Win32cr::Networking::WindowsWebServices::WS_XML_STRING*, singleQuote : Win32cr::Foundation::BOOL, error : Win32cr::Networking::WindowsWebServices::WS_ERROR*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WsWriteXmlnsAttribute(writer, prefix, ns, singleQuote, error)
+    Win32cr::LibCBridge.call C.WsWriteXmlnsAttribute(writer, prefix, ns, singleQuote, error), "webservices.dll"
     {% end %}
   end
 
   def wsWriteStartAttribute(writer : Win32cr::Networking::WindowsWebServices::WS_XML_WRITER*, prefix : Win32cr::Networking::WindowsWebServices::WS_XML_STRING*, localName : Win32cr::Networking::WindowsWebServices::WS_XML_STRING*, ns : Win32cr::Networking::WindowsWebServices::WS_XML_STRING*, singleQuote : Win32cr::Foundation::BOOL, error : Win32cr::Networking::WindowsWebServices::WS_ERROR*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WsWriteStartAttribute(writer, prefix, localName, ns, singleQuote, error)
+    Win32cr::LibCBridge.call C.WsWriteStartAttribute(writer, prefix, localName, ns, singleQuote, error), "webservices.dll"
     {% end %}
   end
 
   def wsWriteEndAttribute(writer : Win32cr::Networking::WindowsWebServices::WS_XML_WRITER*, error : Win32cr::Networking::WindowsWebServices::WS_ERROR*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WsWriteEndAttribute(writer, error)
+    Win32cr::LibCBridge.call C.WsWriteEndAttribute(writer, error), "webservices.dll"
     {% end %}
   end
 
   def wsWriteValue(writer : Win32cr::Networking::WindowsWebServices::WS_XML_WRITER*, valueType : Win32cr::Networking::WindowsWebServices::WS_VALUE_TYPE, value : Void*, valueSize : UInt32, error : Win32cr::Networking::WindowsWebServices::WS_ERROR*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WsWriteValue(writer, valueType, value, valueSize, error)
+    Win32cr::LibCBridge.call C.WsWriteValue(writer, valueType, value, valueSize, error), "webservices.dll"
     {% end %}
   end
 
   def wsWriteXmlBuffer(writer : Win32cr::Networking::WindowsWebServices::WS_XML_WRITER*, xmlBuffer : Win32cr::Networking::WindowsWebServices::WS_XML_BUFFER*, error : Win32cr::Networking::WindowsWebServices::WS_ERROR*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WsWriteXmlBuffer(writer, xmlBuffer, error)
+    Win32cr::LibCBridge.call C.WsWriteXmlBuffer(writer, xmlBuffer, error), "webservices.dll"
     {% end %}
   end
 
   def wsReadXmlBuffer(reader : Win32cr::Networking::WindowsWebServices::WS_XML_READER*, heap : Win32cr::Networking::WindowsWebServices::WS_HEAP*, xmlBuffer : Win32cr::Networking::WindowsWebServices::WS_XML_BUFFER**, error : Win32cr::Networking::WindowsWebServices::WS_ERROR*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WsReadXmlBuffer(reader, heap, xmlBuffer, error)
+    Win32cr::LibCBridge.call C.WsReadXmlBuffer(reader, heap, xmlBuffer, error), "webservices.dll"
     {% end %}
   end
 
   def wsWriteXmlBufferToBytes(writer : Win32cr::Networking::WindowsWebServices::WS_XML_WRITER*, xmlBuffer : Win32cr::Networking::WindowsWebServices::WS_XML_BUFFER*, encoding : Win32cr::Networking::WindowsWebServices::WS_XML_WRITER_ENCODING*, properties : Win32cr::Networking::WindowsWebServices::WS_XML_WRITER_PROPERTY*, propertyCount : UInt32, heap : Win32cr::Networking::WindowsWebServices::WS_HEAP*, bytes : Void**, byteCount : UInt32*, error : Win32cr::Networking::WindowsWebServices::WS_ERROR*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WsWriteXmlBufferToBytes(writer, xmlBuffer, encoding, properties, propertyCount, heap, bytes, byteCount, error)
+    Win32cr::LibCBridge.call C.WsWriteXmlBufferToBytes(writer, xmlBuffer, encoding, properties, propertyCount, heap, bytes, byteCount, error), "webservices.dll"
     {% end %}
   end
 
   def wsReadXmlBufferFromBytes(reader : Win32cr::Networking::WindowsWebServices::WS_XML_READER*, encoding : Win32cr::Networking::WindowsWebServices::WS_XML_READER_ENCODING*, properties : Win32cr::Networking::WindowsWebServices::WS_XML_READER_PROPERTY*, propertyCount : UInt32, bytes : Void*, byteCount : UInt32, heap : Win32cr::Networking::WindowsWebServices::WS_HEAP*, xmlBuffer : Win32cr::Networking::WindowsWebServices::WS_XML_BUFFER**, error : Win32cr::Networking::WindowsWebServices::WS_ERROR*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WsReadXmlBufferFromBytes(reader, encoding, properties, propertyCount, bytes, byteCount, heap, xmlBuffer, error)
+    Win32cr::LibCBridge.call C.WsReadXmlBufferFromBytes(reader, encoding, properties, propertyCount, bytes, byteCount, heap, xmlBuffer, error), "webservices.dll"
     {% end %}
   end
 
   def wsWriteArray(writer : Win32cr::Networking::WindowsWebServices::WS_XML_WRITER*, localName : Win32cr::Networking::WindowsWebServices::WS_XML_STRING*, ns : Win32cr::Networking::WindowsWebServices::WS_XML_STRING*, valueType : Win32cr::Networking::WindowsWebServices::WS_VALUE_TYPE, array : Void*, arraySize : UInt32, itemOffset : UInt32, itemCount : UInt32, error : Win32cr::Networking::WindowsWebServices::WS_ERROR*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WsWriteArray(writer, localName, ns, valueType, array, arraySize, itemOffset, itemCount, error)
+    Win32cr::LibCBridge.call C.WsWriteArray(writer, localName, ns, valueType, array, arraySize, itemOffset, itemCount, error), "webservices.dll"
     {% end %}
   end
 
   def wsWriteQualifiedName(writer : Win32cr::Networking::WindowsWebServices::WS_XML_WRITER*, prefix : Win32cr::Networking::WindowsWebServices::WS_XML_STRING*, localName : Win32cr::Networking::WindowsWebServices::WS_XML_STRING*, ns : Win32cr::Networking::WindowsWebServices::WS_XML_STRING*, error : Win32cr::Networking::WindowsWebServices::WS_ERROR*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WsWriteQualifiedName(writer, prefix, localName, ns, error)
+    Win32cr::LibCBridge.call C.WsWriteQualifiedName(writer, prefix, localName, ns, error), "webservices.dll"
     {% end %}
   end
 
   def wsWriteChars(writer : Win32cr::Networking::WindowsWebServices::WS_XML_WRITER*, chars : Win32cr::Foundation::PWSTR, charCount : UInt32, error : Win32cr::Networking::WindowsWebServices::WS_ERROR*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WsWriteChars(writer, chars, charCount, error)
+    Win32cr::LibCBridge.call C.WsWriteChars(writer, chars, charCount, error), "webservices.dll"
     {% end %}
   end
 
   def wsWriteCharsUtf8(writer : Win32cr::Networking::WindowsWebServices::WS_XML_WRITER*, bytes : UInt8*, byteCount : UInt32, error : Win32cr::Networking::WindowsWebServices::WS_ERROR*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WsWriteCharsUtf8(writer, bytes, byteCount, error)
+    Win32cr::LibCBridge.call C.WsWriteCharsUtf8(writer, bytes, byteCount, error), "webservices.dll"
     {% end %}
   end
 
   def wsWriteBytes(writer : Win32cr::Networking::WindowsWebServices::WS_XML_WRITER*, bytes : Void*, byteCount : UInt32, error : Win32cr::Networking::WindowsWebServices::WS_ERROR*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WsWriteBytes(writer, bytes, byteCount, error)
+    Win32cr::LibCBridge.call C.WsWriteBytes(writer, bytes, byteCount, error), "webservices.dll"
     {% end %}
   end
 
   def wsPushBytes(writer : Win32cr::Networking::WindowsWebServices::WS_XML_WRITER*, callback : Win32cr::Networking::WindowsWebServices::WS_PUSH_BYTES_CALLBACK, callbackState : Void*, error : Win32cr::Networking::WindowsWebServices::WS_ERROR*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WsPushBytes(writer, callback, callbackState, error)
+    Win32cr::LibCBridge.call C.WsPushBytes(writer, callback, callbackState, error), "webservices.dll"
     {% end %}
   end
 
   def wsPullBytes(writer : Win32cr::Networking::WindowsWebServices::WS_XML_WRITER*, callback : Win32cr::Networking::WindowsWebServices::WS_PULL_BYTES_CALLBACK, callbackState : Void*, error : Win32cr::Networking::WindowsWebServices::WS_ERROR*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WsPullBytes(writer, callback, callbackState, error)
+    Win32cr::LibCBridge.call C.WsPullBytes(writer, callback, callbackState, error), "webservices.dll"
     {% end %}
   end
 
   def wsWriteEndElement(writer : Win32cr::Networking::WindowsWebServices::WS_XML_WRITER*, error : Win32cr::Networking::WindowsWebServices::WS_ERROR*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WsWriteEndElement(writer, error)
+    Win32cr::LibCBridge.call C.WsWriteEndElement(writer, error), "webservices.dll"
     {% end %}
   end
 
   def wsWriteText(writer : Win32cr::Networking::WindowsWebServices::WS_XML_WRITER*, text : Win32cr::Networking::WindowsWebServices::WS_XML_TEXT*, error : Win32cr::Networking::WindowsWebServices::WS_ERROR*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WsWriteText(writer, text, error)
+    Win32cr::LibCBridge.call C.WsWriteText(writer, text, error), "webservices.dll"
     {% end %}
   end
 
   def wsWriteStartCData(writer : Win32cr::Networking::WindowsWebServices::WS_XML_WRITER*, error : Win32cr::Networking::WindowsWebServices::WS_ERROR*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WsWriteStartCData(writer, error)
+    Win32cr::LibCBridge.call C.WsWriteStartCData(writer, error), "webservices.dll"
     {% end %}
   end
 
   def wsWriteEndCData(writer : Win32cr::Networking::WindowsWebServices::WS_XML_WRITER*, error : Win32cr::Networking::WindowsWebServices::WS_ERROR*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WsWriteEndCData(writer, error)
+    Win32cr::LibCBridge.call C.WsWriteEndCData(writer, error), "webservices.dll"
     {% end %}
   end
 
   def wsWriteNode(writer : Win32cr::Networking::WindowsWebServices::WS_XML_WRITER*, node : Win32cr::Networking::WindowsWebServices::WS_XML_NODE*, error : Win32cr::Networking::WindowsWebServices::WS_ERROR*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WsWriteNode(writer, node, error)
+    Win32cr::LibCBridge.call C.WsWriteNode(writer, node, error), "webservices.dll"
     {% end %}
   end
 
   def wsGetPrefixFromNamespace(writer : Win32cr::Networking::WindowsWebServices::WS_XML_WRITER*, ns : Win32cr::Networking::WindowsWebServices::WS_XML_STRING*, required : Win32cr::Foundation::BOOL, prefix : Win32cr::Networking::WindowsWebServices::WS_XML_STRING**, error : Win32cr::Networking::WindowsWebServices::WS_ERROR*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WsGetPrefixFromNamespace(writer, ns, required, prefix, error)
+    Win32cr::LibCBridge.call C.WsGetPrefixFromNamespace(writer, ns, required, prefix, error), "webservices.dll"
     {% end %}
   end
 
   def wsGetWriterPosition(writer : Win32cr::Networking::WindowsWebServices::WS_XML_WRITER*, nodePosition : Win32cr::Networking::WindowsWebServices::WS_XML_NODE_POSITION*, error : Win32cr::Networking::WindowsWebServices::WS_ERROR*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WsGetWriterPosition(writer, nodePosition, error)
+    Win32cr::LibCBridge.call C.WsGetWriterPosition(writer, nodePosition, error), "webservices.dll"
     {% end %}
   end
 
   def wsSetWriterPosition(writer : Win32cr::Networking::WindowsWebServices::WS_XML_WRITER*, nodePosition : Win32cr::Networking::WindowsWebServices::WS_XML_NODE_POSITION*, error : Win32cr::Networking::WindowsWebServices::WS_ERROR*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WsSetWriterPosition(writer, nodePosition, error)
+    Win32cr::LibCBridge.call C.WsSetWriterPosition(writer, nodePosition, error), "webservices.dll"
     {% end %}
   end
 
   def wsMoveWriter(writer : Win32cr::Networking::WindowsWebServices::WS_XML_WRITER*, moveTo : Win32cr::Networking::WindowsWebServices::WS_MOVE_TO, found : Win32cr::Foundation::BOOL*, error : Win32cr::Networking::WindowsWebServices::WS_ERROR*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WsMoveWriter(writer, moveTo, found, error)
+    Win32cr::LibCBridge.call C.WsMoveWriter(writer, moveTo, found, error), "webservices.dll"
     {% end %}
   end
 
   def wsTrimXmlWhitespace(chars : Win32cr::Foundation::PWSTR, charCount : UInt32, trimmedChars : UInt16**, trimmedCount : UInt32*, error : Win32cr::Networking::WindowsWebServices::WS_ERROR*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WsTrimXmlWhitespace(chars, charCount, trimmedChars, trimmedCount, error)
+    Win32cr::LibCBridge.call C.WsTrimXmlWhitespace(chars, charCount, trimmedChars, trimmedCount, error), "webservices.dll"
     {% end %}
   end
 
   def wsVerifyXmlNCName(ncNameChars : Win32cr::Foundation::PWSTR, ncNameCharCount : UInt32, error : Win32cr::Networking::WindowsWebServices::WS_ERROR*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WsVerifyXmlNCName(ncNameChars, ncNameCharCount, error)
+    Win32cr::LibCBridge.call C.WsVerifyXmlNCName(ncNameChars, ncNameCharCount, error), "webservices.dll"
     {% end %}
   end
 
   def wsXmlStringEquals(string1 : Win32cr::Networking::WindowsWebServices::WS_XML_STRING*, string2 : Win32cr::Networking::WindowsWebServices::WS_XML_STRING*, error : Win32cr::Networking::WindowsWebServices::WS_ERROR*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WsXmlStringEquals(string1, string2, error)
+    Win32cr::LibCBridge.call C.WsXmlStringEquals(string1, string2, error), "webservices.dll"
     {% end %}
   end
 
   def wsGetNamespaceFromPrefix(reader : Win32cr::Networking::WindowsWebServices::WS_XML_READER*, prefix : Win32cr::Networking::WindowsWebServices::WS_XML_STRING*, required : Win32cr::Foundation::BOOL, ns : Win32cr::Networking::WindowsWebServices::WS_XML_STRING**, error : Win32cr::Networking::WindowsWebServices::WS_ERROR*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WsGetNamespaceFromPrefix(reader, prefix, required, ns, error)
+    Win32cr::LibCBridge.call C.WsGetNamespaceFromPrefix(reader, prefix, required, ns, error), "webservices.dll"
     {% end %}
   end
 
   def wsReadQualifiedName(reader : Win32cr::Networking::WindowsWebServices::WS_XML_READER*, heap : Win32cr::Networking::WindowsWebServices::WS_HEAP*, prefix : Win32cr::Networking::WindowsWebServices::WS_XML_STRING*, localName : Win32cr::Networking::WindowsWebServices::WS_XML_STRING*, ns : Win32cr::Networking::WindowsWebServices::WS_XML_STRING*, error : Win32cr::Networking::WindowsWebServices::WS_ERROR*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WsReadQualifiedName(reader, heap, prefix, localName, ns, error)
+    Win32cr::LibCBridge.call C.WsReadQualifiedName(reader, heap, prefix, localName, ns, error), "webservices.dll"
     {% end %}
   end
 
   def wsGetXmlAttribute(reader : Win32cr::Networking::WindowsWebServices::WS_XML_READER*, localName : Win32cr::Networking::WindowsWebServices::WS_XML_STRING*, heap : Win32cr::Networking::WindowsWebServices::WS_HEAP*, valueChars : UInt16**, valueCharCount : UInt32*, error : Win32cr::Networking::WindowsWebServices::WS_ERROR*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WsGetXmlAttribute(reader, localName, heap, valueChars, valueCharCount, error)
+    Win32cr::LibCBridge.call C.WsGetXmlAttribute(reader, localName, heap, valueChars, valueCharCount, error), "webservices.dll"
     {% end %}
   end
 
   def wsCopyNode(writer : Win32cr::Networking::WindowsWebServices::WS_XML_WRITER*, reader : Win32cr::Networking::WindowsWebServices::WS_XML_READER*, error : Win32cr::Networking::WindowsWebServices::WS_ERROR*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WsCopyNode(writer, reader, error)
+    Win32cr::LibCBridge.call C.WsCopyNode(writer, reader, error), "webservices.dll"
     {% end %}
   end
 
   def wsAsyncExecute(asyncState : Win32cr::Networking::WindowsWebServices::WS_ASYNC_STATE*, operation : Win32cr::Networking::WindowsWebServices::WS_ASYNC_FUNCTION, callbackModel : Win32cr::Networking::WindowsWebServices::WS_CALLBACK_MODEL, callbackState : Void*, asyncContext : Win32cr::Networking::WindowsWebServices::WS_ASYNC_CONTEXT*, error : Win32cr::Networking::WindowsWebServices::WS_ERROR*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WsAsyncExecute(asyncState, operation, callbackModel, callbackState, asyncContext, error)
+    Win32cr::LibCBridge.call C.WsAsyncExecute(asyncState, operation, callbackModel, callbackState, asyncContext, error), "webservices.dll"
     {% end %}
   end
 
   def wsCreateChannel(channelType : Win32cr::Networking::WindowsWebServices::WS_CHANNEL_TYPE, channelBinding : Win32cr::Networking::WindowsWebServices::WS_CHANNEL_BINDING, properties : Win32cr::Networking::WindowsWebServices::WS_CHANNEL_PROPERTY*, propertyCount : UInt32, securityDescription : Win32cr::Networking::WindowsWebServices::WS_SECURITY_DESCRIPTION*, channel : Win32cr::Networking::WindowsWebServices::WS_CHANNEL**, error : Win32cr::Networking::WindowsWebServices::WS_ERROR*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WsCreateChannel(channelType, channelBinding, properties, propertyCount, securityDescription, channel, error)
+    Win32cr::LibCBridge.call C.WsCreateChannel(channelType, channelBinding, properties, propertyCount, securityDescription, channel, error), "webservices.dll"
     {% end %}
   end
 
   def wsOpenChannel(channel : Win32cr::Networking::WindowsWebServices::WS_CHANNEL*, endpointAddress : Win32cr::Networking::WindowsWebServices::WS_ENDPOINT_ADDRESS*, asyncContext : Win32cr::Networking::WindowsWebServices::WS_ASYNC_CONTEXT*, error : Win32cr::Networking::WindowsWebServices::WS_ERROR*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WsOpenChannel(channel, endpointAddress, asyncContext, error)
+    Win32cr::LibCBridge.call C.WsOpenChannel(channel, endpointAddress, asyncContext, error), "webservices.dll"
     {% end %}
   end
 
   def wsSendMessage(channel : Win32cr::Networking::WindowsWebServices::WS_CHANNEL*, message : Win32cr::Networking::WindowsWebServices::WS_MESSAGE*, messageDescription : Win32cr::Networking::WindowsWebServices::WS_MESSAGE_DESCRIPTION*, writeOption : Win32cr::Networking::WindowsWebServices::WS_WRITE_OPTION, bodyValue : Void*, bodyValueSize : UInt32, asyncContext : Win32cr::Networking::WindowsWebServices::WS_ASYNC_CONTEXT*, error : Win32cr::Networking::WindowsWebServices::WS_ERROR*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WsSendMessage(channel, message, messageDescription, writeOption, bodyValue, bodyValueSize, asyncContext, error)
+    Win32cr::LibCBridge.call C.WsSendMessage(channel, message, messageDescription, writeOption, bodyValue, bodyValueSize, asyncContext, error), "webservices.dll"
     {% end %}
   end
 
   def wsReceiveMessage(channel : Win32cr::Networking::WindowsWebServices::WS_CHANNEL*, message : Win32cr::Networking::WindowsWebServices::WS_MESSAGE*, messageDescriptions : Win32cr::Networking::WindowsWebServices::WS_MESSAGE_DESCRIPTION**, messageDescriptionCount : UInt32, receiveOption : Win32cr::Networking::WindowsWebServices::WS_RECEIVE_OPTION, readBodyOption : Win32cr::Networking::WindowsWebServices::WS_READ_OPTION, heap : Win32cr::Networking::WindowsWebServices::WS_HEAP*, value : Void*, valueSize : UInt32, index : UInt32*, asyncContext : Win32cr::Networking::WindowsWebServices::WS_ASYNC_CONTEXT*, error : Win32cr::Networking::WindowsWebServices::WS_ERROR*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WsReceiveMessage(channel, message, messageDescriptions, messageDescriptionCount, receiveOption, readBodyOption, heap, value, valueSize, index, asyncContext, error)
+    Win32cr::LibCBridge.call C.WsReceiveMessage(channel, message, messageDescriptions, messageDescriptionCount, receiveOption, readBodyOption, heap, value, valueSize, index, asyncContext, error), "webservices.dll"
     {% end %}
   end
 
   def wsRequestReply(channel : Win32cr::Networking::WindowsWebServices::WS_CHANNEL*, requestMessage : Win32cr::Networking::WindowsWebServices::WS_MESSAGE*, requestMessageDescription : Win32cr::Networking::WindowsWebServices::WS_MESSAGE_DESCRIPTION*, writeOption : Win32cr::Networking::WindowsWebServices::WS_WRITE_OPTION, requestBodyValue : Void*, requestBodyValueSize : UInt32, replyMessage : Win32cr::Networking::WindowsWebServices::WS_MESSAGE*, replyMessageDescription : Win32cr::Networking::WindowsWebServices::WS_MESSAGE_DESCRIPTION*, readOption : Win32cr::Networking::WindowsWebServices::WS_READ_OPTION, heap : Win32cr::Networking::WindowsWebServices::WS_HEAP*, value : Void*, valueSize : UInt32, asyncContext : Win32cr::Networking::WindowsWebServices::WS_ASYNC_CONTEXT*, error : Win32cr::Networking::WindowsWebServices::WS_ERROR*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WsRequestReply(channel, requestMessage, requestMessageDescription, writeOption, requestBodyValue, requestBodyValueSize, replyMessage, replyMessageDescription, readOption, heap, value, valueSize, asyncContext, error)
+    Win32cr::LibCBridge.call C.WsRequestReply(channel, requestMessage, requestMessageDescription, writeOption, requestBodyValue, requestBodyValueSize, replyMessage, replyMessageDescription, readOption, heap, value, valueSize, asyncContext, error), "webservices.dll"
     {% end %}
   end
 
   def wsSendReplyMessage(channel : Win32cr::Networking::WindowsWebServices::WS_CHANNEL*, replyMessage : Win32cr::Networking::WindowsWebServices::WS_MESSAGE*, replyMessageDescription : Win32cr::Networking::WindowsWebServices::WS_MESSAGE_DESCRIPTION*, writeOption : Win32cr::Networking::WindowsWebServices::WS_WRITE_OPTION, replyBodyValue : Void*, replyBodyValueSize : UInt32, requestMessage : Win32cr::Networking::WindowsWebServices::WS_MESSAGE*, asyncContext : Win32cr::Networking::WindowsWebServices::WS_ASYNC_CONTEXT*, error : Win32cr::Networking::WindowsWebServices::WS_ERROR*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WsSendReplyMessage(channel, replyMessage, replyMessageDescription, writeOption, replyBodyValue, replyBodyValueSize, requestMessage, asyncContext, error)
+    Win32cr::LibCBridge.call C.WsSendReplyMessage(channel, replyMessage, replyMessageDescription, writeOption, replyBodyValue, replyBodyValueSize, requestMessage, asyncContext, error), "webservices.dll"
     {% end %}
   end
 
   def wsSendFaultMessageForError(channel : Win32cr::Networking::WindowsWebServices::WS_CHANNEL*, replyMessage : Win32cr::Networking::WindowsWebServices::WS_MESSAGE*, faultError : Win32cr::Networking::WindowsWebServices::WS_ERROR*, faultErrorCode : Win32cr::Foundation::HRESULT, faultDisclosure : Win32cr::Networking::WindowsWebServices::WS_FAULT_DISCLOSURE, requestMessage : Win32cr::Networking::WindowsWebServices::WS_MESSAGE*, asyncContext : Win32cr::Networking::WindowsWebServices::WS_ASYNC_CONTEXT*, error : Win32cr::Networking::WindowsWebServices::WS_ERROR*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WsSendFaultMessageForError(channel, replyMessage, faultError, faultErrorCode, faultDisclosure, requestMessage, asyncContext, error)
+    Win32cr::LibCBridge.call C.WsSendFaultMessageForError(channel, replyMessage, faultError, faultErrorCode, faultDisclosure, requestMessage, asyncContext, error), "webservices.dll"
     {% end %}
   end
 
   def wsGetChannelProperty(channel : Win32cr::Networking::WindowsWebServices::WS_CHANNEL*, id : Win32cr::Networking::WindowsWebServices::WS_CHANNEL_PROPERTY_ID, value : Void*, valueSize : UInt32, error : Win32cr::Networking::WindowsWebServices::WS_ERROR*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WsGetChannelProperty(channel, id, value, valueSize, error)
+    Win32cr::LibCBridge.call C.WsGetChannelProperty(channel, id, value, valueSize, error), "webservices.dll"
     {% end %}
   end
 
   def wsSetChannelProperty(channel : Win32cr::Networking::WindowsWebServices::WS_CHANNEL*, id : Win32cr::Networking::WindowsWebServices::WS_CHANNEL_PROPERTY_ID, value : Void*, valueSize : UInt32, error : Win32cr::Networking::WindowsWebServices::WS_ERROR*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WsSetChannelProperty(channel, id, value, valueSize, error)
+    Win32cr::LibCBridge.call C.WsSetChannelProperty(channel, id, value, valueSize, error), "webservices.dll"
     {% end %}
   end
 
   def wsWriteMessageStart(channel : Win32cr::Networking::WindowsWebServices::WS_CHANNEL*, message : Win32cr::Networking::WindowsWebServices::WS_MESSAGE*, asyncContext : Win32cr::Networking::WindowsWebServices::WS_ASYNC_CONTEXT*, error : Win32cr::Networking::WindowsWebServices::WS_ERROR*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WsWriteMessageStart(channel, message, asyncContext, error)
+    Win32cr::LibCBridge.call C.WsWriteMessageStart(channel, message, asyncContext, error), "webservices.dll"
     {% end %}
   end
 
   def wsWriteMessageEnd(channel : Win32cr::Networking::WindowsWebServices::WS_CHANNEL*, message : Win32cr::Networking::WindowsWebServices::WS_MESSAGE*, asyncContext : Win32cr::Networking::WindowsWebServices::WS_ASYNC_CONTEXT*, error : Win32cr::Networking::WindowsWebServices::WS_ERROR*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WsWriteMessageEnd(channel, message, asyncContext, error)
+    Win32cr::LibCBridge.call C.WsWriteMessageEnd(channel, message, asyncContext, error), "webservices.dll"
     {% end %}
   end
 
   def wsReadMessageStart(channel : Win32cr::Networking::WindowsWebServices::WS_CHANNEL*, message : Win32cr::Networking::WindowsWebServices::WS_MESSAGE*, asyncContext : Win32cr::Networking::WindowsWebServices::WS_ASYNC_CONTEXT*, error : Win32cr::Networking::WindowsWebServices::WS_ERROR*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WsReadMessageStart(channel, message, asyncContext, error)
+    Win32cr::LibCBridge.call C.WsReadMessageStart(channel, message, asyncContext, error), "webservices.dll"
     {% end %}
   end
 
   def wsReadMessageEnd(channel : Win32cr::Networking::WindowsWebServices::WS_CHANNEL*, message : Win32cr::Networking::WindowsWebServices::WS_MESSAGE*, asyncContext : Win32cr::Networking::WindowsWebServices::WS_ASYNC_CONTEXT*, error : Win32cr::Networking::WindowsWebServices::WS_ERROR*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WsReadMessageEnd(channel, message, asyncContext, error)
+    Win32cr::LibCBridge.call C.WsReadMessageEnd(channel, message, asyncContext, error), "webservices.dll"
     {% end %}
   end
 
   def wsCloseChannel(channel : Win32cr::Networking::WindowsWebServices::WS_CHANNEL*, asyncContext : Win32cr::Networking::WindowsWebServices::WS_ASYNC_CONTEXT*, error : Win32cr::Networking::WindowsWebServices::WS_ERROR*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WsCloseChannel(channel, asyncContext, error)
+    Win32cr::LibCBridge.call C.WsCloseChannel(channel, asyncContext, error), "webservices.dll"
     {% end %}
   end
 
   def wsAbortChannel(channel : Win32cr::Networking::WindowsWebServices::WS_CHANNEL*, error : Win32cr::Networking::WindowsWebServices::WS_ERROR*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WsAbortChannel(channel, error)
+    Win32cr::LibCBridge.call C.WsAbortChannel(channel, error), "webservices.dll"
     {% end %}
   end
 
   def wsFreeChannel(channel : Win32cr::Networking::WindowsWebServices::WS_CHANNEL*) : Void
     {% if !flag?(:docs) %}
-    C.WsFreeChannel(channel)
+    Win32cr::LibCBridge.call C.WsFreeChannel(channel), "webservices.dll"
     {% end %}
   end
 
   def wsResetChannel(channel : Win32cr::Networking::WindowsWebServices::WS_CHANNEL*, error : Win32cr::Networking::WindowsWebServices::WS_ERROR*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WsResetChannel(channel, error)
+    Win32cr::LibCBridge.call C.WsResetChannel(channel, error), "webservices.dll"
     {% end %}
   end
 
   def wsAbandonMessage(channel : Win32cr::Networking::WindowsWebServices::WS_CHANNEL*, message : Win32cr::Networking::WindowsWebServices::WS_MESSAGE*, error : Win32cr::Networking::WindowsWebServices::WS_ERROR*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WsAbandonMessage(channel, message, error)
+    Win32cr::LibCBridge.call C.WsAbandonMessage(channel, message, error), "webservices.dll"
     {% end %}
   end
 
   def wsShutdownSessionChannel(channel : Win32cr::Networking::WindowsWebServices::WS_CHANNEL*, asyncContext : Win32cr::Networking::WindowsWebServices::WS_ASYNC_CONTEXT*, error : Win32cr::Networking::WindowsWebServices::WS_ERROR*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WsShutdownSessionChannel(channel, asyncContext, error)
+    Win32cr::LibCBridge.call C.WsShutdownSessionChannel(channel, asyncContext, error), "webservices.dll"
     {% end %}
   end
 
   def wsGetOperationContextProperty(context : Win32cr::Networking::WindowsWebServices::WS_OPERATION_CONTEXT*, id : Win32cr::Networking::WindowsWebServices::WS_OPERATION_CONTEXT_PROPERTY_ID, value : Void*, valueSize : UInt32, error : Win32cr::Networking::WindowsWebServices::WS_ERROR*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WsGetOperationContextProperty(context, id, value, valueSize, error)
+    Win32cr::LibCBridge.call C.WsGetOperationContextProperty(context, id, value, valueSize, error), "webservices.dll"
     {% end %}
   end
 
   def wsGetDictionary(encoding : Win32cr::Networking::WindowsWebServices::WS_ENCODING, dictionary : Win32cr::Networking::WindowsWebServices::WS_XML_DICTIONARY**, error : Win32cr::Networking::WindowsWebServices::WS_ERROR*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WsGetDictionary(encoding, dictionary, error)
+    Win32cr::LibCBridge.call C.WsGetDictionary(encoding, dictionary, error), "webservices.dll"
     {% end %}
   end
 
   def wsReadEndpointAddressExtension(reader : Win32cr::Networking::WindowsWebServices::WS_XML_READER*, endpointAddress : Win32cr::Networking::WindowsWebServices::WS_ENDPOINT_ADDRESS*, extensionType : Win32cr::Networking::WindowsWebServices::WS_ENDPOINT_ADDRESS_EXTENSION_TYPE, readOption : Win32cr::Networking::WindowsWebServices::WS_READ_OPTION, heap : Win32cr::Networking::WindowsWebServices::WS_HEAP*, value : Void*, valueSize : UInt32, error : Win32cr::Networking::WindowsWebServices::WS_ERROR*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WsReadEndpointAddressExtension(reader, endpointAddress, extensionType, readOption, heap, value, valueSize, error)
+    Win32cr::LibCBridge.call C.WsReadEndpointAddressExtension(reader, endpointAddress, extensionType, readOption, heap, value, valueSize, error), "webservices.dll"
     {% end %}
   end
 
   def wsCreateError(properties : Win32cr::Networking::WindowsWebServices::WS_ERROR_PROPERTY*, propertyCount : UInt32, error : Win32cr::Networking::WindowsWebServices::WS_ERROR**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WsCreateError(properties, propertyCount, error)
+    Win32cr::LibCBridge.call C.WsCreateError(properties, propertyCount, error), "webservices.dll"
     {% end %}
   end
 
   def wsAddErrorString(error : Win32cr::Networking::WindowsWebServices::WS_ERROR*, string : Win32cr::Networking::WindowsWebServices::WS_STRING*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WsAddErrorString(error, string)
+    Win32cr::LibCBridge.call C.WsAddErrorString(error, string), "webservices.dll"
     {% end %}
   end
 
   def wsGetErrorString(error : Win32cr::Networking::WindowsWebServices::WS_ERROR*, index : UInt32, string : Win32cr::Networking::WindowsWebServices::WS_STRING*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WsGetErrorString(error, index, string)
+    Win32cr::LibCBridge.call C.WsGetErrorString(error, index, string), "webservices.dll"
     {% end %}
   end
 
   def wsCopyError(source : Win32cr::Networking::WindowsWebServices::WS_ERROR*, destination : Win32cr::Networking::WindowsWebServices::WS_ERROR*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WsCopyError(source, destination)
+    Win32cr::LibCBridge.call C.WsCopyError(source, destination), "webservices.dll"
     {% end %}
   end
 
   def wsGetErrorProperty(error : Win32cr::Networking::WindowsWebServices::WS_ERROR*, id : Win32cr::Networking::WindowsWebServices::WS_ERROR_PROPERTY_ID, buffer : Void*, bufferSize : UInt32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WsGetErrorProperty(error, id, buffer, bufferSize)
+    Win32cr::LibCBridge.call C.WsGetErrorProperty(error, id, buffer, bufferSize), "webservices.dll"
     {% end %}
   end
 
   def wsSetErrorProperty(error : Win32cr::Networking::WindowsWebServices::WS_ERROR*, id : Win32cr::Networking::WindowsWebServices::WS_ERROR_PROPERTY_ID, value : Void*, valueSize : UInt32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WsSetErrorProperty(error, id, value, valueSize)
+    Win32cr::LibCBridge.call C.WsSetErrorProperty(error, id, value, valueSize), "webservices.dll"
     {% end %}
   end
 
   def wsResetError(error : Win32cr::Networking::WindowsWebServices::WS_ERROR*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WsResetError(error)
+    Win32cr::LibCBridge.call C.WsResetError(error), "webservices.dll"
     {% end %}
   end
 
   def wsFreeError(error : Win32cr::Networking::WindowsWebServices::WS_ERROR*) : Void
     {% if !flag?(:docs) %}
-    C.WsFreeError(error)
+    Win32cr::LibCBridge.call C.WsFreeError(error), "webservices.dll"
     {% end %}
   end
 
   def wsGetFaultErrorProperty(error : Win32cr::Networking::WindowsWebServices::WS_ERROR*, id : Win32cr::Networking::WindowsWebServices::WS_FAULT_ERROR_PROPERTY_ID, buffer : Void*, bufferSize : UInt32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WsGetFaultErrorProperty(error, id, buffer, bufferSize)
+    Win32cr::LibCBridge.call C.WsGetFaultErrorProperty(error, id, buffer, bufferSize), "webservices.dll"
     {% end %}
   end
 
   def wsSetFaultErrorProperty(error : Win32cr::Networking::WindowsWebServices::WS_ERROR*, id : Win32cr::Networking::WindowsWebServices::WS_FAULT_ERROR_PROPERTY_ID, value : Void*, valueSize : UInt32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WsSetFaultErrorProperty(error, id, value, valueSize)
+    Win32cr::LibCBridge.call C.WsSetFaultErrorProperty(error, id, value, valueSize), "webservices.dll"
     {% end %}
   end
 
   def wsCreateFaultFromError(error : Win32cr::Networking::WindowsWebServices::WS_ERROR*, faultErrorCode : Win32cr::Foundation::HRESULT, faultDisclosure : Win32cr::Networking::WindowsWebServices::WS_FAULT_DISCLOSURE, heap : Win32cr::Networking::WindowsWebServices::WS_HEAP*, fault : Win32cr::Networking::WindowsWebServices::WS_FAULT*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WsCreateFaultFromError(error, faultErrorCode, faultDisclosure, heap, fault)
+    Win32cr::LibCBridge.call C.WsCreateFaultFromError(error, faultErrorCode, faultDisclosure, heap, fault), "webservices.dll"
     {% end %}
   end
 
   def wsSetFaultErrorDetail(error : Win32cr::Networking::WindowsWebServices::WS_ERROR*, faultDetailDescription : Win32cr::Networking::WindowsWebServices::WS_FAULT_DETAIL_DESCRIPTION*, writeOption : Win32cr::Networking::WindowsWebServices::WS_WRITE_OPTION, value : Void*, valueSize : UInt32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WsSetFaultErrorDetail(error, faultDetailDescription, writeOption, value, valueSize)
+    Win32cr::LibCBridge.call C.WsSetFaultErrorDetail(error, faultDetailDescription, writeOption, value, valueSize), "webservices.dll"
     {% end %}
   end
 
   def wsGetFaultErrorDetail(error : Win32cr::Networking::WindowsWebServices::WS_ERROR*, faultDetailDescription : Win32cr::Networking::WindowsWebServices::WS_FAULT_DETAIL_DESCRIPTION*, readOption : Win32cr::Networking::WindowsWebServices::WS_READ_OPTION, heap : Win32cr::Networking::WindowsWebServices::WS_HEAP*, value : Void*, valueSize : UInt32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WsGetFaultErrorDetail(error, faultDetailDescription, readOption, heap, value, valueSize)
+    Win32cr::LibCBridge.call C.WsGetFaultErrorDetail(error, faultDetailDescription, readOption, heap, value, valueSize), "webservices.dll"
     {% end %}
   end
 
   def wsCreateHeap(maxSize : LibC::UIntPtrT, trimSize : LibC::UIntPtrT, properties : Win32cr::Networking::WindowsWebServices::WS_HEAP_PROPERTY*, propertyCount : UInt32, heap : Win32cr::Networking::WindowsWebServices::WS_HEAP**, error : Win32cr::Networking::WindowsWebServices::WS_ERROR*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WsCreateHeap(maxSize, trimSize, properties, propertyCount, heap, error)
+    Win32cr::LibCBridge.call C.WsCreateHeap(maxSize, trimSize, properties, propertyCount, heap, error), "webservices.dll"
     {% end %}
   end
 
   def wsAlloc(heap : Win32cr::Networking::WindowsWebServices::WS_HEAP*, size : LibC::UIntPtrT, ptr : Void**, error : Win32cr::Networking::WindowsWebServices::WS_ERROR*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WsAlloc(heap, size, ptr, error)
+    Win32cr::LibCBridge.call C.WsAlloc(heap, size, ptr, error), "webservices.dll"
     {% end %}
   end
 
   def wsGetHeapProperty(heap : Win32cr::Networking::WindowsWebServices::WS_HEAP*, id : Win32cr::Networking::WindowsWebServices::WS_HEAP_PROPERTY_ID, value : Void*, valueSize : UInt32, error : Win32cr::Networking::WindowsWebServices::WS_ERROR*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WsGetHeapProperty(heap, id, value, valueSize, error)
+    Win32cr::LibCBridge.call C.WsGetHeapProperty(heap, id, value, valueSize, error), "webservices.dll"
     {% end %}
   end
 
   def wsResetHeap(heap : Win32cr::Networking::WindowsWebServices::WS_HEAP*, error : Win32cr::Networking::WindowsWebServices::WS_ERROR*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WsResetHeap(heap, error)
+    Win32cr::LibCBridge.call C.WsResetHeap(heap, error), "webservices.dll"
     {% end %}
   end
 
   def wsFreeHeap(heap : Win32cr::Networking::WindowsWebServices::WS_HEAP*) : Void
     {% if !flag?(:docs) %}
-    C.WsFreeHeap(heap)
+    Win32cr::LibCBridge.call C.WsFreeHeap(heap), "webservices.dll"
     {% end %}
   end
 
   def wsCreateListener(channelType : Win32cr::Networking::WindowsWebServices::WS_CHANNEL_TYPE, channelBinding : Win32cr::Networking::WindowsWebServices::WS_CHANNEL_BINDING, properties : Win32cr::Networking::WindowsWebServices::WS_LISTENER_PROPERTY*, propertyCount : UInt32, securityDescription : Win32cr::Networking::WindowsWebServices::WS_SECURITY_DESCRIPTION*, listener : Win32cr::Networking::WindowsWebServices::WS_LISTENER**, error : Win32cr::Networking::WindowsWebServices::WS_ERROR*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WsCreateListener(channelType, channelBinding, properties, propertyCount, securityDescription, listener, error)
+    Win32cr::LibCBridge.call C.WsCreateListener(channelType, channelBinding, properties, propertyCount, securityDescription, listener, error), "webservices.dll"
     {% end %}
   end
 
   def wsOpenListener(listener : Win32cr::Networking::WindowsWebServices::WS_LISTENER*, url : Win32cr::Networking::WindowsWebServices::WS_STRING*, asyncContext : Win32cr::Networking::WindowsWebServices::WS_ASYNC_CONTEXT*, error : Win32cr::Networking::WindowsWebServices::WS_ERROR*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WsOpenListener(listener, url, asyncContext, error)
+    Win32cr::LibCBridge.call C.WsOpenListener(listener, url, asyncContext, error), "webservices.dll"
     {% end %}
   end
 
   def wsAcceptChannel(listener : Win32cr::Networking::WindowsWebServices::WS_LISTENER*, channel : Win32cr::Networking::WindowsWebServices::WS_CHANNEL*, asyncContext : Win32cr::Networking::WindowsWebServices::WS_ASYNC_CONTEXT*, error : Win32cr::Networking::WindowsWebServices::WS_ERROR*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WsAcceptChannel(listener, channel, asyncContext, error)
+    Win32cr::LibCBridge.call C.WsAcceptChannel(listener, channel, asyncContext, error), "webservices.dll"
     {% end %}
   end
 
   def wsCloseListener(listener : Win32cr::Networking::WindowsWebServices::WS_LISTENER*, asyncContext : Win32cr::Networking::WindowsWebServices::WS_ASYNC_CONTEXT*, error : Win32cr::Networking::WindowsWebServices::WS_ERROR*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WsCloseListener(listener, asyncContext, error)
+    Win32cr::LibCBridge.call C.WsCloseListener(listener, asyncContext, error), "webservices.dll"
     {% end %}
   end
 
   def wsAbortListener(listener : Win32cr::Networking::WindowsWebServices::WS_LISTENER*, error : Win32cr::Networking::WindowsWebServices::WS_ERROR*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WsAbortListener(listener, error)
+    Win32cr::LibCBridge.call C.WsAbortListener(listener, error), "webservices.dll"
     {% end %}
   end
 
   def wsResetListener(listener : Win32cr::Networking::WindowsWebServices::WS_LISTENER*, error : Win32cr::Networking::WindowsWebServices::WS_ERROR*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WsResetListener(listener, error)
+    Win32cr::LibCBridge.call C.WsResetListener(listener, error), "webservices.dll"
     {% end %}
   end
 
   def wsFreeListener(listener : Win32cr::Networking::WindowsWebServices::WS_LISTENER*) : Void
     {% if !flag?(:docs) %}
-    C.WsFreeListener(listener)
+    Win32cr::LibCBridge.call C.WsFreeListener(listener), "webservices.dll"
     {% end %}
   end
 
   def wsGetListenerProperty(listener : Win32cr::Networking::WindowsWebServices::WS_LISTENER*, id : Win32cr::Networking::WindowsWebServices::WS_LISTENER_PROPERTY_ID, value : Void*, valueSize : UInt32, error : Win32cr::Networking::WindowsWebServices::WS_ERROR*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WsGetListenerProperty(listener, id, value, valueSize, error)
+    Win32cr::LibCBridge.call C.WsGetListenerProperty(listener, id, value, valueSize, error), "webservices.dll"
     {% end %}
   end
 
   def wsSetListenerProperty(listener : Win32cr::Networking::WindowsWebServices::WS_LISTENER*, id : Win32cr::Networking::WindowsWebServices::WS_LISTENER_PROPERTY_ID, value : Void*, valueSize : UInt32, error : Win32cr::Networking::WindowsWebServices::WS_ERROR*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WsSetListenerProperty(listener, id, value, valueSize, error)
+    Win32cr::LibCBridge.call C.WsSetListenerProperty(listener, id, value, valueSize, error), "webservices.dll"
     {% end %}
   end
 
   def wsCreateChannelForListener(listener : Win32cr::Networking::WindowsWebServices::WS_LISTENER*, properties : Win32cr::Networking::WindowsWebServices::WS_CHANNEL_PROPERTY*, propertyCount : UInt32, channel : Win32cr::Networking::WindowsWebServices::WS_CHANNEL**, error : Win32cr::Networking::WindowsWebServices::WS_ERROR*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WsCreateChannelForListener(listener, properties, propertyCount, channel, error)
+    Win32cr::LibCBridge.call C.WsCreateChannelForListener(listener, properties, propertyCount, channel, error), "webservices.dll"
     {% end %}
   end
 
   def wsCreateMessage(envelopeVersion : Win32cr::Networking::WindowsWebServices::WS_ENVELOPE_VERSION, addressingVersion : Win32cr::Networking::WindowsWebServices::WS_ADDRESSING_VERSION, properties : Win32cr::Networking::WindowsWebServices::WS_MESSAGE_PROPERTY*, propertyCount : UInt32, message : Win32cr::Networking::WindowsWebServices::WS_MESSAGE**, error : Win32cr::Networking::WindowsWebServices::WS_ERROR*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WsCreateMessage(envelopeVersion, addressingVersion, properties, propertyCount, message, error)
+    Win32cr::LibCBridge.call C.WsCreateMessage(envelopeVersion, addressingVersion, properties, propertyCount, message, error), "webservices.dll"
     {% end %}
   end
 
   def wsCreateMessageForChannel(channel : Win32cr::Networking::WindowsWebServices::WS_CHANNEL*, properties : Win32cr::Networking::WindowsWebServices::WS_MESSAGE_PROPERTY*, propertyCount : UInt32, message : Win32cr::Networking::WindowsWebServices::WS_MESSAGE**, error : Win32cr::Networking::WindowsWebServices::WS_ERROR*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WsCreateMessageForChannel(channel, properties, propertyCount, message, error)
+    Win32cr::LibCBridge.call C.WsCreateMessageForChannel(channel, properties, propertyCount, message, error), "webservices.dll"
     {% end %}
   end
 
   def wsInitializeMessage(message : Win32cr::Networking::WindowsWebServices::WS_MESSAGE*, initialization : Win32cr::Networking::WindowsWebServices::WS_MESSAGE_INITIALIZATION, sourceMessage : Win32cr::Networking::WindowsWebServices::WS_MESSAGE*, error : Win32cr::Networking::WindowsWebServices::WS_ERROR*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WsInitializeMessage(message, initialization, sourceMessage, error)
+    Win32cr::LibCBridge.call C.WsInitializeMessage(message, initialization, sourceMessage, error), "webservices.dll"
     {% end %}
   end
 
   def wsResetMessage(message : Win32cr::Networking::WindowsWebServices::WS_MESSAGE*, error : Win32cr::Networking::WindowsWebServices::WS_ERROR*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WsResetMessage(message, error)
+    Win32cr::LibCBridge.call C.WsResetMessage(message, error), "webservices.dll"
     {% end %}
   end
 
   def wsFreeMessage(message : Win32cr::Networking::WindowsWebServices::WS_MESSAGE*) : Void
     {% if !flag?(:docs) %}
-    C.WsFreeMessage(message)
+    Win32cr::LibCBridge.call C.WsFreeMessage(message), "webservices.dll"
     {% end %}
   end
 
   def wsGetHeaderAttributes(message : Win32cr::Networking::WindowsWebServices::WS_MESSAGE*, reader : Win32cr::Networking::WindowsWebServices::WS_XML_READER*, headerAttributes : UInt32*, error : Win32cr::Networking::WindowsWebServices::WS_ERROR*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WsGetHeaderAttributes(message, reader, headerAttributes, error)
+    Win32cr::LibCBridge.call C.WsGetHeaderAttributes(message, reader, headerAttributes, error), "webservices.dll"
     {% end %}
   end
 
   def wsGetHeader(message : Win32cr::Networking::WindowsWebServices::WS_MESSAGE*, headerType : Win32cr::Networking::WindowsWebServices::WS_HEADER_TYPE, valueType : Win32cr::Networking::WindowsWebServices::WS_TYPE, readOption : Win32cr::Networking::WindowsWebServices::WS_READ_OPTION, heap : Win32cr::Networking::WindowsWebServices::WS_HEAP*, value : Void*, valueSize : UInt32, error : Win32cr::Networking::WindowsWebServices::WS_ERROR*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WsGetHeader(message, headerType, valueType, readOption, heap, value, valueSize, error)
+    Win32cr::LibCBridge.call C.WsGetHeader(message, headerType, valueType, readOption, heap, value, valueSize, error), "webservices.dll"
     {% end %}
   end
 
   def wsGetCustomHeader(message : Win32cr::Networking::WindowsWebServices::WS_MESSAGE*, customHeaderDescription : Win32cr::Networking::WindowsWebServices::WS_ELEMENT_DESCRIPTION*, repeatingOption : Win32cr::Networking::WindowsWebServices::WS_REPEATING_HEADER_OPTION, headerIndex : UInt32, readOption : Win32cr::Networking::WindowsWebServices::WS_READ_OPTION, heap : Win32cr::Networking::WindowsWebServices::WS_HEAP*, value : Void*, valueSize : UInt32, headerAttributes : UInt32*, error : Win32cr::Networking::WindowsWebServices::WS_ERROR*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WsGetCustomHeader(message, customHeaderDescription, repeatingOption, headerIndex, readOption, heap, value, valueSize, headerAttributes, error)
+    Win32cr::LibCBridge.call C.WsGetCustomHeader(message, customHeaderDescription, repeatingOption, headerIndex, readOption, heap, value, valueSize, headerAttributes, error), "webservices.dll"
     {% end %}
   end
 
   def wsRemoveHeader(message : Win32cr::Networking::WindowsWebServices::WS_MESSAGE*, headerType : Win32cr::Networking::WindowsWebServices::WS_HEADER_TYPE, error : Win32cr::Networking::WindowsWebServices::WS_ERROR*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WsRemoveHeader(message, headerType, error)
+    Win32cr::LibCBridge.call C.WsRemoveHeader(message, headerType, error), "webservices.dll"
     {% end %}
   end
 
   def wsSetHeader(message : Win32cr::Networking::WindowsWebServices::WS_MESSAGE*, headerType : Win32cr::Networking::WindowsWebServices::WS_HEADER_TYPE, valueType : Win32cr::Networking::WindowsWebServices::WS_TYPE, writeOption : Win32cr::Networking::WindowsWebServices::WS_WRITE_OPTION, value : Void*, valueSize : UInt32, error : Win32cr::Networking::WindowsWebServices::WS_ERROR*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WsSetHeader(message, headerType, valueType, writeOption, value, valueSize, error)
+    Win32cr::LibCBridge.call C.WsSetHeader(message, headerType, valueType, writeOption, value, valueSize, error), "webservices.dll"
     {% end %}
   end
 
   def wsRemoveCustomHeader(message : Win32cr::Networking::WindowsWebServices::WS_MESSAGE*, headerName : Win32cr::Networking::WindowsWebServices::WS_XML_STRING*, headerNs : Win32cr::Networking::WindowsWebServices::WS_XML_STRING*, error : Win32cr::Networking::WindowsWebServices::WS_ERROR*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WsRemoveCustomHeader(message, headerName, headerNs, error)
+    Win32cr::LibCBridge.call C.WsRemoveCustomHeader(message, headerName, headerNs, error), "webservices.dll"
     {% end %}
   end
 
   def wsAddCustomHeader(message : Win32cr::Networking::WindowsWebServices::WS_MESSAGE*, headerDescription : Win32cr::Networking::WindowsWebServices::WS_ELEMENT_DESCRIPTION*, writeOption : Win32cr::Networking::WindowsWebServices::WS_WRITE_OPTION, value : Void*, valueSize : UInt32, headerAttributes : UInt32, error : Win32cr::Networking::WindowsWebServices::WS_ERROR*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WsAddCustomHeader(message, headerDescription, writeOption, value, valueSize, headerAttributes, error)
+    Win32cr::LibCBridge.call C.WsAddCustomHeader(message, headerDescription, writeOption, value, valueSize, headerAttributes, error), "webservices.dll"
     {% end %}
   end
 
   def wsAddMappedHeader(message : Win32cr::Networking::WindowsWebServices::WS_MESSAGE*, headerName : Win32cr::Networking::WindowsWebServices::WS_XML_STRING*, valueType : Win32cr::Networking::WindowsWebServices::WS_TYPE, writeOption : Win32cr::Networking::WindowsWebServices::WS_WRITE_OPTION, value : Void*, valueSize : UInt32, error : Win32cr::Networking::WindowsWebServices::WS_ERROR*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WsAddMappedHeader(message, headerName, valueType, writeOption, value, valueSize, error)
+    Win32cr::LibCBridge.call C.WsAddMappedHeader(message, headerName, valueType, writeOption, value, valueSize, error), "webservices.dll"
     {% end %}
   end
 
   def wsRemoveMappedHeader(message : Win32cr::Networking::WindowsWebServices::WS_MESSAGE*, headerName : Win32cr::Networking::WindowsWebServices::WS_XML_STRING*, error : Win32cr::Networking::WindowsWebServices::WS_ERROR*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WsRemoveMappedHeader(message, headerName, error)
+    Win32cr::LibCBridge.call C.WsRemoveMappedHeader(message, headerName, error), "webservices.dll"
     {% end %}
   end
 
   def wsGetMappedHeader(message : Win32cr::Networking::WindowsWebServices::WS_MESSAGE*, headerName : Win32cr::Networking::WindowsWebServices::WS_XML_STRING*, repeatingOption : Win32cr::Networking::WindowsWebServices::WS_REPEATING_HEADER_OPTION, headerIndex : UInt32, valueType : Win32cr::Networking::WindowsWebServices::WS_TYPE, readOption : Win32cr::Networking::WindowsWebServices::WS_READ_OPTION, heap : Win32cr::Networking::WindowsWebServices::WS_HEAP*, value : Void*, valueSize : UInt32, error : Win32cr::Networking::WindowsWebServices::WS_ERROR*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WsGetMappedHeader(message, headerName, repeatingOption, headerIndex, valueType, readOption, heap, value, valueSize, error)
+    Win32cr::LibCBridge.call C.WsGetMappedHeader(message, headerName, repeatingOption, headerIndex, valueType, readOption, heap, value, valueSize, error), "webservices.dll"
     {% end %}
   end
 
   def wsWriteBody(message : Win32cr::Networking::WindowsWebServices::WS_MESSAGE*, bodyDescription : Win32cr::Networking::WindowsWebServices::WS_ELEMENT_DESCRIPTION*, writeOption : Win32cr::Networking::WindowsWebServices::WS_WRITE_OPTION, value : Void*, valueSize : UInt32, error : Win32cr::Networking::WindowsWebServices::WS_ERROR*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WsWriteBody(message, bodyDescription, writeOption, value, valueSize, error)
+    Win32cr::LibCBridge.call C.WsWriteBody(message, bodyDescription, writeOption, value, valueSize, error), "webservices.dll"
     {% end %}
   end
 
   def wsReadBody(message : Win32cr::Networking::WindowsWebServices::WS_MESSAGE*, bodyDescription : Win32cr::Networking::WindowsWebServices::WS_ELEMENT_DESCRIPTION*, readOption : Win32cr::Networking::WindowsWebServices::WS_READ_OPTION, heap : Win32cr::Networking::WindowsWebServices::WS_HEAP*, value : Void*, valueSize : UInt32, error : Win32cr::Networking::WindowsWebServices::WS_ERROR*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WsReadBody(message, bodyDescription, readOption, heap, value, valueSize, error)
+    Win32cr::LibCBridge.call C.WsReadBody(message, bodyDescription, readOption, heap, value, valueSize, error), "webservices.dll"
     {% end %}
   end
 
   def wsWriteEnvelopeStart(message : Win32cr::Networking::WindowsWebServices::WS_MESSAGE*, writer : Win32cr::Networking::WindowsWebServices::WS_XML_WRITER*, doneCallback : Win32cr::Networking::WindowsWebServices::WS_MESSAGE_DONE_CALLBACK, doneCallbackState : Void*, error : Win32cr::Networking::WindowsWebServices::WS_ERROR*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WsWriteEnvelopeStart(message, writer, doneCallback, doneCallbackState, error)
+    Win32cr::LibCBridge.call C.WsWriteEnvelopeStart(message, writer, doneCallback, doneCallbackState, error), "webservices.dll"
     {% end %}
   end
 
   def wsWriteEnvelopeEnd(message : Win32cr::Networking::WindowsWebServices::WS_MESSAGE*, error : Win32cr::Networking::WindowsWebServices::WS_ERROR*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WsWriteEnvelopeEnd(message, error)
+    Win32cr::LibCBridge.call C.WsWriteEnvelopeEnd(message, error), "webservices.dll"
     {% end %}
   end
 
   def wsReadEnvelopeStart(message : Win32cr::Networking::WindowsWebServices::WS_MESSAGE*, reader : Win32cr::Networking::WindowsWebServices::WS_XML_READER*, doneCallback : Win32cr::Networking::WindowsWebServices::WS_MESSAGE_DONE_CALLBACK, doneCallbackState : Void*, error : Win32cr::Networking::WindowsWebServices::WS_ERROR*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WsReadEnvelopeStart(message, reader, doneCallback, doneCallbackState, error)
+    Win32cr::LibCBridge.call C.WsReadEnvelopeStart(message, reader, doneCallback, doneCallbackState, error), "webservices.dll"
     {% end %}
   end
 
   def wsReadEnvelopeEnd(message : Win32cr::Networking::WindowsWebServices::WS_MESSAGE*, error : Win32cr::Networking::WindowsWebServices::WS_ERROR*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WsReadEnvelopeEnd(message, error)
+    Win32cr::LibCBridge.call C.WsReadEnvelopeEnd(message, error), "webservices.dll"
     {% end %}
   end
 
   def wsGetMessageProperty(message : Win32cr::Networking::WindowsWebServices::WS_MESSAGE*, id : Win32cr::Networking::WindowsWebServices::WS_MESSAGE_PROPERTY_ID, value : Void*, valueSize : UInt32, error : Win32cr::Networking::WindowsWebServices::WS_ERROR*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WsGetMessageProperty(message, id, value, valueSize, error)
+    Win32cr::LibCBridge.call C.WsGetMessageProperty(message, id, value, valueSize, error), "webservices.dll"
     {% end %}
   end
 
   def wsSetMessageProperty(message : Win32cr::Networking::WindowsWebServices::WS_MESSAGE*, id : Win32cr::Networking::WindowsWebServices::WS_MESSAGE_PROPERTY_ID, value : Void*, valueSize : UInt32, error : Win32cr::Networking::WindowsWebServices::WS_ERROR*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WsSetMessageProperty(message, id, value, valueSize, error)
+    Win32cr::LibCBridge.call C.WsSetMessageProperty(message, id, value, valueSize, error), "webservices.dll"
     {% end %}
   end
 
   def wsAddressMessage(message : Win32cr::Networking::WindowsWebServices::WS_MESSAGE*, address : Win32cr::Networking::WindowsWebServices::WS_ENDPOINT_ADDRESS*, error : Win32cr::Networking::WindowsWebServices::WS_ERROR*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WsAddressMessage(message, address, error)
+    Win32cr::LibCBridge.call C.WsAddressMessage(message, address, error), "webservices.dll"
     {% end %}
   end
 
   def wsCheckMustUnderstandHeaders(message : Win32cr::Networking::WindowsWebServices::WS_MESSAGE*, error : Win32cr::Networking::WindowsWebServices::WS_ERROR*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WsCheckMustUnderstandHeaders(message, error)
+    Win32cr::LibCBridge.call C.WsCheckMustUnderstandHeaders(message, error), "webservices.dll"
     {% end %}
   end
 
   def wsMarkHeaderAsUnderstood(message : Win32cr::Networking::WindowsWebServices::WS_MESSAGE*, headerPosition : Win32cr::Networking::WindowsWebServices::WS_XML_NODE_POSITION*, error : Win32cr::Networking::WindowsWebServices::WS_ERROR*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WsMarkHeaderAsUnderstood(message, headerPosition, error)
+    Win32cr::LibCBridge.call C.WsMarkHeaderAsUnderstood(message, headerPosition, error), "webservices.dll"
     {% end %}
   end
 
   def wsFillBody(message : Win32cr::Networking::WindowsWebServices::WS_MESSAGE*, minSize : UInt32, asyncContext : Win32cr::Networking::WindowsWebServices::WS_ASYNC_CONTEXT*, error : Win32cr::Networking::WindowsWebServices::WS_ERROR*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WsFillBody(message, minSize, asyncContext, error)
+    Win32cr::LibCBridge.call C.WsFillBody(message, minSize, asyncContext, error), "webservices.dll"
     {% end %}
   end
 
   def wsFlushBody(message : Win32cr::Networking::WindowsWebServices::WS_MESSAGE*, minSize : UInt32, asyncContext : Win32cr::Networking::WindowsWebServices::WS_ASYNC_CONTEXT*, error : Win32cr::Networking::WindowsWebServices::WS_ERROR*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WsFlushBody(message, minSize, asyncContext, error)
+    Win32cr::LibCBridge.call C.WsFlushBody(message, minSize, asyncContext, error), "webservices.dll"
     {% end %}
   end
 
   def wsRequestSecurityToken(channel : Win32cr::Networking::WindowsWebServices::WS_CHANNEL*, properties : Win32cr::Networking::WindowsWebServices::WS_REQUEST_SECURITY_TOKEN_PROPERTY*, propertyCount : UInt32, token : Win32cr::Networking::WindowsWebServices::WS_SECURITY_TOKEN**, asyncContext : Win32cr::Networking::WindowsWebServices::WS_ASYNC_CONTEXT*, error : Win32cr::Networking::WindowsWebServices::WS_ERROR*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WsRequestSecurityToken(channel, properties, propertyCount, token, asyncContext, error)
+    Win32cr::LibCBridge.call C.WsRequestSecurityToken(channel, properties, propertyCount, token, asyncContext, error), "webservices.dll"
     {% end %}
   end
 
   def wsGetSecurityTokenProperty(securityToken : Win32cr::Networking::WindowsWebServices::WS_SECURITY_TOKEN*, id : Win32cr::Networking::WindowsWebServices::WS_SECURITY_TOKEN_PROPERTY_ID, value : Void*, valueSize : UInt32, heap : Win32cr::Networking::WindowsWebServices::WS_HEAP*, error : Win32cr::Networking::WindowsWebServices::WS_ERROR*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WsGetSecurityTokenProperty(securityToken, id, value, valueSize, heap, error)
+    Win32cr::LibCBridge.call C.WsGetSecurityTokenProperty(securityToken, id, value, valueSize, heap, error), "webservices.dll"
     {% end %}
   end
 
   def wsCreateXmlSecurityToken(tokenXml : Win32cr::Networking::WindowsWebServices::WS_XML_BUFFER*, tokenKey : Win32cr::Networking::WindowsWebServices::WS_SECURITY_KEY_HANDLE*, properties : Win32cr::Networking::WindowsWebServices::WS_XML_SECURITY_TOKEN_PROPERTY*, propertyCount : UInt32, token : Win32cr::Networking::WindowsWebServices::WS_SECURITY_TOKEN**, error : Win32cr::Networking::WindowsWebServices::WS_ERROR*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WsCreateXmlSecurityToken(tokenXml, tokenKey, properties, propertyCount, token, error)
+    Win32cr::LibCBridge.call C.WsCreateXmlSecurityToken(tokenXml, tokenKey, properties, propertyCount, token, error), "webservices.dll"
     {% end %}
   end
 
   def wsFreeSecurityToken(token : Win32cr::Networking::WindowsWebServices::WS_SECURITY_TOKEN*) : Void
     {% if !flag?(:docs) %}
-    C.WsFreeSecurityToken(token)
+    Win32cr::LibCBridge.call C.WsFreeSecurityToken(token), "webservices.dll"
     {% end %}
   end
 
   def wsRevokeSecurityContext(securityContext : Win32cr::Networking::WindowsWebServices::WS_SECURITY_CONTEXT*, error : Win32cr::Networking::WindowsWebServices::WS_ERROR*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WsRevokeSecurityContext(securityContext, error)
+    Win32cr::LibCBridge.call C.WsRevokeSecurityContext(securityContext, error), "webservices.dll"
     {% end %}
   end
 
   def wsGetSecurityContextProperty(securityContext : Win32cr::Networking::WindowsWebServices::WS_SECURITY_CONTEXT*, id : Win32cr::Networking::WindowsWebServices::WS_SECURITY_CONTEXT_PROPERTY_ID, value : Void*, valueSize : UInt32, error : Win32cr::Networking::WindowsWebServices::WS_ERROR*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WsGetSecurityContextProperty(securityContext, id, value, valueSize, error)
+    Win32cr::LibCBridge.call C.WsGetSecurityContextProperty(securityContext, id, value, valueSize, error), "webservices.dll"
     {% end %}
   end
 
   def wsReadElement(reader : Win32cr::Networking::WindowsWebServices::WS_XML_READER*, elementDescription : Win32cr::Networking::WindowsWebServices::WS_ELEMENT_DESCRIPTION*, readOption : Win32cr::Networking::WindowsWebServices::WS_READ_OPTION, heap : Win32cr::Networking::WindowsWebServices::WS_HEAP*, value : Void*, valueSize : UInt32, error : Win32cr::Networking::WindowsWebServices::WS_ERROR*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WsReadElement(reader, elementDescription, readOption, heap, value, valueSize, error)
+    Win32cr::LibCBridge.call C.WsReadElement(reader, elementDescription, readOption, heap, value, valueSize, error), "webservices.dll"
     {% end %}
   end
 
   def wsReadAttribute(reader : Win32cr::Networking::WindowsWebServices::WS_XML_READER*, attributeDescription : Win32cr::Networking::WindowsWebServices::WS_ATTRIBUTE_DESCRIPTION*, readOption : Win32cr::Networking::WindowsWebServices::WS_READ_OPTION, heap : Win32cr::Networking::WindowsWebServices::WS_HEAP*, value : Void*, valueSize : UInt32, error : Win32cr::Networking::WindowsWebServices::WS_ERROR*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WsReadAttribute(reader, attributeDescription, readOption, heap, value, valueSize, error)
+    Win32cr::LibCBridge.call C.WsReadAttribute(reader, attributeDescription, readOption, heap, value, valueSize, error), "webservices.dll"
     {% end %}
   end
 
   def wsReadType(reader : Win32cr::Networking::WindowsWebServices::WS_XML_READER*, typeMapping : Win32cr::Networking::WindowsWebServices::WS_TYPE_MAPPING, type__ : Win32cr::Networking::WindowsWebServices::WS_TYPE, typeDescription : Void*, readOption : Win32cr::Networking::WindowsWebServices::WS_READ_OPTION, heap : Win32cr::Networking::WindowsWebServices::WS_HEAP*, value : Void*, valueSize : UInt32, error : Win32cr::Networking::WindowsWebServices::WS_ERROR*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WsReadType(reader, typeMapping, type__, typeDescription, readOption, heap, value, valueSize, error)
+    Win32cr::LibCBridge.call C.WsReadType(reader, typeMapping, type__, typeDescription, readOption, heap, value, valueSize, error), "webservices.dll"
     {% end %}
   end
 
   def wsWriteElement(writer : Win32cr::Networking::WindowsWebServices::WS_XML_WRITER*, elementDescription : Win32cr::Networking::WindowsWebServices::WS_ELEMENT_DESCRIPTION*, writeOption : Win32cr::Networking::WindowsWebServices::WS_WRITE_OPTION, value : Void*, valueSize : UInt32, error : Win32cr::Networking::WindowsWebServices::WS_ERROR*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WsWriteElement(writer, elementDescription, writeOption, value, valueSize, error)
+    Win32cr::LibCBridge.call C.WsWriteElement(writer, elementDescription, writeOption, value, valueSize, error), "webservices.dll"
     {% end %}
   end
 
   def wsWriteAttribute(writer : Win32cr::Networking::WindowsWebServices::WS_XML_WRITER*, attributeDescription : Win32cr::Networking::WindowsWebServices::WS_ATTRIBUTE_DESCRIPTION*, writeOption : Win32cr::Networking::WindowsWebServices::WS_WRITE_OPTION, value : Void*, valueSize : UInt32, error : Win32cr::Networking::WindowsWebServices::WS_ERROR*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WsWriteAttribute(writer, attributeDescription, writeOption, value, valueSize, error)
+    Win32cr::LibCBridge.call C.WsWriteAttribute(writer, attributeDescription, writeOption, value, valueSize, error), "webservices.dll"
     {% end %}
   end
 
   def wsWriteType(writer : Win32cr::Networking::WindowsWebServices::WS_XML_WRITER*, typeMapping : Win32cr::Networking::WindowsWebServices::WS_TYPE_MAPPING, type__ : Win32cr::Networking::WindowsWebServices::WS_TYPE, typeDescription : Void*, writeOption : Win32cr::Networking::WindowsWebServices::WS_WRITE_OPTION, value : Void*, valueSize : UInt32, error : Win32cr::Networking::WindowsWebServices::WS_ERROR*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WsWriteType(writer, typeMapping, type__, typeDescription, writeOption, value, valueSize, error)
+    Win32cr::LibCBridge.call C.WsWriteType(writer, typeMapping, type__, typeDescription, writeOption, value, valueSize, error), "webservices.dll"
     {% end %}
   end
 
   def wsRegisterOperationForCancel(context : Win32cr::Networking::WindowsWebServices::WS_OPERATION_CONTEXT*, cancelCallback : Win32cr::Networking::WindowsWebServices::WS_OPERATION_CANCEL_CALLBACK, freestateCallback : Win32cr::Networking::WindowsWebServices::WS_OPERATION_FREE_STATE_CALLBACK, userState : Void*, error : Win32cr::Networking::WindowsWebServices::WS_ERROR*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WsRegisterOperationForCancel(context, cancelCallback, freestateCallback, userState, error)
+    Win32cr::LibCBridge.call C.WsRegisterOperationForCancel(context, cancelCallback, freestateCallback, userState, error), "webservices.dll"
     {% end %}
   end
 
   def wsGetServiceHostProperty(serviceHost : Win32cr::Networking::WindowsWebServices::WS_SERVICE_HOST*, id : Win32cr::Networking::WindowsWebServices::WS_SERVICE_PROPERTY_ID, value : Void*, valueSize : UInt32, error : Win32cr::Networking::WindowsWebServices::WS_ERROR*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WsGetServiceHostProperty(serviceHost, id, value, valueSize, error)
+    Win32cr::LibCBridge.call C.WsGetServiceHostProperty(serviceHost, id, value, valueSize, error), "webservices.dll"
     {% end %}
   end
 
   def wsCreateServiceHost(endpoints : Win32cr::Networking::WindowsWebServices::WS_SERVICE_ENDPOINT**, endpointCount : UInt16, serviceProperties : Win32cr::Networking::WindowsWebServices::WS_SERVICE_PROPERTY*, servicePropertyCount : UInt32, serviceHost : Win32cr::Networking::WindowsWebServices::WS_SERVICE_HOST**, error : Win32cr::Networking::WindowsWebServices::WS_ERROR*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WsCreateServiceHost(endpoints, endpointCount, serviceProperties, servicePropertyCount, serviceHost, error)
+    Win32cr::LibCBridge.call C.WsCreateServiceHost(endpoints, endpointCount, serviceProperties, servicePropertyCount, serviceHost, error), "webservices.dll"
     {% end %}
   end
 
   def wsOpenServiceHost(serviceHost : Win32cr::Networking::WindowsWebServices::WS_SERVICE_HOST*, asyncContext : Win32cr::Networking::WindowsWebServices::WS_ASYNC_CONTEXT*, error : Win32cr::Networking::WindowsWebServices::WS_ERROR*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WsOpenServiceHost(serviceHost, asyncContext, error)
+    Win32cr::LibCBridge.call C.WsOpenServiceHost(serviceHost, asyncContext, error), "webservices.dll"
     {% end %}
   end
 
   def wsCloseServiceHost(serviceHost : Win32cr::Networking::WindowsWebServices::WS_SERVICE_HOST*, asyncContext : Win32cr::Networking::WindowsWebServices::WS_ASYNC_CONTEXT*, error : Win32cr::Networking::WindowsWebServices::WS_ERROR*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WsCloseServiceHost(serviceHost, asyncContext, error)
+    Win32cr::LibCBridge.call C.WsCloseServiceHost(serviceHost, asyncContext, error), "webservices.dll"
     {% end %}
   end
 
   def wsAbortServiceHost(serviceHost : Win32cr::Networking::WindowsWebServices::WS_SERVICE_HOST*, error : Win32cr::Networking::WindowsWebServices::WS_ERROR*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WsAbortServiceHost(serviceHost, error)
+    Win32cr::LibCBridge.call C.WsAbortServiceHost(serviceHost, error), "webservices.dll"
     {% end %}
   end
 
   def wsFreeServiceHost(serviceHost : Win32cr::Networking::WindowsWebServices::WS_SERVICE_HOST*) : Void
     {% if !flag?(:docs) %}
-    C.WsFreeServiceHost(serviceHost)
+    Win32cr::LibCBridge.call C.WsFreeServiceHost(serviceHost), "webservices.dll"
     {% end %}
   end
 
   def wsResetServiceHost(serviceHost : Win32cr::Networking::WindowsWebServices::WS_SERVICE_HOST*, error : Win32cr::Networking::WindowsWebServices::WS_ERROR*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WsResetServiceHost(serviceHost, error)
+    Win32cr::LibCBridge.call C.WsResetServiceHost(serviceHost, error), "webservices.dll"
     {% end %}
   end
 
   def wsGetServiceProxyProperty(serviceProxy : Win32cr::Networking::WindowsWebServices::WS_SERVICE_PROXY*, id : Win32cr::Networking::WindowsWebServices::WS_PROXY_PROPERTY_ID, value : Void*, valueSize : UInt32, error : Win32cr::Networking::WindowsWebServices::WS_ERROR*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WsGetServiceProxyProperty(serviceProxy, id, value, valueSize, error)
+    Win32cr::LibCBridge.call C.WsGetServiceProxyProperty(serviceProxy, id, value, valueSize, error), "webservices.dll"
     {% end %}
   end
 
   def wsCreateServiceProxy(channelType : Win32cr::Networking::WindowsWebServices::WS_CHANNEL_TYPE, channelBinding : Win32cr::Networking::WindowsWebServices::WS_CHANNEL_BINDING, securityDescription : Win32cr::Networking::WindowsWebServices::WS_SECURITY_DESCRIPTION*, properties : Win32cr::Networking::WindowsWebServices::WS_PROXY_PROPERTY*, propertyCount : UInt32, channelProperties : Win32cr::Networking::WindowsWebServices::WS_CHANNEL_PROPERTY*, channelPropertyCount : UInt32, serviceProxy : Win32cr::Networking::WindowsWebServices::WS_SERVICE_PROXY**, error : Win32cr::Networking::WindowsWebServices::WS_ERROR*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WsCreateServiceProxy(channelType, channelBinding, securityDescription, properties, propertyCount, channelProperties, channelPropertyCount, serviceProxy, error)
+    Win32cr::LibCBridge.call C.WsCreateServiceProxy(channelType, channelBinding, securityDescription, properties, propertyCount, channelProperties, channelPropertyCount, serviceProxy, error), "webservices.dll"
     {% end %}
   end
 
   def wsOpenServiceProxy(serviceProxy : Win32cr::Networking::WindowsWebServices::WS_SERVICE_PROXY*, address : Win32cr::Networking::WindowsWebServices::WS_ENDPOINT_ADDRESS*, asyncContext : Win32cr::Networking::WindowsWebServices::WS_ASYNC_CONTEXT*, error : Win32cr::Networking::WindowsWebServices::WS_ERROR*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WsOpenServiceProxy(serviceProxy, address, asyncContext, error)
+    Win32cr::LibCBridge.call C.WsOpenServiceProxy(serviceProxy, address, asyncContext, error), "webservices.dll"
     {% end %}
   end
 
   def wsCloseServiceProxy(serviceProxy : Win32cr::Networking::WindowsWebServices::WS_SERVICE_PROXY*, asyncContext : Win32cr::Networking::WindowsWebServices::WS_ASYNC_CONTEXT*, error : Win32cr::Networking::WindowsWebServices::WS_ERROR*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WsCloseServiceProxy(serviceProxy, asyncContext, error)
+    Win32cr::LibCBridge.call C.WsCloseServiceProxy(serviceProxy, asyncContext, error), "webservices.dll"
     {% end %}
   end
 
   def wsAbortServiceProxy(serviceProxy : Win32cr::Networking::WindowsWebServices::WS_SERVICE_PROXY*, error : Win32cr::Networking::WindowsWebServices::WS_ERROR*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WsAbortServiceProxy(serviceProxy, error)
+    Win32cr::LibCBridge.call C.WsAbortServiceProxy(serviceProxy, error), "webservices.dll"
     {% end %}
   end
 
   def wsFreeServiceProxy(serviceProxy : Win32cr::Networking::WindowsWebServices::WS_SERVICE_PROXY*) : Void
     {% if !flag?(:docs) %}
-    C.WsFreeServiceProxy(serviceProxy)
+    Win32cr::LibCBridge.call C.WsFreeServiceProxy(serviceProxy), "webservices.dll"
     {% end %}
   end
 
   def wsResetServiceProxy(serviceProxy : Win32cr::Networking::WindowsWebServices::WS_SERVICE_PROXY*, error : Win32cr::Networking::WindowsWebServices::WS_ERROR*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WsResetServiceProxy(serviceProxy, error)
+    Win32cr::LibCBridge.call C.WsResetServiceProxy(serviceProxy, error), "webservices.dll"
     {% end %}
   end
 
   def wsAbandonCall(serviceProxy : Win32cr::Networking::WindowsWebServices::WS_SERVICE_PROXY*, callId : UInt32, error : Win32cr::Networking::WindowsWebServices::WS_ERROR*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WsAbandonCall(serviceProxy, callId, error)
+    Win32cr::LibCBridge.call C.WsAbandonCall(serviceProxy, callId, error), "webservices.dll"
     {% end %}
   end
 
   def wsCall(serviceProxy : Win32cr::Networking::WindowsWebServices::WS_SERVICE_PROXY*, operation : Win32cr::Networking::WindowsWebServices::WS_OPERATION_DESCRIPTION*, arguments : Void**, heap : Win32cr::Networking::WindowsWebServices::WS_HEAP*, callProperties : Win32cr::Networking::WindowsWebServices::WS_CALL_PROPERTY*, callPropertyCount : UInt32, asyncContext : Win32cr::Networking::WindowsWebServices::WS_ASYNC_CONTEXT*, error : Win32cr::Networking::WindowsWebServices::WS_ERROR*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WsCall(serviceProxy, operation, arguments, heap, callProperties, callPropertyCount, asyncContext, error)
+    Win32cr::LibCBridge.call C.WsCall(serviceProxy, operation, arguments, heap, callProperties, callPropertyCount, asyncContext, error), "webservices.dll"
     {% end %}
   end
 
   def wsDecodeUrl(url : Win32cr::Networking::WindowsWebServices::WS_STRING*, flags : UInt32, heap : Win32cr::Networking::WindowsWebServices::WS_HEAP*, outUrl : Win32cr::Networking::WindowsWebServices::WS_URL**, error : Win32cr::Networking::WindowsWebServices::WS_ERROR*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WsDecodeUrl(url, flags, heap, outUrl, error)
+    Win32cr::LibCBridge.call C.WsDecodeUrl(url, flags, heap, outUrl, error), "webservices.dll"
     {% end %}
   end
 
   def wsEncodeUrl(url : Win32cr::Networking::WindowsWebServices::WS_URL*, flags : UInt32, heap : Win32cr::Networking::WindowsWebServices::WS_HEAP*, outUrl : Win32cr::Networking::WindowsWebServices::WS_STRING*, error : Win32cr::Networking::WindowsWebServices::WS_ERROR*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WsEncodeUrl(url, flags, heap, outUrl, error)
+    Win32cr::LibCBridge.call C.WsEncodeUrl(url, flags, heap, outUrl, error), "webservices.dll"
     {% end %}
   end
 
   def wsCombineUrl(baseUrl : Win32cr::Networking::WindowsWebServices::WS_STRING*, referenceUrl : Win32cr::Networking::WindowsWebServices::WS_STRING*, flags : UInt32, heap : Win32cr::Networking::WindowsWebServices::WS_HEAP*, resultUrl : Win32cr::Networking::WindowsWebServices::WS_STRING*, error : Win32cr::Networking::WindowsWebServices::WS_ERROR*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WsCombineUrl(baseUrl, referenceUrl, flags, heap, resultUrl, error)
+    Win32cr::LibCBridge.call C.WsCombineUrl(baseUrl, referenceUrl, flags, heap, resultUrl, error), "webservices.dll"
     {% end %}
   end
 
   def wsDateTimeToFileTime(dateTime : Win32cr::Networking::WindowsWebServices::WS_DATETIME*, fileTime : Win32cr::Foundation::FILETIME*, error : Win32cr::Networking::WindowsWebServices::WS_ERROR*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WsDateTimeToFileTime(dateTime, fileTime, error)
+    Win32cr::LibCBridge.call C.WsDateTimeToFileTime(dateTime, fileTime, error), "webservices.dll"
     {% end %}
   end
 
   def wsFileTimeToDateTime(fileTime : Win32cr::Foundation::FILETIME*, dateTime : Win32cr::Networking::WindowsWebServices::WS_DATETIME*, error : Win32cr::Networking::WindowsWebServices::WS_ERROR*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WsFileTimeToDateTime(fileTime, dateTime, error)
+    Win32cr::LibCBridge.call C.WsFileTimeToDateTime(fileTime, dateTime, error), "webservices.dll"
     {% end %}
   end
 
   def wsCreateMetadata(properties : Win32cr::Networking::WindowsWebServices::WS_METADATA_PROPERTY*, propertyCount : UInt32, metadata : Win32cr::Networking::WindowsWebServices::WS_METADATA**, error : Win32cr::Networking::WindowsWebServices::WS_ERROR*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WsCreateMetadata(properties, propertyCount, metadata, error)
+    Win32cr::LibCBridge.call C.WsCreateMetadata(properties, propertyCount, metadata, error), "webservices.dll"
     {% end %}
   end
 
   def wsReadMetadata(metadata : Win32cr::Networking::WindowsWebServices::WS_METADATA*, reader : Win32cr::Networking::WindowsWebServices::WS_XML_READER*, url : Win32cr::Networking::WindowsWebServices::WS_STRING*, error : Win32cr::Networking::WindowsWebServices::WS_ERROR*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WsReadMetadata(metadata, reader, url, error)
+    Win32cr::LibCBridge.call C.WsReadMetadata(metadata, reader, url, error), "webservices.dll"
     {% end %}
   end
 
   def wsFreeMetadata(metadata : Win32cr::Networking::WindowsWebServices::WS_METADATA*) : Void
     {% if !flag?(:docs) %}
-    C.WsFreeMetadata(metadata)
+    Win32cr::LibCBridge.call C.WsFreeMetadata(metadata), "webservices.dll"
     {% end %}
   end
 
   def wsResetMetadata(metadata : Win32cr::Networking::WindowsWebServices::WS_METADATA*, error : Win32cr::Networking::WindowsWebServices::WS_ERROR*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WsResetMetadata(metadata, error)
+    Win32cr::LibCBridge.call C.WsResetMetadata(metadata, error), "webservices.dll"
     {% end %}
   end
 
   def wsGetMetadataProperty(metadata : Win32cr::Networking::WindowsWebServices::WS_METADATA*, id : Win32cr::Networking::WindowsWebServices::WS_METADATA_PROPERTY_ID, value : Void*, valueSize : UInt32, error : Win32cr::Networking::WindowsWebServices::WS_ERROR*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WsGetMetadataProperty(metadata, id, value, valueSize, error)
+    Win32cr::LibCBridge.call C.WsGetMetadataProperty(metadata, id, value, valueSize, error), "webservices.dll"
     {% end %}
   end
 
   def wsGetMissingMetadataDocumentAddress(metadata : Win32cr::Networking::WindowsWebServices::WS_METADATA*, address : Win32cr::Networking::WindowsWebServices::WS_ENDPOINT_ADDRESS**, error : Win32cr::Networking::WindowsWebServices::WS_ERROR*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WsGetMissingMetadataDocumentAddress(metadata, address, error)
+    Win32cr::LibCBridge.call C.WsGetMissingMetadataDocumentAddress(metadata, address, error), "webservices.dll"
     {% end %}
   end
 
   def wsGetMetadataEndpoints(metadata : Win32cr::Networking::WindowsWebServices::WS_METADATA*, endpoints : Win32cr::Networking::WindowsWebServices::WS_METADATA_ENDPOINTS*, error : Win32cr::Networking::WindowsWebServices::WS_ERROR*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WsGetMetadataEndpoints(metadata, endpoints, error)
+    Win32cr::LibCBridge.call C.WsGetMetadataEndpoints(metadata, endpoints, error), "webservices.dll"
     {% end %}
   end
 
   def wsMatchPolicyAlternative(policy : Win32cr::Networking::WindowsWebServices::WS_POLICY*, alternativeIndex : UInt32, policyConstraints : Win32cr::Networking::WindowsWebServices::WS_POLICY_CONSTRAINTS*, matchRequired : Win32cr::Foundation::BOOL, heap : Win32cr::Networking::WindowsWebServices::WS_HEAP*, error : Win32cr::Networking::WindowsWebServices::WS_ERROR*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WsMatchPolicyAlternative(policy, alternativeIndex, policyConstraints, matchRequired, heap, error)
+    Win32cr::LibCBridge.call C.WsMatchPolicyAlternative(policy, alternativeIndex, policyConstraints, matchRequired, heap, error), "webservices.dll"
     {% end %}
   end
 
   def wsGetPolicyProperty(policy : Win32cr::Networking::WindowsWebServices::WS_POLICY*, id : Win32cr::Networking::WindowsWebServices::WS_POLICY_PROPERTY_ID, value : Void*, valueSize : UInt32, error : Win32cr::Networking::WindowsWebServices::WS_ERROR*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WsGetPolicyProperty(policy, id, value, valueSize, error)
+    Win32cr::LibCBridge.call C.WsGetPolicyProperty(policy, id, value, valueSize, error), "webservices.dll"
     {% end %}
   end
 
   def wsGetPolicyAlternativeCount(policy : Win32cr::Networking::WindowsWebServices::WS_POLICY*, count : UInt32*, error : Win32cr::Networking::WindowsWebServices::WS_ERROR*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WsGetPolicyAlternativeCount(policy, count, error)
+    Win32cr::LibCBridge.call C.WsGetPolicyAlternativeCount(policy, count, error), "webservices.dll"
     {% end %}
   end
 
   def wsCreateServiceProxyFromTemplate(channelType : Win32cr::Networking::WindowsWebServices::WS_CHANNEL_TYPE, properties : Win32cr::Networking::WindowsWebServices::WS_PROXY_PROPERTY*, propertyCount : UInt32, templateType : Win32cr::Networking::WindowsWebServices::WS_BINDING_TEMPLATE_TYPE, templateValue : Void*, templateSize : UInt32, templateDescription : Void*, templateDescriptionSize : UInt32, serviceProxy : Win32cr::Networking::WindowsWebServices::WS_SERVICE_PROXY**, error : Win32cr::Networking::WindowsWebServices::WS_ERROR*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WsCreateServiceProxyFromTemplate(channelType, properties, propertyCount, templateType, templateValue, templateSize, templateDescription, templateDescriptionSize, serviceProxy, error)
+    Win32cr::LibCBridge.call C.WsCreateServiceProxyFromTemplate(channelType, properties, propertyCount, templateType, templateValue, templateSize, templateDescription, templateDescriptionSize, serviceProxy, error), "webservices.dll"
     {% end %}
   end
 
   def wsCreateServiceEndpointFromTemplate(channelType : Win32cr::Networking::WindowsWebServices::WS_CHANNEL_TYPE, properties : Win32cr::Networking::WindowsWebServices::WS_SERVICE_ENDPOINT_PROPERTY*, propertyCount : UInt32, addressUrl : Win32cr::Networking::WindowsWebServices::WS_STRING*, contract : Win32cr::Networking::WindowsWebServices::WS_SERVICE_CONTRACT*, authorizationCallback : Win32cr::Networking::WindowsWebServices::WS_SERVICE_SECURITY_CALLBACK, heap : Win32cr::Networking::WindowsWebServices::WS_HEAP*, templateType : Win32cr::Networking::WindowsWebServices::WS_BINDING_TEMPLATE_TYPE, templateValue : Void*, templateSize : UInt32, templateDescription : Void*, templateDescriptionSize : UInt32, serviceEndpoint : Win32cr::Networking::WindowsWebServices::WS_SERVICE_ENDPOINT**, error : Win32cr::Networking::WindowsWebServices::WS_ERROR*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WsCreateServiceEndpointFromTemplate(channelType, properties, propertyCount, addressUrl, contract, authorizationCallback, heap, templateType, templateValue, templateSize, templateDescription, templateDescriptionSize, serviceEndpoint, error)
+    Win32cr::LibCBridge.call C.WsCreateServiceEndpointFromTemplate(channelType, properties, propertyCount, addressUrl, contract, authorizationCallback, heap, templateType, templateValue, templateSize, templateDescription, templateDescriptionSize, serviceEndpoint, error), "webservices.dll"
     {% end %}
   end
 

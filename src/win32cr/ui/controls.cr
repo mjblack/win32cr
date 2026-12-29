@@ -4,6 +4,7 @@ require "./../graphics/gdi.cr"
 require "./../system/registry.cr"
 require "./../system/com.cr"
 require "./input/pointer.cr"
+require "./../libc_bridge.cr"
 
 module Win32cr::UI::Controls
   extend self
@@ -8202,1279 +8203,1279 @@ module Win32cr::UI::Controls
 
   def createPropertySheetPageA(constPropSheetPagePointer : Win32cr::UI::Controls::PROPSHEETPAGEA*) : Win32cr::UI::Controls::HPROPSHEETPAGE
     {% if !flag?(:docs) %}
-    C.CreatePropertySheetPageA(constPropSheetPagePointer)
+    Win32cr::LibCBridge.call C.CreatePropertySheetPageA(constPropSheetPagePointer), "comctl32.dll"
     {% end %}
   end
 
   def createPropertySheetPageW(constPropSheetPagePointer : Win32cr::UI::Controls::PROPSHEETPAGEW*) : Win32cr::UI::Controls::HPROPSHEETPAGE
     {% if !flag?(:docs) %}
-    C.CreatePropertySheetPageW(constPropSheetPagePointer)
+    Win32cr::LibCBridge.call C.CreatePropertySheetPageW(constPropSheetPagePointer), "comctl32.dll"
     {% end %}
   end
 
   def destroyPropertySheetPage(param0 : Win32cr::UI::Controls::HPROPSHEETPAGE) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.DestroyPropertySheetPage(param0)
+    Win32cr::LibCBridge.call C.DestroyPropertySheetPage(param0), "comctl32.dll"
     {% end %}
   end
 
   def propertySheetA(param0 : Win32cr::UI::Controls::PROPSHEETHEADERA_V2*) : LibC::IntPtrT
     {% if !flag?(:docs) %}
-    C.PropertySheetA(param0)
+    Win32cr::LibCBridge.call C.PropertySheetA(param0), "comctl32.dll"
     {% end %}
   end
 
   def propertySheetW(param0 : Win32cr::UI::Controls::PROPSHEETHEADERW_V2*) : LibC::IntPtrT
     {% if !flag?(:docs) %}
-    C.PropertySheetW(param0)
+    Win32cr::LibCBridge.call C.PropertySheetW(param0), "comctl32.dll"
     {% end %}
   end
 
   def initCommonControls : Void
     {% if !flag?(:docs) %}
-    C.InitCommonControls
+    Win32cr::LibCBridge.call C.InitCommonControls, "comctl32.dll"
     {% end %}
   end
 
   def initCommonControlsEx(picce : Win32cr::UI::Controls::INITCOMMONCONTROLSEX*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.InitCommonControlsEx(picce)
+    Win32cr::LibCBridge.call C.InitCommonControlsEx(picce), "comctl32.dll"
     {% end %}
   end
 
   def imageListCreate(cx : Int32, cy : Int32, flags : Win32cr::UI::Controls::IMAGELIST_CREATION_FLAGS, cInitial : Int32, cGrow : Int32) : Win32cr::UI::Controls::HIMAGELIST
     {% if !flag?(:docs) %}
-    C.ImageList_Create(cx, cy, flags, cInitial, cGrow)
+    Win32cr::LibCBridge.call C.ImageList_Create(cx, cy, flags, cInitial, cGrow), "comctl32.dll"
     {% end %}
   end
 
   def imageListDestroy(himl : Win32cr::UI::Controls::HIMAGELIST) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.ImageList_Destroy(himl)
+    Win32cr::LibCBridge.call C.ImageList_Destroy(himl), "comctl32.dll"
     {% end %}
   end
 
   def imageListGetImageCount(himl : Win32cr::UI::Controls::HIMAGELIST) : Int32
     {% if !flag?(:docs) %}
-    C.ImageList_GetImageCount(himl)
+    Win32cr::LibCBridge.call C.ImageList_GetImageCount(himl), "comctl32.dll"
     {% end %}
   end
 
   def imageListSetImageCount(himl : Win32cr::UI::Controls::HIMAGELIST, uNewCount : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.ImageList_SetImageCount(himl, uNewCount)
+    Win32cr::LibCBridge.call C.ImageList_SetImageCount(himl, uNewCount), "comctl32.dll"
     {% end %}
   end
 
   def imageListAdd(himl : Win32cr::UI::Controls::HIMAGELIST, hbmImage : Win32cr::Graphics::Gdi::HBITMAP, hbmMask : Win32cr::Graphics::Gdi::HBITMAP) : Int32
     {% if !flag?(:docs) %}
-    C.ImageList_Add(himl, hbmImage, hbmMask)
+    Win32cr::LibCBridge.call C.ImageList_Add(himl, hbmImage, hbmMask), "comctl32.dll"
     {% end %}
   end
 
   def imageListReplaceIcon(himl : Win32cr::UI::Controls::HIMAGELIST, i : Int32, hicon : Win32cr::UI::WindowsAndMessaging::HICON) : Int32
     {% if !flag?(:docs) %}
-    C.ImageList_ReplaceIcon(himl, i, hicon)
+    Win32cr::LibCBridge.call C.ImageList_ReplaceIcon(himl, i, hicon), "comctl32.dll"
     {% end %}
   end
 
   def imageListSetBkColor(himl : Win32cr::UI::Controls::HIMAGELIST, clrBk : Win32cr::Foundation::COLORREF) : Win32cr::Foundation::COLORREF
     {% if !flag?(:docs) %}
-    C.ImageList_SetBkColor(himl, clrBk)
+    Win32cr::LibCBridge.call C.ImageList_SetBkColor(himl, clrBk), "comctl32.dll"
     {% end %}
   end
 
   def imageListGetBkColor(himl : Win32cr::UI::Controls::HIMAGELIST) : Win32cr::Foundation::COLORREF
     {% if !flag?(:docs) %}
-    C.ImageList_GetBkColor(himl)
+    Win32cr::LibCBridge.call C.ImageList_GetBkColor(himl), "comctl32.dll"
     {% end %}
   end
 
   def imageListSetOverlayImage(himl : Win32cr::UI::Controls::HIMAGELIST, iImage : Int32, iOverlay : Int32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.ImageList_SetOverlayImage(himl, iImage, iOverlay)
+    Win32cr::LibCBridge.call C.ImageList_SetOverlayImage(himl, iImage, iOverlay), "comctl32.dll"
     {% end %}
   end
 
   def imageListDraw(himl : Win32cr::UI::Controls::HIMAGELIST, i : Int32, hdcDst : Win32cr::Graphics::Gdi::HDC, x : Int32, y : Int32, fStyle : Win32cr::UI::Controls::IMAGE_LIST_DRAW_STYLE) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.ImageList_Draw(himl, i, hdcDst, x, y, fStyle)
+    Win32cr::LibCBridge.call C.ImageList_Draw(himl, i, hdcDst, x, y, fStyle), "comctl32.dll"
     {% end %}
   end
 
   def imageListReplace(himl : Win32cr::UI::Controls::HIMAGELIST, i : Int32, hbmImage : Win32cr::Graphics::Gdi::HBITMAP, hbmMask : Win32cr::Graphics::Gdi::HBITMAP) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.ImageList_Replace(himl, i, hbmImage, hbmMask)
+    Win32cr::LibCBridge.call C.ImageList_Replace(himl, i, hbmImage, hbmMask), "comctl32.dll"
     {% end %}
   end
 
   def imageListAddMasked(himl : Win32cr::UI::Controls::HIMAGELIST, hbmImage : Win32cr::Graphics::Gdi::HBITMAP, crMask : Win32cr::Foundation::COLORREF) : Int32
     {% if !flag?(:docs) %}
-    C.ImageList_AddMasked(himl, hbmImage, crMask)
+    Win32cr::LibCBridge.call C.ImageList_AddMasked(himl, hbmImage, crMask), "comctl32.dll"
     {% end %}
   end
 
   def imageListDrawEx(himl : Win32cr::UI::Controls::HIMAGELIST, i : Int32, hdcDst : Win32cr::Graphics::Gdi::HDC, x : Int32, y : Int32, dx : Int32, dy : Int32, rgbBk : Win32cr::Foundation::COLORREF, rgbFg : Win32cr::Foundation::COLORREF, fStyle : Win32cr::UI::Controls::IMAGE_LIST_DRAW_STYLE) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.ImageList_DrawEx(himl, i, hdcDst, x, y, dx, dy, rgbBk, rgbFg, fStyle)
+    Win32cr::LibCBridge.call C.ImageList_DrawEx(himl, i, hdcDst, x, y, dx, dy, rgbBk, rgbFg, fStyle), "comctl32.dll"
     {% end %}
   end
 
   def imageListDrawIndirect(pimldp : Win32cr::UI::Controls::IMAGELISTDRAWPARAMS*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.ImageList_DrawIndirect(pimldp)
+    Win32cr::LibCBridge.call C.ImageList_DrawIndirect(pimldp), "comctl32.dll"
     {% end %}
   end
 
   def imageListRemove(himl : Win32cr::UI::Controls::HIMAGELIST, i : Int32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.ImageList_Remove(himl, i)
+    Win32cr::LibCBridge.call C.ImageList_Remove(himl, i), "comctl32.dll"
     {% end %}
   end
 
   def imageListGetIcon(himl : Win32cr::UI::Controls::HIMAGELIST, i : Int32, flags : Win32cr::UI::Controls::IMAGE_LIST_DRAW_STYLE) : Win32cr::UI::WindowsAndMessaging::HICON
     {% if !flag?(:docs) %}
-    C.ImageList_GetIcon(himl, i, flags)
+    Win32cr::LibCBridge.call C.ImageList_GetIcon(himl, i, flags), "comctl32.dll"
     {% end %}
   end
 
   def imageListLoadImageA(hi : Win32cr::Foundation::HINSTANCE, lpbmp : Win32cr::Foundation::PSTR, cx : Int32, cGrow : Int32, crMask : Win32cr::Foundation::COLORREF, uType : UInt32, uFlags : Win32cr::UI::WindowsAndMessaging::IMAGE_FLAGS) : Win32cr::UI::Controls::HIMAGELIST
     {% if !flag?(:docs) %}
-    C.ImageList_LoadImageA(hi, lpbmp, cx, cGrow, crMask, uType, uFlags)
+    Win32cr::LibCBridge.call C.ImageList_LoadImageA(hi, lpbmp, cx, cGrow, crMask, uType, uFlags), "comctl32.dll"
     {% end %}
   end
 
   def imageListLoadImageW(hi : Win32cr::Foundation::HINSTANCE, lpbmp : Win32cr::Foundation::PWSTR, cx : Int32, cGrow : Int32, crMask : Win32cr::Foundation::COLORREF, uType : UInt32, uFlags : Win32cr::UI::WindowsAndMessaging::IMAGE_FLAGS) : Win32cr::UI::Controls::HIMAGELIST
     {% if !flag?(:docs) %}
-    C.ImageList_LoadImageW(hi, lpbmp, cx, cGrow, crMask, uType, uFlags)
+    Win32cr::LibCBridge.call C.ImageList_LoadImageW(hi, lpbmp, cx, cGrow, crMask, uType, uFlags), "comctl32.dll"
     {% end %}
   end
 
   def imageListCopy(himlDst : Win32cr::UI::Controls::HIMAGELIST, iDst : Int32, himlSrc : Win32cr::UI::Controls::HIMAGELIST, iSrc : Int32, uFlags : Win32cr::UI::Controls::IMAGE_LIST_COPY_FLAGS) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.ImageList_Copy(himlDst, iDst, himlSrc, iSrc, uFlags)
+    Win32cr::LibCBridge.call C.ImageList_Copy(himlDst, iDst, himlSrc, iSrc, uFlags), "comctl32.dll"
     {% end %}
   end
 
   def imageListBeginDrag(himlTrack : Win32cr::UI::Controls::HIMAGELIST, iTrack : Int32, dxHotspot : Int32, dyHotspot : Int32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.ImageList_BeginDrag(himlTrack, iTrack, dxHotspot, dyHotspot)
+    Win32cr::LibCBridge.call C.ImageList_BeginDrag(himlTrack, iTrack, dxHotspot, dyHotspot), "comctl32.dll"
     {% end %}
   end
 
   def imageListEndDrag : Void
     {% if !flag?(:docs) %}
-    C.ImageList_EndDrag
+    Win32cr::LibCBridge.call C.ImageList_EndDrag, "comctl32.dll"
     {% end %}
   end
 
   def imageListDragEnter(hwndLock : Win32cr::Foundation::HWND, x : Int32, y : Int32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.ImageList_DragEnter(hwndLock, x, y)
+    Win32cr::LibCBridge.call C.ImageList_DragEnter(hwndLock, x, y), "comctl32.dll"
     {% end %}
   end
 
   def imageListDragLeave(hwndLock : Win32cr::Foundation::HWND) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.ImageList_DragLeave(hwndLock)
+    Win32cr::LibCBridge.call C.ImageList_DragLeave(hwndLock), "comctl32.dll"
     {% end %}
   end
 
   def imageListDragMove(x : Int32, y : Int32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.ImageList_DragMove(x, y)
+    Win32cr::LibCBridge.call C.ImageList_DragMove(x, y), "comctl32.dll"
     {% end %}
   end
 
   def imageListSetDragCursorImage(himlDrag : Win32cr::UI::Controls::HIMAGELIST, iDrag : Int32, dxHotspot : Int32, dyHotspot : Int32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.ImageList_SetDragCursorImage(himlDrag, iDrag, dxHotspot, dyHotspot)
+    Win32cr::LibCBridge.call C.ImageList_SetDragCursorImage(himlDrag, iDrag, dxHotspot, dyHotspot), "comctl32.dll"
     {% end %}
   end
 
   def imageListDragShowNolock(fShow : Win32cr::Foundation::BOOL) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.ImageList_DragShowNolock(fShow)
+    Win32cr::LibCBridge.call C.ImageList_DragShowNolock(fShow), "comctl32.dll"
     {% end %}
   end
 
   def imageListGetDragImage(ppt : Win32cr::Foundation::POINT*, pptHotspot : Win32cr::Foundation::POINT*) : Win32cr::UI::Controls::HIMAGELIST
     {% if !flag?(:docs) %}
-    C.ImageList_GetDragImage(ppt, pptHotspot)
+    Win32cr::LibCBridge.call C.ImageList_GetDragImage(ppt, pptHotspot), "comctl32.dll"
     {% end %}
   end
 
   def imageListRead(pstm : Void*) : Win32cr::UI::Controls::HIMAGELIST
     {% if !flag?(:docs) %}
-    C.ImageList_Read(pstm)
+    Win32cr::LibCBridge.call C.ImageList_Read(pstm), "comctl32.dll"
     {% end %}
   end
 
   def imageListWrite(himl : Win32cr::UI::Controls::HIMAGELIST, pstm : Void*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.ImageList_Write(himl, pstm)
+    Win32cr::LibCBridge.call C.ImageList_Write(himl, pstm), "comctl32.dll"
     {% end %}
   end
 
   def imageListReadEx(dwFlags : UInt32, pstm : Void*, riid : LibC::GUID*, ppv : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.ImageList_ReadEx(dwFlags, pstm, riid, ppv)
+    Win32cr::LibCBridge.call C.ImageList_ReadEx(dwFlags, pstm, riid, ppv), "comctl32.dll"
     {% end %}
   end
 
   def imageListWriteEx(himl : Win32cr::UI::Controls::HIMAGELIST, dwFlags : Win32cr::UI::Controls::IMAGE_LIST_WRITE_STREAM_FLAGS, pstm : Void*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.ImageList_WriteEx(himl, dwFlags, pstm)
+    Win32cr::LibCBridge.call C.ImageList_WriteEx(himl, dwFlags, pstm), "comctl32.dll"
     {% end %}
   end
 
   def imageListGetIconSize(himl : Win32cr::UI::Controls::HIMAGELIST, cx : Int32*, cy : Int32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.ImageList_GetIconSize(himl, cx, cy)
+    Win32cr::LibCBridge.call C.ImageList_GetIconSize(himl, cx, cy), "comctl32.dll"
     {% end %}
   end
 
   def imageListSetIconSize(himl : Win32cr::UI::Controls::HIMAGELIST, cx : Int32, cy : Int32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.ImageList_SetIconSize(himl, cx, cy)
+    Win32cr::LibCBridge.call C.ImageList_SetIconSize(himl, cx, cy), "comctl32.dll"
     {% end %}
   end
 
   def imageListGetImageInfo(himl : Win32cr::UI::Controls::HIMAGELIST, i : Int32, pImageInfo : Win32cr::UI::Controls::IMAGEINFO*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.ImageList_GetImageInfo(himl, i, pImageInfo)
+    Win32cr::LibCBridge.call C.ImageList_GetImageInfo(himl, i, pImageInfo), "comctl32.dll"
     {% end %}
   end
 
   def imageListMerge(himl1 : Win32cr::UI::Controls::HIMAGELIST, i1 : Int32, himl2 : Win32cr::UI::Controls::HIMAGELIST, i2 : Int32, dx : Int32, dy : Int32) : Win32cr::UI::Controls::HIMAGELIST
     {% if !flag?(:docs) %}
-    C.ImageList_Merge(himl1, i1, himl2, i2, dx, dy)
+    Win32cr::LibCBridge.call C.ImageList_Merge(himl1, i1, himl2, i2, dx, dy), "comctl32.dll"
     {% end %}
   end
 
   def imageListDuplicate(himl : Win32cr::UI::Controls::HIMAGELIST) : Win32cr::UI::Controls::HIMAGELIST
     {% if !flag?(:docs) %}
-    C.ImageList_Duplicate(himl)
+    Win32cr::LibCBridge.call C.ImageList_Duplicate(himl), "comctl32.dll"
     {% end %}
   end
 
   def hIMAGELISTQueryInterface(himl : Win32cr::UI::Controls::HIMAGELIST, riid : LibC::GUID*, ppv : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.HIMAGELIST_QueryInterface(himl, riid, ppv)
+    Win32cr::LibCBridge.call C.HIMAGELIST_QueryInterface(himl, riid, ppv), "comctl32.dll"
     {% end %}
   end
 
   def createToolbarEx(hwnd : Win32cr::Foundation::HWND, ws : UInt32, wID : UInt32, nBitmaps : Int32, hBMInst : Win32cr::Foundation::HINSTANCE, wBMID : LibC::UIntPtrT, lpButtons : Win32cr::UI::Controls::TBBUTTON*, iNumButtons : Int32, dxButton : Int32, dyButton : Int32, dxBitmap : Int32, dyBitmap : Int32, uStructSize : UInt32) : Win32cr::Foundation::HWND
     {% if !flag?(:docs) %}
-    C.CreateToolbarEx(hwnd, ws, wID, nBitmaps, hBMInst, wBMID, lpButtons, iNumButtons, dxButton, dyButton, dxBitmap, dyBitmap, uStructSize)
+    Win32cr::LibCBridge.call C.CreateToolbarEx(hwnd, ws, wID, nBitmaps, hBMInst, wBMID, lpButtons, iNumButtons, dxButton, dyButton, dxBitmap, dyBitmap, uStructSize), "comctl32.dll"
     {% end %}
   end
 
   def createMappedBitmap(hInstance : Win32cr::Foundation::HINSTANCE, idBitmap : LibC::IntPtrT, wFlags : UInt32, lpColorMap : Win32cr::UI::Controls::COLORMAP*, iNumMaps : Int32) : Win32cr::Graphics::Gdi::HBITMAP
     {% if !flag?(:docs) %}
-    C.CreateMappedBitmap(hInstance, idBitmap, wFlags, lpColorMap, iNumMaps)
+    Win32cr::LibCBridge.call C.CreateMappedBitmap(hInstance, idBitmap, wFlags, lpColorMap, iNumMaps), "comctl32.dll"
     {% end %}
   end
 
   def drawStatusTextA(hDC : Win32cr::Graphics::Gdi::HDC, lprc : Win32cr::Foundation::RECT*, pszText : Win32cr::Foundation::PSTR, uFlags : UInt32) : Void
     {% if !flag?(:docs) %}
-    C.DrawStatusTextA(hDC, lprc, pszText, uFlags)
+    Win32cr::LibCBridge.call C.DrawStatusTextA(hDC, lprc, pszText, uFlags), "comctl32.dll"
     {% end %}
   end
 
   def drawStatusTextW(hDC : Win32cr::Graphics::Gdi::HDC, lprc : Win32cr::Foundation::RECT*, pszText : Win32cr::Foundation::PWSTR, uFlags : UInt32) : Void
     {% if !flag?(:docs) %}
-    C.DrawStatusTextW(hDC, lprc, pszText, uFlags)
+    Win32cr::LibCBridge.call C.DrawStatusTextW(hDC, lprc, pszText, uFlags), "comctl32.dll"
     {% end %}
   end
 
   def createStatusWindowA(style : Int32, lpszText : Win32cr::Foundation::PSTR, hwndParent : Win32cr::Foundation::HWND, wID : UInt32) : Win32cr::Foundation::HWND
     {% if !flag?(:docs) %}
-    C.CreateStatusWindowA(style, lpszText, hwndParent, wID)
+    Win32cr::LibCBridge.call C.CreateStatusWindowA(style, lpszText, hwndParent, wID), "comctl32.dll"
     {% end %}
   end
 
   def createStatusWindowW(style : Int32, lpszText : Win32cr::Foundation::PWSTR, hwndParent : Win32cr::Foundation::HWND, wID : UInt32) : Win32cr::Foundation::HWND
     {% if !flag?(:docs) %}
-    C.CreateStatusWindowW(style, lpszText, hwndParent, wID)
+    Win32cr::LibCBridge.call C.CreateStatusWindowW(style, lpszText, hwndParent, wID), "comctl32.dll"
     {% end %}
   end
 
   def menuHelp(uMsg : UInt32, wParam : Win32cr::Foundation::WPARAM, lParam : Win32cr::Foundation::LPARAM, hMainMenu : Win32cr::UI::WindowsAndMessaging::HMENU, hInst : Win32cr::Foundation::HINSTANCE, hwndStatus : Win32cr::Foundation::HWND, lpwIDs : UInt32*) : Void
     {% if !flag?(:docs) %}
-    C.MenuHelp(uMsg, wParam, lParam, hMainMenu, hInst, hwndStatus, lpwIDs)
+    Win32cr::LibCBridge.call C.MenuHelp(uMsg, wParam, lParam, hMainMenu, hInst, hwndStatus, lpwIDs), "comctl32.dll"
     {% end %}
   end
 
   def showHideMenuCtl(hWnd : Win32cr::Foundation::HWND, uFlags : LibC::UIntPtrT, lpInfo : Int32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.ShowHideMenuCtl(hWnd, uFlags, lpInfo)
+    Win32cr::LibCBridge.call C.ShowHideMenuCtl(hWnd, uFlags, lpInfo), "comctl32.dll"
     {% end %}
   end
 
   def getEffectiveClientRect(hWnd : Win32cr::Foundation::HWND, lprc : Win32cr::Foundation::RECT*, lpInfo : Int32*) : Void
     {% if !flag?(:docs) %}
-    C.GetEffectiveClientRect(hWnd, lprc, lpInfo)
+    Win32cr::LibCBridge.call C.GetEffectiveClientRect(hWnd, lprc, lpInfo), "comctl32.dll"
     {% end %}
   end
 
   def makeDragList(hLB : Win32cr::Foundation::HWND) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.MakeDragList(hLB)
+    Win32cr::LibCBridge.call C.MakeDragList(hLB), "comctl32.dll"
     {% end %}
   end
 
   def drawInsert(handParent : Win32cr::Foundation::HWND, hLB : Win32cr::Foundation::HWND, nItem : Int32) : Void
     {% if !flag?(:docs) %}
-    C.DrawInsert(handParent, hLB, nItem)
+    Win32cr::LibCBridge.call C.DrawInsert(handParent, hLB, nItem), "comctl32.dll"
     {% end %}
   end
 
   def lBItemFromPt(hLB : Win32cr::Foundation::HWND, pt : Win32cr::Foundation::POINT, bAutoScroll : Win32cr::Foundation::BOOL) : Int32
     {% if !flag?(:docs) %}
-    C.LBItemFromPt(hLB, pt, bAutoScroll)
+    Win32cr::LibCBridge.call C.LBItemFromPt(hLB, pt, bAutoScroll), "comctl32.dll"
     {% end %}
   end
 
   def createUpDownControl(dwStyle : UInt32, x : Int32, y : Int32, cx : Int32, cy : Int32, hParent : Win32cr::Foundation::HWND, nID : Int32, hInst : Win32cr::Foundation::HINSTANCE, hBuddy : Win32cr::Foundation::HWND, nUpper : Int32, nLower : Int32, nPos : Int32) : Win32cr::Foundation::HWND
     {% if !flag?(:docs) %}
-    C.CreateUpDownControl(dwStyle, x, y, cx, cy, hParent, nID, hInst, hBuddy, nUpper, nLower, nPos)
+    Win32cr::LibCBridge.call C.CreateUpDownControl(dwStyle, x, y, cx, cy, hParent, nID, hInst, hBuddy, nUpper, nLower, nPos), "comctl32.dll"
     {% end %}
   end
 
   def taskDialogIndirect(pTaskConfig : Win32cr::UI::Controls::TASKDIALOGCONFIG*, pnButton : Int32*, pnRadioButton : Int32*, pfVerificationFlagChecked : Win32cr::Foundation::BOOL*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.TaskDialogIndirect(pTaskConfig, pnButton, pnRadioButton, pfVerificationFlagChecked)
+    Win32cr::LibCBridge.call C.TaskDialogIndirect(pTaskConfig, pnButton, pnRadioButton, pfVerificationFlagChecked), "comctl32.dll"
     {% end %}
   end
 
   def taskDialog(hwndOwner : Win32cr::Foundation::HWND, hInstance : Win32cr::Foundation::HINSTANCE, pszWindowTitle : Win32cr::Foundation::PWSTR, pszMainInstruction : Win32cr::Foundation::PWSTR, pszContent : Win32cr::Foundation::PWSTR, dwCommonButtons : Win32cr::UI::Controls::TASKDIALOG_COMMON_BUTTON_FLAGS, pszIcon : Win32cr::Foundation::PWSTR, pnButton : Int32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.TaskDialog(hwndOwner, hInstance, pszWindowTitle, pszMainInstruction, pszContent, dwCommonButtons, pszIcon, pnButton)
+    Win32cr::LibCBridge.call C.TaskDialog(hwndOwner, hInstance, pszWindowTitle, pszMainInstruction, pszContent, dwCommonButtons, pszIcon, pnButton), "comctl32.dll"
     {% end %}
   end
 
   def initMUILanguage(uiLang : UInt16) : Void
     {% if !flag?(:docs) %}
-    C.InitMUILanguage(uiLang)
+    Win32cr::LibCBridge.call C.InitMUILanguage(uiLang), "comctl32.dll"
     {% end %}
   end
 
   def getMUILanguage : UInt16
     {% if !flag?(:docs) %}
-    C.GetMUILanguage
+    Win32cr::LibCBridge.call C.GetMUILanguage, "comctl32.dll"
     {% end %}
   end
 
   def dSACreate(cbItem : Int32, cItemGrow : Int32) : Win32cr::UI::Controls::HDSA
     {% if !flag?(:docs) %}
-    C.DSA_Create(cbItem, cItemGrow)
+    Win32cr::LibCBridge.call C.DSA_Create(cbItem, cItemGrow), "comctl32.dll"
     {% end %}
   end
 
   def dSADestroy(hdsa : Win32cr::UI::Controls::HDSA) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.DSA_Destroy(hdsa)
+    Win32cr::LibCBridge.call C.DSA_Destroy(hdsa), "comctl32.dll"
     {% end %}
   end
 
   def dSADestroyCallback(hdsa : Win32cr::UI::Controls::HDSA, pfnCB : Win32cr::UI::Controls::PFNDAENUMCALLBACK, pData : Void*) : Void
     {% if !flag?(:docs) %}
-    C.DSA_DestroyCallback(hdsa, pfnCB, pData)
+    Win32cr::LibCBridge.call C.DSA_DestroyCallback(hdsa, pfnCB, pData), "comctl32.dll"
     {% end %}
   end
 
   def dSADeleteItem(hdsa : Win32cr::UI::Controls::HDSA, i : Int32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.DSA_DeleteItem(hdsa, i)
+    Win32cr::LibCBridge.call C.DSA_DeleteItem(hdsa, i), "comctl32.dll"
     {% end %}
   end
 
   def dSADeleteAllItems(hdsa : Win32cr::UI::Controls::HDSA) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.DSA_DeleteAllItems(hdsa)
+    Win32cr::LibCBridge.call C.DSA_DeleteAllItems(hdsa), "comctl32.dll"
     {% end %}
   end
 
   def dSAEnumCallback(hdsa : Win32cr::UI::Controls::HDSA, pfnCB : Win32cr::UI::Controls::PFNDAENUMCALLBACK, pData : Void*) : Void
     {% if !flag?(:docs) %}
-    C.DSA_EnumCallback(hdsa, pfnCB, pData)
+    Win32cr::LibCBridge.call C.DSA_EnumCallback(hdsa, pfnCB, pData), "comctl32.dll"
     {% end %}
   end
 
   def dSAInsertItem(hdsa : Win32cr::UI::Controls::HDSA, i : Int32, pitem : Void*) : Int32
     {% if !flag?(:docs) %}
-    C.DSA_InsertItem(hdsa, i, pitem)
+    Win32cr::LibCBridge.call C.DSA_InsertItem(hdsa, i, pitem), "comctl32.dll"
     {% end %}
   end
 
   def dSAGetItemPtr(hdsa : Win32cr::UI::Controls::HDSA, i : Int32) : Void*
     {% if !flag?(:docs) %}
-    C.DSA_GetItemPtr(hdsa, i)
+    Win32cr::LibCBridge.call C.DSA_GetItemPtr(hdsa, i), "comctl32.dll"
     {% end %}
   end
 
   def dSAGetItem(hdsa : Win32cr::UI::Controls::HDSA, i : Int32, pitem : Void*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.DSA_GetItem(hdsa, i, pitem)
+    Win32cr::LibCBridge.call C.DSA_GetItem(hdsa, i, pitem), "comctl32.dll"
     {% end %}
   end
 
   def dSASetItem(hdsa : Win32cr::UI::Controls::HDSA, i : Int32, pitem : Void*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.DSA_SetItem(hdsa, i, pitem)
+    Win32cr::LibCBridge.call C.DSA_SetItem(hdsa, i, pitem), "comctl32.dll"
     {% end %}
   end
 
   def dSAClone(hdsa : Win32cr::UI::Controls::HDSA) : Win32cr::UI::Controls::HDSA
     {% if !flag?(:docs) %}
-    C.DSA_Clone(hdsa)
+    Win32cr::LibCBridge.call C.DSA_Clone(hdsa), "comctl32.dll"
     {% end %}
   end
 
   def dSAGetSize(hdsa : Win32cr::UI::Controls::HDSA) : UInt64
     {% if !flag?(:docs) %}
-    C.DSA_GetSize(hdsa)
+    Win32cr::LibCBridge.call C.DSA_GetSize(hdsa), "comctl32.dll"
     {% end %}
   end
 
   def dSASort(pdsa : Win32cr::UI::Controls::HDSA, pfnCompare : Win32cr::UI::Controls::PFNDACOMPARE, lParam : Win32cr::Foundation::LPARAM) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.DSA_Sort(pdsa, pfnCompare, lParam)
+    Win32cr::LibCBridge.call C.DSA_Sort(pdsa, pfnCompare, lParam), "comctl32.dll"
     {% end %}
   end
 
   def dPACreate(cItemGrow : Int32) : Win32cr::UI::Controls::HDPA
     {% if !flag?(:docs) %}
-    C.DPA_Create(cItemGrow)
+    Win32cr::LibCBridge.call C.DPA_Create(cItemGrow), "comctl32.dll"
     {% end %}
   end
 
   def dPACreateEx(cpGrow : Int32, hheap : Win32cr::Foundation::HANDLE) : Win32cr::UI::Controls::HDPA
     {% if !flag?(:docs) %}
-    C.DPA_CreateEx(cpGrow, hheap)
+    Win32cr::LibCBridge.call C.DPA_CreateEx(cpGrow, hheap), "comctl32.dll"
     {% end %}
   end
 
   def dPAClone(hdpa : Win32cr::UI::Controls::HDPA, hdpaNew : Win32cr::UI::Controls::HDPA) : Win32cr::UI::Controls::HDPA
     {% if !flag?(:docs) %}
-    C.DPA_Clone(hdpa, hdpaNew)
+    Win32cr::LibCBridge.call C.DPA_Clone(hdpa, hdpaNew), "comctl32.dll"
     {% end %}
   end
 
   def dPADestroy(hdpa : Win32cr::UI::Controls::HDPA) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.DPA_Destroy(hdpa)
+    Win32cr::LibCBridge.call C.DPA_Destroy(hdpa), "comctl32.dll"
     {% end %}
   end
 
   def dPADestroyCallback(hdpa : Win32cr::UI::Controls::HDPA, pfnCB : Win32cr::UI::Controls::PFNDAENUMCALLBACK, pData : Void*) : Void
     {% if !flag?(:docs) %}
-    C.DPA_DestroyCallback(hdpa, pfnCB, pData)
+    Win32cr::LibCBridge.call C.DPA_DestroyCallback(hdpa, pfnCB, pData), "comctl32.dll"
     {% end %}
   end
 
   def dPADeletePtr(hdpa : Win32cr::UI::Controls::HDPA, i : Int32) : Void*
     {% if !flag?(:docs) %}
-    C.DPA_DeletePtr(hdpa, i)
+    Win32cr::LibCBridge.call C.DPA_DeletePtr(hdpa, i), "comctl32.dll"
     {% end %}
   end
 
   def dPADeleteAllPtrs(hdpa : Win32cr::UI::Controls::HDPA) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.DPA_DeleteAllPtrs(hdpa)
+    Win32cr::LibCBridge.call C.DPA_DeleteAllPtrs(hdpa), "comctl32.dll"
     {% end %}
   end
 
   def dPAEnumCallback(hdpa : Win32cr::UI::Controls::HDPA, pfnCB : Win32cr::UI::Controls::PFNDAENUMCALLBACK, pData : Void*) : Void
     {% if !flag?(:docs) %}
-    C.DPA_EnumCallback(hdpa, pfnCB, pData)
+    Win32cr::LibCBridge.call C.DPA_EnumCallback(hdpa, pfnCB, pData), "comctl32.dll"
     {% end %}
   end
 
   def dPAGrow(pdpa : Win32cr::UI::Controls::HDPA, cp : Int32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.DPA_Grow(pdpa, cp)
+    Win32cr::LibCBridge.call C.DPA_Grow(pdpa, cp), "comctl32.dll"
     {% end %}
   end
 
   def dPAInsertPtr(hdpa : Win32cr::UI::Controls::HDPA, i : Int32, p : Void*) : Int32
     {% if !flag?(:docs) %}
-    C.DPA_InsertPtr(hdpa, i, p)
+    Win32cr::LibCBridge.call C.DPA_InsertPtr(hdpa, i, p), "comctl32.dll"
     {% end %}
   end
 
   def dPASetPtr(hdpa : Win32cr::UI::Controls::HDPA, i : Int32, p : Void*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.DPA_SetPtr(hdpa, i, p)
+    Win32cr::LibCBridge.call C.DPA_SetPtr(hdpa, i, p), "comctl32.dll"
     {% end %}
   end
 
   def dPAGetPtr(hdpa : Win32cr::UI::Controls::HDPA, i : LibC::IntPtrT) : Void*
     {% if !flag?(:docs) %}
-    C.DPA_GetPtr(hdpa, i)
+    Win32cr::LibCBridge.call C.DPA_GetPtr(hdpa, i), "comctl32.dll"
     {% end %}
   end
 
   def dPAGetPtrIndex(hdpa : Win32cr::UI::Controls::HDPA, p : Void*) : Int32
     {% if !flag?(:docs) %}
-    C.DPA_GetPtrIndex(hdpa, p)
+    Win32cr::LibCBridge.call C.DPA_GetPtrIndex(hdpa, p), "comctl32.dll"
     {% end %}
   end
 
   def dPAGetSize(hdpa : Win32cr::UI::Controls::HDPA) : UInt64
     {% if !flag?(:docs) %}
-    C.DPA_GetSize(hdpa)
+    Win32cr::LibCBridge.call C.DPA_GetSize(hdpa), "comctl32.dll"
     {% end %}
   end
 
   def dPASort(hdpa : Win32cr::UI::Controls::HDPA, pfnCompare : Win32cr::UI::Controls::PFNDACOMPARE, lParam : Win32cr::Foundation::LPARAM) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.DPA_Sort(hdpa, pfnCompare, lParam)
+    Win32cr::LibCBridge.call C.DPA_Sort(hdpa, pfnCompare, lParam), "comctl32.dll"
     {% end %}
   end
 
   def dPALoadStream(phdpa : Win32cr::UI::Controls::HDPA*, pfn : Win32cr::UI::Controls::PFNDPASTREAM, pstream : Void*, pvInstData : Void*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.DPA_LoadStream(phdpa, pfn, pstream, pvInstData)
+    Win32cr::LibCBridge.call C.DPA_LoadStream(phdpa, pfn, pstream, pvInstData), "comctl32.dll"
     {% end %}
   end
 
   def dPASaveStream(hdpa : Win32cr::UI::Controls::HDPA, pfn : Win32cr::UI::Controls::PFNDPASTREAM, pstream : Void*, pvInstData : Void*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.DPA_SaveStream(hdpa, pfn, pstream, pvInstData)
+    Win32cr::LibCBridge.call C.DPA_SaveStream(hdpa, pfn, pstream, pvInstData), "comctl32.dll"
     {% end %}
   end
 
   def dPAMerge(hdpaDest : Win32cr::UI::Controls::HDPA, hdpaSrc : Win32cr::UI::Controls::HDPA, dwFlags : UInt32, pfnCompare : Win32cr::UI::Controls::PFNDACOMPARE, pfnMerge : Win32cr::UI::Controls::PFNDPAMERGE, lParam : Win32cr::Foundation::LPARAM) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.DPA_Merge(hdpaDest, hdpaSrc, dwFlags, pfnCompare, pfnMerge, lParam)
+    Win32cr::LibCBridge.call C.DPA_Merge(hdpaDest, hdpaSrc, dwFlags, pfnCompare, pfnMerge, lParam), "comctl32.dll"
     {% end %}
   end
 
   def dPASearch(hdpa : Win32cr::UI::Controls::HDPA, pFind : Void*, iStart : Int32, pfnCompare : Win32cr::UI::Controls::PFNDACOMPARE, lParam : Win32cr::Foundation::LPARAM, options : UInt32) : Int32
     {% if !flag?(:docs) %}
-    C.DPA_Search(hdpa, pFind, iStart, pfnCompare, lParam, options)
+    Win32cr::LibCBridge.call C.DPA_Search(hdpa, pFind, iStart, pfnCompare, lParam, options), "comctl32.dll"
     {% end %}
   end
 
   def strSetPtrW(ppsz : Win32cr::Foundation::PWSTR*, psz : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.Str_SetPtrW(ppsz, psz)
+    Win32cr::LibCBridge.call C.Str_SetPtrW(ppsz, psz), "comctl32.dll"
     {% end %}
   end
 
   def flatSBEnableScrollBar(param0 : Win32cr::Foundation::HWND, param1 : Int32, param2 : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.FlatSB_EnableScrollBar(param0, param1, param2)
+    Win32cr::LibCBridge.call C.FlatSB_EnableScrollBar(param0, param1, param2), "comctl32.dll"
     {% end %}
   end
 
   def flatSBShowScrollBar(param0 : Win32cr::Foundation::HWND, code : Win32cr::UI::WindowsAndMessaging::SCROLLBAR_CONSTANTS, param2 : Win32cr::Foundation::BOOL) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.FlatSB_ShowScrollBar(param0, code, param2)
+    Win32cr::LibCBridge.call C.FlatSB_ShowScrollBar(param0, code, param2), "comctl32.dll"
     {% end %}
   end
 
   def flatSBGetScrollRange(param0 : Win32cr::Foundation::HWND, code : Win32cr::UI::WindowsAndMessaging::SCROLLBAR_CONSTANTS, param2 : Int32*, param3 : Int32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.FlatSB_GetScrollRange(param0, code, param2, param3)
+    Win32cr::LibCBridge.call C.FlatSB_GetScrollRange(param0, code, param2, param3), "comctl32.dll"
     {% end %}
   end
 
   def flatSBGetScrollInfo(param0 : Win32cr::Foundation::HWND, code : Win32cr::UI::WindowsAndMessaging::SCROLLBAR_CONSTANTS, param2 : Win32cr::UI::WindowsAndMessaging::SCROLLINFO*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.FlatSB_GetScrollInfo(param0, code, param2)
+    Win32cr::LibCBridge.call C.FlatSB_GetScrollInfo(param0, code, param2), "comctl32.dll"
     {% end %}
   end
 
   def flatSBGetScrollPos(param0 : Win32cr::Foundation::HWND, code : Win32cr::UI::WindowsAndMessaging::SCROLLBAR_CONSTANTS) : Int32
     {% if !flag?(:docs) %}
-    C.FlatSB_GetScrollPos(param0, code)
+    Win32cr::LibCBridge.call C.FlatSB_GetScrollPos(param0, code), "comctl32.dll"
     {% end %}
   end
 
   def flatSBGetScrollProp(param0 : Win32cr::Foundation::HWND, propIndex : Win32cr::UI::Controls::WSB_PROP, param2 : Int32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.FlatSB_GetScrollProp(param0, propIndex, param2)
+    Win32cr::LibCBridge.call C.FlatSB_GetScrollProp(param0, propIndex, param2), "comctl32.dll"
     {% end %}
   end
 
   def flatSBSetScrollPos(param0 : Win32cr::Foundation::HWND, code : Win32cr::UI::WindowsAndMessaging::SCROLLBAR_CONSTANTS, pos : Int32, fRedraw : Win32cr::Foundation::BOOL) : Int32
     {% if !flag?(:docs) %}
-    C.FlatSB_SetScrollPos(param0, code, pos, fRedraw)
+    Win32cr::LibCBridge.call C.FlatSB_SetScrollPos(param0, code, pos, fRedraw), "comctl32.dll"
     {% end %}
   end
 
   def flatSBSetScrollInfo(param0 : Win32cr::Foundation::HWND, code : Win32cr::UI::WindowsAndMessaging::SCROLLBAR_CONSTANTS, psi : Win32cr::UI::WindowsAndMessaging::SCROLLINFO*, fRedraw : Win32cr::Foundation::BOOL) : Int32
     {% if !flag?(:docs) %}
-    C.FlatSB_SetScrollInfo(param0, code, psi, fRedraw)
+    Win32cr::LibCBridge.call C.FlatSB_SetScrollInfo(param0, code, psi, fRedraw), "comctl32.dll"
     {% end %}
   end
 
   def flatSBSetScrollRange(param0 : Win32cr::Foundation::HWND, code : Win32cr::UI::WindowsAndMessaging::SCROLLBAR_CONSTANTS, min : Int32, max : Int32, fRedraw : Win32cr::Foundation::BOOL) : Int32
     {% if !flag?(:docs) %}
-    C.FlatSB_SetScrollRange(param0, code, min, max, fRedraw)
+    Win32cr::LibCBridge.call C.FlatSB_SetScrollRange(param0, code, min, max, fRedraw), "comctl32.dll"
     {% end %}
   end
 
   def flatSBSetScrollProp(param0 : Win32cr::Foundation::HWND, index : Win32cr::UI::Controls::WSB_PROP, newValue : LibC::IntPtrT, param3 : Win32cr::Foundation::BOOL) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.FlatSB_SetScrollProp(param0, index, newValue, param3)
+    Win32cr::LibCBridge.call C.FlatSB_SetScrollProp(param0, index, newValue, param3), "comctl32.dll"
     {% end %}
   end
 
   def initializeFlatSB(param0 : Win32cr::Foundation::HWND) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.InitializeFlatSB(param0)
+    Win32cr::LibCBridge.call C.InitializeFlatSB(param0), "comctl32.dll"
     {% end %}
   end
 
   def uninitializeFlatSB(param0 : Win32cr::Foundation::HWND) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.UninitializeFlatSB(param0)
+    Win32cr::LibCBridge.call C.UninitializeFlatSB(param0), "comctl32.dll"
     {% end %}
   end
 
   def loadIconMetric(hinst : Win32cr::Foundation::HINSTANCE, pszName : Win32cr::Foundation::PWSTR, lims : Win32cr::UI::Controls::LI_METRIC_, phico : Win32cr::UI::WindowsAndMessaging::HICON*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.LoadIconMetric(hinst, pszName, lims, phico)
+    Win32cr::LibCBridge.call C.LoadIconMetric(hinst, pszName, lims, phico), "comctl32.dll"
     {% end %}
   end
 
   def loadIconWithScaleDown(hinst : Win32cr::Foundation::HINSTANCE, pszName : Win32cr::Foundation::PWSTR, cx : Int32, cy : Int32, phico : Win32cr::UI::WindowsAndMessaging::HICON*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.LoadIconWithScaleDown(hinst, pszName, cx, cy, phico)
+    Win32cr::LibCBridge.call C.LoadIconWithScaleDown(hinst, pszName, cx, cy, phico), "comctl32.dll"
     {% end %}
   end
 
   def drawShadowText(hdc : Win32cr::Graphics::Gdi::HDC, pszText : Win32cr::Foundation::PWSTR, cch : UInt32, prc : Win32cr::Foundation::RECT*, dwFlags : UInt32, crText : Win32cr::Foundation::COLORREF, crShadow : Win32cr::Foundation::COLORREF, ixOffset : Int32, iyOffset : Int32) : Int32
     {% if !flag?(:docs) %}
-    C.DrawShadowText(hdc, pszText, cch, prc, dwFlags, crText, crShadow, ixOffset, iyOffset)
+    Win32cr::LibCBridge.call C.DrawShadowText(hdc, pszText, cch, prc, dwFlags, crText, crShadow, ixOffset, iyOffset), "comctl32.dll"
     {% end %}
   end
 
   def imageListCoCreateInstance(rclsid : LibC::GUID*, punkOuter : Void*, riid : LibC::GUID*, ppv : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.ImageList_CoCreateInstance(rclsid, punkOuter, riid, ppv)
+    Win32cr::LibCBridge.call C.ImageList_CoCreateInstance(rclsid, punkOuter, riid, ppv), "comctl32.dll"
     {% end %}
   end
 
   def beginPanningFeedback(hwnd : Win32cr::Foundation::HWND) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.BeginPanningFeedback(hwnd)
+    Win32cr::LibCBridge.call C.BeginPanningFeedback(hwnd), "uxtheme.dll"
     {% end %}
   end
 
   def updatePanningFeedback(hwnd : Win32cr::Foundation::HWND, lTotalOverpanOffsetX : Int32, lTotalOverpanOffsetY : Int32, fInInertia : Win32cr::Foundation::BOOL) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.UpdatePanningFeedback(hwnd, lTotalOverpanOffsetX, lTotalOverpanOffsetY, fInInertia)
+    Win32cr::LibCBridge.call C.UpdatePanningFeedback(hwnd, lTotalOverpanOffsetX, lTotalOverpanOffsetY, fInInertia), "uxtheme.dll"
     {% end %}
   end
 
   def endPanningFeedback(hwnd : Win32cr::Foundation::HWND, fAnimateBack : Win32cr::Foundation::BOOL) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.EndPanningFeedback(hwnd, fAnimateBack)
+    Win32cr::LibCBridge.call C.EndPanningFeedback(hwnd, fAnimateBack), "uxtheme.dll"
     {% end %}
   end
 
   def getThemeAnimationProperty(hTheme : Win32cr::UI::Controls::HTHEME, iStoryboardId : Int32, iTargetId : Int32, eProperty : Win32cr::UI::Controls::TA_PROPERTY, pvProperty : Void*, cbSize : UInt32, pcbSizeOut : UInt32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.GetThemeAnimationProperty(hTheme, iStoryboardId, iTargetId, eProperty, pvProperty, cbSize, pcbSizeOut)
+    Win32cr::LibCBridge.call C.GetThemeAnimationProperty(hTheme, iStoryboardId, iTargetId, eProperty, pvProperty, cbSize, pcbSizeOut), "uxtheme.dll"
     {% end %}
   end
 
   def getThemeAnimationTransform(hTheme : Win32cr::UI::Controls::HTHEME, iStoryboardId : Int32, iTargetId : Int32, dwTransformIndex : UInt32, pTransform : Win32cr::UI::Controls::TA_TRANSFORM*, cbSize : UInt32, pcbSizeOut : UInt32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.GetThemeAnimationTransform(hTheme, iStoryboardId, iTargetId, dwTransformIndex, pTransform, cbSize, pcbSizeOut)
+    Win32cr::LibCBridge.call C.GetThemeAnimationTransform(hTheme, iStoryboardId, iTargetId, dwTransformIndex, pTransform, cbSize, pcbSizeOut), "uxtheme.dll"
     {% end %}
   end
 
   def getThemeTimingFunction(hTheme : Win32cr::UI::Controls::HTHEME, iTimingFunctionId : Int32, pTimingFunction : Win32cr::UI::Controls::TA_TIMINGFUNCTION*, cbSize : UInt32, pcbSizeOut : UInt32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.GetThemeTimingFunction(hTheme, iTimingFunctionId, pTimingFunction, cbSize, pcbSizeOut)
+    Win32cr::LibCBridge.call C.GetThemeTimingFunction(hTheme, iTimingFunctionId, pTimingFunction, cbSize, pcbSizeOut), "uxtheme.dll"
     {% end %}
   end
 
   def openThemeData(hwnd : Win32cr::Foundation::HWND, pszClassList : Win32cr::Foundation::PWSTR) : Win32cr::UI::Controls::HTHEME
     {% if !flag?(:docs) %}
-    C.OpenThemeData(hwnd, pszClassList)
+    Win32cr::LibCBridge.call C.OpenThemeData(hwnd, pszClassList), "uxtheme.dll"
     {% end %}
   end
 
   def openThemeDataEx(hwnd : Win32cr::Foundation::HWND, pszClassList : Win32cr::Foundation::PWSTR, dwFlags : Win32cr::UI::Controls::OPEN_THEME_DATA_FLAGS) : Win32cr::UI::Controls::HTHEME
     {% if !flag?(:docs) %}
-    C.OpenThemeDataEx(hwnd, pszClassList, dwFlags)
+    Win32cr::LibCBridge.call C.OpenThemeDataEx(hwnd, pszClassList, dwFlags), "uxtheme.dll"
     {% end %}
   end
 
   def closeThemeData(hTheme : Win32cr::UI::Controls::HTHEME) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.CloseThemeData(hTheme)
+    Win32cr::LibCBridge.call C.CloseThemeData(hTheme), "uxtheme.dll"
     {% end %}
   end
 
   def drawThemeBackground(hTheme : Win32cr::UI::Controls::HTHEME, hdc : Win32cr::Graphics::Gdi::HDC, iPartId : Int32, iStateId : Int32, pRect : Win32cr::Foundation::RECT*, pClipRect : Win32cr::Foundation::RECT*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.DrawThemeBackground(hTheme, hdc, iPartId, iStateId, pRect, pClipRect)
+    Win32cr::LibCBridge.call C.DrawThemeBackground(hTheme, hdc, iPartId, iStateId, pRect, pClipRect), "uxtheme.dll"
     {% end %}
   end
 
   def drawThemeBackgroundEx(hTheme : Win32cr::UI::Controls::HTHEME, hdc : Win32cr::Graphics::Gdi::HDC, iPartId : Int32, iStateId : Int32, pRect : Win32cr::Foundation::RECT*, pOptions : Win32cr::UI::Controls::DTBGOPTS*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.DrawThemeBackgroundEx(hTheme, hdc, iPartId, iStateId, pRect, pOptions)
+    Win32cr::LibCBridge.call C.DrawThemeBackgroundEx(hTheme, hdc, iPartId, iStateId, pRect, pOptions), "uxtheme.dll"
     {% end %}
   end
 
   def drawThemeText(hTheme : Win32cr::UI::Controls::HTHEME, hdc : Win32cr::Graphics::Gdi::HDC, iPartId : Int32, iStateId : Int32, pszText : Win32cr::Foundation::PWSTR, cchText : Int32, dwTextFlags : Win32cr::Graphics::Gdi::DRAW_TEXT_FORMAT, dwTextFlags2 : UInt32, pRect : Win32cr::Foundation::RECT*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.DrawThemeText(hTheme, hdc, iPartId, iStateId, pszText, cchText, dwTextFlags, dwTextFlags2, pRect)
+    Win32cr::LibCBridge.call C.DrawThemeText(hTheme, hdc, iPartId, iStateId, pszText, cchText, dwTextFlags, dwTextFlags2, pRect), "uxtheme.dll"
     {% end %}
   end
 
   def getThemeBackgroundContentRect(hTheme : Win32cr::UI::Controls::HTHEME, hdc : Win32cr::Graphics::Gdi::HDC, iPartId : Int32, iStateId : Int32, pBoundingRect : Win32cr::Foundation::RECT*, pContentRect : Win32cr::Foundation::RECT*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.GetThemeBackgroundContentRect(hTheme, hdc, iPartId, iStateId, pBoundingRect, pContentRect)
+    Win32cr::LibCBridge.call C.GetThemeBackgroundContentRect(hTheme, hdc, iPartId, iStateId, pBoundingRect, pContentRect), "uxtheme.dll"
     {% end %}
   end
 
   def getThemeBackgroundExtent(hTheme : Win32cr::UI::Controls::HTHEME, hdc : Win32cr::Graphics::Gdi::HDC, iPartId : Int32, iStateId : Int32, pContentRect : Win32cr::Foundation::RECT*, pExtentRect : Win32cr::Foundation::RECT*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.GetThemeBackgroundExtent(hTheme, hdc, iPartId, iStateId, pContentRect, pExtentRect)
+    Win32cr::LibCBridge.call C.GetThemeBackgroundExtent(hTheme, hdc, iPartId, iStateId, pContentRect, pExtentRect), "uxtheme.dll"
     {% end %}
   end
 
   def getThemeBackgroundRegion(hTheme : Win32cr::UI::Controls::HTHEME, hdc : Win32cr::Graphics::Gdi::HDC, iPartId : Int32, iStateId : Int32, pRect : Win32cr::Foundation::RECT*, pRegion : Win32cr::Graphics::Gdi::HRGN*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.GetThemeBackgroundRegion(hTheme, hdc, iPartId, iStateId, pRect, pRegion)
+    Win32cr::LibCBridge.call C.GetThemeBackgroundRegion(hTheme, hdc, iPartId, iStateId, pRect, pRegion), "uxtheme.dll"
     {% end %}
   end
 
   def getThemePartSize(hTheme : Win32cr::UI::Controls::HTHEME, hdc : Win32cr::Graphics::Gdi::HDC, iPartId : Int32, iStateId : Int32, prc : Win32cr::Foundation::RECT*, eSize : Win32cr::UI::Controls::THEMESIZE, psz : Win32cr::Foundation::SIZE*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.GetThemePartSize(hTheme, hdc, iPartId, iStateId, prc, eSize, psz)
+    Win32cr::LibCBridge.call C.GetThemePartSize(hTheme, hdc, iPartId, iStateId, prc, eSize, psz), "uxtheme.dll"
     {% end %}
   end
 
   def getThemeTextExtent(hTheme : Win32cr::UI::Controls::HTHEME, hdc : Win32cr::Graphics::Gdi::HDC, iPartId : Int32, iStateId : Int32, pszText : Win32cr::Foundation::PWSTR, cchCharCount : Int32, dwTextFlags : Win32cr::Graphics::Gdi::DRAW_TEXT_FORMAT, pBoundingRect : Win32cr::Foundation::RECT*, pExtentRect : Win32cr::Foundation::RECT*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.GetThemeTextExtent(hTheme, hdc, iPartId, iStateId, pszText, cchCharCount, dwTextFlags, pBoundingRect, pExtentRect)
+    Win32cr::LibCBridge.call C.GetThemeTextExtent(hTheme, hdc, iPartId, iStateId, pszText, cchCharCount, dwTextFlags, pBoundingRect, pExtentRect), "uxtheme.dll"
     {% end %}
   end
 
   def getThemeTextMetrics(hTheme : Win32cr::UI::Controls::HTHEME, hdc : Win32cr::Graphics::Gdi::HDC, iPartId : Int32, iStateId : Int32, ptm : Win32cr::Graphics::Gdi::TEXTMETRICW*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.GetThemeTextMetrics(hTheme, hdc, iPartId, iStateId, ptm)
+    Win32cr::LibCBridge.call C.GetThemeTextMetrics(hTheme, hdc, iPartId, iStateId, ptm), "uxtheme.dll"
     {% end %}
   end
 
   def hitTestThemeBackground(hTheme : Win32cr::UI::Controls::HTHEME, hdc : Win32cr::Graphics::Gdi::HDC, iPartId : Int32, iStateId : Int32, dwOptions : Win32cr::UI::Controls::HIT_TEST_BACKGROUND_OPTIONS, pRect : Win32cr::Foundation::RECT*, hrgn : Win32cr::Graphics::Gdi::HRGN, ptTest : Win32cr::Foundation::POINT, pwHitTestCode : UInt16*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.HitTestThemeBackground(hTheme, hdc, iPartId, iStateId, dwOptions, pRect, hrgn, ptTest, pwHitTestCode)
+    Win32cr::LibCBridge.call C.HitTestThemeBackground(hTheme, hdc, iPartId, iStateId, dwOptions, pRect, hrgn, ptTest, pwHitTestCode), "uxtheme.dll"
     {% end %}
   end
 
   def drawThemeEdge(hTheme : Win32cr::UI::Controls::HTHEME, hdc : Win32cr::Graphics::Gdi::HDC, iPartId : Int32, iStateId : Int32, pDestRect : Win32cr::Foundation::RECT*, uEdge : Win32cr::Graphics::Gdi::DRAWEDGE_FLAGS, uFlags : Win32cr::Graphics::Gdi::DRAW_EDGE_FLAGS, pContentRect : Win32cr::Foundation::RECT*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.DrawThemeEdge(hTheme, hdc, iPartId, iStateId, pDestRect, uEdge, uFlags, pContentRect)
+    Win32cr::LibCBridge.call C.DrawThemeEdge(hTheme, hdc, iPartId, iStateId, pDestRect, uEdge, uFlags, pContentRect), "uxtheme.dll"
     {% end %}
   end
 
   def drawThemeIcon(hTheme : Win32cr::UI::Controls::HTHEME, hdc : Win32cr::Graphics::Gdi::HDC, iPartId : Int32, iStateId : Int32, pRect : Win32cr::Foundation::RECT*, himl : Win32cr::UI::Controls::HIMAGELIST, iImageIndex : Int32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.DrawThemeIcon(hTheme, hdc, iPartId, iStateId, pRect, himl, iImageIndex)
+    Win32cr::LibCBridge.call C.DrawThemeIcon(hTheme, hdc, iPartId, iStateId, pRect, himl, iImageIndex), "uxtheme.dll"
     {% end %}
   end
 
   def isThemePartDefined(hTheme : Win32cr::UI::Controls::HTHEME, iPartId : Int32, iStateId : Int32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.IsThemePartDefined(hTheme, iPartId, iStateId)
+    Win32cr::LibCBridge.call C.IsThemePartDefined(hTheme, iPartId, iStateId), "uxtheme.dll"
     {% end %}
   end
 
   def isThemeBackgroundPartiallyTransparent(hTheme : Win32cr::UI::Controls::HTHEME, iPartId : Int32, iStateId : Int32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.IsThemeBackgroundPartiallyTransparent(hTheme, iPartId, iStateId)
+    Win32cr::LibCBridge.call C.IsThemeBackgroundPartiallyTransparent(hTheme, iPartId, iStateId), "uxtheme.dll"
     {% end %}
   end
 
   def getThemeColor(hTheme : Win32cr::UI::Controls::HTHEME, iPartId : Int32, iStateId : Int32, iPropId : Win32cr::UI::Controls::THEME_PROPERTY_SYMBOL_ID, pColor : Win32cr::Foundation::COLORREF*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.GetThemeColor(hTheme, iPartId, iStateId, iPropId, pColor)
+    Win32cr::LibCBridge.call C.GetThemeColor(hTheme, iPartId, iStateId, iPropId, pColor), "uxtheme.dll"
     {% end %}
   end
 
   def getThemeMetric(hTheme : Win32cr::UI::Controls::HTHEME, hdc : Win32cr::Graphics::Gdi::HDC, iPartId : Int32, iStateId : Int32, iPropId : Win32cr::UI::Controls::THEME_PROPERTY_SYMBOL_ID, piVal : Int32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.GetThemeMetric(hTheme, hdc, iPartId, iStateId, iPropId, piVal)
+    Win32cr::LibCBridge.call C.GetThemeMetric(hTheme, hdc, iPartId, iStateId, iPropId, piVal), "uxtheme.dll"
     {% end %}
   end
 
   def getThemeString(hTheme : Win32cr::UI::Controls::HTHEME, iPartId : Int32, iStateId : Int32, iPropId : Int32, pszBuff : Win32cr::Foundation::PWSTR, cchMaxBuffChars : Int32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.GetThemeString(hTheme, iPartId, iStateId, iPropId, pszBuff, cchMaxBuffChars)
+    Win32cr::LibCBridge.call C.GetThemeString(hTheme, iPartId, iStateId, iPropId, pszBuff, cchMaxBuffChars), "uxtheme.dll"
     {% end %}
   end
 
   def getThemeBool(hTheme : Win32cr::UI::Controls::HTHEME, iPartId : Int32, iStateId : Int32, iPropId : Win32cr::UI::Controls::THEME_PROPERTY_SYMBOL_ID, pfVal : Win32cr::Foundation::BOOL*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.GetThemeBool(hTheme, iPartId, iStateId, iPropId, pfVal)
+    Win32cr::LibCBridge.call C.GetThemeBool(hTheme, iPartId, iStateId, iPropId, pfVal), "uxtheme.dll"
     {% end %}
   end
 
   def getThemeInt(hTheme : Win32cr::UI::Controls::HTHEME, iPartId : Int32, iStateId : Int32, iPropId : Win32cr::UI::Controls::THEME_PROPERTY_SYMBOL_ID, piVal : Int32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.GetThemeInt(hTheme, iPartId, iStateId, iPropId, piVal)
+    Win32cr::LibCBridge.call C.GetThemeInt(hTheme, iPartId, iStateId, iPropId, piVal), "uxtheme.dll"
     {% end %}
   end
 
   def getThemeEnumValue(hTheme : Win32cr::UI::Controls::HTHEME, iPartId : Int32, iStateId : Int32, iPropId : Win32cr::UI::Controls::THEME_PROPERTY_SYMBOL_ID, piVal : Int32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.GetThemeEnumValue(hTheme, iPartId, iStateId, iPropId, piVal)
+    Win32cr::LibCBridge.call C.GetThemeEnumValue(hTheme, iPartId, iStateId, iPropId, piVal), "uxtheme.dll"
     {% end %}
   end
 
   def getThemePosition(hTheme : Win32cr::UI::Controls::HTHEME, iPartId : Int32, iStateId : Int32, iPropId : Win32cr::UI::Controls::THEME_PROPERTY_SYMBOL_ID, pPoint : Win32cr::Foundation::POINT*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.GetThemePosition(hTheme, iPartId, iStateId, iPropId, pPoint)
+    Win32cr::LibCBridge.call C.GetThemePosition(hTheme, iPartId, iStateId, iPropId, pPoint), "uxtheme.dll"
     {% end %}
   end
 
   def getThemeFont(hTheme : Win32cr::UI::Controls::HTHEME, hdc : Win32cr::Graphics::Gdi::HDC, iPartId : Int32, iStateId : Int32, iPropId : Int32, pFont : Win32cr::Graphics::Gdi::LOGFONTW*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.GetThemeFont(hTheme, hdc, iPartId, iStateId, iPropId, pFont)
+    Win32cr::LibCBridge.call C.GetThemeFont(hTheme, hdc, iPartId, iStateId, iPropId, pFont), "uxtheme.dll"
     {% end %}
   end
 
   def getThemeRect(hTheme : Win32cr::UI::Controls::HTHEME, iPartId : Int32, iStateId : Int32, iPropId : Int32, pRect : Win32cr::Foundation::RECT*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.GetThemeRect(hTheme, iPartId, iStateId, iPropId, pRect)
+    Win32cr::LibCBridge.call C.GetThemeRect(hTheme, iPartId, iStateId, iPropId, pRect), "uxtheme.dll"
     {% end %}
   end
 
   def getThemeMargins(hTheme : Win32cr::UI::Controls::HTHEME, hdc : Win32cr::Graphics::Gdi::HDC, iPartId : Int32, iStateId : Int32, iPropId : Win32cr::UI::Controls::THEME_PROPERTY_SYMBOL_ID, prc : Win32cr::Foundation::RECT*, pMargins : Win32cr::UI::Controls::MARGINS*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.GetThemeMargins(hTheme, hdc, iPartId, iStateId, iPropId, prc, pMargins)
+    Win32cr::LibCBridge.call C.GetThemeMargins(hTheme, hdc, iPartId, iStateId, iPropId, prc, pMargins), "uxtheme.dll"
     {% end %}
   end
 
   def getThemeIntList(hTheme : Win32cr::UI::Controls::HTHEME, iPartId : Int32, iStateId : Int32, iPropId : Win32cr::UI::Controls::THEME_PROPERTY_SYMBOL_ID, pIntList : Win32cr::UI::Controls::INTLIST*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.GetThemeIntList(hTheme, iPartId, iStateId, iPropId, pIntList)
+    Win32cr::LibCBridge.call C.GetThemeIntList(hTheme, iPartId, iStateId, iPropId, pIntList), "uxtheme.dll"
     {% end %}
   end
 
   def getThemePropertyOrigin(hTheme : Win32cr::UI::Controls::HTHEME, iPartId : Int32, iStateId : Int32, iPropId : Int32, pOrigin : Win32cr::UI::Controls::PROPERTYORIGIN*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.GetThemePropertyOrigin(hTheme, iPartId, iStateId, iPropId, pOrigin)
+    Win32cr::LibCBridge.call C.GetThemePropertyOrigin(hTheme, iPartId, iStateId, iPropId, pOrigin), "uxtheme.dll"
     {% end %}
   end
 
   def setWindowTheme(hwnd : Win32cr::Foundation::HWND, pszSubAppName : Win32cr::Foundation::PWSTR, pszSubIdList : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.SetWindowTheme(hwnd, pszSubAppName, pszSubIdList)
+    Win32cr::LibCBridge.call C.SetWindowTheme(hwnd, pszSubAppName, pszSubIdList), "uxtheme.dll"
     {% end %}
   end
 
   def getThemeFilename(hTheme : Win32cr::UI::Controls::HTHEME, iPartId : Int32, iStateId : Int32, iPropId : Win32cr::UI::Controls::THEME_PROPERTY_SYMBOL_ID, pszThemeFileName : Win32cr::Foundation::PWSTR, cchMaxBuffChars : Int32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.GetThemeFilename(hTheme, iPartId, iStateId, iPropId, pszThemeFileName, cchMaxBuffChars)
+    Win32cr::LibCBridge.call C.GetThemeFilename(hTheme, iPartId, iStateId, iPropId, pszThemeFileName, cchMaxBuffChars), "uxtheme.dll"
     {% end %}
   end
 
   def getThemeSysColor(hTheme : Win32cr::UI::Controls::HTHEME, iColorId : Int32) : Win32cr::Foundation::COLORREF
     {% if !flag?(:docs) %}
-    C.GetThemeSysColor(hTheme, iColorId)
+    Win32cr::LibCBridge.call C.GetThemeSysColor(hTheme, iColorId), "uxtheme.dll"
     {% end %}
   end
 
   def getThemeSysColorBrush(hTheme : Win32cr::UI::Controls::HTHEME, iColorId : Win32cr::UI::Controls::THEME_PROPERTY_SYMBOL_ID) : Win32cr::Graphics::Gdi::HBRUSH
     {% if !flag?(:docs) %}
-    C.GetThemeSysColorBrush(hTheme, iColorId)
+    Win32cr::LibCBridge.call C.GetThemeSysColorBrush(hTheme, iColorId), "uxtheme.dll"
     {% end %}
   end
 
   def getThemeSysBool(hTheme : Win32cr::UI::Controls::HTHEME, iBoolId : Win32cr::UI::Controls::THEME_PROPERTY_SYMBOL_ID) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetThemeSysBool(hTheme, iBoolId)
+    Win32cr::LibCBridge.call C.GetThemeSysBool(hTheme, iBoolId), "uxtheme.dll"
     {% end %}
   end
 
   def getThemeSysSize(hTheme : Win32cr::UI::Controls::HTHEME, iSizeId : Int32) : Int32
     {% if !flag?(:docs) %}
-    C.GetThemeSysSize(hTheme, iSizeId)
+    Win32cr::LibCBridge.call C.GetThemeSysSize(hTheme, iSizeId), "uxtheme.dll"
     {% end %}
   end
 
   def getThemeSysFont(hTheme : Win32cr::UI::Controls::HTHEME, iFontId : Win32cr::UI::Controls::THEME_PROPERTY_SYMBOL_ID, plf : Win32cr::Graphics::Gdi::LOGFONTW*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.GetThemeSysFont(hTheme, iFontId, plf)
+    Win32cr::LibCBridge.call C.GetThemeSysFont(hTheme, iFontId, plf), "uxtheme.dll"
     {% end %}
   end
 
   def getThemeSysString(hTheme : Win32cr::UI::Controls::HTHEME, iStringId : Win32cr::UI::Controls::THEME_PROPERTY_SYMBOL_ID, pszStringBuff : Win32cr::Foundation::PWSTR, cchMaxStringChars : Int32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.GetThemeSysString(hTheme, iStringId, pszStringBuff, cchMaxStringChars)
+    Win32cr::LibCBridge.call C.GetThemeSysString(hTheme, iStringId, pszStringBuff, cchMaxStringChars), "uxtheme.dll"
     {% end %}
   end
 
   def getThemeSysInt(hTheme : Win32cr::UI::Controls::HTHEME, iIntId : Win32cr::UI::Controls::THEME_PROPERTY_SYMBOL_ID, piValue : Int32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.GetThemeSysInt(hTheme, iIntId, piValue)
+    Win32cr::LibCBridge.call C.GetThemeSysInt(hTheme, iIntId, piValue), "uxtheme.dll"
     {% end %}
   end
 
   def isThemeActive : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.IsThemeActive
+    Win32cr::LibCBridge.call C.IsThemeActive, "uxtheme.dll"
     {% end %}
   end
 
   def isAppThemed : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.IsAppThemed
+    Win32cr::LibCBridge.call C.IsAppThemed, "uxtheme.dll"
     {% end %}
   end
 
   def getWindowTheme(hwnd : Win32cr::Foundation::HWND) : Win32cr::UI::Controls::HTHEME
     {% if !flag?(:docs) %}
-    C.GetWindowTheme(hwnd)
+    Win32cr::LibCBridge.call C.GetWindowTheme(hwnd), "uxtheme.dll"
     {% end %}
   end
 
   def enableThemeDialogTexture(hwnd : Win32cr::Foundation::HWND, dwFlags : UInt32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.EnableThemeDialogTexture(hwnd, dwFlags)
+    Win32cr::LibCBridge.call C.EnableThemeDialogTexture(hwnd, dwFlags), "uxtheme.dll"
     {% end %}
   end
 
   def isThemeDialogTextureEnabled(hwnd : Win32cr::Foundation::HWND) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.IsThemeDialogTextureEnabled(hwnd)
+    Win32cr::LibCBridge.call C.IsThemeDialogTextureEnabled(hwnd), "uxtheme.dll"
     {% end %}
   end
 
   def getThemeAppProperties : Win32cr::UI::Controls::SET_THEME_APP_PROPERTIES_FLAGS
     {% if !flag?(:docs) %}
-    C.GetThemeAppProperties
+    Win32cr::LibCBridge.call C.GetThemeAppProperties, "uxtheme.dll"
     {% end %}
   end
 
   def setThemeAppProperties(dwFlags : Win32cr::UI::Controls::SET_THEME_APP_PROPERTIES_FLAGS) : Void
     {% if !flag?(:docs) %}
-    C.SetThemeAppProperties(dwFlags)
+    Win32cr::LibCBridge.call C.SetThemeAppProperties(dwFlags), "uxtheme.dll"
     {% end %}
   end
 
   def getCurrentThemeName(pszThemeFileName : Win32cr::Foundation::PWSTR, cchMaxNameChars : Int32, pszColorBuff : Win32cr::Foundation::PWSTR, cchMaxColorChars : Int32, pszSizeBuff : Win32cr::Foundation::PWSTR, cchMaxSizeChars : Int32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.GetCurrentThemeName(pszThemeFileName, cchMaxNameChars, pszColorBuff, cchMaxColorChars, pszSizeBuff, cchMaxSizeChars)
+    Win32cr::LibCBridge.call C.GetCurrentThemeName(pszThemeFileName, cchMaxNameChars, pszColorBuff, cchMaxColorChars, pszSizeBuff, cchMaxSizeChars), "uxtheme.dll"
     {% end %}
   end
 
   def getThemeDocumentationProperty(pszThemeName : Win32cr::Foundation::PWSTR, pszPropertyName : Win32cr::Foundation::PWSTR, pszValueBuff : Win32cr::Foundation::PWSTR, cchMaxValChars : Int32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.GetThemeDocumentationProperty(pszThemeName, pszPropertyName, pszValueBuff, cchMaxValChars)
+    Win32cr::LibCBridge.call C.GetThemeDocumentationProperty(pszThemeName, pszPropertyName, pszValueBuff, cchMaxValChars), "uxtheme.dll"
     {% end %}
   end
 
   def drawThemeParentBackground(hwnd : Win32cr::Foundation::HWND, hdc : Win32cr::Graphics::Gdi::HDC, prc : Win32cr::Foundation::RECT*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.DrawThemeParentBackground(hwnd, hdc, prc)
+    Win32cr::LibCBridge.call C.DrawThemeParentBackground(hwnd, hdc, prc), "uxtheme.dll"
     {% end %}
   end
 
   def enableTheming(fEnable : Win32cr::Foundation::BOOL) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.EnableTheming(fEnable)
+    Win32cr::LibCBridge.call C.EnableTheming(fEnable), "uxtheme.dll"
     {% end %}
   end
 
   def drawThemeParentBackgroundEx(hwnd : Win32cr::Foundation::HWND, hdc : Win32cr::Graphics::Gdi::HDC, dwFlags : Win32cr::UI::Controls::DRAW_THEME_PARENT_BACKGROUND_FLAGS, prc : Win32cr::Foundation::RECT*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.DrawThemeParentBackgroundEx(hwnd, hdc, dwFlags, prc)
+    Win32cr::LibCBridge.call C.DrawThemeParentBackgroundEx(hwnd, hdc, dwFlags, prc), "uxtheme.dll"
     {% end %}
   end
 
   def setWindowThemeAttribute(hwnd : Win32cr::Foundation::HWND, eAttribute : Win32cr::UI::Controls::WINDOWTHEMEATTRIBUTETYPE, pvAttribute : Void*, cbAttribute : UInt32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.SetWindowThemeAttribute(hwnd, eAttribute, pvAttribute, cbAttribute)
+    Win32cr::LibCBridge.call C.SetWindowThemeAttribute(hwnd, eAttribute, pvAttribute, cbAttribute), "uxtheme.dll"
     {% end %}
   end
 
   def drawThemeTextEx(hTheme : Win32cr::UI::Controls::HTHEME, hdc : Win32cr::Graphics::Gdi::HDC, iPartId : Int32, iStateId : Int32, pszText : Win32cr::Foundation::PWSTR, cchText : Int32, dwTextFlags : Win32cr::Graphics::Gdi::DRAW_TEXT_FORMAT, pRect : Win32cr::Foundation::RECT*, pOptions : Win32cr::UI::Controls::DTTOPTS*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.DrawThemeTextEx(hTheme, hdc, iPartId, iStateId, pszText, cchText, dwTextFlags, pRect, pOptions)
+    Win32cr::LibCBridge.call C.DrawThemeTextEx(hTheme, hdc, iPartId, iStateId, pszText, cchText, dwTextFlags, pRect, pOptions), "uxtheme.dll"
     {% end %}
   end
 
   def getThemeBitmap(hTheme : Win32cr::UI::Controls::HTHEME, iPartId : Int32, iStateId : Int32, iPropId : Win32cr::UI::Controls::THEME_PROPERTY_SYMBOL_ID, dwFlags : Win32cr::UI::Controls::GET_THEME_BITMAP_FLAGS, phBitmap : Win32cr::Graphics::Gdi::HBITMAP*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.GetThemeBitmap(hTheme, iPartId, iStateId, iPropId, dwFlags, phBitmap)
+    Win32cr::LibCBridge.call C.GetThemeBitmap(hTheme, iPartId, iStateId, iPropId, dwFlags, phBitmap), "uxtheme.dll"
     {% end %}
   end
 
   def getThemeStream(hTheme : Win32cr::UI::Controls::HTHEME, iPartId : Int32, iStateId : Int32, iPropId : Int32, ppvStream : Void**, pcbStream : UInt32*, hInst : Win32cr::Foundation::HINSTANCE) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.GetThemeStream(hTheme, iPartId, iStateId, iPropId, ppvStream, pcbStream, hInst)
+    Win32cr::LibCBridge.call C.GetThemeStream(hTheme, iPartId, iStateId, iPropId, ppvStream, pcbStream, hInst), "uxtheme.dll"
     {% end %}
   end
 
   def bufferedPaintInit : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.BufferedPaintInit
+    Win32cr::LibCBridge.call C.BufferedPaintInit, "uxtheme.dll"
     {% end %}
   end
 
   def bufferedPaintUnInit : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.BufferedPaintUnInit
+    Win32cr::LibCBridge.call C.BufferedPaintUnInit, "uxtheme.dll"
     {% end %}
   end
 
   def beginBufferedPaint(hdcTarget : Win32cr::Graphics::Gdi::HDC, prcTarget : Win32cr::Foundation::RECT*, dwFormat : Win32cr::UI::Controls::BP_BUFFERFORMAT, pPaintParams : Win32cr::UI::Controls::BP_PAINTPARAMS*, phdc : Win32cr::Graphics::Gdi::HDC*) : LibC::IntPtrT
     {% if !flag?(:docs) %}
-    C.BeginBufferedPaint(hdcTarget, prcTarget, dwFormat, pPaintParams, phdc)
+    Win32cr::LibCBridge.call C.BeginBufferedPaint(hdcTarget, prcTarget, dwFormat, pPaintParams, phdc), "uxtheme.dll"
     {% end %}
   end
 
   def endBufferedPaint(hBufferedPaint : LibC::IntPtrT, fUpdateTarget : Win32cr::Foundation::BOOL) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.EndBufferedPaint(hBufferedPaint, fUpdateTarget)
+    Win32cr::LibCBridge.call C.EndBufferedPaint(hBufferedPaint, fUpdateTarget), "uxtheme.dll"
     {% end %}
   end
 
   def getBufferedPaintTargetRect(hBufferedPaint : LibC::IntPtrT, prc : Win32cr::Foundation::RECT*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.GetBufferedPaintTargetRect(hBufferedPaint, prc)
+    Win32cr::LibCBridge.call C.GetBufferedPaintTargetRect(hBufferedPaint, prc), "uxtheme.dll"
     {% end %}
   end
 
   def getBufferedPaintTargetDC(hBufferedPaint : LibC::IntPtrT) : Win32cr::Graphics::Gdi::HDC
     {% if !flag?(:docs) %}
-    C.GetBufferedPaintTargetDC(hBufferedPaint)
+    Win32cr::LibCBridge.call C.GetBufferedPaintTargetDC(hBufferedPaint), "uxtheme.dll"
     {% end %}
   end
 
   def getBufferedPaintDC(hBufferedPaint : LibC::IntPtrT) : Win32cr::Graphics::Gdi::HDC
     {% if !flag?(:docs) %}
-    C.GetBufferedPaintDC(hBufferedPaint)
+    Win32cr::LibCBridge.call C.GetBufferedPaintDC(hBufferedPaint), "uxtheme.dll"
     {% end %}
   end
 
   def getBufferedPaintBits(hBufferedPaint : LibC::IntPtrT, ppbBuffer : Win32cr::Graphics::Gdi::RGBQUAD**, pcxRow : Int32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.GetBufferedPaintBits(hBufferedPaint, ppbBuffer, pcxRow)
+    Win32cr::LibCBridge.call C.GetBufferedPaintBits(hBufferedPaint, ppbBuffer, pcxRow), "uxtheme.dll"
     {% end %}
   end
 
   def bufferedPaintClear(hBufferedPaint : LibC::IntPtrT, prc : Win32cr::Foundation::RECT*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.BufferedPaintClear(hBufferedPaint, prc)
+    Win32cr::LibCBridge.call C.BufferedPaintClear(hBufferedPaint, prc), "uxtheme.dll"
     {% end %}
   end
 
   def bufferedPaintSetAlpha(hBufferedPaint : LibC::IntPtrT, prc : Win32cr::Foundation::RECT*, alpha : UInt8) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.BufferedPaintSetAlpha(hBufferedPaint, prc, alpha)
+    Win32cr::LibCBridge.call C.BufferedPaintSetAlpha(hBufferedPaint, prc, alpha), "uxtheme.dll"
     {% end %}
   end
 
   def bufferedPaintStopAllAnimations(hwnd : Win32cr::Foundation::HWND) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.BufferedPaintStopAllAnimations(hwnd)
+    Win32cr::LibCBridge.call C.BufferedPaintStopAllAnimations(hwnd), "uxtheme.dll"
     {% end %}
   end
 
   def beginBufferedAnimation(hwnd : Win32cr::Foundation::HWND, hdcTarget : Win32cr::Graphics::Gdi::HDC, prcTarget : Win32cr::Foundation::RECT*, dwFormat : Win32cr::UI::Controls::BP_BUFFERFORMAT, pPaintParams : Win32cr::UI::Controls::BP_PAINTPARAMS*, pAnimationParams : Win32cr::UI::Controls::BP_ANIMATIONPARAMS*, phdcFrom : Win32cr::Graphics::Gdi::HDC*, phdcTo : Win32cr::Graphics::Gdi::HDC*) : LibC::IntPtrT
     {% if !flag?(:docs) %}
-    C.BeginBufferedAnimation(hwnd, hdcTarget, prcTarget, dwFormat, pPaintParams, pAnimationParams, phdcFrom, phdcTo)
+    Win32cr::LibCBridge.call C.BeginBufferedAnimation(hwnd, hdcTarget, prcTarget, dwFormat, pPaintParams, pAnimationParams, phdcFrom, phdcTo), "uxtheme.dll"
     {% end %}
   end
 
   def endBufferedAnimation(hbpAnimation : LibC::IntPtrT, fUpdateTarget : Win32cr::Foundation::BOOL) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.EndBufferedAnimation(hbpAnimation, fUpdateTarget)
+    Win32cr::LibCBridge.call C.EndBufferedAnimation(hbpAnimation, fUpdateTarget), "uxtheme.dll"
     {% end %}
   end
 
   def bufferedPaintRenderAnimation(hwnd : Win32cr::Foundation::HWND, hdcTarget : Win32cr::Graphics::Gdi::HDC) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.BufferedPaintRenderAnimation(hwnd, hdcTarget)
+    Win32cr::LibCBridge.call C.BufferedPaintRenderAnimation(hwnd, hdcTarget), "uxtheme.dll"
     {% end %}
   end
 
   def isCompositionActive : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.IsCompositionActive
+    Win32cr::LibCBridge.call C.IsCompositionActive, "uxtheme.dll"
     {% end %}
   end
 
   def getThemeTransitionDuration(hTheme : Win32cr::UI::Controls::HTHEME, iPartId : Int32, iStateIdFrom : Int32, iStateIdTo : Int32, iPropId : Int32, pdwDuration : UInt32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.GetThemeTransitionDuration(hTheme, iPartId, iStateIdFrom, iStateIdTo, iPropId, pdwDuration)
+    Win32cr::LibCBridge.call C.GetThemeTransitionDuration(hTheme, iPartId, iStateIdFrom, iStateIdTo, iPropId, pdwDuration), "uxtheme.dll"
     {% end %}
   end
 
   def checkDlgButton(hDlg : Win32cr::Foundation::HWND, nIDButton : Int32, uCheck : Win32cr::UI::Controls::DLG_BUTTON_CHECK_STATE) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.CheckDlgButton(hDlg, nIDButton, uCheck)
+    Win32cr::LibCBridge.call C.CheckDlgButton(hDlg, nIDButton, uCheck), "user32.dll"
     {% end %}
   end
 
   def checkRadioButton(hDlg : Win32cr::Foundation::HWND, nIDFirstButton : Int32, nIDLastButton : Int32, nIDCheckButton : Int32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.CheckRadioButton(hDlg, nIDFirstButton, nIDLastButton, nIDCheckButton)
+    Win32cr::LibCBridge.call C.CheckRadioButton(hDlg, nIDFirstButton, nIDLastButton, nIDCheckButton), "user32.dll"
     {% end %}
   end
 
   def isDlgButtonChecked(hDlg : Win32cr::Foundation::HWND, nIDButton : Int32) : UInt32
     {% if !flag?(:docs) %}
-    C.IsDlgButtonChecked(hDlg, nIDButton)
+    Win32cr::LibCBridge.call C.IsDlgButtonChecked(hDlg, nIDButton), "user32.dll"
     {% end %}
   end
 
   def createSyntheticPointerDevice(pointerType : Win32cr::UI::WindowsAndMessaging::POINTER_INPUT_TYPE, maxCount : UInt32, mode : Win32cr::UI::Input::Pointer::POINTER_FEEDBACK_MODE) : Win32cr::UI::Input::Pointer::HSYNTHETICPOINTERDEVICE
     {% if !flag?(:docs) %}
-    C.CreateSyntheticPointerDevice(pointerType, maxCount, mode)
+    Win32cr::LibCBridge.call C.CreateSyntheticPointerDevice(pointerType, maxCount, mode), "user32.dll"
     {% end %}
   end
 
   def createSyntheticPointerDevice2(pParams : Win32cr::UI::Controls::SYNTHETIC_DEVICE_CREATION_PARAMS*) : Win32cr::UI::Input::Pointer::HSYNTHETICPOINTERDEVICE
     {% if !flag?(:docs) %}
-    C.CreateSyntheticPointerDevice2(pParams)
+    Win32cr::LibCBridge.call C.CreateSyntheticPointerDevice2(pParams), "user32.dll"
     {% end %}
   end
 
   def registerTouchHitTestingWindow(hwnd : Win32cr::Foundation::HWND, value : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.RegisterTouchHitTestingWindow(hwnd, value)
+    Win32cr::LibCBridge.call C.RegisterTouchHitTestingWindow(hwnd, value), "user32.dll"
     {% end %}
   end
 
   def evaluateProximityToRect(controlBoundingBox : Win32cr::Foundation::RECT*, pHitTestingInput : Win32cr::UI::Controls::TOUCH_HIT_TESTING_INPUT*, pProximityEval : Win32cr::UI::Controls::TOUCH_HIT_TESTING_PROXIMITY_EVALUATION*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.EvaluateProximityToRect(controlBoundingBox, pHitTestingInput, pProximityEval)
+    Win32cr::LibCBridge.call C.EvaluateProximityToRect(controlBoundingBox, pHitTestingInput, pProximityEval), "user32.dll"
     {% end %}
   end
 
   def evaluateProximityToPolygon(numVertices : UInt32, controlPolygon : Win32cr::Foundation::POINT*, pHitTestingInput : Win32cr::UI::Controls::TOUCH_HIT_TESTING_INPUT*, pProximityEval : Win32cr::UI::Controls::TOUCH_HIT_TESTING_PROXIMITY_EVALUATION*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.EvaluateProximityToPolygon(numVertices, controlPolygon, pHitTestingInput, pProximityEval)
+    Win32cr::LibCBridge.call C.EvaluateProximityToPolygon(numVertices, controlPolygon, pHitTestingInput, pProximityEval), "user32.dll"
     {% end %}
   end
 
   def packTouchHitTestingProximityEvaluation(pHitTestingInput : Win32cr::UI::Controls::TOUCH_HIT_TESTING_INPUT*, pProximityEval : Win32cr::UI::Controls::TOUCH_HIT_TESTING_PROXIMITY_EVALUATION*) : Win32cr::Foundation::LRESULT
     {% if !flag?(:docs) %}
-    C.PackTouchHitTestingProximityEvaluation(pHitTestingInput, pProximityEval)
+    Win32cr::LibCBridge.call C.PackTouchHitTestingProximityEvaluation(pHitTestingInput, pProximityEval), "user32.dll"
     {% end %}
   end
 
   def getWindowFeedbackSetting(hwnd : Win32cr::Foundation::HWND, feedback : Win32cr::UI::Controls::FEEDBACK_TYPE, dwFlags : UInt32, pSize : UInt32*, config : Void*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetWindowFeedbackSetting(hwnd, feedback, dwFlags, pSize, config)
+    Win32cr::LibCBridge.call C.GetWindowFeedbackSetting(hwnd, feedback, dwFlags, pSize, config), "user32.dll"
     {% end %}
   end
 
   def setWindowFeedbackSetting(hwnd : Win32cr::Foundation::HWND, feedback : Win32cr::UI::Controls::FEEDBACK_TYPE, dwFlags : UInt32, size : UInt32, configuration : Void*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetWindowFeedbackSetting(hwnd, feedback, dwFlags, size, configuration)
+    Win32cr::LibCBridge.call C.SetWindowFeedbackSetting(hwnd, feedback, dwFlags, size, configuration), "user32.dll"
     {% end %}
   end
 
   def setScrollPos(hWnd : Win32cr::Foundation::HWND, nBar : Win32cr::UI::WindowsAndMessaging::SCROLLBAR_CONSTANTS, nPos : Int32, bRedraw : Win32cr::Foundation::BOOL) : Int32
     {% if !flag?(:docs) %}
-    C.SetScrollPos(hWnd, nBar, nPos, bRedraw)
+    Win32cr::LibCBridge.call C.SetScrollPos(hWnd, nBar, nPos, bRedraw), "user32.dll"
     {% end %}
   end
 
   def setScrollRange(hWnd : Win32cr::Foundation::HWND, nBar : Win32cr::UI::WindowsAndMessaging::SCROLLBAR_CONSTANTS, nMinPos : Int32, nMaxPos : Int32, bRedraw : Win32cr::Foundation::BOOL) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetScrollRange(hWnd, nBar, nMinPos, nMaxPos, bRedraw)
+    Win32cr::LibCBridge.call C.SetScrollRange(hWnd, nBar, nMinPos, nMaxPos, bRedraw), "user32.dll"
     {% end %}
   end
 
   def showScrollBar(hWnd : Win32cr::Foundation::HWND, wBar : Win32cr::UI::WindowsAndMessaging::SCROLLBAR_CONSTANTS, bShow : Win32cr::Foundation::BOOL) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.ShowScrollBar(hWnd, wBar, bShow)
+    Win32cr::LibCBridge.call C.ShowScrollBar(hWnd, wBar, bShow), "user32.dll"
     {% end %}
   end
 
   def enableScrollBar(hWnd : Win32cr::Foundation::HWND, wSBflags : UInt32, wArrows : Win32cr::UI::Controls::ENABLE_SCROLL_BAR_ARROWS) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.EnableScrollBar(hWnd, wSBflags, wArrows)
+    Win32cr::LibCBridge.call C.EnableScrollBar(hWnd, wSBflags, wArrows), "user32.dll"
     {% end %}
   end
 
   def dlgDirListA(hDlg : Win32cr::Foundation::HWND, lpPathSpec : Win32cr::Foundation::PSTR, nIDListBox : Int32, nIDStaticPath : Int32, uFileType : Win32cr::UI::Controls::DLG_DIR_LIST_FILE_TYPE) : Int32
     {% if !flag?(:docs) %}
-    C.DlgDirListA(hDlg, lpPathSpec, nIDListBox, nIDStaticPath, uFileType)
+    Win32cr::LibCBridge.call C.DlgDirListA(hDlg, lpPathSpec, nIDListBox, nIDStaticPath, uFileType), "user32.dll"
     {% end %}
   end
 
   def dlgDirListW(hDlg : Win32cr::Foundation::HWND, lpPathSpec : Win32cr::Foundation::PWSTR, nIDListBox : Int32, nIDStaticPath : Int32, uFileType : Win32cr::UI::Controls::DLG_DIR_LIST_FILE_TYPE) : Int32
     {% if !flag?(:docs) %}
-    C.DlgDirListW(hDlg, lpPathSpec, nIDListBox, nIDStaticPath, uFileType)
+    Win32cr::LibCBridge.call C.DlgDirListW(hDlg, lpPathSpec, nIDListBox, nIDStaticPath, uFileType), "user32.dll"
     {% end %}
   end
 
   def dlgDirSelectExA(hwndDlg : Win32cr::Foundation::HWND, lpString : Win32cr::Foundation::PSTR, chCount : Int32, idListBox : Int32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.DlgDirSelectExA(hwndDlg, lpString, chCount, idListBox)
+    Win32cr::LibCBridge.call C.DlgDirSelectExA(hwndDlg, lpString, chCount, idListBox), "user32.dll"
     {% end %}
   end
 
   def dlgDirSelectExW(hwndDlg : Win32cr::Foundation::HWND, lpString : Win32cr::Foundation::PWSTR, chCount : Int32, idListBox : Int32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.DlgDirSelectExW(hwndDlg, lpString, chCount, idListBox)
+    Win32cr::LibCBridge.call C.DlgDirSelectExW(hwndDlg, lpString, chCount, idListBox), "user32.dll"
     {% end %}
   end
 
   def dlgDirListComboBoxA(hDlg : Win32cr::Foundation::HWND, lpPathSpec : Win32cr::Foundation::PSTR, nIDComboBox : Int32, nIDStaticPath : Int32, uFiletype : Win32cr::UI::Controls::DLG_DIR_LIST_FILE_TYPE) : Int32
     {% if !flag?(:docs) %}
-    C.DlgDirListComboBoxA(hDlg, lpPathSpec, nIDComboBox, nIDStaticPath, uFiletype)
+    Win32cr::LibCBridge.call C.DlgDirListComboBoxA(hDlg, lpPathSpec, nIDComboBox, nIDStaticPath, uFiletype), "user32.dll"
     {% end %}
   end
 
   def dlgDirListComboBoxW(hDlg : Win32cr::Foundation::HWND, lpPathSpec : Win32cr::Foundation::PWSTR, nIDComboBox : Int32, nIDStaticPath : Int32, uFiletype : Win32cr::UI::Controls::DLG_DIR_LIST_FILE_TYPE) : Int32
     {% if !flag?(:docs) %}
-    C.DlgDirListComboBoxW(hDlg, lpPathSpec, nIDComboBox, nIDStaticPath, uFiletype)
+    Win32cr::LibCBridge.call C.DlgDirListComboBoxW(hDlg, lpPathSpec, nIDComboBox, nIDStaticPath, uFiletype), "user32.dll"
     {% end %}
   end
 
   def dlgDirSelectComboBoxExA(hwndDlg : Win32cr::Foundation::HWND, lpString : Win32cr::Foundation::PSTR, cchOut : Int32, idComboBox : Int32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.DlgDirSelectComboBoxExA(hwndDlg, lpString, cchOut, idComboBox)
+    Win32cr::LibCBridge.call C.DlgDirSelectComboBoxExA(hwndDlg, lpString, cchOut, idComboBox), "user32.dll"
     {% end %}
   end
 
   def dlgDirSelectComboBoxExW(hwndDlg : Win32cr::Foundation::HWND, lpString : Win32cr::Foundation::PWSTR, cchOut : Int32, idComboBox : Int32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.DlgDirSelectComboBoxExW(hwndDlg, lpString, cchOut, idComboBox)
+    Win32cr::LibCBridge.call C.DlgDirSelectComboBoxExW(hwndDlg, lpString, cchOut, idComboBox), "user32.dll"
     {% end %}
   end
 
   def setScrollInfo(hwnd : Win32cr::Foundation::HWND, nBar : Win32cr::UI::WindowsAndMessaging::SCROLLBAR_CONSTANTS, lpsi : Win32cr::UI::WindowsAndMessaging::SCROLLINFO*, redraw : Win32cr::Foundation::BOOL) : Int32
     {% if !flag?(:docs) %}
-    C.SetScrollInfo(hwnd, nBar, lpsi, redraw)
+    Win32cr::LibCBridge.call C.SetScrollInfo(hwnd, nBar, lpsi, redraw), "user32.dll"
     {% end %}
   end
 
   def getComboBoxInfo(hwndCombo : Win32cr::Foundation::HWND, pcbi : Win32cr::UI::Controls::COMBOBOXINFO*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetComboBoxInfo(hwndCombo, pcbi)
+    Win32cr::LibCBridge.call C.GetComboBoxInfo(hwndCombo, pcbi), "user32.dll"
     {% end %}
   end
 
   def getListBoxInfo(hwnd : Win32cr::Foundation::HWND) : UInt32
     {% if !flag?(:docs) %}
-    C.GetListBoxInfo(hwnd)
+    Win32cr::LibCBridge.call C.GetListBoxInfo(hwnd), "user32.dll"
     {% end %}
   end
 
   def registerPointerDeviceNotifications(window : Win32cr::Foundation::HWND, notifyRange : Win32cr::Foundation::BOOL) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.RegisterPointerDeviceNotifications(window, notifyRange)
+    Win32cr::LibCBridge.call C.RegisterPointerDeviceNotifications(window, notifyRange), "user32.dll"
     {% end %}
   end
 

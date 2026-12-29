@@ -1,5 +1,6 @@
 require "./../../system/com.cr"
 require "./../../foundation.cr"
+require "./../../libc_bridge.cr"
 
 module Win32cr::UI::Input::Touch
   extend self
@@ -478,61 +479,61 @@ module Win32cr::UI::Input::Touch
 
   def getTouchInputInfo(hTouchInput : Win32cr::UI::Input::Touch::HTOUCHINPUT, cInputs : UInt32, pInputs : Win32cr::UI::Input::Touch::TOUCHINPUT*, cbSize : Int32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetTouchInputInfo(hTouchInput, cInputs, pInputs, cbSize)
+    Win32cr::LibCBridge.call C.GetTouchInputInfo(hTouchInput, cInputs, pInputs, cbSize), "user32.dll"
     {% end %}
   end
 
   def closeTouchInputHandle(hTouchInput : Win32cr::UI::Input::Touch::HTOUCHINPUT) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.CloseTouchInputHandle(hTouchInput)
+    Win32cr::LibCBridge.call C.CloseTouchInputHandle(hTouchInput), "user32.dll"
     {% end %}
   end
 
   def registerTouchWindow(hwnd : Win32cr::Foundation::HWND, ulFlags : Win32cr::UI::Input::Touch::REGISTER_TOUCH_WINDOW_FLAGS) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.RegisterTouchWindow(hwnd, ulFlags)
+    Win32cr::LibCBridge.call C.RegisterTouchWindow(hwnd, ulFlags), "user32.dll"
     {% end %}
   end
 
   def unregisterTouchWindow(hwnd : Win32cr::Foundation::HWND) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.UnregisterTouchWindow(hwnd)
+    Win32cr::LibCBridge.call C.UnregisterTouchWindow(hwnd), "user32.dll"
     {% end %}
   end
 
   def isTouchWindow(hwnd : Win32cr::Foundation::HWND, pulFlags : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.IsTouchWindow(hwnd, pulFlags)
+    Win32cr::LibCBridge.call C.IsTouchWindow(hwnd, pulFlags), "user32.dll"
     {% end %}
   end
 
   def getGestureInfo(hGestureInfo : Win32cr::UI::Input::Touch::HGESTUREINFO, pGestureInfo : Win32cr::UI::Input::Touch::GESTUREINFO*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetGestureInfo(hGestureInfo, pGestureInfo)
+    Win32cr::LibCBridge.call C.GetGestureInfo(hGestureInfo, pGestureInfo), "user32.dll"
     {% end %}
   end
 
   def getGestureExtraArgs(hGestureInfo : Win32cr::UI::Input::Touch::HGESTUREINFO, cbExtraArgs : UInt32, pExtraArgs : UInt8*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetGestureExtraArgs(hGestureInfo, cbExtraArgs, pExtraArgs)
+    Win32cr::LibCBridge.call C.GetGestureExtraArgs(hGestureInfo, cbExtraArgs, pExtraArgs), "user32.dll"
     {% end %}
   end
 
   def closeGestureInfoHandle(hGestureInfo : Win32cr::UI::Input::Touch::HGESTUREINFO) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.CloseGestureInfoHandle(hGestureInfo)
+    Win32cr::LibCBridge.call C.CloseGestureInfoHandle(hGestureInfo), "user32.dll"
     {% end %}
   end
 
   def setGestureConfig(hwnd : Win32cr::Foundation::HWND, dwReserved : UInt32, cIDs : UInt32, pGestureConfig : Win32cr::UI::Input::Touch::GESTURECONFIG*, cbSize : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetGestureConfig(hwnd, dwReserved, cIDs, pGestureConfig, cbSize)
+    Win32cr::LibCBridge.call C.SetGestureConfig(hwnd, dwReserved, cIDs, pGestureConfig, cbSize), "user32.dll"
     {% end %}
   end
 
   def getGestureConfig(hwnd : Win32cr::Foundation::HWND, dwReserved : UInt32, dwFlags : UInt32, pcIDs : UInt32*, pGestureConfig : Win32cr::UI::Input::Touch::GESTURECONFIG*, cbSize : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetGestureConfig(hwnd, dwReserved, dwFlags, pcIDs, pGestureConfig, cbSize)
+    Win32cr::LibCBridge.call C.GetGestureConfig(hwnd, dwReserved, dwFlags, pcIDs, pGestureConfig, cbSize), "user32.dll"
     {% end %}
   end
 

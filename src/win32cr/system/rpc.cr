@@ -2,6 +2,7 @@ require "./com.cr"
 require "./../foundation.cr"
 require "./io.cr"
 require "./../security/cryptography.cr"
+require "./../libc_bridge.cr"
 
 module Win32cr::System::Rpc
   extend self
@@ -2586,3049 +2587,3049 @@ module Win32cr::System::Rpc
 
   def iUnknownQueryInterfaceProxy(this : Void*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.IUnknown_QueryInterface_Proxy(this, riid, ppvObject)
+    Win32cr::LibCBridge.call C.IUnknown_QueryInterface_Proxy(this, riid, ppvObject), "rpcrt4.dll"
     {% end %}
   end
 
   def iUnknownAddRefProxy(this : Void*) : UInt32
     {% if !flag?(:docs) %}
-    C.IUnknown_AddRef_Proxy(this)
+    Win32cr::LibCBridge.call C.IUnknown_AddRef_Proxy(this), "rpcrt4.dll"
     {% end %}
   end
 
   def iUnknownReleaseProxy(this : Void*) : UInt32
     {% if !flag?(:docs) %}
-    C.IUnknown_Release_Proxy(this)
+    Win32cr::LibCBridge.call C.IUnknown_Release_Proxy(this), "rpcrt4.dll"
     {% end %}
   end
 
   def rpcBindingCopy(source_binding : Void*, destination_binding : Void**) : Win32cr::System::Rpc::RPC_STATUS
     {% if !flag?(:docs) %}
-    C.RpcBindingCopy(source_binding, destination_binding)
+    Win32cr::LibCBridge.call C.RpcBindingCopy(source_binding, destination_binding), "rpcrt4.dll"
     {% end %}
   end
 
   def rpcBindingFree(binding : Void**) : Win32cr::System::Rpc::RPC_STATUS
     {% if !flag?(:docs) %}
-    C.RpcBindingFree(binding)
+    Win32cr::LibCBridge.call C.RpcBindingFree(binding), "rpcrt4.dll"
     {% end %}
   end
 
   def rpcBindingSetOption(hBinding : Void*, option : UInt32, optionValue : LibC::UIntPtrT) : Win32cr::System::Rpc::RPC_STATUS
     {% if !flag?(:docs) %}
-    C.RpcBindingSetOption(hBinding, option, optionValue)
+    Win32cr::LibCBridge.call C.RpcBindingSetOption(hBinding, option, optionValue), "rpcrt4.dll"
     {% end %}
   end
 
   def rpcBindingInqOption(hBinding : Void*, option : UInt32, pOptionValue : LibC::UIntPtrT*) : Win32cr::System::Rpc::RPC_STATUS
     {% if !flag?(:docs) %}
-    C.RpcBindingInqOption(hBinding, option, pOptionValue)
+    Win32cr::LibCBridge.call C.RpcBindingInqOption(hBinding, option, pOptionValue), "rpcrt4.dll"
     {% end %}
   end
 
   def rpcBindingFromStringBindingA(string_binding : Win32cr::Foundation::PSTR, binding : Void**) : Win32cr::System::Rpc::RPC_STATUS
     {% if !flag?(:docs) %}
-    C.RpcBindingFromStringBindingA(string_binding, binding)
+    Win32cr::LibCBridge.call C.RpcBindingFromStringBindingA(string_binding, binding), "rpcrt4.dll"
     {% end %}
   end
 
   def rpcBindingFromStringBindingW(string_binding : Win32cr::Foundation::PWSTR, binding : Void**) : Win32cr::System::Rpc::RPC_STATUS
     {% if !flag?(:docs) %}
-    C.RpcBindingFromStringBindingW(string_binding, binding)
+    Win32cr::LibCBridge.call C.RpcBindingFromStringBindingW(string_binding, binding), "rpcrt4.dll"
     {% end %}
   end
 
   def rpcSsGetContextBinding(context_handle : Void*, binding : Void**) : Win32cr::System::Rpc::RPC_STATUS
     {% if !flag?(:docs) %}
-    C.RpcSsGetContextBinding(context_handle, binding)
+    Win32cr::LibCBridge.call C.RpcSsGetContextBinding(context_handle, binding), "rpcrt4.dll"
     {% end %}
   end
 
   def rpcBindingInqMaxCalls(binding : Void*, max_calls : UInt32*) : Win32cr::System::Rpc::RPC_STATUS
     {% if !flag?(:docs) %}
-    C.RpcBindingInqMaxCalls(binding, max_calls)
+    Win32cr::LibCBridge.call C.RpcBindingInqMaxCalls(binding, max_calls), "rpcrt4.dll"
     {% end %}
   end
 
   def rpcBindingInqObject(binding : Void*, object_uuid : LibC::GUID*) : Win32cr::System::Rpc::RPC_STATUS
     {% if !flag?(:docs) %}
-    C.RpcBindingInqObject(binding, object_uuid)
+    Win32cr::LibCBridge.call C.RpcBindingInqObject(binding, object_uuid), "rpcrt4.dll"
     {% end %}
   end
 
   def rpcBindingReset(binding : Void*) : Win32cr::System::Rpc::RPC_STATUS
     {% if !flag?(:docs) %}
-    C.RpcBindingReset(binding)
+    Win32cr::LibCBridge.call C.RpcBindingReset(binding), "rpcrt4.dll"
     {% end %}
   end
 
   def rpcBindingSetObject(binding : Void*, object_uuid : LibC::GUID*) : Win32cr::System::Rpc::RPC_STATUS
     {% if !flag?(:docs) %}
-    C.RpcBindingSetObject(binding, object_uuid)
+    Win32cr::LibCBridge.call C.RpcBindingSetObject(binding, object_uuid), "rpcrt4.dll"
     {% end %}
   end
 
   def rpcMgmtInqDefaultProtectLevel(authn_svc : UInt32, authn_level : UInt32*) : Win32cr::System::Rpc::RPC_STATUS
     {% if !flag?(:docs) %}
-    C.RpcMgmtInqDefaultProtectLevel(authn_svc, authn_level)
+    Win32cr::LibCBridge.call C.RpcMgmtInqDefaultProtectLevel(authn_svc, authn_level), "rpcrt4.dll"
     {% end %}
   end
 
   def rpcBindingToStringBindingA(binding : Void*, string_binding : Win32cr::Foundation::PSTR*) : Win32cr::System::Rpc::RPC_STATUS
     {% if !flag?(:docs) %}
-    C.RpcBindingToStringBindingA(binding, string_binding)
+    Win32cr::LibCBridge.call C.RpcBindingToStringBindingA(binding, string_binding), "rpcrt4.dll"
     {% end %}
   end
 
   def rpcBindingToStringBindingW(binding : Void*, string_binding : Win32cr::Foundation::PWSTR*) : Win32cr::System::Rpc::RPC_STATUS
     {% if !flag?(:docs) %}
-    C.RpcBindingToStringBindingW(binding, string_binding)
+    Win32cr::LibCBridge.call C.RpcBindingToStringBindingW(binding, string_binding), "rpcrt4.dll"
     {% end %}
   end
 
   def rpcBindingVectorFree(binding_vector : Win32cr::System::Rpc::RPC_BINDING_VECTOR**) : Win32cr::System::Rpc::RPC_STATUS
     {% if !flag?(:docs) %}
-    C.RpcBindingVectorFree(binding_vector)
+    Win32cr::LibCBridge.call C.RpcBindingVectorFree(binding_vector), "rpcrt4.dll"
     {% end %}
   end
 
   def rpcStringBindingComposeA(obj_uuid : Win32cr::Foundation::PSTR, prot_seq : Win32cr::Foundation::PSTR, network_addr : Win32cr::Foundation::PSTR, endpoint : Win32cr::Foundation::PSTR, options : Win32cr::Foundation::PSTR, string_binding : Win32cr::Foundation::PSTR*) : Win32cr::System::Rpc::RPC_STATUS
     {% if !flag?(:docs) %}
-    C.RpcStringBindingComposeA(obj_uuid, prot_seq, network_addr, endpoint, options, string_binding)
+    Win32cr::LibCBridge.call C.RpcStringBindingComposeA(obj_uuid, prot_seq, network_addr, endpoint, options, string_binding), "rpcrt4.dll"
     {% end %}
   end
 
   def rpcStringBindingComposeW(obj_uuid : Win32cr::Foundation::PWSTR, prot_seq : Win32cr::Foundation::PWSTR, network_addr : Win32cr::Foundation::PWSTR, endpoint : Win32cr::Foundation::PWSTR, options : Win32cr::Foundation::PWSTR, string_binding : Win32cr::Foundation::PWSTR*) : Win32cr::System::Rpc::RPC_STATUS
     {% if !flag?(:docs) %}
-    C.RpcStringBindingComposeW(obj_uuid, prot_seq, network_addr, endpoint, options, string_binding)
+    Win32cr::LibCBridge.call C.RpcStringBindingComposeW(obj_uuid, prot_seq, network_addr, endpoint, options, string_binding), "rpcrt4.dll"
     {% end %}
   end
 
   def rpcStringBindingParseA(string_binding : Win32cr::Foundation::PSTR, obj_uuid : Win32cr::Foundation::PSTR*, protseq : Win32cr::Foundation::PSTR*, network_addr : Win32cr::Foundation::PSTR*, endpoint : Win32cr::Foundation::PSTR*, network_options : Win32cr::Foundation::PSTR*) : Win32cr::System::Rpc::RPC_STATUS
     {% if !flag?(:docs) %}
-    C.RpcStringBindingParseA(string_binding, obj_uuid, protseq, network_addr, endpoint, network_options)
+    Win32cr::LibCBridge.call C.RpcStringBindingParseA(string_binding, obj_uuid, protseq, network_addr, endpoint, network_options), "rpcrt4.dll"
     {% end %}
   end
 
   def rpcStringBindingParseW(string_binding : Win32cr::Foundation::PWSTR, obj_uuid : Win32cr::Foundation::PWSTR*, protseq : Win32cr::Foundation::PWSTR*, network_addr : Win32cr::Foundation::PWSTR*, endpoint : Win32cr::Foundation::PWSTR*, network_options : Win32cr::Foundation::PWSTR*) : Win32cr::System::Rpc::RPC_STATUS
     {% if !flag?(:docs) %}
-    C.RpcStringBindingParseW(string_binding, obj_uuid, protseq, network_addr, endpoint, network_options)
+    Win32cr::LibCBridge.call C.RpcStringBindingParseW(string_binding, obj_uuid, protseq, network_addr, endpoint, network_options), "rpcrt4.dll"
     {% end %}
   end
 
   def rpcStringFreeA(string : Win32cr::Foundation::PSTR*) : Win32cr::System::Rpc::RPC_STATUS
     {% if !flag?(:docs) %}
-    C.RpcStringFreeA(string)
+    Win32cr::LibCBridge.call C.RpcStringFreeA(string), "rpcrt4.dll"
     {% end %}
   end
 
   def rpcStringFreeW(string : Win32cr::Foundation::PWSTR*) : Win32cr::System::Rpc::RPC_STATUS
     {% if !flag?(:docs) %}
-    C.RpcStringFreeW(string)
+    Win32cr::LibCBridge.call C.RpcStringFreeW(string), "rpcrt4.dll"
     {% end %}
   end
 
   def rpcIfInqId(rpc_if_handle : Void*, rpc_if_id : Win32cr::System::Rpc::RPC_IF_ID*) : Win32cr::System::Rpc::RPC_STATUS
     {% if !flag?(:docs) %}
-    C.RpcIfInqId(rpc_if_handle, rpc_if_id)
+    Win32cr::LibCBridge.call C.RpcIfInqId(rpc_if_handle, rpc_if_id), "rpcrt4.dll"
     {% end %}
   end
 
   def rpcNetworkIsProtseqValidA(protseq : Win32cr::Foundation::PSTR) : Win32cr::System::Rpc::RPC_STATUS
     {% if !flag?(:docs) %}
-    C.RpcNetworkIsProtseqValidA(protseq)
+    Win32cr::LibCBridge.call C.RpcNetworkIsProtseqValidA(protseq), "rpcrt4.dll"
     {% end %}
   end
 
   def rpcNetworkIsProtseqValidW(protseq : Win32cr::Foundation::PWSTR) : Win32cr::System::Rpc::RPC_STATUS
     {% if !flag?(:docs) %}
-    C.RpcNetworkIsProtseqValidW(protseq)
+    Win32cr::LibCBridge.call C.RpcNetworkIsProtseqValidW(protseq), "rpcrt4.dll"
     {% end %}
   end
 
   def rpcMgmtInqComTimeout(binding : Void*, timeout : UInt32*) : Win32cr::System::Rpc::RPC_STATUS
     {% if !flag?(:docs) %}
-    C.RpcMgmtInqComTimeout(binding, timeout)
+    Win32cr::LibCBridge.call C.RpcMgmtInqComTimeout(binding, timeout), "rpcrt4.dll"
     {% end %}
   end
 
   def rpcMgmtSetComTimeout(binding : Void*, timeout : UInt32) : Win32cr::System::Rpc::RPC_STATUS
     {% if !flag?(:docs) %}
-    C.RpcMgmtSetComTimeout(binding, timeout)
+    Win32cr::LibCBridge.call C.RpcMgmtSetComTimeout(binding, timeout), "rpcrt4.dll"
     {% end %}
   end
 
   def rpcMgmtSetCancelTimeout(timeout : Int32) : Win32cr::System::Rpc::RPC_STATUS
     {% if !flag?(:docs) %}
-    C.RpcMgmtSetCancelTimeout(timeout)
+    Win32cr::LibCBridge.call C.RpcMgmtSetCancelTimeout(timeout), "rpcrt4.dll"
     {% end %}
   end
 
   def rpcNetworkInqProtseqsA(protseq_vector : Win32cr::System::Rpc::RPC_PROTSEQ_VECTORA**) : Win32cr::System::Rpc::RPC_STATUS
     {% if !flag?(:docs) %}
-    C.RpcNetworkInqProtseqsA(protseq_vector)
+    Win32cr::LibCBridge.call C.RpcNetworkInqProtseqsA(protseq_vector), "rpcrt4.dll"
     {% end %}
   end
 
   def rpcNetworkInqProtseqsW(protseq_vector : Win32cr::System::Rpc::RPC_PROTSEQ_VECTORW**) : Win32cr::System::Rpc::RPC_STATUS
     {% if !flag?(:docs) %}
-    C.RpcNetworkInqProtseqsW(protseq_vector)
+    Win32cr::LibCBridge.call C.RpcNetworkInqProtseqsW(protseq_vector), "rpcrt4.dll"
     {% end %}
   end
 
   def rpcObjectInqType(obj_uuid : LibC::GUID*, type_uuid : LibC::GUID*) : Win32cr::System::Rpc::RPC_STATUS
     {% if !flag?(:docs) %}
-    C.RpcObjectInqType(obj_uuid, type_uuid)
+    Win32cr::LibCBridge.call C.RpcObjectInqType(obj_uuid, type_uuid), "rpcrt4.dll"
     {% end %}
   end
 
   def rpcObjectSetInqFn(inquiry_fn : Win32cr::System::Rpc::RPC_OBJECT_INQ_FN) : Win32cr::System::Rpc::RPC_STATUS
     {% if !flag?(:docs) %}
-    C.RpcObjectSetInqFn(inquiry_fn)
+    Win32cr::LibCBridge.call C.RpcObjectSetInqFn(inquiry_fn), "rpcrt4.dll"
     {% end %}
   end
 
   def rpcObjectSetType(obj_uuid : LibC::GUID*, type_uuid : LibC::GUID*) : Win32cr::System::Rpc::RPC_STATUS
     {% if !flag?(:docs) %}
-    C.RpcObjectSetType(obj_uuid, type_uuid)
+    Win32cr::LibCBridge.call C.RpcObjectSetType(obj_uuid, type_uuid), "rpcrt4.dll"
     {% end %}
   end
 
   def rpcProtseqVectorFreeA(protseq_vector : Win32cr::System::Rpc::RPC_PROTSEQ_VECTORA**) : Win32cr::System::Rpc::RPC_STATUS
     {% if !flag?(:docs) %}
-    C.RpcProtseqVectorFreeA(protseq_vector)
+    Win32cr::LibCBridge.call C.RpcProtseqVectorFreeA(protseq_vector), "rpcrt4.dll"
     {% end %}
   end
 
   def rpcProtseqVectorFreeW(protseq_vector : Win32cr::System::Rpc::RPC_PROTSEQ_VECTORW**) : Win32cr::System::Rpc::RPC_STATUS
     {% if !flag?(:docs) %}
-    C.RpcProtseqVectorFreeW(protseq_vector)
+    Win32cr::LibCBridge.call C.RpcProtseqVectorFreeW(protseq_vector), "rpcrt4.dll"
     {% end %}
   end
 
   def rpcServerInqBindings(binding_vector : Win32cr::System::Rpc::RPC_BINDING_VECTOR**) : Win32cr::System::Rpc::RPC_STATUS
     {% if !flag?(:docs) %}
-    C.RpcServerInqBindings(binding_vector)
+    Win32cr::LibCBridge.call C.RpcServerInqBindings(binding_vector), "rpcrt4.dll"
     {% end %}
   end
 
   def rpcServerInqBindingsEx(security_descriptor : Void*, binding_vector : Win32cr::System::Rpc::RPC_BINDING_VECTOR**) : Win32cr::System::Rpc::RPC_STATUS
     {% if !flag?(:docs) %}
-    C.RpcServerInqBindingsEx(security_descriptor, binding_vector)
+    Win32cr::LibCBridge.call C.RpcServerInqBindingsEx(security_descriptor, binding_vector), "rpcrt4.dll"
     {% end %}
   end
 
   def rpcServerInqIf(if_spec : Void*, mgr_type_uuid : LibC::GUID*, mgr_epv : Void**) : Win32cr::System::Rpc::RPC_STATUS
     {% if !flag?(:docs) %}
-    C.RpcServerInqIf(if_spec, mgr_type_uuid, mgr_epv)
+    Win32cr::LibCBridge.call C.RpcServerInqIf(if_spec, mgr_type_uuid, mgr_epv), "rpcrt4.dll"
     {% end %}
   end
 
   def rpcServerListen(minimum_call_threads : UInt32, max_calls : UInt32, dont_wait : UInt32) : Win32cr::System::Rpc::RPC_STATUS
     {% if !flag?(:docs) %}
-    C.RpcServerListen(minimum_call_threads, max_calls, dont_wait)
+    Win32cr::LibCBridge.call C.RpcServerListen(minimum_call_threads, max_calls, dont_wait), "rpcrt4.dll"
     {% end %}
   end
 
   def rpcServerRegisterIf(if_spec : Void*, mgr_type_uuid : LibC::GUID*, mgr_epv : Void*) : Win32cr::System::Rpc::RPC_STATUS
     {% if !flag?(:docs) %}
-    C.RpcServerRegisterIf(if_spec, mgr_type_uuid, mgr_epv)
+    Win32cr::LibCBridge.call C.RpcServerRegisterIf(if_spec, mgr_type_uuid, mgr_epv), "rpcrt4.dll"
     {% end %}
   end
 
   def rpcServerRegisterIfEx(if_spec : Void*, mgr_type_uuid : LibC::GUID*, mgr_epv : Void*, flags : UInt32, max_calls : UInt32, if_callback : Win32cr::System::Rpc::RPC_IF_CALLBACK_FN) : Win32cr::System::Rpc::RPC_STATUS
     {% if !flag?(:docs) %}
-    C.RpcServerRegisterIfEx(if_spec, mgr_type_uuid, mgr_epv, flags, max_calls, if_callback)
+    Win32cr::LibCBridge.call C.RpcServerRegisterIfEx(if_spec, mgr_type_uuid, mgr_epv, flags, max_calls, if_callback), "rpcrt4.dll"
     {% end %}
   end
 
   def rpcServerRegisterIf2(if_spec : Void*, mgr_type_uuid : LibC::GUID*, mgr_epv : Void*, flags : UInt32, max_calls : UInt32, max_rpc_size : UInt32, if_callback_fn : Win32cr::System::Rpc::RPC_IF_CALLBACK_FN) : Win32cr::System::Rpc::RPC_STATUS
     {% if !flag?(:docs) %}
-    C.RpcServerRegisterIf2(if_spec, mgr_type_uuid, mgr_epv, flags, max_calls, max_rpc_size, if_callback_fn)
+    Win32cr::LibCBridge.call C.RpcServerRegisterIf2(if_spec, mgr_type_uuid, mgr_epv, flags, max_calls, max_rpc_size, if_callback_fn), "rpcrt4.dll"
     {% end %}
   end
 
   def rpcServerRegisterIf3(if_spec : Void*, mgr_type_uuid : LibC::GUID*, mgr_epv : Void*, flags : UInt32, max_calls : UInt32, max_rpc_size : UInt32, if_callback : Win32cr::System::Rpc::RPC_IF_CALLBACK_FN, security_descriptor : Void*) : Win32cr::System::Rpc::RPC_STATUS
     {% if !flag?(:docs) %}
-    C.RpcServerRegisterIf3(if_spec, mgr_type_uuid, mgr_epv, flags, max_calls, max_rpc_size, if_callback, security_descriptor)
+    Win32cr::LibCBridge.call C.RpcServerRegisterIf3(if_spec, mgr_type_uuid, mgr_epv, flags, max_calls, max_rpc_size, if_callback, security_descriptor), "rpcrt4.dll"
     {% end %}
   end
 
   def rpcServerUnregisterIf(if_spec : Void*, mgr_type_uuid : LibC::GUID*, wait_for_calls_to_complete : UInt32) : Win32cr::System::Rpc::RPC_STATUS
     {% if !flag?(:docs) %}
-    C.RpcServerUnregisterIf(if_spec, mgr_type_uuid, wait_for_calls_to_complete)
+    Win32cr::LibCBridge.call C.RpcServerUnregisterIf(if_spec, mgr_type_uuid, wait_for_calls_to_complete), "rpcrt4.dll"
     {% end %}
   end
 
   def rpcServerUnregisterIfEx(if_spec : Void*, mgr_type_uuid : LibC::GUID*, rundown_context_handles : Int32) : Win32cr::System::Rpc::RPC_STATUS
     {% if !flag?(:docs) %}
-    C.RpcServerUnregisterIfEx(if_spec, mgr_type_uuid, rundown_context_handles)
+    Win32cr::LibCBridge.call C.RpcServerUnregisterIfEx(if_spec, mgr_type_uuid, rundown_context_handles), "rpcrt4.dll"
     {% end %}
   end
 
   def rpcServerUseAllProtseqs(max_calls : UInt32, security_descriptor : Void*) : Win32cr::System::Rpc::RPC_STATUS
     {% if !flag?(:docs) %}
-    C.RpcServerUseAllProtseqs(max_calls, security_descriptor)
+    Win32cr::LibCBridge.call C.RpcServerUseAllProtseqs(max_calls, security_descriptor), "rpcrt4.dll"
     {% end %}
   end
 
   def rpcServerUseAllProtseqsEx(max_calls : UInt32, security_descriptor : Void*, policy : Win32cr::System::Rpc::RPC_POLICY*) : Win32cr::System::Rpc::RPC_STATUS
     {% if !flag?(:docs) %}
-    C.RpcServerUseAllProtseqsEx(max_calls, security_descriptor, policy)
+    Win32cr::LibCBridge.call C.RpcServerUseAllProtseqsEx(max_calls, security_descriptor, policy), "rpcrt4.dll"
     {% end %}
   end
 
   def rpcServerUseAllProtseqsIf(max_calls : UInt32, if_spec : Void*, security_descriptor : Void*) : Win32cr::System::Rpc::RPC_STATUS
     {% if !flag?(:docs) %}
-    C.RpcServerUseAllProtseqsIf(max_calls, if_spec, security_descriptor)
+    Win32cr::LibCBridge.call C.RpcServerUseAllProtseqsIf(max_calls, if_spec, security_descriptor), "rpcrt4.dll"
     {% end %}
   end
 
   def rpcServerUseAllProtseqsIfEx(max_calls : UInt32, if_spec : Void*, security_descriptor : Void*, policy : Win32cr::System::Rpc::RPC_POLICY*) : Win32cr::System::Rpc::RPC_STATUS
     {% if !flag?(:docs) %}
-    C.RpcServerUseAllProtseqsIfEx(max_calls, if_spec, security_descriptor, policy)
+    Win32cr::LibCBridge.call C.RpcServerUseAllProtseqsIfEx(max_calls, if_spec, security_descriptor, policy), "rpcrt4.dll"
     {% end %}
   end
 
   def rpcServerUseProtseqA(protseq : Win32cr::Foundation::PSTR, max_calls : UInt32, security_descriptor : Void*) : Win32cr::System::Rpc::RPC_STATUS
     {% if !flag?(:docs) %}
-    C.RpcServerUseProtseqA(protseq, max_calls, security_descriptor)
+    Win32cr::LibCBridge.call C.RpcServerUseProtseqA(protseq, max_calls, security_descriptor), "rpcrt4.dll"
     {% end %}
   end
 
   def rpcServerUseProtseqExA(protseq : Win32cr::Foundation::PSTR, max_calls : UInt32, security_descriptor : Void*, policy : Win32cr::System::Rpc::RPC_POLICY*) : Win32cr::System::Rpc::RPC_STATUS
     {% if !flag?(:docs) %}
-    C.RpcServerUseProtseqExA(protseq, max_calls, security_descriptor, policy)
+    Win32cr::LibCBridge.call C.RpcServerUseProtseqExA(protseq, max_calls, security_descriptor, policy), "rpcrt4.dll"
     {% end %}
   end
 
   def rpcServerUseProtseqW(protseq : Win32cr::Foundation::PWSTR, max_calls : UInt32, security_descriptor : Void*) : Win32cr::System::Rpc::RPC_STATUS
     {% if !flag?(:docs) %}
-    C.RpcServerUseProtseqW(protseq, max_calls, security_descriptor)
+    Win32cr::LibCBridge.call C.RpcServerUseProtseqW(protseq, max_calls, security_descriptor), "rpcrt4.dll"
     {% end %}
   end
 
   def rpcServerUseProtseqExW(protseq : Win32cr::Foundation::PWSTR, max_calls : UInt32, security_descriptor : Void*, policy : Win32cr::System::Rpc::RPC_POLICY*) : Win32cr::System::Rpc::RPC_STATUS
     {% if !flag?(:docs) %}
-    C.RpcServerUseProtseqExW(protseq, max_calls, security_descriptor, policy)
+    Win32cr::LibCBridge.call C.RpcServerUseProtseqExW(protseq, max_calls, security_descriptor, policy), "rpcrt4.dll"
     {% end %}
   end
 
   def rpcServerUseProtseqEpA(protseq : Win32cr::Foundation::PSTR, max_calls : UInt32, endpoint : Win32cr::Foundation::PSTR, security_descriptor : Void*) : Win32cr::System::Rpc::RPC_STATUS
     {% if !flag?(:docs) %}
-    C.RpcServerUseProtseqEpA(protseq, max_calls, endpoint, security_descriptor)
+    Win32cr::LibCBridge.call C.RpcServerUseProtseqEpA(protseq, max_calls, endpoint, security_descriptor), "rpcrt4.dll"
     {% end %}
   end
 
   def rpcServerUseProtseqEpExA(protseq : Win32cr::Foundation::PSTR, max_calls : UInt32, endpoint : Win32cr::Foundation::PSTR, security_descriptor : Void*, policy : Win32cr::System::Rpc::RPC_POLICY*) : Win32cr::System::Rpc::RPC_STATUS
     {% if !flag?(:docs) %}
-    C.RpcServerUseProtseqEpExA(protseq, max_calls, endpoint, security_descriptor, policy)
+    Win32cr::LibCBridge.call C.RpcServerUseProtseqEpExA(protseq, max_calls, endpoint, security_descriptor, policy), "rpcrt4.dll"
     {% end %}
   end
 
   def rpcServerUseProtseqEpW(protseq : Win32cr::Foundation::PWSTR, max_calls : UInt32, endpoint : Win32cr::Foundation::PWSTR, security_descriptor : Void*) : Win32cr::System::Rpc::RPC_STATUS
     {% if !flag?(:docs) %}
-    C.RpcServerUseProtseqEpW(protseq, max_calls, endpoint, security_descriptor)
+    Win32cr::LibCBridge.call C.RpcServerUseProtseqEpW(protseq, max_calls, endpoint, security_descriptor), "rpcrt4.dll"
     {% end %}
   end
 
   def rpcServerUseProtseqEpExW(protseq : Win32cr::Foundation::PWSTR, max_calls : UInt32, endpoint : Win32cr::Foundation::PWSTR, security_descriptor : Void*, policy : Win32cr::System::Rpc::RPC_POLICY*) : Win32cr::System::Rpc::RPC_STATUS
     {% if !flag?(:docs) %}
-    C.RpcServerUseProtseqEpExW(protseq, max_calls, endpoint, security_descriptor, policy)
+    Win32cr::LibCBridge.call C.RpcServerUseProtseqEpExW(protseq, max_calls, endpoint, security_descriptor, policy), "rpcrt4.dll"
     {% end %}
   end
 
   def rpcServerUseProtseqIfA(protseq : Win32cr::Foundation::PSTR, max_calls : UInt32, if_spec : Void*, security_descriptor : Void*) : Win32cr::System::Rpc::RPC_STATUS
     {% if !flag?(:docs) %}
-    C.RpcServerUseProtseqIfA(protseq, max_calls, if_spec, security_descriptor)
+    Win32cr::LibCBridge.call C.RpcServerUseProtseqIfA(protseq, max_calls, if_spec, security_descriptor), "rpcrt4.dll"
     {% end %}
   end
 
   def rpcServerUseProtseqIfExA(protseq : Win32cr::Foundation::PSTR, max_calls : UInt32, if_spec : Void*, security_descriptor : Void*, policy : Win32cr::System::Rpc::RPC_POLICY*) : Win32cr::System::Rpc::RPC_STATUS
     {% if !flag?(:docs) %}
-    C.RpcServerUseProtseqIfExA(protseq, max_calls, if_spec, security_descriptor, policy)
+    Win32cr::LibCBridge.call C.RpcServerUseProtseqIfExA(protseq, max_calls, if_spec, security_descriptor, policy), "rpcrt4.dll"
     {% end %}
   end
 
   def rpcServerUseProtseqIfW(protseq : Win32cr::Foundation::PWSTR, max_calls : UInt32, if_spec : Void*, security_descriptor : Void*) : Win32cr::System::Rpc::RPC_STATUS
     {% if !flag?(:docs) %}
-    C.RpcServerUseProtseqIfW(protseq, max_calls, if_spec, security_descriptor)
+    Win32cr::LibCBridge.call C.RpcServerUseProtseqIfW(protseq, max_calls, if_spec, security_descriptor), "rpcrt4.dll"
     {% end %}
   end
 
   def rpcServerUseProtseqIfExW(protseq : Win32cr::Foundation::PWSTR, max_calls : UInt32, if_spec : Void*, security_descriptor : Void*, policy : Win32cr::System::Rpc::RPC_POLICY*) : Win32cr::System::Rpc::RPC_STATUS
     {% if !flag?(:docs) %}
-    C.RpcServerUseProtseqIfExW(protseq, max_calls, if_spec, security_descriptor, policy)
+    Win32cr::LibCBridge.call C.RpcServerUseProtseqIfExW(protseq, max_calls, if_spec, security_descriptor, policy), "rpcrt4.dll"
     {% end %}
   end
 
   def rpcServerYield : Void
     {% if !flag?(:docs) %}
-    C.RpcServerYield
+    Win32cr::LibCBridge.call C.RpcServerYield, "rpcrt4.dll"
     {% end %}
   end
 
   def rpcMgmtStatsVectorFree(stats_vector : Win32cr::System::Rpc::RPC_STATS_VECTOR**) : Win32cr::System::Rpc::RPC_STATUS
     {% if !flag?(:docs) %}
-    C.RpcMgmtStatsVectorFree(stats_vector)
+    Win32cr::LibCBridge.call C.RpcMgmtStatsVectorFree(stats_vector), "rpcrt4.dll"
     {% end %}
   end
 
   def rpcMgmtInqStats(binding : Void*, statistics : Win32cr::System::Rpc::RPC_STATS_VECTOR**) : Win32cr::System::Rpc::RPC_STATUS
     {% if !flag?(:docs) %}
-    C.RpcMgmtInqStats(binding, statistics)
+    Win32cr::LibCBridge.call C.RpcMgmtInqStats(binding, statistics), "rpcrt4.dll"
     {% end %}
   end
 
   def rpcMgmtIsServerListening(binding : Void*) : Win32cr::System::Rpc::RPC_STATUS
     {% if !flag?(:docs) %}
-    C.RpcMgmtIsServerListening(binding)
+    Win32cr::LibCBridge.call C.RpcMgmtIsServerListening(binding), "rpcrt4.dll"
     {% end %}
   end
 
   def rpcMgmtStopServerListening(binding : Void*) : Win32cr::System::Rpc::RPC_STATUS
     {% if !flag?(:docs) %}
-    C.RpcMgmtStopServerListening(binding)
+    Win32cr::LibCBridge.call C.RpcMgmtStopServerListening(binding), "rpcrt4.dll"
     {% end %}
   end
 
   def rpcMgmtWaitServerListen : Win32cr::System::Rpc::RPC_STATUS
     {% if !flag?(:docs) %}
-    C.RpcMgmtWaitServerListen
+    Win32cr::LibCBridge.call C.RpcMgmtWaitServerListen, "rpcrt4.dll"
     {% end %}
   end
 
   def rpcMgmtSetServerStackSize(thread_stack_size : UInt32) : Win32cr::System::Rpc::RPC_STATUS
     {% if !flag?(:docs) %}
-    C.RpcMgmtSetServerStackSize(thread_stack_size)
+    Win32cr::LibCBridge.call C.RpcMgmtSetServerStackSize(thread_stack_size), "rpcrt4.dll"
     {% end %}
   end
 
   def rpcSsDontSerializeContext : Void
     {% if !flag?(:docs) %}
-    C.RpcSsDontSerializeContext
+    Win32cr::LibCBridge.call C.RpcSsDontSerializeContext, "rpcrt4.dll"
     {% end %}
   end
 
   def rpcMgmtEnableIdleCleanup : Win32cr::System::Rpc::RPC_STATUS
     {% if !flag?(:docs) %}
-    C.RpcMgmtEnableIdleCleanup
+    Win32cr::LibCBridge.call C.RpcMgmtEnableIdleCleanup, "rpcrt4.dll"
     {% end %}
   end
 
   def rpcMgmtInqIfIds(binding : Void*, if_id_vector : Win32cr::System::Rpc::RPC_IF_ID_VECTOR**) : Win32cr::System::Rpc::RPC_STATUS
     {% if !flag?(:docs) %}
-    C.RpcMgmtInqIfIds(binding, if_id_vector)
+    Win32cr::LibCBridge.call C.RpcMgmtInqIfIds(binding, if_id_vector), "rpcrt4.dll"
     {% end %}
   end
 
   def rpcIfIdVectorFree(if_id_vector : Win32cr::System::Rpc::RPC_IF_ID_VECTOR**) : Win32cr::System::Rpc::RPC_STATUS
     {% if !flag?(:docs) %}
-    C.RpcIfIdVectorFree(if_id_vector)
+    Win32cr::LibCBridge.call C.RpcIfIdVectorFree(if_id_vector), "rpcns4.dll"
     {% end %}
   end
 
   def rpcMgmtInqServerPrincNameA(binding : Void*, authn_svc : UInt32, server_princ_name : Win32cr::Foundation::PSTR*) : Win32cr::System::Rpc::RPC_STATUS
     {% if !flag?(:docs) %}
-    C.RpcMgmtInqServerPrincNameA(binding, authn_svc, server_princ_name)
+    Win32cr::LibCBridge.call C.RpcMgmtInqServerPrincNameA(binding, authn_svc, server_princ_name), "rpcrt4.dll"
     {% end %}
   end
 
   def rpcMgmtInqServerPrincNameW(binding : Void*, authn_svc : UInt32, server_princ_name : Win32cr::Foundation::PWSTR*) : Win32cr::System::Rpc::RPC_STATUS
     {% if !flag?(:docs) %}
-    C.RpcMgmtInqServerPrincNameW(binding, authn_svc, server_princ_name)
+    Win32cr::LibCBridge.call C.RpcMgmtInqServerPrincNameW(binding, authn_svc, server_princ_name), "rpcrt4.dll"
     {% end %}
   end
 
   def rpcServerInqDefaultPrincNameA(authn_svc : UInt32, princ_name : Win32cr::Foundation::PSTR*) : Win32cr::System::Rpc::RPC_STATUS
     {% if !flag?(:docs) %}
-    C.RpcServerInqDefaultPrincNameA(authn_svc, princ_name)
+    Win32cr::LibCBridge.call C.RpcServerInqDefaultPrincNameA(authn_svc, princ_name), "rpcrt4.dll"
     {% end %}
   end
 
   def rpcServerInqDefaultPrincNameW(authn_svc : UInt32, princ_name : Win32cr::Foundation::PWSTR*) : Win32cr::System::Rpc::RPC_STATUS
     {% if !flag?(:docs) %}
-    C.RpcServerInqDefaultPrincNameW(authn_svc, princ_name)
+    Win32cr::LibCBridge.call C.RpcServerInqDefaultPrincNameW(authn_svc, princ_name), "rpcrt4.dll"
     {% end %}
   end
 
   def rpcEpResolveBinding(binding : Void*, if_spec : Void*) : Win32cr::System::Rpc::RPC_STATUS
     {% if !flag?(:docs) %}
-    C.RpcEpResolveBinding(binding, if_spec)
+    Win32cr::LibCBridge.call C.RpcEpResolveBinding(binding, if_spec), "rpcrt4.dll"
     {% end %}
   end
 
   def rpcNsBindingInqEntryNameA(binding : Void*, entry_name_syntax : UInt32, entry_name : Win32cr::Foundation::PSTR*) : Win32cr::System::Rpc::RPC_STATUS
     {% if !flag?(:docs) %}
-    C.RpcNsBindingInqEntryNameA(binding, entry_name_syntax, entry_name)
+    Win32cr::LibCBridge.call C.RpcNsBindingInqEntryNameA(binding, entry_name_syntax, entry_name), "rpcrt4.dll"
     {% end %}
   end
 
   def rpcNsBindingInqEntryNameW(binding : Void*, entry_name_syntax : UInt32, entry_name : Win32cr::Foundation::PWSTR*) : Win32cr::System::Rpc::RPC_STATUS
     {% if !flag?(:docs) %}
-    C.RpcNsBindingInqEntryNameW(binding, entry_name_syntax, entry_name)
+    Win32cr::LibCBridge.call C.RpcNsBindingInqEntryNameW(binding, entry_name_syntax, entry_name), "rpcrt4.dll"
     {% end %}
   end
 
   def rpcBindingCreateA(template : Win32cr::System::Rpc::RPC_BINDING_HANDLE_TEMPLATE_V1_A*, security : Win32cr::System::Rpc::RPC_BINDING_HANDLE_SECURITY_V1_A*, options : Win32cr::System::Rpc::RPC_BINDING_HANDLE_OPTIONS_V1*, binding : Void**) : Win32cr::System::Rpc::RPC_STATUS
     {% if !flag?(:docs) %}
-    C.RpcBindingCreateA(template, security, options, binding)
+    Win32cr::LibCBridge.call C.RpcBindingCreateA(template, security, options, binding), "rpcrt4.dll"
     {% end %}
   end
 
   def rpcBindingCreateW(template : Win32cr::System::Rpc::RPC_BINDING_HANDLE_TEMPLATE_V1_W*, security : Win32cr::System::Rpc::RPC_BINDING_HANDLE_SECURITY_V1_W*, options : Win32cr::System::Rpc::RPC_BINDING_HANDLE_OPTIONS_V1*, binding : Void**) : Win32cr::System::Rpc::RPC_STATUS
     {% if !flag?(:docs) %}
-    C.RpcBindingCreateW(template, security, options, binding)
+    Win32cr::LibCBridge.call C.RpcBindingCreateW(template, security, options, binding), "rpcrt4.dll"
     {% end %}
   end
 
   def rpcServerInqBindingHandle(binding : Void**) : Win32cr::System::Rpc::RPC_STATUS
     {% if !flag?(:docs) %}
-    C.RpcServerInqBindingHandle(binding)
+    Win32cr::LibCBridge.call C.RpcServerInqBindingHandle(binding), "rpcrt4.dll"
     {% end %}
   end
 
   def rpcImpersonateClient(binding_handle : Void*) : Win32cr::System::Rpc::RPC_STATUS
     {% if !flag?(:docs) %}
-    C.RpcImpersonateClient(binding_handle)
+    Win32cr::LibCBridge.call C.RpcImpersonateClient(binding_handle), "rpcrt4.dll"
     {% end %}
   end
 
   def rpcImpersonateClient2(binding_handle : Void*) : Win32cr::System::Rpc::RPC_STATUS
     {% if !flag?(:docs) %}
-    C.RpcImpersonateClient2(binding_handle)
+    Win32cr::LibCBridge.call C.RpcImpersonateClient2(binding_handle), "rpcrt4.dll"
     {% end %}
   end
 
   def rpcRevertToSelfEx(binding_handle : Void*) : Win32cr::System::Rpc::RPC_STATUS
     {% if !flag?(:docs) %}
-    C.RpcRevertToSelfEx(binding_handle)
+    Win32cr::LibCBridge.call C.RpcRevertToSelfEx(binding_handle), "rpcrt4.dll"
     {% end %}
   end
 
   def rpcRevertToSelf : Win32cr::System::Rpc::RPC_STATUS
     {% if !flag?(:docs) %}
-    C.RpcRevertToSelf
+    Win32cr::LibCBridge.call C.RpcRevertToSelf, "rpcrt4.dll"
     {% end %}
   end
 
   def rpcImpersonateClientContainer(binding_handle : Void*) : Win32cr::System::Rpc::RPC_STATUS
     {% if !flag?(:docs) %}
-    C.RpcImpersonateClientContainer(binding_handle)
+    Win32cr::LibCBridge.call C.RpcImpersonateClientContainer(binding_handle), "rpcrt4.dll"
     {% end %}
   end
 
   def rpcRevertContainerImpersonation : Win32cr::System::Rpc::RPC_STATUS
     {% if !flag?(:docs) %}
-    C.RpcRevertContainerImpersonation
+    Win32cr::LibCBridge.call C.RpcRevertContainerImpersonation, "rpcrt4.dll"
     {% end %}
   end
 
   def rpcBindingInqAuthClientA(client_binding : Void*, privs : Void**, server_princ_name : Win32cr::Foundation::PSTR*, authn_level : UInt32*, authn_svc : UInt32*, authz_svc : UInt32*) : Win32cr::System::Rpc::RPC_STATUS
     {% if !flag?(:docs) %}
-    C.RpcBindingInqAuthClientA(client_binding, privs, server_princ_name, authn_level, authn_svc, authz_svc)
+    Win32cr::LibCBridge.call C.RpcBindingInqAuthClientA(client_binding, privs, server_princ_name, authn_level, authn_svc, authz_svc), "rpcrt4.dll"
     {% end %}
   end
 
   def rpcBindingInqAuthClientW(client_binding : Void*, privs : Void**, server_princ_name : Win32cr::Foundation::PWSTR*, authn_level : UInt32*, authn_svc : UInt32*, authz_svc : UInt32*) : Win32cr::System::Rpc::RPC_STATUS
     {% if !flag?(:docs) %}
-    C.RpcBindingInqAuthClientW(client_binding, privs, server_princ_name, authn_level, authn_svc, authz_svc)
+    Win32cr::LibCBridge.call C.RpcBindingInqAuthClientW(client_binding, privs, server_princ_name, authn_level, authn_svc, authz_svc), "rpcrt4.dll"
     {% end %}
   end
 
   def rpcBindingInqAuthClientExA(client_binding : Void*, privs : Void**, server_princ_name : Win32cr::Foundation::PSTR*, authn_level : UInt32*, authn_svc : UInt32*, authz_svc : UInt32*, flags : UInt32) : Win32cr::System::Rpc::RPC_STATUS
     {% if !flag?(:docs) %}
-    C.RpcBindingInqAuthClientExA(client_binding, privs, server_princ_name, authn_level, authn_svc, authz_svc, flags)
+    Win32cr::LibCBridge.call C.RpcBindingInqAuthClientExA(client_binding, privs, server_princ_name, authn_level, authn_svc, authz_svc, flags), "rpcrt4.dll"
     {% end %}
   end
 
   def rpcBindingInqAuthClientExW(client_binding : Void*, privs : Void**, server_princ_name : Win32cr::Foundation::PWSTR*, authn_level : UInt32*, authn_svc : UInt32*, authz_svc : UInt32*, flags : UInt32) : Win32cr::System::Rpc::RPC_STATUS
     {% if !flag?(:docs) %}
-    C.RpcBindingInqAuthClientExW(client_binding, privs, server_princ_name, authn_level, authn_svc, authz_svc, flags)
+    Win32cr::LibCBridge.call C.RpcBindingInqAuthClientExW(client_binding, privs, server_princ_name, authn_level, authn_svc, authz_svc, flags), "rpcrt4.dll"
     {% end %}
   end
 
   def rpcBindingInqAuthInfoA(binding : Void*, server_princ_name : Win32cr::Foundation::PSTR*, authn_level : UInt32*, authn_svc : UInt32*, auth_identity : Void**, authz_svc : UInt32*) : Win32cr::System::Rpc::RPC_STATUS
     {% if !flag?(:docs) %}
-    C.RpcBindingInqAuthInfoA(binding, server_princ_name, authn_level, authn_svc, auth_identity, authz_svc)
+    Win32cr::LibCBridge.call C.RpcBindingInqAuthInfoA(binding, server_princ_name, authn_level, authn_svc, auth_identity, authz_svc), "rpcrt4.dll"
     {% end %}
   end
 
   def rpcBindingInqAuthInfoW(binding : Void*, server_princ_name : Win32cr::Foundation::PWSTR*, authn_level : UInt32*, authn_svc : UInt32*, auth_identity : Void**, authz_svc : UInt32*) : Win32cr::System::Rpc::RPC_STATUS
     {% if !flag?(:docs) %}
-    C.RpcBindingInqAuthInfoW(binding, server_princ_name, authn_level, authn_svc, auth_identity, authz_svc)
+    Win32cr::LibCBridge.call C.RpcBindingInqAuthInfoW(binding, server_princ_name, authn_level, authn_svc, auth_identity, authz_svc), "rpcrt4.dll"
     {% end %}
   end
 
   def rpcBindingSetAuthInfoA(binding : Void*, server_princ_name : Win32cr::Foundation::PSTR, authn_level : UInt32, authn_svc : UInt32, auth_identity : Void*, authz_svc : UInt32) : Win32cr::System::Rpc::RPC_STATUS
     {% if !flag?(:docs) %}
-    C.RpcBindingSetAuthInfoA(binding, server_princ_name, authn_level, authn_svc, auth_identity, authz_svc)
+    Win32cr::LibCBridge.call C.RpcBindingSetAuthInfoA(binding, server_princ_name, authn_level, authn_svc, auth_identity, authz_svc), "rpcrt4.dll"
     {% end %}
   end
 
   def rpcBindingSetAuthInfoExA(binding : Void*, server_princ_name : Win32cr::Foundation::PSTR, authn_level : UInt32, authn_svc : UInt32, auth_identity : Void*, authz_svc : UInt32, security_qos : Win32cr::System::Rpc::RPC_SECURITY_QOS*) : Win32cr::System::Rpc::RPC_STATUS
     {% if !flag?(:docs) %}
-    C.RpcBindingSetAuthInfoExA(binding, server_princ_name, authn_level, authn_svc, auth_identity, authz_svc, security_qos)
+    Win32cr::LibCBridge.call C.RpcBindingSetAuthInfoExA(binding, server_princ_name, authn_level, authn_svc, auth_identity, authz_svc, security_qos), "rpcrt4.dll"
     {% end %}
   end
 
   def rpcBindingSetAuthInfoW(binding : Void*, server_princ_name : Win32cr::Foundation::PWSTR, authn_level : UInt32, authn_svc : UInt32, auth_identity : Void*, authz_svc : UInt32) : Win32cr::System::Rpc::RPC_STATUS
     {% if !flag?(:docs) %}
-    C.RpcBindingSetAuthInfoW(binding, server_princ_name, authn_level, authn_svc, auth_identity, authz_svc)
+    Win32cr::LibCBridge.call C.RpcBindingSetAuthInfoW(binding, server_princ_name, authn_level, authn_svc, auth_identity, authz_svc), "rpcrt4.dll"
     {% end %}
   end
 
   def rpcBindingSetAuthInfoExW(binding : Void*, server_princ_name : Win32cr::Foundation::PWSTR, authn_level : UInt32, authn_svc : UInt32, auth_identity : Void*, authz_svc : UInt32, security_qos : Win32cr::System::Rpc::RPC_SECURITY_QOS*) : Win32cr::System::Rpc::RPC_STATUS
     {% if !flag?(:docs) %}
-    C.RpcBindingSetAuthInfoExW(binding, server_princ_name, authn_level, authn_svc, auth_identity, authz_svc, security_qos)
+    Win32cr::LibCBridge.call C.RpcBindingSetAuthInfoExW(binding, server_princ_name, authn_level, authn_svc, auth_identity, authz_svc, security_qos), "rpcrt4.dll"
     {% end %}
   end
 
   def rpcBindingInqAuthInfoExA(binding : Void*, server_princ_name : Win32cr::Foundation::PSTR*, authn_level : UInt32*, authn_svc : UInt32*, auth_identity : Void**, authz_svc : UInt32*, rpc_qos_version : UInt32, security_qos : Win32cr::System::Rpc::RPC_SECURITY_QOS*) : Win32cr::System::Rpc::RPC_STATUS
     {% if !flag?(:docs) %}
-    C.RpcBindingInqAuthInfoExA(binding, server_princ_name, authn_level, authn_svc, auth_identity, authz_svc, rpc_qos_version, security_qos)
+    Win32cr::LibCBridge.call C.RpcBindingInqAuthInfoExA(binding, server_princ_name, authn_level, authn_svc, auth_identity, authz_svc, rpc_qos_version, security_qos), "rpcrt4.dll"
     {% end %}
   end
 
   def rpcBindingInqAuthInfoExW(binding : Void*, server_princ_name : Win32cr::Foundation::PWSTR*, authn_level : UInt32*, authn_svc : UInt32*, auth_identity : Void**, authz_svc : UInt32*, rpc_qos_version : UInt32, security_qos : Win32cr::System::Rpc::RPC_SECURITY_QOS*) : Win32cr::System::Rpc::RPC_STATUS
     {% if !flag?(:docs) %}
-    C.RpcBindingInqAuthInfoExW(binding, server_princ_name, authn_level, authn_svc, auth_identity, authz_svc, rpc_qos_version, security_qos)
+    Win32cr::LibCBridge.call C.RpcBindingInqAuthInfoExW(binding, server_princ_name, authn_level, authn_svc, auth_identity, authz_svc, rpc_qos_version, security_qos), "rpcrt4.dll"
     {% end %}
   end
 
   def rpcServerCompleteSecurityCallback(binding_handle : Void*, status : Win32cr::System::Rpc::RPC_STATUS) : Win32cr::System::Rpc::RPC_STATUS
     {% if !flag?(:docs) %}
-    C.RpcServerCompleteSecurityCallback(binding_handle, status)
+    Win32cr::LibCBridge.call C.RpcServerCompleteSecurityCallback(binding_handle, status), "rpcrt4.dll"
     {% end %}
   end
 
   def rpcServerRegisterAuthInfoA(server_princ_name : Win32cr::Foundation::PSTR, authn_svc : UInt32, get_key_fn : Win32cr::System::Rpc::RPC_AUTH_KEY_RETRIEVAL_FN, arg : Void*) : Win32cr::System::Rpc::RPC_STATUS
     {% if !flag?(:docs) %}
-    C.RpcServerRegisterAuthInfoA(server_princ_name, authn_svc, get_key_fn, arg)
+    Win32cr::LibCBridge.call C.RpcServerRegisterAuthInfoA(server_princ_name, authn_svc, get_key_fn, arg), "rpcrt4.dll"
     {% end %}
   end
 
   def rpcServerRegisterAuthInfoW(server_princ_name : Win32cr::Foundation::PWSTR, authn_svc : UInt32, get_key_fn : Win32cr::System::Rpc::RPC_AUTH_KEY_RETRIEVAL_FN, arg : Void*) : Win32cr::System::Rpc::RPC_STATUS
     {% if !flag?(:docs) %}
-    C.RpcServerRegisterAuthInfoW(server_princ_name, authn_svc, get_key_fn, arg)
+    Win32cr::LibCBridge.call C.RpcServerRegisterAuthInfoW(server_princ_name, authn_svc, get_key_fn, arg), "rpcrt4.dll"
     {% end %}
   end
 
   def rpcBindingServerFromClient(client_binding : Void*, server_binding : Void**) : Win32cr::System::Rpc::RPC_STATUS
     {% if !flag?(:docs) %}
-    C.RpcBindingServerFromClient(client_binding, server_binding)
+    Win32cr::LibCBridge.call C.RpcBindingServerFromClient(client_binding, server_binding), "rpcrt4.dll"
     {% end %}
   end
 
   def rpcRaiseException(exception : Win32cr::System::Rpc::RPC_STATUS) : Void
     {% if !flag?(:docs) %}
-    C.RpcRaiseException(exception)
+    Win32cr::LibCBridge.call C.RpcRaiseException(exception), "rpcrt4.dll"
     {% end %}
   end
 
   def rpcTestCancel : Win32cr::System::Rpc::RPC_STATUS
     {% if !flag?(:docs) %}
-    C.RpcTestCancel
+    Win32cr::LibCBridge.call C.RpcTestCancel, "rpcrt4.dll"
     {% end %}
   end
 
   def rpcServerTestCancel(binding_handle : Void*) : Win32cr::System::Rpc::RPC_STATUS
     {% if !flag?(:docs) %}
-    C.RpcServerTestCancel(binding_handle)
+    Win32cr::LibCBridge.call C.RpcServerTestCancel(binding_handle), "rpcrt4.dll"
     {% end %}
   end
 
   def rpcCancelThread(thread : Void*) : Win32cr::System::Rpc::RPC_STATUS
     {% if !flag?(:docs) %}
-    C.RpcCancelThread(thread)
+    Win32cr::LibCBridge.call C.RpcCancelThread(thread), "rpcrt4.dll"
     {% end %}
   end
 
   def rpcCancelThreadEx(thread : Void*, timeout : Int32) : Win32cr::System::Rpc::RPC_STATUS
     {% if !flag?(:docs) %}
-    C.RpcCancelThreadEx(thread, timeout)
+    Win32cr::LibCBridge.call C.RpcCancelThreadEx(thread, timeout), "rpcrt4.dll"
     {% end %}
   end
 
   def uuidCreate(uuid : LibC::GUID*) : Win32cr::System::Rpc::RPC_STATUS
     {% if !flag?(:docs) %}
-    C.UuidCreate(uuid)
+    Win32cr::LibCBridge.call C.UuidCreate(uuid), "rpcrt4.dll"
     {% end %}
   end
 
   def uuidCreateSequential(uuid : LibC::GUID*) : Win32cr::System::Rpc::RPC_STATUS
     {% if !flag?(:docs) %}
-    C.UuidCreateSequential(uuid)
+    Win32cr::LibCBridge.call C.UuidCreateSequential(uuid), "rpcrt4.dll"
     {% end %}
   end
 
   def uuidToStringA(uuid : LibC::GUID*, string_uuid : Win32cr::Foundation::PSTR*) : Win32cr::System::Rpc::RPC_STATUS
     {% if !flag?(:docs) %}
-    C.UuidToStringA(uuid, string_uuid)
+    Win32cr::LibCBridge.call C.UuidToStringA(uuid, string_uuid), "rpcrt4.dll"
     {% end %}
   end
 
   def uuidFromStringA(string_uuid : Win32cr::Foundation::PSTR, uuid : LibC::GUID*) : Win32cr::System::Rpc::RPC_STATUS
     {% if !flag?(:docs) %}
-    C.UuidFromStringA(string_uuid, uuid)
+    Win32cr::LibCBridge.call C.UuidFromStringA(string_uuid, uuid), "rpcrt4.dll"
     {% end %}
   end
 
   def uuidToStringW(uuid : LibC::GUID*, string_uuid : Win32cr::Foundation::PWSTR*) : Win32cr::System::Rpc::RPC_STATUS
     {% if !flag?(:docs) %}
-    C.UuidToStringW(uuid, string_uuid)
+    Win32cr::LibCBridge.call C.UuidToStringW(uuid, string_uuid), "rpcrt4.dll"
     {% end %}
   end
 
   def uuidFromStringW(string_uuid : Win32cr::Foundation::PWSTR, uuid : LibC::GUID*) : Win32cr::System::Rpc::RPC_STATUS
     {% if !flag?(:docs) %}
-    C.UuidFromStringW(string_uuid, uuid)
+    Win32cr::LibCBridge.call C.UuidFromStringW(string_uuid, uuid), "rpcrt4.dll"
     {% end %}
   end
 
   def uuidCompare(uuid1 : LibC::GUID*, uuid2 : LibC::GUID*, status : Win32cr::System::Rpc::RPC_STATUS*) : Int32
     {% if !flag?(:docs) %}
-    C.UuidCompare(uuid1, uuid2, status)
+    Win32cr::LibCBridge.call C.UuidCompare(uuid1, uuid2, status), "rpcrt4.dll"
     {% end %}
   end
 
   def uuidCreateNil(nil_uuid : LibC::GUID*) : Win32cr::System::Rpc::RPC_STATUS
     {% if !flag?(:docs) %}
-    C.UuidCreateNil(nil_uuid)
+    Win32cr::LibCBridge.call C.UuidCreateNil(nil_uuid), "rpcrt4.dll"
     {% end %}
   end
 
   def uuidEqual(uuid1 : LibC::GUID*, uuid2 : LibC::GUID*, status : Win32cr::System::Rpc::RPC_STATUS*) : Int32
     {% if !flag?(:docs) %}
-    C.UuidEqual(uuid1, uuid2, status)
+    Win32cr::LibCBridge.call C.UuidEqual(uuid1, uuid2, status), "rpcrt4.dll"
     {% end %}
   end
 
   def uuidHash(uuid : LibC::GUID*, status : Win32cr::System::Rpc::RPC_STATUS*) : UInt16
     {% if !flag?(:docs) %}
-    C.UuidHash(uuid, status)
+    Win32cr::LibCBridge.call C.UuidHash(uuid, status), "rpcrt4.dll"
     {% end %}
   end
 
   def uuidIsNil(uuid : LibC::GUID*, status : Win32cr::System::Rpc::RPC_STATUS*) : Int32
     {% if !flag?(:docs) %}
-    C.UuidIsNil(uuid, status)
+    Win32cr::LibCBridge.call C.UuidIsNil(uuid, status), "rpcrt4.dll"
     {% end %}
   end
 
   def rpcEpRegisterNoReplaceA(if_spec : Void*, binding_vector : Win32cr::System::Rpc::RPC_BINDING_VECTOR*, uuid_vector : Win32cr::System::Rpc::UUID_VECTOR*, annotation__ : Win32cr::Foundation::PSTR) : Win32cr::System::Rpc::RPC_STATUS
     {% if !flag?(:docs) %}
-    C.RpcEpRegisterNoReplaceA(if_spec, binding_vector, uuid_vector, annotation__)
+    Win32cr::LibCBridge.call C.RpcEpRegisterNoReplaceA(if_spec, binding_vector, uuid_vector, annotation__), "rpcrt4.dll"
     {% end %}
   end
 
   def rpcEpRegisterNoReplaceW(if_spec : Void*, binding_vector : Win32cr::System::Rpc::RPC_BINDING_VECTOR*, uuid_vector : Win32cr::System::Rpc::UUID_VECTOR*, annotation__ : Win32cr::Foundation::PWSTR) : Win32cr::System::Rpc::RPC_STATUS
     {% if !flag?(:docs) %}
-    C.RpcEpRegisterNoReplaceW(if_spec, binding_vector, uuid_vector, annotation__)
+    Win32cr::LibCBridge.call C.RpcEpRegisterNoReplaceW(if_spec, binding_vector, uuid_vector, annotation__), "rpcrt4.dll"
     {% end %}
   end
 
   def rpcEpRegisterA(if_spec : Void*, binding_vector : Win32cr::System::Rpc::RPC_BINDING_VECTOR*, uuid_vector : Win32cr::System::Rpc::UUID_VECTOR*, annotation__ : Win32cr::Foundation::PSTR) : Win32cr::System::Rpc::RPC_STATUS
     {% if !flag?(:docs) %}
-    C.RpcEpRegisterA(if_spec, binding_vector, uuid_vector, annotation__)
+    Win32cr::LibCBridge.call C.RpcEpRegisterA(if_spec, binding_vector, uuid_vector, annotation__), "rpcrt4.dll"
     {% end %}
   end
 
   def rpcEpRegisterW(if_spec : Void*, binding_vector : Win32cr::System::Rpc::RPC_BINDING_VECTOR*, uuid_vector : Win32cr::System::Rpc::UUID_VECTOR*, annotation__ : Win32cr::Foundation::PWSTR) : Win32cr::System::Rpc::RPC_STATUS
     {% if !flag?(:docs) %}
-    C.RpcEpRegisterW(if_spec, binding_vector, uuid_vector, annotation__)
+    Win32cr::LibCBridge.call C.RpcEpRegisterW(if_spec, binding_vector, uuid_vector, annotation__), "rpcrt4.dll"
     {% end %}
   end
 
   def rpcEpUnregister(if_spec : Void*, binding_vector : Win32cr::System::Rpc::RPC_BINDING_VECTOR*, uuid_vector : Win32cr::System::Rpc::UUID_VECTOR*) : Win32cr::System::Rpc::RPC_STATUS
     {% if !flag?(:docs) %}
-    C.RpcEpUnregister(if_spec, binding_vector, uuid_vector)
+    Win32cr::LibCBridge.call C.RpcEpUnregister(if_spec, binding_vector, uuid_vector), "rpcrt4.dll"
     {% end %}
   end
 
   def dceErrorInqTextA(rpc_status : Win32cr::System::Rpc::RPC_STATUS, error_text : Win32cr::Foundation::PSTR) : Win32cr::System::Rpc::RPC_STATUS
     {% if !flag?(:docs) %}
-    C.DceErrorInqTextA(rpc_status, error_text)
+    Win32cr::LibCBridge.call C.DceErrorInqTextA(rpc_status, error_text), "rpcrt4.dll"
     {% end %}
   end
 
   def dceErrorInqTextW(rpc_status : Win32cr::System::Rpc::RPC_STATUS, error_text : Win32cr::Foundation::PWSTR) : Win32cr::System::Rpc::RPC_STATUS
     {% if !flag?(:docs) %}
-    C.DceErrorInqTextW(rpc_status, error_text)
+    Win32cr::LibCBridge.call C.DceErrorInqTextW(rpc_status, error_text), "rpcrt4.dll"
     {% end %}
   end
 
   def rpcMgmtEpEltInqBegin(ep_binding : Void*, inquiry_type : UInt32, if_id : Win32cr::System::Rpc::RPC_IF_ID*, vers_option : UInt32, object_uuid : LibC::GUID*, inquiry_context : Void***) : Win32cr::System::Rpc::RPC_STATUS
     {% if !flag?(:docs) %}
-    C.RpcMgmtEpEltInqBegin(ep_binding, inquiry_type, if_id, vers_option, object_uuid, inquiry_context)
+    Win32cr::LibCBridge.call C.RpcMgmtEpEltInqBegin(ep_binding, inquiry_type, if_id, vers_option, object_uuid, inquiry_context), "rpcrt4.dll"
     {% end %}
   end
 
   def rpcMgmtEpEltInqDone(inquiry_context : Void***) : Win32cr::System::Rpc::RPC_STATUS
     {% if !flag?(:docs) %}
-    C.RpcMgmtEpEltInqDone(inquiry_context)
+    Win32cr::LibCBridge.call C.RpcMgmtEpEltInqDone(inquiry_context), "rpcrt4.dll"
     {% end %}
   end
 
   def rpcMgmtEpEltInqNextA(inquiry_context : Void**, if_id : Win32cr::System::Rpc::RPC_IF_ID*, binding : Void**, object_uuid : LibC::GUID*, annotation__ : Win32cr::Foundation::PSTR*) : Win32cr::System::Rpc::RPC_STATUS
     {% if !flag?(:docs) %}
-    C.RpcMgmtEpEltInqNextA(inquiry_context, if_id, binding, object_uuid, annotation__)
+    Win32cr::LibCBridge.call C.RpcMgmtEpEltInqNextA(inquiry_context, if_id, binding, object_uuid, annotation__), "rpcrt4.dll"
     {% end %}
   end
 
   def rpcMgmtEpEltInqNextW(inquiry_context : Void**, if_id : Win32cr::System::Rpc::RPC_IF_ID*, binding : Void**, object_uuid : LibC::GUID*, annotation__ : Win32cr::Foundation::PWSTR*) : Win32cr::System::Rpc::RPC_STATUS
     {% if !flag?(:docs) %}
-    C.RpcMgmtEpEltInqNextW(inquiry_context, if_id, binding, object_uuid, annotation__)
+    Win32cr::LibCBridge.call C.RpcMgmtEpEltInqNextW(inquiry_context, if_id, binding, object_uuid, annotation__), "rpcrt4.dll"
     {% end %}
   end
 
   def rpcMgmtEpUnregister(ep_binding : Void*, if_id : Win32cr::System::Rpc::RPC_IF_ID*, binding : Void*, object_uuid : LibC::GUID*) : Win32cr::System::Rpc::RPC_STATUS
     {% if !flag?(:docs) %}
-    C.RpcMgmtEpUnregister(ep_binding, if_id, binding, object_uuid)
+    Win32cr::LibCBridge.call C.RpcMgmtEpUnregister(ep_binding, if_id, binding, object_uuid), "rpcrt4.dll"
     {% end %}
   end
 
   def rpcMgmtSetAuthorizationFn(authorization_fn : Win32cr::System::Rpc::RPC_MGMT_AUTHORIZATION_FN) : Win32cr::System::Rpc::RPC_STATUS
     {% if !flag?(:docs) %}
-    C.RpcMgmtSetAuthorizationFn(authorization_fn)
+    Win32cr::LibCBridge.call C.RpcMgmtSetAuthorizationFn(authorization_fn), "rpcrt4.dll"
     {% end %}
   end
 
   def rpcExceptionFilter(exception_code : UInt32) : Int32
     {% if !flag?(:docs) %}
-    C.RpcExceptionFilter(exception_code)
+    Win32cr::LibCBridge.call C.RpcExceptionFilter(exception_code), "rpcrt4.dll"
     {% end %}
   end
 
   def rpcServerInterfaceGroupCreateW(interfaces : Win32cr::System::Rpc::RPC_INTERFACE_TEMPLATEW*, num_ifs : UInt32, endpoints : Win32cr::System::Rpc::RPC_ENDPOINT_TEMPLATEW*, num_endpoints : UInt32, idle_period : UInt32, idle_callback_fn : Win32cr::System::Rpc::RPC_INTERFACE_GROUP_IDLE_CALLBACK_FN, idle_callback_context : Void*, if_group : Void**) : Win32cr::System::Rpc::RPC_STATUS
     {% if !flag?(:docs) %}
-    C.RpcServerInterfaceGroupCreateW(interfaces, num_ifs, endpoints, num_endpoints, idle_period, idle_callback_fn, idle_callback_context, if_group)
+    Win32cr::LibCBridge.call C.RpcServerInterfaceGroupCreateW(interfaces, num_ifs, endpoints, num_endpoints, idle_period, idle_callback_fn, idle_callback_context, if_group), "rpcrt4.dll"
     {% end %}
   end
 
   def rpcServerInterfaceGroupCreateA(interfaces : Win32cr::System::Rpc::RPC_INTERFACE_TEMPLATEA*, num_ifs : UInt32, endpoints : Win32cr::System::Rpc::RPC_ENDPOINT_TEMPLATEA*, num_endpoints : UInt32, idle_period : UInt32, idle_callback_fn : Win32cr::System::Rpc::RPC_INTERFACE_GROUP_IDLE_CALLBACK_FN, idle_callback_context : Void*, if_group : Void**) : Win32cr::System::Rpc::RPC_STATUS
     {% if !flag?(:docs) %}
-    C.RpcServerInterfaceGroupCreateA(interfaces, num_ifs, endpoints, num_endpoints, idle_period, idle_callback_fn, idle_callback_context, if_group)
+    Win32cr::LibCBridge.call C.RpcServerInterfaceGroupCreateA(interfaces, num_ifs, endpoints, num_endpoints, idle_period, idle_callback_fn, idle_callback_context, if_group), "rpcrt4.dll"
     {% end %}
   end
 
   def rpcServerInterfaceGroupClose(if_group : Void*) : Win32cr::System::Rpc::RPC_STATUS
     {% if !flag?(:docs) %}
-    C.RpcServerInterfaceGroupClose(if_group)
+    Win32cr::LibCBridge.call C.RpcServerInterfaceGroupClose(if_group), "rpcrt4.dll"
     {% end %}
   end
 
   def rpcServerInterfaceGroupActivate(if_group : Void*) : Win32cr::System::Rpc::RPC_STATUS
     {% if !flag?(:docs) %}
-    C.RpcServerInterfaceGroupActivate(if_group)
+    Win32cr::LibCBridge.call C.RpcServerInterfaceGroupActivate(if_group), "rpcrt4.dll"
     {% end %}
   end
 
   def rpcServerInterfaceGroupDeactivate(if_group : Void*, force_deactivation : UInt32) : Win32cr::System::Rpc::RPC_STATUS
     {% if !flag?(:docs) %}
-    C.RpcServerInterfaceGroupDeactivate(if_group, force_deactivation)
+    Win32cr::LibCBridge.call C.RpcServerInterfaceGroupDeactivate(if_group, force_deactivation), "rpcrt4.dll"
     {% end %}
   end
 
   def rpcServerInterfaceGroupInqBindings(if_group : Void*, binding_vector : Win32cr::System::Rpc::RPC_BINDING_VECTOR**) : Win32cr::System::Rpc::RPC_STATUS
     {% if !flag?(:docs) %}
-    C.RpcServerInterfaceGroupInqBindings(if_group, binding_vector)
+    Win32cr::LibCBridge.call C.RpcServerInterfaceGroupInqBindings(if_group, binding_vector), "rpcrt4.dll"
     {% end %}
   end
 
   def iRpcNegotiateTransferSyntax(message : Win32cr::System::Rpc::RPC_MESSAGE*) : Win32cr::System::Rpc::RPC_STATUS
     {% if !flag?(:docs) %}
-    C.I_RpcNegotiateTransferSyntax(message)
+    Win32cr::LibCBridge.call C.I_RpcNegotiateTransferSyntax(message), "rpcrt4.dll"
     {% end %}
   end
 
   def iRpcGetBuffer(message : Win32cr::System::Rpc::RPC_MESSAGE*) : Win32cr::System::Rpc::RPC_STATUS
     {% if !flag?(:docs) %}
-    C.I_RpcGetBuffer(message)
+    Win32cr::LibCBridge.call C.I_RpcGetBuffer(message), "rpcrt4.dll"
     {% end %}
   end
 
   def iRpcGetBufferWithObject(message : Win32cr::System::Rpc::RPC_MESSAGE*, object_uuid : LibC::GUID*) : Win32cr::System::Rpc::RPC_STATUS
     {% if !flag?(:docs) %}
-    C.I_RpcGetBufferWithObject(message, object_uuid)
+    Win32cr::LibCBridge.call C.I_RpcGetBufferWithObject(message, object_uuid), "rpcrt4.dll"
     {% end %}
   end
 
   def iRpcSendReceive(message : Win32cr::System::Rpc::RPC_MESSAGE*) : Win32cr::System::Rpc::RPC_STATUS
     {% if !flag?(:docs) %}
-    C.I_RpcSendReceive(message)
+    Win32cr::LibCBridge.call C.I_RpcSendReceive(message), "rpcrt4.dll"
     {% end %}
   end
 
   def iRpcFreeBuffer(message : Win32cr::System::Rpc::RPC_MESSAGE*) : Win32cr::System::Rpc::RPC_STATUS
     {% if !flag?(:docs) %}
-    C.I_RpcFreeBuffer(message)
+    Win32cr::LibCBridge.call C.I_RpcFreeBuffer(message), "rpcrt4.dll"
     {% end %}
   end
 
   def iRpcSend(message : Win32cr::System::Rpc::RPC_MESSAGE*) : Win32cr::System::Rpc::RPC_STATUS
     {% if !flag?(:docs) %}
-    C.I_RpcSend(message)
+    Win32cr::LibCBridge.call C.I_RpcSend(message), "rpcrt4.dll"
     {% end %}
   end
 
   def iRpcReceive(message : Win32cr::System::Rpc::RPC_MESSAGE*, size : UInt32) : Win32cr::System::Rpc::RPC_STATUS
     {% if !flag?(:docs) %}
-    C.I_RpcReceive(message, size)
+    Win32cr::LibCBridge.call C.I_RpcReceive(message, size), "rpcrt4.dll"
     {% end %}
   end
 
   def iRpcFreePipeBuffer(message : Win32cr::System::Rpc::RPC_MESSAGE*) : Win32cr::System::Rpc::RPC_STATUS
     {% if !flag?(:docs) %}
-    C.I_RpcFreePipeBuffer(message)
+    Win32cr::LibCBridge.call C.I_RpcFreePipeBuffer(message), "rpcrt4.dll"
     {% end %}
   end
 
   def iRpcReallocPipeBuffer(message : Win32cr::System::Rpc::RPC_MESSAGE*, new_size : UInt32) : Win32cr::System::Rpc::RPC_STATUS
     {% if !flag?(:docs) %}
-    C.I_RpcReallocPipeBuffer(message, new_size)
+    Win32cr::LibCBridge.call C.I_RpcReallocPipeBuffer(message, new_size), "rpcrt4.dll"
     {% end %}
   end
 
   def iRpcRequestMutex(mutex : Void**) : Void
     {% if !flag?(:docs) %}
-    C.I_RpcRequestMutex(mutex)
+    Win32cr::LibCBridge.call C.I_RpcRequestMutex(mutex), "rpcrt4.dll"
     {% end %}
   end
 
   def iRpcClearMutex(mutex : Void*) : Void
     {% if !flag?(:docs) %}
-    C.I_RpcClearMutex(mutex)
+    Win32cr::LibCBridge.call C.I_RpcClearMutex(mutex), "rpcrt4.dll"
     {% end %}
   end
 
   def iRpcDeleteMutex(mutex : Void*) : Void
     {% if !flag?(:docs) %}
-    C.I_RpcDeleteMutex(mutex)
+    Win32cr::LibCBridge.call C.I_RpcDeleteMutex(mutex), "rpcrt4.dll"
     {% end %}
   end
 
   def iRpcAllocate(size : UInt32) : Void*
     {% if !flag?(:docs) %}
-    C.I_RpcAllocate(size)
+    Win32cr::LibCBridge.call C.I_RpcAllocate(size), "rpcrt4.dll"
     {% end %}
   end
 
   def iRpcFree(object : Void*) : Void
     {% if !flag?(:docs) %}
-    C.I_RpcFree(object)
+    Win32cr::LibCBridge.call C.I_RpcFree(object), "rpcrt4.dll"
     {% end %}
   end
 
   def iRpcPauseExecution(milliseconds : UInt32) : Void
     {% if !flag?(:docs) %}
-    C.I_RpcPauseExecution(milliseconds)
+    Win32cr::LibCBridge.call C.I_RpcPauseExecution(milliseconds), "rpcrt4.dll"
     {% end %}
   end
 
   def iRpcGetExtendedError : Win32cr::System::Rpc::RPC_STATUS
     {% if !flag?(:docs) %}
-    C.I_RpcGetExtendedError
+    Win32cr::LibCBridge.call C.I_RpcGetExtendedError, "rpcrt4.dll"
     {% end %}
   end
 
   def iRpcSystemHandleTypeSpecificWork(handle : Void*, actual_type : UInt8, idl_type : UInt8, marshal_direction : Win32cr::System::Rpc::LRPC_SYSTEM_HANDLE_MARSHAL_DIRECTION) : Win32cr::System::Rpc::RPC_STATUS
     {% if !flag?(:docs) %}
-    C.I_RpcSystemHandleTypeSpecificWork(handle, actual_type, idl_type, marshal_direction)
+    Win32cr::LibCBridge.call C.I_RpcSystemHandleTypeSpecificWork(handle, actual_type, idl_type, marshal_direction), "rpcrt4.dll"
     {% end %}
   end
 
   def iRpcGetCurrentCallHandle : Void*
     {% if !flag?(:docs) %}
-    C.I_RpcGetCurrentCallHandle
+    Win32cr::LibCBridge.call C.I_RpcGetCurrentCallHandle, "rpcrt4.dll"
     {% end %}
   end
 
   def iRpcNsInterfaceExported(entry_name_syntax : UInt32, entry_name : UInt16*, rpc_interface_information : Win32cr::System::Rpc::RPC_SERVER_INTERFACE*) : Win32cr::System::Rpc::RPC_STATUS
     {% if !flag?(:docs) %}
-    C.I_RpcNsInterfaceExported(entry_name_syntax, entry_name, rpc_interface_information)
+    Win32cr::LibCBridge.call C.I_RpcNsInterfaceExported(entry_name_syntax, entry_name, rpc_interface_information), "rpcrt4.dll"
     {% end %}
   end
 
   def iRpcNsInterfaceUnexported(entry_name_syntax : UInt32, entry_name : UInt16*, rpc_interface_information : Win32cr::System::Rpc::RPC_SERVER_INTERFACE*) : Win32cr::System::Rpc::RPC_STATUS
     {% if !flag?(:docs) %}
-    C.I_RpcNsInterfaceUnexported(entry_name_syntax, entry_name, rpc_interface_information)
+    Win32cr::LibCBridge.call C.I_RpcNsInterfaceUnexported(entry_name_syntax, entry_name, rpc_interface_information), "rpcrt4.dll"
     {% end %}
   end
 
   def iRpcBindingToStaticStringBindingW(binding : Void*, string_binding : UInt16**) : Win32cr::System::Rpc::RPC_STATUS
     {% if !flag?(:docs) %}
-    C.I_RpcBindingToStaticStringBindingW(binding, string_binding)
+    Win32cr::LibCBridge.call C.I_RpcBindingToStaticStringBindingW(binding, string_binding), "rpcrt4.dll"
     {% end %}
   end
 
   def iRpcBindingInqSecurityContext(binding : Void*, security_context_handle : Void**) : Win32cr::System::Rpc::RPC_STATUS
     {% if !flag?(:docs) %}
-    C.I_RpcBindingInqSecurityContext(binding, security_context_handle)
+    Win32cr::LibCBridge.call C.I_RpcBindingInqSecurityContext(binding, security_context_handle), "rpcrt4.dll"
     {% end %}
   end
 
   def iRpcBindingInqSecurityContextKeyInfo(binding : Void*, key_info : Void*) : Win32cr::System::Rpc::RPC_STATUS
     {% if !flag?(:docs) %}
-    C.I_RpcBindingInqSecurityContextKeyInfo(binding, key_info)
+    Win32cr::LibCBridge.call C.I_RpcBindingInqSecurityContextKeyInfo(binding, key_info), "rpcrt4.dll"
     {% end %}
   end
 
   def iRpcBindingInqWireIdForSnego(binding : Void*, wire_id : UInt8*) : Win32cr::System::Rpc::RPC_STATUS
     {% if !flag?(:docs) %}
-    C.I_RpcBindingInqWireIdForSnego(binding, wire_id)
+    Win32cr::LibCBridge.call C.I_RpcBindingInqWireIdForSnego(binding, wire_id), "rpcrt4.dll"
     {% end %}
   end
 
   def iRpcBindingInqMarshalledTargetInfo(binding : Void*, marshalled_target_info_size : UInt32*, marshalled_target_info : Win32cr::Foundation::PSTR*) : Win32cr::System::Rpc::RPC_STATUS
     {% if !flag?(:docs) %}
-    C.I_RpcBindingInqMarshalledTargetInfo(binding, marshalled_target_info_size, marshalled_target_info)
+    Win32cr::LibCBridge.call C.I_RpcBindingInqMarshalledTargetInfo(binding, marshalled_target_info_size, marshalled_target_info), "rpcrt4.dll"
     {% end %}
   end
 
   def iRpcBindingInqLocalClientPID(binding : Void*, pid : UInt32*) : Win32cr::System::Rpc::RPC_STATUS
     {% if !flag?(:docs) %}
-    C.I_RpcBindingInqLocalClientPID(binding, pid)
+    Win32cr::LibCBridge.call C.I_RpcBindingInqLocalClientPID(binding, pid), "rpcrt4.dll"
     {% end %}
   end
 
   def iRpcBindingHandleToAsyncHandle(binding : Void*, async_handle : Void**) : Win32cr::System::Rpc::RPC_STATUS
     {% if !flag?(:docs) %}
-    C.I_RpcBindingHandleToAsyncHandle(binding, async_handle)
+    Win32cr::LibCBridge.call C.I_RpcBindingHandleToAsyncHandle(binding, async_handle), "rpcrt4.dll"
     {% end %}
   end
 
   def iRpcNsBindingSetEntryNameW(binding : Void*, entry_name_syntax : UInt32, entry_name : Win32cr::Foundation::PWSTR) : Win32cr::System::Rpc::RPC_STATUS
     {% if !flag?(:docs) %}
-    C.I_RpcNsBindingSetEntryNameW(binding, entry_name_syntax, entry_name)
+    Win32cr::LibCBridge.call C.I_RpcNsBindingSetEntryNameW(binding, entry_name_syntax, entry_name), "rpcrt4.dll"
     {% end %}
   end
 
   def iRpcNsBindingSetEntryNameA(binding : Void*, entry_name_syntax : UInt32, entry_name : Win32cr::Foundation::PSTR) : Win32cr::System::Rpc::RPC_STATUS
     {% if !flag?(:docs) %}
-    C.I_RpcNsBindingSetEntryNameA(binding, entry_name_syntax, entry_name)
+    Win32cr::LibCBridge.call C.I_RpcNsBindingSetEntryNameA(binding, entry_name_syntax, entry_name), "rpcrt4.dll"
     {% end %}
   end
 
   def iRpcServerUseProtseqEp2A(network_address : Win32cr::Foundation::PSTR, protseq : Win32cr::Foundation::PSTR, max_calls : UInt32, endpoint : Win32cr::Foundation::PSTR, security_descriptor : Void*, policy : Void*) : Win32cr::System::Rpc::RPC_STATUS
     {% if !flag?(:docs) %}
-    C.I_RpcServerUseProtseqEp2A(network_address, protseq, max_calls, endpoint, security_descriptor, policy)
+    Win32cr::LibCBridge.call C.I_RpcServerUseProtseqEp2A(network_address, protseq, max_calls, endpoint, security_descriptor, policy), "rpcrt4.dll"
     {% end %}
   end
 
   def iRpcServerUseProtseqEp2W(network_address : Win32cr::Foundation::PWSTR, protseq : Win32cr::Foundation::PWSTR, max_calls : UInt32, endpoint : Win32cr::Foundation::PWSTR, security_descriptor : Void*, policy : Void*) : Win32cr::System::Rpc::RPC_STATUS
     {% if !flag?(:docs) %}
-    C.I_RpcServerUseProtseqEp2W(network_address, protseq, max_calls, endpoint, security_descriptor, policy)
+    Win32cr::LibCBridge.call C.I_RpcServerUseProtseqEp2W(network_address, protseq, max_calls, endpoint, security_descriptor, policy), "rpcrt4.dll"
     {% end %}
   end
 
   def iRpcServerUseProtseq2W(network_address : Win32cr::Foundation::PWSTR, protseq : Win32cr::Foundation::PWSTR, max_calls : UInt32, security_descriptor : Void*, policy : Void*) : Win32cr::System::Rpc::RPC_STATUS
     {% if !flag?(:docs) %}
-    C.I_RpcServerUseProtseq2W(network_address, protseq, max_calls, security_descriptor, policy)
+    Win32cr::LibCBridge.call C.I_RpcServerUseProtseq2W(network_address, protseq, max_calls, security_descriptor, policy), "rpcrt4.dll"
     {% end %}
   end
 
   def iRpcServerUseProtseq2A(network_address : Win32cr::Foundation::PSTR, protseq : Win32cr::Foundation::PSTR, max_calls : UInt32, security_descriptor : Void*, policy : Void*) : Win32cr::System::Rpc::RPC_STATUS
     {% if !flag?(:docs) %}
-    C.I_RpcServerUseProtseq2A(network_address, protseq, max_calls, security_descriptor, policy)
+    Win32cr::LibCBridge.call C.I_RpcServerUseProtseq2A(network_address, protseq, max_calls, security_descriptor, policy), "rpcrt4.dll"
     {% end %}
   end
 
   def iRpcServerStartService(protseq : Win32cr::Foundation::PWSTR, endpoint : Win32cr::Foundation::PWSTR, if_spec : Void*) : Win32cr::System::Rpc::RPC_STATUS
     {% if !flag?(:docs) %}
-    C.I_RpcServerStartService(protseq, endpoint, if_spec)
+    Win32cr::LibCBridge.call C.I_RpcServerStartService(protseq, endpoint, if_spec), "rpcrt4.dll"
     {% end %}
   end
 
   def iRpcBindingInqDynamicEndpointW(binding : Void*, dynamic_endpoint : Win32cr::Foundation::PWSTR*) : Win32cr::System::Rpc::RPC_STATUS
     {% if !flag?(:docs) %}
-    C.I_RpcBindingInqDynamicEndpointW(binding, dynamic_endpoint)
+    Win32cr::LibCBridge.call C.I_RpcBindingInqDynamicEndpointW(binding, dynamic_endpoint), "rpcrt4.dll"
     {% end %}
   end
 
   def iRpcBindingInqDynamicEndpointA(binding : Void*, dynamic_endpoint : Win32cr::Foundation::PSTR*) : Win32cr::System::Rpc::RPC_STATUS
     {% if !flag?(:docs) %}
-    C.I_RpcBindingInqDynamicEndpointA(binding, dynamic_endpoint)
+    Win32cr::LibCBridge.call C.I_RpcBindingInqDynamicEndpointA(binding, dynamic_endpoint), "rpcrt4.dll"
     {% end %}
   end
 
   def iRpcServerCheckClientRestriction(context : Void*) : Win32cr::System::Rpc::RPC_STATUS
     {% if !flag?(:docs) %}
-    C.I_RpcServerCheckClientRestriction(context)
+    Win32cr::LibCBridge.call C.I_RpcServerCheckClientRestriction(context), "rpcrt4.dll"
     {% end %}
   end
 
   def iRpcBindingInqTransportType(binding : Void*, type__ : UInt32*) : Win32cr::System::Rpc::RPC_STATUS
     {% if !flag?(:docs) %}
-    C.I_RpcBindingInqTransportType(binding, type__)
+    Win32cr::LibCBridge.call C.I_RpcBindingInqTransportType(binding, type__), "rpcrt4.dll"
     {% end %}
   end
 
   def iRpcIfInqTransferSyntaxes(rpc_if_handle : Void*, transfer_syntaxes : Win32cr::System::Rpc::RPC_TRANSFER_SYNTAX*, transfer_syntax_size : UInt32, transfer_syntax_count : UInt32*) : Win32cr::System::Rpc::RPC_STATUS
     {% if !flag?(:docs) %}
-    C.I_RpcIfInqTransferSyntaxes(rpc_if_handle, transfer_syntaxes, transfer_syntax_size, transfer_syntax_count)
+    Win32cr::LibCBridge.call C.I_RpcIfInqTransferSyntaxes(rpc_if_handle, transfer_syntaxes, transfer_syntax_size, transfer_syntax_count), "rpcrt4.dll"
     {% end %}
   end
 
   def iUuidCreate(uuid : LibC::GUID*) : Win32cr::System::Rpc::RPC_STATUS
     {% if !flag?(:docs) %}
-    C.I_UuidCreate(uuid)
+    Win32cr::LibCBridge.call C.I_UuidCreate(uuid), "rpcrt4.dll"
     {% end %}
   end
 
   def iRpcBindingCopy(source_binding : Void*, destination_binding : Void**) : Win32cr::System::Rpc::RPC_STATUS
     {% if !flag?(:docs) %}
-    C.I_RpcBindingCopy(source_binding, destination_binding)
+    Win32cr::LibCBridge.call C.I_RpcBindingCopy(source_binding, destination_binding), "rpcrt4.dll"
     {% end %}
   end
 
   def iRpcBindingIsClientLocal(binding_handle : Void*, client_local_flag : UInt32*) : Win32cr::System::Rpc::RPC_STATUS
     {% if !flag?(:docs) %}
-    C.I_RpcBindingIsClientLocal(binding_handle, client_local_flag)
+    Win32cr::LibCBridge.call C.I_RpcBindingIsClientLocal(binding_handle, client_local_flag), "rpcrt4.dll"
     {% end %}
   end
 
   def iRpcBindingCreateNP(server_name : Win32cr::Foundation::PWSTR, service_name : Win32cr::Foundation::PWSTR, network_options : Win32cr::Foundation::PWSTR, binding : Void**) : Win32cr::System::Rpc::RPC_STATUS
     {% if !flag?(:docs) %}
-    C.I_RpcBindingCreateNP(server_name, service_name, network_options, binding)
+    Win32cr::LibCBridge.call C.I_RpcBindingCreateNP(server_name, service_name, network_options, binding), "rpcrt4.dll"
     {% end %}
   end
 
   def iRpcSsDontSerializeContext : Void
     {% if !flag?(:docs) %}
-    C.I_RpcSsDontSerializeContext
+    Win32cr::LibCBridge.call C.I_RpcSsDontSerializeContext, "rpcrt4.dll"
     {% end %}
   end
 
   def iRpcServerRegisterForwardFunction(pForwardFunction : Win32cr::System::Rpc::RPC_FORWARD_FUNCTION) : Win32cr::System::Rpc::RPC_STATUS
     {% if !flag?(:docs) %}
-    C.I_RpcServerRegisterForwardFunction(pForwardFunction)
+    Win32cr::LibCBridge.call C.I_RpcServerRegisterForwardFunction(pForwardFunction), "rpcrt4.dll"
     {% end %}
   end
 
   def iRpcServerInqAddressChangeFn : Win32cr::System::Rpc::RPC_ADDRESS_CHANGE_FN
     {% if !flag?(:docs) %}
-    C.I_RpcServerInqAddressChangeFn
+    Win32cr::LibCBridge.call C.I_RpcServerInqAddressChangeFn, "rpcrt4.dll"
     {% end %}
   end
 
   def iRpcServerSetAddressChangeFn(pAddressChangeFn : Win32cr::System::Rpc::RPC_ADDRESS_CHANGE_FN) : Win32cr::System::Rpc::RPC_STATUS
     {% if !flag?(:docs) %}
-    C.I_RpcServerSetAddressChangeFn(pAddressChangeFn)
+    Win32cr::LibCBridge.call C.I_RpcServerSetAddressChangeFn(pAddressChangeFn), "rpcrt4.dll"
     {% end %}
   end
 
   def iRpcServerInqLocalConnAddress(binding : Void*, buffer : Void*, buffer_size : UInt32*, address_format : UInt32*) : Win32cr::System::Rpc::RPC_STATUS
     {% if !flag?(:docs) %}
-    C.I_RpcServerInqLocalConnAddress(binding, buffer, buffer_size, address_format)
+    Win32cr::LibCBridge.call C.I_RpcServerInqLocalConnAddress(binding, buffer, buffer_size, address_format), "rpcrt4.dll"
     {% end %}
   end
 
   def iRpcServerInqRemoteConnAddress(binding : Void*, buffer : Void*, buffer_size : UInt32*, address_format : UInt32*) : Win32cr::System::Rpc::RPC_STATUS
     {% if !flag?(:docs) %}
-    C.I_RpcServerInqRemoteConnAddress(binding, buffer, buffer_size, address_format)
+    Win32cr::LibCBridge.call C.I_RpcServerInqRemoteConnAddress(binding, buffer, buffer_size, address_format), "rpcrt4.dll"
     {% end %}
   end
 
   def iRpcSessionStrictContextHandle : Void
     {% if !flag?(:docs) %}
-    C.I_RpcSessionStrictContextHandle
+    Win32cr::LibCBridge.call C.I_RpcSessionStrictContextHandle, "rpcrt4.dll"
     {% end %}
   end
 
   def iRpcTurnOnEEInfoPropagation : Win32cr::System::Rpc::RPC_STATUS
     {% if !flag?(:docs) %}
-    C.I_RpcTurnOnEEInfoPropagation
+    Win32cr::LibCBridge.call C.I_RpcTurnOnEEInfoPropagation, "rpcrt4.dll"
     {% end %}
   end
 
   def iRpcServerInqTransportType(type__ : UInt32*) : Win32cr::System::Rpc::RPC_STATUS
     {% if !flag?(:docs) %}
-    C.I_RpcServerInqTransportType(type__)
+    Win32cr::LibCBridge.call C.I_RpcServerInqTransportType(type__), "rpcrt4.dll"
     {% end %}
   end
 
   def iRpcMapWin32Status(status : Win32cr::System::Rpc::RPC_STATUS) : Int32
     {% if !flag?(:docs) %}
-    C.I_RpcMapWin32Status(status)
+    Win32cr::LibCBridge.call C.I_RpcMapWin32Status(status), "rpcrt4.dll"
     {% end %}
   end
 
   def iRpcRecordCalloutFailure(rpc_status : Win32cr::System::Rpc::RPC_STATUS, call_out_state : Win32cr::System::Rpc::RDR_CALLOUT_STATE*, dll_name : UInt16*) : Void
     {% if !flag?(:docs) %}
-    C.I_RpcRecordCalloutFailure(rpc_status, call_out_state, dll_name)
+    Win32cr::LibCBridge.call C.I_RpcRecordCalloutFailure(rpc_status, call_out_state, dll_name), "rpcrt4.dll"
     {% end %}
   end
 
   def iRpcMgmtEnableDedicatedThreadPool : Win32cr::System::Rpc::RPC_STATUS
     {% if !flag?(:docs) %}
-    C.I_RpcMgmtEnableDedicatedThreadPool
+    Win32cr::LibCBridge.call C.I_RpcMgmtEnableDedicatedThreadPool, "rpcrt4.dll"
     {% end %}
   end
 
   def iRpcGetDefaultSD(ppSecurityDescriptor : Void**) : Win32cr::System::Rpc::RPC_STATUS
     {% if !flag?(:docs) %}
-    C.I_RpcGetDefaultSD(ppSecurityDescriptor)
+    Win32cr::LibCBridge.call C.I_RpcGetDefaultSD(ppSecurityDescriptor), "rpcrt4.dll"
     {% end %}
   end
 
   def iRpcOpenClientProcess(binding : Void*, desired_access : UInt32, client_process : Void**) : Win32cr::System::Rpc::RPC_STATUS
     {% if !flag?(:docs) %}
-    C.I_RpcOpenClientProcess(binding, desired_access, client_process)
+    Win32cr::LibCBridge.call C.I_RpcOpenClientProcess(binding, desired_access, client_process), "rpcrt4.dll"
     {% end %}
   end
 
   def iRpcBindingIsServerLocal(binding : Void*, server_local_flag : UInt32*) : Win32cr::System::Rpc::RPC_STATUS
     {% if !flag?(:docs) %}
-    C.I_RpcBindingIsServerLocal(binding, server_local_flag)
+    Win32cr::LibCBridge.call C.I_RpcBindingIsServerLocal(binding, server_local_flag), "rpcrt4.dll"
     {% end %}
   end
 
   def iRpcBindingSetPrivateOption(hBinding : Void*, option : UInt32, optionValue : LibC::UIntPtrT) : Win32cr::System::Rpc::RPC_STATUS
     {% if !flag?(:docs) %}
-    C.I_RpcBindingSetPrivateOption(hBinding, option, optionValue)
+    Win32cr::LibCBridge.call C.I_RpcBindingSetPrivateOption(hBinding, option, optionValue), "rpcrt4.dll"
     {% end %}
   end
 
   def iRpcServerSubscribeForDisconnectNotification(binding : Void*, hEvent : Void*) : Win32cr::System::Rpc::RPC_STATUS
     {% if !flag?(:docs) %}
-    C.I_RpcServerSubscribeForDisconnectNotification(binding, hEvent)
+    Win32cr::LibCBridge.call C.I_RpcServerSubscribeForDisconnectNotification(binding, hEvent), "rpcrt4.dll"
     {% end %}
   end
 
   def iRpcServerGetAssociationID(binding : Void*, association_id : UInt32*) : Win32cr::System::Rpc::RPC_STATUS
     {% if !flag?(:docs) %}
-    C.I_RpcServerGetAssociationID(binding, association_id)
+    Win32cr::LibCBridge.call C.I_RpcServerGetAssociationID(binding, association_id), "rpcrt4.dll"
     {% end %}
   end
 
   def iRpcServerDisableExceptionFilter : Int32
     {% if !flag?(:docs) %}
-    C.I_RpcServerDisableExceptionFilter
+    Win32cr::LibCBridge.call C.I_RpcServerDisableExceptionFilter, "rpcrt4.dll"
     {% end %}
   end
 
   def iRpcServerSubscribeForDisconnectNotification2(binding : Void*, hEvent : Void*, subscription_id : LibC::GUID*) : Win32cr::System::Rpc::RPC_STATUS
     {% if !flag?(:docs) %}
-    C.I_RpcServerSubscribeForDisconnectNotification2(binding, hEvent, subscription_id)
+    Win32cr::LibCBridge.call C.I_RpcServerSubscribeForDisconnectNotification2(binding, hEvent, subscription_id), "rpcrt4.dll"
     {% end %}
   end
 
   def iRpcServerUnsubscribeForDisconnectNotification(binding : Void*, subscription_id : LibC::GUID) : Win32cr::System::Rpc::RPC_STATUS
     {% if !flag?(:docs) %}
-    C.I_RpcServerUnsubscribeForDisconnectNotification(binding, subscription_id)
+    Win32cr::LibCBridge.call C.I_RpcServerUnsubscribeForDisconnectNotification(binding, subscription_id), "rpcrt4.dll"
     {% end %}
   end
 
   def rpcNsBindingExportA(entry_name_syntax : UInt32, entry_name : Win32cr::Foundation::PSTR, if_spec : Void*, binding_vec : Win32cr::System::Rpc::RPC_BINDING_VECTOR*, object_uuid_vec : Win32cr::System::Rpc::UUID_VECTOR*) : Win32cr::System::Rpc::RPC_STATUS
     {% if !flag?(:docs) %}
-    C.RpcNsBindingExportA(entry_name_syntax, entry_name, if_spec, binding_vec, object_uuid_vec)
+    Win32cr::LibCBridge.call C.RpcNsBindingExportA(entry_name_syntax, entry_name, if_spec, binding_vec, object_uuid_vec), "rpcns4.dll"
     {% end %}
   end
 
   def rpcNsBindingUnexportA(entry_name_syntax : UInt32, entry_name : Win32cr::Foundation::PSTR, if_spec : Void*, object_uuid_vec : Win32cr::System::Rpc::UUID_VECTOR*) : Win32cr::System::Rpc::RPC_STATUS
     {% if !flag?(:docs) %}
-    C.RpcNsBindingUnexportA(entry_name_syntax, entry_name, if_spec, object_uuid_vec)
+    Win32cr::LibCBridge.call C.RpcNsBindingUnexportA(entry_name_syntax, entry_name, if_spec, object_uuid_vec), "rpcns4.dll"
     {% end %}
   end
 
   def rpcNsBindingExportW(entry_name_syntax : UInt32, entry_name : Win32cr::Foundation::PWSTR, if_spec : Void*, binding_vec : Win32cr::System::Rpc::RPC_BINDING_VECTOR*, object_uuid_vec : Win32cr::System::Rpc::UUID_VECTOR*) : Win32cr::System::Rpc::RPC_STATUS
     {% if !flag?(:docs) %}
-    C.RpcNsBindingExportW(entry_name_syntax, entry_name, if_spec, binding_vec, object_uuid_vec)
+    Win32cr::LibCBridge.call C.RpcNsBindingExportW(entry_name_syntax, entry_name, if_spec, binding_vec, object_uuid_vec), "rpcns4.dll"
     {% end %}
   end
 
   def rpcNsBindingUnexportW(entry_name_syntax : UInt32, entry_name : Win32cr::Foundation::PWSTR, if_spec : Void*, object_uuid_vec : Win32cr::System::Rpc::UUID_VECTOR*) : Win32cr::System::Rpc::RPC_STATUS
     {% if !flag?(:docs) %}
-    C.RpcNsBindingUnexportW(entry_name_syntax, entry_name, if_spec, object_uuid_vec)
+    Win32cr::LibCBridge.call C.RpcNsBindingUnexportW(entry_name_syntax, entry_name, if_spec, object_uuid_vec), "rpcns4.dll"
     {% end %}
   end
 
   def rpcNsBindingExportPnPA(entry_name_syntax : UInt32, entry_name : Win32cr::Foundation::PSTR, if_spec : Void*, object_vector : Win32cr::System::Rpc::UUID_VECTOR*) : Win32cr::System::Rpc::RPC_STATUS
     {% if !flag?(:docs) %}
-    C.RpcNsBindingExportPnPA(entry_name_syntax, entry_name, if_spec, object_vector)
+    Win32cr::LibCBridge.call C.RpcNsBindingExportPnPA(entry_name_syntax, entry_name, if_spec, object_vector), "rpcns4.dll"
     {% end %}
   end
 
   def rpcNsBindingUnexportPnPA(entry_name_syntax : UInt32, entry_name : Win32cr::Foundation::PSTR, if_spec : Void*, object_vector : Win32cr::System::Rpc::UUID_VECTOR*) : Win32cr::System::Rpc::RPC_STATUS
     {% if !flag?(:docs) %}
-    C.RpcNsBindingUnexportPnPA(entry_name_syntax, entry_name, if_spec, object_vector)
+    Win32cr::LibCBridge.call C.RpcNsBindingUnexportPnPA(entry_name_syntax, entry_name, if_spec, object_vector), "rpcns4.dll"
     {% end %}
   end
 
   def rpcNsBindingExportPnPW(entry_name_syntax : UInt32, entry_name : Win32cr::Foundation::PWSTR, if_spec : Void*, object_vector : Win32cr::System::Rpc::UUID_VECTOR*) : Win32cr::System::Rpc::RPC_STATUS
     {% if !flag?(:docs) %}
-    C.RpcNsBindingExportPnPW(entry_name_syntax, entry_name, if_spec, object_vector)
+    Win32cr::LibCBridge.call C.RpcNsBindingExportPnPW(entry_name_syntax, entry_name, if_spec, object_vector), "rpcns4.dll"
     {% end %}
   end
 
   def rpcNsBindingUnexportPnPW(entry_name_syntax : UInt32, entry_name : Win32cr::Foundation::PWSTR, if_spec : Void*, object_vector : Win32cr::System::Rpc::UUID_VECTOR*) : Win32cr::System::Rpc::RPC_STATUS
     {% if !flag?(:docs) %}
-    C.RpcNsBindingUnexportPnPW(entry_name_syntax, entry_name, if_spec, object_vector)
+    Win32cr::LibCBridge.call C.RpcNsBindingUnexportPnPW(entry_name_syntax, entry_name, if_spec, object_vector), "rpcns4.dll"
     {% end %}
   end
 
   def rpcNsBindingLookupBeginA(entry_name_syntax : UInt32, entry_name : Win32cr::Foundation::PSTR, if_spec : Void*, obj_uuid : LibC::GUID*, binding_max_count : UInt32, lookup_context : Void**) : Win32cr::System::Rpc::RPC_STATUS
     {% if !flag?(:docs) %}
-    C.RpcNsBindingLookupBeginA(entry_name_syntax, entry_name, if_spec, obj_uuid, binding_max_count, lookup_context)
+    Win32cr::LibCBridge.call C.RpcNsBindingLookupBeginA(entry_name_syntax, entry_name, if_spec, obj_uuid, binding_max_count, lookup_context), "rpcns4.dll"
     {% end %}
   end
 
   def rpcNsBindingLookupBeginW(entry_name_syntax : UInt32, entry_name : Win32cr::Foundation::PWSTR, if_spec : Void*, obj_uuid : LibC::GUID*, binding_max_count : UInt32, lookup_context : Void**) : Win32cr::System::Rpc::RPC_STATUS
     {% if !flag?(:docs) %}
-    C.RpcNsBindingLookupBeginW(entry_name_syntax, entry_name, if_spec, obj_uuid, binding_max_count, lookup_context)
+    Win32cr::LibCBridge.call C.RpcNsBindingLookupBeginW(entry_name_syntax, entry_name, if_spec, obj_uuid, binding_max_count, lookup_context), "rpcns4.dll"
     {% end %}
   end
 
   def rpcNsBindingLookupNext(lookup_context : Void*, binding_vec : Win32cr::System::Rpc::RPC_BINDING_VECTOR**) : Win32cr::System::Rpc::RPC_STATUS
     {% if !flag?(:docs) %}
-    C.RpcNsBindingLookupNext(lookup_context, binding_vec)
+    Win32cr::LibCBridge.call C.RpcNsBindingLookupNext(lookup_context, binding_vec), "rpcns4.dll"
     {% end %}
   end
 
   def rpcNsBindingLookupDone(lookup_context : Void**) : Win32cr::System::Rpc::RPC_STATUS
     {% if !flag?(:docs) %}
-    C.RpcNsBindingLookupDone(lookup_context)
+    Win32cr::LibCBridge.call C.RpcNsBindingLookupDone(lookup_context), "rpcns4.dll"
     {% end %}
   end
 
   def rpcNsGroupDeleteA(group_name_syntax : Win32cr::System::Rpc::GROUP_NAME_SYNTAX, group_name : Win32cr::Foundation::PSTR) : Win32cr::System::Rpc::RPC_STATUS
     {% if !flag?(:docs) %}
-    C.RpcNsGroupDeleteA(group_name_syntax, group_name)
+    Win32cr::LibCBridge.call C.RpcNsGroupDeleteA(group_name_syntax, group_name), "rpcns4.dll"
     {% end %}
   end
 
   def rpcNsGroupMbrAddA(group_name_syntax : UInt32, group_name : Win32cr::Foundation::PSTR, member_name_syntax : UInt32, member_name : Win32cr::Foundation::PSTR) : Win32cr::System::Rpc::RPC_STATUS
     {% if !flag?(:docs) %}
-    C.RpcNsGroupMbrAddA(group_name_syntax, group_name, member_name_syntax, member_name)
+    Win32cr::LibCBridge.call C.RpcNsGroupMbrAddA(group_name_syntax, group_name, member_name_syntax, member_name), "rpcns4.dll"
     {% end %}
   end
 
   def rpcNsGroupMbrRemoveA(group_name_syntax : UInt32, group_name : Win32cr::Foundation::PSTR, member_name_syntax : UInt32, member_name : Win32cr::Foundation::PSTR) : Win32cr::System::Rpc::RPC_STATUS
     {% if !flag?(:docs) %}
-    C.RpcNsGroupMbrRemoveA(group_name_syntax, group_name, member_name_syntax, member_name)
+    Win32cr::LibCBridge.call C.RpcNsGroupMbrRemoveA(group_name_syntax, group_name, member_name_syntax, member_name), "rpcns4.dll"
     {% end %}
   end
 
   def rpcNsGroupMbrInqBeginA(group_name_syntax : UInt32, group_name : Win32cr::Foundation::PSTR, member_name_syntax : UInt32, inquiry_context : Void**) : Win32cr::System::Rpc::RPC_STATUS
     {% if !flag?(:docs) %}
-    C.RpcNsGroupMbrInqBeginA(group_name_syntax, group_name, member_name_syntax, inquiry_context)
+    Win32cr::LibCBridge.call C.RpcNsGroupMbrInqBeginA(group_name_syntax, group_name, member_name_syntax, inquiry_context), "rpcns4.dll"
     {% end %}
   end
 
   def rpcNsGroupMbrInqNextA(inquiry_context : Void*, member_name : Win32cr::Foundation::PSTR*) : Win32cr::System::Rpc::RPC_STATUS
     {% if !flag?(:docs) %}
-    C.RpcNsGroupMbrInqNextA(inquiry_context, member_name)
+    Win32cr::LibCBridge.call C.RpcNsGroupMbrInqNextA(inquiry_context, member_name), "rpcns4.dll"
     {% end %}
   end
 
   def rpcNsGroupDeleteW(group_name_syntax : Win32cr::System::Rpc::GROUP_NAME_SYNTAX, group_name : Win32cr::Foundation::PWSTR) : Win32cr::System::Rpc::RPC_STATUS
     {% if !flag?(:docs) %}
-    C.RpcNsGroupDeleteW(group_name_syntax, group_name)
+    Win32cr::LibCBridge.call C.RpcNsGroupDeleteW(group_name_syntax, group_name), "rpcns4.dll"
     {% end %}
   end
 
   def rpcNsGroupMbrAddW(group_name_syntax : UInt32, group_name : Win32cr::Foundation::PWSTR, member_name_syntax : UInt32, member_name : Win32cr::Foundation::PWSTR) : Win32cr::System::Rpc::RPC_STATUS
     {% if !flag?(:docs) %}
-    C.RpcNsGroupMbrAddW(group_name_syntax, group_name, member_name_syntax, member_name)
+    Win32cr::LibCBridge.call C.RpcNsGroupMbrAddW(group_name_syntax, group_name, member_name_syntax, member_name), "rpcns4.dll"
     {% end %}
   end
 
   def rpcNsGroupMbrRemoveW(group_name_syntax : UInt32, group_name : Win32cr::Foundation::PWSTR, member_name_syntax : UInt32, member_name : Win32cr::Foundation::PWSTR) : Win32cr::System::Rpc::RPC_STATUS
     {% if !flag?(:docs) %}
-    C.RpcNsGroupMbrRemoveW(group_name_syntax, group_name, member_name_syntax, member_name)
+    Win32cr::LibCBridge.call C.RpcNsGroupMbrRemoveW(group_name_syntax, group_name, member_name_syntax, member_name), "rpcns4.dll"
     {% end %}
   end
 
   def rpcNsGroupMbrInqBeginW(group_name_syntax : UInt32, group_name : Win32cr::Foundation::PWSTR, member_name_syntax : UInt32, inquiry_context : Void**) : Win32cr::System::Rpc::RPC_STATUS
     {% if !flag?(:docs) %}
-    C.RpcNsGroupMbrInqBeginW(group_name_syntax, group_name, member_name_syntax, inquiry_context)
+    Win32cr::LibCBridge.call C.RpcNsGroupMbrInqBeginW(group_name_syntax, group_name, member_name_syntax, inquiry_context), "rpcns4.dll"
     {% end %}
   end
 
   def rpcNsGroupMbrInqNextW(inquiry_context : Void*, member_name : Win32cr::Foundation::PWSTR*) : Win32cr::System::Rpc::RPC_STATUS
     {% if !flag?(:docs) %}
-    C.RpcNsGroupMbrInqNextW(inquiry_context, member_name)
+    Win32cr::LibCBridge.call C.RpcNsGroupMbrInqNextW(inquiry_context, member_name), "rpcns4.dll"
     {% end %}
   end
 
   def rpcNsGroupMbrInqDone(inquiry_context : Void**) : Win32cr::System::Rpc::RPC_STATUS
     {% if !flag?(:docs) %}
-    C.RpcNsGroupMbrInqDone(inquiry_context)
+    Win32cr::LibCBridge.call C.RpcNsGroupMbrInqDone(inquiry_context), "rpcns4.dll"
     {% end %}
   end
 
   def rpcNsProfileDeleteA(profile_name_syntax : UInt32, profile_name : Win32cr::Foundation::PSTR) : Win32cr::System::Rpc::RPC_STATUS
     {% if !flag?(:docs) %}
-    C.RpcNsProfileDeleteA(profile_name_syntax, profile_name)
+    Win32cr::LibCBridge.call C.RpcNsProfileDeleteA(profile_name_syntax, profile_name), "rpcns4.dll"
     {% end %}
   end
 
   def rpcNsProfileEltAddA(profile_name_syntax : UInt32, profile_name : Win32cr::Foundation::PSTR, if_id : Win32cr::System::Rpc::RPC_IF_ID*, member_name_syntax : UInt32, member_name : Win32cr::Foundation::PSTR, priority : UInt32, annotation__ : Win32cr::Foundation::PSTR) : Win32cr::System::Rpc::RPC_STATUS
     {% if !flag?(:docs) %}
-    C.RpcNsProfileEltAddA(profile_name_syntax, profile_name, if_id, member_name_syntax, member_name, priority, annotation__)
+    Win32cr::LibCBridge.call C.RpcNsProfileEltAddA(profile_name_syntax, profile_name, if_id, member_name_syntax, member_name, priority, annotation__), "rpcns4.dll"
     {% end %}
   end
 
   def rpcNsProfileEltRemoveA(profile_name_syntax : UInt32, profile_name : Win32cr::Foundation::PSTR, if_id : Win32cr::System::Rpc::RPC_IF_ID*, member_name_syntax : UInt32, member_name : Win32cr::Foundation::PSTR) : Win32cr::System::Rpc::RPC_STATUS
     {% if !flag?(:docs) %}
-    C.RpcNsProfileEltRemoveA(profile_name_syntax, profile_name, if_id, member_name_syntax, member_name)
+    Win32cr::LibCBridge.call C.RpcNsProfileEltRemoveA(profile_name_syntax, profile_name, if_id, member_name_syntax, member_name), "rpcns4.dll"
     {% end %}
   end
 
   def rpcNsProfileEltInqBeginA(profile_name_syntax : UInt32, profile_name : Win32cr::Foundation::PSTR, inquiry_type : UInt32, if_id : Win32cr::System::Rpc::RPC_IF_ID*, vers_option : UInt32, member_name_syntax : UInt32, member_name : Win32cr::Foundation::PSTR, inquiry_context : Void**) : Win32cr::System::Rpc::RPC_STATUS
     {% if !flag?(:docs) %}
-    C.RpcNsProfileEltInqBeginA(profile_name_syntax, profile_name, inquiry_type, if_id, vers_option, member_name_syntax, member_name, inquiry_context)
+    Win32cr::LibCBridge.call C.RpcNsProfileEltInqBeginA(profile_name_syntax, profile_name, inquiry_type, if_id, vers_option, member_name_syntax, member_name, inquiry_context), "rpcns4.dll"
     {% end %}
   end
 
   def rpcNsProfileEltInqNextA(inquiry_context : Void*, if_id : Win32cr::System::Rpc::RPC_IF_ID*, member_name : Win32cr::Foundation::PSTR*, priority : UInt32*, annotation__ : Win32cr::Foundation::PSTR*) : Win32cr::System::Rpc::RPC_STATUS
     {% if !flag?(:docs) %}
-    C.RpcNsProfileEltInqNextA(inquiry_context, if_id, member_name, priority, annotation__)
+    Win32cr::LibCBridge.call C.RpcNsProfileEltInqNextA(inquiry_context, if_id, member_name, priority, annotation__), "rpcns4.dll"
     {% end %}
   end
 
   def rpcNsProfileDeleteW(profile_name_syntax : UInt32, profile_name : Win32cr::Foundation::PWSTR) : Win32cr::System::Rpc::RPC_STATUS
     {% if !flag?(:docs) %}
-    C.RpcNsProfileDeleteW(profile_name_syntax, profile_name)
+    Win32cr::LibCBridge.call C.RpcNsProfileDeleteW(profile_name_syntax, profile_name), "rpcns4.dll"
     {% end %}
   end
 
   def rpcNsProfileEltAddW(profile_name_syntax : UInt32, profile_name : Win32cr::Foundation::PWSTR, if_id : Win32cr::System::Rpc::RPC_IF_ID*, member_name_syntax : UInt32, member_name : Win32cr::Foundation::PWSTR, priority : UInt32, annotation__ : Win32cr::Foundation::PWSTR) : Win32cr::System::Rpc::RPC_STATUS
     {% if !flag?(:docs) %}
-    C.RpcNsProfileEltAddW(profile_name_syntax, profile_name, if_id, member_name_syntax, member_name, priority, annotation__)
+    Win32cr::LibCBridge.call C.RpcNsProfileEltAddW(profile_name_syntax, profile_name, if_id, member_name_syntax, member_name, priority, annotation__), "rpcns4.dll"
     {% end %}
   end
 
   def rpcNsProfileEltRemoveW(profile_name_syntax : UInt32, profile_name : Win32cr::Foundation::PWSTR, if_id : Win32cr::System::Rpc::RPC_IF_ID*, member_name_syntax : UInt32, member_name : Win32cr::Foundation::PWSTR) : Win32cr::System::Rpc::RPC_STATUS
     {% if !flag?(:docs) %}
-    C.RpcNsProfileEltRemoveW(profile_name_syntax, profile_name, if_id, member_name_syntax, member_name)
+    Win32cr::LibCBridge.call C.RpcNsProfileEltRemoveW(profile_name_syntax, profile_name, if_id, member_name_syntax, member_name), "rpcns4.dll"
     {% end %}
   end
 
   def rpcNsProfileEltInqBeginW(profile_name_syntax : UInt32, profile_name : Win32cr::Foundation::PWSTR, inquiry_type : UInt32, if_id : Win32cr::System::Rpc::RPC_IF_ID*, vers_option : UInt32, member_name_syntax : UInt32, member_name : Win32cr::Foundation::PWSTR, inquiry_context : Void**) : Win32cr::System::Rpc::RPC_STATUS
     {% if !flag?(:docs) %}
-    C.RpcNsProfileEltInqBeginW(profile_name_syntax, profile_name, inquiry_type, if_id, vers_option, member_name_syntax, member_name, inquiry_context)
+    Win32cr::LibCBridge.call C.RpcNsProfileEltInqBeginW(profile_name_syntax, profile_name, inquiry_type, if_id, vers_option, member_name_syntax, member_name, inquiry_context), "rpcns4.dll"
     {% end %}
   end
 
   def rpcNsProfileEltInqNextW(inquiry_context : Void*, if_id : Win32cr::System::Rpc::RPC_IF_ID*, member_name : Win32cr::Foundation::PWSTR*, priority : UInt32*, annotation__ : Win32cr::Foundation::PWSTR*) : Win32cr::System::Rpc::RPC_STATUS
     {% if !flag?(:docs) %}
-    C.RpcNsProfileEltInqNextW(inquiry_context, if_id, member_name, priority, annotation__)
+    Win32cr::LibCBridge.call C.RpcNsProfileEltInqNextW(inquiry_context, if_id, member_name, priority, annotation__), "rpcns4.dll"
     {% end %}
   end
 
   def rpcNsProfileEltInqDone(inquiry_context : Void**) : Win32cr::System::Rpc::RPC_STATUS
     {% if !flag?(:docs) %}
-    C.RpcNsProfileEltInqDone(inquiry_context)
+    Win32cr::LibCBridge.call C.RpcNsProfileEltInqDone(inquiry_context), "rpcns4.dll"
     {% end %}
   end
 
   def rpcNsEntryObjectInqBeginA(entry_name_syntax : UInt32, entry_name : Win32cr::Foundation::PSTR, inquiry_context : Void**) : Win32cr::System::Rpc::RPC_STATUS
     {% if !flag?(:docs) %}
-    C.RpcNsEntryObjectInqBeginA(entry_name_syntax, entry_name, inquiry_context)
+    Win32cr::LibCBridge.call C.RpcNsEntryObjectInqBeginA(entry_name_syntax, entry_name, inquiry_context), "rpcns4.dll"
     {% end %}
   end
 
   def rpcNsEntryObjectInqBeginW(entry_name_syntax : UInt32, entry_name : Win32cr::Foundation::PWSTR, inquiry_context : Void**) : Win32cr::System::Rpc::RPC_STATUS
     {% if !flag?(:docs) %}
-    C.RpcNsEntryObjectInqBeginW(entry_name_syntax, entry_name, inquiry_context)
+    Win32cr::LibCBridge.call C.RpcNsEntryObjectInqBeginW(entry_name_syntax, entry_name, inquiry_context), "rpcns4.dll"
     {% end %}
   end
 
   def rpcNsEntryObjectInqNext(inquiry_context : Void*, obj_uuid : LibC::GUID*) : Win32cr::System::Rpc::RPC_STATUS
     {% if !flag?(:docs) %}
-    C.RpcNsEntryObjectInqNext(inquiry_context, obj_uuid)
+    Win32cr::LibCBridge.call C.RpcNsEntryObjectInqNext(inquiry_context, obj_uuid), "rpcns4.dll"
     {% end %}
   end
 
   def rpcNsEntryObjectInqDone(inquiry_context : Void**) : Win32cr::System::Rpc::RPC_STATUS
     {% if !flag?(:docs) %}
-    C.RpcNsEntryObjectInqDone(inquiry_context)
+    Win32cr::LibCBridge.call C.RpcNsEntryObjectInqDone(inquiry_context), "rpcns4.dll"
     {% end %}
   end
 
   def rpcNsEntryExpandNameA(entry_name_syntax : UInt32, entry_name : Win32cr::Foundation::PSTR, expanded_name : Win32cr::Foundation::PSTR*) : Win32cr::System::Rpc::RPC_STATUS
     {% if !flag?(:docs) %}
-    C.RpcNsEntryExpandNameA(entry_name_syntax, entry_name, expanded_name)
+    Win32cr::LibCBridge.call C.RpcNsEntryExpandNameA(entry_name_syntax, entry_name, expanded_name), "rpcns4.dll"
     {% end %}
   end
 
   def rpcNsMgmtBindingUnexportA(entry_name_syntax : UInt32, entry_name : Win32cr::Foundation::PSTR, if_id : Win32cr::System::Rpc::RPC_IF_ID*, vers_option : UInt32, object_uuid_vec : Win32cr::System::Rpc::UUID_VECTOR*) : Win32cr::System::Rpc::RPC_STATUS
     {% if !flag?(:docs) %}
-    C.RpcNsMgmtBindingUnexportA(entry_name_syntax, entry_name, if_id, vers_option, object_uuid_vec)
+    Win32cr::LibCBridge.call C.RpcNsMgmtBindingUnexportA(entry_name_syntax, entry_name, if_id, vers_option, object_uuid_vec), "rpcns4.dll"
     {% end %}
   end
 
   def rpcNsMgmtEntryCreateA(entry_name_syntax : UInt32, entry_name : Win32cr::Foundation::PSTR) : Win32cr::System::Rpc::RPC_STATUS
     {% if !flag?(:docs) %}
-    C.RpcNsMgmtEntryCreateA(entry_name_syntax, entry_name)
+    Win32cr::LibCBridge.call C.RpcNsMgmtEntryCreateA(entry_name_syntax, entry_name), "rpcns4.dll"
     {% end %}
   end
 
   def rpcNsMgmtEntryDeleteA(entry_name_syntax : UInt32, entry_name : Win32cr::Foundation::PSTR) : Win32cr::System::Rpc::RPC_STATUS
     {% if !flag?(:docs) %}
-    C.RpcNsMgmtEntryDeleteA(entry_name_syntax, entry_name)
+    Win32cr::LibCBridge.call C.RpcNsMgmtEntryDeleteA(entry_name_syntax, entry_name), "rpcns4.dll"
     {% end %}
   end
 
   def rpcNsMgmtEntryInqIfIdsA(entry_name_syntax : UInt32, entry_name : Win32cr::Foundation::PSTR, if_id_vec : Win32cr::System::Rpc::RPC_IF_ID_VECTOR**) : Win32cr::System::Rpc::RPC_STATUS
     {% if !flag?(:docs) %}
-    C.RpcNsMgmtEntryInqIfIdsA(entry_name_syntax, entry_name, if_id_vec)
+    Win32cr::LibCBridge.call C.RpcNsMgmtEntryInqIfIdsA(entry_name_syntax, entry_name, if_id_vec), "rpcns4.dll"
     {% end %}
   end
 
   def rpcNsMgmtHandleSetExpAge(ns_handle : Void*, expiration_age : UInt32) : Win32cr::System::Rpc::RPC_STATUS
     {% if !flag?(:docs) %}
-    C.RpcNsMgmtHandleSetExpAge(ns_handle, expiration_age)
+    Win32cr::LibCBridge.call C.RpcNsMgmtHandleSetExpAge(ns_handle, expiration_age), "rpcns4.dll"
     {% end %}
   end
 
   def rpcNsMgmtInqExpAge(expiration_age : UInt32*) : Win32cr::System::Rpc::RPC_STATUS
     {% if !flag?(:docs) %}
-    C.RpcNsMgmtInqExpAge(expiration_age)
+    Win32cr::LibCBridge.call C.RpcNsMgmtInqExpAge(expiration_age), "rpcns4.dll"
     {% end %}
   end
 
   def rpcNsMgmtSetExpAge(expiration_age : UInt32) : Win32cr::System::Rpc::RPC_STATUS
     {% if !flag?(:docs) %}
-    C.RpcNsMgmtSetExpAge(expiration_age)
+    Win32cr::LibCBridge.call C.RpcNsMgmtSetExpAge(expiration_age), "rpcns4.dll"
     {% end %}
   end
 
   def rpcNsEntryExpandNameW(entry_name_syntax : UInt32, entry_name : Win32cr::Foundation::PWSTR, expanded_name : Win32cr::Foundation::PWSTR*) : Win32cr::System::Rpc::RPC_STATUS
     {% if !flag?(:docs) %}
-    C.RpcNsEntryExpandNameW(entry_name_syntax, entry_name, expanded_name)
+    Win32cr::LibCBridge.call C.RpcNsEntryExpandNameW(entry_name_syntax, entry_name, expanded_name), "rpcns4.dll"
     {% end %}
   end
 
   def rpcNsMgmtBindingUnexportW(entry_name_syntax : UInt32, entry_name : Win32cr::Foundation::PWSTR, if_id : Win32cr::System::Rpc::RPC_IF_ID*, vers_option : UInt32, object_uuid_vec : Win32cr::System::Rpc::UUID_VECTOR*) : Win32cr::System::Rpc::RPC_STATUS
     {% if !flag?(:docs) %}
-    C.RpcNsMgmtBindingUnexportW(entry_name_syntax, entry_name, if_id, vers_option, object_uuid_vec)
+    Win32cr::LibCBridge.call C.RpcNsMgmtBindingUnexportW(entry_name_syntax, entry_name, if_id, vers_option, object_uuid_vec), "rpcns4.dll"
     {% end %}
   end
 
   def rpcNsMgmtEntryCreateW(entry_name_syntax : UInt32, entry_name : Win32cr::Foundation::PWSTR) : Win32cr::System::Rpc::RPC_STATUS
     {% if !flag?(:docs) %}
-    C.RpcNsMgmtEntryCreateW(entry_name_syntax, entry_name)
+    Win32cr::LibCBridge.call C.RpcNsMgmtEntryCreateW(entry_name_syntax, entry_name), "rpcns4.dll"
     {% end %}
   end
 
   def rpcNsMgmtEntryDeleteW(entry_name_syntax : UInt32, entry_name : Win32cr::Foundation::PWSTR) : Win32cr::System::Rpc::RPC_STATUS
     {% if !flag?(:docs) %}
-    C.RpcNsMgmtEntryDeleteW(entry_name_syntax, entry_name)
+    Win32cr::LibCBridge.call C.RpcNsMgmtEntryDeleteW(entry_name_syntax, entry_name), "rpcns4.dll"
     {% end %}
   end
 
   def rpcNsMgmtEntryInqIfIdsW(entry_name_syntax : UInt32, entry_name : Win32cr::Foundation::PWSTR, if_id_vec : Win32cr::System::Rpc::RPC_IF_ID_VECTOR**) : Win32cr::System::Rpc::RPC_STATUS
     {% if !flag?(:docs) %}
-    C.RpcNsMgmtEntryInqIfIdsW(entry_name_syntax, entry_name, if_id_vec)
+    Win32cr::LibCBridge.call C.RpcNsMgmtEntryInqIfIdsW(entry_name_syntax, entry_name, if_id_vec), "rpcns4.dll"
     {% end %}
   end
 
   def rpcNsBindingImportBeginA(entry_name_syntax : UInt32, entry_name : Win32cr::Foundation::PSTR, if_spec : Void*, obj_uuid : LibC::GUID*, import_context : Void**) : Win32cr::System::Rpc::RPC_STATUS
     {% if !flag?(:docs) %}
-    C.RpcNsBindingImportBeginA(entry_name_syntax, entry_name, if_spec, obj_uuid, import_context)
+    Win32cr::LibCBridge.call C.RpcNsBindingImportBeginA(entry_name_syntax, entry_name, if_spec, obj_uuid, import_context), "rpcns4.dll"
     {% end %}
   end
 
   def rpcNsBindingImportBeginW(entry_name_syntax : UInt32, entry_name : Win32cr::Foundation::PWSTR, if_spec : Void*, obj_uuid : LibC::GUID*, import_context : Void**) : Win32cr::System::Rpc::RPC_STATUS
     {% if !flag?(:docs) %}
-    C.RpcNsBindingImportBeginW(entry_name_syntax, entry_name, if_spec, obj_uuid, import_context)
+    Win32cr::LibCBridge.call C.RpcNsBindingImportBeginW(entry_name_syntax, entry_name, if_spec, obj_uuid, import_context), "rpcns4.dll"
     {% end %}
   end
 
   def rpcNsBindingImportNext(import_context : Void*, binding : Void**) : Win32cr::System::Rpc::RPC_STATUS
     {% if !flag?(:docs) %}
-    C.RpcNsBindingImportNext(import_context, binding)
+    Win32cr::LibCBridge.call C.RpcNsBindingImportNext(import_context, binding), "rpcns4.dll"
     {% end %}
   end
 
   def rpcNsBindingImportDone(import_context : Void**) : Win32cr::System::Rpc::RPC_STATUS
     {% if !flag?(:docs) %}
-    C.RpcNsBindingImportDone(import_context)
+    Win32cr::LibCBridge.call C.RpcNsBindingImportDone(import_context), "rpcns4.dll"
     {% end %}
   end
 
   def rpcNsBindingSelect(binding_vec : Win32cr::System::Rpc::RPC_BINDING_VECTOR*, binding : Void**) : Win32cr::System::Rpc::RPC_STATUS
     {% if !flag?(:docs) %}
-    C.RpcNsBindingSelect(binding_vec, binding)
+    Win32cr::LibCBridge.call C.RpcNsBindingSelect(binding_vec, binding), "rpcns4.dll"
     {% end %}
   end
 
   def rpcAsyncRegisterInfo(pAsync : Win32cr::System::Rpc::RPC_ASYNC_STATE*) : Win32cr::System::Rpc::RPC_STATUS
     {% if !flag?(:docs) %}
-    C.RpcAsyncRegisterInfo(pAsync)
+    Win32cr::LibCBridge.call C.RpcAsyncRegisterInfo(pAsync), "rpcrt4.dll"
     {% end %}
   end
 
   def rpcAsyncInitializeHandle(pAsync : Win32cr::System::Rpc::RPC_ASYNC_STATE*, size : UInt32) : Win32cr::System::Rpc::RPC_STATUS
     {% if !flag?(:docs) %}
-    C.RpcAsyncInitializeHandle(pAsync, size)
+    Win32cr::LibCBridge.call C.RpcAsyncInitializeHandle(pAsync, size), "rpcrt4.dll"
     {% end %}
   end
 
   def rpcAsyncGetCallStatus(pAsync : Win32cr::System::Rpc::RPC_ASYNC_STATE*) : Win32cr::System::Rpc::RPC_STATUS
     {% if !flag?(:docs) %}
-    C.RpcAsyncGetCallStatus(pAsync)
+    Win32cr::LibCBridge.call C.RpcAsyncGetCallStatus(pAsync), "rpcrt4.dll"
     {% end %}
   end
 
   def rpcAsyncCompleteCall(pAsync : Win32cr::System::Rpc::RPC_ASYNC_STATE*, reply : Void*) : Win32cr::System::Rpc::RPC_STATUS
     {% if !flag?(:docs) %}
-    C.RpcAsyncCompleteCall(pAsync, reply)
+    Win32cr::LibCBridge.call C.RpcAsyncCompleteCall(pAsync, reply), "rpcrt4.dll"
     {% end %}
   end
 
   def rpcAsyncAbortCall(pAsync : Win32cr::System::Rpc::RPC_ASYNC_STATE*, exception_code : UInt32) : Win32cr::System::Rpc::RPC_STATUS
     {% if !flag?(:docs) %}
-    C.RpcAsyncAbortCall(pAsync, exception_code)
+    Win32cr::LibCBridge.call C.RpcAsyncAbortCall(pAsync, exception_code), "rpcrt4.dll"
     {% end %}
   end
 
   def rpcAsyncCancelCall(pAsync : Win32cr::System::Rpc::RPC_ASYNC_STATE*, fAbort : Win32cr::Foundation::BOOL) : Win32cr::System::Rpc::RPC_STATUS
     {% if !flag?(:docs) %}
-    C.RpcAsyncCancelCall(pAsync, fAbort)
+    Win32cr::LibCBridge.call C.RpcAsyncCancelCall(pAsync, fAbort), "rpcrt4.dll"
     {% end %}
   end
 
   def rpcErrorStartEnumeration(enum_handle : Win32cr::System::Rpc::RPC_ERROR_ENUM_HANDLE*) : Win32cr::System::Rpc::RPC_STATUS
     {% if !flag?(:docs) %}
-    C.RpcErrorStartEnumeration(enum_handle)
+    Win32cr::LibCBridge.call C.RpcErrorStartEnumeration(enum_handle), "rpcrt4.dll"
     {% end %}
   end
 
   def rpcErrorGetNextRecord(enum_handle : Win32cr::System::Rpc::RPC_ERROR_ENUM_HANDLE*, copy_strings : Win32cr::Foundation::BOOL, error_info : Win32cr::System::Rpc::RPC_EXTENDED_ERROR_INFO*) : Win32cr::System::Rpc::RPC_STATUS
     {% if !flag?(:docs) %}
-    C.RpcErrorGetNextRecord(enum_handle, copy_strings, error_info)
+    Win32cr::LibCBridge.call C.RpcErrorGetNextRecord(enum_handle, copy_strings, error_info), "rpcrt4.dll"
     {% end %}
   end
 
   def rpcErrorEndEnumeration(enum_handle : Win32cr::System::Rpc::RPC_ERROR_ENUM_HANDLE*) : Win32cr::System::Rpc::RPC_STATUS
     {% if !flag?(:docs) %}
-    C.RpcErrorEndEnumeration(enum_handle)
+    Win32cr::LibCBridge.call C.RpcErrorEndEnumeration(enum_handle), "rpcrt4.dll"
     {% end %}
   end
 
   def rpcErrorResetEnumeration(enum_handle : Win32cr::System::Rpc::RPC_ERROR_ENUM_HANDLE*) : Win32cr::System::Rpc::RPC_STATUS
     {% if !flag?(:docs) %}
-    C.RpcErrorResetEnumeration(enum_handle)
+    Win32cr::LibCBridge.call C.RpcErrorResetEnumeration(enum_handle), "rpcrt4.dll"
     {% end %}
   end
 
   def rpcErrorGetNumberOfRecords(enum_handle : Win32cr::System::Rpc::RPC_ERROR_ENUM_HANDLE*, records : Int32*) : Win32cr::System::Rpc::RPC_STATUS
     {% if !flag?(:docs) %}
-    C.RpcErrorGetNumberOfRecords(enum_handle, records)
+    Win32cr::LibCBridge.call C.RpcErrorGetNumberOfRecords(enum_handle, records), "rpcrt4.dll"
     {% end %}
   end
 
   def rpcErrorSaveErrorInfo(enum_handle : Win32cr::System::Rpc::RPC_ERROR_ENUM_HANDLE*, error_blob : Void**, blob_size : LibC::UIntPtrT*) : Win32cr::System::Rpc::RPC_STATUS
     {% if !flag?(:docs) %}
-    C.RpcErrorSaveErrorInfo(enum_handle, error_blob, blob_size)
+    Win32cr::LibCBridge.call C.RpcErrorSaveErrorInfo(enum_handle, error_blob, blob_size), "rpcrt4.dll"
     {% end %}
   end
 
   def rpcErrorLoadErrorInfo(error_blob : Void*, blob_size : LibC::UIntPtrT, enum_handle : Win32cr::System::Rpc::RPC_ERROR_ENUM_HANDLE*) : Win32cr::System::Rpc::RPC_STATUS
     {% if !flag?(:docs) %}
-    C.RpcErrorLoadErrorInfo(error_blob, blob_size, enum_handle)
+    Win32cr::LibCBridge.call C.RpcErrorLoadErrorInfo(error_blob, blob_size, enum_handle), "rpcrt4.dll"
     {% end %}
   end
 
   def rpcErrorAddRecord(error_info : Win32cr::System::Rpc::RPC_EXTENDED_ERROR_INFO*) : Win32cr::System::Rpc::RPC_STATUS
     {% if !flag?(:docs) %}
-    C.RpcErrorAddRecord(error_info)
+    Win32cr::LibCBridge.call C.RpcErrorAddRecord(error_info), "rpcrt4.dll"
     {% end %}
   end
 
   def rpcErrorClearInformation : Void
     {% if !flag?(:docs) %}
-    C.RpcErrorClearInformation
+    Win32cr::LibCBridge.call C.RpcErrorClearInformation, "rpcrt4.dll"
     {% end %}
   end
 
   def rpcGetAuthorizationContextForClient(client_binding : Void*, impersonate_on_return : Win32cr::Foundation::BOOL, reserved1 : Void*, pExpirationTime : Int64*, reserved2 : Win32cr::Foundation::LUID, reserved3 : UInt32, reserved4 : Void*, pAuthzClientContext : Void**) : Win32cr::System::Rpc::RPC_STATUS
     {% if !flag?(:docs) %}
-    C.RpcGetAuthorizationContextForClient(client_binding, impersonate_on_return, reserved1, pExpirationTime, reserved2, reserved3, reserved4, pAuthzClientContext)
+    Win32cr::LibCBridge.call C.RpcGetAuthorizationContextForClient(client_binding, impersonate_on_return, reserved1, pExpirationTime, reserved2, reserved3, reserved4, pAuthzClientContext), "rpcrt4.dll"
     {% end %}
   end
 
   def rpcFreeAuthorizationContext(pAuthzClientContext : Void**) : Win32cr::System::Rpc::RPC_STATUS
     {% if !flag?(:docs) %}
-    C.RpcFreeAuthorizationContext(pAuthzClientContext)
+    Win32cr::LibCBridge.call C.RpcFreeAuthorizationContext(pAuthzClientContext), "rpcrt4.dll"
     {% end %}
   end
 
   def rpcSsContextLockExclusive(server_binding_handle : Void*, user_context : Void*) : Win32cr::System::Rpc::RPC_STATUS
     {% if !flag?(:docs) %}
-    C.RpcSsContextLockExclusive(server_binding_handle, user_context)
+    Win32cr::LibCBridge.call C.RpcSsContextLockExclusive(server_binding_handle, user_context), "rpcrt4.dll"
     {% end %}
   end
 
   def rpcSsContextLockShared(server_binding_handle : Void*, user_context : Void*) : Win32cr::System::Rpc::RPC_STATUS
     {% if !flag?(:docs) %}
-    C.RpcSsContextLockShared(server_binding_handle, user_context)
+    Win32cr::LibCBridge.call C.RpcSsContextLockShared(server_binding_handle, user_context), "rpcrt4.dll"
     {% end %}
   end
 
   def rpcServerInqCallAttributesW(client_binding : Void*, rpc_call_attributes : Void*) : Win32cr::System::Rpc::RPC_STATUS
     {% if !flag?(:docs) %}
-    C.RpcServerInqCallAttributesW(client_binding, rpc_call_attributes)
+    Win32cr::LibCBridge.call C.RpcServerInqCallAttributesW(client_binding, rpc_call_attributes), "rpcrt4.dll"
     {% end %}
   end
 
   def rpcServerInqCallAttributesA(client_binding : Void*, rpc_call_attributes : Void*) : Win32cr::System::Rpc::RPC_STATUS
     {% if !flag?(:docs) %}
-    C.RpcServerInqCallAttributesA(client_binding, rpc_call_attributes)
+    Win32cr::LibCBridge.call C.RpcServerInqCallAttributesA(client_binding, rpc_call_attributes), "rpcrt4.dll"
     {% end %}
   end
 
   def rpcServerSubscribeForNotification(binding : Void*, notification : Win32cr::System::Rpc::RPC_NOTIFICATIONS, notification_type : Win32cr::System::Rpc::RPC_NOTIFICATION_TYPES, notification_info : Win32cr::System::Rpc::RPC_ASYNC_NOTIFICATION_INFO*) : Win32cr::System::Rpc::RPC_STATUS
     {% if !flag?(:docs) %}
-    C.RpcServerSubscribeForNotification(binding, notification, notification_type, notification_info)
+    Win32cr::LibCBridge.call C.RpcServerSubscribeForNotification(binding, notification, notification_type, notification_info), "rpcrt4.dll"
     {% end %}
   end
 
   def rpcServerUnsubscribeForNotification(binding : Void*, notification : Win32cr::System::Rpc::RPC_NOTIFICATIONS, notifications_queued : UInt32*) : Win32cr::System::Rpc::RPC_STATUS
     {% if !flag?(:docs) %}
-    C.RpcServerUnsubscribeForNotification(binding, notification, notifications_queued)
+    Win32cr::LibCBridge.call C.RpcServerUnsubscribeForNotification(binding, notification, notifications_queued), "rpcrt4.dll"
     {% end %}
   end
 
   def rpcBindingBind(pAsync : Win32cr::System::Rpc::RPC_ASYNC_STATE*, binding : Void*, if_spec : Void*) : Win32cr::System::Rpc::RPC_STATUS
     {% if !flag?(:docs) %}
-    C.RpcBindingBind(pAsync, binding, if_spec)
+    Win32cr::LibCBridge.call C.RpcBindingBind(pAsync, binding, if_spec), "rpcrt4.dll"
     {% end %}
   end
 
   def rpcBindingUnbind(binding : Void*) : Win32cr::System::Rpc::RPC_STATUS
     {% if !flag?(:docs) %}
-    C.RpcBindingUnbind(binding)
+    Win32cr::LibCBridge.call C.RpcBindingUnbind(binding), "rpcrt4.dll"
     {% end %}
   end
 
   def iRpcAsyncSetHandle(message : Win32cr::System::Rpc::RPC_MESSAGE*, pAsync : Win32cr::System::Rpc::RPC_ASYNC_STATE*) : Win32cr::System::Rpc::RPC_STATUS
     {% if !flag?(:docs) %}
-    C.I_RpcAsyncSetHandle(message, pAsync)
+    Win32cr::LibCBridge.call C.I_RpcAsyncSetHandle(message, pAsync), "rpcrt4.dll"
     {% end %}
   end
 
   def iRpcAsyncAbortCall(pAsync : Win32cr::System::Rpc::RPC_ASYNC_STATE*, exception_code : UInt32) : Win32cr::System::Rpc::RPC_STATUS
     {% if !flag?(:docs) %}
-    C.I_RpcAsyncAbortCall(pAsync, exception_code)
+    Win32cr::LibCBridge.call C.I_RpcAsyncAbortCall(pAsync, exception_code), "rpcrt4.dll"
     {% end %}
   end
 
   def iRpcExceptionFilter(exception_code : UInt32) : Int32
     {% if !flag?(:docs) %}
-    C.I_RpcExceptionFilter(exception_code)
+    Win32cr::LibCBridge.call C.I_RpcExceptionFilter(exception_code), "rpcrt4.dll"
     {% end %}
   end
 
   def iRpcBindingInqClientTokenAttributes(binding : Void*, token_id : Win32cr::Foundation::LUID*, authentication_id : Win32cr::Foundation::LUID*, modified_id : Win32cr::Foundation::LUID*) : Win32cr::System::Rpc::RPC_STATUS
     {% if !flag?(:docs) %}
-    C.I_RpcBindingInqClientTokenAttributes(binding, token_id, authentication_id, modified_id)
+    Win32cr::LibCBridge.call C.I_RpcBindingInqClientTokenAttributes(binding, token_id, authentication_id, modified_id), "rpcrt4.dll"
     {% end %}
   end
 
   def iRpcNsGetBuffer(message : Win32cr::System::Rpc::RPC_MESSAGE*) : Win32cr::System::Rpc::RPC_STATUS
     {% if !flag?(:docs) %}
-    C.I_RpcNsGetBuffer(message)
+    Win32cr::LibCBridge.call C.I_RpcNsGetBuffer(message), "rpcns4.dll"
     {% end %}
   end
 
   def iRpcNsSendReceive(message : Win32cr::System::Rpc::RPC_MESSAGE*, handle : Void**) : Win32cr::System::Rpc::RPC_STATUS
     {% if !flag?(:docs) %}
-    C.I_RpcNsSendReceive(message, handle)
+    Win32cr::LibCBridge.call C.I_RpcNsSendReceive(message, handle), "rpcns4.dll"
     {% end %}
   end
 
   def iRpcNsRaiseException(message : Win32cr::System::Rpc::RPC_MESSAGE*, status : Win32cr::System::Rpc::RPC_STATUS) : Void
     {% if !flag?(:docs) %}
-    C.I_RpcNsRaiseException(message, status)
+    Win32cr::LibCBridge.call C.I_RpcNsRaiseException(message, status), "rpcns4.dll"
     {% end %}
   end
 
   def iRpcReBindBuffer(message : Win32cr::System::Rpc::RPC_MESSAGE*) : Win32cr::System::Rpc::RPC_STATUS
     {% if !flag?(:docs) %}
-    C.I_RpcReBindBuffer(message)
+    Win32cr::LibCBridge.call C.I_RpcReBindBuffer(message), "rpcns4.dll"
     {% end %}
   end
 
   def nDRCContextBinding(c_context : LibC::IntPtrT) : Void*
     {% if !flag?(:docs) %}
-    C.NDRCContextBinding(c_context)
+    Win32cr::LibCBridge.call C.NDRCContextBinding(c_context), "rpcrt4.dll"
     {% end %}
   end
 
   def nDRCContextMarshall(c_context : LibC::IntPtrT, pBuff : Void*) : Void
     {% if !flag?(:docs) %}
-    C.NDRCContextMarshall(c_context, pBuff)
+    Win32cr::LibCBridge.call C.NDRCContextMarshall(c_context, pBuff), "rpcrt4.dll"
     {% end %}
   end
 
   def nDRCContextUnmarshall(pCContext : LibC::IntPtrT*, hBinding : Void*, pBuff : Void*, data_representation : UInt32) : Void
     {% if !flag?(:docs) %}
-    C.NDRCContextUnmarshall(pCContext, hBinding, pBuff, data_representation)
+    Win32cr::LibCBridge.call C.NDRCContextUnmarshall(pCContext, hBinding, pBuff, data_representation), "rpcrt4.dll"
     {% end %}
   end
 
   def nDRSContextMarshall(c_context : Win32cr::System::Rpc::NDR_SCONTEXT*, pBuff : Void*, userRunDownIn : Win32cr::System::Rpc::NDR_RUNDOWN) : Void
     {% if !flag?(:docs) %}
-    C.NDRSContextMarshall(c_context, pBuff, userRunDownIn)
+    Win32cr::LibCBridge.call C.NDRSContextMarshall(c_context, pBuff, userRunDownIn), "rpcrt4.dll"
     {% end %}
   end
 
   def nDRSContextUnmarshall(pBuff : Void*, data_representation : UInt32) : Win32cr::System::Rpc::NDR_SCONTEXT*
     {% if !flag?(:docs) %}
-    C.NDRSContextUnmarshall(pBuff, data_representation)
+    Win32cr::LibCBridge.call C.NDRSContextUnmarshall(pBuff, data_representation), "rpcrt4.dll"
     {% end %}
   end
 
   def nDRSContextMarshallEx(binding_handle : Void*, c_context : Win32cr::System::Rpc::NDR_SCONTEXT*, pBuff : Void*, userRunDownIn : Win32cr::System::Rpc::NDR_RUNDOWN) : Void
     {% if !flag?(:docs) %}
-    C.NDRSContextMarshallEx(binding_handle, c_context, pBuff, userRunDownIn)
+    Win32cr::LibCBridge.call C.NDRSContextMarshallEx(binding_handle, c_context, pBuff, userRunDownIn), "rpcrt4.dll"
     {% end %}
   end
 
   def nDRSContextMarshall2(binding_handle : Void*, c_context : Win32cr::System::Rpc::NDR_SCONTEXT*, pBuff : Void*, userRunDownIn : Win32cr::System::Rpc::NDR_RUNDOWN, ctx_guard : Void*, flags : UInt32) : Void
     {% if !flag?(:docs) %}
-    C.NDRSContextMarshall2(binding_handle, c_context, pBuff, userRunDownIn, ctx_guard, flags)
+    Win32cr::LibCBridge.call C.NDRSContextMarshall2(binding_handle, c_context, pBuff, userRunDownIn, ctx_guard, flags), "rpcrt4.dll"
     {% end %}
   end
 
   def nDRSContextUnmarshallEx(binding_handle : Void*, pBuff : Void*, data_representation : UInt32) : Win32cr::System::Rpc::NDR_SCONTEXT*
     {% if !flag?(:docs) %}
-    C.NDRSContextUnmarshallEx(binding_handle, pBuff, data_representation)
+    Win32cr::LibCBridge.call C.NDRSContextUnmarshallEx(binding_handle, pBuff, data_representation), "rpcrt4.dll"
     {% end %}
   end
 
   def nDRSContextUnmarshall2(binding_handle : Void*, pBuff : Void*, data_representation : UInt32, ctx_guard : Void*, flags : UInt32) : Win32cr::System::Rpc::NDR_SCONTEXT*
     {% if !flag?(:docs) %}
-    C.NDRSContextUnmarshall2(binding_handle, pBuff, data_representation, ctx_guard, flags)
+    Win32cr::LibCBridge.call C.NDRSContextUnmarshall2(binding_handle, pBuff, data_representation, ctx_guard, flags), "rpcrt4.dll"
     {% end %}
   end
 
   def rpcSsDestroyClientContext(context_handle : Void**) : Void
     {% if !flag?(:docs) %}
-    C.RpcSsDestroyClientContext(context_handle)
+    Win32cr::LibCBridge.call C.RpcSsDestroyClientContext(context_handle), "rpcrt4.dll"
     {% end %}
   end
 
   def ndrSimpleTypeMarshall(pStubMsg : Win32cr::System::Rpc::MIDL_STUB_MESSAGE*, pMemory : UInt8*, format_char : UInt8) : Void
     {% if !flag?(:docs) %}
-    C.NdrSimpleTypeMarshall(pStubMsg, pMemory, format_char)
+    Win32cr::LibCBridge.call C.NdrSimpleTypeMarshall(pStubMsg, pMemory, format_char), "rpcrt4.dll"
     {% end %}
   end
 
   def ndrPointerMarshall(pStubMsg : Win32cr::System::Rpc::MIDL_STUB_MESSAGE*, pMemory : UInt8*, pFormat : UInt8*) : UInt8*
     {% if !flag?(:docs) %}
-    C.NdrPointerMarshall(pStubMsg, pMemory, pFormat)
+    Win32cr::LibCBridge.call C.NdrPointerMarshall(pStubMsg, pMemory, pFormat), "rpcrt4.dll"
     {% end %}
   end
 
   def ndrSimpleStructMarshall(pStubMsg : Win32cr::System::Rpc::MIDL_STUB_MESSAGE*, pMemory : UInt8*, pFormat : UInt8*) : UInt8*
     {% if !flag?(:docs) %}
-    C.NdrSimpleStructMarshall(pStubMsg, pMemory, pFormat)
+    Win32cr::LibCBridge.call C.NdrSimpleStructMarshall(pStubMsg, pMemory, pFormat), "rpcrt4.dll"
     {% end %}
   end
 
   def ndrConformantStructMarshall(pStubMsg : Win32cr::System::Rpc::MIDL_STUB_MESSAGE*, pMemory : UInt8*, pFormat : UInt8*) : UInt8*
     {% if !flag?(:docs) %}
-    C.NdrConformantStructMarshall(pStubMsg, pMemory, pFormat)
+    Win32cr::LibCBridge.call C.NdrConformantStructMarshall(pStubMsg, pMemory, pFormat), "rpcrt4.dll"
     {% end %}
   end
 
   def ndrConformantVaryingStructMarshall(pStubMsg : Win32cr::System::Rpc::MIDL_STUB_MESSAGE*, pMemory : UInt8*, pFormat : UInt8*) : UInt8*
     {% if !flag?(:docs) %}
-    C.NdrConformantVaryingStructMarshall(pStubMsg, pMemory, pFormat)
+    Win32cr::LibCBridge.call C.NdrConformantVaryingStructMarshall(pStubMsg, pMemory, pFormat), "rpcrt4.dll"
     {% end %}
   end
 
   def ndrComplexStructMarshall(pStubMsg : Win32cr::System::Rpc::MIDL_STUB_MESSAGE*, pMemory : UInt8*, pFormat : UInt8*) : UInt8*
     {% if !flag?(:docs) %}
-    C.NdrComplexStructMarshall(pStubMsg, pMemory, pFormat)
+    Win32cr::LibCBridge.call C.NdrComplexStructMarshall(pStubMsg, pMemory, pFormat), "rpcrt4.dll"
     {% end %}
   end
 
   def ndrFixedArrayMarshall(pStubMsg : Win32cr::System::Rpc::MIDL_STUB_MESSAGE*, pMemory : UInt8*, pFormat : UInt8*) : UInt8*
     {% if !flag?(:docs) %}
-    C.NdrFixedArrayMarshall(pStubMsg, pMemory, pFormat)
+    Win32cr::LibCBridge.call C.NdrFixedArrayMarshall(pStubMsg, pMemory, pFormat), "rpcrt4.dll"
     {% end %}
   end
 
   def ndrConformantArrayMarshall(pStubMsg : Win32cr::System::Rpc::MIDL_STUB_MESSAGE*, pMemory : UInt8*, pFormat : UInt8*) : UInt8*
     {% if !flag?(:docs) %}
-    C.NdrConformantArrayMarshall(pStubMsg, pMemory, pFormat)
+    Win32cr::LibCBridge.call C.NdrConformantArrayMarshall(pStubMsg, pMemory, pFormat), "rpcrt4.dll"
     {% end %}
   end
 
   def ndrConformantVaryingArrayMarshall(pStubMsg : Win32cr::System::Rpc::MIDL_STUB_MESSAGE*, pMemory : UInt8*, pFormat : UInt8*) : UInt8*
     {% if !flag?(:docs) %}
-    C.NdrConformantVaryingArrayMarshall(pStubMsg, pMemory, pFormat)
+    Win32cr::LibCBridge.call C.NdrConformantVaryingArrayMarshall(pStubMsg, pMemory, pFormat), "rpcrt4.dll"
     {% end %}
   end
 
   def ndrVaryingArrayMarshall(pStubMsg : Win32cr::System::Rpc::MIDL_STUB_MESSAGE*, pMemory : UInt8*, pFormat : UInt8*) : UInt8*
     {% if !flag?(:docs) %}
-    C.NdrVaryingArrayMarshall(pStubMsg, pMemory, pFormat)
+    Win32cr::LibCBridge.call C.NdrVaryingArrayMarshall(pStubMsg, pMemory, pFormat), "rpcrt4.dll"
     {% end %}
   end
 
   def ndrComplexArrayMarshall(pStubMsg : Win32cr::System::Rpc::MIDL_STUB_MESSAGE*, pMemory : UInt8*, pFormat : UInt8*) : UInt8*
     {% if !flag?(:docs) %}
-    C.NdrComplexArrayMarshall(pStubMsg, pMemory, pFormat)
+    Win32cr::LibCBridge.call C.NdrComplexArrayMarshall(pStubMsg, pMemory, pFormat), "rpcrt4.dll"
     {% end %}
   end
 
   def ndrNonConformantStringMarshall(pStubMsg : Win32cr::System::Rpc::MIDL_STUB_MESSAGE*, pMemory : UInt8*, pFormat : UInt8*) : UInt8*
     {% if !flag?(:docs) %}
-    C.NdrNonConformantStringMarshall(pStubMsg, pMemory, pFormat)
+    Win32cr::LibCBridge.call C.NdrNonConformantStringMarshall(pStubMsg, pMemory, pFormat), "rpcrt4.dll"
     {% end %}
   end
 
   def ndrConformantStringMarshall(pStubMsg : Win32cr::System::Rpc::MIDL_STUB_MESSAGE*, pMemory : UInt8*, pFormat : UInt8*) : UInt8*
     {% if !flag?(:docs) %}
-    C.NdrConformantStringMarshall(pStubMsg, pMemory, pFormat)
+    Win32cr::LibCBridge.call C.NdrConformantStringMarshall(pStubMsg, pMemory, pFormat), "rpcrt4.dll"
     {% end %}
   end
 
   def ndrEncapsulatedUnionMarshall(pStubMsg : Win32cr::System::Rpc::MIDL_STUB_MESSAGE*, pMemory : UInt8*, pFormat : UInt8*) : UInt8*
     {% if !flag?(:docs) %}
-    C.NdrEncapsulatedUnionMarshall(pStubMsg, pMemory, pFormat)
+    Win32cr::LibCBridge.call C.NdrEncapsulatedUnionMarshall(pStubMsg, pMemory, pFormat), "rpcrt4.dll"
     {% end %}
   end
 
   def ndrNonEncapsulatedUnionMarshall(pStubMsg : Win32cr::System::Rpc::MIDL_STUB_MESSAGE*, pMemory : UInt8*, pFormat : UInt8*) : UInt8*
     {% if !flag?(:docs) %}
-    C.NdrNonEncapsulatedUnionMarshall(pStubMsg, pMemory, pFormat)
+    Win32cr::LibCBridge.call C.NdrNonEncapsulatedUnionMarshall(pStubMsg, pMemory, pFormat), "rpcrt4.dll"
     {% end %}
   end
 
   def ndrByteCountPointerMarshall(pStubMsg : Win32cr::System::Rpc::MIDL_STUB_MESSAGE*, pMemory : UInt8*, pFormat : UInt8*) : UInt8*
     {% if !flag?(:docs) %}
-    C.NdrByteCountPointerMarshall(pStubMsg, pMemory, pFormat)
+    Win32cr::LibCBridge.call C.NdrByteCountPointerMarshall(pStubMsg, pMemory, pFormat), "rpcrt4.dll"
     {% end %}
   end
 
   def ndrXmitOrRepAsMarshall(pStubMsg : Win32cr::System::Rpc::MIDL_STUB_MESSAGE*, pMemory : UInt8*, pFormat : UInt8*) : UInt8*
     {% if !flag?(:docs) %}
-    C.NdrXmitOrRepAsMarshall(pStubMsg, pMemory, pFormat)
+    Win32cr::LibCBridge.call C.NdrXmitOrRepAsMarshall(pStubMsg, pMemory, pFormat), "rpcrt4.dll"
     {% end %}
   end
 
   def ndrUserMarshalMarshall(pStubMsg : Win32cr::System::Rpc::MIDL_STUB_MESSAGE*, pMemory : UInt8*, pFormat : UInt8*) : UInt8*
     {% if !flag?(:docs) %}
-    C.NdrUserMarshalMarshall(pStubMsg, pMemory, pFormat)
+    Win32cr::LibCBridge.call C.NdrUserMarshalMarshall(pStubMsg, pMemory, pFormat), "rpcrt4.dll"
     {% end %}
   end
 
   def ndrInterfacePointerMarshall(pStubMsg : Win32cr::System::Rpc::MIDL_STUB_MESSAGE*, pMemory : UInt8*, pFormat : UInt8*) : UInt8*
     {% if !flag?(:docs) %}
-    C.NdrInterfacePointerMarshall(pStubMsg, pMemory, pFormat)
+    Win32cr::LibCBridge.call C.NdrInterfacePointerMarshall(pStubMsg, pMemory, pFormat), "rpcrt4.dll"
     {% end %}
   end
 
   def ndrClientContextMarshall(pStubMsg : Win32cr::System::Rpc::MIDL_STUB_MESSAGE*, context_handle : LibC::IntPtrT, fCheck : Int32) : Void
     {% if !flag?(:docs) %}
-    C.NdrClientContextMarshall(pStubMsg, context_handle, fCheck)
+    Win32cr::LibCBridge.call C.NdrClientContextMarshall(pStubMsg, context_handle, fCheck), "rpcrt4.dll"
     {% end %}
   end
 
   def ndrServerContextMarshall(pStubMsg : Win32cr::System::Rpc::MIDL_STUB_MESSAGE*, context_handle : Win32cr::System::Rpc::NDR_SCONTEXT*, rundown_routine : Win32cr::System::Rpc::NDR_RUNDOWN) : Void
     {% if !flag?(:docs) %}
-    C.NdrServerContextMarshall(pStubMsg, context_handle, rundown_routine)
+    Win32cr::LibCBridge.call C.NdrServerContextMarshall(pStubMsg, context_handle, rundown_routine), "rpcrt4.dll"
     {% end %}
   end
 
   def ndrServerContextNewMarshall(pStubMsg : Win32cr::System::Rpc::MIDL_STUB_MESSAGE*, context_handle : Win32cr::System::Rpc::NDR_SCONTEXT*, rundown_routine : Win32cr::System::Rpc::NDR_RUNDOWN, pFormat : UInt8*) : Void
     {% if !flag?(:docs) %}
-    C.NdrServerContextNewMarshall(pStubMsg, context_handle, rundown_routine, pFormat)
+    Win32cr::LibCBridge.call C.NdrServerContextNewMarshall(pStubMsg, context_handle, rundown_routine, pFormat), "rpcrt4.dll"
     {% end %}
   end
 
   def ndrSimpleTypeUnmarshall(pStubMsg : Win32cr::System::Rpc::MIDL_STUB_MESSAGE*, pMemory : UInt8*, format_char : UInt8) : Void
     {% if !flag?(:docs) %}
-    C.NdrSimpleTypeUnmarshall(pStubMsg, pMemory, format_char)
+    Win32cr::LibCBridge.call C.NdrSimpleTypeUnmarshall(pStubMsg, pMemory, format_char), "rpcrt4.dll"
     {% end %}
   end
 
   def ndrRangeUnmarshall(pStubMsg : Win32cr::System::Rpc::MIDL_STUB_MESSAGE*, ppMemory : UInt8**, pFormat : UInt8*, fMustAlloc : UInt8) : UInt8*
     {% if !flag?(:docs) %}
-    C.NdrRangeUnmarshall(pStubMsg, ppMemory, pFormat, fMustAlloc)
+    Win32cr::LibCBridge.call C.NdrRangeUnmarshall(pStubMsg, ppMemory, pFormat, fMustAlloc), "rpcrt4.dll"
     {% end %}
   end
 
   def ndrCorrelationInitialize(pStubMsg : Win32cr::System::Rpc::MIDL_STUB_MESSAGE*, pMemory : Void*, cache_size : UInt32, flags : UInt32) : Void
     {% if !flag?(:docs) %}
-    C.NdrCorrelationInitialize(pStubMsg, pMemory, cache_size, flags)
+    Win32cr::LibCBridge.call C.NdrCorrelationInitialize(pStubMsg, pMemory, cache_size, flags), "rpcrt4.dll"
     {% end %}
   end
 
   def ndrCorrelationPass(pStubMsg : Win32cr::System::Rpc::MIDL_STUB_MESSAGE*) : Void
     {% if !flag?(:docs) %}
-    C.NdrCorrelationPass(pStubMsg)
+    Win32cr::LibCBridge.call C.NdrCorrelationPass(pStubMsg), "rpcrt4.dll"
     {% end %}
   end
 
   def ndrCorrelationFree(pStubMsg : Win32cr::System::Rpc::MIDL_STUB_MESSAGE*) : Void
     {% if !flag?(:docs) %}
-    C.NdrCorrelationFree(pStubMsg)
+    Win32cr::LibCBridge.call C.NdrCorrelationFree(pStubMsg), "rpcrt4.dll"
     {% end %}
   end
 
   def ndrPointerUnmarshall(pStubMsg : Win32cr::System::Rpc::MIDL_STUB_MESSAGE*, ppMemory : UInt8**, pFormat : UInt8*, fMustAlloc : UInt8) : UInt8*
     {% if !flag?(:docs) %}
-    C.NdrPointerUnmarshall(pStubMsg, ppMemory, pFormat, fMustAlloc)
+    Win32cr::LibCBridge.call C.NdrPointerUnmarshall(pStubMsg, ppMemory, pFormat, fMustAlloc), "rpcrt4.dll"
     {% end %}
   end
 
   def ndrSimpleStructUnmarshall(pStubMsg : Win32cr::System::Rpc::MIDL_STUB_MESSAGE*, ppMemory : UInt8**, pFormat : UInt8*, fMustAlloc : UInt8) : UInt8*
     {% if !flag?(:docs) %}
-    C.NdrSimpleStructUnmarshall(pStubMsg, ppMemory, pFormat, fMustAlloc)
+    Win32cr::LibCBridge.call C.NdrSimpleStructUnmarshall(pStubMsg, ppMemory, pFormat, fMustAlloc), "rpcrt4.dll"
     {% end %}
   end
 
   def ndrConformantStructUnmarshall(pStubMsg : Win32cr::System::Rpc::MIDL_STUB_MESSAGE*, ppMemory : UInt8**, pFormat : UInt8*, fMustAlloc : UInt8) : UInt8*
     {% if !flag?(:docs) %}
-    C.NdrConformantStructUnmarshall(pStubMsg, ppMemory, pFormat, fMustAlloc)
+    Win32cr::LibCBridge.call C.NdrConformantStructUnmarshall(pStubMsg, ppMemory, pFormat, fMustAlloc), "rpcrt4.dll"
     {% end %}
   end
 
   def ndrConformantVaryingStructUnmarshall(pStubMsg : Win32cr::System::Rpc::MIDL_STUB_MESSAGE*, ppMemory : UInt8**, pFormat : UInt8*, fMustAlloc : UInt8) : UInt8*
     {% if !flag?(:docs) %}
-    C.NdrConformantVaryingStructUnmarshall(pStubMsg, ppMemory, pFormat, fMustAlloc)
+    Win32cr::LibCBridge.call C.NdrConformantVaryingStructUnmarshall(pStubMsg, ppMemory, pFormat, fMustAlloc), "rpcrt4.dll"
     {% end %}
   end
 
   def ndrComplexStructUnmarshall(pStubMsg : Win32cr::System::Rpc::MIDL_STUB_MESSAGE*, ppMemory : UInt8**, pFormat : UInt8*, fMustAlloc : UInt8) : UInt8*
     {% if !flag?(:docs) %}
-    C.NdrComplexStructUnmarshall(pStubMsg, ppMemory, pFormat, fMustAlloc)
+    Win32cr::LibCBridge.call C.NdrComplexStructUnmarshall(pStubMsg, ppMemory, pFormat, fMustAlloc), "rpcrt4.dll"
     {% end %}
   end
 
   def ndrFixedArrayUnmarshall(pStubMsg : Win32cr::System::Rpc::MIDL_STUB_MESSAGE*, ppMemory : UInt8**, pFormat : UInt8*, fMustAlloc : UInt8) : UInt8*
     {% if !flag?(:docs) %}
-    C.NdrFixedArrayUnmarshall(pStubMsg, ppMemory, pFormat, fMustAlloc)
+    Win32cr::LibCBridge.call C.NdrFixedArrayUnmarshall(pStubMsg, ppMemory, pFormat, fMustAlloc), "rpcrt4.dll"
     {% end %}
   end
 
   def ndrConformantArrayUnmarshall(pStubMsg : Win32cr::System::Rpc::MIDL_STUB_MESSAGE*, ppMemory : UInt8**, pFormat : UInt8*, fMustAlloc : UInt8) : UInt8*
     {% if !flag?(:docs) %}
-    C.NdrConformantArrayUnmarshall(pStubMsg, ppMemory, pFormat, fMustAlloc)
+    Win32cr::LibCBridge.call C.NdrConformantArrayUnmarshall(pStubMsg, ppMemory, pFormat, fMustAlloc), "rpcrt4.dll"
     {% end %}
   end
 
   def ndrConformantVaryingArrayUnmarshall(pStubMsg : Win32cr::System::Rpc::MIDL_STUB_MESSAGE*, ppMemory : UInt8**, pFormat : UInt8*, fMustAlloc : UInt8) : UInt8*
     {% if !flag?(:docs) %}
-    C.NdrConformantVaryingArrayUnmarshall(pStubMsg, ppMemory, pFormat, fMustAlloc)
+    Win32cr::LibCBridge.call C.NdrConformantVaryingArrayUnmarshall(pStubMsg, ppMemory, pFormat, fMustAlloc), "rpcrt4.dll"
     {% end %}
   end
 
   def ndrVaryingArrayUnmarshall(pStubMsg : Win32cr::System::Rpc::MIDL_STUB_MESSAGE*, ppMemory : UInt8**, pFormat : UInt8*, fMustAlloc : UInt8) : UInt8*
     {% if !flag?(:docs) %}
-    C.NdrVaryingArrayUnmarshall(pStubMsg, ppMemory, pFormat, fMustAlloc)
+    Win32cr::LibCBridge.call C.NdrVaryingArrayUnmarshall(pStubMsg, ppMemory, pFormat, fMustAlloc), "rpcrt4.dll"
     {% end %}
   end
 
   def ndrComplexArrayUnmarshall(pStubMsg : Win32cr::System::Rpc::MIDL_STUB_MESSAGE*, ppMemory : UInt8**, pFormat : UInt8*, fMustAlloc : UInt8) : UInt8*
     {% if !flag?(:docs) %}
-    C.NdrComplexArrayUnmarshall(pStubMsg, ppMemory, pFormat, fMustAlloc)
+    Win32cr::LibCBridge.call C.NdrComplexArrayUnmarshall(pStubMsg, ppMemory, pFormat, fMustAlloc), "rpcrt4.dll"
     {% end %}
   end
 
   def ndrNonConformantStringUnmarshall(pStubMsg : Win32cr::System::Rpc::MIDL_STUB_MESSAGE*, ppMemory : UInt8**, pFormat : UInt8*, fMustAlloc : UInt8) : UInt8*
     {% if !flag?(:docs) %}
-    C.NdrNonConformantStringUnmarshall(pStubMsg, ppMemory, pFormat, fMustAlloc)
+    Win32cr::LibCBridge.call C.NdrNonConformantStringUnmarshall(pStubMsg, ppMemory, pFormat, fMustAlloc), "rpcrt4.dll"
     {% end %}
   end
 
   def ndrConformantStringUnmarshall(pStubMsg : Win32cr::System::Rpc::MIDL_STUB_MESSAGE*, ppMemory : UInt8**, pFormat : UInt8*, fMustAlloc : UInt8) : UInt8*
     {% if !flag?(:docs) %}
-    C.NdrConformantStringUnmarshall(pStubMsg, ppMemory, pFormat, fMustAlloc)
+    Win32cr::LibCBridge.call C.NdrConformantStringUnmarshall(pStubMsg, ppMemory, pFormat, fMustAlloc), "rpcrt4.dll"
     {% end %}
   end
 
   def ndrEncapsulatedUnionUnmarshall(pStubMsg : Win32cr::System::Rpc::MIDL_STUB_MESSAGE*, ppMemory : UInt8**, pFormat : UInt8*, fMustAlloc : UInt8) : UInt8*
     {% if !flag?(:docs) %}
-    C.NdrEncapsulatedUnionUnmarshall(pStubMsg, ppMemory, pFormat, fMustAlloc)
+    Win32cr::LibCBridge.call C.NdrEncapsulatedUnionUnmarshall(pStubMsg, ppMemory, pFormat, fMustAlloc), "rpcrt4.dll"
     {% end %}
   end
 
   def ndrNonEncapsulatedUnionUnmarshall(pStubMsg : Win32cr::System::Rpc::MIDL_STUB_MESSAGE*, ppMemory : UInt8**, pFormat : UInt8*, fMustAlloc : UInt8) : UInt8*
     {% if !flag?(:docs) %}
-    C.NdrNonEncapsulatedUnionUnmarshall(pStubMsg, ppMemory, pFormat, fMustAlloc)
+    Win32cr::LibCBridge.call C.NdrNonEncapsulatedUnionUnmarshall(pStubMsg, ppMemory, pFormat, fMustAlloc), "rpcrt4.dll"
     {% end %}
   end
 
   def ndrByteCountPointerUnmarshall(pStubMsg : Win32cr::System::Rpc::MIDL_STUB_MESSAGE*, ppMemory : UInt8**, pFormat : UInt8*, fMustAlloc : UInt8) : UInt8*
     {% if !flag?(:docs) %}
-    C.NdrByteCountPointerUnmarshall(pStubMsg, ppMemory, pFormat, fMustAlloc)
+    Win32cr::LibCBridge.call C.NdrByteCountPointerUnmarshall(pStubMsg, ppMemory, pFormat, fMustAlloc), "rpcrt4.dll"
     {% end %}
   end
 
   def ndrXmitOrRepAsUnmarshall(pStubMsg : Win32cr::System::Rpc::MIDL_STUB_MESSAGE*, ppMemory : UInt8**, pFormat : UInt8*, fMustAlloc : UInt8) : UInt8*
     {% if !flag?(:docs) %}
-    C.NdrXmitOrRepAsUnmarshall(pStubMsg, ppMemory, pFormat, fMustAlloc)
+    Win32cr::LibCBridge.call C.NdrXmitOrRepAsUnmarshall(pStubMsg, ppMemory, pFormat, fMustAlloc), "rpcrt4.dll"
     {% end %}
   end
 
   def ndrUserMarshalUnmarshall(pStubMsg : Win32cr::System::Rpc::MIDL_STUB_MESSAGE*, ppMemory : UInt8**, pFormat : UInt8*, fMustAlloc : UInt8) : UInt8*
     {% if !flag?(:docs) %}
-    C.NdrUserMarshalUnmarshall(pStubMsg, ppMemory, pFormat, fMustAlloc)
+    Win32cr::LibCBridge.call C.NdrUserMarshalUnmarshall(pStubMsg, ppMemory, pFormat, fMustAlloc), "rpcrt4.dll"
     {% end %}
   end
 
   def ndrInterfacePointerUnmarshall(pStubMsg : Win32cr::System::Rpc::MIDL_STUB_MESSAGE*, ppMemory : UInt8**, pFormat : UInt8*, fMustAlloc : UInt8) : UInt8*
     {% if !flag?(:docs) %}
-    C.NdrInterfacePointerUnmarshall(pStubMsg, ppMemory, pFormat, fMustAlloc)
+    Win32cr::LibCBridge.call C.NdrInterfacePointerUnmarshall(pStubMsg, ppMemory, pFormat, fMustAlloc), "rpcrt4.dll"
     {% end %}
   end
 
   def ndrClientContextUnmarshall(pStubMsg : Win32cr::System::Rpc::MIDL_STUB_MESSAGE*, pContextHandle : LibC::IntPtrT*, bind_handle : Void*) : Void
     {% if !flag?(:docs) %}
-    C.NdrClientContextUnmarshall(pStubMsg, pContextHandle, bind_handle)
+    Win32cr::LibCBridge.call C.NdrClientContextUnmarshall(pStubMsg, pContextHandle, bind_handle), "rpcrt4.dll"
     {% end %}
   end
 
   def ndrServerContextUnmarshall(pStubMsg : Win32cr::System::Rpc::MIDL_STUB_MESSAGE*) : Win32cr::System::Rpc::NDR_SCONTEXT*
     {% if !flag?(:docs) %}
-    C.NdrServerContextUnmarshall(pStubMsg)
+    Win32cr::LibCBridge.call C.NdrServerContextUnmarshall(pStubMsg), "rpcrt4.dll"
     {% end %}
   end
 
   def ndrContextHandleInitialize(pStubMsg : Win32cr::System::Rpc::MIDL_STUB_MESSAGE*, pFormat : UInt8*) : Win32cr::System::Rpc::NDR_SCONTEXT*
     {% if !flag?(:docs) %}
-    C.NdrContextHandleInitialize(pStubMsg, pFormat)
+    Win32cr::LibCBridge.call C.NdrContextHandleInitialize(pStubMsg, pFormat), "rpcrt4.dll"
     {% end %}
   end
 
   def ndrServerContextNewUnmarshall(pStubMsg : Win32cr::System::Rpc::MIDL_STUB_MESSAGE*, pFormat : UInt8*) : Win32cr::System::Rpc::NDR_SCONTEXT*
     {% if !flag?(:docs) %}
-    C.NdrServerContextNewUnmarshall(pStubMsg, pFormat)
+    Win32cr::LibCBridge.call C.NdrServerContextNewUnmarshall(pStubMsg, pFormat), "rpcrt4.dll"
     {% end %}
   end
 
   def ndrPointerBufferSize(pStubMsg : Win32cr::System::Rpc::MIDL_STUB_MESSAGE*, pMemory : UInt8*, pFormat : UInt8*) : Void
     {% if !flag?(:docs) %}
-    C.NdrPointerBufferSize(pStubMsg, pMemory, pFormat)
+    Win32cr::LibCBridge.call C.NdrPointerBufferSize(pStubMsg, pMemory, pFormat), "rpcrt4.dll"
     {% end %}
   end
 
   def ndrSimpleStructBufferSize(pStubMsg : Win32cr::System::Rpc::MIDL_STUB_MESSAGE*, pMemory : UInt8*, pFormat : UInt8*) : Void
     {% if !flag?(:docs) %}
-    C.NdrSimpleStructBufferSize(pStubMsg, pMemory, pFormat)
+    Win32cr::LibCBridge.call C.NdrSimpleStructBufferSize(pStubMsg, pMemory, pFormat), "rpcrt4.dll"
     {% end %}
   end
 
   def ndrConformantStructBufferSize(pStubMsg : Win32cr::System::Rpc::MIDL_STUB_MESSAGE*, pMemory : UInt8*, pFormat : UInt8*) : Void
     {% if !flag?(:docs) %}
-    C.NdrConformantStructBufferSize(pStubMsg, pMemory, pFormat)
+    Win32cr::LibCBridge.call C.NdrConformantStructBufferSize(pStubMsg, pMemory, pFormat), "rpcrt4.dll"
     {% end %}
   end
 
   def ndrConformantVaryingStructBufferSize(pStubMsg : Win32cr::System::Rpc::MIDL_STUB_MESSAGE*, pMemory : UInt8*, pFormat : UInt8*) : Void
     {% if !flag?(:docs) %}
-    C.NdrConformantVaryingStructBufferSize(pStubMsg, pMemory, pFormat)
+    Win32cr::LibCBridge.call C.NdrConformantVaryingStructBufferSize(pStubMsg, pMemory, pFormat), "rpcrt4.dll"
     {% end %}
   end
 
   def ndrComplexStructBufferSize(pStubMsg : Win32cr::System::Rpc::MIDL_STUB_MESSAGE*, pMemory : UInt8*, pFormat : UInt8*) : Void
     {% if !flag?(:docs) %}
-    C.NdrComplexStructBufferSize(pStubMsg, pMemory, pFormat)
+    Win32cr::LibCBridge.call C.NdrComplexStructBufferSize(pStubMsg, pMemory, pFormat), "rpcrt4.dll"
     {% end %}
   end
 
   def ndrFixedArrayBufferSize(pStubMsg : Win32cr::System::Rpc::MIDL_STUB_MESSAGE*, pMemory : UInt8*, pFormat : UInt8*) : Void
     {% if !flag?(:docs) %}
-    C.NdrFixedArrayBufferSize(pStubMsg, pMemory, pFormat)
+    Win32cr::LibCBridge.call C.NdrFixedArrayBufferSize(pStubMsg, pMemory, pFormat), "rpcrt4.dll"
     {% end %}
   end
 
   def ndrConformantArrayBufferSize(pStubMsg : Win32cr::System::Rpc::MIDL_STUB_MESSAGE*, pMemory : UInt8*, pFormat : UInt8*) : Void
     {% if !flag?(:docs) %}
-    C.NdrConformantArrayBufferSize(pStubMsg, pMemory, pFormat)
+    Win32cr::LibCBridge.call C.NdrConformantArrayBufferSize(pStubMsg, pMemory, pFormat), "rpcrt4.dll"
     {% end %}
   end
 
   def ndrConformantVaryingArrayBufferSize(pStubMsg : Win32cr::System::Rpc::MIDL_STUB_MESSAGE*, pMemory : UInt8*, pFormat : UInt8*) : Void
     {% if !flag?(:docs) %}
-    C.NdrConformantVaryingArrayBufferSize(pStubMsg, pMemory, pFormat)
+    Win32cr::LibCBridge.call C.NdrConformantVaryingArrayBufferSize(pStubMsg, pMemory, pFormat), "rpcrt4.dll"
     {% end %}
   end
 
   def ndrVaryingArrayBufferSize(pStubMsg : Win32cr::System::Rpc::MIDL_STUB_MESSAGE*, pMemory : UInt8*, pFormat : UInt8*) : Void
     {% if !flag?(:docs) %}
-    C.NdrVaryingArrayBufferSize(pStubMsg, pMemory, pFormat)
+    Win32cr::LibCBridge.call C.NdrVaryingArrayBufferSize(pStubMsg, pMemory, pFormat), "rpcrt4.dll"
     {% end %}
   end
 
   def ndrComplexArrayBufferSize(pStubMsg : Win32cr::System::Rpc::MIDL_STUB_MESSAGE*, pMemory : UInt8*, pFormat : UInt8*) : Void
     {% if !flag?(:docs) %}
-    C.NdrComplexArrayBufferSize(pStubMsg, pMemory, pFormat)
+    Win32cr::LibCBridge.call C.NdrComplexArrayBufferSize(pStubMsg, pMemory, pFormat), "rpcrt4.dll"
     {% end %}
   end
 
   def ndrConformantStringBufferSize(pStubMsg : Win32cr::System::Rpc::MIDL_STUB_MESSAGE*, pMemory : UInt8*, pFormat : UInt8*) : Void
     {% if !flag?(:docs) %}
-    C.NdrConformantStringBufferSize(pStubMsg, pMemory, pFormat)
+    Win32cr::LibCBridge.call C.NdrConformantStringBufferSize(pStubMsg, pMemory, pFormat), "rpcrt4.dll"
     {% end %}
   end
 
   def ndrNonConformantStringBufferSize(pStubMsg : Win32cr::System::Rpc::MIDL_STUB_MESSAGE*, pMemory : UInt8*, pFormat : UInt8*) : Void
     {% if !flag?(:docs) %}
-    C.NdrNonConformantStringBufferSize(pStubMsg, pMemory, pFormat)
+    Win32cr::LibCBridge.call C.NdrNonConformantStringBufferSize(pStubMsg, pMemory, pFormat), "rpcrt4.dll"
     {% end %}
   end
 
   def ndrEncapsulatedUnionBufferSize(pStubMsg : Win32cr::System::Rpc::MIDL_STUB_MESSAGE*, pMemory : UInt8*, pFormat : UInt8*) : Void
     {% if !flag?(:docs) %}
-    C.NdrEncapsulatedUnionBufferSize(pStubMsg, pMemory, pFormat)
+    Win32cr::LibCBridge.call C.NdrEncapsulatedUnionBufferSize(pStubMsg, pMemory, pFormat), "rpcrt4.dll"
     {% end %}
   end
 
   def ndrNonEncapsulatedUnionBufferSize(pStubMsg : Win32cr::System::Rpc::MIDL_STUB_MESSAGE*, pMemory : UInt8*, pFormat : UInt8*) : Void
     {% if !flag?(:docs) %}
-    C.NdrNonEncapsulatedUnionBufferSize(pStubMsg, pMemory, pFormat)
+    Win32cr::LibCBridge.call C.NdrNonEncapsulatedUnionBufferSize(pStubMsg, pMemory, pFormat), "rpcrt4.dll"
     {% end %}
   end
 
   def ndrByteCountPointerBufferSize(pStubMsg : Win32cr::System::Rpc::MIDL_STUB_MESSAGE*, pMemory : UInt8*, pFormat : UInt8*) : Void
     {% if !flag?(:docs) %}
-    C.NdrByteCountPointerBufferSize(pStubMsg, pMemory, pFormat)
+    Win32cr::LibCBridge.call C.NdrByteCountPointerBufferSize(pStubMsg, pMemory, pFormat), "rpcrt4.dll"
     {% end %}
   end
 
   def ndrXmitOrRepAsBufferSize(pStubMsg : Win32cr::System::Rpc::MIDL_STUB_MESSAGE*, pMemory : UInt8*, pFormat : UInt8*) : Void
     {% if !flag?(:docs) %}
-    C.NdrXmitOrRepAsBufferSize(pStubMsg, pMemory, pFormat)
+    Win32cr::LibCBridge.call C.NdrXmitOrRepAsBufferSize(pStubMsg, pMemory, pFormat), "rpcrt4.dll"
     {% end %}
   end
 
   def ndrUserMarshalBufferSize(pStubMsg : Win32cr::System::Rpc::MIDL_STUB_MESSAGE*, pMemory : UInt8*, pFormat : UInt8*) : Void
     {% if !flag?(:docs) %}
-    C.NdrUserMarshalBufferSize(pStubMsg, pMemory, pFormat)
+    Win32cr::LibCBridge.call C.NdrUserMarshalBufferSize(pStubMsg, pMemory, pFormat), "rpcrt4.dll"
     {% end %}
   end
 
   def ndrInterfacePointerBufferSize(pStubMsg : Win32cr::System::Rpc::MIDL_STUB_MESSAGE*, pMemory : UInt8*, pFormat : UInt8*) : Void
     {% if !flag?(:docs) %}
-    C.NdrInterfacePointerBufferSize(pStubMsg, pMemory, pFormat)
+    Win32cr::LibCBridge.call C.NdrInterfacePointerBufferSize(pStubMsg, pMemory, pFormat), "rpcrt4.dll"
     {% end %}
   end
 
   def ndrContextHandleSize(pStubMsg : Win32cr::System::Rpc::MIDL_STUB_MESSAGE*, pMemory : UInt8*, pFormat : UInt8*) : Void
     {% if !flag?(:docs) %}
-    C.NdrContextHandleSize(pStubMsg, pMemory, pFormat)
+    Win32cr::LibCBridge.call C.NdrContextHandleSize(pStubMsg, pMemory, pFormat), "rpcrt4.dll"
     {% end %}
   end
 
   def ndrPointerMemorySize(pStubMsg : Win32cr::System::Rpc::MIDL_STUB_MESSAGE*, pFormat : UInt8*) : UInt32
     {% if !flag?(:docs) %}
-    C.NdrPointerMemorySize(pStubMsg, pFormat)
+    Win32cr::LibCBridge.call C.NdrPointerMemorySize(pStubMsg, pFormat), "rpcrt4.dll"
     {% end %}
   end
 
   def ndrSimpleStructMemorySize(pStubMsg : Win32cr::System::Rpc::MIDL_STUB_MESSAGE*, pFormat : UInt8*) : UInt32
     {% if !flag?(:docs) %}
-    C.NdrSimpleStructMemorySize(pStubMsg, pFormat)
+    Win32cr::LibCBridge.call C.NdrSimpleStructMemorySize(pStubMsg, pFormat), "rpcrt4.dll"
     {% end %}
   end
 
   def ndrConformantStructMemorySize(pStubMsg : Win32cr::System::Rpc::MIDL_STUB_MESSAGE*, pFormat : UInt8*) : UInt32
     {% if !flag?(:docs) %}
-    C.NdrConformantStructMemorySize(pStubMsg, pFormat)
+    Win32cr::LibCBridge.call C.NdrConformantStructMemorySize(pStubMsg, pFormat), "rpcrt4.dll"
     {% end %}
   end
 
   def ndrConformantVaryingStructMemorySize(pStubMsg : Win32cr::System::Rpc::MIDL_STUB_MESSAGE*, pFormat : UInt8*) : UInt32
     {% if !flag?(:docs) %}
-    C.NdrConformantVaryingStructMemorySize(pStubMsg, pFormat)
+    Win32cr::LibCBridge.call C.NdrConformantVaryingStructMemorySize(pStubMsg, pFormat), "rpcrt4.dll"
     {% end %}
   end
 
   def ndrComplexStructMemorySize(pStubMsg : Win32cr::System::Rpc::MIDL_STUB_MESSAGE*, pFormat : UInt8*) : UInt32
     {% if !flag?(:docs) %}
-    C.NdrComplexStructMemorySize(pStubMsg, pFormat)
+    Win32cr::LibCBridge.call C.NdrComplexStructMemorySize(pStubMsg, pFormat), "rpcrt4.dll"
     {% end %}
   end
 
   def ndrFixedArrayMemorySize(pStubMsg : Win32cr::System::Rpc::MIDL_STUB_MESSAGE*, pFormat : UInt8*) : UInt32
     {% if !flag?(:docs) %}
-    C.NdrFixedArrayMemorySize(pStubMsg, pFormat)
+    Win32cr::LibCBridge.call C.NdrFixedArrayMemorySize(pStubMsg, pFormat), "rpcrt4.dll"
     {% end %}
   end
 
   def ndrConformantArrayMemorySize(pStubMsg : Win32cr::System::Rpc::MIDL_STUB_MESSAGE*, pFormat : UInt8*) : UInt32
     {% if !flag?(:docs) %}
-    C.NdrConformantArrayMemorySize(pStubMsg, pFormat)
+    Win32cr::LibCBridge.call C.NdrConformantArrayMemorySize(pStubMsg, pFormat), "rpcrt4.dll"
     {% end %}
   end
 
   def ndrConformantVaryingArrayMemorySize(pStubMsg : Win32cr::System::Rpc::MIDL_STUB_MESSAGE*, pFormat : UInt8*) : UInt32
     {% if !flag?(:docs) %}
-    C.NdrConformantVaryingArrayMemorySize(pStubMsg, pFormat)
+    Win32cr::LibCBridge.call C.NdrConformantVaryingArrayMemorySize(pStubMsg, pFormat), "rpcrt4.dll"
     {% end %}
   end
 
   def ndrVaryingArrayMemorySize(pStubMsg : Win32cr::System::Rpc::MIDL_STUB_MESSAGE*, pFormat : UInt8*) : UInt32
     {% if !flag?(:docs) %}
-    C.NdrVaryingArrayMemorySize(pStubMsg, pFormat)
+    Win32cr::LibCBridge.call C.NdrVaryingArrayMemorySize(pStubMsg, pFormat), "rpcrt4.dll"
     {% end %}
   end
 
   def ndrComplexArrayMemorySize(pStubMsg : Win32cr::System::Rpc::MIDL_STUB_MESSAGE*, pFormat : UInt8*) : UInt32
     {% if !flag?(:docs) %}
-    C.NdrComplexArrayMemorySize(pStubMsg, pFormat)
+    Win32cr::LibCBridge.call C.NdrComplexArrayMemorySize(pStubMsg, pFormat), "rpcrt4.dll"
     {% end %}
   end
 
   def ndrConformantStringMemorySize(pStubMsg : Win32cr::System::Rpc::MIDL_STUB_MESSAGE*, pFormat : UInt8*) : UInt32
     {% if !flag?(:docs) %}
-    C.NdrConformantStringMemorySize(pStubMsg, pFormat)
+    Win32cr::LibCBridge.call C.NdrConformantStringMemorySize(pStubMsg, pFormat), "rpcrt4.dll"
     {% end %}
   end
 
   def ndrNonConformantStringMemorySize(pStubMsg : Win32cr::System::Rpc::MIDL_STUB_MESSAGE*, pFormat : UInt8*) : UInt32
     {% if !flag?(:docs) %}
-    C.NdrNonConformantStringMemorySize(pStubMsg, pFormat)
+    Win32cr::LibCBridge.call C.NdrNonConformantStringMemorySize(pStubMsg, pFormat), "rpcrt4.dll"
     {% end %}
   end
 
   def ndrEncapsulatedUnionMemorySize(pStubMsg : Win32cr::System::Rpc::MIDL_STUB_MESSAGE*, pFormat : UInt8*) : UInt32
     {% if !flag?(:docs) %}
-    C.NdrEncapsulatedUnionMemorySize(pStubMsg, pFormat)
+    Win32cr::LibCBridge.call C.NdrEncapsulatedUnionMemorySize(pStubMsg, pFormat), "rpcrt4.dll"
     {% end %}
   end
 
   def ndrNonEncapsulatedUnionMemorySize(pStubMsg : Win32cr::System::Rpc::MIDL_STUB_MESSAGE*, pFormat : UInt8*) : UInt32
     {% if !flag?(:docs) %}
-    C.NdrNonEncapsulatedUnionMemorySize(pStubMsg, pFormat)
+    Win32cr::LibCBridge.call C.NdrNonEncapsulatedUnionMemorySize(pStubMsg, pFormat), "rpcrt4.dll"
     {% end %}
   end
 
   def ndrXmitOrRepAsMemorySize(pStubMsg : Win32cr::System::Rpc::MIDL_STUB_MESSAGE*, pFormat : UInt8*) : UInt32
     {% if !flag?(:docs) %}
-    C.NdrXmitOrRepAsMemorySize(pStubMsg, pFormat)
+    Win32cr::LibCBridge.call C.NdrXmitOrRepAsMemorySize(pStubMsg, pFormat), "rpcrt4.dll"
     {% end %}
   end
 
   def ndrUserMarshalMemorySize(pStubMsg : Win32cr::System::Rpc::MIDL_STUB_MESSAGE*, pFormat : UInt8*) : UInt32
     {% if !flag?(:docs) %}
-    C.NdrUserMarshalMemorySize(pStubMsg, pFormat)
+    Win32cr::LibCBridge.call C.NdrUserMarshalMemorySize(pStubMsg, pFormat), "rpcrt4.dll"
     {% end %}
   end
 
   def ndrInterfacePointerMemorySize(pStubMsg : Win32cr::System::Rpc::MIDL_STUB_MESSAGE*, pFormat : UInt8*) : UInt32
     {% if !flag?(:docs) %}
-    C.NdrInterfacePointerMemorySize(pStubMsg, pFormat)
+    Win32cr::LibCBridge.call C.NdrInterfacePointerMemorySize(pStubMsg, pFormat), "rpcrt4.dll"
     {% end %}
   end
 
   def ndrPointerFree(pStubMsg : Win32cr::System::Rpc::MIDL_STUB_MESSAGE*, pMemory : UInt8*, pFormat : UInt8*) : Void
     {% if !flag?(:docs) %}
-    C.NdrPointerFree(pStubMsg, pMemory, pFormat)
+    Win32cr::LibCBridge.call C.NdrPointerFree(pStubMsg, pMemory, pFormat), "rpcrt4.dll"
     {% end %}
   end
 
   def ndrSimpleStructFree(pStubMsg : Win32cr::System::Rpc::MIDL_STUB_MESSAGE*, pMemory : UInt8*, pFormat : UInt8*) : Void
     {% if !flag?(:docs) %}
-    C.NdrSimpleStructFree(pStubMsg, pMemory, pFormat)
+    Win32cr::LibCBridge.call C.NdrSimpleStructFree(pStubMsg, pMemory, pFormat), "rpcrt4.dll"
     {% end %}
   end
 
   def ndrConformantStructFree(pStubMsg : Win32cr::System::Rpc::MIDL_STUB_MESSAGE*, pMemory : UInt8*, pFormat : UInt8*) : Void
     {% if !flag?(:docs) %}
-    C.NdrConformantStructFree(pStubMsg, pMemory, pFormat)
+    Win32cr::LibCBridge.call C.NdrConformantStructFree(pStubMsg, pMemory, pFormat), "rpcrt4.dll"
     {% end %}
   end
 
   def ndrConformantVaryingStructFree(pStubMsg : Win32cr::System::Rpc::MIDL_STUB_MESSAGE*, pMemory : UInt8*, pFormat : UInt8*) : Void
     {% if !flag?(:docs) %}
-    C.NdrConformantVaryingStructFree(pStubMsg, pMemory, pFormat)
+    Win32cr::LibCBridge.call C.NdrConformantVaryingStructFree(pStubMsg, pMemory, pFormat), "rpcrt4.dll"
     {% end %}
   end
 
   def ndrComplexStructFree(pStubMsg : Win32cr::System::Rpc::MIDL_STUB_MESSAGE*, pMemory : UInt8*, pFormat : UInt8*) : Void
     {% if !flag?(:docs) %}
-    C.NdrComplexStructFree(pStubMsg, pMemory, pFormat)
+    Win32cr::LibCBridge.call C.NdrComplexStructFree(pStubMsg, pMemory, pFormat), "rpcrt4.dll"
     {% end %}
   end
 
   def ndrFixedArrayFree(pStubMsg : Win32cr::System::Rpc::MIDL_STUB_MESSAGE*, pMemory : UInt8*, pFormat : UInt8*) : Void
     {% if !flag?(:docs) %}
-    C.NdrFixedArrayFree(pStubMsg, pMemory, pFormat)
+    Win32cr::LibCBridge.call C.NdrFixedArrayFree(pStubMsg, pMemory, pFormat), "rpcrt4.dll"
     {% end %}
   end
 
   def ndrConformantArrayFree(pStubMsg : Win32cr::System::Rpc::MIDL_STUB_MESSAGE*, pMemory : UInt8*, pFormat : UInt8*) : Void
     {% if !flag?(:docs) %}
-    C.NdrConformantArrayFree(pStubMsg, pMemory, pFormat)
+    Win32cr::LibCBridge.call C.NdrConformantArrayFree(pStubMsg, pMemory, pFormat), "rpcrt4.dll"
     {% end %}
   end
 
   def ndrConformantVaryingArrayFree(pStubMsg : Win32cr::System::Rpc::MIDL_STUB_MESSAGE*, pMemory : UInt8*, pFormat : UInt8*) : Void
     {% if !flag?(:docs) %}
-    C.NdrConformantVaryingArrayFree(pStubMsg, pMemory, pFormat)
+    Win32cr::LibCBridge.call C.NdrConformantVaryingArrayFree(pStubMsg, pMemory, pFormat), "rpcrt4.dll"
     {% end %}
   end
 
   def ndrVaryingArrayFree(pStubMsg : Win32cr::System::Rpc::MIDL_STUB_MESSAGE*, pMemory : UInt8*, pFormat : UInt8*) : Void
     {% if !flag?(:docs) %}
-    C.NdrVaryingArrayFree(pStubMsg, pMemory, pFormat)
+    Win32cr::LibCBridge.call C.NdrVaryingArrayFree(pStubMsg, pMemory, pFormat), "rpcrt4.dll"
     {% end %}
   end
 
   def ndrComplexArrayFree(pStubMsg : Win32cr::System::Rpc::MIDL_STUB_MESSAGE*, pMemory : UInt8*, pFormat : UInt8*) : Void
     {% if !flag?(:docs) %}
-    C.NdrComplexArrayFree(pStubMsg, pMemory, pFormat)
+    Win32cr::LibCBridge.call C.NdrComplexArrayFree(pStubMsg, pMemory, pFormat), "rpcrt4.dll"
     {% end %}
   end
 
   def ndrEncapsulatedUnionFree(pStubMsg : Win32cr::System::Rpc::MIDL_STUB_MESSAGE*, pMemory : UInt8*, pFormat : UInt8*) : Void
     {% if !flag?(:docs) %}
-    C.NdrEncapsulatedUnionFree(pStubMsg, pMemory, pFormat)
+    Win32cr::LibCBridge.call C.NdrEncapsulatedUnionFree(pStubMsg, pMemory, pFormat), "rpcrt4.dll"
     {% end %}
   end
 
   def ndrNonEncapsulatedUnionFree(pStubMsg : Win32cr::System::Rpc::MIDL_STUB_MESSAGE*, pMemory : UInt8*, pFormat : UInt8*) : Void
     {% if !flag?(:docs) %}
-    C.NdrNonEncapsulatedUnionFree(pStubMsg, pMemory, pFormat)
+    Win32cr::LibCBridge.call C.NdrNonEncapsulatedUnionFree(pStubMsg, pMemory, pFormat), "rpcrt4.dll"
     {% end %}
   end
 
   def ndrByteCountPointerFree(pStubMsg : Win32cr::System::Rpc::MIDL_STUB_MESSAGE*, pMemory : UInt8*, pFormat : UInt8*) : Void
     {% if !flag?(:docs) %}
-    C.NdrByteCountPointerFree(pStubMsg, pMemory, pFormat)
+    Win32cr::LibCBridge.call C.NdrByteCountPointerFree(pStubMsg, pMemory, pFormat), "rpcrt4.dll"
     {% end %}
   end
 
   def ndrXmitOrRepAsFree(pStubMsg : Win32cr::System::Rpc::MIDL_STUB_MESSAGE*, pMemory : UInt8*, pFormat : UInt8*) : Void
     {% if !flag?(:docs) %}
-    C.NdrXmitOrRepAsFree(pStubMsg, pMemory, pFormat)
+    Win32cr::LibCBridge.call C.NdrXmitOrRepAsFree(pStubMsg, pMemory, pFormat), "rpcrt4.dll"
     {% end %}
   end
 
   def ndrUserMarshalFree(pStubMsg : Win32cr::System::Rpc::MIDL_STUB_MESSAGE*, pMemory : UInt8*, pFormat : UInt8*) : Void
     {% if !flag?(:docs) %}
-    C.NdrUserMarshalFree(pStubMsg, pMemory, pFormat)
+    Win32cr::LibCBridge.call C.NdrUserMarshalFree(pStubMsg, pMemory, pFormat), "rpcrt4.dll"
     {% end %}
   end
 
   def ndrInterfacePointerFree(pStubMsg : Win32cr::System::Rpc::MIDL_STUB_MESSAGE*, pMemory : UInt8*, pFormat : UInt8*) : Void
     {% if !flag?(:docs) %}
-    C.NdrInterfacePointerFree(pStubMsg, pMemory, pFormat)
+    Win32cr::LibCBridge.call C.NdrInterfacePointerFree(pStubMsg, pMemory, pFormat), "rpcrt4.dll"
     {% end %}
   end
 
   def ndrConvert2(pStubMsg : Win32cr::System::Rpc::MIDL_STUB_MESSAGE*, pFormat : UInt8*, number_params : Int32) : Void
     {% if !flag?(:docs) %}
-    C.NdrConvert2(pStubMsg, pFormat, number_params)
+    Win32cr::LibCBridge.call C.NdrConvert2(pStubMsg, pFormat, number_params), "rpcrt4.dll"
     {% end %}
   end
 
   def ndrConvert(pStubMsg : Win32cr::System::Rpc::MIDL_STUB_MESSAGE*, pFormat : UInt8*) : Void
     {% if !flag?(:docs) %}
-    C.NdrConvert(pStubMsg, pFormat)
+    Win32cr::LibCBridge.call C.NdrConvert(pStubMsg, pFormat), "rpcrt4.dll"
     {% end %}
   end
 
   def ndrUserMarshalSimpleTypeConvert(pFlags : UInt32*, pBuffer : UInt8*, format_char : UInt8) : UInt8*
     {% if !flag?(:docs) %}
-    C.NdrUserMarshalSimpleTypeConvert(pFlags, pBuffer, format_char)
+    Win32cr::LibCBridge.call C.NdrUserMarshalSimpleTypeConvert(pFlags, pBuffer, format_char), "rpcrt4.dll"
     {% end %}
   end
 
   def ndrClientInitializeNew(pRpcMsg : Win32cr::System::Rpc::RPC_MESSAGE*, pStubMsg : Win32cr::System::Rpc::MIDL_STUB_MESSAGE*, pStubDescriptor : Win32cr::System::Rpc::MIDL_STUB_DESC*, proc_num : UInt32) : Void
     {% if !flag?(:docs) %}
-    C.NdrClientInitializeNew(pRpcMsg, pStubMsg, pStubDescriptor, proc_num)
+    Win32cr::LibCBridge.call C.NdrClientInitializeNew(pRpcMsg, pStubMsg, pStubDescriptor, proc_num), "rpcrt4.dll"
     {% end %}
   end
 
   def ndrServerInitializeNew(pRpcMsg : Win32cr::System::Rpc::RPC_MESSAGE*, pStubMsg : Win32cr::System::Rpc::MIDL_STUB_MESSAGE*, pStubDescriptor : Win32cr::System::Rpc::MIDL_STUB_DESC*) : UInt8*
     {% if !flag?(:docs) %}
-    C.NdrServerInitializeNew(pRpcMsg, pStubMsg, pStubDescriptor)
+    Win32cr::LibCBridge.call C.NdrServerInitializeNew(pRpcMsg, pStubMsg, pStubDescriptor), "rpcrt4.dll"
     {% end %}
   end
 
   def ndrServerInitializePartial(pRpcMsg : Win32cr::System::Rpc::RPC_MESSAGE*, pStubMsg : Win32cr::System::Rpc::MIDL_STUB_MESSAGE*, pStubDescriptor : Win32cr::System::Rpc::MIDL_STUB_DESC*, requested_buffer_size : UInt32) : Void
     {% if !flag?(:docs) %}
-    C.NdrServerInitializePartial(pRpcMsg, pStubMsg, pStubDescriptor, requested_buffer_size)
+    Win32cr::LibCBridge.call C.NdrServerInitializePartial(pRpcMsg, pStubMsg, pStubDescriptor, requested_buffer_size), "rpcrt4.dll"
     {% end %}
   end
 
   def ndrClientInitialize(pRpcMsg : Win32cr::System::Rpc::RPC_MESSAGE*, pStubMsg : Win32cr::System::Rpc::MIDL_STUB_MESSAGE*, pStubDescriptor : Win32cr::System::Rpc::MIDL_STUB_DESC*, proc_num : UInt32) : Void
     {% if !flag?(:docs) %}
-    C.NdrClientInitialize(pRpcMsg, pStubMsg, pStubDescriptor, proc_num)
+    Win32cr::LibCBridge.call C.NdrClientInitialize(pRpcMsg, pStubMsg, pStubDescriptor, proc_num), "rpcrt4.dll"
     {% end %}
   end
 
   def ndrServerInitialize(pRpcMsg : Win32cr::System::Rpc::RPC_MESSAGE*, pStubMsg : Win32cr::System::Rpc::MIDL_STUB_MESSAGE*, pStubDescriptor : Win32cr::System::Rpc::MIDL_STUB_DESC*) : UInt8*
     {% if !flag?(:docs) %}
-    C.NdrServerInitialize(pRpcMsg, pStubMsg, pStubDescriptor)
+    Win32cr::LibCBridge.call C.NdrServerInitialize(pRpcMsg, pStubMsg, pStubDescriptor), "rpcrt4.dll"
     {% end %}
   end
 
   def ndrServerInitializeUnmarshall(pStubMsg : Win32cr::System::Rpc::MIDL_STUB_MESSAGE*, pStubDescriptor : Win32cr::System::Rpc::MIDL_STUB_DESC*, pRpcMsg : Win32cr::System::Rpc::RPC_MESSAGE*) : UInt8*
     {% if !flag?(:docs) %}
-    C.NdrServerInitializeUnmarshall(pStubMsg, pStubDescriptor, pRpcMsg)
+    Win32cr::LibCBridge.call C.NdrServerInitializeUnmarshall(pStubMsg, pStubDescriptor, pRpcMsg), "rpcrt4.dll"
     {% end %}
   end
 
   def ndrServerInitializeMarshall(pRpcMsg : Win32cr::System::Rpc::RPC_MESSAGE*, pStubMsg : Win32cr::System::Rpc::MIDL_STUB_MESSAGE*) : Void
     {% if !flag?(:docs) %}
-    C.NdrServerInitializeMarshall(pRpcMsg, pStubMsg)
+    Win32cr::LibCBridge.call C.NdrServerInitializeMarshall(pRpcMsg, pStubMsg), "rpcrt4.dll"
     {% end %}
   end
 
   def ndrGetBuffer(pStubMsg : Win32cr::System::Rpc::MIDL_STUB_MESSAGE*, buffer_length : UInt32, handle : Void*) : UInt8*
     {% if !flag?(:docs) %}
-    C.NdrGetBuffer(pStubMsg, buffer_length, handle)
+    Win32cr::LibCBridge.call C.NdrGetBuffer(pStubMsg, buffer_length, handle), "rpcrt4.dll"
     {% end %}
   end
 
   def ndrNsGetBuffer(pStubMsg : Win32cr::System::Rpc::MIDL_STUB_MESSAGE*, buffer_length : UInt32, handle : Void*) : UInt8*
     {% if !flag?(:docs) %}
-    C.NdrNsGetBuffer(pStubMsg, buffer_length, handle)
+    Win32cr::LibCBridge.call C.NdrNsGetBuffer(pStubMsg, buffer_length, handle), "rpcrt4.dll"
     {% end %}
   end
 
   def ndrSendReceive(pStubMsg : Win32cr::System::Rpc::MIDL_STUB_MESSAGE*, pBufferEnd : UInt8*) : UInt8*
     {% if !flag?(:docs) %}
-    C.NdrSendReceive(pStubMsg, pBufferEnd)
+    Win32cr::LibCBridge.call C.NdrSendReceive(pStubMsg, pBufferEnd), "rpcrt4.dll"
     {% end %}
   end
 
   def ndrNsSendReceive(pStubMsg : Win32cr::System::Rpc::MIDL_STUB_MESSAGE*, pBufferEnd : UInt8*, pAutoHandle : Void**) : UInt8*
     {% if !flag?(:docs) %}
-    C.NdrNsSendReceive(pStubMsg, pBufferEnd, pAutoHandle)
+    Win32cr::LibCBridge.call C.NdrNsSendReceive(pStubMsg, pBufferEnd, pAutoHandle), "rpcrt4.dll"
     {% end %}
   end
 
   def ndrFreeBuffer(pStubMsg : Win32cr::System::Rpc::MIDL_STUB_MESSAGE*) : Void
     {% if !flag?(:docs) %}
-    C.NdrFreeBuffer(pStubMsg)
+    Win32cr::LibCBridge.call C.NdrFreeBuffer(pStubMsg), "rpcrt4.dll"
     {% end %}
   end
 
   def ndrGetDcomProtocolVersion(pStubMsg : Win32cr::System::Rpc::MIDL_STUB_MESSAGE*, pVersion : Win32cr::System::Rpc::RPC_VERSION*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.NdrGetDcomProtocolVersion(pStubMsg, pVersion)
+    Win32cr::LibCBridge.call C.NdrGetDcomProtocolVersion(pStubMsg, pVersion), "rpcrt4.dll"
     {% end %}
   end
 
   def ndrClientCall2(pStubDescriptor : Win32cr::System::Rpc::MIDL_STUB_DESC*, pFormat : UInt8*) : Win32cr::System::Rpc::CLIENT_CALL_RETURN
     {% if !flag?(:docs) %}
-    C.NdrClientCall2(pStubDescriptor, pFormat)
+    Win32cr::LibCBridge.call C.NdrClientCall2(pStubDescriptor, pFormat), "rpcrt4.dll"
     {% end %}
   end
 
   def ndrAsyncClientCall(pStubDescriptor : Win32cr::System::Rpc::MIDL_STUB_DESC*, pFormat : UInt8*) : Win32cr::System::Rpc::CLIENT_CALL_RETURN
     {% if !flag?(:docs) %}
-    C.NdrAsyncClientCall(pStubDescriptor, pFormat)
+    Win32cr::LibCBridge.call C.NdrAsyncClientCall(pStubDescriptor, pFormat), "rpcrt4.dll"
     {% end %}
   end
 
   def ndrDcomAsyncClientCall(pStubDescriptor : Win32cr::System::Rpc::MIDL_STUB_DESC*, pFormat : UInt8*) : Win32cr::System::Rpc::CLIENT_CALL_RETURN
     {% if !flag?(:docs) %}
-    C.NdrDcomAsyncClientCall(pStubDescriptor, pFormat)
+    Win32cr::LibCBridge.call C.NdrDcomAsyncClientCall(pStubDescriptor, pFormat), "rpcrt4.dll"
     {% end %}
   end
 
   def ndrAsyncServerCall(pRpcMsg : Win32cr::System::Rpc::RPC_MESSAGE*) : Void
     {% if !flag?(:docs) %}
-    C.NdrAsyncServerCall(pRpcMsg)
+    Win32cr::LibCBridge.call C.NdrAsyncServerCall(pRpcMsg), "rpcrt4.dll"
     {% end %}
   end
 
   def ndrDcomAsyncStubCall(pThis : Void*, pChannel : Void*, pRpcMsg : Win32cr::System::Rpc::RPC_MESSAGE*, pdwStubPhase : UInt32*) : Int32
     {% if !flag?(:docs) %}
-    C.NdrDcomAsyncStubCall(pThis, pChannel, pRpcMsg, pdwStubPhase)
+    Win32cr::LibCBridge.call C.NdrDcomAsyncStubCall(pThis, pChannel, pRpcMsg, pdwStubPhase), "rpcrt4.dll"
     {% end %}
   end
 
   def ndrStubCall2(pThis : Void*, pChannel : Void*, pRpcMsg : Win32cr::System::Rpc::RPC_MESSAGE*, pdwStubPhase : UInt32*) : Int32
     {% if !flag?(:docs) %}
-    C.NdrStubCall2(pThis, pChannel, pRpcMsg, pdwStubPhase)
+    Win32cr::LibCBridge.call C.NdrStubCall2(pThis, pChannel, pRpcMsg, pdwStubPhase), "rpcrt4.dll"
     {% end %}
   end
 
   def ndrServerCall2(pRpcMsg : Win32cr::System::Rpc::RPC_MESSAGE*) : Void
     {% if !flag?(:docs) %}
-    C.NdrServerCall2(pRpcMsg)
+    Win32cr::LibCBridge.call C.NdrServerCall2(pRpcMsg), "rpcrt4.dll"
     {% end %}
   end
 
   def ndrMapCommAndFaultStatus(pStubMsg : Win32cr::System::Rpc::MIDL_STUB_MESSAGE*, pCommStatus : UInt32*, pFaultStatus : UInt32*, status : Win32cr::System::Rpc::RPC_STATUS) : Win32cr::System::Rpc::RPC_STATUS
     {% if !flag?(:docs) %}
-    C.NdrMapCommAndFaultStatus(pStubMsg, pCommStatus, pFaultStatus, status)
+    Win32cr::LibCBridge.call C.NdrMapCommAndFaultStatus(pStubMsg, pCommStatus, pFaultStatus, status), "rpcrt4.dll"
     {% end %}
   end
 
   def rpcSsAllocate(size : LibC::UIntPtrT) : Void*
     {% if !flag?(:docs) %}
-    C.RpcSsAllocate(size)
+    Win32cr::LibCBridge.call C.RpcSsAllocate(size), "rpcrt4.dll"
     {% end %}
   end
 
   def rpcSsDisableAllocate : Void
     {% if !flag?(:docs) %}
-    C.RpcSsDisableAllocate
+    Win32cr::LibCBridge.call C.RpcSsDisableAllocate, "rpcrt4.dll"
     {% end %}
   end
 
   def rpcSsEnableAllocate : Void
     {% if !flag?(:docs) %}
-    C.RpcSsEnableAllocate
+    Win32cr::LibCBridge.call C.RpcSsEnableAllocate, "rpcrt4.dll"
     {% end %}
   end
 
   def rpcSsFree(node_to_free : Void*) : Void
     {% if !flag?(:docs) %}
-    C.RpcSsFree(node_to_free)
+    Win32cr::LibCBridge.call C.RpcSsFree(node_to_free), "rpcrt4.dll"
     {% end %}
   end
 
   def rpcSsGetThreadHandle : Void*
     {% if !flag?(:docs) %}
-    C.RpcSsGetThreadHandle
+    Win32cr::LibCBridge.call C.RpcSsGetThreadHandle, "rpcrt4.dll"
     {% end %}
   end
 
   def rpcSsSetClientAllocFree(client_alloc : Win32cr::System::Rpc::RPC_CLIENT_ALLOC, client_free : Win32cr::System::Rpc::RPC_CLIENT_FREE) : Void
     {% if !flag?(:docs) %}
-    C.RpcSsSetClientAllocFree(client_alloc, client_free)
+    Win32cr::LibCBridge.call C.RpcSsSetClientAllocFree(client_alloc, client_free), "rpcrt4.dll"
     {% end %}
   end
 
   def rpcSsSetThreadHandle(id : Void*) : Void
     {% if !flag?(:docs) %}
-    C.RpcSsSetThreadHandle(id)
+    Win32cr::LibCBridge.call C.RpcSsSetThreadHandle(id), "rpcrt4.dll"
     {% end %}
   end
 
   def rpcSsSwapClientAllocFree(client_alloc : Win32cr::System::Rpc::RPC_CLIENT_ALLOC, client_free : Win32cr::System::Rpc::RPC_CLIENT_FREE, old_client_alloc : Win32cr::System::Rpc::RPC_CLIENT_ALLOC*, old_client_free : Win32cr::System::Rpc::RPC_CLIENT_FREE*) : Void
     {% if !flag?(:docs) %}
-    C.RpcSsSwapClientAllocFree(client_alloc, client_free, old_client_alloc, old_client_free)
+    Win32cr::LibCBridge.call C.RpcSsSwapClientAllocFree(client_alloc, client_free, old_client_alloc, old_client_free), "rpcrt4.dll"
     {% end %}
   end
 
   def rpcSmAllocate(size : LibC::UIntPtrT, pStatus : Win32cr::System::Rpc::RPC_STATUS*) : Void*
     {% if !flag?(:docs) %}
-    C.RpcSmAllocate(size, pStatus)
+    Win32cr::LibCBridge.call C.RpcSmAllocate(size, pStatus), "rpcrt4.dll"
     {% end %}
   end
 
   def rpcSmClientFree(pNodeToFree : Void*) : Win32cr::System::Rpc::RPC_STATUS
     {% if !flag?(:docs) %}
-    C.RpcSmClientFree(pNodeToFree)
+    Win32cr::LibCBridge.call C.RpcSmClientFree(pNodeToFree), "rpcrt4.dll"
     {% end %}
   end
 
   def rpcSmDestroyClientContext(context_handle : Void**) : Win32cr::System::Rpc::RPC_STATUS
     {% if !flag?(:docs) %}
-    C.RpcSmDestroyClientContext(context_handle)
+    Win32cr::LibCBridge.call C.RpcSmDestroyClientContext(context_handle), "rpcrt4.dll"
     {% end %}
   end
 
   def rpcSmDisableAllocate : Win32cr::System::Rpc::RPC_STATUS
     {% if !flag?(:docs) %}
-    C.RpcSmDisableAllocate
+    Win32cr::LibCBridge.call C.RpcSmDisableAllocate, "rpcrt4.dll"
     {% end %}
   end
 
   def rpcSmEnableAllocate : Win32cr::System::Rpc::RPC_STATUS
     {% if !flag?(:docs) %}
-    C.RpcSmEnableAllocate
+    Win32cr::LibCBridge.call C.RpcSmEnableAllocate, "rpcrt4.dll"
     {% end %}
   end
 
   def rpcSmFree(node_to_free : Void*) : Win32cr::System::Rpc::RPC_STATUS
     {% if !flag?(:docs) %}
-    C.RpcSmFree(node_to_free)
+    Win32cr::LibCBridge.call C.RpcSmFree(node_to_free), "rpcrt4.dll"
     {% end %}
   end
 
   def rpcSmGetThreadHandle(pStatus : Win32cr::System::Rpc::RPC_STATUS*) : Void*
     {% if !flag?(:docs) %}
-    C.RpcSmGetThreadHandle(pStatus)
+    Win32cr::LibCBridge.call C.RpcSmGetThreadHandle(pStatus), "rpcrt4.dll"
     {% end %}
   end
 
   def rpcSmSetClientAllocFree(client_alloc : Win32cr::System::Rpc::RPC_CLIENT_ALLOC, client_free : Win32cr::System::Rpc::RPC_CLIENT_FREE) : Win32cr::System::Rpc::RPC_STATUS
     {% if !flag?(:docs) %}
-    C.RpcSmSetClientAllocFree(client_alloc, client_free)
+    Win32cr::LibCBridge.call C.RpcSmSetClientAllocFree(client_alloc, client_free), "rpcrt4.dll"
     {% end %}
   end
 
   def rpcSmSetThreadHandle(id : Void*) : Win32cr::System::Rpc::RPC_STATUS
     {% if !flag?(:docs) %}
-    C.RpcSmSetThreadHandle(id)
+    Win32cr::LibCBridge.call C.RpcSmSetThreadHandle(id), "rpcrt4.dll"
     {% end %}
   end
 
   def rpcSmSwapClientAllocFree(client_alloc : Win32cr::System::Rpc::RPC_CLIENT_ALLOC, client_free : Win32cr::System::Rpc::RPC_CLIENT_FREE, old_client_alloc : Win32cr::System::Rpc::RPC_CLIENT_ALLOC*, old_client_free : Win32cr::System::Rpc::RPC_CLIENT_FREE*) : Win32cr::System::Rpc::RPC_STATUS
     {% if !flag?(:docs) %}
-    C.RpcSmSwapClientAllocFree(client_alloc, client_free, old_client_alloc, old_client_free)
+    Win32cr::LibCBridge.call C.RpcSmSwapClientAllocFree(client_alloc, client_free, old_client_alloc, old_client_free), "rpcrt4.dll"
     {% end %}
   end
 
   def ndrRpcSsEnableAllocate(pMessage : Win32cr::System::Rpc::MIDL_STUB_MESSAGE*) : Void
     {% if !flag?(:docs) %}
-    C.NdrRpcSsEnableAllocate(pMessage)
+    Win32cr::LibCBridge.call C.NdrRpcSsEnableAllocate(pMessage), "rpcrt4.dll"
     {% end %}
   end
 
   def ndrRpcSsDisableAllocate(pMessage : Win32cr::System::Rpc::MIDL_STUB_MESSAGE*) : Void
     {% if !flag?(:docs) %}
-    C.NdrRpcSsDisableAllocate(pMessage)
+    Win32cr::LibCBridge.call C.NdrRpcSsDisableAllocate(pMessage), "rpcrt4.dll"
     {% end %}
   end
 
   def ndrRpcSmSetClientToOsf(pMessage : Win32cr::System::Rpc::MIDL_STUB_MESSAGE*) : Void
     {% if !flag?(:docs) %}
-    C.NdrRpcSmSetClientToOsf(pMessage)
+    Win32cr::LibCBridge.call C.NdrRpcSmSetClientToOsf(pMessage), "rpcrt4.dll"
     {% end %}
   end
 
   def ndrRpcSmClientAllocate(size : LibC::UIntPtrT) : Void*
     {% if !flag?(:docs) %}
-    C.NdrRpcSmClientAllocate(size)
+    Win32cr::LibCBridge.call C.NdrRpcSmClientAllocate(size), "rpcrt4.dll"
     {% end %}
   end
 
   def ndrRpcSmClientFree(node_to_free : Void*) : Void
     {% if !flag?(:docs) %}
-    C.NdrRpcSmClientFree(node_to_free)
+    Win32cr::LibCBridge.call C.NdrRpcSmClientFree(node_to_free), "rpcrt4.dll"
     {% end %}
   end
 
   def ndrRpcSsDefaultAllocate(size : LibC::UIntPtrT) : Void*
     {% if !flag?(:docs) %}
-    C.NdrRpcSsDefaultAllocate(size)
+    Win32cr::LibCBridge.call C.NdrRpcSsDefaultAllocate(size), "rpcrt4.dll"
     {% end %}
   end
 
   def ndrRpcSsDefaultFree(node_to_free : Void*) : Void
     {% if !flag?(:docs) %}
-    C.NdrRpcSsDefaultFree(node_to_free)
+    Win32cr::LibCBridge.call C.NdrRpcSsDefaultFree(node_to_free), "rpcrt4.dll"
     {% end %}
   end
 
   def ndrFullPointerXlatInit(number_of_pointers : UInt32, xlat_side : Win32cr::System::Rpc::XLAT_SIDE) : Win32cr::System::Rpc::FULL_PTR_XLAT_TABLES*
     {% if !flag?(:docs) %}
-    C.NdrFullPointerXlatInit(number_of_pointers, xlat_side)
+    Win32cr::LibCBridge.call C.NdrFullPointerXlatInit(number_of_pointers, xlat_side), "rpcrt4.dll"
     {% end %}
   end
 
   def ndrFullPointerXlatFree(pXlatTables : Win32cr::System::Rpc::FULL_PTR_XLAT_TABLES*) : Void
     {% if !flag?(:docs) %}
-    C.NdrFullPointerXlatFree(pXlatTables)
+    Win32cr::LibCBridge.call C.NdrFullPointerXlatFree(pXlatTables), "rpcrt4.dll"
     {% end %}
   end
 
   def ndrAllocate(pStubMsg : Win32cr::System::Rpc::MIDL_STUB_MESSAGE*, len : LibC::UIntPtrT) : Void*
     {% if !flag?(:docs) %}
-    C.NdrAllocate(pStubMsg, len)
+    Win32cr::LibCBridge.call C.NdrAllocate(pStubMsg, len), "rpcrt4.dll"
     {% end %}
   end
 
   def ndrClearOutParameters(pStubMsg : Win32cr::System::Rpc::MIDL_STUB_MESSAGE*, pFormat : UInt8*, arg_addr : Void*) : Void
     {% if !flag?(:docs) %}
-    C.NdrClearOutParameters(pStubMsg, pFormat, arg_addr)
+    Win32cr::LibCBridge.call C.NdrClearOutParameters(pStubMsg, pFormat, arg_addr), "rpcrt4.dll"
     {% end %}
   end
 
   def ndrOleAllocate(size : LibC::UIntPtrT) : Void*
     {% if !flag?(:docs) %}
-    C.NdrOleAllocate(size)
+    Win32cr::LibCBridge.call C.NdrOleAllocate(size), "rpcrt4.dll"
     {% end %}
   end
 
   def ndrOleFree(node_to_free : Void*) : Void
     {% if !flag?(:docs) %}
-    C.NdrOleFree(node_to_free)
+    Win32cr::LibCBridge.call C.NdrOleFree(node_to_free), "rpcrt4.dll"
     {% end %}
   end
 
   def ndrGetUserMarshalInfo(pFlags : UInt32*, information_level : UInt32, pMarshalInfo : Win32cr::System::Rpc::NDR_USER_MARSHAL_INFO*) : Win32cr::System::Rpc::RPC_STATUS
     {% if !flag?(:docs) %}
-    C.NdrGetUserMarshalInfo(pFlags, information_level, pMarshalInfo)
+    Win32cr::LibCBridge.call C.NdrGetUserMarshalInfo(pFlags, information_level, pMarshalInfo), "rpcrt4.dll"
     {% end %}
   end
 
   def ndrCreateServerInterfaceFromStub(pStub : Void*, pServerIf : Win32cr::System::Rpc::RPC_SERVER_INTERFACE*) : Win32cr::System::Rpc::RPC_STATUS
     {% if !flag?(:docs) %}
-    C.NdrCreateServerInterfaceFromStub(pStub, pServerIf)
+    Win32cr::LibCBridge.call C.NdrCreateServerInterfaceFromStub(pStub, pServerIf), "rpcrt4.dll"
     {% end %}
   end
 
   def ndrClientCall3(pProxyInfo : Win32cr::System::Rpc::MIDL_STUBLESS_PROXY_INFO*, nProcNum : UInt32, pReturnValue : Void*) : Win32cr::System::Rpc::CLIENT_CALL_RETURN
     {% if !flag?(:docs) %}
-    C.NdrClientCall3(pProxyInfo, nProcNum, pReturnValue)
+    Win32cr::LibCBridge.call C.NdrClientCall3(pProxyInfo, nProcNum, pReturnValue), "rpcrt4.dll"
     {% end %}
   end
 
   def ndr64AsyncClientCall(pProxyInfo : Win32cr::System::Rpc::MIDL_STUBLESS_PROXY_INFO*, nProcNum : UInt32, pReturnValue : Void*) : Win32cr::System::Rpc::CLIENT_CALL_RETURN
     {% if !flag?(:docs) %}
-    C.Ndr64AsyncClientCall(pProxyInfo, nProcNum, pReturnValue)
+    Win32cr::LibCBridge.call C.Ndr64AsyncClientCall(pProxyInfo, nProcNum, pReturnValue), "rpcrt4.dll"
     {% end %}
   end
 
   def ndr64DcomAsyncClientCall(pProxyInfo : Win32cr::System::Rpc::MIDL_STUBLESS_PROXY_INFO*, nProcNum : UInt32, pReturnValue : Void*) : Win32cr::System::Rpc::CLIENT_CALL_RETURN
     {% if !flag?(:docs) %}
-    C.Ndr64DcomAsyncClientCall(pProxyInfo, nProcNum, pReturnValue)
+    Win32cr::LibCBridge.call C.Ndr64DcomAsyncClientCall(pProxyInfo, nProcNum, pReturnValue), "rpcrt4.dll"
     {% end %}
   end
 
   def ndr64AsyncServerCall64(pRpcMsg : Win32cr::System::Rpc::RPC_MESSAGE*) : Void
     {% if !flag?(:docs) %}
-    C.Ndr64AsyncServerCall64(pRpcMsg)
+    Win32cr::LibCBridge.call C.Ndr64AsyncServerCall64(pRpcMsg), "rpcrt4.dll"
     {% end %}
   end
 
   def ndr64AsyncServerCallAll(pRpcMsg : Win32cr::System::Rpc::RPC_MESSAGE*) : Void
     {% if !flag?(:docs) %}
-    C.Ndr64AsyncServerCallAll(pRpcMsg)
+    Win32cr::LibCBridge.call C.Ndr64AsyncServerCallAll(pRpcMsg), "rpcrt4.dll"
     {% end %}
   end
 
   def ndr64DcomAsyncStubCall(pThis : Void*, pChannel : Void*, pRpcMsg : Win32cr::System::Rpc::RPC_MESSAGE*, pdwStubPhase : UInt32*) : Int32
     {% if !flag?(:docs) %}
-    C.Ndr64DcomAsyncStubCall(pThis, pChannel, pRpcMsg, pdwStubPhase)
+    Win32cr::LibCBridge.call C.Ndr64DcomAsyncStubCall(pThis, pChannel, pRpcMsg, pdwStubPhase), "rpcrt4.dll"
     {% end %}
   end
 
   def ndrStubCall3(pThis : Void*, pChannel : Void*, pRpcMsg : Win32cr::System::Rpc::RPC_MESSAGE*, pdwStubPhase : UInt32*) : Int32
     {% if !flag?(:docs) %}
-    C.NdrStubCall3(pThis, pChannel, pRpcMsg, pdwStubPhase)
+    Win32cr::LibCBridge.call C.NdrStubCall3(pThis, pChannel, pRpcMsg, pdwStubPhase), "rpcrt4.dll"
     {% end %}
   end
 
   def ndrServerCallAll(pRpcMsg : Win32cr::System::Rpc::RPC_MESSAGE*) : Void
     {% if !flag?(:docs) %}
-    C.NdrServerCallAll(pRpcMsg)
+    Win32cr::LibCBridge.call C.NdrServerCallAll(pRpcMsg), "rpcrt4.dll"
     {% end %}
   end
 
   def ndrServerCallNdr64(pRpcMsg : Win32cr::System::Rpc::RPC_MESSAGE*) : Void
     {% if !flag?(:docs) %}
-    C.NdrServerCallNdr64(pRpcMsg)
+    Win32cr::LibCBridge.call C.NdrServerCallNdr64(pRpcMsg), "rpcrt4.dll"
     {% end %}
   end
 
   def ndrPartialIgnoreClientMarshall(pStubMsg : Win32cr::System::Rpc::MIDL_STUB_MESSAGE*, pMemory : Void*) : Void
     {% if !flag?(:docs) %}
-    C.NdrPartialIgnoreClientMarshall(pStubMsg, pMemory)
+    Win32cr::LibCBridge.call C.NdrPartialIgnoreClientMarshall(pStubMsg, pMemory), "rpcrt4.dll"
     {% end %}
   end
 
   def ndrPartialIgnoreServerUnmarshall(pStubMsg : Win32cr::System::Rpc::MIDL_STUB_MESSAGE*, ppMemory : Void**) : Void
     {% if !flag?(:docs) %}
-    C.NdrPartialIgnoreServerUnmarshall(pStubMsg, ppMemory)
+    Win32cr::LibCBridge.call C.NdrPartialIgnoreServerUnmarshall(pStubMsg, ppMemory), "rpcrt4.dll"
     {% end %}
   end
 
   def ndrPartialIgnoreClientBufferSize(pStubMsg : Win32cr::System::Rpc::MIDL_STUB_MESSAGE*, pMemory : Void*) : Void
     {% if !flag?(:docs) %}
-    C.NdrPartialIgnoreClientBufferSize(pStubMsg, pMemory)
+    Win32cr::LibCBridge.call C.NdrPartialIgnoreClientBufferSize(pStubMsg, pMemory), "rpcrt4.dll"
     {% end %}
   end
 
   def ndrPartialIgnoreServerInitialize(pStubMsg : Win32cr::System::Rpc::MIDL_STUB_MESSAGE*, ppMemory : Void**, pFormat : UInt8*) : Void
     {% if !flag?(:docs) %}
-    C.NdrPartialIgnoreServerInitialize(pStubMsg, ppMemory, pFormat)
+    Win32cr::LibCBridge.call C.NdrPartialIgnoreServerInitialize(pStubMsg, ppMemory, pFormat), "rpcrt4.dll"
     {% end %}
   end
 
   def rpcUserFree(async_handle : Void*, pBuffer : Void*) : Void
     {% if !flag?(:docs) %}
-    C.RpcUserFree(async_handle, pBuffer)
+    Win32cr::LibCBridge.call C.RpcUserFree(async_handle, pBuffer), "rpcrt4.dll"
     {% end %}
   end
 
   def mesEncodeIncrementalHandleCreate(user_state : Void*, alloc_fn : Win32cr::System::Rpc::MIDL_ES_ALLOC, write_fn : Win32cr::System::Rpc::MIDL_ES_WRITE, pHandle : Void**) : Win32cr::System::Rpc::RPC_STATUS
     {% if !flag?(:docs) %}
-    C.MesEncodeIncrementalHandleCreate(user_state, alloc_fn, write_fn, pHandle)
+    Win32cr::LibCBridge.call C.MesEncodeIncrementalHandleCreate(user_state, alloc_fn, write_fn, pHandle), "rpcrt4.dll"
     {% end %}
   end
 
   def mesDecodeIncrementalHandleCreate(user_state : Void*, read_fn : Win32cr::System::Rpc::MIDL_ES_READ, pHandle : Void**) : Win32cr::System::Rpc::RPC_STATUS
     {% if !flag?(:docs) %}
-    C.MesDecodeIncrementalHandleCreate(user_state, read_fn, pHandle)
+    Win32cr::LibCBridge.call C.MesDecodeIncrementalHandleCreate(user_state, read_fn, pHandle), "rpcrt4.dll"
     {% end %}
   end
 
   def mesIncrementalHandleReset(handle : Void*, user_state : Void*, alloc_fn : Win32cr::System::Rpc::MIDL_ES_ALLOC, write_fn : Win32cr::System::Rpc::MIDL_ES_WRITE, read_fn : Win32cr::System::Rpc::MIDL_ES_READ, operation : Win32cr::System::Rpc::MIDL_ES_CODE) : Win32cr::System::Rpc::RPC_STATUS
     {% if !flag?(:docs) %}
-    C.MesIncrementalHandleReset(handle, user_state, alloc_fn, write_fn, read_fn, operation)
+    Win32cr::LibCBridge.call C.MesIncrementalHandleReset(handle, user_state, alloc_fn, write_fn, read_fn, operation), "rpcrt4.dll"
     {% end %}
   end
 
   def mesEncodeFixedBufferHandleCreate(pBuffer : Win32cr::Foundation::PSTR, buffer_size : UInt32, pEncodedSize : UInt32*, pHandle : Void**) : Win32cr::System::Rpc::RPC_STATUS
     {% if !flag?(:docs) %}
-    C.MesEncodeFixedBufferHandleCreate(pBuffer, buffer_size, pEncodedSize, pHandle)
+    Win32cr::LibCBridge.call C.MesEncodeFixedBufferHandleCreate(pBuffer, buffer_size, pEncodedSize, pHandle), "rpcrt4.dll"
     {% end %}
   end
 
   def mesEncodeDynBufferHandleCreate(pBuffer : Int8**, pEncodedSize : UInt32*, pHandle : Void**) : Win32cr::System::Rpc::RPC_STATUS
     {% if !flag?(:docs) %}
-    C.MesEncodeDynBufferHandleCreate(pBuffer, pEncodedSize, pHandle)
+    Win32cr::LibCBridge.call C.MesEncodeDynBufferHandleCreate(pBuffer, pEncodedSize, pHandle), "rpcrt4.dll"
     {% end %}
   end
 
   def mesDecodeBufferHandleCreate(buffer : Win32cr::Foundation::PSTR, buffer_size : UInt32, pHandle : Void**) : Win32cr::System::Rpc::RPC_STATUS
     {% if !flag?(:docs) %}
-    C.MesDecodeBufferHandleCreate(buffer, buffer_size, pHandle)
+    Win32cr::LibCBridge.call C.MesDecodeBufferHandleCreate(buffer, buffer_size, pHandle), "rpcrt4.dll"
     {% end %}
   end
 
   def mesBufferHandleReset(handle : Void*, handle_style : UInt32, operation : Win32cr::System::Rpc::MIDL_ES_CODE, pBuffer : Int8**, buffer_size : UInt32, pEncodedSize : UInt32*) : Win32cr::System::Rpc::RPC_STATUS
     {% if !flag?(:docs) %}
-    C.MesBufferHandleReset(handle, handle_style, operation, pBuffer, buffer_size, pEncodedSize)
+    Win32cr::LibCBridge.call C.MesBufferHandleReset(handle, handle_style, operation, pBuffer, buffer_size, pEncodedSize), "rpcrt4.dll"
     {% end %}
   end
 
   def mesHandleFree(handle : Void*) : Win32cr::System::Rpc::RPC_STATUS
     {% if !flag?(:docs) %}
-    C.MesHandleFree(handle)
+    Win32cr::LibCBridge.call C.MesHandleFree(handle), "rpcrt4.dll"
     {% end %}
   end
 
   def mesInqProcEncodingId(handle : Void*, pInterfaceId : Win32cr::System::Rpc::RPC_SYNTAX_IDENTIFIER*, pProcNum : UInt32*) : Win32cr::System::Rpc::RPC_STATUS
     {% if !flag?(:docs) %}
-    C.MesInqProcEncodingId(handle, pInterfaceId, pProcNum)
+    Win32cr::LibCBridge.call C.MesInqProcEncodingId(handle, pInterfaceId, pProcNum), "rpcrt4.dll"
     {% end %}
   end
 
   def ndrMesSimpleTypeAlignSize(param0 : Void*) : LibC::UIntPtrT
     {% if !flag?(:docs) %}
-    C.NdrMesSimpleTypeAlignSize(param0)
+    Win32cr::LibCBridge.call C.NdrMesSimpleTypeAlignSize(param0), "rpcrt4.dll"
     {% end %}
   end
 
   def ndrMesSimpleTypeDecode(handle : Void*, pObject : Void*, size : Int16) : Void
     {% if !flag?(:docs) %}
-    C.NdrMesSimpleTypeDecode(handle, pObject, size)
+    Win32cr::LibCBridge.call C.NdrMesSimpleTypeDecode(handle, pObject, size), "rpcrt4.dll"
     {% end %}
   end
 
   def ndrMesSimpleTypeEncode(handle : Void*, pStubDesc : Win32cr::System::Rpc::MIDL_STUB_DESC*, pObject : Void*, size : Int16) : Void
     {% if !flag?(:docs) %}
-    C.NdrMesSimpleTypeEncode(handle, pStubDesc, pObject, size)
+    Win32cr::LibCBridge.call C.NdrMesSimpleTypeEncode(handle, pStubDesc, pObject, size), "rpcrt4.dll"
     {% end %}
   end
 
   def ndrMesTypeAlignSize(handle : Void*, pStubDesc : Win32cr::System::Rpc::MIDL_STUB_DESC*, pFormatString : UInt8*, pObject : Void*) : LibC::UIntPtrT
     {% if !flag?(:docs) %}
-    C.NdrMesTypeAlignSize(handle, pStubDesc, pFormatString, pObject)
+    Win32cr::LibCBridge.call C.NdrMesTypeAlignSize(handle, pStubDesc, pFormatString, pObject), "rpcrt4.dll"
     {% end %}
   end
 
   def ndrMesTypeEncode(handle : Void*, pStubDesc : Win32cr::System::Rpc::MIDL_STUB_DESC*, pFormatString : UInt8*, pObject : Void*) : Void
     {% if !flag?(:docs) %}
-    C.NdrMesTypeEncode(handle, pStubDesc, pFormatString, pObject)
+    Win32cr::LibCBridge.call C.NdrMesTypeEncode(handle, pStubDesc, pFormatString, pObject), "rpcrt4.dll"
     {% end %}
   end
 
   def ndrMesTypeDecode(handle : Void*, pStubDesc : Win32cr::System::Rpc::MIDL_STUB_DESC*, pFormatString : UInt8*, pObject : Void*) : Void
     {% if !flag?(:docs) %}
-    C.NdrMesTypeDecode(handle, pStubDesc, pFormatString, pObject)
+    Win32cr::LibCBridge.call C.NdrMesTypeDecode(handle, pStubDesc, pFormatString, pObject), "rpcrt4.dll"
     {% end %}
   end
 
   def ndrMesTypeAlignSize2(handle : Void*, pPicklingInfo : Win32cr::System::Rpc::MIDL_TYPE_PICKLING_INFO*, pStubDesc : Win32cr::System::Rpc::MIDL_STUB_DESC*, pFormatString : UInt8*, pObject : Void*) : LibC::UIntPtrT
     {% if !flag?(:docs) %}
-    C.NdrMesTypeAlignSize2(handle, pPicklingInfo, pStubDesc, pFormatString, pObject)
+    Win32cr::LibCBridge.call C.NdrMesTypeAlignSize2(handle, pPicklingInfo, pStubDesc, pFormatString, pObject), "rpcrt4.dll"
     {% end %}
   end
 
   def ndrMesTypeEncode2(handle : Void*, pPicklingInfo : Win32cr::System::Rpc::MIDL_TYPE_PICKLING_INFO*, pStubDesc : Win32cr::System::Rpc::MIDL_STUB_DESC*, pFormatString : UInt8*, pObject : Void*) : Void
     {% if !flag?(:docs) %}
-    C.NdrMesTypeEncode2(handle, pPicklingInfo, pStubDesc, pFormatString, pObject)
+    Win32cr::LibCBridge.call C.NdrMesTypeEncode2(handle, pPicklingInfo, pStubDesc, pFormatString, pObject), "rpcrt4.dll"
     {% end %}
   end
 
   def ndrMesTypeDecode2(handle : Void*, pPicklingInfo : Win32cr::System::Rpc::MIDL_TYPE_PICKLING_INFO*, pStubDesc : Win32cr::System::Rpc::MIDL_STUB_DESC*, pFormatString : UInt8*, pObject : Void*) : Void
     {% if !flag?(:docs) %}
-    C.NdrMesTypeDecode2(handle, pPicklingInfo, pStubDesc, pFormatString, pObject)
+    Win32cr::LibCBridge.call C.NdrMesTypeDecode2(handle, pPicklingInfo, pStubDesc, pFormatString, pObject), "rpcrt4.dll"
     {% end %}
   end
 
   def ndrMesTypeFree2(handle : Void*, pPicklingInfo : Win32cr::System::Rpc::MIDL_TYPE_PICKLING_INFO*, pStubDesc : Win32cr::System::Rpc::MIDL_STUB_DESC*, pFormatString : UInt8*, pObject : Void*) : Void
     {% if !flag?(:docs) %}
-    C.NdrMesTypeFree2(handle, pPicklingInfo, pStubDesc, pFormatString, pObject)
+    Win32cr::LibCBridge.call C.NdrMesTypeFree2(handle, pPicklingInfo, pStubDesc, pFormatString, pObject), "rpcrt4.dll"
     {% end %}
   end
 
   def ndrMesProcEncodeDecode(handle : Void*, pStubDesc : Win32cr::System::Rpc::MIDL_STUB_DESC*, pFormatString : UInt8*) : Void
     {% if !flag?(:docs) %}
-    C.NdrMesProcEncodeDecode(handle, pStubDesc, pFormatString)
+    Win32cr::LibCBridge.call C.NdrMesProcEncodeDecode(handle, pStubDesc, pFormatString), "rpcrt4.dll"
     {% end %}
   end
 
   def ndrMesProcEncodeDecode2(handle : Void*, pStubDesc : Win32cr::System::Rpc::MIDL_STUB_DESC*, pFormatString : UInt8*) : Win32cr::System::Rpc::CLIENT_CALL_RETURN
     {% if !flag?(:docs) %}
-    C.NdrMesProcEncodeDecode2(handle, pStubDesc, pFormatString)
+    Win32cr::LibCBridge.call C.NdrMesProcEncodeDecode2(handle, pStubDesc, pFormatString), "rpcrt4.dll"
     {% end %}
   end
 
   def ndrMesTypeAlignSize3(handle : Void*, pPicklingInfo : Win32cr::System::Rpc::MIDL_TYPE_PICKLING_INFO*, pProxyInfo : Win32cr::System::Rpc::MIDL_STUBLESS_PROXY_INFO*, arr_type_offset : UInt32**, nTypeIndex : UInt32, pObject : Void*) : LibC::UIntPtrT
     {% if !flag?(:docs) %}
-    C.NdrMesTypeAlignSize3(handle, pPicklingInfo, pProxyInfo, arr_type_offset, nTypeIndex, pObject)
+    Win32cr::LibCBridge.call C.NdrMesTypeAlignSize3(handle, pPicklingInfo, pProxyInfo, arr_type_offset, nTypeIndex, pObject), "rpcrt4.dll"
     {% end %}
   end
 
   def ndrMesTypeEncode3(handle : Void*, pPicklingInfo : Win32cr::System::Rpc::MIDL_TYPE_PICKLING_INFO*, pProxyInfo : Win32cr::System::Rpc::MIDL_STUBLESS_PROXY_INFO*, arr_type_offset : UInt32**, nTypeIndex : UInt32, pObject : Void*) : Void
     {% if !flag?(:docs) %}
-    C.NdrMesTypeEncode3(handle, pPicklingInfo, pProxyInfo, arr_type_offset, nTypeIndex, pObject)
+    Win32cr::LibCBridge.call C.NdrMesTypeEncode3(handle, pPicklingInfo, pProxyInfo, arr_type_offset, nTypeIndex, pObject), "rpcrt4.dll"
     {% end %}
   end
 
   def ndrMesTypeDecode3(handle : Void*, pPicklingInfo : Win32cr::System::Rpc::MIDL_TYPE_PICKLING_INFO*, pProxyInfo : Win32cr::System::Rpc::MIDL_STUBLESS_PROXY_INFO*, arr_type_offset : UInt32**, nTypeIndex : UInt32, pObject : Void*) : Void
     {% if !flag?(:docs) %}
-    C.NdrMesTypeDecode3(handle, pPicklingInfo, pProxyInfo, arr_type_offset, nTypeIndex, pObject)
+    Win32cr::LibCBridge.call C.NdrMesTypeDecode3(handle, pPicklingInfo, pProxyInfo, arr_type_offset, nTypeIndex, pObject), "rpcrt4.dll"
     {% end %}
   end
 
   def ndrMesTypeFree3(handle : Void*, pPicklingInfo : Win32cr::System::Rpc::MIDL_TYPE_PICKLING_INFO*, pProxyInfo : Win32cr::System::Rpc::MIDL_STUBLESS_PROXY_INFO*, arr_type_offset : UInt32**, nTypeIndex : UInt32, pObject : Void*) : Void
     {% if !flag?(:docs) %}
-    C.NdrMesTypeFree3(handle, pPicklingInfo, pProxyInfo, arr_type_offset, nTypeIndex, pObject)
+    Win32cr::LibCBridge.call C.NdrMesTypeFree3(handle, pPicklingInfo, pProxyInfo, arr_type_offset, nTypeIndex, pObject), "rpcrt4.dll"
     {% end %}
   end
 
   def ndrMesProcEncodeDecode3(handle : Void*, pProxyInfo : Win32cr::System::Rpc::MIDL_STUBLESS_PROXY_INFO*, nProcNum : UInt32, pReturnValue : Void*) : Win32cr::System::Rpc::CLIENT_CALL_RETURN
     {% if !flag?(:docs) %}
-    C.NdrMesProcEncodeDecode3(handle, pProxyInfo, nProcNum, pReturnValue)
+    Win32cr::LibCBridge.call C.NdrMesProcEncodeDecode3(handle, pProxyInfo, nProcNum, pReturnValue), "rpcrt4.dll"
     {% end %}
   end
 
   def ndrMesSimpleTypeDecodeAll(handle : Void*, pProxyInfo : Win32cr::System::Rpc::MIDL_STUBLESS_PROXY_INFO*, pObject : Void*, size : Int16) : Void
     {% if !flag?(:docs) %}
-    C.NdrMesSimpleTypeDecodeAll(handle, pProxyInfo, pObject, size)
+    Win32cr::LibCBridge.call C.NdrMesSimpleTypeDecodeAll(handle, pProxyInfo, pObject, size), "rpcrt4.dll"
     {% end %}
   end
 
   def ndrMesSimpleTypeEncodeAll(handle : Void*, pProxyInfo : Win32cr::System::Rpc::MIDL_STUBLESS_PROXY_INFO*, pObject : Void*, size : Int16) : Void
     {% if !flag?(:docs) %}
-    C.NdrMesSimpleTypeEncodeAll(handle, pProxyInfo, pObject, size)
+    Win32cr::LibCBridge.call C.NdrMesSimpleTypeEncodeAll(handle, pProxyInfo, pObject, size), "rpcrt4.dll"
     {% end %}
   end
 
   def ndrMesSimpleTypeAlignSizeAll(handle : Void*, pProxyInfo : Win32cr::System::Rpc::MIDL_STUBLESS_PROXY_INFO*) : LibC::UIntPtrT
     {% if !flag?(:docs) %}
-    C.NdrMesSimpleTypeAlignSizeAll(handle, pProxyInfo)
+    Win32cr::LibCBridge.call C.NdrMesSimpleTypeAlignSizeAll(handle, pProxyInfo), "rpcrt4.dll"
     {% end %}
   end
 
   def rpcCertGeneratePrincipalNameW(context : Win32cr::Security::Cryptography::CERT_CONTEXT*, flags : UInt32, pBuffer : Win32cr::Foundation::PWSTR*) : Win32cr::System::Rpc::RPC_STATUS
     {% if !flag?(:docs) %}
-    C.RpcCertGeneratePrincipalNameW(context, flags, pBuffer)
+    Win32cr::LibCBridge.call C.RpcCertGeneratePrincipalNameW(context, flags, pBuffer), "rpcrt4.dll"
     {% end %}
   end
 
   def rpcCertGeneratePrincipalNameA(context : Win32cr::Security::Cryptography::CERT_CONTEXT*, flags : UInt32, pBuffer : Win32cr::Foundation::PSTR*) : Win32cr::System::Rpc::RPC_STATUS
     {% if !flag?(:docs) %}
-    C.RpcCertGeneratePrincipalNameA(context, flags, pBuffer)
+    Win32cr::LibCBridge.call C.RpcCertGeneratePrincipalNameA(context, flags, pBuffer), "rpcrt4.dll"
     {% end %}
   end
 

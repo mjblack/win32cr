@@ -3,6 +3,7 @@ require "./../system/com.cr"
 require "./../data/xml/ms_xml.cr"
 require "./../system/variant.cr"
 require "./virtual_disk_service.cr"
+require "./../libc_bridge.cr"
 
 module Win32cr::Storage::Vss
   extend self
@@ -3773,43 +3774,43 @@ module Win32cr::Storage::Vss
 
   def createVssExpressWriterInternal(ppWriter : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.CreateVssExpressWriterInternal(ppWriter)
+    Win32cr::LibCBridge.call C.CreateVssExpressWriterInternal(ppWriter), "vssapi.dll"
     {% end %}
   end
 
   def createVssBackupComponentsInternal(ppBackup : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.CreateVssBackupComponentsInternal(ppBackup)
+    Win32cr::LibCBridge.call C.CreateVssBackupComponentsInternal(ppBackup), "vssapi.dll"
     {% end %}
   end
 
   def createVssExamineWriterMetadataInternal(bstrXML : Win32cr::Foundation::BSTR, ppMetadata : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.CreateVssExamineWriterMetadataInternal(bstrXML, ppMetadata)
+    Win32cr::LibCBridge.call C.CreateVssExamineWriterMetadataInternal(bstrXML, ppMetadata), "vssapi.dll"
     {% end %}
   end
 
   def isVolumeSnapshottedInternal(pwszVolumeName : UInt16*, pbSnapshotsPresent : Win32cr::Foundation::BOOL*, plSnapshotCapability : Int32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.IsVolumeSnapshottedInternal(pwszVolumeName, pbSnapshotsPresent, plSnapshotCapability)
+    Win32cr::LibCBridge.call C.IsVolumeSnapshottedInternal(pwszVolumeName, pbSnapshotsPresent, plSnapshotCapability), "vssapi.dll"
     {% end %}
   end
 
   def vssFreeSnapshotPropertiesInternal(pProp : Win32cr::Storage::Vss::VSS_SNAPSHOT_PROP*) : Void
     {% if !flag?(:docs) %}
-    C.VssFreeSnapshotPropertiesInternal(pProp)
+    Win32cr::LibCBridge.call C.VssFreeSnapshotPropertiesInternal(pProp), "vssapi.dll"
     {% end %}
   end
 
   def getProviderMgmtInterfaceInternal(provider_id : LibC::GUID, interface_id : LibC::GUID, ppItf : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.GetProviderMgmtInterfaceInternal(provider_id, interface_id, ppItf)
+    Win32cr::LibCBridge.call C.GetProviderMgmtInterfaceInternal(provider_id, interface_id, ppItf), "vssapi.dll"
     {% end %}
   end
 
   def shouldBlockRevertInternal(wszVolumeName : Win32cr::Foundation::PWSTR, pbBlock : Bool*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.ShouldBlockRevertInternal(wszVolumeName, pbBlock)
+    Win32cr::LibCBridge.call C.ShouldBlockRevertInternal(wszVolumeName, pbBlock), "vssapi.dll"
     {% end %}
   end
 

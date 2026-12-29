@@ -1,4 +1,5 @@
 require "./../foundation.cr"
+require "./../libc_bridge.cr"
 
 module Win32cr::NetworkManagement::NetShell
   extend self
@@ -198,49 +199,49 @@ module Win32cr::NetworkManagement::NetShell
 
   def matchEnumTag(hModule : Win32cr::Foundation::HANDLE, pwcArg : Win32cr::Foundation::PWSTR, dwNumArg : UInt32, pEnumTable : Win32cr::NetworkManagement::NetShell::TOKEN_VALUE*, pdwValue : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.MatchEnumTag(hModule, pwcArg, dwNumArg, pEnumTable, pdwValue)
+    Win32cr::LibCBridge.call C.MatchEnumTag(hModule, pwcArg, dwNumArg, pEnumTable, pdwValue), "netsh.exe"
     {% end %}
   end
 
   def matchToken(pwszUserToken : Win32cr::Foundation::PWSTR, pwszCmdToken : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.MatchToken(pwszUserToken, pwszCmdToken)
+    Win32cr::LibCBridge.call C.MatchToken(pwszUserToken, pwszCmdToken), "netsh.exe"
     {% end %}
   end
 
   def preprocessCommand(hModule : Win32cr::Foundation::HANDLE, ppwcArguments : Win32cr::Foundation::PWSTR*, dwCurrentIndex : UInt32, dwArgCount : UInt32, pttTags : Win32cr::NetworkManagement::NetShell::TAG_TYPE*, dwTagCount : UInt32, dwMinArgs : UInt32, dwMaxArgs : UInt32, pdwTagType : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.PreprocessCommand(hModule, ppwcArguments, dwCurrentIndex, dwArgCount, pttTags, dwTagCount, dwMinArgs, dwMaxArgs, pdwTagType)
+    Win32cr::LibCBridge.call C.PreprocessCommand(hModule, ppwcArguments, dwCurrentIndex, dwArgCount, pttTags, dwTagCount, dwMinArgs, dwMaxArgs, pdwTagType), "netsh.exe"
     {% end %}
   end
 
   def printError(hModule : Win32cr::Foundation::HANDLE, dwErrId : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.PrintError(hModule, dwErrId)
+    Win32cr::LibCBridge.call C.PrintError(hModule, dwErrId), "netsh.exe"
     {% end %}
   end
 
   def printMessageFromModule(hModule : Win32cr::Foundation::HANDLE, dwMsgId : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.PrintMessageFromModule(hModule, dwMsgId)
+    Win32cr::LibCBridge.call C.PrintMessageFromModule(hModule, dwMsgId), "netsh.exe"
     {% end %}
   end
 
   def printMessage(pwszFormat : Win32cr::Foundation::PWSTR) : UInt32
     {% if !flag?(:docs) %}
-    C.PrintMessage(pwszFormat)
+    Win32cr::LibCBridge.call C.PrintMessage(pwszFormat), "netsh.exe"
     {% end %}
   end
 
   def registerContext(pChildContext : Win32cr::NetworkManagement::NetShell::NS_CONTEXT_ATTRIBUTES*) : UInt32
     {% if !flag?(:docs) %}
-    C.RegisterContext(pChildContext)
+    Win32cr::LibCBridge.call C.RegisterContext(pChildContext), "netsh.exe"
     {% end %}
   end
 
   def registerHelper(pguidParentContext : LibC::GUID*, pfnRegisterSubContext : Win32cr::NetworkManagement::NetShell::NS_HELPER_ATTRIBUTES*) : UInt32
     {% if !flag?(:docs) %}
-    C.RegisterHelper(pguidParentContext, pfnRegisterSubContext)
+    Win32cr::LibCBridge.call C.RegisterHelper(pguidParentContext, pfnRegisterSubContext), "netsh.exe"
     {% end %}
   end
 

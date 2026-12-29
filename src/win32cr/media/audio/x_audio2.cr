@@ -1,6 +1,7 @@
 require "./../../foundation.cr"
 require "./../audio.cr"
 require "./../../system/com.cr"
+require "./../../libc_bridge.cr"
 
 module Win32cr::Media::Audio::XAudio2
   extend self
@@ -1313,31 +1314,31 @@ module Win32cr::Media::Audio::XAudio2
 
   def createFX(clsid : LibC::GUID*, pEffect : Void**, pInitDat : Void*, init_data_byte_size : UInt32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.CreateFX(clsid, pEffect, pInitDat, init_data_byte_size)
+    Win32cr::LibCBridge.call C.CreateFX(clsid, pEffect, pInitDat, init_data_byte_size), "xaudio2_8.dll"
     {% end %}
   end
 
   def xAudio2CreateWithVersionInfo(ppXAudio2 : Void**, flags : UInt32, x_audio2_processor : UInt32, ntddiVersion : UInt32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.XAudio2CreateWithVersionInfo(ppXAudio2, flags, x_audio2_processor, ntddiVersion)
+    Win32cr::LibCBridge.call C.XAudio2CreateWithVersionInfo(ppXAudio2, flags, x_audio2_processor, ntddiVersion), "xaudio2_8.dll"
     {% end %}
   end
 
   def createAudioVolumeMeter(ppApo : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.CreateAudioVolumeMeter(ppApo)
+    Win32cr::LibCBridge.call C.CreateAudioVolumeMeter(ppApo), "xaudio2_8.dll"
     {% end %}
   end
 
   def createAudioReverb(ppApo : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.CreateAudioReverb(ppApo)
+    Win32cr::LibCBridge.call C.CreateAudioReverb(ppApo), "xaudio2_8.dll"
     {% end %}
   end
 
   def createHrtfApo(init : Win32cr::Media::Audio::XAudio2::HrtfApoInit*, xApo : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.CreateHrtfApo(init, xApo)
+    Win32cr::LibCBridge.call C.CreateHrtfApo(init, xApo), "hrtfapo.dll"
     {% end %}
   end
 

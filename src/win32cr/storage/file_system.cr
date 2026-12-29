@@ -4333,25 +4333,25 @@ module Win32cr::Storage::FileSystem
 
   def searchPathW(lpPath : Win32cr::Foundation::PWSTR, lpFileName : Win32cr::Foundation::PWSTR, lpExtension : Win32cr::Foundation::PWSTR, nBufferLength : UInt32, lpBuffer : Win32cr::Foundation::PWSTR, lpFilePart : Win32cr::Foundation::PWSTR*) : UInt32
     {% if !flag?(:docs) %}
-    C.SearchPathW(lpPath, lpFileName, lpExtension, nBufferLength, lpBuffer, lpFilePart)
+    Win32cr::LibCBridge.call C.SearchPathW(lpPath, lpFileName, lpExtension, nBufferLength, lpBuffer, lpFilePart), "kernel32.dll"
     {% end %}
   end
 
   def searchPathA(lpPath : Win32cr::Foundation::PSTR, lpFileName : Win32cr::Foundation::PSTR, lpExtension : Win32cr::Foundation::PSTR, nBufferLength : UInt32, lpBuffer : Win32cr::Foundation::PSTR, lpFilePart : Win32cr::Foundation::PSTR*) : UInt32
     {% if !flag?(:docs) %}
-    C.SearchPathA(lpPath, lpFileName, lpExtension, nBufferLength, lpBuffer, lpFilePart)
+    Win32cr::LibCBridge.call C.SearchPathA(lpPath, lpFileName, lpExtension, nBufferLength, lpBuffer, lpFilePart), "kernel32.dll"
     {% end %}
   end
 
   def compareFileTime(lpFileTime1 : Win32cr::Foundation::FILETIME*, lpFileTime2 : Win32cr::Foundation::FILETIME*) : Int32
     {% if !flag?(:docs) %}
-    C.CompareFileTime(lpFileTime1, lpFileTime2)
+    Win32cr::LibCBridge.call C.CompareFileTime(lpFileTime1, lpFileTime2), "kernel32.dll"
     {% end %}
   end
 
   def createDirectoryA(lpPathName : Win32cr::Foundation::PSTR, lpSecurityAttributes : Win32cr::Security::SECURITY_ATTRIBUTES*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.CreateDirectoryA(lpPathName, lpSecurityAttributes)
+    Win32cr::LibCBridge.call C.CreateDirectoryA(lpPathName, lpSecurityAttributes), "kernel32.dll"
     {% end %}
   end
 
@@ -4364,7 +4364,7 @@ module Win32cr::Storage::FileSystem
 
   def createFileA(lpFileName : Win32cr::Foundation::PSTR, dwDesiredAccess : UInt32, dwShareMode : Win32cr::Storage::FileSystem::FILE_SHARE_MODE, lpSecurityAttributes : Win32cr::Security::SECURITY_ATTRIBUTES*, dwCreationDisposition : Win32cr::Storage::FileSystem::FILE_CREATION_DISPOSITION, dwFlagsAndAttributes : Win32cr::Storage::FileSystem::FILE_FLAGS_AND_ATTRIBUTES, hTemplateFile : Win32cr::Foundation::HANDLE) : Win32cr::Foundation::HANDLE
     {% if !flag?(:docs) %}
-    C.CreateFileA(lpFileName, dwDesiredAccess, dwShareMode, lpSecurityAttributes, dwCreationDisposition, dwFlagsAndAttributes, hTemplateFile)
+    Win32cr::LibCBridge.call C.CreateFileA(lpFileName, dwDesiredAccess, dwShareMode, lpSecurityAttributes, dwCreationDisposition, dwFlagsAndAttributes, hTemplateFile), "kernel32.dll"
     {% end %}
   end
 
@@ -4377,13 +4377,13 @@ module Win32cr::Storage::FileSystem
 
   def defineDosDeviceW(dwFlags : Win32cr::Storage::FileSystem::DEFINE_DOS_DEVICE_FLAGS, lpDeviceName : Win32cr::Foundation::PWSTR, lpTargetPath : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.DefineDosDeviceW(dwFlags, lpDeviceName, lpTargetPath)
+    Win32cr::LibCBridge.call C.DefineDosDeviceW(dwFlags, lpDeviceName, lpTargetPath), "kernel32.dll"
     {% end %}
   end
 
   def deleteFileA(lpFileName : Win32cr::Foundation::PSTR) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.DeleteFileA(lpFileName)
+    Win32cr::LibCBridge.call C.DeleteFileA(lpFileName), "kernel32.dll"
     {% end %}
   end
 
@@ -4396,13 +4396,13 @@ module Win32cr::Storage::FileSystem
 
   def deleteVolumeMountPointW(lpszVolumeMountPoint : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.DeleteVolumeMountPointW(lpszVolumeMountPoint)
+    Win32cr::LibCBridge.call C.DeleteVolumeMountPointW(lpszVolumeMountPoint), "kernel32.dll"
     {% end %}
   end
 
   def fileTimeToLocalFileTime(lpFileTime : Win32cr::Foundation::FILETIME*, lpLocalFileTime : Win32cr::Foundation::FILETIME*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.FileTimeToLocalFileTime(lpFileTime, lpLocalFileTime)
+    Win32cr::LibCBridge.call C.FileTimeToLocalFileTime(lpFileTime, lpLocalFileTime), "kernel32.dll"
     {% end %}
   end
 
@@ -4415,25 +4415,25 @@ module Win32cr::Storage::FileSystem
 
   def findCloseChangeNotification(hChangeHandle : Win32cr::Foundation::HANDLE) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.FindCloseChangeNotification(hChangeHandle)
+    Win32cr::LibCBridge.call C.FindCloseChangeNotification(hChangeHandle), "kernel32.dll"
     {% end %}
   end
 
   def findFirstChangeNotificationA(lpPathName : Win32cr::Foundation::PSTR, bWatchSubtree : Win32cr::Foundation::BOOL, dwNotifyFilter : Win32cr::Storage::FileSystem::FILE_NOTIFY_CHANGE) : Win32cr::Foundation::HANDLE
     {% if !flag?(:docs) %}
-    C.FindFirstChangeNotificationA(lpPathName, bWatchSubtree, dwNotifyFilter)
+    Win32cr::LibCBridge.call C.FindFirstChangeNotificationA(lpPathName, bWatchSubtree, dwNotifyFilter), "kernel32.dll"
     {% end %}
   end
 
   def findFirstChangeNotificationW(lpPathName : Win32cr::Foundation::PWSTR, bWatchSubtree : Win32cr::Foundation::BOOL, dwNotifyFilter : Win32cr::Storage::FileSystem::FILE_NOTIFY_CHANGE) : Win32cr::Foundation::HANDLE
     {% if !flag?(:docs) %}
-    C.FindFirstChangeNotificationW(lpPathName, bWatchSubtree, dwNotifyFilter)
+    Win32cr::LibCBridge.call C.FindFirstChangeNotificationW(lpPathName, bWatchSubtree, dwNotifyFilter), "kernel32.dll"
     {% end %}
   end
 
   def findFirstFileA(lpFileName : Win32cr::Foundation::PSTR, lpFindFileData : Win32cr::Storage::FileSystem::WIN32_FIND_DATAA*) : Win32cr::Foundation::HANDLE
     {% if !flag?(:docs) %}
-    C.FindFirstFileA(lpFileName, lpFindFileData)
+    Win32cr::LibCBridge.call C.FindFirstFileA(lpFileName, lpFindFileData), "kernel32.dll"
     {% end %}
   end
 
@@ -4446,31 +4446,31 @@ module Win32cr::Storage::FileSystem
 
   def findFirstFileExA(lpFileName : Win32cr::Foundation::PSTR, fInfoLevelId : Win32cr::Storage::FileSystem::FINDEX_INFO_LEVELS, lpFindFileData : Void*, fSearchOp : Win32cr::Storage::FileSystem::FINDEX_SEARCH_OPS, lpSearchFilter : Void*, dwAdditionalFlags : Win32cr::Storage::FileSystem::FIND_FIRST_EX_FLAGS) : Win32cr::Foundation::HANDLE
     {% if !flag?(:docs) %}
-    C.FindFirstFileExA(lpFileName, fInfoLevelId, lpFindFileData, fSearchOp, lpSearchFilter, dwAdditionalFlags)
+    Win32cr::LibCBridge.call C.FindFirstFileExA(lpFileName, fInfoLevelId, lpFindFileData, fSearchOp, lpSearchFilter, dwAdditionalFlags), "kernel32.dll"
     {% end %}
   end
 
   def findFirstFileExW(lpFileName : Win32cr::Foundation::PWSTR, fInfoLevelId : Win32cr::Storage::FileSystem::FINDEX_INFO_LEVELS, lpFindFileData : Void*, fSearchOp : Win32cr::Storage::FileSystem::FINDEX_SEARCH_OPS, lpSearchFilter : Void*, dwAdditionalFlags : Win32cr::Storage::FileSystem::FIND_FIRST_EX_FLAGS) : Win32cr::Foundation::HANDLE
     {% if !flag?(:docs) %}
-    C.FindFirstFileExW(lpFileName, fInfoLevelId, lpFindFileData, fSearchOp, lpSearchFilter, dwAdditionalFlags)
+    Win32cr::LibCBridge.call C.FindFirstFileExW(lpFileName, fInfoLevelId, lpFindFileData, fSearchOp, lpSearchFilter, dwAdditionalFlags), "kernel32.dll"
     {% end %}
   end
 
   def findFirstVolumeW(lpszVolumeName : Win32cr::Foundation::PWSTR, cchBufferLength : UInt32) : Win32cr::Foundation::HANDLE
     {% if !flag?(:docs) %}
-    C.FindFirstVolumeW(lpszVolumeName, cchBufferLength)
+    Win32cr::LibCBridge.call C.FindFirstVolumeW(lpszVolumeName, cchBufferLength), "kernel32.dll"
     {% end %}
   end
 
   def findNextChangeNotification(hChangeHandle : Win32cr::Foundation::HANDLE) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.FindNextChangeNotification(hChangeHandle)
+    Win32cr::LibCBridge.call C.FindNextChangeNotification(hChangeHandle), "kernel32.dll"
     {% end %}
   end
 
   def findNextFileA(hFindFile : Win32cr::Foundation::HANDLE, lpFindFileData : Win32cr::Storage::FileSystem::WIN32_FIND_DATAA*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.FindNextFileA(hFindFile, lpFindFileData)
+    Win32cr::LibCBridge.call C.FindNextFileA(hFindFile, lpFindFileData), "kernel32.dll"
     {% end %}
   end
 
@@ -4483,13 +4483,13 @@ module Win32cr::Storage::FileSystem
 
   def findNextVolumeW(hFindVolume : Win32cr::Foundation::HANDLE, lpszVolumeName : Win32cr::Foundation::PWSTR, cchBufferLength : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.FindNextVolumeW(hFindVolume, lpszVolumeName, cchBufferLength)
+    Win32cr::LibCBridge.call C.FindNextVolumeW(hFindVolume, lpszVolumeName, cchBufferLength), "kernel32.dll"
     {% end %}
   end
 
   def findVolumeClose(hFindVolume : Win32cr::Foundation::HANDLE) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.FindVolumeClose(hFindVolume)
+    Win32cr::LibCBridge.call C.FindVolumeClose(hFindVolume), "kernel32.dll"
     {% end %}
   end
 
@@ -4502,55 +4502,55 @@ module Win32cr::Storage::FileSystem
 
   def getDiskFreeSpaceA(lpRootPathName : Win32cr::Foundation::PSTR, lpSectorsPerCluster : UInt32*, lpBytesPerSector : UInt32*, lpNumberOfFreeClusters : UInt32*, lpTotalNumberOfClusters : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetDiskFreeSpaceA(lpRootPathName, lpSectorsPerCluster, lpBytesPerSector, lpNumberOfFreeClusters, lpTotalNumberOfClusters)
+    Win32cr::LibCBridge.call C.GetDiskFreeSpaceA(lpRootPathName, lpSectorsPerCluster, lpBytesPerSector, lpNumberOfFreeClusters, lpTotalNumberOfClusters), "kernel32.dll"
     {% end %}
   end
 
   def getDiskFreeSpaceW(lpRootPathName : Win32cr::Foundation::PWSTR, lpSectorsPerCluster : UInt32*, lpBytesPerSector : UInt32*, lpNumberOfFreeClusters : UInt32*, lpTotalNumberOfClusters : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetDiskFreeSpaceW(lpRootPathName, lpSectorsPerCluster, lpBytesPerSector, lpNumberOfFreeClusters, lpTotalNumberOfClusters)
+    Win32cr::LibCBridge.call C.GetDiskFreeSpaceW(lpRootPathName, lpSectorsPerCluster, lpBytesPerSector, lpNumberOfFreeClusters, lpTotalNumberOfClusters), "kernel32.dll"
     {% end %}
   end
 
   def getDiskFreeSpaceExA(lpDirectoryName : Win32cr::Foundation::PSTR, lpFreeBytesAvailableToCaller : UInt64*, lpTotalNumberOfBytes : UInt64*, lpTotalNumberOfFreeBytes : UInt64*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetDiskFreeSpaceExA(lpDirectoryName, lpFreeBytesAvailableToCaller, lpTotalNumberOfBytes, lpTotalNumberOfFreeBytes)
+    Win32cr::LibCBridge.call C.GetDiskFreeSpaceExA(lpDirectoryName, lpFreeBytesAvailableToCaller, lpTotalNumberOfBytes, lpTotalNumberOfFreeBytes), "kernel32.dll"
     {% end %}
   end
 
   def getDiskFreeSpaceExW(lpDirectoryName : Win32cr::Foundation::PWSTR, lpFreeBytesAvailableToCaller : UInt64*, lpTotalNumberOfBytes : UInt64*, lpTotalNumberOfFreeBytes : UInt64*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetDiskFreeSpaceExW(lpDirectoryName, lpFreeBytesAvailableToCaller, lpTotalNumberOfBytes, lpTotalNumberOfFreeBytes)
+    Win32cr::LibCBridge.call C.GetDiskFreeSpaceExW(lpDirectoryName, lpFreeBytesAvailableToCaller, lpTotalNumberOfBytes, lpTotalNumberOfFreeBytes), "kernel32.dll"
     {% end %}
   end
 
   def getDiskSpaceInformationA(rootPath : Win32cr::Foundation::PSTR, diskSpaceInfo : Win32cr::Storage::FileSystem::DISK_SPACE_INFORMATION*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.GetDiskSpaceInformationA(rootPath, diskSpaceInfo)
+    Win32cr::LibCBridge.call C.GetDiskSpaceInformationA(rootPath, diskSpaceInfo), "kernel32.dll"
     {% end %}
   end
 
   def getDiskSpaceInformationW(rootPath : Win32cr::Foundation::PWSTR, diskSpaceInfo : Win32cr::Storage::FileSystem::DISK_SPACE_INFORMATION*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.GetDiskSpaceInformationW(rootPath, diskSpaceInfo)
+    Win32cr::LibCBridge.call C.GetDiskSpaceInformationW(rootPath, diskSpaceInfo), "kernel32.dll"
     {% end %}
   end
 
   def getDriveTypeA(lpRootPathName : Win32cr::Foundation::PSTR) : UInt32
     {% if !flag?(:docs) %}
-    C.GetDriveTypeA(lpRootPathName)
+    Win32cr::LibCBridge.call C.GetDriveTypeA(lpRootPathName), "kernel32.dll"
     {% end %}
   end
 
   def getDriveTypeW(lpRootPathName : Win32cr::Foundation::PWSTR) : UInt32
     {% if !flag?(:docs) %}
-    C.GetDriveTypeW(lpRootPathName)
+    Win32cr::LibCBridge.call C.GetDriveTypeW(lpRootPathName), "kernel32.dll"
     {% end %}
   end
 
   def getFileAttributesA(lpFileName : Win32cr::Foundation::PSTR) : UInt32
     {% if !flag?(:docs) %}
-    C.GetFileAttributesA(lpFileName)
+    Win32cr::LibCBridge.call C.GetFileAttributesA(lpFileName), "kernel32.dll"
     {% end %}
   end
 
@@ -4563,7 +4563,7 @@ module Win32cr::Storage::FileSystem
 
   def getFileAttributesExA(lpFileName : Win32cr::Foundation::PSTR, fInfoLevelId : Win32cr::Storage::FileSystem::GET_FILEEX_INFO_LEVELS, lpFileInformation : Void*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetFileAttributesExA(lpFileName, fInfoLevelId, lpFileInformation)
+    Win32cr::LibCBridge.call C.GetFileAttributesExA(lpFileName, fInfoLevelId, lpFileInformation), "kernel32.dll"
     {% end %}
   end
 
@@ -4583,13 +4583,13 @@ module Win32cr::Storage::FileSystem
 
   def getFileSize(hFile : Win32cr::Foundation::HANDLE, lpFileSizeHigh : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.GetFileSize(hFile, lpFileSizeHigh)
+    Win32cr::LibCBridge.call C.GetFileSize(hFile, lpFileSizeHigh), "kernel32.dll"
     {% end %}
   end
 
   def getFileSizeEx(hFile : Win32cr::Foundation::HANDLE, lpFileSize : Int64*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetFileSizeEx(hFile, lpFileSize)
+    Win32cr::LibCBridge.call C.GetFileSizeEx(hFile, lpFileSize), "kernel32.dll"
     {% end %}
   end
 
@@ -4602,19 +4602,19 @@ module Win32cr::Storage::FileSystem
 
   def getFinalPathNameByHandleA(hFile : Win32cr::Foundation::HANDLE, lpszFilePath : Win32cr::Foundation::PSTR, cchFilePath : UInt32, dwFlags : Win32cr::Storage::FileSystem::GETFINALPATHNAMEBYHANDLE_FLAGS) : UInt32
     {% if !flag?(:docs) %}
-    C.GetFinalPathNameByHandleA(hFile, lpszFilePath, cchFilePath, dwFlags)
+    Win32cr::LibCBridge.call C.GetFinalPathNameByHandleA(hFile, lpszFilePath, cchFilePath, dwFlags), "kernel32.dll"
     {% end %}
   end
 
   def getFinalPathNameByHandleW(hFile : Win32cr::Foundation::HANDLE, lpszFilePath : Win32cr::Foundation::PWSTR, cchFilePath : UInt32, dwFlags : Win32cr::Storage::FileSystem::GETFINALPATHNAMEBYHANDLE_FLAGS) : UInt32
     {% if !flag?(:docs) %}
-    C.GetFinalPathNameByHandleW(hFile, lpszFilePath, cchFilePath, dwFlags)
+    Win32cr::LibCBridge.call C.GetFinalPathNameByHandleW(hFile, lpszFilePath, cchFilePath, dwFlags), "kernel32.dll"
     {% end %}
   end
 
   def getFileTime(hFile : Win32cr::Foundation::HANDLE, lpCreationTime : Win32cr::Foundation::FILETIME*, lpLastAccessTime : Win32cr::Foundation::FILETIME*, lpLastWriteTime : Win32cr::Foundation::FILETIME*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetFileTime(hFile, lpCreationTime, lpLastAccessTime, lpLastWriteTime)
+    Win32cr::LibCBridge.call C.GetFileTime(hFile, lpCreationTime, lpLastAccessTime, lpLastWriteTime), "kernel32.dll"
     {% end %}
   end
 
@@ -4627,79 +4627,79 @@ module Win32cr::Storage::FileSystem
 
   def getFullPathNameA(lpFileName : Win32cr::Foundation::PSTR, nBufferLength : UInt32, lpBuffer : Win32cr::Foundation::PSTR, lpFilePart : Win32cr::Foundation::PSTR*) : UInt32
     {% if !flag?(:docs) %}
-    C.GetFullPathNameA(lpFileName, nBufferLength, lpBuffer, lpFilePart)
+    Win32cr::LibCBridge.call C.GetFullPathNameA(lpFileName, nBufferLength, lpBuffer, lpFilePart), "kernel32.dll"
     {% end %}
   end
 
   def getLogicalDrives : UInt32
     {% if !flag?(:docs) %}
-    C.GetLogicalDrives
+    Win32cr::LibCBridge.call C.GetLogicalDrives, "kernel32.dll"
     {% end %}
   end
 
   def getLogicalDriveStringsW(nBufferLength : UInt32, lpBuffer : Win32cr::Foundation::PWSTR) : UInt32
     {% if !flag?(:docs) %}
-    C.GetLogicalDriveStringsW(nBufferLength, lpBuffer)
+    Win32cr::LibCBridge.call C.GetLogicalDriveStringsW(nBufferLength, lpBuffer), "kernel32.dll"
     {% end %}
   end
 
   def getLongPathNameA(lpszShortPath : Win32cr::Foundation::PSTR, lpszLongPath : Win32cr::Foundation::PSTR, cchBuffer : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.GetLongPathNameA(lpszShortPath, lpszLongPath, cchBuffer)
+    Win32cr::LibCBridge.call C.GetLongPathNameA(lpszShortPath, lpszLongPath, cchBuffer), "kernel32.dll"
     {% end %}
   end
 
   def getLongPathNameW(lpszShortPath : Win32cr::Foundation::PWSTR, lpszLongPath : Win32cr::Foundation::PWSTR, cchBuffer : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.GetLongPathNameW(lpszShortPath, lpszLongPath, cchBuffer)
+    Win32cr::LibCBridge.call C.GetLongPathNameW(lpszShortPath, lpszLongPath, cchBuffer), "kernel32.dll"
     {% end %}
   end
 
   def areShortNamesEnabled(handle : Win32cr::Foundation::HANDLE, enabled : Win32cr::Foundation::BOOL*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.AreShortNamesEnabled(handle, enabled)
+    Win32cr::LibCBridge.call C.AreShortNamesEnabled(handle, enabled), "kernel32.dll"
     {% end %}
   end
 
   def getShortPathNameW(lpszLongPath : Win32cr::Foundation::PWSTR, lpszShortPath : Win32cr::Foundation::PWSTR, cchBuffer : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.GetShortPathNameW(lpszLongPath, lpszShortPath, cchBuffer)
+    Win32cr::LibCBridge.call C.GetShortPathNameW(lpszLongPath, lpszShortPath, cchBuffer), "kernel32.dll"
     {% end %}
   end
 
   def getTempFileNameW(lpPathName : Win32cr::Foundation::PWSTR, lpPrefixString : Win32cr::Foundation::PWSTR, uUnique : UInt32, lpTempFileName : Win32cr::Foundation::PWSTR) : UInt32
     {% if !flag?(:docs) %}
-    C.GetTempFileNameW(lpPathName, lpPrefixString, uUnique, lpTempFileName)
+    Win32cr::LibCBridge.call C.GetTempFileNameW(lpPathName, lpPrefixString, uUnique, lpTempFileName), "kernel32.dll"
     {% end %}
   end
 
   def getVolumeInformationByHandleW(hFile : Win32cr::Foundation::HANDLE, lpVolumeNameBuffer : Win32cr::Foundation::PWSTR, nVolumeNameSize : UInt32, lpVolumeSerialNumber : UInt32*, lpMaximumComponentLength : UInt32*, lpFileSystemFlags : UInt32*, lpFileSystemNameBuffer : Win32cr::Foundation::PWSTR, nFileSystemNameSize : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetVolumeInformationByHandleW(hFile, lpVolumeNameBuffer, nVolumeNameSize, lpVolumeSerialNumber, lpMaximumComponentLength, lpFileSystemFlags, lpFileSystemNameBuffer, nFileSystemNameSize)
+    Win32cr::LibCBridge.call C.GetVolumeInformationByHandleW(hFile, lpVolumeNameBuffer, nVolumeNameSize, lpVolumeSerialNumber, lpMaximumComponentLength, lpFileSystemFlags, lpFileSystemNameBuffer, nFileSystemNameSize), "kernel32.dll"
     {% end %}
   end
 
   def getVolumeInformationW(lpRootPathName : Win32cr::Foundation::PWSTR, lpVolumeNameBuffer : Win32cr::Foundation::PWSTR, nVolumeNameSize : UInt32, lpVolumeSerialNumber : UInt32*, lpMaximumComponentLength : UInt32*, lpFileSystemFlags : UInt32*, lpFileSystemNameBuffer : Win32cr::Foundation::PWSTR, nFileSystemNameSize : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetVolumeInformationW(lpRootPathName, lpVolumeNameBuffer, nVolumeNameSize, lpVolumeSerialNumber, lpMaximumComponentLength, lpFileSystemFlags, lpFileSystemNameBuffer, nFileSystemNameSize)
+    Win32cr::LibCBridge.call C.GetVolumeInformationW(lpRootPathName, lpVolumeNameBuffer, nVolumeNameSize, lpVolumeSerialNumber, lpMaximumComponentLength, lpFileSystemFlags, lpFileSystemNameBuffer, nFileSystemNameSize), "kernel32.dll"
     {% end %}
   end
 
   def getVolumePathNameW(lpszFileName : Win32cr::Foundation::PWSTR, lpszVolumePathName : Win32cr::Foundation::PWSTR, cchBufferLength : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetVolumePathNameW(lpszFileName, lpszVolumePathName, cchBufferLength)
+    Win32cr::LibCBridge.call C.GetVolumePathNameW(lpszFileName, lpszVolumePathName, cchBufferLength), "kernel32.dll"
     {% end %}
   end
 
   def localFileTimeToFileTime(lpLocalFileTime : Win32cr::Foundation::FILETIME*, lpFileTime : Win32cr::Foundation::FILETIME*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.LocalFileTimeToFileTime(lpLocalFileTime, lpFileTime)
+    Win32cr::LibCBridge.call C.LocalFileTimeToFileTime(lpLocalFileTime, lpFileTime), "kernel32.dll"
     {% end %}
   end
 
   def lockFile(hFile : Win32cr::Foundation::HANDLE, dwFileOffsetLow : UInt32, dwFileOffsetHigh : UInt32, nNumberOfBytesToLockLow : UInt32, nNumberOfBytesToLockHigh : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.LockFile(hFile, dwFileOffsetLow, dwFileOffsetHigh, nNumberOfBytesToLockLow, nNumberOfBytesToLockHigh)
+    Win32cr::LibCBridge.call C.LockFile(hFile, dwFileOffsetLow, dwFileOffsetHigh, nNumberOfBytesToLockLow, nNumberOfBytesToLockHigh), "kernel32.dll"
     {% end %}
   end
 
@@ -4712,7 +4712,7 @@ module Win32cr::Storage::FileSystem
 
   def queryDosDeviceW(lpDeviceName : Win32cr::Foundation::PWSTR, lpTargetPath : Win32cr::Foundation::PWSTR, ucchMax : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.QueryDosDeviceW(lpDeviceName, lpTargetPath, ucchMax)
+    Win32cr::LibCBridge.call C.QueryDosDeviceW(lpDeviceName, lpTargetPath, ucchMax), "kernel32.dll"
     {% end %}
   end
 
@@ -4725,19 +4725,19 @@ module Win32cr::Storage::FileSystem
 
   def readFileEx(hFile : Win32cr::Foundation::HANDLE, lpBuffer : UInt8*, nNumberOfBytesToRead : UInt32, lpOverlapped : Win32cr::System::IO::OVERLAPPED*, lpCompletionRoutine : Win32cr::System::IO::LPOVERLAPPED_COMPLETION_ROUTINE) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.ReadFileEx(hFile, lpBuffer, nNumberOfBytesToRead, lpOverlapped, lpCompletionRoutine)
+    Win32cr::LibCBridge.call C.ReadFileEx(hFile, lpBuffer, nNumberOfBytesToRead, lpOverlapped, lpCompletionRoutine), "kernel32.dll"
     {% end %}
   end
 
   def readFileScatter(hFile : Win32cr::Foundation::HANDLE, aSegmentArray : Win32cr::Storage::FileSystem::FILE_SEGMENT_ELEMENT*, nNumberOfBytesToRead : UInt32, lpReserved : UInt32*, lpOverlapped : Win32cr::System::IO::OVERLAPPED*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.ReadFileScatter(hFile, aSegmentArray, nNumberOfBytesToRead, lpReserved, lpOverlapped)
+    Win32cr::LibCBridge.call C.ReadFileScatter(hFile, aSegmentArray, nNumberOfBytesToRead, lpReserved, lpOverlapped), "kernel32.dll"
     {% end %}
   end
 
   def removeDirectoryA(lpPathName : Win32cr::Foundation::PSTR) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.RemoveDirectoryA(lpPathName)
+    Win32cr::LibCBridge.call C.RemoveDirectoryA(lpPathName), "kernel32.dll"
     {% end %}
   end
 
@@ -4757,7 +4757,7 @@ module Win32cr::Storage::FileSystem
 
   def setFileAttributesA(lpFileName : Win32cr::Foundation::PSTR, dwFileAttributes : Win32cr::Storage::FileSystem::FILE_FLAGS_AND_ATTRIBUTES) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetFileAttributesA(lpFileName, dwFileAttributes)
+    Win32cr::LibCBridge.call C.SetFileAttributesA(lpFileName, dwFileAttributes), "kernel32.dll"
     {% end %}
   end
 
@@ -4777,7 +4777,7 @@ module Win32cr::Storage::FileSystem
 
   def setFilePointer(hFile : Win32cr::Foundation::HANDLE, lDistanceToMove : Int32, lpDistanceToMoveHigh : Int32*, dwMoveMethod : Win32cr::Storage::FileSystem::SET_FILE_POINTER_MOVE_METHOD) : UInt32
     {% if !flag?(:docs) %}
-    C.SetFilePointer(hFile, lDistanceToMove, lpDistanceToMoveHigh, dwMoveMethod)
+    Win32cr::LibCBridge.call C.SetFilePointer(hFile, lDistanceToMove, lpDistanceToMoveHigh, dwMoveMethod), "kernel32.dll"
     {% end %}
   end
 
@@ -4797,13 +4797,13 @@ module Win32cr::Storage::FileSystem
 
   def setFileValidData(hFile : Win32cr::Foundation::HANDLE, valid_data_length : Int64) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetFileValidData(hFile, valid_data_length)
+    Win32cr::LibCBridge.call C.SetFileValidData(hFile, valid_data_length), "kernel32.dll"
     {% end %}
   end
 
   def unlockFile(hFile : Win32cr::Foundation::HANDLE, dwFileOffsetLow : UInt32, dwFileOffsetHigh : UInt32, nNumberOfBytesToUnlockLow : UInt32, nNumberOfBytesToUnlockHigh : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.UnlockFile(hFile, dwFileOffsetLow, dwFileOffsetHigh, nNumberOfBytesToUnlockLow, nNumberOfBytesToUnlockHigh)
+    Win32cr::LibCBridge.call C.UnlockFile(hFile, dwFileOffsetLow, dwFileOffsetHigh, nNumberOfBytesToUnlockLow, nNumberOfBytesToUnlockHigh), "kernel32.dll"
     {% end %}
   end
 
@@ -4823,13 +4823,13 @@ module Win32cr::Storage::FileSystem
 
   def writeFileEx(hFile : Win32cr::Foundation::HANDLE, lpBuffer : UInt8*, nNumberOfBytesToWrite : UInt32, lpOverlapped : Win32cr::System::IO::OVERLAPPED*, lpCompletionRoutine : Win32cr::System::IO::LPOVERLAPPED_COMPLETION_ROUTINE) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.WriteFileEx(hFile, lpBuffer, nNumberOfBytesToWrite, lpOverlapped, lpCompletionRoutine)
+    Win32cr::LibCBridge.call C.WriteFileEx(hFile, lpBuffer, nNumberOfBytesToWrite, lpOverlapped, lpCompletionRoutine), "kernel32.dll"
     {% end %}
   end
 
   def writeFileGather(hFile : Win32cr::Foundation::HANDLE, aSegmentArray : Win32cr::Storage::FileSystem::FILE_SEGMENT_ELEMENT*, nNumberOfBytesToWrite : UInt32, lpReserved : UInt32*, lpOverlapped : Win32cr::System::IO::OVERLAPPED*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.WriteFileGather(hFile, aSegmentArray, nNumberOfBytesToWrite, lpReserved, lpOverlapped)
+    Win32cr::LibCBridge.call C.WriteFileGather(hFile, aSegmentArray, nNumberOfBytesToWrite, lpReserved, lpOverlapped), "kernel32.dll"
     {% end %}
   end
 
@@ -4842,1417 +4842,1430 @@ module Win32cr::Storage::FileSystem
 
   def getVolumeNameForVolumeMountPointW(lpszVolumeMountPoint : Win32cr::Foundation::PWSTR, lpszVolumeName : Win32cr::Foundation::PWSTR, cchBufferLength : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetVolumeNameForVolumeMountPointW(lpszVolumeMountPoint, lpszVolumeName, cchBufferLength)
+    Win32cr::LibCBridge.call C.GetVolumeNameForVolumeMountPointW(lpszVolumeMountPoint, lpszVolumeName, cchBufferLength), "kernel32.dll"
     {% end %}
   end
 
   def getVolumePathNamesForVolumeNameW(lpszVolumeName : Win32cr::Foundation::PWSTR, lpszVolumePathNames : Win32cr::Foundation::PWSTR, cchBufferLength : UInt32, lpcchReturnLength : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetVolumePathNamesForVolumeNameW(lpszVolumeName, lpszVolumePathNames, cchBufferLength, lpcchReturnLength)
+    Win32cr::LibCBridge.call C.GetVolumePathNamesForVolumeNameW(lpszVolumeName, lpszVolumePathNames, cchBufferLength, lpcchReturnLength), "kernel32.dll"
     {% end %}
   end
 
   def createFile2(lpFileName : Win32cr::Foundation::PWSTR, dwDesiredAccess : UInt32, dwShareMode : Win32cr::Storage::FileSystem::FILE_SHARE_MODE, dwCreationDisposition : Win32cr::Storage::FileSystem::FILE_CREATION_DISPOSITION, pCreateExParams : Win32cr::Storage::FileSystem::CREATEFILE2_EXTENDED_PARAMETERS*) : Win32cr::Foundation::HANDLE
     {% if !flag?(:docs) %}
-    C.CreateFile2(lpFileName, dwDesiredAccess, dwShareMode, dwCreationDisposition, pCreateExParams)
+    Win32cr::LibCBridge.call C.CreateFile2(lpFileName, dwDesiredAccess, dwShareMode, dwCreationDisposition, pCreateExParams), "kernel32.dll"
     {% end %}
   end
 
   def setFileIoOverlappedRange(file_handle : Win32cr::Foundation::HANDLE, overlapped_range_start : UInt8*, length : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetFileIoOverlappedRange(file_handle, overlapped_range_start, length)
+    Win32cr::LibCBridge.call C.SetFileIoOverlappedRange(file_handle, overlapped_range_start, length), "kernel32.dll"
     {% end %}
   end
 
   def getCompressedFileSizeA(lpFileName : Win32cr::Foundation::PSTR, lpFileSizeHigh : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.GetCompressedFileSizeA(lpFileName, lpFileSizeHigh)
+    Win32cr::LibCBridge.call C.GetCompressedFileSizeA(lpFileName, lpFileSizeHigh), "kernel32.dll"
     {% end %}
   end
 
   def getCompressedFileSizeW(lpFileName : Win32cr::Foundation::PWSTR, lpFileSizeHigh : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.GetCompressedFileSizeW(lpFileName, lpFileSizeHigh)
+    Win32cr::LibCBridge.call C.GetCompressedFileSizeW(lpFileName, lpFileSizeHigh), "kernel32.dll"
     {% end %}
   end
 
   def findFirstStreamW(lpFileName : Win32cr::Foundation::PWSTR, info_level : Win32cr::Storage::FileSystem::STREAM_INFO_LEVELS, lpFindStreamData : Void*, dwFlags : UInt32) : Win32cr::Foundation::HANDLE
     {% if !flag?(:docs) %}
-    C.FindFirstStreamW(lpFileName, info_level, lpFindStreamData, dwFlags)
+    Win32cr::LibCBridge.call C.FindFirstStreamW(lpFileName, info_level, lpFindStreamData, dwFlags), "kernel32.dll"
     {% end %}
   end
 
   def findNextStreamW(hFindStream : Win32cr::Foundation::HANDLE, lpFindStreamData : Void*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.FindNextStreamW(hFindStream, lpFindStreamData)
+    Win32cr::LibCBridge.call C.FindNextStreamW(hFindStream, lpFindStreamData), "kernel32.dll"
     {% end %}
   end
 
   def areFileApisANSI : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.AreFileApisANSI
+    Win32cr::LibCBridge.call C.AreFileApisANSI, "kernel32.dll"
     {% end %}
   end
 
   def getTempPathA(nBufferLength : UInt32, lpBuffer : Win32cr::Foundation::PSTR) : UInt32
     {% if !flag?(:docs) %}
-    C.GetTempPathA(nBufferLength, lpBuffer)
+    Win32cr::LibCBridge.call C.GetTempPathA(nBufferLength, lpBuffer), "kernel32.dll"
     {% end %}
   end
 
   def findFirstFileNameW(lpFileName : Win32cr::Foundation::PWSTR, dwFlags : UInt32, string_length : UInt32*, link_name : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::HANDLE
     {% if !flag?(:docs) %}
-    C.FindFirstFileNameW(lpFileName, dwFlags, string_length, link_name)
+    Win32cr::LibCBridge.call C.FindFirstFileNameW(lpFileName, dwFlags, string_length, link_name), "kernel32.dll"
     {% end %}
   end
 
   def findNextFileNameW(hFindStream : Win32cr::Foundation::HANDLE, string_length : UInt32*, link_name : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.FindNextFileNameW(hFindStream, string_length, link_name)
+    Win32cr::LibCBridge.call C.FindNextFileNameW(hFindStream, string_length, link_name), "kernel32.dll"
     {% end %}
   end
 
   def getVolumeInformationA(lpRootPathName : Win32cr::Foundation::PSTR, lpVolumeNameBuffer : Win32cr::Foundation::PSTR, nVolumeNameSize : UInt32, lpVolumeSerialNumber : UInt32*, lpMaximumComponentLength : UInt32*, lpFileSystemFlags : UInt32*, lpFileSystemNameBuffer : Win32cr::Foundation::PSTR, nFileSystemNameSize : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetVolumeInformationA(lpRootPathName, lpVolumeNameBuffer, nVolumeNameSize, lpVolumeSerialNumber, lpMaximumComponentLength, lpFileSystemFlags, lpFileSystemNameBuffer, nFileSystemNameSize)
+    Win32cr::LibCBridge.call C.GetVolumeInformationA(lpRootPathName, lpVolumeNameBuffer, nVolumeNameSize, lpVolumeSerialNumber, lpMaximumComponentLength, lpFileSystemFlags, lpFileSystemNameBuffer, nFileSystemNameSize), "kernel32.dll"
     {% end %}
   end
 
   def getTempFileNameA(lpPathName : Win32cr::Foundation::PSTR, lpPrefixString : Win32cr::Foundation::PSTR, uUnique : UInt32, lpTempFileName : Win32cr::Foundation::PSTR) : UInt32
     {% if !flag?(:docs) %}
-    C.GetTempFileNameA(lpPathName, lpPrefixString, uUnique, lpTempFileName)
+    Win32cr::LibCBridge.call C.GetTempFileNameA(lpPathName, lpPrefixString, uUnique, lpTempFileName), "kernel32.dll"
     {% end %}
   end
 
   def setFileApisToOEM : Void
     {% if !flag?(:docs) %}
-    C.SetFileApisToOEM
+    Win32cr::LibCBridge.call C.SetFileApisToOEM, "kernel32.dll"
     {% end %}
   end
 
   def setFileApisToANSI : Void
     {% if !flag?(:docs) %}
-    C.SetFileApisToANSI
+    Win32cr::LibCBridge.call C.SetFileApisToANSI, "kernel32.dll"
     {% end %}
   end
 
   def getTempPath2W(buffer_length : UInt32, buffer : Win32cr::Foundation::PWSTR) : UInt32
     {% if !flag?(:docs) %}
-    C.GetTempPath2W(buffer_length, buffer)
+    Win32cr::LibCBridge.call C.GetTempPath2W(buffer_length, buffer), "kernel32.dll"
     {% end %}
   end
 
   def getTempPath2A(buffer_length : UInt32, buffer : Win32cr::Foundation::PSTR) : UInt32
     {% if !flag?(:docs) %}
-    C.GetTempPath2A(buffer_length, buffer)
+    Win32cr::LibCBridge.call C.GetTempPath2A(buffer_length, buffer), "kernel32.dll"
     {% end %}
   end
 
   def createFile3(lpFileName : Win32cr::Foundation::PWSTR, dwDesiredAccess : UInt32, dwShareMode : UInt32, dwCreationDisposition : UInt32, pCreateExParams : Win32cr::Storage::FileSystem::CREATEFILE3_EXTENDED_PARAMETERS*) : Win32cr::Foundation::HANDLE
     {% if !flag?(:docs) %}
-    C.CreateFile3(lpFileName, dwDesiredAccess, dwShareMode, dwCreationDisposition, pCreateExParams)
+    Win32cr::LibCBridge.call C.CreateFile3(lpFileName, dwDesiredAccess, dwShareMode, dwCreationDisposition, pCreateExParams), "kernel32.dll"
     {% end %}
   end
 
   def createDirectory2A(lpPathName : Win32cr::Foundation::PSTR, dwDesiredAccess : UInt32, dwShareMode : UInt32, directory_flags : Win32cr::Storage::FileSystem::DIRECTORY_FLAGS, lpSecurityAttributes : Win32cr::Security::SECURITY_ATTRIBUTES*) : Win32cr::Foundation::HANDLE
     {% if !flag?(:docs) %}
-    C.CreateDirectory2A(lpPathName, dwDesiredAccess, dwShareMode, directory_flags, lpSecurityAttributes)
+    Win32cr::LibCBridge.call C.CreateDirectory2A(lpPathName, dwDesiredAccess, dwShareMode, directory_flags, lpSecurityAttributes), "kernel32.dll"
     {% end %}
   end
 
   def createDirectory2W(lpPathName : Win32cr::Foundation::PWSTR, dwDesiredAccess : UInt32, dwShareMode : UInt32, directory_flags : Win32cr::Storage::FileSystem::DIRECTORY_FLAGS, lpSecurityAttributes : Win32cr::Security::SECURITY_ATTRIBUTES*) : Win32cr::Foundation::HANDLE
     {% if !flag?(:docs) %}
-    C.CreateDirectory2W(lpPathName, dwDesiredAccess, dwShareMode, directory_flags, lpSecurityAttributes)
+    Win32cr::LibCBridge.call C.CreateDirectory2W(lpPathName, dwDesiredAccess, dwShareMode, directory_flags, lpSecurityAttributes), "kernel32.dll"
     {% end %}
   end
 
   def removeDirectory2A(lpPathName : Win32cr::Foundation::PSTR, directory_flags : Win32cr::Storage::FileSystem::DIRECTORY_FLAGS) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.RemoveDirectory2A(lpPathName, directory_flags)
+    Win32cr::LibCBridge.call C.RemoveDirectory2A(lpPathName, directory_flags), "kernel32.dll"
     {% end %}
   end
 
   def removeDirectory2W(lpPathName : Win32cr::Foundation::PWSTR, directory_flags : Win32cr::Storage::FileSystem::DIRECTORY_FLAGS) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.RemoveDirectory2W(lpPathName, directory_flags)
+    Win32cr::LibCBridge.call C.RemoveDirectory2W(lpPathName, directory_flags), "kernel32.dll"
     {% end %}
   end
 
   def deleteFile2A(lpFileName : Win32cr::Foundation::PSTR, flags : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.DeleteFile2A(lpFileName, flags)
+    Win32cr::LibCBridge.call C.DeleteFile2A(lpFileName, flags), "kernel32.dll"
     {% end %}
   end
 
   def deleteFile2W(lpFileName : Win32cr::Foundation::PWSTR, flags : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.DeleteFile2W(lpFileName, flags)
+    Win32cr::LibCBridge.call C.DeleteFile2W(lpFileName, flags), "kernel32.dll"
     {% end %}
   end
 
+  # Loaded from `api-ms-win-core-file-fromapp-l1-1-0.dll` at runtime: there is no import library for it.
   def copyFileFromAppW(lpExistingFileName : Win32cr::Foundation::PWSTR, lpNewFileName : Win32cr::Foundation::PWSTR, bFailIfExists : Win32cr::Foundation::BOOL) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.CopyFileFromAppW(lpExistingFileName, lpNewFileName, bFailIfExists)
+    Win32cr::LibCBridge.call C.CopyFileFromAppW(lpExistingFileName, lpNewFileName, bFailIfExists), "api-ms-win-core-file-fromapp-l1-1-0.dll", link: false
     {% end %}
   end
 
+  # Loaded from `api-ms-win-core-file-fromapp-l1-1-0.dll` at runtime: there is no import library for it.
   def createDirectoryFromAppW(lpPathName : Win32cr::Foundation::PWSTR, lpSecurityAttributes : Win32cr::Security::SECURITY_ATTRIBUTES*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.CreateDirectoryFromAppW(lpPathName, lpSecurityAttributes)
+    Win32cr::LibCBridge.call C.CreateDirectoryFromAppW(lpPathName, lpSecurityAttributes), "api-ms-win-core-file-fromapp-l1-1-0.dll", link: false
     {% end %}
   end
 
+  # Loaded from `api-ms-win-core-file-fromapp-l1-1-0.dll` at runtime: there is no import library for it.
   def createFileFromAppW(lpFileName : Win32cr::Foundation::PWSTR, dwDesiredAccess : UInt32, dwShareMode : UInt32, lpSecurityAttributes : Win32cr::Security::SECURITY_ATTRIBUTES*, dwCreationDisposition : UInt32, dwFlagsAndAttributes : UInt32, hTemplateFile : Win32cr::Foundation::HANDLE) : Win32cr::Foundation::HANDLE
     {% if !flag?(:docs) %}
-    C.CreateFileFromAppW(lpFileName, dwDesiredAccess, dwShareMode, lpSecurityAttributes, dwCreationDisposition, dwFlagsAndAttributes, hTemplateFile)
+    Win32cr::LibCBridge.call C.CreateFileFromAppW(lpFileName, dwDesiredAccess, dwShareMode, lpSecurityAttributes, dwCreationDisposition, dwFlagsAndAttributes, hTemplateFile), "api-ms-win-core-file-fromapp-l1-1-0.dll", link: false
     {% end %}
   end
 
+  # Loaded from `api-ms-win-core-file-fromapp-l1-1-0.dll` at runtime: there is no import library for it.
   def createFile2FromAppW(lpFileName : Win32cr::Foundation::PWSTR, dwDesiredAccess : UInt32, dwShareMode : UInt32, dwCreationDisposition : UInt32, pCreateExParams : Win32cr::Storage::FileSystem::CREATEFILE2_EXTENDED_PARAMETERS*) : Win32cr::Foundation::HANDLE
     {% if !flag?(:docs) %}
-    C.CreateFile2FromAppW(lpFileName, dwDesiredAccess, dwShareMode, dwCreationDisposition, pCreateExParams)
+    Win32cr::LibCBridge.call C.CreateFile2FromAppW(lpFileName, dwDesiredAccess, dwShareMode, dwCreationDisposition, pCreateExParams), "api-ms-win-core-file-fromapp-l1-1-0.dll", link: false
     {% end %}
   end
 
+  # Loaded from `api-ms-win-core-file-fromapp-l1-1-0.dll` at runtime: there is no import library for it.
   def deleteFileFromAppW(lpFileName : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.DeleteFileFromAppW(lpFileName)
+    Win32cr::LibCBridge.call C.DeleteFileFromAppW(lpFileName), "api-ms-win-core-file-fromapp-l1-1-0.dll", link: false
     {% end %}
   end
 
+  # Loaded from `api-ms-win-core-file-fromapp-l1-1-0.dll` at runtime: there is no import library for it.
   def findFirstFileExFromAppW(lpFileName : Win32cr::Foundation::PWSTR, fInfoLevelId : Win32cr::Storage::FileSystem::FINDEX_INFO_LEVELS, lpFindFileData : Void*, fSearchOp : Win32cr::Storage::FileSystem::FINDEX_SEARCH_OPS, lpSearchFilter : Void*, dwAdditionalFlags : UInt32) : Win32cr::Foundation::HANDLE
     {% if !flag?(:docs) %}
-    C.FindFirstFileExFromAppW(lpFileName, fInfoLevelId, lpFindFileData, fSearchOp, lpSearchFilter, dwAdditionalFlags)
+    Win32cr::LibCBridge.call C.FindFirstFileExFromAppW(lpFileName, fInfoLevelId, lpFindFileData, fSearchOp, lpSearchFilter, dwAdditionalFlags), "api-ms-win-core-file-fromapp-l1-1-0.dll", link: false
     {% end %}
   end
 
+  # Loaded from `api-ms-win-core-file-fromapp-l1-1-0.dll` at runtime: there is no import library for it.
   def getFileAttributesExFromAppW(lpFileName : Win32cr::Foundation::PWSTR, fInfoLevelId : Win32cr::Storage::FileSystem::GET_FILEEX_INFO_LEVELS, lpFileInformation : Void*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetFileAttributesExFromAppW(lpFileName, fInfoLevelId, lpFileInformation)
+    Win32cr::LibCBridge.call C.GetFileAttributesExFromAppW(lpFileName, fInfoLevelId, lpFileInformation), "api-ms-win-core-file-fromapp-l1-1-0.dll", link: false
     {% end %}
   end
 
+  # Loaded from `api-ms-win-core-file-fromapp-l1-1-0.dll` at runtime: there is no import library for it.
   def moveFileFromAppW(lpExistingFileName : Win32cr::Foundation::PWSTR, lpNewFileName : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.MoveFileFromAppW(lpExistingFileName, lpNewFileName)
+    Win32cr::LibCBridge.call C.MoveFileFromAppW(lpExistingFileName, lpNewFileName), "api-ms-win-core-file-fromapp-l1-1-0.dll", link: false
     {% end %}
   end
 
+  # Loaded from `api-ms-win-core-file-fromapp-l1-1-0.dll` at runtime: there is no import library for it.
   def removeDirectoryFromAppW(lpPathName : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.RemoveDirectoryFromAppW(lpPathName)
+    Win32cr::LibCBridge.call C.RemoveDirectoryFromAppW(lpPathName), "api-ms-win-core-file-fromapp-l1-1-0.dll", link: false
     {% end %}
   end
 
+  # Loaded from `api-ms-win-core-file-fromapp-l1-1-0.dll` at runtime: there is no import library for it.
   def replaceFileFromAppW(lpReplacedFileName : Win32cr::Foundation::PWSTR, lpReplacementFileName : Win32cr::Foundation::PWSTR, lpBackupFileName : Win32cr::Foundation::PWSTR, dwReplaceFlags : UInt32, lpExclude : Void*, lpReserved : Void*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.ReplaceFileFromAppW(lpReplacedFileName, lpReplacementFileName, lpBackupFileName, dwReplaceFlags, lpExclude, lpReserved)
+    Win32cr::LibCBridge.call C.ReplaceFileFromAppW(lpReplacedFileName, lpReplacementFileName, lpBackupFileName, dwReplaceFlags, lpExclude, lpReserved), "api-ms-win-core-file-fromapp-l1-1-0.dll", link: false
     {% end %}
   end
 
+  # Loaded from `api-ms-win-core-file-fromapp-l1-1-0.dll` at runtime: there is no import library for it.
   def setFileAttributesFromAppW(lpFileName : Win32cr::Foundation::PWSTR, dwFileAttributes : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetFileAttributesFromAppW(lpFileName, dwFileAttributes)
+    Win32cr::LibCBridge.call C.SetFileAttributesFromAppW(lpFileName, dwFileAttributes), "api-ms-win-core-file-fromapp-l1-1-0.dll", link: false
     {% end %}
   end
 
   def verFindFileA(uFlags : Win32cr::Storage::FileSystem::VER_FIND_FILE_FLAGS, szFileName : Win32cr::Foundation::PSTR, szWinDir : Win32cr::Foundation::PSTR, szAppDir : Win32cr::Foundation::PSTR, szCurDir : Win32cr::Foundation::PSTR, puCurDirLen : UInt32*, szDestDir : Win32cr::Foundation::PSTR, puDestDirLen : UInt32*) : Win32cr::Storage::FileSystem::VER_FIND_FILE_STATUS
     {% if !flag?(:docs) %}
-    C.VerFindFileA(uFlags, szFileName, szWinDir, szAppDir, szCurDir, puCurDirLen, szDestDir, puDestDirLen)
+    Win32cr::LibCBridge.call C.VerFindFileA(uFlags, szFileName, szWinDir, szAppDir, szCurDir, puCurDirLen, szDestDir, puDestDirLen), "version.dll"
     {% end %}
   end
 
   def verFindFileW(uFlags : Win32cr::Storage::FileSystem::VER_FIND_FILE_FLAGS, szFileName : Win32cr::Foundation::PWSTR, szWinDir : Win32cr::Foundation::PWSTR, szAppDir : Win32cr::Foundation::PWSTR, szCurDir : Win32cr::Foundation::PWSTR, puCurDirLen : UInt32*, szDestDir : Win32cr::Foundation::PWSTR, puDestDirLen : UInt32*) : Win32cr::Storage::FileSystem::VER_FIND_FILE_STATUS
     {% if !flag?(:docs) %}
-    C.VerFindFileW(uFlags, szFileName, szWinDir, szAppDir, szCurDir, puCurDirLen, szDestDir, puDestDirLen)
+    Win32cr::LibCBridge.call C.VerFindFileW(uFlags, szFileName, szWinDir, szAppDir, szCurDir, puCurDirLen, szDestDir, puDestDirLen), "version.dll"
     {% end %}
   end
 
   def verInstallFileA(uFlags : Win32cr::Storage::FileSystem::VER_INSTALL_FILE_FLAGS, szSrcFileName : Win32cr::Foundation::PSTR, szDestFileName : Win32cr::Foundation::PSTR, szSrcDir : Win32cr::Foundation::PSTR, szDestDir : Win32cr::Foundation::PSTR, szCurDir : Win32cr::Foundation::PSTR, szTmpFile : Win32cr::Foundation::PSTR, puTmpFileLen : UInt32*) : Win32cr::Storage::FileSystem::VER_INSTALL_FILE_STATUS
     {% if !flag?(:docs) %}
-    C.VerInstallFileA(uFlags, szSrcFileName, szDestFileName, szSrcDir, szDestDir, szCurDir, szTmpFile, puTmpFileLen)
+    Win32cr::LibCBridge.call C.VerInstallFileA(uFlags, szSrcFileName, szDestFileName, szSrcDir, szDestDir, szCurDir, szTmpFile, puTmpFileLen), "version.dll"
     {% end %}
   end
 
   def verInstallFileW(uFlags : Win32cr::Storage::FileSystem::VER_INSTALL_FILE_FLAGS, szSrcFileName : Win32cr::Foundation::PWSTR, szDestFileName : Win32cr::Foundation::PWSTR, szSrcDir : Win32cr::Foundation::PWSTR, szDestDir : Win32cr::Foundation::PWSTR, szCurDir : Win32cr::Foundation::PWSTR, szTmpFile : Win32cr::Foundation::PWSTR, puTmpFileLen : UInt32*) : Win32cr::Storage::FileSystem::VER_INSTALL_FILE_STATUS
     {% if !flag?(:docs) %}
-    C.VerInstallFileW(uFlags, szSrcFileName, szDestFileName, szSrcDir, szDestDir, szCurDir, szTmpFile, puTmpFileLen)
+    Win32cr::LibCBridge.call C.VerInstallFileW(uFlags, szSrcFileName, szDestFileName, szSrcDir, szDestDir, szCurDir, szTmpFile, puTmpFileLen), "version.dll"
     {% end %}
   end
 
   def getFileVersionInfoSizeA(lptstrFilename : Win32cr::Foundation::PSTR, lpdwHandle : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.GetFileVersionInfoSizeA(lptstrFilename, lpdwHandle)
+    Win32cr::LibCBridge.call C.GetFileVersionInfoSizeA(lptstrFilename, lpdwHandle), "version.dll"
     {% end %}
   end
 
   def getFileVersionInfoSizeW(lptstrFilename : Win32cr::Foundation::PWSTR, lpdwHandle : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.GetFileVersionInfoSizeW(lptstrFilename, lpdwHandle)
+    Win32cr::LibCBridge.call C.GetFileVersionInfoSizeW(lptstrFilename, lpdwHandle), "version.dll"
     {% end %}
   end
 
   def getFileVersionInfoA(lptstrFilename : Win32cr::Foundation::PSTR, dwHandle : UInt32, dwLen : UInt32, lpData : Void*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetFileVersionInfoA(lptstrFilename, dwHandle, dwLen, lpData)
+    Win32cr::LibCBridge.call C.GetFileVersionInfoA(lptstrFilename, dwHandle, dwLen, lpData), "version.dll"
     {% end %}
   end
 
   def getFileVersionInfoW(lptstrFilename : Win32cr::Foundation::PWSTR, dwHandle : UInt32, dwLen : UInt32, lpData : Void*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetFileVersionInfoW(lptstrFilename, dwHandle, dwLen, lpData)
+    Win32cr::LibCBridge.call C.GetFileVersionInfoW(lptstrFilename, dwHandle, dwLen, lpData), "version.dll"
     {% end %}
   end
 
+  # Loaded from `version.dll` at runtime: there is no import library for it.
   def getFileVersionInfoSizeExA(dwFlags : Win32cr::Storage::FileSystem::GET_FILE_VERSION_INFO_FLAGS, lpwstrFilename : Win32cr::Foundation::PSTR, lpdwHandle : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.GetFileVersionInfoSizeExA(dwFlags, lpwstrFilename, lpdwHandle)
+    Win32cr::LibCBridge.call C.GetFileVersionInfoSizeExA(dwFlags, lpwstrFilename, lpdwHandle), "version.dll", link: false
     {% end %}
   end
 
   def getFileVersionInfoSizeExW(dwFlags : Win32cr::Storage::FileSystem::GET_FILE_VERSION_INFO_FLAGS, lpwstrFilename : Win32cr::Foundation::PWSTR, lpdwHandle : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.GetFileVersionInfoSizeExW(dwFlags, lpwstrFilename, lpdwHandle)
+    Win32cr::LibCBridge.call C.GetFileVersionInfoSizeExW(dwFlags, lpwstrFilename, lpdwHandle), "version.dll"
     {% end %}
   end
 
+  # Loaded from `version.dll` at runtime: there is no import library for it.
   def getFileVersionInfoExA(dwFlags : Win32cr::Storage::FileSystem::GET_FILE_VERSION_INFO_FLAGS, lpwstrFilename : Win32cr::Foundation::PSTR, dwHandle : UInt32, dwLen : UInt32, lpData : Void*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetFileVersionInfoExA(dwFlags, lpwstrFilename, dwHandle, dwLen, lpData)
+    Win32cr::LibCBridge.call C.GetFileVersionInfoExA(dwFlags, lpwstrFilename, dwHandle, dwLen, lpData), "version.dll", link: false
     {% end %}
   end
 
   def getFileVersionInfoExW(dwFlags : Win32cr::Storage::FileSystem::GET_FILE_VERSION_INFO_FLAGS, lpwstrFilename : Win32cr::Foundation::PWSTR, dwHandle : UInt32, dwLen : UInt32, lpData : Void*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetFileVersionInfoExW(dwFlags, lpwstrFilename, dwHandle, dwLen, lpData)
+    Win32cr::LibCBridge.call C.GetFileVersionInfoExW(dwFlags, lpwstrFilename, dwHandle, dwLen, lpData), "version.dll"
     {% end %}
   end
 
   def verLanguageNameA(wLang : UInt32, szLang : Win32cr::Foundation::PSTR, cchLang : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.VerLanguageNameA(wLang, szLang, cchLang)
+    Win32cr::LibCBridge.call C.VerLanguageNameA(wLang, szLang, cchLang), "kernel32.dll"
     {% end %}
   end
 
   def verLanguageNameW(wLang : UInt32, szLang : Win32cr::Foundation::PWSTR, cchLang : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.VerLanguageNameW(wLang, szLang, cchLang)
+    Win32cr::LibCBridge.call C.VerLanguageNameW(wLang, szLang, cchLang), "kernel32.dll"
     {% end %}
   end
 
   def verQueryValueA(pBlock : Void*, lpSubBlock : Win32cr::Foundation::PSTR, lplpBuffer : Void**, puLen : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.VerQueryValueA(pBlock, lpSubBlock, lplpBuffer, puLen)
+    Win32cr::LibCBridge.call C.VerQueryValueA(pBlock, lpSubBlock, lplpBuffer, puLen), "version.dll"
     {% end %}
   end
 
   def verQueryValueW(pBlock : Void*, lpSubBlock : Win32cr::Foundation::PWSTR, lplpBuffer : Void**, puLen : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.VerQueryValueW(pBlock, lpSubBlock, lplpBuffer, puLen)
+    Win32cr::LibCBridge.call C.VerQueryValueW(pBlock, lpSubBlock, lplpBuffer, puLen), "version.dll"
     {% end %}
   end
 
   def lsnEqual(plsn1 : Win32cr::Storage::FileSystem::CLS_LSN*, plsn2 : Win32cr::Storage::FileSystem::CLS_LSN*) : Win32cr::Foundation::BOOLEAN
     {% if !flag?(:docs) %}
-    C.LsnEqual(plsn1, plsn2)
+    Win32cr::LibCBridge.call C.LsnEqual(plsn1, plsn2), "clfsw32.dll"
     {% end %}
   end
 
   def lsnLess(plsn1 : Win32cr::Storage::FileSystem::CLS_LSN*, plsn2 : Win32cr::Storage::FileSystem::CLS_LSN*) : Win32cr::Foundation::BOOLEAN
     {% if !flag?(:docs) %}
-    C.LsnLess(plsn1, plsn2)
+    Win32cr::LibCBridge.call C.LsnLess(plsn1, plsn2), "clfsw32.dll"
     {% end %}
   end
 
   def lsnGreater(plsn1 : Win32cr::Storage::FileSystem::CLS_LSN*, plsn2 : Win32cr::Storage::FileSystem::CLS_LSN*) : Win32cr::Foundation::BOOLEAN
     {% if !flag?(:docs) %}
-    C.LsnGreater(plsn1, plsn2)
+    Win32cr::LibCBridge.call C.LsnGreater(plsn1, plsn2), "clfsw32.dll"
     {% end %}
   end
 
   def lsnNull(plsn : Win32cr::Storage::FileSystem::CLS_LSN*) : Win32cr::Foundation::BOOLEAN
     {% if !flag?(:docs) %}
-    C.LsnNull(plsn)
+    Win32cr::LibCBridge.call C.LsnNull(plsn), "clfsw32.dll"
     {% end %}
   end
 
   def lsnContainer(plsn : Win32cr::Storage::FileSystem::CLS_LSN*) : UInt32
     {% if !flag?(:docs) %}
-    C.LsnContainer(plsn)
+    Win32cr::LibCBridge.call C.LsnContainer(plsn), "clfsw32.dll"
     {% end %}
   end
 
   def lsnCreate(cidContainer : UInt32, offBlock : UInt32, cRecord : UInt32) : Win32cr::Storage::FileSystem::CLS_LSN
     {% if !flag?(:docs) %}
-    C.LsnCreate(cidContainer, offBlock, cRecord)
+    Win32cr::LibCBridge.call C.LsnCreate(cidContainer, offBlock, cRecord), "clfsw32.dll"
     {% end %}
   end
 
   def lsnBlockOffset(plsn : Win32cr::Storage::FileSystem::CLS_LSN*) : UInt32
     {% if !flag?(:docs) %}
-    C.LsnBlockOffset(plsn)
+    Win32cr::LibCBridge.call C.LsnBlockOffset(plsn), "clfsw32.dll"
     {% end %}
   end
 
   def lsnRecordSequence(plsn : Win32cr::Storage::FileSystem::CLS_LSN*) : UInt32
     {% if !flag?(:docs) %}
-    C.LsnRecordSequence(plsn)
+    Win32cr::LibCBridge.call C.LsnRecordSequence(plsn), "clfsw32.dll"
     {% end %}
   end
 
   def lsnInvalid(plsn : Win32cr::Storage::FileSystem::CLS_LSN*) : Win32cr::Foundation::BOOLEAN
     {% if !flag?(:docs) %}
-    C.LsnInvalid(plsn)
+    Win32cr::LibCBridge.call C.LsnInvalid(plsn), "clfsw32.dll"
     {% end %}
   end
 
   def lsnIncrement(plsn : Win32cr::Storage::FileSystem::CLS_LSN*) : Win32cr::Storage::FileSystem::CLS_LSN
     {% if !flag?(:docs) %}
-    C.LsnIncrement(plsn)
+    Win32cr::LibCBridge.call C.LsnIncrement(plsn), "clfsw32.dll"
     {% end %}
   end
 
   def createLogFile(pszLogFileName : Win32cr::Foundation::PWSTR, fDesiredAccess : UInt32, dwShareMode : Win32cr::Storage::FileSystem::FILE_SHARE_MODE, psaLogFile : Win32cr::Security::SECURITY_ATTRIBUTES*, fCreateDisposition : Win32cr::Storage::FileSystem::FILE_CREATION_DISPOSITION, fFlagsAndAttributes : Win32cr::Storage::FileSystem::FILE_FLAGS_AND_ATTRIBUTES) : Win32cr::Foundation::HANDLE
     {% if !flag?(:docs) %}
-    C.CreateLogFile(pszLogFileName, fDesiredAccess, dwShareMode, psaLogFile, fCreateDisposition, fFlagsAndAttributes)
+    Win32cr::LibCBridge.call C.CreateLogFile(pszLogFileName, fDesiredAccess, dwShareMode, psaLogFile, fCreateDisposition, fFlagsAndAttributes), "clfsw32.dll"
     {% end %}
   end
 
   def deleteLogByHandle(hLog : Win32cr::Foundation::HANDLE) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.DeleteLogByHandle(hLog)
+    Win32cr::LibCBridge.call C.DeleteLogByHandle(hLog), "clfsw32.dll"
     {% end %}
   end
 
   def deleteLogFile(pszLogFileName : Win32cr::Foundation::PWSTR, pvReserved : Void*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.DeleteLogFile(pszLogFileName, pvReserved)
+    Win32cr::LibCBridge.call C.DeleteLogFile(pszLogFileName, pvReserved), "clfsw32.dll"
     {% end %}
   end
 
   def addLogContainer(hLog : Win32cr::Foundation::HANDLE, pcbContainer : UInt64*, pwszContainerPath : Win32cr::Foundation::PWSTR, pReserved : Void*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.AddLogContainer(hLog, pcbContainer, pwszContainerPath, pReserved)
+    Win32cr::LibCBridge.call C.AddLogContainer(hLog, pcbContainer, pwszContainerPath, pReserved), "clfsw32.dll"
     {% end %}
   end
 
   def addLogContainerSet(hLog : Win32cr::Foundation::HANDLE, cContainer : UInt16, pcbContainer : UInt64*, rgwszContainerPath : Win32cr::Foundation::PWSTR*, pReserved : Void*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.AddLogContainerSet(hLog, cContainer, pcbContainer, rgwszContainerPath, pReserved)
+    Win32cr::LibCBridge.call C.AddLogContainerSet(hLog, cContainer, pcbContainer, rgwszContainerPath, pReserved), "clfsw32.dll"
     {% end %}
   end
 
   def removeLogContainer(hLog : Win32cr::Foundation::HANDLE, pwszContainerPath : Win32cr::Foundation::PWSTR, fForce : Win32cr::Foundation::BOOL, pReserved : Void*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.RemoveLogContainer(hLog, pwszContainerPath, fForce, pReserved)
+    Win32cr::LibCBridge.call C.RemoveLogContainer(hLog, pwszContainerPath, fForce, pReserved), "clfsw32.dll"
     {% end %}
   end
 
   def removeLogContainerSet(hLog : Win32cr::Foundation::HANDLE, cContainer : UInt16, rgwszContainerPath : Win32cr::Foundation::PWSTR*, fForce : Win32cr::Foundation::BOOL, pReserved : Void*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.RemoveLogContainerSet(hLog, cContainer, rgwszContainerPath, fForce, pReserved)
+    Win32cr::LibCBridge.call C.RemoveLogContainerSet(hLog, cContainer, rgwszContainerPath, fForce, pReserved), "clfsw32.dll"
     {% end %}
   end
 
   def setLogArchiveTail(hLog : Win32cr::Foundation::HANDLE, plsnArchiveTail : Win32cr::Storage::FileSystem::CLS_LSN*, pReserved : Void*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetLogArchiveTail(hLog, plsnArchiveTail, pReserved)
+    Win32cr::LibCBridge.call C.SetLogArchiveTail(hLog, plsnArchiveTail, pReserved), "clfsw32.dll"
     {% end %}
   end
 
   def setEndOfLog(hLog : Win32cr::Foundation::HANDLE, plsnEnd : Win32cr::Storage::FileSystem::CLS_LSN*, lpOverlapped : Win32cr::System::IO::OVERLAPPED*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetEndOfLog(hLog, plsnEnd, lpOverlapped)
+    Win32cr::LibCBridge.call C.SetEndOfLog(hLog, plsnEnd, lpOverlapped), "clfsw32.dll"
     {% end %}
   end
 
   def truncateLog(pvMarshal : Void*, plsnEnd : Win32cr::Storage::FileSystem::CLS_LSN*, lpOverlapped : Win32cr::System::IO::OVERLAPPED*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.TruncateLog(pvMarshal, plsnEnd, lpOverlapped)
+    Win32cr::LibCBridge.call C.TruncateLog(pvMarshal, plsnEnd, lpOverlapped), "clfsw32.dll"
     {% end %}
   end
 
   def createLogContainerScanContext(hLog : Win32cr::Foundation::HANDLE, cFromContainer : UInt32, cContainers : UInt32, eScanMode : UInt8, pcxScan : Win32cr::Storage::FileSystem::CLS_SCAN_CONTEXT*, pOverlapped : Win32cr::System::IO::OVERLAPPED*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.CreateLogContainerScanContext(hLog, cFromContainer, cContainers, eScanMode, pcxScan, pOverlapped)
+    Win32cr::LibCBridge.call C.CreateLogContainerScanContext(hLog, cFromContainer, cContainers, eScanMode, pcxScan, pOverlapped), "clfsw32.dll"
     {% end %}
   end
 
   def scanLogContainers(pcxScan : Win32cr::Storage::FileSystem::CLS_SCAN_CONTEXT*, eScanMode : UInt8, pReserved : Void*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.ScanLogContainers(pcxScan, eScanMode, pReserved)
+    Win32cr::LibCBridge.call C.ScanLogContainers(pcxScan, eScanMode, pReserved), "clfsw32.dll"
     {% end %}
   end
 
   def alignReservedLog(pvMarshal : Void*, cReservedRecords : UInt32, rgcbReservation : Int64*, pcbAlignReservation : Int64*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.AlignReservedLog(pvMarshal, cReservedRecords, rgcbReservation, pcbAlignReservation)
+    Win32cr::LibCBridge.call C.AlignReservedLog(pvMarshal, cReservedRecords, rgcbReservation, pcbAlignReservation), "clfsw32.dll"
     {% end %}
   end
 
   def allocReservedLog(pvMarshal : Void*, cReservedRecords : UInt32, pcbAdjustment : Int64*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.AllocReservedLog(pvMarshal, cReservedRecords, pcbAdjustment)
+    Win32cr::LibCBridge.call C.AllocReservedLog(pvMarshal, cReservedRecords, pcbAdjustment), "clfsw32.dll"
     {% end %}
   end
 
   def freeReservedLog(pvMarshal : Void*, cReservedRecords : UInt32, pcbAdjustment : Int64*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.FreeReservedLog(pvMarshal, cReservedRecords, pcbAdjustment)
+    Win32cr::LibCBridge.call C.FreeReservedLog(pvMarshal, cReservedRecords, pcbAdjustment), "clfsw32.dll"
     {% end %}
   end
 
   def getLogFileInformation(hLog : Win32cr::Foundation::HANDLE, pinfoBuffer : Win32cr::Storage::FileSystem::CLS_INFORMATION*, cbBuffer : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetLogFileInformation(hLog, pinfoBuffer, cbBuffer)
+    Win32cr::LibCBridge.call C.GetLogFileInformation(hLog, pinfoBuffer, cbBuffer), "clfsw32.dll"
     {% end %}
   end
 
   def setLogArchiveMode(hLog : Win32cr::Foundation::HANDLE, eMode : Win32cr::Storage::FileSystem::CLFS_LOG_ARCHIVE_MODE) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetLogArchiveMode(hLog, eMode)
+    Win32cr::LibCBridge.call C.SetLogArchiveMode(hLog, eMode), "clfsw32.dll"
     {% end %}
   end
 
   def readLogRestartArea(pvMarshal : Void*, ppvRestartBuffer : Void**, pcbRestartBuffer : UInt32*, plsn : Win32cr::Storage::FileSystem::CLS_LSN*, ppvContext : Void**, pOverlapped : Win32cr::System::IO::OVERLAPPED*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.ReadLogRestartArea(pvMarshal, ppvRestartBuffer, pcbRestartBuffer, plsn, ppvContext, pOverlapped)
+    Win32cr::LibCBridge.call C.ReadLogRestartArea(pvMarshal, ppvRestartBuffer, pcbRestartBuffer, plsn, ppvContext, pOverlapped), "clfsw32.dll"
     {% end %}
   end
 
   def readPreviousLogRestartArea(pvReadContext : Void*, ppvRestartBuffer : Void**, pcbRestartBuffer : UInt32*, plsnRestart : Win32cr::Storage::FileSystem::CLS_LSN*, pOverlapped : Win32cr::System::IO::OVERLAPPED*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.ReadPreviousLogRestartArea(pvReadContext, ppvRestartBuffer, pcbRestartBuffer, plsnRestart, pOverlapped)
+    Win32cr::LibCBridge.call C.ReadPreviousLogRestartArea(pvReadContext, ppvRestartBuffer, pcbRestartBuffer, plsnRestart, pOverlapped), "clfsw32.dll"
     {% end %}
   end
 
   def writeLogRestartArea(pvMarshal : Void*, pvRestartBuffer : Void*, cbRestartBuffer : UInt32, plsnBase : Win32cr::Storage::FileSystem::CLS_LSN*, fFlags : Win32cr::Storage::FileSystem::CLFS_FLAG, pcbWritten : UInt32*, plsnNext : Win32cr::Storage::FileSystem::CLS_LSN*, pOverlapped : Win32cr::System::IO::OVERLAPPED*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.WriteLogRestartArea(pvMarshal, pvRestartBuffer, cbRestartBuffer, plsnBase, fFlags, pcbWritten, plsnNext, pOverlapped)
+    Win32cr::LibCBridge.call C.WriteLogRestartArea(pvMarshal, pvRestartBuffer, cbRestartBuffer, plsnBase, fFlags, pcbWritten, plsnNext, pOverlapped), "clfsw32.dll"
     {% end %}
   end
 
   def getLogReservationInfo(pvMarshal : Void*, pcbRecordNumber : UInt32*, pcbUserReservation : Int64*, pcbCommitReservation : Int64*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetLogReservationInfo(pvMarshal, pcbRecordNumber, pcbUserReservation, pcbCommitReservation)
+    Win32cr::LibCBridge.call C.GetLogReservationInfo(pvMarshal, pcbRecordNumber, pcbUserReservation, pcbCommitReservation), "clfsw32.dll"
     {% end %}
   end
 
   def advanceLogBase(pvMarshal : Void*, plsnBase : Win32cr::Storage::FileSystem::CLS_LSN*, fFlags : UInt32, pOverlapped : Win32cr::System::IO::OVERLAPPED*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.AdvanceLogBase(pvMarshal, plsnBase, fFlags, pOverlapped)
+    Win32cr::LibCBridge.call C.AdvanceLogBase(pvMarshal, plsnBase, fFlags, pOverlapped), "clfsw32.dll"
     {% end %}
   end
 
   def closeAndResetLogFile(hLog : Win32cr::Foundation::HANDLE) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.CloseAndResetLogFile(hLog)
+    Win32cr::LibCBridge.call C.CloseAndResetLogFile(hLog), "clfsw32.dll"
     {% end %}
   end
 
   def createLogMarshallingArea(hLog : Win32cr::Foundation::HANDLE, pfnAllocBuffer : Win32cr::Storage::FileSystem::CLFS_BLOCK_ALLOCATION, pfnFreeBuffer : Win32cr::Storage::FileSystem::CLFS_BLOCK_DEALLOCATION, pvBlockAllocContext : Void*, cbMarshallingBuffer : UInt32, cMaxWriteBuffers : UInt32, cMaxReadBuffers : UInt32, ppvMarshal : Void**) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.CreateLogMarshallingArea(hLog, pfnAllocBuffer, pfnFreeBuffer, pvBlockAllocContext, cbMarshallingBuffer, cMaxWriteBuffers, cMaxReadBuffers, ppvMarshal)
+    Win32cr::LibCBridge.call C.CreateLogMarshallingArea(hLog, pfnAllocBuffer, pfnFreeBuffer, pvBlockAllocContext, cbMarshallingBuffer, cMaxWriteBuffers, cMaxReadBuffers, ppvMarshal), "clfsw32.dll"
     {% end %}
   end
 
   def deleteLogMarshallingArea(pvMarshal : Void*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.DeleteLogMarshallingArea(pvMarshal)
+    Win32cr::LibCBridge.call C.DeleteLogMarshallingArea(pvMarshal), "clfsw32.dll"
     {% end %}
   end
 
   def reserveAndAppendLog(pvMarshal : Void*, rgWriteEntries : Win32cr::Storage::FileSystem::CLS_WRITE_ENTRY*, cWriteEntries : UInt32, plsnUndoNext : Win32cr::Storage::FileSystem::CLS_LSN*, plsnPrevious : Win32cr::Storage::FileSystem::CLS_LSN*, cReserveRecords : UInt32, rgcbReservation : Int64*, fFlags : Win32cr::Storage::FileSystem::CLFS_FLAG, plsn : Win32cr::Storage::FileSystem::CLS_LSN*, pOverlapped : Win32cr::System::IO::OVERLAPPED*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.ReserveAndAppendLog(pvMarshal, rgWriteEntries, cWriteEntries, plsnUndoNext, plsnPrevious, cReserveRecords, rgcbReservation, fFlags, plsn, pOverlapped)
+    Win32cr::LibCBridge.call C.ReserveAndAppendLog(pvMarshal, rgWriteEntries, cWriteEntries, plsnUndoNext, plsnPrevious, cReserveRecords, rgcbReservation, fFlags, plsn, pOverlapped), "clfsw32.dll"
     {% end %}
   end
 
   def reserveAndAppendLogAligned(pvMarshal : Void*, rgWriteEntries : Win32cr::Storage::FileSystem::CLS_WRITE_ENTRY*, cWriteEntries : UInt32, cbEntryAlignment : UInt32, plsnUndoNext : Win32cr::Storage::FileSystem::CLS_LSN*, plsnPrevious : Win32cr::Storage::FileSystem::CLS_LSN*, cReserveRecords : UInt32, rgcbReservation : Int64*, fFlags : Win32cr::Storage::FileSystem::CLFS_FLAG, plsn : Win32cr::Storage::FileSystem::CLS_LSN*, pOverlapped : Win32cr::System::IO::OVERLAPPED*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.ReserveAndAppendLogAligned(pvMarshal, rgWriteEntries, cWriteEntries, cbEntryAlignment, plsnUndoNext, plsnPrevious, cReserveRecords, rgcbReservation, fFlags, plsn, pOverlapped)
+    Win32cr::LibCBridge.call C.ReserveAndAppendLogAligned(pvMarshal, rgWriteEntries, cWriteEntries, cbEntryAlignment, plsnUndoNext, plsnPrevious, cReserveRecords, rgcbReservation, fFlags, plsn, pOverlapped), "clfsw32.dll"
     {% end %}
   end
 
   def flushLogBuffers(pvMarshal : Void*, pOverlapped : Win32cr::System::IO::OVERLAPPED*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.FlushLogBuffers(pvMarshal, pOverlapped)
+    Win32cr::LibCBridge.call C.FlushLogBuffers(pvMarshal, pOverlapped), "clfsw32.dll"
     {% end %}
   end
 
   def flushLogToLsn(pvMarshalContext : Void*, plsnFlush : Win32cr::Storage::FileSystem::CLS_LSN*, plsnLastFlushed : Win32cr::Storage::FileSystem::CLS_LSN*, pOverlapped : Win32cr::System::IO::OVERLAPPED*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.FlushLogToLsn(pvMarshalContext, plsnFlush, plsnLastFlushed, pOverlapped)
+    Win32cr::LibCBridge.call C.FlushLogToLsn(pvMarshalContext, plsnFlush, plsnLastFlushed, pOverlapped), "clfsw32.dll"
     {% end %}
   end
 
   def readLogRecord(pvMarshal : Void*, plsnFirst : Win32cr::Storage::FileSystem::CLS_LSN*, eContextMode : Win32cr::Storage::FileSystem::CLFS_CONTEXT_MODE, ppvReadBuffer : Void**, pcbReadBuffer : UInt32*, peRecordType : UInt8*, plsnUndoNext : Win32cr::Storage::FileSystem::CLS_LSN*, plsnPrevious : Win32cr::Storage::FileSystem::CLS_LSN*, ppvReadContext : Void**, pOverlapped : Win32cr::System::IO::OVERLAPPED*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.ReadLogRecord(pvMarshal, plsnFirst, eContextMode, ppvReadBuffer, pcbReadBuffer, peRecordType, plsnUndoNext, plsnPrevious, ppvReadContext, pOverlapped)
+    Win32cr::LibCBridge.call C.ReadLogRecord(pvMarshal, plsnFirst, eContextMode, ppvReadBuffer, pcbReadBuffer, peRecordType, plsnUndoNext, plsnPrevious, ppvReadContext, pOverlapped), "clfsw32.dll"
     {% end %}
   end
 
   def readNextLogRecord(pvReadContext : Void*, ppvBuffer : Void**, pcbBuffer : UInt32*, peRecordType : UInt8*, plsnUser : Win32cr::Storage::FileSystem::CLS_LSN*, plsnUndoNext : Win32cr::Storage::FileSystem::CLS_LSN*, plsnPrevious : Win32cr::Storage::FileSystem::CLS_LSN*, plsnRecord : Win32cr::Storage::FileSystem::CLS_LSN*, pOverlapped : Win32cr::System::IO::OVERLAPPED*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.ReadNextLogRecord(pvReadContext, ppvBuffer, pcbBuffer, peRecordType, plsnUser, plsnUndoNext, plsnPrevious, plsnRecord, pOverlapped)
+    Win32cr::LibCBridge.call C.ReadNextLogRecord(pvReadContext, ppvBuffer, pcbBuffer, peRecordType, plsnUser, plsnUndoNext, plsnPrevious, plsnRecord, pOverlapped), "clfsw32.dll"
     {% end %}
   end
 
   def terminateReadLog(pvCursorContext : Void*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.TerminateReadLog(pvCursorContext)
+    Win32cr::LibCBridge.call C.TerminateReadLog(pvCursorContext), "clfsw32.dll"
     {% end %}
   end
 
   def prepareLogArchive(hLog : Win32cr::Foundation::HANDLE, pszBaseLogFileName : Win32cr::Foundation::PWSTR, cLen : UInt32, plsnLow : Win32cr::Storage::FileSystem::CLS_LSN*, plsnHigh : Win32cr::Storage::FileSystem::CLS_LSN*, pcActualLength : UInt32*, poffBaseLogFileData : UInt64*, pcbBaseLogFileLength : UInt64*, plsnBase : Win32cr::Storage::FileSystem::CLS_LSN*, plsnLast : Win32cr::Storage::FileSystem::CLS_LSN*, plsnCurrentArchiveTail : Win32cr::Storage::FileSystem::CLS_LSN*, ppvArchiveContext : Void**) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.PrepareLogArchive(hLog, pszBaseLogFileName, cLen, plsnLow, plsnHigh, pcActualLength, poffBaseLogFileData, pcbBaseLogFileLength, plsnBase, plsnLast, plsnCurrentArchiveTail, ppvArchiveContext)
+    Win32cr::LibCBridge.call C.PrepareLogArchive(hLog, pszBaseLogFileName, cLen, plsnLow, plsnHigh, pcActualLength, poffBaseLogFileData, pcbBaseLogFileLength, plsnBase, plsnLast, plsnCurrentArchiveTail, ppvArchiveContext), "clfsw32.dll"
     {% end %}
   end
 
   def readLogArchiveMetadata(pvArchiveContext : Void*, cbOffset : UInt32, cbBytesToRead : UInt32, pbReadBuffer : UInt8*, pcbBytesRead : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.ReadLogArchiveMetadata(pvArchiveContext, cbOffset, cbBytesToRead, pbReadBuffer, pcbBytesRead)
+    Win32cr::LibCBridge.call C.ReadLogArchiveMetadata(pvArchiveContext, cbOffset, cbBytesToRead, pbReadBuffer, pcbBytesRead), "clfsw32.dll"
     {% end %}
   end
 
   def getNextLogArchiveExtent(pvArchiveContext : Void*, rgadExtent : Win32cr::Storage::FileSystem::CLS_ARCHIVE_DESCRIPTOR*, cDescriptors : UInt32, pcDescriptorsReturned : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetNextLogArchiveExtent(pvArchiveContext, rgadExtent, cDescriptors, pcDescriptorsReturned)
+    Win32cr::LibCBridge.call C.GetNextLogArchiveExtent(pvArchiveContext, rgadExtent, cDescriptors, pcDescriptorsReturned), "clfsw32.dll"
     {% end %}
   end
 
   def terminateLogArchive(pvArchiveContext : Void*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.TerminateLogArchive(pvArchiveContext)
+    Win32cr::LibCBridge.call C.TerminateLogArchive(pvArchiveContext), "clfsw32.dll"
     {% end %}
   end
 
   def validateLog(pszLogFileName : Win32cr::Foundation::PWSTR, psaLogFile : Win32cr::Security::SECURITY_ATTRIBUTES*, pinfoBuffer : Win32cr::Storage::FileSystem::CLS_INFORMATION*, pcbBuffer : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.ValidateLog(pszLogFileName, psaLogFile, pinfoBuffer, pcbBuffer)
+    Win32cr::LibCBridge.call C.ValidateLog(pszLogFileName, psaLogFile, pinfoBuffer, pcbBuffer), "clfsw32.dll"
     {% end %}
   end
 
   def getLogContainerName(hLog : Win32cr::Foundation::HANDLE, cidLogicalContainer : UInt32, pwstrContainerName : Win32cr::Foundation::PWSTR, cLenContainerName : UInt32, pcActualLenContainerName : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetLogContainerName(hLog, cidLogicalContainer, pwstrContainerName, cLenContainerName, pcActualLenContainerName)
+    Win32cr::LibCBridge.call C.GetLogContainerName(hLog, cidLogicalContainer, pwstrContainerName, cLenContainerName, pcActualLenContainerName), "clfsw32.dll"
     {% end %}
   end
 
   def getLogIoStatistics(hLog : Win32cr::Foundation::HANDLE, pvStatsBuffer : Void*, cbStatsBuffer : UInt32, eStatsClass : Win32cr::Storage::FileSystem::CLFS_IOSTATS_CLASS, pcbStatsWritten : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetLogIoStatistics(hLog, pvStatsBuffer, cbStatsBuffer, eStatsClass, pcbStatsWritten)
+    Win32cr::LibCBridge.call C.GetLogIoStatistics(hLog, pvStatsBuffer, cbStatsBuffer, eStatsClass, pcbStatsWritten), "clfsw32.dll"
     {% end %}
   end
 
   def registerManageableLogClient(hLog : Win32cr::Foundation::HANDLE, pCallbacks : Win32cr::Storage::FileSystem::LOG_MANAGEMENT_CALLBACKS*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.RegisterManageableLogClient(hLog, pCallbacks)
+    Win32cr::LibCBridge.call C.RegisterManageableLogClient(hLog, pCallbacks), "clfsw32.dll"
     {% end %}
   end
 
   def deregisterManageableLogClient(hLog : Win32cr::Foundation::HANDLE) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.DeregisterManageableLogClient(hLog)
+    Win32cr::LibCBridge.call C.DeregisterManageableLogClient(hLog), "clfsw32.dll"
     {% end %}
   end
 
   def readLogNotification(hLog : Win32cr::Foundation::HANDLE, pNotification : Win32cr::Storage::FileSystem::CLFS_MGMT_NOTIFICATION*, lpOverlapped : Win32cr::System::IO::OVERLAPPED*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.ReadLogNotification(hLog, pNotification, lpOverlapped)
+    Win32cr::LibCBridge.call C.ReadLogNotification(hLog, pNotification, lpOverlapped), "clfsw32.dll"
     {% end %}
   end
 
   def installLogPolicy(hLog : Win32cr::Foundation::HANDLE, pPolicy : Win32cr::Storage::FileSystem::CLFS_MGMT_POLICY*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.InstallLogPolicy(hLog, pPolicy)
+    Win32cr::LibCBridge.call C.InstallLogPolicy(hLog, pPolicy), "clfsw32.dll"
     {% end %}
   end
 
   def removeLogPolicy(hLog : Win32cr::Foundation::HANDLE, ePolicyType : Win32cr::Storage::FileSystem::CLFS_MGMT_POLICY_TYPE) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.RemoveLogPolicy(hLog, ePolicyType)
+    Win32cr::LibCBridge.call C.RemoveLogPolicy(hLog, ePolicyType), "clfsw32.dll"
     {% end %}
   end
 
   def queryLogPolicy(hLog : Win32cr::Foundation::HANDLE, ePolicyType : Win32cr::Storage::FileSystem::CLFS_MGMT_POLICY_TYPE, pPolicyBuffer : Win32cr::Storage::FileSystem::CLFS_MGMT_POLICY*, pcbPolicyBuffer : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.QueryLogPolicy(hLog, ePolicyType, pPolicyBuffer, pcbPolicyBuffer)
+    Win32cr::LibCBridge.call C.QueryLogPolicy(hLog, ePolicyType, pPolicyBuffer, pcbPolicyBuffer), "clfsw32.dll"
     {% end %}
   end
 
   def setLogFileSizeWithPolicy(hLog : Win32cr::Foundation::HANDLE, pDesiredSize : UInt64*, pResultingSize : UInt64*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetLogFileSizeWithPolicy(hLog, pDesiredSize, pResultingSize)
+    Win32cr::LibCBridge.call C.SetLogFileSizeWithPolicy(hLog, pDesiredSize, pResultingSize), "clfsw32.dll"
     {% end %}
   end
 
   def handleLogFull(hLog : Win32cr::Foundation::HANDLE) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.HandleLogFull(hLog)
+    Win32cr::LibCBridge.call C.HandleLogFull(hLog), "clfsw32.dll"
     {% end %}
   end
 
   def logTailAdvanceFailure(hLog : Win32cr::Foundation::HANDLE, dwReason : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.LogTailAdvanceFailure(hLog, dwReason)
+    Win32cr::LibCBridge.call C.LogTailAdvanceFailure(hLog, dwReason), "clfsw32.dll"
     {% end %}
   end
 
   def registerForLogWriteNotification(hLog : Win32cr::Foundation::HANDLE, cbThreshold : UInt32, fEnable : Win32cr::Foundation::BOOL) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.RegisterForLogWriteNotification(hLog, cbThreshold, fEnable)
+    Win32cr::LibCBridge.call C.RegisterForLogWriteNotification(hLog, cbThreshold, fEnable), "clfsw32.dll"
     {% end %}
   end
 
   def queryUsersOnEncryptedFile(lpFileName : Win32cr::Foundation::PWSTR, pUsers : Win32cr::Storage::FileSystem::ENCRYPTION_CERTIFICATE_HASH_LIST**) : UInt32
     {% if !flag?(:docs) %}
-    C.QueryUsersOnEncryptedFile(lpFileName, pUsers)
+    Win32cr::LibCBridge.call C.QueryUsersOnEncryptedFile(lpFileName, pUsers), "advapi32.dll"
     {% end %}
   end
 
   def queryRecoveryAgentsOnEncryptedFile(lpFileName : Win32cr::Foundation::PWSTR, pRecoveryAgents : Win32cr::Storage::FileSystem::ENCRYPTION_CERTIFICATE_HASH_LIST**) : UInt32
     {% if !flag?(:docs) %}
-    C.QueryRecoveryAgentsOnEncryptedFile(lpFileName, pRecoveryAgents)
+    Win32cr::LibCBridge.call C.QueryRecoveryAgentsOnEncryptedFile(lpFileName, pRecoveryAgents), "advapi32.dll"
     {% end %}
   end
 
   def removeUsersFromEncryptedFile(lpFileName : Win32cr::Foundation::PWSTR, pHashes : Win32cr::Storage::FileSystem::ENCRYPTION_CERTIFICATE_HASH_LIST*) : UInt32
     {% if !flag?(:docs) %}
-    C.RemoveUsersFromEncryptedFile(lpFileName, pHashes)
+    Win32cr::LibCBridge.call C.RemoveUsersFromEncryptedFile(lpFileName, pHashes), "advapi32.dll"
     {% end %}
   end
 
   def addUsersToEncryptedFile(lpFileName : Win32cr::Foundation::PWSTR, pEncryptionCertificates : Win32cr::Storage::FileSystem::ENCRYPTION_CERTIFICATE_LIST*) : UInt32
     {% if !flag?(:docs) %}
-    C.AddUsersToEncryptedFile(lpFileName, pEncryptionCertificates)
+    Win32cr::LibCBridge.call C.AddUsersToEncryptedFile(lpFileName, pEncryptionCertificates), "advapi32.dll"
     {% end %}
   end
 
   def setUserFileEncryptionKey(pEncryptionCertificate : Win32cr::Storage::FileSystem::ENCRYPTION_CERTIFICATE*) : UInt32
     {% if !flag?(:docs) %}
-    C.SetUserFileEncryptionKey(pEncryptionCertificate)
+    Win32cr::LibCBridge.call C.SetUserFileEncryptionKey(pEncryptionCertificate), "advapi32.dll"
     {% end %}
   end
 
   def setUserFileEncryptionKeyEx(pEncryptionCertificate : Win32cr::Storage::FileSystem::ENCRYPTION_CERTIFICATE*, dwCapabilities : UInt32, dwFlags : UInt32, pvReserved : Void*) : UInt32
     {% if !flag?(:docs) %}
-    C.SetUserFileEncryptionKeyEx(pEncryptionCertificate, dwCapabilities, dwFlags, pvReserved)
+    Win32cr::LibCBridge.call C.SetUserFileEncryptionKeyEx(pEncryptionCertificate, dwCapabilities, dwFlags, pvReserved), "advapi32.dll"
     {% end %}
   end
 
   def freeEncryptionCertificateHashList(pUsers : Win32cr::Storage::FileSystem::ENCRYPTION_CERTIFICATE_HASH_LIST*) : Void
     {% if !flag?(:docs) %}
-    C.FreeEncryptionCertificateHashList(pUsers)
+    Win32cr::LibCBridge.call C.FreeEncryptionCertificateHashList(pUsers), "advapi32.dll"
     {% end %}
   end
 
   def encryptionDisable(dir_path : Win32cr::Foundation::PWSTR, disable : Win32cr::Foundation::BOOL) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.EncryptionDisable(dir_path, disable)
+    Win32cr::LibCBridge.call C.EncryptionDisable(dir_path, disable), "advapi32.dll"
     {% end %}
   end
 
   def duplicateEncryptionInfoFile(src_file_name : Win32cr::Foundation::PWSTR, dst_file_name : Win32cr::Foundation::PWSTR, dwCreationDistribution : UInt32, dwAttributes : UInt32, lpSecurityAttributes : Win32cr::Security::SECURITY_ATTRIBUTES*) : UInt32
     {% if !flag?(:docs) %}
-    C.DuplicateEncryptionInfoFile(src_file_name, dst_file_name, dwCreationDistribution, dwAttributes, lpSecurityAttributes)
+    Win32cr::LibCBridge.call C.DuplicateEncryptionInfoFile(src_file_name, dst_file_name, dwCreationDistribution, dwAttributes, lpSecurityAttributes), "advapi32.dll"
     {% end %}
   end
 
   def getEncryptedFileMetadata(lpFileName : Win32cr::Foundation::PWSTR, pcbMetadata : UInt32*, ppbMetadata : UInt8**) : UInt32
     {% if !flag?(:docs) %}
-    C.GetEncryptedFileMetadata(lpFileName, pcbMetadata, ppbMetadata)
+    Win32cr::LibCBridge.call C.GetEncryptedFileMetadata(lpFileName, pcbMetadata, ppbMetadata), "advapi32.dll"
     {% end %}
   end
 
   def setEncryptedFileMetadata(lpFileName : Win32cr::Foundation::PWSTR, pbOldMetadata : UInt8*, pbNewMetadata : UInt8*, pOwnerHash : Win32cr::Storage::FileSystem::ENCRYPTION_CERTIFICATE_HASH*, dwOperation : UInt32, pCertificatesAdded : Win32cr::Storage::FileSystem::ENCRYPTION_CERTIFICATE_HASH_LIST*) : UInt32
     {% if !flag?(:docs) %}
-    C.SetEncryptedFileMetadata(lpFileName, pbOldMetadata, pbNewMetadata, pOwnerHash, dwOperation, pCertificatesAdded)
+    Win32cr::LibCBridge.call C.SetEncryptedFileMetadata(lpFileName, pbOldMetadata, pbNewMetadata, pOwnerHash, dwOperation, pCertificatesAdded), "advapi32.dll"
     {% end %}
   end
 
   def freeEncryptedFileMetadata(pbMetadata : UInt8*) : Void
     {% if !flag?(:docs) %}
-    C.FreeEncryptedFileMetadata(pbMetadata)
+    Win32cr::LibCBridge.call C.FreeEncryptedFileMetadata(pbMetadata), "advapi32.dll"
     {% end %}
   end
 
   def lZStart : Int32
     {% if !flag?(:docs) %}
-    C.LZStart
+    Win32cr::LibCBridge.call C.LZStart, "kernel32.dll"
     {% end %}
   end
 
   def lZDone : Void
     {% if !flag?(:docs) %}
-    C.LZDone
+    Win32cr::LibCBridge.call C.LZDone, "kernel32.dll"
     {% end %}
   end
 
   def copyLZFile(hfSource : Int32, hfDest : Int32) : Int32
     {% if !flag?(:docs) %}
-    C.CopyLZFile(hfSource, hfDest)
+    Win32cr::LibCBridge.call C.CopyLZFile(hfSource, hfDest), "kernel32.dll"
     {% end %}
   end
 
   def lZCopy(hfSource : Int32, hfDest : Int32) : Int32
     {% if !flag?(:docs) %}
-    C.LZCopy(hfSource, hfDest)
+    Win32cr::LibCBridge.call C.LZCopy(hfSource, hfDest), "kernel32.dll"
     {% end %}
   end
 
   def lZInit(hfSource : Int32) : Int32
     {% if !flag?(:docs) %}
-    C.LZInit(hfSource)
+    Win32cr::LibCBridge.call C.LZInit(hfSource), "kernel32.dll"
     {% end %}
   end
 
   def getExpandedNameA(lpszSource : Win32cr::Foundation::PSTR, lpszBuffer : Win32cr::Foundation::PSTR) : Int32
     {% if !flag?(:docs) %}
-    C.GetExpandedNameA(lpszSource, lpszBuffer)
+    Win32cr::LibCBridge.call C.GetExpandedNameA(lpszSource, lpszBuffer), "kernel32.dll"
     {% end %}
   end
 
   def getExpandedNameW(lpszSource : Win32cr::Foundation::PWSTR, lpszBuffer : Win32cr::Foundation::PWSTR) : Int32
     {% if !flag?(:docs) %}
-    C.GetExpandedNameW(lpszSource, lpszBuffer)
+    Win32cr::LibCBridge.call C.GetExpandedNameW(lpszSource, lpszBuffer), "kernel32.dll"
     {% end %}
   end
 
   def lZOpenFileA(lpFileName : Win32cr::Foundation::PSTR, lpReOpenBuf : Win32cr::Storage::FileSystem::OFSTRUCT*, wStyle : Win32cr::Storage::FileSystem::LZOPENFILE_STYLE) : Int32
     {% if !flag?(:docs) %}
-    C.LZOpenFileA(lpFileName, lpReOpenBuf, wStyle)
+    Win32cr::LibCBridge.call C.LZOpenFileA(lpFileName, lpReOpenBuf, wStyle), "kernel32.dll"
     {% end %}
   end
 
   def lZOpenFileW(lpFileName : Win32cr::Foundation::PWSTR, lpReOpenBuf : Win32cr::Storage::FileSystem::OFSTRUCT*, wStyle : Win32cr::Storage::FileSystem::LZOPENFILE_STYLE) : Int32
     {% if !flag?(:docs) %}
-    C.LZOpenFileW(lpFileName, lpReOpenBuf, wStyle)
+    Win32cr::LibCBridge.call C.LZOpenFileW(lpFileName, lpReOpenBuf, wStyle), "kernel32.dll"
     {% end %}
   end
 
   def lZSeek(hFile : Int32, lOffset : Int32, iOrigin : Int32) : Int32
     {% if !flag?(:docs) %}
-    C.LZSeek(hFile, lOffset, iOrigin)
+    Win32cr::LibCBridge.call C.LZSeek(hFile, lOffset, iOrigin), "kernel32.dll"
     {% end %}
   end
 
   def lZRead(hFile : Int32, lpBuffer : Win32cr::Foundation::PSTR, cbRead : Int32) : Int32
     {% if !flag?(:docs) %}
-    C.LZRead(hFile, lpBuffer, cbRead)
+    Win32cr::LibCBridge.call C.LZRead(hFile, lpBuffer, cbRead), "kernel32.dll"
     {% end %}
   end
 
   def lZClose(hFile : Int32) : Void
     {% if !flag?(:docs) %}
-    C.LZClose(hFile)
+    Win32cr::LibCBridge.call C.LZClose(hFile), "kernel32.dll"
     {% end %}
   end
 
   def wofShouldCompressBinaries(volume : Win32cr::Foundation::PWSTR, algorithm : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.WofShouldCompressBinaries(volume, algorithm)
+    Win32cr::LibCBridge.call C.WofShouldCompressBinaries(volume, algorithm), "wofutil.dll"
     {% end %}
   end
 
   def wofGetDriverVersion(file_or_volume_handle : Win32cr::Foundation::HANDLE, provider : UInt32, wof_version : UInt32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WofGetDriverVersion(file_or_volume_handle, provider, wof_version)
+    Win32cr::LibCBridge.call C.WofGetDriverVersion(file_or_volume_handle, provider, wof_version), "wofutil.dll"
     {% end %}
   end
 
   def wofSetFileDataLocation(file_handle : Win32cr::Foundation::HANDLE, provider : UInt32, external_file_info : Void*, length : UInt32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WofSetFileDataLocation(file_handle, provider, external_file_info, length)
+    Win32cr::LibCBridge.call C.WofSetFileDataLocation(file_handle, provider, external_file_info, length), "wofutil.dll"
     {% end %}
   end
 
   def wofIsExternalFile(file_path : Win32cr::Foundation::PWSTR, is_external_file : Win32cr::Foundation::BOOL*, provider : UInt32*, external_file_info : Void*, buffer_length : UInt32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WofIsExternalFile(file_path, is_external_file, provider, external_file_info, buffer_length)
+    Win32cr::LibCBridge.call C.WofIsExternalFile(file_path, is_external_file, provider, external_file_info, buffer_length), "wofutil.dll"
     {% end %}
   end
 
   def wofEnumEntries(volume_name : Win32cr::Foundation::PWSTR, provider : UInt32, enum_proc : Win32cr::Storage::FileSystem::WofEnumEntryProc, user_data : Void*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WofEnumEntries(volume_name, provider, enum_proc, user_data)
+    Win32cr::LibCBridge.call C.WofEnumEntries(volume_name, provider, enum_proc, user_data), "wofutil.dll"
     {% end %}
   end
 
   def wofWimAddEntry(volume_name : Win32cr::Foundation::PWSTR, wim_path : Win32cr::Foundation::PWSTR, wim_type : UInt32, wim_index : UInt32, data_source_id : Int64*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WofWimAddEntry(volume_name, wim_path, wim_type, wim_index, data_source_id)
+    Win32cr::LibCBridge.call C.WofWimAddEntry(volume_name, wim_path, wim_type, wim_index, data_source_id), "wofutil.dll"
     {% end %}
   end
 
   def wofWimEnumFiles(volume_name : Win32cr::Foundation::PWSTR, data_source_id : Int64, enum_proc : Win32cr::Storage::FileSystem::WofEnumFilesProc, user_data : Void*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WofWimEnumFiles(volume_name, data_source_id, enum_proc, user_data)
+    Win32cr::LibCBridge.call C.WofWimEnumFiles(volume_name, data_source_id, enum_proc, user_data), "wofutil.dll"
     {% end %}
   end
 
   def wofWimSuspendEntry(volume_name : Win32cr::Foundation::PWSTR, data_source_id : Int64) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WofWimSuspendEntry(volume_name, data_source_id)
+    Win32cr::LibCBridge.call C.WofWimSuspendEntry(volume_name, data_source_id), "wofutil.dll"
     {% end %}
   end
 
   def wofWimRemoveEntry(volume_name : Win32cr::Foundation::PWSTR, data_source_id : Int64) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WofWimRemoveEntry(volume_name, data_source_id)
+    Win32cr::LibCBridge.call C.WofWimRemoveEntry(volume_name, data_source_id), "wofutil.dll"
     {% end %}
   end
 
   def wofWimUpdateEntry(volume_name : Win32cr::Foundation::PWSTR, data_source_id : Int64, new_wim_path : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WofWimUpdateEntry(volume_name, data_source_id, new_wim_path)
+    Win32cr::LibCBridge.call C.WofWimUpdateEntry(volume_name, data_source_id, new_wim_path), "wofutil.dll"
     {% end %}
   end
 
   def wofFileEnumFiles(volume_name : Win32cr::Foundation::PWSTR, algorithm : UInt32, enum_proc : Win32cr::Storage::FileSystem::WofEnumFilesProc, user_data : Void*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WofFileEnumFiles(volume_name, algorithm, enum_proc, user_data)
+    Win32cr::LibCBridge.call C.WofFileEnumFiles(volume_name, algorithm, enum_proc, user_data), "wofutil.dll"
     {% end %}
   end
 
   def txfLogCreateFileReadContext(log_path : Win32cr::Foundation::PWSTR, beginning_lsn : Win32cr::Storage::FileSystem::CLS_LSN, ending_lsn : Win32cr::Storage::FileSystem::CLS_LSN, txf_file_id : Win32cr::Storage::FileSystem::TXF_ID*, txf_log_context : Void**) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.TxfLogCreateFileReadContext(log_path, beginning_lsn, ending_lsn, txf_file_id, txf_log_context)
+    Win32cr::LibCBridge.call C.TxfLogCreateFileReadContext(log_path, beginning_lsn, ending_lsn, txf_file_id, txf_log_context), "txfw32.dll"
     {% end %}
   end
 
   def txfLogCreateRangeReadContext(log_path : Win32cr::Foundation::PWSTR, beginning_lsn : Win32cr::Storage::FileSystem::CLS_LSN, ending_lsn : Win32cr::Storage::FileSystem::CLS_LSN, beginning_virtual_clock : Int64*, ending_virtual_clock : Int64*, record_type_mask : UInt32, txf_log_context : Void**) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.TxfLogCreateRangeReadContext(log_path, beginning_lsn, ending_lsn, beginning_virtual_clock, ending_virtual_clock, record_type_mask, txf_log_context)
+    Win32cr::LibCBridge.call C.TxfLogCreateRangeReadContext(log_path, beginning_lsn, ending_lsn, beginning_virtual_clock, ending_virtual_clock, record_type_mask, txf_log_context), "txfw32.dll"
     {% end %}
   end
 
   def txfLogDestroyReadContext(txf_log_context : Void*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.TxfLogDestroyReadContext(txf_log_context)
+    Win32cr::LibCBridge.call C.TxfLogDestroyReadContext(txf_log_context), "txfw32.dll"
     {% end %}
   end
 
   def txfLogReadRecords(txf_log_context : Void*, buffer_length : UInt32, buffer : Void*, bytes_used : UInt32*, record_count : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.TxfLogReadRecords(txf_log_context, buffer_length, buffer, bytes_used, record_count)
+    Win32cr::LibCBridge.call C.TxfLogReadRecords(txf_log_context, buffer_length, buffer, bytes_used, record_count), "txfw32.dll"
     {% end %}
   end
 
   def txfReadMetadataInfo(file_handle : Win32cr::Foundation::HANDLE, txf_file_id : Win32cr::Storage::FileSystem::TXF_ID*, last_lsn : Win32cr::Storage::FileSystem::CLS_LSN*, transaction_state : UInt32*, locking_transaction : LibC::GUID*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.TxfReadMetadataInfo(file_handle, txf_file_id, last_lsn, transaction_state, locking_transaction)
+    Win32cr::LibCBridge.call C.TxfReadMetadataInfo(file_handle, txf_file_id, last_lsn, transaction_state, locking_transaction), "txfw32.dll"
     {% end %}
   end
 
   def txfLogRecordGetFileName(record_buffer : Void*, record_buffer_length_in_bytes : UInt32, name_buffer : Win32cr::Foundation::PWSTR, name_buffer_length_in_bytes : UInt32*, txf_id : Win32cr::Storage::FileSystem::TXF_ID*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.TxfLogRecordGetFileName(record_buffer, record_buffer_length_in_bytes, name_buffer, name_buffer_length_in_bytes, txf_id)
+    Win32cr::LibCBridge.call C.TxfLogRecordGetFileName(record_buffer, record_buffer_length_in_bytes, name_buffer, name_buffer_length_in_bytes, txf_id), "txfw32.dll"
     {% end %}
   end
 
   def txfLogRecordGetGenericType(record_buffer : Void*, record_buffer_length_in_bytes : UInt32, generic_type : UInt32*, virtual_clock : Int64*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.TxfLogRecordGetGenericType(record_buffer, record_buffer_length_in_bytes, generic_type, virtual_clock)
+    Win32cr::LibCBridge.call C.TxfLogRecordGetGenericType(record_buffer, record_buffer_length_in_bytes, generic_type, virtual_clock), "txfw32.dll"
     {% end %}
   end
 
   def txfSetThreadMiniVersionForCreate(mini_version : UInt16) : Void
     {% if !flag?(:docs) %}
-    C.TxfSetThreadMiniVersionForCreate(mini_version)
+    Win32cr::LibCBridge.call C.TxfSetThreadMiniVersionForCreate(mini_version), "txfw32.dll"
     {% end %}
   end
 
   def txfGetThreadMiniVersionForCreate(mini_version : UInt16*) : Void
     {% if !flag?(:docs) %}
-    C.TxfGetThreadMiniVersionForCreate(mini_version)
+    Win32cr::LibCBridge.call C.TxfGetThreadMiniVersionForCreate(mini_version), "txfw32.dll"
     {% end %}
   end
 
   def createTransaction(lpTransactionAttributes : Win32cr::Security::SECURITY_ATTRIBUTES*, uow : LibC::GUID*, create_options : UInt32, isolation_level : UInt32, isolation_flags : UInt32, timeout : UInt32, description : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::HANDLE
     {% if !flag?(:docs) %}
-    C.CreateTransaction(lpTransactionAttributes, uow, create_options, isolation_level, isolation_flags, timeout, description)
+    Win32cr::LibCBridge.call C.CreateTransaction(lpTransactionAttributes, uow, create_options, isolation_level, isolation_flags, timeout, description), "ktmw32.dll"
     {% end %}
   end
 
   def openTransaction(dwDesiredAccess : UInt32, transaction_id : LibC::GUID*) : Win32cr::Foundation::HANDLE
     {% if !flag?(:docs) %}
-    C.OpenTransaction(dwDesiredAccess, transaction_id)
+    Win32cr::LibCBridge.call C.OpenTransaction(dwDesiredAccess, transaction_id), "ktmw32.dll"
     {% end %}
   end
 
   def commitTransaction(transaction_handle : Win32cr::Foundation::HANDLE) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.CommitTransaction(transaction_handle)
+    Win32cr::LibCBridge.call C.CommitTransaction(transaction_handle), "ktmw32.dll"
     {% end %}
   end
 
   def commitTransactionAsync(transaction_handle : Win32cr::Foundation::HANDLE) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.CommitTransactionAsync(transaction_handle)
+    Win32cr::LibCBridge.call C.CommitTransactionAsync(transaction_handle), "ktmw32.dll"
     {% end %}
   end
 
   def rollbackTransaction(transaction_handle : Win32cr::Foundation::HANDLE) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.RollbackTransaction(transaction_handle)
+    Win32cr::LibCBridge.call C.RollbackTransaction(transaction_handle), "ktmw32.dll"
     {% end %}
   end
 
   def rollbackTransactionAsync(transaction_handle : Win32cr::Foundation::HANDLE) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.RollbackTransactionAsync(transaction_handle)
+    Win32cr::LibCBridge.call C.RollbackTransactionAsync(transaction_handle), "ktmw32.dll"
     {% end %}
   end
 
   def getTransactionId(transaction_handle : Win32cr::Foundation::HANDLE, transaction_id : LibC::GUID*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetTransactionId(transaction_handle, transaction_id)
+    Win32cr::LibCBridge.call C.GetTransactionId(transaction_handle, transaction_id), "ktmw32.dll"
     {% end %}
   end
 
   def getTransactionInformation(transaction_handle : Win32cr::Foundation::HANDLE, outcome : UInt32*, isolation_level : UInt32*, isolation_flags : UInt32*, timeout : UInt32*, buffer_length : UInt32, description : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetTransactionInformation(transaction_handle, outcome, isolation_level, isolation_flags, timeout, buffer_length, description)
+    Win32cr::LibCBridge.call C.GetTransactionInformation(transaction_handle, outcome, isolation_level, isolation_flags, timeout, buffer_length, description), "ktmw32.dll"
     {% end %}
   end
 
   def setTransactionInformation(transaction_handle : Win32cr::Foundation::HANDLE, isolation_level : UInt32, isolation_flags : UInt32, timeout : UInt32, description : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetTransactionInformation(transaction_handle, isolation_level, isolation_flags, timeout, description)
+    Win32cr::LibCBridge.call C.SetTransactionInformation(transaction_handle, isolation_level, isolation_flags, timeout, description), "ktmw32.dll"
     {% end %}
   end
 
   def createTransactionManager(lpTransactionAttributes : Win32cr::Security::SECURITY_ATTRIBUTES*, log_file_name : Win32cr::Foundation::PWSTR, create_options : UInt32, commit_strength : UInt32) : Win32cr::Foundation::HANDLE
     {% if !flag?(:docs) %}
-    C.CreateTransactionManager(lpTransactionAttributes, log_file_name, create_options, commit_strength)
+    Win32cr::LibCBridge.call C.CreateTransactionManager(lpTransactionAttributes, log_file_name, create_options, commit_strength), "ktmw32.dll"
     {% end %}
   end
 
   def openTransactionManager(log_file_name : Win32cr::Foundation::PWSTR, desired_access : UInt32, open_options : UInt32) : Win32cr::Foundation::HANDLE
     {% if !flag?(:docs) %}
-    C.OpenTransactionManager(log_file_name, desired_access, open_options)
+    Win32cr::LibCBridge.call C.OpenTransactionManager(log_file_name, desired_access, open_options), "ktmw32.dll"
     {% end %}
   end
 
   def openTransactionManagerById(transaction_manager_id : LibC::GUID*, desired_access : UInt32, open_options : UInt32) : Win32cr::Foundation::HANDLE
     {% if !flag?(:docs) %}
-    C.OpenTransactionManagerById(transaction_manager_id, desired_access, open_options)
+    Win32cr::LibCBridge.call C.OpenTransactionManagerById(transaction_manager_id, desired_access, open_options), "ktmw32.dll"
     {% end %}
   end
 
   def renameTransactionManager(log_file_name : Win32cr::Foundation::PWSTR, existing_transaction_manager_guid : LibC::GUID*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.RenameTransactionManager(log_file_name, existing_transaction_manager_guid)
+    Win32cr::LibCBridge.call C.RenameTransactionManager(log_file_name, existing_transaction_manager_guid), "ktmw32.dll"
     {% end %}
   end
 
   def rollforwardTransactionManager(transaction_manager_handle : Win32cr::Foundation::HANDLE, tm_virtual_clock : Int64*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.RollforwardTransactionManager(transaction_manager_handle, tm_virtual_clock)
+    Win32cr::LibCBridge.call C.RollforwardTransactionManager(transaction_manager_handle, tm_virtual_clock), "ktmw32.dll"
     {% end %}
   end
 
   def recoverTransactionManager(transaction_manager_handle : Win32cr::Foundation::HANDLE) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.RecoverTransactionManager(transaction_manager_handle)
+    Win32cr::LibCBridge.call C.RecoverTransactionManager(transaction_manager_handle), "ktmw32.dll"
     {% end %}
   end
 
   def getCurrentClockTransactionManager(transaction_manager_handle : Win32cr::Foundation::HANDLE, tm_virtual_clock : Int64*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetCurrentClockTransactionManager(transaction_manager_handle, tm_virtual_clock)
+    Win32cr::LibCBridge.call C.GetCurrentClockTransactionManager(transaction_manager_handle, tm_virtual_clock), "ktmw32.dll"
     {% end %}
   end
 
   def getTransactionManagerId(transaction_manager_handle : Win32cr::Foundation::HANDLE, transaction_manager_id : LibC::GUID*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetTransactionManagerId(transaction_manager_handle, transaction_manager_id)
+    Win32cr::LibCBridge.call C.GetTransactionManagerId(transaction_manager_handle, transaction_manager_id), "ktmw32.dll"
     {% end %}
   end
 
   def createResourceManager(lpResourceManagerAttributes : Win32cr::Security::SECURITY_ATTRIBUTES*, resource_manager_id : LibC::GUID*, create_options : UInt32, tm_handle : Win32cr::Foundation::HANDLE, description : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::HANDLE
     {% if !flag?(:docs) %}
-    C.CreateResourceManager(lpResourceManagerAttributes, resource_manager_id, create_options, tm_handle, description)
+    Win32cr::LibCBridge.call C.CreateResourceManager(lpResourceManagerAttributes, resource_manager_id, create_options, tm_handle, description), "ktmw32.dll"
     {% end %}
   end
 
   def openResourceManager(dwDesiredAccess : UInt32, tm_handle : Win32cr::Foundation::HANDLE, resource_manager_id : LibC::GUID*) : Win32cr::Foundation::HANDLE
     {% if !flag?(:docs) %}
-    C.OpenResourceManager(dwDesiredAccess, tm_handle, resource_manager_id)
+    Win32cr::LibCBridge.call C.OpenResourceManager(dwDesiredAccess, tm_handle, resource_manager_id), "ktmw32.dll"
     {% end %}
   end
 
   def recoverResourceManager(resource_manager_handle : Win32cr::Foundation::HANDLE) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.RecoverResourceManager(resource_manager_handle)
+    Win32cr::LibCBridge.call C.RecoverResourceManager(resource_manager_handle), "ktmw32.dll"
     {% end %}
   end
 
   def getNotificationResourceManager(resource_manager_handle : Win32cr::Foundation::HANDLE, transaction_notification : Win32cr::Storage::FileSystem::TRANSACTION_NOTIFICATION*, notification_length : UInt32, dwMilliseconds : UInt32, return_length : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetNotificationResourceManager(resource_manager_handle, transaction_notification, notification_length, dwMilliseconds, return_length)
+    Win32cr::LibCBridge.call C.GetNotificationResourceManager(resource_manager_handle, transaction_notification, notification_length, dwMilliseconds, return_length), "ktmw32.dll"
     {% end %}
   end
 
   def getNotificationResourceManagerAsync(resource_manager_handle : Win32cr::Foundation::HANDLE, transaction_notification : Win32cr::Storage::FileSystem::TRANSACTION_NOTIFICATION*, transaction_notification_length : UInt32, return_length : UInt32*, lpOverlapped : Win32cr::System::IO::OVERLAPPED*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetNotificationResourceManagerAsync(resource_manager_handle, transaction_notification, transaction_notification_length, return_length, lpOverlapped)
+    Win32cr::LibCBridge.call C.GetNotificationResourceManagerAsync(resource_manager_handle, transaction_notification, transaction_notification_length, return_length, lpOverlapped), "ktmw32.dll"
     {% end %}
   end
 
   def setResourceManagerCompletionPort(resource_manager_handle : Win32cr::Foundation::HANDLE, io_completion_port_handle : Win32cr::Foundation::HANDLE, completion_key : LibC::UIntPtrT) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetResourceManagerCompletionPort(resource_manager_handle, io_completion_port_handle, completion_key)
+    Win32cr::LibCBridge.call C.SetResourceManagerCompletionPort(resource_manager_handle, io_completion_port_handle, completion_key), "ktmw32.dll"
     {% end %}
   end
 
   def createEnlistment(lpEnlistmentAttributes : Win32cr::Security::SECURITY_ATTRIBUTES*, resource_manager_handle : Win32cr::Foundation::HANDLE, transaction_handle : Win32cr::Foundation::HANDLE, notification_mask : UInt32, create_options : UInt32, enlistment_key : Void*) : Win32cr::Foundation::HANDLE
     {% if !flag?(:docs) %}
-    C.CreateEnlistment(lpEnlistmentAttributes, resource_manager_handle, transaction_handle, notification_mask, create_options, enlistment_key)
+    Win32cr::LibCBridge.call C.CreateEnlistment(lpEnlistmentAttributes, resource_manager_handle, transaction_handle, notification_mask, create_options, enlistment_key), "ktmw32.dll"
     {% end %}
   end
 
   def openEnlistment(dwDesiredAccess : UInt32, resource_manager_handle : Win32cr::Foundation::HANDLE, enlistment_id : LibC::GUID*) : Win32cr::Foundation::HANDLE
     {% if !flag?(:docs) %}
-    C.OpenEnlistment(dwDesiredAccess, resource_manager_handle, enlistment_id)
+    Win32cr::LibCBridge.call C.OpenEnlistment(dwDesiredAccess, resource_manager_handle, enlistment_id), "ktmw32.dll"
     {% end %}
   end
 
   def recoverEnlistment(enlistment_handle : Win32cr::Foundation::HANDLE, enlistment_key : Void*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.RecoverEnlistment(enlistment_handle, enlistment_key)
+    Win32cr::LibCBridge.call C.RecoverEnlistment(enlistment_handle, enlistment_key), "ktmw32.dll"
     {% end %}
   end
 
   def getEnlistmentRecoveryInformation(enlistment_handle : Win32cr::Foundation::HANDLE, buffer_size : UInt32, buffer : Void*, buffer_used : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetEnlistmentRecoveryInformation(enlistment_handle, buffer_size, buffer, buffer_used)
+    Win32cr::LibCBridge.call C.GetEnlistmentRecoveryInformation(enlistment_handle, buffer_size, buffer, buffer_used), "ktmw32.dll"
     {% end %}
   end
 
   def getEnlistmentId(enlistment_handle : Win32cr::Foundation::HANDLE, enlistment_id : LibC::GUID*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetEnlistmentId(enlistment_handle, enlistment_id)
+    Win32cr::LibCBridge.call C.GetEnlistmentId(enlistment_handle, enlistment_id), "ktmw32.dll"
     {% end %}
   end
 
   def setEnlistmentRecoveryInformation(enlistment_handle : Win32cr::Foundation::HANDLE, buffer_size : UInt32, buffer : Void*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetEnlistmentRecoveryInformation(enlistment_handle, buffer_size, buffer)
+    Win32cr::LibCBridge.call C.SetEnlistmentRecoveryInformation(enlistment_handle, buffer_size, buffer), "ktmw32.dll"
     {% end %}
   end
 
   def prepareEnlistment(enlistment_handle : Win32cr::Foundation::HANDLE, tm_virtual_clock : Int64*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.PrepareEnlistment(enlistment_handle, tm_virtual_clock)
+    Win32cr::LibCBridge.call C.PrepareEnlistment(enlistment_handle, tm_virtual_clock), "ktmw32.dll"
     {% end %}
   end
 
   def prePrepareEnlistment(enlistment_handle : Win32cr::Foundation::HANDLE, tm_virtual_clock : Int64*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.PrePrepareEnlistment(enlistment_handle, tm_virtual_clock)
+    Win32cr::LibCBridge.call C.PrePrepareEnlistment(enlistment_handle, tm_virtual_clock), "ktmw32.dll"
     {% end %}
   end
 
   def commitEnlistment(enlistment_handle : Win32cr::Foundation::HANDLE, tm_virtual_clock : Int64*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.CommitEnlistment(enlistment_handle, tm_virtual_clock)
+    Win32cr::LibCBridge.call C.CommitEnlistment(enlistment_handle, tm_virtual_clock), "ktmw32.dll"
     {% end %}
   end
 
   def rollbackEnlistment(enlistment_handle : Win32cr::Foundation::HANDLE, tm_virtual_clock : Int64*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.RollbackEnlistment(enlistment_handle, tm_virtual_clock)
+    Win32cr::LibCBridge.call C.RollbackEnlistment(enlistment_handle, tm_virtual_clock), "ktmw32.dll"
     {% end %}
   end
 
   def prePrepareComplete(enlistment_handle : Win32cr::Foundation::HANDLE, tm_virtual_clock : Int64*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.PrePrepareComplete(enlistment_handle, tm_virtual_clock)
+    Win32cr::LibCBridge.call C.PrePrepareComplete(enlistment_handle, tm_virtual_clock), "ktmw32.dll"
     {% end %}
   end
 
   def prepareComplete(enlistment_handle : Win32cr::Foundation::HANDLE, tm_virtual_clock : Int64*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.PrepareComplete(enlistment_handle, tm_virtual_clock)
+    Win32cr::LibCBridge.call C.PrepareComplete(enlistment_handle, tm_virtual_clock), "ktmw32.dll"
     {% end %}
   end
 
   def readOnlyEnlistment(enlistment_handle : Win32cr::Foundation::HANDLE, tm_virtual_clock : Int64*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.ReadOnlyEnlistment(enlistment_handle, tm_virtual_clock)
+    Win32cr::LibCBridge.call C.ReadOnlyEnlistment(enlistment_handle, tm_virtual_clock), "ktmw32.dll"
     {% end %}
   end
 
   def commitComplete(enlistment_handle : Win32cr::Foundation::HANDLE, tm_virtual_clock : Int64*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.CommitComplete(enlistment_handle, tm_virtual_clock)
+    Win32cr::LibCBridge.call C.CommitComplete(enlistment_handle, tm_virtual_clock), "ktmw32.dll"
     {% end %}
   end
 
   def rollbackComplete(enlistment_handle : Win32cr::Foundation::HANDLE, tm_virtual_clock : Int64*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.RollbackComplete(enlistment_handle, tm_virtual_clock)
+    Win32cr::LibCBridge.call C.RollbackComplete(enlistment_handle, tm_virtual_clock), "ktmw32.dll"
     {% end %}
   end
 
   def singlePhaseReject(enlistment_handle : Win32cr::Foundation::HANDLE, tm_virtual_clock : Int64*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SinglePhaseReject(enlistment_handle, tm_virtual_clock)
+    Win32cr::LibCBridge.call C.SinglePhaseReject(enlistment_handle, tm_virtual_clock), "ktmw32.dll"
     {% end %}
   end
 
   def netShareAdd(servername : Win32cr::Foundation::PWSTR, level : UInt32, buf : UInt8*, parm_err : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.NetShareAdd(servername, level, buf, parm_err)
+    Win32cr::LibCBridge.call C.NetShareAdd(servername, level, buf, parm_err), "netapi32.dll"
     {% end %}
   end
 
   def netShareEnum(servername : Win32cr::Foundation::PWSTR, level : UInt32, bufptr : UInt8**, prefmaxlen : UInt32, entriesread : UInt32*, totalentries : UInt32*, resume_handle : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.NetShareEnum(servername, level, bufptr, prefmaxlen, entriesread, totalentries, resume_handle)
+    Win32cr::LibCBridge.call C.NetShareEnum(servername, level, bufptr, prefmaxlen, entriesread, totalentries, resume_handle), "netapi32.dll"
     {% end %}
   end
 
   def netShareEnumSticky(servername : Win32cr::Foundation::PWSTR, level : UInt32, bufptr : UInt8**, prefmaxlen : UInt32, entriesread : UInt32*, totalentries : UInt32*, resume_handle : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.NetShareEnumSticky(servername, level, bufptr, prefmaxlen, entriesread, totalentries, resume_handle)
+    Win32cr::LibCBridge.call C.NetShareEnumSticky(servername, level, bufptr, prefmaxlen, entriesread, totalentries, resume_handle), "netapi32.dll"
     {% end %}
   end
 
   def netShareGetInfo(servername : Win32cr::Foundation::PWSTR, netname : Win32cr::Foundation::PWSTR, level : UInt32, bufptr : UInt8**) : UInt32
     {% if !flag?(:docs) %}
-    C.NetShareGetInfo(servername, netname, level, bufptr)
+    Win32cr::LibCBridge.call C.NetShareGetInfo(servername, netname, level, bufptr), "netapi32.dll"
     {% end %}
   end
 
   def netShareSetInfo(servername : Win32cr::Foundation::PWSTR, netname : Win32cr::Foundation::PWSTR, level : UInt32, buf : UInt8*, parm_err : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.NetShareSetInfo(servername, netname, level, buf, parm_err)
+    Win32cr::LibCBridge.call C.NetShareSetInfo(servername, netname, level, buf, parm_err), "netapi32.dll"
     {% end %}
   end
 
   def netShareDel(servername : Win32cr::Foundation::PWSTR, netname : Win32cr::Foundation::PWSTR, reserved : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.NetShareDel(servername, netname, reserved)
+    Win32cr::LibCBridge.call C.NetShareDel(servername, netname, reserved), "netapi32.dll"
     {% end %}
   end
 
   def netShareDelSticky(servername : Win32cr::Foundation::PWSTR, netname : Win32cr::Foundation::PWSTR, reserved : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.NetShareDelSticky(servername, netname, reserved)
+    Win32cr::LibCBridge.call C.NetShareDelSticky(servername, netname, reserved), "netapi32.dll"
     {% end %}
   end
 
   def netShareCheck(servername : Win32cr::Foundation::PWSTR, device : Win32cr::Foundation::PWSTR, type__ : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.NetShareCheck(servername, device, type__)
+    Win32cr::LibCBridge.call C.NetShareCheck(servername, device, type__), "netapi32.dll"
     {% end %}
   end
 
   def netShareDelEx(servername : Win32cr::Foundation::PWSTR, level : UInt32, buf : UInt8*) : UInt32
     {% if !flag?(:docs) %}
-    C.NetShareDelEx(servername, level, buf)
+    Win32cr::LibCBridge.call C.NetShareDelEx(servername, level, buf), "netapi32.dll"
     {% end %}
   end
 
   def netServerAliasAdd(servername : Win32cr::Foundation::PWSTR, level : UInt32, buf : UInt8*) : UInt32
     {% if !flag?(:docs) %}
-    C.NetServerAliasAdd(servername, level, buf)
+    Win32cr::LibCBridge.call C.NetServerAliasAdd(servername, level, buf), "netapi32.dll"
     {% end %}
   end
 
   def netServerAliasDel(servername : Win32cr::Foundation::PWSTR, level : UInt32, buf : UInt8*) : UInt32
     {% if !flag?(:docs) %}
-    C.NetServerAliasDel(servername, level, buf)
+    Win32cr::LibCBridge.call C.NetServerAliasDel(servername, level, buf), "netapi32.dll"
     {% end %}
   end
 
   def netServerAliasEnum(servername : Win32cr::Foundation::PWSTR, level : UInt32, bufptr : UInt8**, prefmaxlen : UInt32, entriesread : UInt32*, totalentries : UInt32*, resumehandle : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.NetServerAliasEnum(servername, level, bufptr, prefmaxlen, entriesread, totalentries, resumehandle)
+    Win32cr::LibCBridge.call C.NetServerAliasEnum(servername, level, bufptr, prefmaxlen, entriesread, totalentries, resumehandle), "netapi32.dll"
     {% end %}
   end
 
   def netSessionEnum(servername : Win32cr::Foundation::PWSTR, unc_client_name : Win32cr::Foundation::PWSTR, username : Win32cr::Foundation::PWSTR, level : UInt32, bufptr : UInt8**, prefmaxlen : UInt32, entriesread : UInt32*, totalentries : UInt32*, resume_handle : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.NetSessionEnum(servername, unc_client_name, username, level, bufptr, prefmaxlen, entriesread, totalentries, resume_handle)
+    Win32cr::LibCBridge.call C.NetSessionEnum(servername, unc_client_name, username, level, bufptr, prefmaxlen, entriesread, totalentries, resume_handle), "netapi32.dll"
     {% end %}
   end
 
   def netSessionDel(servername : Win32cr::Foundation::PWSTR, unc_client_name : Win32cr::Foundation::PWSTR, username : Win32cr::Foundation::PWSTR) : UInt32
     {% if !flag?(:docs) %}
-    C.NetSessionDel(servername, unc_client_name, username)
+    Win32cr::LibCBridge.call C.NetSessionDel(servername, unc_client_name, username), "netapi32.dll"
     {% end %}
   end
 
   def netSessionGetInfo(servername : Win32cr::Foundation::PWSTR, unc_client_name : Win32cr::Foundation::PWSTR, username : Win32cr::Foundation::PWSTR, level : UInt32, bufptr : UInt8**) : UInt32
     {% if !flag?(:docs) %}
-    C.NetSessionGetInfo(servername, unc_client_name, username, level, bufptr)
+    Win32cr::LibCBridge.call C.NetSessionGetInfo(servername, unc_client_name, username, level, bufptr), "netapi32.dll"
     {% end %}
   end
 
   def netConnectionEnum(servername : Win32cr::Foundation::PWSTR, qualifier : Win32cr::Foundation::PWSTR, level : UInt32, bufptr : UInt8**, prefmaxlen : UInt32, entriesread : UInt32*, totalentries : UInt32*, resume_handle : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.NetConnectionEnum(servername, qualifier, level, bufptr, prefmaxlen, entriesread, totalentries, resume_handle)
+    Win32cr::LibCBridge.call C.NetConnectionEnum(servername, qualifier, level, bufptr, prefmaxlen, entriesread, totalentries, resume_handle), "netapi32.dll"
     {% end %}
   end
 
   def netFileClose(servername : Win32cr::Foundation::PWSTR, fileid : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.NetFileClose(servername, fileid)
+    Win32cr::LibCBridge.call C.NetFileClose(servername, fileid), "netapi32.dll"
     {% end %}
   end
 
   def netFileEnum(servername : Win32cr::Foundation::PWSTR, basepath : Win32cr::Foundation::PWSTR, username : Win32cr::Foundation::PWSTR, level : UInt32, bufptr : UInt8**, prefmaxlen : UInt32, entriesread : UInt32*, totalentries : UInt32*, resume_handle : LibC::UIntPtrT*) : UInt32
     {% if !flag?(:docs) %}
-    C.NetFileEnum(servername, basepath, username, level, bufptr, prefmaxlen, entriesread, totalentries, resume_handle)
+    Win32cr::LibCBridge.call C.NetFileEnum(servername, basepath, username, level, bufptr, prefmaxlen, entriesread, totalentries, resume_handle), "netapi32.dll"
     {% end %}
   end
 
   def netFileGetInfo(servername : Win32cr::Foundation::PWSTR, fileid : UInt32, level : UInt32, bufptr : UInt8**) : UInt32
     {% if !flag?(:docs) %}
-    C.NetFileGetInfo(servername, fileid, level, bufptr)
+    Win32cr::LibCBridge.call C.NetFileGetInfo(servername, fileid, level, bufptr), "netapi32.dll"
     {% end %}
   end
 
   def netStatisticsGet(server_name : Int8*, service : Int8*, level : UInt32, options : UInt32, buffer : UInt8**) : UInt32
     {% if !flag?(:docs) %}
-    C.NetStatisticsGet(server_name, service, level, options, buffer)
+    Win32cr::LibCBridge.call C.NetStatisticsGet(server_name, service, level, options, buffer), "netapi32.dll"
     {% end %}
   end
 
   def queryIoRingCapabilities(capabilities : Win32cr::Storage::FileSystem::IORING_CAPABILITIES*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.QueryIoRingCapabilities(capabilities)
+    Win32cr::LibCBridge.call C.QueryIoRingCapabilities(capabilities), "api-ms-win-core-ioring-l1-1-0.dll"
     {% end %}
   end
 
   def isIoRingOpSupported(ioRing : Win32cr::Storage::FileSystem::HIORING, op : Win32cr::Storage::FileSystem::IORING_OP_CODE) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.IsIoRingOpSupported(ioRing, op)
+    Win32cr::LibCBridge.call C.IsIoRingOpSupported(ioRing, op), "api-ms-win-core-ioring-l1-1-0.dll"
     {% end %}
   end
 
   def createIoRing(ioringVersion : Win32cr::Storage::FileSystem::IORING_VERSION, flags : Win32cr::Storage::FileSystem::IORING_CREATE_FLAGS, submissionQueueSize : UInt32, completionQueueSize : UInt32, h : Win32cr::Storage::FileSystem::HIORING*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.CreateIoRing(ioringVersion, flags, submissionQueueSize, completionQueueSize, h)
+    Win32cr::LibCBridge.call C.CreateIoRing(ioringVersion, flags, submissionQueueSize, completionQueueSize, h), "api-ms-win-core-ioring-l1-1-0.dll"
     {% end %}
   end
 
   def getIoRingInfo(ioRing : Win32cr::Storage::FileSystem::HIORING, info : Win32cr::Storage::FileSystem::IORING_INFO*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.GetIoRingInfo(ioRing, info)
+    Win32cr::LibCBridge.call C.GetIoRingInfo(ioRing, info), "api-ms-win-core-ioring-l1-1-0.dll"
     {% end %}
   end
 
   def submitIoRing(ioRing : Win32cr::Storage::FileSystem::HIORING, waitOperations : UInt32, milliseconds : UInt32, submittedEntries : UInt32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.SubmitIoRing(ioRing, waitOperations, milliseconds, submittedEntries)
+    Win32cr::LibCBridge.call C.SubmitIoRing(ioRing, waitOperations, milliseconds, submittedEntries), "api-ms-win-core-ioring-l1-1-0.dll"
     {% end %}
   end
 
   def closeIoRing(ioRing : Win32cr::Storage::FileSystem::HIORING) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.CloseIoRing(ioRing)
+    Win32cr::LibCBridge.call C.CloseIoRing(ioRing), "api-ms-win-core-ioring-l1-1-0.dll"
     {% end %}
   end
 
   def popIoRingCompletion(ioRing : Win32cr::Storage::FileSystem::HIORING, cqe : Win32cr::Storage::FileSystem::IORING_CQE*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.PopIoRingCompletion(ioRing, cqe)
+    Win32cr::LibCBridge.call C.PopIoRingCompletion(ioRing, cqe), "api-ms-win-core-ioring-l1-1-0.dll"
     {% end %}
   end
 
   def setIoRingCompletionEvent(ioRing : Win32cr::Storage::FileSystem::HIORING, hEvent : Win32cr::Foundation::HANDLE) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.SetIoRingCompletionEvent(ioRing, hEvent)
+    Win32cr::LibCBridge.call C.SetIoRingCompletionEvent(ioRing, hEvent), "api-ms-win-core-ioring-l1-1-0.dll"
     {% end %}
   end
 
   def buildIoRingCancelRequest(ioRing : Win32cr::Storage::FileSystem::HIORING, file : Win32cr::Storage::FileSystem::IORING_HANDLE_REF, opToCancel : LibC::UIntPtrT, userData : LibC::UIntPtrT) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.BuildIoRingCancelRequest(ioRing, file, opToCancel, userData)
+    Win32cr::LibCBridge.call C.BuildIoRingCancelRequest(ioRing, file, opToCancel, userData), "api-ms-win-core-ioring-l1-1-0.dll"
     {% end %}
   end
 
   def buildIoRingReadFile(ioRing : Win32cr::Storage::FileSystem::HIORING, fileRef : Win32cr::Storage::FileSystem::IORING_HANDLE_REF, dataRef : Win32cr::Storage::FileSystem::IORING_BUFFER_REF, numberOfBytesToRead : UInt32, fileOffset : UInt64, userData : LibC::UIntPtrT, sqeFlags : Win32cr::Storage::FileSystem::IORING_SQE_FLAGS) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.BuildIoRingReadFile(ioRing, fileRef, dataRef, numberOfBytesToRead, fileOffset, userData, sqeFlags)
+    Win32cr::LibCBridge.call C.BuildIoRingReadFile(ioRing, fileRef, dataRef, numberOfBytesToRead, fileOffset, userData, sqeFlags), "api-ms-win-core-ioring-l1-1-0.dll"
     {% end %}
   end
 
   def buildIoRingRegisterFileHandles(ioRing : Win32cr::Storage::FileSystem::HIORING, count : UInt32, handles : Win32cr::Foundation::HANDLE*, userData : LibC::UIntPtrT) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.BuildIoRingRegisterFileHandles(ioRing, count, handles, userData)
+    Win32cr::LibCBridge.call C.BuildIoRingRegisterFileHandles(ioRing, count, handles, userData), "api-ms-win-core-ioring-l1-1-0.dll"
     {% end %}
   end
 
   def buildIoRingRegisterBuffers(ioRing : Win32cr::Storage::FileSystem::HIORING, count : UInt32, buffers : Win32cr::Storage::FileSystem::IORING_BUFFER_INFO*, userData : LibC::UIntPtrT) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.BuildIoRingRegisterBuffers(ioRing, count, buffers, userData)
+    Win32cr::LibCBridge.call C.BuildIoRingRegisterBuffers(ioRing, count, buffers, userData), "api-ms-win-core-ioring-l1-1-0.dll"
     {% end %}
   end
 
   def buildIoRingWriteFile(ioRing : Win32cr::Storage::FileSystem::HIORING, fileRef : Win32cr::Storage::FileSystem::IORING_HANDLE_REF, bufferRef : Win32cr::Storage::FileSystem::IORING_BUFFER_REF, numberOfBytesToWrite : UInt32, fileOffset : UInt64, writeFlags : Win32cr::Storage::FileSystem::FILE_WRITE_FLAGS, userData : LibC::UIntPtrT, sqeFlags : Win32cr::Storage::FileSystem::IORING_SQE_FLAGS) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.BuildIoRingWriteFile(ioRing, fileRef, bufferRef, numberOfBytesToWrite, fileOffset, writeFlags, userData, sqeFlags)
+    Win32cr::LibCBridge.call C.BuildIoRingWriteFile(ioRing, fileRef, bufferRef, numberOfBytesToWrite, fileOffset, writeFlags, userData, sqeFlags), "kernel32.dll"
     {% end %}
   end
 
   def buildIoRingFlushFile(ioRing : Win32cr::Storage::FileSystem::HIORING, fileRef : Win32cr::Storage::FileSystem::IORING_HANDLE_REF, flushMode : Win32cr::Storage::FileSystem::FILE_FLUSH_MODE, userData : LibC::UIntPtrT, sqeFlags : Win32cr::Storage::FileSystem::IORING_SQE_FLAGS) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.BuildIoRingFlushFile(ioRing, fileRef, flushMode, userData, sqeFlags)
+    Win32cr::LibCBridge.call C.BuildIoRingFlushFile(ioRing, fileRef, flushMode, userData, sqeFlags), "kernel32.dll"
     {% end %}
   end
 
   def buildIoRingReadFileScatter(ioRing : Win32cr::Storage::FileSystem::HIORING, fileRef : Win32cr::Storage::FileSystem::IORING_HANDLE_REF, segmentCount : UInt32, segmentArray : Win32cr::Storage::FileSystem::FILE_SEGMENT_ELEMENT*, numberOfBytesToRead : UInt32, fileOffset : UInt64, userData : LibC::UIntPtrT, sqeFlags : Win32cr::Storage::FileSystem::IORING_SQE_FLAGS) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.BuildIoRingReadFileScatter(ioRing, fileRef, segmentCount, segmentArray, numberOfBytesToRead, fileOffset, userData, sqeFlags)
+    Win32cr::LibCBridge.call C.BuildIoRingReadFileScatter(ioRing, fileRef, segmentCount, segmentArray, numberOfBytesToRead, fileOffset, userData, sqeFlags), "kernel32.dll"
     {% end %}
   end
 
   def buildIoRingWriteFileGather(ioRing : Win32cr::Storage::FileSystem::HIORING, fileRef : Win32cr::Storage::FileSystem::IORING_HANDLE_REF, segmentCount : UInt32, segmentArray : Win32cr::Storage::FileSystem::FILE_SEGMENT_ELEMENT*, numberOfBytesToWrite : UInt32, fileOffset : UInt64, writeFlags : Win32cr::Storage::FileSystem::FILE_WRITE_FLAGS, userData : LibC::UIntPtrT, sqeFlags : Win32cr::Storage::FileSystem::IORING_SQE_FLAGS) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.BuildIoRingWriteFileGather(ioRing, fileRef, segmentCount, segmentArray, numberOfBytesToWrite, fileOffset, writeFlags, userData, sqeFlags)
+    Win32cr::LibCBridge.call C.BuildIoRingWriteFileGather(ioRing, fileRef, segmentCount, segmentArray, numberOfBytesToWrite, fileOffset, writeFlags, userData, sqeFlags), "kernel32.dll"
     {% end %}
   end
 
   def createBindLink(virtualPath : Win32cr::Foundation::PWSTR, backingPath : Win32cr::Foundation::PWSTR, createBindLinkFlags : Win32cr::Storage::FileSystem::CREATE_BIND_LINK_FLAGS, exceptionCount : UInt32, exceptionPaths : Win32cr::Foundation::PWSTR*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.CreateBindLink(virtualPath, backingPath, createBindLinkFlags, exceptionCount, exceptionPaths)
+    Win32cr::LibCBridge.call C.CreateBindLink(virtualPath, backingPath, createBindLinkFlags, exceptionCount, exceptionPaths), "bindfltapi.dll"
     {% end %}
   end
 
   def removeBindLink(virtualPath : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.RemoveBindLink(virtualPath)
+    Win32cr::LibCBridge.call C.RemoveBindLink(virtualPath), "bindfltapi.dll"
     {% end %}
   end
 
   def wow64EnableWow64FsRedirection(wow64_fs_enable_redirection : Win32cr::Foundation::BOOLEAN) : Win32cr::Foundation::BOOLEAN
     {% if !flag?(:docs) %}
-    C.Wow64EnableWow64FsRedirection(wow64_fs_enable_redirection)
+    Win32cr::LibCBridge.call C.Wow64EnableWow64FsRedirection(wow64_fs_enable_redirection), "kernel32.dll"
     {% end %}
   end
 
   def wow64DisableWow64FsRedirection(old_value : Void**) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.Wow64DisableWow64FsRedirection(old_value)
+    Win32cr::LibCBridge.call C.Wow64DisableWow64FsRedirection(old_value), "kernel32.dll"
     {% end %}
   end
 
   def wow64RevertWow64FsRedirection(ol_value : Void*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.Wow64RevertWow64FsRedirection(ol_value)
+    Win32cr::LibCBridge.call C.Wow64RevertWow64FsRedirection(ol_value), "kernel32.dll"
     {% end %}
   end
 
   def getBinaryTypeA(lpApplicationName : Win32cr::Foundation::PSTR, lpBinaryType : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetBinaryTypeA(lpApplicationName, lpBinaryType)
+    Win32cr::LibCBridge.call C.GetBinaryTypeA(lpApplicationName, lpBinaryType), "kernel32.dll"
     {% end %}
   end
 
@@ -6265,19 +6278,19 @@ module Win32cr::Storage::FileSystem
 
   def getShortPathNameA(lpszLongPath : Win32cr::Foundation::PSTR, lpszShortPath : Win32cr::Foundation::PSTR, cchBuffer : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.GetShortPathNameA(lpszLongPath, lpszShortPath, cchBuffer)
+    Win32cr::LibCBridge.call C.GetShortPathNameA(lpszLongPath, lpszShortPath, cchBuffer), "kernel32.dll"
     {% end %}
   end
 
   def getLongPathNameTransactedA(lpszShortPath : Win32cr::Foundation::PSTR, lpszLongPath : Win32cr::Foundation::PSTR, cchBuffer : UInt32, hTransaction : Win32cr::Foundation::HANDLE) : UInt32
     {% if !flag?(:docs) %}
-    C.GetLongPathNameTransactedA(lpszShortPath, lpszLongPath, cchBuffer, hTransaction)
+    Win32cr::LibCBridge.call C.GetLongPathNameTransactedA(lpszShortPath, lpszLongPath, cchBuffer, hTransaction), "kernel32.dll"
     {% end %}
   end
 
   def getLongPathNameTransactedW(lpszShortPath : Win32cr::Foundation::PWSTR, lpszLongPath : Win32cr::Foundation::PWSTR, cchBuffer : UInt32, hTransaction : Win32cr::Foundation::HANDLE) : UInt32
     {% if !flag?(:docs) %}
-    C.GetLongPathNameTransactedW(lpszShortPath, lpszLongPath, cchBuffer, hTransaction)
+    Win32cr::LibCBridge.call C.GetLongPathNameTransactedW(lpszShortPath, lpszLongPath, cchBuffer, hTransaction), "kernel32.dll"
     {% end %}
   end
 
@@ -6290,241 +6303,241 @@ module Win32cr::Storage::FileSystem
 
   def setFileShortNameA(hFile : Win32cr::Foundation::HANDLE, lpShortName : Win32cr::Foundation::PSTR) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetFileShortNameA(hFile, lpShortName)
+    Win32cr::LibCBridge.call C.SetFileShortNameA(hFile, lpShortName), "kernel32.dll"
     {% end %}
   end
 
   def setFileShortNameW(hFile : Win32cr::Foundation::HANDLE, lpShortName : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetFileShortNameW(hFile, lpShortName)
+    Win32cr::LibCBridge.call C.SetFileShortNameW(hFile, lpShortName), "kernel32.dll"
     {% end %}
   end
 
   def setTapePosition(hDevice : Win32cr::Foundation::HANDLE, dwPositionMethod : Win32cr::Storage::FileSystem::TAPE_POSITION_METHOD, dwPartition : UInt32, dwOffsetLow : UInt32, dwOffsetHigh : UInt32, bImmediate : Win32cr::Foundation::BOOL) : UInt32
     {% if !flag?(:docs) %}
-    C.SetTapePosition(hDevice, dwPositionMethod, dwPartition, dwOffsetLow, dwOffsetHigh, bImmediate)
+    Win32cr::LibCBridge.call C.SetTapePosition(hDevice, dwPositionMethod, dwPartition, dwOffsetLow, dwOffsetHigh, bImmediate), "kernel32.dll"
     {% end %}
   end
 
   def getTapePosition(hDevice : Win32cr::Foundation::HANDLE, dwPositionType : Win32cr::Storage::FileSystem::TAPE_POSITION_TYPE, lpdwPartition : UInt32*, lpdwOffsetLow : UInt32*, lpdwOffsetHigh : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.GetTapePosition(hDevice, dwPositionType, lpdwPartition, lpdwOffsetLow, lpdwOffsetHigh)
+    Win32cr::LibCBridge.call C.GetTapePosition(hDevice, dwPositionType, lpdwPartition, lpdwOffsetLow, lpdwOffsetHigh), "kernel32.dll"
     {% end %}
   end
 
   def prepareTape(hDevice : Win32cr::Foundation::HANDLE, dwOperation : Win32cr::Storage::FileSystem::PREPARE_TAPE_OPERATION, bImmediate : Win32cr::Foundation::BOOL) : UInt32
     {% if !flag?(:docs) %}
-    C.PrepareTape(hDevice, dwOperation, bImmediate)
+    Win32cr::LibCBridge.call C.PrepareTape(hDevice, dwOperation, bImmediate), "kernel32.dll"
     {% end %}
   end
 
   def eraseTape(hDevice : Win32cr::Foundation::HANDLE, dwEraseType : Win32cr::Storage::FileSystem::ERASE_TAPE_TYPE, bImmediate : Win32cr::Foundation::BOOL) : UInt32
     {% if !flag?(:docs) %}
-    C.EraseTape(hDevice, dwEraseType, bImmediate)
+    Win32cr::LibCBridge.call C.EraseTape(hDevice, dwEraseType, bImmediate), "kernel32.dll"
     {% end %}
   end
 
   def createTapePartition(hDevice : Win32cr::Foundation::HANDLE, dwPartitionMethod : Win32cr::Storage::FileSystem::CREATE_TAPE_PARTITION_METHOD, dwCount : UInt32, dwSize : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.CreateTapePartition(hDevice, dwPartitionMethod, dwCount, dwSize)
+    Win32cr::LibCBridge.call C.CreateTapePartition(hDevice, dwPartitionMethod, dwCount, dwSize), "kernel32.dll"
     {% end %}
   end
 
   def writeTapemark(hDevice : Win32cr::Foundation::HANDLE, dwTapemarkType : Win32cr::Storage::FileSystem::TAPEMARK_TYPE, dwTapemarkCount : UInt32, bImmediate : Win32cr::Foundation::BOOL) : UInt32
     {% if !flag?(:docs) %}
-    C.WriteTapemark(hDevice, dwTapemarkType, dwTapemarkCount, bImmediate)
+    Win32cr::LibCBridge.call C.WriteTapemark(hDevice, dwTapemarkType, dwTapemarkCount, bImmediate), "kernel32.dll"
     {% end %}
   end
 
   def getTapeStatus(hDevice : Win32cr::Foundation::HANDLE) : UInt32
     {% if !flag?(:docs) %}
-    C.GetTapeStatus(hDevice)
+    Win32cr::LibCBridge.call C.GetTapeStatus(hDevice), "kernel32.dll"
     {% end %}
   end
 
   def getTapeParameters(hDevice : Win32cr::Foundation::HANDLE, dwOperation : Win32cr::Storage::FileSystem::GET_TAPE_DRIVE_PARAMETERS_OPERATION, lpdwSize : UInt32*, lpTapeInformation : Void*) : UInt32
     {% if !flag?(:docs) %}
-    C.GetTapeParameters(hDevice, dwOperation, lpdwSize, lpTapeInformation)
+    Win32cr::LibCBridge.call C.GetTapeParameters(hDevice, dwOperation, lpdwSize, lpTapeInformation), "kernel32.dll"
     {% end %}
   end
 
   def setTapeParameters(hDevice : Win32cr::Foundation::HANDLE, dwOperation : Win32cr::Storage::FileSystem::TAPE_INFORMATION_TYPE, lpTapeInformation : Void*) : UInt32
     {% if !flag?(:docs) %}
-    C.SetTapeParameters(hDevice, dwOperation, lpTapeInformation)
+    Win32cr::LibCBridge.call C.SetTapeParameters(hDevice, dwOperation, lpTapeInformation), "kernel32.dll"
     {% end %}
   end
 
   def encryptFileA(lpFileName : Win32cr::Foundation::PSTR) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.EncryptFileA(lpFileName)
+    Win32cr::LibCBridge.call C.EncryptFileA(lpFileName), "advapi32.dll"
     {% end %}
   end
 
   def encryptFileW(lpFileName : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.EncryptFileW(lpFileName)
+    Win32cr::LibCBridge.call C.EncryptFileW(lpFileName), "advapi32.dll"
     {% end %}
   end
 
   def decryptFileA(lpFileName : Win32cr::Foundation::PSTR, dwReserved : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.DecryptFileA(lpFileName, dwReserved)
+    Win32cr::LibCBridge.call C.DecryptFileA(lpFileName, dwReserved), "advapi32.dll"
     {% end %}
   end
 
   def decryptFileW(lpFileName : Win32cr::Foundation::PWSTR, dwReserved : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.DecryptFileW(lpFileName, dwReserved)
+    Win32cr::LibCBridge.call C.DecryptFileW(lpFileName, dwReserved), "advapi32.dll"
     {% end %}
   end
 
   def fileEncryptionStatusA(lpFileName : Win32cr::Foundation::PSTR, lpStatus : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.FileEncryptionStatusA(lpFileName, lpStatus)
+    Win32cr::LibCBridge.call C.FileEncryptionStatusA(lpFileName, lpStatus), "advapi32.dll"
     {% end %}
   end
 
   def fileEncryptionStatusW(lpFileName : Win32cr::Foundation::PWSTR, lpStatus : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.FileEncryptionStatusW(lpFileName, lpStatus)
+    Win32cr::LibCBridge.call C.FileEncryptionStatusW(lpFileName, lpStatus), "advapi32.dll"
     {% end %}
   end
 
   def openEncryptedFileRawA(lpFileName : Win32cr::Foundation::PSTR, ulFlags : UInt32, pvContext : Void**) : UInt32
     {% if !flag?(:docs) %}
-    C.OpenEncryptedFileRawA(lpFileName, ulFlags, pvContext)
+    Win32cr::LibCBridge.call C.OpenEncryptedFileRawA(lpFileName, ulFlags, pvContext), "advapi32.dll"
     {% end %}
   end
 
   def openEncryptedFileRawW(lpFileName : Win32cr::Foundation::PWSTR, ulFlags : UInt32, pvContext : Void**) : UInt32
     {% if !flag?(:docs) %}
-    C.OpenEncryptedFileRawW(lpFileName, ulFlags, pvContext)
+    Win32cr::LibCBridge.call C.OpenEncryptedFileRawW(lpFileName, ulFlags, pvContext), "advapi32.dll"
     {% end %}
   end
 
   def readEncryptedFileRaw(pfExportCallback : Win32cr::Storage::FileSystem::PFE_EXPORT_FUNC, pvCallbackContext : Void*, pvContext : Void*) : UInt32
     {% if !flag?(:docs) %}
-    C.ReadEncryptedFileRaw(pfExportCallback, pvCallbackContext, pvContext)
+    Win32cr::LibCBridge.call C.ReadEncryptedFileRaw(pfExportCallback, pvCallbackContext, pvContext), "advapi32.dll"
     {% end %}
   end
 
   def writeEncryptedFileRaw(pfImportCallback : Win32cr::Storage::FileSystem::PFE_IMPORT_FUNC, pvCallbackContext : Void*, pvContext : Void*) : UInt32
     {% if !flag?(:docs) %}
-    C.WriteEncryptedFileRaw(pfImportCallback, pvCallbackContext, pvContext)
+    Win32cr::LibCBridge.call C.WriteEncryptedFileRaw(pfImportCallback, pvCallbackContext, pvContext), "advapi32.dll"
     {% end %}
   end
 
   def closeEncryptedFileRaw(pvContext : Void*) : Void
     {% if !flag?(:docs) %}
-    C.CloseEncryptedFileRaw(pvContext)
+    Win32cr::LibCBridge.call C.CloseEncryptedFileRaw(pvContext), "advapi32.dll"
     {% end %}
   end
 
   def openFile(lpFileName : Win32cr::Foundation::PSTR, lpReOpenBuff : Win32cr::Storage::FileSystem::OFSTRUCT*, uStyle : UInt32) : Int32
     {% if !flag?(:docs) %}
-    C.OpenFile(lpFileName, lpReOpenBuff, uStyle)
+    Win32cr::LibCBridge.call C.OpenFile(lpFileName, lpReOpenBuff, uStyle), "kernel32.dll"
     {% end %}
   end
 
   def backupRead(hFile : Win32cr::Foundation::HANDLE, lpBuffer : UInt8*, nNumberOfBytesToRead : UInt32, lpNumberOfBytesRead : UInt32*, bAbort : Win32cr::Foundation::BOOL, bProcessSecurity : Win32cr::Foundation::BOOL, lpContext : Void**) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.BackupRead(hFile, lpBuffer, nNumberOfBytesToRead, lpNumberOfBytesRead, bAbort, bProcessSecurity, lpContext)
+    Win32cr::LibCBridge.call C.BackupRead(hFile, lpBuffer, nNumberOfBytesToRead, lpNumberOfBytesRead, bAbort, bProcessSecurity, lpContext), "kernel32.dll"
     {% end %}
   end
 
   def backupSeek(hFile : Win32cr::Foundation::HANDLE, dwLowBytesToSeek : UInt32, dwHighBytesToSeek : UInt32, lpdwLowByteSeeked : UInt32*, lpdwHighByteSeeked : UInt32*, lpContext : Void**) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.BackupSeek(hFile, dwLowBytesToSeek, dwHighBytesToSeek, lpdwLowByteSeeked, lpdwHighByteSeeked, lpContext)
+    Win32cr::LibCBridge.call C.BackupSeek(hFile, dwLowBytesToSeek, dwHighBytesToSeek, lpdwLowByteSeeked, lpdwHighByteSeeked, lpContext), "kernel32.dll"
     {% end %}
   end
 
   def backupWrite(hFile : Win32cr::Foundation::HANDLE, lpBuffer : UInt8*, nNumberOfBytesToWrite : UInt32, lpNumberOfBytesWritten : UInt32*, bAbort : Win32cr::Foundation::BOOL, bProcessSecurity : Win32cr::Foundation::BOOL, lpContext : Void**) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.BackupWrite(hFile, lpBuffer, nNumberOfBytesToWrite, lpNumberOfBytesWritten, bAbort, bProcessSecurity, lpContext)
+    Win32cr::LibCBridge.call C.BackupWrite(hFile, lpBuffer, nNumberOfBytesToWrite, lpNumberOfBytesWritten, bAbort, bProcessSecurity, lpContext), "kernel32.dll"
     {% end %}
   end
 
   def getLogicalDriveStringsA(nBufferLength : UInt32, lpBuffer : Win32cr::Foundation::PSTR) : UInt32
     {% if !flag?(:docs) %}
-    C.GetLogicalDriveStringsA(nBufferLength, lpBuffer)
+    Win32cr::LibCBridge.call C.GetLogicalDriveStringsA(nBufferLength, lpBuffer), "kernel32.dll"
     {% end %}
   end
 
   def setSearchPathMode(flags : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetSearchPathMode(flags)
+    Win32cr::LibCBridge.call C.SetSearchPathMode(flags), "kernel32.dll"
     {% end %}
   end
 
   def createDirectoryExA(lpTemplateDirectory : Win32cr::Foundation::PSTR, lpNewDirectory : Win32cr::Foundation::PSTR, lpSecurityAttributes : Win32cr::Security::SECURITY_ATTRIBUTES*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.CreateDirectoryExA(lpTemplateDirectory, lpNewDirectory, lpSecurityAttributes)
+    Win32cr::LibCBridge.call C.CreateDirectoryExA(lpTemplateDirectory, lpNewDirectory, lpSecurityAttributes), "kernel32.dll"
     {% end %}
   end
 
   def createDirectoryExW(lpTemplateDirectory : Win32cr::Foundation::PWSTR, lpNewDirectory : Win32cr::Foundation::PWSTR, lpSecurityAttributes : Win32cr::Security::SECURITY_ATTRIBUTES*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.CreateDirectoryExW(lpTemplateDirectory, lpNewDirectory, lpSecurityAttributes)
+    Win32cr::LibCBridge.call C.CreateDirectoryExW(lpTemplateDirectory, lpNewDirectory, lpSecurityAttributes), "kernel32.dll"
     {% end %}
   end
 
   def createDirectoryTransactedA(lpTemplateDirectory : Win32cr::Foundation::PSTR, lpNewDirectory : Win32cr::Foundation::PSTR, lpSecurityAttributes : Win32cr::Security::SECURITY_ATTRIBUTES*, hTransaction : Win32cr::Foundation::HANDLE) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.CreateDirectoryTransactedA(lpTemplateDirectory, lpNewDirectory, lpSecurityAttributes, hTransaction)
+    Win32cr::LibCBridge.call C.CreateDirectoryTransactedA(lpTemplateDirectory, lpNewDirectory, lpSecurityAttributes, hTransaction), "kernel32.dll"
     {% end %}
   end
 
   def createDirectoryTransactedW(lpTemplateDirectory : Win32cr::Foundation::PWSTR, lpNewDirectory : Win32cr::Foundation::PWSTR, lpSecurityAttributes : Win32cr::Security::SECURITY_ATTRIBUTES*, hTransaction : Win32cr::Foundation::HANDLE) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.CreateDirectoryTransactedW(lpTemplateDirectory, lpNewDirectory, lpSecurityAttributes, hTransaction)
+    Win32cr::LibCBridge.call C.CreateDirectoryTransactedW(lpTemplateDirectory, lpNewDirectory, lpSecurityAttributes, hTransaction), "kernel32.dll"
     {% end %}
   end
 
   def removeDirectoryTransactedA(lpPathName : Win32cr::Foundation::PSTR, hTransaction : Win32cr::Foundation::HANDLE) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.RemoveDirectoryTransactedA(lpPathName, hTransaction)
+    Win32cr::LibCBridge.call C.RemoveDirectoryTransactedA(lpPathName, hTransaction), "kernel32.dll"
     {% end %}
   end
 
   def removeDirectoryTransactedW(lpPathName : Win32cr::Foundation::PWSTR, hTransaction : Win32cr::Foundation::HANDLE) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.RemoveDirectoryTransactedW(lpPathName, hTransaction)
+    Win32cr::LibCBridge.call C.RemoveDirectoryTransactedW(lpPathName, hTransaction), "kernel32.dll"
     {% end %}
   end
 
   def getFullPathNameTransactedA(lpFileName : Win32cr::Foundation::PSTR, nBufferLength : UInt32, lpBuffer : Win32cr::Foundation::PSTR, lpFilePart : Win32cr::Foundation::PSTR*, hTransaction : Win32cr::Foundation::HANDLE) : UInt32
     {% if !flag?(:docs) %}
-    C.GetFullPathNameTransactedA(lpFileName, nBufferLength, lpBuffer, lpFilePart, hTransaction)
+    Win32cr::LibCBridge.call C.GetFullPathNameTransactedA(lpFileName, nBufferLength, lpBuffer, lpFilePart, hTransaction), "kernel32.dll"
     {% end %}
   end
 
   def getFullPathNameTransactedW(lpFileName : Win32cr::Foundation::PWSTR, nBufferLength : UInt32, lpBuffer : Win32cr::Foundation::PWSTR, lpFilePart : Win32cr::Foundation::PWSTR*, hTransaction : Win32cr::Foundation::HANDLE) : UInt32
     {% if !flag?(:docs) %}
-    C.GetFullPathNameTransactedW(lpFileName, nBufferLength, lpBuffer, lpFilePart, hTransaction)
+    Win32cr::LibCBridge.call C.GetFullPathNameTransactedW(lpFileName, nBufferLength, lpBuffer, lpFilePart, hTransaction), "kernel32.dll"
     {% end %}
   end
 
   def defineDosDeviceA(dwFlags : Win32cr::Storage::FileSystem::DEFINE_DOS_DEVICE_FLAGS, lpDeviceName : Win32cr::Foundation::PSTR, lpTargetPath : Win32cr::Foundation::PSTR) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.DefineDosDeviceA(dwFlags, lpDeviceName, lpTargetPath)
+    Win32cr::LibCBridge.call C.DefineDosDeviceA(dwFlags, lpDeviceName, lpTargetPath), "kernel32.dll"
     {% end %}
   end
 
   def queryDosDeviceA(lpDeviceName : Win32cr::Foundation::PSTR, lpTargetPath : Win32cr::Foundation::PSTR, ucchMax : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.QueryDosDeviceA(lpDeviceName, lpTargetPath, ucchMax)
+    Win32cr::LibCBridge.call C.QueryDosDeviceA(lpDeviceName, lpTargetPath, ucchMax), "kernel32.dll"
     {% end %}
   end
 
   def createFileTransactedA(lpFileName : Win32cr::Foundation::PSTR, dwDesiredAccess : UInt32, dwShareMode : Win32cr::Storage::FileSystem::FILE_SHARE_MODE, lpSecurityAttributes : Win32cr::Security::SECURITY_ATTRIBUTES*, dwCreationDisposition : Win32cr::Storage::FileSystem::FILE_CREATION_DISPOSITION, dwFlagsAndAttributes : Win32cr::Storage::FileSystem::FILE_FLAGS_AND_ATTRIBUTES, hTemplateFile : Win32cr::Foundation::HANDLE, hTransaction : Win32cr::Foundation::HANDLE, pusMiniVersion : Win32cr::Storage::FileSystem::TXFS_MINIVERSION*, lpExtendedParameter : Void*) : Win32cr::Foundation::HANDLE
     {% if !flag?(:docs) %}
-    C.CreateFileTransactedA(lpFileName, dwDesiredAccess, dwShareMode, lpSecurityAttributes, dwCreationDisposition, dwFlagsAndAttributes, hTemplateFile, hTransaction, pusMiniVersion, lpExtendedParameter)
+    Win32cr::LibCBridge.call C.CreateFileTransactedA(lpFileName, dwDesiredAccess, dwShareMode, lpSecurityAttributes, dwCreationDisposition, dwFlagsAndAttributes, hTemplateFile, hTransaction, pusMiniVersion, lpExtendedParameter), "kernel32.dll"
     {% end %}
   end
 
   def createFileTransactedW(lpFileName : Win32cr::Foundation::PWSTR, dwDesiredAccess : UInt32, dwShareMode : Win32cr::Storage::FileSystem::FILE_SHARE_MODE, lpSecurityAttributes : Win32cr::Security::SECURITY_ATTRIBUTES*, dwCreationDisposition : Win32cr::Storage::FileSystem::FILE_CREATION_DISPOSITION, dwFlagsAndAttributes : Win32cr::Storage::FileSystem::FILE_FLAGS_AND_ATTRIBUTES, hTemplateFile : Win32cr::Foundation::HANDLE, hTransaction : Win32cr::Foundation::HANDLE, pusMiniVersion : Win32cr::Storage::FileSystem::TXFS_MINIVERSION*, lpExtendedParameter : Void*) : Win32cr::Foundation::HANDLE
     {% if !flag?(:docs) %}
-    C.CreateFileTransactedW(lpFileName, dwDesiredAccess, dwShareMode, lpSecurityAttributes, dwCreationDisposition, dwFlagsAndAttributes, hTemplateFile, hTransaction, pusMiniVersion, lpExtendedParameter)
+    Win32cr::LibCBridge.call C.CreateFileTransactedW(lpFileName, dwDesiredAccess, dwShareMode, lpSecurityAttributes, dwCreationDisposition, dwFlagsAndAttributes, hTemplateFile, hTransaction, pusMiniVersion, lpExtendedParameter), "kernel32.dll"
     {% end %}
   end
 
@@ -6537,133 +6550,133 @@ module Win32cr::Storage::FileSystem
 
   def setFileAttributesTransactedA(lpFileName : Win32cr::Foundation::PSTR, dwFileAttributes : UInt32, hTransaction : Win32cr::Foundation::HANDLE) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetFileAttributesTransactedA(lpFileName, dwFileAttributes, hTransaction)
+    Win32cr::LibCBridge.call C.SetFileAttributesTransactedA(lpFileName, dwFileAttributes, hTransaction), "kernel32.dll"
     {% end %}
   end
 
   def setFileAttributesTransactedW(lpFileName : Win32cr::Foundation::PWSTR, dwFileAttributes : UInt32, hTransaction : Win32cr::Foundation::HANDLE) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetFileAttributesTransactedW(lpFileName, dwFileAttributes, hTransaction)
+    Win32cr::LibCBridge.call C.SetFileAttributesTransactedW(lpFileName, dwFileAttributes, hTransaction), "kernel32.dll"
     {% end %}
   end
 
   def getFileAttributesTransactedA(lpFileName : Win32cr::Foundation::PSTR, fInfoLevelId : Win32cr::Storage::FileSystem::GET_FILEEX_INFO_LEVELS, lpFileInformation : Void*, hTransaction : Win32cr::Foundation::HANDLE) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetFileAttributesTransactedA(lpFileName, fInfoLevelId, lpFileInformation, hTransaction)
+    Win32cr::LibCBridge.call C.GetFileAttributesTransactedA(lpFileName, fInfoLevelId, lpFileInformation, hTransaction), "kernel32.dll"
     {% end %}
   end
 
   def getFileAttributesTransactedW(lpFileName : Win32cr::Foundation::PWSTR, fInfoLevelId : Win32cr::Storage::FileSystem::GET_FILEEX_INFO_LEVELS, lpFileInformation : Void*, hTransaction : Win32cr::Foundation::HANDLE) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetFileAttributesTransactedW(lpFileName, fInfoLevelId, lpFileInformation, hTransaction)
+    Win32cr::LibCBridge.call C.GetFileAttributesTransactedW(lpFileName, fInfoLevelId, lpFileInformation, hTransaction), "kernel32.dll"
     {% end %}
   end
 
   def getCompressedFileSizeTransactedA(lpFileName : Win32cr::Foundation::PSTR, lpFileSizeHigh : UInt32*, hTransaction : Win32cr::Foundation::HANDLE) : UInt32
     {% if !flag?(:docs) %}
-    C.GetCompressedFileSizeTransactedA(lpFileName, lpFileSizeHigh, hTransaction)
+    Win32cr::LibCBridge.call C.GetCompressedFileSizeTransactedA(lpFileName, lpFileSizeHigh, hTransaction), "kernel32.dll"
     {% end %}
   end
 
   def getCompressedFileSizeTransactedW(lpFileName : Win32cr::Foundation::PWSTR, lpFileSizeHigh : UInt32*, hTransaction : Win32cr::Foundation::HANDLE) : UInt32
     {% if !flag?(:docs) %}
-    C.GetCompressedFileSizeTransactedW(lpFileName, lpFileSizeHigh, hTransaction)
+    Win32cr::LibCBridge.call C.GetCompressedFileSizeTransactedW(lpFileName, lpFileSizeHigh, hTransaction), "kernel32.dll"
     {% end %}
   end
 
   def deleteFileTransactedA(lpFileName : Win32cr::Foundation::PSTR, hTransaction : Win32cr::Foundation::HANDLE) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.DeleteFileTransactedA(lpFileName, hTransaction)
+    Win32cr::LibCBridge.call C.DeleteFileTransactedA(lpFileName, hTransaction), "kernel32.dll"
     {% end %}
   end
 
   def deleteFileTransactedW(lpFileName : Win32cr::Foundation::PWSTR, hTransaction : Win32cr::Foundation::HANDLE) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.DeleteFileTransactedW(lpFileName, hTransaction)
+    Win32cr::LibCBridge.call C.DeleteFileTransactedW(lpFileName, hTransaction), "kernel32.dll"
     {% end %}
   end
 
   def checkNameLegalDOS8Dot3A(lpName : Win32cr::Foundation::PSTR, lpOemName : Win32cr::Foundation::PSTR, oem_name_size : UInt32, pbNameContainsSpaces : Win32cr::Foundation::BOOL*, pbNameLegal : Win32cr::Foundation::BOOL*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.CheckNameLegalDOS8Dot3A(lpName, lpOemName, oem_name_size, pbNameContainsSpaces, pbNameLegal)
+    Win32cr::LibCBridge.call C.CheckNameLegalDOS8Dot3A(lpName, lpOemName, oem_name_size, pbNameContainsSpaces, pbNameLegal), "kernel32.dll"
     {% end %}
   end
 
   def checkNameLegalDOS8Dot3W(lpName : Win32cr::Foundation::PWSTR, lpOemName : Win32cr::Foundation::PSTR, oem_name_size : UInt32, pbNameContainsSpaces : Win32cr::Foundation::BOOL*, pbNameLegal : Win32cr::Foundation::BOOL*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.CheckNameLegalDOS8Dot3W(lpName, lpOemName, oem_name_size, pbNameContainsSpaces, pbNameLegal)
+    Win32cr::LibCBridge.call C.CheckNameLegalDOS8Dot3W(lpName, lpOemName, oem_name_size, pbNameContainsSpaces, pbNameLegal), "kernel32.dll"
     {% end %}
   end
 
   def findFirstFileTransactedA(lpFileName : Win32cr::Foundation::PSTR, fInfoLevelId : Win32cr::Storage::FileSystem::FINDEX_INFO_LEVELS, lpFindFileData : Void*, fSearchOp : Win32cr::Storage::FileSystem::FINDEX_SEARCH_OPS, lpSearchFilter : Void*, dwAdditionalFlags : UInt32, hTransaction : Win32cr::Foundation::HANDLE) : Win32cr::Foundation::HANDLE
     {% if !flag?(:docs) %}
-    C.FindFirstFileTransactedA(lpFileName, fInfoLevelId, lpFindFileData, fSearchOp, lpSearchFilter, dwAdditionalFlags, hTransaction)
+    Win32cr::LibCBridge.call C.FindFirstFileTransactedA(lpFileName, fInfoLevelId, lpFindFileData, fSearchOp, lpSearchFilter, dwAdditionalFlags, hTransaction), "kernel32.dll"
     {% end %}
   end
 
   def findFirstFileTransactedW(lpFileName : Win32cr::Foundation::PWSTR, fInfoLevelId : Win32cr::Storage::FileSystem::FINDEX_INFO_LEVELS, lpFindFileData : Void*, fSearchOp : Win32cr::Storage::FileSystem::FINDEX_SEARCH_OPS, lpSearchFilter : Void*, dwAdditionalFlags : UInt32, hTransaction : Win32cr::Foundation::HANDLE) : Win32cr::Foundation::HANDLE
     {% if !flag?(:docs) %}
-    C.FindFirstFileTransactedW(lpFileName, fInfoLevelId, lpFindFileData, fSearchOp, lpSearchFilter, dwAdditionalFlags, hTransaction)
+    Win32cr::LibCBridge.call C.FindFirstFileTransactedW(lpFileName, fInfoLevelId, lpFindFileData, fSearchOp, lpSearchFilter, dwAdditionalFlags, hTransaction), "kernel32.dll"
     {% end %}
   end
 
   def copyFileA(lpExistingFileName : Win32cr::Foundation::PSTR, lpNewFileName : Win32cr::Foundation::PSTR, bFailIfExists : Win32cr::Foundation::BOOL) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.CopyFileA(lpExistingFileName, lpNewFileName, bFailIfExists)
+    Win32cr::LibCBridge.call C.CopyFileA(lpExistingFileName, lpNewFileName, bFailIfExists), "kernel32.dll"
     {% end %}
   end
 
   def copyFileW(lpExistingFileName : Win32cr::Foundation::PWSTR, lpNewFileName : Win32cr::Foundation::PWSTR, bFailIfExists : Win32cr::Foundation::BOOL) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.CopyFileW(lpExistingFileName, lpNewFileName, bFailIfExists)
+    Win32cr::LibCBridge.call C.CopyFileW(lpExistingFileName, lpNewFileName, bFailIfExists), "kernel32.dll"
     {% end %}
   end
 
   def copyFileExA(lpExistingFileName : Win32cr::Foundation::PSTR, lpNewFileName : Win32cr::Foundation::PSTR, lpProgressRoutine : Win32cr::Storage::FileSystem::LPPROGRESS_ROUTINE, lpData : Void*, pbCancel : Win32cr::Foundation::BOOL*, dwCopyFlags : Win32cr::Storage::FileSystem::COPYFILE_FLAGS) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.CopyFileExA(lpExistingFileName, lpNewFileName, lpProgressRoutine, lpData, pbCancel, dwCopyFlags)
+    Win32cr::LibCBridge.call C.CopyFileExA(lpExistingFileName, lpNewFileName, lpProgressRoutine, lpData, pbCancel, dwCopyFlags), "kernel32.dll"
     {% end %}
   end
 
   def copyFileExW(lpExistingFileName : Win32cr::Foundation::PWSTR, lpNewFileName : Win32cr::Foundation::PWSTR, lpProgressRoutine : Win32cr::Storage::FileSystem::LPPROGRESS_ROUTINE, lpData : Void*, pbCancel : Win32cr::Foundation::BOOL*, dwCopyFlags : Win32cr::Storage::FileSystem::COPYFILE_FLAGS) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.CopyFileExW(lpExistingFileName, lpNewFileName, lpProgressRoutine, lpData, pbCancel, dwCopyFlags)
+    Win32cr::LibCBridge.call C.CopyFileExW(lpExistingFileName, lpNewFileName, lpProgressRoutine, lpData, pbCancel, dwCopyFlags), "kernel32.dll"
     {% end %}
   end
 
   def copyFileTransactedA(lpExistingFileName : Win32cr::Foundation::PSTR, lpNewFileName : Win32cr::Foundation::PSTR, lpProgressRoutine : Win32cr::Storage::FileSystem::LPPROGRESS_ROUTINE, lpData : Void*, pbCancel : Win32cr::Foundation::BOOL*, dwCopyFlags : UInt32, hTransaction : Win32cr::Foundation::HANDLE) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.CopyFileTransactedA(lpExistingFileName, lpNewFileName, lpProgressRoutine, lpData, pbCancel, dwCopyFlags, hTransaction)
+    Win32cr::LibCBridge.call C.CopyFileTransactedA(lpExistingFileName, lpNewFileName, lpProgressRoutine, lpData, pbCancel, dwCopyFlags, hTransaction), "kernel32.dll"
     {% end %}
   end
 
   def copyFileTransactedW(lpExistingFileName : Win32cr::Foundation::PWSTR, lpNewFileName : Win32cr::Foundation::PWSTR, lpProgressRoutine : Win32cr::Storage::FileSystem::LPPROGRESS_ROUTINE, lpData : Void*, pbCancel : Win32cr::Foundation::BOOL*, dwCopyFlags : UInt32, hTransaction : Win32cr::Foundation::HANDLE) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.CopyFileTransactedW(lpExistingFileName, lpNewFileName, lpProgressRoutine, lpData, pbCancel, dwCopyFlags, hTransaction)
+    Win32cr::LibCBridge.call C.CopyFileTransactedW(lpExistingFileName, lpNewFileName, lpProgressRoutine, lpData, pbCancel, dwCopyFlags, hTransaction), "kernel32.dll"
     {% end %}
   end
 
   def copyFile2(pwszExistingFileName : Win32cr::Foundation::PWSTR, pwszNewFileName : Win32cr::Foundation::PWSTR, pExtendedParameters : Win32cr::Storage::FileSystem::COPYFILE2_EXTENDED_PARAMETERS*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.CopyFile2(pwszExistingFileName, pwszNewFileName, pExtendedParameters)
+    Win32cr::LibCBridge.call C.CopyFile2(pwszExistingFileName, pwszNewFileName, pExtendedParameters), "kernel32.dll"
     {% end %}
   end
 
   def moveFileA(lpExistingFileName : Win32cr::Foundation::PSTR, lpNewFileName : Win32cr::Foundation::PSTR) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.MoveFileA(lpExistingFileName, lpNewFileName)
+    Win32cr::LibCBridge.call C.MoveFileA(lpExistingFileName, lpNewFileName), "kernel32.dll"
     {% end %}
   end
 
   def moveFileW(lpExistingFileName : Win32cr::Foundation::PWSTR, lpNewFileName : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.MoveFileW(lpExistingFileName, lpNewFileName)
+    Win32cr::LibCBridge.call C.MoveFileW(lpExistingFileName, lpNewFileName), "kernel32.dll"
     {% end %}
   end
 
   def moveFileExA(lpExistingFileName : Win32cr::Foundation::PSTR, lpNewFileName : Win32cr::Foundation::PSTR, dwFlags : Win32cr::Storage::FileSystem::MOVE_FILE_FLAGS) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.MoveFileExA(lpExistingFileName, lpNewFileName, dwFlags)
+    Win32cr::LibCBridge.call C.MoveFileExA(lpExistingFileName, lpNewFileName, dwFlags), "kernel32.dll"
     {% end %}
   end
 
@@ -6676,43 +6689,43 @@ module Win32cr::Storage::FileSystem
 
   def moveFileWithProgressA(lpExistingFileName : Win32cr::Foundation::PSTR, lpNewFileName : Win32cr::Foundation::PSTR, lpProgressRoutine : Win32cr::Storage::FileSystem::LPPROGRESS_ROUTINE, lpData : Void*, dwFlags : Win32cr::Storage::FileSystem::MOVE_FILE_FLAGS) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.MoveFileWithProgressA(lpExistingFileName, lpNewFileName, lpProgressRoutine, lpData, dwFlags)
+    Win32cr::LibCBridge.call C.MoveFileWithProgressA(lpExistingFileName, lpNewFileName, lpProgressRoutine, lpData, dwFlags), "kernel32.dll"
     {% end %}
   end
 
   def moveFileWithProgressW(lpExistingFileName : Win32cr::Foundation::PWSTR, lpNewFileName : Win32cr::Foundation::PWSTR, lpProgressRoutine : Win32cr::Storage::FileSystem::LPPROGRESS_ROUTINE, lpData : Void*, dwFlags : Win32cr::Storage::FileSystem::MOVE_FILE_FLAGS) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.MoveFileWithProgressW(lpExistingFileName, lpNewFileName, lpProgressRoutine, lpData, dwFlags)
+    Win32cr::LibCBridge.call C.MoveFileWithProgressW(lpExistingFileName, lpNewFileName, lpProgressRoutine, lpData, dwFlags), "kernel32.dll"
     {% end %}
   end
 
   def moveFileTransactedA(lpExistingFileName : Win32cr::Foundation::PSTR, lpNewFileName : Win32cr::Foundation::PSTR, lpProgressRoutine : Win32cr::Storage::FileSystem::LPPROGRESS_ROUTINE, lpData : Void*, dwFlags : Win32cr::Storage::FileSystem::MOVE_FILE_FLAGS, hTransaction : Win32cr::Foundation::HANDLE) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.MoveFileTransactedA(lpExistingFileName, lpNewFileName, lpProgressRoutine, lpData, dwFlags, hTransaction)
+    Win32cr::LibCBridge.call C.MoveFileTransactedA(lpExistingFileName, lpNewFileName, lpProgressRoutine, lpData, dwFlags, hTransaction), "kernel32.dll"
     {% end %}
   end
 
   def moveFileTransactedW(lpExistingFileName : Win32cr::Foundation::PWSTR, lpNewFileName : Win32cr::Foundation::PWSTR, lpProgressRoutine : Win32cr::Storage::FileSystem::LPPROGRESS_ROUTINE, lpData : Void*, dwFlags : Win32cr::Storage::FileSystem::MOVE_FILE_FLAGS, hTransaction : Win32cr::Foundation::HANDLE) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.MoveFileTransactedW(lpExistingFileName, lpNewFileName, lpProgressRoutine, lpData, dwFlags, hTransaction)
+    Win32cr::LibCBridge.call C.MoveFileTransactedW(lpExistingFileName, lpNewFileName, lpProgressRoutine, lpData, dwFlags, hTransaction), "kernel32.dll"
     {% end %}
   end
 
   def replaceFileA(lpReplacedFileName : Win32cr::Foundation::PSTR, lpReplacementFileName : Win32cr::Foundation::PSTR, lpBackupFileName : Win32cr::Foundation::PSTR, dwReplaceFlags : Win32cr::Storage::FileSystem::REPLACE_FILE_FLAGS, lpExclude : Void*, lpReserved : Void*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.ReplaceFileA(lpReplacedFileName, lpReplacementFileName, lpBackupFileName, dwReplaceFlags, lpExclude, lpReserved)
+    Win32cr::LibCBridge.call C.ReplaceFileA(lpReplacedFileName, lpReplacementFileName, lpBackupFileName, dwReplaceFlags, lpExclude, lpReserved), "kernel32.dll"
     {% end %}
   end
 
   def replaceFileW(lpReplacedFileName : Win32cr::Foundation::PWSTR, lpReplacementFileName : Win32cr::Foundation::PWSTR, lpBackupFileName : Win32cr::Foundation::PWSTR, dwReplaceFlags : Win32cr::Storage::FileSystem::REPLACE_FILE_FLAGS, lpExclude : Void*, lpReserved : Void*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.ReplaceFileW(lpReplacedFileName, lpReplacementFileName, lpBackupFileName, dwReplaceFlags, lpExclude, lpReserved)
+    Win32cr::LibCBridge.call C.ReplaceFileW(lpReplacedFileName, lpReplacementFileName, lpBackupFileName, dwReplaceFlags, lpExclude, lpReserved), "kernel32.dll"
     {% end %}
   end
 
   def createHardLinkA(lpFileName : Win32cr::Foundation::PSTR, lpExistingFileName : Win32cr::Foundation::PSTR, lpSecurityAttributes : Win32cr::Security::SECURITY_ATTRIBUTES*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.CreateHardLinkA(lpFileName, lpExistingFileName, lpSecurityAttributes)
+    Win32cr::LibCBridge.call C.CreateHardLinkA(lpFileName, lpExistingFileName, lpSecurityAttributes), "kernel32.dll"
     {% end %}
   end
 
@@ -6725,139 +6738,139 @@ module Win32cr::Storage::FileSystem
 
   def createHardLinkTransactedA(lpFileName : Win32cr::Foundation::PSTR, lpExistingFileName : Win32cr::Foundation::PSTR, lpSecurityAttributes : Win32cr::Security::SECURITY_ATTRIBUTES*, hTransaction : Win32cr::Foundation::HANDLE) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.CreateHardLinkTransactedA(lpFileName, lpExistingFileName, lpSecurityAttributes, hTransaction)
+    Win32cr::LibCBridge.call C.CreateHardLinkTransactedA(lpFileName, lpExistingFileName, lpSecurityAttributes, hTransaction), "kernel32.dll"
     {% end %}
   end
 
   def createHardLinkTransactedW(lpFileName : Win32cr::Foundation::PWSTR, lpExistingFileName : Win32cr::Foundation::PWSTR, lpSecurityAttributes : Win32cr::Security::SECURITY_ATTRIBUTES*, hTransaction : Win32cr::Foundation::HANDLE) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.CreateHardLinkTransactedW(lpFileName, lpExistingFileName, lpSecurityAttributes, hTransaction)
+    Win32cr::LibCBridge.call C.CreateHardLinkTransactedW(lpFileName, lpExistingFileName, lpSecurityAttributes, hTransaction), "kernel32.dll"
     {% end %}
   end
 
   def findFirstStreamTransactedW(lpFileName : Win32cr::Foundation::PWSTR, info_level : Win32cr::Storage::FileSystem::STREAM_INFO_LEVELS, lpFindStreamData : Void*, dwFlags : UInt32, hTransaction : Win32cr::Foundation::HANDLE) : Win32cr::Foundation::HANDLE
     {% if !flag?(:docs) %}
-    C.FindFirstStreamTransactedW(lpFileName, info_level, lpFindStreamData, dwFlags, hTransaction)
+    Win32cr::LibCBridge.call C.FindFirstStreamTransactedW(lpFileName, info_level, lpFindStreamData, dwFlags, hTransaction), "kernel32.dll"
     {% end %}
   end
 
   def findFirstFileNameTransactedW(lpFileName : Win32cr::Foundation::PWSTR, dwFlags : UInt32, string_length : UInt32*, link_name : Win32cr::Foundation::PWSTR, hTransaction : Win32cr::Foundation::HANDLE) : Win32cr::Foundation::HANDLE
     {% if !flag?(:docs) %}
-    C.FindFirstFileNameTransactedW(lpFileName, dwFlags, string_length, link_name, hTransaction)
+    Win32cr::LibCBridge.call C.FindFirstFileNameTransactedW(lpFileName, dwFlags, string_length, link_name, hTransaction), "kernel32.dll"
     {% end %}
   end
 
   def setVolumeLabelA(lpRootPathName : Win32cr::Foundation::PSTR, lpVolumeName : Win32cr::Foundation::PSTR) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetVolumeLabelA(lpRootPathName, lpVolumeName)
+    Win32cr::LibCBridge.call C.SetVolumeLabelA(lpRootPathName, lpVolumeName), "kernel32.dll"
     {% end %}
   end
 
   def setVolumeLabelW(lpRootPathName : Win32cr::Foundation::PWSTR, lpVolumeName : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetVolumeLabelW(lpRootPathName, lpVolumeName)
+    Win32cr::LibCBridge.call C.SetVolumeLabelW(lpRootPathName, lpVolumeName), "kernel32.dll"
     {% end %}
   end
 
   def setFileBandwidthReservation(hFile : Win32cr::Foundation::HANDLE, nPeriodMilliseconds : UInt32, nBytesPerPeriod : UInt32, bDiscardable : Win32cr::Foundation::BOOL, lpTransferSize : UInt32*, lpNumOutstandingRequests : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetFileBandwidthReservation(hFile, nPeriodMilliseconds, nBytesPerPeriod, bDiscardable, lpTransferSize, lpNumOutstandingRequests)
+    Win32cr::LibCBridge.call C.SetFileBandwidthReservation(hFile, nPeriodMilliseconds, nBytesPerPeriod, bDiscardable, lpTransferSize, lpNumOutstandingRequests), "kernel32.dll"
     {% end %}
   end
 
   def getFileBandwidthReservation(hFile : Win32cr::Foundation::HANDLE, lpPeriodMilliseconds : UInt32*, lpBytesPerPeriod : UInt32*, pDiscardable : Win32cr::Foundation::BOOL*, lpTransferSize : UInt32*, lpNumOutstandingRequests : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetFileBandwidthReservation(hFile, lpPeriodMilliseconds, lpBytesPerPeriod, pDiscardable, lpTransferSize, lpNumOutstandingRequests)
+    Win32cr::LibCBridge.call C.GetFileBandwidthReservation(hFile, lpPeriodMilliseconds, lpBytesPerPeriod, pDiscardable, lpTransferSize, lpNumOutstandingRequests), "kernel32.dll"
     {% end %}
   end
 
   def readDirectoryChangesW(hDirectory : Win32cr::Foundation::HANDLE, lpBuffer : Void*, nBufferLength : UInt32, bWatchSubtree : Win32cr::Foundation::BOOL, dwNotifyFilter : Win32cr::Storage::FileSystem::FILE_NOTIFY_CHANGE, lpBytesReturned : UInt32*, lpOverlapped : Win32cr::System::IO::OVERLAPPED*, lpCompletionRoutine : Win32cr::System::IO::LPOVERLAPPED_COMPLETION_ROUTINE) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.ReadDirectoryChangesW(hDirectory, lpBuffer, nBufferLength, bWatchSubtree, dwNotifyFilter, lpBytesReturned, lpOverlapped, lpCompletionRoutine)
+    Win32cr::LibCBridge.call C.ReadDirectoryChangesW(hDirectory, lpBuffer, nBufferLength, bWatchSubtree, dwNotifyFilter, lpBytesReturned, lpOverlapped, lpCompletionRoutine), "kernel32.dll"
     {% end %}
   end
 
   def readDirectoryChangesExW(hDirectory : Win32cr::Foundation::HANDLE, lpBuffer : Void*, nBufferLength : UInt32, bWatchSubtree : Win32cr::Foundation::BOOL, dwNotifyFilter : Win32cr::Storage::FileSystem::FILE_NOTIFY_CHANGE, lpBytesReturned : UInt32*, lpOverlapped : Win32cr::System::IO::OVERLAPPED*, lpCompletionRoutine : Win32cr::System::IO::LPOVERLAPPED_COMPLETION_ROUTINE, read_directory_notify_information_class : Win32cr::Storage::FileSystem::READ_DIRECTORY_NOTIFY_INFORMATION_CLASS) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.ReadDirectoryChangesExW(hDirectory, lpBuffer, nBufferLength, bWatchSubtree, dwNotifyFilter, lpBytesReturned, lpOverlapped, lpCompletionRoutine, read_directory_notify_information_class)
+    Win32cr::LibCBridge.call C.ReadDirectoryChangesExW(hDirectory, lpBuffer, nBufferLength, bWatchSubtree, dwNotifyFilter, lpBytesReturned, lpOverlapped, lpCompletionRoutine, read_directory_notify_information_class), "kernel32.dll"
     {% end %}
   end
 
   def findFirstVolumeA(lpszVolumeName : Win32cr::Foundation::PSTR, cchBufferLength : UInt32) : Win32cr::Foundation::HANDLE
     {% if !flag?(:docs) %}
-    C.FindFirstVolumeA(lpszVolumeName, cchBufferLength)
+    Win32cr::LibCBridge.call C.FindFirstVolumeA(lpszVolumeName, cchBufferLength), "kernel32.dll"
     {% end %}
   end
 
   def findNextVolumeA(hFindVolume : Win32cr::Foundation::HANDLE, lpszVolumeName : Win32cr::Foundation::PSTR, cchBufferLength : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.FindNextVolumeA(hFindVolume, lpszVolumeName, cchBufferLength)
+    Win32cr::LibCBridge.call C.FindNextVolumeA(hFindVolume, lpszVolumeName, cchBufferLength), "kernel32.dll"
     {% end %}
   end
 
   def findFirstVolumeMountPointA(lpszRootPathName : Win32cr::Foundation::PSTR, lpszVolumeMountPoint : Win32cr::Foundation::PSTR, cchBufferLength : UInt32) : Win32cr::Foundation::HANDLE
     {% if !flag?(:docs) %}
-    C.FindFirstVolumeMountPointA(lpszRootPathName, lpszVolumeMountPoint, cchBufferLength)
+    Win32cr::LibCBridge.call C.FindFirstVolumeMountPointA(lpszRootPathName, lpszVolumeMountPoint, cchBufferLength), "kernel32.dll"
     {% end %}
   end
 
   def findFirstVolumeMountPointW(lpszRootPathName : Win32cr::Foundation::PWSTR, lpszVolumeMountPoint : Win32cr::Foundation::PWSTR, cchBufferLength : UInt32) : Win32cr::Foundation::HANDLE
     {% if !flag?(:docs) %}
-    C.FindFirstVolumeMountPointW(lpszRootPathName, lpszVolumeMountPoint, cchBufferLength)
+    Win32cr::LibCBridge.call C.FindFirstVolumeMountPointW(lpszRootPathName, lpszVolumeMountPoint, cchBufferLength), "kernel32.dll"
     {% end %}
   end
 
   def findNextVolumeMountPointA(hFindVolumeMountPoint : Win32cr::Foundation::HANDLE, lpszVolumeMountPoint : Win32cr::Foundation::PSTR, cchBufferLength : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.FindNextVolumeMountPointA(hFindVolumeMountPoint, lpszVolumeMountPoint, cchBufferLength)
+    Win32cr::LibCBridge.call C.FindNextVolumeMountPointA(hFindVolumeMountPoint, lpszVolumeMountPoint, cchBufferLength), "kernel32.dll"
     {% end %}
   end
 
   def findNextVolumeMountPointW(hFindVolumeMountPoint : Win32cr::Foundation::HANDLE, lpszVolumeMountPoint : Win32cr::Foundation::PWSTR, cchBufferLength : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.FindNextVolumeMountPointW(hFindVolumeMountPoint, lpszVolumeMountPoint, cchBufferLength)
+    Win32cr::LibCBridge.call C.FindNextVolumeMountPointW(hFindVolumeMountPoint, lpszVolumeMountPoint, cchBufferLength), "kernel32.dll"
     {% end %}
   end
 
   def findVolumeMountPointClose(hFindVolumeMountPoint : Win32cr::Foundation::HANDLE) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.FindVolumeMountPointClose(hFindVolumeMountPoint)
+    Win32cr::LibCBridge.call C.FindVolumeMountPointClose(hFindVolumeMountPoint), "kernel32.dll"
     {% end %}
   end
 
   def setVolumeMountPointA(lpszVolumeMountPoint : Win32cr::Foundation::PSTR, lpszVolumeName : Win32cr::Foundation::PSTR) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetVolumeMountPointA(lpszVolumeMountPoint, lpszVolumeName)
+    Win32cr::LibCBridge.call C.SetVolumeMountPointA(lpszVolumeMountPoint, lpszVolumeName), "kernel32.dll"
     {% end %}
   end
 
   def setVolumeMountPointW(lpszVolumeMountPoint : Win32cr::Foundation::PWSTR, lpszVolumeName : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetVolumeMountPointW(lpszVolumeMountPoint, lpszVolumeName)
+    Win32cr::LibCBridge.call C.SetVolumeMountPointW(lpszVolumeMountPoint, lpszVolumeName), "kernel32.dll"
     {% end %}
   end
 
   def deleteVolumeMountPointA(lpszVolumeMountPoint : Win32cr::Foundation::PSTR) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.DeleteVolumeMountPointA(lpszVolumeMountPoint)
+    Win32cr::LibCBridge.call C.DeleteVolumeMountPointA(lpszVolumeMountPoint), "kernel32.dll"
     {% end %}
   end
 
   def getVolumeNameForVolumeMountPointA(lpszVolumeMountPoint : Win32cr::Foundation::PSTR, lpszVolumeName : Win32cr::Foundation::PSTR, cchBufferLength : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetVolumeNameForVolumeMountPointA(lpszVolumeMountPoint, lpszVolumeName, cchBufferLength)
+    Win32cr::LibCBridge.call C.GetVolumeNameForVolumeMountPointA(lpszVolumeMountPoint, lpszVolumeName, cchBufferLength), "kernel32.dll"
     {% end %}
   end
 
   def getVolumePathNameA(lpszFileName : Win32cr::Foundation::PSTR, lpszVolumePathName : Win32cr::Foundation::PSTR, cchBufferLength : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetVolumePathNameA(lpszFileName, lpszVolumePathName, cchBufferLength)
+    Win32cr::LibCBridge.call C.GetVolumePathNameA(lpszFileName, lpszVolumePathName, cchBufferLength), "kernel32.dll"
     {% end %}
   end
 
   def getVolumePathNamesForVolumeNameA(lpszVolumeName : Win32cr::Foundation::PSTR, lpszVolumePathNames : Win32cr::Foundation::PSTR, cchBufferLength : UInt32, lpcchReturnLength : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetVolumePathNamesForVolumeNameA(lpszVolumeName, lpszVolumePathNames, cchBufferLength, lpcchReturnLength)
+    Win32cr::LibCBridge.call C.GetVolumePathNamesForVolumeNameA(lpszVolumeName, lpszVolumePathNames, cchBufferLength, lpcchReturnLength), "kernel32.dll"
     {% end %}
   end
 
@@ -6870,19 +6883,19 @@ module Win32cr::Storage::FileSystem
 
   def getFileInformationByName(file_name : Win32cr::Foundation::PWSTR, file_information_class : Win32cr::Storage::FileSystem::FILE_INFO_BY_NAME_CLASS, file_info_buffer : Void*, file_info_buffer_size : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetFileInformationByName(file_name, file_information_class, file_info_buffer, file_info_buffer_size)
+    Win32cr::LibCBridge.call C.GetFileInformationByName(file_name, file_information_class, file_info_buffer, file_info_buffer_size), "kernel32.dll"
     {% end %}
   end
 
   def openFileById(hVolumeHint : Win32cr::Foundation::HANDLE, lpFileId : Win32cr::Storage::FileSystem::FILE_ID_DESCRIPTOR*, dwDesiredAccess : UInt32, dwShareMode : Win32cr::Storage::FileSystem::FILE_SHARE_MODE, lpSecurityAttributes : Win32cr::Security::SECURITY_ATTRIBUTES*, dwFlagsAndAttributes : Win32cr::Storage::FileSystem::FILE_FLAGS_AND_ATTRIBUTES) : Win32cr::Foundation::HANDLE
     {% if !flag?(:docs) %}
-    C.OpenFileById(hVolumeHint, lpFileId, dwDesiredAccess, dwShareMode, lpSecurityAttributes, dwFlagsAndAttributes)
+    Win32cr::LibCBridge.call C.OpenFileById(hVolumeHint, lpFileId, dwDesiredAccess, dwShareMode, lpSecurityAttributes, dwFlagsAndAttributes), "kernel32.dll"
     {% end %}
   end
 
   def createSymbolicLinkA(lpSymlinkFileName : Win32cr::Foundation::PSTR, lpTargetFileName : Win32cr::Foundation::PSTR, dwFlags : Win32cr::Storage::FileSystem::SYMBOLIC_LINK_FLAGS) : Win32cr::Foundation::BOOLEAN
     {% if !flag?(:docs) %}
-    C.CreateSymbolicLinkA(lpSymlinkFileName, lpTargetFileName, dwFlags)
+    Win32cr::LibCBridge.call C.CreateSymbolicLinkA(lpSymlinkFileName, lpTargetFileName, dwFlags), "kernel32.dll"
     {% end %}
   end
 
@@ -6895,13 +6908,13 @@ module Win32cr::Storage::FileSystem
 
   def createSymbolicLinkTransactedA(lpSymlinkFileName : Win32cr::Foundation::PSTR, lpTargetFileName : Win32cr::Foundation::PSTR, dwFlags : Win32cr::Storage::FileSystem::SYMBOLIC_LINK_FLAGS, hTransaction : Win32cr::Foundation::HANDLE) : Win32cr::Foundation::BOOLEAN
     {% if !flag?(:docs) %}
-    C.CreateSymbolicLinkTransactedA(lpSymlinkFileName, lpTargetFileName, dwFlags, hTransaction)
+    Win32cr::LibCBridge.call C.CreateSymbolicLinkTransactedA(lpSymlinkFileName, lpTargetFileName, dwFlags, hTransaction), "kernel32.dll"
     {% end %}
   end
 
   def createSymbolicLinkTransactedW(lpSymlinkFileName : Win32cr::Foundation::PWSTR, lpTargetFileName : Win32cr::Foundation::PWSTR, dwFlags : Win32cr::Storage::FileSystem::SYMBOLIC_LINK_FLAGS, hTransaction : Win32cr::Foundation::HANDLE) : Win32cr::Foundation::BOOLEAN
     {% if !flag?(:docs) %}
-    C.CreateSymbolicLinkTransactedW(lpSymlinkFileName, lpTargetFileName, dwFlags, hTransaction)
+    Win32cr::LibCBridge.call C.CreateSymbolicLinkTransactedW(lpSymlinkFileName, lpTargetFileName, dwFlags, hTransaction), "kernel32.dll"
     {% end %}
   end
 
@@ -6909,6 +6922,7 @@ module Win32cr::Storage::FileSystem
   @[Link("version")]
   @[Link("clfsw32")]
   @[Link("advapi32")]
+  @[Link("lz32")]
   @[Link("wofutil")]
   @[Link("txfw32")]
   @[Link("ktmw32")]
@@ -7257,38 +7271,27 @@ module Win32cr::Storage::FileSystem
     # :nodoc:
     fun DeleteFile2W(lpFileName : Win32cr::Foundation::PWSTR, flags : UInt32) : Win32cr::Foundation::BOOL
 
-    # :nodoc:
-    fun CopyFileFromAppW(lpExistingFileName : Win32cr::Foundation::PWSTR, lpNewFileName : Win32cr::Foundation::PWSTR, bFailIfExists : Win32cr::Foundation::BOOL) : Win32cr::Foundation::BOOL
+    # CopyFileFromAppW is loaded from api-ms-win-core-file-fromapp-l1-1-0.dll at runtime; there is no import library for it.
 
-    # :nodoc:
-    fun CreateDirectoryFromAppW(lpPathName : Win32cr::Foundation::PWSTR, lpSecurityAttributes : Win32cr::Security::SECURITY_ATTRIBUTES*) : Win32cr::Foundation::BOOL
+    # CreateDirectoryFromAppW is loaded from api-ms-win-core-file-fromapp-l1-1-0.dll at runtime; there is no import library for it.
 
-    # :nodoc:
-    fun CreateFileFromAppW(lpFileName : Win32cr::Foundation::PWSTR, dwDesiredAccess : UInt32, dwShareMode : UInt32, lpSecurityAttributes : Win32cr::Security::SECURITY_ATTRIBUTES*, dwCreationDisposition : UInt32, dwFlagsAndAttributes : UInt32, hTemplateFile : Win32cr::Foundation::HANDLE) : Win32cr::Foundation::HANDLE
+    # CreateFileFromAppW is loaded from api-ms-win-core-file-fromapp-l1-1-0.dll at runtime; there is no import library for it.
 
-    # :nodoc:
-    fun CreateFile2FromAppW(lpFileName : Win32cr::Foundation::PWSTR, dwDesiredAccess : UInt32, dwShareMode : UInt32, dwCreationDisposition : UInt32, pCreateExParams : Win32cr::Storage::FileSystem::CREATEFILE2_EXTENDED_PARAMETERS*) : Win32cr::Foundation::HANDLE
+    # CreateFile2FromAppW is loaded from api-ms-win-core-file-fromapp-l1-1-0.dll at runtime; there is no import library for it.
 
-    # :nodoc:
-    fun DeleteFileFromAppW(lpFileName : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::BOOL
+    # DeleteFileFromAppW is loaded from api-ms-win-core-file-fromapp-l1-1-0.dll at runtime; there is no import library for it.
 
-    # :nodoc:
-    fun FindFirstFileExFromAppW(lpFileName : Win32cr::Foundation::PWSTR, fInfoLevelId : Win32cr::Storage::FileSystem::FINDEX_INFO_LEVELS, lpFindFileData : Void*, fSearchOp : Win32cr::Storage::FileSystem::FINDEX_SEARCH_OPS, lpSearchFilter : Void*, dwAdditionalFlags : UInt32) : Win32cr::Foundation::HANDLE
+    # FindFirstFileExFromAppW is loaded from api-ms-win-core-file-fromapp-l1-1-0.dll at runtime; there is no import library for it.
 
-    # :nodoc:
-    fun GetFileAttributesExFromAppW(lpFileName : Win32cr::Foundation::PWSTR, fInfoLevelId : Win32cr::Storage::FileSystem::GET_FILEEX_INFO_LEVELS, lpFileInformation : Void*) : Win32cr::Foundation::BOOL
+    # GetFileAttributesExFromAppW is loaded from api-ms-win-core-file-fromapp-l1-1-0.dll at runtime; there is no import library for it.
 
-    # :nodoc:
-    fun MoveFileFromAppW(lpExistingFileName : Win32cr::Foundation::PWSTR, lpNewFileName : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::BOOL
+    # MoveFileFromAppW is loaded from api-ms-win-core-file-fromapp-l1-1-0.dll at runtime; there is no import library for it.
 
-    # :nodoc:
-    fun RemoveDirectoryFromAppW(lpPathName : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::BOOL
+    # RemoveDirectoryFromAppW is loaded from api-ms-win-core-file-fromapp-l1-1-0.dll at runtime; there is no import library for it.
 
-    # :nodoc:
-    fun ReplaceFileFromAppW(lpReplacedFileName : Win32cr::Foundation::PWSTR, lpReplacementFileName : Win32cr::Foundation::PWSTR, lpBackupFileName : Win32cr::Foundation::PWSTR, dwReplaceFlags : UInt32, lpExclude : Void*, lpReserved : Void*) : Win32cr::Foundation::BOOL
+    # ReplaceFileFromAppW is loaded from api-ms-win-core-file-fromapp-l1-1-0.dll at runtime; there is no import library for it.
 
-    # :nodoc:
-    fun SetFileAttributesFromAppW(lpFileName : Win32cr::Foundation::PWSTR, dwFileAttributes : UInt32) : Win32cr::Foundation::BOOL
+    # SetFileAttributesFromAppW is loaded from api-ms-win-core-file-fromapp-l1-1-0.dll at runtime; there is no import library for it.
 
     # :nodoc:
     fun VerFindFileA(uFlags : Win32cr::Storage::FileSystem::VER_FIND_FILE_FLAGS, szFileName : Win32cr::Foundation::PSTR, szWinDir : Win32cr::Foundation::PSTR, szAppDir : Win32cr::Foundation::PSTR, szCurDir : Win32cr::Foundation::PSTR, puCurDirLen : UInt32*, szDestDir : Win32cr::Foundation::PSTR, puDestDirLen : UInt32*) : Win32cr::Storage::FileSystem::VER_FIND_FILE_STATUS
@@ -7314,14 +7317,12 @@ module Win32cr::Storage::FileSystem
     # :nodoc:
     fun GetFileVersionInfoW(lptstrFilename : Win32cr::Foundation::PWSTR, dwHandle : UInt32, dwLen : UInt32, lpData : Void*) : Win32cr::Foundation::BOOL
 
-    # :nodoc:
-    fun GetFileVersionInfoSizeExA(dwFlags : Win32cr::Storage::FileSystem::GET_FILE_VERSION_INFO_FLAGS, lpwstrFilename : Win32cr::Foundation::PSTR, lpdwHandle : UInt32*) : UInt32
+    # GetFileVersionInfoSizeExA is loaded from version.dll at runtime; there is no import library for it.
 
     # :nodoc:
     fun GetFileVersionInfoSizeExW(dwFlags : Win32cr::Storage::FileSystem::GET_FILE_VERSION_INFO_FLAGS, lpwstrFilename : Win32cr::Foundation::PWSTR, lpdwHandle : UInt32*) : UInt32
 
-    # :nodoc:
-    fun GetFileVersionInfoExA(dwFlags : Win32cr::Storage::FileSystem::GET_FILE_VERSION_INFO_FLAGS, lpwstrFilename : Win32cr::Foundation::PSTR, dwHandle : UInt32, dwLen : UInt32, lpData : Void*) : Win32cr::Foundation::BOOL
+    # GetFileVersionInfoExA is loaded from version.dll at runtime; there is no import library for it.
 
     # :nodoc:
     fun GetFileVersionInfoExW(dwFlags : Win32cr::Storage::FileSystem::GET_FILE_VERSION_INFO_FLAGS, lpwstrFilename : Win32cr::Foundation::PWSTR, dwHandle : UInt32, dwLen : UInt32, lpData : Void*) : Win32cr::Foundation::BOOL

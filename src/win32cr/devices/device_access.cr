@@ -1,5 +1,6 @@
 require "./../system/com.cr"
 require "./../foundation.cr"
+require "./../libc_bridge.cr"
 
 module Win32cr::Devices::DeviceAccess
   extend self
@@ -165,7 +166,7 @@ module Win32cr::Devices::DeviceAccess
 
   def createDeviceAccessInstance(deviceInterfacePath : Win32cr::Foundation::PWSTR, desiredAccess : UInt32, createAsync : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.CreateDeviceAccessInstance(deviceInterfacePath, desiredAccess, createAsync)
+    Win32cr::LibCBridge.call C.CreateDeviceAccessInstance(deviceInterfacePath, desiredAccess, createAsync), "deviceaccess.dll"
     {% end %}
   end
 

@@ -1,4 +1,5 @@
 require "./../foundation.cr"
+require "./../libc_bridge.cr"
 
 module Win32cr::System::CorrelationVector
   extend self
@@ -19,25 +20,25 @@ module Win32cr::System::CorrelationVector
 
   def rtlInitializeCorrelationVector(correlation_vector : Win32cr::System::CorrelationVector::CORRELATION_VECTOR*, version : Int32, guid : LibC::GUID*) : UInt32
     {% if !flag?(:docs) %}
-    C.RtlInitializeCorrelationVector(correlation_vector, version, guid)
+    Win32cr::LibCBridge.call C.RtlInitializeCorrelationVector(correlation_vector, version, guid), "ntdll.dll"
     {% end %}
   end
 
   def rtlIncrementCorrelationVector(correlation_vector : Win32cr::System::CorrelationVector::CORRELATION_VECTOR*) : UInt32
     {% if !flag?(:docs) %}
-    C.RtlIncrementCorrelationVector(correlation_vector)
+    Win32cr::LibCBridge.call C.RtlIncrementCorrelationVector(correlation_vector), "ntdll.dll"
     {% end %}
   end
 
   def rtlExtendCorrelationVector(correlation_vector : Win32cr::System::CorrelationVector::CORRELATION_VECTOR*) : UInt32
     {% if !flag?(:docs) %}
-    C.RtlExtendCorrelationVector(correlation_vector)
+    Win32cr::LibCBridge.call C.RtlExtendCorrelationVector(correlation_vector), "ntdll.dll"
     {% end %}
   end
 
   def rtlValidateCorrelationVector(vector : Win32cr::System::CorrelationVector::CORRELATION_VECTOR*) : UInt32
     {% if !flag?(:docs) %}
-    C.RtlValidateCorrelationVector(vector)
+    Win32cr::LibCBridge.call C.RtlValidateCorrelationVector(vector), "ntdll.dll"
     {% end %}
   end
 

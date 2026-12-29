@@ -1,4 +1,5 @@
 require "./../foundation.cr"
+require "./../libc_bridge.cr"
 
 module Win32cr::System::Mapi
   extend self
@@ -182,7 +183,7 @@ module Win32cr::System::Mapi
 
   def mAPIFreeBuffer(pv : Void*) : UInt32
     {% if !flag?(:docs) %}
-    C.MAPIFreeBuffer(pv)
+    Win32cr::LibCBridge.call C.MAPIFreeBuffer(pv), "mapi32.dll"
     {% end %}
   end
 

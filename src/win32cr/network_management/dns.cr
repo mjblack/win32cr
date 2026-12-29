@@ -1,4 +1,5 @@
 require "./../foundation.cr"
+require "./../libc_bridge.cr"
 
 module Win32cr::NetworkManagement::Dns
   extend self
@@ -1789,391 +1790,391 @@ module Win32cr::NetworkManagement::Dns
 
   def dnsQueryConfig(config : Win32cr::NetworkManagement::Dns::DNS_CONFIG_TYPE, flag : UInt32, pwsAdapterName : Win32cr::Foundation::PWSTR, pReserved : Void*, pBuffer : Void*, pBufLen : UInt32*) : Int32
     {% if !flag?(:docs) %}
-    C.DnsQueryConfig(config, flag, pwsAdapterName, pReserved, pBuffer, pBufLen)
+    Win32cr::LibCBridge.call C.DnsQueryConfig(config, flag, pwsAdapterName, pReserved, pBuffer, pBufLen), "dnsapi.dll"
     {% end %}
   end
 
   def dnsRecordCopyEx(pRecord : Win32cr::NetworkManagement::Dns::DNS_RECORDA*, char_set_in : Win32cr::NetworkManagement::Dns::DNS_CHARSET, char_set_out : Win32cr::NetworkManagement::Dns::DNS_CHARSET) : Win32cr::NetworkManagement::Dns::DNS_RECORDA*
     {% if !flag?(:docs) %}
-    C.DnsRecordCopyEx(pRecord, char_set_in, char_set_out)
+    Win32cr::LibCBridge.call C.DnsRecordCopyEx(pRecord, char_set_in, char_set_out), "dnsapi.dll"
     {% end %}
   end
 
   def dnsRecordSetCopyEx(pRecordSet : Win32cr::NetworkManagement::Dns::DNS_RECORDA*, char_set_in : Win32cr::NetworkManagement::Dns::DNS_CHARSET, char_set_out : Win32cr::NetworkManagement::Dns::DNS_CHARSET) : Win32cr::NetworkManagement::Dns::DNS_RECORDA*
     {% if !flag?(:docs) %}
-    C.DnsRecordSetCopyEx(pRecordSet, char_set_in, char_set_out)
+    Win32cr::LibCBridge.call C.DnsRecordSetCopyEx(pRecordSet, char_set_in, char_set_out), "dnsapi.dll"
     {% end %}
   end
 
   def dnsRecordCompare(pRecord1 : Win32cr::NetworkManagement::Dns::DNS_RECORDA*, pRecord2 : Win32cr::NetworkManagement::Dns::DNS_RECORDA*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.DnsRecordCompare(pRecord1, pRecord2)
+    Win32cr::LibCBridge.call C.DnsRecordCompare(pRecord1, pRecord2), "dnsapi.dll"
     {% end %}
   end
 
   def dnsRecordSetCompare(pRR1 : Win32cr::NetworkManagement::Dns::DNS_RECORDA*, pRR2 : Win32cr::NetworkManagement::Dns::DNS_RECORDA*, ppDiff1 : Win32cr::NetworkManagement::Dns::DNS_RECORDA**, ppDiff2 : Win32cr::NetworkManagement::Dns::DNS_RECORDA**) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.DnsRecordSetCompare(pRR1, pRR2, ppDiff1, ppDiff2)
+    Win32cr::LibCBridge.call C.DnsRecordSetCompare(pRR1, pRR2, ppDiff1, ppDiff2), "dnsapi.dll"
     {% end %}
   end
 
   def dnsRecordSetDetach(pRecordList : Win32cr::NetworkManagement::Dns::DNS_RECORDA*) : Win32cr::NetworkManagement::Dns::DNS_RECORDA*
     {% if !flag?(:docs) %}
-    C.DnsRecordSetDetach(pRecordList)
+    Win32cr::LibCBridge.call C.DnsRecordSetDetach(pRecordList), "dnsapi.dll"
     {% end %}
   end
 
   def dnsFree(pData : Void*, free_type : Win32cr::NetworkManagement::Dns::DNS_FREE_TYPE) : Void
     {% if !flag?(:docs) %}
-    C.DnsFree(pData, free_type)
+    Win32cr::LibCBridge.call C.DnsFree(pData, free_type), "dnsapi.dll"
     {% end %}
   end
 
   def dnsIsFlatRecord(pRecord : Win32cr::NetworkManagement::Dns::DNS_RECORDA*, ullFlags : UInt64, pfFlat : Win32cr::Foundation::BOOL*) : Int32
     {% if !flag?(:docs) %}
-    C.DnsIsFlatRecord(pRecord, ullFlags, pfFlat)
+    Win32cr::LibCBridge.call C.DnsIsFlatRecord(pRecord, ullFlags, pfFlat), "dnsapi.dll"
     {% end %}
   end
 
   def dnsQueryA(pszName : Win32cr::Foundation::PSTR, wType : UInt16, options : Win32cr::NetworkManagement::Dns::DNS_QUERY_OPTIONS, pExtra : Void*, ppQueryResults : Win32cr::NetworkManagement::Dns::DNS_RECORDA**, pReserved : Void**) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.DnsQuery_A(pszName, wType, options, pExtra, ppQueryResults, pReserved)
+    Win32cr::LibCBridge.call C.DnsQuery_A(pszName, wType, options, pExtra, ppQueryResults, pReserved), "dnsapi.dll"
     {% end %}
   end
 
   def dnsQueryUTF8(pszName : Win32cr::Foundation::PSTR, wType : UInt16, options : Win32cr::NetworkManagement::Dns::DNS_QUERY_OPTIONS, pExtra : Void*, ppQueryResults : Win32cr::NetworkManagement::Dns::DNS_RECORDA**, pReserved : Void**) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.DnsQuery_UTF8(pszName, wType, options, pExtra, ppQueryResults, pReserved)
+    Win32cr::LibCBridge.call C.DnsQuery_UTF8(pszName, wType, options, pExtra, ppQueryResults, pReserved), "dnsapi.dll"
     {% end %}
   end
 
   def dnsQueryW(pszName : Win32cr::Foundation::PWSTR, wType : UInt16, options : Win32cr::NetworkManagement::Dns::DNS_QUERY_OPTIONS, pExtra : Void*, ppQueryResults : Win32cr::NetworkManagement::Dns::DNS_RECORDA**, pReserved : Void**) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.DnsQuery_W(pszName, wType, options, pExtra, ppQueryResults, pReserved)
+    Win32cr::LibCBridge.call C.DnsQuery_W(pszName, wType, options, pExtra, ppQueryResults, pReserved), "dnsapi.dll"
     {% end %}
   end
 
   def dnsFreeCustomServers(pcServers : UInt32*, ppServers : Win32cr::NetworkManagement::Dns::DNS_CUSTOM_SERVER**) : Void
     {% if !flag?(:docs) %}
-    C.DnsFreeCustomServers(pcServers, ppServers)
+    Win32cr::LibCBridge.call C.DnsFreeCustomServers(pcServers, ppServers), "dnsapi.dll"
     {% end %}
   end
 
   def dnsGetApplicationSettings(pcServers : UInt32*, ppDefaultServers : Win32cr::NetworkManagement::Dns::DNS_CUSTOM_SERVER**, pSettings : Win32cr::NetworkManagement::Dns::DNS_APPLICATION_SETTINGS*) : UInt32
     {% if !flag?(:docs) %}
-    C.DnsGetApplicationSettings(pcServers, ppDefaultServers, pSettings)
+    Win32cr::LibCBridge.call C.DnsGetApplicationSettings(pcServers, ppDefaultServers, pSettings), "dnsapi.dll"
     {% end %}
   end
 
   def dnsSetApplicationSettings(cServers : UInt32, pServers : Win32cr::NetworkManagement::Dns::DNS_CUSTOM_SERVER*, pSettings : Win32cr::NetworkManagement::Dns::DNS_APPLICATION_SETTINGS*) : UInt32
     {% if !flag?(:docs) %}
-    C.DnsSetApplicationSettings(cServers, pServers, pSettings)
+    Win32cr::LibCBridge.call C.DnsSetApplicationSettings(cServers, pServers, pSettings), "dnsapi.dll"
     {% end %}
   end
 
   def dnsQueryEx(pQueryRequest : Win32cr::NetworkManagement::Dns::DNS_QUERY_REQUEST*, pQueryResults : Win32cr::NetworkManagement::Dns::DNS_QUERY_RESULT*, pCancelHandle : Win32cr::NetworkManagement::Dns::DNS_QUERY_CANCEL*) : Int32
     {% if !flag?(:docs) %}
-    C.DnsQueryEx(pQueryRequest, pQueryResults, pCancelHandle)
+    Win32cr::LibCBridge.call C.DnsQueryEx(pQueryRequest, pQueryResults, pCancelHandle), "dnsapi.dll"
     {% end %}
   end
 
   def dnsCancelQuery(pCancelHandle : Win32cr::NetworkManagement::Dns::DNS_QUERY_CANCEL*) : Int32
     {% if !flag?(:docs) %}
-    C.DnsCancelQuery(pCancelHandle)
+    Win32cr::LibCBridge.call C.DnsCancelQuery(pCancelHandle), "dnsapi.dll"
     {% end %}
   end
 
   def dnsQueryRawResultFree(queryResults : Win32cr::NetworkManagement::Dns::DNS_QUERY_RAW_RESULT*) : Void
     {% if !flag?(:docs) %}
-    C.DnsQueryRawResultFree(queryResults)
+    Win32cr::LibCBridge.call C.DnsQueryRawResultFree(queryResults), "dnsapi.dll"
     {% end %}
   end
 
   def dnsQueryRaw(queryRequest : Win32cr::NetworkManagement::Dns::DNS_QUERY_RAW_REQUEST*, cancelHandle : Win32cr::NetworkManagement::Dns::DNS_QUERY_RAW_CANCEL*) : Int32
     {% if !flag?(:docs) %}
-    C.DnsQueryRaw(queryRequest, cancelHandle)
+    Win32cr::LibCBridge.call C.DnsQueryRaw(queryRequest, cancelHandle), "dnsapi.dll"
     {% end %}
   end
 
   def dnsCancelQueryRaw(cancelHandle : Win32cr::NetworkManagement::Dns::DNS_QUERY_RAW_CANCEL*) : Int32
     {% if !flag?(:docs) %}
-    C.DnsCancelQueryRaw(cancelHandle)
+    Win32cr::LibCBridge.call C.DnsCancelQueryRaw(cancelHandle), "dnsapi.dll"
     {% end %}
   end
 
   def dnsAcquireContextHandleW(credential_flags : UInt32, credentials : Void*, pContext : Win32cr::Foundation::HANDLE*) : Int32
     {% if !flag?(:docs) %}
-    C.DnsAcquireContextHandle_W(credential_flags, credentials, pContext)
+    Win32cr::LibCBridge.call C.DnsAcquireContextHandle_W(credential_flags, credentials, pContext), "dnsapi.dll"
     {% end %}
   end
 
   def dnsAcquireContextHandleA(credential_flags : UInt32, credentials : Void*, pContext : Win32cr::Foundation::HANDLE*) : Int32
     {% if !flag?(:docs) %}
-    C.DnsAcquireContextHandle_A(credential_flags, credentials, pContext)
+    Win32cr::LibCBridge.call C.DnsAcquireContextHandle_A(credential_flags, credentials, pContext), "dnsapi.dll"
     {% end %}
   end
 
   def dnsReleaseContextHandle(hContext : Win32cr::Foundation::HANDLE) : Void
     {% if !flag?(:docs) %}
-    C.DnsReleaseContextHandle(hContext)
+    Win32cr::LibCBridge.call C.DnsReleaseContextHandle(hContext), "dnsapi.dll"
     {% end %}
   end
 
   def dnsModifyRecordsInSetW(pAddRecords : Win32cr::NetworkManagement::Dns::DNS_RECORDA*, pDeleteRecords : Win32cr::NetworkManagement::Dns::DNS_RECORDA*, options : UInt32, hCredentials : Win32cr::Foundation::HANDLE, pExtraList : Void*, pReserved : Void*) : Int32
     {% if !flag?(:docs) %}
-    C.DnsModifyRecordsInSet_W(pAddRecords, pDeleteRecords, options, hCredentials, pExtraList, pReserved)
+    Win32cr::LibCBridge.call C.DnsModifyRecordsInSet_W(pAddRecords, pDeleteRecords, options, hCredentials, pExtraList, pReserved), "dnsapi.dll"
     {% end %}
   end
 
   def dnsModifyRecordsInSetA(pAddRecords : Win32cr::NetworkManagement::Dns::DNS_RECORDA*, pDeleteRecords : Win32cr::NetworkManagement::Dns::DNS_RECORDA*, options : UInt32, hCredentials : Win32cr::Foundation::HANDLE, pExtraList : Void*, pReserved : Void*) : Int32
     {% if !flag?(:docs) %}
-    C.DnsModifyRecordsInSet_A(pAddRecords, pDeleteRecords, options, hCredentials, pExtraList, pReserved)
+    Win32cr::LibCBridge.call C.DnsModifyRecordsInSet_A(pAddRecords, pDeleteRecords, options, hCredentials, pExtraList, pReserved), "dnsapi.dll"
     {% end %}
   end
 
   def dnsModifyRecordsInSetUTF8(pAddRecords : Win32cr::NetworkManagement::Dns::DNS_RECORDA*, pDeleteRecords : Win32cr::NetworkManagement::Dns::DNS_RECORDA*, options : UInt32, hCredentials : Win32cr::Foundation::HANDLE, pExtraList : Void*, pReserved : Void*) : Int32
     {% if !flag?(:docs) %}
-    C.DnsModifyRecordsInSet_UTF8(pAddRecords, pDeleteRecords, options, hCredentials, pExtraList, pReserved)
+    Win32cr::LibCBridge.call C.DnsModifyRecordsInSet_UTF8(pAddRecords, pDeleteRecords, options, hCredentials, pExtraList, pReserved), "dnsapi.dll"
     {% end %}
   end
 
   def dnsReplaceRecordSetW(pReplaceSet : Win32cr::NetworkManagement::Dns::DNS_RECORDA*, options : UInt32, hContext : Win32cr::Foundation::HANDLE, pExtraInfo : Void*, pReserved : Void*) : Int32
     {% if !flag?(:docs) %}
-    C.DnsReplaceRecordSetW(pReplaceSet, options, hContext, pExtraInfo, pReserved)
+    Win32cr::LibCBridge.call C.DnsReplaceRecordSetW(pReplaceSet, options, hContext, pExtraInfo, pReserved), "dnsapi.dll"
     {% end %}
   end
 
   def dnsReplaceRecordSetA(pReplaceSet : Win32cr::NetworkManagement::Dns::DNS_RECORDA*, options : UInt32, hContext : Win32cr::Foundation::HANDLE, pExtraInfo : Void*, pReserved : Void*) : Int32
     {% if !flag?(:docs) %}
-    C.DnsReplaceRecordSetA(pReplaceSet, options, hContext, pExtraInfo, pReserved)
+    Win32cr::LibCBridge.call C.DnsReplaceRecordSetA(pReplaceSet, options, hContext, pExtraInfo, pReserved), "dnsapi.dll"
     {% end %}
   end
 
   def dnsReplaceRecordSetUTF8(pReplaceSet : Win32cr::NetworkManagement::Dns::DNS_RECORDA*, options : UInt32, hContext : Win32cr::Foundation::HANDLE, pExtraInfo : Void*, pReserved : Void*) : Int32
     {% if !flag?(:docs) %}
-    C.DnsReplaceRecordSetUTF8(pReplaceSet, options, hContext, pExtraInfo, pReserved)
+    Win32cr::LibCBridge.call C.DnsReplaceRecordSetUTF8(pReplaceSet, options, hContext, pExtraInfo, pReserved), "dnsapi.dll"
     {% end %}
   end
 
   def dnsValidateNameW(pszName : Win32cr::Foundation::PWSTR, format : Win32cr::NetworkManagement::Dns::DNS_NAME_FORMAT) : Int32
     {% if !flag?(:docs) %}
-    C.DnsValidateName_W(pszName, format)
+    Win32cr::LibCBridge.call C.DnsValidateName_W(pszName, format), "dnsapi.dll"
     {% end %}
   end
 
   def dnsValidateNameA(pszName : Win32cr::Foundation::PSTR, format : Win32cr::NetworkManagement::Dns::DNS_NAME_FORMAT) : Int32
     {% if !flag?(:docs) %}
-    C.DnsValidateName_A(pszName, format)
+    Win32cr::LibCBridge.call C.DnsValidateName_A(pszName, format), "dnsapi.dll"
     {% end %}
   end
 
   def dnsValidateNameUTF8(pszName : Win32cr::Foundation::PSTR, format : Win32cr::NetworkManagement::Dns::DNS_NAME_FORMAT) : Int32
     {% if !flag?(:docs) %}
-    C.DnsValidateName_UTF8(pszName, format)
+    Win32cr::LibCBridge.call C.DnsValidateName_UTF8(pszName, format), "dnsapi.dll"
     {% end %}
   end
 
   def dnsNameCompareA(pName1 : Win32cr::Foundation::PSTR, pName2 : Win32cr::Foundation::PSTR) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.DnsNameCompare_A(pName1, pName2)
+    Win32cr::LibCBridge.call C.DnsNameCompare_A(pName1, pName2), "dnsapi.dll"
     {% end %}
   end
 
   def dnsNameCompareW(pName1 : Win32cr::Foundation::PWSTR, pName2 : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.DnsNameCompare_W(pName1, pName2)
+    Win32cr::LibCBridge.call C.DnsNameCompare_W(pName1, pName2), "dnsapi.dll"
     {% end %}
   end
 
   def dnsWriteQuestionToBufferW(pDnsBuffer : Win32cr::NetworkManagement::Dns::DNS_MESSAGE_BUFFER*, pdwBufferSize : UInt32*, pszName : Win32cr::Foundation::PWSTR, wType : UInt16, xid : UInt16, fRecursionDesired : Win32cr::Foundation::BOOL) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.DnsWriteQuestionToBuffer_W(pDnsBuffer, pdwBufferSize, pszName, wType, xid, fRecursionDesired)
+    Win32cr::LibCBridge.call C.DnsWriteQuestionToBuffer_W(pDnsBuffer, pdwBufferSize, pszName, wType, xid, fRecursionDesired), "dnsapi.dll"
     {% end %}
   end
 
   def dnsWriteQuestionToBufferUTF8(pDnsBuffer : Win32cr::NetworkManagement::Dns::DNS_MESSAGE_BUFFER*, pdwBufferSize : UInt32*, pszName : Win32cr::Foundation::PSTR, wType : UInt16, xid : UInt16, fRecursionDesired : Win32cr::Foundation::BOOL) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.DnsWriteQuestionToBuffer_UTF8(pDnsBuffer, pdwBufferSize, pszName, wType, xid, fRecursionDesired)
+    Win32cr::LibCBridge.call C.DnsWriteQuestionToBuffer_UTF8(pDnsBuffer, pdwBufferSize, pszName, wType, xid, fRecursionDesired), "dnsapi.dll"
     {% end %}
   end
 
   def dnsExtractRecordsFromMessageW(pDnsBuffer : Win32cr::NetworkManagement::Dns::DNS_MESSAGE_BUFFER*, wMessageLength : UInt16, ppRecord : Win32cr::NetworkManagement::Dns::DNS_RECORDA**) : Int32
     {% if !flag?(:docs) %}
-    C.DnsExtractRecordsFromMessage_W(pDnsBuffer, wMessageLength, ppRecord)
+    Win32cr::LibCBridge.call C.DnsExtractRecordsFromMessage_W(pDnsBuffer, wMessageLength, ppRecord), "dnsapi.dll"
     {% end %}
   end
 
   def dnsExtractRecordsFromMessageUTF8(pDnsBuffer : Win32cr::NetworkManagement::Dns::DNS_MESSAGE_BUFFER*, wMessageLength : UInt16, ppRecord : Win32cr::NetworkManagement::Dns::DNS_RECORDA**) : Int32
     {% if !flag?(:docs) %}
-    C.DnsExtractRecordsFromMessage_UTF8(pDnsBuffer, wMessageLength, ppRecord)
+    Win32cr::LibCBridge.call C.DnsExtractRecordsFromMessage_UTF8(pDnsBuffer, wMessageLength, ppRecord), "dnsapi.dll"
     {% end %}
   end
 
   def dnsGetProxyInformation(hostName : Win32cr::Foundation::PWSTR, proxyInformation : Win32cr::NetworkManagement::Dns::DNS_PROXY_INFORMATION*, defaultProxyInformation : Win32cr::NetworkManagement::Dns::DNS_PROXY_INFORMATION*, completionRoutine : Win32cr::NetworkManagement::Dns::DNS_PROXY_COMPLETION_ROUTINE, completionContext : Void*) : UInt32
     {% if !flag?(:docs) %}
-    C.DnsGetProxyInformation(hostName, proxyInformation, defaultProxyInformation, completionRoutine, completionContext)
+    Win32cr::LibCBridge.call C.DnsGetProxyInformation(hostName, proxyInformation, defaultProxyInformation, completionRoutine, completionContext), "dnsapi.dll"
     {% end %}
   end
 
   def dnsFreeProxyName(proxyName : Win32cr::Foundation::PWSTR) : Void
     {% if !flag?(:docs) %}
-    C.DnsFreeProxyName(proxyName)
+    Win32cr::LibCBridge.call C.DnsFreeProxyName(proxyName), "dnsapi.dll"
     {% end %}
   end
 
   def dnsConnectionGetProxyInfoForHostUrl(pwszHostUrl : Win32cr::Foundation::PWSTR, pSelectionContext : UInt8*, dwSelectionContextLength : UInt32, dwExplicitInterfaceIndex : UInt32, pProxyInfoEx : Win32cr::NetworkManagement::Dns::DNS_CONNECTION_PROXY_INFO_EX*) : UInt32
     {% if !flag?(:docs) %}
-    C.DnsConnectionGetProxyInfoForHostUrl(pwszHostUrl, pSelectionContext, dwSelectionContextLength, dwExplicitInterfaceIndex, pProxyInfoEx)
+    Win32cr::LibCBridge.call C.DnsConnectionGetProxyInfoForHostUrl(pwszHostUrl, pSelectionContext, dwSelectionContextLength, dwExplicitInterfaceIndex, pProxyInfoEx), "dnsapi.dll"
     {% end %}
   end
 
   def dnsConnectionGetProxyInfoForHostUrlEx(pwszHostUrl : Win32cr::Foundation::PWSTR, pSelectionContext : UInt8*, dwSelectionContextLength : UInt32, dwExplicitInterfaceIndex : UInt32, pwszConnectionName : Win32cr::Foundation::PWSTR, pProxyInfoEx : Win32cr::NetworkManagement::Dns::DNS_CONNECTION_PROXY_INFO_EX*) : UInt32
     {% if !flag?(:docs) %}
-    C.DnsConnectionGetProxyInfoForHostUrlEx(pwszHostUrl, pSelectionContext, dwSelectionContextLength, dwExplicitInterfaceIndex, pwszConnectionName, pProxyInfoEx)
+    Win32cr::LibCBridge.call C.DnsConnectionGetProxyInfoForHostUrlEx(pwszHostUrl, pSelectionContext, dwSelectionContextLength, dwExplicitInterfaceIndex, pwszConnectionName, pProxyInfoEx), "dnsapi.dll"
     {% end %}
   end
 
   def dnsConnectionFreeProxyInfoEx(pProxyInfoEx : Win32cr::NetworkManagement::Dns::DNS_CONNECTION_PROXY_INFO_EX*) : Void
     {% if !flag?(:docs) %}
-    C.DnsConnectionFreeProxyInfoEx(pProxyInfoEx)
+    Win32cr::LibCBridge.call C.DnsConnectionFreeProxyInfoEx(pProxyInfoEx), "dnsapi.dll"
     {% end %}
   end
 
   def dnsConnectionGetProxyInfo(pwszConnectionName : Win32cr::Foundation::PWSTR, type__ : Win32cr::NetworkManagement::Dns::DNS_CONNECTION_PROXY_TYPE, pProxyInfo : Win32cr::NetworkManagement::Dns::DNS_CONNECTION_PROXY_INFO*) : UInt32
     {% if !flag?(:docs) %}
-    C.DnsConnectionGetProxyInfo(pwszConnectionName, type__, pProxyInfo)
+    Win32cr::LibCBridge.call C.DnsConnectionGetProxyInfo(pwszConnectionName, type__, pProxyInfo), "dnsapi.dll"
     {% end %}
   end
 
   def dnsConnectionFreeProxyInfo(pProxyInfo : Win32cr::NetworkManagement::Dns::DNS_CONNECTION_PROXY_INFO*) : Void
     {% if !flag?(:docs) %}
-    C.DnsConnectionFreeProxyInfo(pProxyInfo)
+    Win32cr::LibCBridge.call C.DnsConnectionFreeProxyInfo(pProxyInfo), "dnsapi.dll"
     {% end %}
   end
 
   def dnsConnectionSetProxyInfo(pwszConnectionName : Win32cr::Foundation::PWSTR, type__ : Win32cr::NetworkManagement::Dns::DNS_CONNECTION_PROXY_TYPE, pProxyInfo : Win32cr::NetworkManagement::Dns::DNS_CONNECTION_PROXY_INFO*) : UInt32
     {% if !flag?(:docs) %}
-    C.DnsConnectionSetProxyInfo(pwszConnectionName, type__, pProxyInfo)
+    Win32cr::LibCBridge.call C.DnsConnectionSetProxyInfo(pwszConnectionName, type__, pProxyInfo), "dnsapi.dll"
     {% end %}
   end
 
   def dnsConnectionDeleteProxyInfo(pwszConnectionName : Win32cr::Foundation::PWSTR, type__ : Win32cr::NetworkManagement::Dns::DNS_CONNECTION_PROXY_TYPE) : UInt32
     {% if !flag?(:docs) %}
-    C.DnsConnectionDeleteProxyInfo(pwszConnectionName, type__)
+    Win32cr::LibCBridge.call C.DnsConnectionDeleteProxyInfo(pwszConnectionName, type__), "dnsapi.dll"
     {% end %}
   end
 
   def dnsConnectionGetProxyList(pwszConnectionName : Win32cr::Foundation::PWSTR, pProxyList : Win32cr::NetworkManagement::Dns::DNS_CONNECTION_PROXY_LIST*) : UInt32
     {% if !flag?(:docs) %}
-    C.DnsConnectionGetProxyList(pwszConnectionName, pProxyList)
+    Win32cr::LibCBridge.call C.DnsConnectionGetProxyList(pwszConnectionName, pProxyList), "dnsapi.dll"
     {% end %}
   end
 
   def dnsConnectionFreeProxyList(pProxyList : Win32cr::NetworkManagement::Dns::DNS_CONNECTION_PROXY_LIST*) : Void
     {% if !flag?(:docs) %}
-    C.DnsConnectionFreeProxyList(pProxyList)
+    Win32cr::LibCBridge.call C.DnsConnectionFreeProxyList(pProxyList), "dnsapi.dll"
     {% end %}
   end
 
   def dnsConnectionGetNameList(pNameList : Win32cr::NetworkManagement::Dns::DNS_CONNECTION_NAME_LIST*) : UInt32
     {% if !flag?(:docs) %}
-    C.DnsConnectionGetNameList(pNameList)
+    Win32cr::LibCBridge.call C.DnsConnectionGetNameList(pNameList), "dnsapi.dll"
     {% end %}
   end
 
   def dnsConnectionFreeNameList(pNameList : Win32cr::NetworkManagement::Dns::DNS_CONNECTION_NAME_LIST*) : Void
     {% if !flag?(:docs) %}
-    C.DnsConnectionFreeNameList(pNameList)
+    Win32cr::LibCBridge.call C.DnsConnectionFreeNameList(pNameList), "dnsapi.dll"
     {% end %}
   end
 
   def dnsConnectionUpdateIfIndexTable(pConnectionIfIndexEntries : Win32cr::NetworkManagement::Dns::DNS_CONNECTION_IFINDEX_LIST*) : UInt32
     {% if !flag?(:docs) %}
-    C.DnsConnectionUpdateIfIndexTable(pConnectionIfIndexEntries)
+    Win32cr::LibCBridge.call C.DnsConnectionUpdateIfIndexTable(pConnectionIfIndexEntries), "dnsapi.dll"
     {% end %}
   end
 
   def dnsConnectionSetPolicyEntries(policy_entry_tag : Win32cr::NetworkManagement::Dns::DNS_CONNECTION_POLICY_TAG, pPolicyEntryList : Win32cr::NetworkManagement::Dns::DNS_CONNECTION_POLICY_ENTRY_LIST*) : UInt32
     {% if !flag?(:docs) %}
-    C.DnsConnectionSetPolicyEntries(policy_entry_tag, pPolicyEntryList)
+    Win32cr::LibCBridge.call C.DnsConnectionSetPolicyEntries(policy_entry_tag, pPolicyEntryList), "dnsapi.dll"
     {% end %}
   end
 
   def dnsConnectionDeletePolicyEntries(policy_entry_tag : Win32cr::NetworkManagement::Dns::DNS_CONNECTION_POLICY_TAG) : UInt32
     {% if !flag?(:docs) %}
-    C.DnsConnectionDeletePolicyEntries(policy_entry_tag)
+    Win32cr::LibCBridge.call C.DnsConnectionDeletePolicyEntries(policy_entry_tag), "dnsapi.dll"
     {% end %}
   end
 
   def dnsServiceConstructInstance(pServiceName : Win32cr::Foundation::PWSTR, pHostName : Win32cr::Foundation::PWSTR, pIp4 : UInt32*, pIp6 : Win32cr::NetworkManagement::Dns::IP6_ADDRESS*, wPort : UInt16, wPriority : UInt16, wWeight : UInt16, dwPropertiesCount : UInt32, keys : Win32cr::Foundation::PWSTR*, values : Win32cr::Foundation::PWSTR*) : Win32cr::NetworkManagement::Dns::DNS_SERVICE_INSTANCE*
     {% if !flag?(:docs) %}
-    C.DnsServiceConstructInstance(pServiceName, pHostName, pIp4, pIp6, wPort, wPriority, wWeight, dwPropertiesCount, keys, values)
+    Win32cr::LibCBridge.call C.DnsServiceConstructInstance(pServiceName, pHostName, pIp4, pIp6, wPort, wPriority, wWeight, dwPropertiesCount, keys, values), "dnsapi.dll"
     {% end %}
   end
 
   def dnsServiceCopyInstance(pOrig : Win32cr::NetworkManagement::Dns::DNS_SERVICE_INSTANCE*) : Win32cr::NetworkManagement::Dns::DNS_SERVICE_INSTANCE*
     {% if !flag?(:docs) %}
-    C.DnsServiceCopyInstance(pOrig)
+    Win32cr::LibCBridge.call C.DnsServiceCopyInstance(pOrig), "dnsapi.dll"
     {% end %}
   end
 
   def dnsServiceFreeInstance(pInstance : Win32cr::NetworkManagement::Dns::DNS_SERVICE_INSTANCE*) : Void
     {% if !flag?(:docs) %}
-    C.DnsServiceFreeInstance(pInstance)
+    Win32cr::LibCBridge.call C.DnsServiceFreeInstance(pInstance), "dnsapi.dll"
     {% end %}
   end
 
   def dnsServiceBrowse(pRequest : Win32cr::NetworkManagement::Dns::DNS_SERVICE_BROWSE_REQUEST*, pCancel : Win32cr::NetworkManagement::Dns::DNS_SERVICE_CANCEL*) : Int32
     {% if !flag?(:docs) %}
-    C.DnsServiceBrowse(pRequest, pCancel)
+    Win32cr::LibCBridge.call C.DnsServiceBrowse(pRequest, pCancel), "dnsapi.dll"
     {% end %}
   end
 
   def dnsServiceBrowseCancel(pCancelHandle : Win32cr::NetworkManagement::Dns::DNS_SERVICE_CANCEL*) : Int32
     {% if !flag?(:docs) %}
-    C.DnsServiceBrowseCancel(pCancelHandle)
+    Win32cr::LibCBridge.call C.DnsServiceBrowseCancel(pCancelHandle), "dnsapi.dll"
     {% end %}
   end
 
   def dnsServiceResolve(pRequest : Win32cr::NetworkManagement::Dns::DNS_SERVICE_RESOLVE_REQUEST*, pCancel : Win32cr::NetworkManagement::Dns::DNS_SERVICE_CANCEL*) : Int32
     {% if !flag?(:docs) %}
-    C.DnsServiceResolve(pRequest, pCancel)
+    Win32cr::LibCBridge.call C.DnsServiceResolve(pRequest, pCancel), "dnsapi.dll"
     {% end %}
   end
 
   def dnsServiceResolveCancel(pCancelHandle : Win32cr::NetworkManagement::Dns::DNS_SERVICE_CANCEL*) : Int32
     {% if !flag?(:docs) %}
-    C.DnsServiceResolveCancel(pCancelHandle)
+    Win32cr::LibCBridge.call C.DnsServiceResolveCancel(pCancelHandle), "dnsapi.dll"
     {% end %}
   end
 
   def dnsServiceRegister(pRequest : Win32cr::NetworkManagement::Dns::DNS_SERVICE_REGISTER_REQUEST*, pCancel : Win32cr::NetworkManagement::Dns::DNS_SERVICE_CANCEL*) : UInt32
     {% if !flag?(:docs) %}
-    C.DnsServiceRegister(pRequest, pCancel)
+    Win32cr::LibCBridge.call C.DnsServiceRegister(pRequest, pCancel), "dnsapi.dll"
     {% end %}
   end
 
   def dnsServiceDeRegister(pRequest : Win32cr::NetworkManagement::Dns::DNS_SERVICE_REGISTER_REQUEST*, pCancel : Win32cr::NetworkManagement::Dns::DNS_SERVICE_CANCEL*) : UInt32
     {% if !flag?(:docs) %}
-    C.DnsServiceDeRegister(pRequest, pCancel)
+    Win32cr::LibCBridge.call C.DnsServiceDeRegister(pRequest, pCancel), "dnsapi.dll"
     {% end %}
   end
 
   def dnsServiceRegisterCancel(pCancelHandle : Win32cr::NetworkManagement::Dns::DNS_SERVICE_CANCEL*) : UInt32
     {% if !flag?(:docs) %}
-    C.DnsServiceRegisterCancel(pCancelHandle)
+    Win32cr::LibCBridge.call C.DnsServiceRegisterCancel(pCancelHandle), "dnsapi.dll"
     {% end %}
   end
 
   def dnsStartMulticastQuery(pQueryRequest : Win32cr::NetworkManagement::Dns::MDNS_QUERY_REQUEST*, pHandle : Win32cr::NetworkManagement::Dns::MDNS_QUERY_HANDLE*) : Int32
     {% if !flag?(:docs) %}
-    C.DnsStartMulticastQuery(pQueryRequest, pHandle)
+    Win32cr::LibCBridge.call C.DnsStartMulticastQuery(pQueryRequest, pHandle), "dnsapi.dll"
     {% end %}
   end
 
   def dnsStopMulticastQuery(pHandle : Win32cr::NetworkManagement::Dns::MDNS_QUERY_HANDLE*) : Int32
     {% if !flag?(:docs) %}
-    C.DnsStopMulticastQuery(pHandle)
+    Win32cr::LibCBridge.call C.DnsStopMulticastQuery(pHandle), "dnsapi.dll"
     {% end %}
   end
 

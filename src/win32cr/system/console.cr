@@ -460,25 +460,25 @@ module Win32cr::System::Console
 
   def allocConsole : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.AllocConsole
+    Win32cr::LibCBridge.call C.AllocConsole, "kernel32.dll"
     {% end %}
   end
 
   def allocConsoleWithOptions(options : Win32cr::System::Console::ALLOC_CONSOLE_OPTIONS*, result : Win32cr::System::Console::ALLOC_CONSOLE_RESULT*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.AllocConsoleWithOptions(options, result)
+    Win32cr::LibCBridge.call C.AllocConsoleWithOptions(options, result), "kernel32.dll"
     {% end %}
   end
 
   def freeConsole : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.FreeConsole
+    Win32cr::LibCBridge.call C.FreeConsole, "kernel32.dll"
     {% end %}
   end
 
   def attachConsole(dwProcessId : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.AttachConsole(dwProcessId)
+    Win32cr::LibCBridge.call C.AttachConsole(dwProcessId), "kernel32.dll"
     {% end %}
   end
 
@@ -512,37 +512,37 @@ module Win32cr::System::Console
 
   def getNumberOfConsoleInputEvents(hConsoleInput : Win32cr::Foundation::HANDLE, lpNumberOfEvents : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetNumberOfConsoleInputEvents(hConsoleInput, lpNumberOfEvents)
+    Win32cr::LibCBridge.call C.GetNumberOfConsoleInputEvents(hConsoleInput, lpNumberOfEvents), "kernel32.dll"
     {% end %}
   end
 
   def readConsoleInputA(hConsoleInput : Win32cr::Foundation::HANDLE, lpBuffer : Win32cr::System::Console::INPUT_RECORD*, nLength : UInt32, lpNumberOfEventsRead : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.ReadConsoleInputA(hConsoleInput, lpBuffer, nLength, lpNumberOfEventsRead)
+    Win32cr::LibCBridge.call C.ReadConsoleInputA(hConsoleInput, lpBuffer, nLength, lpNumberOfEventsRead), "kernel32.dll"
     {% end %}
   end
 
   def readConsoleInputW(hConsoleInput : Win32cr::Foundation::HANDLE, lpBuffer : Win32cr::System::Console::INPUT_RECORD*, nLength : UInt32, lpNumberOfEventsRead : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.ReadConsoleInputW(hConsoleInput, lpBuffer, nLength, lpNumberOfEventsRead)
+    Win32cr::LibCBridge.call C.ReadConsoleInputW(hConsoleInput, lpBuffer, nLength, lpNumberOfEventsRead), "kernel32.dll"
     {% end %}
   end
 
   def peekConsoleInputA(hConsoleInput : Win32cr::Foundation::HANDLE, lpBuffer : Win32cr::System::Console::INPUT_RECORD*, nLength : UInt32, lpNumberOfEventsRead : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.PeekConsoleInputA(hConsoleInput, lpBuffer, nLength, lpNumberOfEventsRead)
+    Win32cr::LibCBridge.call C.PeekConsoleInputA(hConsoleInput, lpBuffer, nLength, lpNumberOfEventsRead), "kernel32.dll"
     {% end %}
   end
 
   def peekConsoleInputW(hConsoleInput : Win32cr::Foundation::HANDLE, lpBuffer : Win32cr::System::Console::INPUT_RECORD*, nLength : UInt32, lpNumberOfEventsRead : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.PeekConsoleInputW(hConsoleInput, lpBuffer, nLength, lpNumberOfEventsRead)
+    Win32cr::LibCBridge.call C.PeekConsoleInputW(hConsoleInput, lpBuffer, nLength, lpNumberOfEventsRead), "kernel32.dll"
     {% end %}
   end
 
   def readConsoleA(hConsoleInput : Win32cr::Foundation::HANDLE, lpBuffer : Void*, nNumberOfCharsToRead : UInt32, lpNumberOfCharsRead : UInt32*, pInputControl : Win32cr::System::Console::CONSOLE_READCONSOLE_CONTROL*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.ReadConsoleA(hConsoleInput, lpBuffer, nNumberOfCharsToRead, lpNumberOfCharsRead, pInputControl)
+    Win32cr::LibCBridge.call C.ReadConsoleA(hConsoleInput, lpBuffer, nNumberOfCharsToRead, lpNumberOfCharsRead, pInputControl), "kernel32.dll"
     {% end %}
   end
 
@@ -555,13 +555,13 @@ module Win32cr::System::Console
 
   def writeConsoleA(hConsoleOutput : Win32cr::Foundation::HANDLE, lpBuffer : Win32cr::Foundation::PSTR, nNumberOfCharsToWrite : UInt32, lpNumberOfCharsWritten : UInt32*, lpReserved : Void*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.WriteConsoleA(hConsoleOutput, lpBuffer, nNumberOfCharsToWrite, lpNumberOfCharsWritten, lpReserved)
+    Win32cr::LibCBridge.call C.WriteConsoleA(hConsoleOutput, lpBuffer, nNumberOfCharsToWrite, lpNumberOfCharsWritten, lpReserved), "kernel32.dll"
     {% end %}
   end
 
   def writeConsoleW(hConsoleOutput : Win32cr::Foundation::HANDLE, lpBuffer : Win32cr::Foundation::PWSTR, nNumberOfCharsToWrite : UInt32, lpNumberOfCharsWritten : UInt32*, lpReserved : Void*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.WriteConsoleW(hConsoleOutput, lpBuffer, nNumberOfCharsToWrite, lpNumberOfCharsWritten, lpReserved)
+    Win32cr::LibCBridge.call C.WriteConsoleW(hConsoleOutput, lpBuffer, nNumberOfCharsToWrite, lpNumberOfCharsWritten, lpReserved), "kernel32.dll"
     {% end %}
   end
 
@@ -574,67 +574,67 @@ module Win32cr::System::Console
 
   def createPseudoConsole(size : Win32cr::System::Console::COORD, hInput : Win32cr::Foundation::HANDLE, hOutput : Win32cr::Foundation::HANDLE, dwFlags : UInt32, phPC : Win32cr::System::Console::HPCON*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.CreatePseudoConsole(size, hInput, hOutput, dwFlags, phPC)
+    Win32cr::LibCBridge.call C.CreatePseudoConsole(size, hInput, hOutput, dwFlags, phPC), "kernel32.dll"
     {% end %}
   end
 
   def resizePseudoConsole(hPC : Win32cr::System::Console::HPCON, size : Win32cr::System::Console::COORD) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.ResizePseudoConsole(hPC, size)
+    Win32cr::LibCBridge.call C.ResizePseudoConsole(hPC, size), "kernel32.dll"
     {% end %}
   end
 
   def closePseudoConsole(hPC : Win32cr::System::Console::HPCON) : Void
     {% if !flag?(:docs) %}
-    C.ClosePseudoConsole(hPC)
+    Win32cr::LibCBridge.call C.ClosePseudoConsole(hPC), "kernel32.dll"
     {% end %}
   end
 
   def releasePseudoConsole(hPC : Win32cr::System::Console::HPCON) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.ReleasePseudoConsole(hPC)
+    Win32cr::LibCBridge.call C.ReleasePseudoConsole(hPC), "kernel32.dll"
     {% end %}
   end
 
   def fillConsoleOutputCharacterA(hConsoleOutput : Win32cr::Foundation::HANDLE, cCharacter : Win32cr::Foundation::CHAR, nLength : UInt32, dwWriteCoord : Win32cr::System::Console::COORD, lpNumberOfCharsWritten : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.FillConsoleOutputCharacterA(hConsoleOutput, cCharacter, nLength, dwWriteCoord, lpNumberOfCharsWritten)
+    Win32cr::LibCBridge.call C.FillConsoleOutputCharacterA(hConsoleOutput, cCharacter, nLength, dwWriteCoord, lpNumberOfCharsWritten), "kernel32.dll"
     {% end %}
   end
 
   def fillConsoleOutputCharacterW(hConsoleOutput : Win32cr::Foundation::HANDLE, cCharacter : UInt16, nLength : UInt32, dwWriteCoord : Win32cr::System::Console::COORD, lpNumberOfCharsWritten : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.FillConsoleOutputCharacterW(hConsoleOutput, cCharacter, nLength, dwWriteCoord, lpNumberOfCharsWritten)
+    Win32cr::LibCBridge.call C.FillConsoleOutputCharacterW(hConsoleOutput, cCharacter, nLength, dwWriteCoord, lpNumberOfCharsWritten), "kernel32.dll"
     {% end %}
   end
 
   def fillConsoleOutputAttribute(hConsoleOutput : Win32cr::Foundation::HANDLE, wAttribute : UInt16, nLength : UInt32, dwWriteCoord : Win32cr::System::Console::COORD, lpNumberOfAttrsWritten : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.FillConsoleOutputAttribute(hConsoleOutput, wAttribute, nLength, dwWriteCoord, lpNumberOfAttrsWritten)
+    Win32cr::LibCBridge.call C.FillConsoleOutputAttribute(hConsoleOutput, wAttribute, nLength, dwWriteCoord, lpNumberOfAttrsWritten), "kernel32.dll"
     {% end %}
   end
 
   def generateConsoleCtrlEvent(dwCtrlEvent : UInt32, dwProcessGroupId : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GenerateConsoleCtrlEvent(dwCtrlEvent, dwProcessGroupId)
+    Win32cr::LibCBridge.call C.GenerateConsoleCtrlEvent(dwCtrlEvent, dwProcessGroupId), "kernel32.dll"
     {% end %}
   end
 
   def createConsoleScreenBuffer(dwDesiredAccess : UInt32, dwShareMode : UInt32, lpSecurityAttributes : Win32cr::Security::SECURITY_ATTRIBUTES*, dwFlags : UInt32, lpScreenBufferData : Void*) : Win32cr::Foundation::HANDLE
     {% if !flag?(:docs) %}
-    C.CreateConsoleScreenBuffer(dwDesiredAccess, dwShareMode, lpSecurityAttributes, dwFlags, lpScreenBufferData)
+    Win32cr::LibCBridge.call C.CreateConsoleScreenBuffer(dwDesiredAccess, dwShareMode, lpSecurityAttributes, dwFlags, lpScreenBufferData), "kernel32.dll"
     {% end %}
   end
 
   def setConsoleActiveScreenBuffer(hConsoleOutput : Win32cr::Foundation::HANDLE) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetConsoleActiveScreenBuffer(hConsoleOutput)
+    Win32cr::LibCBridge.call C.SetConsoleActiveScreenBuffer(hConsoleOutput), "kernel32.dll"
     {% end %}
   end
 
   def flushConsoleInputBuffer(hConsoleInput : Win32cr::Foundation::HANDLE) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.FlushConsoleInputBuffer(hConsoleInput)
+    Win32cr::LibCBridge.call C.FlushConsoleInputBuffer(hConsoleInput), "kernel32.dll"
     {% end %}
   end
 
@@ -654,625 +654,674 @@ module Win32cr::System::Console
 
   def getConsoleCursorInfo(hConsoleOutput : Win32cr::Foundation::HANDLE, lpConsoleCursorInfo : Win32cr::System::Console::CONSOLE_CURSOR_INFO*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetConsoleCursorInfo(hConsoleOutput, lpConsoleCursorInfo)
+    Win32cr::LibCBridge.call C.GetConsoleCursorInfo(hConsoleOutput, lpConsoleCursorInfo), "kernel32.dll"
     {% end %}
   end
 
   def setConsoleCursorInfo(hConsoleOutput : Win32cr::Foundation::HANDLE, lpConsoleCursorInfo : Win32cr::System::Console::CONSOLE_CURSOR_INFO*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetConsoleCursorInfo(hConsoleOutput, lpConsoleCursorInfo)
+    Win32cr::LibCBridge.call C.SetConsoleCursorInfo(hConsoleOutput, lpConsoleCursorInfo), "kernel32.dll"
     {% end %}
   end
 
   def getConsoleScreenBufferInfo(hConsoleOutput : Win32cr::Foundation::HANDLE, lpConsoleScreenBufferInfo : Win32cr::System::Console::CONSOLE_SCREEN_BUFFER_INFO*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetConsoleScreenBufferInfo(hConsoleOutput, lpConsoleScreenBufferInfo)
+    Win32cr::LibCBridge.call C.GetConsoleScreenBufferInfo(hConsoleOutput, lpConsoleScreenBufferInfo), "kernel32.dll"
     {% end %}
   end
 
   def getConsoleScreenBufferInfoEx(hConsoleOutput : Win32cr::Foundation::HANDLE, lpConsoleScreenBufferInfoEx : Win32cr::System::Console::CONSOLE_SCREEN_BUFFER_INFOEX*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetConsoleScreenBufferInfoEx(hConsoleOutput, lpConsoleScreenBufferInfoEx)
+    Win32cr::LibCBridge.call C.GetConsoleScreenBufferInfoEx(hConsoleOutput, lpConsoleScreenBufferInfoEx), "kernel32.dll"
     {% end %}
   end
 
   def setConsoleScreenBufferInfoEx(hConsoleOutput : Win32cr::Foundation::HANDLE, lpConsoleScreenBufferInfoEx : Win32cr::System::Console::CONSOLE_SCREEN_BUFFER_INFOEX*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetConsoleScreenBufferInfoEx(hConsoleOutput, lpConsoleScreenBufferInfoEx)
+    Win32cr::LibCBridge.call C.SetConsoleScreenBufferInfoEx(hConsoleOutput, lpConsoleScreenBufferInfoEx), "kernel32.dll"
     {% end %}
   end
 
   def setConsoleScreenBufferSize(hConsoleOutput : Win32cr::Foundation::HANDLE, dwSize : Win32cr::System::Console::COORD) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetConsoleScreenBufferSize(hConsoleOutput, dwSize)
+    Win32cr::LibCBridge.call C.SetConsoleScreenBufferSize(hConsoleOutput, dwSize), "kernel32.dll"
     {% end %}
   end
 
   def setConsoleCursorPosition(hConsoleOutput : Win32cr::Foundation::HANDLE, dwCursorPosition : Win32cr::System::Console::COORD) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetConsoleCursorPosition(hConsoleOutput, dwCursorPosition)
+    Win32cr::LibCBridge.call C.SetConsoleCursorPosition(hConsoleOutput, dwCursorPosition), "kernel32.dll"
     {% end %}
   end
 
   def getLargestConsoleWindowSize(hConsoleOutput : Win32cr::Foundation::HANDLE) : Win32cr::System::Console::COORD
     {% if !flag?(:docs) %}
-    C.GetLargestConsoleWindowSize(hConsoleOutput)
+    Win32cr::LibCBridge.call C.GetLargestConsoleWindowSize(hConsoleOutput), "kernel32.dll"
     {% end %}
   end
 
   def setConsoleTextAttribute(hConsoleOutput : Win32cr::Foundation::HANDLE, wAttributes : Win32cr::System::Console::CONSOLE_CHARACTER_ATTRIBUTES) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetConsoleTextAttribute(hConsoleOutput, wAttributes)
+    Win32cr::LibCBridge.call C.SetConsoleTextAttribute(hConsoleOutput, wAttributes), "kernel32.dll"
     {% end %}
   end
 
   def setConsoleWindowInfo(hConsoleOutput : Win32cr::Foundation::HANDLE, bAbsolute : Win32cr::Foundation::BOOL, lpConsoleWindow : Win32cr::System::Console::SMALL_RECT*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetConsoleWindowInfo(hConsoleOutput, bAbsolute, lpConsoleWindow)
+    Win32cr::LibCBridge.call C.SetConsoleWindowInfo(hConsoleOutput, bAbsolute, lpConsoleWindow), "kernel32.dll"
     {% end %}
   end
 
   def writeConsoleOutputCharacterA(hConsoleOutput : Win32cr::Foundation::HANDLE, lpCharacter : Win32cr::Foundation::PSTR, nLength : UInt32, dwWriteCoord : Win32cr::System::Console::COORD, lpNumberOfCharsWritten : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.WriteConsoleOutputCharacterA(hConsoleOutput, lpCharacter, nLength, dwWriteCoord, lpNumberOfCharsWritten)
+    Win32cr::LibCBridge.call C.WriteConsoleOutputCharacterA(hConsoleOutput, lpCharacter, nLength, dwWriteCoord, lpNumberOfCharsWritten), "kernel32.dll"
     {% end %}
   end
 
   def writeConsoleOutputCharacterW(hConsoleOutput : Win32cr::Foundation::HANDLE, lpCharacter : Win32cr::Foundation::PWSTR, nLength : UInt32, dwWriteCoord : Win32cr::System::Console::COORD, lpNumberOfCharsWritten : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.WriteConsoleOutputCharacterW(hConsoleOutput, lpCharacter, nLength, dwWriteCoord, lpNumberOfCharsWritten)
+    Win32cr::LibCBridge.call C.WriteConsoleOutputCharacterW(hConsoleOutput, lpCharacter, nLength, dwWriteCoord, lpNumberOfCharsWritten), "kernel32.dll"
     {% end %}
   end
 
   def writeConsoleOutputAttribute(hConsoleOutput : Win32cr::Foundation::HANDLE, lpAttribute : UInt16*, nLength : UInt32, dwWriteCoord : Win32cr::System::Console::COORD, lpNumberOfAttrsWritten : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.WriteConsoleOutputAttribute(hConsoleOutput, lpAttribute, nLength, dwWriteCoord, lpNumberOfAttrsWritten)
+    Win32cr::LibCBridge.call C.WriteConsoleOutputAttribute(hConsoleOutput, lpAttribute, nLength, dwWriteCoord, lpNumberOfAttrsWritten), "kernel32.dll"
     {% end %}
   end
 
   def readConsoleOutputCharacterA(hConsoleOutput : Win32cr::Foundation::HANDLE, lpCharacter : Win32cr::Foundation::PSTR, nLength : UInt32, dwReadCoord : Win32cr::System::Console::COORD, lpNumberOfCharsRead : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.ReadConsoleOutputCharacterA(hConsoleOutput, lpCharacter, nLength, dwReadCoord, lpNumberOfCharsRead)
+    Win32cr::LibCBridge.call C.ReadConsoleOutputCharacterA(hConsoleOutput, lpCharacter, nLength, dwReadCoord, lpNumberOfCharsRead), "kernel32.dll"
     {% end %}
   end
 
   def readConsoleOutputCharacterW(hConsoleOutput : Win32cr::Foundation::HANDLE, lpCharacter : Win32cr::Foundation::PWSTR, nLength : UInt32, dwReadCoord : Win32cr::System::Console::COORD, lpNumberOfCharsRead : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.ReadConsoleOutputCharacterW(hConsoleOutput, lpCharacter, nLength, dwReadCoord, lpNumberOfCharsRead)
+    Win32cr::LibCBridge.call C.ReadConsoleOutputCharacterW(hConsoleOutput, lpCharacter, nLength, dwReadCoord, lpNumberOfCharsRead), "kernel32.dll"
     {% end %}
   end
 
   def readConsoleOutputAttribute(hConsoleOutput : Win32cr::Foundation::HANDLE, lpAttribute : UInt16*, nLength : UInt32, dwReadCoord : Win32cr::System::Console::COORD, lpNumberOfAttrsRead : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.ReadConsoleOutputAttribute(hConsoleOutput, lpAttribute, nLength, dwReadCoord, lpNumberOfAttrsRead)
+    Win32cr::LibCBridge.call C.ReadConsoleOutputAttribute(hConsoleOutput, lpAttribute, nLength, dwReadCoord, lpNumberOfAttrsRead), "kernel32.dll"
     {% end %}
   end
 
   def writeConsoleInputA(hConsoleInput : Win32cr::Foundation::HANDLE, lpBuffer : Win32cr::System::Console::INPUT_RECORD*, nLength : UInt32, lpNumberOfEventsWritten : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.WriteConsoleInputA(hConsoleInput, lpBuffer, nLength, lpNumberOfEventsWritten)
+    Win32cr::LibCBridge.call C.WriteConsoleInputA(hConsoleInput, lpBuffer, nLength, lpNumberOfEventsWritten), "kernel32.dll"
     {% end %}
   end
 
   def writeConsoleInputW(hConsoleInput : Win32cr::Foundation::HANDLE, lpBuffer : Win32cr::System::Console::INPUT_RECORD*, nLength : UInt32, lpNumberOfEventsWritten : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.WriteConsoleInputW(hConsoleInput, lpBuffer, nLength, lpNumberOfEventsWritten)
+    Win32cr::LibCBridge.call C.WriteConsoleInputW(hConsoleInput, lpBuffer, nLength, lpNumberOfEventsWritten), "kernel32.dll"
     {% end %}
   end
 
   def scrollConsoleScreenBufferA(hConsoleOutput : Win32cr::Foundation::HANDLE, lpScrollRectangle : Win32cr::System::Console::SMALL_RECT*, lpClipRectangle : Win32cr::System::Console::SMALL_RECT*, dwDestinationOrigin : Win32cr::System::Console::COORD, lpFill : Win32cr::System::Console::CHAR_INFO*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.ScrollConsoleScreenBufferA(hConsoleOutput, lpScrollRectangle, lpClipRectangle, dwDestinationOrigin, lpFill)
+    Win32cr::LibCBridge.call C.ScrollConsoleScreenBufferA(hConsoleOutput, lpScrollRectangle, lpClipRectangle, dwDestinationOrigin, lpFill), "kernel32.dll"
     {% end %}
   end
 
   def scrollConsoleScreenBufferW(hConsoleOutput : Win32cr::Foundation::HANDLE, lpScrollRectangle : Win32cr::System::Console::SMALL_RECT*, lpClipRectangle : Win32cr::System::Console::SMALL_RECT*, dwDestinationOrigin : Win32cr::System::Console::COORD, lpFill : Win32cr::System::Console::CHAR_INFO*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.ScrollConsoleScreenBufferW(hConsoleOutput, lpScrollRectangle, lpClipRectangle, dwDestinationOrigin, lpFill)
+    Win32cr::LibCBridge.call C.ScrollConsoleScreenBufferW(hConsoleOutput, lpScrollRectangle, lpClipRectangle, dwDestinationOrigin, lpFill), "kernel32.dll"
     {% end %}
   end
 
   def writeConsoleOutputA(hConsoleOutput : Win32cr::Foundation::HANDLE, lpBuffer : Win32cr::System::Console::CHAR_INFO*, dwBufferSize : Win32cr::System::Console::COORD, dwBufferCoord : Win32cr::System::Console::COORD, lpWriteRegion : Win32cr::System::Console::SMALL_RECT*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.WriteConsoleOutputA(hConsoleOutput, lpBuffer, dwBufferSize, dwBufferCoord, lpWriteRegion)
+    Win32cr::LibCBridge.call C.WriteConsoleOutputA(hConsoleOutput, lpBuffer, dwBufferSize, dwBufferCoord, lpWriteRegion), "kernel32.dll"
     {% end %}
   end
 
   def writeConsoleOutputW(hConsoleOutput : Win32cr::Foundation::HANDLE, lpBuffer : Win32cr::System::Console::CHAR_INFO*, dwBufferSize : Win32cr::System::Console::COORD, dwBufferCoord : Win32cr::System::Console::COORD, lpWriteRegion : Win32cr::System::Console::SMALL_RECT*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.WriteConsoleOutputW(hConsoleOutput, lpBuffer, dwBufferSize, dwBufferCoord, lpWriteRegion)
+    Win32cr::LibCBridge.call C.WriteConsoleOutputW(hConsoleOutput, lpBuffer, dwBufferSize, dwBufferCoord, lpWriteRegion), "kernel32.dll"
     {% end %}
   end
 
   def readConsoleOutputA(hConsoleOutput : Win32cr::Foundation::HANDLE, lpBuffer : Win32cr::System::Console::CHAR_INFO*, dwBufferSize : Win32cr::System::Console::COORD, dwBufferCoord : Win32cr::System::Console::COORD, lpReadRegion : Win32cr::System::Console::SMALL_RECT*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.ReadConsoleOutputA(hConsoleOutput, lpBuffer, dwBufferSize, dwBufferCoord, lpReadRegion)
+    Win32cr::LibCBridge.call C.ReadConsoleOutputA(hConsoleOutput, lpBuffer, dwBufferSize, dwBufferCoord, lpReadRegion), "kernel32.dll"
     {% end %}
   end
 
   def readConsoleOutputW(hConsoleOutput : Win32cr::Foundation::HANDLE, lpBuffer : Win32cr::System::Console::CHAR_INFO*, dwBufferSize : Win32cr::System::Console::COORD, dwBufferCoord : Win32cr::System::Console::COORD, lpReadRegion : Win32cr::System::Console::SMALL_RECT*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.ReadConsoleOutputW(hConsoleOutput, lpBuffer, dwBufferSize, dwBufferCoord, lpReadRegion)
+    Win32cr::LibCBridge.call C.ReadConsoleOutputW(hConsoleOutput, lpBuffer, dwBufferSize, dwBufferCoord, lpReadRegion), "kernel32.dll"
     {% end %}
   end
 
   def getConsoleTitleA(lpConsoleTitle : Win32cr::Foundation::PSTR, nSize : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.GetConsoleTitleA(lpConsoleTitle, nSize)
+    Win32cr::LibCBridge.call C.GetConsoleTitleA(lpConsoleTitle, nSize), "kernel32.dll"
     {% end %}
   end
 
   def getConsoleTitleW(lpConsoleTitle : Win32cr::Foundation::PWSTR, nSize : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.GetConsoleTitleW(lpConsoleTitle, nSize)
+    Win32cr::LibCBridge.call C.GetConsoleTitleW(lpConsoleTitle, nSize), "kernel32.dll"
     {% end %}
   end
 
   def getConsoleOriginalTitleA(lpConsoleTitle : Win32cr::Foundation::PSTR, nSize : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.GetConsoleOriginalTitleA(lpConsoleTitle, nSize)
+    Win32cr::LibCBridge.call C.GetConsoleOriginalTitleA(lpConsoleTitle, nSize), "kernel32.dll"
     {% end %}
   end
 
   def getConsoleOriginalTitleW(lpConsoleTitle : Win32cr::Foundation::PWSTR, nSize : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.GetConsoleOriginalTitleW(lpConsoleTitle, nSize)
+    Win32cr::LibCBridge.call C.GetConsoleOriginalTitleW(lpConsoleTitle, nSize), "kernel32.dll"
     {% end %}
   end
 
   def setConsoleTitleA(lpConsoleTitle : Win32cr::Foundation::PSTR) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetConsoleTitleA(lpConsoleTitle)
+    Win32cr::LibCBridge.call C.SetConsoleTitleA(lpConsoleTitle), "kernel32.dll"
     {% end %}
   end
 
   def setConsoleTitleW(lpConsoleTitle : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetConsoleTitleW(lpConsoleTitle)
+    Win32cr::LibCBridge.call C.SetConsoleTitleW(lpConsoleTitle), "kernel32.dll"
     {% end %}
   end
 
   def getNumberOfConsoleMouseButtons(lpNumberOfMouseButtons : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetNumberOfConsoleMouseButtons(lpNumberOfMouseButtons)
+    Win32cr::LibCBridge.call C.GetNumberOfConsoleMouseButtons(lpNumberOfMouseButtons), "kernel32.dll"
     {% end %}
   end
 
   def getConsoleFontSize(hConsoleOutput : Win32cr::Foundation::HANDLE, nFont : UInt32) : Win32cr::System::Console::COORD
     {% if !flag?(:docs) %}
-    C.GetConsoleFontSize(hConsoleOutput, nFont)
+    Win32cr::LibCBridge.call C.GetConsoleFontSize(hConsoleOutput, nFont), "kernel32.dll"
     {% end %}
   end
 
   def getCurrentConsoleFont(hConsoleOutput : Win32cr::Foundation::HANDLE, bMaximumWindow : Win32cr::Foundation::BOOL, lpConsoleCurrentFont : Win32cr::System::Console::CONSOLE_FONT_INFO*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetCurrentConsoleFont(hConsoleOutput, bMaximumWindow, lpConsoleCurrentFont)
+    Win32cr::LibCBridge.call C.GetCurrentConsoleFont(hConsoleOutput, bMaximumWindow, lpConsoleCurrentFont), "kernel32.dll"
     {% end %}
   end
 
   def getCurrentConsoleFontEx(hConsoleOutput : Win32cr::Foundation::HANDLE, bMaximumWindow : Win32cr::Foundation::BOOL, lpConsoleCurrentFontEx : Win32cr::System::Console::CONSOLE_FONT_INFOEX*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetCurrentConsoleFontEx(hConsoleOutput, bMaximumWindow, lpConsoleCurrentFontEx)
+    Win32cr::LibCBridge.call C.GetCurrentConsoleFontEx(hConsoleOutput, bMaximumWindow, lpConsoleCurrentFontEx), "kernel32.dll"
     {% end %}
   end
 
   def setCurrentConsoleFontEx(hConsoleOutput : Win32cr::Foundation::HANDLE, bMaximumWindow : Win32cr::Foundation::BOOL, lpConsoleCurrentFontEx : Win32cr::System::Console::CONSOLE_FONT_INFOEX*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetCurrentConsoleFontEx(hConsoleOutput, bMaximumWindow, lpConsoleCurrentFontEx)
+    Win32cr::LibCBridge.call C.SetCurrentConsoleFontEx(hConsoleOutput, bMaximumWindow, lpConsoleCurrentFontEx), "kernel32.dll"
     {% end %}
   end
 
   def getConsoleSelectionInfo(lpConsoleSelectionInfo : Win32cr::System::Console::CONSOLE_SELECTION_INFO*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetConsoleSelectionInfo(lpConsoleSelectionInfo)
+    Win32cr::LibCBridge.call C.GetConsoleSelectionInfo(lpConsoleSelectionInfo), "kernel32.dll"
     {% end %}
   end
 
   def getConsoleHistoryInfo(lpConsoleHistoryInfo : Win32cr::System::Console::CONSOLE_HISTORY_INFO*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetConsoleHistoryInfo(lpConsoleHistoryInfo)
+    Win32cr::LibCBridge.call C.GetConsoleHistoryInfo(lpConsoleHistoryInfo), "kernel32.dll"
     {% end %}
   end
 
   def setConsoleHistoryInfo(lpConsoleHistoryInfo : Win32cr::System::Console::CONSOLE_HISTORY_INFO*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetConsoleHistoryInfo(lpConsoleHistoryInfo)
+    Win32cr::LibCBridge.call C.SetConsoleHistoryInfo(lpConsoleHistoryInfo), "kernel32.dll"
     {% end %}
   end
 
   def getConsoleDisplayMode(lpModeFlags : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetConsoleDisplayMode(lpModeFlags)
+    Win32cr::LibCBridge.call C.GetConsoleDisplayMode(lpModeFlags), "kernel32.dll"
     {% end %}
   end
 
   def setConsoleDisplayMode(hConsoleOutput : Win32cr::Foundation::HANDLE, dwFlags : UInt32, lpNewScreenBufferDimensions : Win32cr::System::Console::COORD*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetConsoleDisplayMode(hConsoleOutput, dwFlags, lpNewScreenBufferDimensions)
+    Win32cr::LibCBridge.call C.SetConsoleDisplayMode(hConsoleOutput, dwFlags, lpNewScreenBufferDimensions), "kernel32.dll"
     {% end %}
   end
 
   def getConsoleWindow : Win32cr::Foundation::HWND
     {% if !flag?(:docs) %}
-    C.GetConsoleWindow
+    Win32cr::LibCBridge.call C.GetConsoleWindow, "kernel32.dll"
     {% end %}
   end
 
   def addConsoleAliasA(source : Win32cr::Foundation::PSTR, target : Win32cr::Foundation::PSTR, exe_name : Win32cr::Foundation::PSTR) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.AddConsoleAliasA(source, target, exe_name)
+    Win32cr::LibCBridge.call C.AddConsoleAliasA(source, target, exe_name), "kernel32.dll"
     {% end %}
   end
 
   def addConsoleAliasW(source : Win32cr::Foundation::PWSTR, target : Win32cr::Foundation::PWSTR, exe_name : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.AddConsoleAliasW(source, target, exe_name)
+    Win32cr::LibCBridge.call C.AddConsoleAliasW(source, target, exe_name), "kernel32.dll"
     {% end %}
   end
 
   def getConsoleAliasA(source : Win32cr::Foundation::PSTR, target_buffer : Win32cr::Foundation::PSTR, target_buffer_length : UInt32, exe_name : Win32cr::Foundation::PSTR) : UInt32
     {% if !flag?(:docs) %}
-    C.GetConsoleAliasA(source, target_buffer, target_buffer_length, exe_name)
+    Win32cr::LibCBridge.call C.GetConsoleAliasA(source, target_buffer, target_buffer_length, exe_name), "kernel32.dll"
     {% end %}
   end
 
   def getConsoleAliasW(source : Win32cr::Foundation::PWSTR, target_buffer : Win32cr::Foundation::PWSTR, target_buffer_length : UInt32, exe_name : Win32cr::Foundation::PWSTR) : UInt32
     {% if !flag?(:docs) %}
-    C.GetConsoleAliasW(source, target_buffer, target_buffer_length, exe_name)
+    Win32cr::LibCBridge.call C.GetConsoleAliasW(source, target_buffer, target_buffer_length, exe_name), "kernel32.dll"
     {% end %}
   end
 
   def getConsoleAliasesLengthA(exe_name : Win32cr::Foundation::PSTR) : UInt32
     {% if !flag?(:docs) %}
-    C.GetConsoleAliasesLengthA(exe_name)
+    Win32cr::LibCBridge.call C.GetConsoleAliasesLengthA(exe_name), "kernel32.dll"
     {% end %}
   end
 
   def getConsoleAliasesLengthW(exe_name : Win32cr::Foundation::PWSTR) : UInt32
     {% if !flag?(:docs) %}
-    C.GetConsoleAliasesLengthW(exe_name)
+    Win32cr::LibCBridge.call C.GetConsoleAliasesLengthW(exe_name), "kernel32.dll"
     {% end %}
   end
 
   def getConsoleAliasExesLengthA : UInt32
     {% if !flag?(:docs) %}
-    C.GetConsoleAliasExesLengthA
+    Win32cr::LibCBridge.call C.GetConsoleAliasExesLengthA, "kernel32.dll"
     {% end %}
   end
 
   def getConsoleAliasExesLengthW : UInt32
     {% if !flag?(:docs) %}
-    C.GetConsoleAliasExesLengthW
+    Win32cr::LibCBridge.call C.GetConsoleAliasExesLengthW, "kernel32.dll"
     {% end %}
   end
 
   def getConsoleAliasesA(alias_buffer : Win32cr::Foundation::PSTR, alias_buffer_length : UInt32, exe_name : Win32cr::Foundation::PSTR) : UInt32
     {% if !flag?(:docs) %}
-    C.GetConsoleAliasesA(alias_buffer, alias_buffer_length, exe_name)
+    Win32cr::LibCBridge.call C.GetConsoleAliasesA(alias_buffer, alias_buffer_length, exe_name), "kernel32.dll"
     {% end %}
   end
 
   def getConsoleAliasesW(alias_buffer : Win32cr::Foundation::PWSTR, alias_buffer_length : UInt32, exe_name : Win32cr::Foundation::PWSTR) : UInt32
     {% if !flag?(:docs) %}
-    C.GetConsoleAliasesW(alias_buffer, alias_buffer_length, exe_name)
+    Win32cr::LibCBridge.call C.GetConsoleAliasesW(alias_buffer, alias_buffer_length, exe_name), "kernel32.dll"
     {% end %}
   end
 
   def getConsoleAliasExesA(exe_name_buffer : Win32cr::Foundation::PSTR, exe_name_buffer_length : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.GetConsoleAliasExesA(exe_name_buffer, exe_name_buffer_length)
+    Win32cr::LibCBridge.call C.GetConsoleAliasExesA(exe_name_buffer, exe_name_buffer_length), "kernel32.dll"
     {% end %}
   end
 
   def getConsoleAliasExesW(exe_name_buffer : Win32cr::Foundation::PWSTR, exe_name_buffer_length : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.GetConsoleAliasExesW(exe_name_buffer, exe_name_buffer_length)
+    Win32cr::LibCBridge.call C.GetConsoleAliasExesW(exe_name_buffer, exe_name_buffer_length), "kernel32.dll"
     {% end %}
   end
 
+  # Loaded from `kernel32.dll` at runtime: there is no import library for it.
   def expungeConsoleCommandHistoryA(exe_name : Win32cr::Foundation::PSTR) : Void
     {% if !flag?(:docs) %}
-    C.ExpungeConsoleCommandHistoryA(exe_name)
+    Win32cr::LibCBridge.call C.ExpungeConsoleCommandHistoryA(exe_name), "kernel32.dll", link: false
     {% end %}
   end
 
+  # Loaded from `kernel32.dll` at runtime: there is no import library for it.
   def expungeConsoleCommandHistoryW(exe_name : Win32cr::Foundation::PWSTR) : Void
     {% if !flag?(:docs) %}
-    C.ExpungeConsoleCommandHistoryW(exe_name)
+    Win32cr::LibCBridge.call C.ExpungeConsoleCommandHistoryW(exe_name), "kernel32.dll", link: false
     {% end %}
   end
 
+  # Loaded from `kernel32.dll` at runtime: there is no import library for it.
   def setConsoleNumberOfCommandsA(number : UInt32, exe_name : Win32cr::Foundation::PSTR) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetConsoleNumberOfCommandsA(number, exe_name)
+    Win32cr::LibCBridge.call C.SetConsoleNumberOfCommandsA(number, exe_name), "kernel32.dll", link: false
     {% end %}
   end
 
+  # Loaded from `kernel32.dll` at runtime: there is no import library for it.
   def setConsoleNumberOfCommandsW(number : UInt32, exe_name : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetConsoleNumberOfCommandsW(number, exe_name)
+    Win32cr::LibCBridge.call C.SetConsoleNumberOfCommandsW(number, exe_name), "kernel32.dll", link: false
     {% end %}
   end
 
+  # Loaded from `kernel32.dll` at runtime: there is no import library for it.
   def getConsoleCommandHistoryLengthA(exe_name : Win32cr::Foundation::PSTR) : UInt32
     {% if !flag?(:docs) %}
-    C.GetConsoleCommandHistoryLengthA(exe_name)
+    Win32cr::LibCBridge.call C.GetConsoleCommandHistoryLengthA(exe_name), "kernel32.dll", link: false
     {% end %}
   end
 
+  # Loaded from `kernel32.dll` at runtime: there is no import library for it.
   def getConsoleCommandHistoryLengthW(exe_name : Win32cr::Foundation::PWSTR) : UInt32
     {% if !flag?(:docs) %}
-    C.GetConsoleCommandHistoryLengthW(exe_name)
+    Win32cr::LibCBridge.call C.GetConsoleCommandHistoryLengthW(exe_name), "kernel32.dll", link: false
     {% end %}
   end
 
+  # Loaded from `kernel32.dll` at runtime: there is no import library for it.
   def getConsoleCommandHistoryA(commands : Win32cr::Foundation::PSTR, command_buffer_length : UInt32, exe_name : Win32cr::Foundation::PSTR) : UInt32
     {% if !flag?(:docs) %}
-    C.GetConsoleCommandHistoryA(commands, command_buffer_length, exe_name)
+    Win32cr::LibCBridge.call C.GetConsoleCommandHistoryA(commands, command_buffer_length, exe_name), "kernel32.dll", link: false
     {% end %}
   end
 
+  # Loaded from `kernel32.dll` at runtime: there is no import library for it.
   def getConsoleCommandHistoryW(commands : Win32cr::Foundation::PWSTR, command_buffer_length : UInt32, exe_name : Win32cr::Foundation::PWSTR) : UInt32
     {% if !flag?(:docs) %}
-    C.GetConsoleCommandHistoryW(commands, command_buffer_length, exe_name)
+    Win32cr::LibCBridge.call C.GetConsoleCommandHistoryW(commands, command_buffer_length, exe_name), "kernel32.dll", link: false
     {% end %}
   end
 
   def getConsoleProcessList(lpdwProcessList : UInt32*, dwProcessCount : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.GetConsoleProcessList(lpdwProcessList, dwProcessCount)
+    Win32cr::LibCBridge.call C.GetConsoleProcessList(lpdwProcessList, dwProcessCount), "kernel32.dll"
     {% end %}
   end
 
+  # Loaded from `kernel32.dll` at runtime: there is no import library for it.
   def getConsoleKeyboardLayoutNameA(pszLayout : Win32cr::Foundation::PSTR) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetConsoleKeyboardLayoutNameA(pszLayout)
+    Win32cr::LibCBridge.call C.GetConsoleKeyboardLayoutNameA(pszLayout), "kernel32.dll", link: false
     {% end %}
   end
 
+  # Loaded from `kernel32.dll` at runtime: there is no import library for it.
   def getConsoleKeyboardLayoutNameW(pszLayout : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetConsoleKeyboardLayoutNameW(pszLayout)
+    Win32cr::LibCBridge.call C.GetConsoleKeyboardLayoutNameW(pszLayout), "kernel32.dll", link: false
     {% end %}
   end
 
+  # Loaded from `kernel32.dll` at runtime: there is no import library for it.
   def invalidateConsoleDIBits(hConsoleOutput : Win32cr::Foundation::HANDLE, lpRect : Win32cr::System::Console::SMALL_RECT*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.InvalidateConsoleDIBits(hConsoleOutput, lpRect)
+    Win32cr::LibCBridge.call C.InvalidateConsoleDIBits(hConsoleOutput, lpRect), "kernel32.dll", link: false
     {% end %}
   end
 
+  # Loaded from `kernel32.dll` at runtime: there is no import library for it.
   def setLastConsoleEventActive : Void
     {% if !flag?(:docs) %}
-    C.SetLastConsoleEventActive
+    Win32cr::LibCBridge.call C.SetLastConsoleEventActive, "kernel32.dll", link: false
     {% end %}
   end
 
+  # Loaded from `kernel32.dll` at runtime: there is no import library for it.
   def vDMConsoleOperation(iFunction : UInt32, lpData : Void*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.VDMConsoleOperation(iFunction, lpData)
+    Win32cr::LibCBridge.call C.VDMConsoleOperation(iFunction, lpData), "kernel32.dll", link: false
     {% end %}
   end
 
+  # Loaded from `kernel32.dll` at runtime: there is no import library for it.
   def setConsoleIcon(hIcon : Win32cr::UI::WindowsAndMessaging::HICON) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetConsoleIcon(hIcon)
+    Win32cr::LibCBridge.call C.SetConsoleIcon(hIcon), "kernel32.dll", link: false
     {% end %}
   end
 
+  # Loaded from `kernel32.dll` at runtime: there is no import library for it.
   def setConsoleFont(hConsoleOutput : Win32cr::Foundation::HANDLE, nFont : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetConsoleFont(hConsoleOutput, nFont)
+    Win32cr::LibCBridge.call C.SetConsoleFont(hConsoleOutput, nFont), "kernel32.dll", link: false
     {% end %}
   end
 
+  # Loaded from `kernel32.dll` at runtime: there is no import library for it.
   def getConsoleFontInfo(hConsoleOutput : Win32cr::Foundation::HANDLE, bMaximumWindow : Win32cr::Foundation::BOOL, nLength : UInt32, lpConsoleFontInfo : Win32cr::System::Console::CONSOLE_FONT_INFO*) : UInt32
     {% if !flag?(:docs) %}
-    C.GetConsoleFontInfo(hConsoleOutput, bMaximumWindow, nLength, lpConsoleFontInfo)
+    Win32cr::LibCBridge.call C.GetConsoleFontInfo(hConsoleOutput, bMaximumWindow, nLength, lpConsoleFontInfo), "kernel32.dll", link: false
     {% end %}
   end
 
+  # Loaded from `kernel32.dll` at runtime: there is no import library for it.
   def getNumberOfConsoleFonts : UInt32
     {% if !flag?(:docs) %}
-    C.GetNumberOfConsoleFonts
+    Win32cr::LibCBridge.call C.GetNumberOfConsoleFonts, "kernel32.dll", link: false
     {% end %}
   end
 
   def setConsoleCursor(hConsoleOutput : Win32cr::Foundation::HANDLE, hCursor : Win32cr::UI::WindowsAndMessaging::HCURSOR) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetConsoleCursor(hConsoleOutput, hCursor)
+    Win32cr::LibCBridge.call C.SetConsoleCursor(hConsoleOutput, hCursor), "kernel32.dll"
     {% end %}
   end
 
+  # Loaded from `kernel32.dll` at runtime: there is no import library for it.
   def showConsoleCursor(hConsoleOutput : Win32cr::Foundation::HANDLE, bShow : Win32cr::Foundation::BOOL) : Int32
     {% if !flag?(:docs) %}
-    C.ShowConsoleCursor(hConsoleOutput, bShow)
+    Win32cr::LibCBridge.call C.ShowConsoleCursor(hConsoleOutput, bShow), "kernel32.dll", link: false
     {% end %}
   end
 
+  # Loaded from `kernel32.dll` at runtime: there is no import library for it.
   def consoleMenuControl(hConsoleOutput : Win32cr::Foundation::HANDLE, dwCommandIdLow : UInt32, dwCommandIdHigh : UInt32) : Win32cr::UI::WindowsAndMessaging::HMENU
     {% if !flag?(:docs) %}
-    C.ConsoleMenuControl(hConsoleOutput, dwCommandIdLow, dwCommandIdHigh)
+    Win32cr::LibCBridge.call C.ConsoleMenuControl(hConsoleOutput, dwCommandIdLow, dwCommandIdHigh), "kernel32.dll", link: false
     {% end %}
   end
 
+  # Loaded from `kernel32.dll` at runtime: there is no import library for it.
   def setConsolePalette(hConsoleOutput : Win32cr::Foundation::HANDLE, hPalette : Win32cr::Graphics::Gdi::HPALETTE, dwUsage : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetConsolePalette(hConsoleOutput, hPalette, dwUsage)
+    Win32cr::LibCBridge.call C.SetConsolePalette(hConsoleOutput, hPalette, dwUsage), "kernel32.dll", link: false
     {% end %}
   end
 
+  # Loaded from `kernel32.dll` at runtime: there is no import library for it.
   def registerConsoleVDM(dwRegisterFlags : UInt32, hStartHardwareEvent : Win32cr::Foundation::HANDLE, hEndHardwareEvent : Win32cr::Foundation::HANDLE, hErrorhardwareEvent : Win32cr::Foundation::HANDLE, reserved : UInt32, lpStateLength : UInt32*, lpState : Void**, vdm_buffer_size : Win32cr::System::Console::COORD, lpVDMBuffer : Void**) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.RegisterConsoleVDM(dwRegisterFlags, hStartHardwareEvent, hEndHardwareEvent, hErrorhardwareEvent, reserved, lpStateLength, lpState, vdm_buffer_size, lpVDMBuffer)
+    Win32cr::LibCBridge.call C.RegisterConsoleVDM(dwRegisterFlags, hStartHardwareEvent, hEndHardwareEvent, hErrorhardwareEvent, reserved, lpStateLength, lpState, vdm_buffer_size, lpVDMBuffer), "kernel32.dll", link: false
     {% end %}
   end
 
+  # Loaded from `kernel32.dll` at runtime: there is no import library for it.
   def getConsoleHardwareState(hConsoleOutput : Win32cr::Foundation::HANDLE, lpResolution : Win32cr::System::Console::COORD*, lpFontSize : Win32cr::System::Console::COORD*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetConsoleHardwareState(hConsoleOutput, lpResolution, lpFontSize)
+    Win32cr::LibCBridge.call C.GetConsoleHardwareState(hConsoleOutput, lpResolution, lpFontSize), "kernel32.dll", link: false
     {% end %}
   end
 
+  # Loaded from `kernel32.dll` at runtime: there is no import library for it.
   def setConsoleHardwareState(hConsoleOutput : Win32cr::Foundation::HANDLE, dwResolution : Win32cr::System::Console::COORD, dwFontSize : Win32cr::System::Console::COORD) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetConsoleHardwareState(hConsoleOutput, dwResolution, dwFontSize)
+    Win32cr::LibCBridge.call C.SetConsoleHardwareState(hConsoleOutput, dwResolution, dwFontSize), "kernel32.dll", link: false
     {% end %}
   end
 
+  # Loaded from `kernel32.dll` at runtime: there is no import library for it.
   def setConsoleKeyShortcuts(bSet : Win32cr::Foundation::BOOL, bReserveKeys : UInt8, lpAppKeys : Win32cr::System::Console::APPKEY*, dwNumAppKeys : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetConsoleKeyShortcuts(bSet, bReserveKeys, lpAppKeys, dwNumAppKeys)
+    Win32cr::LibCBridge.call C.SetConsoleKeyShortcuts(bSet, bReserveKeys, lpAppKeys, dwNumAppKeys), "kernel32.dll", link: false
     {% end %}
   end
 
+  # Loaded from `kernel32.dll` at runtime: there is no import library for it.
   def setConsoleMenuClose(bEnable : Win32cr::Foundation::BOOL) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetConsoleMenuClose(bEnable)
+    Win32cr::LibCBridge.call C.SetConsoleMenuClose(bEnable), "kernel32.dll", link: false
     {% end %}
   end
 
+  # Loaded from `kernel32.dll` at runtime: there is no import library for it.
   def getConsoleInputExeNameA(nBufferLength : UInt32, lpBuffer : Win32cr::Foundation::PSTR) : UInt32
     {% if !flag?(:docs) %}
-    C.GetConsoleInputExeNameA(nBufferLength, lpBuffer)
+    Win32cr::LibCBridge.call C.GetConsoleInputExeNameA(nBufferLength, lpBuffer), "kernel32.dll", link: false
     {% end %}
   end
 
+  # Loaded from `kernel32.dll` at runtime: there is no import library for it.
   def getConsoleInputExeNameW(nBufferLength : UInt32, lpBuffer : Win32cr::Foundation::PWSTR) : UInt32
     {% if !flag?(:docs) %}
-    C.GetConsoleInputExeNameW(nBufferLength, lpBuffer)
+    Win32cr::LibCBridge.call C.GetConsoleInputExeNameW(nBufferLength, lpBuffer), "kernel32.dll", link: false
     {% end %}
   end
 
+  # Loaded from `kernel32.dll` at runtime: there is no import library for it.
   def setConsoleInputExeNameA(lpExeName : Win32cr::Foundation::PSTR) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetConsoleInputExeNameA(lpExeName)
+    Win32cr::LibCBridge.call C.SetConsoleInputExeNameA(lpExeName), "kernel32.dll", link: false
     {% end %}
   end
 
+  # Loaded from `kernel32.dll` at runtime: there is no import library for it.
   def setConsoleInputExeNameW(lpExeName : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetConsoleInputExeNameW(lpExeName)
+    Win32cr::LibCBridge.call C.SetConsoleInputExeNameW(lpExeName), "kernel32.dll", link: false
     {% end %}
   end
 
+  # Loaded from `kernel32.dll` at runtime: there is no import library for it.
   def readConsoleInputExA(hConsoleInput : Win32cr::Foundation::HANDLE, lpBuffer : Win32cr::System::Console::INPUT_RECORD*, nLength : UInt32, lpNumberOfEventsRead : UInt32*, wFlags : UInt16) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.ReadConsoleInputExA(hConsoleInput, lpBuffer, nLength, lpNumberOfEventsRead, wFlags)
+    Win32cr::LibCBridge.call C.ReadConsoleInputExA(hConsoleInput, lpBuffer, nLength, lpNumberOfEventsRead, wFlags), "kernel32.dll", link: false
     {% end %}
   end
 
+  # Loaded from `kernel32.dll` at runtime: there is no import library for it.
   def readConsoleInputExW(hConsoleInput : Win32cr::Foundation::HANDLE, lpBuffer : Win32cr::System::Console::INPUT_RECORD*, nLength : UInt32, lpNumberOfEventsRead : UInt32*, wFlags : UInt16) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.ReadConsoleInputExW(hConsoleInput, lpBuffer, nLength, lpNumberOfEventsRead, wFlags)
+    Win32cr::LibCBridge.call C.ReadConsoleInputExW(hConsoleInput, lpBuffer, nLength, lpNumberOfEventsRead, wFlags), "kernel32.dll", link: false
     {% end %}
   end
 
+  # Loaded from `kernel32.dll` at runtime: there is no import library for it.
   def writeConsoleInputVDMA(hConsoleInput : Win32cr::Foundation::HANDLE, lpBuffer : Win32cr::System::Console::INPUT_RECORD*, nLength : UInt32, lpNumberOfEventsWritten : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.WriteConsoleInputVDMA(hConsoleInput, lpBuffer, nLength, lpNumberOfEventsWritten)
+    Win32cr::LibCBridge.call C.WriteConsoleInputVDMA(hConsoleInput, lpBuffer, nLength, lpNumberOfEventsWritten), "kernel32.dll", link: false
     {% end %}
   end
 
+  # Loaded from `kernel32.dll` at runtime: there is no import library for it.
   def writeConsoleInputVDMW(hConsoleInput : Win32cr::Foundation::HANDLE, lpBuffer : Win32cr::System::Console::INPUT_RECORD*, nLength : UInt32, lpNumberOfEventsWritten : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.WriteConsoleInputVDMW(hConsoleInput, lpBuffer, nLength, lpNumberOfEventsWritten)
+    Win32cr::LibCBridge.call C.WriteConsoleInputVDMW(hConsoleInput, lpBuffer, nLength, lpNumberOfEventsWritten), "kernel32.dll", link: false
     {% end %}
   end
 
+  # Loaded from `kernel32.dll` at runtime: there is no import library for it.
   def getConsoleNlsMode(hConsole : Win32cr::Foundation::HANDLE, lpdwNlsMode : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetConsoleNlsMode(hConsole, lpdwNlsMode)
+    Win32cr::LibCBridge.call C.GetConsoleNlsMode(hConsole, lpdwNlsMode), "kernel32.dll", link: false
     {% end %}
   end
 
+  # Loaded from `kernel32.dll` at runtime: there is no import library for it.
   def setConsoleNlsMode(hConsole : Win32cr::Foundation::HANDLE, fdwNlsMode : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetConsoleNlsMode(hConsole, fdwNlsMode)
+    Win32cr::LibCBridge.call C.SetConsoleNlsMode(hConsole, fdwNlsMode), "kernel32.dll", link: false
     {% end %}
   end
 
+  # Loaded from `kernel32.dll` at runtime: there is no import library for it.
   def getConsoleCharType(hConsole : Win32cr::Foundation::HANDLE, coordCheck : Win32cr::System::Console::COORD, pdwType : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetConsoleCharType(hConsole, coordCheck, pdwType)
+    Win32cr::LibCBridge.call C.GetConsoleCharType(hConsole, coordCheck, pdwType), "kernel32.dll", link: false
     {% end %}
   end
 
+  # Loaded from `kernel32.dll` at runtime: there is no import library for it.
   def setConsoleLocalEUDC(hConsoleHandle : Win32cr::Foundation::HANDLE, wCodePoint : UInt16, cFontSize : Win32cr::System::Console::COORD, lpSB : Win32cr::Foundation::PSTR) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetConsoleLocalEUDC(hConsoleHandle, wCodePoint, cFontSize, lpSB)
+    Win32cr::LibCBridge.call C.SetConsoleLocalEUDC(hConsoleHandle, wCodePoint, cFontSize, lpSB), "kernel32.dll", link: false
     {% end %}
   end
 
+  # Loaded from `kernel32.dll` at runtime: there is no import library for it.
   def setConsoleCursorMode(hConsoleHandle : Win32cr::Foundation::HANDLE, blink : Win32cr::Foundation::BOOL, db_enable : Win32cr::Foundation::BOOL) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetConsoleCursorMode(hConsoleHandle, blink, db_enable)
+    Win32cr::LibCBridge.call C.SetConsoleCursorMode(hConsoleHandle, blink, db_enable), "kernel32.dll", link: false
     {% end %}
   end
 
+  # Loaded from `kernel32.dll` at runtime: there is no import library for it.
   def getConsoleCursorMode(hConsoleHandle : Win32cr::Foundation::HANDLE, pbBlink : Win32cr::Foundation::BOOL*, pbDBEnable : Win32cr::Foundation::BOOL*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetConsoleCursorMode(hConsoleHandle, pbBlink, pbDBEnable)
+    Win32cr::LibCBridge.call C.GetConsoleCursorMode(hConsoleHandle, pbBlink, pbDBEnable), "kernel32.dll", link: false
     {% end %}
   end
 
+  # Loaded from `kernel32.dll` at runtime: there is no import library for it.
   def registerConsoleOS2(fOs2Register : Win32cr::Foundation::BOOL) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.RegisterConsoleOS2(fOs2Register)
+    Win32cr::LibCBridge.call C.RegisterConsoleOS2(fOs2Register), "kernel32.dll", link: false
     {% end %}
   end
 
+  # Loaded from `kernel32.dll` at runtime: there is no import library for it.
   def setConsoleOS2OemFormat(fOs2OemFormat : Win32cr::Foundation::BOOL) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetConsoleOS2OemFormat(fOs2OemFormat)
+    Win32cr::LibCBridge.call C.SetConsoleOS2OemFormat(fOs2OemFormat), "kernel32.dll", link: false
     {% end %}
   end
 
+  # Loaded from `kernel32.dll` at runtime: there is no import library for it.
   def registerConsoleIME(hWndConsoleIME : Win32cr::Foundation::HWND, lpdwConsoleThreadId : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.RegisterConsoleIME(hWndConsoleIME, lpdwConsoleThreadId)
+    Win32cr::LibCBridge.call C.RegisterConsoleIME(hWndConsoleIME, lpdwConsoleThreadId), "kernel32.dll", link: false
     {% end %}
   end
 
+  # Loaded from `kernel32.dll` at runtime: there is no import library for it.
   def unregisterConsoleIME : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.UnregisterConsoleIME
+    Win32cr::LibCBridge.call C.UnregisterConsoleIME, "kernel32.dll", link: false
     {% end %}
   end
 
+  # Loaded from `kernel32.dll` at runtime: there is no import library for it.
   def openConsoleW(lpConsoleDevice : Win32cr::Foundation::PWSTR, dwDesiredAccess : UInt32, bInheritHandle : Win32cr::Foundation::BOOL, dwShareMode : UInt32) : Win32cr::Foundation::HANDLE
     {% if !flag?(:docs) %}
-    C.OpenConsoleW(lpConsoleDevice, dwDesiredAccess, bInheritHandle, dwShareMode)
+    Win32cr::LibCBridge.call C.OpenConsoleW(lpConsoleDevice, dwDesiredAccess, bInheritHandle, dwShareMode), "kernel32.dll", link: false
     {% end %}
   end
 
+  # Loaded from `kernel32.dll` at runtime: there is no import library for it.
   def duplicateConsoleHandle(hSourceHandle : Win32cr::Foundation::HANDLE, dwDesiredAccess : UInt32, bInheritHandle : Win32cr::Foundation::BOOL, dwOptions : UInt32) : Win32cr::Foundation::HANDLE
     {% if !flag?(:docs) %}
-    C.DuplicateConsoleHandle(hSourceHandle, dwDesiredAccess, bInheritHandle, dwOptions)
+    Win32cr::LibCBridge.call C.DuplicateConsoleHandle(hSourceHandle, dwDesiredAccess, bInheritHandle, dwOptions), "kernel32.dll", link: false
     {% end %}
   end
 
+  # Loaded from `kernel32.dll` at runtime: there is no import library for it.
   def closeConsoleHandle(hConsole : Win32cr::Foundation::HANDLE) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.CloseConsoleHandle(hConsole)
+    Win32cr::LibCBridge.call C.CloseConsoleHandle(hConsole), "kernel32.dll", link: false
     {% end %}
   end
 
+  # Loaded from `kernel32.dll` at runtime: there is no import library for it.
   def verifyConsoleIoHandle(hIoHandle : Win32cr::Foundation::HANDLE) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.VerifyConsoleIoHandle(hIoHandle)
+    Win32cr::LibCBridge.call C.VerifyConsoleIoHandle(hIoHandle), "kernel32.dll", link: false
     {% end %}
   end
 
+  # Loaded from `kernel32.dll` at runtime: there is no import library for it.
   def getConsoleInputWaitHandle : Win32cr::Foundation::HANDLE
     {% if !flag?(:docs) %}
-    C.GetConsoleInputWaitHandle
+    Win32cr::LibCBridge.call C.GetConsoleInputWaitHandle, "kernel32.dll", link: false
     {% end %}
   end
 
+  # Loaded from `user32.dll` at runtime: there is no import library for it.
   def consoleControl(command : Win32cr::System::Console::CONSOLECONTROL, console_information : Void*, console_information_length : UInt32) : Win32cr::Foundation::NTSTATUS
     {% if !flag?(:docs) %}
-    C.ConsoleControl(command, console_information, console_information_length)
+    Win32cr::LibCBridge.call C.ConsoleControl(command, console_information, console_information_length), "user32.dll", link: false
     {% end %}
   end
 
@@ -1285,18 +1334,17 @@ module Win32cr::System::Console
 
   def setStdHandle(nStdHandle : Win32cr::System::Console::STD_HANDLE, hHandle : Win32cr::Foundation::HANDLE) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetStdHandle(nStdHandle, hHandle)
+    Win32cr::LibCBridge.call C.SetStdHandle(nStdHandle, hHandle), "kernel32.dll"
     {% end %}
   end
 
   def setStdHandleEx(nStdHandle : Win32cr::System::Console::STD_HANDLE, hHandle : Win32cr::Foundation::HANDLE, phPrevValue : Win32cr::Foundation::HANDLE*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetStdHandleEx(nStdHandle, hHandle, phPrevValue)
+    Win32cr::LibCBridge.call C.SetStdHandleEx(nStdHandle, hHandle, phPrevValue), "kernel32.dll"
     {% end %}
   end
 
   @[Link("kernel32")]
-  @[Link("user32")]
   {% if !flag?(:docs) %}
   lib C
     # :nodoc:
@@ -1559,158 +1607,109 @@ module Win32cr::System::Console
     # :nodoc:
     fun GetConsoleAliasExesW(exe_name_buffer : Win32cr::Foundation::PWSTR, exe_name_buffer_length : UInt32) : UInt32
 
-    # :nodoc:
-    fun ExpungeConsoleCommandHistoryA(exe_name : Win32cr::Foundation::PSTR) : Void
+    # ExpungeConsoleCommandHistoryA is loaded from kernel32.dll at runtime; there is no import library for it.
 
-    # :nodoc:
-    fun ExpungeConsoleCommandHistoryW(exe_name : Win32cr::Foundation::PWSTR) : Void
+    # ExpungeConsoleCommandHistoryW is loaded from kernel32.dll at runtime; there is no import library for it.
 
-    # :nodoc:
-    fun SetConsoleNumberOfCommandsA(number : UInt32, exe_name : Win32cr::Foundation::PSTR) : Win32cr::Foundation::BOOL
+    # SetConsoleNumberOfCommandsA is loaded from kernel32.dll at runtime; there is no import library for it.
 
-    # :nodoc:
-    fun SetConsoleNumberOfCommandsW(number : UInt32, exe_name : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::BOOL
+    # SetConsoleNumberOfCommandsW is loaded from kernel32.dll at runtime; there is no import library for it.
 
-    # :nodoc:
-    fun GetConsoleCommandHistoryLengthA(exe_name : Win32cr::Foundation::PSTR) : UInt32
+    # GetConsoleCommandHistoryLengthA is loaded from kernel32.dll at runtime; there is no import library for it.
 
-    # :nodoc:
-    fun GetConsoleCommandHistoryLengthW(exe_name : Win32cr::Foundation::PWSTR) : UInt32
+    # GetConsoleCommandHistoryLengthW is loaded from kernel32.dll at runtime; there is no import library for it.
 
-    # :nodoc:
-    fun GetConsoleCommandHistoryA(commands : Win32cr::Foundation::PSTR, command_buffer_length : UInt32, exe_name : Win32cr::Foundation::PSTR) : UInt32
+    # GetConsoleCommandHistoryA is loaded from kernel32.dll at runtime; there is no import library for it.
 
-    # :nodoc:
-    fun GetConsoleCommandHistoryW(commands : Win32cr::Foundation::PWSTR, command_buffer_length : UInt32, exe_name : Win32cr::Foundation::PWSTR) : UInt32
+    # GetConsoleCommandHistoryW is loaded from kernel32.dll at runtime; there is no import library for it.
 
     # :nodoc:
     fun GetConsoleProcessList(lpdwProcessList : UInt32*, dwProcessCount : UInt32) : UInt32
 
-    # :nodoc:
-    fun GetConsoleKeyboardLayoutNameA(pszLayout : Win32cr::Foundation::PSTR) : Win32cr::Foundation::BOOL
+    # GetConsoleKeyboardLayoutNameA is loaded from kernel32.dll at runtime; there is no import library for it.
 
-    # :nodoc:
-    fun GetConsoleKeyboardLayoutNameW(pszLayout : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::BOOL
+    # GetConsoleKeyboardLayoutNameW is loaded from kernel32.dll at runtime; there is no import library for it.
 
-    # :nodoc:
-    fun InvalidateConsoleDIBits(hConsoleOutput : Win32cr::Foundation::HANDLE, lpRect : Win32cr::System::Console::SMALL_RECT*) : Win32cr::Foundation::BOOL
+    # InvalidateConsoleDIBits is loaded from kernel32.dll at runtime; there is no import library for it.
 
-    # :nodoc:
-    fun SetLastConsoleEventActive : Void
+    # SetLastConsoleEventActive is loaded from kernel32.dll at runtime; there is no import library for it.
 
-    # :nodoc:
-    fun VDMConsoleOperation(iFunction : UInt32, lpData : Void*) : Win32cr::Foundation::BOOL
+    # VDMConsoleOperation is loaded from kernel32.dll at runtime; there is no import library for it.
 
-    # :nodoc:
-    fun SetConsoleIcon(hIcon : Win32cr::UI::WindowsAndMessaging::HICON) : Win32cr::Foundation::BOOL
+    # SetConsoleIcon is loaded from kernel32.dll at runtime; there is no import library for it.
 
-    # :nodoc:
-    fun SetConsoleFont(hConsoleOutput : Win32cr::Foundation::HANDLE, nFont : UInt32) : Win32cr::Foundation::BOOL
+    # SetConsoleFont is loaded from kernel32.dll at runtime; there is no import library for it.
 
-    # :nodoc:
-    fun GetConsoleFontInfo(hConsoleOutput : Win32cr::Foundation::HANDLE, bMaximumWindow : Win32cr::Foundation::BOOL, nLength : UInt32, lpConsoleFontInfo : Win32cr::System::Console::CONSOLE_FONT_INFO*) : UInt32
+    # GetConsoleFontInfo is loaded from kernel32.dll at runtime; there is no import library for it.
 
-    # :nodoc:
-    fun GetNumberOfConsoleFonts : UInt32
+    # GetNumberOfConsoleFonts is loaded from kernel32.dll at runtime; there is no import library for it.
 
     # :nodoc:
     fun SetConsoleCursor(hConsoleOutput : Win32cr::Foundation::HANDLE, hCursor : Win32cr::UI::WindowsAndMessaging::HCURSOR) : Win32cr::Foundation::BOOL
 
-    # :nodoc:
-    fun ShowConsoleCursor(hConsoleOutput : Win32cr::Foundation::HANDLE, bShow : Win32cr::Foundation::BOOL) : Int32
+    # ShowConsoleCursor is loaded from kernel32.dll at runtime; there is no import library for it.
 
-    # :nodoc:
-    fun ConsoleMenuControl(hConsoleOutput : Win32cr::Foundation::HANDLE, dwCommandIdLow : UInt32, dwCommandIdHigh : UInt32) : Win32cr::UI::WindowsAndMessaging::HMENU
+    # ConsoleMenuControl is loaded from kernel32.dll at runtime; there is no import library for it.
 
-    # :nodoc:
-    fun SetConsolePalette(hConsoleOutput : Win32cr::Foundation::HANDLE, hPalette : Win32cr::Graphics::Gdi::HPALETTE, dwUsage : UInt32) : Win32cr::Foundation::BOOL
+    # SetConsolePalette is loaded from kernel32.dll at runtime; there is no import library for it.
 
-    # :nodoc:
-    fun RegisterConsoleVDM(dwRegisterFlags : UInt32, hStartHardwareEvent : Win32cr::Foundation::HANDLE, hEndHardwareEvent : Win32cr::Foundation::HANDLE, hErrorhardwareEvent : Win32cr::Foundation::HANDLE, reserved : UInt32, lpStateLength : UInt32*, lpState : Void**, vdm_buffer_size : Win32cr::System::Console::COORD, lpVDMBuffer : Void**) : Win32cr::Foundation::BOOL
+    # RegisterConsoleVDM is loaded from kernel32.dll at runtime; there is no import library for it.
 
-    # :nodoc:
-    fun GetConsoleHardwareState(hConsoleOutput : Win32cr::Foundation::HANDLE, lpResolution : Win32cr::System::Console::COORD*, lpFontSize : Win32cr::System::Console::COORD*) : Win32cr::Foundation::BOOL
+    # GetConsoleHardwareState is loaded from kernel32.dll at runtime; there is no import library for it.
 
-    # :nodoc:
-    fun SetConsoleHardwareState(hConsoleOutput : Win32cr::Foundation::HANDLE, dwResolution : Win32cr::System::Console::COORD, dwFontSize : Win32cr::System::Console::COORD) : Win32cr::Foundation::BOOL
+    # SetConsoleHardwareState is loaded from kernel32.dll at runtime; there is no import library for it.
 
-    # :nodoc:
-    fun SetConsoleKeyShortcuts(bSet : Win32cr::Foundation::BOOL, bReserveKeys : UInt8, lpAppKeys : Win32cr::System::Console::APPKEY*, dwNumAppKeys : UInt32) : Win32cr::Foundation::BOOL
+    # SetConsoleKeyShortcuts is loaded from kernel32.dll at runtime; there is no import library for it.
 
-    # :nodoc:
-    fun SetConsoleMenuClose(bEnable : Win32cr::Foundation::BOOL) : Win32cr::Foundation::BOOL
+    # SetConsoleMenuClose is loaded from kernel32.dll at runtime; there is no import library for it.
 
-    # :nodoc:
-    fun GetConsoleInputExeNameA(nBufferLength : UInt32, lpBuffer : Win32cr::Foundation::PSTR) : UInt32
+    # GetConsoleInputExeNameA is loaded from kernel32.dll at runtime; there is no import library for it.
 
-    # :nodoc:
-    fun GetConsoleInputExeNameW(nBufferLength : UInt32, lpBuffer : Win32cr::Foundation::PWSTR) : UInt32
+    # GetConsoleInputExeNameW is loaded from kernel32.dll at runtime; there is no import library for it.
 
-    # :nodoc:
-    fun SetConsoleInputExeNameA(lpExeName : Win32cr::Foundation::PSTR) : Win32cr::Foundation::BOOL
+    # SetConsoleInputExeNameA is loaded from kernel32.dll at runtime; there is no import library for it.
 
-    # :nodoc:
-    fun SetConsoleInputExeNameW(lpExeName : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::BOOL
+    # SetConsoleInputExeNameW is loaded from kernel32.dll at runtime; there is no import library for it.
 
-    # :nodoc:
-    fun ReadConsoleInputExA(hConsoleInput : Win32cr::Foundation::HANDLE, lpBuffer : Win32cr::System::Console::INPUT_RECORD*, nLength : UInt32, lpNumberOfEventsRead : UInt32*, wFlags : UInt16) : Win32cr::Foundation::BOOL
+    # ReadConsoleInputExA is loaded from kernel32.dll at runtime; there is no import library for it.
 
-    # :nodoc:
-    fun ReadConsoleInputExW(hConsoleInput : Win32cr::Foundation::HANDLE, lpBuffer : Win32cr::System::Console::INPUT_RECORD*, nLength : UInt32, lpNumberOfEventsRead : UInt32*, wFlags : UInt16) : Win32cr::Foundation::BOOL
+    # ReadConsoleInputExW is loaded from kernel32.dll at runtime; there is no import library for it.
 
-    # :nodoc:
-    fun WriteConsoleInputVDMA(hConsoleInput : Win32cr::Foundation::HANDLE, lpBuffer : Win32cr::System::Console::INPUT_RECORD*, nLength : UInt32, lpNumberOfEventsWritten : UInt32*) : Win32cr::Foundation::BOOL
+    # WriteConsoleInputVDMA is loaded from kernel32.dll at runtime; there is no import library for it.
 
-    # :nodoc:
-    fun WriteConsoleInputVDMW(hConsoleInput : Win32cr::Foundation::HANDLE, lpBuffer : Win32cr::System::Console::INPUT_RECORD*, nLength : UInt32, lpNumberOfEventsWritten : UInt32*) : Win32cr::Foundation::BOOL
+    # WriteConsoleInputVDMW is loaded from kernel32.dll at runtime; there is no import library for it.
 
-    # :nodoc:
-    fun GetConsoleNlsMode(hConsole : Win32cr::Foundation::HANDLE, lpdwNlsMode : UInt32*) : Win32cr::Foundation::BOOL
+    # GetConsoleNlsMode is loaded from kernel32.dll at runtime; there is no import library for it.
 
-    # :nodoc:
-    fun SetConsoleNlsMode(hConsole : Win32cr::Foundation::HANDLE, fdwNlsMode : UInt32) : Win32cr::Foundation::BOOL
+    # SetConsoleNlsMode is loaded from kernel32.dll at runtime; there is no import library for it.
 
-    # :nodoc:
-    fun GetConsoleCharType(hConsole : Win32cr::Foundation::HANDLE, coordCheck : Win32cr::System::Console::COORD, pdwType : UInt32*) : Win32cr::Foundation::BOOL
+    # GetConsoleCharType is loaded from kernel32.dll at runtime; there is no import library for it.
 
-    # :nodoc:
-    fun SetConsoleLocalEUDC(hConsoleHandle : Win32cr::Foundation::HANDLE, wCodePoint : UInt16, cFontSize : Win32cr::System::Console::COORD, lpSB : Win32cr::Foundation::PSTR) : Win32cr::Foundation::BOOL
+    # SetConsoleLocalEUDC is loaded from kernel32.dll at runtime; there is no import library for it.
 
-    # :nodoc:
-    fun SetConsoleCursorMode(hConsoleHandle : Win32cr::Foundation::HANDLE, blink : Win32cr::Foundation::BOOL, db_enable : Win32cr::Foundation::BOOL) : Win32cr::Foundation::BOOL
+    # SetConsoleCursorMode is loaded from kernel32.dll at runtime; there is no import library for it.
 
-    # :nodoc:
-    fun GetConsoleCursorMode(hConsoleHandle : Win32cr::Foundation::HANDLE, pbBlink : Win32cr::Foundation::BOOL*, pbDBEnable : Win32cr::Foundation::BOOL*) : Win32cr::Foundation::BOOL
+    # GetConsoleCursorMode is loaded from kernel32.dll at runtime; there is no import library for it.
 
-    # :nodoc:
-    fun RegisterConsoleOS2(fOs2Register : Win32cr::Foundation::BOOL) : Win32cr::Foundation::BOOL
+    # RegisterConsoleOS2 is loaded from kernel32.dll at runtime; there is no import library for it.
 
-    # :nodoc:
-    fun SetConsoleOS2OemFormat(fOs2OemFormat : Win32cr::Foundation::BOOL) : Win32cr::Foundation::BOOL
+    # SetConsoleOS2OemFormat is loaded from kernel32.dll at runtime; there is no import library for it.
 
-    # :nodoc:
-    fun RegisterConsoleIME(hWndConsoleIME : Win32cr::Foundation::HWND, lpdwConsoleThreadId : UInt32*) : Win32cr::Foundation::BOOL
+    # RegisterConsoleIME is loaded from kernel32.dll at runtime; there is no import library for it.
 
-    # :nodoc:
-    fun UnregisterConsoleIME : Win32cr::Foundation::BOOL
+    # UnregisterConsoleIME is loaded from kernel32.dll at runtime; there is no import library for it.
 
-    # :nodoc:
-    fun OpenConsoleW(lpConsoleDevice : Win32cr::Foundation::PWSTR, dwDesiredAccess : UInt32, bInheritHandle : Win32cr::Foundation::BOOL, dwShareMode : UInt32) : Win32cr::Foundation::HANDLE
+    # OpenConsoleW is loaded from kernel32.dll at runtime; there is no import library for it.
 
-    # :nodoc:
-    fun DuplicateConsoleHandle(hSourceHandle : Win32cr::Foundation::HANDLE, dwDesiredAccess : UInt32, bInheritHandle : Win32cr::Foundation::BOOL, dwOptions : UInt32) : Win32cr::Foundation::HANDLE
+    # DuplicateConsoleHandle is loaded from kernel32.dll at runtime; there is no import library for it.
 
-    # :nodoc:
-    fun CloseConsoleHandle(hConsole : Win32cr::Foundation::HANDLE) : Win32cr::Foundation::BOOL
+    # CloseConsoleHandle is loaded from kernel32.dll at runtime; there is no import library for it.
 
-    # :nodoc:
-    fun VerifyConsoleIoHandle(hIoHandle : Win32cr::Foundation::HANDLE) : Win32cr::Foundation::BOOL
+    # VerifyConsoleIoHandle is loaded from kernel32.dll at runtime; there is no import library for it.
 
-    # :nodoc:
-    fun GetConsoleInputWaitHandle : Win32cr::Foundation::HANDLE
+    # GetConsoleInputWaitHandle is loaded from kernel32.dll at runtime; there is no import library for it.
 
-    # :nodoc:
-    fun ConsoleControl(command : Win32cr::System::Console::CONSOLECONTROL, console_information : Void*, console_information_length : UInt32) : Win32cr::Foundation::NTSTATUS
+    # ConsoleControl is loaded from user32.dll at runtime; there is no import library for it.
 
     # Commented out due to being part of LibC (declared in c/processenv)
     # :nodoc:

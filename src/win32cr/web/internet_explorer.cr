@@ -4099,371 +4099,371 @@ module Win32cr::Web::InternetExplorer
   # Loaded from `ieframe.dll` at runtime: there is no import library for it.
   def iEAssociateThreadWithTab(dwTabThreadID : UInt32, dwAssociatedThreadID : UInt32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    Win32cr::LibCBridge.proc("ieframe.dll", "IEAssociateThreadWithTab", Proc(UInt32, UInt32, Win32cr::Foundation::HRESULT)).call(dwTabThreadID, dwAssociatedThreadID)
+    Win32cr::LibCBridge.call C.IEAssociateThreadWithTab(dwTabThreadID, dwAssociatedThreadID), "ieframe.dll", link: false
     {% end %}
   end
 
   # Loaded from `ieframe.dll` at runtime: there is no import library for it.
   def iEDisassociateThreadWithTab(dwTabThreadID : UInt32, dwAssociatedThreadID : UInt32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    Win32cr::LibCBridge.proc("ieframe.dll", "IEDisassociateThreadWithTab", Proc(UInt32, UInt32, Win32cr::Foundation::HRESULT)).call(dwTabThreadID, dwAssociatedThreadID)
+    Win32cr::LibCBridge.call C.IEDisassociateThreadWithTab(dwTabThreadID, dwAssociatedThreadID), "ieframe.dll", link: false
     {% end %}
   end
 
   # Loaded from `ieframe.dll` at runtime: there is no import library for it.
   def iEIsInPrivateBrowsing : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    Win32cr::LibCBridge.proc("ieframe.dll", "IEIsInPrivateBrowsing", Proc(Win32cr::Foundation::BOOL)).call()
+    Win32cr::LibCBridge.call C.IEIsInPrivateBrowsing, "ieframe.dll", link: false
     {% end %}
   end
 
   # Loaded from `ieframe.dll` at runtime: there is no import library for it.
   def iEInPrivateFilteringEnabled : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    Win32cr::LibCBridge.proc("ieframe.dll", "IEInPrivateFilteringEnabled", Proc(Win32cr::Foundation::BOOL)).call()
+    Win32cr::LibCBridge.call C.IEInPrivateFilteringEnabled, "ieframe.dll", link: false
     {% end %}
   end
 
   # Loaded from `ieframe.dll` at runtime: there is no import library for it.
   def iETrackingProtectionEnabled : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    Win32cr::LibCBridge.proc("ieframe.dll", "IETrackingProtectionEnabled", Proc(Win32cr::Foundation::BOOL)).call()
+    Win32cr::LibCBridge.call C.IETrackingProtectionEnabled, "ieframe.dll", link: false
     {% end %}
   end
 
   # Loaded from `ieframe.dll` at runtime: there is no import library for it.
   def iESaveFile(hState : Win32cr::Foundation::HANDLE, lpwstrSourceFile : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    Win32cr::LibCBridge.proc("ieframe.dll", "IESaveFile", Proc(Win32cr::Foundation::HANDLE, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)).call(hState, lpwstrSourceFile)
+    Win32cr::LibCBridge.call C.IESaveFile(hState, lpwstrSourceFile), "ieframe.dll", link: false
     {% end %}
   end
 
   # Loaded from `ieframe.dll` at runtime: there is no import library for it.
   def iECancelSaveFile(hState : Win32cr::Foundation::HANDLE) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    Win32cr::LibCBridge.proc("ieframe.dll", "IECancelSaveFile", Proc(Win32cr::Foundation::HANDLE, Win32cr::Foundation::HRESULT)).call(hState)
+    Win32cr::LibCBridge.call C.IECancelSaveFile(hState), "ieframe.dll", link: false
     {% end %}
   end
 
   # Loaded from `ieframe.dll` at runtime: there is no import library for it.
   def iEShowSaveFileDialog(hwnd : Win32cr::Foundation::HWND, lpwstrInitialFileName : Win32cr::Foundation::PWSTR, lpwstrInitialDir : Win32cr::Foundation::PWSTR, lpwstrFilter : Win32cr::Foundation::PWSTR, lpwstrDefExt : Win32cr::Foundation::PWSTR, dwFilterIndex : UInt32, dwFlags : UInt32, lppwstrDestinationFilePath : Win32cr::Foundation::PWSTR*, phState : Win32cr::Foundation::HANDLE*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    Win32cr::LibCBridge.proc("ieframe.dll", "IEShowSaveFileDialog", Proc(Win32cr::Foundation::HWND, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, UInt32, UInt32, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HANDLE*, Win32cr::Foundation::HRESULT)).call(hwnd, lpwstrInitialFileName, lpwstrInitialDir, lpwstrFilter, lpwstrDefExt, dwFilterIndex, dwFlags, lppwstrDestinationFilePath, phState)
+    Win32cr::LibCBridge.call C.IEShowSaveFileDialog(hwnd, lpwstrInitialFileName, lpwstrInitialDir, lpwstrFilter, lpwstrDefExt, dwFilterIndex, dwFlags, lppwstrDestinationFilePath, phState), "ieframe.dll", link: false
     {% end %}
   end
 
   # Loaded from `ieframe.dll` at runtime: there is no import library for it.
   def iEShowOpenFileDialog(hwnd : Win32cr::Foundation::HWND, lpwstrFileName : Win32cr::Foundation::PWSTR, cchMaxFileName : UInt32, lpwstrInitialDir : Win32cr::Foundation::PWSTR, lpwstrFilter : Win32cr::Foundation::PWSTR, lpwstrDefExt : Win32cr::Foundation::PWSTR, dwFilterIndex : UInt32, dwFlags : UInt32, phFile : Win32cr::Foundation::HANDLE*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    Win32cr::LibCBridge.proc("ieframe.dll", "IEShowOpenFileDialog", Proc(Win32cr::Foundation::HWND, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, UInt32, UInt32, Win32cr::Foundation::HANDLE*, Win32cr::Foundation::HRESULT)).call(hwnd, lpwstrFileName, cchMaxFileName, lpwstrInitialDir, lpwstrFilter, lpwstrDefExt, dwFilterIndex, dwFlags, phFile)
+    Win32cr::LibCBridge.call C.IEShowOpenFileDialog(hwnd, lpwstrFileName, cchMaxFileName, lpwstrInitialDir, lpwstrFilter, lpwstrDefExt, dwFilterIndex, dwFlags, phFile), "ieframe.dll", link: false
     {% end %}
   end
 
   # Loaded from `ieframe.dll` at runtime: there is no import library for it.
   def iEGetWriteableLowHKCU(pHKey : Win32cr::System::Registry::HKEY*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    Win32cr::LibCBridge.proc("ieframe.dll", "IEGetWriteableLowHKCU", Proc(Win32cr::System::Registry::HKEY*, Win32cr::Foundation::HRESULT)).call(pHKey)
+    Win32cr::LibCBridge.call C.IEGetWriteableLowHKCU(pHKey), "ieframe.dll", "IEGetWriteableHKCU", link: false
     {% end %}
   end
 
   # Loaded from `ieframe.dll` at runtime: there is no import library for it.
   def iEGetWriteableFolderPath(clsidFolderID : LibC::GUID*, lppwstrPath : Win32cr::Foundation::PWSTR*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    Win32cr::LibCBridge.proc("ieframe.dll", "IEGetWriteableFolderPath", Proc(LibC::GUID*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)).call(clsidFolderID, lppwstrPath)
+    Win32cr::LibCBridge.call C.IEGetWriteableFolderPath(clsidFolderID, lppwstrPath), "ieframe.dll", link: false
     {% end %}
   end
 
   # Loaded from `ieframe.dll` at runtime: there is no import library for it.
   def iEIsProtectedModeProcess(pbResult : Win32cr::Foundation::BOOL*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    Win32cr::LibCBridge.proc("ieframe.dll", "IEIsProtectedModeProcess", Proc(Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)).call(pbResult)
+    Win32cr::LibCBridge.call C.IEIsProtectedModeProcess(pbResult), "ieframe.dll", link: false
     {% end %}
   end
 
   # Loaded from `ieframe.dll` at runtime: there is no import library for it.
   def iEIsProtectedModeURL(lpwstrUrl : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    Win32cr::LibCBridge.proc("ieframe.dll", "IEIsProtectedModeURL", Proc(Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)).call(lpwstrUrl)
+    Win32cr::LibCBridge.call C.IEIsProtectedModeURL(lpwstrUrl), "ieframe.dll", link: false
     {% end %}
   end
 
   # Loaded from `ieframe.dll` at runtime: there is no import library for it.
   def iELaunchURL(lpwstrUrl : Win32cr::Foundation::PWSTR, lpProcInfo : Win32cr::System::Threading::PROCESS_INFORMATION*, lpInfo : Void*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    Win32cr::LibCBridge.proc("ieframe.dll", "IELaunchURL", Proc(Win32cr::Foundation::PWSTR, Win32cr::System::Threading::PROCESS_INFORMATION*, Void*, Win32cr::Foundation::HRESULT)).call(lpwstrUrl, lpProcInfo, lpInfo)
+    Win32cr::LibCBridge.call C.IELaunchURL(lpwstrUrl, lpProcInfo, lpInfo), "ieframe.dll", link: false
     {% end %}
   end
 
   # Loaded from `ieframe.dll` at runtime: there is no import library for it.
   def iERefreshElevationPolicy : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    Win32cr::LibCBridge.proc("ieframe.dll", "IERefreshElevationPolicy", Proc(Win32cr::Foundation::HRESULT)).call()
+    Win32cr::LibCBridge.call C.IERefreshElevationPolicy, "ieframe.dll", link: false
     {% end %}
   end
 
   # Loaded from `ieframe.dll` at runtime: there is no import library for it.
   def iEGetProtectedModeCookie(lpszURL : Win32cr::Foundation::PWSTR, lpszCookieName : Win32cr::Foundation::PWSTR, lpszCookieData : Win32cr::Foundation::PWSTR, pcchCookieData : UInt32*, dwFlags : UInt32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    Win32cr::LibCBridge.proc("ieframe.dll", "IEGetProtectedModeCookie", Proc(Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, UInt32*, UInt32, Win32cr::Foundation::HRESULT)).call(lpszURL, lpszCookieName, lpszCookieData, pcchCookieData, dwFlags)
+    Win32cr::LibCBridge.call C.IEGetProtectedModeCookie(lpszURL, lpszCookieName, lpszCookieData, pcchCookieData, dwFlags), "ieframe.dll", link: false
     {% end %}
   end
 
   # Loaded from `ieframe.dll` at runtime: there is no import library for it.
   def iESetProtectedModeCookie(lpszURL : Win32cr::Foundation::PWSTR, lpszCookieName : Win32cr::Foundation::PWSTR, lpszCookieData : Win32cr::Foundation::PWSTR, dwFlags : UInt32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    Win32cr::LibCBridge.proc("ieframe.dll", "IESetProtectedModeCookie", Proc(Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT)).call(lpszURL, lpszCookieName, lpszCookieData, dwFlags)
+    Win32cr::LibCBridge.call C.IESetProtectedModeCookie(lpszURL, lpszCookieName, lpszCookieData, dwFlags), "ieframe.dll", link: false
     {% end %}
   end
 
   # Loaded from `ieframe.dll` at runtime: there is no import library for it.
   def iERegisterWritableRegistryKey(guid : LibC::GUID, lpSubkey : Win32cr::Foundation::PWSTR, fSubkeyAllowed : Win32cr::Foundation::BOOL) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    Win32cr::LibCBridge.proc("ieframe.dll", "IERegisterWritableRegistryKey", Proc(LibC::GUID, Win32cr::Foundation::PWSTR, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)).call(guid, lpSubkey, fSubkeyAllowed)
+    Win32cr::LibCBridge.call C.IERegisterWritableRegistryKey(guid, lpSubkey, fSubkeyAllowed), "ieframe.dll", link: false
     {% end %}
   end
 
   # Loaded from `ieframe.dll` at runtime: there is no import library for it.
   def iERegisterWritableRegistryValue(guid : LibC::GUID, lpPath : Win32cr::Foundation::PWSTR, lpValueName : Win32cr::Foundation::PWSTR, dwType : UInt32, lpData : UInt8*, cbMaxData : UInt32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    Win32cr::LibCBridge.proc("ieframe.dll", "IERegisterWritableRegistryValue", Proc(LibC::GUID, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, UInt32, UInt8*, UInt32, Win32cr::Foundation::HRESULT)).call(guid, lpPath, lpValueName, dwType, lpData, cbMaxData)
+    Win32cr::LibCBridge.call C.IERegisterWritableRegistryValue(guid, lpPath, lpValueName, dwType, lpData, cbMaxData), "ieframe.dll", link: false
     {% end %}
   end
 
   # Loaded from `ieframe.dll` at runtime: there is no import library for it.
   def iEUnregisterWritableRegistry(guid : LibC::GUID) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    Win32cr::LibCBridge.proc("ieframe.dll", "IEUnregisterWritableRegistry", Proc(LibC::GUID, Win32cr::Foundation::HRESULT)).call(guid)
+    Win32cr::LibCBridge.call C.IEUnregisterWritableRegistry(guid), "ieframe.dll", link: false
     {% end %}
   end
 
   # Loaded from `ieframe.dll` at runtime: there is no import library for it.
   def iERegCreateKeyEx(lpSubKey : Win32cr::Foundation::PWSTR, reserved : UInt32, lpClass : Win32cr::Foundation::PWSTR, dwOptions : UInt32, samDesired : UInt32, lpSecurityAttributes : Win32cr::Security::SECURITY_ATTRIBUTES*, phkResult : Win32cr::System::Registry::HKEY*, lpdwDisposition : UInt32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    Win32cr::LibCBridge.proc("ieframe.dll", "IERegCreateKeyEx", Proc(Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::PWSTR, UInt32, UInt32, Win32cr::Security::SECURITY_ATTRIBUTES*, Win32cr::System::Registry::HKEY*, UInt32*, Win32cr::Foundation::HRESULT)).call(lpSubKey, reserved, lpClass, dwOptions, samDesired, lpSecurityAttributes, phkResult, lpdwDisposition)
+    Win32cr::LibCBridge.call C.IERegCreateKeyEx(lpSubKey, reserved, lpClass, dwOptions, samDesired, lpSecurityAttributes, phkResult, lpdwDisposition), "ieframe.dll", link: false
     {% end %}
   end
 
   # Loaded from `ieframe.dll` at runtime: there is no import library for it.
   def iERegSetValueEx(lpSubKey : Win32cr::Foundation::PWSTR, lpValueName : Win32cr::Foundation::PWSTR, reserved : UInt32, dwType : UInt32, lpData : UInt8*, cbData : UInt32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    Win32cr::LibCBridge.proc("ieframe.dll", "IERegSetValueEx", Proc(Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, UInt32, UInt32, UInt8*, UInt32, Win32cr::Foundation::HRESULT)).call(lpSubKey, lpValueName, reserved, dwType, lpData, cbData)
+    Win32cr::LibCBridge.call C.IERegSetValueEx(lpSubKey, lpValueName, reserved, dwType, lpData, cbData), "ieframe.dll", link: false
     {% end %}
   end
 
   # Loaded from `ieframe.dll` at runtime: there is no import library for it.
   def iECreateFile(lpFileName : Win32cr::Foundation::PWSTR, dwDesiredAccess : UInt32, dwShareMode : UInt32, lpSecurityAttributes : Win32cr::Security::SECURITY_ATTRIBUTES*, dwCreationDisposition : UInt32, dwFlagsAndAttributes : UInt32, hTemplateFile : Win32cr::Foundation::HANDLE) : Win32cr::Foundation::HANDLE
     {% if !flag?(:docs) %}
-    Win32cr::LibCBridge.proc("ieframe.dll", "IECreateFile", Proc(Win32cr::Foundation::PWSTR, UInt32, UInt32, Win32cr::Security::SECURITY_ATTRIBUTES*, UInt32, UInt32, Win32cr::Foundation::HANDLE, Win32cr::Foundation::HANDLE)).call(lpFileName, dwDesiredAccess, dwShareMode, lpSecurityAttributes, dwCreationDisposition, dwFlagsAndAttributes, hTemplateFile)
+    Win32cr::LibCBridge.call C.IECreateFile(lpFileName, dwDesiredAccess, dwShareMode, lpSecurityAttributes, dwCreationDisposition, dwFlagsAndAttributes, hTemplateFile), "ieframe.dll", link: false
     {% end %}
   end
 
   # Loaded from `ieframe.dll` at runtime: there is no import library for it.
   def iEDeleteFile(lpFileName : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    Win32cr::LibCBridge.proc("ieframe.dll", "IEDeleteFile", Proc(Win32cr::Foundation::PWSTR, Win32cr::Foundation::BOOL)).call(lpFileName)
+    Win32cr::LibCBridge.call C.IEDeleteFile(lpFileName), "ieframe.dll", link: false
     {% end %}
   end
 
   # Loaded from `ieframe.dll` at runtime: there is no import library for it.
   def iERemoveDirectory(lpPathName : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    Win32cr::LibCBridge.proc("ieframe.dll", "IERemoveDirectory", Proc(Win32cr::Foundation::PWSTR, Win32cr::Foundation::BOOL)).call(lpPathName)
+    Win32cr::LibCBridge.call C.IERemoveDirectory(lpPathName), "ieframe.dll", link: false
     {% end %}
   end
 
   # Loaded from `ieframe.dll` at runtime: there is no import library for it.
   def iEMoveFileEx(lpExistingFileName : Win32cr::Foundation::PWSTR, lpNewFileName : Win32cr::Foundation::PWSTR, dwFlags : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    Win32cr::LibCBridge.proc("ieframe.dll", "IEMoveFileEx", Proc(Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::BOOL)).call(lpExistingFileName, lpNewFileName, dwFlags)
+    Win32cr::LibCBridge.call C.IEMoveFileEx(lpExistingFileName, lpNewFileName, dwFlags), "ieframe.dll", link: false
     {% end %}
   end
 
   # Loaded from `ieframe.dll` at runtime: there is no import library for it.
   def iECreateDirectory(lpPathName : Win32cr::Foundation::PWSTR, lpSecurityAttributes : Win32cr::Security::SECURITY_ATTRIBUTES*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    Win32cr::LibCBridge.proc("ieframe.dll", "IECreateDirectory", Proc(Win32cr::Foundation::PWSTR, Win32cr::Security::SECURITY_ATTRIBUTES*, Win32cr::Foundation::BOOL)).call(lpPathName, lpSecurityAttributes)
+    Win32cr::LibCBridge.call C.IECreateDirectory(lpPathName, lpSecurityAttributes), "ieframe.dll", link: false
     {% end %}
   end
 
   # Loaded from `ieframe.dll` at runtime: there is no import library for it.
   def iEGetFileAttributesEx(lpFileName : Win32cr::Foundation::PWSTR, fInfoLevelId : Win32cr::Storage::FileSystem::GET_FILEEX_INFO_LEVELS, lpFileInformation : Void*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    Win32cr::LibCBridge.proc("ieframe.dll", "IEGetFileAttributesEx", Proc(Win32cr::Foundation::PWSTR, Win32cr::Storage::FileSystem::GET_FILEEX_INFO_LEVELS, Void*, Win32cr::Foundation::BOOL)).call(lpFileName, fInfoLevelId, lpFileInformation)
+    Win32cr::LibCBridge.call C.IEGetFileAttributesEx(lpFileName, fInfoLevelId, lpFileInformation), "ieframe.dll", link: false
     {% end %}
   end
 
   # Loaded from `ieframe.dll` at runtime: there is no import library for it.
   def iEFindFirstFile(lpFileName : Win32cr::Foundation::PWSTR, lpFindFileData : Win32cr::Storage::FileSystem::WIN32_FIND_DATAA*) : Win32cr::Foundation::HANDLE
     {% if !flag?(:docs) %}
-    Win32cr::LibCBridge.proc("ieframe.dll", "IEFindFirstFile", Proc(Win32cr::Foundation::PWSTR, Win32cr::Storage::FileSystem::WIN32_FIND_DATAA*, Win32cr::Foundation::HANDLE)).call(lpFileName, lpFindFileData)
+    Win32cr::LibCBridge.call C.IEFindFirstFile(lpFileName, lpFindFileData), "ieframe.dll", link: false
     {% end %}
   end
 
   def ratingEnable(hwndParent : Win32cr::Foundation::HWND, pszUsername : Win32cr::Foundation::PSTR, fEnable : Win32cr::Foundation::BOOL) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.RatingEnable(hwndParent, pszUsername, fEnable)
+    Win32cr::LibCBridge.call C.RatingEnable(hwndParent, pszUsername, fEnable), "msrating.dll"
     {% end %}
   end
 
   def ratingEnableW(hwndParent : Win32cr::Foundation::HWND, pszUsername : Win32cr::Foundation::PWSTR, fEnable : Win32cr::Foundation::BOOL) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.RatingEnableW(hwndParent, pszUsername, fEnable)
+    Win32cr::LibCBridge.call C.RatingEnableW(hwndParent, pszUsername, fEnable), "msrating.dll"
     {% end %}
   end
 
   def ratingCheckUserAccess(pszUsername : Win32cr::Foundation::PSTR, pszURL : Win32cr::Foundation::PSTR, pszRatingInfo : Win32cr::Foundation::PSTR, pData : UInt8*, cbData : UInt32, ppRatingDetails : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.RatingCheckUserAccess(pszUsername, pszURL, pszRatingInfo, pData, cbData, ppRatingDetails)
+    Win32cr::LibCBridge.call C.RatingCheckUserAccess(pszUsername, pszURL, pszRatingInfo, pData, cbData, ppRatingDetails), "msrating.dll"
     {% end %}
   end
 
   def ratingCheckUserAccessW(pszUsername : Win32cr::Foundation::PWSTR, pszURL : Win32cr::Foundation::PWSTR, pszRatingInfo : Win32cr::Foundation::PWSTR, pData : UInt8*, cbData : UInt32, ppRatingDetails : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.RatingCheckUserAccessW(pszUsername, pszURL, pszRatingInfo, pData, cbData, ppRatingDetails)
+    Win32cr::LibCBridge.call C.RatingCheckUserAccessW(pszUsername, pszURL, pszRatingInfo, pData, cbData, ppRatingDetails), "msrating.dll"
     {% end %}
   end
 
   def ratingAccessDeniedDialog(hDlg : Win32cr::Foundation::HWND, pszUsername : Win32cr::Foundation::PSTR, pszContentDescription : Win32cr::Foundation::PSTR, pRatingDetails : Void*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.RatingAccessDeniedDialog(hDlg, pszUsername, pszContentDescription, pRatingDetails)
+    Win32cr::LibCBridge.call C.RatingAccessDeniedDialog(hDlg, pszUsername, pszContentDescription, pRatingDetails), "msrating.dll"
     {% end %}
   end
 
   def ratingAccessDeniedDialogW(hDlg : Win32cr::Foundation::HWND, pszUsername : Win32cr::Foundation::PWSTR, pszContentDescription : Win32cr::Foundation::PWSTR, pRatingDetails : Void*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.RatingAccessDeniedDialogW(hDlg, pszUsername, pszContentDescription, pRatingDetails)
+    Win32cr::LibCBridge.call C.RatingAccessDeniedDialogW(hDlg, pszUsername, pszContentDescription, pRatingDetails), "msrating.dll"
     {% end %}
   end
 
   def ratingAccessDeniedDialog2(hDlg : Win32cr::Foundation::HWND, pszUsername : Win32cr::Foundation::PSTR, pRatingDetails : Void*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.RatingAccessDeniedDialog2(hDlg, pszUsername, pRatingDetails)
+    Win32cr::LibCBridge.call C.RatingAccessDeniedDialog2(hDlg, pszUsername, pRatingDetails), "msrating.dll"
     {% end %}
   end
 
   def ratingAccessDeniedDialog2W(hDlg : Win32cr::Foundation::HWND, pszUsername : Win32cr::Foundation::PWSTR, pRatingDetails : Void*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.RatingAccessDeniedDialog2W(hDlg, pszUsername, pRatingDetails)
+    Win32cr::LibCBridge.call C.RatingAccessDeniedDialog2W(hDlg, pszUsername, pRatingDetails), "msrating.dll"
     {% end %}
   end
 
   def ratingFreeDetails(pRatingDetails : Void*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.RatingFreeDetails(pRatingDetails)
+    Win32cr::LibCBridge.call C.RatingFreeDetails(pRatingDetails), "msrating.dll"
     {% end %}
   end
 
   def ratingObtainCancel(hRatingObtainQuery : Win32cr::Foundation::HANDLE) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.RatingObtainCancel(hRatingObtainQuery)
+    Win32cr::LibCBridge.call C.RatingObtainCancel(hRatingObtainQuery), "msrating.dll"
     {% end %}
   end
 
   def ratingObtainQuery(pszTargetUrl : Win32cr::Foundation::PSTR, dwUserData : UInt32, fCallback : LibC::IntPtrT, phRatingObtainQuery : Win32cr::Foundation::HANDLE*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.RatingObtainQuery(pszTargetUrl, dwUserData, fCallback, phRatingObtainQuery)
+    Win32cr::LibCBridge.call C.RatingObtainQuery(pszTargetUrl, dwUserData, fCallback, phRatingObtainQuery), "msrating.dll"
     {% end %}
   end
 
   def ratingObtainQueryW(pszTargetUrl : Win32cr::Foundation::PWSTR, dwUserData : UInt32, fCallback : LibC::IntPtrT, phRatingObtainQuery : Win32cr::Foundation::HANDLE*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.RatingObtainQueryW(pszTargetUrl, dwUserData, fCallback, phRatingObtainQuery)
+    Win32cr::LibCBridge.call C.RatingObtainQueryW(pszTargetUrl, dwUserData, fCallback, phRatingObtainQuery), "msrating.dll"
     {% end %}
   end
 
   def ratingSetupUI(hDlg : Win32cr::Foundation::HWND, pszUsername : Win32cr::Foundation::PSTR) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.RatingSetupUI(hDlg, pszUsername)
+    Win32cr::LibCBridge.call C.RatingSetupUI(hDlg, pszUsername), "msrating.dll"
     {% end %}
   end
 
   def ratingSetupUIW(hDlg : Win32cr::Foundation::HWND, pszUsername : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.RatingSetupUIW(hDlg, pszUsername)
+    Win32cr::LibCBridge.call C.RatingSetupUIW(hDlg, pszUsername), "msrating.dll"
     {% end %}
   end
 
   def ratingAddToApprovedSites(hDlg : Win32cr::Foundation::HWND, cbPasswordBlob : UInt32, pbPasswordBlob : UInt8*, lpszUrl : Win32cr::Foundation::PWSTR, fAlwaysNever : Win32cr::Foundation::BOOL, fSitePage : Win32cr::Foundation::BOOL, fApprovedSitesEnforced : Win32cr::Foundation::BOOL) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.RatingAddToApprovedSites(hDlg, cbPasswordBlob, pbPasswordBlob, lpszUrl, fAlwaysNever, fSitePage, fApprovedSitesEnforced)
+    Win32cr::LibCBridge.call C.RatingAddToApprovedSites(hDlg, cbPasswordBlob, pbPasswordBlob, lpszUrl, fAlwaysNever, fSitePage, fApprovedSitesEnforced), "msrating.dll"
     {% end %}
   end
 
   def ratingClickedOnPRFInternal(hWndOwner : Win32cr::Foundation::HWND, param1 : Win32cr::Foundation::HINSTANCE, lpszFileName : Win32cr::Foundation::PSTR, nShow : Int32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.RatingClickedOnPRFInternal(hWndOwner, param1, lpszFileName, nShow)
+    Win32cr::LibCBridge.call C.RatingClickedOnPRFInternal(hWndOwner, param1, lpszFileName, nShow), "msrating.dll"
     {% end %}
   end
 
   def ratingClickedOnRATInternal(hWndOwner : Win32cr::Foundation::HWND, param1 : Win32cr::Foundation::HINSTANCE, lpszFileName : Win32cr::Foundation::PSTR, nShow : Int32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.RatingClickedOnRATInternal(hWndOwner, param1, lpszFileName, nShow)
+    Win32cr::LibCBridge.call C.RatingClickedOnRATInternal(hWndOwner, param1, lpszFileName, nShow), "msrating.dll"
     {% end %}
   end
 
   def ratingEnabledQuery : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.RatingEnabledQuery
+    Win32cr::LibCBridge.call C.RatingEnabledQuery, "msrating.dll"
     {% end %}
   end
 
   def ratingInit : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.RatingInit
+    Win32cr::LibCBridge.call C.RatingInit, "msrating.dll"
     {% end %}
   end
 
   def createMIMEMap(ppMap : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.CreateMIMEMap(ppMap)
+    Win32cr::LibCBridge.call C.CreateMIMEMap(ppMap), "imgutil.dll"
     {% end %}
   end
 
   def decodeImage(pStream : Void*, pMap : Void*, pEventSink : Void*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.DecodeImage(pStream, pMap, pEventSink)
+    Win32cr::LibCBridge.call C.DecodeImage(pStream, pMap, pEventSink), "imgutil.dll"
     {% end %}
   end
 
   def sniffStream(pInStream : Void*, pnFormat : UInt32*, ppOutStream : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.SniffStream(pInStream, pnFormat, ppOutStream)
+    Win32cr::LibCBridge.call C.SniffStream(pInStream, pnFormat, ppOutStream), "imgutil.dll"
     {% end %}
   end
 
   def getMaxMIMEIDBytes(pnMaxBytes : UInt32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.GetMaxMIMEIDBytes(pnMaxBytes)
+    Win32cr::LibCBridge.call C.GetMaxMIMEIDBytes(pnMaxBytes), "imgutil.dll"
     {% end %}
   end
 
   def identifyMIMEType(pbBytes : UInt8*, nBytes : UInt32, pnFormat : UInt32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.IdentifyMIMEType(pbBytes, nBytes, pnFormat)
+    Win32cr::LibCBridge.call C.IdentifyMIMEType(pbBytes, nBytes, pnFormat), "imgutil.dll"
     {% end %}
   end
 
   def computeInvCMAP(pRGBColors : Win32cr::Graphics::Gdi::RGBQUAD*, nColors : UInt32, pInvTable : UInt8*, cbTable : UInt32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.ComputeInvCMAP(pRGBColors, nColors, pInvTable, cbTable)
+    Win32cr::LibCBridge.call C.ComputeInvCMAP(pRGBColors, nColors, pInvTable, cbTable), "imgutil.dll"
     {% end %}
   end
 
   def ditherTo8(pDestBits : UInt8*, nDestPitch : Int32, pSrcBits : UInt8*, nSrcPitch : Int32, bfidSrc : LibC::GUID*, prgbDestColors : Win32cr::Graphics::Gdi::RGBQUAD*, prgbSrcColors : Win32cr::Graphics::Gdi::RGBQUAD*, pbDestInvMap : UInt8*, x : Int32, y : Int32, cx : Int32, cy : Int32, lDestTrans : Int32, lSrcTrans : Int32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.DitherTo8(pDestBits, nDestPitch, pSrcBits, nSrcPitch, bfidSrc, prgbDestColors, prgbSrcColors, pbDestInvMap, x, y, cx, cy, lDestTrans, lSrcTrans)
+    Win32cr::LibCBridge.call C.DitherTo8(pDestBits, nDestPitch, pSrcBits, nSrcPitch, bfidSrc, prgbDestColors, prgbSrcColors, pbDestInvMap, x, y, cx, cy, lDestTrans, lSrcTrans), "imgutil.dll"
     {% end %}
   end
 
   def createDDrawSurfaceOnDIB(hbmDib : Win32cr::Graphics::Gdi::HBITMAP, ppSurface : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.CreateDDrawSurfaceOnDIB(hbmDib, ppSurface)
+    Win32cr::LibCBridge.call C.CreateDDrawSurfaceOnDIB(hbmDib, ppSurface), "imgutil.dll"
     {% end %}
   end
 
   def decodeImageEx(pStream : Void*, pMap : Void*, pEventSink : Void*, pszMIMETypeParam : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.DecodeImageEx(pStream, pMap, pEventSink, pszMIMETypeParam)
+    Win32cr::LibCBridge.call C.DecodeImageEx(pStream, pMap, pEventSink, pszMIMETypeParam), "imgutil.dll"
     {% end %}
   end
 
@@ -4471,63 +4471,63 @@ module Win32cr::Web::InternetExplorer
   @[Link("imgutil")]
   {% if !flag?(:docs) %}
   lib C
-    # IEAssociateThreadWithTab is loaded from ieframe.dll at runtime; there is no import library.
+    # IEAssociateThreadWithTab is loaded from ieframe.dll at runtime; there is no import library for it.
 
-    # IEDisassociateThreadWithTab is loaded from ieframe.dll at runtime; there is no import library.
+    # IEDisassociateThreadWithTab is loaded from ieframe.dll at runtime; there is no import library for it.
 
-    # IEIsInPrivateBrowsing is loaded from ieframe.dll at runtime; there is no import library.
+    # IEIsInPrivateBrowsing is loaded from ieframe.dll at runtime; there is no import library for it.
 
-    # IEInPrivateFilteringEnabled is loaded from ieframe.dll at runtime; there is no import library.
+    # IEInPrivateFilteringEnabled is loaded from ieframe.dll at runtime; there is no import library for it.
 
-    # IETrackingProtectionEnabled is loaded from ieframe.dll at runtime; there is no import library.
+    # IETrackingProtectionEnabled is loaded from ieframe.dll at runtime; there is no import library for it.
 
-    # IESaveFile is loaded from ieframe.dll at runtime; there is no import library.
+    # IESaveFile is loaded from ieframe.dll at runtime; there is no import library for it.
 
-    # IECancelSaveFile is loaded from ieframe.dll at runtime; there is no import library.
+    # IECancelSaveFile is loaded from ieframe.dll at runtime; there is no import library for it.
 
-    # IEShowSaveFileDialog is loaded from ieframe.dll at runtime; there is no import library.
+    # IEShowSaveFileDialog is loaded from ieframe.dll at runtime; there is no import library for it.
 
-    # IEShowOpenFileDialog is loaded from ieframe.dll at runtime; there is no import library.
+    # IEShowOpenFileDialog is loaded from ieframe.dll at runtime; there is no import library for it.
 
-    # IEGetWriteableLowHKCU is loaded from ieframe.dll at runtime; there is no import library.
+    # IEGetWriteableHKCU is loaded from ieframe.dll at runtime; there is no import library for it.
 
-    # IEGetWriteableFolderPath is loaded from ieframe.dll at runtime; there is no import library.
+    # IEGetWriteableFolderPath is loaded from ieframe.dll at runtime; there is no import library for it.
 
-    # IEIsProtectedModeProcess is loaded from ieframe.dll at runtime; there is no import library.
+    # IEIsProtectedModeProcess is loaded from ieframe.dll at runtime; there is no import library for it.
 
-    # IEIsProtectedModeURL is loaded from ieframe.dll at runtime; there is no import library.
+    # IEIsProtectedModeURL is loaded from ieframe.dll at runtime; there is no import library for it.
 
-    # IELaunchURL is loaded from ieframe.dll at runtime; there is no import library.
+    # IELaunchURL is loaded from ieframe.dll at runtime; there is no import library for it.
 
-    # IERefreshElevationPolicy is loaded from ieframe.dll at runtime; there is no import library.
+    # IERefreshElevationPolicy is loaded from ieframe.dll at runtime; there is no import library for it.
 
-    # IEGetProtectedModeCookie is loaded from ieframe.dll at runtime; there is no import library.
+    # IEGetProtectedModeCookie is loaded from ieframe.dll at runtime; there is no import library for it.
 
-    # IESetProtectedModeCookie is loaded from ieframe.dll at runtime; there is no import library.
+    # IESetProtectedModeCookie is loaded from ieframe.dll at runtime; there is no import library for it.
 
-    # IERegisterWritableRegistryKey is loaded from ieframe.dll at runtime; there is no import library.
+    # IERegisterWritableRegistryKey is loaded from ieframe.dll at runtime; there is no import library for it.
 
-    # IERegisterWritableRegistryValue is loaded from ieframe.dll at runtime; there is no import library.
+    # IERegisterWritableRegistryValue is loaded from ieframe.dll at runtime; there is no import library for it.
 
-    # IEUnregisterWritableRegistry is loaded from ieframe.dll at runtime; there is no import library.
+    # IEUnregisterWritableRegistry is loaded from ieframe.dll at runtime; there is no import library for it.
 
-    # IERegCreateKeyEx is loaded from ieframe.dll at runtime; there is no import library.
+    # IERegCreateKeyEx is loaded from ieframe.dll at runtime; there is no import library for it.
 
-    # IERegSetValueEx is loaded from ieframe.dll at runtime; there is no import library.
+    # IERegSetValueEx is loaded from ieframe.dll at runtime; there is no import library for it.
 
-    # IECreateFile is loaded from ieframe.dll at runtime; there is no import library.
+    # IECreateFile is loaded from ieframe.dll at runtime; there is no import library for it.
 
-    # IEDeleteFile is loaded from ieframe.dll at runtime; there is no import library.
+    # IEDeleteFile is loaded from ieframe.dll at runtime; there is no import library for it.
 
-    # IERemoveDirectory is loaded from ieframe.dll at runtime; there is no import library.
+    # IERemoveDirectory is loaded from ieframe.dll at runtime; there is no import library for it.
 
-    # IEMoveFileEx is loaded from ieframe.dll at runtime; there is no import library.
+    # IEMoveFileEx is loaded from ieframe.dll at runtime; there is no import library for it.
 
-    # IECreateDirectory is loaded from ieframe.dll at runtime; there is no import library.
+    # IECreateDirectory is loaded from ieframe.dll at runtime; there is no import library for it.
 
-    # IEGetFileAttributesEx is loaded from ieframe.dll at runtime; there is no import library.
+    # IEGetFileAttributesEx is loaded from ieframe.dll at runtime; there is no import library for it.
 
-    # IEFindFirstFile is loaded from ieframe.dll at runtime; there is no import library.
+    # IEFindFirstFile is loaded from ieframe.dll at runtime; there is no import library for it.
 
     # :nodoc:
     fun RatingEnable(hwndParent : Win32cr::Foundation::HWND, pszUsername : Win32cr::Foundation::PSTR, fEnable : Win32cr::Foundation::BOOL) : Win32cr::Foundation::HRESULT

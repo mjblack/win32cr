@@ -2,6 +2,7 @@ require "./../foundation.cr"
 require "./ndis.cr"
 require "./../networking/win_sock.cr"
 require "./../system/io.cr"
+require "./../libc_bridge.cr"
 
 module Win32cr::NetworkManagement::QoS
   extend self
@@ -1258,187 +1259,187 @@ module Win32cr::NetworkManagement::QoS
 
   def qOSCreateHandle(version : Win32cr::NetworkManagement::QoS::QOS_VERSION*, qos_handle : Win32cr::Foundation::HANDLE*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.QOSCreateHandle(version, qos_handle)
+    Win32cr::LibCBridge.call C.QOSCreateHandle(version, qos_handle), "qwave.dll"
     {% end %}
   end
 
   def qOSCloseHandle(qos_handle : Win32cr::Foundation::HANDLE) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.QOSCloseHandle(qos_handle)
+    Win32cr::LibCBridge.call C.QOSCloseHandle(qos_handle), "qwave.dll"
     {% end %}
   end
 
   def qOSStartTrackingClient(qos_handle : Win32cr::Foundation::HANDLE, dest_addr : Win32cr::Networking::WinSock::SOCKADDR*, flags : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.QOSStartTrackingClient(qos_handle, dest_addr, flags)
+    Win32cr::LibCBridge.call C.QOSStartTrackingClient(qos_handle, dest_addr, flags), "qwave.dll"
     {% end %}
   end
 
   def qOSStopTrackingClient(qos_handle : Win32cr::Foundation::HANDLE, dest_addr : Win32cr::Networking::WinSock::SOCKADDR*, flags : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.QOSStopTrackingClient(qos_handle, dest_addr, flags)
+    Win32cr::LibCBridge.call C.QOSStopTrackingClient(qos_handle, dest_addr, flags), "qwave.dll"
     {% end %}
   end
 
   def qOSEnumerateFlows(qos_handle : Win32cr::Foundation::HANDLE, size : UInt32*, buffer : Void*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.QOSEnumerateFlows(qos_handle, size, buffer)
+    Win32cr::LibCBridge.call C.QOSEnumerateFlows(qos_handle, size, buffer), "qwave.dll"
     {% end %}
   end
 
   def qOSAddSocketToFlow(qos_handle : Win32cr::Foundation::HANDLE, socket : Win32cr::Networking::WinSock::SOCKET, dest_addr : Win32cr::Networking::WinSock::SOCKADDR*, traffic_type : Win32cr::NetworkManagement::QoS::QOS_TRAFFIC_TYPE, flags : UInt32, flow_id : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.QOSAddSocketToFlow(qos_handle, socket, dest_addr, traffic_type, flags, flow_id)
+    Win32cr::LibCBridge.call C.QOSAddSocketToFlow(qos_handle, socket, dest_addr, traffic_type, flags, flow_id), "qwave.dll"
     {% end %}
   end
 
   def qOSRemoveSocketFromFlow(qos_handle : Win32cr::Foundation::HANDLE, socket : Win32cr::Networking::WinSock::SOCKET, flow_id : UInt32, flags : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.QOSRemoveSocketFromFlow(qos_handle, socket, flow_id, flags)
+    Win32cr::LibCBridge.call C.QOSRemoveSocketFromFlow(qos_handle, socket, flow_id, flags), "qwave.dll"
     {% end %}
   end
 
   def qOSSetFlow(qos_handle : Win32cr::Foundation::HANDLE, flow_id : UInt32, operation : Win32cr::NetworkManagement::QoS::QOS_SET_FLOW, size : UInt32, buffer : Void*, flags : UInt32, overlapped : Win32cr::System::IO::OVERLAPPED*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.QOSSetFlow(qos_handle, flow_id, operation, size, buffer, flags, overlapped)
+    Win32cr::LibCBridge.call C.QOSSetFlow(qos_handle, flow_id, operation, size, buffer, flags, overlapped), "qwave.dll"
     {% end %}
   end
 
   def qOSQueryFlow(qos_handle : Win32cr::Foundation::HANDLE, flow_id : UInt32, operation : Win32cr::NetworkManagement::QoS::QOS_QUERY_FLOW, size : UInt32*, buffer : Void*, flags : UInt32, overlapped : Win32cr::System::IO::OVERLAPPED*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.QOSQueryFlow(qos_handle, flow_id, operation, size, buffer, flags, overlapped)
+    Win32cr::LibCBridge.call C.QOSQueryFlow(qos_handle, flow_id, operation, size, buffer, flags, overlapped), "qwave.dll"
     {% end %}
   end
 
   def qOSNotifyFlow(qos_handle : Win32cr::Foundation::HANDLE, flow_id : UInt32, operation : Win32cr::NetworkManagement::QoS::QOS_NOTIFY_FLOW, size : UInt32*, buffer : Void*, flags : UInt32, overlapped : Win32cr::System::IO::OVERLAPPED*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.QOSNotifyFlow(qos_handle, flow_id, operation, size, buffer, flags, overlapped)
+    Win32cr::LibCBridge.call C.QOSNotifyFlow(qos_handle, flow_id, operation, size, buffer, flags, overlapped), "qwave.dll"
     {% end %}
   end
 
   def qOSCancel(qos_handle : Win32cr::Foundation::HANDLE, overlapped : Win32cr::System::IO::OVERLAPPED*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.QOSCancel(qos_handle, overlapped)
+    Win32cr::LibCBridge.call C.QOSCancel(qos_handle, overlapped), "qwave.dll"
     {% end %}
   end
 
   def tcRegisterClient(tci_version : UInt32, cl_reg_ctx : Win32cr::Foundation::HANDLE, client_handler_list : Win32cr::NetworkManagement::QoS::TCI_CLIENT_FUNC_LIST*, pClientHandle : Win32cr::Foundation::HANDLE*) : UInt32
     {% if !flag?(:docs) %}
-    C.TcRegisterClient(tci_version, cl_reg_ctx, client_handler_list, pClientHandle)
+    Win32cr::LibCBridge.call C.TcRegisterClient(tci_version, cl_reg_ctx, client_handler_list, pClientHandle), "traffic.dll"
     {% end %}
   end
 
   def tcEnumerateInterfaces(client_handle : Win32cr::Foundation::HANDLE, pBufferSize : UInt32*, interface_buffer : Win32cr::NetworkManagement::QoS::TC_IFC_DESCRIPTOR*) : UInt32
     {% if !flag?(:docs) %}
-    C.TcEnumerateInterfaces(client_handle, pBufferSize, interface_buffer)
+    Win32cr::LibCBridge.call C.TcEnumerateInterfaces(client_handle, pBufferSize, interface_buffer), "traffic.dll"
     {% end %}
   end
 
   def tcOpenInterfaceA(pInterfaceName : Win32cr::Foundation::PSTR, client_handle : Win32cr::Foundation::HANDLE, cl_ifc_ctx : Win32cr::Foundation::HANDLE, pIfcHandle : Win32cr::Foundation::HANDLE*) : UInt32
     {% if !flag?(:docs) %}
-    C.TcOpenInterfaceA(pInterfaceName, client_handle, cl_ifc_ctx, pIfcHandle)
+    Win32cr::LibCBridge.call C.TcOpenInterfaceA(pInterfaceName, client_handle, cl_ifc_ctx, pIfcHandle), "traffic.dll"
     {% end %}
   end
 
   def tcOpenInterfaceW(pInterfaceName : Win32cr::Foundation::PWSTR, client_handle : Win32cr::Foundation::HANDLE, cl_ifc_ctx : Win32cr::Foundation::HANDLE, pIfcHandle : Win32cr::Foundation::HANDLE*) : UInt32
     {% if !flag?(:docs) %}
-    C.TcOpenInterfaceW(pInterfaceName, client_handle, cl_ifc_ctx, pIfcHandle)
+    Win32cr::LibCBridge.call C.TcOpenInterfaceW(pInterfaceName, client_handle, cl_ifc_ctx, pIfcHandle), "traffic.dll"
     {% end %}
   end
 
   def tcCloseInterface(ifc_handle : Win32cr::Foundation::HANDLE) : UInt32
     {% if !flag?(:docs) %}
-    C.TcCloseInterface(ifc_handle)
+    Win32cr::LibCBridge.call C.TcCloseInterface(ifc_handle), "traffic.dll"
     {% end %}
   end
 
   def tcQueryInterface(ifc_handle : Win32cr::Foundation::HANDLE, pGuidParam : LibC::GUID*, notify_change : Win32cr::Foundation::BOOLEAN, pBufferSize : UInt32*, buffer : Void*) : UInt32
     {% if !flag?(:docs) %}
-    C.TcQueryInterface(ifc_handle, pGuidParam, notify_change, pBufferSize, buffer)
+    Win32cr::LibCBridge.call C.TcQueryInterface(ifc_handle, pGuidParam, notify_change, pBufferSize, buffer), "traffic.dll"
     {% end %}
   end
 
   def tcSetInterface(ifc_handle : Win32cr::Foundation::HANDLE, pGuidParam : LibC::GUID*, buffer_size : UInt32, buffer : Void*) : UInt32
     {% if !flag?(:docs) %}
-    C.TcSetInterface(ifc_handle, pGuidParam, buffer_size, buffer)
+    Win32cr::LibCBridge.call C.TcSetInterface(ifc_handle, pGuidParam, buffer_size, buffer), "traffic.dll"
     {% end %}
   end
 
   def tcQueryFlowA(pFlowName : Win32cr::Foundation::PSTR, pGuidParam : LibC::GUID*, pBufferSize : UInt32*, buffer : Void*) : UInt32
     {% if !flag?(:docs) %}
-    C.TcQueryFlowA(pFlowName, pGuidParam, pBufferSize, buffer)
+    Win32cr::LibCBridge.call C.TcQueryFlowA(pFlowName, pGuidParam, pBufferSize, buffer), "traffic.dll"
     {% end %}
   end
 
   def tcQueryFlowW(pFlowName : Win32cr::Foundation::PWSTR, pGuidParam : LibC::GUID*, pBufferSize : UInt32*, buffer : Void*) : UInt32
     {% if !flag?(:docs) %}
-    C.TcQueryFlowW(pFlowName, pGuidParam, pBufferSize, buffer)
+    Win32cr::LibCBridge.call C.TcQueryFlowW(pFlowName, pGuidParam, pBufferSize, buffer), "traffic.dll"
     {% end %}
   end
 
   def tcSetFlowA(pFlowName : Win32cr::Foundation::PSTR, pGuidParam : LibC::GUID*, buffer_size : UInt32, buffer : Void*) : UInt32
     {% if !flag?(:docs) %}
-    C.TcSetFlowA(pFlowName, pGuidParam, buffer_size, buffer)
+    Win32cr::LibCBridge.call C.TcSetFlowA(pFlowName, pGuidParam, buffer_size, buffer), "traffic.dll"
     {% end %}
   end
 
   def tcSetFlowW(pFlowName : Win32cr::Foundation::PWSTR, pGuidParam : LibC::GUID*, buffer_size : UInt32, buffer : Void*) : UInt32
     {% if !flag?(:docs) %}
-    C.TcSetFlowW(pFlowName, pGuidParam, buffer_size, buffer)
+    Win32cr::LibCBridge.call C.TcSetFlowW(pFlowName, pGuidParam, buffer_size, buffer), "traffic.dll"
     {% end %}
   end
 
   def tcAddFlow(ifc_handle : Win32cr::Foundation::HANDLE, cl_flow_ctx : Win32cr::Foundation::HANDLE, flags : UInt32, pGenericFlow : Win32cr::NetworkManagement::QoS::TC_GEN_FLOW*, pFlowHandle : Win32cr::Foundation::HANDLE*) : UInt32
     {% if !flag?(:docs) %}
-    C.TcAddFlow(ifc_handle, cl_flow_ctx, flags, pGenericFlow, pFlowHandle)
+    Win32cr::LibCBridge.call C.TcAddFlow(ifc_handle, cl_flow_ctx, flags, pGenericFlow, pFlowHandle), "traffic.dll"
     {% end %}
   end
 
   def tcGetFlowNameA(flow_handle : Win32cr::Foundation::HANDLE, str_size : UInt32, pFlowName : Win32cr::Foundation::PSTR) : UInt32
     {% if !flag?(:docs) %}
-    C.TcGetFlowNameA(flow_handle, str_size, pFlowName)
+    Win32cr::LibCBridge.call C.TcGetFlowNameA(flow_handle, str_size, pFlowName), "traffic.dll"
     {% end %}
   end
 
   def tcGetFlowNameW(flow_handle : Win32cr::Foundation::HANDLE, str_size : UInt32, pFlowName : Win32cr::Foundation::PWSTR) : UInt32
     {% if !flag?(:docs) %}
-    C.TcGetFlowNameW(flow_handle, str_size, pFlowName)
+    Win32cr::LibCBridge.call C.TcGetFlowNameW(flow_handle, str_size, pFlowName), "traffic.dll"
     {% end %}
   end
 
   def tcModifyFlow(flow_handle : Win32cr::Foundation::HANDLE, pGenericFlow : Win32cr::NetworkManagement::QoS::TC_GEN_FLOW*) : UInt32
     {% if !flag?(:docs) %}
-    C.TcModifyFlow(flow_handle, pGenericFlow)
+    Win32cr::LibCBridge.call C.TcModifyFlow(flow_handle, pGenericFlow), "traffic.dll"
     {% end %}
   end
 
   def tcAddFilter(flow_handle : Win32cr::Foundation::HANDLE, pGenericFilter : Win32cr::NetworkManagement::QoS::TC_GEN_FILTER*, pFilterHandle : Win32cr::Foundation::HANDLE*) : UInt32
     {% if !flag?(:docs) %}
-    C.TcAddFilter(flow_handle, pGenericFilter, pFilterHandle)
+    Win32cr::LibCBridge.call C.TcAddFilter(flow_handle, pGenericFilter, pFilterHandle), "traffic.dll"
     {% end %}
   end
 
   def tcDeregisterClient(client_handle : Win32cr::Foundation::HANDLE) : UInt32
     {% if !flag?(:docs) %}
-    C.TcDeregisterClient(client_handle)
+    Win32cr::LibCBridge.call C.TcDeregisterClient(client_handle), "traffic.dll"
     {% end %}
   end
 
   def tcDeleteFlow(flow_handle : Win32cr::Foundation::HANDLE) : UInt32
     {% if !flag?(:docs) %}
-    C.TcDeleteFlow(flow_handle)
+    Win32cr::LibCBridge.call C.TcDeleteFlow(flow_handle), "traffic.dll"
     {% end %}
   end
 
   def tcDeleteFilter(filter_handle : Win32cr::Foundation::HANDLE) : UInt32
     {% if !flag?(:docs) %}
-    C.TcDeleteFilter(filter_handle)
+    Win32cr::LibCBridge.call C.TcDeleteFilter(filter_handle), "traffic.dll"
     {% end %}
   end
 
   def tcEnumerateFlows(ifc_handle : Win32cr::Foundation::HANDLE, pEnumHandle : Win32cr::Foundation::HANDLE*, pFlowCount : UInt32*, pBufSize : UInt32*, buffer : Win32cr::NetworkManagement::QoS::ENUMERATION_BUFFER*) : UInt32
     {% if !flag?(:docs) %}
-    C.TcEnumerateFlows(ifc_handle, pEnumHandle, pFlowCount, pBufSize, buffer)
+    Win32cr::LibCBridge.call C.TcEnumerateFlows(ifc_handle, pEnumHandle, pFlowCount, pBufSize, buffer), "traffic.dll"
     {% end %}
   end
 

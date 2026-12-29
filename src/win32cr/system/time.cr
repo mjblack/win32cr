@@ -47,25 +47,25 @@ module Win32cr::System::Time
 
   def systemTimeToTzSpecificLocalTime(lpTimeZoneInformation : Win32cr::System::Time::TIME_ZONE_INFORMATION*, lpUniversalTime : Win32cr::Foundation::SYSTEMTIME*, lpLocalTime : Win32cr::Foundation::SYSTEMTIME*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SystemTimeToTzSpecificLocalTime(lpTimeZoneInformation, lpUniversalTime, lpLocalTime)
+    Win32cr::LibCBridge.call C.SystemTimeToTzSpecificLocalTime(lpTimeZoneInformation, lpUniversalTime, lpLocalTime), "kernel32.dll"
     {% end %}
   end
 
   def tzSpecificLocalTimeToSystemTime(lpTimeZoneInformation : Win32cr::System::Time::TIME_ZONE_INFORMATION*, lpLocalTime : Win32cr::Foundation::SYSTEMTIME*, lpUniversalTime : Win32cr::Foundation::SYSTEMTIME*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.TzSpecificLocalTimeToSystemTime(lpTimeZoneInformation, lpLocalTime, lpUniversalTime)
+    Win32cr::LibCBridge.call C.TzSpecificLocalTimeToSystemTime(lpTimeZoneInformation, lpLocalTime, lpUniversalTime), "kernel32.dll"
     {% end %}
   end
 
   def fileTimeToSystemTime(lpFileTime : Win32cr::Foundation::FILETIME*, lpSystemTime : Win32cr::Foundation::SYSTEMTIME*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.FileTimeToSystemTime(lpFileTime, lpSystemTime)
+    Win32cr::LibCBridge.call C.FileTimeToSystemTime(lpFileTime, lpSystemTime), "kernel32.dll"
     {% end %}
   end
 
   def systemTimeToFileTime(lpSystemTime : Win32cr::Foundation::SYSTEMTIME*, lpFileTime : Win32cr::Foundation::FILETIME*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SystemTimeToFileTime(lpSystemTime, lpFileTime)
+    Win32cr::LibCBridge.call C.SystemTimeToFileTime(lpSystemTime, lpFileTime), "kernel32.dll"
     {% end %}
   end
 
@@ -85,7 +85,7 @@ module Win32cr::System::Time
 
   def setDynamicTimeZoneInformation(lpTimeZoneInformation : Win32cr::System::Time::DYNAMIC_TIME_ZONE_INFORMATION*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetDynamicTimeZoneInformation(lpTimeZoneInformation)
+    Win32cr::LibCBridge.call C.SetDynamicTimeZoneInformation(lpTimeZoneInformation), "kernel32.dll"
     {% end %}
   end
 
@@ -98,43 +98,43 @@ module Win32cr::System::Time
 
   def getTimeZoneInformationForYear(wYear : UInt16, pdtzi : Win32cr::System::Time::DYNAMIC_TIME_ZONE_INFORMATION*, ptzi : Win32cr::System::Time::TIME_ZONE_INFORMATION*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetTimeZoneInformationForYear(wYear, pdtzi, ptzi)
+    Win32cr::LibCBridge.call C.GetTimeZoneInformationForYear(wYear, pdtzi, ptzi), "kernel32.dll"
     {% end %}
   end
 
   def enumDynamicTimeZoneInformation(dwIndex : UInt32, lpTimeZoneInformation : Win32cr::System::Time::DYNAMIC_TIME_ZONE_INFORMATION*) : UInt32
     {% if !flag?(:docs) %}
-    C.EnumDynamicTimeZoneInformation(dwIndex, lpTimeZoneInformation)
+    Win32cr::LibCBridge.call C.EnumDynamicTimeZoneInformation(dwIndex, lpTimeZoneInformation), "advapi32.dll"
     {% end %}
   end
 
   def getDynamicTimeZoneInformationEffectiveYears(lpTimeZoneInformation : Win32cr::System::Time::DYNAMIC_TIME_ZONE_INFORMATION*, first_year : UInt32*, last_year : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.GetDynamicTimeZoneInformationEffectiveYears(lpTimeZoneInformation, first_year, last_year)
+    Win32cr::LibCBridge.call C.GetDynamicTimeZoneInformationEffectiveYears(lpTimeZoneInformation, first_year, last_year), "advapi32.dll"
     {% end %}
   end
 
   def systemTimeToTzSpecificLocalTimeEx(lpTimeZoneInformation : Win32cr::System::Time::DYNAMIC_TIME_ZONE_INFORMATION*, lpUniversalTime : Win32cr::Foundation::SYSTEMTIME*, lpLocalTime : Win32cr::Foundation::SYSTEMTIME*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SystemTimeToTzSpecificLocalTimeEx(lpTimeZoneInformation, lpUniversalTime, lpLocalTime)
+    Win32cr::LibCBridge.call C.SystemTimeToTzSpecificLocalTimeEx(lpTimeZoneInformation, lpUniversalTime, lpLocalTime), "kernel32.dll"
     {% end %}
   end
 
   def tzSpecificLocalTimeToSystemTimeEx(lpTimeZoneInformation : Win32cr::System::Time::DYNAMIC_TIME_ZONE_INFORMATION*, lpLocalTime : Win32cr::Foundation::SYSTEMTIME*, lpUniversalTime : Win32cr::Foundation::SYSTEMTIME*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.TzSpecificLocalTimeToSystemTimeEx(lpTimeZoneInformation, lpLocalTime, lpUniversalTime)
+    Win32cr::LibCBridge.call C.TzSpecificLocalTimeToSystemTimeEx(lpTimeZoneInformation, lpLocalTime, lpUniversalTime), "kernel32.dll"
     {% end %}
   end
 
   def localFileTimeToLocalSystemTime(timeZoneInformation : Win32cr::System::Time::TIME_ZONE_INFORMATION*, localFileTime : Win32cr::Foundation::FILETIME*, localSystemTime : Win32cr::Foundation::SYSTEMTIME*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.LocalFileTimeToLocalSystemTime(timeZoneInformation, localFileTime, localSystemTime)
+    Win32cr::LibCBridge.call C.LocalFileTimeToLocalSystemTime(timeZoneInformation, localFileTime, localSystemTime), "kernel32.dll"
     {% end %}
   end
 
   def localSystemTimeToLocalFileTime(timeZoneInformation : Win32cr::System::Time::TIME_ZONE_INFORMATION*, localSystemTime : Win32cr::Foundation::SYSTEMTIME*, localFileTime : Win32cr::Foundation::FILETIME*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.LocalSystemTimeToLocalFileTime(timeZoneInformation, localSystemTime, localFileTime)
+    Win32cr::LibCBridge.call C.LocalSystemTimeToLocalFileTime(timeZoneInformation, localSystemTime, localFileTime), "kernel32.dll"
     {% end %}
   end
 

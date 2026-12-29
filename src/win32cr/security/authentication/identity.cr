@@ -7,6 +7,7 @@ require "./../../system/kernel.cr"
 require "./../cryptography.cr"
 require "./../../system/password_management.cr"
 require "./../../system/com.cr"
+require "c/ntsecapi"
 require "c/security"
 require "./../../libc_bridge.cr"
 
@@ -6499,1087 +6500,1090 @@ module Win32cr::Security::Authentication::Identity
 
   end
 
+  # Forwards to `LibC.RtlGenRandom`, which Crystal's standard library declares in `c/ntsecapi`.
   def rtlGenRandom(random_buffer : Void*, random_buffer_length : UInt32) : Win32cr::Foundation::BOOLEAN
     {% if !flag?(:docs) %}
-    C.RtlGenRandom(random_buffer, random_buffer_length)
+    Win32cr::LibCBridge.ret(::LibC.RtlGenRandom(Win32cr::LibCBridge.arg(random_buffer, Pointer(Void)), Win32cr::LibCBridge.arg(random_buffer_length, ::LibC::ULong)), Win32cr::Foundation::BOOLEAN)
     {% end %}
   end
 
   def rtlEncryptMemory(memory : Void*, memory_size : UInt32, option_flags : UInt32) : Win32cr::Foundation::NTSTATUS
     {% if !flag?(:docs) %}
-    C.RtlEncryptMemory(memory, memory_size, option_flags)
+    Win32cr::LibCBridge.call C.RtlEncryptMemory(memory, memory_size, option_flags), "advapi32.dll", "SystemFunction040"
     {% end %}
   end
 
   def rtlDecryptMemory(memory : Void*, memory_size : UInt32, option_flags : UInt32) : Win32cr::Foundation::NTSTATUS
     {% if !flag?(:docs) %}
-    C.RtlDecryptMemory(memory, memory_size, option_flags)
+    Win32cr::LibCBridge.call C.RtlDecryptMemory(memory, memory_size, option_flags), "advapi32.dll", "SystemFunction041"
     {% end %}
   end
 
   def lsaRegisterLogonProcess(logon_process_name : Win32cr::Security::Authentication::Identity::LSA_STRING*, lsa_handle : Win32cr::Foundation::HANDLE*, security_mode : UInt32*) : Win32cr::Foundation::NTSTATUS
     {% if !flag?(:docs) %}
-    C.LsaRegisterLogonProcess(logon_process_name, lsa_handle, security_mode)
+    Win32cr::LibCBridge.call C.LsaRegisterLogonProcess(logon_process_name, lsa_handle, security_mode), "secur32.dll"
     {% end %}
   end
 
   def lsaLogonUser(lsa_handle : Win32cr::Foundation::HANDLE, origin_name : Win32cr::Security::Authentication::Identity::LSA_STRING*, logon_type : Win32cr::Security::Authentication::Identity::SECURITY_LOGON_TYPE, authentication_package : UInt32, authentication_information : Void*, authentication_information_length : UInt32, local_groups : Win32cr::Security::TOKEN_GROUPS*, source_context : Win32cr::Security::TOKEN_SOURCE*, profile_buffer : Void**, profile_buffer_length : UInt32*, logon_id : Win32cr::Foundation::LUID*, token : Win32cr::Foundation::HANDLE*, quotas : Win32cr::Security::QUOTA_LIMITS*, sub_status : Int32*) : Win32cr::Foundation::NTSTATUS
     {% if !flag?(:docs) %}
-    C.LsaLogonUser(lsa_handle, origin_name, logon_type, authentication_package, authentication_information, authentication_information_length, local_groups, source_context, profile_buffer, profile_buffer_length, logon_id, token, quotas, sub_status)
+    Win32cr::LibCBridge.call C.LsaLogonUser(lsa_handle, origin_name, logon_type, authentication_package, authentication_information, authentication_information_length, local_groups, source_context, profile_buffer, profile_buffer_length, logon_id, token, quotas, sub_status), "secur32.dll"
     {% end %}
   end
 
   def lsaLookupAuthenticationPackage(lsa_handle : Win32cr::Foundation::HANDLE, package_name : Win32cr::Security::Authentication::Identity::LSA_STRING*, authentication_package : UInt32*) : Win32cr::Foundation::NTSTATUS
     {% if !flag?(:docs) %}
-    C.LsaLookupAuthenticationPackage(lsa_handle, package_name, authentication_package)
+    Win32cr::LibCBridge.call C.LsaLookupAuthenticationPackage(lsa_handle, package_name, authentication_package), "secur32.dll"
     {% end %}
   end
 
   def lsaFreeReturnBuffer(buffer : Void*) : Win32cr::Foundation::NTSTATUS
     {% if !flag?(:docs) %}
-    C.LsaFreeReturnBuffer(buffer)
+    Win32cr::LibCBridge.call C.LsaFreeReturnBuffer(buffer), "secur32.dll"
     {% end %}
   end
 
   def lsaCallAuthenticationPackage(lsa_handle : Win32cr::Foundation::HANDLE, authentication_package : UInt32, protocol_submit_buffer : Void*, submit_buffer_length : UInt32, protocol_return_buffer : Void**, return_buffer_length : UInt32*, protocol_status : Int32*) : Win32cr::Foundation::NTSTATUS
     {% if !flag?(:docs) %}
-    C.LsaCallAuthenticationPackage(lsa_handle, authentication_package, protocol_submit_buffer, submit_buffer_length, protocol_return_buffer, return_buffer_length, protocol_status)
+    Win32cr::LibCBridge.call C.LsaCallAuthenticationPackage(lsa_handle, authentication_package, protocol_submit_buffer, submit_buffer_length, protocol_return_buffer, return_buffer_length, protocol_status), "secur32.dll"
     {% end %}
   end
 
   def lsaDeregisterLogonProcess(lsa_handle : Win32cr::Foundation::HANDLE) : Win32cr::Foundation::NTSTATUS
     {% if !flag?(:docs) %}
-    C.LsaDeregisterLogonProcess(lsa_handle)
+    Win32cr::LibCBridge.call C.LsaDeregisterLogonProcess(lsa_handle), "secur32.dll"
     {% end %}
   end
 
   def lsaConnectUntrusted(lsa_handle : Win32cr::Foundation::HANDLE*) : Win32cr::Foundation::NTSTATUS
     {% if !flag?(:docs) %}
-    C.LsaConnectUntrusted(lsa_handle)
+    Win32cr::LibCBridge.call C.LsaConnectUntrusted(lsa_handle), "secur32.dll"
     {% end %}
   end
 
   def lsaFreeMemory(buffer : Void*) : Win32cr::Foundation::NTSTATUS
     {% if !flag?(:docs) %}
-    C.LsaFreeMemory(buffer)
+    Win32cr::LibCBridge.call C.LsaFreeMemory(buffer), "advapi32.dll"
     {% end %}
   end
 
   def lsaClose(object_handle : Win32cr::Security::Authentication::Identity::LSA_HANDLE) : Win32cr::Foundation::NTSTATUS
     {% if !flag?(:docs) %}
-    C.LsaClose(object_handle)
+    Win32cr::LibCBridge.call C.LsaClose(object_handle), "advapi32.dll"
     {% end %}
   end
 
   def lsaEnumerateLogonSessions(logon_session_count : UInt32*, logon_session_list : Win32cr::Foundation::LUID**) : Win32cr::Foundation::NTSTATUS
     {% if !flag?(:docs) %}
-    C.LsaEnumerateLogonSessions(logon_session_count, logon_session_list)
+    Win32cr::LibCBridge.call C.LsaEnumerateLogonSessions(logon_session_count, logon_session_list), "secur32.dll"
     {% end %}
   end
 
   def lsaGetLogonSessionData(logon_id : Win32cr::Foundation::LUID*, ppLogonSessionData : Win32cr::Security::Authentication::Identity::SECURITY_LOGON_SESSION_DATA**) : Win32cr::Foundation::NTSTATUS
     {% if !flag?(:docs) %}
-    C.LsaGetLogonSessionData(logon_id, ppLogonSessionData)
+    Win32cr::LibCBridge.call C.LsaGetLogonSessionData(logon_id, ppLogonSessionData), "secur32.dll"
     {% end %}
   end
 
   def lsaOpenPolicy(system_name : Win32cr::Security::Authentication::Identity::LSA_UNICODE_STRING*, object_attributes : Win32cr::Security::Authentication::Identity::LSA_OBJECT_ATTRIBUTES*, desired_access : UInt32, policy_handle : Win32cr::Security::Authentication::Identity::LSA_HANDLE*) : Win32cr::Foundation::NTSTATUS
     {% if !flag?(:docs) %}
-    C.LsaOpenPolicy(system_name, object_attributes, desired_access, policy_handle)
+    Win32cr::LibCBridge.call C.LsaOpenPolicy(system_name, object_attributes, desired_access, policy_handle), "advapi32.dll"
     {% end %}
   end
 
   def lsaSetCAPs(capd_ns : Win32cr::Security::Authentication::Identity::LSA_UNICODE_STRING*, capdn_count : UInt32, flags : UInt32) : Win32cr::Foundation::NTSTATUS
     {% if !flag?(:docs) %}
-    C.LsaSetCAPs(capd_ns, capdn_count, flags)
+    Win32cr::LibCBridge.call C.LsaSetCAPs(capd_ns, capdn_count, flags), "advapi32.dll"
     {% end %}
   end
 
   def lsaGetAppliedCAPIDs(system_name : Win32cr::Security::Authentication::Identity::LSA_UNICODE_STRING*, capi_ds : Win32cr::Security::PSID**, capid_count : UInt32*) : Win32cr::Foundation::NTSTATUS
     {% if !flag?(:docs) %}
-    C.LsaGetAppliedCAPIDs(system_name, capi_ds, capid_count)
+    Win32cr::LibCBridge.call C.LsaGetAppliedCAPIDs(system_name, capi_ds, capid_count), "advapi32.dll"
     {% end %}
   end
 
   def lsaQueryCAPs(capi_ds : Win32cr::Security::PSID*, capid_count : UInt32, ca_ps : Win32cr::Security::Authentication::Identity::CENTRAL_ACCESS_POLICY**, cap_count : UInt32*) : Win32cr::Foundation::NTSTATUS
     {% if !flag?(:docs) %}
-    C.LsaQueryCAPs(capi_ds, capid_count, ca_ps, cap_count)
+    Win32cr::LibCBridge.call C.LsaQueryCAPs(capi_ds, capid_count, ca_ps, cap_count), "advapi32.dll"
     {% end %}
   end
 
   def lsaQueryInformationPolicy(policy_handle : Win32cr::Security::Authentication::Identity::LSA_HANDLE, information_class : Win32cr::Security::Authentication::Identity::POLICY_INFORMATION_CLASS, buffer : Void**) : Win32cr::Foundation::NTSTATUS
     {% if !flag?(:docs) %}
-    C.LsaQueryInformationPolicy(policy_handle, information_class, buffer)
+    Win32cr::LibCBridge.call C.LsaQueryInformationPolicy(policy_handle, information_class, buffer), "advapi32.dll"
     {% end %}
   end
 
   def lsaSetInformationPolicy(policy_handle : Win32cr::Security::Authentication::Identity::LSA_HANDLE, information_class : Win32cr::Security::Authentication::Identity::POLICY_INFORMATION_CLASS, buffer : Void*) : Win32cr::Foundation::NTSTATUS
     {% if !flag?(:docs) %}
-    C.LsaSetInformationPolicy(policy_handle, information_class, buffer)
+    Win32cr::LibCBridge.call C.LsaSetInformationPolicy(policy_handle, information_class, buffer), "advapi32.dll"
     {% end %}
   end
 
   def lsaQueryDomainInformationPolicy(policy_handle : Win32cr::Security::Authentication::Identity::LSA_HANDLE, information_class : Win32cr::Security::Authentication::Identity::POLICY_DOMAIN_INFORMATION_CLASS, buffer : Void**) : Win32cr::Foundation::NTSTATUS
     {% if !flag?(:docs) %}
-    C.LsaQueryDomainInformationPolicy(policy_handle, information_class, buffer)
+    Win32cr::LibCBridge.call C.LsaQueryDomainInformationPolicy(policy_handle, information_class, buffer), "advapi32.dll"
     {% end %}
   end
 
   def lsaSetDomainInformationPolicy(policy_handle : Win32cr::Security::Authentication::Identity::LSA_HANDLE, information_class : Win32cr::Security::Authentication::Identity::POLICY_DOMAIN_INFORMATION_CLASS, buffer : Void*) : Win32cr::Foundation::NTSTATUS
     {% if !flag?(:docs) %}
-    C.LsaSetDomainInformationPolicy(policy_handle, information_class, buffer)
+    Win32cr::LibCBridge.call C.LsaSetDomainInformationPolicy(policy_handle, information_class, buffer), "advapi32.dll"
     {% end %}
   end
 
   def lsaRegisterPolicyChangeNotification(information_class : Win32cr::Security::Authentication::Identity::POLICY_NOTIFICATION_INFORMATION_CLASS, notification_event_handle : Win32cr::Foundation::HANDLE) : Win32cr::Foundation::NTSTATUS
     {% if !flag?(:docs) %}
-    C.LsaRegisterPolicyChangeNotification(information_class, notification_event_handle)
+    Win32cr::LibCBridge.call C.LsaRegisterPolicyChangeNotification(information_class, notification_event_handle), "secur32.dll"
     {% end %}
   end
 
   def lsaUnregisterPolicyChangeNotification(information_class : Win32cr::Security::Authentication::Identity::POLICY_NOTIFICATION_INFORMATION_CLASS, notification_event_handle : Win32cr::Foundation::HANDLE) : Win32cr::Foundation::NTSTATUS
     {% if !flag?(:docs) %}
-    C.LsaUnregisterPolicyChangeNotification(information_class, notification_event_handle)
+    Win32cr::LibCBridge.call C.LsaUnregisterPolicyChangeNotification(information_class, notification_event_handle), "secur32.dll"
     {% end %}
   end
 
   def lsaEnumerateTrustedDomains(policy_handle : Win32cr::Security::Authentication::Identity::LSA_HANDLE, enumeration_context : UInt32*, buffer : Void**, prefered_maximum_length : UInt32, count_returned : UInt32*) : Win32cr::Foundation::NTSTATUS
     {% if !flag?(:docs) %}
-    C.LsaEnumerateTrustedDomains(policy_handle, enumeration_context, buffer, prefered_maximum_length, count_returned)
+    Win32cr::LibCBridge.call C.LsaEnumerateTrustedDomains(policy_handle, enumeration_context, buffer, prefered_maximum_length, count_returned), "advapi32.dll"
     {% end %}
   end
 
   def lsaLookupNames(policy_handle : Win32cr::Security::Authentication::Identity::LSA_HANDLE, count : UInt32, names : Win32cr::Security::Authentication::Identity::LSA_UNICODE_STRING*, referenced_domains : Win32cr::Security::Authentication::Identity::LSA_REFERENCED_DOMAIN_LIST**, sids : Win32cr::Security::Authentication::Identity::LSA_TRANSLATED_SID**) : Win32cr::Foundation::NTSTATUS
     {% if !flag?(:docs) %}
-    C.LsaLookupNames(policy_handle, count, names, referenced_domains, sids)
+    Win32cr::LibCBridge.call C.LsaLookupNames(policy_handle, count, names, referenced_domains, sids), "advapi32.dll"
     {% end %}
   end
 
   def lsaLookupNames2(policy_handle : Win32cr::Security::Authentication::Identity::LSA_HANDLE, flags : UInt32, count : UInt32, names : Win32cr::Security::Authentication::Identity::LSA_UNICODE_STRING*, referenced_domains : Win32cr::Security::Authentication::Identity::LSA_REFERENCED_DOMAIN_LIST**, sids : Win32cr::Security::Authentication::Identity::LSA_TRANSLATED_SID2**) : Win32cr::Foundation::NTSTATUS
     {% if !flag?(:docs) %}
-    C.LsaLookupNames2(policy_handle, flags, count, names, referenced_domains, sids)
+    Win32cr::LibCBridge.call C.LsaLookupNames2(policy_handle, flags, count, names, referenced_domains, sids), "advapi32.dll"
     {% end %}
   end
 
   def lsaLookupSids(policy_handle : Win32cr::Security::Authentication::Identity::LSA_HANDLE, count : UInt32, sids : Win32cr::Security::PSID*, referenced_domains : Win32cr::Security::Authentication::Identity::LSA_REFERENCED_DOMAIN_LIST**, names : Win32cr::Security::Authentication::Identity::LSA_TRANSLATED_NAME**) : Win32cr::Foundation::NTSTATUS
     {% if !flag?(:docs) %}
-    C.LsaLookupSids(policy_handle, count, sids, referenced_domains, names)
+    Win32cr::LibCBridge.call C.LsaLookupSids(policy_handle, count, sids, referenced_domains, names), "advapi32.dll"
     {% end %}
   end
 
   def lsaLookupSids2(policy_handle : Win32cr::Security::Authentication::Identity::LSA_HANDLE, lookup_options : UInt32, count : UInt32, sids : Win32cr::Security::PSID*, referenced_domains : Win32cr::Security::Authentication::Identity::LSA_REFERENCED_DOMAIN_LIST**, names : Win32cr::Security::Authentication::Identity::LSA_TRANSLATED_NAME**) : Win32cr::Foundation::NTSTATUS
     {% if !flag?(:docs) %}
-    C.LsaLookupSids2(policy_handle, lookup_options, count, sids, referenced_domains, names)
+    Win32cr::LibCBridge.call C.LsaLookupSids2(policy_handle, lookup_options, count, sids, referenced_domains, names), "advapi32.dll"
     {% end %}
   end
 
   def lsaEnumerateAccountsWithUserRight(policy_handle : Win32cr::Security::Authentication::Identity::LSA_HANDLE, user_right : Win32cr::Security::Authentication::Identity::LSA_UNICODE_STRING*, buffer : Void**, count_returned : UInt32*) : Win32cr::Foundation::NTSTATUS
     {% if !flag?(:docs) %}
-    C.LsaEnumerateAccountsWithUserRight(policy_handle, user_right, buffer, count_returned)
+    Win32cr::LibCBridge.call C.LsaEnumerateAccountsWithUserRight(policy_handle, user_right, buffer, count_returned), "advapi32.dll"
     {% end %}
   end
 
   def lsaEnumerateAccountRights(policy_handle : Win32cr::Security::Authentication::Identity::LSA_HANDLE, account_sid : Win32cr::Security::PSID, user_rights : Win32cr::Security::Authentication::Identity::LSA_UNICODE_STRING**, count_of_rights : UInt32*) : Win32cr::Foundation::NTSTATUS
     {% if !flag?(:docs) %}
-    C.LsaEnumerateAccountRights(policy_handle, account_sid, user_rights, count_of_rights)
+    Win32cr::LibCBridge.call C.LsaEnumerateAccountRights(policy_handle, account_sid, user_rights, count_of_rights), "advapi32.dll"
     {% end %}
   end
 
   def lsaAddAccountRights(policy_handle : Win32cr::Security::Authentication::Identity::LSA_HANDLE, account_sid : Win32cr::Security::PSID, user_rights : Win32cr::Security::Authentication::Identity::LSA_UNICODE_STRING*, count_of_rights : UInt32) : Win32cr::Foundation::NTSTATUS
     {% if !flag?(:docs) %}
-    C.LsaAddAccountRights(policy_handle, account_sid, user_rights, count_of_rights)
+    Win32cr::LibCBridge.call C.LsaAddAccountRights(policy_handle, account_sid, user_rights, count_of_rights), "advapi32.dll"
     {% end %}
   end
 
   def lsaRemoveAccountRights(policy_handle : Win32cr::Security::Authentication::Identity::LSA_HANDLE, account_sid : Win32cr::Security::PSID, all_rights : Win32cr::Foundation::BOOLEAN, user_rights : Win32cr::Security::Authentication::Identity::LSA_UNICODE_STRING*, count_of_rights : UInt32) : Win32cr::Foundation::NTSTATUS
     {% if !flag?(:docs) %}
-    C.LsaRemoveAccountRights(policy_handle, account_sid, all_rights, user_rights, count_of_rights)
+    Win32cr::LibCBridge.call C.LsaRemoveAccountRights(policy_handle, account_sid, all_rights, user_rights, count_of_rights), "advapi32.dll"
     {% end %}
   end
 
   def lsaOpenTrustedDomainByName(policy_handle : Win32cr::Security::Authentication::Identity::LSA_HANDLE, trusted_domain_name : Win32cr::Security::Authentication::Identity::LSA_UNICODE_STRING*, desired_access : UInt32, trusted_domain_handle : Win32cr::Security::Authentication::Identity::LSA_HANDLE*) : Win32cr::Foundation::NTSTATUS
     {% if !flag?(:docs) %}
-    C.LsaOpenTrustedDomainByName(policy_handle, trusted_domain_name, desired_access, trusted_domain_handle)
+    Win32cr::LibCBridge.call C.LsaOpenTrustedDomainByName(policy_handle, trusted_domain_name, desired_access, trusted_domain_handle), "advapi32.dll"
     {% end %}
   end
 
   def lsaQueryTrustedDomainInfo(policy_handle : Win32cr::Security::Authentication::Identity::LSA_HANDLE, trusted_domain_sid : Win32cr::Security::PSID, information_class : Win32cr::Security::Authentication::Identity::TRUSTED_INFORMATION_CLASS, buffer : Void**) : Win32cr::Foundation::NTSTATUS
     {% if !flag?(:docs) %}
-    C.LsaQueryTrustedDomainInfo(policy_handle, trusted_domain_sid, information_class, buffer)
+    Win32cr::LibCBridge.call C.LsaQueryTrustedDomainInfo(policy_handle, trusted_domain_sid, information_class, buffer), "advapi32.dll"
     {% end %}
   end
 
   def lsaSetTrustedDomainInformation(policy_handle : Win32cr::Security::Authentication::Identity::LSA_HANDLE, trusted_domain_sid : Win32cr::Security::PSID, information_class : Win32cr::Security::Authentication::Identity::TRUSTED_INFORMATION_CLASS, buffer : Void*) : Win32cr::Foundation::NTSTATUS
     {% if !flag?(:docs) %}
-    C.LsaSetTrustedDomainInformation(policy_handle, trusted_domain_sid, information_class, buffer)
+    Win32cr::LibCBridge.call C.LsaSetTrustedDomainInformation(policy_handle, trusted_domain_sid, information_class, buffer), "advapi32.dll"
     {% end %}
   end
 
   def lsaDeleteTrustedDomain(policy_handle : Win32cr::Security::Authentication::Identity::LSA_HANDLE, trusted_domain_sid : Win32cr::Security::PSID) : Win32cr::Foundation::NTSTATUS
     {% if !flag?(:docs) %}
-    C.LsaDeleteTrustedDomain(policy_handle, trusted_domain_sid)
+    Win32cr::LibCBridge.call C.LsaDeleteTrustedDomain(policy_handle, trusted_domain_sid), "advapi32.dll"
     {% end %}
   end
 
   def lsaQueryTrustedDomainInfoByName(policy_handle : Win32cr::Security::Authentication::Identity::LSA_HANDLE, trusted_domain_name : Win32cr::Security::Authentication::Identity::LSA_UNICODE_STRING*, information_class : Win32cr::Security::Authentication::Identity::TRUSTED_INFORMATION_CLASS, buffer : Void**) : Win32cr::Foundation::NTSTATUS
     {% if !flag?(:docs) %}
-    C.LsaQueryTrustedDomainInfoByName(policy_handle, trusted_domain_name, information_class, buffer)
+    Win32cr::LibCBridge.call C.LsaQueryTrustedDomainInfoByName(policy_handle, trusted_domain_name, information_class, buffer), "advapi32.dll"
     {% end %}
   end
 
   def lsaSetTrustedDomainInfoByName(policy_handle : Win32cr::Security::Authentication::Identity::LSA_HANDLE, trusted_domain_name : Win32cr::Security::Authentication::Identity::LSA_UNICODE_STRING*, information_class : Win32cr::Security::Authentication::Identity::TRUSTED_INFORMATION_CLASS, buffer : Void*) : Win32cr::Foundation::NTSTATUS
     {% if !flag?(:docs) %}
-    C.LsaSetTrustedDomainInfoByName(policy_handle, trusted_domain_name, information_class, buffer)
+    Win32cr::LibCBridge.call C.LsaSetTrustedDomainInfoByName(policy_handle, trusted_domain_name, information_class, buffer), "advapi32.dll"
     {% end %}
   end
 
   def lsaEnumerateTrustedDomainsEx(policy_handle : Win32cr::Security::Authentication::Identity::LSA_HANDLE, enumeration_context : UInt32*, buffer : Void**, prefered_maximum_length : UInt32, count_returned : UInt32*) : Win32cr::Foundation::NTSTATUS
     {% if !flag?(:docs) %}
-    C.LsaEnumerateTrustedDomainsEx(policy_handle, enumeration_context, buffer, prefered_maximum_length, count_returned)
+    Win32cr::LibCBridge.call C.LsaEnumerateTrustedDomainsEx(policy_handle, enumeration_context, buffer, prefered_maximum_length, count_returned), "advapi32.dll"
     {% end %}
   end
 
   def lsaCreateTrustedDomainEx(policy_handle : Win32cr::Security::Authentication::Identity::LSA_HANDLE, trusted_domain_information : Win32cr::Security::Authentication::Identity::TRUSTED_DOMAIN_INFORMATION_EX*, authentication_information : Win32cr::Security::Authentication::Identity::TRUSTED_DOMAIN_AUTH_INFORMATION*, desired_access : UInt32, trusted_domain_handle : Win32cr::Security::Authentication::Identity::LSA_HANDLE*) : Win32cr::Foundation::NTSTATUS
     {% if !flag?(:docs) %}
-    C.LsaCreateTrustedDomainEx(policy_handle, trusted_domain_information, authentication_information, desired_access, trusted_domain_handle)
+    Win32cr::LibCBridge.call C.LsaCreateTrustedDomainEx(policy_handle, trusted_domain_information, authentication_information, desired_access, trusted_domain_handle), "advapi32.dll"
     {% end %}
   end
 
   def lsaQueryForestTrustInformation(policy_handle : Win32cr::Security::Authentication::Identity::LSA_HANDLE, trusted_domain_name : Win32cr::Security::Authentication::Identity::LSA_UNICODE_STRING*, forest_trust_info : Win32cr::Security::Authentication::Identity::LSA_FOREST_TRUST_INFORMATION**) : Win32cr::Foundation::NTSTATUS
     {% if !flag?(:docs) %}
-    C.LsaQueryForestTrustInformation(policy_handle, trusted_domain_name, forest_trust_info)
+    Win32cr::LibCBridge.call C.LsaQueryForestTrustInformation(policy_handle, trusted_domain_name, forest_trust_info), "advapi32.dll"
     {% end %}
   end
 
   def lsaSetForestTrustInformation(policy_handle : Win32cr::Security::Authentication::Identity::LSA_HANDLE, trusted_domain_name : Win32cr::Security::Authentication::Identity::LSA_UNICODE_STRING*, forest_trust_info : Win32cr::Security::Authentication::Identity::LSA_FOREST_TRUST_INFORMATION*, check_only : Win32cr::Foundation::BOOLEAN, collision_info : Win32cr::Security::Authentication::Identity::LSA_FOREST_TRUST_COLLISION_INFORMATION**) : Win32cr::Foundation::NTSTATUS
     {% if !flag?(:docs) %}
-    C.LsaSetForestTrustInformation(policy_handle, trusted_domain_name, forest_trust_info, check_only, collision_info)
+    Win32cr::LibCBridge.call C.LsaSetForestTrustInformation(policy_handle, trusted_domain_name, forest_trust_info, check_only, collision_info), "advapi32.dll"
     {% end %}
   end
 
   def lsaStorePrivateData(policy_handle : Win32cr::Security::Authentication::Identity::LSA_HANDLE, key_name : Win32cr::Security::Authentication::Identity::LSA_UNICODE_STRING*, private_data : Win32cr::Security::Authentication::Identity::LSA_UNICODE_STRING*) : Win32cr::Foundation::NTSTATUS
     {% if !flag?(:docs) %}
-    C.LsaStorePrivateData(policy_handle, key_name, private_data)
+    Win32cr::LibCBridge.call C.LsaStorePrivateData(policy_handle, key_name, private_data), "advapi32.dll"
     {% end %}
   end
 
   def lsaRetrievePrivateData(policy_handle : Win32cr::Security::Authentication::Identity::LSA_HANDLE, key_name : Win32cr::Security::Authentication::Identity::LSA_UNICODE_STRING*, private_data : Win32cr::Security::Authentication::Identity::LSA_UNICODE_STRING**) : Win32cr::Foundation::NTSTATUS
     {% if !flag?(:docs) %}
-    C.LsaRetrievePrivateData(policy_handle, key_name, private_data)
+    Win32cr::LibCBridge.call C.LsaRetrievePrivateData(policy_handle, key_name, private_data), "advapi32.dll"
     {% end %}
   end
 
   def lsaNtStatusToWinError(status : Win32cr::Foundation::NTSTATUS) : UInt32
     {% if !flag?(:docs) %}
-    C.LsaNtStatusToWinError(status)
+    Win32cr::LibCBridge.call C.LsaNtStatusToWinError(status), "advapi32.dll"
     {% end %}
   end
 
   def lsaQueryForestTrustInformation2(policy_handle : Win32cr::Security::Authentication::Identity::LSA_HANDLE, trusted_domain_name : Win32cr::Security::Authentication::Identity::LSA_UNICODE_STRING*, highest_record_type : Win32cr::Security::Authentication::Identity::LSA_FOREST_TRUST_RECORD_TYPE, forest_trust_info : Win32cr::Security::Authentication::Identity::LSA_FOREST_TRUST_INFORMATION2**) : Win32cr::Foundation::NTSTATUS
     {% if !flag?(:docs) %}
-    C.LsaQueryForestTrustInformation2(policy_handle, trusted_domain_name, highest_record_type, forest_trust_info)
+    Win32cr::LibCBridge.call C.LsaQueryForestTrustInformation2(policy_handle, trusted_domain_name, highest_record_type, forest_trust_info), "advapi32.dll"
     {% end %}
   end
 
   def lsaSetForestTrustInformation2(policy_handle : Win32cr::Security::Authentication::Identity::LSA_HANDLE, trusted_domain_name : Win32cr::Security::Authentication::Identity::LSA_UNICODE_STRING*, highest_record_type : Win32cr::Security::Authentication::Identity::LSA_FOREST_TRUST_RECORD_TYPE, forest_trust_info : Win32cr::Security::Authentication::Identity::LSA_FOREST_TRUST_INFORMATION2*, check_only : Win32cr::Foundation::BOOLEAN, collision_info : Win32cr::Security::Authentication::Identity::LSA_FOREST_TRUST_COLLISION_INFORMATION**) : Win32cr::Foundation::NTSTATUS
     {% if !flag?(:docs) %}
-    C.LsaSetForestTrustInformation2(policy_handle, trusted_domain_name, highest_record_type, forest_trust_info, check_only, collision_info)
+    Win32cr::LibCBridge.call C.LsaSetForestTrustInformation2(policy_handle, trusted_domain_name, highest_record_type, forest_trust_info, check_only, collision_info), "advapi32.dll"
     {% end %}
   end
 
   def auditSetSystemPolicy(pAuditPolicy : Win32cr::Security::Authentication::Identity::AUDIT_POLICY_INFORMATION*, dwPolicyCount : UInt32) : Win32cr::Foundation::BOOLEAN
     {% if !flag?(:docs) %}
-    C.AuditSetSystemPolicy(pAuditPolicy, dwPolicyCount)
+    Win32cr::LibCBridge.call C.AuditSetSystemPolicy(pAuditPolicy, dwPolicyCount), "advapi32.dll"
     {% end %}
   end
 
   def auditSetPerUserPolicy(pSid : Win32cr::Security::PSID, pAuditPolicy : Win32cr::Security::Authentication::Identity::AUDIT_POLICY_INFORMATION*, dwPolicyCount : UInt32) : Win32cr::Foundation::BOOLEAN
     {% if !flag?(:docs) %}
-    C.AuditSetPerUserPolicy(pSid, pAuditPolicy, dwPolicyCount)
+    Win32cr::LibCBridge.call C.AuditSetPerUserPolicy(pSid, pAuditPolicy, dwPolicyCount), "advapi32.dll"
     {% end %}
   end
 
   def auditQuerySystemPolicy(pSubCategoryGuids : LibC::GUID*, dwPolicyCount : UInt32, ppAuditPolicy : Win32cr::Security::Authentication::Identity::AUDIT_POLICY_INFORMATION**) : Win32cr::Foundation::BOOLEAN
     {% if !flag?(:docs) %}
-    C.AuditQuerySystemPolicy(pSubCategoryGuids, dwPolicyCount, ppAuditPolicy)
+    Win32cr::LibCBridge.call C.AuditQuerySystemPolicy(pSubCategoryGuids, dwPolicyCount, ppAuditPolicy), "advapi32.dll"
     {% end %}
   end
 
   def auditQueryPerUserPolicy(pSid : Win32cr::Security::PSID, pSubCategoryGuids : LibC::GUID*, dwPolicyCount : UInt32, ppAuditPolicy : Win32cr::Security::Authentication::Identity::AUDIT_POLICY_INFORMATION**) : Win32cr::Foundation::BOOLEAN
     {% if !flag?(:docs) %}
-    C.AuditQueryPerUserPolicy(pSid, pSubCategoryGuids, dwPolicyCount, ppAuditPolicy)
+    Win32cr::LibCBridge.call C.AuditQueryPerUserPolicy(pSid, pSubCategoryGuids, dwPolicyCount, ppAuditPolicy), "advapi32.dll"
     {% end %}
   end
 
   def auditEnumeratePerUserPolicy(ppAuditSidArray : Win32cr::Security::Authentication::Identity::POLICY_AUDIT_SID_ARRAY**) : Win32cr::Foundation::BOOLEAN
     {% if !flag?(:docs) %}
-    C.AuditEnumeratePerUserPolicy(ppAuditSidArray)
+    Win32cr::LibCBridge.call C.AuditEnumeratePerUserPolicy(ppAuditSidArray), "advapi32.dll"
     {% end %}
   end
 
   def auditComputeEffectivePolicyBySid(pSid : Win32cr::Security::PSID, pSubCategoryGuids : LibC::GUID*, dwPolicyCount : UInt32, ppAuditPolicy : Win32cr::Security::Authentication::Identity::AUDIT_POLICY_INFORMATION**) : Win32cr::Foundation::BOOLEAN
     {% if !flag?(:docs) %}
-    C.AuditComputeEffectivePolicyBySid(pSid, pSubCategoryGuids, dwPolicyCount, ppAuditPolicy)
+    Win32cr::LibCBridge.call C.AuditComputeEffectivePolicyBySid(pSid, pSubCategoryGuids, dwPolicyCount, ppAuditPolicy), "advapi32.dll"
     {% end %}
   end
 
   def auditComputeEffectivePolicyByToken(hTokenHandle : Win32cr::Foundation::HANDLE, pSubCategoryGuids : LibC::GUID*, dwPolicyCount : UInt32, ppAuditPolicy : Win32cr::Security::Authentication::Identity::AUDIT_POLICY_INFORMATION**) : Win32cr::Foundation::BOOLEAN
     {% if !flag?(:docs) %}
-    C.AuditComputeEffectivePolicyByToken(hTokenHandle, pSubCategoryGuids, dwPolicyCount, ppAuditPolicy)
+    Win32cr::LibCBridge.call C.AuditComputeEffectivePolicyByToken(hTokenHandle, pSubCategoryGuids, dwPolicyCount, ppAuditPolicy), "advapi32.dll"
     {% end %}
   end
 
   def auditEnumerateCategories(ppAuditCategoriesArray : LibC::GUID**, pdwCountReturned : UInt32*) : Win32cr::Foundation::BOOLEAN
     {% if !flag?(:docs) %}
-    C.AuditEnumerateCategories(ppAuditCategoriesArray, pdwCountReturned)
+    Win32cr::LibCBridge.call C.AuditEnumerateCategories(ppAuditCategoriesArray, pdwCountReturned), "advapi32.dll"
     {% end %}
   end
 
   def auditEnumerateSubCategories(pAuditCategoryGuid : LibC::GUID*, bRetrieveAllSubCategories : Win32cr::Foundation::BOOLEAN, ppAuditSubCategoriesArray : LibC::GUID**, pdwCountReturned : UInt32*) : Win32cr::Foundation::BOOLEAN
     {% if !flag?(:docs) %}
-    C.AuditEnumerateSubCategories(pAuditCategoryGuid, bRetrieveAllSubCategories, ppAuditSubCategoriesArray, pdwCountReturned)
+    Win32cr::LibCBridge.call C.AuditEnumerateSubCategories(pAuditCategoryGuid, bRetrieveAllSubCategories, ppAuditSubCategoriesArray, pdwCountReturned), "advapi32.dll"
     {% end %}
   end
 
   def auditLookupCategoryNameW(pAuditCategoryGuid : LibC::GUID*, ppszCategoryName : Win32cr::Foundation::PWSTR*) : Win32cr::Foundation::BOOLEAN
     {% if !flag?(:docs) %}
-    C.AuditLookupCategoryNameW(pAuditCategoryGuid, ppszCategoryName)
+    Win32cr::LibCBridge.call C.AuditLookupCategoryNameW(pAuditCategoryGuid, ppszCategoryName), "advapi32.dll"
     {% end %}
   end
 
   def auditLookupCategoryNameA(pAuditCategoryGuid : LibC::GUID*, ppszCategoryName : Win32cr::Foundation::PSTR*) : Win32cr::Foundation::BOOLEAN
     {% if !flag?(:docs) %}
-    C.AuditLookupCategoryNameA(pAuditCategoryGuid, ppszCategoryName)
+    Win32cr::LibCBridge.call C.AuditLookupCategoryNameA(pAuditCategoryGuid, ppszCategoryName), "advapi32.dll"
     {% end %}
   end
 
   def auditLookupSubCategoryNameW(pAuditSubCategoryGuid : LibC::GUID*, ppszSubCategoryName : Win32cr::Foundation::PWSTR*) : Win32cr::Foundation::BOOLEAN
     {% if !flag?(:docs) %}
-    C.AuditLookupSubCategoryNameW(pAuditSubCategoryGuid, ppszSubCategoryName)
+    Win32cr::LibCBridge.call C.AuditLookupSubCategoryNameW(pAuditSubCategoryGuid, ppszSubCategoryName), "advapi32.dll"
     {% end %}
   end
 
   def auditLookupSubCategoryNameA(pAuditSubCategoryGuid : LibC::GUID*, ppszSubCategoryName : Win32cr::Foundation::PSTR*) : Win32cr::Foundation::BOOLEAN
     {% if !flag?(:docs) %}
-    C.AuditLookupSubCategoryNameA(pAuditSubCategoryGuid, ppszSubCategoryName)
+    Win32cr::LibCBridge.call C.AuditLookupSubCategoryNameA(pAuditSubCategoryGuid, ppszSubCategoryName), "advapi32.dll"
     {% end %}
   end
 
   def auditLookupCategoryIdFromCategoryGuid(pAuditCategoryGuid : LibC::GUID*, pAuditCategoryId : Win32cr::Security::Authentication::Identity::POLICY_AUDIT_EVENT_TYPE*) : Win32cr::Foundation::BOOLEAN
     {% if !flag?(:docs) %}
-    C.AuditLookupCategoryIdFromCategoryGuid(pAuditCategoryGuid, pAuditCategoryId)
+    Win32cr::LibCBridge.call C.AuditLookupCategoryIdFromCategoryGuid(pAuditCategoryGuid, pAuditCategoryId), "advapi32.dll"
     {% end %}
   end
 
   def auditLookupCategoryGuidFromCategoryId(audit_category_id : Win32cr::Security::Authentication::Identity::POLICY_AUDIT_EVENT_TYPE, pAuditCategoryGuid : LibC::GUID*) : Win32cr::Foundation::BOOLEAN
     {% if !flag?(:docs) %}
-    C.AuditLookupCategoryGuidFromCategoryId(audit_category_id, pAuditCategoryGuid)
+    Win32cr::LibCBridge.call C.AuditLookupCategoryGuidFromCategoryId(audit_category_id, pAuditCategoryGuid), "advapi32.dll"
     {% end %}
   end
 
   def auditSetSecurity(security_information : Win32cr::Security::OBJECT_SECURITY_INFORMATION, pSecurityDescriptor : Win32cr::Security::PSECURITY_DESCRIPTOR) : Win32cr::Foundation::BOOLEAN
     {% if !flag?(:docs) %}
-    C.AuditSetSecurity(security_information, pSecurityDescriptor)
+    Win32cr::LibCBridge.call C.AuditSetSecurity(security_information, pSecurityDescriptor), "advapi32.dll"
     {% end %}
   end
 
   def auditQuerySecurity(security_information : Win32cr::Security::OBJECT_SECURITY_INFORMATION, ppSecurityDescriptor : Win32cr::Security::PSECURITY_DESCRIPTOR*) : Win32cr::Foundation::BOOLEAN
     {% if !flag?(:docs) %}
-    C.AuditQuerySecurity(security_information, ppSecurityDescriptor)
+    Win32cr::LibCBridge.call C.AuditQuerySecurity(security_information, ppSecurityDescriptor), "advapi32.dll"
     {% end %}
   end
 
   def auditSetGlobalSaclW(object_type_name : Win32cr::Foundation::PWSTR, acl : Win32cr::Security::ACL*) : Win32cr::Foundation::BOOLEAN
     {% if !flag?(:docs) %}
-    C.AuditSetGlobalSaclW(object_type_name, acl)
+    Win32cr::LibCBridge.call C.AuditSetGlobalSaclW(object_type_name, acl), "advapi32.dll"
     {% end %}
   end
 
   def auditSetGlobalSaclA(object_type_name : Win32cr::Foundation::PSTR, acl : Win32cr::Security::ACL*) : Win32cr::Foundation::BOOLEAN
     {% if !flag?(:docs) %}
-    C.AuditSetGlobalSaclA(object_type_name, acl)
+    Win32cr::LibCBridge.call C.AuditSetGlobalSaclA(object_type_name, acl), "advapi32.dll"
     {% end %}
   end
 
   def auditQueryGlobalSaclW(object_type_name : Win32cr::Foundation::PWSTR, acl : Win32cr::Security::ACL**) : Win32cr::Foundation::BOOLEAN
     {% if !flag?(:docs) %}
-    C.AuditQueryGlobalSaclW(object_type_name, acl)
+    Win32cr::LibCBridge.call C.AuditQueryGlobalSaclW(object_type_name, acl), "advapi32.dll"
     {% end %}
   end
 
   def auditQueryGlobalSaclA(object_type_name : Win32cr::Foundation::PSTR, acl : Win32cr::Security::ACL**) : Win32cr::Foundation::BOOLEAN
     {% if !flag?(:docs) %}
-    C.AuditQueryGlobalSaclA(object_type_name, acl)
+    Win32cr::LibCBridge.call C.AuditQueryGlobalSaclA(object_type_name, acl), "advapi32.dll"
     {% end %}
   end
 
   def auditFree(buffer : Void*) : Void
     {% if !flag?(:docs) %}
-    C.AuditFree(buffer)
+    Win32cr::LibCBridge.call C.AuditFree(buffer), "advapi32.dll"
     {% end %}
   end
 
   def acquireCredentialsHandleW(pszPrincipal : Win32cr::Foundation::PWSTR, pszPackage : Win32cr::Foundation::PWSTR, fCredentialUse : Win32cr::Security::Authentication::Identity::SECPKG_CRED, pvLogonId : Void*, pAuthData : Void*, pGetKeyFn : Win32cr::Security::Authentication::Identity::SEC_GET_KEY_FN, pvGetKeyArgument : Void*, phCredential : Win32cr::Security::Credentials::SecHandle*, ptsExpiry : Int64*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.AcquireCredentialsHandleW(pszPrincipal, pszPackage, fCredentialUse, pvLogonId, pAuthData, pGetKeyFn, pvGetKeyArgument, phCredential, ptsExpiry)
+    Win32cr::LibCBridge.call C.AcquireCredentialsHandleW(pszPrincipal, pszPackage, fCredentialUse, pvLogonId, pAuthData, pGetKeyFn, pvGetKeyArgument, phCredential, ptsExpiry), "secur32.dll"
     {% end %}
   end
 
   def acquireCredentialsHandleA(pszPrincipal : Win32cr::Foundation::PSTR, pszPackage : Win32cr::Foundation::PSTR, fCredentialUse : Win32cr::Security::Authentication::Identity::SECPKG_CRED, pvLogonId : Void*, pAuthData : Void*, pGetKeyFn : Win32cr::Security::Authentication::Identity::SEC_GET_KEY_FN, pvGetKeyArgument : Void*, phCredential : Win32cr::Security::Credentials::SecHandle*, ptsExpiry : Int64*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.AcquireCredentialsHandleA(pszPrincipal, pszPackage, fCredentialUse, pvLogonId, pAuthData, pGetKeyFn, pvGetKeyArgument, phCredential, ptsExpiry)
+    Win32cr::LibCBridge.call C.AcquireCredentialsHandleA(pszPrincipal, pszPackage, fCredentialUse, pvLogonId, pAuthData, pGetKeyFn, pvGetKeyArgument, phCredential, ptsExpiry), "secur32.dll"
     {% end %}
   end
 
   def freeCredentialsHandle(phCredential : Win32cr::Security::Credentials::SecHandle*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.FreeCredentialsHandle(phCredential)
+    Win32cr::LibCBridge.call C.FreeCredentialsHandle(phCredential), "secur32.dll"
     {% end %}
   end
 
   def addCredentialsW(hCredentials : Win32cr::Security::Credentials::SecHandle*, pszPrincipal : Win32cr::Foundation::PWSTR, pszPackage : Win32cr::Foundation::PWSTR, fCredentialUse : UInt32, pAuthData : Void*, pGetKeyFn : Win32cr::Security::Authentication::Identity::SEC_GET_KEY_FN, pvGetKeyArgument : Void*, ptsExpiry : Int64*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.AddCredentialsW(hCredentials, pszPrincipal, pszPackage, fCredentialUse, pAuthData, pGetKeyFn, pvGetKeyArgument, ptsExpiry)
+    Win32cr::LibCBridge.call C.AddCredentialsW(hCredentials, pszPrincipal, pszPackage, fCredentialUse, pAuthData, pGetKeyFn, pvGetKeyArgument, ptsExpiry), "secur32.dll"
     {% end %}
   end
 
   def addCredentialsA(hCredentials : Win32cr::Security::Credentials::SecHandle*, pszPrincipal : Win32cr::Foundation::PSTR, pszPackage : Win32cr::Foundation::PSTR, fCredentialUse : UInt32, pAuthData : Void*, pGetKeyFn : Win32cr::Security::Authentication::Identity::SEC_GET_KEY_FN, pvGetKeyArgument : Void*, ptsExpiry : Int64*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.AddCredentialsA(hCredentials, pszPrincipal, pszPackage, fCredentialUse, pAuthData, pGetKeyFn, pvGetKeyArgument, ptsExpiry)
+    Win32cr::LibCBridge.call C.AddCredentialsA(hCredentials, pszPrincipal, pszPackage, fCredentialUse, pAuthData, pGetKeyFn, pvGetKeyArgument, ptsExpiry), "secur32.dll"
     {% end %}
   end
 
   def changeAccountPasswordW(pszPackageName : UInt16*, pszDomainName : UInt16*, pszAccountName : UInt16*, pszOldPassword : UInt16*, pszNewPassword : UInt16*, bImpersonating : Win32cr::Foundation::BOOLEAN, dwReserved : UInt32, pOutput : Win32cr::Security::Authentication::Identity::SecBufferDesc*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.ChangeAccountPasswordW(pszPackageName, pszDomainName, pszAccountName, pszOldPassword, pszNewPassword, bImpersonating, dwReserved, pOutput)
+    Win32cr::LibCBridge.call C.ChangeAccountPasswordW(pszPackageName, pszDomainName, pszAccountName, pszOldPassword, pszNewPassword, bImpersonating, dwReserved, pOutput), "secur32.dll"
     {% end %}
   end
 
   def changeAccountPasswordA(pszPackageName : Int8*, pszDomainName : Int8*, pszAccountName : Int8*, pszOldPassword : Int8*, pszNewPassword : Int8*, bImpersonating : Win32cr::Foundation::BOOLEAN, dwReserved : UInt32, pOutput : Win32cr::Security::Authentication::Identity::SecBufferDesc*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.ChangeAccountPasswordA(pszPackageName, pszDomainName, pszAccountName, pszOldPassword, pszNewPassword, bImpersonating, dwReserved, pOutput)
+    Win32cr::LibCBridge.call C.ChangeAccountPasswordA(pszPackageName, pszDomainName, pszAccountName, pszOldPassword, pszNewPassword, bImpersonating, dwReserved, pOutput), "secur32.dll"
     {% end %}
   end
 
   def initializeSecurityContextW(phCredential : Win32cr::Security::Credentials::SecHandle*, phContext : Win32cr::Security::Credentials::SecHandle*, pszTargetName : UInt16*, fContextReq : Win32cr::Security::Authentication::Identity::ISC_REQ_FLAGS, reserved1 : UInt32, target_data_rep : UInt32, pInput : Win32cr::Security::Authentication::Identity::SecBufferDesc*, reserved2 : UInt32, phNewContext : Win32cr::Security::Credentials::SecHandle*, pOutput : Win32cr::Security::Authentication::Identity::SecBufferDesc*, pfContextAttr : UInt32*, ptsExpiry : Int64*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.InitializeSecurityContextW(phCredential, phContext, pszTargetName, fContextReq, reserved1, target_data_rep, pInput, reserved2, phNewContext, pOutput, pfContextAttr, ptsExpiry)
+    Win32cr::LibCBridge.call C.InitializeSecurityContextW(phCredential, phContext, pszTargetName, fContextReq, reserved1, target_data_rep, pInput, reserved2, phNewContext, pOutput, pfContextAttr, ptsExpiry), "secur32.dll"
     {% end %}
   end
 
   def initializeSecurityContextA(phCredential : Win32cr::Security::Credentials::SecHandle*, phContext : Win32cr::Security::Credentials::SecHandle*, pszTargetName : Int8*, fContextReq : Win32cr::Security::Authentication::Identity::ISC_REQ_FLAGS, reserved1 : UInt32, target_data_rep : UInt32, pInput : Win32cr::Security::Authentication::Identity::SecBufferDesc*, reserved2 : UInt32, phNewContext : Win32cr::Security::Credentials::SecHandle*, pOutput : Win32cr::Security::Authentication::Identity::SecBufferDesc*, pfContextAttr : UInt32*, ptsExpiry : Int64*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.InitializeSecurityContextA(phCredential, phContext, pszTargetName, fContextReq, reserved1, target_data_rep, pInput, reserved2, phNewContext, pOutput, pfContextAttr, ptsExpiry)
+    Win32cr::LibCBridge.call C.InitializeSecurityContextA(phCredential, phContext, pszTargetName, fContextReq, reserved1, target_data_rep, pInput, reserved2, phNewContext, pOutput, pfContextAttr, ptsExpiry), "secur32.dll"
     {% end %}
   end
 
   def acceptSecurityContext(phCredential : Win32cr::Security::Credentials::SecHandle*, phContext : Win32cr::Security::Credentials::SecHandle*, pInput : Win32cr::Security::Authentication::Identity::SecBufferDesc*, fContextReq : Win32cr::Security::Authentication::Identity::ASC_REQ_FLAGS, target_data_rep : UInt32, phNewContext : Win32cr::Security::Credentials::SecHandle*, pOutput : Win32cr::Security::Authentication::Identity::SecBufferDesc*, pfContextAttr : UInt32*, ptsExpiry : Int64*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.AcceptSecurityContext(phCredential, phContext, pInput, fContextReq, target_data_rep, phNewContext, pOutput, pfContextAttr, ptsExpiry)
+    Win32cr::LibCBridge.call C.AcceptSecurityContext(phCredential, phContext, pInput, fContextReq, target_data_rep, phNewContext, pOutput, pfContextAttr, ptsExpiry), "secur32.dll"
     {% end %}
   end
 
   def completeAuthToken(phContext : Win32cr::Security::Credentials::SecHandle*, pToken : Win32cr::Security::Authentication::Identity::SecBufferDesc*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.CompleteAuthToken(phContext, pToken)
+    Win32cr::LibCBridge.call C.CompleteAuthToken(phContext, pToken), "secur32.dll"
     {% end %}
   end
 
   def impersonateSecurityContext(phContext : Win32cr::Security::Credentials::SecHandle*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.ImpersonateSecurityContext(phContext)
+    Win32cr::LibCBridge.call C.ImpersonateSecurityContext(phContext), "secur32.dll"
     {% end %}
   end
 
   def revertSecurityContext(phContext : Win32cr::Security::Credentials::SecHandle*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.RevertSecurityContext(phContext)
+    Win32cr::LibCBridge.call C.RevertSecurityContext(phContext), "secur32.dll"
     {% end %}
   end
 
   def querySecurityContextToken(phContext : Win32cr::Security::Credentials::SecHandle*, token : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.QuerySecurityContextToken(phContext, token)
+    Win32cr::LibCBridge.call C.QuerySecurityContextToken(phContext, token), "secur32.dll"
     {% end %}
   end
 
   def deleteSecurityContext(phContext : Win32cr::Security::Credentials::SecHandle*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.DeleteSecurityContext(phContext)
+    Win32cr::LibCBridge.call C.DeleteSecurityContext(phContext), "secur32.dll"
     {% end %}
   end
 
   def applyControlToken(phContext : Win32cr::Security::Credentials::SecHandle*, pInput : Win32cr::Security::Authentication::Identity::SecBufferDesc*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.ApplyControlToken(phContext, pInput)
+    Win32cr::LibCBridge.call C.ApplyControlToken(phContext, pInput), "secur32.dll"
     {% end %}
   end
 
   def queryContextAttributesW(phContext : Win32cr::Security::Credentials::SecHandle*, ulAttribute : Win32cr::Security::Authentication::Identity::SECPKG_ATTR, pBuffer : Void*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.QueryContextAttributesW(phContext, ulAttribute, pBuffer)
+    Win32cr::LibCBridge.call C.QueryContextAttributesW(phContext, ulAttribute, pBuffer), "secur32.dll"
     {% end %}
   end
 
   # Loaded from `sspicli.dll` at runtime: there is no import library for it.
   def queryContextAttributesExW(phContext : Win32cr::Security::Credentials::SecHandle*, ulAttribute : Win32cr::Security::Authentication::Identity::SECPKG_ATTR, pBuffer : Void*, cbBuffer : UInt32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    Win32cr::LibCBridge.proc("sspicli.dll", "QueryContextAttributesExW", Proc(Win32cr::Security::Credentials::SecHandle*, Win32cr::Security::Authentication::Identity::SECPKG_ATTR, Void*, UInt32, Win32cr::Foundation::HRESULT)).call(phContext, ulAttribute, pBuffer, cbBuffer)
+    Win32cr::LibCBridge.call C.QueryContextAttributesExW(phContext, ulAttribute, pBuffer, cbBuffer), "sspicli.dll", link: false
     {% end %}
   end
 
   def queryContextAttributesA(phContext : Win32cr::Security::Credentials::SecHandle*, ulAttribute : Win32cr::Security::Authentication::Identity::SECPKG_ATTR, pBuffer : Void*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.QueryContextAttributesA(phContext, ulAttribute, pBuffer)
+    Win32cr::LibCBridge.call C.QueryContextAttributesA(phContext, ulAttribute, pBuffer), "secur32.dll"
     {% end %}
   end
 
   # Loaded from `sspicli.dll` at runtime: there is no import library for it.
   def queryContextAttributesExA(phContext : Win32cr::Security::Credentials::SecHandle*, ulAttribute : Win32cr::Security::Authentication::Identity::SECPKG_ATTR, pBuffer : Void*, cbBuffer : UInt32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    Win32cr::LibCBridge.proc("sspicli.dll", "QueryContextAttributesExA", Proc(Win32cr::Security::Credentials::SecHandle*, Win32cr::Security::Authentication::Identity::SECPKG_ATTR, Void*, UInt32, Win32cr::Foundation::HRESULT)).call(phContext, ulAttribute, pBuffer, cbBuffer)
+    Win32cr::LibCBridge.call C.QueryContextAttributesExA(phContext, ulAttribute, pBuffer, cbBuffer), "sspicli.dll", link: false
     {% end %}
   end
 
   def setContextAttributesW(phContext : Win32cr::Security::Credentials::SecHandle*, ulAttribute : Win32cr::Security::Authentication::Identity::SECPKG_ATTR, pBuffer : Void*, cbBuffer : UInt32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.SetContextAttributesW(phContext, ulAttribute, pBuffer, cbBuffer)
+    Win32cr::LibCBridge.call C.SetContextAttributesW(phContext, ulAttribute, pBuffer, cbBuffer), "secur32.dll"
     {% end %}
   end
 
   def setContextAttributesA(phContext : Win32cr::Security::Credentials::SecHandle*, ulAttribute : Win32cr::Security::Authentication::Identity::SECPKG_ATTR, pBuffer : Void*, cbBuffer : UInt32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.SetContextAttributesA(phContext, ulAttribute, pBuffer, cbBuffer)
+    Win32cr::LibCBridge.call C.SetContextAttributesA(phContext, ulAttribute, pBuffer, cbBuffer), "secur32.dll"
     {% end %}
   end
 
   def queryCredentialsAttributesW(phCredential : Win32cr::Security::Credentials::SecHandle*, ulAttribute : UInt32, pBuffer : Void*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.QueryCredentialsAttributesW(phCredential, ulAttribute, pBuffer)
+    Win32cr::LibCBridge.call C.QueryCredentialsAttributesW(phCredential, ulAttribute, pBuffer), "secur32.dll"
     {% end %}
   end
 
   # Loaded from `sspicli.dll` at runtime: there is no import library for it.
   def queryCredentialsAttributesExW(phCredential : Win32cr::Security::Credentials::SecHandle*, ulAttribute : UInt32, pBuffer : Void*, cbBuffer : UInt32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    Win32cr::LibCBridge.proc("sspicli.dll", "QueryCredentialsAttributesExW", Proc(Win32cr::Security::Credentials::SecHandle*, UInt32, Void*, UInt32, Win32cr::Foundation::HRESULT)).call(phCredential, ulAttribute, pBuffer, cbBuffer)
+    Win32cr::LibCBridge.call C.QueryCredentialsAttributesExW(phCredential, ulAttribute, pBuffer, cbBuffer), "sspicli.dll", link: false
     {% end %}
   end
 
   def queryCredentialsAttributesA(phCredential : Win32cr::Security::Credentials::SecHandle*, ulAttribute : UInt32, pBuffer : Void*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.QueryCredentialsAttributesA(phCredential, ulAttribute, pBuffer)
+    Win32cr::LibCBridge.call C.QueryCredentialsAttributesA(phCredential, ulAttribute, pBuffer), "secur32.dll"
     {% end %}
   end
 
   # Loaded from `sspicli.dll` at runtime: there is no import library for it.
   def queryCredentialsAttributesExA(phCredential : Win32cr::Security::Credentials::SecHandle*, ulAttribute : UInt32, pBuffer : Void*, cbBuffer : UInt32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    Win32cr::LibCBridge.proc("sspicli.dll", "QueryCredentialsAttributesExA", Proc(Win32cr::Security::Credentials::SecHandle*, UInt32, Void*, UInt32, Win32cr::Foundation::HRESULT)).call(phCredential, ulAttribute, pBuffer, cbBuffer)
+    Win32cr::LibCBridge.call C.QueryCredentialsAttributesExA(phCredential, ulAttribute, pBuffer, cbBuffer), "sspicli.dll", link: false
     {% end %}
   end
 
   def setCredentialsAttributesW(phCredential : Win32cr::Security::Credentials::SecHandle*, ulAttribute : UInt32, pBuffer : Void*, cbBuffer : UInt32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.SetCredentialsAttributesW(phCredential, ulAttribute, pBuffer, cbBuffer)
+    Win32cr::LibCBridge.call C.SetCredentialsAttributesW(phCredential, ulAttribute, pBuffer, cbBuffer), "secur32.dll"
     {% end %}
   end
 
   def setCredentialsAttributesA(phCredential : Win32cr::Security::Credentials::SecHandle*, ulAttribute : UInt32, pBuffer : Void*, cbBuffer : UInt32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.SetCredentialsAttributesA(phCredential, ulAttribute, pBuffer, cbBuffer)
+    Win32cr::LibCBridge.call C.SetCredentialsAttributesA(phCredential, ulAttribute, pBuffer, cbBuffer), "secur32.dll"
     {% end %}
   end
 
   def freeContextBuffer(pvContextBuffer : Void*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.FreeContextBuffer(pvContextBuffer)
+    Win32cr::LibCBridge.call C.FreeContextBuffer(pvContextBuffer), "secur32.dll"
     {% end %}
   end
 
   # Loaded from `sspicli.dll` at runtime: there is no import library for it.
   def secAllocateAndSetIPAddress(lpIpAddress : UInt8*, cchIpAddress : UInt32, free_call_context : Int32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    Win32cr::LibCBridge.proc("sspicli.dll", "SecAllocateAndSetIPAddress", Proc(UInt8*, UInt32, Int32*, Win32cr::Foundation::HRESULT)).call(lpIpAddress, cchIpAddress, free_call_context)
+    Win32cr::LibCBridge.call C.SecAllocateAndSetIPAddress(lpIpAddress, cchIpAddress, free_call_context), "sspicli.dll", link: false
     {% end %}
   end
 
   # Loaded from `sspicli.dll` at runtime: there is no import library for it.
   def secAllocateAndSetCallTarget(lpIpAddress : UInt8*, cchIpAddress : UInt32, target_name : Win32cr::Foundation::PWSTR, free_call_context : Int32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    Win32cr::LibCBridge.proc("sspicli.dll", "SecAllocateAndSetCallTarget", Proc(UInt8*, UInt32, Win32cr::Foundation::PWSTR, Int32*, Win32cr::Foundation::HRESULT)).call(lpIpAddress, cchIpAddress, target_name, free_call_context)
+    Win32cr::LibCBridge.call C.SecAllocateAndSetCallTarget(lpIpAddress, cchIpAddress, target_name, free_call_context), "sspicli.dll", link: false
     {% end %}
   end
 
   # Loaded from `sspicli.dll` at runtime: there is no import library for it.
   def secFreeCallContext : Void
     {% if !flag?(:docs) %}
-    Win32cr::LibCBridge.proc("sspicli.dll", "SecFreeCallContext", Proc(Nil)).call()
+    Win32cr::LibCBridge.call C.SecFreeCallContext, "sspicli.dll", link: false
     {% end %}
   end
 
   def makeSignature(phContext : Win32cr::Security::Credentials::SecHandle*, fQOP : UInt32, pMessage : Win32cr::Security::Authentication::Identity::SecBufferDesc*, message_seq_no : UInt32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.MakeSignature(phContext, fQOP, pMessage, message_seq_no)
+    Win32cr::LibCBridge.call C.MakeSignature(phContext, fQOP, pMessage, message_seq_no), "secur32.dll"
     {% end %}
   end
 
   def verifySignature(phContext : Win32cr::Security::Credentials::SecHandle*, pMessage : Win32cr::Security::Authentication::Identity::SecBufferDesc*, message_seq_no : UInt32, pfQOP : UInt32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.VerifySignature(phContext, pMessage, message_seq_no, pfQOP)
+    Win32cr::LibCBridge.call C.VerifySignature(phContext, pMessage, message_seq_no, pfQOP), "secur32.dll"
     {% end %}
   end
 
   def encryptMessage(phContext : Win32cr::Security::Credentials::SecHandle*, fQOP : UInt32, pMessage : Win32cr::Security::Authentication::Identity::SecBufferDesc*, message_seq_no : UInt32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.EncryptMessage(phContext, fQOP, pMessage, message_seq_no)
+    Win32cr::LibCBridge.call C.EncryptMessage(phContext, fQOP, pMessage, message_seq_no), "secur32.dll"
     {% end %}
   end
 
   def decryptMessage(phContext : Win32cr::Security::Credentials::SecHandle*, pMessage : Win32cr::Security::Authentication::Identity::SecBufferDesc*, message_seq_no : UInt32, pfQOP : UInt32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.DecryptMessage(phContext, pMessage, message_seq_no, pfQOP)
+    Win32cr::LibCBridge.call C.DecryptMessage(phContext, pMessage, message_seq_no, pfQOP), "secur32.dll"
     {% end %}
   end
 
   def enumerateSecurityPackagesW(pcPackages : UInt32*, ppPackageInfo : Win32cr::Security::Authentication::Identity::SecPkgInfoW**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.EnumerateSecurityPackagesW(pcPackages, ppPackageInfo)
+    Win32cr::LibCBridge.call C.EnumerateSecurityPackagesW(pcPackages, ppPackageInfo), "secur32.dll"
     {% end %}
   end
 
   def enumerateSecurityPackagesA(pcPackages : UInt32*, ppPackageInfo : Win32cr::Security::Authentication::Identity::SecPkgInfoA**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.EnumerateSecurityPackagesA(pcPackages, ppPackageInfo)
+    Win32cr::LibCBridge.call C.EnumerateSecurityPackagesA(pcPackages, ppPackageInfo), "secur32.dll"
     {% end %}
   end
 
   def querySecurityPackageInfoW(pszPackageName : Win32cr::Foundation::PWSTR, ppPackageInfo : Win32cr::Security::Authentication::Identity::SecPkgInfoW**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.QuerySecurityPackageInfoW(pszPackageName, ppPackageInfo)
+    Win32cr::LibCBridge.call C.QuerySecurityPackageInfoW(pszPackageName, ppPackageInfo), "secur32.dll"
     {% end %}
   end
 
   def querySecurityPackageInfoA(pszPackageName : Win32cr::Foundation::PSTR, ppPackageInfo : Win32cr::Security::Authentication::Identity::SecPkgInfoA**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.QuerySecurityPackageInfoA(pszPackageName, ppPackageInfo)
+    Win32cr::LibCBridge.call C.QuerySecurityPackageInfoA(pszPackageName, ppPackageInfo), "secur32.dll"
     {% end %}
   end
 
   def exportSecurityContext(phContext : Win32cr::Security::Credentials::SecHandle*, fFlags : Win32cr::Security::Authentication::Identity::EXPORT_SECURITY_CONTEXT_FLAGS, pPackedContext : Win32cr::Security::Authentication::Identity::SecBuffer*, pToken : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.ExportSecurityContext(phContext, fFlags, pPackedContext, pToken)
+    Win32cr::LibCBridge.call C.ExportSecurityContext(phContext, fFlags, pPackedContext, pToken), "secur32.dll"
     {% end %}
   end
 
   def importSecurityContextW(pszPackage : Win32cr::Foundation::PWSTR, pPackedContext : Win32cr::Security::Authentication::Identity::SecBuffer*, token : Void*, phContext : Win32cr::Security::Credentials::SecHandle*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.ImportSecurityContextW(pszPackage, pPackedContext, token, phContext)
+    Win32cr::LibCBridge.call C.ImportSecurityContextW(pszPackage, pPackedContext, token, phContext), "secur32.dll"
     {% end %}
   end
 
   def importSecurityContextA(pszPackage : Win32cr::Foundation::PSTR, pPackedContext : Win32cr::Security::Authentication::Identity::SecBuffer*, token : Void*, phContext : Win32cr::Security::Credentials::SecHandle*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.ImportSecurityContextA(pszPackage, pPackedContext, token, phContext)
+    Win32cr::LibCBridge.call C.ImportSecurityContextA(pszPackage, pPackedContext, token, phContext), "secur32.dll"
     {% end %}
   end
 
   def initSecurityInterfaceA : Win32cr::Security::Authentication::Identity::SecurityFunctionTableA*
     {% if !flag?(:docs) %}
-    C.InitSecurityInterfaceA
+    Win32cr::LibCBridge.call C.InitSecurityInterfaceA, "secur32.dll"
     {% end %}
   end
 
   def initSecurityInterfaceW : Win32cr::Security::Authentication::Identity::SecurityFunctionTableW*
     {% if !flag?(:docs) %}
-    C.InitSecurityInterfaceW
+    Win32cr::LibCBridge.call C.InitSecurityInterfaceW, "secur32.dll"
     {% end %}
   end
 
   def saslEnumerateProfilesA(profile_list : Win32cr::Foundation::PSTR*, profile_count : UInt32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.SaslEnumerateProfilesA(profile_list, profile_count)
+    Win32cr::LibCBridge.call C.SaslEnumerateProfilesA(profile_list, profile_count), "secur32.dll"
     {% end %}
   end
 
   def saslEnumerateProfilesW(profile_list : Win32cr::Foundation::PWSTR*, profile_count : UInt32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.SaslEnumerateProfilesW(profile_list, profile_count)
+    Win32cr::LibCBridge.call C.SaslEnumerateProfilesW(profile_list, profile_count), "secur32.dll"
     {% end %}
   end
 
   def saslGetProfilePackageA(profile_name : Win32cr::Foundation::PSTR, package_info : Win32cr::Security::Authentication::Identity::SecPkgInfoA**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.SaslGetProfilePackageA(profile_name, package_info)
+    Win32cr::LibCBridge.call C.SaslGetProfilePackageA(profile_name, package_info), "secur32.dll"
     {% end %}
   end
 
   def saslGetProfilePackageW(profile_name : Win32cr::Foundation::PWSTR, package_info : Win32cr::Security::Authentication::Identity::SecPkgInfoW**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.SaslGetProfilePackageW(profile_name, package_info)
+    Win32cr::LibCBridge.call C.SaslGetProfilePackageW(profile_name, package_info), "secur32.dll"
     {% end %}
   end
 
   def saslIdentifyPackageA(pInput : Win32cr::Security::Authentication::Identity::SecBufferDesc*, package_info : Win32cr::Security::Authentication::Identity::SecPkgInfoA**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.SaslIdentifyPackageA(pInput, package_info)
+    Win32cr::LibCBridge.call C.SaslIdentifyPackageA(pInput, package_info), "secur32.dll"
     {% end %}
   end
 
   def saslIdentifyPackageW(pInput : Win32cr::Security::Authentication::Identity::SecBufferDesc*, package_info : Win32cr::Security::Authentication::Identity::SecPkgInfoW**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.SaslIdentifyPackageW(pInput, package_info)
+    Win32cr::LibCBridge.call C.SaslIdentifyPackageW(pInput, package_info), "secur32.dll"
     {% end %}
   end
 
   def saslInitializeSecurityContextW(phCredential : Win32cr::Security::Credentials::SecHandle*, phContext : Win32cr::Security::Credentials::SecHandle*, pszTargetName : Win32cr::Foundation::PWSTR, fContextReq : Win32cr::Security::Authentication::Identity::ISC_REQ_FLAGS, reserved1 : UInt32, target_data_rep : UInt32, pInput : Win32cr::Security::Authentication::Identity::SecBufferDesc*, reserved2 : UInt32, phNewContext : Win32cr::Security::Credentials::SecHandle*, pOutput : Win32cr::Security::Authentication::Identity::SecBufferDesc*, pfContextAttr : UInt32*, ptsExpiry : Int64*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.SaslInitializeSecurityContextW(phCredential, phContext, pszTargetName, fContextReq, reserved1, target_data_rep, pInput, reserved2, phNewContext, pOutput, pfContextAttr, ptsExpiry)
+    Win32cr::LibCBridge.call C.SaslInitializeSecurityContextW(phCredential, phContext, pszTargetName, fContextReq, reserved1, target_data_rep, pInput, reserved2, phNewContext, pOutput, pfContextAttr, ptsExpiry), "secur32.dll"
     {% end %}
   end
 
   def saslInitializeSecurityContextA(phCredential : Win32cr::Security::Credentials::SecHandle*, phContext : Win32cr::Security::Credentials::SecHandle*, pszTargetName : Win32cr::Foundation::PSTR, fContextReq : Win32cr::Security::Authentication::Identity::ISC_REQ_FLAGS, reserved1 : UInt32, target_data_rep : UInt32, pInput : Win32cr::Security::Authentication::Identity::SecBufferDesc*, reserved2 : UInt32, phNewContext : Win32cr::Security::Credentials::SecHandle*, pOutput : Win32cr::Security::Authentication::Identity::SecBufferDesc*, pfContextAttr : UInt32*, ptsExpiry : Int64*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.SaslInitializeSecurityContextA(phCredential, phContext, pszTargetName, fContextReq, reserved1, target_data_rep, pInput, reserved2, phNewContext, pOutput, pfContextAttr, ptsExpiry)
+    Win32cr::LibCBridge.call C.SaslInitializeSecurityContextA(phCredential, phContext, pszTargetName, fContextReq, reserved1, target_data_rep, pInput, reserved2, phNewContext, pOutput, pfContextAttr, ptsExpiry), "secur32.dll"
     {% end %}
   end
 
   def saslAcceptSecurityContext(phCredential : Win32cr::Security::Credentials::SecHandle*, phContext : Win32cr::Security::Credentials::SecHandle*, pInput : Win32cr::Security::Authentication::Identity::SecBufferDesc*, fContextReq : Win32cr::Security::Authentication::Identity::ASC_REQ_FLAGS, target_data_rep : UInt32, phNewContext : Win32cr::Security::Credentials::SecHandle*, pOutput : Win32cr::Security::Authentication::Identity::SecBufferDesc*, pfContextAttr : UInt32*, ptsExpiry : Int64*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.SaslAcceptSecurityContext(phCredential, phContext, pInput, fContextReq, target_data_rep, phNewContext, pOutput, pfContextAttr, ptsExpiry)
+    Win32cr::LibCBridge.call C.SaslAcceptSecurityContext(phCredential, phContext, pInput, fContextReq, target_data_rep, phNewContext, pOutput, pfContextAttr, ptsExpiry), "secur32.dll"
     {% end %}
   end
 
   def saslSetContextOption(context_handle : Win32cr::Security::Credentials::SecHandle*, option : UInt32, value : Void*, size : UInt32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.SaslSetContextOption(context_handle, option, value, size)
+    Win32cr::LibCBridge.call C.SaslSetContextOption(context_handle, option, value, size), "secur32.dll"
     {% end %}
   end
 
   def saslGetContextOption(context_handle : Win32cr::Security::Credentials::SecHandle*, option : UInt32, value : Void*, size : UInt32, needed : UInt32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.SaslGetContextOption(context_handle, option, value, size, needed)
+    Win32cr::LibCBridge.call C.SaslGetContextOption(context_handle, option, value, size, needed), "secur32.dll"
     {% end %}
   end
 
   def sspiPromptForCredentialsW(pszTargetName : Win32cr::Foundation::PWSTR, pUiInfo : Void*, dwAuthError : UInt32, pszPackage : Win32cr::Foundation::PWSTR, pInputAuthIdentity : Void*, ppAuthIdentity : Void**, pfSave : Int32*, dwFlags : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.SspiPromptForCredentialsW(pszTargetName, pUiInfo, dwAuthError, pszPackage, pInputAuthIdentity, ppAuthIdentity, pfSave, dwFlags)
+    Win32cr::LibCBridge.call C.SspiPromptForCredentialsW(pszTargetName, pUiInfo, dwAuthError, pszPackage, pInputAuthIdentity, ppAuthIdentity, pfSave, dwFlags), "credui.dll"
     {% end %}
   end
 
   def sspiPromptForCredentialsA(pszTargetName : Win32cr::Foundation::PSTR, pUiInfo : Void*, dwAuthError : UInt32, pszPackage : Win32cr::Foundation::PSTR, pInputAuthIdentity : Void*, ppAuthIdentity : Void**, pfSave : Int32*, dwFlags : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.SspiPromptForCredentialsA(pszTargetName, pUiInfo, dwAuthError, pszPackage, pInputAuthIdentity, ppAuthIdentity, pfSave, dwFlags)
+    Win32cr::LibCBridge.call C.SspiPromptForCredentialsA(pszTargetName, pUiInfo, dwAuthError, pszPackage, pInputAuthIdentity, ppAuthIdentity, pfSave, dwFlags), "credui.dll"
     {% end %}
   end
 
   def sspiPrepareForCredRead(auth_identity : Void*, pszTargetName : Win32cr::Foundation::PWSTR, pCredmanCredentialType : UInt32*, ppszCredmanTargetName : Win32cr::Foundation::PWSTR*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.SspiPrepareForCredRead(auth_identity, pszTargetName, pCredmanCredentialType, ppszCredmanTargetName)
+    Win32cr::LibCBridge.call C.SspiPrepareForCredRead(auth_identity, pszTargetName, pCredmanCredentialType, ppszCredmanTargetName), "secur32.dll"
     {% end %}
   end
 
   def sspiPrepareForCredWrite(auth_identity : Void*, pszTargetName : Win32cr::Foundation::PWSTR, pCredmanCredentialType : UInt32*, ppszCredmanTargetName : Win32cr::Foundation::PWSTR*, ppszCredmanUserName : Win32cr::Foundation::PWSTR*, ppCredentialBlob : UInt8**, pCredentialBlobSize : UInt32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.SspiPrepareForCredWrite(auth_identity, pszTargetName, pCredmanCredentialType, ppszCredmanTargetName, ppszCredmanUserName, ppCredentialBlob, pCredentialBlobSize)
+    Win32cr::LibCBridge.call C.SspiPrepareForCredWrite(auth_identity, pszTargetName, pCredmanCredentialType, ppszCredmanTargetName, ppszCredmanUserName, ppCredentialBlob, pCredentialBlobSize), "secur32.dll"
     {% end %}
   end
 
   def sspiEncryptAuthIdentity(auth_data : Void*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.SspiEncryptAuthIdentity(auth_data)
+    Win32cr::LibCBridge.call C.SspiEncryptAuthIdentity(auth_data), "secur32.dll"
     {% end %}
   end
 
   # Loaded from `sspicli.dll` at runtime: there is no import library for it.
   def sspiEncryptAuthIdentityEx(options : UInt32, auth_data : Void*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    Win32cr::LibCBridge.proc("sspicli.dll", "SspiEncryptAuthIdentityEx", Proc(UInt32, Void*, Win32cr::Foundation::HRESULT)).call(options, auth_data)
+    Win32cr::LibCBridge.call C.SspiEncryptAuthIdentityEx(options, auth_data), "sspicli.dll", link: false
     {% end %}
   end
 
   def sspiDecryptAuthIdentity(encrypted_auth_data : Void*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.SspiDecryptAuthIdentity(encrypted_auth_data)
+    Win32cr::LibCBridge.call C.SspiDecryptAuthIdentity(encrypted_auth_data), "secur32.dll"
     {% end %}
   end
 
   # Loaded from `sspicli.dll` at runtime: there is no import library for it.
   def sspiDecryptAuthIdentityEx(options : UInt32, encrypted_auth_data : Void*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    Win32cr::LibCBridge.proc("sspicli.dll", "SspiDecryptAuthIdentityEx", Proc(UInt32, Void*, Win32cr::Foundation::HRESULT)).call(options, encrypted_auth_data)
+    Win32cr::LibCBridge.call C.SspiDecryptAuthIdentityEx(options, encrypted_auth_data), "sspicli.dll", link: false
     {% end %}
   end
 
   def sspiIsAuthIdentityEncrypted(encrypted_auth_data : Void*) : Win32cr::Foundation::BOOLEAN
     {% if !flag?(:docs) %}
-    C.SspiIsAuthIdentityEncrypted(encrypted_auth_data)
+    Win32cr::LibCBridge.call C.SspiIsAuthIdentityEncrypted(encrypted_auth_data), "secur32.dll"
     {% end %}
   end
 
   def sspiEncodeAuthIdentityAsStrings(pAuthIdentity : Void*, ppszUserName : Win32cr::Foundation::PWSTR*, ppszDomainName : Win32cr::Foundation::PWSTR*, ppszPackedCredentialsString : Win32cr::Foundation::PWSTR*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.SspiEncodeAuthIdentityAsStrings(pAuthIdentity, ppszUserName, ppszDomainName, ppszPackedCredentialsString)
+    Win32cr::LibCBridge.call C.SspiEncodeAuthIdentityAsStrings(pAuthIdentity, ppszUserName, ppszDomainName, ppszPackedCredentialsString), "secur32.dll"
     {% end %}
   end
 
   def sspiValidateAuthIdentity(auth_data : Void*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.SspiValidateAuthIdentity(auth_data)
+    Win32cr::LibCBridge.call C.SspiValidateAuthIdentity(auth_data), "secur32.dll"
     {% end %}
   end
 
   def sspiCopyAuthIdentity(auth_data : Void*, auth_data_copy : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.SspiCopyAuthIdentity(auth_data, auth_data_copy)
+    Win32cr::LibCBridge.call C.SspiCopyAuthIdentity(auth_data, auth_data_copy), "secur32.dll"
     {% end %}
   end
 
   def sspiFreeAuthIdentity(auth_data : Void*) : Void
     {% if !flag?(:docs) %}
-    C.SspiFreeAuthIdentity(auth_data)
+    Win32cr::LibCBridge.call C.SspiFreeAuthIdentity(auth_data), "secur32.dll"
     {% end %}
   end
 
   def sspiZeroAuthIdentity(auth_data : Void*) : Void
     {% if !flag?(:docs) %}
-    C.SspiZeroAuthIdentity(auth_data)
+    Win32cr::LibCBridge.call C.SspiZeroAuthIdentity(auth_data), "secur32.dll"
     {% end %}
   end
 
   def sspiLocalFree(data_buffer : Void*) : Void
     {% if !flag?(:docs) %}
-    C.SspiLocalFree(data_buffer)
+    Win32cr::LibCBridge.call C.SspiLocalFree(data_buffer), "secur32.dll"
     {% end %}
   end
 
   def sspiEncodeStringsAsAuthIdentity(pszUserName : Win32cr::Foundation::PWSTR, pszDomainName : Win32cr::Foundation::PWSTR, pszPackedCredentialsString : Win32cr::Foundation::PWSTR, ppAuthIdentity : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.SspiEncodeStringsAsAuthIdentity(pszUserName, pszDomainName, pszPackedCredentialsString, ppAuthIdentity)
+    Win32cr::LibCBridge.call C.SspiEncodeStringsAsAuthIdentity(pszUserName, pszDomainName, pszPackedCredentialsString, ppAuthIdentity), "secur32.dll"
     {% end %}
   end
 
   def sspiCompareAuthIdentities(auth_identity1 : Void*, auth_identity2 : Void*, same_supplied_user : Win32cr::Foundation::BOOLEAN*, same_supplied_identity : Win32cr::Foundation::BOOLEAN*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.SspiCompareAuthIdentities(auth_identity1, auth_identity2, same_supplied_user, same_supplied_identity)
+    Win32cr::LibCBridge.call C.SspiCompareAuthIdentities(auth_identity1, auth_identity2, same_supplied_user, same_supplied_identity), "secur32.dll"
     {% end %}
   end
 
   def sspiMarshalAuthIdentity(auth_identity : Void*, auth_identity_length : UInt32*, auth_identity_byte_array : Int8**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.SspiMarshalAuthIdentity(auth_identity, auth_identity_length, auth_identity_byte_array)
+    Win32cr::LibCBridge.call C.SspiMarshalAuthIdentity(auth_identity, auth_identity_length, auth_identity_byte_array), "secur32.dll"
     {% end %}
   end
 
   def sspiUnmarshalAuthIdentity(auth_identity_length : UInt32, auth_identity_byte_array : Win32cr::Foundation::PSTR, ppAuthIdentity : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.SspiUnmarshalAuthIdentity(auth_identity_length, auth_identity_byte_array, ppAuthIdentity)
+    Win32cr::LibCBridge.call C.SspiUnmarshalAuthIdentity(auth_identity_length, auth_identity_byte_array, ppAuthIdentity), "secur32.dll"
     {% end %}
   end
 
   def sspiIsPromptingNeeded(error_or_nt_status : UInt32) : Win32cr::Foundation::BOOLEAN
     {% if !flag?(:docs) %}
-    C.SspiIsPromptingNeeded(error_or_nt_status)
+    Win32cr::LibCBridge.call C.SspiIsPromptingNeeded(error_or_nt_status), "credui.dll"
     {% end %}
   end
 
   def sspiGetTargetHostName(pszTargetName : Win32cr::Foundation::PWSTR, pszHostName : Win32cr::Foundation::PWSTR*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.SspiGetTargetHostName(pszTargetName, pszHostName)
+    Win32cr::LibCBridge.call C.SspiGetTargetHostName(pszTargetName, pszHostName), "secur32.dll"
     {% end %}
   end
 
   def sspiExcludePackage(auth_identity : Void*, pszPackageName : Win32cr::Foundation::PWSTR, ppNewAuthIdentity : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.SspiExcludePackage(auth_identity, pszPackageName, ppNewAuthIdentity)
+    Win32cr::LibCBridge.call C.SspiExcludePackage(auth_identity, pszPackageName, ppNewAuthIdentity), "secur32.dll"
     {% end %}
   end
 
   # Loaded from `sspicli.dll` at runtime: there is no import library for it.
   def sspiSetChannelBindingFlags(pBindings : Win32cr::Security::Authentication::Identity::SecPkgContext_Bindings*, flags : UInt32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    Win32cr::LibCBridge.proc("sspicli.dll", "SspiSetChannelBindingFlags", Proc(Win32cr::Security::Authentication::Identity::SecPkgContext_Bindings*, UInt32, Win32cr::Foundation::HRESULT)).call(pBindings, flags)
+    Win32cr::LibCBridge.call C.SspiSetChannelBindingFlags(pBindings, flags), "sspicli.dll", link: false
     {% end %}
   end
 
   def addSecurityPackageA(pszPackageName : Win32cr::Foundation::PSTR, pOptions : Win32cr::Security::Authentication::Identity::SECURITY_PACKAGE_OPTIONS*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.AddSecurityPackageA(pszPackageName, pOptions)
+    Win32cr::LibCBridge.call C.AddSecurityPackageA(pszPackageName, pOptions), "secur32.dll"
     {% end %}
   end
 
   def addSecurityPackageW(pszPackageName : Win32cr::Foundation::PWSTR, pOptions : Win32cr::Security::Authentication::Identity::SECURITY_PACKAGE_OPTIONS*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.AddSecurityPackageW(pszPackageName, pOptions)
+    Win32cr::LibCBridge.call C.AddSecurityPackageW(pszPackageName, pOptions), "secur32.dll"
     {% end %}
   end
 
   def deleteSecurityPackageA(pszPackageName : Win32cr::Foundation::PSTR) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.DeleteSecurityPackageA(pszPackageName)
+    Win32cr::LibCBridge.call C.DeleteSecurityPackageA(pszPackageName), "secur32.dll"
     {% end %}
   end
 
   def deleteSecurityPackageW(pszPackageName : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.DeleteSecurityPackageW(pszPackageName)
+    Win32cr::LibCBridge.call C.DeleteSecurityPackageW(pszPackageName), "secur32.dll"
     {% end %}
   end
 
+  # Loaded from `secur32.dll` at runtime: there is no import library for it.
   def credMarshalTargetInfo(in_target_info : Win32cr::Security::Credentials::CREDENTIAL_TARGET_INFORMATIONW*, buffer : UInt16**, buffer_size : UInt32*) : Win32cr::Foundation::NTSTATUS
     {% if !flag?(:docs) %}
-    C.CredMarshalTargetInfo(in_target_info, buffer, buffer_size)
+    Win32cr::LibCBridge.call C.CredMarshalTargetInfo(in_target_info, buffer, buffer_size), "secur32.dll", link: false
     {% end %}
   end
 
+  # Loaded from `secur32.dll` at runtime: there is no import library for it.
   def credUnmarshalTargetInfo(buffer : UInt16*, buffer_size : UInt32, ret_target_info : Win32cr::Security::Credentials::CREDENTIAL_TARGET_INFORMATIONW**, ret_actual_size : UInt32*) : Win32cr::Foundation::NTSTATUS
     {% if !flag?(:docs) %}
-    C.CredUnmarshalTargetInfo(buffer, buffer_size, ret_target_info, ret_actual_size)
+    Win32cr::LibCBridge.call C.CredUnmarshalTargetInfo(buffer, buffer_size, ret_target_info, ret_actual_size), "secur32.dll", link: false
     {% end %}
   end
 
   def sslEmptyCacheA(pszTargetName : Win32cr::Foundation::PSTR, dwFlags : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SslEmptyCacheA(pszTargetName, dwFlags)
+    Win32cr::LibCBridge.call C.SslEmptyCacheA(pszTargetName, dwFlags), "schannel.dll"
     {% end %}
   end
 
   def sslEmptyCacheW(pszTargetName : Win32cr::Foundation::PWSTR, dwFlags : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SslEmptyCacheW(pszTargetName, dwFlags)
+    Win32cr::LibCBridge.call C.SslEmptyCacheW(pszTargetName, dwFlags), "schannel.dll"
     {% end %}
   end
 
   def sslGenerateRandomBits(pRandomData : UInt8*, cRandomData : Int32) : Void
     {% if !flag?(:docs) %}
-    C.SslGenerateRandomBits(pRandomData, cRandomData)
+    Win32cr::LibCBridge.call C.SslGenerateRandomBits(pRandomData, cRandomData), "schannel.dll"
     {% end %}
   end
 
   def sslCrackCertificate(pbCertificate : UInt8*, cbCertificate : UInt32, dwFlags : UInt32, ppCertificate : Win32cr::Security::Authentication::Identity::X509Certificate**) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SslCrackCertificate(pbCertificate, cbCertificate, dwFlags, ppCertificate)
+    Win32cr::LibCBridge.call C.SslCrackCertificate(pbCertificate, cbCertificate, dwFlags, ppCertificate), "schannel.dll"
     {% end %}
   end
 
   def sslFreeCertificate(pCertificate : Win32cr::Security::Authentication::Identity::X509Certificate*) : Void
     {% if !flag?(:docs) %}
-    C.SslFreeCertificate(pCertificate)
+    Win32cr::LibCBridge.call C.SslFreeCertificate(pCertificate), "schannel.dll"
     {% end %}
   end
 
   def sslGetMaximumKeySize(reserved : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.SslGetMaximumKeySize(reserved)
+    Win32cr::LibCBridge.call C.SslGetMaximumKeySize(reserved), "schannel.dll"
     {% end %}
   end
 
   def sslGetServerIdentity(client_hello : UInt8*, client_hello_size : UInt32, server_identity : UInt8**, server_identity_size : UInt32*, flags : UInt32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.SslGetServerIdentity(client_hello, client_hello_size, server_identity, server_identity_size, flags)
+    Win32cr::LibCBridge.call C.SslGetServerIdentity(client_hello, client_hello_size, server_identity, server_identity_size, flags), "schannel.dll"
     {% end %}
   end
 
   def sslGetExtensions(clientHello : UInt8*, clientHelloByteSize : UInt32, genericExtensions : Win32cr::Security::Authentication::Identity::SCH_EXTENSION_DATA*, genericExtensionsCount : UInt8, bytesToRead : UInt32*, flags : Win32cr::Security::Authentication::Identity::SchGetExtensionsOptions) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.SslGetExtensions(clientHello, clientHelloByteSize, genericExtensions, genericExtensionsCount, bytesToRead, flags)
+    Win32cr::LibCBridge.call C.SslGetExtensions(clientHello, clientHelloByteSize, genericExtensions, genericExtensionsCount, bytesToRead, flags), "schannel.dll"
     {% end %}
   end
 
   def sslDeserializeCertificateStore(serialized_certificate_store : Win32cr::Security::Cryptography::CRYPT_INTEGER_BLOB, ppCertContext : Win32cr::Security::Cryptography::CERT_CONTEXT**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.SslDeserializeCertificateStore(serialized_certificate_store, ppCertContext)
+    Win32cr::LibCBridge.call C.SslDeserializeCertificateStore(serialized_certificate_store, ppCertContext), "schannel.dll"
     {% end %}
   end
 
   def tokenBindingGenerateBinding(keyType : Win32cr::Security::Authentication::Identity::TOKENBINDING_KEY_PARAMETERS_TYPE, targetURL : Win32cr::Foundation::PWSTR, bindingType : Win32cr::Security::Authentication::Identity::TOKENBINDING_TYPE, tlsEKM : Void*, tlsEKMSize : UInt32, extensionFormat : Win32cr::Security::Authentication::Identity::TOKENBINDING_EXTENSION_FORMAT, extensionData : Void*, tokenBinding : Void**, tokenBindingSize : UInt32*, resultData : Win32cr::Security::Authentication::Identity::TOKENBINDING_RESULT_DATA**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.TokenBindingGenerateBinding(keyType, targetURL, bindingType, tlsEKM, tlsEKMSize, extensionFormat, extensionData, tokenBinding, tokenBindingSize, resultData)
+    Win32cr::LibCBridge.call C.TokenBindingGenerateBinding(keyType, targetURL, bindingType, tlsEKM, tlsEKMSize, extensionFormat, extensionData, tokenBinding, tokenBindingSize, resultData), "tokenbinding.dll"
     {% end %}
   end
 
   def tokenBindingGenerateMessage(tokenBindings : Void**, tokenBindingsSize : UInt32*, tokenBindingsCount : UInt32, tokenBindingMessage : Void**, tokenBindingMessageSize : UInt32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.TokenBindingGenerateMessage(tokenBindings, tokenBindingsSize, tokenBindingsCount, tokenBindingMessage, tokenBindingMessageSize)
+    Win32cr::LibCBridge.call C.TokenBindingGenerateMessage(tokenBindings, tokenBindingsSize, tokenBindingsCount, tokenBindingMessage, tokenBindingMessageSize), "tokenbinding.dll"
     {% end %}
   end
 
   def tokenBindingVerifyMessage(tokenBindingMessage : Void*, tokenBindingMessageSize : UInt32, keyType : Win32cr::Security::Authentication::Identity::TOKENBINDING_KEY_PARAMETERS_TYPE, tlsEKM : Void*, tlsEKMSize : UInt32, resultList : Win32cr::Security::Authentication::Identity::TOKENBINDING_RESULT_LIST**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.TokenBindingVerifyMessage(tokenBindingMessage, tokenBindingMessageSize, keyType, tlsEKM, tlsEKMSize, resultList)
+    Win32cr::LibCBridge.call C.TokenBindingVerifyMessage(tokenBindingMessage, tokenBindingMessageSize, keyType, tlsEKM, tlsEKMSize, resultList), "tokenbinding.dll"
     {% end %}
   end
 
   def tokenBindingGetKeyTypesClient(keyTypes : Win32cr::Security::Authentication::Identity::TOKENBINDING_KEY_TYPES**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.TokenBindingGetKeyTypesClient(keyTypes)
+    Win32cr::LibCBridge.call C.TokenBindingGetKeyTypesClient(keyTypes), "tokenbinding.dll"
     {% end %}
   end
 
   def tokenBindingGetKeyTypesServer(keyTypes : Win32cr::Security::Authentication::Identity::TOKENBINDING_KEY_TYPES**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.TokenBindingGetKeyTypesServer(keyTypes)
+    Win32cr::LibCBridge.call C.TokenBindingGetKeyTypesServer(keyTypes), "tokenbinding.dll"
     {% end %}
   end
 
   def tokenBindingDeleteBinding(targetURL : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.TokenBindingDeleteBinding(targetURL)
+    Win32cr::LibCBridge.call C.TokenBindingDeleteBinding(targetURL), "tokenbinding.dll"
     {% end %}
   end
 
   def tokenBindingDeleteAllBindings : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.TokenBindingDeleteAllBindings
+    Win32cr::LibCBridge.call C.TokenBindingDeleteAllBindings, "tokenbinding.dll"
     {% end %}
   end
 
   def tokenBindingGenerateID(keyType : Win32cr::Security::Authentication::Identity::TOKENBINDING_KEY_PARAMETERS_TYPE, publicKey : Void*, publicKeySize : UInt32, resultData : Win32cr::Security::Authentication::Identity::TOKENBINDING_RESULT_DATA**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.TokenBindingGenerateID(keyType, publicKey, publicKeySize, resultData)
+    Win32cr::LibCBridge.call C.TokenBindingGenerateID(keyType, publicKey, publicKeySize, resultData), "tokenbinding.dll"
     {% end %}
   end
 
   def tokenBindingGenerateIDForUri(keyType : Win32cr::Security::Authentication::Identity::TOKENBINDING_KEY_PARAMETERS_TYPE, targetUri : Win32cr::Foundation::PWSTR, resultData : Win32cr::Security::Authentication::Identity::TOKENBINDING_RESULT_DATA**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.TokenBindingGenerateIDForUri(keyType, targetUri, resultData)
+    Win32cr::LibCBridge.call C.TokenBindingGenerateIDForUri(keyType, targetUri, resultData), "tokenbinding.dll"
     {% end %}
   end
 
   def tokenBindingGetHighestSupportedVersion(majorVersion : UInt8*, minorVersion : UInt8*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.TokenBindingGetHighestSupportedVersion(majorVersion, minorVersion)
+    Win32cr::LibCBridge.call C.TokenBindingGetHighestSupportedVersion(majorVersion, minorVersion), "tokenbinding.dll"
     {% end %}
   end
 
   def getUserNameExA(name_format : Win32cr::Security::Authentication::Identity::EXTENDED_NAME_FORMAT, lpNameBuffer : Win32cr::Foundation::PSTR, nSize : UInt32*) : Win32cr::Foundation::BOOLEAN
     {% if !flag?(:docs) %}
-    C.GetUserNameExA(name_format, lpNameBuffer, nSize)
+    Win32cr::LibCBridge.call C.GetUserNameExA(name_format, lpNameBuffer, nSize), "secur32.dll"
     {% end %}
   end
 
   def getUserNameExW(name_format : Win32cr::Security::Authentication::Identity::EXTENDED_NAME_FORMAT, lpNameBuffer : Win32cr::Foundation::PWSTR, nSize : UInt32*) : Win32cr::Foundation::BOOLEAN
     {% if !flag?(:docs) %}
-    C.GetUserNameExW(name_format, lpNameBuffer, nSize)
+    Win32cr::LibCBridge.call C.GetUserNameExW(name_format, lpNameBuffer, nSize), "secur32.dll"
     {% end %}
   end
 
   def getComputerObjectNameA(name_format : Win32cr::Security::Authentication::Identity::EXTENDED_NAME_FORMAT, lpNameBuffer : Win32cr::Foundation::PSTR, nSize : UInt32*) : Win32cr::Foundation::BOOLEAN
     {% if !flag?(:docs) %}
-    C.GetComputerObjectNameA(name_format, lpNameBuffer, nSize)
+    Win32cr::LibCBridge.call C.GetComputerObjectNameA(name_format, lpNameBuffer, nSize), "secur32.dll"
     {% end %}
   end
 
   def getComputerObjectNameW(name_format : Win32cr::Security::Authentication::Identity::EXTENDED_NAME_FORMAT, lpNameBuffer : Win32cr::Foundation::PWSTR, nSize : UInt32*) : Win32cr::Foundation::BOOLEAN
     {% if !flag?(:docs) %}
-    C.GetComputerObjectNameW(name_format, lpNameBuffer, nSize)
+    Win32cr::LibCBridge.call C.GetComputerObjectNameW(name_format, lpNameBuffer, nSize), "secur32.dll"
     {% end %}
   end
 
   def translateNameA(lpAccountName : Win32cr::Foundation::PSTR, account_name_format : Win32cr::Security::Authentication::Identity::EXTENDED_NAME_FORMAT, desired_name_format : Win32cr::Security::Authentication::Identity::EXTENDED_NAME_FORMAT, lpTranslatedName : Win32cr::Foundation::PSTR, nSize : UInt32*) : Win32cr::Foundation::BOOLEAN
     {% if !flag?(:docs) %}
-    C.TranslateNameA(lpAccountName, account_name_format, desired_name_format, lpTranslatedName, nSize)
+    Win32cr::LibCBridge.call C.TranslateNameA(lpAccountName, account_name_format, desired_name_format, lpTranslatedName, nSize), "secur32.dll"
     {% end %}
   end
 
@@ -7592,235 +7596,236 @@ module Win32cr::Security::Authentication::Identity
 
   def sLOpen(phSLC : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.SLOpen(phSLC)
+    Win32cr::LibCBridge.call C.SLOpen(phSLC), "slc.dll"
     {% end %}
   end
 
   def sLClose(hSLC : Void*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.SLClose(hSLC)
+    Win32cr::LibCBridge.call C.SLClose(hSLC), "slc.dll"
     {% end %}
   end
 
   def sLInstallProofOfPurchase(hSLC : Void*, pwszPKeyAlgorithm : Win32cr::Foundation::PWSTR, pwszPKeyString : Win32cr::Foundation::PWSTR, cbPKeySpecificData : UInt32, pbPKeySpecificData : UInt8*, pPkeyId : LibC::GUID*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.SLInstallProofOfPurchase(hSLC, pwszPKeyAlgorithm, pwszPKeyString, cbPKeySpecificData, pbPKeySpecificData, pPkeyId)
+    Win32cr::LibCBridge.call C.SLInstallProofOfPurchase(hSLC, pwszPKeyAlgorithm, pwszPKeyString, cbPKeySpecificData, pbPKeySpecificData, pPkeyId), "slc.dll"
     {% end %}
   end
 
   def sLUninstallProofOfPurchase(hSLC : Void*, pPKeyId : LibC::GUID*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.SLUninstallProofOfPurchase(hSLC, pPKeyId)
+    Win32cr::LibCBridge.call C.SLUninstallProofOfPurchase(hSLC, pPKeyId), "slc.dll"
     {% end %}
   end
 
   def sLInstallLicense(hSLC : Void*, cbLicenseBlob : UInt32, pbLicenseBlob : UInt8*, pLicenseFileId : LibC::GUID*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.SLInstallLicense(hSLC, cbLicenseBlob, pbLicenseBlob, pLicenseFileId)
+    Win32cr::LibCBridge.call C.SLInstallLicense(hSLC, cbLicenseBlob, pbLicenseBlob, pLicenseFileId), "slc.dll"
     {% end %}
   end
 
   def sLUninstallLicense(hSLC : Void*, pLicenseFileId : LibC::GUID*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.SLUninstallLicense(hSLC, pLicenseFileId)
+    Win32cr::LibCBridge.call C.SLUninstallLicense(hSLC, pLicenseFileId), "slc.dll"
     {% end %}
   end
 
   def sLConsumeRight(hSLC : Void*, pAppId : LibC::GUID*, pProductSkuId : LibC::GUID*, pwszRightName : Win32cr::Foundation::PWSTR, pvReserved : Void*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.SLConsumeRight(hSLC, pAppId, pProductSkuId, pwszRightName, pvReserved)
+    Win32cr::LibCBridge.call C.SLConsumeRight(hSLC, pAppId, pProductSkuId, pwszRightName, pvReserved), "slc.dll"
     {% end %}
   end
 
   def sLGetProductSkuInformation(hSLC : Void*, pProductSkuId : LibC::GUID*, pwszValueName : Win32cr::Foundation::PWSTR, peDataType : Win32cr::Security::Authentication::Identity::SLDATATYPE*, pcbValue : UInt32*, ppbValue : UInt8**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.SLGetProductSkuInformation(hSLC, pProductSkuId, pwszValueName, peDataType, pcbValue, ppbValue)
+    Win32cr::LibCBridge.call C.SLGetProductSkuInformation(hSLC, pProductSkuId, pwszValueName, peDataType, pcbValue, ppbValue), "slc.dll"
     {% end %}
   end
 
   def sLGetPKeyInformation(hSLC : Void*, pPKeyId : LibC::GUID*, pwszValueName : Win32cr::Foundation::PWSTR, peDataType : Win32cr::Security::Authentication::Identity::SLDATATYPE*, pcbValue : UInt32*, ppbValue : UInt8**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.SLGetPKeyInformation(hSLC, pPKeyId, pwszValueName, peDataType, pcbValue, ppbValue)
+    Win32cr::LibCBridge.call C.SLGetPKeyInformation(hSLC, pPKeyId, pwszValueName, peDataType, pcbValue, ppbValue), "slc.dll"
     {% end %}
   end
 
   def sLGetLicenseInformation(hSLC : Void*, pSLLicenseId : LibC::GUID*, pwszValueName : Win32cr::Foundation::PWSTR, peDataType : Win32cr::Security::Authentication::Identity::SLDATATYPE*, pcbValue : UInt32*, ppbValue : UInt8**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.SLGetLicenseInformation(hSLC, pSLLicenseId, pwszValueName, peDataType, pcbValue, ppbValue)
+    Win32cr::LibCBridge.call C.SLGetLicenseInformation(hSLC, pSLLicenseId, pwszValueName, peDataType, pcbValue, ppbValue), "slc.dll"
     {% end %}
   end
 
   def sLGetLicensingStatusInformation(hSLC : Void*, pAppID : LibC::GUID*, pProductSkuId : LibC::GUID*, pwszRightName : Win32cr::Foundation::PWSTR, pnStatusCount : UInt32*, ppLicensingStatus : Win32cr::Security::Authentication::Identity::SL_LICENSING_STATUS**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.SLGetLicensingStatusInformation(hSLC, pAppID, pProductSkuId, pwszRightName, pnStatusCount, ppLicensingStatus)
+    Win32cr::LibCBridge.call C.SLGetLicensingStatusInformation(hSLC, pAppID, pProductSkuId, pwszRightName, pnStatusCount, ppLicensingStatus), "slc.dll"
     {% end %}
   end
 
   def sLGetPolicyInformation(hSLC : Void*, pwszValueName : Win32cr::Foundation::PWSTR, peDataType : Win32cr::Security::Authentication::Identity::SLDATATYPE*, pcbValue : UInt32*, ppbValue : UInt8**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.SLGetPolicyInformation(hSLC, pwszValueName, peDataType, pcbValue, ppbValue)
+    Win32cr::LibCBridge.call C.SLGetPolicyInformation(hSLC, pwszValueName, peDataType, pcbValue, ppbValue), "slc.dll"
     {% end %}
   end
 
   def sLGetPolicyInformationDWORD(hSLC : Void*, pwszValueName : Win32cr::Foundation::PWSTR, pdwValue : UInt32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.SLGetPolicyInformationDWORD(hSLC, pwszValueName, pdwValue)
+    Win32cr::LibCBridge.call C.SLGetPolicyInformationDWORD(hSLC, pwszValueName, pdwValue), "slc.dll"
     {% end %}
   end
 
   def sLGetServiceInformation(hSLC : Void*, pwszValueName : Win32cr::Foundation::PWSTR, peDataType : Win32cr::Security::Authentication::Identity::SLDATATYPE*, pcbValue : UInt32*, ppbValue : UInt8**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.SLGetServiceInformation(hSLC, pwszValueName, peDataType, pcbValue, ppbValue)
+    Win32cr::LibCBridge.call C.SLGetServiceInformation(hSLC, pwszValueName, peDataType, pcbValue, ppbValue), "slc.dll"
     {% end %}
   end
 
   def sLGetApplicationInformation(hSLC : Void*, pApplicationId : LibC::GUID*, pwszValueName : Win32cr::Foundation::PWSTR, peDataType : Win32cr::Security::Authentication::Identity::SLDATATYPE*, pcbValue : UInt32*, ppbValue : UInt8**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.SLGetApplicationInformation(hSLC, pApplicationId, pwszValueName, peDataType, pcbValue, ppbValue)
+    Win32cr::LibCBridge.call C.SLGetApplicationInformation(hSLC, pApplicationId, pwszValueName, peDataType, pcbValue, ppbValue), "slc.dll"
     {% end %}
   end
 
   def sLActivateProduct(hSLC : Void*, pProductSkuId : LibC::GUID*, cbAppSpecificData : UInt32, pvAppSpecificData : Void*, pActivationInfo : Win32cr::Security::Authentication::Identity::SL_ACTIVATION_INFO_HEADER*, pwszProxyServer : Win32cr::Foundation::PWSTR, wProxyPort : UInt16) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.SLActivateProduct(hSLC, pProductSkuId, cbAppSpecificData, pvAppSpecificData, pActivationInfo, pwszProxyServer, wProxyPort)
+    Win32cr::LibCBridge.call C.SLActivateProduct(hSLC, pProductSkuId, cbAppSpecificData, pvAppSpecificData, pActivationInfo, pwszProxyServer, wProxyPort), "slcext.dll"
     {% end %}
   end
 
   def sLGetServerStatus(pwszServerURL : Win32cr::Foundation::PWSTR, pwszAcquisitionType : Win32cr::Foundation::PWSTR, pwszProxyServer : Win32cr::Foundation::PWSTR, wProxyPort : UInt16, phrStatus : Win32cr::Foundation::HRESULT*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.SLGetServerStatus(pwszServerURL, pwszAcquisitionType, pwszProxyServer, wProxyPort, phrStatus)
+    Win32cr::LibCBridge.call C.SLGetServerStatus(pwszServerURL, pwszAcquisitionType, pwszProxyServer, wProxyPort, phrStatus), "slcext.dll"
     {% end %}
   end
 
   def sLGenerateOfflineInstallationId(hSLC : Void*, pProductSkuId : LibC::GUID*, ppwszInstallationId : Win32cr::Foundation::PWSTR*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.SLGenerateOfflineInstallationId(hSLC, pProductSkuId, ppwszInstallationId)
+    Win32cr::LibCBridge.call C.SLGenerateOfflineInstallationId(hSLC, pProductSkuId, ppwszInstallationId), "slc.dll"
     {% end %}
   end
 
   def sLGenerateOfflineInstallationIdEx(hSLC : Void*, pProductSkuId : LibC::GUID*, pActivationInfo : Win32cr::Security::Authentication::Identity::SL_ACTIVATION_INFO_HEADER*, ppwszInstallationId : Win32cr::Foundation::PWSTR*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.SLGenerateOfflineInstallationIdEx(hSLC, pProductSkuId, pActivationInfo, ppwszInstallationId)
+    Win32cr::LibCBridge.call C.SLGenerateOfflineInstallationIdEx(hSLC, pProductSkuId, pActivationInfo, ppwszInstallationId), "slc.dll"
     {% end %}
   end
 
   def sLDepositOfflineConfirmationId(hSLC : Void*, pProductSkuId : LibC::GUID*, pwszInstallationId : Win32cr::Foundation::PWSTR, pwszConfirmationId : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.SLDepositOfflineConfirmationId(hSLC, pProductSkuId, pwszInstallationId, pwszConfirmationId)
+    Win32cr::LibCBridge.call C.SLDepositOfflineConfirmationId(hSLC, pProductSkuId, pwszInstallationId, pwszConfirmationId), "slc.dll"
     {% end %}
   end
 
   def sLDepositOfflineConfirmationIdEx(hSLC : Void*, pProductSkuId : LibC::GUID*, pActivationInfo : Win32cr::Security::Authentication::Identity::SL_ACTIVATION_INFO_HEADER*, pwszInstallationId : Win32cr::Foundation::PWSTR, pwszConfirmationId : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.SLDepositOfflineConfirmationIdEx(hSLC, pProductSkuId, pActivationInfo, pwszInstallationId, pwszConfirmationId)
+    Win32cr::LibCBridge.call C.SLDepositOfflineConfirmationIdEx(hSLC, pProductSkuId, pActivationInfo, pwszInstallationId, pwszConfirmationId), "slc.dll"
     {% end %}
   end
 
   def sLGetPKeyId(hSLC : Void*, pwszPKeyAlgorithm : Win32cr::Foundation::PWSTR, pwszPKeyString : Win32cr::Foundation::PWSTR, cbPKeySpecificData : UInt32, pbPKeySpecificData : UInt8*, pPKeyId : LibC::GUID*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.SLGetPKeyId(hSLC, pwszPKeyAlgorithm, pwszPKeyString, cbPKeySpecificData, pbPKeySpecificData, pPKeyId)
+    Win32cr::LibCBridge.call C.SLGetPKeyId(hSLC, pwszPKeyAlgorithm, pwszPKeyString, cbPKeySpecificData, pbPKeySpecificData, pPKeyId), "slc.dll"
     {% end %}
   end
 
   def sLGetInstalledProductKeyIds(hSLC : Void*, pProductSkuId : LibC::GUID*, pnProductKeyIds : UInt32*, ppProductKeyIds : LibC::GUID**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.SLGetInstalledProductKeyIds(hSLC, pProductSkuId, pnProductKeyIds, ppProductKeyIds)
+    Win32cr::LibCBridge.call C.SLGetInstalledProductKeyIds(hSLC, pProductSkuId, pnProductKeyIds, ppProductKeyIds), "slc.dll"
     {% end %}
   end
 
   def sLSetCurrentProductKey(hSLC : Void*, pProductSkuId : LibC::GUID*, pProductKeyId : LibC::GUID*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.SLSetCurrentProductKey(hSLC, pProductSkuId, pProductKeyId)
+    Win32cr::LibCBridge.call C.SLSetCurrentProductKey(hSLC, pProductSkuId, pProductKeyId), "slc.dll"
     {% end %}
   end
 
   def sLGetSLIDList(hSLC : Void*, eQueryIdType : Win32cr::Security::Authentication::Identity::SLIDTYPE, pQueryId : LibC::GUID*, eReturnIdType : Win32cr::Security::Authentication::Identity::SLIDTYPE, pnReturnIds : UInt32*, ppReturnIds : LibC::GUID**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.SLGetSLIDList(hSLC, eQueryIdType, pQueryId, eReturnIdType, pnReturnIds, ppReturnIds)
+    Win32cr::LibCBridge.call C.SLGetSLIDList(hSLC, eQueryIdType, pQueryId, eReturnIdType, pnReturnIds, ppReturnIds), "slc.dll"
     {% end %}
   end
 
   def sLGetLicenseFileId(hSLC : Void*, cbLicenseBlob : UInt32, pbLicenseBlob : UInt8*, pLicenseFileId : LibC::GUID*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.SLGetLicenseFileId(hSLC, cbLicenseBlob, pbLicenseBlob, pLicenseFileId)
+    Win32cr::LibCBridge.call C.SLGetLicenseFileId(hSLC, cbLicenseBlob, pbLicenseBlob, pLicenseFileId), "slc.dll"
     {% end %}
   end
 
   def sLGetLicense(hSLC : Void*, pLicenseFileId : LibC::GUID*, pcbLicenseFile : UInt32*, ppbLicenseFile : UInt8**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.SLGetLicense(hSLC, pLicenseFileId, pcbLicenseFile, ppbLicenseFile)
+    Win32cr::LibCBridge.call C.SLGetLicense(hSLC, pLicenseFileId, pcbLicenseFile, ppbLicenseFile), "slc.dll"
     {% end %}
   end
 
   def sLFireEvent(hSLC : Void*, pwszEventId : Win32cr::Foundation::PWSTR, pApplicationId : LibC::GUID*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.SLFireEvent(hSLC, pwszEventId, pApplicationId)
+    Win32cr::LibCBridge.call C.SLFireEvent(hSLC, pwszEventId, pApplicationId), "slc.dll"
     {% end %}
   end
 
   def sLRegisterEvent(hSLC : Void*, pwszEventId : Win32cr::Foundation::PWSTR, pApplicationId : LibC::GUID*, hEvent : Win32cr::Foundation::HANDLE) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.SLRegisterEvent(hSLC, pwszEventId, pApplicationId, hEvent)
+    Win32cr::LibCBridge.call C.SLRegisterEvent(hSLC, pwszEventId, pApplicationId, hEvent), "slc.dll"
     {% end %}
   end
 
   def sLUnregisterEvent(hSLC : Void*, pwszEventId : Win32cr::Foundation::PWSTR, pApplicationId : LibC::GUID*, hEvent : Win32cr::Foundation::HANDLE) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.SLUnregisterEvent(hSLC, pwszEventId, pApplicationId, hEvent)
+    Win32cr::LibCBridge.call C.SLUnregisterEvent(hSLC, pwszEventId, pApplicationId, hEvent), "slc.dll"
     {% end %}
   end
 
   def sLGetWindowsInformation(pwszValueName : Win32cr::Foundation::PWSTR, peDataType : Win32cr::Security::Authentication::Identity::SLDATATYPE*, pcbValue : UInt32*, ppbValue : UInt8**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.SLGetWindowsInformation(pwszValueName, peDataType, pcbValue, ppbValue)
+    Win32cr::LibCBridge.call C.SLGetWindowsInformation(pwszValueName, peDataType, pcbValue, ppbValue), "slc.dll"
     {% end %}
   end
 
   def sLGetWindowsInformationDWORD(pwszValueName : Win32cr::Foundation::PWSTR, pdwValue : UInt32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.SLGetWindowsInformationDWORD(pwszValueName, pdwValue)
+    Win32cr::LibCBridge.call C.SLGetWindowsInformationDWORD(pwszValueName, pdwValue), "slc.dll"
     {% end %}
   end
 
   def sLIsGenuineLocal(pAppId : LibC::GUID*, pGenuineState : Win32cr::Security::Authentication::Identity::SL_GENUINE_STATE*, pUIOptions : Win32cr::Security::Authentication::Identity::SL_NONGENUINE_UI_OPTIONS*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.SLIsGenuineLocal(pAppId, pGenuineState, pUIOptions)
+    Win32cr::LibCBridge.call C.SLIsGenuineLocal(pAppId, pGenuineState, pUIOptions), "slwga.dll"
     {% end %}
   end
 
   def sLAcquireGenuineTicket(ppTicketBlob : Void**, pcbTicketBlob : UInt32*, pwszTemplateId : Win32cr::Foundation::PWSTR, pwszServerUrl : Win32cr::Foundation::PWSTR, pwszClientToken : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.SLAcquireGenuineTicket(ppTicketBlob, pcbTicketBlob, pwszTemplateId, pwszServerUrl, pwszClientToken)
+    Win32cr::LibCBridge.call C.SLAcquireGenuineTicket(ppTicketBlob, pcbTicketBlob, pwszTemplateId, pwszServerUrl, pwszClientToken), "slcext.dll"
     {% end %}
   end
 
   def sLSetGenuineInformation(pQueryId : LibC::GUID*, pwszValueName : Win32cr::Foundation::PWSTR, eDataType : Win32cr::Security::Authentication::Identity::SLDATATYPE, cbValue : UInt32, pbValue : UInt8*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.SLSetGenuineInformation(pQueryId, pwszValueName, eDataType, cbValue, pbValue)
+    Win32cr::LibCBridge.call C.SLSetGenuineInformation(pQueryId, pwszValueName, eDataType, cbValue, pbValue), "slc.dll"
     {% end %}
   end
 
   def sLGetReferralInformation(hSLC : Void*, eReferralType : Win32cr::Security::Authentication::Identity::SLREFERRALTYPE, pSkuOrAppId : LibC::GUID*, pwszValueName : Win32cr::Foundation::PWSTR, ppwszValue : Win32cr::Foundation::PWSTR*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.SLGetReferralInformation(hSLC, eReferralType, pSkuOrAppId, pwszValueName, ppwszValue)
+    Win32cr::LibCBridge.call C.SLGetReferralInformation(hSLC, eReferralType, pSkuOrAppId, pwszValueName, ppwszValue), "slcext.dll"
     {% end %}
   end
 
   def sLGetGenuineInformation(pQueryId : LibC::GUID*, pwszValueName : Win32cr::Foundation::PWSTR, peDataType : Win32cr::Security::Authentication::Identity::SLDATATYPE*, pcbValue : UInt32*, ppbValue : UInt8**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.SLGetGenuineInformation(pQueryId, pwszValueName, peDataType, pcbValue, ppbValue)
+    Win32cr::LibCBridge.call C.SLGetGenuineInformation(pQueryId, pwszValueName, peDataType, pcbValue, ppbValue), "slc.dll"
     {% end %}
   end
 
+  # Loaded from `api-ms-win-core-slapi-l1-1-0.dll` at runtime: there is no import library for it.
   def sLQueryLicenseValueFromApp(valueName : Win32cr::Foundation::PWSTR, valueType : UInt32*, dataBuffer : Void*, dataSize : UInt32, resultDataSize : UInt32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.SLQueryLicenseValueFromApp(valueName, valueType, dataBuffer, dataSize, resultDataSize)
+    Win32cr::LibCBridge.call C.SLQueryLicenseValueFromApp(valueName, valueType, dataBuffer, dataSize, resultDataSize), "api-ms-win-core-slapi-l1-1-0.dll", link: false
     {% end %}
   end
 
   def sendSAS(as_user : Win32cr::Foundation::BOOL) : Void
     {% if !flag?(:docs) %}
-    C.SendSAS(as_user)
+    Win32cr::LibCBridge.call C.SendSAS(as_user), "sas.dll"
     {% end %}
   end
 
@@ -7835,14 +7840,15 @@ module Win32cr::Security::Authentication::Identity
   @[Link("sas")]
   {% if !flag?(:docs) %}
   lib C
+    # Commented out due to being part of LibC (declared in c/ntsecapi)
     # :nodoc:
-    fun RtlGenRandom(random_buffer : Void*, random_buffer_length : UInt32) : Win32cr::Foundation::BOOLEAN
+    #fun RtlGenRandom = SystemFunction036(random_buffer : Void*, random_buffer_length : UInt32) : Win32cr::Foundation::BOOLEAN
 
     # :nodoc:
-    fun RtlEncryptMemory(memory : Void*, memory_size : UInt32, option_flags : UInt32) : Win32cr::Foundation::NTSTATUS
+    fun RtlEncryptMemory = SystemFunction040(memory : Void*, memory_size : UInt32, option_flags : UInt32) : Win32cr::Foundation::NTSTATUS
 
     # :nodoc:
-    fun RtlDecryptMemory(memory : Void*, memory_size : UInt32, option_flags : UInt32) : Win32cr::Foundation::NTSTATUS
+    fun RtlDecryptMemory = SystemFunction041(memory : Void*, memory_size : UInt32, option_flags : UInt32) : Win32cr::Foundation::NTSTATUS
 
     # :nodoc:
     fun LsaRegisterLogonProcess(logon_process_name : Win32cr::Security::Authentication::Identity::LSA_STRING*, lsa_handle : Win32cr::Foundation::HANDLE*, security_mode : UInt32*) : Win32cr::Foundation::NTSTATUS
@@ -8096,12 +8102,12 @@ module Win32cr::Security::Authentication::Identity
     # :nodoc:
     fun QueryContextAttributesW(phContext : Win32cr::Security::Credentials::SecHandle*, ulAttribute : Win32cr::Security::Authentication::Identity::SECPKG_ATTR, pBuffer : Void*) : Win32cr::Foundation::HRESULT
 
-    # QueryContextAttributesExW is loaded from sspicli.dll at runtime; there is no import library.
+    # QueryContextAttributesExW is loaded from sspicli.dll at runtime; there is no import library for it.
 
     # :nodoc:
     fun QueryContextAttributesA(phContext : Win32cr::Security::Credentials::SecHandle*, ulAttribute : Win32cr::Security::Authentication::Identity::SECPKG_ATTR, pBuffer : Void*) : Win32cr::Foundation::HRESULT
 
-    # QueryContextAttributesExA is loaded from sspicli.dll at runtime; there is no import library.
+    # QueryContextAttributesExA is loaded from sspicli.dll at runtime; there is no import library for it.
 
     # :nodoc:
     fun SetContextAttributesW(phContext : Win32cr::Security::Credentials::SecHandle*, ulAttribute : Win32cr::Security::Authentication::Identity::SECPKG_ATTR, pBuffer : Void*, cbBuffer : UInt32) : Win32cr::Foundation::HRESULT
@@ -8112,12 +8118,12 @@ module Win32cr::Security::Authentication::Identity
     # :nodoc:
     fun QueryCredentialsAttributesW(phCredential : Win32cr::Security::Credentials::SecHandle*, ulAttribute : UInt32, pBuffer : Void*) : Win32cr::Foundation::HRESULT
 
-    # QueryCredentialsAttributesExW is loaded from sspicli.dll at runtime; there is no import library.
+    # QueryCredentialsAttributesExW is loaded from sspicli.dll at runtime; there is no import library for it.
 
     # :nodoc:
     fun QueryCredentialsAttributesA(phCredential : Win32cr::Security::Credentials::SecHandle*, ulAttribute : UInt32, pBuffer : Void*) : Win32cr::Foundation::HRESULT
 
-    # QueryCredentialsAttributesExA is loaded from sspicli.dll at runtime; there is no import library.
+    # QueryCredentialsAttributesExA is loaded from sspicli.dll at runtime; there is no import library for it.
 
     # :nodoc:
     fun SetCredentialsAttributesW(phCredential : Win32cr::Security::Credentials::SecHandle*, ulAttribute : UInt32, pBuffer : Void*, cbBuffer : UInt32) : Win32cr::Foundation::HRESULT
@@ -8128,11 +8134,11 @@ module Win32cr::Security::Authentication::Identity
     # :nodoc:
     fun FreeContextBuffer(pvContextBuffer : Void*) : Win32cr::Foundation::HRESULT
 
-    # SecAllocateAndSetIPAddress is loaded from sspicli.dll at runtime; there is no import library.
+    # SecAllocateAndSetIPAddress is loaded from sspicli.dll at runtime; there is no import library for it.
 
-    # SecAllocateAndSetCallTarget is loaded from sspicli.dll at runtime; there is no import library.
+    # SecAllocateAndSetCallTarget is loaded from sspicli.dll at runtime; there is no import library for it.
 
-    # SecFreeCallContext is loaded from sspicli.dll at runtime; there is no import library.
+    # SecFreeCallContext is loaded from sspicli.dll at runtime; there is no import library for it.
 
     # :nodoc:
     fun MakeSignature(phContext : Win32cr::Security::Credentials::SecHandle*, fQOP : UInt32, pMessage : Win32cr::Security::Authentication::Identity::SecBufferDesc*, message_seq_no : UInt32) : Win32cr::Foundation::HRESULT
@@ -8221,12 +8227,12 @@ module Win32cr::Security::Authentication::Identity
     # :nodoc:
     fun SspiEncryptAuthIdentity(auth_data : Void*) : Win32cr::Foundation::HRESULT
 
-    # SspiEncryptAuthIdentityEx is loaded from sspicli.dll at runtime; there is no import library.
+    # SspiEncryptAuthIdentityEx is loaded from sspicli.dll at runtime; there is no import library for it.
 
     # :nodoc:
     fun SspiDecryptAuthIdentity(encrypted_auth_data : Void*) : Win32cr::Foundation::HRESULT
 
-    # SspiDecryptAuthIdentityEx is loaded from sspicli.dll at runtime; there is no import library.
+    # SspiDecryptAuthIdentityEx is loaded from sspicli.dll at runtime; there is no import library for it.
 
     # :nodoc:
     fun SspiIsAuthIdentityEncrypted(encrypted_auth_data : Void*) : Win32cr::Foundation::BOOLEAN
@@ -8270,7 +8276,7 @@ module Win32cr::Security::Authentication::Identity
     # :nodoc:
     fun SspiExcludePackage(auth_identity : Void*, pszPackageName : Win32cr::Foundation::PWSTR, ppNewAuthIdentity : Void**) : Win32cr::Foundation::HRESULT
 
-    # SspiSetChannelBindingFlags is loaded from sspicli.dll at runtime; there is no import library.
+    # SspiSetChannelBindingFlags is loaded from sspicli.dll at runtime; there is no import library for it.
 
     # :nodoc:
     fun AddSecurityPackageA(pszPackageName : Win32cr::Foundation::PSTR, pOptions : Win32cr::Security::Authentication::Identity::SECURITY_PACKAGE_OPTIONS*) : Win32cr::Foundation::HRESULT
@@ -8284,11 +8290,9 @@ module Win32cr::Security::Authentication::Identity
     # :nodoc:
     fun DeleteSecurityPackageW(pszPackageName : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::HRESULT
 
-    # :nodoc:
-    fun CredMarshalTargetInfo(in_target_info : Win32cr::Security::Credentials::CREDENTIAL_TARGET_INFORMATIONW*, buffer : UInt16**, buffer_size : UInt32*) : Win32cr::Foundation::NTSTATUS
+    # CredMarshalTargetInfo is loaded from secur32.dll at runtime; there is no import library for it.
 
-    # :nodoc:
-    fun CredUnmarshalTargetInfo(buffer : UInt16*, buffer_size : UInt32, ret_target_info : Win32cr::Security::Credentials::CREDENTIAL_TARGET_INFORMATIONW**, ret_actual_size : UInt32*) : Win32cr::Foundation::NTSTATUS
+    # CredUnmarshalTargetInfo is loaded from secur32.dll at runtime; there is no import library for it.
 
     # :nodoc:
     fun SslEmptyCacheA(pszTargetName : Win32cr::Foundation::PSTR, dwFlags : UInt32) : Win32cr::Foundation::BOOL
@@ -8477,8 +8481,7 @@ module Win32cr::Security::Authentication::Identity
     # :nodoc:
     fun SLGetGenuineInformation(pQueryId : LibC::GUID*, pwszValueName : Win32cr::Foundation::PWSTR, peDataType : Win32cr::Security::Authentication::Identity::SLDATATYPE*, pcbValue : UInt32*, ppbValue : UInt8**) : Win32cr::Foundation::HRESULT
 
-    # :nodoc:
-    fun SLQueryLicenseValueFromApp(valueName : Win32cr::Foundation::PWSTR, valueType : UInt32*, dataBuffer : Void*, dataSize : UInt32, resultDataSize : UInt32*) : Win32cr::Foundation::HRESULT
+    # SLQueryLicenseValueFromApp is loaded from api-ms-win-core-slapi-l1-1-0.dll at runtime; there is no import library for it.
 
     # :nodoc:
     fun SendSAS(as_user : Win32cr::Foundation::BOOL) : Void

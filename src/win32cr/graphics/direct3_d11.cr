@@ -4,6 +4,7 @@ require "./../system/com.cr"
 require "./direct3_d.cr"
 require "./dxgi.cr"
 require "./../security.cr"
+require "./../libc_bridge.cr"
 
 module Win32cr::Graphics::Direct3D11
   extend self
@@ -14645,26 +14646,26 @@ module Win32cr::Graphics::Direct3D11
 
   def d3D11CreateDevice(pAdapter : Void*, driver_type : Win32cr::Graphics::Direct3D::D3D_DRIVER_TYPE, software : Win32cr::Foundation::HMODULE, flags : Win32cr::Graphics::Direct3D11::D3D11_CREATE_DEVICE_FLAG, pFeatureLevels : Win32cr::Graphics::Direct3D::D3D_FEATURE_LEVEL*, feature_levels : UInt32, sdk_version : UInt32, ppDevice : Void**, pFeatureLevel : Win32cr::Graphics::Direct3D::D3D_FEATURE_LEVEL*, ppImmediateContext : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.D3D11CreateDevice(pAdapter, driver_type, software, flags, pFeatureLevels, feature_levels, sdk_version, ppDevice, pFeatureLevel, ppImmediateContext)
+    Win32cr::LibCBridge.call C.D3D11CreateDevice(pAdapter, driver_type, software, flags, pFeatureLevels, feature_levels, sdk_version, ppDevice, pFeatureLevel, ppImmediateContext), "d3d11.dll"
     {% end %}
   end
 
   def d3D11CreateDeviceAndSwapChain(pAdapter : Void*, driver_type : Win32cr::Graphics::Direct3D::D3D_DRIVER_TYPE, software : Win32cr::Foundation::HMODULE, flags : Win32cr::Graphics::Direct3D11::D3D11_CREATE_DEVICE_FLAG, pFeatureLevels : Win32cr::Graphics::Direct3D::D3D_FEATURE_LEVEL*, feature_levels : UInt32, sdk_version : UInt32, pSwapChainDesc : Win32cr::Graphics::Dxgi::DXGI_SWAP_CHAIN_DESC*, ppSwapChain : Void**, ppDevice : Void**, pFeatureLevel : Win32cr::Graphics::Direct3D::D3D_FEATURE_LEVEL*, ppImmediateContext : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.D3D11CreateDeviceAndSwapChain(pAdapter, driver_type, software, flags, pFeatureLevels, feature_levels, sdk_version, pSwapChainDesc, ppSwapChain, ppDevice, pFeatureLevel, ppImmediateContext)
+    Win32cr::LibCBridge.call C.D3D11CreateDeviceAndSwapChain(pAdapter, driver_type, software, flags, pFeatureLevels, feature_levels, sdk_version, pSwapChainDesc, ppSwapChain, ppDevice, pFeatureLevel, ppImmediateContext), "d3d11.dll"
     {% end %}
   end
 
   def d3DDisassemble11Trace(pSrcData : Void*, src_data_size : LibC::UIntPtrT, pTrace : Void*, start_step : UInt32, num_steps : UInt32, flags : UInt32, ppDisassembly : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.D3DDisassemble11Trace(pSrcData, src_data_size, pTrace, start_step, num_steps, flags, ppDisassembly)
+    Win32cr::LibCBridge.call C.D3DDisassemble11Trace(pSrcData, src_data_size, pTrace, start_step, num_steps, flags, ppDisassembly), "d3dcompiler_47.dll"
     {% end %}
   end
 
 {% if flag?(:i386) || flag?(:x86_64) %}
   def d3DX11CreateScan(pDeviceContext : Void*, max_element_scan_size : UInt32, max_scan_count : UInt32, ppScan : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.D3DX11CreateScan(pDeviceContext, max_element_scan_size, max_scan_count, ppScan)
+    Win32cr::LibCBridge.call C.D3DX11CreateScan(pDeviceContext, max_element_scan_size, max_scan_count, ppScan), "d3dcsx.dll"
     {% end %}
   end
 {% end %}
@@ -14672,7 +14673,7 @@ module Win32cr::Graphics::Direct3D11
 {% if flag?(:i386) || flag?(:x86_64) %}
   def d3DX11CreateSegmentedScan(pDeviceContext : Void*, max_element_scan_size : UInt32, ppScan : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.D3DX11CreateSegmentedScan(pDeviceContext, max_element_scan_size, ppScan)
+    Win32cr::LibCBridge.call C.D3DX11CreateSegmentedScan(pDeviceContext, max_element_scan_size, ppScan), "d3dcsx.dll"
     {% end %}
   end
 {% end %}
@@ -14680,7 +14681,7 @@ module Win32cr::Graphics::Direct3D11
 {% if flag?(:i386) || flag?(:x86_64) %}
   def d3DX11CreateFFT(pDeviceContext : Void*, pDesc : Win32cr::Graphics::Direct3D11::D3DX11_FFT_DESC*, flags : UInt32, pBufferInfo : Win32cr::Graphics::Direct3D11::D3DX11_FFT_BUFFER_INFO*, ppFFT : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.D3DX11CreateFFT(pDeviceContext, pDesc, flags, pBufferInfo, ppFFT)
+    Win32cr::LibCBridge.call C.D3DX11CreateFFT(pDeviceContext, pDesc, flags, pBufferInfo, ppFFT), "d3dcsx.dll"
     {% end %}
   end
 {% end %}
@@ -14688,7 +14689,7 @@ module Win32cr::Graphics::Direct3D11
 {% if flag?(:i386) || flag?(:x86_64) %}
   def d3DX11CreateFFT1DReal(pDeviceContext : Void*, x : UInt32, flags : UInt32, pBufferInfo : Win32cr::Graphics::Direct3D11::D3DX11_FFT_BUFFER_INFO*, ppFFT : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.D3DX11CreateFFT1DReal(pDeviceContext, x, flags, pBufferInfo, ppFFT)
+    Win32cr::LibCBridge.call C.D3DX11CreateFFT1DReal(pDeviceContext, x, flags, pBufferInfo, ppFFT), "d3dcsx.dll"
     {% end %}
   end
 {% end %}
@@ -14696,7 +14697,7 @@ module Win32cr::Graphics::Direct3D11
 {% if flag?(:i386) || flag?(:x86_64) %}
   def d3DX11CreateFFT1DComplex(pDeviceContext : Void*, x : UInt32, flags : UInt32, pBufferInfo : Win32cr::Graphics::Direct3D11::D3DX11_FFT_BUFFER_INFO*, ppFFT : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.D3DX11CreateFFT1DComplex(pDeviceContext, x, flags, pBufferInfo, ppFFT)
+    Win32cr::LibCBridge.call C.D3DX11CreateFFT1DComplex(pDeviceContext, x, flags, pBufferInfo, ppFFT), "d3dcsx.dll"
     {% end %}
   end
 {% end %}
@@ -14704,7 +14705,7 @@ module Win32cr::Graphics::Direct3D11
 {% if flag?(:i386) || flag?(:x86_64) %}
   def d3DX11CreateFFT2DReal(pDeviceContext : Void*, x : UInt32, y : UInt32, flags : UInt32, pBufferInfo : Win32cr::Graphics::Direct3D11::D3DX11_FFT_BUFFER_INFO*, ppFFT : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.D3DX11CreateFFT2DReal(pDeviceContext, x, y, flags, pBufferInfo, ppFFT)
+    Win32cr::LibCBridge.call C.D3DX11CreateFFT2DReal(pDeviceContext, x, y, flags, pBufferInfo, ppFFT), "d3dcsx.dll"
     {% end %}
   end
 {% end %}
@@ -14712,7 +14713,7 @@ module Win32cr::Graphics::Direct3D11
 {% if flag?(:i386) || flag?(:x86_64) %}
   def d3DX11CreateFFT2DComplex(pDeviceContext : Void*, x : UInt32, y : UInt32, flags : UInt32, pBufferInfo : Win32cr::Graphics::Direct3D11::D3DX11_FFT_BUFFER_INFO*, ppFFT : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.D3DX11CreateFFT2DComplex(pDeviceContext, x, y, flags, pBufferInfo, ppFFT)
+    Win32cr::LibCBridge.call C.D3DX11CreateFFT2DComplex(pDeviceContext, x, y, flags, pBufferInfo, ppFFT), "d3dcsx.dll"
     {% end %}
   end
 {% end %}
@@ -14720,7 +14721,7 @@ module Win32cr::Graphics::Direct3D11
 {% if flag?(:i386) || flag?(:x86_64) %}
   def d3DX11CreateFFT3DReal(pDeviceContext : Void*, x : UInt32, y : UInt32, z : UInt32, flags : UInt32, pBufferInfo : Win32cr::Graphics::Direct3D11::D3DX11_FFT_BUFFER_INFO*, ppFFT : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.D3DX11CreateFFT3DReal(pDeviceContext, x, y, z, flags, pBufferInfo, ppFFT)
+    Win32cr::LibCBridge.call C.D3DX11CreateFFT3DReal(pDeviceContext, x, y, z, flags, pBufferInfo, ppFFT), "d3dcsx.dll"
     {% end %}
   end
 {% end %}
@@ -14728,7 +14729,7 @@ module Win32cr::Graphics::Direct3D11
 {% if flag?(:i386) || flag?(:x86_64) %}
   def d3DX11CreateFFT3DComplex(pDeviceContext : Void*, x : UInt32, y : UInt32, z : UInt32, flags : UInt32, pBufferInfo : Win32cr::Graphics::Direct3D11::D3DX11_FFT_BUFFER_INFO*, ppFFT : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.D3DX11CreateFFT3DComplex(pDeviceContext, x, y, z, flags, pBufferInfo, ppFFT)
+    Win32cr::LibCBridge.call C.D3DX11CreateFFT3DComplex(pDeviceContext, x, y, z, flags, pBufferInfo, ppFFT), "d3dcsx.dll"
     {% end %}
   end
 {% end %}

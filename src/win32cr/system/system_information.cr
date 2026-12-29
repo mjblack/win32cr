@@ -918,19 +918,19 @@ module Win32cr::System::SystemInformation
 
   def globalMemoryStatusEx(lpBuffer : Win32cr::System::SystemInformation::MEMORYSTATUSEX*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GlobalMemoryStatusEx(lpBuffer)
+    Win32cr::LibCBridge.call C.GlobalMemoryStatusEx(lpBuffer), "kernel32.dll"
     {% end %}
   end
 
   def getSystemInfo(lpSystemInfo : Win32cr::System::SystemInformation::SYSTEM_INFO*) : Void
     {% if !flag?(:docs) %}
-    C.GetSystemInfo(lpSystemInfo)
+    Win32cr::LibCBridge.call C.GetSystemInfo(lpSystemInfo), "kernel32.dll"
     {% end %}
   end
 
   def getSystemTime(lpSystemTime : Win32cr::Foundation::SYSTEMTIME*) : Void
     {% if !flag?(:docs) %}
-    C.GetSystemTime(lpSystemTime)
+    Win32cr::LibCBridge.call C.GetSystemTime(lpSystemTime), "kernel32.dll"
     {% end %}
   end
 
@@ -943,97 +943,99 @@ module Win32cr::System::SystemInformation
 
   def getLocalTime(lpSystemTime : Win32cr::Foundation::SYSTEMTIME*) : Void
     {% if !flag?(:docs) %}
-    C.GetLocalTime(lpSystemTime)
+    Win32cr::LibCBridge.call C.GetLocalTime(lpSystemTime), "kernel32.dll"
     {% end %}
   end
 
   def isUserCetAvailableInEnvironment(user_cet_environment : Win32cr::System::SystemInformation::USER_CET_ENVIRONMENT) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.IsUserCetAvailableInEnvironment(user_cet_environment)
+    Win32cr::LibCBridge.call C.IsUserCetAvailableInEnvironment(user_cet_environment), "kernel32.dll"
     {% end %}
   end
 
+  # Loaded from `api-ms-win-core-sysinfo-l1-2-5.dll` at runtime: there is no import library for it.
   def getSystemLeapSecondInformation(enabled : Win32cr::Foundation::BOOL*, flags : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetSystemLeapSecondInformation(enabled, flags)
+    Win32cr::LibCBridge.call C.GetSystemLeapSecondInformation(enabled, flags), "api-ms-win-core-sysinfo-l1-2-5.dll", link: false
     {% end %}
   end
 
   def getVersion : UInt32
     {% if !flag?(:docs) %}
-    C.GetVersion
+    Win32cr::LibCBridge.call C.GetVersion, "kernel32.dll"
     {% end %}
   end
 
   def setLocalTime(lpSystemTime : Win32cr::Foundation::SYSTEMTIME*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetLocalTime(lpSystemTime)
+    Win32cr::LibCBridge.call C.SetLocalTime(lpSystemTime), "kernel32.dll"
     {% end %}
   end
 
   def getTickCount : UInt32
     {% if !flag?(:docs) %}
-    C.GetTickCount
+    Win32cr::LibCBridge.call C.GetTickCount, "kernel32.dll"
     {% end %}
   end
 
   def getTickCount64 : UInt64
     {% if !flag?(:docs) %}
-    C.GetTickCount64
+    Win32cr::LibCBridge.call C.GetTickCount64, "kernel32.dll"
     {% end %}
   end
 
   def getSystemTimeAdjustment(lpTimeAdjustment : UInt32*, lpTimeIncrement : UInt32*, lpTimeAdjustmentDisabled : Win32cr::Foundation::BOOL*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetSystemTimeAdjustment(lpTimeAdjustment, lpTimeIncrement, lpTimeAdjustmentDisabled)
+    Win32cr::LibCBridge.call C.GetSystemTimeAdjustment(lpTimeAdjustment, lpTimeIncrement, lpTimeAdjustmentDisabled), "kernel32.dll"
     {% end %}
   end
 
+  # Loaded from `api-ms-win-core-sysinfo-l1-2-4.dll` at runtime: there is no import library for it.
   def getSystemTimeAdjustmentPrecise(lpTimeAdjustment : UInt64*, lpTimeIncrement : UInt64*, lpTimeAdjustmentDisabled : Win32cr::Foundation::BOOL*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetSystemTimeAdjustmentPrecise(lpTimeAdjustment, lpTimeIncrement, lpTimeAdjustmentDisabled)
+    Win32cr::LibCBridge.call C.GetSystemTimeAdjustmentPrecise(lpTimeAdjustment, lpTimeIncrement, lpTimeAdjustmentDisabled), "api-ms-win-core-sysinfo-l1-2-4.dll", link: false
     {% end %}
   end
 
   def getSystemDirectoryA(lpBuffer : Win32cr::Foundation::PSTR, uSize : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.GetSystemDirectoryA(lpBuffer, uSize)
+    Win32cr::LibCBridge.call C.GetSystemDirectoryA(lpBuffer, uSize), "kernel32.dll"
     {% end %}
   end
 
   def getSystemDirectoryW(lpBuffer : Win32cr::Foundation::PWSTR, uSize : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.GetSystemDirectoryW(lpBuffer, uSize)
+    Win32cr::LibCBridge.call C.GetSystemDirectoryW(lpBuffer, uSize), "kernel32.dll"
     {% end %}
   end
 
   def getWindowsDirectoryA(lpBuffer : Win32cr::Foundation::PSTR, uSize : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.GetWindowsDirectoryA(lpBuffer, uSize)
+    Win32cr::LibCBridge.call C.GetWindowsDirectoryA(lpBuffer, uSize), "kernel32.dll"
     {% end %}
   end
 
   def getWindowsDirectoryW(lpBuffer : Win32cr::Foundation::PWSTR, uSize : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.GetWindowsDirectoryW(lpBuffer, uSize)
+    Win32cr::LibCBridge.call C.GetWindowsDirectoryW(lpBuffer, uSize), "kernel32.dll"
     {% end %}
   end
 
   def getSystemWindowsDirectoryA(lpBuffer : Win32cr::Foundation::PSTR, uSize : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.GetSystemWindowsDirectoryA(lpBuffer, uSize)
+    Win32cr::LibCBridge.call C.GetSystemWindowsDirectoryA(lpBuffer, uSize), "kernel32.dll"
     {% end %}
   end
 
   def getSystemWindowsDirectoryW(lpBuffer : Win32cr::Foundation::PWSTR, uSize : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.GetSystemWindowsDirectoryW(lpBuffer, uSize)
+    Win32cr::LibCBridge.call C.GetSystemWindowsDirectoryW(lpBuffer, uSize), "kernel32.dll"
     {% end %}
   end
 
   def getComputerNameExA(name_type : Win32cr::System::SystemInformation::COMPUTER_NAME_FORMAT, lpBuffer : Win32cr::Foundation::PSTR, nSize : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetComputerNameExA(name_type, lpBuffer, nSize)
+    Win32cr::LibCBridge.call C.GetComputerNameExA(name_type, lpBuffer, nSize), "kernel32.dll"
     {% end %}
   end
 
@@ -1046,37 +1048,37 @@ module Win32cr::System::SystemInformation
 
   def setComputerNameExW(name_type : Win32cr::System::SystemInformation::COMPUTER_NAME_FORMAT, lpBuffer : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetComputerNameExW(name_type, lpBuffer)
+    Win32cr::LibCBridge.call C.SetComputerNameExW(name_type, lpBuffer), "kernel32.dll"
     {% end %}
   end
 
   def setSystemTime(lpSystemTime : Win32cr::Foundation::SYSTEMTIME*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetSystemTime(lpSystemTime)
+    Win32cr::LibCBridge.call C.SetSystemTime(lpSystemTime), "kernel32.dll"
     {% end %}
   end
 
   def getVersionExA(lpVersionInformation : Win32cr::System::SystemInformation::OSVERSIONINFOA*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetVersionExA(lpVersionInformation)
+    Win32cr::LibCBridge.call C.GetVersionExA(lpVersionInformation), "kernel32.dll"
     {% end %}
   end
 
   def getVersionExW(lpVersionInformation : Win32cr::System::SystemInformation::OSVERSIONINFOW*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetVersionExW(lpVersionInformation)
+    Win32cr::LibCBridge.call C.GetVersionExW(lpVersionInformation), "kernel32.dll"
     {% end %}
   end
 
   def getLogicalProcessorInformation(buffer : Win32cr::System::SystemInformation::SYSTEM_LOGICAL_PROCESSOR_INFORMATION*, returned_length : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetLogicalProcessorInformation(buffer, returned_length)
+    Win32cr::LibCBridge.call C.GetLogicalProcessorInformation(buffer, returned_length), "kernel32.dll"
     {% end %}
   end
 
   def getLogicalProcessorInformationEx(relationship_type : Win32cr::System::SystemInformation::LOGICAL_PROCESSOR_RELATIONSHIP, buffer : Win32cr::System::SystemInformation::SYSTEM_LOGICAL_PROCESSOR_INFORMATION_EX*, returned_length : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetLogicalProcessorInformationEx(relationship_type, buffer, returned_length)
+    Win32cr::LibCBridge.call C.GetLogicalProcessorInformationEx(relationship_type, buffer, returned_length), "kernel32.dll"
     {% end %}
   end
 
@@ -1096,205 +1098,213 @@ module Win32cr::System::SystemInformation
 
   def getProductInfo(dwOSMajorVersion : UInt32, dwOSMinorVersion : UInt32, dwSpMajorVersion : UInt32, dwSpMinorVersion : UInt32, pdwReturnedProductType : Win32cr::System::SystemInformation::OS_PRODUCT_TYPE*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetProductInfo(dwOSMajorVersion, dwOSMinorVersion, dwSpMajorVersion, dwSpMinorVersion, pdwReturnedProductType)
+    Win32cr::LibCBridge.call C.GetProductInfo(dwOSMajorVersion, dwOSMinorVersion, dwSpMajorVersion, dwSpMinorVersion, pdwReturnedProductType), "kernel32.dll"
     {% end %}
   end
 
   def verSetConditionMask(condition_mask : UInt64, type_mask : Win32cr::System::SystemInformation::VER_FLAGS, condition : UInt8) : UInt64
     {% if !flag?(:docs) %}
-    C.VerSetConditionMask(condition_mask, type_mask, condition)
+    Win32cr::LibCBridge.call C.VerSetConditionMask(condition_mask, type_mask, condition), "kernel32.dll"
     {% end %}
   end
 
+  # Loaded from `api-ms-win-core-sysinfo-l1-2-0.dll` at runtime: there is no import library for it.
   def getOsSafeBootMode(flags : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetOsSafeBootMode(flags)
+    Win32cr::LibCBridge.call C.GetOsSafeBootMode(flags), "api-ms-win-core-sysinfo-l1-2-0.dll", link: false
     {% end %}
   end
 
   def enumSystemFirmwareTables(firmware_table_provider_signature : Win32cr::System::SystemInformation::FIRMWARE_TABLE_PROVIDER, pFirmwareTableEnumBuffer : UInt8*, buffer_size : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.EnumSystemFirmwareTables(firmware_table_provider_signature, pFirmwareTableEnumBuffer, buffer_size)
+    Win32cr::LibCBridge.call C.EnumSystemFirmwareTables(firmware_table_provider_signature, pFirmwareTableEnumBuffer, buffer_size), "kernel32.dll"
     {% end %}
   end
 
   def getSystemFirmwareTable(firmware_table_provider_signature : Win32cr::System::SystemInformation::FIRMWARE_TABLE_PROVIDER, firmware_table_id : UInt32, pFirmwareTableBuffer : UInt8*, buffer_size : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.GetSystemFirmwareTable(firmware_table_provider_signature, firmware_table_id, pFirmwareTableBuffer, buffer_size)
+    Win32cr::LibCBridge.call C.GetSystemFirmwareTable(firmware_table_provider_signature, firmware_table_id, pFirmwareTableBuffer, buffer_size), "kernel32.dll"
     {% end %}
   end
 
   def dnsHostnameToComputerNameExW(hostname : Win32cr::Foundation::PWSTR, computer_name : Win32cr::Foundation::PWSTR, nSize : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.DnsHostnameToComputerNameExW(hostname, computer_name, nSize)
+    Win32cr::LibCBridge.call C.DnsHostnameToComputerNameExW(hostname, computer_name, nSize), "kernel32.dll"
     {% end %}
   end
 
   def getPhysicallyInstalledSystemMemory(total_memory_in_kilobytes : UInt64*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetPhysicallyInstalledSystemMemory(total_memory_in_kilobytes)
+    Win32cr::LibCBridge.call C.GetPhysicallyInstalledSystemMemory(total_memory_in_kilobytes), "kernel32.dll"
     {% end %}
   end
 
   def setComputerNameEx2W(name_type : Win32cr::System::SystemInformation::COMPUTER_NAME_FORMAT, flags : UInt32, lpBuffer : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetComputerNameEx2W(name_type, flags, lpBuffer)
+    Win32cr::LibCBridge.call C.SetComputerNameEx2W(name_type, flags, lpBuffer), "kernel32.dll"
     {% end %}
   end
 
   def setSystemTimeAdjustment(dwTimeAdjustment : UInt32, bTimeAdjustmentDisabled : Win32cr::Foundation::BOOL) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetSystemTimeAdjustment(dwTimeAdjustment, bTimeAdjustmentDisabled)
+    Win32cr::LibCBridge.call C.SetSystemTimeAdjustment(dwTimeAdjustment, bTimeAdjustmentDisabled), "kernel32.dll"
     {% end %}
   end
 
+  # Loaded from `api-ms-win-core-sysinfo-l1-2-4.dll` at runtime: there is no import library for it.
   def setSystemTimeAdjustmentPrecise(dwTimeAdjustment : UInt64, bTimeAdjustmentDisabled : Win32cr::Foundation::BOOL) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetSystemTimeAdjustmentPrecise(dwTimeAdjustment, bTimeAdjustmentDisabled)
+    Win32cr::LibCBridge.call C.SetSystemTimeAdjustmentPrecise(dwTimeAdjustment, bTimeAdjustmentDisabled), "api-ms-win-core-sysinfo-l1-2-4.dll", link: false
     {% end %}
   end
 
   def getProcessorSystemCycleTime(group : UInt16, buffer : Win32cr::System::SystemInformation::SYSTEM_PROCESSOR_CYCLE_TIME_INFORMATION*, returned_length : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetProcessorSystemCycleTime(group, buffer, returned_length)
+    Win32cr::LibCBridge.call C.GetProcessorSystemCycleTime(group, buffer, returned_length), "kernel32.dll"
     {% end %}
   end
 
+  # Loaded from `api-ms-win-core-sysinfo-l1-2-3.dll` at runtime: there is no import library for it.
   def getOsManufacturingMode(pbEnabled : Win32cr::Foundation::BOOL*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetOsManufacturingMode(pbEnabled)
+    Win32cr::LibCBridge.call C.GetOsManufacturingMode(pbEnabled), "api-ms-win-core-sysinfo-l1-2-3.dll", link: false
     {% end %}
   end
 
+  # Loaded from `api-ms-win-core-sysinfo-l1-2-3.dll` at runtime: there is no import library for it.
   def getIntegratedDisplaySize(sizeInInches : Float64*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.GetIntegratedDisplaySize(sizeInInches)
+    Win32cr::LibCBridge.call C.GetIntegratedDisplaySize(sizeInInches), "api-ms-win-core-sysinfo-l1-2-3.dll", link: false
     {% end %}
   end
 
   def setComputerNameA(lpComputerName : Win32cr::Foundation::PSTR) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetComputerNameA(lpComputerName)
+    Win32cr::LibCBridge.call C.SetComputerNameA(lpComputerName), "kernel32.dll"
     {% end %}
   end
 
   def setComputerNameW(lpComputerName : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetComputerNameW(lpComputerName)
+    Win32cr::LibCBridge.call C.SetComputerNameW(lpComputerName), "kernel32.dll"
     {% end %}
   end
 
   def setComputerNameExA(name_type : Win32cr::System::SystemInformation::COMPUTER_NAME_FORMAT, lpBuffer : Win32cr::Foundation::PSTR) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetComputerNameExA(name_type, lpBuffer)
+    Win32cr::LibCBridge.call C.SetComputerNameExA(name_type, lpBuffer), "kernel32.dll"
     {% end %}
   end
 
+  # Loaded from `api-ms-win-core-sysinfo-l1-2-6.dll` at runtime: there is no import library for it.
   def getDeveloperDriveEnablementState : Win32cr::System::SystemInformation::DEVELOPER_DRIVE_ENABLEMENT_STATE
     {% if !flag?(:docs) %}
-    C.GetDeveloperDriveEnablementState
+    Win32cr::LibCBridge.call C.GetDeveloperDriveEnablementState, "api-ms-win-core-sysinfo-l1-2-6.dll", link: false
     {% end %}
   end
 
+  # Loaded from `api-ms-win-core-sysinfo-l1-2-8.dll` at runtime: there is no import library for it.
   def getRuntimeAttestationReport(nonce : UInt8*, package_version : UInt16, report_types_bitmap : UInt64, report_buffer : Void*, report_buffer_size : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetRuntimeAttestationReport(nonce, package_version, report_types_bitmap, report_buffer, report_buffer_size)
+    Win32cr::LibCBridge.call C.GetRuntimeAttestationReport(nonce, package_version, report_types_bitmap, report_buffer, report_buffer_size), "api-ms-win-core-sysinfo-l1-2-8.dll", link: false
     {% end %}
   end
 
   def getSystemCpuSetInformation(information : Win32cr::System::SystemInformation::SYSTEM_CPU_SET_INFORMATION*, buffer_length : UInt32, returned_length : UInt32*, process : Win32cr::Foundation::HANDLE, flags : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetSystemCpuSetInformation(information, buffer_length, returned_length, process, flags)
+    Win32cr::LibCBridge.call C.GetSystemCpuSetInformation(information, buffer_length, returned_length, process, flags), "kernel32.dll"
     {% end %}
   end
 
   def getSystemWow64DirectoryA(lpBuffer : Win32cr::Foundation::PSTR, uSize : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.GetSystemWow64DirectoryA(lpBuffer, uSize)
+    Win32cr::LibCBridge.call C.GetSystemWow64DirectoryA(lpBuffer, uSize), "kernel32.dll"
     {% end %}
   end
 
   def getSystemWow64DirectoryW(lpBuffer : Win32cr::Foundation::PWSTR, uSize : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.GetSystemWow64DirectoryW(lpBuffer, uSize)
+    Win32cr::LibCBridge.call C.GetSystemWow64DirectoryW(lpBuffer, uSize), "kernel32.dll"
     {% end %}
   end
 
+  # Loaded from `api-ms-win-core-wow64-l1-1-1.dll` at runtime: there is no import library for it.
   def getSystemWow64Directory2A(lpBuffer : Win32cr::Foundation::PSTR, uSize : UInt32, image_file_machine_type : Win32cr::System::SystemInformation::IMAGE_FILE_MACHINE) : UInt32
     {% if !flag?(:docs) %}
-    C.GetSystemWow64Directory2A(lpBuffer, uSize, image_file_machine_type)
+    Win32cr::LibCBridge.call C.GetSystemWow64Directory2A(lpBuffer, uSize, image_file_machine_type), "api-ms-win-core-wow64-l1-1-1.dll", link: false
     {% end %}
   end
 
+  # Loaded from `api-ms-win-core-wow64-l1-1-1.dll` at runtime: there is no import library for it.
   def getSystemWow64Directory2W(lpBuffer : Win32cr::Foundation::PWSTR, uSize : UInt32, image_file_machine_type : Win32cr::System::SystemInformation::IMAGE_FILE_MACHINE) : UInt32
     {% if !flag?(:docs) %}
-    C.GetSystemWow64Directory2W(lpBuffer, uSize, image_file_machine_type)
+    Win32cr::LibCBridge.call C.GetSystemWow64Directory2W(lpBuffer, uSize, image_file_machine_type), "api-ms-win-core-wow64-l1-1-1.dll", link: false
     {% end %}
   end
 
   def isWow64GuestMachineSupported(wow_guest_machine : Win32cr::System::SystemInformation::IMAGE_FILE_MACHINE, machine_is_supported : Win32cr::Foundation::BOOL*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.IsWow64GuestMachineSupported(wow_guest_machine, machine_is_supported)
+    Win32cr::LibCBridge.call C.IsWow64GuestMachineSupported(wow_guest_machine, machine_is_supported), "kernel32.dll"
     {% end %}
   end
 
   def rtlGetProductInfo(os_major_version : UInt32, os_minor_version : UInt32, sp_major_version : UInt32, sp_minor_version : UInt32, returned_product_type : UInt32*) : Win32cr::Foundation::BOOLEAN
     {% if !flag?(:docs) %}
-    C.RtlGetProductInfo(os_major_version, os_minor_version, sp_major_version, sp_minor_version, returned_product_type)
+    Win32cr::LibCBridge.call C.RtlGetProductInfo(os_major_version, os_minor_version, sp_major_version, sp_minor_version, returned_product_type), "ntdll.dll"
     {% end %}
   end
 
   def rtlOsDeploymentState(flags : UInt32) : Win32cr::System::SystemInformation::OS_DEPLOYEMENT_STATE_VALUES
     {% if !flag?(:docs) %}
-    C.RtlOsDeploymentState(flags)
+    Win32cr::LibCBridge.call C.RtlOsDeploymentState(flags), "ntdll.dll"
     {% end %}
   end
 
   def rtlGetDeviceFamilyInfoEnum(pullUAPInfo : UInt64*, pulDeviceFamily : Win32cr::System::SystemInformation::DEVICEFAMILYINFOENUM*, pulDeviceForm : Win32cr::System::SystemInformation::DEVICEFAMILYDEVICEFORM*) : Void
     {% if !flag?(:docs) %}
-    C.RtlGetDeviceFamilyInfoEnum(pullUAPInfo, pulDeviceFamily, pulDeviceForm)
+    Win32cr::LibCBridge.call C.RtlGetDeviceFamilyInfoEnum(pullUAPInfo, pulDeviceFamily, pulDeviceForm), "ntdll.dll"
     {% end %}
   end
 
   def rtlConvertDeviceFamilyInfoToString(pulDeviceFamilyBufferSize : UInt32*, pulDeviceFormBufferSize : UInt32*, device_family : Win32cr::Foundation::PWSTR, device_form : Win32cr::Foundation::PWSTR) : UInt32
     {% if !flag?(:docs) %}
-    C.RtlConvertDeviceFamilyInfoToString(pulDeviceFamilyBufferSize, pulDeviceFormBufferSize, device_family, device_form)
+    Win32cr::LibCBridge.call C.RtlConvertDeviceFamilyInfoToString(pulDeviceFamilyBufferSize, pulDeviceFormBufferSize, device_family, device_form), "ntdll.dll"
     {% end %}
   end
 
   def rtlSwitchedVVI(version_info : Win32cr::System::SystemInformation::OSVERSIONINFOEXW*, type_mask : UInt32, condition_mask : UInt64) : UInt32
     {% if !flag?(:docs) %}
-    C.RtlSwitchedVVI(version_info, type_mask, condition_mask)
+    Win32cr::LibCBridge.call C.RtlSwitchedVVI(version_info, type_mask, condition_mask), "ntdll.dll"
     {% end %}
   end
 
   def globalMemoryStatus(lpBuffer : Win32cr::System::SystemInformation::MEMORYSTATUS*) : Void
     {% if !flag?(:docs) %}
-    C.GlobalMemoryStatus(lpBuffer)
+    Win32cr::LibCBridge.call C.GlobalMemoryStatus(lpBuffer), "kernel32.dll"
     {% end %}
   end
 
   def getSystemDEPPolicy : Win32cr::System::SystemInformation::DEP_SYSTEM_POLICY_TYPE
     {% if !flag?(:docs) %}
-    C.GetSystemDEPPolicy
+    Win32cr::LibCBridge.call C.GetSystemDEPPolicy, "kernel32.dll"
     {% end %}
   end
 
   def getFirmwareType(firmware_type : Win32cr::System::SystemInformation::FIRMWARE_TYPE*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetFirmwareType(firmware_type)
+    Win32cr::LibCBridge.call C.GetFirmwareType(firmware_type), "kernel32.dll"
     {% end %}
   end
 
   def verifyVersionInfoA(lpVersionInformation : Win32cr::System::SystemInformation::OSVERSIONINFOEXA*, dwTypeMask : Win32cr::System::SystemInformation::VER_FLAGS, dwlConditionMask : UInt64) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.VerifyVersionInfoA(lpVersionInformation, dwTypeMask, dwlConditionMask)
+    Win32cr::LibCBridge.call C.VerifyVersionInfoA(lpVersionInformation, dwTypeMask, dwlConditionMask), "kernel32.dll"
     {% end %}
   end
 
   def verifyVersionInfoW(lpVersionInformation : Win32cr::System::SystemInformation::OSVERSIONINFOEXW*, dwTypeMask : Win32cr::System::SystemInformation::VER_FLAGS, dwlConditionMask : UInt64) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.VerifyVersionInfoW(lpVersionInformation, dwTypeMask, dwlConditionMask)
+    Win32cr::LibCBridge.call C.VerifyVersionInfoW(lpVersionInformation, dwTypeMask, dwlConditionMask), "kernel32.dll"
     {% end %}
   end
 
@@ -1321,8 +1331,7 @@ module Win32cr::System::SystemInformation
     # :nodoc:
     fun IsUserCetAvailableInEnvironment(user_cet_environment : Win32cr::System::SystemInformation::USER_CET_ENVIRONMENT) : Win32cr::Foundation::BOOL
 
-    # :nodoc:
-    fun GetSystemLeapSecondInformation(enabled : Win32cr::Foundation::BOOL*, flags : UInt32*) : Win32cr::Foundation::BOOL
+    # GetSystemLeapSecondInformation is loaded from api-ms-win-core-sysinfo-l1-2-5.dll at runtime; there is no import library for it.
 
     # :nodoc:
     fun GetVersion : UInt32
@@ -1339,8 +1348,7 @@ module Win32cr::System::SystemInformation
     # :nodoc:
     fun GetSystemTimeAdjustment(lpTimeAdjustment : UInt32*, lpTimeIncrement : UInt32*, lpTimeAdjustmentDisabled : Win32cr::Foundation::BOOL*) : Win32cr::Foundation::BOOL
 
-    # :nodoc:
-    fun GetSystemTimeAdjustmentPrecise(lpTimeAdjustment : UInt64*, lpTimeIncrement : UInt64*, lpTimeAdjustmentDisabled : Win32cr::Foundation::BOOL*) : Win32cr::Foundation::BOOL
+    # GetSystemTimeAdjustmentPrecise is loaded from api-ms-win-core-sysinfo-l1-2-4.dll at runtime; there is no import library for it.
 
     # :nodoc:
     fun GetSystemDirectoryA(lpBuffer : Win32cr::Foundation::PSTR, uSize : UInt32) : UInt32
@@ -1399,8 +1407,7 @@ module Win32cr::System::SystemInformation
     # :nodoc:
     fun VerSetConditionMask(condition_mask : UInt64, type_mask : Win32cr::System::SystemInformation::VER_FLAGS, condition : UInt8) : UInt64
 
-    # :nodoc:
-    fun GetOsSafeBootMode(flags : UInt32*) : Win32cr::Foundation::BOOL
+    # GetOsSafeBootMode is loaded from api-ms-win-core-sysinfo-l1-2-0.dll at runtime; there is no import library for it.
 
     # :nodoc:
     fun EnumSystemFirmwareTables(firmware_table_provider_signature : Win32cr::System::SystemInformation::FIRMWARE_TABLE_PROVIDER, pFirmwareTableEnumBuffer : UInt8*, buffer_size : UInt32) : UInt32
@@ -1420,17 +1427,14 @@ module Win32cr::System::SystemInformation
     # :nodoc:
     fun SetSystemTimeAdjustment(dwTimeAdjustment : UInt32, bTimeAdjustmentDisabled : Win32cr::Foundation::BOOL) : Win32cr::Foundation::BOOL
 
-    # :nodoc:
-    fun SetSystemTimeAdjustmentPrecise(dwTimeAdjustment : UInt64, bTimeAdjustmentDisabled : Win32cr::Foundation::BOOL) : Win32cr::Foundation::BOOL
+    # SetSystemTimeAdjustmentPrecise is loaded from api-ms-win-core-sysinfo-l1-2-4.dll at runtime; there is no import library for it.
 
     # :nodoc:
     fun GetProcessorSystemCycleTime(group : UInt16, buffer : Win32cr::System::SystemInformation::SYSTEM_PROCESSOR_CYCLE_TIME_INFORMATION*, returned_length : UInt32*) : Win32cr::Foundation::BOOL
 
-    # :nodoc:
-    fun GetOsManufacturingMode(pbEnabled : Win32cr::Foundation::BOOL*) : Win32cr::Foundation::BOOL
+    # GetOsManufacturingMode is loaded from api-ms-win-core-sysinfo-l1-2-3.dll at runtime; there is no import library for it.
 
-    # :nodoc:
-    fun GetIntegratedDisplaySize(sizeInInches : Float64*) : Win32cr::Foundation::HRESULT
+    # GetIntegratedDisplaySize is loaded from api-ms-win-core-sysinfo-l1-2-3.dll at runtime; there is no import library for it.
 
     # :nodoc:
     fun SetComputerNameA(lpComputerName : Win32cr::Foundation::PSTR) : Win32cr::Foundation::BOOL
@@ -1441,11 +1445,9 @@ module Win32cr::System::SystemInformation
     # :nodoc:
     fun SetComputerNameExA(name_type : Win32cr::System::SystemInformation::COMPUTER_NAME_FORMAT, lpBuffer : Win32cr::Foundation::PSTR) : Win32cr::Foundation::BOOL
 
-    # :nodoc:
-    fun GetDeveloperDriveEnablementState : Win32cr::System::SystemInformation::DEVELOPER_DRIVE_ENABLEMENT_STATE
+    # GetDeveloperDriveEnablementState is loaded from api-ms-win-core-sysinfo-l1-2-6.dll at runtime; there is no import library for it.
 
-    # :nodoc:
-    fun GetRuntimeAttestationReport(nonce : UInt8*, package_version : UInt16, report_types_bitmap : UInt64, report_buffer : Void*, report_buffer_size : UInt32*) : Win32cr::Foundation::BOOL
+    # GetRuntimeAttestationReport is loaded from api-ms-win-core-sysinfo-l1-2-8.dll at runtime; there is no import library for it.
 
     # :nodoc:
     fun GetSystemCpuSetInformation(information : Win32cr::System::SystemInformation::SYSTEM_CPU_SET_INFORMATION*, buffer_length : UInt32, returned_length : UInt32*, process : Win32cr::Foundation::HANDLE, flags : UInt32) : Win32cr::Foundation::BOOL
@@ -1456,11 +1458,9 @@ module Win32cr::System::SystemInformation
     # :nodoc:
     fun GetSystemWow64DirectoryW(lpBuffer : Win32cr::Foundation::PWSTR, uSize : UInt32) : UInt32
 
-    # :nodoc:
-    fun GetSystemWow64Directory2A(lpBuffer : Win32cr::Foundation::PSTR, uSize : UInt32, image_file_machine_type : Win32cr::System::SystemInformation::IMAGE_FILE_MACHINE) : UInt32
+    # GetSystemWow64Directory2A is loaded from api-ms-win-core-wow64-l1-1-1.dll at runtime; there is no import library for it.
 
-    # :nodoc:
-    fun GetSystemWow64Directory2W(lpBuffer : Win32cr::Foundation::PWSTR, uSize : UInt32, image_file_machine_type : Win32cr::System::SystemInformation::IMAGE_FILE_MACHINE) : UInt32
+    # GetSystemWow64Directory2W is loaded from api-ms-win-core-wow64-l1-1-1.dll at runtime; there is no import library for it.
 
     # :nodoc:
     fun IsWow64GuestMachineSupported(wow_guest_machine : Win32cr::System::SystemInformation::IMAGE_FILE_MACHINE, machine_is_supported : Win32cr::Foundation::BOOL*) : Win32cr::Foundation::HRESULT

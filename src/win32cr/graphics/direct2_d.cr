@@ -13569,79 +13569,79 @@ module Win32cr::Graphics::Direct2D
 
   def d2D1CreateFactory(factoryType : Win32cr::Graphics::Direct2D::D2D1_FACTORY_TYPE, riid : LibC::GUID*, pFactoryOptions : Win32cr::Graphics::Direct2D::D2D1_FACTORY_OPTIONS*, ppIFactory : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.D2D1CreateFactory(factoryType, riid, pFactoryOptions, ppIFactory)
+    Win32cr::LibCBridge.call C.D2D1CreateFactory(factoryType, riid, pFactoryOptions, ppIFactory), "d2d1.dll"
     {% end %}
   end
 
   def d2D1MakeRotateMatrix(angle : Float32, center : Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F, matrix : Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*) : Void
     {% if !flag?(:docs) %}
-    C.D2D1MakeRotateMatrix(angle, center, matrix)
+    Win32cr::LibCBridge.call C.D2D1MakeRotateMatrix(angle, center, matrix), "d2d1.dll"
     {% end %}
   end
 
   def d2D1MakeSkewMatrix(angleX : Float32, angleY : Float32, center : Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F, matrix : Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*) : Void
     {% if !flag?(:docs) %}
-    C.D2D1MakeSkewMatrix(angleX, angleY, center, matrix)
+    Win32cr::LibCBridge.call C.D2D1MakeSkewMatrix(angleX, angleY, center, matrix), "d2d1.dll"
     {% end %}
   end
 
   def d2D1IsMatrixInvertible(matrix : Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.D2D1IsMatrixInvertible(matrix)
+    Win32cr::LibCBridge.call C.D2D1IsMatrixInvertible(matrix), "d2d1.dll"
     {% end %}
   end
 
   def d2D1InvertMatrix(matrix : Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.D2D1InvertMatrix(matrix)
+    Win32cr::LibCBridge.call C.D2D1InvertMatrix(matrix), "d2d1.dll"
     {% end %}
   end
 
   def d2D1CreateDevice(dxgiDevice : Void*, creationProperties : Win32cr::Graphics::Direct2D::D2D1_CREATION_PROPERTIES*, d2dDevice : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.D2D1CreateDevice(dxgiDevice, creationProperties, d2dDevice)
+    Win32cr::LibCBridge.call C.D2D1CreateDevice(dxgiDevice, creationProperties, d2dDevice), "d2d1.dll"
     {% end %}
   end
 
   def d2D1CreateDeviceContext(dxgiSurface : Void*, creationProperties : Win32cr::Graphics::Direct2D::D2D1_CREATION_PROPERTIES*, d2dDeviceContext : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.D2D1CreateDeviceContext(dxgiSurface, creationProperties, d2dDeviceContext)
+    Win32cr::LibCBridge.call C.D2D1CreateDeviceContext(dxgiSurface, creationProperties, d2dDeviceContext), "d2d1.dll"
     {% end %}
   end
 
   def d2D1ConvertColorSpace(sourceColorSpace : Win32cr::Graphics::Direct2D::D2D1_COLOR_SPACE, destinationColorSpace : Win32cr::Graphics::Direct2D::D2D1_COLOR_SPACE, color : Win32cr::Graphics::Direct2D::Common::D2D1_COLOR_F*) : Win32cr::Graphics::Direct2D::Common::D2D1_COLOR_F
     {% if !flag?(:docs) %}
-    C.D2D1ConvertColorSpace(sourceColorSpace, destinationColorSpace, color)
+    Win32cr::LibCBridge.call C.D2D1ConvertColorSpace(sourceColorSpace, destinationColorSpace, color), "d2d1.dll"
     {% end %}
   end
 
   def d2D1SinCos(angle : Float32, s : Float32*, c : Float32*) : Void
     {% if !flag?(:docs) %}
-    C.D2D1SinCos(angle, s, c)
+    Win32cr::LibCBridge.call C.D2D1SinCos(angle, s, c), "d2d1.dll"
     {% end %}
   end
 
   def d2D1Tan(angle : Float32) : Float32
     {% if !flag?(:docs) %}
-    C.D2D1Tan(angle)
+    Win32cr::LibCBridge.call C.D2D1Tan(angle), "d2d1.dll"
     {% end %}
   end
 
   def d2D1Vec3Length(x : Float32, y : Float32, z : Float32) : Float32
     {% if !flag?(:docs) %}
-    C.D2D1Vec3Length(x, y, z)
+    Win32cr::LibCBridge.call C.D2D1Vec3Length(x, y, z), "d2d1.dll"
     {% end %}
   end
 
   def d2D1ComputeMaximumScaleFactor(matrix : Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*) : Float32
     {% if !flag?(:docs) %}
-    C.D2D1ComputeMaximumScaleFactor(matrix)
+    Win32cr::LibCBridge.call C.D2D1ComputeMaximumScaleFactor(matrix), "d2d1.dll"
     {% end %}
   end
 
   def d2D1GetGradientMeshInteriorPointsFromCoonsPatch(pPoint0 : Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F*, pPoint1 : Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F*, pPoint2 : Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F*, pPoint3 : Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F*, pPoint4 : Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F*, pPoint5 : Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F*, pPoint6 : Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F*, pPoint7 : Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F*, pPoint8 : Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F*, pPoint9 : Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F*, pPoint10 : Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F*, pPoint11 : Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F*, pTensorPoint11 : Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F*, pTensorPoint12 : Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F*, pTensorPoint21 : Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F*, pTensorPoint22 : Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F*) : Void
     {% if !flag?(:docs) %}
-    C.D2D1GetGradientMeshInteriorPointsFromCoonsPatch(pPoint0, pPoint1, pPoint2, pPoint3, pPoint4, pPoint5, pPoint6, pPoint7, pPoint8, pPoint9, pPoint10, pPoint11, pTensorPoint11, pTensorPoint12, pTensorPoint21, pTensorPoint22)
+    Win32cr::LibCBridge.call C.D2D1GetGradientMeshInteriorPointsFromCoonsPatch(pPoint0, pPoint1, pPoint2, pPoint3, pPoint4, pPoint5, pPoint6, pPoint7, pPoint8, pPoint9, pPoint10, pPoint11, pTensorPoint11, pTensorPoint12, pTensorPoint21, pTensorPoint22), "d2d1.dll"
     {% end %}
   end
 

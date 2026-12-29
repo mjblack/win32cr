@@ -1,6 +1,7 @@
 require "./../foundation.cr"
 require "./../system/com/structured_storage.cr"
 require "./../system/com.cr"
+require "./../libc_bridge.cr"
 
 module Win32cr::Storage::IndexServer
   extend self
@@ -469,25 +470,25 @@ module Win32cr::Storage::IndexServer
 
   def loadIFilter(pwcsPath : Win32cr::Foundation::PWSTR, pUnkOuter : Void*, ppIUnk : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.LoadIFilter(pwcsPath, pUnkOuter, ppIUnk)
+    Win32cr::LibCBridge.call C.LoadIFilter(pwcsPath, pUnkOuter, ppIUnk), "query.dll"
     {% end %}
   end
 
   def loadIFilterEx(pwcsPath : Win32cr::Foundation::PWSTR, dwFlags : UInt32, riid : LibC::GUID*, ppIUnk : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.LoadIFilterEx(pwcsPath, dwFlags, riid, ppIUnk)
+    Win32cr::LibCBridge.call C.LoadIFilterEx(pwcsPath, dwFlags, riid, ppIUnk), "query.dll"
     {% end %}
   end
 
   def bindIFilterFromStorage(pStg : Void*, pUnkOuter : Void*, ppIUnk : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.BindIFilterFromStorage(pStg, pUnkOuter, ppIUnk)
+    Win32cr::LibCBridge.call C.BindIFilterFromStorage(pStg, pUnkOuter, ppIUnk), "query.dll"
     {% end %}
   end
 
   def bindIFilterFromStream(pStm : Void*, pUnkOuter : Void*, ppIUnk : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.BindIFilterFromStream(pStm, pUnkOuter, ppIUnk)
+    Win32cr::LibCBridge.call C.BindIFilterFromStream(pStm, pUnkOuter, ppIUnk), "query.dll"
     {% end %}
   end
 

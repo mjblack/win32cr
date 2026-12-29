@@ -7,6 +7,7 @@ require "./search/common.cr"
 require "./distributed_transaction_coordinator.cr"
 require "./../security/authorization.cr"
 require "./../ui/shell/common.cr"
+require "./../libc_bridge.cr"
 
 module Win32cr::System::Search
   extend self
@@ -14199,7 +14200,7 @@ module Win32cr::System::Search
 {% if flag?(:x86_64) || flag?(:aarch64) %}
   def sQLBindCol(statement_handle : Void*, column_number : UInt16, target_type : Int16, target_value : Void*, buffer_length : Int64, str_len_or_ind : Int64*) : Int16
     {% if !flag?(:docs) %}
-    C.SQLBindCol(statement_handle, column_number, target_type, target_value, buffer_length, str_len_or_ind)
+    Win32cr::LibCBridge.call C.SQLBindCol(statement_handle, column_number, target_type, target_value, buffer_length, str_len_or_ind), "odbc32.dll"
     {% end %}
   end
 {% end %}
@@ -14207,7 +14208,7 @@ module Win32cr::System::Search
 {% if flag?(:x86_64) || flag?(:aarch64) %}
   def sQLBindParam(statement_handle : Void*, parameter_number : UInt16, value_type : Int16, parameter_type : Int16, length_precision : UInt64, parameter_scale : Int16, parameter_value : Void*, str_len_or_ind : Int64*) : Int16
     {% if !flag?(:docs) %}
-    C.SQLBindParam(statement_handle, parameter_number, value_type, parameter_type, length_precision, parameter_scale, parameter_value, str_len_or_ind)
+    Win32cr::LibCBridge.call C.SQLBindParam(statement_handle, parameter_number, value_type, parameter_type, length_precision, parameter_scale, parameter_value, str_len_or_ind), "odbc32.dll"
     {% end %}
   end
 {% end %}
@@ -14215,7 +14216,7 @@ module Win32cr::System::Search
 {% if flag?(:x86_64) || flag?(:aarch64) %}
   def sQLColAttribute(statement_handle : Void*, column_number : UInt16, field_identifier : UInt16, character_attribute : Void*, buffer_length : Int16, string_length : Int16*, numeric_attribute : Int64*) : Int16
     {% if !flag?(:docs) %}
-    C.SQLColAttribute(statement_handle, column_number, field_identifier, character_attribute, buffer_length, string_length, numeric_attribute)
+    Win32cr::LibCBridge.call C.SQLColAttribute(statement_handle, column_number, field_identifier, character_attribute, buffer_length, string_length, numeric_attribute), "odbc32.dll"
     {% end %}
   end
 {% end %}
@@ -14223,7 +14224,7 @@ module Win32cr::System::Search
 {% if flag?(:x86_64) || flag?(:aarch64) %}
   def sQLDescribeCol(statement_handle : Void*, column_number : UInt16, column_name : UInt8*, buffer_length : Int16, name_length : Int16*, data_type : Int16*, column_size : UInt64*, decimal_digits : Int16*, nullable : Int16*) : Int16
     {% if !flag?(:docs) %}
-    C.SQLDescribeCol(statement_handle, column_number, column_name, buffer_length, name_length, data_type, column_size, decimal_digits, nullable)
+    Win32cr::LibCBridge.call C.SQLDescribeCol(statement_handle, column_number, column_name, buffer_length, name_length, data_type, column_size, decimal_digits, nullable), "odbc32.dll"
     {% end %}
   end
 {% end %}
@@ -14231,7 +14232,7 @@ module Win32cr::System::Search
 {% if flag?(:x86_64) || flag?(:aarch64) %}
   def sQLFetchScroll(statement_handle : Void*, fetch_orientation : Int16, fetch_offset : Int64) : Int16
     {% if !flag?(:docs) %}
-    C.SQLFetchScroll(statement_handle, fetch_orientation, fetch_offset)
+    Win32cr::LibCBridge.call C.SQLFetchScroll(statement_handle, fetch_orientation, fetch_offset), "odbc32.dll"
     {% end %}
   end
 {% end %}
@@ -14239,7 +14240,7 @@ module Win32cr::System::Search
 {% if flag?(:x86_64) || flag?(:aarch64) %}
   def sQLGetData(statement_handle : Void*, column_number : UInt16, target_type : Int16, target_value : Void*, buffer_length : Int64, str_len_or_ind_ptr : Int64*) : Int16
     {% if !flag?(:docs) %}
-    C.SQLGetData(statement_handle, column_number, target_type, target_value, buffer_length, str_len_or_ind_ptr)
+    Win32cr::LibCBridge.call C.SQLGetData(statement_handle, column_number, target_type, target_value, buffer_length, str_len_or_ind_ptr), "odbc32.dll"
     {% end %}
   end
 {% end %}
@@ -14247,7 +14248,7 @@ module Win32cr::System::Search
 {% if flag?(:x86_64) || flag?(:aarch64) %}
   def sQLGetDescRec(descriptor_handle : Void*, rec_number : Int16, name : UInt8*, buffer_length : Int16, string_length_ptr : Int16*, type_ptr : Int16*, sub_type_ptr : Int16*, length_ptr : Int64*, precision_ptr : Int16*, scale_ptr : Int16*, nullable_ptr : Int16*) : Int16
     {% if !flag?(:docs) %}
-    C.SQLGetDescRec(descriptor_handle, rec_number, name, buffer_length, string_length_ptr, type_ptr, sub_type_ptr, length_ptr, precision_ptr, scale_ptr, nullable_ptr)
+    Win32cr::LibCBridge.call C.SQLGetDescRec(descriptor_handle, rec_number, name, buffer_length, string_length_ptr, type_ptr, sub_type_ptr, length_ptr, precision_ptr, scale_ptr, nullable_ptr), "odbc32.dll"
     {% end %}
   end
 {% end %}
@@ -14255,7 +14256,7 @@ module Win32cr::System::Search
 {% if flag?(:x86_64) || flag?(:aarch64) %}
   def sQLPutData(statement_handle : Void*, data : Void*, str_len_or_ind : Int64) : Int16
     {% if !flag?(:docs) %}
-    C.SQLPutData(statement_handle, data, str_len_or_ind)
+    Win32cr::LibCBridge.call C.SQLPutData(statement_handle, data, str_len_or_ind), "odbc32.dll"
     {% end %}
   end
 {% end %}
@@ -14263,7 +14264,7 @@ module Win32cr::System::Search
 {% if flag?(:x86_64) || flag?(:aarch64) %}
   def sQLRowCount(statement_handle : Void*, row_count : Int64*) : Int16
     {% if !flag?(:docs) %}
-    C.SQLRowCount(statement_handle, row_count)
+    Win32cr::LibCBridge.call C.SQLRowCount(statement_handle, row_count), "odbc32.dll"
     {% end %}
   end
 {% end %}
@@ -14271,7 +14272,7 @@ module Win32cr::System::Search
 {% if flag?(:x86_64) || flag?(:aarch64) %}
   def sQLSetConnectOption(connection_handle : Void*, option : UInt16, value : UInt64) : Int16
     {% if !flag?(:docs) %}
-    C.SQLSetConnectOption(connection_handle, option, value)
+    Win32cr::LibCBridge.call C.SQLSetConnectOption(connection_handle, option, value), "odbc32.dll"
     {% end %}
   end
 {% end %}
@@ -14279,7 +14280,7 @@ module Win32cr::System::Search
 {% if flag?(:x86_64) || flag?(:aarch64) %}
   def sQLSetDescRec(descriptor_handle : Void*, rec_number : Int16, type__ : Int16, sub_type : Int16, length : Int64, precision : Int16, scale : Int16, data : Void*, string_length : Int64*, indicator : Int64*) : Int16
     {% if !flag?(:docs) %}
-    C.SQLSetDescRec(descriptor_handle, rec_number, type__, sub_type, length, precision, scale, data, string_length, indicator)
+    Win32cr::LibCBridge.call C.SQLSetDescRec(descriptor_handle, rec_number, type__, sub_type, length, precision, scale, data, string_length, indicator), "odbc32.dll"
     {% end %}
   end
 {% end %}
@@ -14287,7 +14288,7 @@ module Win32cr::System::Search
 {% if flag?(:x86_64) || flag?(:aarch64) %}
   def sQLSetParam(statement_handle : Void*, parameter_number : UInt16, value_type : Int16, parameter_type : Int16, length_precision : UInt64, parameter_scale : Int16, parameter_value : Void*, str_len_or_ind : Int64*) : Int16
     {% if !flag?(:docs) %}
-    C.SQLSetParam(statement_handle, parameter_number, value_type, parameter_type, length_precision, parameter_scale, parameter_value, str_len_or_ind)
+    Win32cr::LibCBridge.call C.SQLSetParam(statement_handle, parameter_number, value_type, parameter_type, length_precision, parameter_scale, parameter_value, str_len_or_ind), "odbc32.dll"
     {% end %}
   end
 {% end %}
@@ -14295,7 +14296,7 @@ module Win32cr::System::Search
 {% if flag?(:x86_64) || flag?(:aarch64) %}
   def sQLSetStmtOption(statement_handle : Void*, option : UInt16, value : UInt64) : Int16
     {% if !flag?(:docs) %}
-    C.SQLSetStmtOption(statement_handle, option, value)
+    Win32cr::LibCBridge.call C.SQLSetStmtOption(statement_handle, option, value), "odbc32.dll"
     {% end %}
   end
 {% end %}
@@ -14303,7 +14304,7 @@ module Win32cr::System::Search
 {% if flag?(:x86_64) || flag?(:aarch64) %}
   def sQLColAttributes(hstmt : Void*, icol : UInt16, fDescType : UInt16, rgbDesc : Void*, cbDescMax : Int16, pcbDesc : Int16*, pfDesc : Int64*) : Int16
     {% if !flag?(:docs) %}
-    C.SQLColAttributes(hstmt, icol, fDescType, rgbDesc, cbDescMax, pcbDesc, pfDesc)
+    Win32cr::LibCBridge.call C.SQLColAttributes(hstmt, icol, fDescType, rgbDesc, cbDescMax, pcbDesc, pfDesc), "odbc32.dll"
     {% end %}
   end
 {% end %}
@@ -14311,7 +14312,7 @@ module Win32cr::System::Search
 {% if flag?(:x86_64) || flag?(:aarch64) %}
   def sQLDescribeParam(hstmt : Void*, ipar : UInt16, pfSqlType : Int16*, pcbParamDef : UInt64*, pibScale : Int16*, pfNullable : Int16*) : Int16
     {% if !flag?(:docs) %}
-    C.SQLDescribeParam(hstmt, ipar, pfSqlType, pcbParamDef, pibScale, pfNullable)
+    Win32cr::LibCBridge.call C.SQLDescribeParam(hstmt, ipar, pfSqlType, pcbParamDef, pibScale, pfNullable), "odbc32.dll"
     {% end %}
   end
 {% end %}
@@ -14319,7 +14320,7 @@ module Win32cr::System::Search
 {% if flag?(:x86_64) || flag?(:aarch64) %}
   def sQLExtendedFetch(hstmt : Void*, fFetchType : UInt16, irow : Int64, pcrow : UInt64*, rgfRowStatus : UInt16*) : Int16
     {% if !flag?(:docs) %}
-    C.SQLExtendedFetch(hstmt, fFetchType, irow, pcrow, rgfRowStatus)
+    Win32cr::LibCBridge.call C.SQLExtendedFetch(hstmt, fFetchType, irow, pcrow, rgfRowStatus), "odbc32.dll"
     {% end %}
   end
 {% end %}
@@ -14327,7 +14328,7 @@ module Win32cr::System::Search
 {% if flag?(:x86_64) || flag?(:aarch64) %}
   def sQLParamOptions(hstmt : Void*, crow : UInt64, pirow : UInt64*) : Int16
     {% if !flag?(:docs) %}
-    C.SQLParamOptions(hstmt, crow, pirow)
+    Win32cr::LibCBridge.call C.SQLParamOptions(hstmt, crow, pirow), "odbc32.dll"
     {% end %}
   end
 {% end %}
@@ -14335,7 +14336,7 @@ module Win32cr::System::Search
 {% if flag?(:x86_64) || flag?(:aarch64) %}
   def sQLSetPos(hstmt : Void*, irow : UInt64, fOption : UInt16, fLock : UInt16) : Int16
     {% if !flag?(:docs) %}
-    C.SQLSetPos(hstmt, irow, fOption, fLock)
+    Win32cr::LibCBridge.call C.SQLSetPos(hstmt, irow, fOption, fLock), "odbc32.dll"
     {% end %}
   end
 {% end %}
@@ -14343,7 +14344,7 @@ module Win32cr::System::Search
 {% if flag?(:x86_64) || flag?(:aarch64) %}
   def sQLBindParameter(hstmt : Void*, ipar : UInt16, fParamType : Int16, fCType : Int16, fSqlType : Int16, cbColDef : UInt64, ibScale : Int16, rgbValue : Void*, cbValueMax : Int64, pcbValue : Int64*) : Int16
     {% if !flag?(:docs) %}
-    C.SQLBindParameter(hstmt, ipar, fParamType, fCType, fSqlType, cbColDef, ibScale, rgbValue, cbValueMax, pcbValue)
+    Win32cr::LibCBridge.call C.SQLBindParameter(hstmt, ipar, fParamType, fCType, fSqlType, cbColDef, ibScale, rgbValue, cbValueMax, pcbValue), "odbc32.dll"
     {% end %}
   end
 {% end %}
@@ -14351,7 +14352,7 @@ module Win32cr::System::Search
 {% if flag?(:x86_64) || flag?(:aarch64) %}
   def sQLSetScrollOptions(hstmt : Void*, fConcurrency : UInt16, crowKeyset : Int64, crowRowset : UInt16) : Int16
     {% if !flag?(:docs) %}
-    C.SQLSetScrollOptions(hstmt, fConcurrency, crowKeyset, crowRowset)
+    Win32cr::LibCBridge.call C.SQLSetScrollOptions(hstmt, fConcurrency, crowKeyset, crowRowset), "odbc32.dll"
     {% end %}
   end
 {% end %}
@@ -14359,7 +14360,7 @@ module Win32cr::System::Search
 {% if flag?(:x86_64) || flag?(:aarch64) %}
   def sQLColAttributeW(hstmt : Void*, iCol : UInt16, iField : UInt16, pCharAttr : Void*, cbDescMax : Int16, pcbCharAttr : Int16*, pNumAttr : Int64*) : Int16
     {% if !flag?(:docs) %}
-    C.SQLColAttributeW(hstmt, iCol, iField, pCharAttr, cbDescMax, pcbCharAttr, pNumAttr)
+    Win32cr::LibCBridge.call C.SQLColAttributeW(hstmt, iCol, iField, pCharAttr, cbDescMax, pcbCharAttr, pNumAttr), "odbc32.dll"
     {% end %}
   end
 {% end %}
@@ -14367,7 +14368,7 @@ module Win32cr::System::Search
 {% if flag?(:x86_64) || flag?(:aarch64) %}
   def sQLColAttributesW(hstmt : Void*, icol : UInt16, fDescType : UInt16, rgbDesc : Void*, cbDescMax : Int16, pcbDesc : Int16*, pfDesc : Int64*) : Int16
     {% if !flag?(:docs) %}
-    C.SQLColAttributesW(hstmt, icol, fDescType, rgbDesc, cbDescMax, pcbDesc, pfDesc)
+    Win32cr::LibCBridge.call C.SQLColAttributesW(hstmt, icol, fDescType, rgbDesc, cbDescMax, pcbDesc, pfDesc), "odbc32.dll"
     {% end %}
   end
 {% end %}
@@ -14375,7 +14376,7 @@ module Win32cr::System::Search
 {% if flag?(:x86_64) || flag?(:aarch64) %}
   def sQLDescribeColW(hstmt : Void*, icol : UInt16, szColName : UInt16*, cchColNameMax : Int16, pcchColName : Int16*, pfSqlType : Int16*, pcbColDef : UInt64*, pibScale : Int16*, pfNullable : Int16*) : Int16
     {% if !flag?(:docs) %}
-    C.SQLDescribeColW(hstmt, icol, szColName, cchColNameMax, pcchColName, pfSqlType, pcbColDef, pibScale, pfNullable)
+    Win32cr::LibCBridge.call C.SQLDescribeColW(hstmt, icol, szColName, cchColNameMax, pcchColName, pfSqlType, pcbColDef, pibScale, pfNullable), "odbc32.dll"
     {% end %}
   end
 {% end %}
@@ -14383,7 +14384,7 @@ module Win32cr::System::Search
 {% if flag?(:x86_64) || flag?(:aarch64) %}
   def sQLGetDescRecW(hdesc : Void*, iRecord : Int16, szName : UInt16*, cchNameMax : Int16, pcchName : Int16*, pfType : Int16*, pfSubType : Int16*, pLength : Int64*, pPrecision : Int16*, pScale : Int16*, pNullable : Int16*) : Int16
     {% if !flag?(:docs) %}
-    C.SQLGetDescRecW(hdesc, iRecord, szName, cchNameMax, pcchName, pfType, pfSubType, pLength, pPrecision, pScale, pNullable)
+    Win32cr::LibCBridge.call C.SQLGetDescRecW(hdesc, iRecord, szName, cchNameMax, pcchName, pfType, pfSubType, pLength, pPrecision, pScale, pNullable), "odbc32.dll"
     {% end %}
   end
 {% end %}
@@ -14391,7 +14392,7 @@ module Win32cr::System::Search
 {% if flag?(:x86_64) || flag?(:aarch64) %}
   def sQLSetConnectOptionW(hdbc : Void*, fOption : UInt16, vParam : UInt64) : Int16
     {% if !flag?(:docs) %}
-    C.SQLSetConnectOptionW(hdbc, fOption, vParam)
+    Win32cr::LibCBridge.call C.SQLSetConnectOptionW(hdbc, fOption, vParam), "odbc32.dll"
     {% end %}
   end
 {% end %}
@@ -14399,7 +14400,7 @@ module Win32cr::System::Search
 {% if flag?(:x86_64) || flag?(:aarch64) %}
   def sQLColAttributeA(hstmt : Void*, iCol : Int16, iField : Int16, pCharAttr : Void*, cbCharAttrMax : Int16, pcbCharAttr : Int16*, pNumAttr : Int64*) : Int16
     {% if !flag?(:docs) %}
-    C.SQLColAttributeA(hstmt, iCol, iField, pCharAttr, cbCharAttrMax, pcbCharAttr, pNumAttr)
+    Win32cr::LibCBridge.call C.SQLColAttributeA(hstmt, iCol, iField, pCharAttr, cbCharAttrMax, pcbCharAttr, pNumAttr), "odbc32.dll"
     {% end %}
   end
 {% end %}
@@ -14407,7 +14408,7 @@ module Win32cr::System::Search
 {% if flag?(:x86_64) || flag?(:aarch64) %}
   def sQLColAttributesA(hstmt : Void*, icol : UInt16, fDescType : UInt16, rgbDesc : Void*, cbDescMax : Int16, pcbDesc : Int16*, pfDesc : Int64*) : Int16
     {% if !flag?(:docs) %}
-    C.SQLColAttributesA(hstmt, icol, fDescType, rgbDesc, cbDescMax, pcbDesc, pfDesc)
+    Win32cr::LibCBridge.call C.SQLColAttributesA(hstmt, icol, fDescType, rgbDesc, cbDescMax, pcbDesc, pfDesc), "odbc32.dll"
     {% end %}
   end
 {% end %}
@@ -14415,7 +14416,7 @@ module Win32cr::System::Search
 {% if flag?(:x86_64) || flag?(:aarch64) %}
   def sQLDescribeColA(hstmt : Void*, icol : UInt16, szColName : UInt8*, cbColNameMax : Int16, pcbColName : Int16*, pfSqlType : Int16*, pcbColDef : UInt64*, pibScale : Int16*, pfNullable : Int16*) : Int16
     {% if !flag?(:docs) %}
-    C.SQLDescribeColA(hstmt, icol, szColName, cbColNameMax, pcbColName, pfSqlType, pcbColDef, pibScale, pfNullable)
+    Win32cr::LibCBridge.call C.SQLDescribeColA(hstmt, icol, szColName, cbColNameMax, pcbColName, pfSqlType, pcbColDef, pibScale, pfNullable), "odbc32.dll"
     {% end %}
   end
 {% end %}
@@ -14423,7 +14424,7 @@ module Win32cr::System::Search
 {% if flag?(:x86_64) || flag?(:aarch64) %}
   def sQLGetDescRecA(hdesc : Void*, iRecord : Int16, szName : UInt8*, cbNameMax : Int16, pcbName : Int16*, pfType : Int16*, pfSubType : Int16*, pLength : Int64*, pPrecision : Int16*, pScale : Int16*, pNullable : Int16*) : Int16
     {% if !flag?(:docs) %}
-    C.SQLGetDescRecA(hdesc, iRecord, szName, cbNameMax, pcbName, pfType, pfSubType, pLength, pPrecision, pScale, pNullable)
+    Win32cr::LibCBridge.call C.SQLGetDescRecA(hdesc, iRecord, szName, cbNameMax, pcbName, pfType, pfSubType, pLength, pPrecision, pScale, pNullable), "odbc32.dll"
     {% end %}
   end
 {% end %}
@@ -14431,39 +14432,39 @@ module Win32cr::System::Search
 {% if flag?(:x86_64) || flag?(:aarch64) %}
   def sQLSetConnectOptionA(hdbc : Void*, fOption : UInt16, vParam : UInt64) : Int16
     {% if !flag?(:docs) %}
-    C.SQLSetConnectOptionA(hdbc, fOption, vParam)
+    Win32cr::LibCBridge.call C.SQLSetConnectOptionA(hdbc, fOption, vParam), "odbc32.dll"
     {% end %}
   end
 {% end %}
 
   def sQLAllocConnect(environment_handle : Void*, connection_handle : Void**) : Int16
     {% if !flag?(:docs) %}
-    C.SQLAllocConnect(environment_handle, connection_handle)
+    Win32cr::LibCBridge.call C.SQLAllocConnect(environment_handle, connection_handle), "odbc32.dll"
     {% end %}
   end
 
   def sQLAllocEnv(environment_handle : Void**) : Int16
     {% if !flag?(:docs) %}
-    C.SQLAllocEnv(environment_handle)
+    Win32cr::LibCBridge.call C.SQLAllocEnv(environment_handle), "odbc32.dll"
     {% end %}
   end
 
   def sQLAllocHandle(handle_type : Int16, input_handle : Void*, output_handle : Void**) : Int16
     {% if !flag?(:docs) %}
-    C.SQLAllocHandle(handle_type, input_handle, output_handle)
+    Win32cr::LibCBridge.call C.SQLAllocHandle(handle_type, input_handle, output_handle), "odbc32.dll"
     {% end %}
   end
 
   def sQLAllocStmt(connection_handle : Void*, statement_handle : Void**) : Int16
     {% if !flag?(:docs) %}
-    C.SQLAllocStmt(connection_handle, statement_handle)
+    Win32cr::LibCBridge.call C.SQLAllocStmt(connection_handle, statement_handle), "odbc32.dll"
     {% end %}
   end
 
 {% if flag?(:i386) %}
   def sQLBindCol(statement_handle : Void*, column_number : UInt16, target_type : Int16, target_value : Void*, buffer_length : Int32, str_len_or_ind : Int32*) : Int16
     {% if !flag?(:docs) %}
-    C.SQLBindCol(statement_handle, column_number, target_type, target_value, buffer_length, str_len_or_ind)
+    Win32cr::LibCBridge.call C.SQLBindCol(statement_handle, column_number, target_type, target_value, buffer_length, str_len_or_ind), "odbc32.dll"
     {% end %}
   end
 {% end %}
@@ -14471,253 +14472,253 @@ module Win32cr::System::Search
 {% if flag?(:i386) %}
   def sQLBindParam(statement_handle : Void*, parameter_number : UInt16, value_type : Int16, parameter_type : Int16, length_precision : UInt32, parameter_scale : Int16, parameter_value : Void*, str_len_or_ind : Int32*) : Int16
     {% if !flag?(:docs) %}
-    C.SQLBindParam(statement_handle, parameter_number, value_type, parameter_type, length_precision, parameter_scale, parameter_value, str_len_or_ind)
+    Win32cr::LibCBridge.call C.SQLBindParam(statement_handle, parameter_number, value_type, parameter_type, length_precision, parameter_scale, parameter_value, str_len_or_ind), "odbc32.dll"
     {% end %}
   end
 {% end %}
 
   def sQLCancel(statement_handle : Void*) : Int16
     {% if !flag?(:docs) %}
-    C.SQLCancel(statement_handle)
+    Win32cr::LibCBridge.call C.SQLCancel(statement_handle), "odbc32.dll"
     {% end %}
   end
 
   def sQLCancelHandle(handle_type : Int16, input_handle : Void*) : Int16
     {% if !flag?(:docs) %}
-    C.SQLCancelHandle(handle_type, input_handle)
+    Win32cr::LibCBridge.call C.SQLCancelHandle(handle_type, input_handle), "odbc32.dll"
     {% end %}
   end
 
   def sQLCloseCursor(statement_handle : Void*) : Int16
     {% if !flag?(:docs) %}
-    C.SQLCloseCursor(statement_handle)
+    Win32cr::LibCBridge.call C.SQLCloseCursor(statement_handle), "odbc32.dll"
     {% end %}
   end
 
 {% if flag?(:i386) %}
   def sQLColAttribute(statement_handle : Void*, column_number : UInt16, field_identifier : UInt16, character_attribute : Void*, buffer_length : Int16, string_length : Int16*, numeric_attribute : Void*) : Int16
     {% if !flag?(:docs) %}
-    C.SQLColAttribute(statement_handle, column_number, field_identifier, character_attribute, buffer_length, string_length, numeric_attribute)
+    Win32cr::LibCBridge.call C.SQLColAttribute(statement_handle, column_number, field_identifier, character_attribute, buffer_length, string_length, numeric_attribute), "odbc32.dll"
     {% end %}
   end
 {% end %}
 
   def sQLColumns(statement_handle : Void*, catalog_name : UInt8*, name_length1 : Int16, schema_name : UInt8*, name_length2 : Int16, table_name : UInt8*, name_length3 : Int16, column_name : UInt8*, name_length4 : Int16) : Int16
     {% if !flag?(:docs) %}
-    C.SQLColumns(statement_handle, catalog_name, name_length1, schema_name, name_length2, table_name, name_length3, column_name, name_length4)
+    Win32cr::LibCBridge.call C.SQLColumns(statement_handle, catalog_name, name_length1, schema_name, name_length2, table_name, name_length3, column_name, name_length4), "odbc32.dll"
     {% end %}
   end
 
   def sQLCompleteAsync(handle_type : Int16, handle : Void*, async_ret_code_ptr : Int16*) : Int16
     {% if !flag?(:docs) %}
-    C.SQLCompleteAsync(handle_type, handle, async_ret_code_ptr)
+    Win32cr::LibCBridge.call C.SQLCompleteAsync(handle_type, handle, async_ret_code_ptr), "odbc32.dll"
     {% end %}
   end
 
   def sQLConnect(connection_handle : Void*, server_name : UInt8*, name_length1 : Int16, user_name : UInt8*, name_length2 : Int16, authentication : UInt8*, name_length3 : Int16) : Int16
     {% if !flag?(:docs) %}
-    C.SQLConnect(connection_handle, server_name, name_length1, user_name, name_length2, authentication, name_length3)
+    Win32cr::LibCBridge.call C.SQLConnect(connection_handle, server_name, name_length1, user_name, name_length2, authentication, name_length3), "odbc32.dll"
     {% end %}
   end
 
   def sQLCopyDesc(source_desc_handle : Void*, target_desc_handle : Void*) : Int16
     {% if !flag?(:docs) %}
-    C.SQLCopyDesc(source_desc_handle, target_desc_handle)
+    Win32cr::LibCBridge.call C.SQLCopyDesc(source_desc_handle, target_desc_handle), "odbc32.dll"
     {% end %}
   end
 
   def sQLDataSources(environment_handle : Void*, direction : UInt16, server_name : UInt8*, buffer_length1 : Int16, name_length1_ptr : Int16*, description : UInt8*, buffer_length2 : Int16, name_length2_ptr : Int16*) : Int16
     {% if !flag?(:docs) %}
-    C.SQLDataSources(environment_handle, direction, server_name, buffer_length1, name_length1_ptr, description, buffer_length2, name_length2_ptr)
+    Win32cr::LibCBridge.call C.SQLDataSources(environment_handle, direction, server_name, buffer_length1, name_length1_ptr, description, buffer_length2, name_length2_ptr), "odbc32.dll"
     {% end %}
   end
 
 {% if flag?(:i386) %}
   def sQLDescribeCol(statement_handle : Void*, column_number : UInt16, column_name : UInt8*, buffer_length : Int16, name_length : Int16*, data_type : Int16*, column_size : UInt32*, decimal_digits : Int16*, nullable : Int16*) : Int16
     {% if !flag?(:docs) %}
-    C.SQLDescribeCol(statement_handle, column_number, column_name, buffer_length, name_length, data_type, column_size, decimal_digits, nullable)
+    Win32cr::LibCBridge.call C.SQLDescribeCol(statement_handle, column_number, column_name, buffer_length, name_length, data_type, column_size, decimal_digits, nullable), "odbc32.dll"
     {% end %}
   end
 {% end %}
 
   def sQLDisconnect(connection_handle : Void*) : Int16
     {% if !flag?(:docs) %}
-    C.SQLDisconnect(connection_handle)
+    Win32cr::LibCBridge.call C.SQLDisconnect(connection_handle), "odbc32.dll"
     {% end %}
   end
 
   def sQLEndTran(handle_type : Int16, handle : Void*, completion_type : Int16) : Int16
     {% if !flag?(:docs) %}
-    C.SQLEndTran(handle_type, handle, completion_type)
+    Win32cr::LibCBridge.call C.SQLEndTran(handle_type, handle, completion_type), "odbc32.dll"
     {% end %}
   end
 
   def sQLError(environment_handle : Void*, connection_handle : Void*, statement_handle : Void*, sqlstate : UInt8*, native_error : Int32*, message_text : UInt8*, buffer_length : Int16, text_length : Int16*) : Int16
     {% if !flag?(:docs) %}
-    C.SQLError(environment_handle, connection_handle, statement_handle, sqlstate, native_error, message_text, buffer_length, text_length)
+    Win32cr::LibCBridge.call C.SQLError(environment_handle, connection_handle, statement_handle, sqlstate, native_error, message_text, buffer_length, text_length), "odbc32.dll"
     {% end %}
   end
 
   def sQLExecDirect(statement_handle : Void*, statement_text : UInt8*, text_length : Int32) : Int16
     {% if !flag?(:docs) %}
-    C.SQLExecDirect(statement_handle, statement_text, text_length)
+    Win32cr::LibCBridge.call C.SQLExecDirect(statement_handle, statement_text, text_length), "odbc32.dll"
     {% end %}
   end
 
   def sQLExecute(statement_handle : Void*) : Int16
     {% if !flag?(:docs) %}
-    C.SQLExecute(statement_handle)
+    Win32cr::LibCBridge.call C.SQLExecute(statement_handle), "odbc32.dll"
     {% end %}
   end
 
   def sQLFetch(statement_handle : Void*) : Int16
     {% if !flag?(:docs) %}
-    C.SQLFetch(statement_handle)
+    Win32cr::LibCBridge.call C.SQLFetch(statement_handle), "odbc32.dll"
     {% end %}
   end
 
 {% if flag?(:i386) %}
   def sQLFetchScroll(statement_handle : Void*, fetch_orientation : Int16, fetch_offset : Int32) : Int16
     {% if !flag?(:docs) %}
-    C.SQLFetchScroll(statement_handle, fetch_orientation, fetch_offset)
+    Win32cr::LibCBridge.call C.SQLFetchScroll(statement_handle, fetch_orientation, fetch_offset), "odbc32.dll"
     {% end %}
   end
 {% end %}
 
   def sQLFreeConnect(connection_handle : Void*) : Int16
     {% if !flag?(:docs) %}
-    C.SQLFreeConnect(connection_handle)
+    Win32cr::LibCBridge.call C.SQLFreeConnect(connection_handle), "odbc32.dll"
     {% end %}
   end
 
   def sQLFreeEnv(environment_handle : Void*) : Int16
     {% if !flag?(:docs) %}
-    C.SQLFreeEnv(environment_handle)
+    Win32cr::LibCBridge.call C.SQLFreeEnv(environment_handle), "odbc32.dll"
     {% end %}
   end
 
   def sQLFreeHandle(handle_type : Int16, handle : Void*) : Int16
     {% if !flag?(:docs) %}
-    C.SQLFreeHandle(handle_type, handle)
+    Win32cr::LibCBridge.call C.SQLFreeHandle(handle_type, handle), "odbc32.dll"
     {% end %}
   end
 
   def sQLFreeStmt(statement_handle : Void*, option : UInt16) : Int16
     {% if !flag?(:docs) %}
-    C.SQLFreeStmt(statement_handle, option)
+    Win32cr::LibCBridge.call C.SQLFreeStmt(statement_handle, option), "odbc32.dll"
     {% end %}
   end
 
   def sQLGetConnectAttr(connection_handle : Void*, attribute : Int32, value : Void*, buffer_length : Int32, string_length_ptr : Int32*) : Int16
     {% if !flag?(:docs) %}
-    C.SQLGetConnectAttr(connection_handle, attribute, value, buffer_length, string_length_ptr)
+    Win32cr::LibCBridge.call C.SQLGetConnectAttr(connection_handle, attribute, value, buffer_length, string_length_ptr), "odbc32.dll"
     {% end %}
   end
 
   def sQLGetConnectOption(connection_handle : Void*, option : UInt16, value : Void*) : Int16
     {% if !flag?(:docs) %}
-    C.SQLGetConnectOption(connection_handle, option, value)
+    Win32cr::LibCBridge.call C.SQLGetConnectOption(connection_handle, option, value), "odbc32.dll"
     {% end %}
   end
 
   def sQLGetCursorName(statement_handle : Void*, cursor_name : UInt8*, buffer_length : Int16, name_length_ptr : Int16*) : Int16
     {% if !flag?(:docs) %}
-    C.SQLGetCursorName(statement_handle, cursor_name, buffer_length, name_length_ptr)
+    Win32cr::LibCBridge.call C.SQLGetCursorName(statement_handle, cursor_name, buffer_length, name_length_ptr), "odbc32.dll"
     {% end %}
   end
 
 {% if flag?(:i386) %}
   def sQLGetData(statement_handle : Void*, column_number : UInt16, target_type : Int16, target_value : Void*, buffer_length : Int32, str_len_or_ind_ptr : Int32*) : Int16
     {% if !flag?(:docs) %}
-    C.SQLGetData(statement_handle, column_number, target_type, target_value, buffer_length, str_len_or_ind_ptr)
+    Win32cr::LibCBridge.call C.SQLGetData(statement_handle, column_number, target_type, target_value, buffer_length, str_len_or_ind_ptr), "odbc32.dll"
     {% end %}
   end
 {% end %}
 
   def sQLGetDescField(descriptor_handle : Void*, rec_number : Int16, field_identifier : Int16, value : Void*, buffer_length : Int32, string_length : Int32*) : Int16
     {% if !flag?(:docs) %}
-    C.SQLGetDescField(descriptor_handle, rec_number, field_identifier, value, buffer_length, string_length)
+    Win32cr::LibCBridge.call C.SQLGetDescField(descriptor_handle, rec_number, field_identifier, value, buffer_length, string_length), "odbc32.dll"
     {% end %}
   end
 
 {% if flag?(:i386) %}
   def sQLGetDescRec(descriptor_handle : Void*, rec_number : Int16, name : UInt8*, buffer_length : Int16, string_length_ptr : Int16*, type_ptr : Int16*, sub_type_ptr : Int16*, length_ptr : Int32*, precision_ptr : Int16*, scale_ptr : Int16*, nullable_ptr : Int16*) : Int16
     {% if !flag?(:docs) %}
-    C.SQLGetDescRec(descriptor_handle, rec_number, name, buffer_length, string_length_ptr, type_ptr, sub_type_ptr, length_ptr, precision_ptr, scale_ptr, nullable_ptr)
+    Win32cr::LibCBridge.call C.SQLGetDescRec(descriptor_handle, rec_number, name, buffer_length, string_length_ptr, type_ptr, sub_type_ptr, length_ptr, precision_ptr, scale_ptr, nullable_ptr), "odbc32.dll"
     {% end %}
   end
 {% end %}
 
   def sQLGetDiagField(handle_type : Int16, handle : Void*, rec_number : Int16, diag_identifier : Int16, diag_info : Void*, buffer_length : Int16, string_length : Int16*) : Int16
     {% if !flag?(:docs) %}
-    C.SQLGetDiagField(handle_type, handle, rec_number, diag_identifier, diag_info, buffer_length, string_length)
+    Win32cr::LibCBridge.call C.SQLGetDiagField(handle_type, handle, rec_number, diag_identifier, diag_info, buffer_length, string_length), "odbc32.dll"
     {% end %}
   end
 
   def sQLGetDiagRec(handle_type : Int16, handle : Void*, rec_number : Int16, sqlstate : UInt8*, native_error : Int32*, message_text : UInt8*, buffer_length : Int16, text_length : Int16*) : Int16
     {% if !flag?(:docs) %}
-    C.SQLGetDiagRec(handle_type, handle, rec_number, sqlstate, native_error, message_text, buffer_length, text_length)
+    Win32cr::LibCBridge.call C.SQLGetDiagRec(handle_type, handle, rec_number, sqlstate, native_error, message_text, buffer_length, text_length), "odbc32.dll"
     {% end %}
   end
 
   def sQLGetEnvAttr(environment_handle : Void*, attribute : Int32, value : Void*, buffer_length : Int32, string_length : Int32*) : Int16
     {% if !flag?(:docs) %}
-    C.SQLGetEnvAttr(environment_handle, attribute, value, buffer_length, string_length)
+    Win32cr::LibCBridge.call C.SQLGetEnvAttr(environment_handle, attribute, value, buffer_length, string_length), "odbc32.dll"
     {% end %}
   end
 
   def sQLGetFunctions(connection_handle : Void*, function_id : UInt16, supported : UInt16*) : Int16
     {% if !flag?(:docs) %}
-    C.SQLGetFunctions(connection_handle, function_id, supported)
+    Win32cr::LibCBridge.call C.SQLGetFunctions(connection_handle, function_id, supported), "odbc32.dll"
     {% end %}
   end
 
   def sQLGetInfo(connection_handle : Void*, info_type : UInt16, info_value : Void*, buffer_length : Int16, string_length_ptr : Int16*) : Int16
     {% if !flag?(:docs) %}
-    C.SQLGetInfo(connection_handle, info_type, info_value, buffer_length, string_length_ptr)
+    Win32cr::LibCBridge.call C.SQLGetInfo(connection_handle, info_type, info_value, buffer_length, string_length_ptr), "odbc32.dll"
     {% end %}
   end
 
   def sQLGetStmtAttr(statement_handle : Void*, attribute : Int32, value : Void*, buffer_length : Int32, string_length : Int32*) : Int16
     {% if !flag?(:docs) %}
-    C.SQLGetStmtAttr(statement_handle, attribute, value, buffer_length, string_length)
+    Win32cr::LibCBridge.call C.SQLGetStmtAttr(statement_handle, attribute, value, buffer_length, string_length), "odbc32.dll"
     {% end %}
   end
 
   def sQLGetStmtOption(statement_handle : Void*, option : UInt16, value : Void*) : Int16
     {% if !flag?(:docs) %}
-    C.SQLGetStmtOption(statement_handle, option, value)
+    Win32cr::LibCBridge.call C.SQLGetStmtOption(statement_handle, option, value), "odbc32.dll"
     {% end %}
   end
 
   def sQLGetTypeInfo(statement_handle : Void*, data_type : Int16) : Int16
     {% if !flag?(:docs) %}
-    C.SQLGetTypeInfo(statement_handle, data_type)
+    Win32cr::LibCBridge.call C.SQLGetTypeInfo(statement_handle, data_type), "odbc32.dll"
     {% end %}
   end
 
   def sQLNumResultCols(statement_handle : Void*, column_count : Int16*) : Int16
     {% if !flag?(:docs) %}
-    C.SQLNumResultCols(statement_handle, column_count)
+    Win32cr::LibCBridge.call C.SQLNumResultCols(statement_handle, column_count), "odbc32.dll"
     {% end %}
   end
 
   def sQLParamData(statement_handle : Void*, value : Void**) : Int16
     {% if !flag?(:docs) %}
-    C.SQLParamData(statement_handle, value)
+    Win32cr::LibCBridge.call C.SQLParamData(statement_handle, value), "odbc32.dll"
     {% end %}
   end
 
   def sQLPrepare(statement_handle : Void*, statement_text : UInt8*, text_length : Int32) : Int16
     {% if !flag?(:docs) %}
-    C.SQLPrepare(statement_handle, statement_text, text_length)
+    Win32cr::LibCBridge.call C.SQLPrepare(statement_handle, statement_text, text_length), "odbc32.dll"
     {% end %}
   end
 
 {% if flag?(:i386) %}
   def sQLPutData(statement_handle : Void*, data : Void*, str_len_or_ind : Int32) : Int16
     {% if !flag?(:docs) %}
-    C.SQLPutData(statement_handle, data, str_len_or_ind)
+    Win32cr::LibCBridge.call C.SQLPutData(statement_handle, data, str_len_or_ind), "odbc32.dll"
     {% end %}
   end
 {% end %}
@@ -14725,295 +14726,295 @@ module Win32cr::System::Search
 {% if flag?(:i386) %}
   def sQLRowCount(statement_handle : Void*, row_count : Int32*) : Int16
     {% if !flag?(:docs) %}
-    C.SQLRowCount(statement_handle, row_count)
+    Win32cr::LibCBridge.call C.SQLRowCount(statement_handle, row_count), "odbc32.dll"
     {% end %}
   end
 {% end %}
 
   def sQLSetConnectAttr(connection_handle : Void*, attribute : Int32, value : Void*, string_length : Int32) : Int16
     {% if !flag?(:docs) %}
-    C.SQLSetConnectAttr(connection_handle, attribute, value, string_length)
+    Win32cr::LibCBridge.call C.SQLSetConnectAttr(connection_handle, attribute, value, string_length), "odbc32.dll"
     {% end %}
   end
 
 {% if flag?(:i386) %}
   def sQLSetConnectOption(connection_handle : Void*, option : UInt16, value : UInt32) : Int16
     {% if !flag?(:docs) %}
-    C.SQLSetConnectOption(connection_handle, option, value)
+    Win32cr::LibCBridge.call C.SQLSetConnectOption(connection_handle, option, value), "odbc32.dll"
     {% end %}
   end
 {% end %}
 
   def sQLSetCursorName(statement_handle : Void*, cursor_name : UInt8*, name_length : Int16) : Int16
     {% if !flag?(:docs) %}
-    C.SQLSetCursorName(statement_handle, cursor_name, name_length)
+    Win32cr::LibCBridge.call C.SQLSetCursorName(statement_handle, cursor_name, name_length), "odbc32.dll"
     {% end %}
   end
 
   def sQLSetDescField(descriptor_handle : Void*, rec_number : Int16, field_identifier : Int16, value : Void*, buffer_length : Int32) : Int16
     {% if !flag?(:docs) %}
-    C.SQLSetDescField(descriptor_handle, rec_number, field_identifier, value, buffer_length)
+    Win32cr::LibCBridge.call C.SQLSetDescField(descriptor_handle, rec_number, field_identifier, value, buffer_length), "odbc32.dll"
     {% end %}
   end
 
 {% if flag?(:i386) %}
   def sQLSetDescRec(descriptor_handle : Void*, rec_number : Int16, type__ : Int16, sub_type : Int16, length : Int32, precision : Int16, scale : Int16, data : Void*, string_length : Int32*, indicator : Int32*) : Int16
     {% if !flag?(:docs) %}
-    C.SQLSetDescRec(descriptor_handle, rec_number, type__, sub_type, length, precision, scale, data, string_length, indicator)
+    Win32cr::LibCBridge.call C.SQLSetDescRec(descriptor_handle, rec_number, type__, sub_type, length, precision, scale, data, string_length, indicator), "odbc32.dll"
     {% end %}
   end
 {% end %}
 
   def sQLSetEnvAttr(environment_handle : Void*, attribute : Int32, value : Void*, string_length : Int32) : Int16
     {% if !flag?(:docs) %}
-    C.SQLSetEnvAttr(environment_handle, attribute, value, string_length)
+    Win32cr::LibCBridge.call C.SQLSetEnvAttr(environment_handle, attribute, value, string_length), "odbc32.dll"
     {% end %}
   end
 
 {% if flag?(:i386) %}
   def sQLSetParam(statement_handle : Void*, parameter_number : UInt16, value_type : Int16, parameter_type : Int16, length_precision : UInt32, parameter_scale : Int16, parameter_value : Void*, str_len_or_ind : Int32*) : Int16
     {% if !flag?(:docs) %}
-    C.SQLSetParam(statement_handle, parameter_number, value_type, parameter_type, length_precision, parameter_scale, parameter_value, str_len_or_ind)
+    Win32cr::LibCBridge.call C.SQLSetParam(statement_handle, parameter_number, value_type, parameter_type, length_precision, parameter_scale, parameter_value, str_len_or_ind), "odbc32.dll"
     {% end %}
   end
 {% end %}
 
   def sQLSetStmtAttr(statement_handle : Void*, attribute : Int32, value : Void*, string_length : Int32) : Int16
     {% if !flag?(:docs) %}
-    C.SQLSetStmtAttr(statement_handle, attribute, value, string_length)
+    Win32cr::LibCBridge.call C.SQLSetStmtAttr(statement_handle, attribute, value, string_length), "odbc32.dll"
     {% end %}
   end
 
 {% if flag?(:i386) %}
   def sQLSetStmtOption(statement_handle : Void*, option : UInt16, value : UInt32) : Int16
     {% if !flag?(:docs) %}
-    C.SQLSetStmtOption(statement_handle, option, value)
+    Win32cr::LibCBridge.call C.SQLSetStmtOption(statement_handle, option, value), "odbc32.dll"
     {% end %}
   end
 {% end %}
 
   def sQLSpecialColumns(statement_handle : Void*, identifier_type : UInt16, catalog_name : UInt8*, name_length1 : Int16, schema_name : UInt8*, name_length2 : Int16, table_name : UInt8*, name_length3 : Int16, scope : UInt16, nullable : UInt16) : Int16
     {% if !flag?(:docs) %}
-    C.SQLSpecialColumns(statement_handle, identifier_type, catalog_name, name_length1, schema_name, name_length2, table_name, name_length3, scope, nullable)
+    Win32cr::LibCBridge.call C.SQLSpecialColumns(statement_handle, identifier_type, catalog_name, name_length1, schema_name, name_length2, table_name, name_length3, scope, nullable), "odbc32.dll"
     {% end %}
   end
 
   def sQLStatistics(statement_handle : Void*, catalog_name : UInt8*, name_length1 : Int16, schema_name : UInt8*, name_length2 : Int16, table_name : UInt8*, name_length3 : Int16, unique : UInt16, reserved : UInt16) : Int16
     {% if !flag?(:docs) %}
-    C.SQLStatistics(statement_handle, catalog_name, name_length1, schema_name, name_length2, table_name, name_length3, unique, reserved)
+    Win32cr::LibCBridge.call C.SQLStatistics(statement_handle, catalog_name, name_length1, schema_name, name_length2, table_name, name_length3, unique, reserved), "odbc32.dll"
     {% end %}
   end
 
   def sQLTables(statement_handle : Void*, catalog_name : UInt8*, name_length1 : Int16, schema_name : UInt8*, name_length2 : Int16, table_name : UInt8*, name_length3 : Int16, table_type : UInt8*, name_length4 : Int16) : Int16
     {% if !flag?(:docs) %}
-    C.SQLTables(statement_handle, catalog_name, name_length1, schema_name, name_length2, table_name, name_length3, table_type, name_length4)
+    Win32cr::LibCBridge.call C.SQLTables(statement_handle, catalog_name, name_length1, schema_name, name_length2, table_name, name_length3, table_type, name_length4), "odbc32.dll"
     {% end %}
   end
 
   def sQLTransact(environment_handle : Void*, connection_handle : Void*, completion_type : UInt16) : Int16
     {% if !flag?(:docs) %}
-    C.SQLTransact(environment_handle, connection_handle, completion_type)
+    Win32cr::LibCBridge.call C.SQLTransact(environment_handle, connection_handle, completion_type), "odbc32.dll"
     {% end %}
   end
 
   def bcpBatch(param0 : Void*) : Int32
     {% if !flag?(:docs) %}
-    C.bcp_batch(param0)
+    Win32cr::LibCBridge.call C.bcp_batch(param0), "odbcbcp.dll"
     {% end %}
   end
 
   def bcpBind(param0 : Void*, param1 : UInt8*, param2 : Int32, param3 : Int32, param4 : UInt8*, param5 : Int32, param6 : Int32, param7 : Int32) : Int16
     {% if !flag?(:docs) %}
-    C.bcp_bind(param0, param1, param2, param3, param4, param5, param6, param7)
+    Win32cr::LibCBridge.call C.bcp_bind(param0, param1, param2, param3, param4, param5, param6, param7), "odbcbcp.dll"
     {% end %}
   end
 
   def bcpColfmt(param0 : Void*, param1 : Int32, param2 : UInt8, param3 : Int32, param4 : Int32, param5 : UInt8*, param6 : Int32, param7 : Int32) : Int16
     {% if !flag?(:docs) %}
-    C.bcp_colfmt(param0, param1, param2, param3, param4, param5, param6, param7)
+    Win32cr::LibCBridge.call C.bcp_colfmt(param0, param1, param2, param3, param4, param5, param6, param7), "odbcbcp.dll"
     {% end %}
   end
 
   def bcpCollen(param0 : Void*, param1 : Int32, param2 : Int32) : Int16
     {% if !flag?(:docs) %}
-    C.bcp_collen(param0, param1, param2)
+    Win32cr::LibCBridge.call C.bcp_collen(param0, param1, param2), "odbcbcp.dll"
     {% end %}
   end
 
   def bcpColptr(param0 : Void*, param1 : UInt8*, param2 : Int32) : Int16
     {% if !flag?(:docs) %}
-    C.bcp_colptr(param0, param1, param2)
+    Win32cr::LibCBridge.call C.bcp_colptr(param0, param1, param2), "odbcbcp.dll"
     {% end %}
   end
 
   def bcpColumns(param0 : Void*, param1 : Int32) : Int16
     {% if !flag?(:docs) %}
-    C.bcp_columns(param0, param1)
+    Win32cr::LibCBridge.call C.bcp_columns(param0, param1), "odbcbcp.dll"
     {% end %}
   end
 
   def bcpControl(param0 : Void*, param1 : Int32, param2 : Void*) : Int16
     {% if !flag?(:docs) %}
-    C.bcp_control(param0, param1, param2)
+    Win32cr::LibCBridge.call C.bcp_control(param0, param1, param2), "odbcbcp.dll"
     {% end %}
   end
 
   def bcpDone(param0 : Void*) : Int32
     {% if !flag?(:docs) %}
-    C.bcp_done(param0)
+    Win32cr::LibCBridge.call C.bcp_done(param0), "odbcbcp.dll"
     {% end %}
   end
 
   def bcpExec(param0 : Void*, param1 : Int32*) : Int16
     {% if !flag?(:docs) %}
-    C.bcp_exec(param0, param1)
+    Win32cr::LibCBridge.call C.bcp_exec(param0, param1), "odbcbcp.dll"
     {% end %}
   end
 
   def bcpGetcolfmt(param0 : Void*, param1 : Int32, param2 : Int32, param3 : Void*, param4 : Int32, param5 : Int32*) : Int16
     {% if !flag?(:docs) %}
-    C.bcp_getcolfmt(param0, param1, param2, param3, param4, param5)
+    Win32cr::LibCBridge.call C.bcp_getcolfmt(param0, param1, param2, param3, param4, param5), "odbcbcp.dll"
     {% end %}
   end
 
   def bcpInitA(param0 : Void*, param1 : Win32cr::Foundation::PSTR, param2 : Win32cr::Foundation::PSTR, param3 : Win32cr::Foundation::PSTR, param4 : Int32) : Int16
     {% if !flag?(:docs) %}
-    C.bcp_initA(param0, param1, param2, param3, param4)
+    Win32cr::LibCBridge.call C.bcp_initA(param0, param1, param2, param3, param4), "odbcbcp.dll"
     {% end %}
   end
 
   def bcpInitW(param0 : Void*, param1 : Win32cr::Foundation::PWSTR, param2 : Win32cr::Foundation::PWSTR, param3 : Win32cr::Foundation::PWSTR, param4 : Int32) : Int16
     {% if !flag?(:docs) %}
-    C.bcp_initW(param0, param1, param2, param3, param4)
+    Win32cr::LibCBridge.call C.bcp_initW(param0, param1, param2, param3, param4), "odbcbcp.dll"
     {% end %}
   end
 
   def bcpMoretext(param0 : Void*, param1 : Int32, param2 : UInt8*) : Int16
     {% if !flag?(:docs) %}
-    C.bcp_moretext(param0, param1, param2)
+    Win32cr::LibCBridge.call C.bcp_moretext(param0, param1, param2), "odbcbcp.dll"
     {% end %}
   end
 
   def bcpReadfmtA(param0 : Void*, param1 : Win32cr::Foundation::PSTR) : Int16
     {% if !flag?(:docs) %}
-    C.bcp_readfmtA(param0, param1)
+    Win32cr::LibCBridge.call C.bcp_readfmtA(param0, param1), "odbcbcp.dll"
     {% end %}
   end
 
   def bcpReadfmtW(param0 : Void*, param1 : Win32cr::Foundation::PWSTR) : Int16
     {% if !flag?(:docs) %}
-    C.bcp_readfmtW(param0, param1)
+    Win32cr::LibCBridge.call C.bcp_readfmtW(param0, param1), "odbcbcp.dll"
     {% end %}
   end
 
   def bcpSendrow(param0 : Void*) : Int16
     {% if !flag?(:docs) %}
-    C.bcp_sendrow(param0)
+    Win32cr::LibCBridge.call C.bcp_sendrow(param0), "odbcbcp.dll"
     {% end %}
   end
 
   def bcpSetcolfmt(param0 : Void*, param1 : Int32, param2 : Int32, param3 : Void*, param4 : Int32) : Int16
     {% if !flag?(:docs) %}
-    C.bcp_setcolfmt(param0, param1, param2, param3, param4)
+    Win32cr::LibCBridge.call C.bcp_setcolfmt(param0, param1, param2, param3, param4), "odbcbcp.dll"
     {% end %}
   end
 
   def bcpWritefmtA(param0 : Void*, param1 : Win32cr::Foundation::PSTR) : Int16
     {% if !flag?(:docs) %}
-    C.bcp_writefmtA(param0, param1)
+    Win32cr::LibCBridge.call C.bcp_writefmtA(param0, param1), "odbcbcp.dll"
     {% end %}
   end
 
   def bcpWritefmtW(param0 : Void*, param1 : Win32cr::Foundation::PWSTR) : Int16
     {% if !flag?(:docs) %}
-    C.bcp_writefmtW(param0, param1)
+    Win32cr::LibCBridge.call C.bcp_writefmtW(param0, param1), "odbcbcp.dll"
     {% end %}
   end
 
   def dbprtypeA(param0 : Int32) : Win32cr::Foundation::PSTR
     {% if !flag?(:docs) %}
-    C.dbprtypeA(param0)
+    Win32cr::LibCBridge.call C.dbprtypeA(param0), "odbcbcp.dll"
     {% end %}
   end
 
   def dbprtypeW(param0 : Int32) : Win32cr::Foundation::PWSTR
     {% if !flag?(:docs) %}
-    C.dbprtypeW(param0)
+    Win32cr::LibCBridge.call C.dbprtypeW(param0), "odbcbcp.dll"
     {% end %}
   end
 
   def sQLLinkedServers(param0 : Void*) : Int16
     {% if !flag?(:docs) %}
-    C.SQLLinkedServers(param0)
+    Win32cr::LibCBridge.call C.SQLLinkedServers(param0), "odbcbcp.dll"
     {% end %}
   end
 
   def sQLLinkedCatalogsA(param0 : Void*, param1 : Win32cr::Foundation::PSTR, param2 : Int16) : Int16
     {% if !flag?(:docs) %}
-    C.SQLLinkedCatalogsA(param0, param1, param2)
+    Win32cr::LibCBridge.call C.SQLLinkedCatalogsA(param0, param1, param2), "odbcbcp.dll"
     {% end %}
   end
 
   def sQLLinkedCatalogsW(param0 : Void*, param1 : Win32cr::Foundation::PWSTR, param2 : Int16) : Int16
     {% if !flag?(:docs) %}
-    C.SQLLinkedCatalogsW(param0, param1, param2)
+    Win32cr::LibCBridge.call C.SQLLinkedCatalogsW(param0, param1, param2), "odbcbcp.dll"
     {% end %}
   end
 
   def sQLInitEnumServers(pwchServerName : Win32cr::Foundation::PWSTR, pwchInstanceName : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::HANDLE
     {% if !flag?(:docs) %}
-    C.SQLInitEnumServers(pwchServerName, pwchInstanceName)
+    Win32cr::LibCBridge.call C.SQLInitEnumServers(pwchServerName, pwchInstanceName), "odbcbcp.dll"
     {% end %}
   end
 
   def sQLGetNextEnumeration(hEnumHandle : Win32cr::Foundation::HANDLE, prgEnumData : UInt8*, piEnumLength : Int32*) : Int16
     {% if !flag?(:docs) %}
-    C.SQLGetNextEnumeration(hEnumHandle, prgEnumData, piEnumLength)
+    Win32cr::LibCBridge.call C.SQLGetNextEnumeration(hEnumHandle, prgEnumData, piEnumLength), "odbcbcp.dll"
     {% end %}
   end
 
   def sQLCloseEnumServers(hEnumHandle : Win32cr::Foundation::HANDLE) : Int16
     {% if !flag?(:docs) %}
-    C.SQLCloseEnumServers(hEnumHandle)
+    Win32cr::LibCBridge.call C.SQLCloseEnumServers(hEnumHandle), "odbcbcp.dll"
     {% end %}
   end
 
   def sQLDriverConnect(hdbc : Void*, hwnd : LibC::IntPtrT, szConnStrIn : UInt8*, cchConnStrIn : Int16, szConnStrOut : UInt8*, cchConnStrOutMax : Int16, pcchConnStrOut : Int16*, fDriverCompletion : UInt16) : Int16
     {% if !flag?(:docs) %}
-    C.SQLDriverConnect(hdbc, hwnd, szConnStrIn, cchConnStrIn, szConnStrOut, cchConnStrOutMax, pcchConnStrOut, fDriverCompletion)
+    Win32cr::LibCBridge.call C.SQLDriverConnect(hdbc, hwnd, szConnStrIn, cchConnStrIn, szConnStrOut, cchConnStrOutMax, pcchConnStrOut, fDriverCompletion), "odbc32.dll"
     {% end %}
   end
 
   def sQLBrowseConnect(hdbc : Void*, szConnStrIn : UInt8*, cchConnStrIn : Int16, szConnStrOut : UInt8*, cchConnStrOutMax : Int16, pcchConnStrOut : Int16*) : Int16
     {% if !flag?(:docs) %}
-    C.SQLBrowseConnect(hdbc, szConnStrIn, cchConnStrIn, szConnStrOut, cchConnStrOutMax, pcchConnStrOut)
+    Win32cr::LibCBridge.call C.SQLBrowseConnect(hdbc, szConnStrIn, cchConnStrIn, szConnStrOut, cchConnStrOutMax, pcchConnStrOut), "odbc32.dll"
     {% end %}
   end
 
   def sQLBulkOperations(statement_handle : Void*, operation : Int16) : Int16
     {% if !flag?(:docs) %}
-    C.SQLBulkOperations(statement_handle, operation)
+    Win32cr::LibCBridge.call C.SQLBulkOperations(statement_handle, operation), "odbc32.dll"
     {% end %}
   end
 
 {% if flag?(:i386) %}
   def sQLColAttributes(hstmt : Void*, icol : UInt16, fDescType : UInt16, rgbDesc : Void*, cbDescMax : Int16, pcbDesc : Int16*, pfDesc : Int32*) : Int16
     {% if !flag?(:docs) %}
-    C.SQLColAttributes(hstmt, icol, fDescType, rgbDesc, cbDescMax, pcbDesc, pfDesc)
+    Win32cr::LibCBridge.call C.SQLColAttributes(hstmt, icol, fDescType, rgbDesc, cbDescMax, pcbDesc, pfDesc), "odbc32.dll"
     {% end %}
   end
 {% end %}
 
   def sQLColumnPrivileges(hstmt : Void*, szCatalogName : UInt8*, cchCatalogName : Int16, szSchemaName : UInt8*, cchSchemaName : Int16, szTableName : UInt8*, cchTableName : Int16, szColumnName : UInt8*, cchColumnName : Int16) : Int16
     {% if !flag?(:docs) %}
-    C.SQLColumnPrivileges(hstmt, szCatalogName, cchCatalogName, szSchemaName, cchSchemaName, szTableName, cchTableName, szColumnName, cchColumnName)
+    Win32cr::LibCBridge.call C.SQLColumnPrivileges(hstmt, szCatalogName, cchCatalogName, szSchemaName, cchSchemaName, szTableName, cchTableName, szColumnName, cchColumnName), "odbc32.dll"
     {% end %}
   end
 
 {% if flag?(:i386) %}
   def sQLDescribeParam(hstmt : Void*, ipar : UInt16, pfSqlType : Int16*, pcbParamDef : UInt32*, pibScale : Int16*, pfNullable : Int16*) : Int16
     {% if !flag?(:docs) %}
-    C.SQLDescribeParam(hstmt, ipar, pfSqlType, pcbParamDef, pibScale, pfNullable)
+    Win32cr::LibCBridge.call C.SQLDescribeParam(hstmt, ipar, pfSqlType, pcbParamDef, pibScale, pfNullable), "odbc32.dll"
     {% end %}
   end
 {% end %}
@@ -15021,119 +15022,119 @@ module Win32cr::System::Search
 {% if flag?(:i386) %}
   def sQLExtendedFetch(hstmt : Void*, fFetchType : UInt16, irow : Int32, pcrow : UInt32*, rgfRowStatus : UInt16*) : Int16
     {% if !flag?(:docs) %}
-    C.SQLExtendedFetch(hstmt, fFetchType, irow, pcrow, rgfRowStatus)
+    Win32cr::LibCBridge.call C.SQLExtendedFetch(hstmt, fFetchType, irow, pcrow, rgfRowStatus), "odbc32.dll"
     {% end %}
   end
 {% end %}
 
   def sQLForeignKeys(hstmt : Void*, szPkCatalogName : UInt8*, cchPkCatalogName : Int16, szPkSchemaName : UInt8*, cchPkSchemaName : Int16, szPkTableName : UInt8*, cchPkTableName : Int16, szFkCatalogName : UInt8*, cchFkCatalogName : Int16, szFkSchemaName : UInt8*, cchFkSchemaName : Int16, szFkTableName : UInt8*, cchFkTableName : Int16) : Int16
     {% if !flag?(:docs) %}
-    C.SQLForeignKeys(hstmt, szPkCatalogName, cchPkCatalogName, szPkSchemaName, cchPkSchemaName, szPkTableName, cchPkTableName, szFkCatalogName, cchFkCatalogName, szFkSchemaName, cchFkSchemaName, szFkTableName, cchFkTableName)
+    Win32cr::LibCBridge.call C.SQLForeignKeys(hstmt, szPkCatalogName, cchPkCatalogName, szPkSchemaName, cchPkSchemaName, szPkTableName, cchPkTableName, szFkCatalogName, cchFkCatalogName, szFkSchemaName, cchFkSchemaName, szFkTableName, cchFkTableName), "odbc32.dll"
     {% end %}
   end
 
   def sQLMoreResults(hstmt : Void*) : Int16
     {% if !flag?(:docs) %}
-    C.SQLMoreResults(hstmt)
+    Win32cr::LibCBridge.call C.SQLMoreResults(hstmt), "odbc32.dll"
     {% end %}
   end
 
   def sQLNativeSql(hdbc : Void*, szSqlStrIn : UInt8*, cchSqlStrIn : Int32, szSqlStr : UInt8*, cchSqlStrMax : Int32, pcbSqlStr : Int32*) : Int16
     {% if !flag?(:docs) %}
-    C.SQLNativeSql(hdbc, szSqlStrIn, cchSqlStrIn, szSqlStr, cchSqlStrMax, pcbSqlStr)
+    Win32cr::LibCBridge.call C.SQLNativeSql(hdbc, szSqlStrIn, cchSqlStrIn, szSqlStr, cchSqlStrMax, pcbSqlStr), "odbc32.dll"
     {% end %}
   end
 
   def sQLNumParams(hstmt : Void*, pcpar : Int16*) : Int16
     {% if !flag?(:docs) %}
-    C.SQLNumParams(hstmt, pcpar)
+    Win32cr::LibCBridge.call C.SQLNumParams(hstmt, pcpar), "odbc32.dll"
     {% end %}
   end
 
 {% if flag?(:i386) %}
   def sQLParamOptions(hstmt : Void*, crow : UInt32, pirow : UInt32*) : Int16
     {% if !flag?(:docs) %}
-    C.SQLParamOptions(hstmt, crow, pirow)
+    Win32cr::LibCBridge.call C.SQLParamOptions(hstmt, crow, pirow), "odbc32.dll"
     {% end %}
   end
 {% end %}
 
   def sQLPrimaryKeys(hstmt : Void*, szCatalogName : UInt8*, cchCatalogName : Int16, szSchemaName : UInt8*, cchSchemaName : Int16, szTableName : UInt8*, cchTableName : Int16) : Int16
     {% if !flag?(:docs) %}
-    C.SQLPrimaryKeys(hstmt, szCatalogName, cchCatalogName, szSchemaName, cchSchemaName, szTableName, cchTableName)
+    Win32cr::LibCBridge.call C.SQLPrimaryKeys(hstmt, szCatalogName, cchCatalogName, szSchemaName, cchSchemaName, szTableName, cchTableName), "odbc32.dll"
     {% end %}
   end
 
   def sQLProcedureColumns(hstmt : Void*, szCatalogName : UInt8*, cchCatalogName : Int16, szSchemaName : UInt8*, cchSchemaName : Int16, szProcName : UInt8*, cchProcName : Int16, szColumnName : UInt8*, cchColumnName : Int16) : Int16
     {% if !flag?(:docs) %}
-    C.SQLProcedureColumns(hstmt, szCatalogName, cchCatalogName, szSchemaName, cchSchemaName, szProcName, cchProcName, szColumnName, cchColumnName)
+    Win32cr::LibCBridge.call C.SQLProcedureColumns(hstmt, szCatalogName, cchCatalogName, szSchemaName, cchSchemaName, szProcName, cchProcName, szColumnName, cchColumnName), "odbc32.dll"
     {% end %}
   end
 
   def sQLProcedures(hstmt : Void*, szCatalogName : UInt8*, cchCatalogName : Int16, szSchemaName : UInt8*, cchSchemaName : Int16, szProcName : UInt8*, cchProcName : Int16) : Int16
     {% if !flag?(:docs) %}
-    C.SQLProcedures(hstmt, szCatalogName, cchCatalogName, szSchemaName, cchSchemaName, szProcName, cchProcName)
+    Win32cr::LibCBridge.call C.SQLProcedures(hstmt, szCatalogName, cchCatalogName, szSchemaName, cchSchemaName, szProcName, cchProcName), "odbc32.dll"
     {% end %}
   end
 
 {% if flag?(:i386) %}
   def sQLSetPos(hstmt : Void*, irow : UInt16, fOption : UInt16, fLock : UInt16) : Int16
     {% if !flag?(:docs) %}
-    C.SQLSetPos(hstmt, irow, fOption, fLock)
+    Win32cr::LibCBridge.call C.SQLSetPos(hstmt, irow, fOption, fLock), "odbc32.dll"
     {% end %}
   end
 {% end %}
 
   def sQLTablePrivileges(hstmt : Void*, szCatalogName : UInt8*, cchCatalogName : Int16, szSchemaName : UInt8*, cchSchemaName : Int16, szTableName : UInt8*, cchTableName : Int16) : Int16
     {% if !flag?(:docs) %}
-    C.SQLTablePrivileges(hstmt, szCatalogName, cchCatalogName, szSchemaName, cchSchemaName, szTableName, cchTableName)
+    Win32cr::LibCBridge.call C.SQLTablePrivileges(hstmt, szCatalogName, cchCatalogName, szSchemaName, cchSchemaName, szTableName, cchTableName), "odbc32.dll"
     {% end %}
   end
 
   def sQLDrivers(henv : Void*, fDirection : UInt16, szDriverDesc : UInt8*, cchDriverDescMax : Int16, pcchDriverDesc : Int16*, szDriverAttributes : UInt8*, cchDrvrAttrMax : Int16, pcchDrvrAttr : Int16*) : Int16
     {% if !flag?(:docs) %}
-    C.SQLDrivers(henv, fDirection, szDriverDesc, cchDriverDescMax, pcchDriverDesc, szDriverAttributes, cchDrvrAttrMax, pcchDrvrAttr)
+    Win32cr::LibCBridge.call C.SQLDrivers(henv, fDirection, szDriverDesc, cchDriverDescMax, pcchDriverDesc, szDriverAttributes, cchDrvrAttrMax, pcchDrvrAttr), "odbc32.dll"
     {% end %}
   end
 
 {% if flag?(:i386) %}
   def sQLBindParameter(hstmt : Void*, ipar : UInt16, fParamType : Int16, fCType : Int16, fSqlType : Int16, cbColDef : UInt32, ibScale : Int16, rgbValue : Void*, cbValueMax : Int32, pcbValue : Int32*) : Int16
     {% if !flag?(:docs) %}
-    C.SQLBindParameter(hstmt, ipar, fParamType, fCType, fSqlType, cbColDef, ibScale, rgbValue, cbValueMax, pcbValue)
+    Win32cr::LibCBridge.call C.SQLBindParameter(hstmt, ipar, fParamType, fCType, fSqlType, cbColDef, ibScale, rgbValue, cbValueMax, pcbValue), "odbc32.dll"
     {% end %}
   end
 {% end %}
 
   def sQLAllocHandleStd(fHandleType : Int16, hInput : Void*, phOutput : Void**) : Int16
     {% if !flag?(:docs) %}
-    C.SQLAllocHandleStd(fHandleType, hInput, phOutput)
+    Win32cr::LibCBridge.call C.SQLAllocHandleStd(fHandleType, hInput, phOutput), "odbc32.dll"
     {% end %}
   end
 
 {% if flag?(:i386) %}
   def sQLSetScrollOptions(hstmt : Void*, fConcurrency : UInt16, crowKeyset : Int32, crowRowset : UInt16) : Int16
     {% if !flag?(:docs) %}
-    C.SQLSetScrollOptions(hstmt, fConcurrency, crowKeyset, crowRowset)
+    Win32cr::LibCBridge.call C.SQLSetScrollOptions(hstmt, fConcurrency, crowKeyset, crowRowset), "odbc32.dll"
     {% end %}
   end
 {% end %}
 
   def oDBCSetTryWaitValue(dwValue : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.ODBCSetTryWaitValue(dwValue)
+    Win32cr::LibCBridge.call C.ODBCSetTryWaitValue(dwValue), "odbc32.dll"
     {% end %}
   end
 
   def oDBCGetTryWaitValue : UInt32
     {% if !flag?(:docs) %}
-    C.ODBCGetTryWaitValue
+    Win32cr::LibCBridge.call C.ODBCGetTryWaitValue, "odbc32.dll"
     {% end %}
   end
 
 {% if flag?(:i386) %}
   def sQLColAttributeW(hstmt : Void*, iCol : UInt16, iField : UInt16, pCharAttr : Void*, cbDescMax : Int16, pcbCharAttr : Int16*, pNumAttr : Void*) : Int16
     {% if !flag?(:docs) %}
-    C.SQLColAttributeW(hstmt, iCol, iField, pCharAttr, cbDescMax, pcbCharAttr, pNumAttr)
+    Win32cr::LibCBridge.call C.SQLColAttributeW(hstmt, iCol, iField, pCharAttr, cbDescMax, pcbCharAttr, pNumAttr), "odbc32.dll"
     {% end %}
   end
 {% end %}
@@ -15141,231 +15142,231 @@ module Win32cr::System::Search
 {% if flag?(:i386) %}
   def sQLColAttributesW(hstmt : Void*, icol : UInt16, fDescType : UInt16, rgbDesc : Void*, cbDescMax : Int16, pcbDesc : Int16*, pfDesc : Int32*) : Int16
     {% if !flag?(:docs) %}
-    C.SQLColAttributesW(hstmt, icol, fDescType, rgbDesc, cbDescMax, pcbDesc, pfDesc)
+    Win32cr::LibCBridge.call C.SQLColAttributesW(hstmt, icol, fDescType, rgbDesc, cbDescMax, pcbDesc, pfDesc), "odbc32.dll"
     {% end %}
   end
 {% end %}
 
   def sQLConnectW(hdbc : Void*, szDSN : UInt16*, cchDSN : Int16, szUID : UInt16*, cchUID : Int16, szAuthStr : UInt16*, cchAuthStr : Int16) : Int16
     {% if !flag?(:docs) %}
-    C.SQLConnectW(hdbc, szDSN, cchDSN, szUID, cchUID, szAuthStr, cchAuthStr)
+    Win32cr::LibCBridge.call C.SQLConnectW(hdbc, szDSN, cchDSN, szUID, cchUID, szAuthStr, cchAuthStr), "odbc32.dll"
     {% end %}
   end
 
 {% if flag?(:i386) %}
   def sQLDescribeColW(hstmt : Void*, icol : UInt16, szColName : UInt16*, cchColNameMax : Int16, pcchColName : Int16*, pfSqlType : Int16*, pcbColDef : UInt32*, pibScale : Int16*, pfNullable : Int16*) : Int16
     {% if !flag?(:docs) %}
-    C.SQLDescribeColW(hstmt, icol, szColName, cchColNameMax, pcchColName, pfSqlType, pcbColDef, pibScale, pfNullable)
+    Win32cr::LibCBridge.call C.SQLDescribeColW(hstmt, icol, szColName, cchColNameMax, pcchColName, pfSqlType, pcbColDef, pibScale, pfNullable), "odbc32.dll"
     {% end %}
   end
 {% end %}
 
   def sQLErrorW(henv : Void*, hdbc : Void*, hstmt : Void*, wszSqlState : UInt16*, pfNativeError : Int32*, wszErrorMsg : UInt16*, cchErrorMsgMax : Int16, pcchErrorMsg : Int16*) : Int16
     {% if !flag?(:docs) %}
-    C.SQLErrorW(henv, hdbc, hstmt, wszSqlState, pfNativeError, wszErrorMsg, cchErrorMsgMax, pcchErrorMsg)
+    Win32cr::LibCBridge.call C.SQLErrorW(henv, hdbc, hstmt, wszSqlState, pfNativeError, wszErrorMsg, cchErrorMsgMax, pcchErrorMsg), "odbc32.dll"
     {% end %}
   end
 
   def sQLExecDirectW(hstmt : Void*, szSqlStr : UInt16*, text_length : Int32) : Int16
     {% if !flag?(:docs) %}
-    C.SQLExecDirectW(hstmt, szSqlStr, text_length)
+    Win32cr::LibCBridge.call C.SQLExecDirectW(hstmt, szSqlStr, text_length), "odbc32.dll"
     {% end %}
   end
 
   def sQLGetConnectAttrW(hdbc : Void*, fAttribute : Int32, rgbValue : Void*, cbValueMax : Int32, pcbValue : Int32*) : Int16
     {% if !flag?(:docs) %}
-    C.SQLGetConnectAttrW(hdbc, fAttribute, rgbValue, cbValueMax, pcbValue)
+    Win32cr::LibCBridge.call C.SQLGetConnectAttrW(hdbc, fAttribute, rgbValue, cbValueMax, pcbValue), "odbc32.dll"
     {% end %}
   end
 
   def sQLGetCursorNameW(hstmt : Void*, szCursor : UInt16*, cchCursorMax : Int16, pcchCursor : Int16*) : Int16
     {% if !flag?(:docs) %}
-    C.SQLGetCursorNameW(hstmt, szCursor, cchCursorMax, pcchCursor)
+    Win32cr::LibCBridge.call C.SQLGetCursorNameW(hstmt, szCursor, cchCursorMax, pcchCursor), "odbc32.dll"
     {% end %}
   end
 
   def sQLSetDescFieldW(descriptor_handle : Void*, rec_number : Int16, field_identifier : Int16, value : Void*, buffer_length : Int32) : Int16
     {% if !flag?(:docs) %}
-    C.SQLSetDescFieldW(descriptor_handle, rec_number, field_identifier, value, buffer_length)
+    Win32cr::LibCBridge.call C.SQLSetDescFieldW(descriptor_handle, rec_number, field_identifier, value, buffer_length), "odbc32.dll"
     {% end %}
   end
 
   def sQLGetDescFieldW(hdesc : Void*, iRecord : Int16, iField : Int16, rgbValue : Void*, cbBufferLength : Int32, string_length : Int32*) : Int16
     {% if !flag?(:docs) %}
-    C.SQLGetDescFieldW(hdesc, iRecord, iField, rgbValue, cbBufferLength, string_length)
+    Win32cr::LibCBridge.call C.SQLGetDescFieldW(hdesc, iRecord, iField, rgbValue, cbBufferLength, string_length), "odbc32.dll"
     {% end %}
   end
 
 {% if flag?(:i386) %}
   def sQLGetDescRecW(hdesc : Void*, iRecord : Int16, szName : UInt16*, cchNameMax : Int16, pcchName : Int16*, pfType : Int16*, pfSubType : Int16*, pLength : Int32*, pPrecision : Int16*, pScale : Int16*, pNullable : Int16*) : Int16
     {% if !flag?(:docs) %}
-    C.SQLGetDescRecW(hdesc, iRecord, szName, cchNameMax, pcchName, pfType, pfSubType, pLength, pPrecision, pScale, pNullable)
+    Win32cr::LibCBridge.call C.SQLGetDescRecW(hdesc, iRecord, szName, cchNameMax, pcchName, pfType, pfSubType, pLength, pPrecision, pScale, pNullable), "odbc32.dll"
     {% end %}
   end
 {% end %}
 
   def sQLGetDiagFieldW(fHandleType : Int16, handle : Void*, iRecord : Int16, fDiagField : Int16, rgbDiagInfo : Void*, cbBufferLength : Int16, pcbStringLength : Int16*) : Int16
     {% if !flag?(:docs) %}
-    C.SQLGetDiagFieldW(fHandleType, handle, iRecord, fDiagField, rgbDiagInfo, cbBufferLength, pcbStringLength)
+    Win32cr::LibCBridge.call C.SQLGetDiagFieldW(fHandleType, handle, iRecord, fDiagField, rgbDiagInfo, cbBufferLength, pcbStringLength), "odbc32.dll"
     {% end %}
   end
 
   def sQLGetDiagRecW(fHandleType : Int16, handle : Void*, iRecord : Int16, szSqlState : UInt16*, pfNativeError : Int32*, szErrorMsg : UInt16*, cchErrorMsgMax : Int16, pcchErrorMsg : Int16*) : Int16
     {% if !flag?(:docs) %}
-    C.SQLGetDiagRecW(fHandleType, handle, iRecord, szSqlState, pfNativeError, szErrorMsg, cchErrorMsgMax, pcchErrorMsg)
+    Win32cr::LibCBridge.call C.SQLGetDiagRecW(fHandleType, handle, iRecord, szSqlState, pfNativeError, szErrorMsg, cchErrorMsgMax, pcchErrorMsg), "odbc32.dll"
     {% end %}
   end
 
   def sQLPrepareW(hstmt : Void*, szSqlStr : UInt16*, cchSqlStr : Int32) : Int16
     {% if !flag?(:docs) %}
-    C.SQLPrepareW(hstmt, szSqlStr, cchSqlStr)
+    Win32cr::LibCBridge.call C.SQLPrepareW(hstmt, szSqlStr, cchSqlStr), "odbc32.dll"
     {% end %}
   end
 
   def sQLSetConnectAttrW(hdbc : Void*, fAttribute : Int32, rgbValue : Void*, cbValue : Int32) : Int16
     {% if !flag?(:docs) %}
-    C.SQLSetConnectAttrW(hdbc, fAttribute, rgbValue, cbValue)
+    Win32cr::LibCBridge.call C.SQLSetConnectAttrW(hdbc, fAttribute, rgbValue, cbValue), "odbc32.dll"
     {% end %}
   end
 
   def sQLSetCursorNameW(hstmt : Void*, szCursor : UInt16*, cchCursor : Int16) : Int16
     {% if !flag?(:docs) %}
-    C.SQLSetCursorNameW(hstmt, szCursor, cchCursor)
+    Win32cr::LibCBridge.call C.SQLSetCursorNameW(hstmt, szCursor, cchCursor), "odbc32.dll"
     {% end %}
   end
 
   def sQLColumnsW(hstmt : Void*, szCatalogName : UInt16*, cchCatalogName : Int16, szSchemaName : UInt16*, cchSchemaName : Int16, szTableName : UInt16*, cchTableName : Int16, szColumnName : UInt16*, cchColumnName : Int16) : Int16
     {% if !flag?(:docs) %}
-    C.SQLColumnsW(hstmt, szCatalogName, cchCatalogName, szSchemaName, cchSchemaName, szTableName, cchTableName, szColumnName, cchColumnName)
+    Win32cr::LibCBridge.call C.SQLColumnsW(hstmt, szCatalogName, cchCatalogName, szSchemaName, cchSchemaName, szTableName, cchTableName, szColumnName, cchColumnName), "odbc32.dll"
     {% end %}
   end
 
   def sQLGetConnectOptionW(hdbc : Void*, fOption : UInt16, pvParam : Void*) : Int16
     {% if !flag?(:docs) %}
-    C.SQLGetConnectOptionW(hdbc, fOption, pvParam)
+    Win32cr::LibCBridge.call C.SQLGetConnectOptionW(hdbc, fOption, pvParam), "odbc32.dll"
     {% end %}
   end
 
   def sQLGetInfoW(hdbc : Void*, fInfoType : UInt16, rgbInfoValue : Void*, cbInfoValueMax : Int16, pcbInfoValue : Int16*) : Int16
     {% if !flag?(:docs) %}
-    C.SQLGetInfoW(hdbc, fInfoType, rgbInfoValue, cbInfoValueMax, pcbInfoValue)
+    Win32cr::LibCBridge.call C.SQLGetInfoW(hdbc, fInfoType, rgbInfoValue, cbInfoValueMax, pcbInfoValue), "odbc32.dll"
     {% end %}
   end
 
   def sQLGetTypeInfoW(statement_handle : Void*, data_type : Int16) : Int16
     {% if !flag?(:docs) %}
-    C.SQLGetTypeInfoW(statement_handle, data_type)
+    Win32cr::LibCBridge.call C.SQLGetTypeInfoW(statement_handle, data_type), "odbc32.dll"
     {% end %}
   end
 
 {% if flag?(:i386) %}
   def sQLSetConnectOptionW(hdbc : Void*, fOption : UInt16, vParam : UInt32) : Int16
     {% if !flag?(:docs) %}
-    C.SQLSetConnectOptionW(hdbc, fOption, vParam)
+    Win32cr::LibCBridge.call C.SQLSetConnectOptionW(hdbc, fOption, vParam), "odbc32.dll"
     {% end %}
   end
 {% end %}
 
   def sQLSpecialColumnsW(hstmt : Void*, fColType : UInt16, szCatalogName : UInt16*, cchCatalogName : Int16, szSchemaName : UInt16*, cchSchemaName : Int16, szTableName : UInt16*, cchTableName : Int16, fScope : UInt16, fNullable : UInt16) : Int16
     {% if !flag?(:docs) %}
-    C.SQLSpecialColumnsW(hstmt, fColType, szCatalogName, cchCatalogName, szSchemaName, cchSchemaName, szTableName, cchTableName, fScope, fNullable)
+    Win32cr::LibCBridge.call C.SQLSpecialColumnsW(hstmt, fColType, szCatalogName, cchCatalogName, szSchemaName, cchSchemaName, szTableName, cchTableName, fScope, fNullable), "odbc32.dll"
     {% end %}
   end
 
   def sQLStatisticsW(hstmt : Void*, szCatalogName : UInt16*, cchCatalogName : Int16, szSchemaName : UInt16*, cchSchemaName : Int16, szTableName : UInt16*, cchTableName : Int16, fUnique : UInt16, fAccuracy : UInt16) : Int16
     {% if !flag?(:docs) %}
-    C.SQLStatisticsW(hstmt, szCatalogName, cchCatalogName, szSchemaName, cchSchemaName, szTableName, cchTableName, fUnique, fAccuracy)
+    Win32cr::LibCBridge.call C.SQLStatisticsW(hstmt, szCatalogName, cchCatalogName, szSchemaName, cchSchemaName, szTableName, cchTableName, fUnique, fAccuracy), "odbc32.dll"
     {% end %}
   end
 
   def sQLTablesW(hstmt : Void*, szCatalogName : UInt16*, cchCatalogName : Int16, szSchemaName : UInt16*, cchSchemaName : Int16, szTableName : UInt16*, cchTableName : Int16, szTableType : UInt16*, cchTableType : Int16) : Int16
     {% if !flag?(:docs) %}
-    C.SQLTablesW(hstmt, szCatalogName, cchCatalogName, szSchemaName, cchSchemaName, szTableName, cchTableName, szTableType, cchTableType)
+    Win32cr::LibCBridge.call C.SQLTablesW(hstmt, szCatalogName, cchCatalogName, szSchemaName, cchSchemaName, szTableName, cchTableName, szTableType, cchTableType), "odbc32.dll"
     {% end %}
   end
 
   def sQLDataSourcesW(henv : Void*, fDirection : UInt16, szDSN : UInt16*, cchDSNMax : Int16, pcchDSN : Int16*, wszDescription : UInt16*, cchDescriptionMax : Int16, pcchDescription : Int16*) : Int16
     {% if !flag?(:docs) %}
-    C.SQLDataSourcesW(henv, fDirection, szDSN, cchDSNMax, pcchDSN, wszDescription, cchDescriptionMax, pcchDescription)
+    Win32cr::LibCBridge.call C.SQLDataSourcesW(henv, fDirection, szDSN, cchDSNMax, pcchDSN, wszDescription, cchDescriptionMax, pcchDescription), "odbc32.dll"
     {% end %}
   end
 
   def sQLDriverConnectW(hdbc : Void*, hwnd : LibC::IntPtrT, szConnStrIn : UInt16*, cchConnStrIn : Int16, szConnStrOut : UInt16*, cchConnStrOutMax : Int16, pcchConnStrOut : Int16*, fDriverCompletion : UInt16) : Int16
     {% if !flag?(:docs) %}
-    C.SQLDriverConnectW(hdbc, hwnd, szConnStrIn, cchConnStrIn, szConnStrOut, cchConnStrOutMax, pcchConnStrOut, fDriverCompletion)
+    Win32cr::LibCBridge.call C.SQLDriverConnectW(hdbc, hwnd, szConnStrIn, cchConnStrIn, szConnStrOut, cchConnStrOutMax, pcchConnStrOut, fDriverCompletion), "odbc32.dll"
     {% end %}
   end
 
   def sQLBrowseConnectW(hdbc : Void*, szConnStrIn : UInt16*, cchConnStrIn : Int16, szConnStrOut : UInt16*, cchConnStrOutMax : Int16, pcchConnStrOut : Int16*) : Int16
     {% if !flag?(:docs) %}
-    C.SQLBrowseConnectW(hdbc, szConnStrIn, cchConnStrIn, szConnStrOut, cchConnStrOutMax, pcchConnStrOut)
+    Win32cr::LibCBridge.call C.SQLBrowseConnectW(hdbc, szConnStrIn, cchConnStrIn, szConnStrOut, cchConnStrOutMax, pcchConnStrOut), "odbc32.dll"
     {% end %}
   end
 
   def sQLColumnPrivilegesW(hstmt : Void*, szCatalogName : UInt16*, cchCatalogName : Int16, szSchemaName : UInt16*, cchSchemaName : Int16, szTableName : UInt16*, cchTableName : Int16, szColumnName : UInt16*, cchColumnName : Int16) : Int16
     {% if !flag?(:docs) %}
-    C.SQLColumnPrivilegesW(hstmt, szCatalogName, cchCatalogName, szSchemaName, cchSchemaName, szTableName, cchTableName, szColumnName, cchColumnName)
+    Win32cr::LibCBridge.call C.SQLColumnPrivilegesW(hstmt, szCatalogName, cchCatalogName, szSchemaName, cchSchemaName, szTableName, cchTableName, szColumnName, cchColumnName), "odbc32.dll"
     {% end %}
   end
 
   def sQLGetStmtAttrW(hstmt : Void*, fAttribute : Int32, rgbValue : Void*, cbValueMax : Int32, pcbValue : Int32*) : Int16
     {% if !flag?(:docs) %}
-    C.SQLGetStmtAttrW(hstmt, fAttribute, rgbValue, cbValueMax, pcbValue)
+    Win32cr::LibCBridge.call C.SQLGetStmtAttrW(hstmt, fAttribute, rgbValue, cbValueMax, pcbValue), "odbc32.dll"
     {% end %}
   end
 
   def sQLSetStmtAttrW(hstmt : Void*, fAttribute : Int32, rgbValue : Void*, cbValueMax : Int32) : Int16
     {% if !flag?(:docs) %}
-    C.SQLSetStmtAttrW(hstmt, fAttribute, rgbValue, cbValueMax)
+    Win32cr::LibCBridge.call C.SQLSetStmtAttrW(hstmt, fAttribute, rgbValue, cbValueMax), "odbc32.dll"
     {% end %}
   end
 
   def sQLForeignKeysW(hstmt : Void*, szPkCatalogName : UInt16*, cchPkCatalogName : Int16, szPkSchemaName : UInt16*, cchPkSchemaName : Int16, szPkTableName : UInt16*, cchPkTableName : Int16, szFkCatalogName : UInt16*, cchFkCatalogName : Int16, szFkSchemaName : UInt16*, cchFkSchemaName : Int16, szFkTableName : UInt16*, cchFkTableName : Int16) : Int16
     {% if !flag?(:docs) %}
-    C.SQLForeignKeysW(hstmt, szPkCatalogName, cchPkCatalogName, szPkSchemaName, cchPkSchemaName, szPkTableName, cchPkTableName, szFkCatalogName, cchFkCatalogName, szFkSchemaName, cchFkSchemaName, szFkTableName, cchFkTableName)
+    Win32cr::LibCBridge.call C.SQLForeignKeysW(hstmt, szPkCatalogName, cchPkCatalogName, szPkSchemaName, cchPkSchemaName, szPkTableName, cchPkTableName, szFkCatalogName, cchFkCatalogName, szFkSchemaName, cchFkSchemaName, szFkTableName, cchFkTableName), "odbc32.dll"
     {% end %}
   end
 
   def sQLNativeSqlW(hdbc : Void*, szSqlStrIn : UInt16*, cchSqlStrIn : Int32, szSqlStr : UInt16*, cchSqlStrMax : Int32, pcchSqlStr : Int32*) : Int16
     {% if !flag?(:docs) %}
-    C.SQLNativeSqlW(hdbc, szSqlStrIn, cchSqlStrIn, szSqlStr, cchSqlStrMax, pcchSqlStr)
+    Win32cr::LibCBridge.call C.SQLNativeSqlW(hdbc, szSqlStrIn, cchSqlStrIn, szSqlStr, cchSqlStrMax, pcchSqlStr), "odbc32.dll"
     {% end %}
   end
 
   def sQLPrimaryKeysW(hstmt : Void*, szCatalogName : UInt16*, cchCatalogName : Int16, szSchemaName : UInt16*, cchSchemaName : Int16, szTableName : UInt16*, cchTableName : Int16) : Int16
     {% if !flag?(:docs) %}
-    C.SQLPrimaryKeysW(hstmt, szCatalogName, cchCatalogName, szSchemaName, cchSchemaName, szTableName, cchTableName)
+    Win32cr::LibCBridge.call C.SQLPrimaryKeysW(hstmt, szCatalogName, cchCatalogName, szSchemaName, cchSchemaName, szTableName, cchTableName), "odbc32.dll"
     {% end %}
   end
 
   def sQLProcedureColumnsW(hstmt : Void*, szCatalogName : UInt16*, cchCatalogName : Int16, szSchemaName : UInt16*, cchSchemaName : Int16, szProcName : UInt16*, cchProcName : Int16, szColumnName : UInt16*, cchColumnName : Int16) : Int16
     {% if !flag?(:docs) %}
-    C.SQLProcedureColumnsW(hstmt, szCatalogName, cchCatalogName, szSchemaName, cchSchemaName, szProcName, cchProcName, szColumnName, cchColumnName)
+    Win32cr::LibCBridge.call C.SQLProcedureColumnsW(hstmt, szCatalogName, cchCatalogName, szSchemaName, cchSchemaName, szProcName, cchProcName, szColumnName, cchColumnName), "odbc32.dll"
     {% end %}
   end
 
   def sQLProceduresW(hstmt : Void*, szCatalogName : UInt16*, cchCatalogName : Int16, szSchemaName : UInt16*, cchSchemaName : Int16, szProcName : UInt16*, cchProcName : Int16) : Int16
     {% if !flag?(:docs) %}
-    C.SQLProceduresW(hstmt, szCatalogName, cchCatalogName, szSchemaName, cchSchemaName, szProcName, cchProcName)
+    Win32cr::LibCBridge.call C.SQLProceduresW(hstmt, szCatalogName, cchCatalogName, szSchemaName, cchSchemaName, szProcName, cchProcName), "odbc32.dll"
     {% end %}
   end
 
   def sQLTablePrivilegesW(hstmt : Void*, szCatalogName : UInt16*, cchCatalogName : Int16, szSchemaName : UInt16*, cchSchemaName : Int16, szTableName : UInt16*, cchTableName : Int16) : Int16
     {% if !flag?(:docs) %}
-    C.SQLTablePrivilegesW(hstmt, szCatalogName, cchCatalogName, szSchemaName, cchSchemaName, szTableName, cchTableName)
+    Win32cr::LibCBridge.call C.SQLTablePrivilegesW(hstmt, szCatalogName, cchCatalogName, szSchemaName, cchSchemaName, szTableName, cchTableName), "odbc32.dll"
     {% end %}
   end
 
   def sQLDriversW(henv : Void*, fDirection : UInt16, szDriverDesc : UInt16*, cchDriverDescMax : Int16, pcchDriverDesc : Int16*, szDriverAttributes : UInt16*, cchDrvrAttrMax : Int16, pcchDrvrAttr : Int16*) : Int16
     {% if !flag?(:docs) %}
-    C.SQLDriversW(henv, fDirection, szDriverDesc, cchDriverDescMax, pcchDriverDesc, szDriverAttributes, cchDrvrAttrMax, pcchDrvrAttr)
+    Win32cr::LibCBridge.call C.SQLDriversW(henv, fDirection, szDriverDesc, cchDriverDescMax, pcchDriverDesc, szDriverAttributes, cchDrvrAttrMax, pcchDrvrAttr), "odbc32.dll"
     {% end %}
   end
 
 {% if flag?(:i386) %}
   def sQLColAttributeA(hstmt : Void*, iCol : Int16, iField : Int16, pCharAttr : Void*, cbCharAttrMax : Int16, pcbCharAttr : Int16*, pNumAttr : Void*) : Int16
     {% if !flag?(:docs) %}
-    C.SQLColAttributeA(hstmt, iCol, iField, pCharAttr, cbCharAttrMax, pcbCharAttr, pNumAttr)
+    Win32cr::LibCBridge.call C.SQLColAttributeA(hstmt, iCol, iField, pCharAttr, cbCharAttrMax, pcbCharAttr, pNumAttr), "odbc32.dll"
     {% end %}
   end
 {% end %}
@@ -15373,212 +15374,212 @@ module Win32cr::System::Search
 {% if flag?(:i386) %}
   def sQLColAttributesA(hstmt : Void*, icol : UInt16, fDescType : UInt16, rgbDesc : Void*, cbDescMax : Int16, pcbDesc : Int16*, pfDesc : Int32*) : Int16
     {% if !flag?(:docs) %}
-    C.SQLColAttributesA(hstmt, icol, fDescType, rgbDesc, cbDescMax, pcbDesc, pfDesc)
+    Win32cr::LibCBridge.call C.SQLColAttributesA(hstmt, icol, fDescType, rgbDesc, cbDescMax, pcbDesc, pfDesc), "odbc32.dll"
     {% end %}
   end
 {% end %}
 
   def sQLConnectA(hdbc : Void*, szDSN : UInt8*, cbDSN : Int16, szUID : UInt8*, cbUID : Int16, szAuthStr : UInt8*, cbAuthStr : Int16) : Int16
     {% if !flag?(:docs) %}
-    C.SQLConnectA(hdbc, szDSN, cbDSN, szUID, cbUID, szAuthStr, cbAuthStr)
+    Win32cr::LibCBridge.call C.SQLConnectA(hdbc, szDSN, cbDSN, szUID, cbUID, szAuthStr, cbAuthStr), "odbc32.dll"
     {% end %}
   end
 
 {% if flag?(:i386) %}
   def sQLDescribeColA(hstmt : Void*, icol : UInt16, szColName : UInt8*, cbColNameMax : Int16, pcbColName : Int16*, pfSqlType : Int16*, pcbColDef : UInt32*, pibScale : Int16*, pfNullable : Int16*) : Int16
     {% if !flag?(:docs) %}
-    C.SQLDescribeColA(hstmt, icol, szColName, cbColNameMax, pcbColName, pfSqlType, pcbColDef, pibScale, pfNullable)
+    Win32cr::LibCBridge.call C.SQLDescribeColA(hstmt, icol, szColName, cbColNameMax, pcbColName, pfSqlType, pcbColDef, pibScale, pfNullable), "odbc32.dll"
     {% end %}
   end
 {% end %}
 
   def sQLErrorA(henv : Void*, hdbc : Void*, hstmt : Void*, szSqlState : UInt8*, pfNativeError : Int32*, szErrorMsg : UInt8*, cbErrorMsgMax : Int16, pcbErrorMsg : Int16*) : Int16
     {% if !flag?(:docs) %}
-    C.SQLErrorA(henv, hdbc, hstmt, szSqlState, pfNativeError, szErrorMsg, cbErrorMsgMax, pcbErrorMsg)
+    Win32cr::LibCBridge.call C.SQLErrorA(henv, hdbc, hstmt, szSqlState, pfNativeError, szErrorMsg, cbErrorMsgMax, pcbErrorMsg), "odbc32.dll"
     {% end %}
   end
 
   def sQLExecDirectA(hstmt : Void*, szSqlStr : UInt8*, cbSqlStr : Int32) : Int16
     {% if !flag?(:docs) %}
-    C.SQLExecDirectA(hstmt, szSqlStr, cbSqlStr)
+    Win32cr::LibCBridge.call C.SQLExecDirectA(hstmt, szSqlStr, cbSqlStr), "odbc32.dll"
     {% end %}
   end
 
   def sQLGetConnectAttrA(hdbc : Void*, fAttribute : Int32, rgbValue : Void*, cbValueMax : Int32, pcbValue : Int32*) : Int16
     {% if !flag?(:docs) %}
-    C.SQLGetConnectAttrA(hdbc, fAttribute, rgbValue, cbValueMax, pcbValue)
+    Win32cr::LibCBridge.call C.SQLGetConnectAttrA(hdbc, fAttribute, rgbValue, cbValueMax, pcbValue), "odbc32.dll"
     {% end %}
   end
 
   def sQLGetCursorNameA(hstmt : Void*, szCursor : UInt8*, cbCursorMax : Int16, pcbCursor : Int16*) : Int16
     {% if !flag?(:docs) %}
-    C.SQLGetCursorNameA(hstmt, szCursor, cbCursorMax, pcbCursor)
+    Win32cr::LibCBridge.call C.SQLGetCursorNameA(hstmt, szCursor, cbCursorMax, pcbCursor), "odbc32.dll"
     {% end %}
   end
 
   def sQLGetDescFieldA(hdesc : Void*, iRecord : Int16, iField : Int16, rgbValue : Void*, cbBufferLength : Int32, string_length : Int32*) : Int16
     {% if !flag?(:docs) %}
-    C.SQLGetDescFieldA(hdesc, iRecord, iField, rgbValue, cbBufferLength, string_length)
+    Win32cr::LibCBridge.call C.SQLGetDescFieldA(hdesc, iRecord, iField, rgbValue, cbBufferLength, string_length), "odbc32.dll"
     {% end %}
   end
 
 {% if flag?(:i386) %}
   def sQLGetDescRecA(hdesc : Void*, iRecord : Int16, szName : UInt8*, cbNameMax : Int16, pcbName : Int16*, pfType : Int16*, pfSubType : Int16*, pLength : Int32*, pPrecision : Int16*, pScale : Int16*, pNullable : Int16*) : Int16
     {% if !flag?(:docs) %}
-    C.SQLGetDescRecA(hdesc, iRecord, szName, cbNameMax, pcbName, pfType, pfSubType, pLength, pPrecision, pScale, pNullable)
+    Win32cr::LibCBridge.call C.SQLGetDescRecA(hdesc, iRecord, szName, cbNameMax, pcbName, pfType, pfSubType, pLength, pPrecision, pScale, pNullable), "odbc32.dll"
     {% end %}
   end
 {% end %}
 
   def sQLGetDiagFieldA(fHandleType : Int16, handle : Void*, iRecord : Int16, fDiagField : Int16, rgbDiagInfo : Void*, cbDiagInfoMax : Int16, pcbDiagInfo : Int16*) : Int16
     {% if !flag?(:docs) %}
-    C.SQLGetDiagFieldA(fHandleType, handle, iRecord, fDiagField, rgbDiagInfo, cbDiagInfoMax, pcbDiagInfo)
+    Win32cr::LibCBridge.call C.SQLGetDiagFieldA(fHandleType, handle, iRecord, fDiagField, rgbDiagInfo, cbDiagInfoMax, pcbDiagInfo), "odbc32.dll"
     {% end %}
   end
 
   def sQLGetDiagRecA(fHandleType : Int16, handle : Void*, iRecord : Int16, szSqlState : UInt8*, pfNativeError : Int32*, szErrorMsg : UInt8*, cbErrorMsgMax : Int16, pcbErrorMsg : Int16*) : Int16
     {% if !flag?(:docs) %}
-    C.SQLGetDiagRecA(fHandleType, handle, iRecord, szSqlState, pfNativeError, szErrorMsg, cbErrorMsgMax, pcbErrorMsg)
+    Win32cr::LibCBridge.call C.SQLGetDiagRecA(fHandleType, handle, iRecord, szSqlState, pfNativeError, szErrorMsg, cbErrorMsgMax, pcbErrorMsg), "odbc32.dll"
     {% end %}
   end
 
   def sQLGetStmtAttrA(hstmt : Void*, fAttribute : Int32, rgbValue : Void*, cbValueMax : Int32, pcbValue : Int32*) : Int16
     {% if !flag?(:docs) %}
-    C.SQLGetStmtAttrA(hstmt, fAttribute, rgbValue, cbValueMax, pcbValue)
+    Win32cr::LibCBridge.call C.SQLGetStmtAttrA(hstmt, fAttribute, rgbValue, cbValueMax, pcbValue), "odbc32.dll"
     {% end %}
   end
 
   def sQLGetTypeInfoA(statement_handle : Void*, data_type : Int16) : Int16
     {% if !flag?(:docs) %}
-    C.SQLGetTypeInfoA(statement_handle, data_type)
+    Win32cr::LibCBridge.call C.SQLGetTypeInfoA(statement_handle, data_type), "odbc32.dll"
     {% end %}
   end
 
   def sQLPrepareA(hstmt : Void*, szSqlStr : UInt8*, cbSqlStr : Int32) : Int16
     {% if !flag?(:docs) %}
-    C.SQLPrepareA(hstmt, szSqlStr, cbSqlStr)
+    Win32cr::LibCBridge.call C.SQLPrepareA(hstmt, szSqlStr, cbSqlStr), "odbc32.dll"
     {% end %}
   end
 
   def sQLSetConnectAttrA(hdbc : Void*, fAttribute : Int32, rgbValue : Void*, cbValue : Int32) : Int16
     {% if !flag?(:docs) %}
-    C.SQLSetConnectAttrA(hdbc, fAttribute, rgbValue, cbValue)
+    Win32cr::LibCBridge.call C.SQLSetConnectAttrA(hdbc, fAttribute, rgbValue, cbValue), "odbc32.dll"
     {% end %}
   end
 
   def sQLSetCursorNameA(hstmt : Void*, szCursor : UInt8*, cbCursor : Int16) : Int16
     {% if !flag?(:docs) %}
-    C.SQLSetCursorNameA(hstmt, szCursor, cbCursor)
+    Win32cr::LibCBridge.call C.SQLSetCursorNameA(hstmt, szCursor, cbCursor), "odbc32.dll"
     {% end %}
   end
 
   def sQLColumnsA(hstmt : Void*, szCatalogName : UInt8*, cbCatalogName : Int16, szSchemaName : UInt8*, cbSchemaName : Int16, szTableName : UInt8*, cbTableName : Int16, szColumnName : UInt8*, cbColumnName : Int16) : Int16
     {% if !flag?(:docs) %}
-    C.SQLColumnsA(hstmt, szCatalogName, cbCatalogName, szSchemaName, cbSchemaName, szTableName, cbTableName, szColumnName, cbColumnName)
+    Win32cr::LibCBridge.call C.SQLColumnsA(hstmt, szCatalogName, cbCatalogName, szSchemaName, cbSchemaName, szTableName, cbTableName, szColumnName, cbColumnName), "odbc32.dll"
     {% end %}
   end
 
   def sQLGetConnectOptionA(hdbc : Void*, fOption : UInt16, pvParam : Void*) : Int16
     {% if !flag?(:docs) %}
-    C.SQLGetConnectOptionA(hdbc, fOption, pvParam)
+    Win32cr::LibCBridge.call C.SQLGetConnectOptionA(hdbc, fOption, pvParam), "odbc32.dll"
     {% end %}
   end
 
   def sQLGetInfoA(hdbc : Void*, fInfoType : UInt16, rgbInfoValue : Void*, cbInfoValueMax : Int16, pcbInfoValue : Int16*) : Int16
     {% if !flag?(:docs) %}
-    C.SQLGetInfoA(hdbc, fInfoType, rgbInfoValue, cbInfoValueMax, pcbInfoValue)
+    Win32cr::LibCBridge.call C.SQLGetInfoA(hdbc, fInfoType, rgbInfoValue, cbInfoValueMax, pcbInfoValue), "odbc32.dll"
     {% end %}
   end
 
 {% if flag?(:i386) %}
   def sQLSetConnectOptionA(hdbc : Void*, fOption : UInt16, vParam : UInt32) : Int16
     {% if !flag?(:docs) %}
-    C.SQLSetConnectOptionA(hdbc, fOption, vParam)
+    Win32cr::LibCBridge.call C.SQLSetConnectOptionA(hdbc, fOption, vParam), "odbc32.dll"
     {% end %}
   end
 {% end %}
 
   def sQLSpecialColumnsA(hstmt : Void*, fColType : UInt16, szCatalogName : UInt8*, cbCatalogName : Int16, szSchemaName : UInt8*, cbSchemaName : Int16, szTableName : UInt8*, cbTableName : Int16, fScope : UInt16, fNullable : UInt16) : Int16
     {% if !flag?(:docs) %}
-    C.SQLSpecialColumnsA(hstmt, fColType, szCatalogName, cbCatalogName, szSchemaName, cbSchemaName, szTableName, cbTableName, fScope, fNullable)
+    Win32cr::LibCBridge.call C.SQLSpecialColumnsA(hstmt, fColType, szCatalogName, cbCatalogName, szSchemaName, cbSchemaName, szTableName, cbTableName, fScope, fNullable), "odbc32.dll"
     {% end %}
   end
 
   def sQLStatisticsA(hstmt : Void*, szCatalogName : UInt8*, cbCatalogName : Int16, szSchemaName : UInt8*, cbSchemaName : Int16, szTableName : UInt8*, cbTableName : Int16, fUnique : UInt16, fAccuracy : UInt16) : Int16
     {% if !flag?(:docs) %}
-    C.SQLStatisticsA(hstmt, szCatalogName, cbCatalogName, szSchemaName, cbSchemaName, szTableName, cbTableName, fUnique, fAccuracy)
+    Win32cr::LibCBridge.call C.SQLStatisticsA(hstmt, szCatalogName, cbCatalogName, szSchemaName, cbSchemaName, szTableName, cbTableName, fUnique, fAccuracy), "odbc32.dll"
     {% end %}
   end
 
   def sQLTablesA(hstmt : Void*, szCatalogName : UInt8*, cbCatalogName : Int16, szSchemaName : UInt8*, cbSchemaName : Int16, szTableName : UInt8*, cbTableName : Int16, szTableType : UInt8*, cbTableType : Int16) : Int16
     {% if !flag?(:docs) %}
-    C.SQLTablesA(hstmt, szCatalogName, cbCatalogName, szSchemaName, cbSchemaName, szTableName, cbTableName, szTableType, cbTableType)
+    Win32cr::LibCBridge.call C.SQLTablesA(hstmt, szCatalogName, cbCatalogName, szSchemaName, cbSchemaName, szTableName, cbTableName, szTableType, cbTableType), "odbc32.dll"
     {% end %}
   end
 
   def sQLDataSourcesA(henv : Void*, fDirection : UInt16, szDSN : UInt8*, cbDSNMax : Int16, pcbDSN : Int16*, szDescription : UInt8*, cbDescriptionMax : Int16, pcbDescription : Int16*) : Int16
     {% if !flag?(:docs) %}
-    C.SQLDataSourcesA(henv, fDirection, szDSN, cbDSNMax, pcbDSN, szDescription, cbDescriptionMax, pcbDescription)
+    Win32cr::LibCBridge.call C.SQLDataSourcesA(henv, fDirection, szDSN, cbDSNMax, pcbDSN, szDescription, cbDescriptionMax, pcbDescription), "odbc32.dll"
     {% end %}
   end
 
   def sQLDriverConnectA(hdbc : Void*, hwnd : LibC::IntPtrT, szConnStrIn : UInt8*, cbConnStrIn : Int16, szConnStrOut : UInt8*, cbConnStrOutMax : Int16, pcbConnStrOut : Int16*, fDriverCompletion : UInt16) : Int16
     {% if !flag?(:docs) %}
-    C.SQLDriverConnectA(hdbc, hwnd, szConnStrIn, cbConnStrIn, szConnStrOut, cbConnStrOutMax, pcbConnStrOut, fDriverCompletion)
+    Win32cr::LibCBridge.call C.SQLDriverConnectA(hdbc, hwnd, szConnStrIn, cbConnStrIn, szConnStrOut, cbConnStrOutMax, pcbConnStrOut, fDriverCompletion), "odbc32.dll"
     {% end %}
   end
 
   def sQLBrowseConnectA(hdbc : Void*, szConnStrIn : UInt8*, cbConnStrIn : Int16, szConnStrOut : UInt8*, cbConnStrOutMax : Int16, pcbConnStrOut : Int16*) : Int16
     {% if !flag?(:docs) %}
-    C.SQLBrowseConnectA(hdbc, szConnStrIn, cbConnStrIn, szConnStrOut, cbConnStrOutMax, pcbConnStrOut)
+    Win32cr::LibCBridge.call C.SQLBrowseConnectA(hdbc, szConnStrIn, cbConnStrIn, szConnStrOut, cbConnStrOutMax, pcbConnStrOut), "odbc32.dll"
     {% end %}
   end
 
   def sQLColumnPrivilegesA(hstmt : Void*, szCatalogName : UInt8*, cbCatalogName : Int16, szSchemaName : UInt8*, cbSchemaName : Int16, szTableName : UInt8*, cbTableName : Int16, szColumnName : UInt8*, cbColumnName : Int16) : Int16
     {% if !flag?(:docs) %}
-    C.SQLColumnPrivilegesA(hstmt, szCatalogName, cbCatalogName, szSchemaName, cbSchemaName, szTableName, cbTableName, szColumnName, cbColumnName)
+    Win32cr::LibCBridge.call C.SQLColumnPrivilegesA(hstmt, szCatalogName, cbCatalogName, szSchemaName, cbSchemaName, szTableName, cbTableName, szColumnName, cbColumnName), "odbc32.dll"
     {% end %}
   end
 
   def sQLForeignKeysA(hstmt : Void*, szPkCatalogName : UInt8*, cbPkCatalogName : Int16, szPkSchemaName : UInt8*, cbPkSchemaName : Int16, szPkTableName : UInt8*, cbPkTableName : Int16, szFkCatalogName : UInt8*, cbFkCatalogName : Int16, szFkSchemaName : UInt8*, cbFkSchemaName : Int16, szFkTableName : UInt8*, cbFkTableName : Int16) : Int16
     {% if !flag?(:docs) %}
-    C.SQLForeignKeysA(hstmt, szPkCatalogName, cbPkCatalogName, szPkSchemaName, cbPkSchemaName, szPkTableName, cbPkTableName, szFkCatalogName, cbFkCatalogName, szFkSchemaName, cbFkSchemaName, szFkTableName, cbFkTableName)
+    Win32cr::LibCBridge.call C.SQLForeignKeysA(hstmt, szPkCatalogName, cbPkCatalogName, szPkSchemaName, cbPkSchemaName, szPkTableName, cbPkTableName, szFkCatalogName, cbFkCatalogName, szFkSchemaName, cbFkSchemaName, szFkTableName, cbFkTableName), "odbc32.dll"
     {% end %}
   end
 
   def sQLNativeSqlA(hdbc : Void*, szSqlStrIn : UInt8*, cbSqlStrIn : Int32, szSqlStr : UInt8*, cbSqlStrMax : Int32, pcbSqlStr : Int32*) : Int16
     {% if !flag?(:docs) %}
-    C.SQLNativeSqlA(hdbc, szSqlStrIn, cbSqlStrIn, szSqlStr, cbSqlStrMax, pcbSqlStr)
+    Win32cr::LibCBridge.call C.SQLNativeSqlA(hdbc, szSqlStrIn, cbSqlStrIn, szSqlStr, cbSqlStrMax, pcbSqlStr), "odbc32.dll"
     {% end %}
   end
 
   def sQLPrimaryKeysA(hstmt : Void*, szCatalogName : UInt8*, cbCatalogName : Int16, szSchemaName : UInt8*, cbSchemaName : Int16, szTableName : UInt8*, cbTableName : Int16) : Int16
     {% if !flag?(:docs) %}
-    C.SQLPrimaryKeysA(hstmt, szCatalogName, cbCatalogName, szSchemaName, cbSchemaName, szTableName, cbTableName)
+    Win32cr::LibCBridge.call C.SQLPrimaryKeysA(hstmt, szCatalogName, cbCatalogName, szSchemaName, cbSchemaName, szTableName, cbTableName), "odbc32.dll"
     {% end %}
   end
 
   def sQLProcedureColumnsA(hstmt : Void*, szCatalogName : UInt8*, cbCatalogName : Int16, szSchemaName : UInt8*, cbSchemaName : Int16, szProcName : UInt8*, cbProcName : Int16, szColumnName : UInt8*, cbColumnName : Int16) : Int16
     {% if !flag?(:docs) %}
-    C.SQLProcedureColumnsA(hstmt, szCatalogName, cbCatalogName, szSchemaName, cbSchemaName, szProcName, cbProcName, szColumnName, cbColumnName)
+    Win32cr::LibCBridge.call C.SQLProcedureColumnsA(hstmt, szCatalogName, cbCatalogName, szSchemaName, cbSchemaName, szProcName, cbProcName, szColumnName, cbColumnName), "odbc32.dll"
     {% end %}
   end
 
   def sQLProceduresA(hstmt : Void*, szCatalogName : UInt8*, cbCatalogName : Int16, szSchemaName : UInt8*, cbSchemaName : Int16, szProcName : UInt8*, cbProcName : Int16) : Int16
     {% if !flag?(:docs) %}
-    C.SQLProceduresA(hstmt, szCatalogName, cbCatalogName, szSchemaName, cbSchemaName, szProcName, cbProcName)
+    Win32cr::LibCBridge.call C.SQLProceduresA(hstmt, szCatalogName, cbCatalogName, szSchemaName, cbSchemaName, szProcName, cbProcName), "odbc32.dll"
     {% end %}
   end
 
   def sQLTablePrivilegesA(hstmt : Void*, szCatalogName : UInt8*, cbCatalogName : Int16, szSchemaName : UInt8*, cbSchemaName : Int16, szTableName : UInt8*, cbTableName : Int16) : Int16
     {% if !flag?(:docs) %}
-    C.SQLTablePrivilegesA(hstmt, szCatalogName, cbCatalogName, szSchemaName, cbSchemaName, szTableName, cbTableName)
+    Win32cr::LibCBridge.call C.SQLTablePrivilegesA(hstmt, szCatalogName, cbCatalogName, szSchemaName, cbSchemaName, szTableName, cbTableName), "odbc32.dll"
     {% end %}
   end
 
   def sQLDriversA(henv : Void*, fDirection : UInt16, szDriverDesc : UInt8*, cbDriverDescMax : Int16, pcbDriverDesc : Int16*, szDriverAttributes : UInt8*, cbDrvrAttrMax : Int16, pcbDrvrAttr : Int16*) : Int16
     {% if !flag?(:docs) %}
-    C.SQLDriversA(henv, fDirection, szDriverDesc, cbDriverDescMax, pcbDriverDesc, szDriverAttributes, cbDrvrAttrMax, pcbDrvrAttr)
+    Win32cr::LibCBridge.call C.SQLDriversA(henv, fDirection, szDriverDesc, cbDriverDescMax, pcbDriverDesc, szDriverAttributes, cbDrvrAttrMax, pcbDrvrAttr), "odbc32.dll"
     {% end %}
   end
 

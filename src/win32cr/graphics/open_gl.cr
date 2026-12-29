@@ -1,5 +1,6 @@
 require "./gdi.cr"
 require "./../foundation.cr"
+require "./../libc_bridge.cr"
 
 module Win32cr::Graphics::OpenGL
   extend self
@@ -896,2473 +897,2473 @@ module Win32cr::Graphics::OpenGL
 
   def choosePixelFormat(hdc : Win32cr::Graphics::Gdi::HDC, ppfd : Win32cr::Graphics::OpenGL::PIXELFORMATDESCRIPTOR*) : Int32
     {% if !flag?(:docs) %}
-    C.ChoosePixelFormat(hdc, ppfd)
+    Win32cr::LibCBridge.call C.ChoosePixelFormat(hdc, ppfd), "gdi32.dll"
     {% end %}
   end
 
   def describePixelFormat(hdc : Win32cr::Graphics::Gdi::HDC, iPixelFormat : Int32, nBytes : UInt32, ppfd : Win32cr::Graphics::OpenGL::PIXELFORMATDESCRIPTOR*) : Int32
     {% if !flag?(:docs) %}
-    C.DescribePixelFormat(hdc, iPixelFormat, nBytes, ppfd)
+    Win32cr::LibCBridge.call C.DescribePixelFormat(hdc, iPixelFormat, nBytes, ppfd), "gdi32.dll"
     {% end %}
   end
 
   def getPixelFormat(hdc : Win32cr::Graphics::Gdi::HDC) : Int32
     {% if !flag?(:docs) %}
-    C.GetPixelFormat(hdc)
+    Win32cr::LibCBridge.call C.GetPixelFormat(hdc), "gdi32.dll"
     {% end %}
   end
 
   def setPixelFormat(hdc : Win32cr::Graphics::Gdi::HDC, format : Int32, ppfd : Win32cr::Graphics::OpenGL::PIXELFORMATDESCRIPTOR*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetPixelFormat(hdc, format, ppfd)
+    Win32cr::LibCBridge.call C.SetPixelFormat(hdc, format, ppfd), "gdi32.dll"
     {% end %}
   end
 
   def getEnhMetaFilePixelFormat(hemf : Win32cr::Graphics::Gdi::HENHMETAFILE, cbBuffer : UInt32, ppfd : Win32cr::Graphics::OpenGL::PIXELFORMATDESCRIPTOR*) : UInt32
     {% if !flag?(:docs) %}
-    C.GetEnhMetaFilePixelFormat(hemf, cbBuffer, ppfd)
+    Win32cr::LibCBridge.call C.GetEnhMetaFilePixelFormat(hemf, cbBuffer, ppfd), "gdi32.dll"
     {% end %}
   end
 
   def wglCopyContext(param0 : Win32cr::Graphics::OpenGL::HGLRC, param1 : Win32cr::Graphics::OpenGL::HGLRC, param2 : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.wglCopyContext(param0, param1, param2)
+    Win32cr::LibCBridge.call C.wglCopyContext(param0, param1, param2), "opengl32.dll"
     {% end %}
   end
 
   def wglCreateContext(param0 : Win32cr::Graphics::Gdi::HDC) : Win32cr::Graphics::OpenGL::HGLRC
     {% if !flag?(:docs) %}
-    C.wglCreateContext(param0)
+    Win32cr::LibCBridge.call C.wglCreateContext(param0), "opengl32.dll"
     {% end %}
   end
 
   def wglCreateLayerContext(param0 : Win32cr::Graphics::Gdi::HDC, param1 : Int32) : Win32cr::Graphics::OpenGL::HGLRC
     {% if !flag?(:docs) %}
-    C.wglCreateLayerContext(param0, param1)
+    Win32cr::LibCBridge.call C.wglCreateLayerContext(param0, param1), "opengl32.dll"
     {% end %}
   end
 
   def wglDeleteContext(param0 : Win32cr::Graphics::OpenGL::HGLRC) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.wglDeleteContext(param0)
+    Win32cr::LibCBridge.call C.wglDeleteContext(param0), "opengl32.dll"
     {% end %}
   end
 
   def wglGetCurrentContext : Win32cr::Graphics::OpenGL::HGLRC
     {% if !flag?(:docs) %}
-    C.wglGetCurrentContext
+    Win32cr::LibCBridge.call C.wglGetCurrentContext, "opengl32.dll"
     {% end %}
   end
 
   def wglGetCurrentDC : Win32cr::Graphics::Gdi::HDC
     {% if !flag?(:docs) %}
-    C.wglGetCurrentDC
+    Win32cr::LibCBridge.call C.wglGetCurrentDC, "opengl32.dll"
     {% end %}
   end
 
   def wglGetProcAddress(param0 : Win32cr::Foundation::PSTR) : Win32cr::Foundation::PROC
     {% if !flag?(:docs) %}
-    C.wglGetProcAddress(param0)
+    Win32cr::LibCBridge.call C.wglGetProcAddress(param0), "opengl32.dll"
     {% end %}
   end
 
   def wglMakeCurrent(param0 : Win32cr::Graphics::Gdi::HDC, param1 : Win32cr::Graphics::OpenGL::HGLRC) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.wglMakeCurrent(param0, param1)
+    Win32cr::LibCBridge.call C.wglMakeCurrent(param0, param1), "opengl32.dll"
     {% end %}
   end
 
   def wglShareLists(param0 : Win32cr::Graphics::OpenGL::HGLRC, param1 : Win32cr::Graphics::OpenGL::HGLRC) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.wglShareLists(param0, param1)
+    Win32cr::LibCBridge.call C.wglShareLists(param0, param1), "opengl32.dll"
     {% end %}
   end
 
   def wglUseFontBitmapsA(param0 : Win32cr::Graphics::Gdi::HDC, param1 : UInt32, param2 : UInt32, param3 : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.wglUseFontBitmapsA(param0, param1, param2, param3)
+    Win32cr::LibCBridge.call C.wglUseFontBitmapsA(param0, param1, param2, param3), "opengl32.dll"
     {% end %}
   end
 
   def wglUseFontBitmapsW(param0 : Win32cr::Graphics::Gdi::HDC, param1 : UInt32, param2 : UInt32, param3 : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.wglUseFontBitmapsW(param0, param1, param2, param3)
+    Win32cr::LibCBridge.call C.wglUseFontBitmapsW(param0, param1, param2, param3), "opengl32.dll"
     {% end %}
   end
 
   def swapBuffers(param0 : Win32cr::Graphics::Gdi::HDC) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SwapBuffers(param0)
+    Win32cr::LibCBridge.call C.SwapBuffers(param0), "gdi32.dll"
     {% end %}
   end
 
   def wglUseFontOutlinesA(param0 : Win32cr::Graphics::Gdi::HDC, param1 : UInt32, param2 : UInt32, param3 : UInt32, param4 : Float32, param5 : Float32, param6 : Int32, param7 : Win32cr::Graphics::OpenGL::GLYPHMETRICSFLOAT*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.wglUseFontOutlinesA(param0, param1, param2, param3, param4, param5, param6, param7)
+    Win32cr::LibCBridge.call C.wglUseFontOutlinesA(param0, param1, param2, param3, param4, param5, param6, param7), "opengl32.dll"
     {% end %}
   end
 
   def wglUseFontOutlinesW(param0 : Win32cr::Graphics::Gdi::HDC, param1 : UInt32, param2 : UInt32, param3 : UInt32, param4 : Float32, param5 : Float32, param6 : Int32, param7 : Win32cr::Graphics::OpenGL::GLYPHMETRICSFLOAT*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.wglUseFontOutlinesW(param0, param1, param2, param3, param4, param5, param6, param7)
+    Win32cr::LibCBridge.call C.wglUseFontOutlinesW(param0, param1, param2, param3, param4, param5, param6, param7), "opengl32.dll"
     {% end %}
   end
 
   def wglDescribeLayerPlane(param0 : Win32cr::Graphics::Gdi::HDC, param1 : Int32, param2 : Int32, param3 : UInt32, param4 : Win32cr::Graphics::OpenGL::LAYERPLANEDESCRIPTOR*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.wglDescribeLayerPlane(param0, param1, param2, param3, param4)
+    Win32cr::LibCBridge.call C.wglDescribeLayerPlane(param0, param1, param2, param3, param4), "opengl32.dll"
     {% end %}
   end
 
   def wglSetLayerPaletteEntries(param0 : Win32cr::Graphics::Gdi::HDC, param1 : Int32, param2 : Int32, param3 : Int32, param4 : Win32cr::Foundation::COLORREF*) : Int32
     {% if !flag?(:docs) %}
-    C.wglSetLayerPaletteEntries(param0, param1, param2, param3, param4)
+    Win32cr::LibCBridge.call C.wglSetLayerPaletteEntries(param0, param1, param2, param3, param4), "opengl32.dll"
     {% end %}
   end
 
   def wglGetLayerPaletteEntries(param0 : Win32cr::Graphics::Gdi::HDC, param1 : Int32, param2 : Int32, param3 : Int32, param4 : Win32cr::Foundation::COLORREF*) : Int32
     {% if !flag?(:docs) %}
-    C.wglGetLayerPaletteEntries(param0, param1, param2, param3, param4)
+    Win32cr::LibCBridge.call C.wglGetLayerPaletteEntries(param0, param1, param2, param3, param4), "opengl32.dll"
     {% end %}
   end
 
   def wglRealizeLayerPalette(param0 : Win32cr::Graphics::Gdi::HDC, param1 : Int32, param2 : Win32cr::Foundation::BOOL) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.wglRealizeLayerPalette(param0, param1, param2)
+    Win32cr::LibCBridge.call C.wglRealizeLayerPalette(param0, param1, param2), "opengl32.dll"
     {% end %}
   end
 
   def wglSwapLayerBuffers(param0 : Win32cr::Graphics::Gdi::HDC, param1 : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.wglSwapLayerBuffers(param0, param1)
+    Win32cr::LibCBridge.call C.wglSwapLayerBuffers(param0, param1), "opengl32.dll"
     {% end %}
   end
 
   def glAccum(op : UInt32, value : Float32) : Void
     {% if !flag?(:docs) %}
-    C.glAccum(op, value)
+    Win32cr::LibCBridge.call C.glAccum(op, value), "opengl32.dll"
     {% end %}
   end
 
   def glAlphaFunc(func : UInt32, ref : Float32) : Void
     {% if !flag?(:docs) %}
-    C.glAlphaFunc(func, ref)
+    Win32cr::LibCBridge.call C.glAlphaFunc(func, ref), "opengl32.dll"
     {% end %}
   end
 
   def glAreTexturesResident(n : Int32, textures : UInt32*, residences : UInt8*) : UInt8
     {% if !flag?(:docs) %}
-    C.glAreTexturesResident(n, textures, residences)
+    Win32cr::LibCBridge.call C.glAreTexturesResident(n, textures, residences), "opengl32.dll"
     {% end %}
   end
 
   def glArrayElement(i : Int32) : Void
     {% if !flag?(:docs) %}
-    C.glArrayElement(i)
+    Win32cr::LibCBridge.call C.glArrayElement(i), "opengl32.dll"
     {% end %}
   end
 
   def glBegin(mode : UInt32) : Void
     {% if !flag?(:docs) %}
-    C.glBegin(mode)
+    Win32cr::LibCBridge.call C.glBegin(mode), "opengl32.dll"
     {% end %}
   end
 
   def glBindTexture(target : UInt32, texture : UInt32) : Void
     {% if !flag?(:docs) %}
-    C.glBindTexture(target, texture)
+    Win32cr::LibCBridge.call C.glBindTexture(target, texture), "opengl32.dll"
     {% end %}
   end
 
   def glBitmap(width : Int32, height : Int32, xorig : Float32, yorig : Float32, xmove : Float32, ymove : Float32, bitmap : UInt8*) : Void
     {% if !flag?(:docs) %}
-    C.glBitmap(width, height, xorig, yorig, xmove, ymove, bitmap)
+    Win32cr::LibCBridge.call C.glBitmap(width, height, xorig, yorig, xmove, ymove, bitmap), "opengl32.dll"
     {% end %}
   end
 
   def glBlendFunc(sfactor : UInt32, dfactor : UInt32) : Void
     {% if !flag?(:docs) %}
-    C.glBlendFunc(sfactor, dfactor)
+    Win32cr::LibCBridge.call C.glBlendFunc(sfactor, dfactor), "opengl32.dll"
     {% end %}
   end
 
   def glCallList(list : UInt32) : Void
     {% if !flag?(:docs) %}
-    C.glCallList(list)
+    Win32cr::LibCBridge.call C.glCallList(list), "opengl32.dll"
     {% end %}
   end
 
   def glCallLists(n : Int32, type__ : UInt32, lists : Void*) : Void
     {% if !flag?(:docs) %}
-    C.glCallLists(n, type__, lists)
+    Win32cr::LibCBridge.call C.glCallLists(n, type__, lists), "opengl32.dll"
     {% end %}
   end
 
   def glClear(mask : UInt32) : Void
     {% if !flag?(:docs) %}
-    C.glClear(mask)
+    Win32cr::LibCBridge.call C.glClear(mask), "opengl32.dll"
     {% end %}
   end
 
   def glClearAccum(red : Float32, green : Float32, blue : Float32, alpha : Float32) : Void
     {% if !flag?(:docs) %}
-    C.glClearAccum(red, green, blue, alpha)
+    Win32cr::LibCBridge.call C.glClearAccum(red, green, blue, alpha), "opengl32.dll"
     {% end %}
   end
 
   def glClearColor(red : Float32, green : Float32, blue : Float32, alpha : Float32) : Void
     {% if !flag?(:docs) %}
-    C.glClearColor(red, green, blue, alpha)
+    Win32cr::LibCBridge.call C.glClearColor(red, green, blue, alpha), "opengl32.dll"
     {% end %}
   end
 
   def glClearDepth(depth : Float64) : Void
     {% if !flag?(:docs) %}
-    C.glClearDepth(depth)
+    Win32cr::LibCBridge.call C.glClearDepth(depth), "opengl32.dll"
     {% end %}
   end
 
   def glClearIndex(c : Float32) : Void
     {% if !flag?(:docs) %}
-    C.glClearIndex(c)
+    Win32cr::LibCBridge.call C.glClearIndex(c), "opengl32.dll"
     {% end %}
   end
 
   def glClearStencil(s : Int32) : Void
     {% if !flag?(:docs) %}
-    C.glClearStencil(s)
+    Win32cr::LibCBridge.call C.glClearStencil(s), "opengl32.dll"
     {% end %}
   end
 
   def glClipPlane(plane : UInt32, equation : Float64*) : Void
     {% if !flag?(:docs) %}
-    C.glClipPlane(plane, equation)
+    Win32cr::LibCBridge.call C.glClipPlane(plane, equation), "opengl32.dll"
     {% end %}
   end
 
   def glColor3b(red : Int8, green : Int8, blue : Int8) : Void
     {% if !flag?(:docs) %}
-    C.glColor3b(red, green, blue)
+    Win32cr::LibCBridge.call C.glColor3b(red, green, blue), "opengl32.dll"
     {% end %}
   end
 
   def glColor3bv(v : Int8*) : Void
     {% if !flag?(:docs) %}
-    C.glColor3bv(v)
+    Win32cr::LibCBridge.call C.glColor3bv(v), "opengl32.dll"
     {% end %}
   end
 
   def glColor3d(red : Float64, green : Float64, blue : Float64) : Void
     {% if !flag?(:docs) %}
-    C.glColor3d(red, green, blue)
+    Win32cr::LibCBridge.call C.glColor3d(red, green, blue), "opengl32.dll"
     {% end %}
   end
 
   def glColor3dv(v : Float64*) : Void
     {% if !flag?(:docs) %}
-    C.glColor3dv(v)
+    Win32cr::LibCBridge.call C.glColor3dv(v), "opengl32.dll"
     {% end %}
   end
 
   def glColor3f(red : Float32, green : Float32, blue : Float32) : Void
     {% if !flag?(:docs) %}
-    C.glColor3f(red, green, blue)
+    Win32cr::LibCBridge.call C.glColor3f(red, green, blue), "opengl32.dll"
     {% end %}
   end
 
   def glColor3fv(v : Float32*) : Void
     {% if !flag?(:docs) %}
-    C.glColor3fv(v)
+    Win32cr::LibCBridge.call C.glColor3fv(v), "opengl32.dll"
     {% end %}
   end
 
   def glColor3i(red : Int32, green : Int32, blue : Int32) : Void
     {% if !flag?(:docs) %}
-    C.glColor3i(red, green, blue)
+    Win32cr::LibCBridge.call C.glColor3i(red, green, blue), "opengl32.dll"
     {% end %}
   end
 
   def glColor3iv(v : Int32*) : Void
     {% if !flag?(:docs) %}
-    C.glColor3iv(v)
+    Win32cr::LibCBridge.call C.glColor3iv(v), "opengl32.dll"
     {% end %}
   end
 
   def glColor3s(red : Int16, green : Int16, blue : Int16) : Void
     {% if !flag?(:docs) %}
-    C.glColor3s(red, green, blue)
+    Win32cr::LibCBridge.call C.glColor3s(red, green, blue), "opengl32.dll"
     {% end %}
   end
 
   def glColor3sv(v : Int16*) : Void
     {% if !flag?(:docs) %}
-    C.glColor3sv(v)
+    Win32cr::LibCBridge.call C.glColor3sv(v), "opengl32.dll"
     {% end %}
   end
 
   def glColor3ub(red : UInt8, green : UInt8, blue : UInt8) : Void
     {% if !flag?(:docs) %}
-    C.glColor3ub(red, green, blue)
+    Win32cr::LibCBridge.call C.glColor3ub(red, green, blue), "opengl32.dll"
     {% end %}
   end
 
   def glColor3ubv(v : UInt8*) : Void
     {% if !flag?(:docs) %}
-    C.glColor3ubv(v)
+    Win32cr::LibCBridge.call C.glColor3ubv(v), "opengl32.dll"
     {% end %}
   end
 
   def glColor3ui(red : UInt32, green : UInt32, blue : UInt32) : Void
     {% if !flag?(:docs) %}
-    C.glColor3ui(red, green, blue)
+    Win32cr::LibCBridge.call C.glColor3ui(red, green, blue), "opengl32.dll"
     {% end %}
   end
 
   def glColor3uiv(v : UInt32*) : Void
     {% if !flag?(:docs) %}
-    C.glColor3uiv(v)
+    Win32cr::LibCBridge.call C.glColor3uiv(v), "opengl32.dll"
     {% end %}
   end
 
   def glColor3us(red : UInt16, green : UInt16, blue : UInt16) : Void
     {% if !flag?(:docs) %}
-    C.glColor3us(red, green, blue)
+    Win32cr::LibCBridge.call C.glColor3us(red, green, blue), "opengl32.dll"
     {% end %}
   end
 
   def glColor3usv(v : UInt16*) : Void
     {% if !flag?(:docs) %}
-    C.glColor3usv(v)
+    Win32cr::LibCBridge.call C.glColor3usv(v), "opengl32.dll"
     {% end %}
   end
 
   def glColor4b(red : Int8, green : Int8, blue : Int8, alpha : Int8) : Void
     {% if !flag?(:docs) %}
-    C.glColor4b(red, green, blue, alpha)
+    Win32cr::LibCBridge.call C.glColor4b(red, green, blue, alpha), "opengl32.dll"
     {% end %}
   end
 
   def glColor4bv(v : Int8*) : Void
     {% if !flag?(:docs) %}
-    C.glColor4bv(v)
+    Win32cr::LibCBridge.call C.glColor4bv(v), "opengl32.dll"
     {% end %}
   end
 
   def glColor4d(red : Float64, green : Float64, blue : Float64, alpha : Float64) : Void
     {% if !flag?(:docs) %}
-    C.glColor4d(red, green, blue, alpha)
+    Win32cr::LibCBridge.call C.glColor4d(red, green, blue, alpha), "opengl32.dll"
     {% end %}
   end
 
   def glColor4dv(v : Float64*) : Void
     {% if !flag?(:docs) %}
-    C.glColor4dv(v)
+    Win32cr::LibCBridge.call C.glColor4dv(v), "opengl32.dll"
     {% end %}
   end
 
   def glColor4f(red : Float32, green : Float32, blue : Float32, alpha : Float32) : Void
     {% if !flag?(:docs) %}
-    C.glColor4f(red, green, blue, alpha)
+    Win32cr::LibCBridge.call C.glColor4f(red, green, blue, alpha), "opengl32.dll"
     {% end %}
   end
 
   def glColor4fv(v : Float32*) : Void
     {% if !flag?(:docs) %}
-    C.glColor4fv(v)
+    Win32cr::LibCBridge.call C.glColor4fv(v), "opengl32.dll"
     {% end %}
   end
 
   def glColor4i(red : Int32, green : Int32, blue : Int32, alpha : Int32) : Void
     {% if !flag?(:docs) %}
-    C.glColor4i(red, green, blue, alpha)
+    Win32cr::LibCBridge.call C.glColor4i(red, green, blue, alpha), "opengl32.dll"
     {% end %}
   end
 
   def glColor4iv(v : Int32*) : Void
     {% if !flag?(:docs) %}
-    C.glColor4iv(v)
+    Win32cr::LibCBridge.call C.glColor4iv(v), "opengl32.dll"
     {% end %}
   end
 
   def glColor4s(red : Int16, green : Int16, blue : Int16, alpha : Int16) : Void
     {% if !flag?(:docs) %}
-    C.glColor4s(red, green, blue, alpha)
+    Win32cr::LibCBridge.call C.glColor4s(red, green, blue, alpha), "opengl32.dll"
     {% end %}
   end
 
   def glColor4sv(v : Int16*) : Void
     {% if !flag?(:docs) %}
-    C.glColor4sv(v)
+    Win32cr::LibCBridge.call C.glColor4sv(v), "opengl32.dll"
     {% end %}
   end
 
   def glColor4ub(red : UInt8, green : UInt8, blue : UInt8, alpha : UInt8) : Void
     {% if !flag?(:docs) %}
-    C.glColor4ub(red, green, blue, alpha)
+    Win32cr::LibCBridge.call C.glColor4ub(red, green, blue, alpha), "opengl32.dll"
     {% end %}
   end
 
   def glColor4ubv(v : UInt8*) : Void
     {% if !flag?(:docs) %}
-    C.glColor4ubv(v)
+    Win32cr::LibCBridge.call C.glColor4ubv(v), "opengl32.dll"
     {% end %}
   end
 
   def glColor4ui(red : UInt32, green : UInt32, blue : UInt32, alpha : UInt32) : Void
     {% if !flag?(:docs) %}
-    C.glColor4ui(red, green, blue, alpha)
+    Win32cr::LibCBridge.call C.glColor4ui(red, green, blue, alpha), "opengl32.dll"
     {% end %}
   end
 
   def glColor4uiv(v : UInt32*) : Void
     {% if !flag?(:docs) %}
-    C.glColor4uiv(v)
+    Win32cr::LibCBridge.call C.glColor4uiv(v), "opengl32.dll"
     {% end %}
   end
 
   def glColor4us(red : UInt16, green : UInt16, blue : UInt16, alpha : UInt16) : Void
     {% if !flag?(:docs) %}
-    C.glColor4us(red, green, blue, alpha)
+    Win32cr::LibCBridge.call C.glColor4us(red, green, blue, alpha), "opengl32.dll"
     {% end %}
   end
 
   def glColor4usv(v : UInt16*) : Void
     {% if !flag?(:docs) %}
-    C.glColor4usv(v)
+    Win32cr::LibCBridge.call C.glColor4usv(v), "opengl32.dll"
     {% end %}
   end
 
   def glColorMask(red : UInt8, green : UInt8, blue : UInt8, alpha : UInt8) : Void
     {% if !flag?(:docs) %}
-    C.glColorMask(red, green, blue, alpha)
+    Win32cr::LibCBridge.call C.glColorMask(red, green, blue, alpha), "opengl32.dll"
     {% end %}
   end
 
   def glColorMaterial(face : UInt32, mode : UInt32) : Void
     {% if !flag?(:docs) %}
-    C.glColorMaterial(face, mode)
+    Win32cr::LibCBridge.call C.glColorMaterial(face, mode), "opengl32.dll"
     {% end %}
   end
 
   def glColorPointer(size : Int32, type__ : UInt32, stride : Int32, pointer : Void*) : Void
     {% if !flag?(:docs) %}
-    C.glColorPointer(size, type__, stride, pointer)
+    Win32cr::LibCBridge.call C.glColorPointer(size, type__, stride, pointer), "opengl32.dll"
     {% end %}
   end
 
   def glCopyPixels(x : Int32, y : Int32, width : Int32, height : Int32, type__ : UInt32) : Void
     {% if !flag?(:docs) %}
-    C.glCopyPixels(x, y, width, height, type__)
+    Win32cr::LibCBridge.call C.glCopyPixels(x, y, width, height, type__), "opengl32.dll"
     {% end %}
   end
 
   def glCopyTexImage1D(target : UInt32, level : Int32, internalFormat : UInt32, x : Int32, y : Int32, width : Int32, border : Int32) : Void
     {% if !flag?(:docs) %}
-    C.glCopyTexImage1D(target, level, internalFormat, x, y, width, border)
+    Win32cr::LibCBridge.call C.glCopyTexImage1D(target, level, internalFormat, x, y, width, border), "opengl32.dll"
     {% end %}
   end
 
   def glCopyTexImage2D(target : UInt32, level : Int32, internalFormat : UInt32, x : Int32, y : Int32, width : Int32, height : Int32, border : Int32) : Void
     {% if !flag?(:docs) %}
-    C.glCopyTexImage2D(target, level, internalFormat, x, y, width, height, border)
+    Win32cr::LibCBridge.call C.glCopyTexImage2D(target, level, internalFormat, x, y, width, height, border), "opengl32.dll"
     {% end %}
   end
 
   def glCopyTexSubImage1D(target : UInt32, level : Int32, xoffset : Int32, x : Int32, y : Int32, width : Int32) : Void
     {% if !flag?(:docs) %}
-    C.glCopyTexSubImage1D(target, level, xoffset, x, y, width)
+    Win32cr::LibCBridge.call C.glCopyTexSubImage1D(target, level, xoffset, x, y, width), "opengl32.dll"
     {% end %}
   end
 
   def glCopyTexSubImage2D(target : UInt32, level : Int32, xoffset : Int32, yoffset : Int32, x : Int32, y : Int32, width : Int32, height : Int32) : Void
     {% if !flag?(:docs) %}
-    C.glCopyTexSubImage2D(target, level, xoffset, yoffset, x, y, width, height)
+    Win32cr::LibCBridge.call C.glCopyTexSubImage2D(target, level, xoffset, yoffset, x, y, width, height), "opengl32.dll"
     {% end %}
   end
 
   def glCullFace(mode : UInt32) : Void
     {% if !flag?(:docs) %}
-    C.glCullFace(mode)
+    Win32cr::LibCBridge.call C.glCullFace(mode), "opengl32.dll"
     {% end %}
   end
 
   def glDeleteLists(list : UInt32, range : Int32) : Void
     {% if !flag?(:docs) %}
-    C.glDeleteLists(list, range)
+    Win32cr::LibCBridge.call C.glDeleteLists(list, range), "opengl32.dll"
     {% end %}
   end
 
   def glDeleteTextures(n : Int32, textures : UInt32*) : Void
     {% if !flag?(:docs) %}
-    C.glDeleteTextures(n, textures)
+    Win32cr::LibCBridge.call C.glDeleteTextures(n, textures), "opengl32.dll"
     {% end %}
   end
 
   def glDepthFunc(func : UInt32) : Void
     {% if !flag?(:docs) %}
-    C.glDepthFunc(func)
+    Win32cr::LibCBridge.call C.glDepthFunc(func), "opengl32.dll"
     {% end %}
   end
 
   def glDepthMask(flag : UInt8) : Void
     {% if !flag?(:docs) %}
-    C.glDepthMask(flag)
+    Win32cr::LibCBridge.call C.glDepthMask(flag), "opengl32.dll"
     {% end %}
   end
 
   def glDepthRange(zNear : Float64, zFar : Float64) : Void
     {% if !flag?(:docs) %}
-    C.glDepthRange(zNear, zFar)
+    Win32cr::LibCBridge.call C.glDepthRange(zNear, zFar), "opengl32.dll"
     {% end %}
   end
 
   def glDisable(cap : UInt32) : Void
     {% if !flag?(:docs) %}
-    C.glDisable(cap)
+    Win32cr::LibCBridge.call C.glDisable(cap), "opengl32.dll"
     {% end %}
   end
 
   def glDisableClientState(array : UInt32) : Void
     {% if !flag?(:docs) %}
-    C.glDisableClientState(array)
+    Win32cr::LibCBridge.call C.glDisableClientState(array), "opengl32.dll"
     {% end %}
   end
 
   def glDrawArrays(mode : UInt32, first : Int32, count : Int32) : Void
     {% if !flag?(:docs) %}
-    C.glDrawArrays(mode, first, count)
+    Win32cr::LibCBridge.call C.glDrawArrays(mode, first, count), "opengl32.dll"
     {% end %}
   end
 
   def glDrawBuffer(mode : UInt32) : Void
     {% if !flag?(:docs) %}
-    C.glDrawBuffer(mode)
+    Win32cr::LibCBridge.call C.glDrawBuffer(mode), "opengl32.dll"
     {% end %}
   end
 
   def glDrawElements(mode : UInt32, count : Int32, type__ : UInt32, indices : Void*) : Void
     {% if !flag?(:docs) %}
-    C.glDrawElements(mode, count, type__, indices)
+    Win32cr::LibCBridge.call C.glDrawElements(mode, count, type__, indices), "opengl32.dll"
     {% end %}
   end
 
   def glDrawPixels(width : Int32, height : Int32, format : UInt32, type__ : UInt32, pixels : Void*) : Void
     {% if !flag?(:docs) %}
-    C.glDrawPixels(width, height, format, type__, pixels)
+    Win32cr::LibCBridge.call C.glDrawPixels(width, height, format, type__, pixels), "opengl32.dll"
     {% end %}
   end
 
   def glEdgeFlag(flag : UInt8) : Void
     {% if !flag?(:docs) %}
-    C.glEdgeFlag(flag)
+    Win32cr::LibCBridge.call C.glEdgeFlag(flag), "opengl32.dll"
     {% end %}
   end
 
   def glEdgeFlagPointer(stride : Int32, pointer : Void*) : Void
     {% if !flag?(:docs) %}
-    C.glEdgeFlagPointer(stride, pointer)
+    Win32cr::LibCBridge.call C.glEdgeFlagPointer(stride, pointer), "opengl32.dll"
     {% end %}
   end
 
   def glEdgeFlagv(flag : UInt8*) : Void
     {% if !flag?(:docs) %}
-    C.glEdgeFlagv(flag)
+    Win32cr::LibCBridge.call C.glEdgeFlagv(flag), "opengl32.dll"
     {% end %}
   end
 
   def glEnable(cap : UInt32) : Void
     {% if !flag?(:docs) %}
-    C.glEnable(cap)
+    Win32cr::LibCBridge.call C.glEnable(cap), "opengl32.dll"
     {% end %}
   end
 
   def glEnableClientState(array : UInt32) : Void
     {% if !flag?(:docs) %}
-    C.glEnableClientState(array)
+    Win32cr::LibCBridge.call C.glEnableClientState(array), "opengl32.dll"
     {% end %}
   end
 
   def glEnd : Void
     {% if !flag?(:docs) %}
-    C.glEnd
+    Win32cr::LibCBridge.call C.glEnd, "opengl32.dll"
     {% end %}
   end
 
   def glEndList : Void
     {% if !flag?(:docs) %}
-    C.glEndList
+    Win32cr::LibCBridge.call C.glEndList, "opengl32.dll"
     {% end %}
   end
 
   def glEvalCoord1d(u : Float64) : Void
     {% if !flag?(:docs) %}
-    C.glEvalCoord1d(u)
+    Win32cr::LibCBridge.call C.glEvalCoord1d(u), "opengl32.dll"
     {% end %}
   end
 
   def glEvalCoord1dv(u : Float64*) : Void
     {% if !flag?(:docs) %}
-    C.glEvalCoord1dv(u)
+    Win32cr::LibCBridge.call C.glEvalCoord1dv(u), "opengl32.dll"
     {% end %}
   end
 
   def glEvalCoord1f(u : Float32) : Void
     {% if !flag?(:docs) %}
-    C.glEvalCoord1f(u)
+    Win32cr::LibCBridge.call C.glEvalCoord1f(u), "opengl32.dll"
     {% end %}
   end
 
   def glEvalCoord1fv(u : Float32*) : Void
     {% if !flag?(:docs) %}
-    C.glEvalCoord1fv(u)
+    Win32cr::LibCBridge.call C.glEvalCoord1fv(u), "opengl32.dll"
     {% end %}
   end
 
   def glEvalCoord2d(u : Float64, v : Float64) : Void
     {% if !flag?(:docs) %}
-    C.glEvalCoord2d(u, v)
+    Win32cr::LibCBridge.call C.glEvalCoord2d(u, v), "opengl32.dll"
     {% end %}
   end
 
   def glEvalCoord2dv(u : Float64*) : Void
     {% if !flag?(:docs) %}
-    C.glEvalCoord2dv(u)
+    Win32cr::LibCBridge.call C.glEvalCoord2dv(u), "opengl32.dll"
     {% end %}
   end
 
   def glEvalCoord2f(u : Float32, v : Float32) : Void
     {% if !flag?(:docs) %}
-    C.glEvalCoord2f(u, v)
+    Win32cr::LibCBridge.call C.glEvalCoord2f(u, v), "opengl32.dll"
     {% end %}
   end
 
   def glEvalCoord2fv(u : Float32*) : Void
     {% if !flag?(:docs) %}
-    C.glEvalCoord2fv(u)
+    Win32cr::LibCBridge.call C.glEvalCoord2fv(u), "opengl32.dll"
     {% end %}
   end
 
   def glEvalMesh1(mode : UInt32, i1 : Int32, i2 : Int32) : Void
     {% if !flag?(:docs) %}
-    C.glEvalMesh1(mode, i1, i2)
+    Win32cr::LibCBridge.call C.glEvalMesh1(mode, i1, i2), "opengl32.dll"
     {% end %}
   end
 
   def glEvalMesh2(mode : UInt32, i1 : Int32, i2 : Int32, j1 : Int32, j2 : Int32) : Void
     {% if !flag?(:docs) %}
-    C.glEvalMesh2(mode, i1, i2, j1, j2)
+    Win32cr::LibCBridge.call C.glEvalMesh2(mode, i1, i2, j1, j2), "opengl32.dll"
     {% end %}
   end
 
   def glEvalPoint1(i : Int32) : Void
     {% if !flag?(:docs) %}
-    C.glEvalPoint1(i)
+    Win32cr::LibCBridge.call C.glEvalPoint1(i), "opengl32.dll"
     {% end %}
   end
 
   def glEvalPoint2(i : Int32, j : Int32) : Void
     {% if !flag?(:docs) %}
-    C.glEvalPoint2(i, j)
+    Win32cr::LibCBridge.call C.glEvalPoint2(i, j), "opengl32.dll"
     {% end %}
   end
 
   def glFeedbackBuffer(size : Int32, type__ : UInt32, buffer : Float32*) : Void
     {% if !flag?(:docs) %}
-    C.glFeedbackBuffer(size, type__, buffer)
+    Win32cr::LibCBridge.call C.glFeedbackBuffer(size, type__, buffer), "opengl32.dll"
     {% end %}
   end
 
   def glFinish : Void
     {% if !flag?(:docs) %}
-    C.glFinish
+    Win32cr::LibCBridge.call C.glFinish, "opengl32.dll"
     {% end %}
   end
 
   def glFlush : Void
     {% if !flag?(:docs) %}
-    C.glFlush
+    Win32cr::LibCBridge.call C.glFlush, "opengl32.dll"
     {% end %}
   end
 
   def glFogf(pname : UInt32, param1 : Float32) : Void
     {% if !flag?(:docs) %}
-    C.glFogf(pname, param1)
+    Win32cr::LibCBridge.call C.glFogf(pname, param1), "opengl32.dll"
     {% end %}
   end
 
   def glFogfv(pname : UInt32, params : Float32*) : Void
     {% if !flag?(:docs) %}
-    C.glFogfv(pname, params)
+    Win32cr::LibCBridge.call C.glFogfv(pname, params), "opengl32.dll"
     {% end %}
   end
 
   def glFogi(pname : UInt32, param1 : Int32) : Void
     {% if !flag?(:docs) %}
-    C.glFogi(pname, param1)
+    Win32cr::LibCBridge.call C.glFogi(pname, param1), "opengl32.dll"
     {% end %}
   end
 
   def glFogiv(pname : UInt32, params : Int32*) : Void
     {% if !flag?(:docs) %}
-    C.glFogiv(pname, params)
+    Win32cr::LibCBridge.call C.glFogiv(pname, params), "opengl32.dll"
     {% end %}
   end
 
   def glFrontFace(mode : UInt32) : Void
     {% if !flag?(:docs) %}
-    C.glFrontFace(mode)
+    Win32cr::LibCBridge.call C.glFrontFace(mode), "opengl32.dll"
     {% end %}
   end
 
   def glFrustum(left : Float64, right : Float64, bottom : Float64, top : Float64, zNear : Float64, zFar : Float64) : Void
     {% if !flag?(:docs) %}
-    C.glFrustum(left, right, bottom, top, zNear, zFar)
+    Win32cr::LibCBridge.call C.glFrustum(left, right, bottom, top, zNear, zFar), "opengl32.dll"
     {% end %}
   end
 
   def glGenLists(range : Int32) : UInt32
     {% if !flag?(:docs) %}
-    C.glGenLists(range)
+    Win32cr::LibCBridge.call C.glGenLists(range), "opengl32.dll"
     {% end %}
   end
 
   def glGenTextures(n : Int32, textures : UInt32*) : Void
     {% if !flag?(:docs) %}
-    C.glGenTextures(n, textures)
+    Win32cr::LibCBridge.call C.glGenTextures(n, textures), "opengl32.dll"
     {% end %}
   end
 
   def glGetBooleanv(pname : UInt32, params : UInt8*) : Void
     {% if !flag?(:docs) %}
-    C.glGetBooleanv(pname, params)
+    Win32cr::LibCBridge.call C.glGetBooleanv(pname, params), "opengl32.dll"
     {% end %}
   end
 
   def glGetClipPlane(plane : UInt32, equation : Float64*) : Void
     {% if !flag?(:docs) %}
-    C.glGetClipPlane(plane, equation)
+    Win32cr::LibCBridge.call C.glGetClipPlane(plane, equation), "opengl32.dll"
     {% end %}
   end
 
   def glGetDoublev(pname : UInt32, params : Float64*) : Void
     {% if !flag?(:docs) %}
-    C.glGetDoublev(pname, params)
+    Win32cr::LibCBridge.call C.glGetDoublev(pname, params), "opengl32.dll"
     {% end %}
   end
 
   def glGetError : UInt32
     {% if !flag?(:docs) %}
-    C.glGetError
+    Win32cr::LibCBridge.call C.glGetError, "opengl32.dll"
     {% end %}
   end
 
   def glGetFloatv(pname : UInt32, params : Float32*) : Void
     {% if !flag?(:docs) %}
-    C.glGetFloatv(pname, params)
+    Win32cr::LibCBridge.call C.glGetFloatv(pname, params), "opengl32.dll"
     {% end %}
   end
 
   def glGetIntegerv(pname : UInt32, params : Int32*) : Void
     {% if !flag?(:docs) %}
-    C.glGetIntegerv(pname, params)
+    Win32cr::LibCBridge.call C.glGetIntegerv(pname, params), "opengl32.dll"
     {% end %}
   end
 
   def glGetLightfv(light : UInt32, pname : UInt32, params : Float32*) : Void
     {% if !flag?(:docs) %}
-    C.glGetLightfv(light, pname, params)
+    Win32cr::LibCBridge.call C.glGetLightfv(light, pname, params), "opengl32.dll"
     {% end %}
   end
 
   def glGetLightiv(light : UInt32, pname : UInt32, params : Int32*) : Void
     {% if !flag?(:docs) %}
-    C.glGetLightiv(light, pname, params)
+    Win32cr::LibCBridge.call C.glGetLightiv(light, pname, params), "opengl32.dll"
     {% end %}
   end
 
   def glGetMapdv(target : UInt32, query : UInt32, v : Float64*) : Void
     {% if !flag?(:docs) %}
-    C.glGetMapdv(target, query, v)
+    Win32cr::LibCBridge.call C.glGetMapdv(target, query, v), "opengl32.dll"
     {% end %}
   end
 
   def glGetMapfv(target : UInt32, query : UInt32, v : Float32*) : Void
     {% if !flag?(:docs) %}
-    C.glGetMapfv(target, query, v)
+    Win32cr::LibCBridge.call C.glGetMapfv(target, query, v), "opengl32.dll"
     {% end %}
   end
 
   def glGetMapiv(target : UInt32, query : UInt32, v : Int32*) : Void
     {% if !flag?(:docs) %}
-    C.glGetMapiv(target, query, v)
+    Win32cr::LibCBridge.call C.glGetMapiv(target, query, v), "opengl32.dll"
     {% end %}
   end
 
   def glGetMaterialfv(face : UInt32, pname : UInt32, params : Float32*) : Void
     {% if !flag?(:docs) %}
-    C.glGetMaterialfv(face, pname, params)
+    Win32cr::LibCBridge.call C.glGetMaterialfv(face, pname, params), "opengl32.dll"
     {% end %}
   end
 
   def glGetMaterialiv(face : UInt32, pname : UInt32, params : Int32*) : Void
     {% if !flag?(:docs) %}
-    C.glGetMaterialiv(face, pname, params)
+    Win32cr::LibCBridge.call C.glGetMaterialiv(face, pname, params), "opengl32.dll"
     {% end %}
   end
 
   def glGetPixelMapfv(map : UInt32, values : Float32*) : Void
     {% if !flag?(:docs) %}
-    C.glGetPixelMapfv(map, values)
+    Win32cr::LibCBridge.call C.glGetPixelMapfv(map, values), "opengl32.dll"
     {% end %}
   end
 
   def glGetPixelMapuiv(map : UInt32, values : UInt32*) : Void
     {% if !flag?(:docs) %}
-    C.glGetPixelMapuiv(map, values)
+    Win32cr::LibCBridge.call C.glGetPixelMapuiv(map, values), "opengl32.dll"
     {% end %}
   end
 
   def glGetPixelMapusv(map : UInt32, values : UInt16*) : Void
     {% if !flag?(:docs) %}
-    C.glGetPixelMapusv(map, values)
+    Win32cr::LibCBridge.call C.glGetPixelMapusv(map, values), "opengl32.dll"
     {% end %}
   end
 
   def glGetPointerv(pname : UInt32, params : Void**) : Void
     {% if !flag?(:docs) %}
-    C.glGetPointerv(pname, params)
+    Win32cr::LibCBridge.call C.glGetPointerv(pname, params), "opengl32.dll"
     {% end %}
   end
 
   def glGetPolygonStipple(mask : UInt8*) : Void
     {% if !flag?(:docs) %}
-    C.glGetPolygonStipple(mask)
+    Win32cr::LibCBridge.call C.glGetPolygonStipple(mask), "opengl32.dll"
     {% end %}
   end
 
   def glGetString(name : UInt32) : UInt8*
     {% if !flag?(:docs) %}
-    C.glGetString(name)
+    Win32cr::LibCBridge.call C.glGetString(name), "opengl32.dll"
     {% end %}
   end
 
   def glGetTexEnvfv(target : UInt32, pname : UInt32, params : Float32*) : Void
     {% if !flag?(:docs) %}
-    C.glGetTexEnvfv(target, pname, params)
+    Win32cr::LibCBridge.call C.glGetTexEnvfv(target, pname, params), "opengl32.dll"
     {% end %}
   end
 
   def glGetTexEnviv(target : UInt32, pname : UInt32, params : Int32*) : Void
     {% if !flag?(:docs) %}
-    C.glGetTexEnviv(target, pname, params)
+    Win32cr::LibCBridge.call C.glGetTexEnviv(target, pname, params), "opengl32.dll"
     {% end %}
   end
 
   def glGetTexGendv(coord : UInt32, pname : UInt32, params : Float64*) : Void
     {% if !flag?(:docs) %}
-    C.glGetTexGendv(coord, pname, params)
+    Win32cr::LibCBridge.call C.glGetTexGendv(coord, pname, params), "opengl32.dll"
     {% end %}
   end
 
   def glGetTexGenfv(coord : UInt32, pname : UInt32, params : Float32*) : Void
     {% if !flag?(:docs) %}
-    C.glGetTexGenfv(coord, pname, params)
+    Win32cr::LibCBridge.call C.glGetTexGenfv(coord, pname, params), "opengl32.dll"
     {% end %}
   end
 
   def glGetTexGeniv(coord : UInt32, pname : UInt32, params : Int32*) : Void
     {% if !flag?(:docs) %}
-    C.glGetTexGeniv(coord, pname, params)
+    Win32cr::LibCBridge.call C.glGetTexGeniv(coord, pname, params), "opengl32.dll"
     {% end %}
   end
 
   def glGetTexImage(target : UInt32, level : Int32, format : UInt32, type__ : UInt32, pixels : Void*) : Void
     {% if !flag?(:docs) %}
-    C.glGetTexImage(target, level, format, type__, pixels)
+    Win32cr::LibCBridge.call C.glGetTexImage(target, level, format, type__, pixels), "opengl32.dll"
     {% end %}
   end
 
   def glGetTexLevelParameterfv(target : UInt32, level : Int32, pname : UInt32, params : Float32*) : Void
     {% if !flag?(:docs) %}
-    C.glGetTexLevelParameterfv(target, level, pname, params)
+    Win32cr::LibCBridge.call C.glGetTexLevelParameterfv(target, level, pname, params), "opengl32.dll"
     {% end %}
   end
 
   def glGetTexLevelParameteriv(target : UInt32, level : Int32, pname : UInt32, params : Int32*) : Void
     {% if !flag?(:docs) %}
-    C.glGetTexLevelParameteriv(target, level, pname, params)
+    Win32cr::LibCBridge.call C.glGetTexLevelParameteriv(target, level, pname, params), "opengl32.dll"
     {% end %}
   end
 
   def glGetTexParameterfv(target : UInt32, pname : UInt32, params : Float32*) : Void
     {% if !flag?(:docs) %}
-    C.glGetTexParameterfv(target, pname, params)
+    Win32cr::LibCBridge.call C.glGetTexParameterfv(target, pname, params), "opengl32.dll"
     {% end %}
   end
 
   def glGetTexParameteriv(target : UInt32, pname : UInt32, params : Int32*) : Void
     {% if !flag?(:docs) %}
-    C.glGetTexParameteriv(target, pname, params)
+    Win32cr::LibCBridge.call C.glGetTexParameteriv(target, pname, params), "opengl32.dll"
     {% end %}
   end
 
   def glHint(target : UInt32, mode : UInt32) : Void
     {% if !flag?(:docs) %}
-    C.glHint(target, mode)
+    Win32cr::LibCBridge.call C.glHint(target, mode), "opengl32.dll"
     {% end %}
   end
 
   def glIndexMask(mask : UInt32) : Void
     {% if !flag?(:docs) %}
-    C.glIndexMask(mask)
+    Win32cr::LibCBridge.call C.glIndexMask(mask), "opengl32.dll"
     {% end %}
   end
 
   def glIndexPointer(type__ : UInt32, stride : Int32, pointer : Void*) : Void
     {% if !flag?(:docs) %}
-    C.glIndexPointer(type__, stride, pointer)
+    Win32cr::LibCBridge.call C.glIndexPointer(type__, stride, pointer), "opengl32.dll"
     {% end %}
   end
 
   def glIndexd(c : Float64) : Void
     {% if !flag?(:docs) %}
-    C.glIndexd(c)
+    Win32cr::LibCBridge.call C.glIndexd(c), "opengl32.dll"
     {% end %}
   end
 
   def glIndexdv(c : Float64*) : Void
     {% if !flag?(:docs) %}
-    C.glIndexdv(c)
+    Win32cr::LibCBridge.call C.glIndexdv(c), "opengl32.dll"
     {% end %}
   end
 
   def glIndexf(c : Float32) : Void
     {% if !flag?(:docs) %}
-    C.glIndexf(c)
+    Win32cr::LibCBridge.call C.glIndexf(c), "opengl32.dll"
     {% end %}
   end
 
   def glIndexfv(c : Float32*) : Void
     {% if !flag?(:docs) %}
-    C.glIndexfv(c)
+    Win32cr::LibCBridge.call C.glIndexfv(c), "opengl32.dll"
     {% end %}
   end
 
   def glIndexi(c : Int32) : Void
     {% if !flag?(:docs) %}
-    C.glIndexi(c)
+    Win32cr::LibCBridge.call C.glIndexi(c), "opengl32.dll"
     {% end %}
   end
 
   def glIndexiv(c : Int32*) : Void
     {% if !flag?(:docs) %}
-    C.glIndexiv(c)
+    Win32cr::LibCBridge.call C.glIndexiv(c), "opengl32.dll"
     {% end %}
   end
 
   def glIndexs(c : Int16) : Void
     {% if !flag?(:docs) %}
-    C.glIndexs(c)
+    Win32cr::LibCBridge.call C.glIndexs(c), "opengl32.dll"
     {% end %}
   end
 
   def glIndexsv(c : Int16*) : Void
     {% if !flag?(:docs) %}
-    C.glIndexsv(c)
+    Win32cr::LibCBridge.call C.glIndexsv(c), "opengl32.dll"
     {% end %}
   end
 
   def glIndexub(c : UInt8) : Void
     {% if !flag?(:docs) %}
-    C.glIndexub(c)
+    Win32cr::LibCBridge.call C.glIndexub(c), "opengl32.dll"
     {% end %}
   end
 
   def glIndexubv(c : UInt8*) : Void
     {% if !flag?(:docs) %}
-    C.glIndexubv(c)
+    Win32cr::LibCBridge.call C.glIndexubv(c), "opengl32.dll"
     {% end %}
   end
 
   def glInitNames : Void
     {% if !flag?(:docs) %}
-    C.glInitNames
+    Win32cr::LibCBridge.call C.glInitNames, "opengl32.dll"
     {% end %}
   end
 
   def glInterleavedArrays(format : UInt32, stride : Int32, pointer : Void*) : Void
     {% if !flag?(:docs) %}
-    C.glInterleavedArrays(format, stride, pointer)
+    Win32cr::LibCBridge.call C.glInterleavedArrays(format, stride, pointer), "opengl32.dll"
     {% end %}
   end
 
   def glIsEnabled(cap : UInt32) : UInt8
     {% if !flag?(:docs) %}
-    C.glIsEnabled(cap)
+    Win32cr::LibCBridge.call C.glIsEnabled(cap), "opengl32.dll"
     {% end %}
   end
 
   def glIsList(list : UInt32) : UInt8
     {% if !flag?(:docs) %}
-    C.glIsList(list)
+    Win32cr::LibCBridge.call C.glIsList(list), "opengl32.dll"
     {% end %}
   end
 
   def glIsTexture(texture : UInt32) : UInt8
     {% if !flag?(:docs) %}
-    C.glIsTexture(texture)
+    Win32cr::LibCBridge.call C.glIsTexture(texture), "opengl32.dll"
     {% end %}
   end
 
   def glLightModelf(pname : UInt32, param1 : Float32) : Void
     {% if !flag?(:docs) %}
-    C.glLightModelf(pname, param1)
+    Win32cr::LibCBridge.call C.glLightModelf(pname, param1), "opengl32.dll"
     {% end %}
   end
 
   def glLightModelfv(pname : UInt32, params : Float32*) : Void
     {% if !flag?(:docs) %}
-    C.glLightModelfv(pname, params)
+    Win32cr::LibCBridge.call C.glLightModelfv(pname, params), "opengl32.dll"
     {% end %}
   end
 
   def glLightModeli(pname : UInt32, param1 : Int32) : Void
     {% if !flag?(:docs) %}
-    C.glLightModeli(pname, param1)
+    Win32cr::LibCBridge.call C.glLightModeli(pname, param1), "opengl32.dll"
     {% end %}
   end
 
   def glLightModeliv(pname : UInt32, params : Int32*) : Void
     {% if !flag?(:docs) %}
-    C.glLightModeliv(pname, params)
+    Win32cr::LibCBridge.call C.glLightModeliv(pname, params), "opengl32.dll"
     {% end %}
   end
 
   def glLightf(light : UInt32, pname : UInt32, param2 : Float32) : Void
     {% if !flag?(:docs) %}
-    C.glLightf(light, pname, param2)
+    Win32cr::LibCBridge.call C.glLightf(light, pname, param2), "opengl32.dll"
     {% end %}
   end
 
   def glLightfv(light : UInt32, pname : UInt32, params : Float32*) : Void
     {% if !flag?(:docs) %}
-    C.glLightfv(light, pname, params)
+    Win32cr::LibCBridge.call C.glLightfv(light, pname, params), "opengl32.dll"
     {% end %}
   end
 
   def glLighti(light : UInt32, pname : UInt32, param2 : Int32) : Void
     {% if !flag?(:docs) %}
-    C.glLighti(light, pname, param2)
+    Win32cr::LibCBridge.call C.glLighti(light, pname, param2), "opengl32.dll"
     {% end %}
   end
 
   def glLightiv(light : UInt32, pname : UInt32, params : Int32*) : Void
     {% if !flag?(:docs) %}
-    C.glLightiv(light, pname, params)
+    Win32cr::LibCBridge.call C.glLightiv(light, pname, params), "opengl32.dll"
     {% end %}
   end
 
   def glLineStipple(factor : Int32, pattern : UInt16) : Void
     {% if !flag?(:docs) %}
-    C.glLineStipple(factor, pattern)
+    Win32cr::LibCBridge.call C.glLineStipple(factor, pattern), "opengl32.dll"
     {% end %}
   end
 
   def glLineWidth(width : Float32) : Void
     {% if !flag?(:docs) %}
-    C.glLineWidth(width)
+    Win32cr::LibCBridge.call C.glLineWidth(width), "opengl32.dll"
     {% end %}
   end
 
   def glListBase(base : UInt32) : Void
     {% if !flag?(:docs) %}
-    C.glListBase(base)
+    Win32cr::LibCBridge.call C.glListBase(base), "opengl32.dll"
     {% end %}
   end
 
   def glLoadIdentity : Void
     {% if !flag?(:docs) %}
-    C.glLoadIdentity
+    Win32cr::LibCBridge.call C.glLoadIdentity, "opengl32.dll"
     {% end %}
   end
 
   def glLoadMatrixd(m : Float64*) : Void
     {% if !flag?(:docs) %}
-    C.glLoadMatrixd(m)
+    Win32cr::LibCBridge.call C.glLoadMatrixd(m), "opengl32.dll"
     {% end %}
   end
 
   def glLoadMatrixf(m : Float32*) : Void
     {% if !flag?(:docs) %}
-    C.glLoadMatrixf(m)
+    Win32cr::LibCBridge.call C.glLoadMatrixf(m), "opengl32.dll"
     {% end %}
   end
 
   def glLoadName(name : UInt32) : Void
     {% if !flag?(:docs) %}
-    C.glLoadName(name)
+    Win32cr::LibCBridge.call C.glLoadName(name), "opengl32.dll"
     {% end %}
   end
 
   def glLogicOp(opcode : UInt32) : Void
     {% if !flag?(:docs) %}
-    C.glLogicOp(opcode)
+    Win32cr::LibCBridge.call C.glLogicOp(opcode), "opengl32.dll"
     {% end %}
   end
 
   def glMap1d(target : UInt32, u1 : Float64, u2 : Float64, stride : Int32, order : Int32, points : Float64*) : Void
     {% if !flag?(:docs) %}
-    C.glMap1d(target, u1, u2, stride, order, points)
+    Win32cr::LibCBridge.call C.glMap1d(target, u1, u2, stride, order, points), "opengl32.dll"
     {% end %}
   end
 
   def glMap1f(target : UInt32, u1 : Float32, u2 : Float32, stride : Int32, order : Int32, points : Float32*) : Void
     {% if !flag?(:docs) %}
-    C.glMap1f(target, u1, u2, stride, order, points)
+    Win32cr::LibCBridge.call C.glMap1f(target, u1, u2, stride, order, points), "opengl32.dll"
     {% end %}
   end
 
   def glMap2d(target : UInt32, u1 : Float64, u2 : Float64, ustride : Int32, uorder : Int32, v1 : Float64, v2 : Float64, vstride : Int32, vorder : Int32, points : Float64*) : Void
     {% if !flag?(:docs) %}
-    C.glMap2d(target, u1, u2, ustride, uorder, v1, v2, vstride, vorder, points)
+    Win32cr::LibCBridge.call C.glMap2d(target, u1, u2, ustride, uorder, v1, v2, vstride, vorder, points), "opengl32.dll"
     {% end %}
   end
 
   def glMap2f(target : UInt32, u1 : Float32, u2 : Float32, ustride : Int32, uorder : Int32, v1 : Float32, v2 : Float32, vstride : Int32, vorder : Int32, points : Float32*) : Void
     {% if !flag?(:docs) %}
-    C.glMap2f(target, u1, u2, ustride, uorder, v1, v2, vstride, vorder, points)
+    Win32cr::LibCBridge.call C.glMap2f(target, u1, u2, ustride, uorder, v1, v2, vstride, vorder, points), "opengl32.dll"
     {% end %}
   end
 
   def glMapGrid1d(un : Int32, u1 : Float64, u2 : Float64) : Void
     {% if !flag?(:docs) %}
-    C.glMapGrid1d(un, u1, u2)
+    Win32cr::LibCBridge.call C.glMapGrid1d(un, u1, u2), "opengl32.dll"
     {% end %}
   end
 
   def glMapGrid1f(un : Int32, u1 : Float32, u2 : Float32) : Void
     {% if !flag?(:docs) %}
-    C.glMapGrid1f(un, u1, u2)
+    Win32cr::LibCBridge.call C.glMapGrid1f(un, u1, u2), "opengl32.dll"
     {% end %}
   end
 
   def glMapGrid2d(un : Int32, u1 : Float64, u2 : Float64, vn : Int32, v1 : Float64, v2 : Float64) : Void
     {% if !flag?(:docs) %}
-    C.glMapGrid2d(un, u1, u2, vn, v1, v2)
+    Win32cr::LibCBridge.call C.glMapGrid2d(un, u1, u2, vn, v1, v2), "opengl32.dll"
     {% end %}
   end
 
   def glMapGrid2f(un : Int32, u1 : Float32, u2 : Float32, vn : Int32, v1 : Float32, v2 : Float32) : Void
     {% if !flag?(:docs) %}
-    C.glMapGrid2f(un, u1, u2, vn, v1, v2)
+    Win32cr::LibCBridge.call C.glMapGrid2f(un, u1, u2, vn, v1, v2), "opengl32.dll"
     {% end %}
   end
 
   def glMaterialf(face : UInt32, pname : UInt32, param2 : Float32) : Void
     {% if !flag?(:docs) %}
-    C.glMaterialf(face, pname, param2)
+    Win32cr::LibCBridge.call C.glMaterialf(face, pname, param2), "opengl32.dll"
     {% end %}
   end
 
   def glMaterialfv(face : UInt32, pname : UInt32, params : Float32*) : Void
     {% if !flag?(:docs) %}
-    C.glMaterialfv(face, pname, params)
+    Win32cr::LibCBridge.call C.glMaterialfv(face, pname, params), "opengl32.dll"
     {% end %}
   end
 
   def glMateriali(face : UInt32, pname : UInt32, param2 : Int32) : Void
     {% if !flag?(:docs) %}
-    C.glMateriali(face, pname, param2)
+    Win32cr::LibCBridge.call C.glMateriali(face, pname, param2), "opengl32.dll"
     {% end %}
   end
 
   def glMaterialiv(face : UInt32, pname : UInt32, params : Int32*) : Void
     {% if !flag?(:docs) %}
-    C.glMaterialiv(face, pname, params)
+    Win32cr::LibCBridge.call C.glMaterialiv(face, pname, params), "opengl32.dll"
     {% end %}
   end
 
   def glMatrixMode(mode : UInt32) : Void
     {% if !flag?(:docs) %}
-    C.glMatrixMode(mode)
+    Win32cr::LibCBridge.call C.glMatrixMode(mode), "opengl32.dll"
     {% end %}
   end
 
   def glMultMatrixd(m : Float64*) : Void
     {% if !flag?(:docs) %}
-    C.glMultMatrixd(m)
+    Win32cr::LibCBridge.call C.glMultMatrixd(m), "opengl32.dll"
     {% end %}
   end
 
   def glMultMatrixf(m : Float32*) : Void
     {% if !flag?(:docs) %}
-    C.glMultMatrixf(m)
+    Win32cr::LibCBridge.call C.glMultMatrixf(m), "opengl32.dll"
     {% end %}
   end
 
   def glNewList(list : UInt32, mode : UInt32) : Void
     {% if !flag?(:docs) %}
-    C.glNewList(list, mode)
+    Win32cr::LibCBridge.call C.glNewList(list, mode), "opengl32.dll"
     {% end %}
   end
 
   def glNormal3b(nx : Int8, ny : Int8, nz : Int8) : Void
     {% if !flag?(:docs) %}
-    C.glNormal3b(nx, ny, nz)
+    Win32cr::LibCBridge.call C.glNormal3b(nx, ny, nz), "opengl32.dll"
     {% end %}
   end
 
   def glNormal3bv(v : Int8*) : Void
     {% if !flag?(:docs) %}
-    C.glNormal3bv(v)
+    Win32cr::LibCBridge.call C.glNormal3bv(v), "opengl32.dll"
     {% end %}
   end
 
   def glNormal3d(nx : Float64, ny : Float64, nz : Float64) : Void
     {% if !flag?(:docs) %}
-    C.glNormal3d(nx, ny, nz)
+    Win32cr::LibCBridge.call C.glNormal3d(nx, ny, nz), "opengl32.dll"
     {% end %}
   end
 
   def glNormal3dv(v : Float64*) : Void
     {% if !flag?(:docs) %}
-    C.glNormal3dv(v)
+    Win32cr::LibCBridge.call C.glNormal3dv(v), "opengl32.dll"
     {% end %}
   end
 
   def glNormal3f(nx : Float32, ny : Float32, nz : Float32) : Void
     {% if !flag?(:docs) %}
-    C.glNormal3f(nx, ny, nz)
+    Win32cr::LibCBridge.call C.glNormal3f(nx, ny, nz), "opengl32.dll"
     {% end %}
   end
 
   def glNormal3fv(v : Float32*) : Void
     {% if !flag?(:docs) %}
-    C.glNormal3fv(v)
+    Win32cr::LibCBridge.call C.glNormal3fv(v), "opengl32.dll"
     {% end %}
   end
 
   def glNormal3i(nx : Int32, ny : Int32, nz : Int32) : Void
     {% if !flag?(:docs) %}
-    C.glNormal3i(nx, ny, nz)
+    Win32cr::LibCBridge.call C.glNormal3i(nx, ny, nz), "opengl32.dll"
     {% end %}
   end
 
   def glNormal3iv(v : Int32*) : Void
     {% if !flag?(:docs) %}
-    C.glNormal3iv(v)
+    Win32cr::LibCBridge.call C.glNormal3iv(v), "opengl32.dll"
     {% end %}
   end
 
   def glNormal3s(nx : Int16, ny : Int16, nz : Int16) : Void
     {% if !flag?(:docs) %}
-    C.glNormal3s(nx, ny, nz)
+    Win32cr::LibCBridge.call C.glNormal3s(nx, ny, nz), "opengl32.dll"
     {% end %}
   end
 
   def glNormal3sv(v : Int16*) : Void
     {% if !flag?(:docs) %}
-    C.glNormal3sv(v)
+    Win32cr::LibCBridge.call C.glNormal3sv(v), "opengl32.dll"
     {% end %}
   end
 
   def glNormalPointer(type__ : UInt32, stride : Int32, pointer : Void*) : Void
     {% if !flag?(:docs) %}
-    C.glNormalPointer(type__, stride, pointer)
+    Win32cr::LibCBridge.call C.glNormalPointer(type__, stride, pointer), "opengl32.dll"
     {% end %}
   end
 
   def glOrtho(left : Float64, right : Float64, bottom : Float64, top : Float64, zNear : Float64, zFar : Float64) : Void
     {% if !flag?(:docs) %}
-    C.glOrtho(left, right, bottom, top, zNear, zFar)
+    Win32cr::LibCBridge.call C.glOrtho(left, right, bottom, top, zNear, zFar), "opengl32.dll"
     {% end %}
   end
 
   def glPassThrough(token : Float32) : Void
     {% if !flag?(:docs) %}
-    C.glPassThrough(token)
+    Win32cr::LibCBridge.call C.glPassThrough(token), "opengl32.dll"
     {% end %}
   end
 
   def glPixelMapfv(map : UInt32, mapsize : Int32, values : Float32*) : Void
     {% if !flag?(:docs) %}
-    C.glPixelMapfv(map, mapsize, values)
+    Win32cr::LibCBridge.call C.glPixelMapfv(map, mapsize, values), "opengl32.dll"
     {% end %}
   end
 
   def glPixelMapuiv(map : UInt32, mapsize : Int32, values : UInt32*) : Void
     {% if !flag?(:docs) %}
-    C.glPixelMapuiv(map, mapsize, values)
+    Win32cr::LibCBridge.call C.glPixelMapuiv(map, mapsize, values), "opengl32.dll"
     {% end %}
   end
 
   def glPixelMapusv(map : UInt32, mapsize : Int32, values : UInt16*) : Void
     {% if !flag?(:docs) %}
-    C.glPixelMapusv(map, mapsize, values)
+    Win32cr::LibCBridge.call C.glPixelMapusv(map, mapsize, values), "opengl32.dll"
     {% end %}
   end
 
   def glPixelStoref(pname : UInt32, param1 : Float32) : Void
     {% if !flag?(:docs) %}
-    C.glPixelStoref(pname, param1)
+    Win32cr::LibCBridge.call C.glPixelStoref(pname, param1), "opengl32.dll"
     {% end %}
   end
 
   def glPixelStorei(pname : UInt32, param1 : Int32) : Void
     {% if !flag?(:docs) %}
-    C.glPixelStorei(pname, param1)
+    Win32cr::LibCBridge.call C.glPixelStorei(pname, param1), "opengl32.dll"
     {% end %}
   end
 
   def glPixelTransferf(pname : UInt32, param1 : Float32) : Void
     {% if !flag?(:docs) %}
-    C.glPixelTransferf(pname, param1)
+    Win32cr::LibCBridge.call C.glPixelTransferf(pname, param1), "opengl32.dll"
     {% end %}
   end
 
   def glPixelTransferi(pname : UInt32, param1 : Int32) : Void
     {% if !flag?(:docs) %}
-    C.glPixelTransferi(pname, param1)
+    Win32cr::LibCBridge.call C.glPixelTransferi(pname, param1), "opengl32.dll"
     {% end %}
   end
 
   def glPixelZoom(xfactor : Float32, yfactor : Float32) : Void
     {% if !flag?(:docs) %}
-    C.glPixelZoom(xfactor, yfactor)
+    Win32cr::LibCBridge.call C.glPixelZoom(xfactor, yfactor), "opengl32.dll"
     {% end %}
   end
 
   def glPointSize(size : Float32) : Void
     {% if !flag?(:docs) %}
-    C.glPointSize(size)
+    Win32cr::LibCBridge.call C.glPointSize(size), "opengl32.dll"
     {% end %}
   end
 
   def glPolygonMode(face : UInt32, mode : UInt32) : Void
     {% if !flag?(:docs) %}
-    C.glPolygonMode(face, mode)
+    Win32cr::LibCBridge.call C.glPolygonMode(face, mode), "opengl32.dll"
     {% end %}
   end
 
   def glPolygonOffset(factor : Float32, units : Float32) : Void
     {% if !flag?(:docs) %}
-    C.glPolygonOffset(factor, units)
+    Win32cr::LibCBridge.call C.glPolygonOffset(factor, units), "opengl32.dll"
     {% end %}
   end
 
   def glPolygonStipple(mask : UInt8*) : Void
     {% if !flag?(:docs) %}
-    C.glPolygonStipple(mask)
+    Win32cr::LibCBridge.call C.glPolygonStipple(mask), "opengl32.dll"
     {% end %}
   end
 
   def glPopAttrib : Void
     {% if !flag?(:docs) %}
-    C.glPopAttrib
+    Win32cr::LibCBridge.call C.glPopAttrib, "opengl32.dll"
     {% end %}
   end
 
   def glPopClientAttrib : Void
     {% if !flag?(:docs) %}
-    C.glPopClientAttrib
+    Win32cr::LibCBridge.call C.glPopClientAttrib, "opengl32.dll"
     {% end %}
   end
 
   def glPopMatrix : Void
     {% if !flag?(:docs) %}
-    C.glPopMatrix
+    Win32cr::LibCBridge.call C.glPopMatrix, "opengl32.dll"
     {% end %}
   end
 
   def glPopName : Void
     {% if !flag?(:docs) %}
-    C.glPopName
+    Win32cr::LibCBridge.call C.glPopName, "opengl32.dll"
     {% end %}
   end
 
   def glPrioritizeTextures(n : Int32, textures : UInt32*, priorities : Float32*) : Void
     {% if !flag?(:docs) %}
-    C.glPrioritizeTextures(n, textures, priorities)
+    Win32cr::LibCBridge.call C.glPrioritizeTextures(n, textures, priorities), "opengl32.dll"
     {% end %}
   end
 
   def glPushAttrib(mask : UInt32) : Void
     {% if !flag?(:docs) %}
-    C.glPushAttrib(mask)
+    Win32cr::LibCBridge.call C.glPushAttrib(mask), "opengl32.dll"
     {% end %}
   end
 
   def glPushClientAttrib(mask : UInt32) : Void
     {% if !flag?(:docs) %}
-    C.glPushClientAttrib(mask)
+    Win32cr::LibCBridge.call C.glPushClientAttrib(mask), "opengl32.dll"
     {% end %}
   end
 
   def glPushMatrix : Void
     {% if !flag?(:docs) %}
-    C.glPushMatrix
+    Win32cr::LibCBridge.call C.glPushMatrix, "opengl32.dll"
     {% end %}
   end
 
   def glPushName(name : UInt32) : Void
     {% if !flag?(:docs) %}
-    C.glPushName(name)
+    Win32cr::LibCBridge.call C.glPushName(name), "opengl32.dll"
     {% end %}
   end
 
   def glRasterPos2d(x : Float64, y : Float64) : Void
     {% if !flag?(:docs) %}
-    C.glRasterPos2d(x, y)
+    Win32cr::LibCBridge.call C.glRasterPos2d(x, y), "opengl32.dll"
     {% end %}
   end
 
   def glRasterPos2dv(v : Float64*) : Void
     {% if !flag?(:docs) %}
-    C.glRasterPos2dv(v)
+    Win32cr::LibCBridge.call C.glRasterPos2dv(v), "opengl32.dll"
     {% end %}
   end
 
   def glRasterPos2f(x : Float32, y : Float32) : Void
     {% if !flag?(:docs) %}
-    C.glRasterPos2f(x, y)
+    Win32cr::LibCBridge.call C.glRasterPos2f(x, y), "opengl32.dll"
     {% end %}
   end
 
   def glRasterPos2fv(v : Float32*) : Void
     {% if !flag?(:docs) %}
-    C.glRasterPos2fv(v)
+    Win32cr::LibCBridge.call C.glRasterPos2fv(v), "opengl32.dll"
     {% end %}
   end
 
   def glRasterPos2i(x : Int32, y : Int32) : Void
     {% if !flag?(:docs) %}
-    C.glRasterPos2i(x, y)
+    Win32cr::LibCBridge.call C.glRasterPos2i(x, y), "opengl32.dll"
     {% end %}
   end
 
   def glRasterPos2iv(v : Int32*) : Void
     {% if !flag?(:docs) %}
-    C.glRasterPos2iv(v)
+    Win32cr::LibCBridge.call C.glRasterPos2iv(v), "opengl32.dll"
     {% end %}
   end
 
   def glRasterPos2s(x : Int16, y : Int16) : Void
     {% if !flag?(:docs) %}
-    C.glRasterPos2s(x, y)
+    Win32cr::LibCBridge.call C.glRasterPos2s(x, y), "opengl32.dll"
     {% end %}
   end
 
   def glRasterPos2sv(v : Int16*) : Void
     {% if !flag?(:docs) %}
-    C.glRasterPos2sv(v)
+    Win32cr::LibCBridge.call C.glRasterPos2sv(v), "opengl32.dll"
     {% end %}
   end
 
   def glRasterPos3d(x : Float64, y : Float64, z : Float64) : Void
     {% if !flag?(:docs) %}
-    C.glRasterPos3d(x, y, z)
+    Win32cr::LibCBridge.call C.glRasterPos3d(x, y, z), "opengl32.dll"
     {% end %}
   end
 
   def glRasterPos3dv(v : Float64*) : Void
     {% if !flag?(:docs) %}
-    C.glRasterPos3dv(v)
+    Win32cr::LibCBridge.call C.glRasterPos3dv(v), "opengl32.dll"
     {% end %}
   end
 
   def glRasterPos3f(x : Float32, y : Float32, z : Float32) : Void
     {% if !flag?(:docs) %}
-    C.glRasterPos3f(x, y, z)
+    Win32cr::LibCBridge.call C.glRasterPos3f(x, y, z), "opengl32.dll"
     {% end %}
   end
 
   def glRasterPos3fv(v : Float32*) : Void
     {% if !flag?(:docs) %}
-    C.glRasterPos3fv(v)
+    Win32cr::LibCBridge.call C.glRasterPos3fv(v), "opengl32.dll"
     {% end %}
   end
 
   def glRasterPos3i(x : Int32, y : Int32, z : Int32) : Void
     {% if !flag?(:docs) %}
-    C.glRasterPos3i(x, y, z)
+    Win32cr::LibCBridge.call C.glRasterPos3i(x, y, z), "opengl32.dll"
     {% end %}
   end
 
   def glRasterPos3iv(v : Int32*) : Void
     {% if !flag?(:docs) %}
-    C.glRasterPos3iv(v)
+    Win32cr::LibCBridge.call C.glRasterPos3iv(v), "opengl32.dll"
     {% end %}
   end
 
   def glRasterPos3s(x : Int16, y : Int16, z : Int16) : Void
     {% if !flag?(:docs) %}
-    C.glRasterPos3s(x, y, z)
+    Win32cr::LibCBridge.call C.glRasterPos3s(x, y, z), "opengl32.dll"
     {% end %}
   end
 
   def glRasterPos3sv(v : Int16*) : Void
     {% if !flag?(:docs) %}
-    C.glRasterPos3sv(v)
+    Win32cr::LibCBridge.call C.glRasterPos3sv(v), "opengl32.dll"
     {% end %}
   end
 
   def glRasterPos4d(x : Float64, y : Float64, z : Float64, w : Float64) : Void
     {% if !flag?(:docs) %}
-    C.glRasterPos4d(x, y, z, w)
+    Win32cr::LibCBridge.call C.glRasterPos4d(x, y, z, w), "opengl32.dll"
     {% end %}
   end
 
   def glRasterPos4dv(v : Float64*) : Void
     {% if !flag?(:docs) %}
-    C.glRasterPos4dv(v)
+    Win32cr::LibCBridge.call C.glRasterPos4dv(v), "opengl32.dll"
     {% end %}
   end
 
   def glRasterPos4f(x : Float32, y : Float32, z : Float32, w : Float32) : Void
     {% if !flag?(:docs) %}
-    C.glRasterPos4f(x, y, z, w)
+    Win32cr::LibCBridge.call C.glRasterPos4f(x, y, z, w), "opengl32.dll"
     {% end %}
   end
 
   def glRasterPos4fv(v : Float32*) : Void
     {% if !flag?(:docs) %}
-    C.glRasterPos4fv(v)
+    Win32cr::LibCBridge.call C.glRasterPos4fv(v), "opengl32.dll"
     {% end %}
   end
 
   def glRasterPos4i(x : Int32, y : Int32, z : Int32, w : Int32) : Void
     {% if !flag?(:docs) %}
-    C.glRasterPos4i(x, y, z, w)
+    Win32cr::LibCBridge.call C.glRasterPos4i(x, y, z, w), "opengl32.dll"
     {% end %}
   end
 
   def glRasterPos4iv(v : Int32*) : Void
     {% if !flag?(:docs) %}
-    C.glRasterPos4iv(v)
+    Win32cr::LibCBridge.call C.glRasterPos4iv(v), "opengl32.dll"
     {% end %}
   end
 
   def glRasterPos4s(x : Int16, y : Int16, z : Int16, w : Int16) : Void
     {% if !flag?(:docs) %}
-    C.glRasterPos4s(x, y, z, w)
+    Win32cr::LibCBridge.call C.glRasterPos4s(x, y, z, w), "opengl32.dll"
     {% end %}
   end
 
   def glRasterPos4sv(v : Int16*) : Void
     {% if !flag?(:docs) %}
-    C.glRasterPos4sv(v)
+    Win32cr::LibCBridge.call C.glRasterPos4sv(v), "opengl32.dll"
     {% end %}
   end
 
   def glReadBuffer(mode : UInt32) : Void
     {% if !flag?(:docs) %}
-    C.glReadBuffer(mode)
+    Win32cr::LibCBridge.call C.glReadBuffer(mode), "opengl32.dll"
     {% end %}
   end
 
   def glReadPixels(x : Int32, y : Int32, width : Int32, height : Int32, format : UInt32, type__ : UInt32, pixels : Void*) : Void
     {% if !flag?(:docs) %}
-    C.glReadPixels(x, y, width, height, format, type__, pixels)
+    Win32cr::LibCBridge.call C.glReadPixels(x, y, width, height, format, type__, pixels), "opengl32.dll"
     {% end %}
   end
 
   def glRectd(x1 : Float64, y1 : Float64, x2 : Float64, y2 : Float64) : Void
     {% if !flag?(:docs) %}
-    C.glRectd(x1, y1, x2, y2)
+    Win32cr::LibCBridge.call C.glRectd(x1, y1, x2, y2), "opengl32.dll"
     {% end %}
   end
 
   def glRectdv(v1 : Float64*, v2 : Float64*) : Void
     {% if !flag?(:docs) %}
-    C.glRectdv(v1, v2)
+    Win32cr::LibCBridge.call C.glRectdv(v1, v2), "opengl32.dll"
     {% end %}
   end
 
   def glRectf(x1 : Float32, y1 : Float32, x2 : Float32, y2 : Float32) : Void
     {% if !flag?(:docs) %}
-    C.glRectf(x1, y1, x2, y2)
+    Win32cr::LibCBridge.call C.glRectf(x1, y1, x2, y2), "opengl32.dll"
     {% end %}
   end
 
   def glRectfv(v1 : Float32*, v2 : Float32*) : Void
     {% if !flag?(:docs) %}
-    C.glRectfv(v1, v2)
+    Win32cr::LibCBridge.call C.glRectfv(v1, v2), "opengl32.dll"
     {% end %}
   end
 
   def glRecti(x1 : Int32, y1 : Int32, x2 : Int32, y2 : Int32) : Void
     {% if !flag?(:docs) %}
-    C.glRecti(x1, y1, x2, y2)
+    Win32cr::LibCBridge.call C.glRecti(x1, y1, x2, y2), "opengl32.dll"
     {% end %}
   end
 
   def glRectiv(v1 : Int32*, v2 : Int32*) : Void
     {% if !flag?(:docs) %}
-    C.glRectiv(v1, v2)
+    Win32cr::LibCBridge.call C.glRectiv(v1, v2), "opengl32.dll"
     {% end %}
   end
 
   def glRects(x1 : Int16, y1 : Int16, x2 : Int16, y2 : Int16) : Void
     {% if !flag?(:docs) %}
-    C.glRects(x1, y1, x2, y2)
+    Win32cr::LibCBridge.call C.glRects(x1, y1, x2, y2), "opengl32.dll"
     {% end %}
   end
 
   def glRectsv(v1 : Int16*, v2 : Int16*) : Void
     {% if !flag?(:docs) %}
-    C.glRectsv(v1, v2)
+    Win32cr::LibCBridge.call C.glRectsv(v1, v2), "opengl32.dll"
     {% end %}
   end
 
   def glRenderMode(mode : UInt32) : Int32
     {% if !flag?(:docs) %}
-    C.glRenderMode(mode)
+    Win32cr::LibCBridge.call C.glRenderMode(mode), "opengl32.dll"
     {% end %}
   end
 
   def glRotated(angle : Float64, x : Float64, y : Float64, z : Float64) : Void
     {% if !flag?(:docs) %}
-    C.glRotated(angle, x, y, z)
+    Win32cr::LibCBridge.call C.glRotated(angle, x, y, z), "opengl32.dll"
     {% end %}
   end
 
   def glRotatef(angle : Float32, x : Float32, y : Float32, z : Float32) : Void
     {% if !flag?(:docs) %}
-    C.glRotatef(angle, x, y, z)
+    Win32cr::LibCBridge.call C.glRotatef(angle, x, y, z), "opengl32.dll"
     {% end %}
   end
 
   def glScaled(x : Float64, y : Float64, z : Float64) : Void
     {% if !flag?(:docs) %}
-    C.glScaled(x, y, z)
+    Win32cr::LibCBridge.call C.glScaled(x, y, z), "opengl32.dll"
     {% end %}
   end
 
   def glScalef(x : Float32, y : Float32, z : Float32) : Void
     {% if !flag?(:docs) %}
-    C.glScalef(x, y, z)
+    Win32cr::LibCBridge.call C.glScalef(x, y, z), "opengl32.dll"
     {% end %}
   end
 
   def glScissor(x : Int32, y : Int32, width : Int32, height : Int32) : Void
     {% if !flag?(:docs) %}
-    C.glScissor(x, y, width, height)
+    Win32cr::LibCBridge.call C.glScissor(x, y, width, height), "opengl32.dll"
     {% end %}
   end
 
   def glSelectBuffer(size : Int32, buffer : UInt32*) : Void
     {% if !flag?(:docs) %}
-    C.glSelectBuffer(size, buffer)
+    Win32cr::LibCBridge.call C.glSelectBuffer(size, buffer), "opengl32.dll"
     {% end %}
   end
 
   def glShadeModel(mode : UInt32) : Void
     {% if !flag?(:docs) %}
-    C.glShadeModel(mode)
+    Win32cr::LibCBridge.call C.glShadeModel(mode), "opengl32.dll"
     {% end %}
   end
 
   def glStencilFunc(func : UInt32, ref : Int32, mask : UInt32) : Void
     {% if !flag?(:docs) %}
-    C.glStencilFunc(func, ref, mask)
+    Win32cr::LibCBridge.call C.glStencilFunc(func, ref, mask), "opengl32.dll"
     {% end %}
   end
 
   def glStencilMask(mask : UInt32) : Void
     {% if !flag?(:docs) %}
-    C.glStencilMask(mask)
+    Win32cr::LibCBridge.call C.glStencilMask(mask), "opengl32.dll"
     {% end %}
   end
 
   def glStencilOp(fail : UInt32, zfail : UInt32, zpass : UInt32) : Void
     {% if !flag?(:docs) %}
-    C.glStencilOp(fail, zfail, zpass)
+    Win32cr::LibCBridge.call C.glStencilOp(fail, zfail, zpass), "opengl32.dll"
     {% end %}
   end
 
   def glTexCoord1d(s : Float64) : Void
     {% if !flag?(:docs) %}
-    C.glTexCoord1d(s)
+    Win32cr::LibCBridge.call C.glTexCoord1d(s), "opengl32.dll"
     {% end %}
   end
 
   def glTexCoord1dv(v : Float64*) : Void
     {% if !flag?(:docs) %}
-    C.glTexCoord1dv(v)
+    Win32cr::LibCBridge.call C.glTexCoord1dv(v), "opengl32.dll"
     {% end %}
   end
 
   def glTexCoord1f(s : Float32) : Void
     {% if !flag?(:docs) %}
-    C.glTexCoord1f(s)
+    Win32cr::LibCBridge.call C.glTexCoord1f(s), "opengl32.dll"
     {% end %}
   end
 
   def glTexCoord1fv(v : Float32*) : Void
     {% if !flag?(:docs) %}
-    C.glTexCoord1fv(v)
+    Win32cr::LibCBridge.call C.glTexCoord1fv(v), "opengl32.dll"
     {% end %}
   end
 
   def glTexCoord1i(s : Int32) : Void
     {% if !flag?(:docs) %}
-    C.glTexCoord1i(s)
+    Win32cr::LibCBridge.call C.glTexCoord1i(s), "opengl32.dll"
     {% end %}
   end
 
   def glTexCoord1iv(v : Int32*) : Void
     {% if !flag?(:docs) %}
-    C.glTexCoord1iv(v)
+    Win32cr::LibCBridge.call C.glTexCoord1iv(v), "opengl32.dll"
     {% end %}
   end
 
   def glTexCoord1s(s : Int16) : Void
     {% if !flag?(:docs) %}
-    C.glTexCoord1s(s)
+    Win32cr::LibCBridge.call C.glTexCoord1s(s), "opengl32.dll"
     {% end %}
   end
 
   def glTexCoord1sv(v : Int16*) : Void
     {% if !flag?(:docs) %}
-    C.glTexCoord1sv(v)
+    Win32cr::LibCBridge.call C.glTexCoord1sv(v), "opengl32.dll"
     {% end %}
   end
 
   def glTexCoord2d(s : Float64, t : Float64) : Void
     {% if !flag?(:docs) %}
-    C.glTexCoord2d(s, t)
+    Win32cr::LibCBridge.call C.glTexCoord2d(s, t), "opengl32.dll"
     {% end %}
   end
 
   def glTexCoord2dv(v : Float64*) : Void
     {% if !flag?(:docs) %}
-    C.glTexCoord2dv(v)
+    Win32cr::LibCBridge.call C.glTexCoord2dv(v), "opengl32.dll"
     {% end %}
   end
 
   def glTexCoord2f(s : Float32, t : Float32) : Void
     {% if !flag?(:docs) %}
-    C.glTexCoord2f(s, t)
+    Win32cr::LibCBridge.call C.glTexCoord2f(s, t), "opengl32.dll"
     {% end %}
   end
 
   def glTexCoord2fv(v : Float32*) : Void
     {% if !flag?(:docs) %}
-    C.glTexCoord2fv(v)
+    Win32cr::LibCBridge.call C.glTexCoord2fv(v), "opengl32.dll"
     {% end %}
   end
 
   def glTexCoord2i(s : Int32, t : Int32) : Void
     {% if !flag?(:docs) %}
-    C.glTexCoord2i(s, t)
+    Win32cr::LibCBridge.call C.glTexCoord2i(s, t), "opengl32.dll"
     {% end %}
   end
 
   def glTexCoord2iv(v : Int32*) : Void
     {% if !flag?(:docs) %}
-    C.glTexCoord2iv(v)
+    Win32cr::LibCBridge.call C.glTexCoord2iv(v), "opengl32.dll"
     {% end %}
   end
 
   def glTexCoord2s(s : Int16, t : Int16) : Void
     {% if !flag?(:docs) %}
-    C.glTexCoord2s(s, t)
+    Win32cr::LibCBridge.call C.glTexCoord2s(s, t), "opengl32.dll"
     {% end %}
   end
 
   def glTexCoord2sv(v : Int16*) : Void
     {% if !flag?(:docs) %}
-    C.glTexCoord2sv(v)
+    Win32cr::LibCBridge.call C.glTexCoord2sv(v), "opengl32.dll"
     {% end %}
   end
 
   def glTexCoord3d(s : Float64, t : Float64, r : Float64) : Void
     {% if !flag?(:docs) %}
-    C.glTexCoord3d(s, t, r)
+    Win32cr::LibCBridge.call C.glTexCoord3d(s, t, r), "opengl32.dll"
     {% end %}
   end
 
   def glTexCoord3dv(v : Float64*) : Void
     {% if !flag?(:docs) %}
-    C.glTexCoord3dv(v)
+    Win32cr::LibCBridge.call C.glTexCoord3dv(v), "opengl32.dll"
     {% end %}
   end
 
   def glTexCoord3f(s : Float32, t : Float32, r : Float32) : Void
     {% if !flag?(:docs) %}
-    C.glTexCoord3f(s, t, r)
+    Win32cr::LibCBridge.call C.glTexCoord3f(s, t, r), "opengl32.dll"
     {% end %}
   end
 
   def glTexCoord3fv(v : Float32*) : Void
     {% if !flag?(:docs) %}
-    C.glTexCoord3fv(v)
+    Win32cr::LibCBridge.call C.glTexCoord3fv(v), "opengl32.dll"
     {% end %}
   end
 
   def glTexCoord3i(s : Int32, t : Int32, r : Int32) : Void
     {% if !flag?(:docs) %}
-    C.glTexCoord3i(s, t, r)
+    Win32cr::LibCBridge.call C.glTexCoord3i(s, t, r), "opengl32.dll"
     {% end %}
   end
 
   def glTexCoord3iv(v : Int32*) : Void
     {% if !flag?(:docs) %}
-    C.glTexCoord3iv(v)
+    Win32cr::LibCBridge.call C.glTexCoord3iv(v), "opengl32.dll"
     {% end %}
   end
 
   def glTexCoord3s(s : Int16, t : Int16, r : Int16) : Void
     {% if !flag?(:docs) %}
-    C.glTexCoord3s(s, t, r)
+    Win32cr::LibCBridge.call C.glTexCoord3s(s, t, r), "opengl32.dll"
     {% end %}
   end
 
   def glTexCoord3sv(v : Int16*) : Void
     {% if !flag?(:docs) %}
-    C.glTexCoord3sv(v)
+    Win32cr::LibCBridge.call C.glTexCoord3sv(v), "opengl32.dll"
     {% end %}
   end
 
   def glTexCoord4d(s : Float64, t : Float64, r : Float64, q : Float64) : Void
     {% if !flag?(:docs) %}
-    C.glTexCoord4d(s, t, r, q)
+    Win32cr::LibCBridge.call C.glTexCoord4d(s, t, r, q), "opengl32.dll"
     {% end %}
   end
 
   def glTexCoord4dv(v : Float64*) : Void
     {% if !flag?(:docs) %}
-    C.glTexCoord4dv(v)
+    Win32cr::LibCBridge.call C.glTexCoord4dv(v), "opengl32.dll"
     {% end %}
   end
 
   def glTexCoord4f(s : Float32, t : Float32, r : Float32, q : Float32) : Void
     {% if !flag?(:docs) %}
-    C.glTexCoord4f(s, t, r, q)
+    Win32cr::LibCBridge.call C.glTexCoord4f(s, t, r, q), "opengl32.dll"
     {% end %}
   end
 
   def glTexCoord4fv(v : Float32*) : Void
     {% if !flag?(:docs) %}
-    C.glTexCoord4fv(v)
+    Win32cr::LibCBridge.call C.glTexCoord4fv(v), "opengl32.dll"
     {% end %}
   end
 
   def glTexCoord4i(s : Int32, t : Int32, r : Int32, q : Int32) : Void
     {% if !flag?(:docs) %}
-    C.glTexCoord4i(s, t, r, q)
+    Win32cr::LibCBridge.call C.glTexCoord4i(s, t, r, q), "opengl32.dll"
     {% end %}
   end
 
   def glTexCoord4iv(v : Int32*) : Void
     {% if !flag?(:docs) %}
-    C.glTexCoord4iv(v)
+    Win32cr::LibCBridge.call C.glTexCoord4iv(v), "opengl32.dll"
     {% end %}
   end
 
   def glTexCoord4s(s : Int16, t : Int16, r : Int16, q : Int16) : Void
     {% if !flag?(:docs) %}
-    C.glTexCoord4s(s, t, r, q)
+    Win32cr::LibCBridge.call C.glTexCoord4s(s, t, r, q), "opengl32.dll"
     {% end %}
   end
 
   def glTexCoord4sv(v : Int16*) : Void
     {% if !flag?(:docs) %}
-    C.glTexCoord4sv(v)
+    Win32cr::LibCBridge.call C.glTexCoord4sv(v), "opengl32.dll"
     {% end %}
   end
 
   def glTexCoordPointer(size : Int32, type__ : UInt32, stride : Int32, pointer : Void*) : Void
     {% if !flag?(:docs) %}
-    C.glTexCoordPointer(size, type__, stride, pointer)
+    Win32cr::LibCBridge.call C.glTexCoordPointer(size, type__, stride, pointer), "opengl32.dll"
     {% end %}
   end
 
   def glTexEnvf(target : UInt32, pname : UInt32, param2 : Float32) : Void
     {% if !flag?(:docs) %}
-    C.glTexEnvf(target, pname, param2)
+    Win32cr::LibCBridge.call C.glTexEnvf(target, pname, param2), "opengl32.dll"
     {% end %}
   end
 
   def glTexEnvfv(target : UInt32, pname : UInt32, params : Float32*) : Void
     {% if !flag?(:docs) %}
-    C.glTexEnvfv(target, pname, params)
+    Win32cr::LibCBridge.call C.glTexEnvfv(target, pname, params), "opengl32.dll"
     {% end %}
   end
 
   def glTexEnvi(target : UInt32, pname : UInt32, param2 : Int32) : Void
     {% if !flag?(:docs) %}
-    C.glTexEnvi(target, pname, param2)
+    Win32cr::LibCBridge.call C.glTexEnvi(target, pname, param2), "opengl32.dll"
     {% end %}
   end
 
   def glTexEnviv(target : UInt32, pname : UInt32, params : Int32*) : Void
     {% if !flag?(:docs) %}
-    C.glTexEnviv(target, pname, params)
+    Win32cr::LibCBridge.call C.glTexEnviv(target, pname, params), "opengl32.dll"
     {% end %}
   end
 
   def glTexGend(coord : UInt32, pname : UInt32, param2 : Float64) : Void
     {% if !flag?(:docs) %}
-    C.glTexGend(coord, pname, param2)
+    Win32cr::LibCBridge.call C.glTexGend(coord, pname, param2), "opengl32.dll"
     {% end %}
   end
 
   def glTexGendv(coord : UInt32, pname : UInt32, params : Float64*) : Void
     {% if !flag?(:docs) %}
-    C.glTexGendv(coord, pname, params)
+    Win32cr::LibCBridge.call C.glTexGendv(coord, pname, params), "opengl32.dll"
     {% end %}
   end
 
   def glTexGenf(coord : UInt32, pname : UInt32, param2 : Float32) : Void
     {% if !flag?(:docs) %}
-    C.glTexGenf(coord, pname, param2)
+    Win32cr::LibCBridge.call C.glTexGenf(coord, pname, param2), "opengl32.dll"
     {% end %}
   end
 
   def glTexGenfv(coord : UInt32, pname : UInt32, params : Float32*) : Void
     {% if !flag?(:docs) %}
-    C.glTexGenfv(coord, pname, params)
+    Win32cr::LibCBridge.call C.glTexGenfv(coord, pname, params), "opengl32.dll"
     {% end %}
   end
 
   def glTexGeni(coord : UInt32, pname : UInt32, param2 : Int32) : Void
     {% if !flag?(:docs) %}
-    C.glTexGeni(coord, pname, param2)
+    Win32cr::LibCBridge.call C.glTexGeni(coord, pname, param2), "opengl32.dll"
     {% end %}
   end
 
   def glTexGeniv(coord : UInt32, pname : UInt32, params : Int32*) : Void
     {% if !flag?(:docs) %}
-    C.glTexGeniv(coord, pname, params)
+    Win32cr::LibCBridge.call C.glTexGeniv(coord, pname, params), "opengl32.dll"
     {% end %}
   end
 
   def glTexImage1D(target : UInt32, level : Int32, internalformat : Int32, width : Int32, border : Int32, format : UInt32, type__ : UInt32, pixels : Void*) : Void
     {% if !flag?(:docs) %}
-    C.glTexImage1D(target, level, internalformat, width, border, format, type__, pixels)
+    Win32cr::LibCBridge.call C.glTexImage1D(target, level, internalformat, width, border, format, type__, pixels), "opengl32.dll"
     {% end %}
   end
 
   def glTexImage2D(target : UInt32, level : Int32, internalformat : Int32, width : Int32, height : Int32, border : Int32, format : UInt32, type__ : UInt32, pixels : Void*) : Void
     {% if !flag?(:docs) %}
-    C.glTexImage2D(target, level, internalformat, width, height, border, format, type__, pixels)
+    Win32cr::LibCBridge.call C.glTexImage2D(target, level, internalformat, width, height, border, format, type__, pixels), "opengl32.dll"
     {% end %}
   end
 
   def glTexParameterf(target : UInt32, pname : UInt32, param2 : Float32) : Void
     {% if !flag?(:docs) %}
-    C.glTexParameterf(target, pname, param2)
+    Win32cr::LibCBridge.call C.glTexParameterf(target, pname, param2), "opengl32.dll"
     {% end %}
   end
 
   def glTexParameterfv(target : UInt32, pname : UInt32, params : Float32*) : Void
     {% if !flag?(:docs) %}
-    C.glTexParameterfv(target, pname, params)
+    Win32cr::LibCBridge.call C.glTexParameterfv(target, pname, params), "opengl32.dll"
     {% end %}
   end
 
   def glTexParameteri(target : UInt32, pname : UInt32, param2 : Int32) : Void
     {% if !flag?(:docs) %}
-    C.glTexParameteri(target, pname, param2)
+    Win32cr::LibCBridge.call C.glTexParameteri(target, pname, param2), "opengl32.dll"
     {% end %}
   end
 
   def glTexParameteriv(target : UInt32, pname : UInt32, params : Int32*) : Void
     {% if !flag?(:docs) %}
-    C.glTexParameteriv(target, pname, params)
+    Win32cr::LibCBridge.call C.glTexParameteriv(target, pname, params), "opengl32.dll"
     {% end %}
   end
 
   def glTexSubImage1D(target : UInt32, level : Int32, xoffset : Int32, width : Int32, format : UInt32, type__ : UInt32, pixels : Void*) : Void
     {% if !flag?(:docs) %}
-    C.glTexSubImage1D(target, level, xoffset, width, format, type__, pixels)
+    Win32cr::LibCBridge.call C.glTexSubImage1D(target, level, xoffset, width, format, type__, pixels), "opengl32.dll"
     {% end %}
   end
 
   def glTexSubImage2D(target : UInt32, level : Int32, xoffset : Int32, yoffset : Int32, width : Int32, height : Int32, format : UInt32, type__ : UInt32, pixels : Void*) : Void
     {% if !flag?(:docs) %}
-    C.glTexSubImage2D(target, level, xoffset, yoffset, width, height, format, type__, pixels)
+    Win32cr::LibCBridge.call C.glTexSubImage2D(target, level, xoffset, yoffset, width, height, format, type__, pixels), "opengl32.dll"
     {% end %}
   end
 
   def glTranslated(x : Float64, y : Float64, z : Float64) : Void
     {% if !flag?(:docs) %}
-    C.glTranslated(x, y, z)
+    Win32cr::LibCBridge.call C.glTranslated(x, y, z), "opengl32.dll"
     {% end %}
   end
 
   def glTranslatef(x : Float32, y : Float32, z : Float32) : Void
     {% if !flag?(:docs) %}
-    C.glTranslatef(x, y, z)
+    Win32cr::LibCBridge.call C.glTranslatef(x, y, z), "opengl32.dll"
     {% end %}
   end
 
   def glVertex2d(x : Float64, y : Float64) : Void
     {% if !flag?(:docs) %}
-    C.glVertex2d(x, y)
+    Win32cr::LibCBridge.call C.glVertex2d(x, y), "opengl32.dll"
     {% end %}
   end
 
   def glVertex2dv(v : Float64*) : Void
     {% if !flag?(:docs) %}
-    C.glVertex2dv(v)
+    Win32cr::LibCBridge.call C.glVertex2dv(v), "opengl32.dll"
     {% end %}
   end
 
   def glVertex2f(x : Float32, y : Float32) : Void
     {% if !flag?(:docs) %}
-    C.glVertex2f(x, y)
+    Win32cr::LibCBridge.call C.glVertex2f(x, y), "opengl32.dll"
     {% end %}
   end
 
   def glVertex2fv(v : Float32*) : Void
     {% if !flag?(:docs) %}
-    C.glVertex2fv(v)
+    Win32cr::LibCBridge.call C.glVertex2fv(v), "opengl32.dll"
     {% end %}
   end
 
   def glVertex2i(x : Int32, y : Int32) : Void
     {% if !flag?(:docs) %}
-    C.glVertex2i(x, y)
+    Win32cr::LibCBridge.call C.glVertex2i(x, y), "opengl32.dll"
     {% end %}
   end
 
   def glVertex2iv(v : Int32*) : Void
     {% if !flag?(:docs) %}
-    C.glVertex2iv(v)
+    Win32cr::LibCBridge.call C.glVertex2iv(v), "opengl32.dll"
     {% end %}
   end
 
   def glVertex2s(x : Int16, y : Int16) : Void
     {% if !flag?(:docs) %}
-    C.glVertex2s(x, y)
+    Win32cr::LibCBridge.call C.glVertex2s(x, y), "opengl32.dll"
     {% end %}
   end
 
   def glVertex2sv(v : Int16*) : Void
     {% if !flag?(:docs) %}
-    C.glVertex2sv(v)
+    Win32cr::LibCBridge.call C.glVertex2sv(v), "opengl32.dll"
     {% end %}
   end
 
   def glVertex3d(x : Float64, y : Float64, z : Float64) : Void
     {% if !flag?(:docs) %}
-    C.glVertex3d(x, y, z)
+    Win32cr::LibCBridge.call C.glVertex3d(x, y, z), "opengl32.dll"
     {% end %}
   end
 
   def glVertex3dv(v : Float64*) : Void
     {% if !flag?(:docs) %}
-    C.glVertex3dv(v)
+    Win32cr::LibCBridge.call C.glVertex3dv(v), "opengl32.dll"
     {% end %}
   end
 
   def glVertex3f(x : Float32, y : Float32, z : Float32) : Void
     {% if !flag?(:docs) %}
-    C.glVertex3f(x, y, z)
+    Win32cr::LibCBridge.call C.glVertex3f(x, y, z), "opengl32.dll"
     {% end %}
   end
 
   def glVertex3fv(v : Float32*) : Void
     {% if !flag?(:docs) %}
-    C.glVertex3fv(v)
+    Win32cr::LibCBridge.call C.glVertex3fv(v), "opengl32.dll"
     {% end %}
   end
 
   def glVertex3i(x : Int32, y : Int32, z : Int32) : Void
     {% if !flag?(:docs) %}
-    C.glVertex3i(x, y, z)
+    Win32cr::LibCBridge.call C.glVertex3i(x, y, z), "opengl32.dll"
     {% end %}
   end
 
   def glVertex3iv(v : Int32*) : Void
     {% if !flag?(:docs) %}
-    C.glVertex3iv(v)
+    Win32cr::LibCBridge.call C.glVertex3iv(v), "opengl32.dll"
     {% end %}
   end
 
   def glVertex3s(x : Int16, y : Int16, z : Int16) : Void
     {% if !flag?(:docs) %}
-    C.glVertex3s(x, y, z)
+    Win32cr::LibCBridge.call C.glVertex3s(x, y, z), "opengl32.dll"
     {% end %}
   end
 
   def glVertex3sv(v : Int16*) : Void
     {% if !flag?(:docs) %}
-    C.glVertex3sv(v)
+    Win32cr::LibCBridge.call C.glVertex3sv(v), "opengl32.dll"
     {% end %}
   end
 
   def glVertex4d(x : Float64, y : Float64, z : Float64, w : Float64) : Void
     {% if !flag?(:docs) %}
-    C.glVertex4d(x, y, z, w)
+    Win32cr::LibCBridge.call C.glVertex4d(x, y, z, w), "opengl32.dll"
     {% end %}
   end
 
   def glVertex4dv(v : Float64*) : Void
     {% if !flag?(:docs) %}
-    C.glVertex4dv(v)
+    Win32cr::LibCBridge.call C.glVertex4dv(v), "opengl32.dll"
     {% end %}
   end
 
   def glVertex4f(x : Float32, y : Float32, z : Float32, w : Float32) : Void
     {% if !flag?(:docs) %}
-    C.glVertex4f(x, y, z, w)
+    Win32cr::LibCBridge.call C.glVertex4f(x, y, z, w), "opengl32.dll"
     {% end %}
   end
 
   def glVertex4fv(v : Float32*) : Void
     {% if !flag?(:docs) %}
-    C.glVertex4fv(v)
+    Win32cr::LibCBridge.call C.glVertex4fv(v), "opengl32.dll"
     {% end %}
   end
 
   def glVertex4i(x : Int32, y : Int32, z : Int32, w : Int32) : Void
     {% if !flag?(:docs) %}
-    C.glVertex4i(x, y, z, w)
+    Win32cr::LibCBridge.call C.glVertex4i(x, y, z, w), "opengl32.dll"
     {% end %}
   end
 
   def glVertex4iv(v : Int32*) : Void
     {% if !flag?(:docs) %}
-    C.glVertex4iv(v)
+    Win32cr::LibCBridge.call C.glVertex4iv(v), "opengl32.dll"
     {% end %}
   end
 
   def glVertex4s(x : Int16, y : Int16, z : Int16, w : Int16) : Void
     {% if !flag?(:docs) %}
-    C.glVertex4s(x, y, z, w)
+    Win32cr::LibCBridge.call C.glVertex4s(x, y, z, w), "opengl32.dll"
     {% end %}
   end
 
   def glVertex4sv(v : Int16*) : Void
     {% if !flag?(:docs) %}
-    C.glVertex4sv(v)
+    Win32cr::LibCBridge.call C.glVertex4sv(v), "opengl32.dll"
     {% end %}
   end
 
   def glVertexPointer(size : Int32, type__ : UInt32, stride : Int32, pointer : Void*) : Void
     {% if !flag?(:docs) %}
-    C.glVertexPointer(size, type__, stride, pointer)
+    Win32cr::LibCBridge.call C.glVertexPointer(size, type__, stride, pointer), "opengl32.dll"
     {% end %}
   end
 
   def glViewport(x : Int32, y : Int32, width : Int32, height : Int32) : Void
     {% if !flag?(:docs) %}
-    C.glViewport(x, y, width, height)
+    Win32cr::LibCBridge.call C.glViewport(x, y, width, height), "opengl32.dll"
     {% end %}
   end
 
   def gluErrorString(errCode : UInt32) : UInt8*
     {% if !flag?(:docs) %}
-    C.gluErrorString(errCode)
+    Win32cr::LibCBridge.call C.gluErrorString(errCode), "glu32.dll"
     {% end %}
   end
 
   def gluErrorUnicodeStringEXT(errCode : UInt32) : Win32cr::Foundation::PWSTR
     {% if !flag?(:docs) %}
-    C.gluErrorUnicodeStringEXT(errCode)
+    Win32cr::LibCBridge.call C.gluErrorUnicodeStringEXT(errCode), "glu32.dll"
     {% end %}
   end
 
   def gluGetString(name : UInt32) : UInt8*
     {% if !flag?(:docs) %}
-    C.gluGetString(name)
+    Win32cr::LibCBridge.call C.gluGetString(name), "glu32.dll"
     {% end %}
   end
 
   def gluOrtho2D(left : Float64, right : Float64, bottom : Float64, top : Float64) : Void
     {% if !flag?(:docs) %}
-    C.gluOrtho2D(left, right, bottom, top)
+    Win32cr::LibCBridge.call C.gluOrtho2D(left, right, bottom, top), "glu32.dll"
     {% end %}
   end
 
   def gluPerspective(fovy : Float64, aspect : Float64, zNear : Float64, zFar : Float64) : Void
     {% if !flag?(:docs) %}
-    C.gluPerspective(fovy, aspect, zNear, zFar)
+    Win32cr::LibCBridge.call C.gluPerspective(fovy, aspect, zNear, zFar), "glu32.dll"
     {% end %}
   end
 
   def gluPickMatrix(x : Float64, y : Float64, width : Float64, height : Float64, viewport : Int32*) : Void
     {% if !flag?(:docs) %}
-    C.gluPickMatrix(x, y, width, height, viewport)
+    Win32cr::LibCBridge.call C.gluPickMatrix(x, y, width, height, viewport), "glu32.dll"
     {% end %}
   end
 
   def gluLookAt(eyex : Float64, eyey : Float64, eyez : Float64, centerx : Float64, centery : Float64, centerz : Float64, upx : Float64, upy : Float64, upz : Float64) : Void
     {% if !flag?(:docs) %}
-    C.gluLookAt(eyex, eyey, eyez, centerx, centery, centerz, upx, upy, upz)
+    Win32cr::LibCBridge.call C.gluLookAt(eyex, eyey, eyez, centerx, centery, centerz, upx, upy, upz), "glu32.dll"
     {% end %}
   end
 
   def gluProject(objx : Float64, objy : Float64, objz : Float64, modelMatrix : Float64*, projMatrix : Float64*, viewport : Int32*, winx : Float64*, winy : Float64*, winz : Float64*) : Int32
     {% if !flag?(:docs) %}
-    C.gluProject(objx, objy, objz, modelMatrix, projMatrix, viewport, winx, winy, winz)
+    Win32cr::LibCBridge.call C.gluProject(objx, objy, objz, modelMatrix, projMatrix, viewport, winx, winy, winz), "glu32.dll"
     {% end %}
   end
 
   def gluUnProject(winx : Float64, winy : Float64, winz : Float64, modelMatrix : Float64*, projMatrix : Float64*, viewport : Int32*, objx : Float64*, objy : Float64*, objz : Float64*) : Int32
     {% if !flag?(:docs) %}
-    C.gluUnProject(winx, winy, winz, modelMatrix, projMatrix, viewport, objx, objy, objz)
+    Win32cr::LibCBridge.call C.gluUnProject(winx, winy, winz, modelMatrix, projMatrix, viewport, objx, objy, objz), "glu32.dll"
     {% end %}
   end
 
   def gluScaleImage(format : UInt32, widthin : Int32, heightin : Int32, typein : UInt32, datain : Void*, widthout : Int32, heightout : Int32, typeout : UInt32, dataout : Void*) : Int32
     {% if !flag?(:docs) %}
-    C.gluScaleImage(format, widthin, heightin, typein, datain, widthout, heightout, typeout, dataout)
+    Win32cr::LibCBridge.call C.gluScaleImage(format, widthin, heightin, typein, datain, widthout, heightout, typeout, dataout), "glu32.dll"
     {% end %}
   end
 
   def gluBuild1DMipmaps(target : UInt32, components : Int32, width : Int32, format : UInt32, type__ : UInt32, data : Void*) : Int32
     {% if !flag?(:docs) %}
-    C.gluBuild1DMipmaps(target, components, width, format, type__, data)
+    Win32cr::LibCBridge.call C.gluBuild1DMipmaps(target, components, width, format, type__, data), "glu32.dll"
     {% end %}
   end
 
   def gluBuild2DMipmaps(target : UInt32, components : Int32, width : Int32, height : Int32, format : UInt32, type__ : UInt32, data : Void*) : Int32
     {% if !flag?(:docs) %}
-    C.gluBuild2DMipmaps(target, components, width, height, format, type__, data)
+    Win32cr::LibCBridge.call C.gluBuild2DMipmaps(target, components, width, height, format, type__, data), "glu32.dll"
     {% end %}
   end
 
   def gluNewQuadric : Win32cr::Graphics::OpenGL::GLUquadric*
     {% if !flag?(:docs) %}
-    C.gluNewQuadric
+    Win32cr::LibCBridge.call C.gluNewQuadric, "glu32.dll"
     {% end %}
   end
 
   def gluDeleteQuadric(state : Win32cr::Graphics::OpenGL::GLUquadric*) : Void
     {% if !flag?(:docs) %}
-    C.gluDeleteQuadric(state)
+    Win32cr::LibCBridge.call C.gluDeleteQuadric(state), "glu32.dll"
     {% end %}
   end
 
   def gluQuadricNormals(quadObject : Win32cr::Graphics::OpenGL::GLUquadric*, normals : UInt32) : Void
     {% if !flag?(:docs) %}
-    C.gluQuadricNormals(quadObject, normals)
+    Win32cr::LibCBridge.call C.gluQuadricNormals(quadObject, normals), "glu32.dll"
     {% end %}
   end
 
   def gluQuadricTexture(quadObject : Win32cr::Graphics::OpenGL::GLUquadric*, textureCoords : UInt8) : Void
     {% if !flag?(:docs) %}
-    C.gluQuadricTexture(quadObject, textureCoords)
+    Win32cr::LibCBridge.call C.gluQuadricTexture(quadObject, textureCoords), "glu32.dll"
     {% end %}
   end
 
   def gluQuadricOrientation(quadObject : Win32cr::Graphics::OpenGL::GLUquadric*, orientation : UInt32) : Void
     {% if !flag?(:docs) %}
-    C.gluQuadricOrientation(quadObject, orientation)
+    Win32cr::LibCBridge.call C.gluQuadricOrientation(quadObject, orientation), "glu32.dll"
     {% end %}
   end
 
   def gluQuadricDrawStyle(quadObject : Win32cr::Graphics::OpenGL::GLUquadric*, drawStyle : UInt32) : Void
     {% if !flag?(:docs) %}
-    C.gluQuadricDrawStyle(quadObject, drawStyle)
+    Win32cr::LibCBridge.call C.gluQuadricDrawStyle(quadObject, drawStyle), "glu32.dll"
     {% end %}
   end
 
   def gluCylinder(qobj : Win32cr::Graphics::OpenGL::GLUquadric*, baseRadius : Float64, topRadius : Float64, height : Float64, slices : Int32, stacks : Int32) : Void
     {% if !flag?(:docs) %}
-    C.gluCylinder(qobj, baseRadius, topRadius, height, slices, stacks)
+    Win32cr::LibCBridge.call C.gluCylinder(qobj, baseRadius, topRadius, height, slices, stacks), "glu32.dll"
     {% end %}
   end
 
   def gluDisk(qobj : Win32cr::Graphics::OpenGL::GLUquadric*, innerRadius : Float64, outerRadius : Float64, slices : Int32, loops : Int32) : Void
     {% if !flag?(:docs) %}
-    C.gluDisk(qobj, innerRadius, outerRadius, slices, loops)
+    Win32cr::LibCBridge.call C.gluDisk(qobj, innerRadius, outerRadius, slices, loops), "glu32.dll"
     {% end %}
   end
 
   def gluPartialDisk(qobj : Win32cr::Graphics::OpenGL::GLUquadric*, innerRadius : Float64, outerRadius : Float64, slices : Int32, loops : Int32, startAngle : Float64, sweepAngle : Float64) : Void
     {% if !flag?(:docs) %}
-    C.gluPartialDisk(qobj, innerRadius, outerRadius, slices, loops, startAngle, sweepAngle)
+    Win32cr::LibCBridge.call C.gluPartialDisk(qobj, innerRadius, outerRadius, slices, loops, startAngle, sweepAngle), "glu32.dll"
     {% end %}
   end
 
   def gluSphere(qobj : Win32cr::Graphics::OpenGL::GLUquadric*, radius : Float64, slices : Int32, stacks : Int32) : Void
     {% if !flag?(:docs) %}
-    C.gluSphere(qobj, radius, slices, stacks)
+    Win32cr::LibCBridge.call C.gluSphere(qobj, radius, slices, stacks), "glu32.dll"
     {% end %}
   end
 
   def gluQuadricCallback(qobj : Win32cr::Graphics::OpenGL::GLUquadric*, which : UInt32, fn : LibC::IntPtrT) : Void
     {% if !flag?(:docs) %}
-    C.gluQuadricCallback(qobj, which, fn)
+    Win32cr::LibCBridge.call C.gluQuadricCallback(qobj, which, fn), "glu32.dll"
     {% end %}
   end
 
   def gluNewTess : Win32cr::Graphics::OpenGL::GLUtesselator*
     {% if !flag?(:docs) %}
-    C.gluNewTess
+    Win32cr::LibCBridge.call C.gluNewTess, "glu32.dll"
     {% end %}
   end
 
   def gluDeleteTess(tess : Win32cr::Graphics::OpenGL::GLUtesselator*) : Void
     {% if !flag?(:docs) %}
-    C.gluDeleteTess(tess)
+    Win32cr::LibCBridge.call C.gluDeleteTess(tess), "glu32.dll"
     {% end %}
   end
 
   def gluTessBeginPolygon(tess : Win32cr::Graphics::OpenGL::GLUtesselator*, polygon_data : Void*) : Void
     {% if !flag?(:docs) %}
-    C.gluTessBeginPolygon(tess, polygon_data)
+    Win32cr::LibCBridge.call C.gluTessBeginPolygon(tess, polygon_data), "glu32.dll"
     {% end %}
   end
 
   def gluTessBeginContour(tess : Win32cr::Graphics::OpenGL::GLUtesselator*) : Void
     {% if !flag?(:docs) %}
-    C.gluTessBeginContour(tess)
+    Win32cr::LibCBridge.call C.gluTessBeginContour(tess), "glu32.dll"
     {% end %}
   end
 
   def gluTessVertex(tess : Win32cr::Graphics::OpenGL::GLUtesselator*, coords : Float64*, data : Void*) : Void
     {% if !flag?(:docs) %}
-    C.gluTessVertex(tess, coords, data)
+    Win32cr::LibCBridge.call C.gluTessVertex(tess, coords, data), "glu32.dll"
     {% end %}
   end
 
   def gluTessEndContour(tess : Win32cr::Graphics::OpenGL::GLUtesselator*) : Void
     {% if !flag?(:docs) %}
-    C.gluTessEndContour(tess)
+    Win32cr::LibCBridge.call C.gluTessEndContour(tess), "glu32.dll"
     {% end %}
   end
 
   def gluTessEndPolygon(tess : Win32cr::Graphics::OpenGL::GLUtesselator*) : Void
     {% if !flag?(:docs) %}
-    C.gluTessEndPolygon(tess)
+    Win32cr::LibCBridge.call C.gluTessEndPolygon(tess), "glu32.dll"
     {% end %}
   end
 
   def gluTessProperty(tess : Win32cr::Graphics::OpenGL::GLUtesselator*, which : UInt32, value : Float64) : Void
     {% if !flag?(:docs) %}
-    C.gluTessProperty(tess, which, value)
+    Win32cr::LibCBridge.call C.gluTessProperty(tess, which, value), "glu32.dll"
     {% end %}
   end
 
   def gluTessNormal(tess : Win32cr::Graphics::OpenGL::GLUtesselator*, x : Float64, y : Float64, z : Float64) : Void
     {% if !flag?(:docs) %}
-    C.gluTessNormal(tess, x, y, z)
+    Win32cr::LibCBridge.call C.gluTessNormal(tess, x, y, z), "glu32.dll"
     {% end %}
   end
 
   def gluTessCallback(tess : Win32cr::Graphics::OpenGL::GLUtesselator*, which : UInt32, fn : LibC::IntPtrT) : Void
     {% if !flag?(:docs) %}
-    C.gluTessCallback(tess, which, fn)
+    Win32cr::LibCBridge.call C.gluTessCallback(tess, which, fn), "glu32.dll"
     {% end %}
   end
 
   def gluGetTessProperty(tess : Win32cr::Graphics::OpenGL::GLUtesselator*, which : UInt32, value : Float64*) : Void
     {% if !flag?(:docs) %}
-    C.gluGetTessProperty(tess, which, value)
+    Win32cr::LibCBridge.call C.gluGetTessProperty(tess, which, value), "glu32.dll"
     {% end %}
   end
 
   def gluNewNurbsRenderer : Win32cr::Graphics::OpenGL::GLUnurbs*
     {% if !flag?(:docs) %}
-    C.gluNewNurbsRenderer
+    Win32cr::LibCBridge.call C.gluNewNurbsRenderer, "glu32.dll"
     {% end %}
   end
 
   def gluDeleteNurbsRenderer(nobj : Win32cr::Graphics::OpenGL::GLUnurbs*) : Void
     {% if !flag?(:docs) %}
-    C.gluDeleteNurbsRenderer(nobj)
+    Win32cr::LibCBridge.call C.gluDeleteNurbsRenderer(nobj), "glu32.dll"
     {% end %}
   end
 
   def gluBeginSurface(nobj : Win32cr::Graphics::OpenGL::GLUnurbs*) : Void
     {% if !flag?(:docs) %}
-    C.gluBeginSurface(nobj)
+    Win32cr::LibCBridge.call C.gluBeginSurface(nobj), "glu32.dll"
     {% end %}
   end
 
   def gluBeginCurve(nobj : Win32cr::Graphics::OpenGL::GLUnurbs*) : Void
     {% if !flag?(:docs) %}
-    C.gluBeginCurve(nobj)
+    Win32cr::LibCBridge.call C.gluBeginCurve(nobj), "glu32.dll"
     {% end %}
   end
 
   def gluEndCurve(nobj : Win32cr::Graphics::OpenGL::GLUnurbs*) : Void
     {% if !flag?(:docs) %}
-    C.gluEndCurve(nobj)
+    Win32cr::LibCBridge.call C.gluEndCurve(nobj), "glu32.dll"
     {% end %}
   end
 
   def gluEndSurface(nobj : Win32cr::Graphics::OpenGL::GLUnurbs*) : Void
     {% if !flag?(:docs) %}
-    C.gluEndSurface(nobj)
+    Win32cr::LibCBridge.call C.gluEndSurface(nobj), "glu32.dll"
     {% end %}
   end
 
   def gluBeginTrim(nobj : Win32cr::Graphics::OpenGL::GLUnurbs*) : Void
     {% if !flag?(:docs) %}
-    C.gluBeginTrim(nobj)
+    Win32cr::LibCBridge.call C.gluBeginTrim(nobj), "glu32.dll"
     {% end %}
   end
 
   def gluEndTrim(nobj : Win32cr::Graphics::OpenGL::GLUnurbs*) : Void
     {% if !flag?(:docs) %}
-    C.gluEndTrim(nobj)
+    Win32cr::LibCBridge.call C.gluEndTrim(nobj), "glu32.dll"
     {% end %}
   end
 
   def gluPwlCurve(nobj : Win32cr::Graphics::OpenGL::GLUnurbs*, count : Int32, array : Float32*, stride : Int32, type__ : UInt32) : Void
     {% if !flag?(:docs) %}
-    C.gluPwlCurve(nobj, count, array, stride, type__)
+    Win32cr::LibCBridge.call C.gluPwlCurve(nobj, count, array, stride, type__), "glu32.dll"
     {% end %}
   end
 
   def gluNurbsCurve(nobj : Win32cr::Graphics::OpenGL::GLUnurbs*, nknots : Int32, knot : Float32*, stride : Int32, ctlarray : Float32*, order : Int32, type__ : UInt32) : Void
     {% if !flag?(:docs) %}
-    C.gluNurbsCurve(nobj, nknots, knot, stride, ctlarray, order, type__)
+    Win32cr::LibCBridge.call C.gluNurbsCurve(nobj, nknots, knot, stride, ctlarray, order, type__), "glu32.dll"
     {% end %}
   end
 
   def gluNurbsSurface(nobj : Win32cr::Graphics::OpenGL::GLUnurbs*, sknot_count : Int32, sknot : Float32*, tknot_count : Int32, tknot : Float32*, s_stride : Int32, t_stride : Int32, ctlarray : Float32*, sorder : Int32, torder : Int32, type__ : UInt32) : Void
     {% if !flag?(:docs) %}
-    C.gluNurbsSurface(nobj, sknot_count, sknot, tknot_count, tknot, s_stride, t_stride, ctlarray, sorder, torder, type__)
+    Win32cr::LibCBridge.call C.gluNurbsSurface(nobj, sknot_count, sknot, tknot_count, tknot, s_stride, t_stride, ctlarray, sorder, torder, type__), "glu32.dll"
     {% end %}
   end
 
   def gluLoadSamplingMatrices(nobj : Win32cr::Graphics::OpenGL::GLUnurbs*, modelMatrix : Float32*, projMatrix : Float32*, viewport : Int32*) : Void
     {% if !flag?(:docs) %}
-    C.gluLoadSamplingMatrices(nobj, modelMatrix, projMatrix, viewport)
+    Win32cr::LibCBridge.call C.gluLoadSamplingMatrices(nobj, modelMatrix, projMatrix, viewport), "glu32.dll"
     {% end %}
   end
 
   def gluNurbsProperty(nobj : Win32cr::Graphics::OpenGL::GLUnurbs*, property : UInt32, value : Float32) : Void
     {% if !flag?(:docs) %}
-    C.gluNurbsProperty(nobj, property, value)
+    Win32cr::LibCBridge.call C.gluNurbsProperty(nobj, property, value), "glu32.dll"
     {% end %}
   end
 
   def gluGetNurbsProperty(nobj : Win32cr::Graphics::OpenGL::GLUnurbs*, property : UInt32, value : Float32*) : Void
     {% if !flag?(:docs) %}
-    C.gluGetNurbsProperty(nobj, property, value)
+    Win32cr::LibCBridge.call C.gluGetNurbsProperty(nobj, property, value), "glu32.dll"
     {% end %}
   end
 
   def gluNurbsCallback(nobj : Win32cr::Graphics::OpenGL::GLUnurbs*, which : UInt32, fn : LibC::IntPtrT) : Void
     {% if !flag?(:docs) %}
-    C.gluNurbsCallback(nobj, which, fn)
+    Win32cr::LibCBridge.call C.gluNurbsCallback(nobj, which, fn), "glu32.dll"
     {% end %}
   end
 
   def gluBeginPolygon(tess : Win32cr::Graphics::OpenGL::GLUtesselator*) : Void
     {% if !flag?(:docs) %}
-    C.gluBeginPolygon(tess)
+    Win32cr::LibCBridge.call C.gluBeginPolygon(tess), "glu32.dll"
     {% end %}
   end
 
   def gluNextContour(tess : Win32cr::Graphics::OpenGL::GLUtesselator*, type__ : UInt32) : Void
     {% if !flag?(:docs) %}
-    C.gluNextContour(tess, type__)
+    Win32cr::LibCBridge.call C.gluNextContour(tess, type__), "glu32.dll"
     {% end %}
   end
 
   def gluEndPolygon(tess : Win32cr::Graphics::OpenGL::GLUtesselator*) : Void
     {% if !flag?(:docs) %}
-    C.gluEndPolygon(tess)
+    Win32cr::LibCBridge.call C.gluEndPolygon(tess), "glu32.dll"
     {% end %}
   end
 

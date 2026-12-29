@@ -1,4 +1,5 @@
 require "./../../foundation.cr"
+require "./../../libc_bridge.cr"
 
 module Win32cr::System::Diagnostics::Ceip
   extend self
@@ -6,7 +7,7 @@ module Win32cr::System::Diagnostics::Ceip
 
   def ceipIsOptedIn : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.CeipIsOptedIn
+    Win32cr::LibCBridge.call C.CeipIsOptedIn, "kernel32.dll"
     {% end %}
   end
 

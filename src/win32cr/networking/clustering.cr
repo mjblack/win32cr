@@ -6,6 +6,7 @@ require "./../system/com.cr"
 require "./../graphics/gdi.cr"
 require "./../ui/windows_and_messaging.cr"
 require "./../system/variant.cr"
+require "./../libc_bridge.cr"
 
 module Win32cr::Networking::Clustering
   extend self
@@ -7830,2437 +7831,2437 @@ module Win32cr::Networking::Clustering
 
   def clusapiSetReasonHandler(lpHandler : Win32cr::Networking::Clustering::CLUSAPI_REASON_HANDLER*) : Win32cr::Networking::Clustering::CLUSAPI_REASON_HANDLER*
     {% if !flag?(:docs) %}
-    C.ClusapiSetReasonHandler(lpHandler)
+    Win32cr::LibCBridge.call C.ClusapiSetReasonHandler(lpHandler), "clusapi.dll"
     {% end %}
   end
 
   def getNodeClusterState(lpszNodeName : Win32cr::Foundation::PWSTR, pdwClusterState : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.GetNodeClusterState(lpszNodeName, pdwClusterState)
+    Win32cr::LibCBridge.call C.GetNodeClusterState(lpszNodeName, pdwClusterState), "clusapi.dll"
     {% end %}
   end
 
   def openCluster(lpszClusterName : Win32cr::Foundation::PWSTR) : Win32cr::Networking::Clustering::HCLUSTER
     {% if !flag?(:docs) %}
-    C.OpenCluster(lpszClusterName)
+    Win32cr::LibCBridge.call C.OpenCluster(lpszClusterName), "clusapi.dll"
     {% end %}
   end
 
   def openClusterEx(lpszClusterName : Win32cr::Foundation::PWSTR, desired_access : UInt32, granted_access : UInt32*) : Win32cr::Networking::Clustering::HCLUSTER
     {% if !flag?(:docs) %}
-    C.OpenClusterEx(lpszClusterName, desired_access, granted_access)
+    Win32cr::LibCBridge.call C.OpenClusterEx(lpszClusterName, desired_access, granted_access), "clusapi.dll"
     {% end %}
   end
 
   def closeCluster(hCluster : Win32cr::Networking::Clustering::HCLUSTER) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.CloseCluster(hCluster)
+    Win32cr::LibCBridge.call C.CloseCluster(hCluster), "clusapi.dll"
     {% end %}
   end
 
   def setClusterName(hCluster : Win32cr::Networking::Clustering::HCLUSTER, lpszNewClusterName : Win32cr::Foundation::PWSTR) : UInt32
     {% if !flag?(:docs) %}
-    C.SetClusterName(hCluster, lpszNewClusterName)
+    Win32cr::LibCBridge.call C.SetClusterName(hCluster, lpszNewClusterName), "clusapi.dll"
     {% end %}
   end
 
   def setClusterNameEx(hCluster : Win32cr::Networking::Clustering::HCLUSTER, lpszNewClusterName : Win32cr::Foundation::PWSTR, lpszReason : Win32cr::Foundation::PWSTR) : UInt32
     {% if !flag?(:docs) %}
-    C.SetClusterNameEx(hCluster, lpszNewClusterName, lpszReason)
+    Win32cr::LibCBridge.call C.SetClusterNameEx(hCluster, lpszNewClusterName, lpszReason), "clusapi.dll"
     {% end %}
   end
 
   def getClusterInformation(hCluster : Win32cr::Networking::Clustering::HCLUSTER, lpszClusterName : Win32cr::Foundation::PWSTR, lpcchClusterName : UInt32*, lpClusterInfo : Win32cr::Networking::Clustering::CLUSTERVERSIONINFO*) : UInt32
     {% if !flag?(:docs) %}
-    C.GetClusterInformation(hCluster, lpszClusterName, lpcchClusterName, lpClusterInfo)
+    Win32cr::LibCBridge.call C.GetClusterInformation(hCluster, lpszClusterName, lpcchClusterName, lpClusterInfo), "clusapi.dll"
     {% end %}
   end
 
   def getClusterQuorumResource(hCluster : Win32cr::Networking::Clustering::HCLUSTER, lpszResourceName : Win32cr::Foundation::PWSTR, lpcchResourceName : UInt32*, lpszDeviceName : Win32cr::Foundation::PWSTR, lpcchDeviceName : UInt32*, lpdwMaxQuorumLogSize : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.GetClusterQuorumResource(hCluster, lpszResourceName, lpcchResourceName, lpszDeviceName, lpcchDeviceName, lpdwMaxQuorumLogSize)
+    Win32cr::LibCBridge.call C.GetClusterQuorumResource(hCluster, lpszResourceName, lpcchResourceName, lpszDeviceName, lpcchDeviceName, lpdwMaxQuorumLogSize), "clusapi.dll"
     {% end %}
   end
 
   def setClusterQuorumResource(hResource : Win32cr::Networking::Clustering::HRESOURCE, lpszDeviceName : Win32cr::Foundation::PWSTR, dwMaxQuoLogSize : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.SetClusterQuorumResource(hResource, lpszDeviceName, dwMaxQuoLogSize)
+    Win32cr::LibCBridge.call C.SetClusterQuorumResource(hResource, lpszDeviceName, dwMaxQuoLogSize), "clusapi.dll"
     {% end %}
   end
 
   def setClusterQuorumResourceEx(hResource : Win32cr::Networking::Clustering::HRESOURCE, lpszDeviceName : Win32cr::Foundation::PWSTR, dwMaxQuorumLogSize : UInt32, lpszReason : Win32cr::Foundation::PWSTR) : UInt32
     {% if !flag?(:docs) %}
-    C.SetClusterQuorumResourceEx(hResource, lpszDeviceName, dwMaxQuorumLogSize, lpszReason)
+    Win32cr::LibCBridge.call C.SetClusterQuorumResourceEx(hResource, lpszDeviceName, dwMaxQuorumLogSize, lpszReason), "clusapi.dll"
     {% end %}
   end
 
   def backupClusterDatabase(hCluster : Win32cr::Networking::Clustering::HCLUSTER, lpszPathName : Win32cr::Foundation::PWSTR) : UInt32
     {% if !flag?(:docs) %}
-    C.BackupClusterDatabase(hCluster, lpszPathName)
+    Win32cr::LibCBridge.call C.BackupClusterDatabase(hCluster, lpszPathName), "clusapi.dll"
     {% end %}
   end
 
   def restoreClusterDatabase(lpszPathName : Win32cr::Foundation::PWSTR, bForce : Win32cr::Foundation::BOOL, lpszQuorumDriveLetter : Win32cr::Foundation::PWSTR) : UInt32
     {% if !flag?(:docs) %}
-    C.RestoreClusterDatabase(lpszPathName, bForce, lpszQuorumDriveLetter)
+    Win32cr::LibCBridge.call C.RestoreClusterDatabase(lpszPathName, bForce, lpszQuorumDriveLetter), "clusapi.dll"
     {% end %}
   end
 
   def setClusterNetworkPriorityOrder(hCluster : Win32cr::Networking::Clustering::HCLUSTER, network_count : UInt32, network_list : Win32cr::Networking::Clustering::HNETWORK*) : UInt32
     {% if !flag?(:docs) %}
-    C.SetClusterNetworkPriorityOrder(hCluster, network_count, network_list)
+    Win32cr::LibCBridge.call C.SetClusterNetworkPriorityOrder(hCluster, network_count, network_list), "clusapi.dll"
     {% end %}
   end
 
   def setClusterServiceAccountPassword(lpszClusterName : Win32cr::Foundation::PWSTR, lpszNewPassword : Win32cr::Foundation::PWSTR, dwFlags : UInt32, lpReturnStatusBuffer : Win32cr::Networking::Clustering::CLUSTER_SET_PASSWORD_STATUS*, lpcbReturnStatusBufferSize : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.SetClusterServiceAccountPassword(lpszClusterName, lpszNewPassword, dwFlags, lpReturnStatusBuffer, lpcbReturnStatusBufferSize)
+    Win32cr::LibCBridge.call C.SetClusterServiceAccountPassword(lpszClusterName, lpszNewPassword, dwFlags, lpReturnStatusBuffer, lpcbReturnStatusBufferSize), "clusapi.dll"
     {% end %}
   end
 
   def clusterControl(hCluster : Win32cr::Networking::Clustering::HCLUSTER, hHostNode : Win32cr::Networking::Clustering::HNODE, dwControlCode : UInt32, lpInBuffer : Void*, nInBufferSize : UInt32, lpOutBuffer : Void*, nOutBufferSize : UInt32, lpBytesReturned : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.ClusterControl(hCluster, hHostNode, dwControlCode, lpInBuffer, nInBufferSize, lpOutBuffer, nOutBufferSize, lpBytesReturned)
+    Win32cr::LibCBridge.call C.ClusterControl(hCluster, hHostNode, dwControlCode, lpInBuffer, nInBufferSize, lpOutBuffer, nOutBufferSize, lpBytesReturned), "clusapi.dll"
     {% end %}
   end
 
   def clusterControlEx(hCluster : Win32cr::Networking::Clustering::HCLUSTER, hHostNode : Win32cr::Networking::Clustering::HNODE, dwControlCode : UInt32, lpInBuffer : Void*, nInBufferSize : UInt32, lpOutBuffer : Void*, nOutBufferSize : UInt32, lpBytesReturned : UInt32*, lpszReason : Win32cr::Foundation::PWSTR) : UInt32
     {% if !flag?(:docs) %}
-    C.ClusterControlEx(hCluster, hHostNode, dwControlCode, lpInBuffer, nInBufferSize, lpOutBuffer, nOutBufferSize, lpBytesReturned, lpszReason)
+    Win32cr::LibCBridge.call C.ClusterControlEx(hCluster, hHostNode, dwControlCode, lpInBuffer, nInBufferSize, lpOutBuffer, nOutBufferSize, lpBytesReturned, lpszReason), "clusapi.dll"
     {% end %}
   end
 
   def clusterUpgradeFunctionalLevel(hCluster : Win32cr::Networking::Clustering::HCLUSTER, perform : Win32cr::Foundation::BOOL, pfnProgressCallback : Win32cr::Networking::Clustering::PCLUSTER_UPGRADE_PROGRESS_CALLBACK, pvCallbackArg : Void*) : UInt32
     {% if !flag?(:docs) %}
-    C.ClusterUpgradeFunctionalLevel(hCluster, perform, pfnProgressCallback, pvCallbackArg)
+    Win32cr::LibCBridge.call C.ClusterUpgradeFunctionalLevel(hCluster, perform, pfnProgressCallback, pvCallbackArg), "clusapi.dll"
     {% end %}
   end
 
   def createClusterNotifyPortV2(hChange : Win32cr::Networking::Clustering::HCHANGE, hCluster : Win32cr::Networking::Clustering::HCLUSTER, filters : Win32cr::Networking::Clustering::NOTIFY_FILTER_AND_TYPE*, dwFilterCount : UInt32, dwNotifyKey : LibC::UIntPtrT) : Win32cr::Networking::Clustering::HCHANGE
     {% if !flag?(:docs) %}
-    C.CreateClusterNotifyPortV2(hChange, hCluster, filters, dwFilterCount, dwNotifyKey)
+    Win32cr::LibCBridge.call C.CreateClusterNotifyPortV2(hChange, hCluster, filters, dwFilterCount, dwNotifyKey), "clusapi.dll"
     {% end %}
   end
 
   def registerClusterNotifyV2(hChange : Win32cr::Networking::Clustering::HCHANGE, filter : Win32cr::Networking::Clustering::NOTIFY_FILTER_AND_TYPE, hObject : Win32cr::Foundation::HANDLE, dwNotifyKey : LibC::UIntPtrT) : UInt32
     {% if !flag?(:docs) %}
-    C.RegisterClusterNotifyV2(hChange, filter, hObject, dwNotifyKey)
+    Win32cr::LibCBridge.call C.RegisterClusterNotifyV2(hChange, filter, hObject, dwNotifyKey), "clusapi.dll"
     {% end %}
   end
 
   def getNotifyEventHandle(hChange : Win32cr::Networking::Clustering::HCHANGE, lphTargetEvent : Win32cr::Foundation::HANDLE*) : UInt32
     {% if !flag?(:docs) %}
-    C.GetNotifyEventHandle(hChange, lphTargetEvent)
+    Win32cr::LibCBridge.call C.GetNotifyEventHandle(hChange, lphTargetEvent), "clusapi.dll"
     {% end %}
   end
 
   def getClusterNotifyV2(hChange : Win32cr::Networking::Clustering::HCHANGE, lpdwNotifyKey : LibC::UIntPtrT*, pFilterAndType : Win32cr::Networking::Clustering::NOTIFY_FILTER_AND_TYPE*, buffer : UInt8*, lpbBufferSize : UInt32*, lpszObjectId : Win32cr::Foundation::PWSTR, lpcchObjectId : UInt32*, lpszParentId : Win32cr::Foundation::PWSTR, lpcchParentId : UInt32*, lpszName : Win32cr::Foundation::PWSTR, lpcchName : UInt32*, lpszType : Win32cr::Foundation::PWSTR, lpcchType : UInt32*, dwMilliseconds : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.GetClusterNotifyV2(hChange, lpdwNotifyKey, pFilterAndType, buffer, lpbBufferSize, lpszObjectId, lpcchObjectId, lpszParentId, lpcchParentId, lpszName, lpcchName, lpszType, lpcchType, dwMilliseconds)
+    Win32cr::LibCBridge.call C.GetClusterNotifyV2(hChange, lpdwNotifyKey, pFilterAndType, buffer, lpbBufferSize, lpszObjectId, lpcchObjectId, lpszParentId, lpcchParentId, lpszName, lpcchName, lpszType, lpcchType, dwMilliseconds), "clusapi.dll"
     {% end %}
   end
 
   def createClusterNotifyPort(hChange : Win32cr::Networking::Clustering::HCHANGE, hCluster : Win32cr::Networking::Clustering::HCLUSTER, dwFilter : UInt32, dwNotifyKey : LibC::UIntPtrT) : Win32cr::Networking::Clustering::HCHANGE
     {% if !flag?(:docs) %}
-    C.CreateClusterNotifyPort(hChange, hCluster, dwFilter, dwNotifyKey)
+    Win32cr::LibCBridge.call C.CreateClusterNotifyPort(hChange, hCluster, dwFilter, dwNotifyKey), "clusapi.dll"
     {% end %}
   end
 
   def registerClusterNotify(hChange : Win32cr::Networking::Clustering::HCHANGE, dwFilterType : UInt32, hObject : Win32cr::Foundation::HANDLE, dwNotifyKey : LibC::UIntPtrT) : UInt32
     {% if !flag?(:docs) %}
-    C.RegisterClusterNotify(hChange, dwFilterType, hObject, dwNotifyKey)
+    Win32cr::LibCBridge.call C.RegisterClusterNotify(hChange, dwFilterType, hObject, dwNotifyKey), "clusapi.dll"
     {% end %}
   end
 
   def getClusterNotify(hChange : Win32cr::Networking::Clustering::HCHANGE, lpdwNotifyKey : LibC::UIntPtrT*, lpdwFilterType : UInt32*, lpszName : Win32cr::Foundation::PWSTR, lpcchName : UInt32*, dwMilliseconds : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.GetClusterNotify(hChange, lpdwNotifyKey, lpdwFilterType, lpszName, lpcchName, dwMilliseconds)
+    Win32cr::LibCBridge.call C.GetClusterNotify(hChange, lpdwNotifyKey, lpdwFilterType, lpszName, lpcchName, dwMilliseconds), "clusapi.dll"
     {% end %}
   end
 
   def closeClusterNotifyPort(hChange : Win32cr::Networking::Clustering::HCHANGE) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.CloseClusterNotifyPort(hChange)
+    Win32cr::LibCBridge.call C.CloseClusterNotifyPort(hChange), "clusapi.dll"
     {% end %}
   end
 
   def clusterOpenEnum(hCluster : Win32cr::Networking::Clustering::HCLUSTER, dwType : UInt32) : Win32cr::Networking::Clustering::HCLUSENUM
     {% if !flag?(:docs) %}
-    C.ClusterOpenEnum(hCluster, dwType)
+    Win32cr::LibCBridge.call C.ClusterOpenEnum(hCluster, dwType), "clusapi.dll"
     {% end %}
   end
 
   def clusterGetEnumCount(hEnum : Win32cr::Networking::Clustering::HCLUSENUM) : UInt32
     {% if !flag?(:docs) %}
-    C.ClusterGetEnumCount(hEnum)
+    Win32cr::LibCBridge.call C.ClusterGetEnumCount(hEnum), "clusapi.dll"
     {% end %}
   end
 
   def clusterEnum(hEnum : Win32cr::Networking::Clustering::HCLUSENUM, dwIndex : UInt32, lpdwType : UInt32*, lpszName : Win32cr::Foundation::PWSTR, lpcchName : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.ClusterEnum(hEnum, dwIndex, lpdwType, lpszName, lpcchName)
+    Win32cr::LibCBridge.call C.ClusterEnum(hEnum, dwIndex, lpdwType, lpszName, lpcchName), "clusapi.dll"
     {% end %}
   end
 
   def clusterCloseEnum(hEnum : Win32cr::Networking::Clustering::HCLUSENUM) : UInt32
     {% if !flag?(:docs) %}
-    C.ClusterCloseEnum(hEnum)
+    Win32cr::LibCBridge.call C.ClusterCloseEnum(hEnum), "clusapi.dll"
     {% end %}
   end
 
   def clusterOpenEnumEx(hCluster : Win32cr::Networking::Clustering::HCLUSTER, dwType : UInt32, pOptions : Void*) : Win32cr::Networking::Clustering::HCLUSENUMEX
     {% if !flag?(:docs) %}
-    C.ClusterOpenEnumEx(hCluster, dwType, pOptions)
+    Win32cr::LibCBridge.call C.ClusterOpenEnumEx(hCluster, dwType, pOptions), "clusapi.dll"
     {% end %}
   end
 
   def clusterGetEnumCountEx(hClusterEnum : Win32cr::Networking::Clustering::HCLUSENUMEX) : UInt32
     {% if !flag?(:docs) %}
-    C.ClusterGetEnumCountEx(hClusterEnum)
+    Win32cr::LibCBridge.call C.ClusterGetEnumCountEx(hClusterEnum), "clusapi.dll"
     {% end %}
   end
 
   def clusterEnumEx(hClusterEnum : Win32cr::Networking::Clustering::HCLUSENUMEX, dwIndex : UInt32, pItem : Win32cr::Networking::Clustering::CLUSTER_ENUM_ITEM*, cbItem : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.ClusterEnumEx(hClusterEnum, dwIndex, pItem, cbItem)
+    Win32cr::LibCBridge.call C.ClusterEnumEx(hClusterEnum, dwIndex, pItem, cbItem), "clusapi.dll"
     {% end %}
   end
 
   def clusterCloseEnumEx(hClusterEnum : Win32cr::Networking::Clustering::HCLUSENUMEX) : UInt32
     {% if !flag?(:docs) %}
-    C.ClusterCloseEnumEx(hClusterEnum)
+    Win32cr::LibCBridge.call C.ClusterCloseEnumEx(hClusterEnum), "clusapi.dll"
     {% end %}
   end
 
   def createClusterGroupSet(hCluster : Win32cr::Networking::Clustering::HCLUSTER, groupSetName : Win32cr::Foundation::PWSTR) : Win32cr::Networking::Clustering::HGROUPSET
     {% if !flag?(:docs) %}
-    C.CreateClusterGroupSet(hCluster, groupSetName)
+    Win32cr::LibCBridge.call C.CreateClusterGroupSet(hCluster, groupSetName), "clusapi.dll"
     {% end %}
   end
 
   def openClusterGroupSet(hCluster : Win32cr::Networking::Clustering::HCLUSTER, lpszGroupSetName : Win32cr::Foundation::PWSTR) : Win32cr::Networking::Clustering::HGROUPSET
     {% if !flag?(:docs) %}
-    C.OpenClusterGroupSet(hCluster, lpszGroupSetName)
+    Win32cr::LibCBridge.call C.OpenClusterGroupSet(hCluster, lpszGroupSetName), "clusapi.dll"
     {% end %}
   end
 
   def closeClusterGroupSet(hGroupSet : Win32cr::Networking::Clustering::HGROUPSET) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.CloseClusterGroupSet(hGroupSet)
+    Win32cr::LibCBridge.call C.CloseClusterGroupSet(hGroupSet), "clusapi.dll"
     {% end %}
   end
 
   def deleteClusterGroupSet(hGroupSet : Win32cr::Networking::Clustering::HGROUPSET) : UInt32
     {% if !flag?(:docs) %}
-    C.DeleteClusterGroupSet(hGroupSet)
+    Win32cr::LibCBridge.call C.DeleteClusterGroupSet(hGroupSet), "clusapi.dll"
     {% end %}
   end
 
   def deleteClusterGroupSetEx(hGroupSet : Win32cr::Networking::Clustering::HGROUPSET, lpszReason : Win32cr::Foundation::PWSTR) : UInt32
     {% if !flag?(:docs) %}
-    C.DeleteClusterGroupSetEx(hGroupSet, lpszReason)
+    Win32cr::LibCBridge.call C.DeleteClusterGroupSetEx(hGroupSet, lpszReason), "clusapi.dll"
     {% end %}
   end
 
   def clusterAddGroupToGroupSet(hGroupSet : Win32cr::Networking::Clustering::HGROUPSET, hGroup : Win32cr::Networking::Clustering::HGROUP) : UInt32
     {% if !flag?(:docs) %}
-    C.ClusterAddGroupToGroupSet(hGroupSet, hGroup)
+    Win32cr::LibCBridge.call C.ClusterAddGroupToGroupSet(hGroupSet, hGroup), "clusapi.dll"
     {% end %}
   end
 
   def clusterAddGroupToGroupSetWithDomains(hGroupSet : Win32cr::Networking::Clustering::HGROUPSET, hGroup : Win32cr::Networking::Clustering::HGROUP, faultDomain : UInt32, updateDomain : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.ClusterAddGroupToGroupSetWithDomains(hGroupSet, hGroup, faultDomain, updateDomain)
+    Win32cr::LibCBridge.call C.ClusterAddGroupToGroupSetWithDomains(hGroupSet, hGroup, faultDomain, updateDomain), "clusapi.dll"
     {% end %}
   end
 
   def clusterAddGroupToGroupSetWithDomainsEx(hGroupSet : Win32cr::Networking::Clustering::HGROUPSET, hGroup : Win32cr::Networking::Clustering::HGROUP, faultDomain : UInt32, updateDomain : UInt32, lpszReason : Win32cr::Foundation::PWSTR) : UInt32
     {% if !flag?(:docs) %}
-    C.ClusterAddGroupToGroupSetWithDomainsEx(hGroupSet, hGroup, faultDomain, updateDomain, lpszReason)
+    Win32cr::LibCBridge.call C.ClusterAddGroupToGroupSetWithDomainsEx(hGroupSet, hGroup, faultDomain, updateDomain, lpszReason), "clusapi.dll"
     {% end %}
   end
 
   def clusterRemoveGroupFromGroupSet(hGroup : Win32cr::Networking::Clustering::HGROUP) : UInt32
     {% if !flag?(:docs) %}
-    C.ClusterRemoveGroupFromGroupSet(hGroup)
+    Win32cr::LibCBridge.call C.ClusterRemoveGroupFromGroupSet(hGroup), "clusapi.dll"
     {% end %}
   end
 
   def clusterRemoveGroupFromGroupSetEx(hGroup : Win32cr::Networking::Clustering::HGROUP, lpszReason : Win32cr::Foundation::PWSTR) : UInt32
     {% if !flag?(:docs) %}
-    C.ClusterRemoveGroupFromGroupSetEx(hGroup, lpszReason)
+    Win32cr::LibCBridge.call C.ClusterRemoveGroupFromGroupSetEx(hGroup, lpszReason), "clusapi.dll"
     {% end %}
   end
 
   def clusterGroupSetControl(hGroupSet : Win32cr::Networking::Clustering::HGROUPSET, hHostNode : Win32cr::Networking::Clustering::HNODE, dwControlCode : UInt32, lpInBuffer : Void*, cbInBufferSize : UInt32, lpOutBuffer : Void*, cbOutBufferSize : UInt32, lpBytesReturned : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.ClusterGroupSetControl(hGroupSet, hHostNode, dwControlCode, lpInBuffer, cbInBufferSize, lpOutBuffer, cbOutBufferSize, lpBytesReturned)
+    Win32cr::LibCBridge.call C.ClusterGroupSetControl(hGroupSet, hHostNode, dwControlCode, lpInBuffer, cbInBufferSize, lpOutBuffer, cbOutBufferSize, lpBytesReturned), "clusapi.dll"
     {% end %}
   end
 
   def clusterGroupSetControlEx(hGroupSet : Win32cr::Networking::Clustering::HGROUPSET, hHostNode : Win32cr::Networking::Clustering::HNODE, dwControlCode : UInt32, lpInBuffer : Void*, cbInBufferSize : UInt32, lpOutBuffer : Void*, cbOutBufferSize : UInt32, lpBytesReturned : UInt32*, lpszReason : Win32cr::Foundation::PWSTR) : UInt32
     {% if !flag?(:docs) %}
-    C.ClusterGroupSetControlEx(hGroupSet, hHostNode, dwControlCode, lpInBuffer, cbInBufferSize, lpOutBuffer, cbOutBufferSize, lpBytesReturned, lpszReason)
+    Win32cr::LibCBridge.call C.ClusterGroupSetControlEx(hGroupSet, hHostNode, dwControlCode, lpInBuffer, cbInBufferSize, lpOutBuffer, cbOutBufferSize, lpBytesReturned, lpszReason), "clusapi.dll"
     {% end %}
   end
 
   def addClusterGroupDependency(hDependentGroup : Win32cr::Networking::Clustering::HGROUP, hProviderGroup : Win32cr::Networking::Clustering::HGROUP) : UInt32
     {% if !flag?(:docs) %}
-    C.AddClusterGroupDependency(hDependentGroup, hProviderGroup)
+    Win32cr::LibCBridge.call C.AddClusterGroupDependency(hDependentGroup, hProviderGroup), "clusapi.dll"
     {% end %}
   end
 
   def addClusterGroupDependencyEx(hDependentGroup : Win32cr::Networking::Clustering::HGROUP, hProviderGroup : Win32cr::Networking::Clustering::HGROUP, lpszReason : Win32cr::Foundation::PWSTR) : UInt32
     {% if !flag?(:docs) %}
-    C.AddClusterGroupDependencyEx(hDependentGroup, hProviderGroup, lpszReason)
+    Win32cr::LibCBridge.call C.AddClusterGroupDependencyEx(hDependentGroup, hProviderGroup, lpszReason), "clusapi.dll"
     {% end %}
   end
 
   def setGroupDependencyExpression(hGroup : Win32cr::Networking::Clustering::HGROUP, lpszDependencyExpression : Win32cr::Foundation::PWSTR) : UInt32
     {% if !flag?(:docs) %}
-    C.SetGroupDependencyExpression(hGroup, lpszDependencyExpression)
+    Win32cr::LibCBridge.call C.SetGroupDependencyExpression(hGroup, lpszDependencyExpression), "clusapi.dll"
     {% end %}
   end
 
   def setGroupDependencyExpressionEx(hGroup : Win32cr::Networking::Clustering::HGROUP, lpszDependencyExpression : Win32cr::Foundation::PWSTR, lpszReason : Win32cr::Foundation::PWSTR) : UInt32
     {% if !flag?(:docs) %}
-    C.SetGroupDependencyExpressionEx(hGroup, lpszDependencyExpression, lpszReason)
+    Win32cr::LibCBridge.call C.SetGroupDependencyExpressionEx(hGroup, lpszDependencyExpression, lpszReason), "clusapi.dll"
     {% end %}
   end
 
   def removeClusterGroupDependency(hGroup : Win32cr::Networking::Clustering::HGROUP, hDependsOn : Win32cr::Networking::Clustering::HGROUP) : UInt32
     {% if !flag?(:docs) %}
-    C.RemoveClusterGroupDependency(hGroup, hDependsOn)
+    Win32cr::LibCBridge.call C.RemoveClusterGroupDependency(hGroup, hDependsOn), "clusapi.dll"
     {% end %}
   end
 
   def removeClusterGroupDependencyEx(hGroup : Win32cr::Networking::Clustering::HGROUP, hDependsOn : Win32cr::Networking::Clustering::HGROUP, lpszReason : Win32cr::Foundation::PWSTR) : UInt32
     {% if !flag?(:docs) %}
-    C.RemoveClusterGroupDependencyEx(hGroup, hDependsOn, lpszReason)
+    Win32cr::LibCBridge.call C.RemoveClusterGroupDependencyEx(hGroup, hDependsOn, lpszReason), "clusapi.dll"
     {% end %}
   end
 
   def addClusterGroupSetDependency(hDependentGroupSet : Win32cr::Networking::Clustering::HGROUPSET, hProviderGroupSet : Win32cr::Networking::Clustering::HGROUPSET) : UInt32
     {% if !flag?(:docs) %}
-    C.AddClusterGroupSetDependency(hDependentGroupSet, hProviderGroupSet)
+    Win32cr::LibCBridge.call C.AddClusterGroupSetDependency(hDependentGroupSet, hProviderGroupSet), "clusapi.dll"
     {% end %}
   end
 
   def addClusterGroupSetDependencyEx(hDependentGroupSet : Win32cr::Networking::Clustering::HGROUPSET, hProviderGroupSet : Win32cr::Networking::Clustering::HGROUPSET, lpszReason : Win32cr::Foundation::PWSTR) : UInt32
     {% if !flag?(:docs) %}
-    C.AddClusterGroupSetDependencyEx(hDependentGroupSet, hProviderGroupSet, lpszReason)
+    Win32cr::LibCBridge.call C.AddClusterGroupSetDependencyEx(hDependentGroupSet, hProviderGroupSet, lpszReason), "clusapi.dll"
     {% end %}
   end
 
   def setClusterGroupSetDependencyExpression(hGroupSet : Win32cr::Networking::Clustering::HGROUPSET, lpszDependencyExprssion : Win32cr::Foundation::PWSTR) : UInt32
     {% if !flag?(:docs) %}
-    C.SetClusterGroupSetDependencyExpression(hGroupSet, lpszDependencyExprssion)
+    Win32cr::LibCBridge.call C.SetClusterGroupSetDependencyExpression(hGroupSet, lpszDependencyExprssion), "clusapi.dll"
     {% end %}
   end
 
   def setClusterGroupSetDependencyExpressionEx(hGroupSet : Win32cr::Networking::Clustering::HGROUPSET, lpszDependencyExpression : Win32cr::Foundation::PWSTR, lpszReason : Win32cr::Foundation::PWSTR) : UInt32
     {% if !flag?(:docs) %}
-    C.SetClusterGroupSetDependencyExpressionEx(hGroupSet, lpszDependencyExpression, lpszReason)
+    Win32cr::LibCBridge.call C.SetClusterGroupSetDependencyExpressionEx(hGroupSet, lpszDependencyExpression, lpszReason), "clusapi.dll"
     {% end %}
   end
 
   def removeClusterGroupSetDependency(hGroupSet : Win32cr::Networking::Clustering::HGROUPSET, hDependsOn : Win32cr::Networking::Clustering::HGROUPSET) : UInt32
     {% if !flag?(:docs) %}
-    C.RemoveClusterGroupSetDependency(hGroupSet, hDependsOn)
+    Win32cr::LibCBridge.call C.RemoveClusterGroupSetDependency(hGroupSet, hDependsOn), "clusapi.dll"
     {% end %}
   end
 
   def removeClusterGroupSetDependencyEx(hGroupSet : Win32cr::Networking::Clustering::HGROUPSET, hDependsOn : Win32cr::Networking::Clustering::HGROUPSET, lpszReason : Win32cr::Foundation::PWSTR) : UInt32
     {% if !flag?(:docs) %}
-    C.RemoveClusterGroupSetDependencyEx(hGroupSet, hDependsOn, lpszReason)
+    Win32cr::LibCBridge.call C.RemoveClusterGroupSetDependencyEx(hGroupSet, hDependsOn, lpszReason), "clusapi.dll"
     {% end %}
   end
 
   def addClusterGroupToGroupSetDependency(hDependentGroup : Win32cr::Networking::Clustering::HGROUP, hProviderGroupSet : Win32cr::Networking::Clustering::HGROUPSET) : UInt32
     {% if !flag?(:docs) %}
-    C.AddClusterGroupToGroupSetDependency(hDependentGroup, hProviderGroupSet)
+    Win32cr::LibCBridge.call C.AddClusterGroupToGroupSetDependency(hDependentGroup, hProviderGroupSet), "clusapi.dll"
     {% end %}
   end
 
   def addClusterGroupToGroupSetDependencyEx(hDependentGroup : Win32cr::Networking::Clustering::HGROUP, hProviderGroupSet : Win32cr::Networking::Clustering::HGROUPSET, lpszReason : Win32cr::Foundation::PWSTR) : UInt32
     {% if !flag?(:docs) %}
-    C.AddClusterGroupToGroupSetDependencyEx(hDependentGroup, hProviderGroupSet, lpszReason)
+    Win32cr::LibCBridge.call C.AddClusterGroupToGroupSetDependencyEx(hDependentGroup, hProviderGroupSet, lpszReason), "clusapi.dll"
     {% end %}
   end
 
   def removeClusterGroupToGroupSetDependency(hGroup : Win32cr::Networking::Clustering::HGROUP, hDependsOn : Win32cr::Networking::Clustering::HGROUPSET) : UInt32
     {% if !flag?(:docs) %}
-    C.RemoveClusterGroupToGroupSetDependency(hGroup, hDependsOn)
+    Win32cr::LibCBridge.call C.RemoveClusterGroupToGroupSetDependency(hGroup, hDependsOn), "clusapi.dll"
     {% end %}
   end
 
   def removeClusterGroupToGroupSetDependencyEx(hGroup : Win32cr::Networking::Clustering::HGROUP, hDependsOn : Win32cr::Networking::Clustering::HGROUPSET, lpszReason : Win32cr::Foundation::PWSTR) : UInt32
     {% if !flag?(:docs) %}
-    C.RemoveClusterGroupToGroupSetDependencyEx(hGroup, hDependsOn, lpszReason)
+    Win32cr::LibCBridge.call C.RemoveClusterGroupToGroupSetDependencyEx(hGroup, hDependsOn, lpszReason), "clusapi.dll"
     {% end %}
   end
 
   def clusterGroupSetOpenEnum(hCluster : Win32cr::Networking::Clustering::HCLUSTER) : Win32cr::Networking::Clustering::HGROUPSETENUM
     {% if !flag?(:docs) %}
-    C.ClusterGroupSetOpenEnum(hCluster)
+    Win32cr::LibCBridge.call C.ClusterGroupSetOpenEnum(hCluster), "clusapi.dll"
     {% end %}
   end
 
   def clusterGroupSetGetEnumCount(hGroupSetEnum : Win32cr::Networking::Clustering::HGROUPSETENUM) : UInt32
     {% if !flag?(:docs) %}
-    C.ClusterGroupSetGetEnumCount(hGroupSetEnum)
+    Win32cr::LibCBridge.call C.ClusterGroupSetGetEnumCount(hGroupSetEnum), "clusapi.dll"
     {% end %}
   end
 
   def clusterGroupSetEnum(hGroupSetEnum : Win32cr::Networking::Clustering::HGROUPSETENUM, dwIndex : UInt32, lpszName : Win32cr::Foundation::PWSTR, lpcchName : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.ClusterGroupSetEnum(hGroupSetEnum, dwIndex, lpszName, lpcchName)
+    Win32cr::LibCBridge.call C.ClusterGroupSetEnum(hGroupSetEnum, dwIndex, lpszName, lpcchName), "clusapi.dll"
     {% end %}
   end
 
   def clusterGroupSetCloseEnum(hGroupSetEnum : Win32cr::Networking::Clustering::HGROUPSETENUM) : UInt32
     {% if !flag?(:docs) %}
-    C.ClusterGroupSetCloseEnum(hGroupSetEnum)
+    Win32cr::LibCBridge.call C.ClusterGroupSetCloseEnum(hGroupSetEnum), "clusapi.dll"
     {% end %}
   end
 
   def addCrossClusterGroupSetDependency(hDependentGroupSet : Win32cr::Networking::Clustering::HGROUPSET, lpRemoteClusterName : Win32cr::Foundation::PWSTR, lpRemoteGroupSetName : Win32cr::Foundation::PWSTR) : UInt32
     {% if !flag?(:docs) %}
-    C.AddCrossClusterGroupSetDependency(hDependentGroupSet, lpRemoteClusterName, lpRemoteGroupSetName)
+    Win32cr::LibCBridge.call C.AddCrossClusterGroupSetDependency(hDependentGroupSet, lpRemoteClusterName, lpRemoteGroupSetName), "clusapi.dll"
     {% end %}
   end
 
   def removeCrossClusterGroupSetDependency(hDependentGroupSet : Win32cr::Networking::Clustering::HGROUPSET, lpRemoteClusterName : Win32cr::Foundation::PWSTR, lpRemoteGroupSetName : Win32cr::Foundation::PWSTR) : UInt32
     {% if !flag?(:docs) %}
-    C.RemoveCrossClusterGroupSetDependency(hDependentGroupSet, lpRemoteClusterName, lpRemoteGroupSetName)
+    Win32cr::LibCBridge.call C.RemoveCrossClusterGroupSetDependency(hDependentGroupSet, lpRemoteClusterName, lpRemoteGroupSetName), "clusapi.dll"
     {% end %}
   end
 
   def createClusterAvailabilitySet(hCluster : Win32cr::Networking::Clustering::HCLUSTER, lpAvailabilitySetName : Win32cr::Foundation::PWSTR, pAvailabilitySetConfig : Win32cr::Networking::Clustering::CLUSTER_AVAILABILITY_SET_CONFIG*) : Win32cr::Networking::Clustering::HGROUPSET
     {% if !flag?(:docs) %}
-    C.CreateClusterAvailabilitySet(hCluster, lpAvailabilitySetName, pAvailabilitySetConfig)
+    Win32cr::LibCBridge.call C.CreateClusterAvailabilitySet(hCluster, lpAvailabilitySetName, pAvailabilitySetConfig), "clusapi.dll"
     {% end %}
   end
 
   def clusterNodeReplacement(hCluster : Win32cr::Networking::Clustering::HCLUSTER, lpszNodeNameCurrent : Win32cr::Foundation::PWSTR, lpszNodeNameNew : Win32cr::Foundation::PWSTR) : UInt32
     {% if !flag?(:docs) %}
-    C.ClusterNodeReplacement(hCluster, lpszNodeNameCurrent, lpszNodeNameNew)
+    Win32cr::LibCBridge.call C.ClusterNodeReplacement(hCluster, lpszNodeNameCurrent, lpszNodeNameNew), "clusapi.dll"
     {% end %}
   end
 
   def clusterCreateAffinityRule(hCluster : Win32cr::Networking::Clustering::HCLUSTER, ruleName : Win32cr::Foundation::PWSTR, ruleType : Win32cr::Networking::Clustering::CLUS_AFFINITY_RULE_TYPE) : UInt32
     {% if !flag?(:docs) %}
-    C.ClusterCreateAffinityRule(hCluster, ruleName, ruleType)
+    Win32cr::LibCBridge.call C.ClusterCreateAffinityRule(hCluster, ruleName, ruleType), "clusapi.dll"
     {% end %}
   end
 
   def clusterRemoveAffinityRule(hCluster : Win32cr::Networking::Clustering::HCLUSTER, ruleName : Win32cr::Foundation::PWSTR) : UInt32
     {% if !flag?(:docs) %}
-    C.ClusterRemoveAffinityRule(hCluster, ruleName)
+    Win32cr::LibCBridge.call C.ClusterRemoveAffinityRule(hCluster, ruleName), "clusapi.dll"
     {% end %}
   end
 
   def clusterAddGroupToAffinityRule(hCluster : Win32cr::Networking::Clustering::HCLUSTER, ruleName : Win32cr::Foundation::PWSTR, hGroup : Win32cr::Networking::Clustering::HGROUP) : UInt32
     {% if !flag?(:docs) %}
-    C.ClusterAddGroupToAffinityRule(hCluster, ruleName, hGroup)
+    Win32cr::LibCBridge.call C.ClusterAddGroupToAffinityRule(hCluster, ruleName, hGroup), "clusapi.dll"
     {% end %}
   end
 
   def clusterRemoveGroupFromAffinityRule(hCluster : Win32cr::Networking::Clustering::HCLUSTER, ruleName : Win32cr::Foundation::PWSTR, hGroup : Win32cr::Networking::Clustering::HGROUP) : UInt32
     {% if !flag?(:docs) %}
-    C.ClusterRemoveGroupFromAffinityRule(hCluster, ruleName, hGroup)
+    Win32cr::LibCBridge.call C.ClusterRemoveGroupFromAffinityRule(hCluster, ruleName, hGroup), "clusapi.dll"
     {% end %}
   end
 
   def clusterAffinityRuleControl(hCluster : Win32cr::Networking::Clustering::HCLUSTER, affinityRuleName : Win32cr::Foundation::PWSTR, hHostNode : Win32cr::Networking::Clustering::HNODE, dwControlCode : UInt32, lpInBuffer : Void*, cbInBufferSize : UInt32, lpOutBuffer : Void*, cbOutBufferSize : UInt32, lpBytesReturned : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.ClusterAffinityRuleControl(hCluster, affinityRuleName, hHostNode, dwControlCode, lpInBuffer, cbInBufferSize, lpOutBuffer, cbOutBufferSize, lpBytesReturned)
+    Win32cr::LibCBridge.call C.ClusterAffinityRuleControl(hCluster, affinityRuleName, hHostNode, dwControlCode, lpInBuffer, cbInBufferSize, lpOutBuffer, cbOutBufferSize, lpBytesReturned), "clusapi.dll"
     {% end %}
   end
 
   def openClusterNode(hCluster : Win32cr::Networking::Clustering::HCLUSTER, lpszNodeName : Win32cr::Foundation::PWSTR) : Win32cr::Networking::Clustering::HNODE
     {% if !flag?(:docs) %}
-    C.OpenClusterNode(hCluster, lpszNodeName)
+    Win32cr::LibCBridge.call C.OpenClusterNode(hCluster, lpszNodeName), "clusapi.dll"
     {% end %}
   end
 
   def openClusterNodeEx(hCluster : Win32cr::Networking::Clustering::HCLUSTER, lpszNodeName : Win32cr::Foundation::PWSTR, dwDesiredAccess : UInt32, lpdwGrantedAccess : UInt32*) : Win32cr::Networking::Clustering::HNODE
     {% if !flag?(:docs) %}
-    C.OpenClusterNodeEx(hCluster, lpszNodeName, dwDesiredAccess, lpdwGrantedAccess)
+    Win32cr::LibCBridge.call C.OpenClusterNodeEx(hCluster, lpszNodeName, dwDesiredAccess, lpdwGrantedAccess), "clusapi.dll"
     {% end %}
   end
 
   def openClusterNodeById(hCluster : Win32cr::Networking::Clustering::HCLUSTER, nodeId : UInt32) : Win32cr::Networking::Clustering::HNODE
     {% if !flag?(:docs) %}
-    C.OpenClusterNodeById(hCluster, nodeId)
+    Win32cr::LibCBridge.call C.OpenClusterNodeById(hCluster, nodeId), "clusapi.dll"
     {% end %}
   end
 
   def closeClusterNode(hNode : Win32cr::Networking::Clustering::HNODE) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.CloseClusterNode(hNode)
+    Win32cr::LibCBridge.call C.CloseClusterNode(hNode), "clusapi.dll"
     {% end %}
   end
 
   def getClusterNodeState(hNode : Win32cr::Networking::Clustering::HNODE) : Win32cr::Networking::Clustering::CLUSTER_NODE_STATE
     {% if !flag?(:docs) %}
-    C.GetClusterNodeState(hNode)
+    Win32cr::LibCBridge.call C.GetClusterNodeState(hNode), "clusapi.dll"
     {% end %}
   end
 
   def getClusterNodeId(hNode : Win32cr::Networking::Clustering::HNODE, lpszNodeId : Win32cr::Foundation::PWSTR, lpcchName : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.GetClusterNodeId(hNode, lpszNodeId, lpcchName)
+    Win32cr::LibCBridge.call C.GetClusterNodeId(hNode, lpszNodeId, lpcchName), "clusapi.dll"
     {% end %}
   end
 
   def getClusterFromNode(hNode : Win32cr::Networking::Clustering::HNODE) : Win32cr::Networking::Clustering::HCLUSTER
     {% if !flag?(:docs) %}
-    C.GetClusterFromNode(hNode)
+    Win32cr::LibCBridge.call C.GetClusterFromNode(hNode), "clusapi.dll"
     {% end %}
   end
 
   def pauseClusterNode(hNode : Win32cr::Networking::Clustering::HNODE) : UInt32
     {% if !flag?(:docs) %}
-    C.PauseClusterNode(hNode)
+    Win32cr::LibCBridge.call C.PauseClusterNode(hNode), "clusapi.dll"
     {% end %}
   end
 
   def resumeClusterNode(hNode : Win32cr::Networking::Clustering::HNODE) : UInt32
     {% if !flag?(:docs) %}
-    C.ResumeClusterNode(hNode)
+    Win32cr::LibCBridge.call C.ResumeClusterNode(hNode), "clusapi.dll"
     {% end %}
   end
 
   def evictClusterNode(hNode : Win32cr::Networking::Clustering::HNODE) : UInt32
     {% if !flag?(:docs) %}
-    C.EvictClusterNode(hNode)
+    Win32cr::LibCBridge.call C.EvictClusterNode(hNode), "clusapi.dll"
     {% end %}
   end
 
   def clusterNetInterfaceOpenEnum(hCluster : Win32cr::Networking::Clustering::HCLUSTER, lpszNodeName : Win32cr::Foundation::PWSTR, lpszNetworkName : Win32cr::Foundation::PWSTR) : Win32cr::Networking::Clustering::HNETINTERFACEENUM
     {% if !flag?(:docs) %}
-    C.ClusterNetInterfaceOpenEnum(hCluster, lpszNodeName, lpszNetworkName)
+    Win32cr::LibCBridge.call C.ClusterNetInterfaceOpenEnum(hCluster, lpszNodeName, lpszNetworkName), "clusapi.dll"
     {% end %}
   end
 
   def clusterNetInterfaceEnum(hNetInterfaceEnum : Win32cr::Networking::Clustering::HNETINTERFACEENUM, dwIndex : UInt32, lpszName : Win32cr::Foundation::PWSTR, lpcchName : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.ClusterNetInterfaceEnum(hNetInterfaceEnum, dwIndex, lpszName, lpcchName)
+    Win32cr::LibCBridge.call C.ClusterNetInterfaceEnum(hNetInterfaceEnum, dwIndex, lpszName, lpcchName), "clusapi.dll"
     {% end %}
   end
 
   def clusterNetInterfaceCloseEnum(hNetInterfaceEnum : Win32cr::Networking::Clustering::HNETINTERFACEENUM) : UInt32
     {% if !flag?(:docs) %}
-    C.ClusterNetInterfaceCloseEnum(hNetInterfaceEnum)
+    Win32cr::LibCBridge.call C.ClusterNetInterfaceCloseEnum(hNetInterfaceEnum), "clusapi.dll"
     {% end %}
   end
 
   def clusterNodeOpenEnum(hNode : Win32cr::Networking::Clustering::HNODE, dwType : UInt32) : Win32cr::Networking::Clustering::HNODEENUM
     {% if !flag?(:docs) %}
-    C.ClusterNodeOpenEnum(hNode, dwType)
+    Win32cr::LibCBridge.call C.ClusterNodeOpenEnum(hNode, dwType), "clusapi.dll"
     {% end %}
   end
 
   def clusterNodeOpenEnumEx(hNode : Win32cr::Networking::Clustering::HNODE, dwType : UInt32, pOptions : Void*) : Win32cr::Networking::Clustering::HNODEENUMEX
     {% if !flag?(:docs) %}
-    C.ClusterNodeOpenEnumEx(hNode, dwType, pOptions)
+    Win32cr::LibCBridge.call C.ClusterNodeOpenEnumEx(hNode, dwType, pOptions), "clusapi.dll"
     {% end %}
   end
 
   def clusterNodeGetEnumCountEx(hNodeEnum : Win32cr::Networking::Clustering::HNODEENUMEX) : UInt32
     {% if !flag?(:docs) %}
-    C.ClusterNodeGetEnumCountEx(hNodeEnum)
+    Win32cr::LibCBridge.call C.ClusterNodeGetEnumCountEx(hNodeEnum), "clusapi.dll"
     {% end %}
   end
 
   def clusterNodeEnumEx(hNodeEnum : Win32cr::Networking::Clustering::HNODEENUMEX, dwIndex : UInt32, pItem : Win32cr::Networking::Clustering::CLUSTER_ENUM_ITEM*, cbItem : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.ClusterNodeEnumEx(hNodeEnum, dwIndex, pItem, cbItem)
+    Win32cr::LibCBridge.call C.ClusterNodeEnumEx(hNodeEnum, dwIndex, pItem, cbItem), "clusapi.dll"
     {% end %}
   end
 
   def clusterNodeCloseEnumEx(hNodeEnum : Win32cr::Networking::Clustering::HNODEENUMEX) : UInt32
     {% if !flag?(:docs) %}
-    C.ClusterNodeCloseEnumEx(hNodeEnum)
+    Win32cr::LibCBridge.call C.ClusterNodeCloseEnumEx(hNodeEnum), "clusapi.dll"
     {% end %}
   end
 
   def clusterNodeGetEnumCount(hNodeEnum : Win32cr::Networking::Clustering::HNODEENUM) : UInt32
     {% if !flag?(:docs) %}
-    C.ClusterNodeGetEnumCount(hNodeEnum)
+    Win32cr::LibCBridge.call C.ClusterNodeGetEnumCount(hNodeEnum), "clusapi.dll"
     {% end %}
   end
 
   def clusterNodeCloseEnum(hNodeEnum : Win32cr::Networking::Clustering::HNODEENUM) : UInt32
     {% if !flag?(:docs) %}
-    C.ClusterNodeCloseEnum(hNodeEnum)
+    Win32cr::LibCBridge.call C.ClusterNodeCloseEnum(hNodeEnum), "clusapi.dll"
     {% end %}
   end
 
   def clusterNodeEnum(hNodeEnum : Win32cr::Networking::Clustering::HNODEENUM, dwIndex : UInt32, lpdwType : UInt32*, lpszName : Win32cr::Foundation::PWSTR, lpcchName : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.ClusterNodeEnum(hNodeEnum, dwIndex, lpdwType, lpszName, lpcchName)
+    Win32cr::LibCBridge.call C.ClusterNodeEnum(hNodeEnum, dwIndex, lpdwType, lpszName, lpcchName), "clusapi.dll"
     {% end %}
   end
 
   def evictClusterNodeEx(hNode : Win32cr::Networking::Clustering::HNODE, dwTimeOut : UInt32, phrCleanupStatus : Win32cr::Foundation::HRESULT*) : UInt32
     {% if !flag?(:docs) %}
-    C.EvictClusterNodeEx(hNode, dwTimeOut, phrCleanupStatus)
+    Win32cr::LibCBridge.call C.EvictClusterNodeEx(hNode, dwTimeOut, phrCleanupStatus), "clusapi.dll"
     {% end %}
   end
 
   def evictClusterNodeEx2(hNode : Win32cr::Networking::Clustering::HNODE, dwTimeout : UInt32, phrCleanupStatus : Win32cr::Foundation::HRESULT*, lpszReason : Win32cr::Foundation::PWSTR) : UInt32
     {% if !flag?(:docs) %}
-    C.EvictClusterNodeEx2(hNode, dwTimeout, phrCleanupStatus, lpszReason)
+    Win32cr::LibCBridge.call C.EvictClusterNodeEx2(hNode, dwTimeout, phrCleanupStatus, lpszReason), "clusapi.dll"
     {% end %}
   end
 
   def getClusterResourceTypeKey(hCluster : Win32cr::Networking::Clustering::HCLUSTER, lpszTypeName : Win32cr::Foundation::PWSTR, samDesired : UInt32) : Win32cr::System::Registry::HKEY
     {% if !flag?(:docs) %}
-    C.GetClusterResourceTypeKey(hCluster, lpszTypeName, samDesired)
+    Win32cr::LibCBridge.call C.GetClusterResourceTypeKey(hCluster, lpszTypeName, samDesired), "clusapi.dll"
     {% end %}
   end
 
   def createClusterGroup(hCluster : Win32cr::Networking::Clustering::HCLUSTER, lpszGroupName : Win32cr::Foundation::PWSTR) : Win32cr::Networking::Clustering::HGROUP
     {% if !flag?(:docs) %}
-    C.CreateClusterGroup(hCluster, lpszGroupName)
+    Win32cr::LibCBridge.call C.CreateClusterGroup(hCluster, lpszGroupName), "clusapi.dll"
     {% end %}
   end
 
   def openClusterGroup(hCluster : Win32cr::Networking::Clustering::HCLUSTER, lpszGroupName : Win32cr::Foundation::PWSTR) : Win32cr::Networking::Clustering::HGROUP
     {% if !flag?(:docs) %}
-    C.OpenClusterGroup(hCluster, lpszGroupName)
+    Win32cr::LibCBridge.call C.OpenClusterGroup(hCluster, lpszGroupName), "clusapi.dll"
     {% end %}
   end
 
   def openClusterGroupEx(hCluster : Win32cr::Networking::Clustering::HCLUSTER, lpszGroupName : Win32cr::Foundation::PWSTR, dwDesiredAccess : UInt32, lpdwGrantedAccess : UInt32*) : Win32cr::Networking::Clustering::HGROUP
     {% if !flag?(:docs) %}
-    C.OpenClusterGroupEx(hCluster, lpszGroupName, dwDesiredAccess, lpdwGrantedAccess)
+    Win32cr::LibCBridge.call C.OpenClusterGroupEx(hCluster, lpszGroupName, dwDesiredAccess, lpdwGrantedAccess), "clusapi.dll"
     {% end %}
   end
 
   def pauseClusterNodeEx(hNode : Win32cr::Networking::Clustering::HNODE, bDrainNode : Win32cr::Foundation::BOOL, dwPauseFlags : UInt32, hNodeDrainTarget : Win32cr::Networking::Clustering::HNODE) : UInt32
     {% if !flag?(:docs) %}
-    C.PauseClusterNodeEx(hNode, bDrainNode, dwPauseFlags, hNodeDrainTarget)
+    Win32cr::LibCBridge.call C.PauseClusterNodeEx(hNode, bDrainNode, dwPauseFlags, hNodeDrainTarget), "clusapi.dll"
     {% end %}
   end
 
   def pauseClusterNodeEx2(hNode : Win32cr::Networking::Clustering::HNODE, bDrainNode : Win32cr::Foundation::BOOL, dwPauseFlags : UInt32, hNodeDrainTarget : Win32cr::Networking::Clustering::HNODE, lpszReason : Win32cr::Foundation::PWSTR) : UInt32
     {% if !flag?(:docs) %}
-    C.PauseClusterNodeEx2(hNode, bDrainNode, dwPauseFlags, hNodeDrainTarget, lpszReason)
+    Win32cr::LibCBridge.call C.PauseClusterNodeEx2(hNode, bDrainNode, dwPauseFlags, hNodeDrainTarget, lpszReason), "clusapi.dll"
     {% end %}
   end
 
   def resumeClusterNodeEx(hNode : Win32cr::Networking::Clustering::HNODE, eResumeFailbackType : Win32cr::Networking::Clustering::CLUSTER_NODE_RESUME_FAILBACK_TYPE, dwResumeFlagsReserved : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.ResumeClusterNodeEx(hNode, eResumeFailbackType, dwResumeFlagsReserved)
+    Win32cr::LibCBridge.call C.ResumeClusterNodeEx(hNode, eResumeFailbackType, dwResumeFlagsReserved), "clusapi.dll"
     {% end %}
   end
 
   def resumeClusterNodeEx2(hNode : Win32cr::Networking::Clustering::HNODE, eResumeFailbackType : Win32cr::Networking::Clustering::CLUSTER_NODE_RESUME_FAILBACK_TYPE, dwResumeFlagsReserved : UInt32, lpszReason : Win32cr::Foundation::PWSTR) : UInt32
     {% if !flag?(:docs) %}
-    C.ResumeClusterNodeEx2(hNode, eResumeFailbackType, dwResumeFlagsReserved, lpszReason)
+    Win32cr::LibCBridge.call C.ResumeClusterNodeEx2(hNode, eResumeFailbackType, dwResumeFlagsReserved, lpszReason), "clusapi.dll"
     {% end %}
   end
 
   def createClusterGroupEx(hCluster : Win32cr::Networking::Clustering::HCLUSTER, lpszGroupName : Win32cr::Foundation::PWSTR, pGroupInfo : Win32cr::Networking::Clustering::CLUSTER_CREATE_GROUP_INFO*) : Win32cr::Networking::Clustering::HGROUP
     {% if !flag?(:docs) %}
-    C.CreateClusterGroupEx(hCluster, lpszGroupName, pGroupInfo)
+    Win32cr::LibCBridge.call C.CreateClusterGroupEx(hCluster, lpszGroupName, pGroupInfo), "clusapi.dll"
     {% end %}
   end
 
   def clusterGroupOpenEnumEx(hCluster : Win32cr::Networking::Clustering::HCLUSTER, lpszProperties : Win32cr::Foundation::PWSTR, cbProperties : UInt32, lpszRoProperties : Win32cr::Foundation::PWSTR, cbRoProperties : UInt32, dwFlags : UInt32) : Win32cr::Networking::Clustering::HGROUPENUMEX
     {% if !flag?(:docs) %}
-    C.ClusterGroupOpenEnumEx(hCluster, lpszProperties, cbProperties, lpszRoProperties, cbRoProperties, dwFlags)
+    Win32cr::LibCBridge.call C.ClusterGroupOpenEnumEx(hCluster, lpszProperties, cbProperties, lpszRoProperties, cbRoProperties, dwFlags), "clusapi.dll"
     {% end %}
   end
 
   def clusterGroupGetEnumCountEx(hGroupEnumEx : Win32cr::Networking::Clustering::HGROUPENUMEX) : UInt32
     {% if !flag?(:docs) %}
-    C.ClusterGroupGetEnumCountEx(hGroupEnumEx)
+    Win32cr::LibCBridge.call C.ClusterGroupGetEnumCountEx(hGroupEnumEx), "clusapi.dll"
     {% end %}
   end
 
   def clusterGroupEnumEx(hGroupEnumEx : Win32cr::Networking::Clustering::HGROUPENUMEX, dwIndex : UInt32, pItem : Win32cr::Networking::Clustering::CLUSTER_GROUP_ENUM_ITEM*, cbItem : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.ClusterGroupEnumEx(hGroupEnumEx, dwIndex, pItem, cbItem)
+    Win32cr::LibCBridge.call C.ClusterGroupEnumEx(hGroupEnumEx, dwIndex, pItem, cbItem), "clusapi.dll"
     {% end %}
   end
 
   def clusterGroupCloseEnumEx(hGroupEnumEx : Win32cr::Networking::Clustering::HGROUPENUMEX) : UInt32
     {% if !flag?(:docs) %}
-    C.ClusterGroupCloseEnumEx(hGroupEnumEx)
+    Win32cr::LibCBridge.call C.ClusterGroupCloseEnumEx(hGroupEnumEx), "clusapi.dll"
     {% end %}
   end
 
   def clusterResourceOpenEnumEx(hCluster : Win32cr::Networking::Clustering::HCLUSTER, lpszProperties : Win32cr::Foundation::PWSTR, cbProperties : UInt32, lpszRoProperties : Win32cr::Foundation::PWSTR, cbRoProperties : UInt32, dwFlags : UInt32) : Win32cr::Networking::Clustering::HRESENUMEX
     {% if !flag?(:docs) %}
-    C.ClusterResourceOpenEnumEx(hCluster, lpszProperties, cbProperties, lpszRoProperties, cbRoProperties, dwFlags)
+    Win32cr::LibCBridge.call C.ClusterResourceOpenEnumEx(hCluster, lpszProperties, cbProperties, lpszRoProperties, cbRoProperties, dwFlags), "clusapi.dll"
     {% end %}
   end
 
   def clusterResourceGetEnumCountEx(hResourceEnumEx : Win32cr::Networking::Clustering::HRESENUMEX) : UInt32
     {% if !flag?(:docs) %}
-    C.ClusterResourceGetEnumCountEx(hResourceEnumEx)
+    Win32cr::LibCBridge.call C.ClusterResourceGetEnumCountEx(hResourceEnumEx), "clusapi.dll"
     {% end %}
   end
 
   def clusterResourceEnumEx(hResourceEnumEx : Win32cr::Networking::Clustering::HRESENUMEX, dwIndex : UInt32, pItem : Win32cr::Networking::Clustering::CLUSTER_RESOURCE_ENUM_ITEM*, cbItem : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.ClusterResourceEnumEx(hResourceEnumEx, dwIndex, pItem, cbItem)
+    Win32cr::LibCBridge.call C.ClusterResourceEnumEx(hResourceEnumEx, dwIndex, pItem, cbItem), "clusapi.dll"
     {% end %}
   end
 
   def clusterResourceCloseEnumEx(hResourceEnumEx : Win32cr::Networking::Clustering::HRESENUMEX) : UInt32
     {% if !flag?(:docs) %}
-    C.ClusterResourceCloseEnumEx(hResourceEnumEx)
+    Win32cr::LibCBridge.call C.ClusterResourceCloseEnumEx(hResourceEnumEx), "clusapi.dll"
     {% end %}
   end
 
   def onlineClusterGroupEx(hGroup : Win32cr::Networking::Clustering::HGROUP, hDestinationNode : Win32cr::Networking::Clustering::HNODE, dwOnlineFlags : UInt32, lpInBuffer : UInt8*, cbInBufferSize : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.OnlineClusterGroupEx(hGroup, hDestinationNode, dwOnlineFlags, lpInBuffer, cbInBufferSize)
+    Win32cr::LibCBridge.call C.OnlineClusterGroupEx(hGroup, hDestinationNode, dwOnlineFlags, lpInBuffer, cbInBufferSize), "clusapi.dll"
     {% end %}
   end
 
   def offlineClusterGroupEx(hGroup : Win32cr::Networking::Clustering::HGROUP, dwOfflineFlags : UInt32, lpInBuffer : UInt8*, cbInBufferSize : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.OfflineClusterGroupEx(hGroup, dwOfflineFlags, lpInBuffer, cbInBufferSize)
+    Win32cr::LibCBridge.call C.OfflineClusterGroupEx(hGroup, dwOfflineFlags, lpInBuffer, cbInBufferSize), "clusapi.dll"
     {% end %}
   end
 
   def onlineClusterGroupEx2(hGroup : Win32cr::Networking::Clustering::HGROUP, hDestinationNode : Win32cr::Networking::Clustering::HNODE, dwOnlineFlags : UInt32, lpInBuffer : UInt8*, cbInBufferSize : UInt32, lpszReason : Win32cr::Foundation::PWSTR) : UInt32
     {% if !flag?(:docs) %}
-    C.OnlineClusterGroupEx2(hGroup, hDestinationNode, dwOnlineFlags, lpInBuffer, cbInBufferSize, lpszReason)
+    Win32cr::LibCBridge.call C.OnlineClusterGroupEx2(hGroup, hDestinationNode, dwOnlineFlags, lpInBuffer, cbInBufferSize, lpszReason), "clusapi.dll"
     {% end %}
   end
 
   def offlineClusterGroupEx2(hGroup : Win32cr::Networking::Clustering::HGROUP, dwOfflineFlags : UInt32, lpInBuffer : UInt8*, cbInBufferSize : UInt32, lpszReason : Win32cr::Foundation::PWSTR) : UInt32
     {% if !flag?(:docs) %}
-    C.OfflineClusterGroupEx2(hGroup, dwOfflineFlags, lpInBuffer, cbInBufferSize, lpszReason)
+    Win32cr::LibCBridge.call C.OfflineClusterGroupEx2(hGroup, dwOfflineFlags, lpInBuffer, cbInBufferSize, lpszReason), "clusapi.dll"
     {% end %}
   end
 
   def onlineClusterResourceEx(hResource : Win32cr::Networking::Clustering::HRESOURCE, dwOnlineFlags : UInt32, lpInBuffer : UInt8*, cbInBufferSize : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.OnlineClusterResourceEx(hResource, dwOnlineFlags, lpInBuffer, cbInBufferSize)
+    Win32cr::LibCBridge.call C.OnlineClusterResourceEx(hResource, dwOnlineFlags, lpInBuffer, cbInBufferSize), "clusapi.dll"
     {% end %}
   end
 
   def onlineClusterResourceEx2(hResource : Win32cr::Networking::Clustering::HRESOURCE, dwOnlineFlags : UInt32, lpInBuffer : UInt8*, cbInBufferSize : UInt32, lpszReason : Win32cr::Foundation::PWSTR) : UInt32
     {% if !flag?(:docs) %}
-    C.OnlineClusterResourceEx2(hResource, dwOnlineFlags, lpInBuffer, cbInBufferSize, lpszReason)
+    Win32cr::LibCBridge.call C.OnlineClusterResourceEx2(hResource, dwOnlineFlags, lpInBuffer, cbInBufferSize, lpszReason), "clusapi.dll"
     {% end %}
   end
 
   def offlineClusterResourceEx(hResource : Win32cr::Networking::Clustering::HRESOURCE, dwOfflineFlags : UInt32, lpInBuffer : UInt8*, cbInBufferSize : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.OfflineClusterResourceEx(hResource, dwOfflineFlags, lpInBuffer, cbInBufferSize)
+    Win32cr::LibCBridge.call C.OfflineClusterResourceEx(hResource, dwOfflineFlags, lpInBuffer, cbInBufferSize), "clusapi.dll"
     {% end %}
   end
 
   def offlineClusterResourceEx2(hResource : Win32cr::Networking::Clustering::HRESOURCE, dwOfflineFlags : UInt32, lpInBuffer : UInt8*, cbInBufferSize : UInt32, lpszReason : Win32cr::Foundation::PWSTR) : UInt32
     {% if !flag?(:docs) %}
-    C.OfflineClusterResourceEx2(hResource, dwOfflineFlags, lpInBuffer, cbInBufferSize, lpszReason)
+    Win32cr::LibCBridge.call C.OfflineClusterResourceEx2(hResource, dwOfflineFlags, lpInBuffer, cbInBufferSize, lpszReason), "clusapi.dll"
     {% end %}
   end
 
   def moveClusterGroupEx(hGroup : Win32cr::Networking::Clustering::HGROUP, hDestinationNode : Win32cr::Networking::Clustering::HNODE, dwMoveFlags : UInt32, lpInBuffer : UInt8*, cbInBufferSize : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.MoveClusterGroupEx(hGroup, hDestinationNode, dwMoveFlags, lpInBuffer, cbInBufferSize)
+    Win32cr::LibCBridge.call C.MoveClusterGroupEx(hGroup, hDestinationNode, dwMoveFlags, lpInBuffer, cbInBufferSize), "clusapi.dll"
     {% end %}
   end
 
   def moveClusterGroupEx2(hGroup : Win32cr::Networking::Clustering::HGROUP, hDestinationNode : Win32cr::Networking::Clustering::HNODE, dwMoveFlags : UInt32, lpInBuffer : UInt8*, cbInBufferSize : UInt32, lpszReason : Win32cr::Foundation::PWSTR) : UInt32
     {% if !flag?(:docs) %}
-    C.MoveClusterGroupEx2(hGroup, hDestinationNode, dwMoveFlags, lpInBuffer, cbInBufferSize, lpszReason)
+    Win32cr::LibCBridge.call C.MoveClusterGroupEx2(hGroup, hDestinationNode, dwMoveFlags, lpInBuffer, cbInBufferSize, lpszReason), "clusapi.dll"
     {% end %}
   end
 
   def cancelClusterGroupOperation(hGroup : Win32cr::Networking::Clustering::HGROUP, dwCancelFlags_RESERVED : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.CancelClusterGroupOperation(hGroup, dwCancelFlags_RESERVED)
+    Win32cr::LibCBridge.call C.CancelClusterGroupOperation(hGroup, dwCancelFlags_RESERVED), "clusapi.dll"
     {% end %}
   end
 
   def restartClusterResource(hResource : Win32cr::Networking::Clustering::HRESOURCE, dwFlags : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.RestartClusterResource(hResource, dwFlags)
+    Win32cr::LibCBridge.call C.RestartClusterResource(hResource, dwFlags), "clusapi.dll"
     {% end %}
   end
 
   def restartClusterResourceEx(hResource : Win32cr::Networking::Clustering::HRESOURCE, dwFlags : UInt32, lpszReason : Win32cr::Foundation::PWSTR) : UInt32
     {% if !flag?(:docs) %}
-    C.RestartClusterResourceEx(hResource, dwFlags, lpszReason)
+    Win32cr::LibCBridge.call C.RestartClusterResourceEx(hResource, dwFlags, lpszReason), "clusapi.dll"
     {% end %}
   end
 
   def closeClusterGroup(hGroup : Win32cr::Networking::Clustering::HGROUP) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.CloseClusterGroup(hGroup)
+    Win32cr::LibCBridge.call C.CloseClusterGroup(hGroup), "clusapi.dll"
     {% end %}
   end
 
   def getClusterFromGroup(hGroup : Win32cr::Networking::Clustering::HGROUP) : Win32cr::Networking::Clustering::HCLUSTER
     {% if !flag?(:docs) %}
-    C.GetClusterFromGroup(hGroup)
+    Win32cr::LibCBridge.call C.GetClusterFromGroup(hGroup), "clusapi.dll"
     {% end %}
   end
 
   def getClusterGroupState(hGroup : Win32cr::Networking::Clustering::HGROUP, lpszNodeName : Win32cr::Foundation::PWSTR, lpcchNodeName : UInt32*) : Win32cr::Networking::Clustering::CLUSTER_GROUP_STATE
     {% if !flag?(:docs) %}
-    C.GetClusterGroupState(hGroup, lpszNodeName, lpcchNodeName)
+    Win32cr::LibCBridge.call C.GetClusterGroupState(hGroup, lpszNodeName, lpcchNodeName), "clusapi.dll"
     {% end %}
   end
 
   def setClusterGroupName(hGroup : Win32cr::Networking::Clustering::HGROUP, lpszGroupName : Win32cr::Foundation::PWSTR) : UInt32
     {% if !flag?(:docs) %}
-    C.SetClusterGroupName(hGroup, lpszGroupName)
+    Win32cr::LibCBridge.call C.SetClusterGroupName(hGroup, lpszGroupName), "clusapi.dll"
     {% end %}
   end
 
   def setClusterGroupNodeList(hGroup : Win32cr::Networking::Clustering::HGROUP, node_count : UInt32, node_list : Win32cr::Networking::Clustering::HNODE*) : UInt32
     {% if !flag?(:docs) %}
-    C.SetClusterGroupNodeList(hGroup, node_count, node_list)
+    Win32cr::LibCBridge.call C.SetClusterGroupNodeList(hGroup, node_count, node_list), "clusapi.dll"
     {% end %}
   end
 
   def setClusterGroupNameEx(hGroup : Win32cr::Networking::Clustering::HGROUP, lpszGroupName : Win32cr::Foundation::PWSTR, lpszReason : Win32cr::Foundation::PWSTR) : UInt32
     {% if !flag?(:docs) %}
-    C.SetClusterGroupNameEx(hGroup, lpszGroupName, lpszReason)
+    Win32cr::LibCBridge.call C.SetClusterGroupNameEx(hGroup, lpszGroupName, lpszReason), "clusapi.dll"
     {% end %}
   end
 
   def setClusterGroupNodeListEx(hGroup : Win32cr::Networking::Clustering::HGROUP, node_count : UInt32, node_list : Win32cr::Networking::Clustering::HNODE*, lpszReason : Win32cr::Foundation::PWSTR) : UInt32
     {% if !flag?(:docs) %}
-    C.SetClusterGroupNodeListEx(hGroup, node_count, node_list, lpszReason)
+    Win32cr::LibCBridge.call C.SetClusterGroupNodeListEx(hGroup, node_count, node_list, lpszReason), "clusapi.dll"
     {% end %}
   end
 
   def onlineClusterGroup(hGroup : Win32cr::Networking::Clustering::HGROUP, hDestinationNode : Win32cr::Networking::Clustering::HNODE) : UInt32
     {% if !flag?(:docs) %}
-    C.OnlineClusterGroup(hGroup, hDestinationNode)
+    Win32cr::LibCBridge.call C.OnlineClusterGroup(hGroup, hDestinationNode), "clusapi.dll"
     {% end %}
   end
 
   def moveClusterGroup(hGroup : Win32cr::Networking::Clustering::HGROUP, hDestinationNode : Win32cr::Networking::Clustering::HNODE) : UInt32
     {% if !flag?(:docs) %}
-    C.MoveClusterGroup(hGroup, hDestinationNode)
+    Win32cr::LibCBridge.call C.MoveClusterGroup(hGroup, hDestinationNode), "clusapi.dll"
     {% end %}
   end
 
   def offlineClusterGroup(hGroup : Win32cr::Networking::Clustering::HGROUP) : UInt32
     {% if !flag?(:docs) %}
-    C.OfflineClusterGroup(hGroup)
+    Win32cr::LibCBridge.call C.OfflineClusterGroup(hGroup), "clusapi.dll"
     {% end %}
   end
 
   def deleteClusterGroup(hGroup : Win32cr::Networking::Clustering::HGROUP) : UInt32
     {% if !flag?(:docs) %}
-    C.DeleteClusterGroup(hGroup)
+    Win32cr::LibCBridge.call C.DeleteClusterGroup(hGroup), "clusapi.dll"
     {% end %}
   end
 
   def destroyClusterGroup(hGroup : Win32cr::Networking::Clustering::HGROUP) : UInt32
     {% if !flag?(:docs) %}
-    C.DestroyClusterGroup(hGroup)
+    Win32cr::LibCBridge.call C.DestroyClusterGroup(hGroup), "clusapi.dll"
     {% end %}
   end
 
   def deleteClusterGroupEx(hGroup : Win32cr::Networking::Clustering::HGROUP, lpszReason : Win32cr::Foundation::PWSTR) : UInt32
     {% if !flag?(:docs) %}
-    C.DeleteClusterGroupEx(hGroup, lpszReason)
+    Win32cr::LibCBridge.call C.DeleteClusterGroupEx(hGroup, lpszReason), "clusapi.dll"
     {% end %}
   end
 
   def destroyClusterGroupEx(hGroup : Win32cr::Networking::Clustering::HGROUP, lpszReason : Win32cr::Foundation::PWSTR) : UInt32
     {% if !flag?(:docs) %}
-    C.DestroyClusterGroupEx(hGroup, lpszReason)
+    Win32cr::LibCBridge.call C.DestroyClusterGroupEx(hGroup, lpszReason), "clusapi.dll"
     {% end %}
   end
 
   def clusterGroupOpenEnum(hGroup : Win32cr::Networking::Clustering::HGROUP, dwType : UInt32) : Win32cr::Networking::Clustering::HGROUPENUM
     {% if !flag?(:docs) %}
-    C.ClusterGroupOpenEnum(hGroup, dwType)
+    Win32cr::LibCBridge.call C.ClusterGroupOpenEnum(hGroup, dwType), "clusapi.dll"
     {% end %}
   end
 
   def clusterGroupGetEnumCount(hGroupEnum : Win32cr::Networking::Clustering::HGROUPENUM) : UInt32
     {% if !flag?(:docs) %}
-    C.ClusterGroupGetEnumCount(hGroupEnum)
+    Win32cr::LibCBridge.call C.ClusterGroupGetEnumCount(hGroupEnum), "clusapi.dll"
     {% end %}
   end
 
   def clusterGroupEnum(hGroupEnum : Win32cr::Networking::Clustering::HGROUPENUM, dwIndex : UInt32, lpdwType : UInt32*, lpszResourceName : Win32cr::Foundation::PWSTR, lpcchName : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.ClusterGroupEnum(hGroupEnum, dwIndex, lpdwType, lpszResourceName, lpcchName)
+    Win32cr::LibCBridge.call C.ClusterGroupEnum(hGroupEnum, dwIndex, lpdwType, lpszResourceName, lpcchName), "clusapi.dll"
     {% end %}
   end
 
   def clusterGroupCloseEnum(hGroupEnum : Win32cr::Networking::Clustering::HGROUPENUM) : UInt32
     {% if !flag?(:docs) %}
-    C.ClusterGroupCloseEnum(hGroupEnum)
+    Win32cr::LibCBridge.call C.ClusterGroupCloseEnum(hGroupEnum), "clusapi.dll"
     {% end %}
   end
 
   def createClusterResource(hGroup : Win32cr::Networking::Clustering::HGROUP, lpszResourceName : Win32cr::Foundation::PWSTR, lpszResourceType : Win32cr::Foundation::PWSTR, dwFlags : UInt32) : Win32cr::Networking::Clustering::HRESOURCE
     {% if !flag?(:docs) %}
-    C.CreateClusterResource(hGroup, lpszResourceName, lpszResourceType, dwFlags)
+    Win32cr::LibCBridge.call C.CreateClusterResource(hGroup, lpszResourceName, lpszResourceType, dwFlags), "clusapi.dll"
     {% end %}
   end
 
   def createClusterResourceEx(hGroup : Win32cr::Networking::Clustering::HGROUP, lpszResourceName : Win32cr::Foundation::PWSTR, lpszResourceType : Win32cr::Foundation::PWSTR, dwFlags : UInt32, lpszReason : Win32cr::Foundation::PWSTR) : Win32cr::Networking::Clustering::HRESOURCE
     {% if !flag?(:docs) %}
-    C.CreateClusterResourceEx(hGroup, lpszResourceName, lpszResourceType, dwFlags, lpszReason)
+    Win32cr::LibCBridge.call C.CreateClusterResourceEx(hGroup, lpszResourceName, lpszResourceType, dwFlags, lpszReason), "clusapi.dll"
     {% end %}
   end
 
   def openClusterResource(hCluster : Win32cr::Networking::Clustering::HCLUSTER, lpszResourceName : Win32cr::Foundation::PWSTR) : Win32cr::Networking::Clustering::HRESOURCE
     {% if !flag?(:docs) %}
-    C.OpenClusterResource(hCluster, lpszResourceName)
+    Win32cr::LibCBridge.call C.OpenClusterResource(hCluster, lpszResourceName), "clusapi.dll"
     {% end %}
   end
 
   def openClusterResourceEx(hCluster : Win32cr::Networking::Clustering::HCLUSTER, lpszResourceName : Win32cr::Foundation::PWSTR, dwDesiredAccess : UInt32, lpdwGrantedAccess : UInt32*) : Win32cr::Networking::Clustering::HRESOURCE
     {% if !flag?(:docs) %}
-    C.OpenClusterResourceEx(hCluster, lpszResourceName, dwDesiredAccess, lpdwGrantedAccess)
+    Win32cr::LibCBridge.call C.OpenClusterResourceEx(hCluster, lpszResourceName, dwDesiredAccess, lpdwGrantedAccess), "clusapi.dll"
     {% end %}
   end
 
   def closeClusterResource(hResource : Win32cr::Networking::Clustering::HRESOURCE) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.CloseClusterResource(hResource)
+    Win32cr::LibCBridge.call C.CloseClusterResource(hResource), "clusapi.dll"
     {% end %}
   end
 
   def getClusterFromResource(hResource : Win32cr::Networking::Clustering::HRESOURCE) : Win32cr::Networking::Clustering::HCLUSTER
     {% if !flag?(:docs) %}
-    C.GetClusterFromResource(hResource)
+    Win32cr::LibCBridge.call C.GetClusterFromResource(hResource), "clusapi.dll"
     {% end %}
   end
 
   def deleteClusterResource(hResource : Win32cr::Networking::Clustering::HRESOURCE) : UInt32
     {% if !flag?(:docs) %}
-    C.DeleteClusterResource(hResource)
+    Win32cr::LibCBridge.call C.DeleteClusterResource(hResource), "clusapi.dll"
     {% end %}
   end
 
   def deleteClusterResourceEx(hResource : Win32cr::Networking::Clustering::HRESOURCE, lpszReason : Win32cr::Foundation::PWSTR) : UInt32
     {% if !flag?(:docs) %}
-    C.DeleteClusterResourceEx(hResource, lpszReason)
+    Win32cr::LibCBridge.call C.DeleteClusterResourceEx(hResource, lpszReason), "clusapi.dll"
     {% end %}
   end
 
   def getClusterResourceState(hResource : Win32cr::Networking::Clustering::HRESOURCE, lpszNodeName : Win32cr::Foundation::PWSTR, lpcchNodeName : UInt32*, lpszGroupName : Win32cr::Foundation::PWSTR, lpcchGroupName : UInt32*) : Win32cr::Networking::Clustering::CLUSTER_RESOURCE_STATE
     {% if !flag?(:docs) %}
-    C.GetClusterResourceState(hResource, lpszNodeName, lpcchNodeName, lpszGroupName, lpcchGroupName)
+    Win32cr::LibCBridge.call C.GetClusterResourceState(hResource, lpszNodeName, lpcchNodeName, lpszGroupName, lpcchGroupName), "clusapi.dll"
     {% end %}
   end
 
   def setClusterResourceName(hResource : Win32cr::Networking::Clustering::HRESOURCE, lpszResourceName : Win32cr::Foundation::PWSTR) : UInt32
     {% if !flag?(:docs) %}
-    C.SetClusterResourceName(hResource, lpszResourceName)
+    Win32cr::LibCBridge.call C.SetClusterResourceName(hResource, lpszResourceName), "clusapi.dll"
     {% end %}
   end
 
   def setClusterResourceNameEx(hResource : Win32cr::Networking::Clustering::HRESOURCE, lpszResourceName : Win32cr::Foundation::PWSTR, lpszReason : Win32cr::Foundation::PWSTR) : UInt32
     {% if !flag?(:docs) %}
-    C.SetClusterResourceNameEx(hResource, lpszResourceName, lpszReason)
+    Win32cr::LibCBridge.call C.SetClusterResourceNameEx(hResource, lpszResourceName, lpszReason), "clusapi.dll"
     {% end %}
   end
 
   def failClusterResource(hResource : Win32cr::Networking::Clustering::HRESOURCE) : UInt32
     {% if !flag?(:docs) %}
-    C.FailClusterResource(hResource)
+    Win32cr::LibCBridge.call C.FailClusterResource(hResource), "clusapi.dll"
     {% end %}
   end
 
   def failClusterResourceEx(hResource : Win32cr::Networking::Clustering::HRESOURCE, lpszReason : Win32cr::Foundation::PWSTR) : UInt32
     {% if !flag?(:docs) %}
-    C.FailClusterResourceEx(hResource, lpszReason)
+    Win32cr::LibCBridge.call C.FailClusterResourceEx(hResource, lpszReason), "clusapi.dll"
     {% end %}
   end
 
   def onlineClusterResource(hResource : Win32cr::Networking::Clustering::HRESOURCE) : UInt32
     {% if !flag?(:docs) %}
-    C.OnlineClusterResource(hResource)
+    Win32cr::LibCBridge.call C.OnlineClusterResource(hResource), "clusapi.dll"
     {% end %}
   end
 
   def offlineClusterResource(hResource : Win32cr::Networking::Clustering::HRESOURCE) : UInt32
     {% if !flag?(:docs) %}
-    C.OfflineClusterResource(hResource)
+    Win32cr::LibCBridge.call C.OfflineClusterResource(hResource), "clusapi.dll"
     {% end %}
   end
 
   def changeClusterResourceGroup(hResource : Win32cr::Networking::Clustering::HRESOURCE, hGroup : Win32cr::Networking::Clustering::HGROUP) : UInt32
     {% if !flag?(:docs) %}
-    C.ChangeClusterResourceGroup(hResource, hGroup)
+    Win32cr::LibCBridge.call C.ChangeClusterResourceGroup(hResource, hGroup), "clusapi.dll"
     {% end %}
   end
 
   def changeClusterResourceGroupEx(hResource : Win32cr::Networking::Clustering::HRESOURCE, hGroup : Win32cr::Networking::Clustering::HGROUP, flags : UInt64) : UInt32
     {% if !flag?(:docs) %}
-    C.ChangeClusterResourceGroupEx(hResource, hGroup, flags)
+    Win32cr::LibCBridge.call C.ChangeClusterResourceGroupEx(hResource, hGroup, flags), "clusapi.dll"
     {% end %}
   end
 
   def changeClusterResourceGroupEx2(hResource : Win32cr::Networking::Clustering::HRESOURCE, hGroup : Win32cr::Networking::Clustering::HGROUP, flags : UInt64, lpszReason : Win32cr::Foundation::PWSTR) : UInt32
     {% if !flag?(:docs) %}
-    C.ChangeClusterResourceGroupEx2(hResource, hGroup, flags, lpszReason)
+    Win32cr::LibCBridge.call C.ChangeClusterResourceGroupEx2(hResource, hGroup, flags, lpszReason), "clusapi.dll"
     {% end %}
   end
 
   def addClusterResourceNode(hResource : Win32cr::Networking::Clustering::HRESOURCE, hNode : Win32cr::Networking::Clustering::HNODE) : UInt32
     {% if !flag?(:docs) %}
-    C.AddClusterResourceNode(hResource, hNode)
+    Win32cr::LibCBridge.call C.AddClusterResourceNode(hResource, hNode), "clusapi.dll"
     {% end %}
   end
 
   def removeClusterResourceNode(hResource : Win32cr::Networking::Clustering::HRESOURCE, hNode : Win32cr::Networking::Clustering::HNODE) : UInt32
     {% if !flag?(:docs) %}
-    C.RemoveClusterResourceNode(hResource, hNode)
+    Win32cr::LibCBridge.call C.RemoveClusterResourceNode(hResource, hNode), "clusapi.dll"
     {% end %}
   end
 
   def addClusterResourceNodeEx(hResource : Win32cr::Networking::Clustering::HRESOURCE, hNode : Win32cr::Networking::Clustering::HNODE, lpszReason : Win32cr::Foundation::PWSTR) : UInt32
     {% if !flag?(:docs) %}
-    C.AddClusterResourceNodeEx(hResource, hNode, lpszReason)
+    Win32cr::LibCBridge.call C.AddClusterResourceNodeEx(hResource, hNode, lpszReason), "clusapi.dll"
     {% end %}
   end
 
   def removeClusterResourceNodeEx(hResource : Win32cr::Networking::Clustering::HRESOURCE, hNode : Win32cr::Networking::Clustering::HNODE, lpszReason : Win32cr::Foundation::PWSTR) : UInt32
     {% if !flag?(:docs) %}
-    C.RemoveClusterResourceNodeEx(hResource, hNode, lpszReason)
+    Win32cr::LibCBridge.call C.RemoveClusterResourceNodeEx(hResource, hNode, lpszReason), "clusapi.dll"
     {% end %}
   end
 
   def addClusterResourceDependency(hResource : Win32cr::Networking::Clustering::HRESOURCE, hDependsOn : Win32cr::Networking::Clustering::HRESOURCE) : UInt32
     {% if !flag?(:docs) %}
-    C.AddClusterResourceDependency(hResource, hDependsOn)
+    Win32cr::LibCBridge.call C.AddClusterResourceDependency(hResource, hDependsOn), "clusapi.dll"
     {% end %}
   end
 
   def removeClusterResourceDependency(hResource : Win32cr::Networking::Clustering::HRESOURCE, hDependsOn : Win32cr::Networking::Clustering::HRESOURCE) : UInt32
     {% if !flag?(:docs) %}
-    C.RemoveClusterResourceDependency(hResource, hDependsOn)
+    Win32cr::LibCBridge.call C.RemoveClusterResourceDependency(hResource, hDependsOn), "clusapi.dll"
     {% end %}
   end
 
   def addClusterResourceDependencyEx(hResource : Win32cr::Networking::Clustering::HRESOURCE, hDependsOn : Win32cr::Networking::Clustering::HRESOURCE, lpszReason : Win32cr::Foundation::PWSTR) : UInt32
     {% if !flag?(:docs) %}
-    C.AddClusterResourceDependencyEx(hResource, hDependsOn, lpszReason)
+    Win32cr::LibCBridge.call C.AddClusterResourceDependencyEx(hResource, hDependsOn, lpszReason), "clusapi.dll"
     {% end %}
   end
 
   def removeClusterResourceDependencyEx(hResource : Win32cr::Networking::Clustering::HRESOURCE, hDependsOn : Win32cr::Networking::Clustering::HRESOURCE, lpszReason : Win32cr::Foundation::PWSTR) : UInt32
     {% if !flag?(:docs) %}
-    C.RemoveClusterResourceDependencyEx(hResource, hDependsOn, lpszReason)
+    Win32cr::LibCBridge.call C.RemoveClusterResourceDependencyEx(hResource, hDependsOn, lpszReason), "clusapi.dll"
     {% end %}
   end
 
   def setClusterResourceDependencyExpression(hResource : Win32cr::Networking::Clustering::HRESOURCE, lpszDependencyExpression : Win32cr::Foundation::PWSTR) : UInt32
     {% if !flag?(:docs) %}
-    C.SetClusterResourceDependencyExpression(hResource, lpszDependencyExpression)
+    Win32cr::LibCBridge.call C.SetClusterResourceDependencyExpression(hResource, lpszDependencyExpression), "clusapi.dll"
     {% end %}
   end
 
   def getClusterResourceDependencyExpression(hResource : Win32cr::Networking::Clustering::HRESOURCE, lpszDependencyExpression : Win32cr::Foundation::PWSTR, lpcchDependencyExpression : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.GetClusterResourceDependencyExpression(hResource, lpszDependencyExpression, lpcchDependencyExpression)
+    Win32cr::LibCBridge.call C.GetClusterResourceDependencyExpression(hResource, lpszDependencyExpression, lpcchDependencyExpression), "clusapi.dll"
     {% end %}
   end
 
   def addResourceToClusterSharedVolumes(hResource : Win32cr::Networking::Clustering::HRESOURCE) : UInt32
     {% if !flag?(:docs) %}
-    C.AddResourceToClusterSharedVolumes(hResource)
+    Win32cr::LibCBridge.call C.AddResourceToClusterSharedVolumes(hResource), "clusapi.dll"
     {% end %}
   end
 
   def removeResourceFromClusterSharedVolumes(hResource : Win32cr::Networking::Clustering::HRESOURCE) : UInt32
     {% if !flag?(:docs) %}
-    C.RemoveResourceFromClusterSharedVolumes(hResource)
+    Win32cr::LibCBridge.call C.RemoveResourceFromClusterSharedVolumes(hResource), "clusapi.dll"
     {% end %}
   end
 
   def isFileOnClusterSharedVolume(lpszPathName : Win32cr::Foundation::PWSTR, pbFileIsOnSharedVolume : Win32cr::Foundation::BOOL*) : UInt32
     {% if !flag?(:docs) %}
-    C.IsFileOnClusterSharedVolume(lpszPathName, pbFileIsOnSharedVolume)
+    Win32cr::LibCBridge.call C.IsFileOnClusterSharedVolume(lpszPathName, pbFileIsOnSharedVolume), "clusapi.dll"
     {% end %}
   end
 
   def clusterSharedVolumeSetSnapshotState(guidSnapshotSet : LibC::GUID, lpszVolumeName : Win32cr::Foundation::PWSTR, state : Win32cr::Networking::Clustering::CLUSTER_SHARED_VOLUME_SNAPSHOT_STATE) : UInt32
     {% if !flag?(:docs) %}
-    C.ClusterSharedVolumeSetSnapshotState(guidSnapshotSet, lpszVolumeName, state)
+    Win32cr::LibCBridge.call C.ClusterSharedVolumeSetSnapshotState(guidSnapshotSet, lpszVolumeName, state), "clusapi.dll"
     {% end %}
   end
 
   def canResourceBeDependent(hResource : Win32cr::Networking::Clustering::HRESOURCE, hResourceDependent : Win32cr::Networking::Clustering::HRESOURCE) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.CanResourceBeDependent(hResource, hResourceDependent)
+    Win32cr::LibCBridge.call C.CanResourceBeDependent(hResource, hResourceDependent), "clusapi.dll"
     {% end %}
   end
 
   def clusterResourceControl(hResource : Win32cr::Networking::Clustering::HRESOURCE, hHostNode : Win32cr::Networking::Clustering::HNODE, dwControlCode : UInt32, lpInBuffer : Void*, cbInBufferSize : UInt32, lpOutBuffer : Void*, cbOutBufferSize : UInt32, lpBytesReturned : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.ClusterResourceControl(hResource, hHostNode, dwControlCode, lpInBuffer, cbInBufferSize, lpOutBuffer, cbOutBufferSize, lpBytesReturned)
+    Win32cr::LibCBridge.call C.ClusterResourceControl(hResource, hHostNode, dwControlCode, lpInBuffer, cbInBufferSize, lpOutBuffer, cbOutBufferSize, lpBytesReturned), "clusapi.dll"
     {% end %}
   end
 
   def clusterResourceControlAsUser(hResource : Win32cr::Networking::Clustering::HRESOURCE, hHostNode : Win32cr::Networking::Clustering::HNODE, dwControlCode : UInt32, lpInBuffer : Void*, cbInBufferSize : UInt32, lpOutBuffer : Void*, cbOutBufferSize : UInt32, lpBytesReturned : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.ClusterResourceControlAsUser(hResource, hHostNode, dwControlCode, lpInBuffer, cbInBufferSize, lpOutBuffer, cbOutBufferSize, lpBytesReturned)
+    Win32cr::LibCBridge.call C.ClusterResourceControlAsUser(hResource, hHostNode, dwControlCode, lpInBuffer, cbInBufferSize, lpOutBuffer, cbOutBufferSize, lpBytesReturned), "clusapi.dll"
     {% end %}
   end
 
   def clusterResourceTypeControl(hCluster : Win32cr::Networking::Clustering::HCLUSTER, lpszResourceTypeName : Win32cr::Foundation::PWSTR, hHostNode : Win32cr::Networking::Clustering::HNODE, dwControlCode : UInt32, lpInBuffer : Void*, nInBufferSize : UInt32, lpOutBuffer : Void*, nOutBufferSize : UInt32, lpBytesReturned : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.ClusterResourceTypeControl(hCluster, lpszResourceTypeName, hHostNode, dwControlCode, lpInBuffer, nInBufferSize, lpOutBuffer, nOutBufferSize, lpBytesReturned)
+    Win32cr::LibCBridge.call C.ClusterResourceTypeControl(hCluster, lpszResourceTypeName, hHostNode, dwControlCode, lpInBuffer, nInBufferSize, lpOutBuffer, nOutBufferSize, lpBytesReturned), "clusapi.dll"
     {% end %}
   end
 
   def clusterResourceTypeControlAsUser(hCluster : Win32cr::Networking::Clustering::HCLUSTER, lpszResourceTypeName : Win32cr::Foundation::PWSTR, hHostNode : Win32cr::Networking::Clustering::HNODE, dwControlCode : UInt32, lpInBuffer : Void*, nInBufferSize : UInt32, lpOutBuffer : Void*, nOutBufferSize : UInt32, lpBytesReturned : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.ClusterResourceTypeControlAsUser(hCluster, lpszResourceTypeName, hHostNode, dwControlCode, lpInBuffer, nInBufferSize, lpOutBuffer, nOutBufferSize, lpBytesReturned)
+    Win32cr::LibCBridge.call C.ClusterResourceTypeControlAsUser(hCluster, lpszResourceTypeName, hHostNode, dwControlCode, lpInBuffer, nInBufferSize, lpOutBuffer, nOutBufferSize, lpBytesReturned), "clusapi.dll"
     {% end %}
   end
 
   def clusterGroupControl(hGroup : Win32cr::Networking::Clustering::HGROUP, hHostNode : Win32cr::Networking::Clustering::HNODE, dwControlCode : UInt32, lpInBuffer : Void*, nInBufferSize : UInt32, lpOutBuffer : Void*, nOutBufferSize : UInt32, lpBytesReturned : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.ClusterGroupControl(hGroup, hHostNode, dwControlCode, lpInBuffer, nInBufferSize, lpOutBuffer, nOutBufferSize, lpBytesReturned)
+    Win32cr::LibCBridge.call C.ClusterGroupControl(hGroup, hHostNode, dwControlCode, lpInBuffer, nInBufferSize, lpOutBuffer, nOutBufferSize, lpBytesReturned), "clusapi.dll"
     {% end %}
   end
 
   def clusterResourceControlEx(hResource : Win32cr::Networking::Clustering::HRESOURCE, hHostNode : Win32cr::Networking::Clustering::HNODE, dwControlCode : UInt32, lpInBuffer : Void*, cbInBufferSize : UInt32, lpOutBuffer : Void*, cbOutBufferSize : UInt32, lpBytesReturned : UInt32*, lpszReason : Win32cr::Foundation::PWSTR) : UInt32
     {% if !flag?(:docs) %}
-    C.ClusterResourceControlEx(hResource, hHostNode, dwControlCode, lpInBuffer, cbInBufferSize, lpOutBuffer, cbOutBufferSize, lpBytesReturned, lpszReason)
+    Win32cr::LibCBridge.call C.ClusterResourceControlEx(hResource, hHostNode, dwControlCode, lpInBuffer, cbInBufferSize, lpOutBuffer, cbOutBufferSize, lpBytesReturned, lpszReason), "clusapi.dll"
     {% end %}
   end
 
   def clusterResourceControlAsUserEx(hResource : Win32cr::Networking::Clustering::HRESOURCE, hHostNode : Win32cr::Networking::Clustering::HNODE, dwControlCode : UInt32, lpInBuffer : Void*, cbInBufferSize : UInt32, lpOutBuffer : Void*, cbOutBufferSize : UInt32, lpBytesReturned : UInt32*, lpszReason : Win32cr::Foundation::PWSTR) : UInt32
     {% if !flag?(:docs) %}
-    C.ClusterResourceControlAsUserEx(hResource, hHostNode, dwControlCode, lpInBuffer, cbInBufferSize, lpOutBuffer, cbOutBufferSize, lpBytesReturned, lpszReason)
+    Win32cr::LibCBridge.call C.ClusterResourceControlAsUserEx(hResource, hHostNode, dwControlCode, lpInBuffer, cbInBufferSize, lpOutBuffer, cbOutBufferSize, lpBytesReturned, lpszReason), "clusapi.dll"
     {% end %}
   end
 
   def clusterResourceTypeControlEx(hCluster : Win32cr::Networking::Clustering::HCLUSTER, lpszResourceTypeName : Win32cr::Foundation::PWSTR, hHostNode : Win32cr::Networking::Clustering::HNODE, dwControlCode : UInt32, lpInBuffer : Void*, nInBufferSize : UInt32, lpOutBuffer : Void*, nOutBufferSize : UInt32, lpBytesReturned : UInt32*, lpszReason : Win32cr::Foundation::PWSTR) : UInt32
     {% if !flag?(:docs) %}
-    C.ClusterResourceTypeControlEx(hCluster, lpszResourceTypeName, hHostNode, dwControlCode, lpInBuffer, nInBufferSize, lpOutBuffer, nOutBufferSize, lpBytesReturned, lpszReason)
+    Win32cr::LibCBridge.call C.ClusterResourceTypeControlEx(hCluster, lpszResourceTypeName, hHostNode, dwControlCode, lpInBuffer, nInBufferSize, lpOutBuffer, nOutBufferSize, lpBytesReturned, lpszReason), "clusapi.dll"
     {% end %}
   end
 
   def clusterResourceTypeControlAsUserEx(hCluster : Win32cr::Networking::Clustering::HCLUSTER, lpszResourceTypeName : Win32cr::Foundation::PWSTR, hHostNode : Win32cr::Networking::Clustering::HNODE, dwControlCode : UInt32, lpInBuffer : Void*, nInBufferSize : UInt32, lpOutBuffer : Void*, nOutBufferSize : UInt32, lpBytesReturned : UInt32*, lpszReason : Win32cr::Foundation::PWSTR) : UInt32
     {% if !flag?(:docs) %}
-    C.ClusterResourceTypeControlAsUserEx(hCluster, lpszResourceTypeName, hHostNode, dwControlCode, lpInBuffer, nInBufferSize, lpOutBuffer, nOutBufferSize, lpBytesReturned, lpszReason)
+    Win32cr::LibCBridge.call C.ClusterResourceTypeControlAsUserEx(hCluster, lpszResourceTypeName, hHostNode, dwControlCode, lpInBuffer, nInBufferSize, lpOutBuffer, nOutBufferSize, lpBytesReturned, lpszReason), "clusapi.dll"
     {% end %}
   end
 
   def clusterGroupControlEx(hGroup : Win32cr::Networking::Clustering::HGROUP, hHostNode : Win32cr::Networking::Clustering::HNODE, dwControlCode : UInt32, lpInBuffer : Void*, nInBufferSize : UInt32, lpOutBuffer : Void*, nOutBufferSize : UInt32, lpBytesReturned : UInt32*, lpszReason : Win32cr::Foundation::PWSTR) : UInt32
     {% if !flag?(:docs) %}
-    C.ClusterGroupControlEx(hGroup, hHostNode, dwControlCode, lpInBuffer, nInBufferSize, lpOutBuffer, nOutBufferSize, lpBytesReturned, lpszReason)
+    Win32cr::LibCBridge.call C.ClusterGroupControlEx(hGroup, hHostNode, dwControlCode, lpInBuffer, nInBufferSize, lpOutBuffer, nOutBufferSize, lpBytesReturned, lpszReason), "clusapi.dll"
     {% end %}
   end
 
   def clusterNodeControl(hNode : Win32cr::Networking::Clustering::HNODE, hHostNode : Win32cr::Networking::Clustering::HNODE, dwControlCode : UInt32, lpInBuffer : Void*, nInBufferSize : UInt32, lpOutBuffer : Void*, nOutBufferSize : UInt32, lpBytesReturned : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.ClusterNodeControl(hNode, hHostNode, dwControlCode, lpInBuffer, nInBufferSize, lpOutBuffer, nOutBufferSize, lpBytesReturned)
+    Win32cr::LibCBridge.call C.ClusterNodeControl(hNode, hHostNode, dwControlCode, lpInBuffer, nInBufferSize, lpOutBuffer, nOutBufferSize, lpBytesReturned), "clusapi.dll"
     {% end %}
   end
 
   def clusterNodeControlEx(hNode : Win32cr::Networking::Clustering::HNODE, hHostNode : Win32cr::Networking::Clustering::HNODE, dwControlCode : UInt32, lpInBuffer : Void*, nInBufferSize : UInt32, lpOutBuffer : Void*, nOutBufferSize : UInt32, lpBytesReturned : UInt32*, lpszReason : Win32cr::Foundation::PWSTR) : UInt32
     {% if !flag?(:docs) %}
-    C.ClusterNodeControlEx(hNode, hHostNode, dwControlCode, lpInBuffer, nInBufferSize, lpOutBuffer, nOutBufferSize, lpBytesReturned, lpszReason)
+    Win32cr::LibCBridge.call C.ClusterNodeControlEx(hNode, hHostNode, dwControlCode, lpInBuffer, nInBufferSize, lpOutBuffer, nOutBufferSize, lpBytesReturned, lpszReason), "clusapi.dll"
     {% end %}
   end
 
   def getClusterResourceNetworkName(hResource : Win32cr::Networking::Clustering::HRESOURCE, lpBuffer : Win32cr::Foundation::PWSTR, nSize : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetClusterResourceNetworkName(hResource, lpBuffer, nSize)
+    Win32cr::LibCBridge.call C.GetClusterResourceNetworkName(hResource, lpBuffer, nSize), "clusapi.dll"
     {% end %}
   end
 
   def clusterResourceOpenEnum(hResource : Win32cr::Networking::Clustering::HRESOURCE, dwType : UInt32) : Win32cr::Networking::Clustering::HRESENUM
     {% if !flag?(:docs) %}
-    C.ClusterResourceOpenEnum(hResource, dwType)
+    Win32cr::LibCBridge.call C.ClusterResourceOpenEnum(hResource, dwType), "clusapi.dll"
     {% end %}
   end
 
   def clusterResourceGetEnumCount(hResEnum : Win32cr::Networking::Clustering::HRESENUM) : UInt32
     {% if !flag?(:docs) %}
-    C.ClusterResourceGetEnumCount(hResEnum)
+    Win32cr::LibCBridge.call C.ClusterResourceGetEnumCount(hResEnum), "clusapi.dll"
     {% end %}
   end
 
   def clusterResourceEnum(hResEnum : Win32cr::Networking::Clustering::HRESENUM, dwIndex : UInt32, lpdwType : UInt32*, lpszName : Win32cr::Foundation::PWSTR, lpcchName : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.ClusterResourceEnum(hResEnum, dwIndex, lpdwType, lpszName, lpcchName)
+    Win32cr::LibCBridge.call C.ClusterResourceEnum(hResEnum, dwIndex, lpdwType, lpszName, lpcchName), "clusapi.dll"
     {% end %}
   end
 
   def clusterResourceCloseEnum(hResEnum : Win32cr::Networking::Clustering::HRESENUM) : UInt32
     {% if !flag?(:docs) %}
-    C.ClusterResourceCloseEnum(hResEnum)
+    Win32cr::LibCBridge.call C.ClusterResourceCloseEnum(hResEnum), "clusapi.dll"
     {% end %}
   end
 
   def createClusterResourceType(hCluster : Win32cr::Networking::Clustering::HCLUSTER, lpszResourceTypeName : Win32cr::Foundation::PWSTR, lpszDisplayName : Win32cr::Foundation::PWSTR, lpszResourceTypeDll : Win32cr::Foundation::PWSTR, dwLooksAlivePollInterval : UInt32, dwIsAlivePollInterval : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.CreateClusterResourceType(hCluster, lpszResourceTypeName, lpszDisplayName, lpszResourceTypeDll, dwLooksAlivePollInterval, dwIsAlivePollInterval)
+    Win32cr::LibCBridge.call C.CreateClusterResourceType(hCluster, lpszResourceTypeName, lpszDisplayName, lpszResourceTypeDll, dwLooksAlivePollInterval, dwIsAlivePollInterval), "clusapi.dll"
     {% end %}
   end
 
   def deleteClusterResourceType(hCluster : Win32cr::Networking::Clustering::HCLUSTER, lpszResourceTypeName : Win32cr::Foundation::PWSTR) : UInt32
     {% if !flag?(:docs) %}
-    C.DeleteClusterResourceType(hCluster, lpszResourceTypeName)
+    Win32cr::LibCBridge.call C.DeleteClusterResourceType(hCluster, lpszResourceTypeName), "clusapi.dll"
     {% end %}
   end
 
   def createClusterResourceTypeEx(hCluster : Win32cr::Networking::Clustering::HCLUSTER, lpszResourceTypeName : Win32cr::Foundation::PWSTR, lpszDisplayName : Win32cr::Foundation::PWSTR, lpszResourceTypeDll : Win32cr::Foundation::PWSTR, dwLooksAlivePollInterval : UInt32, dwIsAlivePollInterval : UInt32, lpszReason : Win32cr::Foundation::PWSTR) : UInt32
     {% if !flag?(:docs) %}
-    C.CreateClusterResourceTypeEx(hCluster, lpszResourceTypeName, lpszDisplayName, lpszResourceTypeDll, dwLooksAlivePollInterval, dwIsAlivePollInterval, lpszReason)
+    Win32cr::LibCBridge.call C.CreateClusterResourceTypeEx(hCluster, lpszResourceTypeName, lpszDisplayName, lpszResourceTypeDll, dwLooksAlivePollInterval, dwIsAlivePollInterval, lpszReason), "clusapi.dll"
     {% end %}
   end
 
   def deleteClusterResourceTypeEx(hCluster : Win32cr::Networking::Clustering::HCLUSTER, lpszTypeName : Win32cr::Foundation::PWSTR, lpszReason : Win32cr::Foundation::PWSTR) : UInt32
     {% if !flag?(:docs) %}
-    C.DeleteClusterResourceTypeEx(hCluster, lpszTypeName, lpszReason)
+    Win32cr::LibCBridge.call C.DeleteClusterResourceTypeEx(hCluster, lpszTypeName, lpszReason), "clusapi.dll"
     {% end %}
   end
 
   def clusterResourceTypeOpenEnum(hCluster : Win32cr::Networking::Clustering::HCLUSTER, lpszResourceTypeName : Win32cr::Foundation::PWSTR, dwType : UInt32) : Win32cr::Networking::Clustering::HRESTYPEENUM
     {% if !flag?(:docs) %}
-    C.ClusterResourceTypeOpenEnum(hCluster, lpszResourceTypeName, dwType)
+    Win32cr::LibCBridge.call C.ClusterResourceTypeOpenEnum(hCluster, lpszResourceTypeName, dwType), "clusapi.dll"
     {% end %}
   end
 
   def clusterResourceTypeGetEnumCount(hResTypeEnum : Win32cr::Networking::Clustering::HRESTYPEENUM) : UInt32
     {% if !flag?(:docs) %}
-    C.ClusterResourceTypeGetEnumCount(hResTypeEnum)
+    Win32cr::LibCBridge.call C.ClusterResourceTypeGetEnumCount(hResTypeEnum), "clusapi.dll"
     {% end %}
   end
 
   def clusterResourceTypeEnum(hResTypeEnum : Win32cr::Networking::Clustering::HRESTYPEENUM, dwIndex : UInt32, lpdwType : UInt32*, lpszName : Win32cr::Foundation::PWSTR, lpcchName : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.ClusterResourceTypeEnum(hResTypeEnum, dwIndex, lpdwType, lpszName, lpcchName)
+    Win32cr::LibCBridge.call C.ClusterResourceTypeEnum(hResTypeEnum, dwIndex, lpdwType, lpszName, lpcchName), "clusapi.dll"
     {% end %}
   end
 
   def clusterResourceTypeCloseEnum(hResTypeEnum : Win32cr::Networking::Clustering::HRESTYPEENUM) : UInt32
     {% if !flag?(:docs) %}
-    C.ClusterResourceTypeCloseEnum(hResTypeEnum)
+    Win32cr::LibCBridge.call C.ClusterResourceTypeCloseEnum(hResTypeEnum), "clusapi.dll"
     {% end %}
   end
 
   def openClusterNetwork(hCluster : Win32cr::Networking::Clustering::HCLUSTER, lpszNetworkName : Win32cr::Foundation::PWSTR) : Win32cr::Networking::Clustering::HNETWORK
     {% if !flag?(:docs) %}
-    C.OpenClusterNetwork(hCluster, lpszNetworkName)
+    Win32cr::LibCBridge.call C.OpenClusterNetwork(hCluster, lpszNetworkName), "clusapi.dll"
     {% end %}
   end
 
   def openClusterNetworkEx(hCluster : Win32cr::Networking::Clustering::HCLUSTER, lpszNetworkName : Win32cr::Foundation::PWSTR, dwDesiredAccess : UInt32, lpdwGrantedAccess : UInt32*) : Win32cr::Networking::Clustering::HNETWORK
     {% if !flag?(:docs) %}
-    C.OpenClusterNetworkEx(hCluster, lpszNetworkName, dwDesiredAccess, lpdwGrantedAccess)
+    Win32cr::LibCBridge.call C.OpenClusterNetworkEx(hCluster, lpszNetworkName, dwDesiredAccess, lpdwGrantedAccess), "clusapi.dll"
     {% end %}
   end
 
   def closeClusterNetwork(hNetwork : Win32cr::Networking::Clustering::HNETWORK) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.CloseClusterNetwork(hNetwork)
+    Win32cr::LibCBridge.call C.CloseClusterNetwork(hNetwork), "clusapi.dll"
     {% end %}
   end
 
   def getClusterFromNetwork(hNetwork : Win32cr::Networking::Clustering::HNETWORK) : Win32cr::Networking::Clustering::HCLUSTER
     {% if !flag?(:docs) %}
-    C.GetClusterFromNetwork(hNetwork)
+    Win32cr::LibCBridge.call C.GetClusterFromNetwork(hNetwork), "clusapi.dll"
     {% end %}
   end
 
   def clusterNetworkOpenEnum(hNetwork : Win32cr::Networking::Clustering::HNETWORK, dwType : UInt32) : Win32cr::Networking::Clustering::HNETWORKENUM
     {% if !flag?(:docs) %}
-    C.ClusterNetworkOpenEnum(hNetwork, dwType)
+    Win32cr::LibCBridge.call C.ClusterNetworkOpenEnum(hNetwork, dwType), "clusapi.dll"
     {% end %}
   end
 
   def clusterNetworkGetEnumCount(hNetworkEnum : Win32cr::Networking::Clustering::HNETWORKENUM) : UInt32
     {% if !flag?(:docs) %}
-    C.ClusterNetworkGetEnumCount(hNetworkEnum)
+    Win32cr::LibCBridge.call C.ClusterNetworkGetEnumCount(hNetworkEnum), "clusapi.dll"
     {% end %}
   end
 
   def clusterNetworkEnum(hNetworkEnum : Win32cr::Networking::Clustering::HNETWORKENUM, dwIndex : UInt32, lpdwType : UInt32*, lpszName : Win32cr::Foundation::PWSTR, lpcchName : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.ClusterNetworkEnum(hNetworkEnum, dwIndex, lpdwType, lpszName, lpcchName)
+    Win32cr::LibCBridge.call C.ClusterNetworkEnum(hNetworkEnum, dwIndex, lpdwType, lpszName, lpcchName), "clusapi.dll"
     {% end %}
   end
 
   def clusterNetworkCloseEnum(hNetworkEnum : Win32cr::Networking::Clustering::HNETWORKENUM) : UInt32
     {% if !flag?(:docs) %}
-    C.ClusterNetworkCloseEnum(hNetworkEnum)
+    Win32cr::LibCBridge.call C.ClusterNetworkCloseEnum(hNetworkEnum), "clusapi.dll"
     {% end %}
   end
 
   def getClusterNetworkState(hNetwork : Win32cr::Networking::Clustering::HNETWORK) : Win32cr::Networking::Clustering::CLUSTER_NETWORK_STATE
     {% if !flag?(:docs) %}
-    C.GetClusterNetworkState(hNetwork)
+    Win32cr::LibCBridge.call C.GetClusterNetworkState(hNetwork), "clusapi.dll"
     {% end %}
   end
 
   def setClusterNetworkName(hNetwork : Win32cr::Networking::Clustering::HNETWORK, lpszName : Win32cr::Foundation::PWSTR) : UInt32
     {% if !flag?(:docs) %}
-    C.SetClusterNetworkName(hNetwork, lpszName)
+    Win32cr::LibCBridge.call C.SetClusterNetworkName(hNetwork, lpszName), "clusapi.dll"
     {% end %}
   end
 
   def setClusterNetworkNameEx(hNetwork : Win32cr::Networking::Clustering::HNETWORK, lpszName : Win32cr::Foundation::PWSTR, lpszReason : Win32cr::Foundation::PWSTR) : UInt32
     {% if !flag?(:docs) %}
-    C.SetClusterNetworkNameEx(hNetwork, lpszName, lpszReason)
+    Win32cr::LibCBridge.call C.SetClusterNetworkNameEx(hNetwork, lpszName, lpszReason), "clusapi.dll"
     {% end %}
   end
 
   def getClusterNetworkId(hNetwork : Win32cr::Networking::Clustering::HNETWORK, lpszNetworkId : Win32cr::Foundation::PWSTR, lpcchName : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.GetClusterNetworkId(hNetwork, lpszNetworkId, lpcchName)
+    Win32cr::LibCBridge.call C.GetClusterNetworkId(hNetwork, lpszNetworkId, lpcchName), "clusapi.dll"
     {% end %}
   end
 
   def clusterNetworkControl(hNetwork : Win32cr::Networking::Clustering::HNETWORK, hHostNode : Win32cr::Networking::Clustering::HNODE, dwControlCode : UInt32, lpInBuffer : Void*, nInBufferSize : UInt32, lpOutBuffer : Void*, nOutBufferSize : UInt32, lpBytesReturned : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.ClusterNetworkControl(hNetwork, hHostNode, dwControlCode, lpInBuffer, nInBufferSize, lpOutBuffer, nOutBufferSize, lpBytesReturned)
+    Win32cr::LibCBridge.call C.ClusterNetworkControl(hNetwork, hHostNode, dwControlCode, lpInBuffer, nInBufferSize, lpOutBuffer, nOutBufferSize, lpBytesReturned), "clusapi.dll"
     {% end %}
   end
 
   def clusterNetworkControlEx(hNetwork : Win32cr::Networking::Clustering::HNETWORK, hHostNode : Win32cr::Networking::Clustering::HNODE, dwControlCode : UInt32, lpInBuffer : Void*, nInBufferSize : UInt32, lpOutBuffer : Void*, nOutBufferSize : UInt32, lpBytesReturned : UInt32*, lpszReason : Win32cr::Foundation::PWSTR) : UInt32
     {% if !flag?(:docs) %}
-    C.ClusterNetworkControlEx(hNetwork, hHostNode, dwControlCode, lpInBuffer, nInBufferSize, lpOutBuffer, nOutBufferSize, lpBytesReturned, lpszReason)
+    Win32cr::LibCBridge.call C.ClusterNetworkControlEx(hNetwork, hHostNode, dwControlCode, lpInBuffer, nInBufferSize, lpOutBuffer, nOutBufferSize, lpBytesReturned, lpszReason), "clusapi.dll"
     {% end %}
   end
 
   def openClusterNetInterface(hCluster : Win32cr::Networking::Clustering::HCLUSTER, lpszInterfaceName : Win32cr::Foundation::PWSTR) : Win32cr::Networking::Clustering::HNETINTERFACE
     {% if !flag?(:docs) %}
-    C.OpenClusterNetInterface(hCluster, lpszInterfaceName)
+    Win32cr::LibCBridge.call C.OpenClusterNetInterface(hCluster, lpszInterfaceName), "clusapi.dll"
     {% end %}
   end
 
   def openClusterNetInterfaceEx(hCluster : Win32cr::Networking::Clustering::HCLUSTER, lpszInterfaceName : Win32cr::Foundation::PWSTR, dwDesiredAccess : UInt32, lpdwGrantedAccess : UInt32*) : Win32cr::Networking::Clustering::HNETINTERFACE
     {% if !flag?(:docs) %}
-    C.OpenClusterNetInterfaceEx(hCluster, lpszInterfaceName, dwDesiredAccess, lpdwGrantedAccess)
+    Win32cr::LibCBridge.call C.OpenClusterNetInterfaceEx(hCluster, lpszInterfaceName, dwDesiredAccess, lpdwGrantedAccess), "clusapi.dll"
     {% end %}
   end
 
   def getClusterNetInterface(hCluster : Win32cr::Networking::Clustering::HCLUSTER, lpszNodeName : Win32cr::Foundation::PWSTR, lpszNetworkName : Win32cr::Foundation::PWSTR, lpszInterfaceName : Win32cr::Foundation::PWSTR, lpcchInterfaceName : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.GetClusterNetInterface(hCluster, lpszNodeName, lpszNetworkName, lpszInterfaceName, lpcchInterfaceName)
+    Win32cr::LibCBridge.call C.GetClusterNetInterface(hCluster, lpszNodeName, lpszNetworkName, lpszInterfaceName, lpcchInterfaceName), "clusapi.dll"
     {% end %}
   end
 
   def closeClusterNetInterface(hNetInterface : Win32cr::Networking::Clustering::HNETINTERFACE) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.CloseClusterNetInterface(hNetInterface)
+    Win32cr::LibCBridge.call C.CloseClusterNetInterface(hNetInterface), "clusapi.dll"
     {% end %}
   end
 
   def getClusterFromNetInterface(hNetInterface : Win32cr::Networking::Clustering::HNETINTERFACE) : Win32cr::Networking::Clustering::HCLUSTER
     {% if !flag?(:docs) %}
-    C.GetClusterFromNetInterface(hNetInterface)
+    Win32cr::LibCBridge.call C.GetClusterFromNetInterface(hNetInterface), "clusapi.dll"
     {% end %}
   end
 
   def getClusterNetInterfaceState(hNetInterface : Win32cr::Networking::Clustering::HNETINTERFACE) : Win32cr::Networking::Clustering::CLUSTER_NETINTERFACE_STATE
     {% if !flag?(:docs) %}
-    C.GetClusterNetInterfaceState(hNetInterface)
+    Win32cr::LibCBridge.call C.GetClusterNetInterfaceState(hNetInterface), "clusapi.dll"
     {% end %}
   end
 
   def clusterNetInterfaceControl(hNetInterface : Win32cr::Networking::Clustering::HNETINTERFACE, hHostNode : Win32cr::Networking::Clustering::HNODE, dwControlCode : UInt32, lpInBuffer : Void*, nInBufferSize : UInt32, lpOutBuffer : Void*, nOutBufferSize : UInt32, lpBytesReturned : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.ClusterNetInterfaceControl(hNetInterface, hHostNode, dwControlCode, lpInBuffer, nInBufferSize, lpOutBuffer, nOutBufferSize, lpBytesReturned)
+    Win32cr::LibCBridge.call C.ClusterNetInterfaceControl(hNetInterface, hHostNode, dwControlCode, lpInBuffer, nInBufferSize, lpOutBuffer, nOutBufferSize, lpBytesReturned), "clusapi.dll"
     {% end %}
   end
 
   def clusterNetInterfaceControlEx(hNetInterface : Win32cr::Networking::Clustering::HNETINTERFACE, hHostNode : Win32cr::Networking::Clustering::HNODE, dwControlCode : UInt32, lpInBuffer : Void*, nInBufferSize : UInt32, lpOutBuffer : Void*, nOutBufferSize : UInt32, lpBytesReturned : UInt32*, lpszReason : Win32cr::Foundation::PWSTR) : UInt32
     {% if !flag?(:docs) %}
-    C.ClusterNetInterfaceControlEx(hNetInterface, hHostNode, dwControlCode, lpInBuffer, nInBufferSize, lpOutBuffer, nOutBufferSize, lpBytesReturned, lpszReason)
+    Win32cr::LibCBridge.call C.ClusterNetInterfaceControlEx(hNetInterface, hHostNode, dwControlCode, lpInBuffer, nInBufferSize, lpOutBuffer, nOutBufferSize, lpBytesReturned, lpszReason), "clusapi.dll"
     {% end %}
   end
 
   def getClusterKey(hCluster : Win32cr::Networking::Clustering::HCLUSTER, samDesired : UInt32) : Win32cr::System::Registry::HKEY
     {% if !flag?(:docs) %}
-    C.GetClusterKey(hCluster, samDesired)
+    Win32cr::LibCBridge.call C.GetClusterKey(hCluster, samDesired), "clusapi.dll"
     {% end %}
   end
 
   def getClusterGroupKey(hGroup : Win32cr::Networking::Clustering::HGROUP, samDesired : UInt32) : Win32cr::System::Registry::HKEY
     {% if !flag?(:docs) %}
-    C.GetClusterGroupKey(hGroup, samDesired)
+    Win32cr::LibCBridge.call C.GetClusterGroupKey(hGroup, samDesired), "clusapi.dll"
     {% end %}
   end
 
   def getClusterResourceKey(hResource : Win32cr::Networking::Clustering::HRESOURCE, samDesired : UInt32) : Win32cr::System::Registry::HKEY
     {% if !flag?(:docs) %}
-    C.GetClusterResourceKey(hResource, samDesired)
+    Win32cr::LibCBridge.call C.GetClusterResourceKey(hResource, samDesired), "clusapi.dll"
     {% end %}
   end
 
   def getClusterNodeKey(hNode : Win32cr::Networking::Clustering::HNODE, samDesired : UInt32) : Win32cr::System::Registry::HKEY
     {% if !flag?(:docs) %}
-    C.GetClusterNodeKey(hNode, samDesired)
+    Win32cr::LibCBridge.call C.GetClusterNodeKey(hNode, samDesired), "clusapi.dll"
     {% end %}
   end
 
   def getClusterNetworkKey(hNetwork : Win32cr::Networking::Clustering::HNETWORK, samDesired : UInt32) : Win32cr::System::Registry::HKEY
     {% if !flag?(:docs) %}
-    C.GetClusterNetworkKey(hNetwork, samDesired)
+    Win32cr::LibCBridge.call C.GetClusterNetworkKey(hNetwork, samDesired), "clusapi.dll"
     {% end %}
   end
 
   def getClusterNetInterfaceKey(hNetInterface : Win32cr::Networking::Clustering::HNETINTERFACE, samDesired : UInt32) : Win32cr::System::Registry::HKEY
     {% if !flag?(:docs) %}
-    C.GetClusterNetInterfaceKey(hNetInterface, samDesired)
+    Win32cr::LibCBridge.call C.GetClusterNetInterfaceKey(hNetInterface, samDesired), "clusapi.dll"
     {% end %}
   end
 
   def clusterRegCreateKey(hKey : Win32cr::System::Registry::HKEY, lpszSubKey : Win32cr::Foundation::PWSTR, dwOptions : UInt32, samDesired : UInt32, lpSecurityAttributes : Win32cr::Security::SECURITY_ATTRIBUTES*, phkResult : Win32cr::System::Registry::HKEY*, lpdwDisposition : UInt32*) : Int32
     {% if !flag?(:docs) %}
-    C.ClusterRegCreateKey(hKey, lpszSubKey, dwOptions, samDesired, lpSecurityAttributes, phkResult, lpdwDisposition)
+    Win32cr::LibCBridge.call C.ClusterRegCreateKey(hKey, lpszSubKey, dwOptions, samDesired, lpSecurityAttributes, phkResult, lpdwDisposition), "clusapi.dll"
     {% end %}
   end
 
   def clusterRegCreateKeyEx(hKey : Win32cr::System::Registry::HKEY, lpSubKey : Win32cr::Foundation::PWSTR, dwOptions : UInt32, samDesired : UInt32, lpSecurityAttributes : Win32cr::Security::SECURITY_ATTRIBUTES*, phkResult : Win32cr::System::Registry::HKEY*, lpdwDisposition : UInt32*, lpszReason : Win32cr::Foundation::PWSTR) : Int32
     {% if !flag?(:docs) %}
-    C.ClusterRegCreateKeyEx(hKey, lpSubKey, dwOptions, samDesired, lpSecurityAttributes, phkResult, lpdwDisposition, lpszReason)
+    Win32cr::LibCBridge.call C.ClusterRegCreateKeyEx(hKey, lpSubKey, dwOptions, samDesired, lpSecurityAttributes, phkResult, lpdwDisposition, lpszReason), "clusapi.dll"
     {% end %}
   end
 
   def clusterRegOpenKey(hKey : Win32cr::System::Registry::HKEY, lpszSubKey : Win32cr::Foundation::PWSTR, samDesired : UInt32, phkResult : Win32cr::System::Registry::HKEY*) : Int32
     {% if !flag?(:docs) %}
-    C.ClusterRegOpenKey(hKey, lpszSubKey, samDesired, phkResult)
+    Win32cr::LibCBridge.call C.ClusterRegOpenKey(hKey, lpszSubKey, samDesired, phkResult), "clusapi.dll"
     {% end %}
   end
 
   def clusterRegDeleteKey(hKey : Win32cr::System::Registry::HKEY, lpszSubKey : Win32cr::Foundation::PWSTR) : Int32
     {% if !flag?(:docs) %}
-    C.ClusterRegDeleteKey(hKey, lpszSubKey)
+    Win32cr::LibCBridge.call C.ClusterRegDeleteKey(hKey, lpszSubKey), "clusapi.dll"
     {% end %}
   end
 
   def clusterRegDeleteKeyEx(hKey : Win32cr::System::Registry::HKEY, lpSubKey : Win32cr::Foundation::PWSTR, lpszReason : Win32cr::Foundation::PWSTR) : Int32
     {% if !flag?(:docs) %}
-    C.ClusterRegDeleteKeyEx(hKey, lpSubKey, lpszReason)
+    Win32cr::LibCBridge.call C.ClusterRegDeleteKeyEx(hKey, lpSubKey, lpszReason), "clusapi.dll"
     {% end %}
   end
 
   def clusterRegCloseKey(hKey : Win32cr::System::Registry::HKEY) : Int32
     {% if !flag?(:docs) %}
-    C.ClusterRegCloseKey(hKey)
+    Win32cr::LibCBridge.call C.ClusterRegCloseKey(hKey), "clusapi.dll"
     {% end %}
   end
 
   def clusterRegEnumKey(hKey : Win32cr::System::Registry::HKEY, dwIndex : UInt32, lpszName : Win32cr::Foundation::PWSTR, lpcchName : UInt32*, lpftLastWriteTime : Win32cr::Foundation::FILETIME*) : Int32
     {% if !flag?(:docs) %}
-    C.ClusterRegEnumKey(hKey, dwIndex, lpszName, lpcchName, lpftLastWriteTime)
+    Win32cr::LibCBridge.call C.ClusterRegEnumKey(hKey, dwIndex, lpszName, lpcchName, lpftLastWriteTime), "clusapi.dll"
     {% end %}
   end
 
   def clusterRegSetValue(hKey : Win32cr::System::Registry::HKEY, lpszValueName : Win32cr::Foundation::PWSTR, dwType : UInt32, lpData : UInt8*, cbData : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.ClusterRegSetValue(hKey, lpszValueName, dwType, lpData, cbData)
+    Win32cr::LibCBridge.call C.ClusterRegSetValue(hKey, lpszValueName, dwType, lpData, cbData), "clusapi.dll"
     {% end %}
   end
 
   def clusterRegDeleteValue(hKey : Win32cr::System::Registry::HKEY, lpszValueName : Win32cr::Foundation::PWSTR) : UInt32
     {% if !flag?(:docs) %}
-    C.ClusterRegDeleteValue(hKey, lpszValueName)
+    Win32cr::LibCBridge.call C.ClusterRegDeleteValue(hKey, lpszValueName), "clusapi.dll"
     {% end %}
   end
 
   def clusterRegSetValueEx(hKey : Win32cr::System::Registry::HKEY, lpszValueName : Win32cr::Foundation::PWSTR, dwType : UInt32, lpData : UInt8*, cbData : UInt32, lpszReason : Win32cr::Foundation::PWSTR) : UInt32
     {% if !flag?(:docs) %}
-    C.ClusterRegSetValueEx(hKey, lpszValueName, dwType, lpData, cbData, lpszReason)
+    Win32cr::LibCBridge.call C.ClusterRegSetValueEx(hKey, lpszValueName, dwType, lpData, cbData, lpszReason), "clusapi.dll"
     {% end %}
   end
 
   def clusterRegDeleteValueEx(hKey : Win32cr::System::Registry::HKEY, lpszValueName : Win32cr::Foundation::PWSTR, lpszReason : Win32cr::Foundation::PWSTR) : UInt32
     {% if !flag?(:docs) %}
-    C.ClusterRegDeleteValueEx(hKey, lpszValueName, lpszReason)
+    Win32cr::LibCBridge.call C.ClusterRegDeleteValueEx(hKey, lpszValueName, lpszReason), "clusapi.dll"
     {% end %}
   end
 
   def clusterRegQueryValue(hKey : Win32cr::System::Registry::HKEY, lpszValueName : Win32cr::Foundation::PWSTR, lpdwValueType : UInt32*, lpData : UInt8*, lpcbData : UInt32*) : Int32
     {% if !flag?(:docs) %}
-    C.ClusterRegQueryValue(hKey, lpszValueName, lpdwValueType, lpData, lpcbData)
+    Win32cr::LibCBridge.call C.ClusterRegQueryValue(hKey, lpszValueName, lpdwValueType, lpData, lpcbData), "clusapi.dll"
     {% end %}
   end
 
   def clusterRegEnumValue(hKey : Win32cr::System::Registry::HKEY, dwIndex : UInt32, lpszValueName : Win32cr::Foundation::PWSTR, lpcchValueName : UInt32*, lpdwType : UInt32*, lpData : UInt8*, lpcbData : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.ClusterRegEnumValue(hKey, dwIndex, lpszValueName, lpcchValueName, lpdwType, lpData, lpcbData)
+    Win32cr::LibCBridge.call C.ClusterRegEnumValue(hKey, dwIndex, lpszValueName, lpcchValueName, lpdwType, lpData, lpcbData), "clusapi.dll"
     {% end %}
   end
 
   def clusterRegQueryInfoKey(hKey : Win32cr::System::Registry::HKEY, lpcSubKeys : UInt32*, lpcchMaxSubKeyLen : UInt32*, lpcValues : UInt32*, lpcchMaxValueNameLen : UInt32*, lpcbMaxValueLen : UInt32*, lpcbSecurityDescriptor : UInt32*, lpftLastWriteTime : Win32cr::Foundation::FILETIME*) : Int32
     {% if !flag?(:docs) %}
-    C.ClusterRegQueryInfoKey(hKey, lpcSubKeys, lpcchMaxSubKeyLen, lpcValues, lpcchMaxValueNameLen, lpcbMaxValueLen, lpcbSecurityDescriptor, lpftLastWriteTime)
+    Win32cr::LibCBridge.call C.ClusterRegQueryInfoKey(hKey, lpcSubKeys, lpcchMaxSubKeyLen, lpcValues, lpcchMaxValueNameLen, lpcbMaxValueLen, lpcbSecurityDescriptor, lpftLastWriteTime), "clusapi.dll"
     {% end %}
   end
 
   def clusterRegGetKeySecurity(hKey : Win32cr::System::Registry::HKEY, requested_information : UInt32, pSecurityDescriptor : Win32cr::Security::PSECURITY_DESCRIPTOR, lpcbSecurityDescriptor : UInt32*) : Int32
     {% if !flag?(:docs) %}
-    C.ClusterRegGetKeySecurity(hKey, requested_information, pSecurityDescriptor, lpcbSecurityDescriptor)
+    Win32cr::LibCBridge.call C.ClusterRegGetKeySecurity(hKey, requested_information, pSecurityDescriptor, lpcbSecurityDescriptor), "clusapi.dll"
     {% end %}
   end
 
   def clusterRegSetKeySecurity(hKey : Win32cr::System::Registry::HKEY, security_information : UInt32, pSecurityDescriptor : Win32cr::Security::PSECURITY_DESCRIPTOR) : Int32
     {% if !flag?(:docs) %}
-    C.ClusterRegSetKeySecurity(hKey, security_information, pSecurityDescriptor)
+    Win32cr::LibCBridge.call C.ClusterRegSetKeySecurity(hKey, security_information, pSecurityDescriptor), "clusapi.dll"
     {% end %}
   end
 
   def clusterRegSetKeySecurityEx(hKey : Win32cr::System::Registry::HKEY, security_information : Win32cr::Security::OBJECT_SECURITY_INFORMATION, pSecurityDescriptor : Win32cr::Security::PSECURITY_DESCRIPTOR, lpszReason : Win32cr::Foundation::PWSTR) : Int32
     {% if !flag?(:docs) %}
-    C.ClusterRegSetKeySecurityEx(hKey, security_information, pSecurityDescriptor, lpszReason)
+    Win32cr::LibCBridge.call C.ClusterRegSetKeySecurityEx(hKey, security_information, pSecurityDescriptor, lpszReason), "clusapi.dll"
     {% end %}
   end
 
   def clusterRegSyncDatabase(hCluster : Win32cr::Networking::Clustering::HCLUSTER, flags : UInt32) : Int32
     {% if !flag?(:docs) %}
-    C.ClusterRegSyncDatabase(hCluster, flags)
+    Win32cr::LibCBridge.call C.ClusterRegSyncDatabase(hCluster, flags), "clusapi.dll"
     {% end %}
   end
 
   def clusterRegCreateBatch(hKey : Win32cr::System::Registry::HKEY, pHREGBATCH : Win32cr::Networking::Clustering::HREGBATCH*) : Int32
     {% if !flag?(:docs) %}
-    C.ClusterRegCreateBatch(hKey, pHREGBATCH)
+    Win32cr::LibCBridge.call C.ClusterRegCreateBatch(hKey, pHREGBATCH), "clusapi.dll"
     {% end %}
   end
 
   def clusterRegBatchAddCommand(hRegBatch : Win32cr::Networking::Clustering::HREGBATCH, dwCommand : Win32cr::Networking::Clustering::CLUSTER_REG_COMMAND, wzName : Win32cr::Foundation::PWSTR, dwOptions : UInt32, lpData : Void*, cbData : UInt32) : Int32
     {% if !flag?(:docs) %}
-    C.ClusterRegBatchAddCommand(hRegBatch, dwCommand, wzName, dwOptions, lpData, cbData)
+    Win32cr::LibCBridge.call C.ClusterRegBatchAddCommand(hRegBatch, dwCommand, wzName, dwOptions, lpData, cbData), "clusapi.dll"
     {% end %}
   end
 
   def clusterRegCloseBatch(hRegBatch : Win32cr::Networking::Clustering::HREGBATCH, bCommit : Win32cr::Foundation::BOOL, failedCommandNumber : Int32*) : Int32
     {% if !flag?(:docs) %}
-    C.ClusterRegCloseBatch(hRegBatch, bCommit, failedCommandNumber)
+    Win32cr::LibCBridge.call C.ClusterRegCloseBatch(hRegBatch, bCommit, failedCommandNumber), "clusapi.dll"
     {% end %}
   end
 
   def clusterRegCloseBatchEx(hRegBatch : Win32cr::Networking::Clustering::HREGBATCH, flags : UInt32, failedCommandNumber : Int32*) : Int32
     {% if !flag?(:docs) %}
-    C.ClusterRegCloseBatchEx(hRegBatch, flags, failedCommandNumber)
+    Win32cr::LibCBridge.call C.ClusterRegCloseBatchEx(hRegBatch, flags, failedCommandNumber), "clusapi.dll"
     {% end %}
   end
 
   def clusterRegBatchReadCommand(hBatchNotification : Win32cr::Networking::Clustering::HREGBATCHNOTIFICATION, pBatchCommand : Win32cr::Networking::Clustering::CLUSTER_BATCH_COMMAND*) : Int32
     {% if !flag?(:docs) %}
-    C.ClusterRegBatchReadCommand(hBatchNotification, pBatchCommand)
+    Win32cr::LibCBridge.call C.ClusterRegBatchReadCommand(hBatchNotification, pBatchCommand), "clusapi.dll"
     {% end %}
   end
 
   def clusterRegBatchCloseNotification(hBatchNotification : Win32cr::Networking::Clustering::HREGBATCHNOTIFICATION) : Int32
     {% if !flag?(:docs) %}
-    C.ClusterRegBatchCloseNotification(hBatchNotification)
+    Win32cr::LibCBridge.call C.ClusterRegBatchCloseNotification(hBatchNotification), "clusapi.dll"
     {% end %}
   end
 
   def clusterRegCreateBatchNotifyPort(hKey : Win32cr::System::Registry::HKEY, phBatchNotifyPort : Win32cr::Networking::Clustering::HREGBATCHPORT*) : Int32
     {% if !flag?(:docs) %}
-    C.ClusterRegCreateBatchNotifyPort(hKey, phBatchNotifyPort)
+    Win32cr::LibCBridge.call C.ClusterRegCreateBatchNotifyPort(hKey, phBatchNotifyPort), "clusapi.dll"
     {% end %}
   end
 
   def clusterRegCloseBatchNotifyPort(hBatchNotifyPort : Win32cr::Networking::Clustering::HREGBATCHPORT) : Int32
     {% if !flag?(:docs) %}
-    C.ClusterRegCloseBatchNotifyPort(hBatchNotifyPort)
+    Win32cr::LibCBridge.call C.ClusterRegCloseBatchNotifyPort(hBatchNotifyPort), "clusapi.dll"
     {% end %}
   end
 
   def clusterRegGetBatchNotification(hBatchNotify : Win32cr::Networking::Clustering::HREGBATCHPORT, phBatchNotification : Win32cr::Networking::Clustering::HREGBATCHNOTIFICATION*) : Int32
     {% if !flag?(:docs) %}
-    C.ClusterRegGetBatchNotification(hBatchNotify, phBatchNotification)
+    Win32cr::LibCBridge.call C.ClusterRegGetBatchNotification(hBatchNotify, phBatchNotification), "clusapi.dll"
     {% end %}
   end
 
   def clusterRegCreateReadBatch(hKey : Win32cr::System::Registry::HKEY, phRegReadBatch : Win32cr::Networking::Clustering::HREGREADBATCH*) : Int32
     {% if !flag?(:docs) %}
-    C.ClusterRegCreateReadBatch(hKey, phRegReadBatch)
+    Win32cr::LibCBridge.call C.ClusterRegCreateReadBatch(hKey, phRegReadBatch), "clusapi.dll"
     {% end %}
   end
 
   def clusterRegReadBatchAddCommand(hRegReadBatch : Win32cr::Networking::Clustering::HREGREADBATCH, wzSubkeyName : Win32cr::Foundation::PWSTR, wzValueName : Win32cr::Foundation::PWSTR) : Int32
     {% if !flag?(:docs) %}
-    C.ClusterRegReadBatchAddCommand(hRegReadBatch, wzSubkeyName, wzValueName)
+    Win32cr::LibCBridge.call C.ClusterRegReadBatchAddCommand(hRegReadBatch, wzSubkeyName, wzValueName), "clusapi.dll"
     {% end %}
   end
 
   def clusterRegCloseReadBatch(hRegReadBatch : Win32cr::Networking::Clustering::HREGREADBATCH, phRegReadBatchReply : Win32cr::Networking::Clustering::HREGREADBATCHREPLY*) : Int32
     {% if !flag?(:docs) %}
-    C.ClusterRegCloseReadBatch(hRegReadBatch, phRegReadBatchReply)
+    Win32cr::LibCBridge.call C.ClusterRegCloseReadBatch(hRegReadBatch, phRegReadBatchReply), "clusapi.dll"
     {% end %}
   end
 
   def clusterRegCloseReadBatchEx(hRegReadBatch : Win32cr::Networking::Clustering::HREGREADBATCH, flags : UInt32, phRegReadBatchReply : Win32cr::Networking::Clustering::HREGREADBATCHREPLY*) : Int32
     {% if !flag?(:docs) %}
-    C.ClusterRegCloseReadBatchEx(hRegReadBatch, flags, phRegReadBatchReply)
+    Win32cr::LibCBridge.call C.ClusterRegCloseReadBatchEx(hRegReadBatch, flags, phRegReadBatchReply), "clusapi.dll"
     {% end %}
   end
 
   def clusterRegReadBatchReplyNextCommand(hRegReadBatchReply : Win32cr::Networking::Clustering::HREGREADBATCHREPLY, pBatchCommand : Win32cr::Networking::Clustering::CLUSTER_READ_BATCH_COMMAND*) : Int32
     {% if !flag?(:docs) %}
-    C.ClusterRegReadBatchReplyNextCommand(hRegReadBatchReply, pBatchCommand)
+    Win32cr::LibCBridge.call C.ClusterRegReadBatchReplyNextCommand(hRegReadBatchReply, pBatchCommand), "clusapi.dll"
     {% end %}
   end
 
   def clusterRegCloseReadBatchReply(hRegReadBatchReply : Win32cr::Networking::Clustering::HREGREADBATCHREPLY) : Int32
     {% if !flag?(:docs) %}
-    C.ClusterRegCloseReadBatchReply(hRegReadBatchReply)
+    Win32cr::LibCBridge.call C.ClusterRegCloseReadBatchReply(hRegReadBatchReply), "clusapi.dll"
     {% end %}
   end
 
   def clusterSetAccountAccess(hCluster : Win32cr::Networking::Clustering::HCLUSTER, szAccountSID : Win32cr::Foundation::PWSTR, dwAccess : UInt32, dwControlType : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.ClusterSetAccountAccess(hCluster, szAccountSID, dwAccess, dwControlType)
+    Win32cr::LibCBridge.call C.ClusterSetAccountAccess(hCluster, szAccountSID, dwAccess, dwControlType), "clusapi.dll"
     {% end %}
   end
 
   def createCluster(pConfig : Win32cr::Networking::Clustering::CREATE_CLUSTER_CONFIG*, pfnProgressCallback : Win32cr::Networking::Clustering::PCLUSTER_SETUP_PROGRESS_CALLBACK, pvCallbackArg : Void*) : Win32cr::Networking::Clustering::HCLUSTER
     {% if !flag?(:docs) %}
-    C.CreateCluster(pConfig, pfnProgressCallback, pvCallbackArg)
+    Win32cr::LibCBridge.call C.CreateCluster(pConfig, pfnProgressCallback, pvCallbackArg), "clusapi.dll"
     {% end %}
   end
 
   def createClusterNameAccount(hCluster : Win32cr::Networking::Clustering::HCLUSTER, pConfig : Win32cr::Networking::Clustering::CREATE_CLUSTER_NAME_ACCOUNT*, pfnProgressCallback : Win32cr::Networking::Clustering::PCLUSTER_SETUP_PROGRESS_CALLBACK, pvCallbackArg : Void*) : UInt32
     {% if !flag?(:docs) %}
-    C.CreateClusterNameAccount(hCluster, pConfig, pfnProgressCallback, pvCallbackArg)
+    Win32cr::LibCBridge.call C.CreateClusterNameAccount(hCluster, pConfig, pfnProgressCallback, pvCallbackArg), "clusapi.dll"
     {% end %}
   end
 
   def removeClusterNameAccount(hCluster : Win32cr::Networking::Clustering::HCLUSTER, bDeleteComputerObjects : Win32cr::Foundation::BOOL) : UInt32
     {% if !flag?(:docs) %}
-    C.RemoveClusterNameAccount(hCluster, bDeleteComputerObjects)
+    Win32cr::LibCBridge.call C.RemoveClusterNameAccount(hCluster, bDeleteComputerObjects), "clusapi.dll"
     {% end %}
   end
 
   def repairClusterNameAccount(hCluster : Win32cr::Networking::Clustering::HCLUSTER, pConfig : Win32cr::Networking::Clustering::REPAIR_CLUSTER_NAME_ACCOUNT_CONFIG*, pfnProgressCallback : Win32cr::Networking::Clustering::PCLUSTER_SETUP_PROGRESS_CALLBACK, pvCallbackArg : Void*) : UInt32
     {% if !flag?(:docs) %}
-    C.RepairClusterNameAccount(hCluster, pConfig, pfnProgressCallback, pvCallbackArg)
+    Win32cr::LibCBridge.call C.RepairClusterNameAccount(hCluster, pConfig, pfnProgressCallback, pvCallbackArg), "clusapi.dll"
     {% end %}
   end
 
   def determineCNOResTypeFromNodelist(cNodes : UInt32, ppszNodeNames : Win32cr::Foundation::PWSTR*, pCNOResType : Win32cr::Networking::Clustering::CLUSTER_MGMT_POINT_RESTYPE*) : UInt32
     {% if !flag?(:docs) %}
-    C.DetermineCNOResTypeFromNodelist(cNodes, ppszNodeNames, pCNOResType)
+    Win32cr::LibCBridge.call C.DetermineCNOResTypeFromNodelist(cNodes, ppszNodeNames, pCNOResType), "clusapi.dll"
     {% end %}
   end
 
   def determineCNOResTypeFromCluster(hCluster : Win32cr::Networking::Clustering::HCLUSTER, pCNOResType : Win32cr::Networking::Clustering::CLUSTER_MGMT_POINT_RESTYPE*) : UInt32
     {% if !flag?(:docs) %}
-    C.DetermineCNOResTypeFromCluster(hCluster, pCNOResType)
+    Win32cr::LibCBridge.call C.DetermineCNOResTypeFromCluster(hCluster, pCNOResType), "clusapi.dll"
     {% end %}
   end
 
   def determineClusterCloudTypeFromNodelist(cNodes : UInt32, ppszNodeNames : Win32cr::Foundation::PWSTR*, pCloudType : Win32cr::Networking::Clustering::CLUSTER_CLOUD_TYPE*) : UInt32
     {% if !flag?(:docs) %}
-    C.DetermineClusterCloudTypeFromNodelist(cNodes, ppszNodeNames, pCloudType)
+    Win32cr::LibCBridge.call C.DetermineClusterCloudTypeFromNodelist(cNodes, ppszNodeNames, pCloudType), "clusapi.dll"
     {% end %}
   end
 
   def determineClusterCloudTypeFromCluster(hCluster : Win32cr::Networking::Clustering::HCLUSTER, pCloudType : Win32cr::Networking::Clustering::CLUSTER_CLOUD_TYPE*) : UInt32
     {% if !flag?(:docs) %}
-    C.DetermineClusterCloudTypeFromCluster(hCluster, pCloudType)
+    Win32cr::LibCBridge.call C.DetermineClusterCloudTypeFromCluster(hCluster, pCloudType), "clusapi.dll"
     {% end %}
   end
 
   def getNodeCloudTypeDW(ppszNodeName : Win32cr::Foundation::PWSTR, node_cloud_type : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.GetNodeCloudTypeDW(ppszNodeName, node_cloud_type)
+    Win32cr::LibCBridge.call C.GetNodeCloudTypeDW(ppszNodeName, node_cloud_type), "clusapi.dll"
     {% end %}
   end
 
   def registerClusterResourceTypeNotifyV2(hChange : Win32cr::Networking::Clustering::HCHANGE, hCluster : Win32cr::Networking::Clustering::HCLUSTER, flags : Int64, resTypeName : Win32cr::Foundation::PWSTR, dwNotifyKey : LibC::UIntPtrT) : UInt32
     {% if !flag?(:docs) %}
-    C.RegisterClusterResourceTypeNotifyV2(hChange, hCluster, flags, resTypeName, dwNotifyKey)
+    Win32cr::LibCBridge.call C.RegisterClusterResourceTypeNotifyV2(hChange, hCluster, flags, resTypeName, dwNotifyKey), "clusapi.dll"
     {% end %}
   end
 
   def addClusterNode(hCluster : Win32cr::Networking::Clustering::HCLUSTER, lpszNodeName : Win32cr::Foundation::PWSTR, pfnProgressCallback : Win32cr::Networking::Clustering::PCLUSTER_SETUP_PROGRESS_CALLBACK, pvCallbackArg : Void*) : Win32cr::Networking::Clustering::HNODE
     {% if !flag?(:docs) %}
-    C.AddClusterNode(hCluster, lpszNodeName, pfnProgressCallback, pvCallbackArg)
+    Win32cr::LibCBridge.call C.AddClusterNode(hCluster, lpszNodeName, pfnProgressCallback, pvCallbackArg), "clusapi.dll"
     {% end %}
   end
 
   def addClusterStorageNode(hCluster : Win32cr::Networking::Clustering::HCLUSTER, lpszNodeName : Win32cr::Foundation::PWSTR, pfnProgressCallback : Win32cr::Networking::Clustering::PCLUSTER_SETUP_PROGRESS_CALLBACK, pvCallbackArg : Void*, lpszClusterStorageNodeDescription : Win32cr::Foundation::PWSTR, lpszClusterStorageNodeLocation : Win32cr::Foundation::PWSTR) : UInt32
     {% if !flag?(:docs) %}
-    C.AddClusterStorageNode(hCluster, lpszNodeName, pfnProgressCallback, pvCallbackArg, lpszClusterStorageNodeDescription, lpszClusterStorageNodeLocation)
+    Win32cr::LibCBridge.call C.AddClusterStorageNode(hCluster, lpszNodeName, pfnProgressCallback, pvCallbackArg, lpszClusterStorageNodeDescription, lpszClusterStorageNodeLocation), "clusapi.dll"
     {% end %}
   end
 
   def addClusterNodeEx(hCluster : Win32cr::Networking::Clustering::HCLUSTER, lpszNodeName : Win32cr::Foundation::PWSTR, dwFlags : UInt32, pfnProgressCallback : Win32cr::Networking::Clustering::PCLUSTER_SETUP_PROGRESS_CALLBACK, pvCallbackArg : Void*) : Win32cr::Networking::Clustering::HNODE
     {% if !flag?(:docs) %}
-    C.AddClusterNodeEx(hCluster, lpszNodeName, dwFlags, pfnProgressCallback, pvCallbackArg)
+    Win32cr::LibCBridge.call C.AddClusterNodeEx(hCluster, lpszNodeName, dwFlags, pfnProgressCallback, pvCallbackArg), "clusapi.dll"
     {% end %}
   end
 
   def removeClusterStorageNode(hCluster : Win32cr::Networking::Clustering::HCLUSTER, lpszClusterStorageEnclosureName : Win32cr::Foundation::PWSTR, dwTimeout : UInt32, dwFlags : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.RemoveClusterStorageNode(hCluster, lpszClusterStorageEnclosureName, dwTimeout, dwFlags)
+    Win32cr::LibCBridge.call C.RemoveClusterStorageNode(hCluster, lpszClusterStorageEnclosureName, dwTimeout, dwFlags), "clusapi.dll"
     {% end %}
   end
 
   def destroyCluster(hCluster : Win32cr::Networking::Clustering::HCLUSTER, pfnProgressCallback : Win32cr::Networking::Clustering::PCLUSTER_SETUP_PROGRESS_CALLBACK, pvCallbackArg : Void*, fdeleteVirtualComputerObjects : Win32cr::Foundation::BOOL) : UInt32
     {% if !flag?(:docs) %}
-    C.DestroyCluster(hCluster, pfnProgressCallback, pvCallbackArg, fdeleteVirtualComputerObjects)
+    Win32cr::LibCBridge.call C.DestroyCluster(hCluster, pfnProgressCallback, pvCallbackArg, fdeleteVirtualComputerObjects), "clusapi.dll"
     {% end %}
   end
 
   def initializeClusterHealthFault(clusterHealthFault : Win32cr::Networking::Clustering::CLUSTER_HEALTH_FAULT*) : UInt32
     {% if !flag?(:docs) %}
-    C.InitializeClusterHealthFault(clusterHealthFault)
+    Win32cr::LibCBridge.call C.InitializeClusterHealthFault(clusterHealthFault), "resutils.dll"
     {% end %}
   end
 
   def initializeClusterHealthFaultArray(clusterHealthFaultArray : Win32cr::Networking::Clustering::CLUSTER_HEALTH_FAULT_ARRAY*) : UInt32
     {% if !flag?(:docs) %}
-    C.InitializeClusterHealthFaultArray(clusterHealthFaultArray)
+    Win32cr::LibCBridge.call C.InitializeClusterHealthFaultArray(clusterHealthFaultArray), "resutils.dll"
     {% end %}
   end
 
   def freeClusterHealthFault(clusterHealthFault : Win32cr::Networking::Clustering::CLUSTER_HEALTH_FAULT*) : UInt32
     {% if !flag?(:docs) %}
-    C.FreeClusterHealthFault(clusterHealthFault)
+    Win32cr::LibCBridge.call C.FreeClusterHealthFault(clusterHealthFault), "resutils.dll"
     {% end %}
   end
 
   def freeClusterHealthFaultArray(clusterHealthFaultArray : Win32cr::Networking::Clustering::CLUSTER_HEALTH_FAULT_ARRAY*) : UInt32
     {% if !flag?(:docs) %}
-    C.FreeClusterHealthFaultArray(clusterHealthFaultArray)
+    Win32cr::LibCBridge.call C.FreeClusterHealthFaultArray(clusterHealthFaultArray), "resutils.dll"
     {% end %}
   end
 
   def clusGetClusterHealthFaults(hCluster : Win32cr::Networking::Clustering::HCLUSTER, objects : Win32cr::Networking::Clustering::CLUSTER_HEALTH_FAULT_ARRAY*, flags : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.ClusGetClusterHealthFaults(hCluster, objects, flags)
+    Win32cr::LibCBridge.call C.ClusGetClusterHealthFaults(hCluster, objects, flags), "resutils.dll"
     {% end %}
   end
 
   def clusRemoveClusterHealthFault(hCluster : Win32cr::Networking::Clustering::HCLUSTER, id : Win32cr::Foundation::PWSTR, flags : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.ClusRemoveClusterHealthFault(hCluster, id, flags)
+    Win32cr::LibCBridge.call C.ClusRemoveClusterHealthFault(hCluster, id, flags), "resutils.dll"
     {% end %}
   end
 
   def clusAddClusterHealthFault(hCluster : Win32cr::Networking::Clustering::HCLUSTER, failure : Win32cr::Networking::Clustering::CLUSTER_HEALTH_FAULT*, param2 : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.ClusAddClusterHealthFault(hCluster, failure, param2)
+    Win32cr::LibCBridge.call C.ClusAddClusterHealthFault(hCluster, failure, param2), "resutils.dll"
     {% end %}
   end
 
   def resUtilStartResourceService(pszServiceName : Win32cr::Foundation::PWSTR, phServiceHandle : Win32cr::System::Services::SC_HANDLE*) : UInt32
     {% if !flag?(:docs) %}
-    C.ResUtilStartResourceService(pszServiceName, phServiceHandle)
+    Win32cr::LibCBridge.call C.ResUtilStartResourceService(pszServiceName, phServiceHandle), "resutils.dll"
     {% end %}
   end
 
   def resUtilVerifyResourceService(pszServiceName : Win32cr::Foundation::PWSTR) : UInt32
     {% if !flag?(:docs) %}
-    C.ResUtilVerifyResourceService(pszServiceName)
+    Win32cr::LibCBridge.call C.ResUtilVerifyResourceService(pszServiceName), "resutils.dll"
     {% end %}
   end
 
   def resUtilStopResourceService(pszServiceName : Win32cr::Foundation::PWSTR) : UInt32
     {% if !flag?(:docs) %}
-    C.ResUtilStopResourceService(pszServiceName)
+    Win32cr::LibCBridge.call C.ResUtilStopResourceService(pszServiceName), "resutils.dll"
     {% end %}
   end
 
   def resUtilVerifyService(hServiceHandle : Win32cr::System::Services::SC_HANDLE) : UInt32
     {% if !flag?(:docs) %}
-    C.ResUtilVerifyService(hServiceHandle)
+    Win32cr::LibCBridge.call C.ResUtilVerifyService(hServiceHandle), "resutils.dll"
     {% end %}
   end
 
   def resUtilStopService(hServiceHandle : Win32cr::System::Services::SC_HANDLE) : UInt32
     {% if !flag?(:docs) %}
-    C.ResUtilStopService(hServiceHandle)
+    Win32cr::LibCBridge.call C.ResUtilStopService(hServiceHandle), "resutils.dll"
     {% end %}
   end
 
   def resUtilCreateDirectoryTree(pszPath : Win32cr::Foundation::PWSTR) : UInt32
     {% if !flag?(:docs) %}
-    C.ResUtilCreateDirectoryTree(pszPath)
+    Win32cr::LibCBridge.call C.ResUtilCreateDirectoryTree(pszPath), "resutils.dll"
     {% end %}
   end
 
   def resUtilIsPathValid(pszPath : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.ResUtilIsPathValid(pszPath)
+    Win32cr::LibCBridge.call C.ResUtilIsPathValid(pszPath), "resutils.dll"
     {% end %}
   end
 
   def resUtilEnumProperties(pPropertyTable : Win32cr::Networking::Clustering::RESUTIL_PROPERTY_ITEM*, pszOutProperties : Win32cr::Foundation::PWSTR, cbOutPropertiesSize : UInt32, pcbBytesReturned : UInt32*, pcbRequired : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.ResUtilEnumProperties(pPropertyTable, pszOutProperties, cbOutPropertiesSize, pcbBytesReturned, pcbRequired)
+    Win32cr::LibCBridge.call C.ResUtilEnumProperties(pPropertyTable, pszOutProperties, cbOutPropertiesSize, pcbBytesReturned, pcbRequired), "resutils.dll"
     {% end %}
   end
 
   def resUtilEnumPrivateProperties(hkeyClusterKey : Win32cr::System::Registry::HKEY, pszOutProperties : Win32cr::Foundation::PWSTR, cbOutPropertiesSize : UInt32, pcbBytesReturned : UInt32*, pcbRequired : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.ResUtilEnumPrivateProperties(hkeyClusterKey, pszOutProperties, cbOutPropertiesSize, pcbBytesReturned, pcbRequired)
+    Win32cr::LibCBridge.call C.ResUtilEnumPrivateProperties(hkeyClusterKey, pszOutProperties, cbOutPropertiesSize, pcbBytesReturned, pcbRequired), "resutils.dll"
     {% end %}
   end
 
   def resUtilGetProperties(hkeyClusterKey : Win32cr::System::Registry::HKEY, pPropertyTable : Win32cr::Networking::Clustering::RESUTIL_PROPERTY_ITEM*, pOutPropertyList : Void*, cbOutPropertyListSize : UInt32, pcbBytesReturned : UInt32*, pcbRequired : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.ResUtilGetProperties(hkeyClusterKey, pPropertyTable, pOutPropertyList, cbOutPropertyListSize, pcbBytesReturned, pcbRequired)
+    Win32cr::LibCBridge.call C.ResUtilGetProperties(hkeyClusterKey, pPropertyTable, pOutPropertyList, cbOutPropertyListSize, pcbBytesReturned, pcbRequired), "resutils.dll"
     {% end %}
   end
 
   def resUtilGetAllProperties(hkeyClusterKey : Win32cr::System::Registry::HKEY, pPropertyTable : Win32cr::Networking::Clustering::RESUTIL_PROPERTY_ITEM*, pOutPropertyList : Void*, cbOutPropertyListSize : UInt32, pcbBytesReturned : UInt32*, pcbRequired : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.ResUtilGetAllProperties(hkeyClusterKey, pPropertyTable, pOutPropertyList, cbOutPropertyListSize, pcbBytesReturned, pcbRequired)
+    Win32cr::LibCBridge.call C.ResUtilGetAllProperties(hkeyClusterKey, pPropertyTable, pOutPropertyList, cbOutPropertyListSize, pcbBytesReturned, pcbRequired), "resutils.dll"
     {% end %}
   end
 
   def resUtilGetPrivateProperties(hkeyClusterKey : Win32cr::System::Registry::HKEY, pOutPropertyList : Void*, cbOutPropertyListSize : UInt32, pcbBytesReturned : UInt32*, pcbRequired : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.ResUtilGetPrivateProperties(hkeyClusterKey, pOutPropertyList, cbOutPropertyListSize, pcbBytesReturned, pcbRequired)
+    Win32cr::LibCBridge.call C.ResUtilGetPrivateProperties(hkeyClusterKey, pOutPropertyList, cbOutPropertyListSize, pcbBytesReturned, pcbRequired), "resutils.dll"
     {% end %}
   end
 
   def resUtilGetPropertySize(hkeyClusterKey : Win32cr::System::Registry::HKEY, pPropertyTableItem : Win32cr::Networking::Clustering::RESUTIL_PROPERTY_ITEM*, pcbOutPropertyListSize : UInt32*, pnPropertyCount : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.ResUtilGetPropertySize(hkeyClusterKey, pPropertyTableItem, pcbOutPropertyListSize, pnPropertyCount)
+    Win32cr::LibCBridge.call C.ResUtilGetPropertySize(hkeyClusterKey, pPropertyTableItem, pcbOutPropertyListSize, pnPropertyCount), "resutils.dll"
     {% end %}
   end
 
   def resUtilGetProperty(hkeyClusterKey : Win32cr::System::Registry::HKEY, pPropertyTableItem : Win32cr::Networking::Clustering::RESUTIL_PROPERTY_ITEM*, pOutPropertyItem : Void**, pcbOutPropertyItemSize : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.ResUtilGetProperty(hkeyClusterKey, pPropertyTableItem, pOutPropertyItem, pcbOutPropertyItemSize)
+    Win32cr::LibCBridge.call C.ResUtilGetProperty(hkeyClusterKey, pPropertyTableItem, pOutPropertyItem, pcbOutPropertyItemSize), "resutils.dll"
     {% end %}
   end
 
   def resUtilVerifyPropertyTable(pPropertyTable : Win32cr::Networking::Clustering::RESUTIL_PROPERTY_ITEM*, reserved : Void*, bAllowUnknownProperties : Win32cr::Foundation::BOOL, pInPropertyList : Void*, cbInPropertyListSize : UInt32, pOutParams : UInt8*) : UInt32
     {% if !flag?(:docs) %}
-    C.ResUtilVerifyPropertyTable(pPropertyTable, reserved, bAllowUnknownProperties, pInPropertyList, cbInPropertyListSize, pOutParams)
+    Win32cr::LibCBridge.call C.ResUtilVerifyPropertyTable(pPropertyTable, reserved, bAllowUnknownProperties, pInPropertyList, cbInPropertyListSize, pOutParams), "resutils.dll"
     {% end %}
   end
 
   def resUtilSetPropertyTable(hkeyClusterKey : Win32cr::System::Registry::HKEY, pPropertyTable : Win32cr::Networking::Clustering::RESUTIL_PROPERTY_ITEM*, reserved : Void*, bAllowUnknownProperties : Win32cr::Foundation::BOOL, pInPropertyList : Void*, cbInPropertyListSize : UInt32, pOutParams : UInt8*) : UInt32
     {% if !flag?(:docs) %}
-    C.ResUtilSetPropertyTable(hkeyClusterKey, pPropertyTable, reserved, bAllowUnknownProperties, pInPropertyList, cbInPropertyListSize, pOutParams)
+    Win32cr::LibCBridge.call C.ResUtilSetPropertyTable(hkeyClusterKey, pPropertyTable, reserved, bAllowUnknownProperties, pInPropertyList, cbInPropertyListSize, pOutParams), "resutils.dll"
     {% end %}
   end
 
   def resUtilSetPropertyTableEx(hkeyClusterKey : Win32cr::System::Registry::HKEY, pPropertyTable : Win32cr::Networking::Clustering::RESUTIL_PROPERTY_ITEM*, reserved : Void*, bAllowUnknownProperties : Win32cr::Foundation::BOOL, pInPropertyList : Void*, cbInPropertyListSize : UInt32, bForceWrite : Win32cr::Foundation::BOOL, pOutParams : UInt8*) : UInt32
     {% if !flag?(:docs) %}
-    C.ResUtilSetPropertyTableEx(hkeyClusterKey, pPropertyTable, reserved, bAllowUnknownProperties, pInPropertyList, cbInPropertyListSize, bForceWrite, pOutParams)
+    Win32cr::LibCBridge.call C.ResUtilSetPropertyTableEx(hkeyClusterKey, pPropertyTable, reserved, bAllowUnknownProperties, pInPropertyList, cbInPropertyListSize, bForceWrite, pOutParams), "resutils.dll"
     {% end %}
   end
 
   def resUtilSetPropertyParameterBlock(hkeyClusterKey : Win32cr::System::Registry::HKEY, pPropertyTable : Win32cr::Networking::Clustering::RESUTIL_PROPERTY_ITEM*, reserved : Void*, pInParams : UInt8*, pInPropertyList : Void*, cbInPropertyListSize : UInt32, pOutParams : UInt8*) : UInt32
     {% if !flag?(:docs) %}
-    C.ResUtilSetPropertyParameterBlock(hkeyClusterKey, pPropertyTable, reserved, pInParams, pInPropertyList, cbInPropertyListSize, pOutParams)
+    Win32cr::LibCBridge.call C.ResUtilSetPropertyParameterBlock(hkeyClusterKey, pPropertyTable, reserved, pInParams, pInPropertyList, cbInPropertyListSize, pOutParams), "resutils.dll"
     {% end %}
   end
 
   def resUtilSetPropertyParameterBlockEx(hkeyClusterKey : Win32cr::System::Registry::HKEY, pPropertyTable : Win32cr::Networking::Clustering::RESUTIL_PROPERTY_ITEM*, reserved : Void*, pInParams : UInt8*, pInPropertyList : Void*, cbInPropertyListSize : UInt32, bForceWrite : Win32cr::Foundation::BOOL, pOutParams : UInt8*) : UInt32
     {% if !flag?(:docs) %}
-    C.ResUtilSetPropertyParameterBlockEx(hkeyClusterKey, pPropertyTable, reserved, pInParams, pInPropertyList, cbInPropertyListSize, bForceWrite, pOutParams)
+    Win32cr::LibCBridge.call C.ResUtilSetPropertyParameterBlockEx(hkeyClusterKey, pPropertyTable, reserved, pInParams, pInPropertyList, cbInPropertyListSize, bForceWrite, pOutParams), "resutils.dll"
     {% end %}
   end
 
   def resUtilSetUnknownProperties(hkeyClusterKey : Win32cr::System::Registry::HKEY, pPropertyTable : Win32cr::Networking::Clustering::RESUTIL_PROPERTY_ITEM*, pInPropertyList : Void*, cbInPropertyListSize : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.ResUtilSetUnknownProperties(hkeyClusterKey, pPropertyTable, pInPropertyList, cbInPropertyListSize)
+    Win32cr::LibCBridge.call C.ResUtilSetUnknownProperties(hkeyClusterKey, pPropertyTable, pInPropertyList, cbInPropertyListSize), "resutils.dll"
     {% end %}
   end
 
   def resUtilGetPropertiesToParameterBlock(hkeyClusterKey : Win32cr::System::Registry::HKEY, pPropertyTable : Win32cr::Networking::Clustering::RESUTIL_PROPERTY_ITEM*, pOutParams : UInt8*, bCheckForRequiredProperties : Win32cr::Foundation::BOOL, pszNameOfPropInError : Win32cr::Foundation::PWSTR*) : UInt32
     {% if !flag?(:docs) %}
-    C.ResUtilGetPropertiesToParameterBlock(hkeyClusterKey, pPropertyTable, pOutParams, bCheckForRequiredProperties, pszNameOfPropInError)
+    Win32cr::LibCBridge.call C.ResUtilGetPropertiesToParameterBlock(hkeyClusterKey, pPropertyTable, pOutParams, bCheckForRequiredProperties, pszNameOfPropInError), "resutils.dll"
     {% end %}
   end
 
   def resUtilPropertyListFromParameterBlock(pPropertyTable : Win32cr::Networking::Clustering::RESUTIL_PROPERTY_ITEM*, pOutPropertyList : Void*, pcbOutPropertyListSize : UInt32*, pInParams : UInt8*, pcbBytesReturned : UInt32*, pcbRequired : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.ResUtilPropertyListFromParameterBlock(pPropertyTable, pOutPropertyList, pcbOutPropertyListSize, pInParams, pcbBytesReturned, pcbRequired)
+    Win32cr::LibCBridge.call C.ResUtilPropertyListFromParameterBlock(pPropertyTable, pOutPropertyList, pcbOutPropertyListSize, pInParams, pcbBytesReturned, pcbRequired), "resutils.dll"
     {% end %}
   end
 
   def resUtilDupParameterBlock(pOutParams : UInt8*, pInParams : UInt8*, pPropertyTable : Win32cr::Networking::Clustering::RESUTIL_PROPERTY_ITEM*) : UInt32
     {% if !flag?(:docs) %}
-    C.ResUtilDupParameterBlock(pOutParams, pInParams, pPropertyTable)
+    Win32cr::LibCBridge.call C.ResUtilDupParameterBlock(pOutParams, pInParams, pPropertyTable), "resutils.dll"
     {% end %}
   end
 
   def resUtilFreeParameterBlock(pOutParams : UInt8*, pInParams : UInt8*, pPropertyTable : Win32cr::Networking::Clustering::RESUTIL_PROPERTY_ITEM*) : Void
     {% if !flag?(:docs) %}
-    C.ResUtilFreeParameterBlock(pOutParams, pInParams, pPropertyTable)
+    Win32cr::LibCBridge.call C.ResUtilFreeParameterBlock(pOutParams, pInParams, pPropertyTable), "resutils.dll"
     {% end %}
   end
 
   def resUtilAddUnknownProperties(hkeyClusterKey : Win32cr::System::Registry::HKEY, pPropertyTable : Win32cr::Networking::Clustering::RESUTIL_PROPERTY_ITEM*, pOutPropertyList : Void*, pcbOutPropertyListSize : UInt32, pcbBytesReturned : UInt32*, pcbRequired : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.ResUtilAddUnknownProperties(hkeyClusterKey, pPropertyTable, pOutPropertyList, pcbOutPropertyListSize, pcbBytesReturned, pcbRequired)
+    Win32cr::LibCBridge.call C.ResUtilAddUnknownProperties(hkeyClusterKey, pPropertyTable, pOutPropertyList, pcbOutPropertyListSize, pcbBytesReturned, pcbRequired), "resutils.dll"
     {% end %}
   end
 
   def resUtilSetPrivatePropertyList(hkeyClusterKey : Win32cr::System::Registry::HKEY, pInPropertyList : Void*, cbInPropertyListSize : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.ResUtilSetPrivatePropertyList(hkeyClusterKey, pInPropertyList, cbInPropertyListSize)
+    Win32cr::LibCBridge.call C.ResUtilSetPrivatePropertyList(hkeyClusterKey, pInPropertyList, cbInPropertyListSize), "resutils.dll"
     {% end %}
   end
 
   def resUtilVerifyPrivatePropertyList(pInPropertyList : Void*, cbInPropertyListSize : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.ResUtilVerifyPrivatePropertyList(pInPropertyList, cbInPropertyListSize)
+    Win32cr::LibCBridge.call C.ResUtilVerifyPrivatePropertyList(pInPropertyList, cbInPropertyListSize), "resutils.dll"
     {% end %}
   end
 
   def resUtilDupString(pszInString : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::PWSTR
     {% if !flag?(:docs) %}
-    C.ResUtilDupString(pszInString)
+    Win32cr::LibCBridge.call C.ResUtilDupString(pszInString), "resutils.dll"
     {% end %}
   end
 
   def resUtilGetBinaryValue(hkeyClusterKey : Win32cr::System::Registry::HKEY, pszValueName : Win32cr::Foundation::PWSTR, ppbOutValue : UInt8**, pcbOutValueSize : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.ResUtilGetBinaryValue(hkeyClusterKey, pszValueName, ppbOutValue, pcbOutValueSize)
+    Win32cr::LibCBridge.call C.ResUtilGetBinaryValue(hkeyClusterKey, pszValueName, ppbOutValue, pcbOutValueSize), "resutils.dll"
     {% end %}
   end
 
   def resUtilGetSzValue(hkeyClusterKey : Win32cr::System::Registry::HKEY, pszValueName : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::PWSTR
     {% if !flag?(:docs) %}
-    C.ResUtilGetSzValue(hkeyClusterKey, pszValueName)
+    Win32cr::LibCBridge.call C.ResUtilGetSzValue(hkeyClusterKey, pszValueName), "resutils.dll"
     {% end %}
   end
 
   def resUtilGetDwordValue(hkeyClusterKey : Win32cr::System::Registry::HKEY, pszValueName : Win32cr::Foundation::PWSTR, pdwOutValue : UInt32*, dwDefaultValue : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.ResUtilGetDwordValue(hkeyClusterKey, pszValueName, pdwOutValue, dwDefaultValue)
+    Win32cr::LibCBridge.call C.ResUtilGetDwordValue(hkeyClusterKey, pszValueName, pdwOutValue, dwDefaultValue), "resutils.dll"
     {% end %}
   end
 
   def resUtilGetQwordValue(hkeyClusterKey : Win32cr::System::Registry::HKEY, pszValueName : Win32cr::Foundation::PWSTR, pqwOutValue : UInt64*, qwDefaultValue : UInt64) : UInt32
     {% if !flag?(:docs) %}
-    C.ResUtilGetQwordValue(hkeyClusterKey, pszValueName, pqwOutValue, qwDefaultValue)
+    Win32cr::LibCBridge.call C.ResUtilGetQwordValue(hkeyClusterKey, pszValueName, pqwOutValue, qwDefaultValue), "resutils.dll"
     {% end %}
   end
 
   def resUtilSetBinaryValue(hkeyClusterKey : Win32cr::System::Registry::HKEY, pszValueName : Win32cr::Foundation::PWSTR, pbNewValue : UInt8*, cbNewValueSize : UInt32, ppbOutValue : UInt8**, pcbOutValueSize : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.ResUtilSetBinaryValue(hkeyClusterKey, pszValueName, pbNewValue, cbNewValueSize, ppbOutValue, pcbOutValueSize)
+    Win32cr::LibCBridge.call C.ResUtilSetBinaryValue(hkeyClusterKey, pszValueName, pbNewValue, cbNewValueSize, ppbOutValue, pcbOutValueSize), "resutils.dll"
     {% end %}
   end
 
   def resUtilSetSzValue(hkeyClusterKey : Win32cr::System::Registry::HKEY, pszValueName : Win32cr::Foundation::PWSTR, pszNewValue : Win32cr::Foundation::PWSTR, ppszOutString : Win32cr::Foundation::PWSTR*) : UInt32
     {% if !flag?(:docs) %}
-    C.ResUtilSetSzValue(hkeyClusterKey, pszValueName, pszNewValue, ppszOutString)
+    Win32cr::LibCBridge.call C.ResUtilSetSzValue(hkeyClusterKey, pszValueName, pszNewValue, ppszOutString), "resutils.dll"
     {% end %}
   end
 
   def resUtilSetExpandSzValue(hkeyClusterKey : Win32cr::System::Registry::HKEY, pszValueName : Win32cr::Foundation::PWSTR, pszNewValue : Win32cr::Foundation::PWSTR, ppszOutString : Win32cr::Foundation::PWSTR*) : UInt32
     {% if !flag?(:docs) %}
-    C.ResUtilSetExpandSzValue(hkeyClusterKey, pszValueName, pszNewValue, ppszOutString)
+    Win32cr::LibCBridge.call C.ResUtilSetExpandSzValue(hkeyClusterKey, pszValueName, pszNewValue, ppszOutString), "resutils.dll"
     {% end %}
   end
 
   def resUtilSetMultiSzValue(hkeyClusterKey : Win32cr::System::Registry::HKEY, pszValueName : Win32cr::Foundation::PWSTR, pszNewValue : Win32cr::Foundation::PWSTR, cbNewValueSize : UInt32, ppszOutValue : Win32cr::Foundation::PWSTR*, pcbOutValueSize : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.ResUtilSetMultiSzValue(hkeyClusterKey, pszValueName, pszNewValue, cbNewValueSize, ppszOutValue, pcbOutValueSize)
+    Win32cr::LibCBridge.call C.ResUtilSetMultiSzValue(hkeyClusterKey, pszValueName, pszNewValue, cbNewValueSize, ppszOutValue, pcbOutValueSize), "resutils.dll"
     {% end %}
   end
 
   def resUtilSetDwordValue(hkeyClusterKey : Win32cr::System::Registry::HKEY, pszValueName : Win32cr::Foundation::PWSTR, dwNewValue : UInt32, pdwOutValue : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.ResUtilSetDwordValue(hkeyClusterKey, pszValueName, dwNewValue, pdwOutValue)
+    Win32cr::LibCBridge.call C.ResUtilSetDwordValue(hkeyClusterKey, pszValueName, dwNewValue, pdwOutValue), "resutils.dll"
     {% end %}
   end
 
   def resUtilSetQwordValue(hkeyClusterKey : Win32cr::System::Registry::HKEY, pszValueName : Win32cr::Foundation::PWSTR, qwNewValue : UInt64, pqwOutValue : UInt64*) : UInt32
     {% if !flag?(:docs) %}
-    C.ResUtilSetQwordValue(hkeyClusterKey, pszValueName, qwNewValue, pqwOutValue)
+    Win32cr::LibCBridge.call C.ResUtilSetQwordValue(hkeyClusterKey, pszValueName, qwNewValue, pqwOutValue), "resutils.dll"
     {% end %}
   end
 
   def resUtilSetValueEx(hkeyClusterKey : Win32cr::System::Registry::HKEY, valueName : Win32cr::Foundation::PWSTR, valueType : UInt32, valueData : UInt8*, valueSize : UInt32, flags : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.ResUtilSetValueEx(hkeyClusterKey, valueName, valueType, valueData, valueSize, flags)
+    Win32cr::LibCBridge.call C.ResUtilSetValueEx(hkeyClusterKey, valueName, valueType, valueData, valueSize, flags), "resutils.dll"
     {% end %}
   end
 
   def resUtilGetBinaryProperty(ppbOutValue : UInt8**, pcbOutValueSize : UInt32*, pValueStruct : Win32cr::Networking::Clustering::CLUSPROP_BINARY*, pbOldValue : UInt8*, cbOldValueSize : UInt32, ppPropertyList : UInt8**, pcbPropertyListSize : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.ResUtilGetBinaryProperty(ppbOutValue, pcbOutValueSize, pValueStruct, pbOldValue, cbOldValueSize, ppPropertyList, pcbPropertyListSize)
+    Win32cr::LibCBridge.call C.ResUtilGetBinaryProperty(ppbOutValue, pcbOutValueSize, pValueStruct, pbOldValue, cbOldValueSize, ppPropertyList, pcbPropertyListSize), "resutils.dll"
     {% end %}
   end
 
   def resUtilGetSzProperty(ppszOutValue : Win32cr::Foundation::PWSTR*, pValueStruct : Win32cr::Networking::Clustering::CLUSPROP_SZ*, pszOldValue : Win32cr::Foundation::PWSTR, ppPropertyList : UInt8**, pcbPropertyListSize : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.ResUtilGetSzProperty(ppszOutValue, pValueStruct, pszOldValue, ppPropertyList, pcbPropertyListSize)
+    Win32cr::LibCBridge.call C.ResUtilGetSzProperty(ppszOutValue, pValueStruct, pszOldValue, ppPropertyList, pcbPropertyListSize), "resutils.dll"
     {% end %}
   end
 
   def resUtilGetMultiSzProperty(ppszOutValue : Win32cr::Foundation::PWSTR*, pcbOutValueSize : UInt32*, pValueStruct : Win32cr::Networking::Clustering::CLUSPROP_SZ*, pszOldValue : Win32cr::Foundation::PWSTR, cbOldValueSize : UInt32, ppPropertyList : UInt8**, pcbPropertyListSize : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.ResUtilGetMultiSzProperty(ppszOutValue, pcbOutValueSize, pValueStruct, pszOldValue, cbOldValueSize, ppPropertyList, pcbPropertyListSize)
+    Win32cr::LibCBridge.call C.ResUtilGetMultiSzProperty(ppszOutValue, pcbOutValueSize, pValueStruct, pszOldValue, cbOldValueSize, ppPropertyList, pcbPropertyListSize), "resutils.dll"
     {% end %}
   end
 
   def resUtilGetDwordProperty(pdwOutValue : UInt32*, pValueStruct : Win32cr::Networking::Clustering::CLUSPROP_DWORD*, dwOldValue : UInt32, dwMinimum : UInt32, dwMaximum : UInt32, ppPropertyList : UInt8**, pcbPropertyListSize : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.ResUtilGetDwordProperty(pdwOutValue, pValueStruct, dwOldValue, dwMinimum, dwMaximum, ppPropertyList, pcbPropertyListSize)
+    Win32cr::LibCBridge.call C.ResUtilGetDwordProperty(pdwOutValue, pValueStruct, dwOldValue, dwMinimum, dwMaximum, ppPropertyList, pcbPropertyListSize), "resutils.dll"
     {% end %}
   end
 
   def resUtilGetLongProperty(plOutValue : Int32*, pValueStruct : Win32cr::Networking::Clustering::CLUSPROP_LONG*, lOldValue : Int32, lMinimum : Int32, lMaximum : Int32, ppPropertyList : UInt8**, pcbPropertyListSize : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.ResUtilGetLongProperty(plOutValue, pValueStruct, lOldValue, lMinimum, lMaximum, ppPropertyList, pcbPropertyListSize)
+    Win32cr::LibCBridge.call C.ResUtilGetLongProperty(plOutValue, pValueStruct, lOldValue, lMinimum, lMaximum, ppPropertyList, pcbPropertyListSize), "resutils.dll"
     {% end %}
   end
 
   def resUtilGetFileTimeProperty(pftOutValue : Win32cr::Foundation::FILETIME*, pValueStruct : Win32cr::Networking::Clustering::CLUSPROP_FILETIME*, ftOldValue : Win32cr::Foundation::FILETIME, ftMinimum : Win32cr::Foundation::FILETIME, ftMaximum : Win32cr::Foundation::FILETIME, ppPropertyList : UInt8**, pcbPropertyListSize : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.ResUtilGetFileTimeProperty(pftOutValue, pValueStruct, ftOldValue, ftMinimum, ftMaximum, ppPropertyList, pcbPropertyListSize)
+    Win32cr::LibCBridge.call C.ResUtilGetFileTimeProperty(pftOutValue, pValueStruct, ftOldValue, ftMinimum, ftMaximum, ppPropertyList, pcbPropertyListSize), "resutils.dll"
     {% end %}
   end
 
   def resUtilGetEnvironmentWithNetName(hResource : Win32cr::Networking::Clustering::HRESOURCE) : Void*
     {% if !flag?(:docs) %}
-    C.ResUtilGetEnvironmentWithNetName(hResource)
+    Win32cr::LibCBridge.call C.ResUtilGetEnvironmentWithNetName(hResource), "resutils.dll"
     {% end %}
   end
 
   def resUtilFreeEnvironment(lpEnvironment : Void*) : UInt32
     {% if !flag?(:docs) %}
-    C.ResUtilFreeEnvironment(lpEnvironment)
+    Win32cr::LibCBridge.call C.ResUtilFreeEnvironment(lpEnvironment), "resutils.dll"
     {% end %}
   end
 
   def resUtilExpandEnvironmentStrings(pszSrc : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::PWSTR
     {% if !flag?(:docs) %}
-    C.ResUtilExpandEnvironmentStrings(pszSrc)
+    Win32cr::LibCBridge.call C.ResUtilExpandEnvironmentStrings(pszSrc), "resutils.dll"
     {% end %}
   end
 
   def resUtilSetResourceServiceEnvironment(pszServiceName : Win32cr::Foundation::PWSTR, hResource : Win32cr::Networking::Clustering::HRESOURCE, pfnLogEvent : Win32cr::Networking::Clustering::PLOG_EVENT_ROUTINE, hResourceHandle : LibC::IntPtrT) : UInt32
     {% if !flag?(:docs) %}
-    C.ResUtilSetResourceServiceEnvironment(pszServiceName, hResource, pfnLogEvent, hResourceHandle)
+    Win32cr::LibCBridge.call C.ResUtilSetResourceServiceEnvironment(pszServiceName, hResource, pfnLogEvent, hResourceHandle), "resutils.dll"
     {% end %}
   end
 
   def resUtilRemoveResourceServiceEnvironment(pszServiceName : Win32cr::Foundation::PWSTR, pfnLogEvent : Win32cr::Networking::Clustering::PLOG_EVENT_ROUTINE, hResourceHandle : LibC::IntPtrT) : UInt32
     {% if !flag?(:docs) %}
-    C.ResUtilRemoveResourceServiceEnvironment(pszServiceName, pfnLogEvent, hResourceHandle)
+    Win32cr::LibCBridge.call C.ResUtilRemoveResourceServiceEnvironment(pszServiceName, pfnLogEvent, hResourceHandle), "resutils.dll"
     {% end %}
   end
 
   def resUtilSetResourceServiceStartParameters(pszServiceName : Win32cr::Foundation::PWSTR, schSCMHandle : Win32cr::System::Services::SC_HANDLE, phService : Win32cr::System::Services::SC_HANDLE*, pfnLogEvent : Win32cr::Networking::Clustering::PLOG_EVENT_ROUTINE, hResourceHandle : LibC::IntPtrT) : UInt32
     {% if !flag?(:docs) %}
-    C.ResUtilSetResourceServiceStartParameters(pszServiceName, schSCMHandle, phService, pfnLogEvent, hResourceHandle)
+    Win32cr::LibCBridge.call C.ResUtilSetResourceServiceStartParameters(pszServiceName, schSCMHandle, phService, pfnLogEvent, hResourceHandle), "resutils.dll"
     {% end %}
   end
 
   def resUtilFindSzProperty(pPropertyList : Void*, cbPropertyListSize : UInt32, pszPropertyName : Win32cr::Foundation::PWSTR, pszPropertyValue : Win32cr::Foundation::PWSTR*) : UInt32
     {% if !flag?(:docs) %}
-    C.ResUtilFindSzProperty(pPropertyList, cbPropertyListSize, pszPropertyName, pszPropertyValue)
+    Win32cr::LibCBridge.call C.ResUtilFindSzProperty(pPropertyList, cbPropertyListSize, pszPropertyName, pszPropertyValue), "resutils.dll"
     {% end %}
   end
 
   def resUtilFindExpandSzProperty(pPropertyList : Void*, cbPropertyListSize : UInt32, pszPropertyName : Win32cr::Foundation::PWSTR, pszPropertyValue : Win32cr::Foundation::PWSTR*) : UInt32
     {% if !flag?(:docs) %}
-    C.ResUtilFindExpandSzProperty(pPropertyList, cbPropertyListSize, pszPropertyName, pszPropertyValue)
+    Win32cr::LibCBridge.call C.ResUtilFindExpandSzProperty(pPropertyList, cbPropertyListSize, pszPropertyName, pszPropertyValue), "resutils.dll"
     {% end %}
   end
 
   def resUtilFindExpandedSzProperty(pPropertyList : Void*, cbPropertyListSize : UInt32, pszPropertyName : Win32cr::Foundation::PWSTR, pszPropertyValue : Win32cr::Foundation::PWSTR*) : UInt32
     {% if !flag?(:docs) %}
-    C.ResUtilFindExpandedSzProperty(pPropertyList, cbPropertyListSize, pszPropertyName, pszPropertyValue)
+    Win32cr::LibCBridge.call C.ResUtilFindExpandedSzProperty(pPropertyList, cbPropertyListSize, pszPropertyName, pszPropertyValue), "resutils.dll"
     {% end %}
   end
 
   def resUtilFindDwordProperty(pPropertyList : Void*, cbPropertyListSize : UInt32, pszPropertyName : Win32cr::Foundation::PWSTR, pdwPropertyValue : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.ResUtilFindDwordProperty(pPropertyList, cbPropertyListSize, pszPropertyName, pdwPropertyValue)
+    Win32cr::LibCBridge.call C.ResUtilFindDwordProperty(pPropertyList, cbPropertyListSize, pszPropertyName, pdwPropertyValue), "resutils.dll"
     {% end %}
   end
 
   def resUtilFindBinaryProperty(pPropertyList : Void*, cbPropertyListSize : UInt32, pszPropertyName : Win32cr::Foundation::PWSTR, pbPropertyValue : UInt8**, pcbPropertyValueSize : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.ResUtilFindBinaryProperty(pPropertyList, cbPropertyListSize, pszPropertyName, pbPropertyValue, pcbPropertyValueSize)
+    Win32cr::LibCBridge.call C.ResUtilFindBinaryProperty(pPropertyList, cbPropertyListSize, pszPropertyName, pbPropertyValue, pcbPropertyValueSize), "resutils.dll"
     {% end %}
   end
 
   def resUtilFindMultiSzProperty(pPropertyList : Void*, cbPropertyListSize : UInt32, pszPropertyName : Win32cr::Foundation::PWSTR, pszPropertyValue : Win32cr::Foundation::PWSTR*, pcbPropertyValueSize : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.ResUtilFindMultiSzProperty(pPropertyList, cbPropertyListSize, pszPropertyName, pszPropertyValue, pcbPropertyValueSize)
+    Win32cr::LibCBridge.call C.ResUtilFindMultiSzProperty(pPropertyList, cbPropertyListSize, pszPropertyName, pszPropertyValue, pcbPropertyValueSize), "resutils.dll"
     {% end %}
   end
 
   def resUtilFindLongProperty(pPropertyList : Void*, cbPropertyListSize : UInt32, pszPropertyName : Win32cr::Foundation::PWSTR, plPropertyValue : Int32*) : UInt32
     {% if !flag?(:docs) %}
-    C.ResUtilFindLongProperty(pPropertyList, cbPropertyListSize, pszPropertyName, plPropertyValue)
+    Win32cr::LibCBridge.call C.ResUtilFindLongProperty(pPropertyList, cbPropertyListSize, pszPropertyName, plPropertyValue), "resutils.dll"
     {% end %}
   end
 
   def resUtilFindULargeIntegerProperty(pPropertyList : Void*, cbPropertyListSize : UInt32, pszPropertyName : Win32cr::Foundation::PWSTR, plPropertyValue : UInt64*) : UInt32
     {% if !flag?(:docs) %}
-    C.ResUtilFindULargeIntegerProperty(pPropertyList, cbPropertyListSize, pszPropertyName, plPropertyValue)
+    Win32cr::LibCBridge.call C.ResUtilFindULargeIntegerProperty(pPropertyList, cbPropertyListSize, pszPropertyName, plPropertyValue), "resutils.dll"
     {% end %}
   end
 
   def resUtilFindFileTimeProperty(pPropertyList : Void*, cbPropertyListSize : UInt32, pszPropertyName : Win32cr::Foundation::PWSTR, pftPropertyValue : Win32cr::Foundation::FILETIME*) : UInt32
     {% if !flag?(:docs) %}
-    C.ResUtilFindFileTimeProperty(pPropertyList, cbPropertyListSize, pszPropertyName, pftPropertyValue)
+    Win32cr::LibCBridge.call C.ResUtilFindFileTimeProperty(pPropertyList, cbPropertyListSize, pszPropertyName, pftPropertyValue), "resutils.dll"
     {% end %}
   end
 
   def clusWorkerCreate(lpWorker : Win32cr::Networking::Clustering::CLUS_WORKER*, lpStartAddress : Win32cr::Networking::Clustering::PWORKER_START_ROUTINE, lpParameter : Void*) : UInt32
     {% if !flag?(:docs) %}
-    C.ClusWorkerCreate(lpWorker, lpStartAddress, lpParameter)
+    Win32cr::LibCBridge.call C.ClusWorkerCreate(lpWorker, lpStartAddress, lpParameter), "resutils.dll"
     {% end %}
   end
 
   def clusWorkerCheckTerminate(lpWorker : Win32cr::Networking::Clustering::CLUS_WORKER*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.ClusWorkerCheckTerminate(lpWorker)
+    Win32cr::LibCBridge.call C.ClusWorkerCheckTerminate(lpWorker), "resutils.dll"
     {% end %}
   end
 
   def clusWorkerTerminate(lpWorker : Win32cr::Networking::Clustering::CLUS_WORKER*) : Void
     {% if !flag?(:docs) %}
-    C.ClusWorkerTerminate(lpWorker)
+    Win32cr::LibCBridge.call C.ClusWorkerTerminate(lpWorker), "resutils.dll"
     {% end %}
   end
 
   def clusWorkerTerminateEx(clus_worker : Win32cr::Networking::Clustering::CLUS_WORKER*, timeout_in_milliseconds : UInt32, wait_only : Win32cr::Foundation::BOOL) : UInt32
     {% if !flag?(:docs) %}
-    C.ClusWorkerTerminateEx(clus_worker, timeout_in_milliseconds, wait_only)
+    Win32cr::LibCBridge.call C.ClusWorkerTerminateEx(clus_worker, timeout_in_milliseconds, wait_only), "resutils.dll"
     {% end %}
   end
 
   def clusWorkersTerminate(clus_workers : Win32cr::Networking::Clustering::CLUS_WORKER**, clus_workers_count : LibC::UIntPtrT, timeout_in_milliseconds : UInt32, wait_only : Win32cr::Foundation::BOOL) : UInt32
     {% if !flag?(:docs) %}
-    C.ClusWorkersTerminate(clus_workers, clus_workers_count, timeout_in_milliseconds, wait_only)
+    Win32cr::LibCBridge.call C.ClusWorkersTerminate(clus_workers, clus_workers_count, timeout_in_milliseconds, wait_only), "resutils.dll"
     {% end %}
   end
 
   def resUtilResourcesEqual(hSelf : Win32cr::Networking::Clustering::HRESOURCE, hResource : Win32cr::Networking::Clustering::HRESOURCE) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.ResUtilResourcesEqual(hSelf, hResource)
+    Win32cr::LibCBridge.call C.ResUtilResourcesEqual(hSelf, hResource), "resutils.dll"
     {% end %}
   end
 
   def resUtilResourceTypesEqual(lpszResourceTypeName : Win32cr::Foundation::PWSTR, hResource : Win32cr::Networking::Clustering::HRESOURCE) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.ResUtilResourceTypesEqual(lpszResourceTypeName, hResource)
+    Win32cr::LibCBridge.call C.ResUtilResourceTypesEqual(lpszResourceTypeName, hResource), "resutils.dll"
     {% end %}
   end
 
   def resUtilIsResourceClassEqual(prci : Win32cr::Networking::Clustering::CLUS_RESOURCE_CLASS_INFO*, hResource : Win32cr::Networking::Clustering::HRESOURCE) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.ResUtilIsResourceClassEqual(prci, hResource)
+    Win32cr::LibCBridge.call C.ResUtilIsResourceClassEqual(prci, hResource), "resutils.dll"
     {% end %}
   end
 
   def resUtilEnumResources(hSelf : Win32cr::Networking::Clustering::HRESOURCE, lpszResTypeName : Win32cr::Foundation::PWSTR, pResCallBack : Win32cr::Networking::Clustering::LPRESOURCE_CALLBACK, pParameter : Void*) : UInt32
     {% if !flag?(:docs) %}
-    C.ResUtilEnumResources(hSelf, lpszResTypeName, pResCallBack, pParameter)
+    Win32cr::LibCBridge.call C.ResUtilEnumResources(hSelf, lpszResTypeName, pResCallBack, pParameter), "resutils.dll"
     {% end %}
   end
 
   def resUtilEnumResourcesEx(hCluster : Win32cr::Networking::Clustering::HCLUSTER, hSelf : Win32cr::Networking::Clustering::HRESOURCE, lpszResTypeName : Win32cr::Foundation::PWSTR, pResCallBack : Win32cr::Networking::Clustering::LPRESOURCE_CALLBACK_EX, pParameter : Void*) : UInt32
     {% if !flag?(:docs) %}
-    C.ResUtilEnumResourcesEx(hCluster, hSelf, lpszResTypeName, pResCallBack, pParameter)
+    Win32cr::LibCBridge.call C.ResUtilEnumResourcesEx(hCluster, hSelf, lpszResTypeName, pResCallBack, pParameter), "resutils.dll"
     {% end %}
   end
 
   def resUtilGetResourceDependency(hSelf : Win32cr::Foundation::HANDLE, lpszResourceType : Win32cr::Foundation::PWSTR) : Win32cr::Networking::Clustering::HRESOURCE
     {% if !flag?(:docs) %}
-    C.ResUtilGetResourceDependency(hSelf, lpszResourceType)
+    Win32cr::LibCBridge.call C.ResUtilGetResourceDependency(hSelf, lpszResourceType), "resutils.dll"
     {% end %}
   end
 
   def resUtilGetResourceDependencyByName(hCluster : Win32cr::Networking::Clustering::HCLUSTER, hSelf : Win32cr::Foundation::HANDLE, lpszResourceType : Win32cr::Foundation::PWSTR, bRecurse : Win32cr::Foundation::BOOL) : Win32cr::Networking::Clustering::HRESOURCE
     {% if !flag?(:docs) %}
-    C.ResUtilGetResourceDependencyByName(hCluster, hSelf, lpszResourceType, bRecurse)
+    Win32cr::LibCBridge.call C.ResUtilGetResourceDependencyByName(hCluster, hSelf, lpszResourceType, bRecurse), "resutils.dll"
     {% end %}
   end
 
   def resUtilGetResourceDependencyByClass(hCluster : Win32cr::Networking::Clustering::HCLUSTER, hSelf : Win32cr::Foundation::HANDLE, prci : Win32cr::Networking::Clustering::CLUS_RESOURCE_CLASS_INFO*, bRecurse : Win32cr::Foundation::BOOL) : Win32cr::Networking::Clustering::HRESOURCE
     {% if !flag?(:docs) %}
-    C.ResUtilGetResourceDependencyByClass(hCluster, hSelf, prci, bRecurse)
+    Win32cr::LibCBridge.call C.ResUtilGetResourceDependencyByClass(hCluster, hSelf, prci, bRecurse), "resutils.dll"
     {% end %}
   end
 
   def resUtilGetResourceNameDependency(lpszResourceName : Win32cr::Foundation::PWSTR, lpszResourceType : Win32cr::Foundation::PWSTR) : Win32cr::Networking::Clustering::HRESOURCE
     {% if !flag?(:docs) %}
-    C.ResUtilGetResourceNameDependency(lpszResourceName, lpszResourceType)
+    Win32cr::LibCBridge.call C.ResUtilGetResourceNameDependency(lpszResourceName, lpszResourceType), "resutils.dll"
     {% end %}
   end
 
   def resUtilGetResourceDependentIPAddressProps(hResource : Win32cr::Networking::Clustering::HRESOURCE, pszAddress : Win32cr::Foundation::PWSTR, pcchAddress : UInt32*, pszSubnetMask : Win32cr::Foundation::PWSTR, pcchSubnetMask : UInt32*, pszNetwork : Win32cr::Foundation::PWSTR, pcchNetwork : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.ResUtilGetResourceDependentIPAddressProps(hResource, pszAddress, pcchAddress, pszSubnetMask, pcchSubnetMask, pszNetwork, pcchNetwork)
+    Win32cr::LibCBridge.call C.ResUtilGetResourceDependentIPAddressProps(hResource, pszAddress, pcchAddress, pszSubnetMask, pcchSubnetMask, pszNetwork, pcchNetwork), "resutils.dll"
     {% end %}
   end
 
   def resUtilFindDependentDiskResourceDriveLetter(hCluster : Win32cr::Networking::Clustering::HCLUSTER, hResource : Win32cr::Networking::Clustering::HRESOURCE, pszDriveLetter : Win32cr::Foundation::PWSTR, pcchDriveLetter : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.ResUtilFindDependentDiskResourceDriveLetter(hCluster, hResource, pszDriveLetter, pcchDriveLetter)
+    Win32cr::LibCBridge.call C.ResUtilFindDependentDiskResourceDriveLetter(hCluster, hResource, pszDriveLetter, pcchDriveLetter), "resutils.dll"
     {% end %}
   end
 
   def resUtilTerminateServiceProcessFromResDll(dwServicePid : UInt32, bOffline : Win32cr::Foundation::BOOL, pdwResourceState : UInt32*, pfnLogEvent : Win32cr::Networking::Clustering::PLOG_EVENT_ROUTINE, hResourceHandle : LibC::IntPtrT) : UInt32
     {% if !flag?(:docs) %}
-    C.ResUtilTerminateServiceProcessFromResDll(dwServicePid, bOffline, pdwResourceState, pfnLogEvent, hResourceHandle)
+    Win32cr::LibCBridge.call C.ResUtilTerminateServiceProcessFromResDll(dwServicePid, bOffline, pdwResourceState, pfnLogEvent, hResourceHandle), "resutils.dll"
     {% end %}
   end
 
   def resUtilGetPropertyFormats(pPropertyTable : Win32cr::Networking::Clustering::RESUTIL_PROPERTY_ITEM*, pOutPropertyFormatList : Void*, cbPropertyFormatListSize : UInt32, pcbBytesReturned : UInt32*, pcbRequired : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.ResUtilGetPropertyFormats(pPropertyTable, pOutPropertyFormatList, cbPropertyFormatListSize, pcbBytesReturned, pcbRequired)
+    Win32cr::LibCBridge.call C.ResUtilGetPropertyFormats(pPropertyTable, pOutPropertyFormatList, cbPropertyFormatListSize, pcbBytesReturned, pcbRequired), "resutils.dll"
     {% end %}
   end
 
   def resUtilGetCoreClusterResources(hCluster : Win32cr::Networking::Clustering::HCLUSTER, phClusterNameResource : Win32cr::Networking::Clustering::HRESOURCE*, phClusterIPAddressResource : Win32cr::Networking::Clustering::HRESOURCE*, phClusterQuorumResource : Win32cr::Networking::Clustering::HRESOURCE*) : UInt32
     {% if !flag?(:docs) %}
-    C.ResUtilGetCoreClusterResources(hCluster, phClusterNameResource, phClusterIPAddressResource, phClusterQuorumResource)
+    Win32cr::LibCBridge.call C.ResUtilGetCoreClusterResources(hCluster, phClusterNameResource, phClusterIPAddressResource, phClusterQuorumResource), "resutils.dll"
     {% end %}
   end
 
   def resUtilGetResourceName(hResource : Win32cr::Networking::Clustering::HRESOURCE, pszResourceName : Win32cr::Foundation::PWSTR, pcchResourceNameInOut : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.ResUtilGetResourceName(hResource, pszResourceName, pcchResourceNameInOut)
+    Win32cr::LibCBridge.call C.ResUtilGetResourceName(hResource, pszResourceName, pcchResourceNameInOut), "resutils.dll"
     {% end %}
   end
 
   def resUtilGetClusterRoleState(hCluster : Win32cr::Networking::Clustering::HCLUSTER, eClusterRole : Win32cr::Networking::Clustering::CLUSTER_ROLE) : Win32cr::Networking::Clustering::CLUSTER_ROLE_STATE
     {% if !flag?(:docs) %}
-    C.ResUtilGetClusterRoleState(hCluster, eClusterRole)
+    Win32cr::LibCBridge.call C.ResUtilGetClusterRoleState(hCluster, eClusterRole), "resutils.dll"
     {% end %}
   end
 
   def clusterIsPathOnSharedVolume(lpszPathName : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.ClusterIsPathOnSharedVolume(lpszPathName)
+    Win32cr::LibCBridge.call C.ClusterIsPathOnSharedVolume(lpszPathName), "resutils.dll"
     {% end %}
   end
 
   def clusterGetVolumePathName(lpszFileName : Win32cr::Foundation::PWSTR, lpszVolumePathName : Win32cr::Foundation::PWSTR, cchBufferLength : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.ClusterGetVolumePathName(lpszFileName, lpszVolumePathName, cchBufferLength)
+    Win32cr::LibCBridge.call C.ClusterGetVolumePathName(lpszFileName, lpszVolumePathName, cchBufferLength), "resutils.dll"
     {% end %}
   end
 
   def clusterGetVolumeNameForVolumeMountPoint(lpszVolumeMountPoint : Win32cr::Foundation::PWSTR, lpszVolumeName : Win32cr::Foundation::PWSTR, cchBufferLength : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.ClusterGetVolumeNameForVolumeMountPoint(lpszVolumeMountPoint, lpszVolumeName, cchBufferLength)
+    Win32cr::LibCBridge.call C.ClusterGetVolumeNameForVolumeMountPoint(lpszVolumeMountPoint, lpszVolumeName, cchBufferLength), "resutils.dll"
     {% end %}
   end
 
   def clusterPrepareSharedVolumeForBackup(lpszFileName : Win32cr::Foundation::PWSTR, lpszVolumePathName : Win32cr::Foundation::PWSTR, lpcchVolumePathName : UInt32*, lpszVolumeName : Win32cr::Foundation::PWSTR, lpcchVolumeName : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.ClusterPrepareSharedVolumeForBackup(lpszFileName, lpszVolumePathName, lpcchVolumePathName, lpszVolumeName, lpcchVolumeName)
+    Win32cr::LibCBridge.call C.ClusterPrepareSharedVolumeForBackup(lpszFileName, lpszVolumePathName, lpcchVolumePathName, lpszVolumeName, lpcchVolumeName), "resutils.dll"
     {% end %}
   end
 
   def clusterClearBackupStateForSharedVolume(lpszVolumePathName : Win32cr::Foundation::PWSTR) : UInt32
     {% if !flag?(:docs) %}
-    C.ClusterClearBackupStateForSharedVolume(lpszVolumePathName)
+    Win32cr::LibCBridge.call C.ClusterClearBackupStateForSharedVolume(lpszVolumePathName), "resutils.dll"
     {% end %}
   end
 
   def resUtilSetResourceServiceStartParametersEx(pszServiceName : Win32cr::Foundation::PWSTR, schSCMHandle : Win32cr::System::Services::SC_HANDLE, phService : Win32cr::System::Services::SC_HANDLE*, dwDesiredAccess : UInt32, pfnLogEvent : Win32cr::Networking::Clustering::PLOG_EVENT_ROUTINE, hResourceHandle : LibC::IntPtrT) : UInt32
     {% if !flag?(:docs) %}
-    C.ResUtilSetResourceServiceStartParametersEx(pszServiceName, schSCMHandle, phService, dwDesiredAccess, pfnLogEvent, hResourceHandle)
+    Win32cr::LibCBridge.call C.ResUtilSetResourceServiceStartParametersEx(pszServiceName, schSCMHandle, phService, dwDesiredAccess, pfnLogEvent, hResourceHandle), "resutils.dll"
     {% end %}
   end
 
   def resUtilEnumResourcesEx2(hCluster : Win32cr::Networking::Clustering::HCLUSTER, hSelf : Win32cr::Networking::Clustering::HRESOURCE, lpszResTypeName : Win32cr::Foundation::PWSTR, pResCallBack : Win32cr::Networking::Clustering::LPRESOURCE_CALLBACK_EX, pParameter : Void*, dwDesiredAccess : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.ResUtilEnumResourcesEx2(hCluster, hSelf, lpszResTypeName, pResCallBack, pParameter, dwDesiredAccess)
+    Win32cr::LibCBridge.call C.ResUtilEnumResourcesEx2(hCluster, hSelf, lpszResTypeName, pResCallBack, pParameter, dwDesiredAccess), "resutils.dll"
     {% end %}
   end
 
   def resUtilGetResourceDependencyEx(hSelf : Win32cr::Foundation::HANDLE, lpszResourceType : Win32cr::Foundation::PWSTR, dwDesiredAccess : UInt32) : Win32cr::Networking::Clustering::HRESOURCE
     {% if !flag?(:docs) %}
-    C.ResUtilGetResourceDependencyEx(hSelf, lpszResourceType, dwDesiredAccess)
+    Win32cr::LibCBridge.call C.ResUtilGetResourceDependencyEx(hSelf, lpszResourceType, dwDesiredAccess), "resutils.dll"
     {% end %}
   end
 
   def resUtilGetResourceDependencyByNameEx(hCluster : Win32cr::Networking::Clustering::HCLUSTER, hSelf : Win32cr::Foundation::HANDLE, lpszResourceType : Win32cr::Foundation::PWSTR, bRecurse : Win32cr::Foundation::BOOL, dwDesiredAccess : UInt32) : Win32cr::Networking::Clustering::HRESOURCE
     {% if !flag?(:docs) %}
-    C.ResUtilGetResourceDependencyByNameEx(hCluster, hSelf, lpszResourceType, bRecurse, dwDesiredAccess)
+    Win32cr::LibCBridge.call C.ResUtilGetResourceDependencyByNameEx(hCluster, hSelf, lpszResourceType, bRecurse, dwDesiredAccess), "resutils.dll"
     {% end %}
   end
 
   def resUtilGetResourceDependencyByClassEx(hCluster : Win32cr::Networking::Clustering::HCLUSTER, hSelf : Win32cr::Foundation::HANDLE, prci : Win32cr::Networking::Clustering::CLUS_RESOURCE_CLASS_INFO*, bRecurse : Win32cr::Foundation::BOOL, dwDesiredAccess : UInt32) : Win32cr::Networking::Clustering::HRESOURCE
     {% if !flag?(:docs) %}
-    C.ResUtilGetResourceDependencyByClassEx(hCluster, hSelf, prci, bRecurse, dwDesiredAccess)
+    Win32cr::LibCBridge.call C.ResUtilGetResourceDependencyByClassEx(hCluster, hSelf, prci, bRecurse, dwDesiredAccess), "resutils.dll"
     {% end %}
   end
 
   def resUtilGetResourceNameDependencyEx(lpszResourceName : Win32cr::Foundation::PWSTR, lpszResourceType : Win32cr::Foundation::PWSTR, dwDesiredAccess : UInt32) : Win32cr::Networking::Clustering::HRESOURCE
     {% if !flag?(:docs) %}
-    C.ResUtilGetResourceNameDependencyEx(lpszResourceName, lpszResourceType, dwDesiredAccess)
+    Win32cr::LibCBridge.call C.ResUtilGetResourceNameDependencyEx(lpszResourceName, lpszResourceType, dwDesiredAccess), "resutils.dll"
     {% end %}
   end
 
   def resUtilGetCoreClusterResourcesEx(hClusterIn : Win32cr::Networking::Clustering::HCLUSTER, phClusterNameResourceOut : Win32cr::Networking::Clustering::HRESOURCE*, phClusterQuorumResourceOut : Win32cr::Networking::Clustering::HRESOURCE*, dwDesiredAccess : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.ResUtilGetCoreClusterResourcesEx(hClusterIn, phClusterNameResourceOut, phClusterQuorumResourceOut, dwDesiredAccess)
+    Win32cr::LibCBridge.call C.ResUtilGetCoreClusterResourcesEx(hClusterIn, phClusterNameResourceOut, phClusterQuorumResourceOut, dwDesiredAccess), "resutils.dll"
     {% end %}
   end
 
   def openClusterCryptProvider(lpszResource : Win32cr::Foundation::PWSTR, lpszProvider : Int8*, dwType : UInt32, dwFlags : UInt32) : Win32cr::Networking::Clustering::HCLUSCRYPTPROVIDER
     {% if !flag?(:docs) %}
-    C.OpenClusterCryptProvider(lpszResource, lpszProvider, dwType, dwFlags)
+    Win32cr::LibCBridge.call C.OpenClusterCryptProvider(lpszResource, lpszProvider, dwType, dwFlags), "resutils.dll"
     {% end %}
   end
 
   def openClusterCryptProviderEx(lpszResource : Win32cr::Foundation::PWSTR, lpszKeyname : Win32cr::Foundation::PWSTR, lpszProvider : Int8*, dwType : UInt32, dwFlags : UInt32) : Win32cr::Networking::Clustering::HCLUSCRYPTPROVIDER
     {% if !flag?(:docs) %}
-    C.OpenClusterCryptProviderEx(lpszResource, lpszKeyname, lpszProvider, dwType, dwFlags)
+    Win32cr::LibCBridge.call C.OpenClusterCryptProviderEx(lpszResource, lpszKeyname, lpszProvider, dwType, dwFlags), "resutils.dll"
     {% end %}
   end
 
   def closeClusterCryptProvider(hClusCryptProvider : Win32cr::Networking::Clustering::HCLUSCRYPTPROVIDER) : UInt32
     {% if !flag?(:docs) %}
-    C.CloseClusterCryptProvider(hClusCryptProvider)
+    Win32cr::LibCBridge.call C.CloseClusterCryptProvider(hClusCryptProvider), "resutils.dll"
     {% end %}
   end
 
   def clusterEncrypt(hClusCryptProvider : Win32cr::Networking::Clustering::HCLUSCRYPTPROVIDER, pData : UInt8*, cbData : UInt32, ppData : UInt8**, pcbData : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.ClusterEncrypt(hClusCryptProvider, pData, cbData, ppData, pcbData)
+    Win32cr::LibCBridge.call C.ClusterEncrypt(hClusCryptProvider, pData, cbData, ppData, pcbData), "resutils.dll"
     {% end %}
   end
 
   def clusterDecrypt(hClusCryptProvider : Win32cr::Networking::Clustering::HCLUSCRYPTPROVIDER, pCryptInput : UInt8*, cbCryptInput : UInt32, ppCryptOutput : UInt8**, pcbCryptOutput : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.ClusterDecrypt(hClusCryptProvider, pCryptInput, cbCryptInput, ppCryptOutput, pcbCryptOutput)
+    Win32cr::LibCBridge.call C.ClusterDecrypt(hClusCryptProvider, pCryptInput, cbCryptInput, ppCryptOutput, pcbCryptOutput), "resutils.dll"
     {% end %}
   end
 
   def freeClusterCrypt(pCryptInfo : Void*) : UInt32
     {% if !flag?(:docs) %}
-    C.FreeClusterCrypt(pCryptInfo)
+    Win32cr::LibCBridge.call C.FreeClusterCrypt(pCryptInfo), "resutils.dll"
     {% end %}
   end
 
   def resUtilVerifyShutdownSafe(flags : UInt32, reason : UInt32, pResult : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.ResUtilVerifyShutdownSafe(flags, reason, pResult)
+    Win32cr::LibCBridge.call C.ResUtilVerifyShutdownSafe(flags, reason, pResult), "resutils.dll"
     {% end %}
   end
 
   def resUtilPaxosComparer(left : Win32cr::Networking::Clustering::PaxosTagCStruct*, right : Win32cr::Networking::Clustering::PaxosTagCStruct*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.ResUtilPaxosComparer(left, right)
+    Win32cr::LibCBridge.call C.ResUtilPaxosComparer(left, right), "resutils.dll"
     {% end %}
   end
 
   def resUtilLeftPaxosIsLessThanRight(left : Win32cr::Networking::Clustering::PaxosTagCStruct*, right : Win32cr::Networking::Clustering::PaxosTagCStruct*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.ResUtilLeftPaxosIsLessThanRight(left, right)
+    Win32cr::LibCBridge.call C.ResUtilLeftPaxosIsLessThanRight(left, right), "resutils.dll"
     {% end %}
   end
 
   def resUtilsDeleteKeyTree(key : Win32cr::System::Registry::HKEY, keyName : Win32cr::Foundation::PWSTR, treatNoKeyAsError : Win32cr::Foundation::BOOL) : UInt32
     {% if !flag?(:docs) %}
-    C.ResUtilsDeleteKeyTree(key, keyName, treatNoKeyAsError)
+    Win32cr::LibCBridge.call C.ResUtilsDeleteKeyTree(key, keyName, treatNoKeyAsError), "resutils.dll"
     {% end %}
   end
 
   def resUtilGroupsEqual(hSelf : Win32cr::Networking::Clustering::HGROUP, hGroup : Win32cr::Networking::Clustering::HGROUP, pEqual : Win32cr::Foundation::BOOL*) : UInt32
     {% if !flag?(:docs) %}
-    C.ResUtilGroupsEqual(hSelf, hGroup, pEqual)
+    Win32cr::LibCBridge.call C.ResUtilGroupsEqual(hSelf, hGroup, pEqual), "resutils.dll"
     {% end %}
   end
 
   def resUtilEnumGroups(hCluster : Win32cr::Networking::Clustering::HCLUSTER, hSelf : Win32cr::Networking::Clustering::HGROUP, pResCallBack : Win32cr::Networking::Clustering::LPGROUP_CALLBACK_EX, pParameter : Void*) : UInt32
     {% if !flag?(:docs) %}
-    C.ResUtilEnumGroups(hCluster, hSelf, pResCallBack, pParameter)
+    Win32cr::LibCBridge.call C.ResUtilEnumGroups(hCluster, hSelf, pResCallBack, pParameter), "resutils.dll"
     {% end %}
   end
 
   def resUtilEnumGroupsEx(hCluster : Win32cr::Networking::Clustering::HCLUSTER, hSelf : Win32cr::Networking::Clustering::HGROUP, groupType : Win32cr::Networking::Clustering::CLUSGROUP_TYPE, pResCallBack : Win32cr::Networking::Clustering::LPGROUP_CALLBACK_EX, pParameter : Void*) : UInt32
     {% if !flag?(:docs) %}
-    C.ResUtilEnumGroupsEx(hCluster, hSelf, groupType, pResCallBack, pParameter)
+    Win32cr::LibCBridge.call C.ResUtilEnumGroupsEx(hCluster, hSelf, groupType, pResCallBack, pParameter), "resutils.dll"
     {% end %}
   end
 
   def resUtilDupGroup(group : Win32cr::Networking::Clustering::HGROUP, copy : Win32cr::Networking::Clustering::HGROUP*) : UInt32
     {% if !flag?(:docs) %}
-    C.ResUtilDupGroup(group, copy)
+    Win32cr::LibCBridge.call C.ResUtilDupGroup(group, copy), "resutils.dll"
     {% end %}
   end
 
   def resUtilGetClusterGroupType(hGroup : Win32cr::Networking::Clustering::HGROUP, groupType : Win32cr::Networking::Clustering::CLUSGROUP_TYPE*) : UInt32
     {% if !flag?(:docs) %}
-    C.ResUtilGetClusterGroupType(hGroup, groupType)
+    Win32cr::LibCBridge.call C.ResUtilGetClusterGroupType(hGroup, groupType), "resutils.dll"
     {% end %}
   end
 
   def resUtilGetCoreGroup(hCluster : Win32cr::Networking::Clustering::HCLUSTER) : Win32cr::Networking::Clustering::HGROUP
     {% if !flag?(:docs) %}
-    C.ResUtilGetCoreGroup(hCluster)
+    Win32cr::LibCBridge.call C.ResUtilGetCoreGroup(hCluster), "resutils.dll"
     {% end %}
   end
 
   def resUtilResourceDepEnum(hSelf : Win32cr::Networking::Clustering::HRESOURCE, enumType : UInt32, pResCallBack : Win32cr::Networking::Clustering::LPRESOURCE_CALLBACK_EX, pParameter : Void*) : UInt32
     {% if !flag?(:docs) %}
-    C.ResUtilResourceDepEnum(hSelf, enumType, pResCallBack, pParameter)
+    Win32cr::LibCBridge.call C.ResUtilResourceDepEnum(hSelf, enumType, pResCallBack, pParameter), "resutils.dll"
     {% end %}
   end
 
   def resUtilDupResource(group : Win32cr::Networking::Clustering::HRESOURCE, copy : Win32cr::Networking::Clustering::HRESOURCE*) : UInt32
     {% if !flag?(:docs) %}
-    C.ResUtilDupResource(group, copy)
+    Win32cr::LibCBridge.call C.ResUtilDupResource(group, copy), "resutils.dll"
     {% end %}
   end
 
   def resUtilGetClusterId(hCluster : Win32cr::Networking::Clustering::HCLUSTER, guid : LibC::GUID*) : UInt32
     {% if !flag?(:docs) %}
-    C.ResUtilGetClusterId(hCluster, guid)
+    Win32cr::LibCBridge.call C.ResUtilGetClusterId(hCluster, guid), "resutils.dll"
     {% end %}
   end
 
   def resUtilNodeEnum(hCluster : Win32cr::Networking::Clustering::HCLUSTER, pNodeCallBack : Win32cr::Networking::Clustering::LPNODE_CALLBACK, pParameter : Void*) : UInt32
     {% if !flag?(:docs) %}
-    C.ResUtilNodeEnum(hCluster, pNodeCallBack, pParameter)
+    Win32cr::LibCBridge.call C.ResUtilNodeEnum(hCluster, pNodeCallBack, pParameter), "resutils.dll"
     {% end %}
   end
 
   def registerAppInstance(process_handle : Win32cr::Foundation::HANDLE, app_instance_id : LibC::GUID*, children_inherit_app_instance : Win32cr::Foundation::BOOL) : UInt32
     {% if !flag?(:docs) %}
-    C.RegisterAppInstance(process_handle, app_instance_id, children_inherit_app_instance)
+    Win32cr::LibCBridge.call C.RegisterAppInstance(process_handle, app_instance_id, children_inherit_app_instance), "ntlanman.dll"
     {% end %}
   end
 
   def registerAppInstanceVersion(app_instance_id : LibC::GUID*, instance_version_high : UInt64, instance_version_low : UInt64) : UInt32
     {% if !flag?(:docs) %}
-    C.RegisterAppInstanceVersion(app_instance_id, instance_version_high, instance_version_low)
+    Win32cr::LibCBridge.call C.RegisterAppInstanceVersion(app_instance_id, instance_version_high, instance_version_low), "ntlanman.dll"
     {% end %}
   end
 
   def queryAppInstanceVersion(app_instance_id : LibC::GUID*, instance_version_high : UInt64*, instance_version_low : UInt64*, version_status : Win32cr::Foundation::NTSTATUS*) : UInt32
     {% if !flag?(:docs) %}
-    C.QueryAppInstanceVersion(app_instance_id, instance_version_high, instance_version_low, version_status)
+    Win32cr::LibCBridge.call C.QueryAppInstanceVersion(app_instance_id, instance_version_high, instance_version_low, version_status), "ntlanman.dll"
     {% end %}
   end
 
   def resetAllAppInstanceVersions : UInt32
     {% if !flag?(:docs) %}
-    C.ResetAllAppInstanceVersions
+    Win32cr::LibCBridge.call C.ResetAllAppInstanceVersions, "ntlanman.dll"
     {% end %}
   end
 
   def setAppInstanceCsvFlags(process_handle : Win32cr::Foundation::HANDLE, mask : UInt32, flags : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.SetAppInstanceCsvFlags(process_handle, mask, flags)
+    Win32cr::LibCBridge.call C.SetAppInstanceCsvFlags(process_handle, mask, flags), "ntlanman.dll"
     {% end %}
   end
 

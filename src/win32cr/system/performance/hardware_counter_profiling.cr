@@ -1,4 +1,5 @@
 require "./../../foundation.cr"
+require "./../../libc_bridge.cr"
 
 module Win32cr::System::Performance::HardwareCounterProfiling
   extend self
@@ -34,25 +35,25 @@ module Win32cr::System::Performance::HardwareCounterProfiling
 
   def enableThreadProfiling(thread_handle : Win32cr::Foundation::HANDLE, flags : UInt32, hardware_counters : UInt64, performance_data_handle : Win32cr::Foundation::HANDLE*) : UInt32
     {% if !flag?(:docs) %}
-    C.EnableThreadProfiling(thread_handle, flags, hardware_counters, performance_data_handle)
+    Win32cr::LibCBridge.call C.EnableThreadProfiling(thread_handle, flags, hardware_counters, performance_data_handle), "kernel32.dll"
     {% end %}
   end
 
   def disableThreadProfiling(performance_data_handle : Win32cr::Foundation::HANDLE) : UInt32
     {% if !flag?(:docs) %}
-    C.DisableThreadProfiling(performance_data_handle)
+    Win32cr::LibCBridge.call C.DisableThreadProfiling(performance_data_handle), "kernel32.dll"
     {% end %}
   end
 
   def queryThreadProfiling(thread_handle : Win32cr::Foundation::HANDLE, enabled : Win32cr::Foundation::BOOLEAN*) : UInt32
     {% if !flag?(:docs) %}
-    C.QueryThreadProfiling(thread_handle, enabled)
+    Win32cr::LibCBridge.call C.QueryThreadProfiling(thread_handle, enabled), "kernel32.dll"
     {% end %}
   end
 
   def readThreadProfilingData(performance_data_handle : Win32cr::Foundation::HANDLE, flags : UInt32, performance_data : Win32cr::System::Performance::HardwareCounterProfiling::PERFORMANCE_DATA*) : UInt32
     {% if !flag?(:docs) %}
-    C.ReadThreadProfilingData(performance_data_handle, flags, performance_data)
+    Win32cr::LibCBridge.call C.ReadThreadProfilingData(performance_data_handle, flags, performance_data), "kernel32.dll"
     {% end %}
   end
 

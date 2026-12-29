@@ -82,31 +82,31 @@ module Win32cr::System::LibraryLoader
 
   def disableThreadLibraryCalls(hLibModule : Win32cr::Foundation::HMODULE) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.DisableThreadLibraryCalls(hLibModule)
+    Win32cr::LibCBridge.call C.DisableThreadLibraryCalls(hLibModule), "kernel32.dll"
     {% end %}
   end
 
   def findResourceExW(hModule : Win32cr::Foundation::HMODULE, lpType : Win32cr::Foundation::PWSTR, lpName : Win32cr::Foundation::PWSTR, wLanguage : UInt16) : Win32cr::Foundation::HRSRC
     {% if !flag?(:docs) %}
-    C.FindResourceExW(hModule, lpType, lpName, wLanguage)
+    Win32cr::LibCBridge.call C.FindResourceExW(hModule, lpType, lpName, wLanguage), "kernel32.dll"
     {% end %}
   end
 
   def freeLibraryAndExitThread(hLibModule : Win32cr::Foundation::HMODULE, dwExitCode : UInt32) : Void
     {% if !flag?(:docs) %}
-    C.FreeLibraryAndExitThread(hLibModule, dwExitCode)
+    Win32cr::LibCBridge.call C.FreeLibraryAndExitThread(hLibModule, dwExitCode), "kernel32.dll"
     {% end %}
   end
 
   def freeResource(hResData : Win32cr::Foundation::HGLOBAL) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.FreeResource(hResData)
+    Win32cr::LibCBridge.call C.FreeResource(hResData), "kernel32.dll"
     {% end %}
   end
 
   def getModuleFileNameA(hModule : Win32cr::Foundation::HMODULE, lpFilename : Win32cr::Foundation::PSTR, nSize : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.GetModuleFileNameA(hModule, lpFilename, nSize)
+    Win32cr::LibCBridge.call C.GetModuleFileNameA(hModule, lpFilename, nSize), "kernel32.dll"
     {% end %}
   end
 
@@ -119,19 +119,19 @@ module Win32cr::System::LibraryLoader
 
   def getModuleHandleA(lpModuleName : Win32cr::Foundation::PSTR) : Win32cr::Foundation::HMODULE
     {% if !flag?(:docs) %}
-    C.GetModuleHandleA(lpModuleName)
+    Win32cr::LibCBridge.call C.GetModuleHandleA(lpModuleName), "kernel32.dll"
     {% end %}
   end
 
   def getModuleHandleW(lpModuleName : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::HMODULE
     {% if !flag?(:docs) %}
-    C.GetModuleHandleW(lpModuleName)
+    Win32cr::LibCBridge.call C.GetModuleHandleW(lpModuleName), "kernel32.dll"
     {% end %}
   end
 
   def getModuleHandleExA(dwFlags : UInt32, lpModuleName : Win32cr::Foundation::PSTR, phModule : Win32cr::Foundation::HMODULE*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetModuleHandleExA(dwFlags, lpModuleName, phModule)
+    Win32cr::LibCBridge.call C.GetModuleHandleExA(dwFlags, lpModuleName, phModule), "kernel32.dll"
     {% end %}
   end
 
@@ -151,7 +151,7 @@ module Win32cr::System::LibraryLoader
 
   def loadLibraryExA(lpLibFileName : Win32cr::Foundation::PSTR, hFile : Win32cr::Foundation::HANDLE, dwFlags : Win32cr::System::LibraryLoader::LOAD_LIBRARY_FLAGS) : Win32cr::Foundation::HMODULE
     {% if !flag?(:docs) %}
-    C.LoadLibraryExA(lpLibFileName, hFile, dwFlags)
+    Win32cr::LibCBridge.call C.LoadLibraryExA(lpLibFileName, hFile, dwFlags), "kernel32.dll"
     {% end %}
   end
 
@@ -164,217 +164,218 @@ module Win32cr::System::LibraryLoader
 
   def loadResource(hModule : Win32cr::Foundation::HMODULE, hResInfo : Win32cr::Foundation::HRSRC) : Win32cr::Foundation::HGLOBAL
     {% if !flag?(:docs) %}
-    C.LoadResource(hModule, hResInfo)
+    Win32cr::LibCBridge.call C.LoadResource(hModule, hResInfo), "kernel32.dll"
     {% end %}
   end
 
   def lockResource(hResData : Win32cr::Foundation::HGLOBAL) : Void*
     {% if !flag?(:docs) %}
-    C.LockResource(hResData)
+    Win32cr::LibCBridge.call C.LockResource(hResData), "kernel32.dll"
     {% end %}
   end
 
   def sizeofResource(hModule : Win32cr::Foundation::HMODULE, hResInfo : Win32cr::Foundation::HRSRC) : UInt32
     {% if !flag?(:docs) %}
-    C.SizeofResource(hModule, hResInfo)
+    Win32cr::LibCBridge.call C.SizeofResource(hModule, hResInfo), "kernel32.dll"
     {% end %}
   end
 
   def addDllDirectory(new_directory : Win32cr::Foundation::PWSTR) : Void*
     {% if !flag?(:docs) %}
-    C.AddDllDirectory(new_directory)
+    Win32cr::LibCBridge.call C.AddDllDirectory(new_directory), "kernel32.dll"
     {% end %}
   end
 
   def removeDllDirectory(cookie : Void*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.RemoveDllDirectory(cookie)
+    Win32cr::LibCBridge.call C.RemoveDllDirectory(cookie), "kernel32.dll"
     {% end %}
   end
 
   def setDefaultDllDirectories(directory_flags : Win32cr::System::LibraryLoader::LOAD_LIBRARY_FLAGS) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetDefaultDllDirectories(directory_flags)
+    Win32cr::LibCBridge.call C.SetDefaultDllDirectories(directory_flags), "kernel32.dll"
     {% end %}
   end
 
   def enumResourceLanguagesExA(hModule : Win32cr::Foundation::HMODULE, lpType : Win32cr::Foundation::PSTR, lpName : Win32cr::Foundation::PSTR, lpEnumFunc : Win32cr::System::LibraryLoader::ENUMRESLANGPROCA, lParam : LibC::IntPtrT, dwFlags : UInt32, lang_id : UInt16) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.EnumResourceLanguagesExA(hModule, lpType, lpName, lpEnumFunc, lParam, dwFlags, lang_id)
+    Win32cr::LibCBridge.call C.EnumResourceLanguagesExA(hModule, lpType, lpName, lpEnumFunc, lParam, dwFlags, lang_id), "kernel32.dll"
     {% end %}
   end
 
   def enumResourceLanguagesExW(hModule : Win32cr::Foundation::HMODULE, lpType : Win32cr::Foundation::PWSTR, lpName : Win32cr::Foundation::PWSTR, lpEnumFunc : Win32cr::System::LibraryLoader::ENUMRESLANGPROCW, lParam : LibC::IntPtrT, dwFlags : UInt32, lang_id : UInt16) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.EnumResourceLanguagesExW(hModule, lpType, lpName, lpEnumFunc, lParam, dwFlags, lang_id)
+    Win32cr::LibCBridge.call C.EnumResourceLanguagesExW(hModule, lpType, lpName, lpEnumFunc, lParam, dwFlags, lang_id), "kernel32.dll"
     {% end %}
   end
 
   def enumResourceNamesExA(hModule : Win32cr::Foundation::HMODULE, lpType : Win32cr::Foundation::PSTR, lpEnumFunc : Win32cr::System::LibraryLoader::ENUMRESNAMEPROCA, lParam : LibC::IntPtrT, dwFlags : UInt32, lang_id : UInt16) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.EnumResourceNamesExA(hModule, lpType, lpEnumFunc, lParam, dwFlags, lang_id)
+    Win32cr::LibCBridge.call C.EnumResourceNamesExA(hModule, lpType, lpEnumFunc, lParam, dwFlags, lang_id), "kernel32.dll"
     {% end %}
   end
 
   def enumResourceNamesExW(hModule : Win32cr::Foundation::HMODULE, lpType : Win32cr::Foundation::PWSTR, lpEnumFunc : Win32cr::System::LibraryLoader::ENUMRESNAMEPROCW, lParam : LibC::IntPtrT, dwFlags : UInt32, lang_id : UInt16) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.EnumResourceNamesExW(hModule, lpType, lpEnumFunc, lParam, dwFlags, lang_id)
+    Win32cr::LibCBridge.call C.EnumResourceNamesExW(hModule, lpType, lpEnumFunc, lParam, dwFlags, lang_id), "kernel32.dll"
     {% end %}
   end
 
   def enumResourceTypesExA(hModule : Win32cr::Foundation::HMODULE, lpEnumFunc : Win32cr::System::LibraryLoader::ENUMRESTYPEPROCA, lParam : LibC::IntPtrT, dwFlags : UInt32, lang_id : UInt16) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.EnumResourceTypesExA(hModule, lpEnumFunc, lParam, dwFlags, lang_id)
+    Win32cr::LibCBridge.call C.EnumResourceTypesExA(hModule, lpEnumFunc, lParam, dwFlags, lang_id), "kernel32.dll"
     {% end %}
   end
 
   def enumResourceTypesExW(hModule : Win32cr::Foundation::HMODULE, lpEnumFunc : Win32cr::System::LibraryLoader::ENUMRESTYPEPROCW, lParam : LibC::IntPtrT, dwFlags : UInt32, lang_id : UInt16) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.EnumResourceTypesExW(hModule, lpEnumFunc, lParam, dwFlags, lang_id)
+    Win32cr::LibCBridge.call C.EnumResourceTypesExW(hModule, lpEnumFunc, lParam, dwFlags, lang_id), "kernel32.dll"
     {% end %}
   end
 
   def findResourceW(hModule : Win32cr::Foundation::HMODULE, lpName : Win32cr::Foundation::PWSTR, lpType : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::HRSRC
     {% if !flag?(:docs) %}
-    C.FindResourceW(hModule, lpName, lpType)
+    Win32cr::LibCBridge.call C.FindResourceW(hModule, lpName, lpType), "kernel32.dll"
     {% end %}
   end
 
   def loadLibraryA(lpLibFileName : Win32cr::Foundation::PSTR) : Win32cr::Foundation::HMODULE
     {% if !flag?(:docs) %}
-    C.LoadLibraryA(lpLibFileName)
+    Win32cr::LibCBridge.call C.LoadLibraryA(lpLibFileName), "kernel32.dll"
     {% end %}
   end
 
   def loadLibraryW(lpLibFileName : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::HMODULE
     {% if !flag?(:docs) %}
-    C.LoadLibraryW(lpLibFileName)
+    Win32cr::LibCBridge.call C.LoadLibraryW(lpLibFileName), "kernel32.dll"
     {% end %}
   end
 
   def enumResourceNamesW(hModule : Win32cr::Foundation::HMODULE, lpType : Win32cr::Foundation::PWSTR, lpEnumFunc : Win32cr::System::LibraryLoader::ENUMRESNAMEPROCW, lParam : LibC::IntPtrT) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.EnumResourceNamesW(hModule, lpType, lpEnumFunc, lParam)
+    Win32cr::LibCBridge.call C.EnumResourceNamesW(hModule, lpType, lpEnumFunc, lParam), "kernel32.dll"
     {% end %}
   end
 
   def enumResourceNamesA(hModule : Win32cr::Foundation::HMODULE, lpType : Win32cr::Foundation::PSTR, lpEnumFunc : Win32cr::System::LibraryLoader::ENUMRESNAMEPROCA, lParam : LibC::IntPtrT) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.EnumResourceNamesA(hModule, lpType, lpEnumFunc, lParam)
+    Win32cr::LibCBridge.call C.EnumResourceNamesA(hModule, lpType, lpEnumFunc, lParam), "kernel32.dll"
     {% end %}
   end
 
   def loadPackagedLibrary(lpwLibFileName : Win32cr::Foundation::PWSTR, reserved : UInt32) : Win32cr::Foundation::HMODULE
     {% if !flag?(:docs) %}
-    C.LoadPackagedLibrary(lpwLibFileName, reserved)
+    Win32cr::LibCBridge.call C.LoadPackagedLibrary(lpwLibFileName, reserved), "kernel32.dll"
     {% end %}
   end
 
+  # Loaded from `api-ms-win-core-libraryloader-l2-1-0.dll` at runtime: there is no import library for it.
   def queryOptionalDelayLoadedAPI(hParentModule : Win32cr::Foundation::HMODULE, lpDllName : Win32cr::Foundation::PSTR, lpProcName : Win32cr::Foundation::PSTR, reserved : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.QueryOptionalDelayLoadedAPI(hParentModule, lpDllName, lpProcName, reserved)
+    Win32cr::LibCBridge.call C.QueryOptionalDelayLoadedAPI(hParentModule, lpDllName, lpProcName, reserved), "api-ms-win-core-libraryloader-l2-1-0.dll", link: false
     {% end %}
   end
 
   def loadModule(lpModuleName : Win32cr::Foundation::PSTR, lpParameterBlock : Void*) : UInt32
     {% if !flag?(:docs) %}
-    C.LoadModule(lpModuleName, lpParameterBlock)
+    Win32cr::LibCBridge.call C.LoadModule(lpModuleName, lpParameterBlock), "kernel32.dll"
     {% end %}
   end
 
   def findResourceA(hModule : Win32cr::Foundation::HMODULE, lpName : Win32cr::Foundation::PSTR, lpType : Win32cr::Foundation::PSTR) : Win32cr::Foundation::HRSRC
     {% if !flag?(:docs) %}
-    C.FindResourceA(hModule, lpName, lpType)
+    Win32cr::LibCBridge.call C.FindResourceA(hModule, lpName, lpType), "kernel32.dll"
     {% end %}
   end
 
   def findResourceExA(hModule : Win32cr::Foundation::HMODULE, lpType : Win32cr::Foundation::PSTR, lpName : Win32cr::Foundation::PSTR, wLanguage : UInt16) : Win32cr::Foundation::HRSRC
     {% if !flag?(:docs) %}
-    C.FindResourceExA(hModule, lpType, lpName, wLanguage)
+    Win32cr::LibCBridge.call C.FindResourceExA(hModule, lpType, lpName, wLanguage), "kernel32.dll"
     {% end %}
   end
 
   def enumResourceTypesA(hModule : Win32cr::Foundation::HMODULE, lpEnumFunc : Win32cr::System::LibraryLoader::ENUMRESTYPEPROCA, lParam : LibC::IntPtrT) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.EnumResourceTypesA(hModule, lpEnumFunc, lParam)
+    Win32cr::LibCBridge.call C.EnumResourceTypesA(hModule, lpEnumFunc, lParam), "kernel32.dll"
     {% end %}
   end
 
   def enumResourceTypesW(hModule : Win32cr::Foundation::HMODULE, lpEnumFunc : Win32cr::System::LibraryLoader::ENUMRESTYPEPROCW, lParam : LibC::IntPtrT) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.EnumResourceTypesW(hModule, lpEnumFunc, lParam)
+    Win32cr::LibCBridge.call C.EnumResourceTypesW(hModule, lpEnumFunc, lParam), "kernel32.dll"
     {% end %}
   end
 
   def enumResourceLanguagesA(hModule : Win32cr::Foundation::HMODULE, lpType : Win32cr::Foundation::PSTR, lpName : Win32cr::Foundation::PSTR, lpEnumFunc : Win32cr::System::LibraryLoader::ENUMRESLANGPROCA, lParam : LibC::IntPtrT) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.EnumResourceLanguagesA(hModule, lpType, lpName, lpEnumFunc, lParam)
+    Win32cr::LibCBridge.call C.EnumResourceLanguagesA(hModule, lpType, lpName, lpEnumFunc, lParam), "kernel32.dll"
     {% end %}
   end
 
   def enumResourceLanguagesW(hModule : Win32cr::Foundation::HMODULE, lpType : Win32cr::Foundation::PWSTR, lpName : Win32cr::Foundation::PWSTR, lpEnumFunc : Win32cr::System::LibraryLoader::ENUMRESLANGPROCW, lParam : LibC::IntPtrT) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.EnumResourceLanguagesW(hModule, lpType, lpName, lpEnumFunc, lParam)
+    Win32cr::LibCBridge.call C.EnumResourceLanguagesW(hModule, lpType, lpName, lpEnumFunc, lParam), "kernel32.dll"
     {% end %}
   end
 
   def beginUpdateResourceA(pFileName : Win32cr::Foundation::PSTR, bDeleteExistingResources : Win32cr::Foundation::BOOL) : Win32cr::Foundation::HANDLE
     {% if !flag?(:docs) %}
-    C.BeginUpdateResourceA(pFileName, bDeleteExistingResources)
+    Win32cr::LibCBridge.call C.BeginUpdateResourceA(pFileName, bDeleteExistingResources), "kernel32.dll"
     {% end %}
   end
 
   def beginUpdateResourceW(pFileName : Win32cr::Foundation::PWSTR, bDeleteExistingResources : Win32cr::Foundation::BOOL) : Win32cr::Foundation::HANDLE
     {% if !flag?(:docs) %}
-    C.BeginUpdateResourceW(pFileName, bDeleteExistingResources)
+    Win32cr::LibCBridge.call C.BeginUpdateResourceW(pFileName, bDeleteExistingResources), "kernel32.dll"
     {% end %}
   end
 
   def updateResourceA(hUpdate : Win32cr::Foundation::HANDLE, lpType : Win32cr::Foundation::PSTR, lpName : Win32cr::Foundation::PSTR, wLanguage : UInt16, lpData : Void*, cb : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.UpdateResourceA(hUpdate, lpType, lpName, wLanguage, lpData, cb)
+    Win32cr::LibCBridge.call C.UpdateResourceA(hUpdate, lpType, lpName, wLanguage, lpData, cb), "kernel32.dll"
     {% end %}
   end
 
   def updateResourceW(hUpdate : Win32cr::Foundation::HANDLE, lpType : Win32cr::Foundation::PWSTR, lpName : Win32cr::Foundation::PWSTR, wLanguage : UInt16, lpData : Void*, cb : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.UpdateResourceW(hUpdate, lpType, lpName, wLanguage, lpData, cb)
+    Win32cr::LibCBridge.call C.UpdateResourceW(hUpdate, lpType, lpName, wLanguage, lpData, cb), "kernel32.dll"
     {% end %}
   end
 
   def endUpdateResourceA(hUpdate : Win32cr::Foundation::HANDLE, fDiscard : Win32cr::Foundation::BOOL) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.EndUpdateResourceA(hUpdate, fDiscard)
+    Win32cr::LibCBridge.call C.EndUpdateResourceA(hUpdate, fDiscard), "kernel32.dll"
     {% end %}
   end
 
   def endUpdateResourceW(hUpdate : Win32cr::Foundation::HANDLE, fDiscard : Win32cr::Foundation::BOOL) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.EndUpdateResourceW(hUpdate, fDiscard)
+    Win32cr::LibCBridge.call C.EndUpdateResourceW(hUpdate, fDiscard), "kernel32.dll"
     {% end %}
   end
 
   def setDllDirectoryA(lpPathName : Win32cr::Foundation::PSTR) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetDllDirectoryA(lpPathName)
+    Win32cr::LibCBridge.call C.SetDllDirectoryA(lpPathName), "kernel32.dll"
     {% end %}
   end
 
   def setDllDirectoryW(lpPathName : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetDllDirectoryW(lpPathName)
+    Win32cr::LibCBridge.call C.SetDllDirectoryW(lpPathName), "kernel32.dll"
     {% end %}
   end
 
   def getDllDirectoryA(nBufferLength : UInt32, lpBuffer : Win32cr::Foundation::PSTR) : UInt32
     {% if !flag?(:docs) %}
-    C.GetDllDirectoryA(nBufferLength, lpBuffer)
+    Win32cr::LibCBridge.call C.GetDllDirectoryA(nBufferLength, lpBuffer), "kernel32.dll"
     {% end %}
   end
 
   def getDllDirectoryW(nBufferLength : UInt32, lpBuffer : Win32cr::Foundation::PWSTR) : UInt32
     {% if !flag?(:docs) %}
-    C.GetDllDirectoryW(nBufferLength, lpBuffer)
+    Win32cr::LibCBridge.call C.GetDllDirectoryW(nBufferLength, lpBuffer), "kernel32.dll"
     {% end %}
   end
 
@@ -478,8 +479,7 @@ module Win32cr::System::LibraryLoader
     # :nodoc:
     fun LoadPackagedLibrary(lpwLibFileName : Win32cr::Foundation::PWSTR, reserved : UInt32) : Win32cr::Foundation::HMODULE
 
-    # :nodoc:
-    fun QueryOptionalDelayLoadedAPI(hParentModule : Win32cr::Foundation::HMODULE, lpDllName : Win32cr::Foundation::PSTR, lpProcName : Win32cr::Foundation::PSTR, reserved : UInt32) : Win32cr::Foundation::BOOL
+    # QueryOptionalDelayLoadedAPI is loaded from api-ms-win-core-libraryloader-l2-1-0.dll at runtime; there is no import library for it.
 
     # :nodoc:
     fun LoadModule(lpModuleName : Win32cr::Foundation::PSTR, lpParameterBlock : Void*) : UInt32

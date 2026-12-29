@@ -1996,7 +1996,7 @@ module Win32cr::System::WindowsProgramming
 {% if flag?(:x86_64) || flag?(:aarch64) %}
   def uawLstrcmpW(string1 : UInt16*, string2 : UInt16*) : Int32
     {% if !flag?(:docs) %}
-    C.uaw_lstrcmpW(string1, string2)
+    Win32cr::LibCBridge.call C.uaw_lstrcmpW(string1, string2), "kernel32.dll"
     {% end %}
   end
 {% end %}
@@ -2004,7 +2004,7 @@ module Win32cr::System::WindowsProgramming
 {% if flag?(:x86_64) || flag?(:aarch64) %}
   def uawLstrcmpiW(string1 : UInt16*, string2 : UInt16*) : Int32
     {% if !flag?(:docs) %}
-    C.uaw_lstrcmpiW(string1, string2)
+    Win32cr::LibCBridge.call C.uaw_lstrcmpiW(string1, string2), "kernel32.dll"
     {% end %}
   end
 {% end %}
@@ -2012,7 +2012,7 @@ module Win32cr::System::WindowsProgramming
 {% if flag?(:x86_64) || flag?(:aarch64) %}
   def uawLstrlenW(string : UInt16*) : Int32
     {% if !flag?(:docs) %}
-    C.uaw_lstrlenW(string)
+    Win32cr::LibCBridge.call C.uaw_lstrlenW(string), "kernel32.dll"
     {% end %}
   end
 {% end %}
@@ -2020,7 +2020,7 @@ module Win32cr::System::WindowsProgramming
 {% if flag?(:x86_64) || flag?(:aarch64) %}
   def uawWcschr(string : UInt16*, character : UInt16) : UInt16*
     {% if !flag?(:docs) %}
-    C.uaw_wcschr(string, character)
+    Win32cr::LibCBridge.call C.uaw_wcschr(string, character), "kernel32.dll"
     {% end %}
   end
 {% end %}
@@ -2028,7 +2028,7 @@ module Win32cr::System::WindowsProgramming
 {% if flag?(:x86_64) || flag?(:aarch64) %}
   def uawWcscpy(destination : UInt16*, source : UInt16*) : UInt16*
     {% if !flag?(:docs) %}
-    C.uaw_wcscpy(destination, source)
+    Win32cr::LibCBridge.call C.uaw_wcscpy(destination, source), "kernel32.dll"
     {% end %}
   end
 {% end %}
@@ -2036,7 +2036,7 @@ module Win32cr::System::WindowsProgramming
 {% if flag?(:x86_64) || flag?(:aarch64) %}
   def uawWcsicmp(string1 : UInt16*, string2 : UInt16*) : Int32
     {% if !flag?(:docs) %}
-    C.uaw_wcsicmp(string1, string2)
+    Win32cr::LibCBridge.call C.uaw_wcsicmp(string1, string2), "kernel32.dll"
     {% end %}
   end
 {% end %}
@@ -2044,7 +2044,7 @@ module Win32cr::System::WindowsProgramming
 {% if flag?(:x86_64) || flag?(:aarch64) %}
   def uawWcslen(string : UInt16*) : LibC::UIntPtrT
     {% if !flag?(:docs) %}
-    C.uaw_wcslen(string)
+    Win32cr::LibCBridge.call C.uaw_wcslen(string), "kernel32.dll"
     {% end %}
   end
 {% end %}
@@ -2052,699 +2052,708 @@ module Win32cr::System::WindowsProgramming
 {% if flag?(:x86_64) || flag?(:aarch64) %}
   def uawWcsrchr(string : UInt16*, character : UInt16) : UInt16*
     {% if !flag?(:docs) %}
-    C.uaw_wcsrchr(string, character)
+    Win32cr::LibCBridge.call C.uaw_wcsrchr(string, character), "kernel32.dll"
     {% end %}
   end
 {% end %}
 
   def rtlGetReturnAddressHijackTarget : LibC::UIntPtrT
     {% if !flag?(:docs) %}
-    C.RtlGetReturnAddressHijackTarget
+    Win32cr::LibCBridge.call C.RtlGetReturnAddressHijackTarget, "ntdll.dll"
     {% end %}
   end
 
   def rtlRaiseCustomSystemEventTrigger(trigger_config : Win32cr::System::WindowsProgramming::CUSTOM_SYSTEM_EVENT_TRIGGER_CONFIG*) : UInt32
     {% if !flag?(:docs) %}
-    C.RtlRaiseCustomSystemEventTrigger(trigger_config)
+    Win32cr::LibCBridge.call C.RtlRaiseCustomSystemEventTrigger(trigger_config), "ntdll.dll"
     {% end %}
   end
 
+  # Loaded from `api-ms-win-core-apiquery-l2-1-0.dll` at runtime: there is no import library for it.
   def isApiSetImplemented(contract : Win32cr::Foundation::PSTR) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.IsApiSetImplemented(contract)
+    Win32cr::LibCBridge.call C.IsApiSetImplemented(contract), "api-ms-win-core-apiquery-l2-1-0.dll", link: false
     {% end %}
   end
 
+  # Loaded from `api-ms-win-core-apiquery-l2-1-1.dll` at runtime: there is no import library for it.
   def getApiSetModuleBaseName(contractName : Win32cr::Foundation::PSTR, bufferLength : UInt32, moduleBaseName : Win32cr::Foundation::PWSTR, actualNameLength : UInt32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.GetApiSetModuleBaseName(contractName, bufferLength, moduleBaseName, actualNameLength)
+    Win32cr::LibCBridge.call C.GetApiSetModuleBaseName(contractName, bufferLength, moduleBaseName, actualNameLength), "api-ms-win-core-apiquery-l2-1-1.dll", link: false
     {% end %}
   end
 
   def queryThreadCycleTime(thread_handle : Win32cr::Foundation::HANDLE, cycle_time : UInt64*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.QueryThreadCycleTime(thread_handle, cycle_time)
+    Win32cr::LibCBridge.call C.QueryThreadCycleTime(thread_handle, cycle_time), "kernel32.dll"
     {% end %}
   end
 
   def queryProcessCycleTime(process_handle : Win32cr::Foundation::HANDLE, cycle_time : UInt64*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.QueryProcessCycleTime(process_handle, cycle_time)
+    Win32cr::LibCBridge.call C.QueryProcessCycleTime(process_handle, cycle_time), "kernel32.dll"
     {% end %}
   end
 
   def queryIdleProcessorCycleTime(buffer_length : UInt32*, processor_idle_cycle_time : UInt64*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.QueryIdleProcessorCycleTime(buffer_length, processor_idle_cycle_time)
+    Win32cr::LibCBridge.call C.QueryIdleProcessorCycleTime(buffer_length, processor_idle_cycle_time), "kernel32.dll"
     {% end %}
   end
 
   def queryIdleProcessorCycleTimeEx(group : UInt16, buffer_length : UInt32*, processor_idle_cycle_time : UInt64*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.QueryIdleProcessorCycleTimeEx(group, buffer_length, processor_idle_cycle_time)
+    Win32cr::LibCBridge.call C.QueryIdleProcessorCycleTimeEx(group, buffer_length, processor_idle_cycle_time), "kernel32.dll"
     {% end %}
   end
 
+  # Loaded from `api-ms-win-core-realtime-l1-1-1.dll` at runtime: there is no import library for it.
   def queryInterruptTimePrecise(lpInterruptTimePrecise : UInt64*) : Void
     {% if !flag?(:docs) %}
-    C.QueryInterruptTimePrecise(lpInterruptTimePrecise)
+    Win32cr::LibCBridge.call C.QueryInterruptTimePrecise(lpInterruptTimePrecise), "api-ms-win-core-realtime-l1-1-1.dll", link: false
     {% end %}
   end
 
+  # Loaded from `api-ms-win-core-realtime-l1-1-1.dll` at runtime: there is no import library for it.
   def queryUnbiasedInterruptTimePrecise(lpUnbiasedInterruptTimePrecise : UInt64*) : Void
     {% if !flag?(:docs) %}
-    C.QueryUnbiasedInterruptTimePrecise(lpUnbiasedInterruptTimePrecise)
+    Win32cr::LibCBridge.call C.QueryUnbiasedInterruptTimePrecise(lpUnbiasedInterruptTimePrecise), "api-ms-win-core-realtime-l1-1-1.dll", link: false
     {% end %}
   end
 
+  # Loaded from `api-ms-win-core-realtime-l1-1-1.dll` at runtime: there is no import library for it.
   def queryInterruptTime(lpInterruptTime : UInt64*) : Void
     {% if !flag?(:docs) %}
-    C.QueryInterruptTime(lpInterruptTime)
+    Win32cr::LibCBridge.call C.QueryInterruptTime(lpInterruptTime), "api-ms-win-core-realtime-l1-1-1.dll", link: false
     {% end %}
   end
 
   def queryUnbiasedInterruptTime(unbiased_time : UInt64*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.QueryUnbiasedInterruptTime(unbiased_time)
+    Win32cr::LibCBridge.call C.QueryUnbiasedInterruptTime(unbiased_time), "kernel32.dll"
     {% end %}
   end
 
+  # Loaded from `api-ms-win-core-realtime-l1-1-2.dll` at runtime: there is no import library for it.
   def queryAuxiliaryCounterFrequency(lpAuxiliaryCounterFrequency : UInt64*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.QueryAuxiliaryCounterFrequency(lpAuxiliaryCounterFrequency)
+    Win32cr::LibCBridge.call C.QueryAuxiliaryCounterFrequency(lpAuxiliaryCounterFrequency), "api-ms-win-core-realtime-l1-1-2.dll", link: false
     {% end %}
   end
 
+  # Loaded from `api-ms-win-core-realtime-l1-1-2.dll` at runtime: there is no import library for it.
   def convertAuxiliaryCounterToPerformanceCounter(ullAuxiliaryCounterValue : UInt64, lpPerformanceCounterValue : UInt64*, lpConversionError : UInt64*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.ConvertAuxiliaryCounterToPerformanceCounter(ullAuxiliaryCounterValue, lpPerformanceCounterValue, lpConversionError)
+    Win32cr::LibCBridge.call C.ConvertAuxiliaryCounterToPerformanceCounter(ullAuxiliaryCounterValue, lpPerformanceCounterValue, lpConversionError), "api-ms-win-core-realtime-l1-1-2.dll", link: false
     {% end %}
   end
 
+  # Loaded from `api-ms-win-core-realtime-l1-1-2.dll` at runtime: there is no import library for it.
   def convertPerformanceCounterToAuxiliaryCounter(ullPerformanceCounterValue : UInt64, lpAuxiliaryCounterValue : UInt64*, lpConversionError : UInt64*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.ConvertPerformanceCounterToAuxiliaryCounter(ullPerformanceCounterValue, lpAuxiliaryCounterValue, lpConversionError)
+    Win32cr::LibCBridge.call C.ConvertPerformanceCounterToAuxiliaryCounter(ullPerformanceCounterValue, lpAuxiliaryCounterValue, lpConversionError), "api-ms-win-core-realtime-l1-1-2.dll", link: false
     {% end %}
   end
 
   def globalCompact(dwMinFree : UInt32) : LibC::UIntPtrT
     {% if !flag?(:docs) %}
-    C.GlobalCompact(dwMinFree)
+    Win32cr::LibCBridge.call C.GlobalCompact(dwMinFree), "kernel32.dll"
     {% end %}
   end
 
   def globalFix(hMem : Win32cr::Foundation::HGLOBAL) : Void
     {% if !flag?(:docs) %}
-    C.GlobalFix(hMem)
+    Win32cr::LibCBridge.call C.GlobalFix(hMem), "kernel32.dll"
     {% end %}
   end
 
   def globalUnfix(hMem : Win32cr::Foundation::HGLOBAL) : Void
     {% if !flag?(:docs) %}
-    C.GlobalUnfix(hMem)
+    Win32cr::LibCBridge.call C.GlobalUnfix(hMem), "kernel32.dll"
     {% end %}
   end
 
   def globalWire(hMem : Win32cr::Foundation::HGLOBAL) : Void*
     {% if !flag?(:docs) %}
-    C.GlobalWire(hMem)
+    Win32cr::LibCBridge.call C.GlobalWire(hMem), "kernel32.dll"
     {% end %}
   end
 
   def globalUnWire(hMem : Win32cr::Foundation::HGLOBAL) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GlobalUnWire(hMem)
+    Win32cr::LibCBridge.call C.GlobalUnWire(hMem), "kernel32.dll"
     {% end %}
   end
 
   def localShrink(hMem : Win32cr::Foundation::HLOCAL, cbNewSize : UInt32) : LibC::UIntPtrT
     {% if !flag?(:docs) %}
-    C.LocalShrink(hMem, cbNewSize)
+    Win32cr::LibCBridge.call C.LocalShrink(hMem, cbNewSize), "kernel32.dll"
     {% end %}
   end
 
   def localCompact(uMinFree : UInt32) : LibC::UIntPtrT
     {% if !flag?(:docs) %}
-    C.LocalCompact(uMinFree)
+    Win32cr::LibCBridge.call C.LocalCompact(uMinFree), "kernel32.dll"
     {% end %}
   end
 
   def setEnvironmentStringsA(new_environment : Win32cr::Foundation::PSTR) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetEnvironmentStringsA(new_environment)
+    Win32cr::LibCBridge.call C.SetEnvironmentStringsA(new_environment), "kernel32.dll"
     {% end %}
   end
 
   def setHandleCount(uNumber : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.SetHandleCount(uNumber)
+    Win32cr::LibCBridge.call C.SetHandleCount(uNumber), "kernel32.dll"
     {% end %}
   end
 
   def requestDeviceWakeup(hDevice : Win32cr::Foundation::HANDLE) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.RequestDeviceWakeup(hDevice)
+    Win32cr::LibCBridge.call C.RequestDeviceWakeup(hDevice), "kernel32.dll"
     {% end %}
   end
 
   def cancelDeviceWakeupRequest(hDevice : Win32cr::Foundation::HANDLE) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.CancelDeviceWakeupRequest(hDevice)
+    Win32cr::LibCBridge.call C.CancelDeviceWakeupRequest(hDevice), "kernel32.dll"
     {% end %}
   end
 
   def setMessageWaitingIndicator(hMsgIndicator : Win32cr::Foundation::HANDLE, ulMsgCount : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetMessageWaitingIndicator(hMsgIndicator, ulMsgCount)
+    Win32cr::LibCBridge.call C.SetMessageWaitingIndicator(hMsgIndicator, ulMsgCount), "kernel32.dll"
     {% end %}
   end
 
   def mulDiv(nNumber : Int32, nNumerator : Int32, nDenominator : Int32) : Int32
     {% if !flag?(:docs) %}
-    C.MulDiv(nNumber, nNumerator, nDenominator)
+    Win32cr::LibCBridge.call C.MulDiv(nNumber, nNumerator, nDenominator), "kernel32.dll"
     {% end %}
   end
 
   def getSystemRegistryQuota(pdwQuotaAllowed : UInt32*, pdwQuotaUsed : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetSystemRegistryQuota(pdwQuotaAllowed, pdwQuotaUsed)
+    Win32cr::LibCBridge.call C.GetSystemRegistryQuota(pdwQuotaAllowed, pdwQuotaUsed), "kernel32.dll"
     {% end %}
   end
 
   def fileTimeToDosDateTime(lpFileTime : Win32cr::Foundation::FILETIME*, lpFatDate : UInt16*, lpFatTime : UInt16*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.FileTimeToDosDateTime(lpFileTime, lpFatDate, lpFatTime)
+    Win32cr::LibCBridge.call C.FileTimeToDosDateTime(lpFileTime, lpFatDate, lpFatTime), "kernel32.dll"
     {% end %}
   end
 
   def dosDateTimeToFileTime(wFatDate : UInt16, wFatTime : UInt16, lpFileTime : Win32cr::Foundation::FILETIME*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.DosDateTimeToFileTime(wFatDate, wFatTime, lpFileTime)
+    Win32cr::LibCBridge.call C.DosDateTimeToFileTime(wFatDate, wFatTime, lpFileTime), "kernel32.dll"
     {% end %}
   end
 
   def _lopen(lpPathName : Win32cr::Foundation::PSTR, iReadWrite : Int32) : Int32
     {% if !flag?(:docs) %}
-    C._lopen(lpPathName, iReadWrite)
+    Win32cr::LibCBridge.call C._lopen(lpPathName, iReadWrite), "kernel32.dll"
     {% end %}
   end
 
   def _lcreat(lpPathName : Win32cr::Foundation::PSTR, iAttribute : Int32) : Int32
     {% if !flag?(:docs) %}
-    C._lcreat(lpPathName, iAttribute)
+    Win32cr::LibCBridge.call C._lcreat(lpPathName, iAttribute), "kernel32.dll"
     {% end %}
   end
 
   def _lread(hFile : Int32, lpBuffer : Void*, uBytes : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C._lread(hFile, lpBuffer, uBytes)
+    Win32cr::LibCBridge.call C._lread(hFile, lpBuffer, uBytes), "kernel32.dll"
     {% end %}
   end
 
   def _lwrite(hFile : Int32, lpBuffer : Win32cr::Foundation::PSTR, uBytes : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C._lwrite(hFile, lpBuffer, uBytes)
+    Win32cr::LibCBridge.call C._lwrite(hFile, lpBuffer, uBytes), "kernel32.dll"
     {% end %}
   end
 
   def _hread(hFile : Int32, lpBuffer : Void*, lBytes : Int32) : Int32
     {% if !flag?(:docs) %}
-    C._hread(hFile, lpBuffer, lBytes)
+    Win32cr::LibCBridge.call C._hread(hFile, lpBuffer, lBytes), "kernel32.dll"
     {% end %}
   end
 
   def _hwrite(hFile : Int32, lpBuffer : Win32cr::Foundation::PSTR, lBytes : Int32) : Int32
     {% if !flag?(:docs) %}
-    C._hwrite(hFile, lpBuffer, lBytes)
+    Win32cr::LibCBridge.call C._hwrite(hFile, lpBuffer, lBytes), "kernel32.dll"
     {% end %}
   end
 
   def _lclose(hFile : Int32) : Int32
     {% if !flag?(:docs) %}
-    C._lclose(hFile)
+    Win32cr::LibCBridge.call C._lclose(hFile), "kernel32.dll"
     {% end %}
   end
 
   def _llseek(hFile : Int32, lOffset : Int32, iOrigin : Int32) : Int32
     {% if !flag?(:docs) %}
-    C._llseek(hFile, lOffset, iOrigin)
+    Win32cr::LibCBridge.call C._llseek(hFile, lOffset, iOrigin), "kernel32.dll"
     {% end %}
   end
 
   def openMutexA(dwDesiredAccess : UInt32, bInheritHandle : Win32cr::Foundation::BOOL, lpName : Win32cr::Foundation::PSTR) : Win32cr::Foundation::HANDLE
     {% if !flag?(:docs) %}
-    C.OpenMutexA(dwDesiredAccess, bInheritHandle, lpName)
+    Win32cr::LibCBridge.call C.OpenMutexA(dwDesiredAccess, bInheritHandle, lpName), "kernel32.dll"
     {% end %}
   end
 
   def openSemaphoreA(dwDesiredAccess : UInt32, bInheritHandle : Win32cr::Foundation::BOOL, lpName : Win32cr::Foundation::PSTR) : Win32cr::Foundation::HANDLE
     {% if !flag?(:docs) %}
-    C.OpenSemaphoreA(dwDesiredAccess, bInheritHandle, lpName)
+    Win32cr::LibCBridge.call C.OpenSemaphoreA(dwDesiredAccess, bInheritHandle, lpName), "kernel32.dll"
     {% end %}
   end
 
   def getFirmwareEnvironmentVariableA(lpName : Win32cr::Foundation::PSTR, lpGuid : Win32cr::Foundation::PSTR, pBuffer : Void*, nSize : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.GetFirmwareEnvironmentVariableA(lpName, lpGuid, pBuffer, nSize)
+    Win32cr::LibCBridge.call C.GetFirmwareEnvironmentVariableA(lpName, lpGuid, pBuffer, nSize), "kernel32.dll"
     {% end %}
   end
 
   def getFirmwareEnvironmentVariableW(lpName : Win32cr::Foundation::PWSTR, lpGuid : Win32cr::Foundation::PWSTR, pBuffer : Void*, nSize : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.GetFirmwareEnvironmentVariableW(lpName, lpGuid, pBuffer, nSize)
+    Win32cr::LibCBridge.call C.GetFirmwareEnvironmentVariableW(lpName, lpGuid, pBuffer, nSize), "kernel32.dll"
     {% end %}
   end
 
   def getFirmwareEnvironmentVariableExA(lpName : Win32cr::Foundation::PSTR, lpGuid : Win32cr::Foundation::PSTR, pBuffer : Void*, nSize : UInt32, pdwAttribubutes : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.GetFirmwareEnvironmentVariableExA(lpName, lpGuid, pBuffer, nSize, pdwAttribubutes)
+    Win32cr::LibCBridge.call C.GetFirmwareEnvironmentVariableExA(lpName, lpGuid, pBuffer, nSize, pdwAttribubutes), "kernel32.dll"
     {% end %}
   end
 
   def getFirmwareEnvironmentVariableExW(lpName : Win32cr::Foundation::PWSTR, lpGuid : Win32cr::Foundation::PWSTR, pBuffer : Void*, nSize : UInt32, pdwAttribubutes : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.GetFirmwareEnvironmentVariableExW(lpName, lpGuid, pBuffer, nSize, pdwAttribubutes)
+    Win32cr::LibCBridge.call C.GetFirmwareEnvironmentVariableExW(lpName, lpGuid, pBuffer, nSize, pdwAttribubutes), "kernel32.dll"
     {% end %}
   end
 
   def setFirmwareEnvironmentVariableA(lpName : Win32cr::Foundation::PSTR, lpGuid : Win32cr::Foundation::PSTR, pValue : Void*, nSize : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetFirmwareEnvironmentVariableA(lpName, lpGuid, pValue, nSize)
+    Win32cr::LibCBridge.call C.SetFirmwareEnvironmentVariableA(lpName, lpGuid, pValue, nSize), "kernel32.dll"
     {% end %}
   end
 
   def setFirmwareEnvironmentVariableW(lpName : Win32cr::Foundation::PWSTR, lpGuid : Win32cr::Foundation::PWSTR, pValue : Void*, nSize : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetFirmwareEnvironmentVariableW(lpName, lpGuid, pValue, nSize)
+    Win32cr::LibCBridge.call C.SetFirmwareEnvironmentVariableW(lpName, lpGuid, pValue, nSize), "kernel32.dll"
     {% end %}
   end
 
   def setFirmwareEnvironmentVariableExA(lpName : Win32cr::Foundation::PSTR, lpGuid : Win32cr::Foundation::PSTR, pValue : Void*, nSize : UInt32, dwAttributes : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetFirmwareEnvironmentVariableExA(lpName, lpGuid, pValue, nSize, dwAttributes)
+    Win32cr::LibCBridge.call C.SetFirmwareEnvironmentVariableExA(lpName, lpGuid, pValue, nSize, dwAttributes), "kernel32.dll"
     {% end %}
   end
 
   def setFirmwareEnvironmentVariableExW(lpName : Win32cr::Foundation::PWSTR, lpGuid : Win32cr::Foundation::PWSTR, pValue : Void*, nSize : UInt32, dwAttributes : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetFirmwareEnvironmentVariableExW(lpName, lpGuid, pValue, nSize, dwAttributes)
+    Win32cr::LibCBridge.call C.SetFirmwareEnvironmentVariableExW(lpName, lpGuid, pValue, nSize, dwAttributes), "kernel32.dll"
     {% end %}
   end
 
   def isNativeVhdBoot(native_vhd_boot : Win32cr::Foundation::BOOL*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.IsNativeVhdBoot(native_vhd_boot)
+    Win32cr::LibCBridge.call C.IsNativeVhdBoot(native_vhd_boot), "kernel32.dll"
     {% end %}
   end
 
   def getProfileIntA(lpAppName : Win32cr::Foundation::PSTR, lpKeyName : Win32cr::Foundation::PSTR, nDefault : Int32) : UInt32
     {% if !flag?(:docs) %}
-    C.GetProfileIntA(lpAppName, lpKeyName, nDefault)
+    Win32cr::LibCBridge.call C.GetProfileIntA(lpAppName, lpKeyName, nDefault), "kernel32.dll"
     {% end %}
   end
 
   def getProfileIntW(lpAppName : Win32cr::Foundation::PWSTR, lpKeyName : Win32cr::Foundation::PWSTR, nDefault : Int32) : UInt32
     {% if !flag?(:docs) %}
-    C.GetProfileIntW(lpAppName, lpKeyName, nDefault)
+    Win32cr::LibCBridge.call C.GetProfileIntW(lpAppName, lpKeyName, nDefault), "kernel32.dll"
     {% end %}
   end
 
   def getProfileStringA(lpAppName : Win32cr::Foundation::PSTR, lpKeyName : Win32cr::Foundation::PSTR, lpDefault : Win32cr::Foundation::PSTR, lpReturnedString : Win32cr::Foundation::PSTR, nSize : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.GetProfileStringA(lpAppName, lpKeyName, lpDefault, lpReturnedString, nSize)
+    Win32cr::LibCBridge.call C.GetProfileStringA(lpAppName, lpKeyName, lpDefault, lpReturnedString, nSize), "kernel32.dll"
     {% end %}
   end
 
   def getProfileStringW(lpAppName : Win32cr::Foundation::PWSTR, lpKeyName : Win32cr::Foundation::PWSTR, lpDefault : Win32cr::Foundation::PWSTR, lpReturnedString : Win32cr::Foundation::PWSTR, nSize : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.GetProfileStringW(lpAppName, lpKeyName, lpDefault, lpReturnedString, nSize)
+    Win32cr::LibCBridge.call C.GetProfileStringW(lpAppName, lpKeyName, lpDefault, lpReturnedString, nSize), "kernel32.dll"
     {% end %}
   end
 
   def writeProfileStringA(lpAppName : Win32cr::Foundation::PSTR, lpKeyName : Win32cr::Foundation::PSTR, lpString : Win32cr::Foundation::PSTR) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.WriteProfileStringA(lpAppName, lpKeyName, lpString)
+    Win32cr::LibCBridge.call C.WriteProfileStringA(lpAppName, lpKeyName, lpString), "kernel32.dll"
     {% end %}
   end
 
   def writeProfileStringW(lpAppName : Win32cr::Foundation::PWSTR, lpKeyName : Win32cr::Foundation::PWSTR, lpString : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.WriteProfileStringW(lpAppName, lpKeyName, lpString)
+    Win32cr::LibCBridge.call C.WriteProfileStringW(lpAppName, lpKeyName, lpString), "kernel32.dll"
     {% end %}
   end
 
   def getProfileSectionA(lpAppName : Win32cr::Foundation::PSTR, lpReturnedString : Win32cr::Foundation::PSTR, nSize : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.GetProfileSectionA(lpAppName, lpReturnedString, nSize)
+    Win32cr::LibCBridge.call C.GetProfileSectionA(lpAppName, lpReturnedString, nSize), "kernel32.dll"
     {% end %}
   end
 
   def getProfileSectionW(lpAppName : Win32cr::Foundation::PWSTR, lpReturnedString : Win32cr::Foundation::PWSTR, nSize : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.GetProfileSectionW(lpAppName, lpReturnedString, nSize)
+    Win32cr::LibCBridge.call C.GetProfileSectionW(lpAppName, lpReturnedString, nSize), "kernel32.dll"
     {% end %}
   end
 
   def writeProfileSectionA(lpAppName : Win32cr::Foundation::PSTR, lpString : Win32cr::Foundation::PSTR) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.WriteProfileSectionA(lpAppName, lpString)
+    Win32cr::LibCBridge.call C.WriteProfileSectionA(lpAppName, lpString), "kernel32.dll"
     {% end %}
   end
 
   def writeProfileSectionW(lpAppName : Win32cr::Foundation::PWSTR, lpString : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.WriteProfileSectionW(lpAppName, lpString)
+    Win32cr::LibCBridge.call C.WriteProfileSectionW(lpAppName, lpString), "kernel32.dll"
     {% end %}
   end
 
   def getPrivateProfileIntA(lpAppName : Win32cr::Foundation::PSTR, lpKeyName : Win32cr::Foundation::PSTR, nDefault : Int32, lpFileName : Win32cr::Foundation::PSTR) : UInt32
     {% if !flag?(:docs) %}
-    C.GetPrivateProfileIntA(lpAppName, lpKeyName, nDefault, lpFileName)
+    Win32cr::LibCBridge.call C.GetPrivateProfileIntA(lpAppName, lpKeyName, nDefault, lpFileName), "kernel32.dll"
     {% end %}
   end
 
   def getPrivateProfileIntW(lpAppName : Win32cr::Foundation::PWSTR, lpKeyName : Win32cr::Foundation::PWSTR, nDefault : Int32, lpFileName : Win32cr::Foundation::PWSTR) : Int32
     {% if !flag?(:docs) %}
-    C.GetPrivateProfileIntW(lpAppName, lpKeyName, nDefault, lpFileName)
+    Win32cr::LibCBridge.call C.GetPrivateProfileIntW(lpAppName, lpKeyName, nDefault, lpFileName), "kernel32.dll"
     {% end %}
   end
 
   def getPrivateProfileStringA(lpAppName : Win32cr::Foundation::PSTR, lpKeyName : Win32cr::Foundation::PSTR, lpDefault : Win32cr::Foundation::PSTR, lpReturnedString : Win32cr::Foundation::PSTR, nSize : UInt32, lpFileName : Win32cr::Foundation::PSTR) : UInt32
     {% if !flag?(:docs) %}
-    C.GetPrivateProfileStringA(lpAppName, lpKeyName, lpDefault, lpReturnedString, nSize, lpFileName)
+    Win32cr::LibCBridge.call C.GetPrivateProfileStringA(lpAppName, lpKeyName, lpDefault, lpReturnedString, nSize, lpFileName), "kernel32.dll"
     {% end %}
   end
 
   def getPrivateProfileStringW(lpAppName : Win32cr::Foundation::PWSTR, lpKeyName : Win32cr::Foundation::PWSTR, lpDefault : Win32cr::Foundation::PWSTR, lpReturnedString : Win32cr::Foundation::PWSTR, nSize : UInt32, lpFileName : Win32cr::Foundation::PWSTR) : UInt32
     {% if !flag?(:docs) %}
-    C.GetPrivateProfileStringW(lpAppName, lpKeyName, lpDefault, lpReturnedString, nSize, lpFileName)
+    Win32cr::LibCBridge.call C.GetPrivateProfileStringW(lpAppName, lpKeyName, lpDefault, lpReturnedString, nSize, lpFileName), "kernel32.dll"
     {% end %}
   end
 
   def writePrivateProfileStringA(lpAppName : Win32cr::Foundation::PSTR, lpKeyName : Win32cr::Foundation::PSTR, lpString : Win32cr::Foundation::PSTR, lpFileName : Win32cr::Foundation::PSTR) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.WritePrivateProfileStringA(lpAppName, lpKeyName, lpString, lpFileName)
+    Win32cr::LibCBridge.call C.WritePrivateProfileStringA(lpAppName, lpKeyName, lpString, lpFileName), "kernel32.dll"
     {% end %}
   end
 
   def writePrivateProfileStringW(lpAppName : Win32cr::Foundation::PWSTR, lpKeyName : Win32cr::Foundation::PWSTR, lpString : Win32cr::Foundation::PWSTR, lpFileName : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.WritePrivateProfileStringW(lpAppName, lpKeyName, lpString, lpFileName)
+    Win32cr::LibCBridge.call C.WritePrivateProfileStringW(lpAppName, lpKeyName, lpString, lpFileName), "kernel32.dll"
     {% end %}
   end
 
   def getPrivateProfileSectionA(lpAppName : Win32cr::Foundation::PSTR, lpReturnedString : Win32cr::Foundation::PSTR, nSize : UInt32, lpFileName : Win32cr::Foundation::PSTR) : UInt32
     {% if !flag?(:docs) %}
-    C.GetPrivateProfileSectionA(lpAppName, lpReturnedString, nSize, lpFileName)
+    Win32cr::LibCBridge.call C.GetPrivateProfileSectionA(lpAppName, lpReturnedString, nSize, lpFileName), "kernel32.dll"
     {% end %}
   end
 
   def getPrivateProfileSectionW(lpAppName : Win32cr::Foundation::PWSTR, lpReturnedString : Win32cr::Foundation::PWSTR, nSize : UInt32, lpFileName : Win32cr::Foundation::PWSTR) : UInt32
     {% if !flag?(:docs) %}
-    C.GetPrivateProfileSectionW(lpAppName, lpReturnedString, nSize, lpFileName)
+    Win32cr::LibCBridge.call C.GetPrivateProfileSectionW(lpAppName, lpReturnedString, nSize, lpFileName), "kernel32.dll"
     {% end %}
   end
 
   def writePrivateProfileSectionA(lpAppName : Win32cr::Foundation::PSTR, lpString : Win32cr::Foundation::PSTR, lpFileName : Win32cr::Foundation::PSTR) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.WritePrivateProfileSectionA(lpAppName, lpString, lpFileName)
+    Win32cr::LibCBridge.call C.WritePrivateProfileSectionA(lpAppName, lpString, lpFileName), "kernel32.dll"
     {% end %}
   end
 
   def writePrivateProfileSectionW(lpAppName : Win32cr::Foundation::PWSTR, lpString : Win32cr::Foundation::PWSTR, lpFileName : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.WritePrivateProfileSectionW(lpAppName, lpString, lpFileName)
+    Win32cr::LibCBridge.call C.WritePrivateProfileSectionW(lpAppName, lpString, lpFileName), "kernel32.dll"
     {% end %}
   end
 
   def getPrivateProfileSectionNamesA(lpszReturnBuffer : Win32cr::Foundation::PSTR, nSize : UInt32, lpFileName : Win32cr::Foundation::PSTR) : UInt32
     {% if !flag?(:docs) %}
-    C.GetPrivateProfileSectionNamesA(lpszReturnBuffer, nSize, lpFileName)
+    Win32cr::LibCBridge.call C.GetPrivateProfileSectionNamesA(lpszReturnBuffer, nSize, lpFileName), "kernel32.dll"
     {% end %}
   end
 
   def getPrivateProfileSectionNamesW(lpszReturnBuffer : Win32cr::Foundation::PWSTR, nSize : UInt32, lpFileName : Win32cr::Foundation::PWSTR) : UInt32
     {% if !flag?(:docs) %}
-    C.GetPrivateProfileSectionNamesW(lpszReturnBuffer, nSize, lpFileName)
+    Win32cr::LibCBridge.call C.GetPrivateProfileSectionNamesW(lpszReturnBuffer, nSize, lpFileName), "kernel32.dll"
     {% end %}
   end
 
   def getPrivateProfileStructA(lpszSection : Win32cr::Foundation::PSTR, lpszKey : Win32cr::Foundation::PSTR, lpStruct : Void*, uSizeStruct : UInt32, szFile : Win32cr::Foundation::PSTR) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetPrivateProfileStructA(lpszSection, lpszKey, lpStruct, uSizeStruct, szFile)
+    Win32cr::LibCBridge.call C.GetPrivateProfileStructA(lpszSection, lpszKey, lpStruct, uSizeStruct, szFile), "kernel32.dll"
     {% end %}
   end
 
   def getPrivateProfileStructW(lpszSection : Win32cr::Foundation::PWSTR, lpszKey : Win32cr::Foundation::PWSTR, lpStruct : Void*, uSizeStruct : UInt32, szFile : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetPrivateProfileStructW(lpszSection, lpszKey, lpStruct, uSizeStruct, szFile)
+    Win32cr::LibCBridge.call C.GetPrivateProfileStructW(lpszSection, lpszKey, lpStruct, uSizeStruct, szFile), "kernel32.dll"
     {% end %}
   end
 
   def writePrivateProfileStructA(lpszSection : Win32cr::Foundation::PSTR, lpszKey : Win32cr::Foundation::PSTR, lpStruct : Void*, uSizeStruct : UInt32, szFile : Win32cr::Foundation::PSTR) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.WritePrivateProfileStructA(lpszSection, lpszKey, lpStruct, uSizeStruct, szFile)
+    Win32cr::LibCBridge.call C.WritePrivateProfileStructA(lpszSection, lpszKey, lpStruct, uSizeStruct, szFile), "kernel32.dll"
     {% end %}
   end
 
   def writePrivateProfileStructW(lpszSection : Win32cr::Foundation::PWSTR, lpszKey : Win32cr::Foundation::PWSTR, lpStruct : Void*, uSizeStruct : UInt32, szFile : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.WritePrivateProfileStructW(lpszSection, lpszKey, lpStruct, uSizeStruct, szFile)
+    Win32cr::LibCBridge.call C.WritePrivateProfileStructW(lpszSection, lpszKey, lpStruct, uSizeStruct, szFile), "kernel32.dll"
     {% end %}
   end
 
   def isBadHugeReadPtr(lp : Void*, ucb : LibC::UIntPtrT) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.IsBadHugeReadPtr(lp, ucb)
+    Win32cr::LibCBridge.call C.IsBadHugeReadPtr(lp, ucb), "kernel32.dll"
     {% end %}
   end
 
   def isBadHugeWritePtr(lp : Void*, ucb : LibC::UIntPtrT) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.IsBadHugeWritePtr(lp, ucb)
+    Win32cr::LibCBridge.call C.IsBadHugeWritePtr(lp, ucb), "kernel32.dll"
     {% end %}
   end
 
   def getComputerNameA(lpBuffer : Win32cr::Foundation::PSTR, nSize : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetComputerNameA(lpBuffer, nSize)
+    Win32cr::LibCBridge.call C.GetComputerNameA(lpBuffer, nSize), "kernel32.dll"
     {% end %}
   end
 
   def getComputerNameW(lpBuffer : Win32cr::Foundation::PWSTR, nSize : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetComputerNameW(lpBuffer, nSize)
+    Win32cr::LibCBridge.call C.GetComputerNameW(lpBuffer, nSize), "kernel32.dll"
     {% end %}
   end
 
   def dnsHostnameToComputerNameA(hostname : Win32cr::Foundation::PSTR, computer_name : Win32cr::Foundation::PSTR, nSize : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.DnsHostnameToComputerNameA(hostname, computer_name, nSize)
+    Win32cr::LibCBridge.call C.DnsHostnameToComputerNameA(hostname, computer_name, nSize), "kernel32.dll"
     {% end %}
   end
 
   def dnsHostnameToComputerNameW(hostname : Win32cr::Foundation::PWSTR, computer_name : Win32cr::Foundation::PWSTR, nSize : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.DnsHostnameToComputerNameW(hostname, computer_name, nSize)
+    Win32cr::LibCBridge.call C.DnsHostnameToComputerNameW(hostname, computer_name, nSize), "kernel32.dll"
     {% end %}
   end
 
   def getUserNameA(lpBuffer : Win32cr::Foundation::PSTR, pcbBuffer : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetUserNameA(lpBuffer, pcbBuffer)
+    Win32cr::LibCBridge.call C.GetUserNameA(lpBuffer, pcbBuffer), "advapi32.dll"
     {% end %}
   end
 
   def getUserNameW(lpBuffer : Win32cr::Foundation::PWSTR, pcbBuffer : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetUserNameW(lpBuffer, pcbBuffer)
+    Win32cr::LibCBridge.call C.GetUserNameW(lpBuffer, pcbBuffer), "advapi32.dll"
     {% end %}
   end
 
   def isTokenUntrusted(token_handle : Win32cr::Foundation::HANDLE) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.IsTokenUntrusted(token_handle)
+    Win32cr::LibCBridge.call C.IsTokenUntrusted(token_handle), "advapi32.dll"
     {% end %}
   end
 
   def getCurrentHwProfileA(lpHwProfileInfo : Win32cr::System::WindowsProgramming::HW_PROFILE_INFOA*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetCurrentHwProfileA(lpHwProfileInfo)
+    Win32cr::LibCBridge.call C.GetCurrentHwProfileA(lpHwProfileInfo), "advapi32.dll"
     {% end %}
   end
 
   def getCurrentHwProfileW(lpHwProfileInfo : Win32cr::System::WindowsProgramming::HW_PROFILE_INFOW*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetCurrentHwProfileW(lpHwProfileInfo)
+    Win32cr::LibCBridge.call C.GetCurrentHwProfileW(lpHwProfileInfo), "advapi32.dll"
     {% end %}
   end
 
   def replacePartitionUnit(target_partition : Win32cr::Foundation::PWSTR, spare_partition : Win32cr::Foundation::PWSTR, flags : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.ReplacePartitionUnit(target_partition, spare_partition, flags)
+    Win32cr::LibCBridge.call C.ReplacePartitionUnit(target_partition, spare_partition, flags), "kernel32.dll"
     {% end %}
   end
 
   def getThreadEnabledXStateFeatures : UInt64
     {% if !flag?(:docs) %}
-    C.GetThreadEnabledXStateFeatures
+    Win32cr::LibCBridge.call C.GetThreadEnabledXStateFeatures, "kernel32.dll"
     {% end %}
   end
 
   def enableProcessOptionalXStateFeatures(features : UInt64) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.EnableProcessOptionalXStateFeatures(features)
+    Win32cr::LibCBridge.call C.EnableProcessOptionalXStateFeatures(features), "kernel32.dll"
     {% end %}
   end
 
+  # Loaded from `api-ms-win-core-backgroundtask-l1-1-0.dll` at runtime: there is no import library for it.
   def raiseCustomSystemEventTrigger(custom_system_event_trigger_config : Win32cr::System::WindowsProgramming::CUSTOM_SYSTEM_EVENT_TRIGGER_CONFIG*) : UInt32
     {% if !flag?(:docs) %}
-    C.RaiseCustomSystemEventTrigger(custom_system_event_trigger_config)
+    Win32cr::LibCBridge.call C.RaiseCustomSystemEventTrigger(custom_system_event_trigger_config), "api-ms-win-core-backgroundtask-l1-1-0.dll", link: false
     {% end %}
   end
 
   def rtlIsNameLegalDOS8Dot3(name : Win32cr::Foundation::UNICODE_STRING*, oem_name : Win32cr::System::Kernel::STRING*, name_contains_spaces : Win32cr::Foundation::BOOLEAN*) : Win32cr::Foundation::BOOLEAN
     {% if !flag?(:docs) %}
-    C.RtlIsNameLegalDOS8Dot3(name, oem_name, name_contains_spaces)
+    Win32cr::LibCBridge.call C.RtlIsNameLegalDOS8Dot3(name, oem_name, name_contains_spaces), "ntdll.dll"
     {% end %}
   end
 
   def rtlLocalTimeToSystemTime(local_time : Int64*, system_time : Int64*) : Win32cr::Foundation::NTSTATUS
     {% if !flag?(:docs) %}
-    C.RtlLocalTimeToSystemTime(local_time, system_time)
+    Win32cr::LibCBridge.call C.RtlLocalTimeToSystemTime(local_time, system_time), "ntdll.dll"
     {% end %}
   end
 
   def rtlTimeToSecondsSince1970(time : Int64*, elapsed_seconds : UInt32*) : Win32cr::Foundation::BOOLEAN
     {% if !flag?(:docs) %}
-    C.RtlTimeToSecondsSince1970(time, elapsed_seconds)
+    Win32cr::LibCBridge.call C.RtlTimeToSecondsSince1970(time, elapsed_seconds), "ntdll.dll"
     {% end %}
   end
 
   def rtlFreeAnsiString(ansi_string : Win32cr::System::Kernel::STRING*) : Void
     {% if !flag?(:docs) %}
-    C.RtlFreeAnsiString(ansi_string)
+    Win32cr::LibCBridge.call C.RtlFreeAnsiString(ansi_string), "ntdll.dll"
     {% end %}
   end
 
   def rtlFreeUnicodeString(unicode_string : Win32cr::Foundation::UNICODE_STRING*) : Void
     {% if !flag?(:docs) %}
-    C.RtlFreeUnicodeString(unicode_string)
+    Win32cr::LibCBridge.call C.RtlFreeUnicodeString(unicode_string), "ntdll.dll"
     {% end %}
   end
 
   def rtlFreeOemString(oem_string : Win32cr::System::Kernel::STRING*) : Void
     {% if !flag?(:docs) %}
-    C.RtlFreeOemString(oem_string)
+    Win32cr::LibCBridge.call C.RtlFreeOemString(oem_string), "ntdll.dll"
     {% end %}
   end
 
   def rtlInitString(destination_string : Win32cr::System::Kernel::STRING*, source_string : Int8*) : Void
     {% if !flag?(:docs) %}
-    C.RtlInitString(destination_string, source_string)
+    Win32cr::LibCBridge.call C.RtlInitString(destination_string, source_string), "ntdll.dll"
     {% end %}
   end
 
   def rtlInitStringEx(destination_string : Win32cr::System::Kernel::STRING*, source_string : Int8*) : Win32cr::Foundation::NTSTATUS
     {% if !flag?(:docs) %}
-    C.RtlInitStringEx(destination_string, source_string)
+    Win32cr::LibCBridge.call C.RtlInitStringEx(destination_string, source_string), "ntdll.dll"
     {% end %}
   end
 
   def rtlInitAnsiString(destination_string : Win32cr::System::Kernel::STRING*, source_string : Int8*) : Void
     {% if !flag?(:docs) %}
-    C.RtlInitAnsiString(destination_string, source_string)
+    Win32cr::LibCBridge.call C.RtlInitAnsiString(destination_string, source_string), "ntdll.dll"
     {% end %}
   end
 
   def rtlInitAnsiStringEx(destination_string : Win32cr::System::Kernel::STRING*, source_string : Int8*) : Win32cr::Foundation::NTSTATUS
     {% if !flag?(:docs) %}
-    C.RtlInitAnsiStringEx(destination_string, source_string)
+    Win32cr::LibCBridge.call C.RtlInitAnsiStringEx(destination_string, source_string), "ntdll.dll"
     {% end %}
   end
 
   def rtlInitUnicodeString(destination_string : Win32cr::Foundation::UNICODE_STRING*, source_string : Win32cr::Foundation::PWSTR) : Void
     {% if !flag?(:docs) %}
-    C.RtlInitUnicodeString(destination_string, source_string)
+    Win32cr::LibCBridge.call C.RtlInitUnicodeString(destination_string, source_string), "ntdll.dll"
     {% end %}
   end
 
   def rtlAnsiStringToUnicodeString(destination_string : Win32cr::Foundation::UNICODE_STRING*, source_string : Win32cr::System::Kernel::STRING*, allocate_destination_string : Win32cr::Foundation::BOOLEAN) : Win32cr::Foundation::NTSTATUS
     {% if !flag?(:docs) %}
-    C.RtlAnsiStringToUnicodeString(destination_string, source_string, allocate_destination_string)
+    Win32cr::LibCBridge.call C.RtlAnsiStringToUnicodeString(destination_string, source_string, allocate_destination_string), "ntdll.dll"
     {% end %}
   end
 
   def rtlUnicodeStringToAnsiString(destination_string : Win32cr::System::Kernel::STRING*, source_string : Win32cr::Foundation::UNICODE_STRING*, allocate_destination_string : Win32cr::Foundation::BOOLEAN) : Win32cr::Foundation::NTSTATUS
     {% if !flag?(:docs) %}
-    C.RtlUnicodeStringToAnsiString(destination_string, source_string, allocate_destination_string)
+    Win32cr::LibCBridge.call C.RtlUnicodeStringToAnsiString(destination_string, source_string, allocate_destination_string), "ntdll.dll"
     {% end %}
   end
 
   def rtlUnicodeStringToOemString(destination_string : Win32cr::System::Kernel::STRING*, source_string : Win32cr::Foundation::UNICODE_STRING*, allocate_destination_string : Win32cr::Foundation::BOOLEAN) : Win32cr::Foundation::NTSTATUS
     {% if !flag?(:docs) %}
-    C.RtlUnicodeStringToOemString(destination_string, source_string, allocate_destination_string)
+    Win32cr::LibCBridge.call C.RtlUnicodeStringToOemString(destination_string, source_string, allocate_destination_string), "ntdll.dll"
     {% end %}
   end
 
   def rtlUnicodeToMultiByteSize(bytes_in_multi_byte_string : UInt32*, unicode_string : Win32cr::Foundation::PWSTR, bytes_in_unicode_string : UInt32) : Win32cr::Foundation::NTSTATUS
     {% if !flag?(:docs) %}
-    C.RtlUnicodeToMultiByteSize(bytes_in_multi_byte_string, unicode_string, bytes_in_unicode_string)
+    Win32cr::LibCBridge.call C.RtlUnicodeToMultiByteSize(bytes_in_multi_byte_string, unicode_string, bytes_in_unicode_string), "ntdll.dll"
     {% end %}
   end
 
   def rtlCharToInteger(string : Int8*, base : UInt32, value : UInt32*) : Win32cr::Foundation::NTSTATUS
     {% if !flag?(:docs) %}
-    C.RtlCharToInteger(string, base, value)
+    Win32cr::LibCBridge.call C.RtlCharToInteger(string, base, value), "ntdll.dll"
     {% end %}
   end
 
   def rtlUniform(seed : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.RtlUniform(seed)
+    Win32cr::LibCBridge.call C.RtlUniform(seed), "ntdll.dll"
     {% end %}
   end
 
   def getFeatureEnabledState(featureId : UInt32, changeTime : Win32cr::System::WindowsProgramming::FEATURE_CHANGE_TIME) : Win32cr::System::WindowsProgramming::FEATURE_ENABLED_STATE
     {% if !flag?(:docs) %}
-    C.GetFeatureEnabledState(featureId, changeTime)
+    Win32cr::LibCBridge.call C.GetFeatureEnabledState(featureId, changeTime), "api-ms-win-core-featurestaging-l1-1-0.dll"
     {% end %}
   end
 
   def recordFeatureUsage(featureId : UInt32, kind : UInt32, addend : UInt32, originName : Win32cr::Foundation::PSTR) : Void
     {% if !flag?(:docs) %}
-    C.RecordFeatureUsage(featureId, kind, addend, originName)
+    Win32cr::LibCBridge.call C.RecordFeatureUsage(featureId, kind, addend, originName), "api-ms-win-core-featurestaging-l1-1-0.dll"
     {% end %}
   end
 
   def recordFeatureError(featureId : UInt32, error : Win32cr::System::WindowsProgramming::FEATURE_ERROR*) : Void
     {% if !flag?(:docs) %}
-    C.RecordFeatureError(featureId, error)
+    Win32cr::LibCBridge.call C.RecordFeatureError(featureId, error), "api-ms-win-core-featurestaging-l1-1-0.dll"
     {% end %}
   end
 
   def subscribeFeatureStateChangeNotification(subscription : Win32cr::System::WindowsProgramming::FEATURE_STATE_CHANGE_SUBSCRIPTION*, callback : Win32cr::System::WindowsProgramming::PFEATURE_STATE_CHANGE_CALLBACK, context : Void*) : Void
     {% if !flag?(:docs) %}
-    C.SubscribeFeatureStateChangeNotification(subscription, callback, context)
+    Win32cr::LibCBridge.call C.SubscribeFeatureStateChangeNotification(subscription, callback, context), "api-ms-win-core-featurestaging-l1-1-0.dll"
     {% end %}
   end
 
   def unsubscribeFeatureStateChangeNotification(subscription : Win32cr::System::WindowsProgramming::FEATURE_STATE_CHANGE_SUBSCRIPTION) : Void
     {% if !flag?(:docs) %}
-    C.UnsubscribeFeatureStateChangeNotification(subscription)
+    Win32cr::LibCBridge.call C.UnsubscribeFeatureStateChangeNotification(subscription), "api-ms-win-core-featurestaging-l1-1-0.dll"
     {% end %}
   end
 
   def getFeatureVariant(featureId : UInt32, changeTime : Win32cr::System::WindowsProgramming::FEATURE_CHANGE_TIME, payloadId : UInt32*, hasNotification : Win32cr::Foundation::BOOL*) : UInt32
     {% if !flag?(:docs) %}
-    C.GetFeatureVariant(featureId, changeTime, payloadId, hasNotification)
+    Win32cr::LibCBridge.call C.GetFeatureVariant(featureId, changeTime, payloadId, hasNotification), "api-ms-win-core-featurestaging-l1-1-1.dll"
     {% end %}
   end
 
 {% if flag?(:i386) || flag?(:x86_64) %}
   def dCIOpenProvider : Win32cr::Graphics::Gdi::HDC
     {% if !flag?(:docs) %}
-    C.DCIOpenProvider
+    Win32cr::LibCBridge.call C.DCIOpenProvider, "dciman32.dll"
     {% end %}
   end
 {% end %}
@@ -2752,7 +2761,7 @@ module Win32cr::System::WindowsProgramming
 {% if flag?(:i386) || flag?(:x86_64) %}
   def dCICloseProvider(hdc : Win32cr::Graphics::Gdi::HDC) : Void
     {% if !flag?(:docs) %}
-    C.DCICloseProvider(hdc)
+    Win32cr::LibCBridge.call C.DCICloseProvider(hdc), "dciman32.dll"
     {% end %}
   end
 {% end %}
@@ -2760,7 +2769,7 @@ module Win32cr::System::WindowsProgramming
 {% if flag?(:i386) || flag?(:x86_64) %}
   def dCICreatePrimary(hdc : Win32cr::Graphics::Gdi::HDC, lplpSurface : Win32cr::System::WindowsProgramming::DCISURFACEINFO**) : Int32
     {% if !flag?(:docs) %}
-    C.DCICreatePrimary(hdc, lplpSurface)
+    Win32cr::LibCBridge.call C.DCICreatePrimary(hdc, lplpSurface), "dciman32.dll"
     {% end %}
   end
 {% end %}
@@ -2768,7 +2777,7 @@ module Win32cr::System::WindowsProgramming
 {% if flag?(:i386) || flag?(:x86_64) %}
   def dCICreateOffscreen(hdc : Win32cr::Graphics::Gdi::HDC, dwCompression : UInt32, dwRedMask : UInt32, dwGreenMask : UInt32, dwBlueMask : UInt32, dwWidth : UInt32, dwHeight : UInt32, dwDCICaps : UInt32, dwBitCount : UInt32, lplpSurface : Win32cr::System::WindowsProgramming::DCIOFFSCREEN**) : Int32
     {% if !flag?(:docs) %}
-    C.DCICreateOffscreen(hdc, dwCompression, dwRedMask, dwGreenMask, dwBlueMask, dwWidth, dwHeight, dwDCICaps, dwBitCount, lplpSurface)
+    Win32cr::LibCBridge.call C.DCICreateOffscreen(hdc, dwCompression, dwRedMask, dwGreenMask, dwBlueMask, dwWidth, dwHeight, dwDCICaps, dwBitCount, lplpSurface), "dciman32.dll"
     {% end %}
   end
 {% end %}
@@ -2776,7 +2785,7 @@ module Win32cr::System::WindowsProgramming
 {% if flag?(:i386) || flag?(:x86_64) %}
   def dCICreateOverlay(hdc : Win32cr::Graphics::Gdi::HDC, lpOffscreenSurf : Void*, lplpSurface : Win32cr::System::WindowsProgramming::DCIOVERLAY**) : Int32
     {% if !flag?(:docs) %}
-    C.DCICreateOverlay(hdc, lpOffscreenSurf, lplpSurface)
+    Win32cr::LibCBridge.call C.DCICreateOverlay(hdc, lpOffscreenSurf, lplpSurface), "dciman32.dll"
     {% end %}
   end
 {% end %}
@@ -2784,7 +2793,7 @@ module Win32cr::System::WindowsProgramming
 {% if flag?(:i386) || flag?(:x86_64) %}
   def dCIEnum(hdc : Win32cr::Graphics::Gdi::HDC, lprDst : Win32cr::Foundation::RECT*, lprSrc : Win32cr::Foundation::RECT*, lpFnCallback : Void*, lpContext : Void*) : Int32
     {% if !flag?(:docs) %}
-    C.DCIEnum(hdc, lprDst, lprSrc, lpFnCallback, lpContext)
+    Win32cr::LibCBridge.call C.DCIEnum(hdc, lprDst, lprSrc, lpFnCallback, lpContext), "dciman32.dll"
     {% end %}
   end
 {% end %}
@@ -2792,7 +2801,7 @@ module Win32cr::System::WindowsProgramming
 {% if flag?(:i386) || flag?(:x86_64) %}
   def dCISetSrcDestClip(pdci : Win32cr::System::WindowsProgramming::DCIOFFSCREEN*, srcrc : Win32cr::Foundation::RECT*, destrc : Win32cr::Foundation::RECT*, prd : Win32cr::Graphics::Gdi::RGNDATA*) : Int32
     {% if !flag?(:docs) %}
-    C.DCISetSrcDestClip(pdci, srcrc, destrc, prd)
+    Win32cr::LibCBridge.call C.DCISetSrcDestClip(pdci, srcrc, destrc, prd), "dciman32.dll"
     {% end %}
   end
 {% end %}
@@ -2800,7 +2809,7 @@ module Win32cr::System::WindowsProgramming
 {% if flag?(:i386) || flag?(:x86_64) %}
   def winWatchOpen(hwnd : Win32cr::Foundation::HWND) : Win32cr::System::WindowsProgramming::HWINWATCH
     {% if !flag?(:docs) %}
-    C.WinWatchOpen(hwnd)
+    Win32cr::LibCBridge.call C.WinWatchOpen(hwnd), "dciman32.dll"
     {% end %}
   end
 {% end %}
@@ -2808,7 +2817,7 @@ module Win32cr::System::WindowsProgramming
 {% if flag?(:i386) || flag?(:x86_64) %}
   def winWatchClose(hWW : Win32cr::System::WindowsProgramming::HWINWATCH) : Void
     {% if !flag?(:docs) %}
-    C.WinWatchClose(hWW)
+    Win32cr::LibCBridge.call C.WinWatchClose(hWW), "dciman32.dll"
     {% end %}
   end
 {% end %}
@@ -2816,7 +2825,7 @@ module Win32cr::System::WindowsProgramming
 {% if flag?(:i386) || flag?(:x86_64) %}
   def winWatchGetClipList(hWW : Win32cr::System::WindowsProgramming::HWINWATCH, prc : Win32cr::Foundation::RECT*, size : UInt32, prd : Win32cr::Graphics::Gdi::RGNDATA*) : UInt32
     {% if !flag?(:docs) %}
-    C.WinWatchGetClipList(hWW, prc, size, prd)
+    Win32cr::LibCBridge.call C.WinWatchGetClipList(hWW, prc, size, prd), "dciman32.dll"
     {% end %}
   end
 {% end %}
@@ -2824,7 +2833,7 @@ module Win32cr::System::WindowsProgramming
 {% if flag?(:i386) || flag?(:x86_64) %}
   def winWatchDidStatusChange(hWW : Win32cr::System::WindowsProgramming::HWINWATCH) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.WinWatchDidStatusChange(hWW)
+    Win32cr::LibCBridge.call C.WinWatchDidStatusChange(hWW), "dciman32.dll"
     {% end %}
   end
 {% end %}
@@ -2832,7 +2841,7 @@ module Win32cr::System::WindowsProgramming
 {% if flag?(:i386) || flag?(:x86_64) %}
   def getWindowRegionData(hwnd : Win32cr::Foundation::HWND, size : UInt32, prd : Win32cr::Graphics::Gdi::RGNDATA*) : UInt32
     {% if !flag?(:docs) %}
-    C.GetWindowRegionData(hwnd, size, prd)
+    Win32cr::LibCBridge.call C.GetWindowRegionData(hwnd, size, prd), "dciman32.dll"
     {% end %}
   end
 {% end %}
@@ -2840,7 +2849,7 @@ module Win32cr::System::WindowsProgramming
 {% if flag?(:i386) || flag?(:x86_64) %}
   def getDCRegionData(hdc : Win32cr::Graphics::Gdi::HDC, size : UInt32, prd : Win32cr::Graphics::Gdi::RGNDATA*) : UInt32
     {% if !flag?(:docs) %}
-    C.GetDCRegionData(hdc, size, prd)
+    Win32cr::LibCBridge.call C.GetDCRegionData(hdc, size, prd), "dciman32.dll"
     {% end %}
   end
 {% end %}
@@ -2848,7 +2857,7 @@ module Win32cr::System::WindowsProgramming
 {% if flag?(:i386) || flag?(:x86_64) %}
   def winWatchNotify(hWW : Win32cr::System::WindowsProgramming::HWINWATCH, notify_callback : Win32cr::System::WindowsProgramming::WINWATCHNOTIFYPROC, notify_param : Win32cr::Foundation::LPARAM) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.WinWatchNotify(hWW, notify_callback, notify_param)
+    Win32cr::LibCBridge.call C.WinWatchNotify(hWW, notify_callback, notify_param), "dciman32.dll"
     {% end %}
   end
 {% end %}
@@ -2856,7 +2865,7 @@ module Win32cr::System::WindowsProgramming
 {% if flag?(:i386) || flag?(:x86_64) %}
   def dCIEndAccess(pdci : Win32cr::System::WindowsProgramming::DCISURFACEINFO*) : Void
     {% if !flag?(:docs) %}
-    C.DCIEndAccess(pdci)
+    Win32cr::LibCBridge.call C.DCIEndAccess(pdci), "dciman32.dll"
     {% end %}
   end
 {% end %}
@@ -2864,7 +2873,7 @@ module Win32cr::System::WindowsProgramming
 {% if flag?(:i386) || flag?(:x86_64) %}
   def dCIBeginAccess(pdci : Win32cr::System::WindowsProgramming::DCISURFACEINFO*, x : Int32, y : Int32, dx : Int32, dy : Int32) : Int32
     {% if !flag?(:docs) %}
-    C.DCIBeginAccess(pdci, x, y, dx, dy)
+    Win32cr::LibCBridge.call C.DCIBeginAccess(pdci, x, y, dx, dy), "dciman32.dll"
     {% end %}
   end
 {% end %}
@@ -2872,7 +2881,7 @@ module Win32cr::System::WindowsProgramming
 {% if flag?(:i386) || flag?(:x86_64) %}
   def dCIDestroy(pdci : Win32cr::System::WindowsProgramming::DCISURFACEINFO*) : Void
     {% if !flag?(:docs) %}
-    C.DCIDestroy(pdci)
+    Win32cr::LibCBridge.call C.DCIDestroy(pdci), "dciman32.dll"
     {% end %}
   end
 {% end %}
@@ -2880,7 +2889,7 @@ module Win32cr::System::WindowsProgramming
 {% if flag?(:i386) || flag?(:x86_64) %}
   def dCIDraw(pdci : Win32cr::System::WindowsProgramming::DCIOFFSCREEN*) : Int32
     {% if !flag?(:docs) %}
-    C.DCIDraw(pdci)
+    Win32cr::LibCBridge.call C.DCIDraw(pdci), "dciman32.dll"
     {% end %}
   end
 {% end %}
@@ -2888,7 +2897,7 @@ module Win32cr::System::WindowsProgramming
 {% if flag?(:i386) || flag?(:x86_64) %}
   def dCISetClipList(pdci : Win32cr::System::WindowsProgramming::DCIOFFSCREEN*, prd : Win32cr::Graphics::Gdi::RGNDATA*) : Int32
     {% if !flag?(:docs) %}
-    C.DCISetClipList(pdci, prd)
+    Win32cr::LibCBridge.call C.DCISetClipList(pdci, prd), "dciman32.dll"
     {% end %}
   end
 {% end %}
@@ -2896,537 +2905,549 @@ module Win32cr::System::WindowsProgramming
 {% if flag?(:i386) || flag?(:x86_64) %}
   def dCISetDestination(pdci : Win32cr::System::WindowsProgramming::DCIOFFSCREEN*, dst : Win32cr::Foundation::RECT*, src : Win32cr::Foundation::RECT*) : Int32
     {% if !flag?(:docs) %}
-    C.DCISetDestination(pdci, dst, src)
+    Win32cr::LibCBridge.call C.DCISetDestination(pdci, dst, src), "dciman32.dll"
     {% end %}
   end
 {% end %}
 
+  # Loaded from `api-ms-win-dx-d3dkmt-l1-1-0.dll` at runtime: there is no import library for it.
   def gdiEntry13 : UInt32
     {% if !flag?(:docs) %}
-    C.GdiEntry13
+    Win32cr::LibCBridge.call C.GdiEntry13, "api-ms-win-dx-d3dkmt-l1-1-0.dll", link: false
     {% end %}
   end
 
   def runSetupCommandA(hWnd : Win32cr::Foundation::HWND, szCmdName : Win32cr::Foundation::PSTR, szInfSection : Win32cr::Foundation::PSTR, szDir : Win32cr::Foundation::PSTR, lpszTitle : Win32cr::Foundation::PSTR, phEXE : Win32cr::Foundation::HANDLE*, dwFlags : UInt32, pvReserved : Void*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.RunSetupCommandA(hWnd, szCmdName, szInfSection, szDir, lpszTitle, phEXE, dwFlags, pvReserved)
+    Win32cr::LibCBridge.call C.RunSetupCommandA(hWnd, szCmdName, szInfSection, szDir, lpszTitle, phEXE, dwFlags, pvReserved), "advpack.dll"
     {% end %}
   end
 
   def runSetupCommandW(hWnd : Win32cr::Foundation::HWND, szCmdName : Win32cr::Foundation::PWSTR, szInfSection : Win32cr::Foundation::PWSTR, szDir : Win32cr::Foundation::PWSTR, lpszTitle : Win32cr::Foundation::PWSTR, phEXE : Win32cr::Foundation::HANDLE*, dwFlags : UInt32, pvReserved : Void*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.RunSetupCommandW(hWnd, szCmdName, szInfSection, szDir, lpszTitle, phEXE, dwFlags, pvReserved)
+    Win32cr::LibCBridge.call C.RunSetupCommandW(hWnd, szCmdName, szInfSection, szDir, lpszTitle, phEXE, dwFlags, pvReserved), "advpack.dll"
     {% end %}
   end
 
   def needRebootInit : UInt32
     {% if !flag?(:docs) %}
-    C.NeedRebootInit
+    Win32cr::LibCBridge.call C.NeedRebootInit, "advpack.dll"
     {% end %}
   end
 
   def needReboot(dwRebootCheck : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.NeedReboot(dwRebootCheck)
+    Win32cr::LibCBridge.call C.NeedReboot(dwRebootCheck), "advpack.dll"
     {% end %}
   end
 
   def rebootCheckOnInstallA(hwnd : Win32cr::Foundation::HWND, pszINF : Win32cr::Foundation::PSTR, pszSec : Win32cr::Foundation::PSTR, dwReserved : UInt32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.RebootCheckOnInstallA(hwnd, pszINF, pszSec, dwReserved)
+    Win32cr::LibCBridge.call C.RebootCheckOnInstallA(hwnd, pszINF, pszSec, dwReserved), "advpack.dll"
     {% end %}
   end
 
   def rebootCheckOnInstallW(hwnd : Win32cr::Foundation::HWND, pszINF : Win32cr::Foundation::PWSTR, pszSec : Win32cr::Foundation::PWSTR, dwReserved : UInt32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.RebootCheckOnInstallW(hwnd, pszINF, pszSec, dwReserved)
+    Win32cr::LibCBridge.call C.RebootCheckOnInstallW(hwnd, pszINF, pszSec, dwReserved), "advpack.dll"
     {% end %}
   end
 
   def translateInfStringA(pszInfFilename : Win32cr::Foundation::PSTR, pszInstallSection : Win32cr::Foundation::PSTR, pszTranslateSection : Win32cr::Foundation::PSTR, pszTranslateKey : Win32cr::Foundation::PSTR, pszBuffer : Win32cr::Foundation::PSTR, cchBuffer : UInt32, pdwRequiredSize : UInt32*, pvReserved : Void*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.TranslateInfStringA(pszInfFilename, pszInstallSection, pszTranslateSection, pszTranslateKey, pszBuffer, cchBuffer, pdwRequiredSize, pvReserved)
+    Win32cr::LibCBridge.call C.TranslateInfStringA(pszInfFilename, pszInstallSection, pszTranslateSection, pszTranslateKey, pszBuffer, cchBuffer, pdwRequiredSize, pvReserved), "advpack.dll"
     {% end %}
   end
 
   def translateInfStringW(pszInfFilename : Win32cr::Foundation::PWSTR, pszInstallSection : Win32cr::Foundation::PWSTR, pszTranslateSection : Win32cr::Foundation::PWSTR, pszTranslateKey : Win32cr::Foundation::PWSTR, pszBuffer : Win32cr::Foundation::PWSTR, cchBuffer : UInt32, pdwRequiredSize : UInt32*, pvReserved : Void*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.TranslateInfStringW(pszInfFilename, pszInstallSection, pszTranslateSection, pszTranslateKey, pszBuffer, cchBuffer, pdwRequiredSize, pvReserved)
+    Win32cr::LibCBridge.call C.TranslateInfStringW(pszInfFilename, pszInstallSection, pszTranslateSection, pszTranslateKey, pszBuffer, cchBuffer, pdwRequiredSize, pvReserved), "advpack.dll"
     {% end %}
   end
 
   def regInstallA(hmod : Win32cr::Foundation::HMODULE, pszSection : Win32cr::Foundation::PSTR, pstTable : Win32cr::System::WindowsProgramming::STRTABLEA*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.RegInstallA(hmod, pszSection, pstTable)
+    Win32cr::LibCBridge.call C.RegInstallA(hmod, pszSection, pstTable), "advpack.dll"
     {% end %}
   end
 
   def regInstallW(hmod : Win32cr::Foundation::HMODULE, pszSection : Win32cr::Foundation::PWSTR, pstTable : Win32cr::System::WindowsProgramming::STRTABLEW*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.RegInstallW(hmod, pszSection, pstTable)
+    Win32cr::LibCBridge.call C.RegInstallW(hmod, pszSection, pstTable), "advpack.dll"
     {% end %}
   end
 
   def launchINFSectionExW(hwnd : Win32cr::Foundation::HWND, hInstance : Win32cr::Foundation::HINSTANCE, pszParms : Win32cr::Foundation::PWSTR, nShow : Int32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.LaunchINFSectionExW(hwnd, hInstance, pszParms, nShow)
+    Win32cr::LibCBridge.call C.LaunchINFSectionExW(hwnd, hInstance, pszParms, nShow), "advpack.dll"
     {% end %}
   end
 
   def executeCabA(hwnd : Win32cr::Foundation::HWND, pCab : Win32cr::System::WindowsProgramming::CABINFOA*, pReserved : Void*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.ExecuteCabA(hwnd, pCab, pReserved)
+    Win32cr::LibCBridge.call C.ExecuteCabA(hwnd, pCab, pReserved), "advpack.dll"
     {% end %}
   end
 
   def executeCabW(hwnd : Win32cr::Foundation::HWND, pCab : Win32cr::System::WindowsProgramming::CABINFOW*, pReserved : Void*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.ExecuteCabW(hwnd, pCab, pReserved)
+    Win32cr::LibCBridge.call C.ExecuteCabW(hwnd, pCab, pReserved), "advpack.dll"
     {% end %}
   end
 
   def advInstallFileA(hwnd : Win32cr::Foundation::HWND, lpszSourceDir : Win32cr::Foundation::PSTR, lpszSourceFile : Win32cr::Foundation::PSTR, lpszDestDir : Win32cr::Foundation::PSTR, lpszDestFile : Win32cr::Foundation::PSTR, dwFlags : UInt32, dwReserved : UInt32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.AdvInstallFileA(hwnd, lpszSourceDir, lpszSourceFile, lpszDestDir, lpszDestFile, dwFlags, dwReserved)
+    Win32cr::LibCBridge.call C.AdvInstallFileA(hwnd, lpszSourceDir, lpszSourceFile, lpszDestDir, lpszDestFile, dwFlags, dwReserved), "advpack.dll"
     {% end %}
   end
 
   def advInstallFileW(hwnd : Win32cr::Foundation::HWND, lpszSourceDir : Win32cr::Foundation::PWSTR, lpszSourceFile : Win32cr::Foundation::PWSTR, lpszDestDir : Win32cr::Foundation::PWSTR, lpszDestFile : Win32cr::Foundation::PWSTR, dwFlags : UInt32, dwReserved : UInt32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.AdvInstallFileW(hwnd, lpszSourceDir, lpszSourceFile, lpszDestDir, lpszDestFile, dwFlags, dwReserved)
+    Win32cr::LibCBridge.call C.AdvInstallFileW(hwnd, lpszSourceDir, lpszSourceFile, lpszDestDir, lpszDestFile, dwFlags, dwReserved), "advpack.dll"
     {% end %}
   end
 
   def regSaveRestoreA(hWnd : Win32cr::Foundation::HWND, pszTitleString : Win32cr::Foundation::PSTR, hkBckupKey : Win32cr::System::Registry::HKEY, pcszRootKey : Win32cr::Foundation::PSTR, pcszSubKey : Win32cr::Foundation::PSTR, pcszValueName : Win32cr::Foundation::PSTR, dwFlags : UInt32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.RegSaveRestoreA(hWnd, pszTitleString, hkBckupKey, pcszRootKey, pcszSubKey, pcszValueName, dwFlags)
+    Win32cr::LibCBridge.call C.RegSaveRestoreA(hWnd, pszTitleString, hkBckupKey, pcszRootKey, pcszSubKey, pcszValueName, dwFlags), "advpack.dll"
     {% end %}
   end
 
   def regSaveRestoreW(hWnd : Win32cr::Foundation::HWND, pszTitleString : Win32cr::Foundation::PWSTR, hkBckupKey : Win32cr::System::Registry::HKEY, pcszRootKey : Win32cr::Foundation::PWSTR, pcszSubKey : Win32cr::Foundation::PWSTR, pcszValueName : Win32cr::Foundation::PWSTR, dwFlags : UInt32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.RegSaveRestoreW(hWnd, pszTitleString, hkBckupKey, pcszRootKey, pcszSubKey, pcszValueName, dwFlags)
+    Win32cr::LibCBridge.call C.RegSaveRestoreW(hWnd, pszTitleString, hkBckupKey, pcszRootKey, pcszSubKey, pcszValueName, dwFlags), "advpack.dll"
     {% end %}
   end
 
   def regSaveRestoreOnINFA(hWnd : Win32cr::Foundation::HWND, pszTitle : Win32cr::Foundation::PSTR, pszINF : Win32cr::Foundation::PSTR, pszSection : Win32cr::Foundation::PSTR, hHKLMBackKey : Win32cr::System::Registry::HKEY, hHKCUBackKey : Win32cr::System::Registry::HKEY, dwFlags : UInt32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.RegSaveRestoreOnINFA(hWnd, pszTitle, pszINF, pszSection, hHKLMBackKey, hHKCUBackKey, dwFlags)
+    Win32cr::LibCBridge.call C.RegSaveRestoreOnINFA(hWnd, pszTitle, pszINF, pszSection, hHKLMBackKey, hHKCUBackKey, dwFlags), "advpack.dll"
     {% end %}
   end
 
   def regSaveRestoreOnINFW(hWnd : Win32cr::Foundation::HWND, pszTitle : Win32cr::Foundation::PWSTR, pszINF : Win32cr::Foundation::PWSTR, pszSection : Win32cr::Foundation::PWSTR, hHKLMBackKey : Win32cr::System::Registry::HKEY, hHKCUBackKey : Win32cr::System::Registry::HKEY, dwFlags : UInt32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.RegSaveRestoreOnINFW(hWnd, pszTitle, pszINF, pszSection, hHKLMBackKey, hHKCUBackKey, dwFlags)
+    Win32cr::LibCBridge.call C.RegSaveRestoreOnINFW(hWnd, pszTitle, pszINF, pszSection, hHKLMBackKey, hHKCUBackKey, dwFlags), "advpack.dll"
     {% end %}
   end
 
   def regRestoreAllA(hWnd : Win32cr::Foundation::HWND, pszTitleString : Win32cr::Foundation::PSTR, hkBckupKey : Win32cr::System::Registry::HKEY) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.RegRestoreAllA(hWnd, pszTitleString, hkBckupKey)
+    Win32cr::LibCBridge.call C.RegRestoreAllA(hWnd, pszTitleString, hkBckupKey), "advpack.dll"
     {% end %}
   end
 
   def regRestoreAllW(hWnd : Win32cr::Foundation::HWND, pszTitleString : Win32cr::Foundation::PWSTR, hkBckupKey : Win32cr::System::Registry::HKEY) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.RegRestoreAllW(hWnd, pszTitleString, hkBckupKey)
+    Win32cr::LibCBridge.call C.RegRestoreAllW(hWnd, pszTitleString, hkBckupKey), "advpack.dll"
     {% end %}
   end
 
   def fileSaveRestoreW(hDlg : Win32cr::Foundation::HWND, lpFileList : Win32cr::Foundation::PWSTR, lpDir : Win32cr::Foundation::PWSTR, lpBaseName : Win32cr::Foundation::PWSTR, dwFlags : UInt32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.FileSaveRestoreW(hDlg, lpFileList, lpDir, lpBaseName, dwFlags)
+    Win32cr::LibCBridge.call C.FileSaveRestoreW(hDlg, lpFileList, lpDir, lpBaseName, dwFlags), "advpack.dll"
     {% end %}
   end
 
   def fileSaveRestoreOnINFA(hWnd : Win32cr::Foundation::HWND, pszTitle : Win32cr::Foundation::PSTR, pszINF : Win32cr::Foundation::PSTR, pszSection : Win32cr::Foundation::PSTR, pszBackupDir : Win32cr::Foundation::PSTR, pszBaseBackupFile : Win32cr::Foundation::PSTR, dwFlags : UInt32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.FileSaveRestoreOnINFA(hWnd, pszTitle, pszINF, pszSection, pszBackupDir, pszBaseBackupFile, dwFlags)
+    Win32cr::LibCBridge.call C.FileSaveRestoreOnINFA(hWnd, pszTitle, pszINF, pszSection, pszBackupDir, pszBaseBackupFile, dwFlags), "advpack.dll"
     {% end %}
   end
 
   def fileSaveRestoreOnINFW(hWnd : Win32cr::Foundation::HWND, pszTitle : Win32cr::Foundation::PWSTR, pszINF : Win32cr::Foundation::PWSTR, pszSection : Win32cr::Foundation::PWSTR, pszBackupDir : Win32cr::Foundation::PWSTR, pszBaseBackupFile : Win32cr::Foundation::PWSTR, dwFlags : UInt32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.FileSaveRestoreOnINFW(hWnd, pszTitle, pszINF, pszSection, pszBackupDir, pszBaseBackupFile, dwFlags)
+    Win32cr::LibCBridge.call C.FileSaveRestoreOnINFW(hWnd, pszTitle, pszINF, pszSection, pszBackupDir, pszBaseBackupFile, dwFlags), "advpack.dll"
     {% end %}
   end
 
   def addDelBackupEntryA(lpcszFileList : Win32cr::Foundation::PSTR, lpcszBackupDir : Win32cr::Foundation::PSTR, lpcszBaseName : Win32cr::Foundation::PSTR, dwFlags : UInt32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.AddDelBackupEntryA(lpcszFileList, lpcszBackupDir, lpcszBaseName, dwFlags)
+    Win32cr::LibCBridge.call C.AddDelBackupEntryA(lpcszFileList, lpcszBackupDir, lpcszBaseName, dwFlags), "advpack.dll"
     {% end %}
   end
 
   def addDelBackupEntryW(lpcszFileList : Win32cr::Foundation::PWSTR, lpcszBackupDir : Win32cr::Foundation::PWSTR, lpcszBaseName : Win32cr::Foundation::PWSTR, dwFlags : UInt32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.AddDelBackupEntryW(lpcszFileList, lpcszBackupDir, lpcszBaseName, dwFlags)
+    Win32cr::LibCBridge.call C.AddDelBackupEntryW(lpcszFileList, lpcszBackupDir, lpcszBaseName, dwFlags), "advpack.dll"
     {% end %}
   end
 
   def fileSaveMarkNotExistA(lpFileList : Win32cr::Foundation::PSTR, lpDir : Win32cr::Foundation::PSTR, lpBaseName : Win32cr::Foundation::PSTR) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.FileSaveMarkNotExistA(lpFileList, lpDir, lpBaseName)
+    Win32cr::LibCBridge.call C.FileSaveMarkNotExistA(lpFileList, lpDir, lpBaseName), "advpack.dll"
     {% end %}
   end
 
   def fileSaveMarkNotExistW(lpFileList : Win32cr::Foundation::PWSTR, lpDir : Win32cr::Foundation::PWSTR, lpBaseName : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.FileSaveMarkNotExistW(lpFileList, lpDir, lpBaseName)
+    Win32cr::LibCBridge.call C.FileSaveMarkNotExistW(lpFileList, lpDir, lpBaseName), "advpack.dll"
     {% end %}
   end
 
   def getVersionFromFileA(lpszFilename : Win32cr::Foundation::PSTR, pdwMSVer : UInt32*, pdwLSVer : UInt32*, bVersion : Win32cr::Foundation::BOOL) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.GetVersionFromFileA(lpszFilename, pdwMSVer, pdwLSVer, bVersion)
+    Win32cr::LibCBridge.call C.GetVersionFromFileA(lpszFilename, pdwMSVer, pdwLSVer, bVersion), "advpack.dll"
     {% end %}
   end
 
   def getVersionFromFileW(lpszFilename : Win32cr::Foundation::PWSTR, pdwMSVer : UInt32*, pdwLSVer : UInt32*, bVersion : Win32cr::Foundation::BOOL) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.GetVersionFromFileW(lpszFilename, pdwMSVer, pdwLSVer, bVersion)
+    Win32cr::LibCBridge.call C.GetVersionFromFileW(lpszFilename, pdwMSVer, pdwLSVer, bVersion), "advpack.dll"
     {% end %}
   end
 
   def getVersionFromFileExA(lpszFilename : Win32cr::Foundation::PSTR, pdwMSVer : UInt32*, pdwLSVer : UInt32*, bVersion : Win32cr::Foundation::BOOL) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.GetVersionFromFileExA(lpszFilename, pdwMSVer, pdwLSVer, bVersion)
+    Win32cr::LibCBridge.call C.GetVersionFromFileExA(lpszFilename, pdwMSVer, pdwLSVer, bVersion), "advpack.dll"
     {% end %}
   end
 
   def getVersionFromFileExW(lpszFilename : Win32cr::Foundation::PWSTR, pdwMSVer : UInt32*, pdwLSVer : UInt32*, bVersion : Win32cr::Foundation::BOOL) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.GetVersionFromFileExW(lpszFilename, pdwMSVer, pdwLSVer, bVersion)
+    Win32cr::LibCBridge.call C.GetVersionFromFileExW(lpszFilename, pdwMSVer, pdwLSVer, bVersion), "advpack.dll"
     {% end %}
   end
 
   def isNTAdmin(dwReserved : UInt32, lpdwReserved : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.IsNTAdmin(dwReserved, lpdwReserved)
+    Win32cr::LibCBridge.call C.IsNTAdmin(dwReserved, lpdwReserved), "advpack.dll"
     {% end %}
   end
 
   def delNodeA(pszFileOrDirName : Win32cr::Foundation::PSTR, dwFlags : UInt32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.DelNodeA(pszFileOrDirName, dwFlags)
+    Win32cr::LibCBridge.call C.DelNodeA(pszFileOrDirName, dwFlags), "advpack.dll"
     {% end %}
   end
 
   def delNodeW(pszFileOrDirName : Win32cr::Foundation::PWSTR, dwFlags : UInt32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.DelNodeW(pszFileOrDirName, dwFlags)
+    Win32cr::LibCBridge.call C.DelNodeW(pszFileOrDirName, dwFlags), "advpack.dll"
     {% end %}
   end
 
   def delNodeRunDLL32W(hwnd : Win32cr::Foundation::HWND, hInstance : Win32cr::Foundation::HINSTANCE, pszParms : Win32cr::Foundation::PWSTR, nShow : Int32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.DelNodeRunDLL32W(hwnd, hInstance, pszParms, nShow)
+    Win32cr::LibCBridge.call C.DelNodeRunDLL32W(hwnd, hInstance, pszParms, nShow), "advpack.dll"
     {% end %}
   end
 
   def openINFEngineA(pszInfFilename : Win32cr::Foundation::PSTR, pszInstallSection : Win32cr::Foundation::PSTR, dwFlags : UInt32, phInf : Void**, pvReserved : Void*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.OpenINFEngineA(pszInfFilename, pszInstallSection, dwFlags, phInf, pvReserved)
+    Win32cr::LibCBridge.call C.OpenINFEngineA(pszInfFilename, pszInstallSection, dwFlags, phInf, pvReserved), "advpack.dll"
     {% end %}
   end
 
   def openINFEngineW(pszInfFilename : Win32cr::Foundation::PWSTR, pszInstallSection : Win32cr::Foundation::PWSTR, dwFlags : UInt32, phInf : Void**, pvReserved : Void*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.OpenINFEngineW(pszInfFilename, pszInstallSection, dwFlags, phInf, pvReserved)
+    Win32cr::LibCBridge.call C.OpenINFEngineW(pszInfFilename, pszInstallSection, dwFlags, phInf, pvReserved), "advpack.dll"
     {% end %}
   end
 
   def translateInfStringExA(hInf : Void*, pszInfFilename : Win32cr::Foundation::PSTR, pszTranslateSection : Win32cr::Foundation::PSTR, pszTranslateKey : Win32cr::Foundation::PSTR, pszBuffer : Win32cr::Foundation::PSTR, dwBufferSize : UInt32, pdwRequiredSize : UInt32*, pvReserved : Void*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.TranslateInfStringExA(hInf, pszInfFilename, pszTranslateSection, pszTranslateKey, pszBuffer, dwBufferSize, pdwRequiredSize, pvReserved)
+    Win32cr::LibCBridge.call C.TranslateInfStringExA(hInf, pszInfFilename, pszTranslateSection, pszTranslateKey, pszBuffer, dwBufferSize, pdwRequiredSize, pvReserved), "advpack.dll"
     {% end %}
   end
 
   def translateInfStringExW(hInf : Void*, pszInfFilename : Win32cr::Foundation::PWSTR, pszTranslateSection : Win32cr::Foundation::PWSTR, pszTranslateKey : Win32cr::Foundation::PWSTR, pszBuffer : Win32cr::Foundation::PWSTR, dwBufferSize : UInt32, pdwRequiredSize : UInt32*, pvReserved : Void*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.TranslateInfStringExW(hInf, pszInfFilename, pszTranslateSection, pszTranslateKey, pszBuffer, dwBufferSize, pdwRequiredSize, pvReserved)
+    Win32cr::LibCBridge.call C.TranslateInfStringExW(hInf, pszInfFilename, pszTranslateSection, pszTranslateKey, pszBuffer, dwBufferSize, pdwRequiredSize, pvReserved), "advpack.dll"
     {% end %}
   end
 
   def closeINFEngine(hInf : Void*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.CloseINFEngine(hInf)
+    Win32cr::LibCBridge.call C.CloseINFEngine(hInf), "advpack.dll"
     {% end %}
   end
 
   def extractFilesA(pszCabName : Win32cr::Foundation::PSTR, pszExpandDir : Win32cr::Foundation::PSTR, dwFlags : UInt32, pszFileList : Win32cr::Foundation::PSTR, lpReserved : Void*, dwReserved : UInt32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.ExtractFilesA(pszCabName, pszExpandDir, dwFlags, pszFileList, lpReserved, dwReserved)
+    Win32cr::LibCBridge.call C.ExtractFilesA(pszCabName, pszExpandDir, dwFlags, pszFileList, lpReserved, dwReserved), "advpack.dll"
     {% end %}
   end
 
   def extractFilesW(pszCabName : Win32cr::Foundation::PWSTR, pszExpandDir : Win32cr::Foundation::PWSTR, dwFlags : UInt32, pszFileList : Win32cr::Foundation::PWSTR, lpReserved : Void*, dwReserved : UInt32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.ExtractFilesW(pszCabName, pszExpandDir, dwFlags, pszFileList, lpReserved, dwReserved)
+    Win32cr::LibCBridge.call C.ExtractFilesW(pszCabName, pszExpandDir, dwFlags, pszFileList, lpReserved, dwReserved), "advpack.dll"
     {% end %}
   end
 
   def launchINFSectionW(hwndOwner : Win32cr::Foundation::HWND, hInstance : Win32cr::Foundation::HINSTANCE, pszParams : Win32cr::Foundation::PWSTR, nShow : Int32) : Int32
     {% if !flag?(:docs) %}
-    C.LaunchINFSectionW(hwndOwner, hInstance, pszParams, nShow)
+    Win32cr::LibCBridge.call C.LaunchINFSectionW(hwndOwner, hInstance, pszParams, nShow), "advpack.dll"
     {% end %}
   end
 
   def userInstStubWrapperA(hwnd : Win32cr::Foundation::HWND, hInstance : Win32cr::Foundation::HINSTANCE, pszParms : Win32cr::Foundation::PSTR, nShow : Int32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.UserInstStubWrapperA(hwnd, hInstance, pszParms, nShow)
+    Win32cr::LibCBridge.call C.UserInstStubWrapperA(hwnd, hInstance, pszParms, nShow), "advpack.dll"
     {% end %}
   end
 
   def userInstStubWrapperW(hwnd : Win32cr::Foundation::HWND, hInstance : Win32cr::Foundation::HINSTANCE, pszParms : Win32cr::Foundation::PWSTR, nShow : Int32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.UserInstStubWrapperW(hwnd, hInstance, pszParms, nShow)
+    Win32cr::LibCBridge.call C.UserInstStubWrapperW(hwnd, hInstance, pszParms, nShow), "advpack.dll"
     {% end %}
   end
 
   def userUnInstStubWrapperA(hwnd : Win32cr::Foundation::HWND, hInstance : Win32cr::Foundation::HINSTANCE, pszParms : Win32cr::Foundation::PSTR, nShow : Int32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.UserUnInstStubWrapperA(hwnd, hInstance, pszParms, nShow)
+    Win32cr::LibCBridge.call C.UserUnInstStubWrapperA(hwnd, hInstance, pszParms, nShow), "advpack.dll"
     {% end %}
   end
 
   def userUnInstStubWrapperW(hwnd : Win32cr::Foundation::HWND, hInstance : Win32cr::Foundation::HINSTANCE, pszParms : Win32cr::Foundation::PWSTR, nShow : Int32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.UserUnInstStubWrapperW(hwnd, hInstance, pszParms, nShow)
+    Win32cr::LibCBridge.call C.UserUnInstStubWrapperW(hwnd, hInstance, pszParms, nShow), "advpack.dll"
     {% end %}
   end
 
   def setPerUserSecValuesA(pPerUser : Win32cr::System::WindowsProgramming::PERUSERSECTIONA*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.SetPerUserSecValuesA(pPerUser)
+    Win32cr::LibCBridge.call C.SetPerUserSecValuesA(pPerUser), "advpack.dll"
     {% end %}
   end
 
   def setPerUserSecValuesW(pPerUser : Win32cr::System::WindowsProgramming::PERUSERSECTIONW*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.SetPerUserSecValuesW(pPerUser)
+    Win32cr::LibCBridge.call C.SetPerUserSecValuesW(pPerUser), "advpack.dll"
     {% end %}
   end
 
   def sendIMEMessageExA(param0 : Win32cr::Foundation::HWND, param1 : Win32cr::Foundation::LPARAM) : Win32cr::Foundation::LRESULT
     {% if !flag?(:docs) %}
-    C.SendIMEMessageExA(param0, param1)
+    Win32cr::LibCBridge.call C.SendIMEMessageExA(param0, param1), "user32.dll"
     {% end %}
   end
 
   def sendIMEMessageExW(param0 : Win32cr::Foundation::HWND, param1 : Win32cr::Foundation::LPARAM) : Win32cr::Foundation::LRESULT
     {% if !flag?(:docs) %}
-    C.SendIMEMessageExW(param0, param1)
+    Win32cr::LibCBridge.call C.SendIMEMessageExW(param0, param1), "user32.dll"
     {% end %}
   end
 
   def iMPGetIMEA(param0 : Win32cr::Foundation::HWND, param1 : Win32cr::System::WindowsProgramming::IMEPROA*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.IMPGetIMEA(param0, param1)
+    Win32cr::LibCBridge.call C.IMPGetIMEA(param0, param1), "user32.dll"
     {% end %}
   end
 
   def iMPGetIMEW(param0 : Win32cr::Foundation::HWND, param1 : Win32cr::System::WindowsProgramming::IMEPROW*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.IMPGetIMEW(param0, param1)
+    Win32cr::LibCBridge.call C.IMPGetIMEW(param0, param1), "user32.dll"
     {% end %}
   end
 
   def iMPQueryIMEA(param0 : Win32cr::System::WindowsProgramming::IMEPROA*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.IMPQueryIMEA(param0)
+    Win32cr::LibCBridge.call C.IMPQueryIMEA(param0), "user32.dll"
     {% end %}
   end
 
   def iMPQueryIMEW(param0 : Win32cr::System::WindowsProgramming::IMEPROW*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.IMPQueryIMEW(param0)
+    Win32cr::LibCBridge.call C.IMPQueryIMEW(param0), "user32.dll"
     {% end %}
   end
 
   def iMPSetIMEA(param0 : Win32cr::Foundation::HWND, param1 : Win32cr::System::WindowsProgramming::IMEPROA*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.IMPSetIMEA(param0, param1)
+    Win32cr::LibCBridge.call C.IMPSetIMEA(param0, param1), "user32.dll"
     {% end %}
   end
 
   def iMPSetIMEW(param0 : Win32cr::Foundation::HWND, param1 : Win32cr::System::WindowsProgramming::IMEPROW*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.IMPSetIMEW(param0, param1)
+    Win32cr::LibCBridge.call C.IMPSetIMEW(param0, param1), "user32.dll"
     {% end %}
   end
 
   def wINNLSGetIMEHotkey(param0 : Win32cr::Foundation::HWND) : UInt32
     {% if !flag?(:docs) %}
-    C.WINNLSGetIMEHotkey(param0)
+    Win32cr::LibCBridge.call C.WINNLSGetIMEHotkey(param0), "user32.dll"
     {% end %}
   end
 
   def wINNLSEnableIME(param0 : Win32cr::Foundation::HWND, param1 : Win32cr::Foundation::BOOL) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.WINNLSEnableIME(param0, param1)
+    Win32cr::LibCBridge.call C.WINNLSEnableIME(param0, param1), "user32.dll"
     {% end %}
   end
 
   def wINNLSGetEnableStatus(param0 : Win32cr::Foundation::HWND) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.WINNLSGetEnableStatus(param0)
+    Win32cr::LibCBridge.call C.WINNLSGetEnableStatus(param0), "user32.dll"
     {% end %}
   end
 
   # Loaded from `apphelp.dll` at runtime: there is no import library for it.
   def apphelpCheckShellObject(object_clsid : LibC::GUID*, bShimIfNecessary : Win32cr::Foundation::BOOL, pullFlags : UInt64*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    Win32cr::LibCBridge.proc("apphelp.dll", "ApphelpCheckShellObject", Proc(LibC::GUID*, Win32cr::Foundation::BOOL, UInt64*, Win32cr::Foundation::BOOL)).call(object_clsid, bShimIfNecessary, pullFlags)
+    Win32cr::LibCBridge.call C.ApphelpCheckShellObject(object_clsid, bShimIfNecessary, pullFlags), "apphelp.dll", link: false
     {% end %}
   end
 
   def wldpGetLockdownPolicy(hostInformation : Win32cr::System::WindowsProgramming::WLDP_HOST_INFORMATION*, lockdownState : UInt32*, lockdownFlags : UInt32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WldpGetLockdownPolicy(hostInformation, lockdownState, lockdownFlags)
+    Win32cr::LibCBridge.call C.WldpGetLockdownPolicy(hostInformation, lockdownState, lockdownFlags), "wldp.dll"
     {% end %}
   end
 
   def wldpIsClassInApprovedList(classID : LibC::GUID*, hostInformation : Win32cr::System::WindowsProgramming::WLDP_HOST_INFORMATION*, isApproved : Win32cr::Foundation::BOOL*, optionalFlags : UInt32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WldpIsClassInApprovedList(classID, hostInformation, isApproved, optionalFlags)
+    Win32cr::LibCBridge.call C.WldpIsClassInApprovedList(classID, hostInformation, isApproved, optionalFlags), "wldp.dll"
     {% end %}
   end
 
   def wldpQuerySecurityPolicy(providerName : Win32cr::Foundation::UNICODE_STRING*, keyName : Win32cr::Foundation::UNICODE_STRING*, valueName : Win32cr::Foundation::UNICODE_STRING*, valueType : Win32cr::System::WindowsProgramming::WLDP_SECURE_SETTING_VALUE_TYPE*, valueAddress : Void*, valueSize : UInt32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WldpQuerySecurityPolicy(providerName, keyName, valueName, valueType, valueAddress, valueSize)
+    Win32cr::LibCBridge.call C.WldpQuerySecurityPolicy(providerName, keyName, valueName, valueType, valueAddress, valueSize), "wldp.dll"
     {% end %}
   end
 
   def wldpSetDynamicCodeTrust(fileHandle : Win32cr::Foundation::HANDLE) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WldpSetDynamicCodeTrust(fileHandle)
+    Win32cr::LibCBridge.call C.WldpSetDynamicCodeTrust(fileHandle), "wldp.dll"
     {% end %}
   end
 
   def wldpIsDynamicCodePolicyEnabled(isEnabled : Win32cr::Foundation::BOOL*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WldpIsDynamicCodePolicyEnabled(isEnabled)
+    Win32cr::LibCBridge.call C.WldpIsDynamicCodePolicyEnabled(isEnabled), "wldp.dll"
     {% end %}
   end
 
   def wldpQueryDynamicCodeTrust(fileHandle : Win32cr::Foundation::HANDLE, baseImage : Void*, imageSize : UInt32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WldpQueryDynamicCodeTrust(fileHandle, baseImage, imageSize)
+    Win32cr::LibCBridge.call C.WldpQueryDynamicCodeTrust(fileHandle, baseImage, imageSize), "wldp.dll"
     {% end %}
   end
 
+  # Loaded from `wldp.dll` at runtime: there is no import library for it.
   def wldpQueryWindowsLockdownMode(lockdownMode : Win32cr::System::WindowsProgramming::WLDP_WINDOWS_LOCKDOWN_MODE*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WldpQueryWindowsLockdownMode(lockdownMode)
+    Win32cr::LibCBridge.call C.WldpQueryWindowsLockdownMode(lockdownMode), "wldp.dll", link: false
     {% end %}
   end
 
   def wldpQueryDeviceSecurityInformation(information : Win32cr::System::WindowsProgramming::WLDP_DEVICE_SECURITY_INFORMATION*, informationLength : UInt32, returnLength : UInt32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WldpQueryDeviceSecurityInformation(information, informationLength, returnLength)
+    Win32cr::LibCBridge.call C.WldpQueryDeviceSecurityInformation(information, informationLength, returnLength), "wldp.dll"
     {% end %}
   end
 
+  # Loaded from `wldp.dll` at runtime: there is no import library for it.
   def wldpQueryWindowsLockdownRestriction(lockdown_restriction : Win32cr::System::WindowsProgramming::WLDP_WINDOWS_LOCKDOWN_RESTRICTION*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WldpQueryWindowsLockdownRestriction(lockdown_restriction)
+    Win32cr::LibCBridge.call C.WldpQueryWindowsLockdownRestriction(lockdown_restriction), "wldp.dll", link: false
     {% end %}
   end
 
+  # Loaded from `wldp.dll` at runtime: there is no import library for it.
   def wldpSetWindowsLockdownRestriction(lockdown_restriction : Win32cr::System::WindowsProgramming::WLDP_WINDOWS_LOCKDOWN_RESTRICTION) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WldpSetWindowsLockdownRestriction(lockdown_restriction)
+    Win32cr::LibCBridge.call C.WldpSetWindowsLockdownRestriction(lockdown_restriction), "wldp.dll", link: false
     {% end %}
   end
 
+  # Loaded from `wldp.dll` at runtime: there is no import library for it.
   def wldpIsAppApprovedByPolicy(package_family_name : Win32cr::Foundation::PWSTR, package_version : UInt64) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WldpIsAppApprovedByPolicy(package_family_name, package_version)
+    Win32cr::LibCBridge.call C.WldpIsAppApprovedByPolicy(package_family_name, package_version), "wldp.dll", link: false
     {% end %}
   end
 
+  # Loaded from `wldp.dll` at runtime: there is no import library for it.
   def wldpQueryPolicySettingEnabled(setting : Win32cr::System::WindowsProgramming::WLDP_POLICY_SETTING, enabled : Win32cr::Foundation::BOOL*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WldpQueryPolicySettingEnabled(setting, enabled)
+    Win32cr::LibCBridge.call C.WldpQueryPolicySettingEnabled(setting, enabled), "wldp.dll", link: false
     {% end %}
   end
 
+  # Loaded from `wldp.dll` at runtime: there is no import library for it.
   def wldpQueryPolicySettingEnabled2(setting_string : Win32cr::Foundation::PWSTR, enabled : Win32cr::Foundation::BOOL*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WldpQueryPolicySettingEnabled2(setting_string, enabled)
+    Win32cr::LibCBridge.call C.WldpQueryPolicySettingEnabled2(setting_string, enabled), "wldp.dll", link: false
     {% end %}
   end
 
+  # Loaded from `wldp.dll` at runtime: there is no import library for it.
   def wldpIsWcosProductionConfiguration(is_production_configuration : Win32cr::Foundation::BOOL*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WldpIsWcosProductionConfiguration(is_production_configuration)
+    Win32cr::LibCBridge.call C.WldpIsWcosProductionConfiguration(is_production_configuration), "wldp.dll", link: false
     {% end %}
   end
 
+  # Loaded from `wldp.dll` at runtime: there is no import library for it.
   def wldpResetWcosProductionConfiguration : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WldpResetWcosProductionConfiguration
+    Win32cr::LibCBridge.call C.WldpResetWcosProductionConfiguration, "wldp.dll", link: false
     {% end %}
   end
 
+  # Loaded from `wldp.dll` at runtime: there is no import library for it.
   def wldpIsProductionConfiguration(is_production_configuration : Win32cr::Foundation::BOOL*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WldpIsProductionConfiguration(is_production_configuration)
+    Win32cr::LibCBridge.call C.WldpIsProductionConfiguration(is_production_configuration), "wldp.dll", link: false
     {% end %}
   end
 
+  # Loaded from `wldp.dll` at runtime: there is no import library for it.
   def wldpResetProductionConfiguration : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WldpResetProductionConfiguration
+    Win32cr::LibCBridge.call C.WldpResetProductionConfiguration, "wldp.dll", link: false
     {% end %}
   end
 
   def wldpCanExecuteFile(host : LibC::GUID*, options : Win32cr::System::WindowsProgramming::WLDP_EXECUTION_EVALUATION_OPTIONS, fileHandle : Win32cr::Foundation::HANDLE, auditInfo : Win32cr::Foundation::PWSTR, result : Win32cr::System::WindowsProgramming::WLDP_EXECUTION_POLICY*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WldpCanExecuteFile(host, options, fileHandle, auditInfo, result)
+    Win32cr::LibCBridge.call C.WldpCanExecuteFile(host, options, fileHandle, auditInfo, result), "wldp.dll"
     {% end %}
   end
 
   def wldpCanExecuteBuffer(host : LibC::GUID*, options : Win32cr::System::WindowsProgramming::WLDP_EXECUTION_EVALUATION_OPTIONS, buffer : UInt8*, bufferSize : UInt32, auditInfo : Win32cr::Foundation::PWSTR, result : Win32cr::System::WindowsProgramming::WLDP_EXECUTION_POLICY*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WldpCanExecuteBuffer(host, options, buffer, bufferSize, auditInfo, result)
+    Win32cr::LibCBridge.call C.WldpCanExecuteBuffer(host, options, buffer, bufferSize, auditInfo, result), "wldp.dll"
     {% end %}
   end
 
   def wldpCanExecuteStream(host : LibC::GUID*, options : Win32cr::System::WindowsProgramming::WLDP_EXECUTION_EVALUATION_OPTIONS, stream : Void*, auditInfo : Win32cr::Foundation::PWSTR, result : Win32cr::System::WindowsProgramming::WLDP_EXECUTION_POLICY*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WldpCanExecuteStream(host, options, stream, auditInfo, result)
+    Win32cr::LibCBridge.call C.WldpCanExecuteStream(host, options, stream, auditInfo, result), "wldp.dll"
     {% end %}
   end
 
   def wldpCanExecuteFileFromDetachedSignature(host : LibC::GUID*, options : Win32cr::System::WindowsProgramming::WLDP_EXECUTION_EVALUATION_OPTIONS, contentFileHandle : Win32cr::Foundation::HANDLE, signatureFileHandle : Win32cr::Foundation::HANDLE, auditInfo : Win32cr::Foundation::PWSTR, result : Win32cr::System::WindowsProgramming::WLDP_EXECUTION_POLICY*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WldpCanExecuteFileFromDetachedSignature(host, options, contentFileHandle, signatureFileHandle, auditInfo, result)
+    Win32cr::LibCBridge.call C.WldpCanExecuteFileFromDetachedSignature(host, options, contentFileHandle, signatureFileHandle, auditInfo, result), "wldp.dll"
     {% end %}
   end
 
   def wldpGetApplicationSettingBoolean(id : Win32cr::Foundation::PWSTR, setting : Win32cr::Foundation::PWSTR, result : Win32cr::Foundation::BOOL*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WldpGetApplicationSettingBoolean(id, setting, result)
+    Win32cr::LibCBridge.call C.WldpGetApplicationSettingBoolean(id, setting, result), "wldp.dll"
     {% end %}
   end
 
   def wldpGetApplicationSettingStringList(id : Win32cr::Foundation::PWSTR, setting : Win32cr::Foundation::PWSTR, dataCount : LibC::UIntPtrT, requiredCount : LibC::UIntPtrT*, result : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WldpGetApplicationSettingStringList(id, setting, dataCount, requiredCount, result)
+    Win32cr::LibCBridge.call C.WldpGetApplicationSettingStringList(id, setting, dataCount, requiredCount, result), "wldp.dll"
     {% end %}
   end
 
   def wldpGetApplicationSettingStringSet(id : Win32cr::Foundation::PWSTR, setting : Win32cr::Foundation::PWSTR, dataCount : LibC::UIntPtrT, requiredCount : LibC::UIntPtrT*, result : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WldpGetApplicationSettingStringSet(id, setting, dataCount, requiredCount, result)
+    Win32cr::LibCBridge.call C.WldpGetApplicationSettingStringSet(id, setting, dataCount, requiredCount, result), "wldp.dll"
     {% end %}
   end
 
   @[Link("kernel32")]
   @[Link("ntdll")]
   @[Link("advapi32")]
+  @[Link("shcore")]
   {% if flag?(:i386) || flag?(:x86_64) %}
   @[Link("dciman32")]
   {% end %}
@@ -3481,11 +3502,9 @@ module Win32cr::System::WindowsProgramming
     # :nodoc:
     fun RtlRaiseCustomSystemEventTrigger(trigger_config : Win32cr::System::WindowsProgramming::CUSTOM_SYSTEM_EVENT_TRIGGER_CONFIG*) : UInt32
 
-    # :nodoc:
-    fun IsApiSetImplemented(contract : Win32cr::Foundation::PSTR) : Win32cr::Foundation::BOOL
+    # IsApiSetImplemented is loaded from api-ms-win-core-apiquery-l2-1-0.dll at runtime; there is no import library for it.
 
-    # :nodoc:
-    fun GetApiSetModuleBaseName(contractName : Win32cr::Foundation::PSTR, bufferLength : UInt32, moduleBaseName : Win32cr::Foundation::PWSTR, actualNameLength : UInt32*) : Win32cr::Foundation::HRESULT
+    # GetApiSetModuleBaseName is loaded from api-ms-win-core-apiquery-l2-1-1.dll at runtime; there is no import library for it.
 
     # :nodoc:
     fun QueryThreadCycleTime(thread_handle : Win32cr::Foundation::HANDLE, cycle_time : UInt64*) : Win32cr::Foundation::BOOL
@@ -3499,26 +3518,20 @@ module Win32cr::System::WindowsProgramming
     # :nodoc:
     fun QueryIdleProcessorCycleTimeEx(group : UInt16, buffer_length : UInt32*, processor_idle_cycle_time : UInt64*) : Win32cr::Foundation::BOOL
 
-    # :nodoc:
-    fun QueryInterruptTimePrecise(lpInterruptTimePrecise : UInt64*) : Void
+    # QueryInterruptTimePrecise is loaded from api-ms-win-core-realtime-l1-1-1.dll at runtime; there is no import library for it.
 
-    # :nodoc:
-    fun QueryUnbiasedInterruptTimePrecise(lpUnbiasedInterruptTimePrecise : UInt64*) : Void
+    # QueryUnbiasedInterruptTimePrecise is loaded from api-ms-win-core-realtime-l1-1-1.dll at runtime; there is no import library for it.
 
-    # :nodoc:
-    fun QueryInterruptTime(lpInterruptTime : UInt64*) : Void
+    # QueryInterruptTime is loaded from api-ms-win-core-realtime-l1-1-1.dll at runtime; there is no import library for it.
 
     # :nodoc:
     fun QueryUnbiasedInterruptTime(unbiased_time : UInt64*) : Win32cr::Foundation::BOOL
 
-    # :nodoc:
-    fun QueryAuxiliaryCounterFrequency(lpAuxiliaryCounterFrequency : UInt64*) : Win32cr::Foundation::HRESULT
+    # QueryAuxiliaryCounterFrequency is loaded from api-ms-win-core-realtime-l1-1-2.dll at runtime; there is no import library for it.
 
-    # :nodoc:
-    fun ConvertAuxiliaryCounterToPerformanceCounter(ullAuxiliaryCounterValue : UInt64, lpPerformanceCounterValue : UInt64*, lpConversionError : UInt64*) : Win32cr::Foundation::HRESULT
+    # ConvertAuxiliaryCounterToPerformanceCounter is loaded from api-ms-win-core-realtime-l1-1-2.dll at runtime; there is no import library for it.
 
-    # :nodoc:
-    fun ConvertPerformanceCounterToAuxiliaryCounter(ullPerformanceCounterValue : UInt64, lpAuxiliaryCounterValue : UInt64*, lpConversionError : UInt64*) : Win32cr::Foundation::HRESULT
+    # ConvertPerformanceCounterToAuxiliaryCounter is loaded from api-ms-win-core-realtime-l1-1-2.dll at runtime; there is no import library for it.
 
     # :nodoc:
     fun GlobalCompact(dwMinFree : UInt32) : LibC::UIntPtrT
@@ -3745,8 +3758,7 @@ module Win32cr::System::WindowsProgramming
     # :nodoc:
     fun EnableProcessOptionalXStateFeatures(features : UInt64) : Win32cr::Foundation::BOOL
 
-    # :nodoc:
-    fun RaiseCustomSystemEventTrigger(custom_system_event_trigger_config : Win32cr::System::WindowsProgramming::CUSTOM_SYSTEM_EVENT_TRIGGER_CONFIG*) : UInt32
+    # RaiseCustomSystemEventTrigger is loaded from api-ms-win-core-backgroundtask-l1-1-0.dll at runtime; there is no import library for it.
 
     # :nodoc:
     fun RtlIsNameLegalDOS8Dot3(name : Win32cr::Foundation::UNICODE_STRING*, oem_name : Win32cr::System::Kernel::STRING*, name_contains_spaces : Win32cr::Foundation::BOOLEAN*) : Win32cr::Foundation::BOOLEAN
@@ -3917,8 +3929,7 @@ module Win32cr::System::WindowsProgramming
     fun DCISetDestination(pdci : Win32cr::System::WindowsProgramming::DCIOFFSCREEN*, dst : Win32cr::Foundation::RECT*, src : Win32cr::Foundation::RECT*) : Int32
     {% end %}
 
-    # :nodoc:
-    fun GdiEntry13 : UInt32
+    # GdiEntry13 is loaded from api-ms-win-dx-d3dkmt-l1-1-0.dll at runtime; there is no import library for it.
 
     # :nodoc:
     fun RunSetupCommandA(hWnd : Win32cr::Foundation::HWND, szCmdName : Win32cr::Foundation::PSTR, szInfSection : Win32cr::Foundation::PSTR, szDir : Win32cr::Foundation::PSTR, lpszTitle : Win32cr::Foundation::PSTR, phEXE : Win32cr::Foundation::HANDLE*, dwFlags : UInt32, pvReserved : Void*) : Win32cr::Foundation::HRESULT
@@ -4103,7 +4114,7 @@ module Win32cr::System::WindowsProgramming
     # :nodoc:
     fun WINNLSGetEnableStatus(param0 : Win32cr::Foundation::HWND) : Win32cr::Foundation::BOOL
 
-    # ApphelpCheckShellObject is loaded from apphelp.dll at runtime; there is no import library.
+    # ApphelpCheckShellObject is loaded from apphelp.dll at runtime; there is no import library for it.
 
     # :nodoc:
     fun WldpGetLockdownPolicy(hostInformation : Win32cr::System::WindowsProgramming::WLDP_HOST_INFORMATION*, lockdownState : UInt32*, lockdownFlags : UInt32) : Win32cr::Foundation::HRESULT
@@ -4123,38 +4134,28 @@ module Win32cr::System::WindowsProgramming
     # :nodoc:
     fun WldpQueryDynamicCodeTrust(fileHandle : Win32cr::Foundation::HANDLE, baseImage : Void*, imageSize : UInt32) : Win32cr::Foundation::HRESULT
 
-    # :nodoc:
-    fun WldpQueryWindowsLockdownMode(lockdownMode : Win32cr::System::WindowsProgramming::WLDP_WINDOWS_LOCKDOWN_MODE*) : Win32cr::Foundation::HRESULT
+    # WldpQueryWindowsLockdownMode is loaded from wldp.dll at runtime; there is no import library for it.
 
     # :nodoc:
     fun WldpQueryDeviceSecurityInformation(information : Win32cr::System::WindowsProgramming::WLDP_DEVICE_SECURITY_INFORMATION*, informationLength : UInt32, returnLength : UInt32*) : Win32cr::Foundation::HRESULT
 
-    # :nodoc:
-    fun WldpQueryWindowsLockdownRestriction(lockdown_restriction : Win32cr::System::WindowsProgramming::WLDP_WINDOWS_LOCKDOWN_RESTRICTION*) : Win32cr::Foundation::HRESULT
+    # WldpQueryWindowsLockdownRestriction is loaded from wldp.dll at runtime; there is no import library for it.
 
-    # :nodoc:
-    fun WldpSetWindowsLockdownRestriction(lockdown_restriction : Win32cr::System::WindowsProgramming::WLDP_WINDOWS_LOCKDOWN_RESTRICTION) : Win32cr::Foundation::HRESULT
+    # WldpSetWindowsLockdownRestriction is loaded from wldp.dll at runtime; there is no import library for it.
 
-    # :nodoc:
-    fun WldpIsAppApprovedByPolicy(package_family_name : Win32cr::Foundation::PWSTR, package_version : UInt64) : Win32cr::Foundation::HRESULT
+    # WldpIsAppApprovedByPolicy is loaded from wldp.dll at runtime; there is no import library for it.
 
-    # :nodoc:
-    fun WldpQueryPolicySettingEnabled(setting : Win32cr::System::WindowsProgramming::WLDP_POLICY_SETTING, enabled : Win32cr::Foundation::BOOL*) : Win32cr::Foundation::HRESULT
+    # WldpQueryPolicySettingEnabled is loaded from wldp.dll at runtime; there is no import library for it.
 
-    # :nodoc:
-    fun WldpQueryPolicySettingEnabled2(setting_string : Win32cr::Foundation::PWSTR, enabled : Win32cr::Foundation::BOOL*) : Win32cr::Foundation::HRESULT
+    # WldpQueryPolicySettingEnabled2 is loaded from wldp.dll at runtime; there is no import library for it.
 
-    # :nodoc:
-    fun WldpIsWcosProductionConfiguration(is_production_configuration : Win32cr::Foundation::BOOL*) : Win32cr::Foundation::HRESULT
+    # WldpIsWcosProductionConfiguration is loaded from wldp.dll at runtime; there is no import library for it.
 
-    # :nodoc:
-    fun WldpResetWcosProductionConfiguration : Win32cr::Foundation::HRESULT
+    # WldpResetWcosProductionConfiguration is loaded from wldp.dll at runtime; there is no import library for it.
 
-    # :nodoc:
-    fun WldpIsProductionConfiguration(is_production_configuration : Win32cr::Foundation::BOOL*) : Win32cr::Foundation::HRESULT
+    # WldpIsProductionConfiguration is loaded from wldp.dll at runtime; there is no import library for it.
 
-    # :nodoc:
-    fun WldpResetProductionConfiguration : Win32cr::Foundation::HRESULT
+    # WldpResetProductionConfiguration is loaded from wldp.dll at runtime; there is no import library for it.
 
     # :nodoc:
     fun WldpCanExecuteFile(host : LibC::GUID*, options : Win32cr::System::WindowsProgramming::WLDP_EXECUTION_EVALUATION_OPTIONS, fileHandle : Win32cr::Foundation::HANDLE, auditInfo : Win32cr::Foundation::PWSTR, result : Win32cr::System::WindowsProgramming::WLDP_EXECUTION_POLICY*) : Win32cr::Foundation::HRESULT

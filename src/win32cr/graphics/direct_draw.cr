@@ -7342,43 +7342,43 @@ module Win32cr::Graphics::DirectDraw
 
   def directDrawEnumerateW(lpCallback : Win32cr::Graphics::DirectDraw::LPDDENUMCALLBACKW, lpContext : Void*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.DirectDrawEnumerateW(lpCallback, lpContext)
+    Win32cr::LibCBridge.call C.DirectDrawEnumerateW(lpCallback, lpContext), "ddraw.dll"
     {% end %}
   end
 
   def directDrawEnumerateA(lpCallback : Win32cr::Graphics::DirectDraw::LPDDENUMCALLBACKA, lpContext : Void*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.DirectDrawEnumerateA(lpCallback, lpContext)
+    Win32cr::LibCBridge.call C.DirectDrawEnumerateA(lpCallback, lpContext), "ddraw.dll"
     {% end %}
   end
 
   def directDrawEnumerateExW(lpCallback : Win32cr::Graphics::DirectDraw::LPDDENUMCALLBACKEXW, lpContext : Void*, dwFlags : UInt32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.DirectDrawEnumerateExW(lpCallback, lpContext, dwFlags)
+    Win32cr::LibCBridge.call C.DirectDrawEnumerateExW(lpCallback, lpContext, dwFlags), "ddraw.dll"
     {% end %}
   end
 
   def directDrawEnumerateExA(lpCallback : Win32cr::Graphics::DirectDraw::LPDDENUMCALLBACKEXA, lpContext : Void*, dwFlags : UInt32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.DirectDrawEnumerateExA(lpCallback, lpContext, dwFlags)
+    Win32cr::LibCBridge.call C.DirectDrawEnumerateExA(lpCallback, lpContext, dwFlags), "ddraw.dll"
     {% end %}
   end
 
   def directDrawCreate(lpGUID : LibC::GUID*, lplpDD : Void**, pUnkOuter : Void*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.DirectDrawCreate(lpGUID, lplpDD, pUnkOuter)
+    Win32cr::LibCBridge.call C.DirectDrawCreate(lpGUID, lplpDD, pUnkOuter), "ddraw.dll"
     {% end %}
   end
 
   def directDrawCreateEx(lpGuid : LibC::GUID*, lplpDD : Void**, iid : LibC::GUID*, pUnkOuter : Void*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.DirectDrawCreateEx(lpGuid, lplpDD, iid, pUnkOuter)
+    Win32cr::LibCBridge.call C.DirectDrawCreateEx(lpGuid, lplpDD, iid, pUnkOuter), "ddraw.dll"
     {% end %}
   end
 
   def directDrawCreateClipper(dwFlags : UInt32, lplpDDClipper : Void**, pUnkOuter : Void*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.DirectDrawCreateClipper(dwFlags, lplpDDClipper, pUnkOuter)
+    Win32cr::LibCBridge.call C.DirectDrawCreateClipper(dwFlags, lplpDDClipper, pUnkOuter), "ddraw.dll"
     {% end %}
   end
 

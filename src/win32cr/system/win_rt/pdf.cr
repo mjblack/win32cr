@@ -3,6 +3,7 @@ require "./../../foundation.cr"
 require "./../../graphics/direct2_d/common.cr"
 require "./../com.cr"
 require "./../../graphics/direct2_d.cr"
+require "./../../libc_bridge.cr"
 
 module Win32cr::System::WinRT::Pdf
   extend self
@@ -58,7 +59,7 @@ module Win32cr::System::WinRT::Pdf
 
   def pdfCreateRenderer(pDevice : Void*, ppRenderer : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.PdfCreateRenderer(pDevice, ppRenderer)
+    Win32cr::LibCBridge.call C.PdfCreateRenderer(pDevice, ppRenderer), "windows.data.pdf.dll"
     {% end %}
   end
 

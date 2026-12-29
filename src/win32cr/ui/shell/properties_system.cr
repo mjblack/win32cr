@@ -4,6 +4,7 @@ require "./../../system/com/structured_storage.cr"
 require "./../../system/search/common.cr"
 require "./../../system/variant.cr"
 require "./common.cr"
+require "./../../libc_bridge.cr"
 
 module Win32cr::UI::Shell::PropertiesSystem
   extend self
@@ -1760,457 +1761,457 @@ module Win32cr::UI::Shell::PropertiesSystem
 
   def pSFormatForDisplay(propkey : Win32cr::Foundation::PROPERTYKEY*, propvar : Win32cr::System::Com::StructuredStorage::PROPVARIANT*, pdfFlags : Win32cr::UI::Shell::PropertiesSystem::PROPDESC_FORMAT_FLAGS, pwszText : Win32cr::Foundation::PWSTR, cchText : UInt32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.PSFormatForDisplay(propkey, propvar, pdfFlags, pwszText, cchText)
+    Win32cr::LibCBridge.call C.PSFormatForDisplay(propkey, propvar, pdfFlags, pwszText, cchText), "propsys.dll"
     {% end %}
   end
 
   def pSFormatForDisplayAlloc(key : Win32cr::Foundation::PROPERTYKEY*, propvar : Win32cr::System::Com::StructuredStorage::PROPVARIANT*, pdff : Win32cr::UI::Shell::PropertiesSystem::PROPDESC_FORMAT_FLAGS, ppszDisplay : Win32cr::Foundation::PWSTR*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.PSFormatForDisplayAlloc(key, propvar, pdff, ppszDisplay)
+    Win32cr::LibCBridge.call C.PSFormatForDisplayAlloc(key, propvar, pdff, ppszDisplay), "propsys.dll"
     {% end %}
   end
 
   def pSFormatPropertyValue(pps : Void*, ppd : Void*, pdff : Win32cr::UI::Shell::PropertiesSystem::PROPDESC_FORMAT_FLAGS, ppszDisplay : Win32cr::Foundation::PWSTR*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.PSFormatPropertyValue(pps, ppd, pdff, ppszDisplay)
+    Win32cr::LibCBridge.call C.PSFormatPropertyValue(pps, ppd, pdff, ppszDisplay), "propsys.dll"
     {% end %}
   end
 
   def pSGetImageReferenceForValue(propkey : Win32cr::Foundation::PROPERTYKEY*, propvar : Win32cr::System::Com::StructuredStorage::PROPVARIANT*, ppszImageRes : Win32cr::Foundation::PWSTR*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.PSGetImageReferenceForValue(propkey, propvar, ppszImageRes)
+    Win32cr::LibCBridge.call C.PSGetImageReferenceForValue(propkey, propvar, ppszImageRes), "propsys.dll"
     {% end %}
   end
 
   def pSStringFromPropertyKey(pkey : Win32cr::Foundation::PROPERTYKEY*, psz : Win32cr::Foundation::PWSTR, cch : UInt32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.PSStringFromPropertyKey(pkey, psz, cch)
+    Win32cr::LibCBridge.call C.PSStringFromPropertyKey(pkey, psz, cch), "propsys.dll"
     {% end %}
   end
 
   def pSPropertyKeyFromString(pszString : Win32cr::Foundation::PWSTR, pkey : Win32cr::Foundation::PROPERTYKEY*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.PSPropertyKeyFromString(pszString, pkey)
+    Win32cr::LibCBridge.call C.PSPropertyKeyFromString(pszString, pkey), "propsys.dll"
     {% end %}
   end
 
   def pSCreateMemoryPropertyStore(riid : LibC::GUID*, ppv : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.PSCreateMemoryPropertyStore(riid, ppv)
+    Win32cr::LibCBridge.call C.PSCreateMemoryPropertyStore(riid, ppv), "propsys.dll"
     {% end %}
   end
 
   def pSCreateDelayedMultiplexPropertyStore(flags : Win32cr::UI::Shell::PropertiesSystem::GETPROPERTYSTOREFLAGS, pdpsf : Void*, rgStoreIds : UInt32*, cStores : UInt32, riid : LibC::GUID*, ppv : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.PSCreateDelayedMultiplexPropertyStore(flags, pdpsf, rgStoreIds, cStores, riid, ppv)
+    Win32cr::LibCBridge.call C.PSCreateDelayedMultiplexPropertyStore(flags, pdpsf, rgStoreIds, cStores, riid, ppv), "propsys.dll"
     {% end %}
   end
 
   def pSCreateMultiplexPropertyStore(prgpunkStores : Void**, cStores : UInt32, riid : LibC::GUID*, ppv : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.PSCreateMultiplexPropertyStore(prgpunkStores, cStores, riid, ppv)
+    Win32cr::LibCBridge.call C.PSCreateMultiplexPropertyStore(prgpunkStores, cStores, riid, ppv), "propsys.dll"
     {% end %}
   end
 
   def pSCreatePropertyChangeArray(rgpropkey : Win32cr::Foundation::PROPERTYKEY*, rgflags : Win32cr::UI::Shell::PropertiesSystem::PKA_FLAGS*, rgpropvar : Win32cr::System::Com::StructuredStorage::PROPVARIANT*, cChanges : UInt32, riid : LibC::GUID*, ppv : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.PSCreatePropertyChangeArray(rgpropkey, rgflags, rgpropvar, cChanges, riid, ppv)
+    Win32cr::LibCBridge.call C.PSCreatePropertyChangeArray(rgpropkey, rgflags, rgpropvar, cChanges, riid, ppv), "propsys.dll"
     {% end %}
   end
 
   def pSCreateSimplePropertyChange(flags : Win32cr::UI::Shell::PropertiesSystem::PKA_FLAGS, key : Win32cr::Foundation::PROPERTYKEY*, propvar : Win32cr::System::Com::StructuredStorage::PROPVARIANT*, riid : LibC::GUID*, ppv : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.PSCreateSimplePropertyChange(flags, key, propvar, riid, ppv)
+    Win32cr::LibCBridge.call C.PSCreateSimplePropertyChange(flags, key, propvar, riid, ppv), "propsys.dll"
     {% end %}
   end
 
   def pSGetPropertyDescription(propkey : Win32cr::Foundation::PROPERTYKEY*, riid : LibC::GUID*, ppv : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.PSGetPropertyDescription(propkey, riid, ppv)
+    Win32cr::LibCBridge.call C.PSGetPropertyDescription(propkey, riid, ppv), "propsys.dll"
     {% end %}
   end
 
   def pSGetPropertyDescriptionByName(pszCanonicalName : Win32cr::Foundation::PWSTR, riid : LibC::GUID*, ppv : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.PSGetPropertyDescriptionByName(pszCanonicalName, riid, ppv)
+    Win32cr::LibCBridge.call C.PSGetPropertyDescriptionByName(pszCanonicalName, riid, ppv), "propsys.dll"
     {% end %}
   end
 
   def pSLookupPropertyHandlerCLSID(pszFilePath : Win32cr::Foundation::PWSTR, pclsid : LibC::GUID*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.PSLookupPropertyHandlerCLSID(pszFilePath, pclsid)
+    Win32cr::LibCBridge.call C.PSLookupPropertyHandlerCLSID(pszFilePath, pclsid), "propsys.dll"
     {% end %}
   end
 
   def pSGetItemPropertyHandler(punkItem : Void*, fReadWrite : Win32cr::Foundation::BOOL, riid : LibC::GUID*, ppv : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.PSGetItemPropertyHandler(punkItem, fReadWrite, riid, ppv)
+    Win32cr::LibCBridge.call C.PSGetItemPropertyHandler(punkItem, fReadWrite, riid, ppv), "propsys.dll"
     {% end %}
   end
 
   def pSGetItemPropertyHandlerWithCreateObject(punkItem : Void*, fReadWrite : Win32cr::Foundation::BOOL, punkCreateObject : Void*, riid : LibC::GUID*, ppv : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.PSGetItemPropertyHandlerWithCreateObject(punkItem, fReadWrite, punkCreateObject, riid, ppv)
+    Win32cr::LibCBridge.call C.PSGetItemPropertyHandlerWithCreateObject(punkItem, fReadWrite, punkCreateObject, riid, ppv), "propsys.dll"
     {% end %}
   end
 
   def pSGetPropertyValue(pps : Void*, ppd : Void*, ppropvar : Win32cr::System::Com::StructuredStorage::PROPVARIANT*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.PSGetPropertyValue(pps, ppd, ppropvar)
+    Win32cr::LibCBridge.call C.PSGetPropertyValue(pps, ppd, ppropvar), "propsys.dll"
     {% end %}
   end
 
   def pSSetPropertyValue(pps : Void*, ppd : Void*, propvar : Win32cr::System::Com::StructuredStorage::PROPVARIANT*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.PSSetPropertyValue(pps, ppd, propvar)
+    Win32cr::LibCBridge.call C.PSSetPropertyValue(pps, ppd, propvar), "propsys.dll"
     {% end %}
   end
 
   def pSRegisterPropertySchema(pszPath : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.PSRegisterPropertySchema(pszPath)
+    Win32cr::LibCBridge.call C.PSRegisterPropertySchema(pszPath), "propsys.dll"
     {% end %}
   end
 
   def pSUnregisterPropertySchema(pszPath : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.PSUnregisterPropertySchema(pszPath)
+    Win32cr::LibCBridge.call C.PSUnregisterPropertySchema(pszPath), "propsys.dll"
     {% end %}
   end
 
   def pSRefreshPropertySchema : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.PSRefreshPropertySchema
+    Win32cr::LibCBridge.call C.PSRefreshPropertySchema, "propsys.dll"
     {% end %}
   end
 
   def pSEnumeratePropertyDescriptions(filterOn : Win32cr::UI::Shell::PropertiesSystem::PROPDESC_ENUMFILTER, riid : LibC::GUID*, ppv : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.PSEnumeratePropertyDescriptions(filterOn, riid, ppv)
+    Win32cr::LibCBridge.call C.PSEnumeratePropertyDescriptions(filterOn, riid, ppv), "propsys.dll"
     {% end %}
   end
 
   def pSGetPropertyKeyFromName(pszName : Win32cr::Foundation::PWSTR, ppropkey : Win32cr::Foundation::PROPERTYKEY*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.PSGetPropertyKeyFromName(pszName, ppropkey)
+    Win32cr::LibCBridge.call C.PSGetPropertyKeyFromName(pszName, ppropkey), "propsys.dll"
     {% end %}
   end
 
   def pSGetNameFromPropertyKey(propkey : Win32cr::Foundation::PROPERTYKEY*, ppszCanonicalName : Win32cr::Foundation::PWSTR*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.PSGetNameFromPropertyKey(propkey, ppszCanonicalName)
+    Win32cr::LibCBridge.call C.PSGetNameFromPropertyKey(propkey, ppszCanonicalName), "propsys.dll"
     {% end %}
   end
 
   def pSCoerceToCanonicalValue(key : Win32cr::Foundation::PROPERTYKEY*, ppropvar : Win32cr::System::Com::StructuredStorage::PROPVARIANT*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.PSCoerceToCanonicalValue(key, ppropvar)
+    Win32cr::LibCBridge.call C.PSCoerceToCanonicalValue(key, ppropvar), "propsys.dll"
     {% end %}
   end
 
   def pSGetPropertyDescriptionListFromString(pszPropList : Win32cr::Foundation::PWSTR, riid : LibC::GUID*, ppv : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.PSGetPropertyDescriptionListFromString(pszPropList, riid, ppv)
+    Win32cr::LibCBridge.call C.PSGetPropertyDescriptionListFromString(pszPropList, riid, ppv), "propsys.dll"
     {% end %}
   end
 
   def pSCreatePropertyStoreFromPropertySetStorage(ppss : Void*, grfMode : UInt32, riid : LibC::GUID*, ppv : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.PSCreatePropertyStoreFromPropertySetStorage(ppss, grfMode, riid, ppv)
+    Win32cr::LibCBridge.call C.PSCreatePropertyStoreFromPropertySetStorage(ppss, grfMode, riid, ppv), "propsys.dll"
     {% end %}
   end
 
   def pSCreatePropertyStoreFromObject(punk : Void*, grfMode : UInt32, riid : LibC::GUID*, ppv : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.PSCreatePropertyStoreFromObject(punk, grfMode, riid, ppv)
+    Win32cr::LibCBridge.call C.PSCreatePropertyStoreFromObject(punk, grfMode, riid, ppv), "propsys.dll"
     {% end %}
   end
 
   def pSCreateAdapterFromPropertyStore(pps : Void*, riid : LibC::GUID*, ppv : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.PSCreateAdapterFromPropertyStore(pps, riid, ppv)
+    Win32cr::LibCBridge.call C.PSCreateAdapterFromPropertyStore(pps, riid, ppv), "propsys.dll"
     {% end %}
   end
 
   def pSGetPropertySystem(riid : LibC::GUID*, ppv : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.PSGetPropertySystem(riid, ppv)
+    Win32cr::LibCBridge.call C.PSGetPropertySystem(riid, ppv), "propsys.dll"
     {% end %}
   end
 
   def pSGetPropertyFromPropertyStorage(psps : Win32cr::UI::Shell::PropertiesSystem::PCUSERIALIZEDPROPSTORAGE, cb : UInt32, rpkey : Win32cr::Foundation::PROPERTYKEY*, ppropvar : Win32cr::System::Com::StructuredStorage::PROPVARIANT*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.PSGetPropertyFromPropertyStorage(psps, cb, rpkey, ppropvar)
+    Win32cr::LibCBridge.call C.PSGetPropertyFromPropertyStorage(psps, cb, rpkey, ppropvar), "propsys.dll"
     {% end %}
   end
 
   def pSGetNamedPropertyFromPropertyStorage(psps : Win32cr::UI::Shell::PropertiesSystem::PCUSERIALIZEDPROPSTORAGE, cb : UInt32, pszName : Win32cr::Foundation::PWSTR, ppropvar : Win32cr::System::Com::StructuredStorage::PROPVARIANT*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.PSGetNamedPropertyFromPropertyStorage(psps, cb, pszName, ppropvar)
+    Win32cr::LibCBridge.call C.PSGetNamedPropertyFromPropertyStorage(psps, cb, pszName, ppropvar), "propsys.dll"
     {% end %}
   end
 
   def pSPropertyBagReadType(propBag : Void*, propName : Win32cr::Foundation::PWSTR, var : Win32cr::System::Variant::VARIANT*, type__ : Win32cr::System::Variant::VARENUM) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.PSPropertyBag_ReadType(propBag, propName, var, type__)
+    Win32cr::LibCBridge.call C.PSPropertyBag_ReadType(propBag, propName, var, type__), "propsys.dll"
     {% end %}
   end
 
   def pSPropertyBagReadStr(propBag : Void*, propName : Win32cr::Foundation::PWSTR, value : Win32cr::Foundation::PWSTR, characterCount : Int32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.PSPropertyBag_ReadStr(propBag, propName, value, characterCount)
+    Win32cr::LibCBridge.call C.PSPropertyBag_ReadStr(propBag, propName, value, characterCount), "propsys.dll"
     {% end %}
   end
 
   def pSPropertyBagReadStrAlloc(propBag : Void*, propName : Win32cr::Foundation::PWSTR, value : Win32cr::Foundation::PWSTR*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.PSPropertyBag_ReadStrAlloc(propBag, propName, value)
+    Win32cr::LibCBridge.call C.PSPropertyBag_ReadStrAlloc(propBag, propName, value), "propsys.dll"
     {% end %}
   end
 
   def pSPropertyBagReadBSTR(propBag : Void*, propName : Win32cr::Foundation::PWSTR, value : Win32cr::Foundation::BSTR*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.PSPropertyBag_ReadBSTR(propBag, propName, value)
+    Win32cr::LibCBridge.call C.PSPropertyBag_ReadBSTR(propBag, propName, value), "propsys.dll"
     {% end %}
   end
 
   def pSPropertyBagWriteStr(propBag : Void*, propName : Win32cr::Foundation::PWSTR, value : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.PSPropertyBag_WriteStr(propBag, propName, value)
+    Win32cr::LibCBridge.call C.PSPropertyBag_WriteStr(propBag, propName, value), "propsys.dll"
     {% end %}
   end
 
   def pSPropertyBagWriteBSTR(propBag : Void*, propName : Win32cr::Foundation::PWSTR, value : Win32cr::Foundation::BSTR) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.PSPropertyBag_WriteBSTR(propBag, propName, value)
+    Win32cr::LibCBridge.call C.PSPropertyBag_WriteBSTR(propBag, propName, value), "propsys.dll"
     {% end %}
   end
 
   def pSPropertyBagReadInt(propBag : Void*, propName : Win32cr::Foundation::PWSTR, value : Int32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.PSPropertyBag_ReadInt(propBag, propName, value)
+    Win32cr::LibCBridge.call C.PSPropertyBag_ReadInt(propBag, propName, value), "propsys.dll"
     {% end %}
   end
 
   def pSPropertyBagWriteInt(propBag : Void*, propName : Win32cr::Foundation::PWSTR, value : Int32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.PSPropertyBag_WriteInt(propBag, propName, value)
+    Win32cr::LibCBridge.call C.PSPropertyBag_WriteInt(propBag, propName, value), "propsys.dll"
     {% end %}
   end
 
   def pSPropertyBagReadSHORT(propBag : Void*, propName : Win32cr::Foundation::PWSTR, value : Int16*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.PSPropertyBag_ReadSHORT(propBag, propName, value)
+    Win32cr::LibCBridge.call C.PSPropertyBag_ReadSHORT(propBag, propName, value), "propsys.dll"
     {% end %}
   end
 
   def pSPropertyBagWriteSHORT(propBag : Void*, propName : Win32cr::Foundation::PWSTR, value : Int16) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.PSPropertyBag_WriteSHORT(propBag, propName, value)
+    Win32cr::LibCBridge.call C.PSPropertyBag_WriteSHORT(propBag, propName, value), "propsys.dll"
     {% end %}
   end
 
   def pSPropertyBagReadLONG(propBag : Void*, propName : Win32cr::Foundation::PWSTR, value : Int32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.PSPropertyBag_ReadLONG(propBag, propName, value)
+    Win32cr::LibCBridge.call C.PSPropertyBag_ReadLONG(propBag, propName, value), "propsys.dll"
     {% end %}
   end
 
   def pSPropertyBagWriteLONG(propBag : Void*, propName : Win32cr::Foundation::PWSTR, value : Int32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.PSPropertyBag_WriteLONG(propBag, propName, value)
+    Win32cr::LibCBridge.call C.PSPropertyBag_WriteLONG(propBag, propName, value), "propsys.dll"
     {% end %}
   end
 
   def pSPropertyBagReadDWORD(propBag : Void*, propName : Win32cr::Foundation::PWSTR, value : UInt32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.PSPropertyBag_ReadDWORD(propBag, propName, value)
+    Win32cr::LibCBridge.call C.PSPropertyBag_ReadDWORD(propBag, propName, value), "propsys.dll"
     {% end %}
   end
 
   def pSPropertyBagWriteDWORD(propBag : Void*, propName : Win32cr::Foundation::PWSTR, value : UInt32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.PSPropertyBag_WriteDWORD(propBag, propName, value)
+    Win32cr::LibCBridge.call C.PSPropertyBag_WriteDWORD(propBag, propName, value), "propsys.dll"
     {% end %}
   end
 
   def pSPropertyBagReadBOOL(propBag : Void*, propName : Win32cr::Foundation::PWSTR, value : Win32cr::Foundation::BOOL*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.PSPropertyBag_ReadBOOL(propBag, propName, value)
+    Win32cr::LibCBridge.call C.PSPropertyBag_ReadBOOL(propBag, propName, value), "propsys.dll"
     {% end %}
   end
 
   def pSPropertyBagWriteBOOL(propBag : Void*, propName : Win32cr::Foundation::PWSTR, value : Win32cr::Foundation::BOOL) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.PSPropertyBag_WriteBOOL(propBag, propName, value)
+    Win32cr::LibCBridge.call C.PSPropertyBag_WriteBOOL(propBag, propName, value), "propsys.dll"
     {% end %}
   end
 
   def pSPropertyBagReadPOINTL(propBag : Void*, propName : Win32cr::Foundation::PWSTR, value : Win32cr::Foundation::POINTL*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.PSPropertyBag_ReadPOINTL(propBag, propName, value)
+    Win32cr::LibCBridge.call C.PSPropertyBag_ReadPOINTL(propBag, propName, value), "propsys.dll"
     {% end %}
   end
 
   def pSPropertyBagWritePOINTL(propBag : Void*, propName : Win32cr::Foundation::PWSTR, value : Win32cr::Foundation::POINTL*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.PSPropertyBag_WritePOINTL(propBag, propName, value)
+    Win32cr::LibCBridge.call C.PSPropertyBag_WritePOINTL(propBag, propName, value), "propsys.dll"
     {% end %}
   end
 
   def pSPropertyBagReadPOINTS(propBag : Void*, propName : Win32cr::Foundation::PWSTR, value : Win32cr::Foundation::POINTS*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.PSPropertyBag_ReadPOINTS(propBag, propName, value)
+    Win32cr::LibCBridge.call C.PSPropertyBag_ReadPOINTS(propBag, propName, value), "propsys.dll"
     {% end %}
   end
 
   def pSPropertyBagWritePOINTS(propBag : Void*, propName : Win32cr::Foundation::PWSTR, value : Win32cr::Foundation::POINTS*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.PSPropertyBag_WritePOINTS(propBag, propName, value)
+    Win32cr::LibCBridge.call C.PSPropertyBag_WritePOINTS(propBag, propName, value), "propsys.dll"
     {% end %}
   end
 
   def pSPropertyBagReadRECTL(propBag : Void*, propName : Win32cr::Foundation::PWSTR, value : Win32cr::Foundation::RECTL*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.PSPropertyBag_ReadRECTL(propBag, propName, value)
+    Win32cr::LibCBridge.call C.PSPropertyBag_ReadRECTL(propBag, propName, value), "propsys.dll"
     {% end %}
   end
 
   def pSPropertyBagWriteRECTL(propBag : Void*, propName : Win32cr::Foundation::PWSTR, value : Win32cr::Foundation::RECTL*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.PSPropertyBag_WriteRECTL(propBag, propName, value)
+    Win32cr::LibCBridge.call C.PSPropertyBag_WriteRECTL(propBag, propName, value), "propsys.dll"
     {% end %}
   end
 
   def pSPropertyBagReadStream(propBag : Void*, propName : Win32cr::Foundation::PWSTR, value : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.PSPropertyBag_ReadStream(propBag, propName, value)
+    Win32cr::LibCBridge.call C.PSPropertyBag_ReadStream(propBag, propName, value), "propsys.dll"
     {% end %}
   end
 
   def pSPropertyBagWriteStream(propBag : Void*, propName : Win32cr::Foundation::PWSTR, value : Void*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.PSPropertyBag_WriteStream(propBag, propName, value)
+    Win32cr::LibCBridge.call C.PSPropertyBag_WriteStream(propBag, propName, value), "propsys.dll"
     {% end %}
   end
 
   def pSPropertyBagDelete(propBag : Void*, propName : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.PSPropertyBag_Delete(propBag, propName)
+    Win32cr::LibCBridge.call C.PSPropertyBag_Delete(propBag, propName), "propsys.dll"
     {% end %}
   end
 
   def pSPropertyBagReadULONGLONG(propBag : Void*, propName : Win32cr::Foundation::PWSTR, value : UInt64*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.PSPropertyBag_ReadULONGLONG(propBag, propName, value)
+    Win32cr::LibCBridge.call C.PSPropertyBag_ReadULONGLONG(propBag, propName, value), "propsys.dll"
     {% end %}
   end
 
   def pSPropertyBagWriteULONGLONG(propBag : Void*, propName : Win32cr::Foundation::PWSTR, value : UInt64) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.PSPropertyBag_WriteULONGLONG(propBag, propName, value)
+    Win32cr::LibCBridge.call C.PSPropertyBag_WriteULONGLONG(propBag, propName, value), "propsys.dll"
     {% end %}
   end
 
   def pSPropertyBagReadUnknown(propBag : Void*, propName : Win32cr::Foundation::PWSTR, riid : LibC::GUID*, ppv : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.PSPropertyBag_ReadUnknown(propBag, propName, riid, ppv)
+    Win32cr::LibCBridge.call C.PSPropertyBag_ReadUnknown(propBag, propName, riid, ppv), "propsys.dll"
     {% end %}
   end
 
   def pSPropertyBagWriteUnknown(propBag : Void*, propName : Win32cr::Foundation::PWSTR, punk : Void*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.PSPropertyBag_WriteUnknown(propBag, propName, punk)
+    Win32cr::LibCBridge.call C.PSPropertyBag_WriteUnknown(propBag, propName, punk), "propsys.dll"
     {% end %}
   end
 
   def pSPropertyBagReadGUID(propBag : Void*, propName : Win32cr::Foundation::PWSTR, value : LibC::GUID*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.PSPropertyBag_ReadGUID(propBag, propName, value)
+    Win32cr::LibCBridge.call C.PSPropertyBag_ReadGUID(propBag, propName, value), "propsys.dll"
     {% end %}
   end
 
   def pSPropertyBagWriteGUID(propBag : Void*, propName : Win32cr::Foundation::PWSTR, value : LibC::GUID*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.PSPropertyBag_WriteGUID(propBag, propName, value)
+    Win32cr::LibCBridge.call C.PSPropertyBag_WriteGUID(propBag, propName, value), "propsys.dll"
     {% end %}
   end
 
   def pSPropertyBagReadPropertyKey(propBag : Void*, propName : Win32cr::Foundation::PWSTR, value : Win32cr::Foundation::PROPERTYKEY*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.PSPropertyBag_ReadPropertyKey(propBag, propName, value)
+    Win32cr::LibCBridge.call C.PSPropertyBag_ReadPropertyKey(propBag, propName, value), "propsys.dll"
     {% end %}
   end
 
   def pSPropertyBagWritePropertyKey(propBag : Void*, propName : Win32cr::Foundation::PWSTR, value : Win32cr::Foundation::PROPERTYKEY*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.PSPropertyBag_WritePropertyKey(propBag, propName, value)
+    Win32cr::LibCBridge.call C.PSPropertyBag_WritePropertyKey(propBag, propName, value), "propsys.dll"
     {% end %}
   end
 
   def sHGetPropertyStoreFromIDList(pidl : Win32cr::UI::Shell::Common::ITEMIDLIST*, flags : Win32cr::UI::Shell::PropertiesSystem::GETPROPERTYSTOREFLAGS, riid : LibC::GUID*, ppv : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.SHGetPropertyStoreFromIDList(pidl, flags, riid, ppv)
+    Win32cr::LibCBridge.call C.SHGetPropertyStoreFromIDList(pidl, flags, riid, ppv), "shell32.dll"
     {% end %}
   end
 
   def sHGetPropertyStoreFromParsingName(pszPath : Win32cr::Foundation::PWSTR, pbc : Void*, flags : Win32cr::UI::Shell::PropertiesSystem::GETPROPERTYSTOREFLAGS, riid : LibC::GUID*, ppv : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.SHGetPropertyStoreFromParsingName(pszPath, pbc, flags, riid, ppv)
+    Win32cr::LibCBridge.call C.SHGetPropertyStoreFromParsingName(pszPath, pbc, flags, riid, ppv), "shell32.dll"
     {% end %}
   end
 
   def sHAddDefaultPropertiesByExt(pszExt : Win32cr::Foundation::PWSTR, pPropStore : Void*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.SHAddDefaultPropertiesByExt(pszExt, pPropStore)
+    Win32cr::LibCBridge.call C.SHAddDefaultPropertiesByExt(pszExt, pPropStore), "shell32.dll"
     {% end %}
   end
 
   def pifMgrOpenProperties(pszApp : Win32cr::Foundation::PWSTR, pszPIF : Win32cr::Foundation::PWSTR, hInf : UInt32, flOpt : UInt32) : Win32cr::Foundation::HANDLE
     {% if !flag?(:docs) %}
-    C.PifMgr_OpenProperties(pszApp, pszPIF, hInf, flOpt)
+    Win32cr::LibCBridge.call C.PifMgr_OpenProperties(pszApp, pszPIF, hInf, flOpt), "shell32.dll"
     {% end %}
   end
 
   def pifMgrGetProperties(hProps : Win32cr::Foundation::HANDLE, pszGroup : Win32cr::Foundation::PSTR, lpProps : Void*, cbProps : Int32, flOpt : UInt32) : Int32
     {% if !flag?(:docs) %}
-    C.PifMgr_GetProperties(hProps, pszGroup, lpProps, cbProps, flOpt)
+    Win32cr::LibCBridge.call C.PifMgr_GetProperties(hProps, pszGroup, lpProps, cbProps, flOpt), "shell32.dll"
     {% end %}
   end
 
   def pifMgrSetProperties(hProps : Win32cr::Foundation::HANDLE, pszGroup : Win32cr::Foundation::PSTR, lpProps : Void*, cbProps : Int32, flOpt : UInt32) : Int32
     {% if !flag?(:docs) %}
-    C.PifMgr_SetProperties(hProps, pszGroup, lpProps, cbProps, flOpt)
+    Win32cr::LibCBridge.call C.PifMgr_SetProperties(hProps, pszGroup, lpProps, cbProps, flOpt), "shell32.dll"
     {% end %}
   end
 
   def pifMgrCloseProperties(hProps : Win32cr::Foundation::HANDLE, flOpt : UInt32) : Win32cr::Foundation::HANDLE
     {% if !flag?(:docs) %}
-    C.PifMgr_CloseProperties(hProps, flOpt)
+    Win32cr::LibCBridge.call C.PifMgr_CloseProperties(hProps, flOpt), "shell32.dll"
     {% end %}
   end
 
   def sHPropStgCreate(psstg : Void*, fmtid : LibC::GUID*, pclsid : LibC::GUID*, grfFlags : UInt32, grfMode : UInt32, dwDisposition : UInt32, ppstg : Void**, puCodePage : UInt32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.SHPropStgCreate(psstg, fmtid, pclsid, grfFlags, grfMode, dwDisposition, ppstg, puCodePage)
+    Win32cr::LibCBridge.call C.SHPropStgCreate(psstg, fmtid, pclsid, grfFlags, grfMode, dwDisposition, ppstg, puCodePage), "shell32.dll"
     {% end %}
   end
 
   def sHPropStgReadMultiple(pps : Void*, uCodePage : UInt32, cpspec : UInt32, rgpspec : Win32cr::System::Com::StructuredStorage::PROPSPEC*, rgvar : Win32cr::System::Com::StructuredStorage::PROPVARIANT*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.SHPropStgReadMultiple(pps, uCodePage, cpspec, rgpspec, rgvar)
+    Win32cr::LibCBridge.call C.SHPropStgReadMultiple(pps, uCodePage, cpspec, rgpspec, rgvar), "shell32.dll"
     {% end %}
   end
 
   def sHPropStgWriteMultiple(pps : Void*, puCodePage : UInt32*, cpspec : UInt32, rgpspec : Win32cr::System::Com::StructuredStorage::PROPSPEC*, rgvar : Win32cr::System::Com::StructuredStorage::PROPVARIANT*, propidNameFirst : UInt32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.SHPropStgWriteMultiple(pps, puCodePage, cpspec, rgpspec, rgvar, propidNameFirst)
+    Win32cr::LibCBridge.call C.SHPropStgWriteMultiple(pps, puCodePage, cpspec, rgpspec, rgvar, propidNameFirst), "shell32.dll"
     {% end %}
   end
 
   def sHGetPropertyStoreForWindow(hwnd : Win32cr::Foundation::HWND, riid : LibC::GUID*, ppv : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.SHGetPropertyStoreForWindow(hwnd, riid, ppv)
+    Win32cr::LibCBridge.call C.SHGetPropertyStoreForWindow(hwnd, riid, ppv), "shell32.dll"
     {% end %}
   end
 

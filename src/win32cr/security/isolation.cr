@@ -2,6 +2,7 @@ require "./../foundation.cr"
 require "./../system/com.cr"
 require "./../security.cr"
 require "./../system/registry.cr"
+require "./../libc_bridge.cr"
 
 module Win32cr::Security::Isolation
   extend self
@@ -149,26 +150,28 @@ module Win32cr::Security::Isolation
 
   def getAppContainerNamedObjectPath(token : Win32cr::Foundation::HANDLE, app_container_sid : Win32cr::Security::PSID, object_path_length : UInt32, object_path : Win32cr::Foundation::PWSTR, return_length : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetAppContainerNamedObjectPath(token, app_container_sid, object_path_length, object_path, return_length)
+    Win32cr::LibCBridge.call C.GetAppContainerNamedObjectPath(token, app_container_sid, object_path_length, object_path, return_length), "kernel32.dll"
     {% end %}
   end
 
+  # Loaded from `api-ms-win-security-isolatedcontainer-l1-1-1.dll` at runtime: there is no import library for it.
   def isProcessInWDAGContainer(reserved : Void*, isProcessInWDAGContainer : Win32cr::Foundation::BOOL*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.IsProcessInWDAGContainer(reserved, isProcessInWDAGContainer)
+    Win32cr::LibCBridge.call C.IsProcessInWDAGContainer(reserved, isProcessInWDAGContainer), "api-ms-win-security-isolatedcontainer-l1-1-1.dll", link: false
     {% end %}
   end
 
+  # Loaded from `api-ms-win-security-isolatedcontainer-l1-1-0.dll` at runtime: there is no import library for it.
   def isProcessInIsolatedContainer(isProcessInIsolatedContainer : Win32cr::Foundation::BOOL*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.IsProcessInIsolatedContainer(isProcessInIsolatedContainer)
+    Win32cr::LibCBridge.call C.IsProcessInIsolatedContainer(isProcessInIsolatedContainer), "api-ms-win-security-isolatedcontainer-l1-1-0.dll", link: false
     {% end %}
   end
 
 {% if flag?(:i386) || flag?(:x86_64) %}
   def isProcessInIsolatedWindowsEnvironment(isProcessInIsolatedWindowsEnvironment : Win32cr::Foundation::BOOL*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.IsProcessInIsolatedWindowsEnvironment(isProcessInIsolatedWindowsEnvironment)
+    Win32cr::LibCBridge.call C.IsProcessInIsolatedWindowsEnvironment(isProcessInIsolatedWindowsEnvironment), "isolatedwindowsenvironmentutils.dll"
     {% end %}
   end
 {% end %}
@@ -176,44 +179,44 @@ module Win32cr::Security::Isolation
 {% if flag?(:i386) || flag?(:x86_64) %}
   def isCrossIsolatedEnvironmentClipboardContent(isCrossIsolatedEnvironmentClipboardContent : Win32cr::Foundation::BOOL*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.IsCrossIsolatedEnvironmentClipboardContent(isCrossIsolatedEnvironmentClipboardContent)
+    Win32cr::LibCBridge.call C.IsCrossIsolatedEnvironmentClipboardContent(isCrossIsolatedEnvironmentClipboardContent), "isolatedwindowsenvironmentutils.dll"
     {% end %}
   end
 {% end %}
 
   def createAppContainerProfile(pszAppContainerName : Win32cr::Foundation::PWSTR, pszDisplayName : Win32cr::Foundation::PWSTR, pszDescription : Win32cr::Foundation::PWSTR, pCapabilities : Win32cr::Security::SID_AND_ATTRIBUTES*, dwCapabilityCount : UInt32, ppSidAppContainerSid : Win32cr::Security::PSID*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.CreateAppContainerProfile(pszAppContainerName, pszDisplayName, pszDescription, pCapabilities, dwCapabilityCount, ppSidAppContainerSid)
+    Win32cr::LibCBridge.call C.CreateAppContainerProfile(pszAppContainerName, pszDisplayName, pszDescription, pCapabilities, dwCapabilityCount, ppSidAppContainerSid), "userenv.dll"
     {% end %}
   end
 
   def deleteAppContainerProfile(pszAppContainerName : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.DeleteAppContainerProfile(pszAppContainerName)
+    Win32cr::LibCBridge.call C.DeleteAppContainerProfile(pszAppContainerName), "userenv.dll"
     {% end %}
   end
 
   def getAppContainerRegistryLocation(desiredAccess : UInt32, phAppContainerKey : Win32cr::System::Registry::HKEY*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.GetAppContainerRegistryLocation(desiredAccess, phAppContainerKey)
+    Win32cr::LibCBridge.call C.GetAppContainerRegistryLocation(desiredAccess, phAppContainerKey), "userenv.dll"
     {% end %}
   end
 
   def getAppContainerFolderPath(pszAppContainerSid : Win32cr::Foundation::PWSTR, ppszPath : Win32cr::Foundation::PWSTR*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.GetAppContainerFolderPath(pszAppContainerSid, ppszPath)
+    Win32cr::LibCBridge.call C.GetAppContainerFolderPath(pszAppContainerSid, ppszPath), "userenv.dll"
     {% end %}
   end
 
   def deriveRestrictedAppContainerSidFromAppContainerSidAndRestrictedName(psidAppContainerSid : Win32cr::Security::PSID, pszRestrictedAppContainerName : Win32cr::Foundation::PWSTR, ppsidRestrictedAppContainerSid : Win32cr::Security::PSID*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.DeriveRestrictedAppContainerSidFromAppContainerSidAndRestrictedName(psidAppContainerSid, pszRestrictedAppContainerName, ppsidRestrictedAppContainerSid)
+    Win32cr::LibCBridge.call C.DeriveRestrictedAppContainerSidFromAppContainerSidAndRestrictedName(psidAppContainerSid, pszRestrictedAppContainerName, ppsidRestrictedAppContainerSid), "userenv.dll"
     {% end %}
   end
 
   def deriveAppContainerSidFromAppContainerName(pszAppContainerName : Win32cr::Foundation::PWSTR, ppsidAppContainerSid : Win32cr::Security::PSID*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.DeriveAppContainerSidFromAppContainerName(pszAppContainerName, ppsidAppContainerSid)
+    Win32cr::LibCBridge.call C.DeriveAppContainerSidFromAppContainerName(pszAppContainerName, ppsidAppContainerSid), "userenv.dll"
     {% end %}
   end
 
@@ -227,11 +230,9 @@ module Win32cr::Security::Isolation
     # :nodoc:
     fun GetAppContainerNamedObjectPath(token : Win32cr::Foundation::HANDLE, app_container_sid : Win32cr::Security::PSID, object_path_length : UInt32, object_path : Win32cr::Foundation::PWSTR, return_length : UInt32*) : Win32cr::Foundation::BOOL
 
-    # :nodoc:
-    fun IsProcessInWDAGContainer(reserved : Void*, isProcessInWDAGContainer : Win32cr::Foundation::BOOL*) : Win32cr::Foundation::HRESULT
+    # IsProcessInWDAGContainer is loaded from api-ms-win-security-isolatedcontainer-l1-1-1.dll at runtime; there is no import library for it.
 
-    # :nodoc:
-    fun IsProcessInIsolatedContainer(isProcessInIsolatedContainer : Win32cr::Foundation::BOOL*) : Win32cr::Foundation::HRESULT
+    # IsProcessInIsolatedContainer is loaded from api-ms-win-security-isolatedcontainer-l1-1-0.dll at runtime; there is no import library for it.
 
     {% if flag?(:i386) || flag?(:x86_64) %}
     # :nodoc:

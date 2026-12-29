@@ -1,4 +1,5 @@
 require "./../../foundation.cr"
+require "./../../libc_bridge.cr"
 
 module Win32cr::UI::Input::KeyboardAndMouse
   extend self
@@ -808,313 +809,313 @@ module Win32cr::UI::Input::KeyboardAndMouse
 
   def _TrackMouseEvent(lpEventTrack : Win32cr::UI::Input::KeyboardAndMouse::TRACKMOUSEEVENT*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C._TrackMouseEvent(lpEventTrack)
+    Win32cr::LibCBridge.call C._TrackMouseEvent(lpEventTrack), "comctl32.dll"
     {% end %}
   end
 
   def loadKeyboardLayoutA(pwszKLID : Win32cr::Foundation::PSTR, flags : Win32cr::UI::Input::KeyboardAndMouse::ACTIVATE_KEYBOARD_LAYOUT_FLAGS) : Win32cr::UI::Input::KeyboardAndMouse::HKL
     {% if !flag?(:docs) %}
-    C.LoadKeyboardLayoutA(pwszKLID, flags)
+    Win32cr::LibCBridge.call C.LoadKeyboardLayoutA(pwszKLID, flags), "user32.dll"
     {% end %}
   end
 
   def loadKeyboardLayoutW(pwszKLID : Win32cr::Foundation::PWSTR, flags : Win32cr::UI::Input::KeyboardAndMouse::ACTIVATE_KEYBOARD_LAYOUT_FLAGS) : Win32cr::UI::Input::KeyboardAndMouse::HKL
     {% if !flag?(:docs) %}
-    C.LoadKeyboardLayoutW(pwszKLID, flags)
+    Win32cr::LibCBridge.call C.LoadKeyboardLayoutW(pwszKLID, flags), "user32.dll"
     {% end %}
   end
 
   def activateKeyboardLayout(hkl : Win32cr::UI::Input::KeyboardAndMouse::HKL, flags : Win32cr::UI::Input::KeyboardAndMouse::ACTIVATE_KEYBOARD_LAYOUT_FLAGS) : Win32cr::UI::Input::KeyboardAndMouse::HKL
     {% if !flag?(:docs) %}
-    C.ActivateKeyboardLayout(hkl, flags)
+    Win32cr::LibCBridge.call C.ActivateKeyboardLayout(hkl, flags), "user32.dll"
     {% end %}
   end
 
   def toUnicodeEx(wVirtKey : UInt32, wScanCode : UInt32, lpKeyState : UInt8*, pwszBuff : Win32cr::Foundation::PWSTR, cchBuff : Int32, wFlags : UInt32, dwhkl : Win32cr::UI::Input::KeyboardAndMouse::HKL) : Int32
     {% if !flag?(:docs) %}
-    C.ToUnicodeEx(wVirtKey, wScanCode, lpKeyState, pwszBuff, cchBuff, wFlags, dwhkl)
+    Win32cr::LibCBridge.call C.ToUnicodeEx(wVirtKey, wScanCode, lpKeyState, pwszBuff, cchBuff, wFlags, dwhkl), "user32.dll"
     {% end %}
   end
 
   def unloadKeyboardLayout(hkl : Win32cr::UI::Input::KeyboardAndMouse::HKL) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.UnloadKeyboardLayout(hkl)
+    Win32cr::LibCBridge.call C.UnloadKeyboardLayout(hkl), "user32.dll"
     {% end %}
   end
 
   def getKeyboardLayoutNameA(pwszKLID : Win32cr::Foundation::PSTR) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetKeyboardLayoutNameA(pwszKLID)
+    Win32cr::LibCBridge.call C.GetKeyboardLayoutNameA(pwszKLID), "user32.dll"
     {% end %}
   end
 
   def getKeyboardLayoutNameW(pwszKLID : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetKeyboardLayoutNameW(pwszKLID)
+    Win32cr::LibCBridge.call C.GetKeyboardLayoutNameW(pwszKLID), "user32.dll"
     {% end %}
   end
 
   def getKeyboardLayoutList(nBuff : Int32, lpList : Win32cr::UI::Input::KeyboardAndMouse::HKL*) : Int32
     {% if !flag?(:docs) %}
-    C.GetKeyboardLayoutList(nBuff, lpList)
+    Win32cr::LibCBridge.call C.GetKeyboardLayoutList(nBuff, lpList), "user32.dll"
     {% end %}
   end
 
   def getKeyboardLayout(idThread : UInt32) : Win32cr::UI::Input::KeyboardAndMouse::HKL
     {% if !flag?(:docs) %}
-    C.GetKeyboardLayout(idThread)
+    Win32cr::LibCBridge.call C.GetKeyboardLayout(idThread), "user32.dll"
     {% end %}
   end
 
   def getMouseMovePointsEx(cbSize : UInt32, lppt : Win32cr::UI::Input::KeyboardAndMouse::MOUSEMOVEPOINT*, lpptBuf : Win32cr::UI::Input::KeyboardAndMouse::MOUSEMOVEPOINT*, nBufPoints : Int32, resolution : Win32cr::UI::Input::KeyboardAndMouse::GET_MOUSE_MOVE_POINTS_EX_RESOLUTION) : Int32
     {% if !flag?(:docs) %}
-    C.GetMouseMovePointsEx(cbSize, lppt, lpptBuf, nBufPoints, resolution)
+    Win32cr::LibCBridge.call C.GetMouseMovePointsEx(cbSize, lppt, lpptBuf, nBufPoints, resolution), "user32.dll"
     {% end %}
   end
 
   def trackMouseEvent(lpEventTrack : Win32cr::UI::Input::KeyboardAndMouse::TRACKMOUSEEVENT*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.TrackMouseEvent(lpEventTrack)
+    Win32cr::LibCBridge.call C.TrackMouseEvent(lpEventTrack), "user32.dll"
     {% end %}
   end
 
   def registerHotKey(hWnd : Win32cr::Foundation::HWND, id : Int32, fsModifiers : Win32cr::UI::Input::KeyboardAndMouse::HOT_KEY_MODIFIERS, vk : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.RegisterHotKey(hWnd, id, fsModifiers, vk)
+    Win32cr::LibCBridge.call C.RegisterHotKey(hWnd, id, fsModifiers, vk), "user32.dll"
     {% end %}
   end
 
   def unregisterHotKey(hWnd : Win32cr::Foundation::HWND, id : Int32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.UnregisterHotKey(hWnd, id)
+    Win32cr::LibCBridge.call C.UnregisterHotKey(hWnd, id), "user32.dll"
     {% end %}
   end
 
   def swapMouseButton(fSwap : Win32cr::Foundation::BOOL) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SwapMouseButton(fSwap)
+    Win32cr::LibCBridge.call C.SwapMouseButton(fSwap), "user32.dll"
     {% end %}
   end
 
   def getDoubleClickTime : UInt32
     {% if !flag?(:docs) %}
-    C.GetDoubleClickTime
+    Win32cr::LibCBridge.call C.GetDoubleClickTime, "user32.dll"
     {% end %}
   end
 
   def setDoubleClickTime(param0 : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetDoubleClickTime(param0)
+    Win32cr::LibCBridge.call C.SetDoubleClickTime(param0), "user32.dll"
     {% end %}
   end
 
   def setFocus(hWnd : Win32cr::Foundation::HWND) : Win32cr::Foundation::HWND
     {% if !flag?(:docs) %}
-    C.SetFocus(hWnd)
+    Win32cr::LibCBridge.call C.SetFocus(hWnd), "user32.dll"
     {% end %}
   end
 
   def getActiveWindow : Win32cr::Foundation::HWND
     {% if !flag?(:docs) %}
-    C.GetActiveWindow
+    Win32cr::LibCBridge.call C.GetActiveWindow, "user32.dll"
     {% end %}
   end
 
   def getFocus : Win32cr::Foundation::HWND
     {% if !flag?(:docs) %}
-    C.GetFocus
+    Win32cr::LibCBridge.call C.GetFocus, "user32.dll"
     {% end %}
   end
 
   def getKBCodePage : UInt32
     {% if !flag?(:docs) %}
-    C.GetKBCodePage
+    Win32cr::LibCBridge.call C.GetKBCodePage, "user32.dll"
     {% end %}
   end
 
   def getKeyState(nVirtKey : Int32) : Int16
     {% if !flag?(:docs) %}
-    C.GetKeyState(nVirtKey)
+    Win32cr::LibCBridge.call C.GetKeyState(nVirtKey), "user32.dll"
     {% end %}
   end
 
   def getAsyncKeyState(vKey : Int32) : Int16
     {% if !flag?(:docs) %}
-    C.GetAsyncKeyState(vKey)
+    Win32cr::LibCBridge.call C.GetAsyncKeyState(vKey), "user32.dll"
     {% end %}
   end
 
   def getKeyboardState(lpKeyState : UInt8*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetKeyboardState(lpKeyState)
+    Win32cr::LibCBridge.call C.GetKeyboardState(lpKeyState), "user32.dll"
     {% end %}
   end
 
   def setKeyboardState(lpKeyState : UInt8*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetKeyboardState(lpKeyState)
+    Win32cr::LibCBridge.call C.SetKeyboardState(lpKeyState), "user32.dll"
     {% end %}
   end
 
   def getKeyNameTextA(lParam : Int32, lpString : Win32cr::Foundation::PSTR, cchSize : Int32) : Int32
     {% if !flag?(:docs) %}
-    C.GetKeyNameTextA(lParam, lpString, cchSize)
+    Win32cr::LibCBridge.call C.GetKeyNameTextA(lParam, lpString, cchSize), "user32.dll"
     {% end %}
   end
 
   def getKeyNameTextW(lParam : Int32, lpString : Win32cr::Foundation::PWSTR, cchSize : Int32) : Int32
     {% if !flag?(:docs) %}
-    C.GetKeyNameTextW(lParam, lpString, cchSize)
+    Win32cr::LibCBridge.call C.GetKeyNameTextW(lParam, lpString, cchSize), "user32.dll"
     {% end %}
   end
 
   def getKeyboardType(nTypeFlag : Int32) : Int32
     {% if !flag?(:docs) %}
-    C.GetKeyboardType(nTypeFlag)
+    Win32cr::LibCBridge.call C.GetKeyboardType(nTypeFlag), "user32.dll"
     {% end %}
   end
 
   def toAscii(uVirtKey : UInt32, uScanCode : UInt32, lpKeyState : UInt8*, lpChar : UInt16*, uFlags : UInt32) : Int32
     {% if !flag?(:docs) %}
-    C.ToAscii(uVirtKey, uScanCode, lpKeyState, lpChar, uFlags)
+    Win32cr::LibCBridge.call C.ToAscii(uVirtKey, uScanCode, lpKeyState, lpChar, uFlags), "user32.dll"
     {% end %}
   end
 
   def toAsciiEx(uVirtKey : UInt32, uScanCode : UInt32, lpKeyState : UInt8*, lpChar : UInt16*, uFlags : UInt32, dwhkl : Win32cr::UI::Input::KeyboardAndMouse::HKL) : Int32
     {% if !flag?(:docs) %}
-    C.ToAsciiEx(uVirtKey, uScanCode, lpKeyState, lpChar, uFlags, dwhkl)
+    Win32cr::LibCBridge.call C.ToAsciiEx(uVirtKey, uScanCode, lpKeyState, lpChar, uFlags, dwhkl), "user32.dll"
     {% end %}
   end
 
   def toUnicode(wVirtKey : UInt32, wScanCode : UInt32, lpKeyState : UInt8*, pwszBuff : Win32cr::Foundation::PWSTR, cchBuff : Int32, wFlags : UInt32) : Int32
     {% if !flag?(:docs) %}
-    C.ToUnicode(wVirtKey, wScanCode, lpKeyState, pwszBuff, cchBuff, wFlags)
+    Win32cr::LibCBridge.call C.ToUnicode(wVirtKey, wScanCode, lpKeyState, pwszBuff, cchBuff, wFlags), "user32.dll"
     {% end %}
   end
 
   def oemKeyScan(wOemChar : UInt16) : UInt32
     {% if !flag?(:docs) %}
-    C.OemKeyScan(wOemChar)
+    Win32cr::LibCBridge.call C.OemKeyScan(wOemChar), "user32.dll"
     {% end %}
   end
 
   def vkKeyScanA(ch : Win32cr::Foundation::CHAR) : Int16
     {% if !flag?(:docs) %}
-    C.VkKeyScanA(ch)
+    Win32cr::LibCBridge.call C.VkKeyScanA(ch), "user32.dll"
     {% end %}
   end
 
   def vkKeyScanW(ch : UInt16) : Int16
     {% if !flag?(:docs) %}
-    C.VkKeyScanW(ch)
+    Win32cr::LibCBridge.call C.VkKeyScanW(ch), "user32.dll"
     {% end %}
   end
 
   def vkKeyScanExA(ch : Win32cr::Foundation::CHAR, dwhkl : Win32cr::UI::Input::KeyboardAndMouse::HKL) : Int16
     {% if !flag?(:docs) %}
-    C.VkKeyScanExA(ch, dwhkl)
+    Win32cr::LibCBridge.call C.VkKeyScanExA(ch, dwhkl), "user32.dll"
     {% end %}
   end
 
   def vkKeyScanExW(ch : UInt16, dwhkl : Win32cr::UI::Input::KeyboardAndMouse::HKL) : Int16
     {% if !flag?(:docs) %}
-    C.VkKeyScanExW(ch, dwhkl)
+    Win32cr::LibCBridge.call C.VkKeyScanExW(ch, dwhkl), "user32.dll"
     {% end %}
   end
 
   def keybdEvent(bVk : UInt8, bScan : UInt8, dwFlags : Win32cr::UI::Input::KeyboardAndMouse::KEYBD_EVENT_FLAGS, dwExtraInfo : LibC::UIntPtrT) : Void
     {% if !flag?(:docs) %}
-    C.keybd_event(bVk, bScan, dwFlags, dwExtraInfo)
+    Win32cr::LibCBridge.call C.keybd_event(bVk, bScan, dwFlags, dwExtraInfo), "user32.dll"
     {% end %}
   end
 
   def mouseEvent(dwFlags : Win32cr::UI::Input::KeyboardAndMouse::MOUSE_EVENT_FLAGS, dx : Int32, dy : Int32, dwData : Int32, dwExtraInfo : LibC::UIntPtrT) : Void
     {% if !flag?(:docs) %}
-    C.mouse_event(dwFlags, dx, dy, dwData, dwExtraInfo)
+    Win32cr::LibCBridge.call C.mouse_event(dwFlags, dx, dy, dwData, dwExtraInfo), "user32.dll"
     {% end %}
   end
 
   def sendInput(cInputs : UInt32, pInputs : Win32cr::UI::Input::KeyboardAndMouse::INPUT*, cbSize : Int32) : UInt32
     {% if !flag?(:docs) %}
-    C.SendInput(cInputs, pInputs, cbSize)
+    Win32cr::LibCBridge.call C.SendInput(cInputs, pInputs, cbSize), "user32.dll"
     {% end %}
   end
 
   def getLastInputInfo(plii : Win32cr::UI::Input::KeyboardAndMouse::LASTINPUTINFO*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetLastInputInfo(plii)
+    Win32cr::LibCBridge.call C.GetLastInputInfo(plii), "user32.dll"
     {% end %}
   end
 
   def mapVirtualKeyA(uCode : UInt32, uMapType : Win32cr::UI::Input::KeyboardAndMouse::MAP_VIRTUAL_KEY_TYPE) : UInt32
     {% if !flag?(:docs) %}
-    C.MapVirtualKeyA(uCode, uMapType)
+    Win32cr::LibCBridge.call C.MapVirtualKeyA(uCode, uMapType), "user32.dll"
     {% end %}
   end
 
   def mapVirtualKeyW(uCode : UInt32, uMapType : Win32cr::UI::Input::KeyboardAndMouse::MAP_VIRTUAL_KEY_TYPE) : UInt32
     {% if !flag?(:docs) %}
-    C.MapVirtualKeyW(uCode, uMapType)
+    Win32cr::LibCBridge.call C.MapVirtualKeyW(uCode, uMapType), "user32.dll"
     {% end %}
   end
 
   def mapVirtualKeyExA(uCode : UInt32, uMapType : Win32cr::UI::Input::KeyboardAndMouse::MAP_VIRTUAL_KEY_TYPE, dwhkl : Win32cr::UI::Input::KeyboardAndMouse::HKL) : UInt32
     {% if !flag?(:docs) %}
-    C.MapVirtualKeyExA(uCode, uMapType, dwhkl)
+    Win32cr::LibCBridge.call C.MapVirtualKeyExA(uCode, uMapType, dwhkl), "user32.dll"
     {% end %}
   end
 
   def mapVirtualKeyExW(uCode : UInt32, uMapType : Win32cr::UI::Input::KeyboardAndMouse::MAP_VIRTUAL_KEY_TYPE, dwhkl : Win32cr::UI::Input::KeyboardAndMouse::HKL) : UInt32
     {% if !flag?(:docs) %}
-    C.MapVirtualKeyExW(uCode, uMapType, dwhkl)
+    Win32cr::LibCBridge.call C.MapVirtualKeyExW(uCode, uMapType, dwhkl), "user32.dll"
     {% end %}
   end
 
   def getCapture : Win32cr::Foundation::HWND
     {% if !flag?(:docs) %}
-    C.GetCapture
+    Win32cr::LibCBridge.call C.GetCapture, "user32.dll"
     {% end %}
   end
 
   def setCapture(hWnd : Win32cr::Foundation::HWND) : Win32cr::Foundation::HWND
     {% if !flag?(:docs) %}
-    C.SetCapture(hWnd)
+    Win32cr::LibCBridge.call C.SetCapture(hWnd), "user32.dll"
     {% end %}
   end
 
   def releaseCapture : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.ReleaseCapture
+    Win32cr::LibCBridge.call C.ReleaseCapture, "user32.dll"
     {% end %}
   end
 
   def enableWindow(hWnd : Win32cr::Foundation::HWND, bEnable : Win32cr::Foundation::BOOL) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.EnableWindow(hWnd, bEnable)
+    Win32cr::LibCBridge.call C.EnableWindow(hWnd, bEnable), "user32.dll"
     {% end %}
   end
 
   def isWindowEnabled(hWnd : Win32cr::Foundation::HWND) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.IsWindowEnabled(hWnd)
+    Win32cr::LibCBridge.call C.IsWindowEnabled(hWnd), "user32.dll"
     {% end %}
   end
 
   def dragDetect(hwnd : Win32cr::Foundation::HWND, pt : Win32cr::Foundation::POINT) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.DragDetect(hwnd, pt)
+    Win32cr::LibCBridge.call C.DragDetect(hwnd, pt), "user32.dll"
     {% end %}
   end
 
   def setActiveWindow(hWnd : Win32cr::Foundation::HWND) : Win32cr::Foundation::HWND
     {% if !flag?(:docs) %}
-    C.SetActiveWindow(hWnd)
+    Win32cr::LibCBridge.call C.SetActiveWindow(hWnd), "user32.dll"
     {% end %}
   end
 
   def blockInput(fBlockIt : Win32cr::Foundation::BOOL) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.BlockInput(fBlockIt)
+    Win32cr::LibCBridge.call C.BlockInput(fBlockIt), "user32.dll"
     {% end %}
   end
 

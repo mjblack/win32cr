@@ -1,6 +1,7 @@
 require "./../networking/win_sock.cr"
 require "./../foundation.cr"
 require "./../system/io.cr"
+require "./../libc_bridge.cr"
 
 module Win32cr::NetworkManagement::WindowsNetworkVirtualization
   extend self
@@ -129,7 +130,7 @@ module Win32cr::NetworkManagement::WindowsNetworkVirtualization
 {% if flag?(:x86_64) %}
   def wnvOpen : Win32cr::Foundation::HANDLE
     {% if !flag?(:docs) %}
-    C.WnvOpen
+    Win32cr::LibCBridge.call C.WnvOpen, "wnvapi.dll"
     {% end %}
   end
 {% end %}
@@ -137,7 +138,7 @@ module Win32cr::NetworkManagement::WindowsNetworkVirtualization
 {% if flag?(:x86_64) %}
   def wnvRequestNotification(wnv_handle : Win32cr::Foundation::HANDLE, notification_param : Win32cr::NetworkManagement::WindowsNetworkVirtualization::WNV_NOTIFICATION_PARAM*, overlapped : Win32cr::System::IO::OVERLAPPED*, bytes_transferred : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.WnvRequestNotification(wnv_handle, notification_param, overlapped, bytes_transferred)
+    Win32cr::LibCBridge.call C.WnvRequestNotification(wnv_handle, notification_param, overlapped, bytes_transferred), "wnvapi.dll"
     {% end %}
   end
 {% end %}

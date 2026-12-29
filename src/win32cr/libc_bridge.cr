@@ -10,22 +10,102 @@
 module Win32cr::LibCBridge
   extend self
 
+  # :nodoc:
+  # The functions that the program loads, numbered. Filled by `call` while the
+  # program is compiled.
+  FUNCTIONS = {} of Nil => Nil
+
+  # :nodoc:
+  # Room for the generated functions and 1000 others. The addresses are not class
+  # variables of the modules with the functions, because a program that includes
+  # one of those at the top level could not use them.
+  MAX_FUNCTIONS = 19360
+  @@addresses = uninitialized StaticArray(Void*, MAX_FUNCTIONS)
+
+  # Calls a C function from the method that wraps it. `function` is the call as it
+  # would be for a `fun`:
+  #
+  # ```
+  # def beep(freq : UInt32, duration : UInt32) : Int32
+  #   LibCBridge.call C.Beep(freq, duration), "kernel32.dll"
+  # end
+  # ```
+  #
+  # The function is loaded from `dll` when it is first called, which raises a
+  # `RuntimeError` if there is no such DLL or function. With `-Dwin32cr_link`
+  # the `fun` is called instead, unless `link` is false because there is none.
+  # `name` is what the DLL exports the function as, if that is not the same.
+  #
+  # The types are those of the method, which have to be written in full. Callbacks
+  # are passed and returned as `Void*`: a `Proc` is one argument for C, but two for
+  # another `Proc`.
+  macro call(function, dll, name = nil, link = true)
+    {% if link && flag?(:win32cr_link) %}
+      {{ function }}
+    {% else %}
+      {% begin %}
+        {%
+          name = name || function.name.stringify
+          functions = ::Win32cr::LibCBridge::FUNCTIONS
+          key = "#{dll.id}!#{name.id}"
+          functions[key] = functions.size unless functions[key]
+          index = functions[key]
+          raise "The program calls too many functions" if index >= ::Win32cr::LibCBridge::MAX_FUNCTIONS
+          returns = @def.return_type
+          returns_callback = returns.is_a?(Path) && returns.resolve < ::Proc
+        %}
+        %result = ::Proc(
+          {% for arg in @def.args %}
+            {% if arg.restriction.is_a?(Path) && arg.restriction.resolve < ::Proc %} ::Pointer(Void), {% else %} {{ arg.restriction }}, {% end %}
+          {% end %}
+          {% if returns_callback %} ::Pointer(Void) {% elsif returns.stringify == "Void" %} ::Nil {% else %} {{ returns }} {% end %}
+        ).new(::Win32cr::LibCBridge.address({{ index }}, {{ dll }}, {{ name }}), ::Pointer(Void).null).call(
+          {% for arg in @def.args %}
+            {% if arg.restriction.is_a?(Path) && arg.restriction.resolve < ::Proc %} ::Win32cr::LibCBridge.arg({{ arg.internal_name }}, ::Pointer(Void)), {% else %} {{ arg.internal_name }}, {% end %}
+          {% end %}
+        )
+        {% if returns_callback %} {{ returns }}.new(%result, ::Pointer(Void).null) {% else %} %result {% end %}
+      {% end %}
+    {% end %}
+  end
+
+  # :nodoc:
+  # Address of the function with the given number; see `call`.
+  @[AlwaysInline]
+  def address(index : Int32, dll : String, name : String) : Void*
+    address = (pointerof(@@addresses).as(Void**) + index).value
+    address.null? ? load(index, dll, name) : address
+  end
+
+  # Threads that get here at the same time store the same address. The last error
+  # stays as it was, because the program may not have looked at it yet.
+  private def load(index : Int32, dll : String, name : String) : Void*
+    error = LibC.GetLastError
+    address = load(dll, name)
+    Atomic.fence(:release)
+    (pointerof(@@addresses).as(Void**) + index).value = address
+    LibC.SetLastError(error)
+    address
+  end
+
+  # Loads the function `name` of `dll`; `#660` is a function that the DLL exports
+  # by number only. Only looks in the program's directory and System32, not in the
+  # current directory or PATH.
+  private def load(dll : String, name : String) : Void*
+    handle = LibC.LoadLibraryExW(dll.to_utf16, nil, 0x1000) # LOAD_LIBRARY_SEARCH_DEFAULT_DIRS
+    raise RuntimeError.from_winerror("LoadLibraryExW(#{dll})") if handle.null?
+    symbol = LibC.GetProcAddress(handle, name.starts_with?('#') ? Pointer(UInt8).new(name.lchop('#').to_u64) : name.to_unsafe)
+    raise RuntimeError.from_winerror("GetProcAddress(#{dll}, #{name})") if symbol.null?
+    symbol.as(Void*)
+  end
+
   @@procs = {} of {String, String} => Void*
 
-  # Resolves `name` exported by `dll` (loading the DLL on first use) as a
-  # `Proc` of type `T`. Used for functions that cannot be declared as a `fun`:
-  # there is no import library for the DLL, or another DLL exports the same C
-  # name. Only looks in the program's directory and System32, not in the current
-  # directory or PATH.
+  # The function `name` of `dll` as a `Proc` of type `T`. The generated code no
+  # longer uses it, but `call`. It is for programs that load other functions, and
+  # not for several threads at once.
   def proc(dll : String, name : String, type : T.class) : T forall T
-    address = @@procs[{dll, name}] ||= begin
-      handle = LibC.LoadLibraryExW(dll.to_utf16, nil, 0x1000) # LOAD_LIBRARY_SEARCH_DEFAULT_DIRS
-      raise RuntimeError.from_winerror("LoadLibraryExW(#{dll})") if handle.null?
-      symbol = LibC.GetProcAddress(handle, name)
-      raise RuntimeError.from_winerror("GetProcAddress(#{dll}, #{name})") if symbol.null?
-      symbol.as(Void*)
-    end
-    T.new(address, Pointer(Void).null)
+    T.new(@@procs[{dll, name}] ||= load(dll, name), ::Pointer(Void).null)
   end
 
   # Converts a wrapper argument to the type LibC's declaration expects.

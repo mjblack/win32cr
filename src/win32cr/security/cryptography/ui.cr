@@ -2,6 +2,7 @@ require "./../cryptography.cr"
 require "./../../foundation.cr"
 require "./../../ui/controls.cr"
 require "./../win_trust.cr"
+require "./../../libc_bridge.cr"
 
 module Win32cr::Security::Cryptography::UI
   extend self
@@ -631,61 +632,61 @@ module Win32cr::Security::Cryptography::UI
 
   def cryptUIDlgViewContext(dwContextType : UInt32, pvContext : Void*, hwnd : Win32cr::Foundation::HWND, pwszTitle : Win32cr::Foundation::PWSTR, dwFlags : UInt32, pvReserved : Void*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.CryptUIDlgViewContext(dwContextType, pvContext, hwnd, pwszTitle, dwFlags, pvReserved)
+    Win32cr::LibCBridge.call C.CryptUIDlgViewContext(dwContextType, pvContext, hwnd, pwszTitle, dwFlags, pvReserved), "cryptui.dll"
     {% end %}
   end
 
   def cryptUIDlgSelectCertificateFromStore(hCertStore : Win32cr::Security::Cryptography::HCERTSTORE, hwnd : Win32cr::Foundation::HWND, pwszTitle : Win32cr::Foundation::PWSTR, pwszDisplayString : Win32cr::Foundation::PWSTR, dwDontUseColumn : UInt32, dwFlags : UInt32, pvReserved : Void*) : Win32cr::Security::Cryptography::CERT_CONTEXT*
     {% if !flag?(:docs) %}
-    C.CryptUIDlgSelectCertificateFromStore(hCertStore, hwnd, pwszTitle, pwszDisplayString, dwDontUseColumn, dwFlags, pvReserved)
+    Win32cr::LibCBridge.call C.CryptUIDlgSelectCertificateFromStore(hCertStore, hwnd, pwszTitle, pwszDisplayString, dwDontUseColumn, dwFlags, pvReserved), "cryptui.dll"
     {% end %}
   end
 
   def certSelectionGetSerializedBlob(pcsi : Win32cr::Security::Cryptography::UI::CERT_SELECTUI_INPUT*, ppOutBuffer : Void**, pulOutBufferSize : UInt32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.CertSelectionGetSerializedBlob(pcsi, ppOutBuffer, pulOutBufferSize)
+    Win32cr::LibCBridge.call C.CertSelectionGetSerializedBlob(pcsi, ppOutBuffer, pulOutBufferSize), "cryptui.dll"
     {% end %}
   end
 
   def cryptUIDlgCertMgr(pCryptUICertMgr : Win32cr::Security::Cryptography::UI::CRYPTUI_CERT_MGR_STRUCT*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.CryptUIDlgCertMgr(pCryptUICertMgr)
+    Win32cr::LibCBridge.call C.CryptUIDlgCertMgr(pCryptUICertMgr), "cryptui.dll"
     {% end %}
   end
 
   def cryptUIWizDigitalSign(dwFlags : UInt32, hwndParent : Win32cr::Foundation::HWND, pwszWizardTitle : Win32cr::Foundation::PWSTR, pDigitalSignInfo : Win32cr::Security::Cryptography::UI::CRYPTUI_WIZ_DIGITAL_SIGN_INFO*, ppSignContext : Win32cr::Security::Cryptography::UI::CRYPTUI_WIZ_DIGITAL_SIGN_CONTEXT**) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.CryptUIWizDigitalSign(dwFlags, hwndParent, pwszWizardTitle, pDigitalSignInfo, ppSignContext)
+    Win32cr::LibCBridge.call C.CryptUIWizDigitalSign(dwFlags, hwndParent, pwszWizardTitle, pDigitalSignInfo, ppSignContext), "cryptui.dll"
     {% end %}
   end
 
   def cryptUIWizFreeDigitalSignContext(pSignContext : Win32cr::Security::Cryptography::UI::CRYPTUI_WIZ_DIGITAL_SIGN_CONTEXT*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.CryptUIWizFreeDigitalSignContext(pSignContext)
+    Win32cr::LibCBridge.call C.CryptUIWizFreeDigitalSignContext(pSignContext), "cryptui.dll"
     {% end %}
   end
 
   def cryptUIDlgViewCertificateW(pCertViewInfo : Win32cr::Security::Cryptography::UI::CRYPTUI_VIEWCERTIFICATE_STRUCTW*, pfPropertiesChanged : Win32cr::Foundation::BOOL*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.CryptUIDlgViewCertificateW(pCertViewInfo, pfPropertiesChanged)
+    Win32cr::LibCBridge.call C.CryptUIDlgViewCertificateW(pCertViewInfo, pfPropertiesChanged), "cryptui.dll"
     {% end %}
   end
 
   def cryptUIDlgViewCertificateA(pCertViewInfo : Win32cr::Security::Cryptography::UI::CRYPTUI_VIEWCERTIFICATE_STRUCTA*, pfPropertiesChanged : Win32cr::Foundation::BOOL*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.CryptUIDlgViewCertificateA(pCertViewInfo, pfPropertiesChanged)
+    Win32cr::LibCBridge.call C.CryptUIDlgViewCertificateA(pCertViewInfo, pfPropertiesChanged), "cryptui.dll"
     {% end %}
   end
 
   def cryptUIWizExport(dwFlags : Win32cr::Security::Cryptography::UI::CRYPTUI_WIZ_FLAGS, hwndParent : Win32cr::Foundation::HWND, pwszWizardTitle : Win32cr::Foundation::PWSTR, pExportInfo : Win32cr::Security::Cryptography::UI::CRYPTUI_WIZ_EXPORT_INFO*, pvoid : Void*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.CryptUIWizExport(dwFlags, hwndParent, pwszWizardTitle, pExportInfo, pvoid)
+    Win32cr::LibCBridge.call C.CryptUIWizExport(dwFlags, hwndParent, pwszWizardTitle, pExportInfo, pvoid), "cryptui.dll"
     {% end %}
   end
 
   def cryptUIWizImport(dwFlags : Win32cr::Security::Cryptography::UI::CRYPTUI_WIZ_FLAGS, hwndParent : Win32cr::Foundation::HWND, pwszWizardTitle : Win32cr::Foundation::PWSTR, pImportSrc : Win32cr::Security::Cryptography::UI::CRYPTUI_WIZ_IMPORT_SRC_INFO*, hDestCertStore : Win32cr::Security::Cryptography::HCERTSTORE) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.CryptUIWizImport(dwFlags, hwndParent, pwszWizardTitle, pImportSrc, hDestCertStore)
+    Win32cr::LibCBridge.call C.CryptUIWizImport(dwFlags, hwndParent, pwszWizardTitle, pImportSrc, hDestCertStore), "cryptui.dll"
     {% end %}
   end
 

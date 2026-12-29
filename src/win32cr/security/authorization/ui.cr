@@ -3,6 +3,7 @@ require "./../../security.cr"
 require "./../../system/com.cr"
 require "./../../ui/controls.cr"
 require "./../authorization.cr"
+require "./../../libc_bridge.cr"
 
 module Win32cr::Security::Authorization::UI
   extend self
@@ -400,19 +401,19 @@ module Win32cr::Security::Authorization::UI
 
   def createSecurityPage(psi : Void*) : Win32cr::UI::Controls::HPROPSHEETPAGE
     {% if !flag?(:docs) %}
-    C.CreateSecurityPage(psi)
+    Win32cr::LibCBridge.call C.CreateSecurityPage(psi), "aclui.dll"
     {% end %}
   end
 
   def editSecurity(hwndOwner : Win32cr::Foundation::HWND, psi : Void*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.EditSecurity(hwndOwner, psi)
+    Win32cr::LibCBridge.call C.EditSecurity(hwndOwner, psi), "aclui.dll"
     {% end %}
   end
 
   def editSecurityAdvanced(hwndOwner : Win32cr::Foundation::HWND, psi : Void*, uSIPage : Win32cr::Security::Authorization::UI::SI_PAGE_TYPE) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.EditSecurityAdvanced(hwndOwner, psi, uSIPage)
+    Win32cr::LibCBridge.call C.EditSecurityAdvanced(hwndOwner, psi, uSIPage), "aclui.dll"
     {% end %}
   end
 

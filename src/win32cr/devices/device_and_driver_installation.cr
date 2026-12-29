@@ -7,6 +7,7 @@ require "./properties.cr"
 require "./../ui/windows_and_messaging.cr"
 require "./../graphics/gdi.cr"
 require "./../data/html_help.cr"
+require "./../libc_bridge.cr"
 
 module Win32cr::Devices::DeviceAndDriverInstallation
   extend self
@@ -3904,3451 +3905,3451 @@ module Win32cr::Devices::DeviceAndDriverInstallation
 
   def setupGetInfInformationA(inf_spec : Void*, search_control : UInt32, return_buffer : Win32cr::Devices::DeviceAndDriverInstallation::SP_INF_INFORMATION*, return_buffer_size : UInt32, required_size : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetupGetInfInformationA(inf_spec, search_control, return_buffer, return_buffer_size, required_size)
+    Win32cr::LibCBridge.call C.SetupGetInfInformationA(inf_spec, search_control, return_buffer, return_buffer_size, required_size), "setupapi.dll"
     {% end %}
   end
 
   def setupGetInfInformationW(inf_spec : Void*, search_control : UInt32, return_buffer : Win32cr::Devices::DeviceAndDriverInstallation::SP_INF_INFORMATION*, return_buffer_size : UInt32, required_size : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetupGetInfInformationW(inf_spec, search_control, return_buffer, return_buffer_size, required_size)
+    Win32cr::LibCBridge.call C.SetupGetInfInformationW(inf_spec, search_control, return_buffer, return_buffer_size, required_size), "setupapi.dll"
     {% end %}
   end
 
   def setupQueryInfFileInformationA(inf_information : Win32cr::Devices::DeviceAndDriverInstallation::SP_INF_INFORMATION*, inf_index : UInt32, return_buffer : Win32cr::Foundation::PSTR, return_buffer_size : UInt32, required_size : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetupQueryInfFileInformationA(inf_information, inf_index, return_buffer, return_buffer_size, required_size)
+    Win32cr::LibCBridge.call C.SetupQueryInfFileInformationA(inf_information, inf_index, return_buffer, return_buffer_size, required_size), "setupapi.dll"
     {% end %}
   end
 
   def setupQueryInfFileInformationW(inf_information : Win32cr::Devices::DeviceAndDriverInstallation::SP_INF_INFORMATION*, inf_index : UInt32, return_buffer : Win32cr::Foundation::PWSTR, return_buffer_size : UInt32, required_size : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetupQueryInfFileInformationW(inf_information, inf_index, return_buffer, return_buffer_size, required_size)
+    Win32cr::LibCBridge.call C.SetupQueryInfFileInformationW(inf_information, inf_index, return_buffer, return_buffer_size, required_size), "setupapi.dll"
     {% end %}
   end
 
   def setupQueryInfOriginalFileInformationA(inf_information : Win32cr::Devices::DeviceAndDriverInstallation::SP_INF_INFORMATION*, inf_index : UInt32, alternate_platform_info : Win32cr::Devices::DeviceAndDriverInstallation::SP_ALTPLATFORM_INFO_V2*, original_file_info : Win32cr::Devices::DeviceAndDriverInstallation::SP_ORIGINAL_FILE_INFO_A*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetupQueryInfOriginalFileInformationA(inf_information, inf_index, alternate_platform_info, original_file_info)
+    Win32cr::LibCBridge.call C.SetupQueryInfOriginalFileInformationA(inf_information, inf_index, alternate_platform_info, original_file_info), "setupapi.dll"
     {% end %}
   end
 
   def setupQueryInfOriginalFileInformationW(inf_information : Win32cr::Devices::DeviceAndDriverInstallation::SP_INF_INFORMATION*, inf_index : UInt32, alternate_platform_info : Win32cr::Devices::DeviceAndDriverInstallation::SP_ALTPLATFORM_INFO_V2*, original_file_info : Win32cr::Devices::DeviceAndDriverInstallation::SP_ORIGINAL_FILE_INFO_W*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetupQueryInfOriginalFileInformationW(inf_information, inf_index, alternate_platform_info, original_file_info)
+    Win32cr::LibCBridge.call C.SetupQueryInfOriginalFileInformationW(inf_information, inf_index, alternate_platform_info, original_file_info), "setupapi.dll"
     {% end %}
   end
 
   def setupQueryInfVersionInformationA(inf_information : Win32cr::Devices::DeviceAndDriverInstallation::SP_INF_INFORMATION*, inf_index : UInt32, key : Win32cr::Foundation::PSTR, return_buffer : Win32cr::Foundation::PSTR, return_buffer_size : UInt32, required_size : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetupQueryInfVersionInformationA(inf_information, inf_index, key, return_buffer, return_buffer_size, required_size)
+    Win32cr::LibCBridge.call C.SetupQueryInfVersionInformationA(inf_information, inf_index, key, return_buffer, return_buffer_size, required_size), "setupapi.dll"
     {% end %}
   end
 
   def setupQueryInfVersionInformationW(inf_information : Win32cr::Devices::DeviceAndDriverInstallation::SP_INF_INFORMATION*, inf_index : UInt32, key : Win32cr::Foundation::PWSTR, return_buffer : Win32cr::Foundation::PWSTR, return_buffer_size : UInt32, required_size : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetupQueryInfVersionInformationW(inf_information, inf_index, key, return_buffer, return_buffer_size, required_size)
+    Win32cr::LibCBridge.call C.SetupQueryInfVersionInformationW(inf_information, inf_index, key, return_buffer, return_buffer_size, required_size), "setupapi.dll"
     {% end %}
   end
 
   def setupGetInfDriverStoreLocationA(file_name : Win32cr::Foundation::PSTR, alternate_platform_info : Win32cr::Devices::DeviceAndDriverInstallation::SP_ALTPLATFORM_INFO_V2*, locale_name : Win32cr::Foundation::PSTR, return_buffer : Win32cr::Foundation::PSTR, return_buffer_size : UInt32, required_size : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetupGetInfDriverStoreLocationA(file_name, alternate_platform_info, locale_name, return_buffer, return_buffer_size, required_size)
+    Win32cr::LibCBridge.call C.SetupGetInfDriverStoreLocationA(file_name, alternate_platform_info, locale_name, return_buffer, return_buffer_size, required_size), "setupapi.dll"
     {% end %}
   end
 
   def setupGetInfDriverStoreLocationW(file_name : Win32cr::Foundation::PWSTR, alternate_platform_info : Win32cr::Devices::DeviceAndDriverInstallation::SP_ALTPLATFORM_INFO_V2*, locale_name : Win32cr::Foundation::PWSTR, return_buffer : Win32cr::Foundation::PWSTR, return_buffer_size : UInt32, required_size : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetupGetInfDriverStoreLocationW(file_name, alternate_platform_info, locale_name, return_buffer, return_buffer_size, required_size)
+    Win32cr::LibCBridge.call C.SetupGetInfDriverStoreLocationW(file_name, alternate_platform_info, locale_name, return_buffer, return_buffer_size, required_size), "setupapi.dll"
     {% end %}
   end
 
   def setupGetInfPublishedNameA(driver_store_location : Win32cr::Foundation::PSTR, return_buffer : Win32cr::Foundation::PSTR, return_buffer_size : UInt32, required_size : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetupGetInfPublishedNameA(driver_store_location, return_buffer, return_buffer_size, required_size)
+    Win32cr::LibCBridge.call C.SetupGetInfPublishedNameA(driver_store_location, return_buffer, return_buffer_size, required_size), "setupapi.dll"
     {% end %}
   end
 
   def setupGetInfPublishedNameW(driver_store_location : Win32cr::Foundation::PWSTR, return_buffer : Win32cr::Foundation::PWSTR, return_buffer_size : UInt32, required_size : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetupGetInfPublishedNameW(driver_store_location, return_buffer, return_buffer_size, required_size)
+    Win32cr::LibCBridge.call C.SetupGetInfPublishedNameW(driver_store_location, return_buffer, return_buffer_size, required_size), "setupapi.dll"
     {% end %}
   end
 
   def setupGetInfFileListA(directory_path : Win32cr::Foundation::PSTR, inf_style : Win32cr::Devices::DeviceAndDriverInstallation::INF_STYLE, return_buffer : Win32cr::Foundation::PSTR, return_buffer_size : UInt32, required_size : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetupGetInfFileListA(directory_path, inf_style, return_buffer, return_buffer_size, required_size)
+    Win32cr::LibCBridge.call C.SetupGetInfFileListA(directory_path, inf_style, return_buffer, return_buffer_size, required_size), "setupapi.dll"
     {% end %}
   end
 
   def setupGetInfFileListW(directory_path : Win32cr::Foundation::PWSTR, inf_style : Win32cr::Devices::DeviceAndDriverInstallation::INF_STYLE, return_buffer : Win32cr::Foundation::PWSTR, return_buffer_size : UInt32, required_size : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetupGetInfFileListW(directory_path, inf_style, return_buffer, return_buffer_size, required_size)
+    Win32cr::LibCBridge.call C.SetupGetInfFileListW(directory_path, inf_style, return_buffer, return_buffer_size, required_size), "setupapi.dll"
     {% end %}
   end
 
   def setupOpenInfFileW(file_name : Win32cr::Foundation::PWSTR, inf_class : Win32cr::Foundation::PWSTR, inf_style : Win32cr::Devices::DeviceAndDriverInstallation::INF_STYLE, error_line : UInt32*) : Void*
     {% if !flag?(:docs) %}
-    C.SetupOpenInfFileW(file_name, inf_class, inf_style, error_line)
+    Win32cr::LibCBridge.call C.SetupOpenInfFileW(file_name, inf_class, inf_style, error_line), "setupapi.dll"
     {% end %}
   end
 
   def setupOpenInfFileA(file_name : Win32cr::Foundation::PSTR, inf_class : Win32cr::Foundation::PSTR, inf_style : Win32cr::Devices::DeviceAndDriverInstallation::INF_STYLE, error_line : UInt32*) : Void*
     {% if !flag?(:docs) %}
-    C.SetupOpenInfFileA(file_name, inf_class, inf_style, error_line)
+    Win32cr::LibCBridge.call C.SetupOpenInfFileA(file_name, inf_class, inf_style, error_line), "setupapi.dll"
     {% end %}
   end
 
   def setupOpenMasterInf : Void*
     {% if !flag?(:docs) %}
-    C.SetupOpenMasterInf
+    Win32cr::LibCBridge.call C.SetupOpenMasterInf, "setupapi.dll"
     {% end %}
   end
 
   def setupOpenAppendInfFileW(file_name : Win32cr::Foundation::PWSTR, inf_handle : Void*, error_line : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetupOpenAppendInfFileW(file_name, inf_handle, error_line)
+    Win32cr::LibCBridge.call C.SetupOpenAppendInfFileW(file_name, inf_handle, error_line), "setupapi.dll"
     {% end %}
   end
 
   def setupOpenAppendInfFileA(file_name : Win32cr::Foundation::PSTR, inf_handle : Void*, error_line : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetupOpenAppendInfFileA(file_name, inf_handle, error_line)
+    Win32cr::LibCBridge.call C.SetupOpenAppendInfFileA(file_name, inf_handle, error_line), "setupapi.dll"
     {% end %}
   end
 
   def setupCloseInfFile(inf_handle : Void*) : Void
     {% if !flag?(:docs) %}
-    C.SetupCloseInfFile(inf_handle)
+    Win32cr::LibCBridge.call C.SetupCloseInfFile(inf_handle), "setupapi.dll"
     {% end %}
   end
 
   def setupFindFirstLineA(inf_handle : Void*, section : Win32cr::Foundation::PSTR, key : Win32cr::Foundation::PSTR, context : Win32cr::Devices::DeviceAndDriverInstallation::INFCONTEXT*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetupFindFirstLineA(inf_handle, section, key, context)
+    Win32cr::LibCBridge.call C.SetupFindFirstLineA(inf_handle, section, key, context), "setupapi.dll"
     {% end %}
   end
 
   def setupFindFirstLineW(inf_handle : Void*, section : Win32cr::Foundation::PWSTR, key : Win32cr::Foundation::PWSTR, context : Win32cr::Devices::DeviceAndDriverInstallation::INFCONTEXT*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetupFindFirstLineW(inf_handle, section, key, context)
+    Win32cr::LibCBridge.call C.SetupFindFirstLineW(inf_handle, section, key, context), "setupapi.dll"
     {% end %}
   end
 
   def setupFindNextLine(context_in : Win32cr::Devices::DeviceAndDriverInstallation::INFCONTEXT*, context_out : Win32cr::Devices::DeviceAndDriverInstallation::INFCONTEXT*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetupFindNextLine(context_in, context_out)
+    Win32cr::LibCBridge.call C.SetupFindNextLine(context_in, context_out), "setupapi.dll"
     {% end %}
   end
 
   def setupFindNextMatchLineA(context_in : Win32cr::Devices::DeviceAndDriverInstallation::INFCONTEXT*, key : Win32cr::Foundation::PSTR, context_out : Win32cr::Devices::DeviceAndDriverInstallation::INFCONTEXT*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetupFindNextMatchLineA(context_in, key, context_out)
+    Win32cr::LibCBridge.call C.SetupFindNextMatchLineA(context_in, key, context_out), "setupapi.dll"
     {% end %}
   end
 
   def setupFindNextMatchLineW(context_in : Win32cr::Devices::DeviceAndDriverInstallation::INFCONTEXT*, key : Win32cr::Foundation::PWSTR, context_out : Win32cr::Devices::DeviceAndDriverInstallation::INFCONTEXT*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetupFindNextMatchLineW(context_in, key, context_out)
+    Win32cr::LibCBridge.call C.SetupFindNextMatchLineW(context_in, key, context_out), "setupapi.dll"
     {% end %}
   end
 
   def setupGetLineByIndexA(inf_handle : Void*, section : Win32cr::Foundation::PSTR, index : UInt32, context : Win32cr::Devices::DeviceAndDriverInstallation::INFCONTEXT*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetupGetLineByIndexA(inf_handle, section, index, context)
+    Win32cr::LibCBridge.call C.SetupGetLineByIndexA(inf_handle, section, index, context), "setupapi.dll"
     {% end %}
   end
 
   def setupGetLineByIndexW(inf_handle : Void*, section : Win32cr::Foundation::PWSTR, index : UInt32, context : Win32cr::Devices::DeviceAndDriverInstallation::INFCONTEXT*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetupGetLineByIndexW(inf_handle, section, index, context)
+    Win32cr::LibCBridge.call C.SetupGetLineByIndexW(inf_handle, section, index, context), "setupapi.dll"
     {% end %}
   end
 
   def setupGetLineCountA(inf_handle : Void*, section : Win32cr::Foundation::PSTR) : Int32
     {% if !flag?(:docs) %}
-    C.SetupGetLineCountA(inf_handle, section)
+    Win32cr::LibCBridge.call C.SetupGetLineCountA(inf_handle, section), "setupapi.dll"
     {% end %}
   end
 
   def setupGetLineCountW(inf_handle : Void*, section : Win32cr::Foundation::PWSTR) : Int32
     {% if !flag?(:docs) %}
-    C.SetupGetLineCountW(inf_handle, section)
+    Win32cr::LibCBridge.call C.SetupGetLineCountW(inf_handle, section), "setupapi.dll"
     {% end %}
   end
 
   def setupGetLineTextA(context : Win32cr::Devices::DeviceAndDriverInstallation::INFCONTEXT*, inf_handle : Void*, section : Win32cr::Foundation::PSTR, key : Win32cr::Foundation::PSTR, return_buffer : Win32cr::Foundation::PSTR, return_buffer_size : UInt32, required_size : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetupGetLineTextA(context, inf_handle, section, key, return_buffer, return_buffer_size, required_size)
+    Win32cr::LibCBridge.call C.SetupGetLineTextA(context, inf_handle, section, key, return_buffer, return_buffer_size, required_size), "setupapi.dll"
     {% end %}
   end
 
   def setupGetLineTextW(context : Win32cr::Devices::DeviceAndDriverInstallation::INFCONTEXT*, inf_handle : Void*, section : Win32cr::Foundation::PWSTR, key : Win32cr::Foundation::PWSTR, return_buffer : Win32cr::Foundation::PWSTR, return_buffer_size : UInt32, required_size : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetupGetLineTextW(context, inf_handle, section, key, return_buffer, return_buffer_size, required_size)
+    Win32cr::LibCBridge.call C.SetupGetLineTextW(context, inf_handle, section, key, return_buffer, return_buffer_size, required_size), "setupapi.dll"
     {% end %}
   end
 
   def setupGetFieldCount(context : Win32cr::Devices::DeviceAndDriverInstallation::INFCONTEXT*) : UInt32
     {% if !flag?(:docs) %}
-    C.SetupGetFieldCount(context)
+    Win32cr::LibCBridge.call C.SetupGetFieldCount(context), "setupapi.dll"
     {% end %}
   end
 
   def setupGetStringFieldA(context : Win32cr::Devices::DeviceAndDriverInstallation::INFCONTEXT*, field_index : UInt32, return_buffer : Win32cr::Foundation::PSTR, return_buffer_size : UInt32, required_size : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetupGetStringFieldA(context, field_index, return_buffer, return_buffer_size, required_size)
+    Win32cr::LibCBridge.call C.SetupGetStringFieldA(context, field_index, return_buffer, return_buffer_size, required_size), "setupapi.dll"
     {% end %}
   end
 
   def setupGetStringFieldW(context : Win32cr::Devices::DeviceAndDriverInstallation::INFCONTEXT*, field_index : UInt32, return_buffer : Win32cr::Foundation::PWSTR, return_buffer_size : UInt32, required_size : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetupGetStringFieldW(context, field_index, return_buffer, return_buffer_size, required_size)
+    Win32cr::LibCBridge.call C.SetupGetStringFieldW(context, field_index, return_buffer, return_buffer_size, required_size), "setupapi.dll"
     {% end %}
   end
 
   def setupGetIntField(context : Win32cr::Devices::DeviceAndDriverInstallation::INFCONTEXT*, field_index : UInt32, integer_value : Int32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetupGetIntField(context, field_index, integer_value)
+    Win32cr::LibCBridge.call C.SetupGetIntField(context, field_index, integer_value), "setupapi.dll"
     {% end %}
   end
 
   def setupGetMultiSzFieldA(context : Win32cr::Devices::DeviceAndDriverInstallation::INFCONTEXT*, field_index : UInt32, return_buffer : Win32cr::Foundation::PSTR, return_buffer_size : UInt32, required_size : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetupGetMultiSzFieldA(context, field_index, return_buffer, return_buffer_size, required_size)
+    Win32cr::LibCBridge.call C.SetupGetMultiSzFieldA(context, field_index, return_buffer, return_buffer_size, required_size), "setupapi.dll"
     {% end %}
   end
 
   def setupGetMultiSzFieldW(context : Win32cr::Devices::DeviceAndDriverInstallation::INFCONTEXT*, field_index : UInt32, return_buffer : Win32cr::Foundation::PWSTR, return_buffer_size : UInt32, required_size : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetupGetMultiSzFieldW(context, field_index, return_buffer, return_buffer_size, required_size)
+    Win32cr::LibCBridge.call C.SetupGetMultiSzFieldW(context, field_index, return_buffer, return_buffer_size, required_size), "setupapi.dll"
     {% end %}
   end
 
   def setupGetBinaryField(context : Win32cr::Devices::DeviceAndDriverInstallation::INFCONTEXT*, field_index : UInt32, return_buffer : UInt8*, return_buffer_size : UInt32, required_size : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetupGetBinaryField(context, field_index, return_buffer, return_buffer_size, required_size)
+    Win32cr::LibCBridge.call C.SetupGetBinaryField(context, field_index, return_buffer, return_buffer_size, required_size), "setupapi.dll"
     {% end %}
   end
 
   def setupGetFileCompressionInfoA(source_file_name : Win32cr::Foundation::PSTR, actual_source_file_name : Win32cr::Foundation::PSTR*, source_file_size : UInt32*, target_file_size : UInt32*, compression_type : Win32cr::Devices::DeviceAndDriverInstallation::FILE_COMPRESSION_TYPE*) : UInt32
     {% if !flag?(:docs) %}
-    C.SetupGetFileCompressionInfoA(source_file_name, actual_source_file_name, source_file_size, target_file_size, compression_type)
+    Win32cr::LibCBridge.call C.SetupGetFileCompressionInfoA(source_file_name, actual_source_file_name, source_file_size, target_file_size, compression_type), "setupapi.dll"
     {% end %}
   end
 
   def setupGetFileCompressionInfoW(source_file_name : Win32cr::Foundation::PWSTR, actual_source_file_name : Win32cr::Foundation::PWSTR*, source_file_size : UInt32*, target_file_size : UInt32*, compression_type : Win32cr::Devices::DeviceAndDriverInstallation::FILE_COMPRESSION_TYPE*) : UInt32
     {% if !flag?(:docs) %}
-    C.SetupGetFileCompressionInfoW(source_file_name, actual_source_file_name, source_file_size, target_file_size, compression_type)
+    Win32cr::LibCBridge.call C.SetupGetFileCompressionInfoW(source_file_name, actual_source_file_name, source_file_size, target_file_size, compression_type), "setupapi.dll"
     {% end %}
   end
 
   def setupGetFileCompressionInfoExA(source_file_name : Win32cr::Foundation::PSTR, actual_source_file_name_buffer : Win32cr::Foundation::PSTR, actual_source_file_name_buffer_len : UInt32, required_buffer_len : UInt32*, source_file_size : UInt32*, target_file_size : UInt32*, compression_type : Win32cr::Devices::DeviceAndDriverInstallation::FILE_COMPRESSION_TYPE*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetupGetFileCompressionInfoExA(source_file_name, actual_source_file_name_buffer, actual_source_file_name_buffer_len, required_buffer_len, source_file_size, target_file_size, compression_type)
+    Win32cr::LibCBridge.call C.SetupGetFileCompressionInfoExA(source_file_name, actual_source_file_name_buffer, actual_source_file_name_buffer_len, required_buffer_len, source_file_size, target_file_size, compression_type), "setupapi.dll"
     {% end %}
   end
 
   def setupGetFileCompressionInfoExW(source_file_name : Win32cr::Foundation::PWSTR, actual_source_file_name_buffer : Win32cr::Foundation::PWSTR, actual_source_file_name_buffer_len : UInt32, required_buffer_len : UInt32*, source_file_size : UInt32*, target_file_size : UInt32*, compression_type : Win32cr::Devices::DeviceAndDriverInstallation::FILE_COMPRESSION_TYPE*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetupGetFileCompressionInfoExW(source_file_name, actual_source_file_name_buffer, actual_source_file_name_buffer_len, required_buffer_len, source_file_size, target_file_size, compression_type)
+    Win32cr::LibCBridge.call C.SetupGetFileCompressionInfoExW(source_file_name, actual_source_file_name_buffer, actual_source_file_name_buffer_len, required_buffer_len, source_file_size, target_file_size, compression_type), "setupapi.dll"
     {% end %}
   end
 
   def setupDecompressOrCopyFileA(source_file_name : Win32cr::Foundation::PSTR, target_file_name : Win32cr::Foundation::PSTR, compression_type : Win32cr::Devices::DeviceAndDriverInstallation::FILE_COMPRESSION_TYPE*) : UInt32
     {% if !flag?(:docs) %}
-    C.SetupDecompressOrCopyFileA(source_file_name, target_file_name, compression_type)
+    Win32cr::LibCBridge.call C.SetupDecompressOrCopyFileA(source_file_name, target_file_name, compression_type), "setupapi.dll"
     {% end %}
   end
 
   def setupDecompressOrCopyFileW(source_file_name : Win32cr::Foundation::PWSTR, target_file_name : Win32cr::Foundation::PWSTR, compression_type : Win32cr::Devices::DeviceAndDriverInstallation::FILE_COMPRESSION_TYPE*) : UInt32
     {% if !flag?(:docs) %}
-    C.SetupDecompressOrCopyFileW(source_file_name, target_file_name, compression_type)
+    Win32cr::LibCBridge.call C.SetupDecompressOrCopyFileW(source_file_name, target_file_name, compression_type), "setupapi.dll"
     {% end %}
   end
 
   def setupGetSourceFileLocationA(inf_handle : Void*, inf_context : Win32cr::Devices::DeviceAndDriverInstallation::INFCONTEXT*, file_name : Win32cr::Foundation::PSTR, source_id : UInt32*, return_buffer : Win32cr::Foundation::PSTR, return_buffer_size : UInt32, required_size : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetupGetSourceFileLocationA(inf_handle, inf_context, file_name, source_id, return_buffer, return_buffer_size, required_size)
+    Win32cr::LibCBridge.call C.SetupGetSourceFileLocationA(inf_handle, inf_context, file_name, source_id, return_buffer, return_buffer_size, required_size), "setupapi.dll"
     {% end %}
   end
 
   def setupGetSourceFileLocationW(inf_handle : Void*, inf_context : Win32cr::Devices::DeviceAndDriverInstallation::INFCONTEXT*, file_name : Win32cr::Foundation::PWSTR, source_id : UInt32*, return_buffer : Win32cr::Foundation::PWSTR, return_buffer_size : UInt32, required_size : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetupGetSourceFileLocationW(inf_handle, inf_context, file_name, source_id, return_buffer, return_buffer_size, required_size)
+    Win32cr::LibCBridge.call C.SetupGetSourceFileLocationW(inf_handle, inf_context, file_name, source_id, return_buffer, return_buffer_size, required_size), "setupapi.dll"
     {% end %}
   end
 
   def setupGetSourceFileSizeA(inf_handle : Void*, inf_context : Win32cr::Devices::DeviceAndDriverInstallation::INFCONTEXT*, file_name : Win32cr::Foundation::PSTR, section : Win32cr::Foundation::PSTR, file_size : UInt32*, rounding_factor : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetupGetSourceFileSizeA(inf_handle, inf_context, file_name, section, file_size, rounding_factor)
+    Win32cr::LibCBridge.call C.SetupGetSourceFileSizeA(inf_handle, inf_context, file_name, section, file_size, rounding_factor), "setupapi.dll"
     {% end %}
   end
 
   def setupGetSourceFileSizeW(inf_handle : Void*, inf_context : Win32cr::Devices::DeviceAndDriverInstallation::INFCONTEXT*, file_name : Win32cr::Foundation::PWSTR, section : Win32cr::Foundation::PWSTR, file_size : UInt32*, rounding_factor : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetupGetSourceFileSizeW(inf_handle, inf_context, file_name, section, file_size, rounding_factor)
+    Win32cr::LibCBridge.call C.SetupGetSourceFileSizeW(inf_handle, inf_context, file_name, section, file_size, rounding_factor), "setupapi.dll"
     {% end %}
   end
 
   def setupGetTargetPathA(inf_handle : Void*, inf_context : Win32cr::Devices::DeviceAndDriverInstallation::INFCONTEXT*, section : Win32cr::Foundation::PSTR, return_buffer : Win32cr::Foundation::PSTR, return_buffer_size : UInt32, required_size : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetupGetTargetPathA(inf_handle, inf_context, section, return_buffer, return_buffer_size, required_size)
+    Win32cr::LibCBridge.call C.SetupGetTargetPathA(inf_handle, inf_context, section, return_buffer, return_buffer_size, required_size), "setupapi.dll"
     {% end %}
   end
 
   def setupGetTargetPathW(inf_handle : Void*, inf_context : Win32cr::Devices::DeviceAndDriverInstallation::INFCONTEXT*, section : Win32cr::Foundation::PWSTR, return_buffer : Win32cr::Foundation::PWSTR, return_buffer_size : UInt32, required_size : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetupGetTargetPathW(inf_handle, inf_context, section, return_buffer, return_buffer_size, required_size)
+    Win32cr::LibCBridge.call C.SetupGetTargetPathW(inf_handle, inf_context, section, return_buffer, return_buffer_size, required_size), "setupapi.dll"
     {% end %}
   end
 
   def setupSetSourceListA(flags : UInt32, source_list : Win32cr::Foundation::PSTR*, source_count : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetupSetSourceListA(flags, source_list, source_count)
+    Win32cr::LibCBridge.call C.SetupSetSourceListA(flags, source_list, source_count), "setupapi.dll"
     {% end %}
   end
 
   def setupSetSourceListW(flags : UInt32, source_list : Win32cr::Foundation::PWSTR*, source_count : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetupSetSourceListW(flags, source_list, source_count)
+    Win32cr::LibCBridge.call C.SetupSetSourceListW(flags, source_list, source_count), "setupapi.dll"
     {% end %}
   end
 
   def setupCancelTemporarySourceList : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetupCancelTemporarySourceList
+    Win32cr::LibCBridge.call C.SetupCancelTemporarySourceList, "setupapi.dll"
     {% end %}
   end
 
   def setupAddToSourceListA(flags : UInt32, source : Win32cr::Foundation::PSTR) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetupAddToSourceListA(flags, source)
+    Win32cr::LibCBridge.call C.SetupAddToSourceListA(flags, source), "setupapi.dll"
     {% end %}
   end
 
   def setupAddToSourceListW(flags : UInt32, source : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetupAddToSourceListW(flags, source)
+    Win32cr::LibCBridge.call C.SetupAddToSourceListW(flags, source), "setupapi.dll"
     {% end %}
   end
 
   def setupRemoveFromSourceListA(flags : UInt32, source : Win32cr::Foundation::PSTR) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetupRemoveFromSourceListA(flags, source)
+    Win32cr::LibCBridge.call C.SetupRemoveFromSourceListA(flags, source), "setupapi.dll"
     {% end %}
   end
 
   def setupRemoveFromSourceListW(flags : UInt32, source : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetupRemoveFromSourceListW(flags, source)
+    Win32cr::LibCBridge.call C.SetupRemoveFromSourceListW(flags, source), "setupapi.dll"
     {% end %}
   end
 
   def setupQuerySourceListA(flags : UInt32, list : Win32cr::Foundation::PSTR**, count : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetupQuerySourceListA(flags, list, count)
+    Win32cr::LibCBridge.call C.SetupQuerySourceListA(flags, list, count), "setupapi.dll"
     {% end %}
   end
 
   def setupQuerySourceListW(flags : UInt32, list : Win32cr::Foundation::PWSTR**, count : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetupQuerySourceListW(flags, list, count)
+    Win32cr::LibCBridge.call C.SetupQuerySourceListW(flags, list, count), "setupapi.dll"
     {% end %}
   end
 
   def setupFreeSourceListA(list : Win32cr::Foundation::PSTR**, count : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetupFreeSourceListA(list, count)
+    Win32cr::LibCBridge.call C.SetupFreeSourceListA(list, count), "setupapi.dll"
     {% end %}
   end
 
   def setupFreeSourceListW(list : Win32cr::Foundation::PWSTR**, count : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetupFreeSourceListW(list, count)
+    Win32cr::LibCBridge.call C.SetupFreeSourceListW(list, count), "setupapi.dll"
     {% end %}
   end
 
   def setupPromptForDiskA(hwndParent : Win32cr::Foundation::HWND, dialog_title : Win32cr::Foundation::PSTR, disk_name : Win32cr::Foundation::PSTR, path_to_source : Win32cr::Foundation::PSTR, file_sought : Win32cr::Foundation::PSTR, tag_file : Win32cr::Foundation::PSTR, disk_prompt_style : UInt32, path_buffer : Win32cr::Foundation::PSTR, path_buffer_size : UInt32, path_required_size : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.SetupPromptForDiskA(hwndParent, dialog_title, disk_name, path_to_source, file_sought, tag_file, disk_prompt_style, path_buffer, path_buffer_size, path_required_size)
+    Win32cr::LibCBridge.call C.SetupPromptForDiskA(hwndParent, dialog_title, disk_name, path_to_source, file_sought, tag_file, disk_prompt_style, path_buffer, path_buffer_size, path_required_size), "setupapi.dll"
     {% end %}
   end
 
   def setupPromptForDiskW(hwndParent : Win32cr::Foundation::HWND, dialog_title : Win32cr::Foundation::PWSTR, disk_name : Win32cr::Foundation::PWSTR, path_to_source : Win32cr::Foundation::PWSTR, file_sought : Win32cr::Foundation::PWSTR, tag_file : Win32cr::Foundation::PWSTR, disk_prompt_style : UInt32, path_buffer : Win32cr::Foundation::PWSTR, path_buffer_size : UInt32, path_required_size : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.SetupPromptForDiskW(hwndParent, dialog_title, disk_name, path_to_source, file_sought, tag_file, disk_prompt_style, path_buffer, path_buffer_size, path_required_size)
+    Win32cr::LibCBridge.call C.SetupPromptForDiskW(hwndParent, dialog_title, disk_name, path_to_source, file_sought, tag_file, disk_prompt_style, path_buffer, path_buffer_size, path_required_size), "setupapi.dll"
     {% end %}
   end
 
   def setupCopyErrorA(hwndParent : Win32cr::Foundation::HWND, dialog_title : Win32cr::Foundation::PSTR, disk_name : Win32cr::Foundation::PSTR, path_to_source : Win32cr::Foundation::PSTR, source_file : Win32cr::Foundation::PSTR, target_path_file : Win32cr::Foundation::PSTR, win32_error_code : UInt32, style : UInt32, path_buffer : Win32cr::Foundation::PSTR, path_buffer_size : UInt32, path_required_size : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.SetupCopyErrorA(hwndParent, dialog_title, disk_name, path_to_source, source_file, target_path_file, win32_error_code, style, path_buffer, path_buffer_size, path_required_size)
+    Win32cr::LibCBridge.call C.SetupCopyErrorA(hwndParent, dialog_title, disk_name, path_to_source, source_file, target_path_file, win32_error_code, style, path_buffer, path_buffer_size, path_required_size), "setupapi.dll"
     {% end %}
   end
 
   def setupCopyErrorW(hwndParent : Win32cr::Foundation::HWND, dialog_title : Win32cr::Foundation::PWSTR, disk_name : Win32cr::Foundation::PWSTR, path_to_source : Win32cr::Foundation::PWSTR, source_file : Win32cr::Foundation::PWSTR, target_path_file : Win32cr::Foundation::PWSTR, win32_error_code : UInt32, style : UInt32, path_buffer : Win32cr::Foundation::PWSTR, path_buffer_size : UInt32, path_required_size : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.SetupCopyErrorW(hwndParent, dialog_title, disk_name, path_to_source, source_file, target_path_file, win32_error_code, style, path_buffer, path_buffer_size, path_required_size)
+    Win32cr::LibCBridge.call C.SetupCopyErrorW(hwndParent, dialog_title, disk_name, path_to_source, source_file, target_path_file, win32_error_code, style, path_buffer, path_buffer_size, path_required_size), "setupapi.dll"
     {% end %}
   end
 
   def setupRenameErrorA(hwndParent : Win32cr::Foundation::HWND, dialog_title : Win32cr::Foundation::PSTR, source_file : Win32cr::Foundation::PSTR, target_file : Win32cr::Foundation::PSTR, win32_error_code : UInt32, style : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.SetupRenameErrorA(hwndParent, dialog_title, source_file, target_file, win32_error_code, style)
+    Win32cr::LibCBridge.call C.SetupRenameErrorA(hwndParent, dialog_title, source_file, target_file, win32_error_code, style), "setupapi.dll"
     {% end %}
   end
 
   def setupRenameErrorW(hwndParent : Win32cr::Foundation::HWND, dialog_title : Win32cr::Foundation::PWSTR, source_file : Win32cr::Foundation::PWSTR, target_file : Win32cr::Foundation::PWSTR, win32_error_code : UInt32, style : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.SetupRenameErrorW(hwndParent, dialog_title, source_file, target_file, win32_error_code, style)
+    Win32cr::LibCBridge.call C.SetupRenameErrorW(hwndParent, dialog_title, source_file, target_file, win32_error_code, style), "setupapi.dll"
     {% end %}
   end
 
   def setupDeleteErrorA(hwndParent : Win32cr::Foundation::HWND, dialog_title : Win32cr::Foundation::PSTR, file : Win32cr::Foundation::PSTR, win32_error_code : UInt32, style : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.SetupDeleteErrorA(hwndParent, dialog_title, file, win32_error_code, style)
+    Win32cr::LibCBridge.call C.SetupDeleteErrorA(hwndParent, dialog_title, file, win32_error_code, style), "setupapi.dll"
     {% end %}
   end
 
   def setupDeleteErrorW(hwndParent : Win32cr::Foundation::HWND, dialog_title : Win32cr::Foundation::PWSTR, file : Win32cr::Foundation::PWSTR, win32_error_code : UInt32, style : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.SetupDeleteErrorW(hwndParent, dialog_title, file, win32_error_code, style)
+    Win32cr::LibCBridge.call C.SetupDeleteErrorW(hwndParent, dialog_title, file, win32_error_code, style), "setupapi.dll"
     {% end %}
   end
 
   def setupBackupErrorA(hwndParent : Win32cr::Foundation::HWND, dialog_title : Win32cr::Foundation::PSTR, source_file : Win32cr::Foundation::PSTR, target_file : Win32cr::Foundation::PSTR, win32_error_code : UInt32, style : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.SetupBackupErrorA(hwndParent, dialog_title, source_file, target_file, win32_error_code, style)
+    Win32cr::LibCBridge.call C.SetupBackupErrorA(hwndParent, dialog_title, source_file, target_file, win32_error_code, style), "setupapi.dll"
     {% end %}
   end
 
   def setupBackupErrorW(hwndParent : Win32cr::Foundation::HWND, dialog_title : Win32cr::Foundation::PWSTR, source_file : Win32cr::Foundation::PWSTR, target_file : Win32cr::Foundation::PWSTR, win32_error_code : UInt32, style : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.SetupBackupErrorW(hwndParent, dialog_title, source_file, target_file, win32_error_code, style)
+    Win32cr::LibCBridge.call C.SetupBackupErrorW(hwndParent, dialog_title, source_file, target_file, win32_error_code, style), "setupapi.dll"
     {% end %}
   end
 
   def setupSetDirectoryIdA(inf_handle : Void*, id : UInt32, directory : Win32cr::Foundation::PSTR) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetupSetDirectoryIdA(inf_handle, id, directory)
+    Win32cr::LibCBridge.call C.SetupSetDirectoryIdA(inf_handle, id, directory), "setupapi.dll"
     {% end %}
   end
 
   def setupSetDirectoryIdW(inf_handle : Void*, id : UInt32, directory : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetupSetDirectoryIdW(inf_handle, id, directory)
+    Win32cr::LibCBridge.call C.SetupSetDirectoryIdW(inf_handle, id, directory), "setupapi.dll"
     {% end %}
   end
 
   def setupSetDirectoryIdExA(inf_handle : Void*, id : UInt32, directory : Win32cr::Foundation::PSTR, flags : UInt32, reserved1 : UInt32, reserved2 : Void*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetupSetDirectoryIdExA(inf_handle, id, directory, flags, reserved1, reserved2)
+    Win32cr::LibCBridge.call C.SetupSetDirectoryIdExA(inf_handle, id, directory, flags, reserved1, reserved2), "setupapi.dll"
     {% end %}
   end
 
   def setupSetDirectoryIdExW(inf_handle : Void*, id : UInt32, directory : Win32cr::Foundation::PWSTR, flags : UInt32, reserved1 : UInt32, reserved2 : Void*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetupSetDirectoryIdExW(inf_handle, id, directory, flags, reserved1, reserved2)
+    Win32cr::LibCBridge.call C.SetupSetDirectoryIdExW(inf_handle, id, directory, flags, reserved1, reserved2), "setupapi.dll"
     {% end %}
   end
 
   def setupGetSourceInfoA(inf_handle : Void*, source_id : UInt32, info_desired : UInt32, return_buffer : Win32cr::Foundation::PSTR, return_buffer_size : UInt32, required_size : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetupGetSourceInfoA(inf_handle, source_id, info_desired, return_buffer, return_buffer_size, required_size)
+    Win32cr::LibCBridge.call C.SetupGetSourceInfoA(inf_handle, source_id, info_desired, return_buffer, return_buffer_size, required_size), "setupapi.dll"
     {% end %}
   end
 
   def setupGetSourceInfoW(inf_handle : Void*, source_id : UInt32, info_desired : UInt32, return_buffer : Win32cr::Foundation::PWSTR, return_buffer_size : UInt32, required_size : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetupGetSourceInfoW(inf_handle, source_id, info_desired, return_buffer, return_buffer_size, required_size)
+    Win32cr::LibCBridge.call C.SetupGetSourceInfoW(inf_handle, source_id, info_desired, return_buffer, return_buffer_size, required_size), "setupapi.dll"
     {% end %}
   end
 
   def setupInstallFileA(inf_handle : Void*, inf_context : Win32cr::Devices::DeviceAndDriverInstallation::INFCONTEXT*, source_file : Win32cr::Foundation::PSTR, source_path_root : Win32cr::Foundation::PSTR, destination_name : Win32cr::Foundation::PSTR, copy_style : Win32cr::Devices::DeviceAndDriverInstallation::SP_COPY_STYLE, copy_msg_handler : Win32cr::Devices::DeviceAndDriverInstallation::PSP_FILE_CALLBACK_A, context : Void*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetupInstallFileA(inf_handle, inf_context, source_file, source_path_root, destination_name, copy_style, copy_msg_handler, context)
+    Win32cr::LibCBridge.call C.SetupInstallFileA(inf_handle, inf_context, source_file, source_path_root, destination_name, copy_style, copy_msg_handler, context), "setupapi.dll"
     {% end %}
   end
 
   def setupInstallFileW(inf_handle : Void*, inf_context : Win32cr::Devices::DeviceAndDriverInstallation::INFCONTEXT*, source_file : Win32cr::Foundation::PWSTR, source_path_root : Win32cr::Foundation::PWSTR, destination_name : Win32cr::Foundation::PWSTR, copy_style : Win32cr::Devices::DeviceAndDriverInstallation::SP_COPY_STYLE, copy_msg_handler : Win32cr::Devices::DeviceAndDriverInstallation::PSP_FILE_CALLBACK_W, context : Void*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetupInstallFileW(inf_handle, inf_context, source_file, source_path_root, destination_name, copy_style, copy_msg_handler, context)
+    Win32cr::LibCBridge.call C.SetupInstallFileW(inf_handle, inf_context, source_file, source_path_root, destination_name, copy_style, copy_msg_handler, context), "setupapi.dll"
     {% end %}
   end
 
   def setupInstallFileExA(inf_handle : Void*, inf_context : Win32cr::Devices::DeviceAndDriverInstallation::INFCONTEXT*, source_file : Win32cr::Foundation::PSTR, source_path_root : Win32cr::Foundation::PSTR, destination_name : Win32cr::Foundation::PSTR, copy_style : Win32cr::Devices::DeviceAndDriverInstallation::SP_COPY_STYLE, copy_msg_handler : Win32cr::Devices::DeviceAndDriverInstallation::PSP_FILE_CALLBACK_A, context : Void*, file_was_in_use : Win32cr::Foundation::BOOL*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetupInstallFileExA(inf_handle, inf_context, source_file, source_path_root, destination_name, copy_style, copy_msg_handler, context, file_was_in_use)
+    Win32cr::LibCBridge.call C.SetupInstallFileExA(inf_handle, inf_context, source_file, source_path_root, destination_name, copy_style, copy_msg_handler, context, file_was_in_use), "setupapi.dll"
     {% end %}
   end
 
   def setupInstallFileExW(inf_handle : Void*, inf_context : Win32cr::Devices::DeviceAndDriverInstallation::INFCONTEXT*, source_file : Win32cr::Foundation::PWSTR, source_path_root : Win32cr::Foundation::PWSTR, destination_name : Win32cr::Foundation::PWSTR, copy_style : Win32cr::Devices::DeviceAndDriverInstallation::SP_COPY_STYLE, copy_msg_handler : Win32cr::Devices::DeviceAndDriverInstallation::PSP_FILE_CALLBACK_W, context : Void*, file_was_in_use : Win32cr::Foundation::BOOL*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetupInstallFileExW(inf_handle, inf_context, source_file, source_path_root, destination_name, copy_style, copy_msg_handler, context, file_was_in_use)
+    Win32cr::LibCBridge.call C.SetupInstallFileExW(inf_handle, inf_context, source_file, source_path_root, destination_name, copy_style, copy_msg_handler, context, file_was_in_use), "setupapi.dll"
     {% end %}
   end
 
   def setupOpenFileQueue : Void*
     {% if !flag?(:docs) %}
-    C.SetupOpenFileQueue
+    Win32cr::LibCBridge.call C.SetupOpenFileQueue, "setupapi.dll"
     {% end %}
   end
 
   def setupCloseFileQueue(queue_handle : Void*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetupCloseFileQueue(queue_handle)
+    Win32cr::LibCBridge.call C.SetupCloseFileQueue(queue_handle), "setupapi.dll"
     {% end %}
   end
 
   def setupSetFileQueueAlternatePlatformA(queue_handle : Void*, alternate_platform_info : Win32cr::Devices::DeviceAndDriverInstallation::SP_ALTPLATFORM_INFO_V2*, alternate_default_catalog_file : Win32cr::Foundation::PSTR) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetupSetFileQueueAlternatePlatformA(queue_handle, alternate_platform_info, alternate_default_catalog_file)
+    Win32cr::LibCBridge.call C.SetupSetFileQueueAlternatePlatformA(queue_handle, alternate_platform_info, alternate_default_catalog_file), "setupapi.dll"
     {% end %}
   end
 
   def setupSetFileQueueAlternatePlatformW(queue_handle : Void*, alternate_platform_info : Win32cr::Devices::DeviceAndDriverInstallation::SP_ALTPLATFORM_INFO_V2*, alternate_default_catalog_file : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetupSetFileQueueAlternatePlatformW(queue_handle, alternate_platform_info, alternate_default_catalog_file)
+    Win32cr::LibCBridge.call C.SetupSetFileQueueAlternatePlatformW(queue_handle, alternate_platform_info, alternate_default_catalog_file), "setupapi.dll"
     {% end %}
   end
 
   def setupSetPlatformPathOverrideA(override : Win32cr::Foundation::PSTR) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetupSetPlatformPathOverrideA(override)
+    Win32cr::LibCBridge.call C.SetupSetPlatformPathOverrideA(override), "setupapi.dll"
     {% end %}
   end
 
   def setupSetPlatformPathOverrideW(override : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetupSetPlatformPathOverrideW(override)
+    Win32cr::LibCBridge.call C.SetupSetPlatformPathOverrideW(override), "setupapi.dll"
     {% end %}
   end
 
   def setupQueueCopyA(queue_handle : Void*, source_root_path : Win32cr::Foundation::PSTR, source_path : Win32cr::Foundation::PSTR, source_filename : Win32cr::Foundation::PSTR, source_description : Win32cr::Foundation::PSTR, source_tagfile : Win32cr::Foundation::PSTR, target_directory : Win32cr::Foundation::PSTR, target_filename : Win32cr::Foundation::PSTR, copy_style : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetupQueueCopyA(queue_handle, source_root_path, source_path, source_filename, source_description, source_tagfile, target_directory, target_filename, copy_style)
+    Win32cr::LibCBridge.call C.SetupQueueCopyA(queue_handle, source_root_path, source_path, source_filename, source_description, source_tagfile, target_directory, target_filename, copy_style), "setupapi.dll"
     {% end %}
   end
 
   def setupQueueCopyW(queue_handle : Void*, source_root_path : Win32cr::Foundation::PWSTR, source_path : Win32cr::Foundation::PWSTR, source_filename : Win32cr::Foundation::PWSTR, source_description : Win32cr::Foundation::PWSTR, source_tagfile : Win32cr::Foundation::PWSTR, target_directory : Win32cr::Foundation::PWSTR, target_filename : Win32cr::Foundation::PWSTR, copy_style : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetupQueueCopyW(queue_handle, source_root_path, source_path, source_filename, source_description, source_tagfile, target_directory, target_filename, copy_style)
+    Win32cr::LibCBridge.call C.SetupQueueCopyW(queue_handle, source_root_path, source_path, source_filename, source_description, source_tagfile, target_directory, target_filename, copy_style), "setupapi.dll"
     {% end %}
   end
 
   def setupQueueCopyIndirectA(copy_params : Win32cr::Devices::DeviceAndDriverInstallation::SP_FILE_COPY_PARAMS_A*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetupQueueCopyIndirectA(copy_params)
+    Win32cr::LibCBridge.call C.SetupQueueCopyIndirectA(copy_params), "setupapi.dll"
     {% end %}
   end
 
   def setupQueueCopyIndirectW(copy_params : Win32cr::Devices::DeviceAndDriverInstallation::SP_FILE_COPY_PARAMS_W*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetupQueueCopyIndirectW(copy_params)
+    Win32cr::LibCBridge.call C.SetupQueueCopyIndirectW(copy_params), "setupapi.dll"
     {% end %}
   end
 
   def setupQueueDefaultCopyA(queue_handle : Void*, inf_handle : Void*, source_root_path : Win32cr::Foundation::PSTR, source_filename : Win32cr::Foundation::PSTR, target_filename : Win32cr::Foundation::PSTR, copy_style : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetupQueueDefaultCopyA(queue_handle, inf_handle, source_root_path, source_filename, target_filename, copy_style)
+    Win32cr::LibCBridge.call C.SetupQueueDefaultCopyA(queue_handle, inf_handle, source_root_path, source_filename, target_filename, copy_style), "setupapi.dll"
     {% end %}
   end
 
   def setupQueueDefaultCopyW(queue_handle : Void*, inf_handle : Void*, source_root_path : Win32cr::Foundation::PWSTR, source_filename : Win32cr::Foundation::PWSTR, target_filename : Win32cr::Foundation::PWSTR, copy_style : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetupQueueDefaultCopyW(queue_handle, inf_handle, source_root_path, source_filename, target_filename, copy_style)
+    Win32cr::LibCBridge.call C.SetupQueueDefaultCopyW(queue_handle, inf_handle, source_root_path, source_filename, target_filename, copy_style), "setupapi.dll"
     {% end %}
   end
 
   def setupQueueCopySectionA(queue_handle : Void*, source_root_path : Win32cr::Foundation::PSTR, inf_handle : Void*, list_inf_handle : Void*, section : Win32cr::Foundation::PSTR, copy_style : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetupQueueCopySectionA(queue_handle, source_root_path, inf_handle, list_inf_handle, section, copy_style)
+    Win32cr::LibCBridge.call C.SetupQueueCopySectionA(queue_handle, source_root_path, inf_handle, list_inf_handle, section, copy_style), "setupapi.dll"
     {% end %}
   end
 
   def setupQueueCopySectionW(queue_handle : Void*, source_root_path : Win32cr::Foundation::PWSTR, inf_handle : Void*, list_inf_handle : Void*, section : Win32cr::Foundation::PWSTR, copy_style : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetupQueueCopySectionW(queue_handle, source_root_path, inf_handle, list_inf_handle, section, copy_style)
+    Win32cr::LibCBridge.call C.SetupQueueCopySectionW(queue_handle, source_root_path, inf_handle, list_inf_handle, section, copy_style), "setupapi.dll"
     {% end %}
   end
 
   def setupQueueDeleteA(queue_handle : Void*, path_part1 : Win32cr::Foundation::PSTR, path_part2 : Win32cr::Foundation::PSTR) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetupQueueDeleteA(queue_handle, path_part1, path_part2)
+    Win32cr::LibCBridge.call C.SetupQueueDeleteA(queue_handle, path_part1, path_part2), "setupapi.dll"
     {% end %}
   end
 
   def setupQueueDeleteW(queue_handle : Void*, path_part1 : Win32cr::Foundation::PWSTR, path_part2 : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetupQueueDeleteW(queue_handle, path_part1, path_part2)
+    Win32cr::LibCBridge.call C.SetupQueueDeleteW(queue_handle, path_part1, path_part2), "setupapi.dll"
     {% end %}
   end
 
   def setupQueueDeleteSectionA(queue_handle : Void*, inf_handle : Void*, list_inf_handle : Void*, section : Win32cr::Foundation::PSTR) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetupQueueDeleteSectionA(queue_handle, inf_handle, list_inf_handle, section)
+    Win32cr::LibCBridge.call C.SetupQueueDeleteSectionA(queue_handle, inf_handle, list_inf_handle, section), "setupapi.dll"
     {% end %}
   end
 
   def setupQueueDeleteSectionW(queue_handle : Void*, inf_handle : Void*, list_inf_handle : Void*, section : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetupQueueDeleteSectionW(queue_handle, inf_handle, list_inf_handle, section)
+    Win32cr::LibCBridge.call C.SetupQueueDeleteSectionW(queue_handle, inf_handle, list_inf_handle, section), "setupapi.dll"
     {% end %}
   end
 
   def setupQueueRenameA(queue_handle : Void*, source_path : Win32cr::Foundation::PSTR, source_filename : Win32cr::Foundation::PSTR, target_path : Win32cr::Foundation::PSTR, target_filename : Win32cr::Foundation::PSTR) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetupQueueRenameA(queue_handle, source_path, source_filename, target_path, target_filename)
+    Win32cr::LibCBridge.call C.SetupQueueRenameA(queue_handle, source_path, source_filename, target_path, target_filename), "setupapi.dll"
     {% end %}
   end
 
   def setupQueueRenameW(queue_handle : Void*, source_path : Win32cr::Foundation::PWSTR, source_filename : Win32cr::Foundation::PWSTR, target_path : Win32cr::Foundation::PWSTR, target_filename : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetupQueueRenameW(queue_handle, source_path, source_filename, target_path, target_filename)
+    Win32cr::LibCBridge.call C.SetupQueueRenameW(queue_handle, source_path, source_filename, target_path, target_filename), "setupapi.dll"
     {% end %}
   end
 
   def setupQueueRenameSectionA(queue_handle : Void*, inf_handle : Void*, list_inf_handle : Void*, section : Win32cr::Foundation::PSTR) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetupQueueRenameSectionA(queue_handle, inf_handle, list_inf_handle, section)
+    Win32cr::LibCBridge.call C.SetupQueueRenameSectionA(queue_handle, inf_handle, list_inf_handle, section), "setupapi.dll"
     {% end %}
   end
 
   def setupQueueRenameSectionW(queue_handle : Void*, inf_handle : Void*, list_inf_handle : Void*, section : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetupQueueRenameSectionW(queue_handle, inf_handle, list_inf_handle, section)
+    Win32cr::LibCBridge.call C.SetupQueueRenameSectionW(queue_handle, inf_handle, list_inf_handle, section), "setupapi.dll"
     {% end %}
   end
 
   def setupCommitFileQueueA(owner : Win32cr::Foundation::HWND, queue_handle : Void*, msg_handler : Win32cr::Devices::DeviceAndDriverInstallation::PSP_FILE_CALLBACK_A, context : Void*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetupCommitFileQueueA(owner, queue_handle, msg_handler, context)
+    Win32cr::LibCBridge.call C.SetupCommitFileQueueA(owner, queue_handle, msg_handler, context), "setupapi.dll"
     {% end %}
   end
 
   def setupCommitFileQueueW(owner : Win32cr::Foundation::HWND, queue_handle : Void*, msg_handler : Win32cr::Devices::DeviceAndDriverInstallation::PSP_FILE_CALLBACK_W, context : Void*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetupCommitFileQueueW(owner, queue_handle, msg_handler, context)
+    Win32cr::LibCBridge.call C.SetupCommitFileQueueW(owner, queue_handle, msg_handler, context), "setupapi.dll"
     {% end %}
   end
 
   def setupScanFileQueueA(file_queue : Void*, flags : Win32cr::Devices::DeviceAndDriverInstallation::SETUPSCANFILEQUEUE_FLAGS, window : Win32cr::Foundation::HWND, callback_routine : Win32cr::Devices::DeviceAndDriverInstallation::PSP_FILE_CALLBACK_A, callback_context : Void*, result : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetupScanFileQueueA(file_queue, flags, window, callback_routine, callback_context, result)
+    Win32cr::LibCBridge.call C.SetupScanFileQueueA(file_queue, flags, window, callback_routine, callback_context, result), "setupapi.dll"
     {% end %}
   end
 
   def setupScanFileQueueW(file_queue : Void*, flags : Win32cr::Devices::DeviceAndDriverInstallation::SETUPSCANFILEQUEUE_FLAGS, window : Win32cr::Foundation::HWND, callback_routine : Win32cr::Devices::DeviceAndDriverInstallation::PSP_FILE_CALLBACK_W, callback_context : Void*, result : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetupScanFileQueueW(file_queue, flags, window, callback_routine, callback_context, result)
+    Win32cr::LibCBridge.call C.SetupScanFileQueueW(file_queue, flags, window, callback_routine, callback_context, result), "setupapi.dll"
     {% end %}
   end
 
   def setupGetFileQueueCount(file_queue : Void*, sub_queue_file_op : UInt32, num_operations : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetupGetFileQueueCount(file_queue, sub_queue_file_op, num_operations)
+    Win32cr::LibCBridge.call C.SetupGetFileQueueCount(file_queue, sub_queue_file_op, num_operations), "setupapi.dll"
     {% end %}
   end
 
   def setupGetFileQueueFlags(file_queue : Void*, flags : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetupGetFileQueueFlags(file_queue, flags)
+    Win32cr::LibCBridge.call C.SetupGetFileQueueFlags(file_queue, flags), "setupapi.dll"
     {% end %}
   end
 
   def setupSetFileQueueFlags(file_queue : Void*, flag_mask : UInt32, flags : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetupSetFileQueueFlags(file_queue, flag_mask, flags)
+    Win32cr::LibCBridge.call C.SetupSetFileQueueFlags(file_queue, flag_mask, flags), "setupapi.dll"
     {% end %}
   end
 
   def setupCopyOEMInfA(source_inf_file_name : Win32cr::Foundation::PSTR, oem_source_media_location : Win32cr::Foundation::PSTR, oem_source_media_type : Win32cr::Devices::DeviceAndDriverInstallation::OEM_SOURCE_MEDIA_TYPE, copy_style : Win32cr::Devices::DeviceAndDriverInstallation::SP_COPY_STYLE, destination_inf_file_name : Win32cr::Foundation::PSTR, destination_inf_file_name_size : UInt32, required_size : UInt32*, destination_inf_file_name_component : Win32cr::Foundation::PSTR*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetupCopyOEMInfA(source_inf_file_name, oem_source_media_location, oem_source_media_type, copy_style, destination_inf_file_name, destination_inf_file_name_size, required_size, destination_inf_file_name_component)
+    Win32cr::LibCBridge.call C.SetupCopyOEMInfA(source_inf_file_name, oem_source_media_location, oem_source_media_type, copy_style, destination_inf_file_name, destination_inf_file_name_size, required_size, destination_inf_file_name_component), "setupapi.dll"
     {% end %}
   end
 
   def setupCopyOEMInfW(source_inf_file_name : Win32cr::Foundation::PWSTR, oem_source_media_location : Win32cr::Foundation::PWSTR, oem_source_media_type : Win32cr::Devices::DeviceAndDriverInstallation::OEM_SOURCE_MEDIA_TYPE, copy_style : Win32cr::Devices::DeviceAndDriverInstallation::SP_COPY_STYLE, destination_inf_file_name : Win32cr::Foundation::PWSTR, destination_inf_file_name_size : UInt32, required_size : UInt32*, destination_inf_file_name_component : Win32cr::Foundation::PWSTR*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetupCopyOEMInfW(source_inf_file_name, oem_source_media_location, oem_source_media_type, copy_style, destination_inf_file_name, destination_inf_file_name_size, required_size, destination_inf_file_name_component)
+    Win32cr::LibCBridge.call C.SetupCopyOEMInfW(source_inf_file_name, oem_source_media_location, oem_source_media_type, copy_style, destination_inf_file_name, destination_inf_file_name_size, required_size, destination_inf_file_name_component), "setupapi.dll"
     {% end %}
   end
 
   def setupUninstallOEMInfA(inf_file_name : Win32cr::Foundation::PSTR, flags : UInt32, reserved : Void*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetupUninstallOEMInfA(inf_file_name, flags, reserved)
+    Win32cr::LibCBridge.call C.SetupUninstallOEMInfA(inf_file_name, flags, reserved), "setupapi.dll"
     {% end %}
   end
 
   def setupUninstallOEMInfW(inf_file_name : Win32cr::Foundation::PWSTR, flags : UInt32, reserved : Void*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetupUninstallOEMInfW(inf_file_name, flags, reserved)
+    Win32cr::LibCBridge.call C.SetupUninstallOEMInfW(inf_file_name, flags, reserved), "setupapi.dll"
     {% end %}
   end
 
   def setupUninstallNewlyCopiedInfs(file_queue : Void*, flags : UInt32, reserved : Void*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetupUninstallNewlyCopiedInfs(file_queue, flags, reserved)
+    Win32cr::LibCBridge.call C.SetupUninstallNewlyCopiedInfs(file_queue, flags, reserved), "setupapi.dll"
     {% end %}
   end
 
   def setupCreateDiskSpaceListA(reserved1 : Void*, reserved2 : UInt32, flags : UInt32) : Void*
     {% if !flag?(:docs) %}
-    C.SetupCreateDiskSpaceListA(reserved1, reserved2, flags)
+    Win32cr::LibCBridge.call C.SetupCreateDiskSpaceListA(reserved1, reserved2, flags), "setupapi.dll"
     {% end %}
   end
 
   def setupCreateDiskSpaceListW(reserved1 : Void*, reserved2 : UInt32, flags : UInt32) : Void*
     {% if !flag?(:docs) %}
-    C.SetupCreateDiskSpaceListW(reserved1, reserved2, flags)
+    Win32cr::LibCBridge.call C.SetupCreateDiskSpaceListW(reserved1, reserved2, flags), "setupapi.dll"
     {% end %}
   end
 
   def setupDuplicateDiskSpaceListA(disk_space : Void*, reserved1 : Void*, reserved2 : UInt32, flags : UInt32) : Void*
     {% if !flag?(:docs) %}
-    C.SetupDuplicateDiskSpaceListA(disk_space, reserved1, reserved2, flags)
+    Win32cr::LibCBridge.call C.SetupDuplicateDiskSpaceListA(disk_space, reserved1, reserved2, flags), "setupapi.dll"
     {% end %}
   end
 
   def setupDuplicateDiskSpaceListW(disk_space : Void*, reserved1 : Void*, reserved2 : UInt32, flags : UInt32) : Void*
     {% if !flag?(:docs) %}
-    C.SetupDuplicateDiskSpaceListW(disk_space, reserved1, reserved2, flags)
+    Win32cr::LibCBridge.call C.SetupDuplicateDiskSpaceListW(disk_space, reserved1, reserved2, flags), "setupapi.dll"
     {% end %}
   end
 
   def setupDestroyDiskSpaceList(disk_space : Void*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetupDestroyDiskSpaceList(disk_space)
+    Win32cr::LibCBridge.call C.SetupDestroyDiskSpaceList(disk_space), "setupapi.dll"
     {% end %}
   end
 
   def setupQueryDrivesInDiskSpaceListA(disk_space : Void*, return_buffer : Win32cr::Foundation::PSTR, return_buffer_size : UInt32, required_size : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetupQueryDrivesInDiskSpaceListA(disk_space, return_buffer, return_buffer_size, required_size)
+    Win32cr::LibCBridge.call C.SetupQueryDrivesInDiskSpaceListA(disk_space, return_buffer, return_buffer_size, required_size), "setupapi.dll"
     {% end %}
   end
 
   def setupQueryDrivesInDiskSpaceListW(disk_space : Void*, return_buffer : Win32cr::Foundation::PWSTR, return_buffer_size : UInt32, required_size : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetupQueryDrivesInDiskSpaceListW(disk_space, return_buffer, return_buffer_size, required_size)
+    Win32cr::LibCBridge.call C.SetupQueryDrivesInDiskSpaceListW(disk_space, return_buffer, return_buffer_size, required_size), "setupapi.dll"
     {% end %}
   end
 
   def setupQuerySpaceRequiredOnDriveA(disk_space : Void*, drive_spec : Win32cr::Foundation::PSTR, space_required : Int64*, reserved1 : Void*, reserved2 : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetupQuerySpaceRequiredOnDriveA(disk_space, drive_spec, space_required, reserved1, reserved2)
+    Win32cr::LibCBridge.call C.SetupQuerySpaceRequiredOnDriveA(disk_space, drive_spec, space_required, reserved1, reserved2), "setupapi.dll"
     {% end %}
   end
 
   def setupQuerySpaceRequiredOnDriveW(disk_space : Void*, drive_spec : Win32cr::Foundation::PWSTR, space_required : Int64*, reserved1 : Void*, reserved2 : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetupQuerySpaceRequiredOnDriveW(disk_space, drive_spec, space_required, reserved1, reserved2)
+    Win32cr::LibCBridge.call C.SetupQuerySpaceRequiredOnDriveW(disk_space, drive_spec, space_required, reserved1, reserved2), "setupapi.dll"
     {% end %}
   end
 
   def setupAdjustDiskSpaceListA(disk_space : Void*, drive_root : Win32cr::Foundation::PSTR, amount : Int64, reserved1 : Void*, reserved2 : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetupAdjustDiskSpaceListA(disk_space, drive_root, amount, reserved1, reserved2)
+    Win32cr::LibCBridge.call C.SetupAdjustDiskSpaceListA(disk_space, drive_root, amount, reserved1, reserved2), "setupapi.dll"
     {% end %}
   end
 
   def setupAdjustDiskSpaceListW(disk_space : Void*, drive_root : Win32cr::Foundation::PWSTR, amount : Int64, reserved1 : Void*, reserved2 : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetupAdjustDiskSpaceListW(disk_space, drive_root, amount, reserved1, reserved2)
+    Win32cr::LibCBridge.call C.SetupAdjustDiskSpaceListW(disk_space, drive_root, amount, reserved1, reserved2), "setupapi.dll"
     {% end %}
   end
 
   def setupAddToDiskSpaceListA(disk_space : Void*, target_filespec : Win32cr::Foundation::PSTR, file_size : Int64, operation : Win32cr::Devices::DeviceAndDriverInstallation::SETUP_FILE_OPERATION, reserved1 : Void*, reserved2 : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetupAddToDiskSpaceListA(disk_space, target_filespec, file_size, operation, reserved1, reserved2)
+    Win32cr::LibCBridge.call C.SetupAddToDiskSpaceListA(disk_space, target_filespec, file_size, operation, reserved1, reserved2), "setupapi.dll"
     {% end %}
   end
 
   def setupAddToDiskSpaceListW(disk_space : Void*, target_filespec : Win32cr::Foundation::PWSTR, file_size : Int64, operation : Win32cr::Devices::DeviceAndDriverInstallation::SETUP_FILE_OPERATION, reserved1 : Void*, reserved2 : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetupAddToDiskSpaceListW(disk_space, target_filespec, file_size, operation, reserved1, reserved2)
+    Win32cr::LibCBridge.call C.SetupAddToDiskSpaceListW(disk_space, target_filespec, file_size, operation, reserved1, reserved2), "setupapi.dll"
     {% end %}
   end
 
   def setupAddSectionToDiskSpaceListA(disk_space : Void*, inf_handle : Void*, list_inf_handle : Void*, section_name : Win32cr::Foundation::PSTR, operation : Win32cr::Devices::DeviceAndDriverInstallation::SETUP_FILE_OPERATION, reserved1 : Void*, reserved2 : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetupAddSectionToDiskSpaceListA(disk_space, inf_handle, list_inf_handle, section_name, operation, reserved1, reserved2)
+    Win32cr::LibCBridge.call C.SetupAddSectionToDiskSpaceListA(disk_space, inf_handle, list_inf_handle, section_name, operation, reserved1, reserved2), "setupapi.dll"
     {% end %}
   end
 
   def setupAddSectionToDiskSpaceListW(disk_space : Void*, inf_handle : Void*, list_inf_handle : Void*, section_name : Win32cr::Foundation::PWSTR, operation : Win32cr::Devices::DeviceAndDriverInstallation::SETUP_FILE_OPERATION, reserved1 : Void*, reserved2 : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetupAddSectionToDiskSpaceListW(disk_space, inf_handle, list_inf_handle, section_name, operation, reserved1, reserved2)
+    Win32cr::LibCBridge.call C.SetupAddSectionToDiskSpaceListW(disk_space, inf_handle, list_inf_handle, section_name, operation, reserved1, reserved2), "setupapi.dll"
     {% end %}
   end
 
   def setupAddInstallSectionToDiskSpaceListA(disk_space : Void*, inf_handle : Void*, layout_inf_handle : Void*, section_name : Win32cr::Foundation::PSTR, reserved1 : Void*, reserved2 : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetupAddInstallSectionToDiskSpaceListA(disk_space, inf_handle, layout_inf_handle, section_name, reserved1, reserved2)
+    Win32cr::LibCBridge.call C.SetupAddInstallSectionToDiskSpaceListA(disk_space, inf_handle, layout_inf_handle, section_name, reserved1, reserved2), "setupapi.dll"
     {% end %}
   end
 
   def setupAddInstallSectionToDiskSpaceListW(disk_space : Void*, inf_handle : Void*, layout_inf_handle : Void*, section_name : Win32cr::Foundation::PWSTR, reserved1 : Void*, reserved2 : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetupAddInstallSectionToDiskSpaceListW(disk_space, inf_handle, layout_inf_handle, section_name, reserved1, reserved2)
+    Win32cr::LibCBridge.call C.SetupAddInstallSectionToDiskSpaceListW(disk_space, inf_handle, layout_inf_handle, section_name, reserved1, reserved2), "setupapi.dll"
     {% end %}
   end
 
   def setupRemoveFromDiskSpaceListA(disk_space : Void*, target_filespec : Win32cr::Foundation::PSTR, operation : Win32cr::Devices::DeviceAndDriverInstallation::SETUP_FILE_OPERATION, reserved1 : Void*, reserved2 : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetupRemoveFromDiskSpaceListA(disk_space, target_filespec, operation, reserved1, reserved2)
+    Win32cr::LibCBridge.call C.SetupRemoveFromDiskSpaceListA(disk_space, target_filespec, operation, reserved1, reserved2), "setupapi.dll"
     {% end %}
   end
 
   def setupRemoveFromDiskSpaceListW(disk_space : Void*, target_filespec : Win32cr::Foundation::PWSTR, operation : Win32cr::Devices::DeviceAndDriverInstallation::SETUP_FILE_OPERATION, reserved1 : Void*, reserved2 : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetupRemoveFromDiskSpaceListW(disk_space, target_filespec, operation, reserved1, reserved2)
+    Win32cr::LibCBridge.call C.SetupRemoveFromDiskSpaceListW(disk_space, target_filespec, operation, reserved1, reserved2), "setupapi.dll"
     {% end %}
   end
 
   def setupRemoveSectionFromDiskSpaceListA(disk_space : Void*, inf_handle : Void*, list_inf_handle : Void*, section_name : Win32cr::Foundation::PSTR, operation : Win32cr::Devices::DeviceAndDriverInstallation::SETUP_FILE_OPERATION, reserved1 : Void*, reserved2 : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetupRemoveSectionFromDiskSpaceListA(disk_space, inf_handle, list_inf_handle, section_name, operation, reserved1, reserved2)
+    Win32cr::LibCBridge.call C.SetupRemoveSectionFromDiskSpaceListA(disk_space, inf_handle, list_inf_handle, section_name, operation, reserved1, reserved2), "setupapi.dll"
     {% end %}
   end
 
   def setupRemoveSectionFromDiskSpaceListW(disk_space : Void*, inf_handle : Void*, list_inf_handle : Void*, section_name : Win32cr::Foundation::PWSTR, operation : Win32cr::Devices::DeviceAndDriverInstallation::SETUP_FILE_OPERATION, reserved1 : Void*, reserved2 : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetupRemoveSectionFromDiskSpaceListW(disk_space, inf_handle, list_inf_handle, section_name, operation, reserved1, reserved2)
+    Win32cr::LibCBridge.call C.SetupRemoveSectionFromDiskSpaceListW(disk_space, inf_handle, list_inf_handle, section_name, operation, reserved1, reserved2), "setupapi.dll"
     {% end %}
   end
 
   def setupRemoveInstallSectionFromDiskSpaceListA(disk_space : Void*, inf_handle : Void*, layout_inf_handle : Void*, section_name : Win32cr::Foundation::PSTR, reserved1 : Void*, reserved2 : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetupRemoveInstallSectionFromDiskSpaceListA(disk_space, inf_handle, layout_inf_handle, section_name, reserved1, reserved2)
+    Win32cr::LibCBridge.call C.SetupRemoveInstallSectionFromDiskSpaceListA(disk_space, inf_handle, layout_inf_handle, section_name, reserved1, reserved2), "setupapi.dll"
     {% end %}
   end
 
   def setupRemoveInstallSectionFromDiskSpaceListW(disk_space : Void*, inf_handle : Void*, layout_inf_handle : Void*, section_name : Win32cr::Foundation::PWSTR, reserved1 : Void*, reserved2 : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetupRemoveInstallSectionFromDiskSpaceListW(disk_space, inf_handle, layout_inf_handle, section_name, reserved1, reserved2)
+    Win32cr::LibCBridge.call C.SetupRemoveInstallSectionFromDiskSpaceListW(disk_space, inf_handle, layout_inf_handle, section_name, reserved1, reserved2), "setupapi.dll"
     {% end %}
   end
 
   def setupIterateCabinetA(cabinet_file : Win32cr::Foundation::PSTR, reserved : UInt32, msg_handler : Win32cr::Devices::DeviceAndDriverInstallation::PSP_FILE_CALLBACK_A, context : Void*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetupIterateCabinetA(cabinet_file, reserved, msg_handler, context)
+    Win32cr::LibCBridge.call C.SetupIterateCabinetA(cabinet_file, reserved, msg_handler, context), "setupapi.dll"
     {% end %}
   end
 
   def setupIterateCabinetW(cabinet_file : Win32cr::Foundation::PWSTR, reserved : UInt32, msg_handler : Win32cr::Devices::DeviceAndDriverInstallation::PSP_FILE_CALLBACK_W, context : Void*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetupIterateCabinetW(cabinet_file, reserved, msg_handler, context)
+    Win32cr::LibCBridge.call C.SetupIterateCabinetW(cabinet_file, reserved, msg_handler, context), "setupapi.dll"
     {% end %}
   end
 
   def setupPromptReboot(file_queue : Void*, owner : Win32cr::Foundation::HWND, scan_only : Win32cr::Foundation::BOOL) : Int32
     {% if !flag?(:docs) %}
-    C.SetupPromptReboot(file_queue, owner, scan_only)
+    Win32cr::LibCBridge.call C.SetupPromptReboot(file_queue, owner, scan_only), "setupapi.dll"
     {% end %}
   end
 
   def setupInitDefaultQueueCallback(owner_window : Win32cr::Foundation::HWND) : Void*
     {% if !flag?(:docs) %}
-    C.SetupInitDefaultQueueCallback(owner_window)
+    Win32cr::LibCBridge.call C.SetupInitDefaultQueueCallback(owner_window), "setupapi.dll"
     {% end %}
   end
 
   def setupInitDefaultQueueCallbackEx(owner_window : Win32cr::Foundation::HWND, alternate_progress_window : Win32cr::Foundation::HWND, progress_message : UInt32, reserved1 : UInt32, reserved2 : Void*) : Void*
     {% if !flag?(:docs) %}
-    C.SetupInitDefaultQueueCallbackEx(owner_window, alternate_progress_window, progress_message, reserved1, reserved2)
+    Win32cr::LibCBridge.call C.SetupInitDefaultQueueCallbackEx(owner_window, alternate_progress_window, progress_message, reserved1, reserved2), "setupapi.dll"
     {% end %}
   end
 
   def setupTermDefaultQueueCallback(context : Void*) : Void
     {% if !flag?(:docs) %}
-    C.SetupTermDefaultQueueCallback(context)
+    Win32cr::LibCBridge.call C.SetupTermDefaultQueueCallback(context), "setupapi.dll"
     {% end %}
   end
 
   def setupDefaultQueueCallbackA(context : Void*, notification : UInt32, param1 : LibC::UIntPtrT, param2 : LibC::UIntPtrT) : UInt32
     {% if !flag?(:docs) %}
-    C.SetupDefaultQueueCallbackA(context, notification, param1, param2)
+    Win32cr::LibCBridge.call C.SetupDefaultQueueCallbackA(context, notification, param1, param2), "setupapi.dll"
     {% end %}
   end
 
   def setupDefaultQueueCallbackW(context : Void*, notification : UInt32, param1 : LibC::UIntPtrT, param2 : LibC::UIntPtrT) : UInt32
     {% if !flag?(:docs) %}
-    C.SetupDefaultQueueCallbackW(context, notification, param1, param2)
+    Win32cr::LibCBridge.call C.SetupDefaultQueueCallbackW(context, notification, param1, param2), "setupapi.dll"
     {% end %}
   end
 
   def setupInstallFromInfSectionA(owner : Win32cr::Foundation::HWND, inf_handle : Void*, section_name : Win32cr::Foundation::PSTR, flags : UInt32, relative_key_root : Win32cr::System::Registry::HKEY, source_root_path : Win32cr::Foundation::PSTR, copy_flags : UInt32, msg_handler : Win32cr::Devices::DeviceAndDriverInstallation::PSP_FILE_CALLBACK_A, context : Void*, device_info_set : Win32cr::Devices::DeviceAndDriverInstallation::HDEVINFO, device_info_data : Win32cr::Devices::DeviceAndDriverInstallation::SP_DEVINFO_DATA*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetupInstallFromInfSectionA(owner, inf_handle, section_name, flags, relative_key_root, source_root_path, copy_flags, msg_handler, context, device_info_set, device_info_data)
+    Win32cr::LibCBridge.call C.SetupInstallFromInfSectionA(owner, inf_handle, section_name, flags, relative_key_root, source_root_path, copy_flags, msg_handler, context, device_info_set, device_info_data), "setupapi.dll"
     {% end %}
   end
 
   def setupInstallFromInfSectionW(owner : Win32cr::Foundation::HWND, inf_handle : Void*, section_name : Win32cr::Foundation::PWSTR, flags : UInt32, relative_key_root : Win32cr::System::Registry::HKEY, source_root_path : Win32cr::Foundation::PWSTR, copy_flags : UInt32, msg_handler : Win32cr::Devices::DeviceAndDriverInstallation::PSP_FILE_CALLBACK_W, context : Void*, device_info_set : Win32cr::Devices::DeviceAndDriverInstallation::HDEVINFO, device_info_data : Win32cr::Devices::DeviceAndDriverInstallation::SP_DEVINFO_DATA*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetupInstallFromInfSectionW(owner, inf_handle, section_name, flags, relative_key_root, source_root_path, copy_flags, msg_handler, context, device_info_set, device_info_data)
+    Win32cr::LibCBridge.call C.SetupInstallFromInfSectionW(owner, inf_handle, section_name, flags, relative_key_root, source_root_path, copy_flags, msg_handler, context, device_info_set, device_info_data), "setupapi.dll"
     {% end %}
   end
 
   def setupInstallFilesFromInfSectionA(inf_handle : Void*, layout_inf_handle : Void*, file_queue : Void*, section_name : Win32cr::Foundation::PSTR, source_root_path : Win32cr::Foundation::PSTR, copy_flags : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetupInstallFilesFromInfSectionA(inf_handle, layout_inf_handle, file_queue, section_name, source_root_path, copy_flags)
+    Win32cr::LibCBridge.call C.SetupInstallFilesFromInfSectionA(inf_handle, layout_inf_handle, file_queue, section_name, source_root_path, copy_flags), "setupapi.dll"
     {% end %}
   end
 
   def setupInstallFilesFromInfSectionW(inf_handle : Void*, layout_inf_handle : Void*, file_queue : Void*, section_name : Win32cr::Foundation::PWSTR, source_root_path : Win32cr::Foundation::PWSTR, copy_flags : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetupInstallFilesFromInfSectionW(inf_handle, layout_inf_handle, file_queue, section_name, source_root_path, copy_flags)
+    Win32cr::LibCBridge.call C.SetupInstallFilesFromInfSectionW(inf_handle, layout_inf_handle, file_queue, section_name, source_root_path, copy_flags), "setupapi.dll"
     {% end %}
   end
 
   def setupInstallServicesFromInfSectionA(inf_handle : Void*, section_name : Win32cr::Foundation::PSTR, flags : Win32cr::Devices::DeviceAndDriverInstallation::SPSVCINST_FLAGS) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetupInstallServicesFromInfSectionA(inf_handle, section_name, flags)
+    Win32cr::LibCBridge.call C.SetupInstallServicesFromInfSectionA(inf_handle, section_name, flags), "setupapi.dll"
     {% end %}
   end
 
   def setupInstallServicesFromInfSectionW(inf_handle : Void*, section_name : Win32cr::Foundation::PWSTR, flags : Win32cr::Devices::DeviceAndDriverInstallation::SPSVCINST_FLAGS) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetupInstallServicesFromInfSectionW(inf_handle, section_name, flags)
+    Win32cr::LibCBridge.call C.SetupInstallServicesFromInfSectionW(inf_handle, section_name, flags), "setupapi.dll"
     {% end %}
   end
 
   def setupInstallServicesFromInfSectionExA(inf_handle : Void*, section_name : Win32cr::Foundation::PSTR, flags : Win32cr::Devices::DeviceAndDriverInstallation::SPSVCINST_FLAGS, device_info_set : Win32cr::Devices::DeviceAndDriverInstallation::HDEVINFO, device_info_data : Win32cr::Devices::DeviceAndDriverInstallation::SP_DEVINFO_DATA*, reserved1 : Void*, reserved2 : Void*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetupInstallServicesFromInfSectionExA(inf_handle, section_name, flags, device_info_set, device_info_data, reserved1, reserved2)
+    Win32cr::LibCBridge.call C.SetupInstallServicesFromInfSectionExA(inf_handle, section_name, flags, device_info_set, device_info_data, reserved1, reserved2), "setupapi.dll"
     {% end %}
   end
 
   def setupInstallServicesFromInfSectionExW(inf_handle : Void*, section_name : Win32cr::Foundation::PWSTR, flags : Win32cr::Devices::DeviceAndDriverInstallation::SPSVCINST_FLAGS, device_info_set : Win32cr::Devices::DeviceAndDriverInstallation::HDEVINFO, device_info_data : Win32cr::Devices::DeviceAndDriverInstallation::SP_DEVINFO_DATA*, reserved1 : Void*, reserved2 : Void*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetupInstallServicesFromInfSectionExW(inf_handle, section_name, flags, device_info_set, device_info_data, reserved1, reserved2)
+    Win32cr::LibCBridge.call C.SetupInstallServicesFromInfSectionExW(inf_handle, section_name, flags, device_info_set, device_info_data, reserved1, reserved2), "setupapi.dll"
     {% end %}
   end
 
   def installHinfSectionA(window : Win32cr::Foundation::HWND, module_handle : Win32cr::Foundation::HINSTANCE, command_line : Win32cr::Foundation::PSTR, show_command : Int32) : Void
     {% if !flag?(:docs) %}
-    C.InstallHinfSectionA(window, module_handle, command_line, show_command)
+    Win32cr::LibCBridge.call C.InstallHinfSectionA(window, module_handle, command_line, show_command), "setupapi.dll"
     {% end %}
   end
 
   def installHinfSectionW(window : Win32cr::Foundation::HWND, module_handle : Win32cr::Foundation::HINSTANCE, command_line : Win32cr::Foundation::PWSTR, show_command : Int32) : Void
     {% if !flag?(:docs) %}
-    C.InstallHinfSectionW(window, module_handle, command_line, show_command)
+    Win32cr::LibCBridge.call C.InstallHinfSectionW(window, module_handle, command_line, show_command), "setupapi.dll"
     {% end %}
   end
 
   def setupInitializeFileLogA(log_file_name : Win32cr::Foundation::PSTR, flags : UInt32) : Void*
     {% if !flag?(:docs) %}
-    C.SetupInitializeFileLogA(log_file_name, flags)
+    Win32cr::LibCBridge.call C.SetupInitializeFileLogA(log_file_name, flags), "setupapi.dll"
     {% end %}
   end
 
   def setupInitializeFileLogW(log_file_name : Win32cr::Foundation::PWSTR, flags : UInt32) : Void*
     {% if !flag?(:docs) %}
-    C.SetupInitializeFileLogW(log_file_name, flags)
+    Win32cr::LibCBridge.call C.SetupInitializeFileLogW(log_file_name, flags), "setupapi.dll"
     {% end %}
   end
 
   def setupTerminateFileLog(file_log_handle : Void*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetupTerminateFileLog(file_log_handle)
+    Win32cr::LibCBridge.call C.SetupTerminateFileLog(file_log_handle), "setupapi.dll"
     {% end %}
   end
 
   def setupLogFileA(file_log_handle : Void*, log_section_name : Win32cr::Foundation::PSTR, source_filename : Win32cr::Foundation::PSTR, target_filename : Win32cr::Foundation::PSTR, checksum : UInt32, disk_tagfile : Win32cr::Foundation::PSTR, disk_description : Win32cr::Foundation::PSTR, other_info : Win32cr::Foundation::PSTR, flags : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetupLogFileA(file_log_handle, log_section_name, source_filename, target_filename, checksum, disk_tagfile, disk_description, other_info, flags)
+    Win32cr::LibCBridge.call C.SetupLogFileA(file_log_handle, log_section_name, source_filename, target_filename, checksum, disk_tagfile, disk_description, other_info, flags), "setupapi.dll"
     {% end %}
   end
 
   def setupLogFileW(file_log_handle : Void*, log_section_name : Win32cr::Foundation::PWSTR, source_filename : Win32cr::Foundation::PWSTR, target_filename : Win32cr::Foundation::PWSTR, checksum : UInt32, disk_tagfile : Win32cr::Foundation::PWSTR, disk_description : Win32cr::Foundation::PWSTR, other_info : Win32cr::Foundation::PWSTR, flags : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetupLogFileW(file_log_handle, log_section_name, source_filename, target_filename, checksum, disk_tagfile, disk_description, other_info, flags)
+    Win32cr::LibCBridge.call C.SetupLogFileW(file_log_handle, log_section_name, source_filename, target_filename, checksum, disk_tagfile, disk_description, other_info, flags), "setupapi.dll"
     {% end %}
   end
 
   def setupRemoveFileLogEntryA(file_log_handle : Void*, log_section_name : Win32cr::Foundation::PSTR, target_filename : Win32cr::Foundation::PSTR) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetupRemoveFileLogEntryA(file_log_handle, log_section_name, target_filename)
+    Win32cr::LibCBridge.call C.SetupRemoveFileLogEntryA(file_log_handle, log_section_name, target_filename), "setupapi.dll"
     {% end %}
   end
 
   def setupRemoveFileLogEntryW(file_log_handle : Void*, log_section_name : Win32cr::Foundation::PWSTR, target_filename : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetupRemoveFileLogEntryW(file_log_handle, log_section_name, target_filename)
+    Win32cr::LibCBridge.call C.SetupRemoveFileLogEntryW(file_log_handle, log_section_name, target_filename), "setupapi.dll"
     {% end %}
   end
 
   def setupQueryFileLogA(file_log_handle : Void*, log_section_name : Win32cr::Foundation::PSTR, target_filename : Win32cr::Foundation::PSTR, desired_info : Win32cr::Devices::DeviceAndDriverInstallation::SetupFileLogInfo, data_out : Win32cr::Foundation::PSTR, return_buffer_size : UInt32, required_size : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetupQueryFileLogA(file_log_handle, log_section_name, target_filename, desired_info, data_out, return_buffer_size, required_size)
+    Win32cr::LibCBridge.call C.SetupQueryFileLogA(file_log_handle, log_section_name, target_filename, desired_info, data_out, return_buffer_size, required_size), "setupapi.dll"
     {% end %}
   end
 
   def setupQueryFileLogW(file_log_handle : Void*, log_section_name : Win32cr::Foundation::PWSTR, target_filename : Win32cr::Foundation::PWSTR, desired_info : Win32cr::Devices::DeviceAndDriverInstallation::SetupFileLogInfo, data_out : Win32cr::Foundation::PWSTR, return_buffer_size : UInt32, required_size : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetupQueryFileLogW(file_log_handle, log_section_name, target_filename, desired_info, data_out, return_buffer_size, required_size)
+    Win32cr::LibCBridge.call C.SetupQueryFileLogW(file_log_handle, log_section_name, target_filename, desired_info, data_out, return_buffer_size, required_size), "setupapi.dll"
     {% end %}
   end
 
   def setupOpenLog(erase : Win32cr::Foundation::BOOL) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetupOpenLog(erase)
+    Win32cr::LibCBridge.call C.SetupOpenLog(erase), "setupapi.dll"
     {% end %}
   end
 
   def setupLogErrorA(message_string : Win32cr::Foundation::PSTR, severity : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetupLogErrorA(message_string, severity)
+    Win32cr::LibCBridge.call C.SetupLogErrorA(message_string, severity), "setupapi.dll"
     {% end %}
   end
 
   def setupLogErrorW(message_string : Win32cr::Foundation::PWSTR, severity : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetupLogErrorW(message_string, severity)
+    Win32cr::LibCBridge.call C.SetupLogErrorW(message_string, severity), "setupapi.dll"
     {% end %}
   end
 
   def setupCloseLog : Void
     {% if !flag?(:docs) %}
-    C.SetupCloseLog
+    Win32cr::LibCBridge.call C.SetupCloseLog, "setupapi.dll"
     {% end %}
   end
 
   def setupGetThreadLogToken : UInt64
     {% if !flag?(:docs) %}
-    C.SetupGetThreadLogToken
+    Win32cr::LibCBridge.call C.SetupGetThreadLogToken, "setupapi.dll"
     {% end %}
   end
 
   def setupSetThreadLogToken(log_token : UInt64) : Void
     {% if !flag?(:docs) %}
-    C.SetupSetThreadLogToken(log_token)
+    Win32cr::LibCBridge.call C.SetupSetThreadLogToken(log_token), "setupapi.dll"
     {% end %}
   end
 
   def setupWriteTextLog(log_token : UInt64, category : UInt32, flags : UInt32, message_str : Win32cr::Foundation::PSTR) : Void
     {% if !flag?(:docs) %}
-    C.SetupWriteTextLog(log_token, category, flags, message_str)
+    Win32cr::LibCBridge.call C.SetupWriteTextLog(log_token, category, flags, message_str), "setupapi.dll"
     {% end %}
   end
 
   def setupWriteTextLogError(log_token : UInt64, category : UInt32, log_flags : UInt32, error : UInt32, message_str : Win32cr::Foundation::PSTR) : Void
     {% if !flag?(:docs) %}
-    C.SetupWriteTextLogError(log_token, category, log_flags, error, message_str)
+    Win32cr::LibCBridge.call C.SetupWriteTextLogError(log_token, category, log_flags, error, message_str), "setupapi.dll"
     {% end %}
   end
 
   def setupWriteTextLogInfLine(log_token : UInt64, flags : UInt32, inf_handle : Void*, context : Win32cr::Devices::DeviceAndDriverInstallation::INFCONTEXT*) : Void
     {% if !flag?(:docs) %}
-    C.SetupWriteTextLogInfLine(log_token, flags, inf_handle, context)
+    Win32cr::LibCBridge.call C.SetupWriteTextLogInfLine(log_token, flags, inf_handle, context), "setupapi.dll"
     {% end %}
   end
 
   def setupGetBackupInformationA(queue_handle : Void*, backup_params : Win32cr::Devices::DeviceAndDriverInstallation::SP_BACKUP_QUEUE_PARAMS_V2_A*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetupGetBackupInformationA(queue_handle, backup_params)
+    Win32cr::LibCBridge.call C.SetupGetBackupInformationA(queue_handle, backup_params), "setupapi.dll"
     {% end %}
   end
 
   def setupGetBackupInformationW(queue_handle : Void*, backup_params : Win32cr::Devices::DeviceAndDriverInstallation::SP_BACKUP_QUEUE_PARAMS_V2_W*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetupGetBackupInformationW(queue_handle, backup_params)
+    Win32cr::LibCBridge.call C.SetupGetBackupInformationW(queue_handle, backup_params), "setupapi.dll"
     {% end %}
   end
 
   def setupPrepareQueueForRestoreA(queue_handle : Void*, backup_path : Win32cr::Foundation::PSTR, restore_flags : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetupPrepareQueueForRestoreA(queue_handle, backup_path, restore_flags)
+    Win32cr::LibCBridge.call C.SetupPrepareQueueForRestoreA(queue_handle, backup_path, restore_flags), "setupapi.dll"
     {% end %}
   end
 
   def setupPrepareQueueForRestoreW(queue_handle : Void*, backup_path : Win32cr::Foundation::PWSTR, restore_flags : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetupPrepareQueueForRestoreW(queue_handle, backup_path, restore_flags)
+    Win32cr::LibCBridge.call C.SetupPrepareQueueForRestoreW(queue_handle, backup_path, restore_flags), "setupapi.dll"
     {% end %}
   end
 
   def setupSetNonInteractiveMode(non_interactive_flag : Win32cr::Foundation::BOOL) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetupSetNonInteractiveMode(non_interactive_flag)
+    Win32cr::LibCBridge.call C.SetupSetNonInteractiveMode(non_interactive_flag), "setupapi.dll"
     {% end %}
   end
 
   def setupGetNonInteractiveMode : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetupGetNonInteractiveMode
+    Win32cr::LibCBridge.call C.SetupGetNonInteractiveMode, "setupapi.dll"
     {% end %}
   end
 
   def setupDiCreateDeviceInfoList(class_guid : LibC::GUID*, hwndParent : Win32cr::Foundation::HWND) : Win32cr::Devices::DeviceAndDriverInstallation::HDEVINFO
     {% if !flag?(:docs) %}
-    C.SetupDiCreateDeviceInfoList(class_guid, hwndParent)
+    Win32cr::LibCBridge.call C.SetupDiCreateDeviceInfoList(class_guid, hwndParent), "setupapi.dll"
     {% end %}
   end
 
   def setupDiCreateDeviceInfoListExA(class_guid : LibC::GUID*, hwndParent : Win32cr::Foundation::HWND, machine_name : Win32cr::Foundation::PSTR, reserved : Void*) : Win32cr::Devices::DeviceAndDriverInstallation::HDEVINFO
     {% if !flag?(:docs) %}
-    C.SetupDiCreateDeviceInfoListExA(class_guid, hwndParent, machine_name, reserved)
+    Win32cr::LibCBridge.call C.SetupDiCreateDeviceInfoListExA(class_guid, hwndParent, machine_name, reserved), "setupapi.dll"
     {% end %}
   end
 
   def setupDiCreateDeviceInfoListExW(class_guid : LibC::GUID*, hwndParent : Win32cr::Foundation::HWND, machine_name : Win32cr::Foundation::PWSTR, reserved : Void*) : Win32cr::Devices::DeviceAndDriverInstallation::HDEVINFO
     {% if !flag?(:docs) %}
-    C.SetupDiCreateDeviceInfoListExW(class_guid, hwndParent, machine_name, reserved)
+    Win32cr::LibCBridge.call C.SetupDiCreateDeviceInfoListExW(class_guid, hwndParent, machine_name, reserved), "setupapi.dll"
     {% end %}
   end
 
   def setupDiGetDeviceInfoListClass(device_info_set : Win32cr::Devices::DeviceAndDriverInstallation::HDEVINFO, class_guid : LibC::GUID*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetupDiGetDeviceInfoListClass(device_info_set, class_guid)
+    Win32cr::LibCBridge.call C.SetupDiGetDeviceInfoListClass(device_info_set, class_guid), "setupapi.dll"
     {% end %}
   end
 
   def setupDiGetDeviceInfoListDetailA(device_info_set : Win32cr::Devices::DeviceAndDriverInstallation::HDEVINFO, device_info_set_detail_data : Win32cr::Devices::DeviceAndDriverInstallation::SP_DEVINFO_LIST_DETAIL_DATA_A*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetupDiGetDeviceInfoListDetailA(device_info_set, device_info_set_detail_data)
+    Win32cr::LibCBridge.call C.SetupDiGetDeviceInfoListDetailA(device_info_set, device_info_set_detail_data), "setupapi.dll"
     {% end %}
   end
 
   def setupDiGetDeviceInfoListDetailW(device_info_set : Win32cr::Devices::DeviceAndDriverInstallation::HDEVINFO, device_info_set_detail_data : Win32cr::Devices::DeviceAndDriverInstallation::SP_DEVINFO_LIST_DETAIL_DATA_W*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetupDiGetDeviceInfoListDetailW(device_info_set, device_info_set_detail_data)
+    Win32cr::LibCBridge.call C.SetupDiGetDeviceInfoListDetailW(device_info_set, device_info_set_detail_data), "setupapi.dll"
     {% end %}
   end
 
   def setupDiCreateDeviceInfoA(device_info_set : Win32cr::Devices::DeviceAndDriverInstallation::HDEVINFO, device_name : Win32cr::Foundation::PSTR, class_guid : LibC::GUID*, device_description : Win32cr::Foundation::PSTR, hwndParent : Win32cr::Foundation::HWND, creation_flags : Win32cr::Devices::DeviceAndDriverInstallation::SETUP_DI_DEVICE_CREATION_FLAGS, device_info_data : Win32cr::Devices::DeviceAndDriverInstallation::SP_DEVINFO_DATA*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetupDiCreateDeviceInfoA(device_info_set, device_name, class_guid, device_description, hwndParent, creation_flags, device_info_data)
+    Win32cr::LibCBridge.call C.SetupDiCreateDeviceInfoA(device_info_set, device_name, class_guid, device_description, hwndParent, creation_flags, device_info_data), "setupapi.dll"
     {% end %}
   end
 
   def setupDiCreateDeviceInfoW(device_info_set : Win32cr::Devices::DeviceAndDriverInstallation::HDEVINFO, device_name : Win32cr::Foundation::PWSTR, class_guid : LibC::GUID*, device_description : Win32cr::Foundation::PWSTR, hwndParent : Win32cr::Foundation::HWND, creation_flags : Win32cr::Devices::DeviceAndDriverInstallation::SETUP_DI_DEVICE_CREATION_FLAGS, device_info_data : Win32cr::Devices::DeviceAndDriverInstallation::SP_DEVINFO_DATA*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetupDiCreateDeviceInfoW(device_info_set, device_name, class_guid, device_description, hwndParent, creation_flags, device_info_data)
+    Win32cr::LibCBridge.call C.SetupDiCreateDeviceInfoW(device_info_set, device_name, class_guid, device_description, hwndParent, creation_flags, device_info_data), "setupapi.dll"
     {% end %}
   end
 
   def setupDiOpenDeviceInfoA(device_info_set : Win32cr::Devices::DeviceAndDriverInstallation::HDEVINFO, device_instance_id : Win32cr::Foundation::PSTR, hwndParent : Win32cr::Foundation::HWND, open_flags : UInt32, device_info_data : Win32cr::Devices::DeviceAndDriverInstallation::SP_DEVINFO_DATA*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetupDiOpenDeviceInfoA(device_info_set, device_instance_id, hwndParent, open_flags, device_info_data)
+    Win32cr::LibCBridge.call C.SetupDiOpenDeviceInfoA(device_info_set, device_instance_id, hwndParent, open_flags, device_info_data), "setupapi.dll"
     {% end %}
   end
 
   def setupDiOpenDeviceInfoW(device_info_set : Win32cr::Devices::DeviceAndDriverInstallation::HDEVINFO, device_instance_id : Win32cr::Foundation::PWSTR, hwndParent : Win32cr::Foundation::HWND, open_flags : UInt32, device_info_data : Win32cr::Devices::DeviceAndDriverInstallation::SP_DEVINFO_DATA*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetupDiOpenDeviceInfoW(device_info_set, device_instance_id, hwndParent, open_flags, device_info_data)
+    Win32cr::LibCBridge.call C.SetupDiOpenDeviceInfoW(device_info_set, device_instance_id, hwndParent, open_flags, device_info_data), "setupapi.dll"
     {% end %}
   end
 
   def setupDiGetDeviceInstanceIdA(device_info_set : Win32cr::Devices::DeviceAndDriverInstallation::HDEVINFO, device_info_data : Win32cr::Devices::DeviceAndDriverInstallation::SP_DEVINFO_DATA*, device_instance_id : Win32cr::Foundation::PSTR, device_instance_id_size : UInt32, required_size : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetupDiGetDeviceInstanceIdA(device_info_set, device_info_data, device_instance_id, device_instance_id_size, required_size)
+    Win32cr::LibCBridge.call C.SetupDiGetDeviceInstanceIdA(device_info_set, device_info_data, device_instance_id, device_instance_id_size, required_size), "setupapi.dll"
     {% end %}
   end
 
   def setupDiGetDeviceInstanceIdW(device_info_set : Win32cr::Devices::DeviceAndDriverInstallation::HDEVINFO, device_info_data : Win32cr::Devices::DeviceAndDriverInstallation::SP_DEVINFO_DATA*, device_instance_id : Win32cr::Foundation::PWSTR, device_instance_id_size : UInt32, required_size : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetupDiGetDeviceInstanceIdW(device_info_set, device_info_data, device_instance_id, device_instance_id_size, required_size)
+    Win32cr::LibCBridge.call C.SetupDiGetDeviceInstanceIdW(device_info_set, device_info_data, device_instance_id, device_instance_id_size, required_size), "setupapi.dll"
     {% end %}
   end
 
   def setupDiDeleteDeviceInfo(device_info_set : Win32cr::Devices::DeviceAndDriverInstallation::HDEVINFO, device_info_data : Win32cr::Devices::DeviceAndDriverInstallation::SP_DEVINFO_DATA*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetupDiDeleteDeviceInfo(device_info_set, device_info_data)
+    Win32cr::LibCBridge.call C.SetupDiDeleteDeviceInfo(device_info_set, device_info_data), "setupapi.dll"
     {% end %}
   end
 
   def setupDiEnumDeviceInfo(device_info_set : Win32cr::Devices::DeviceAndDriverInstallation::HDEVINFO, member_index : UInt32, device_info_data : Win32cr::Devices::DeviceAndDriverInstallation::SP_DEVINFO_DATA*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetupDiEnumDeviceInfo(device_info_set, member_index, device_info_data)
+    Win32cr::LibCBridge.call C.SetupDiEnumDeviceInfo(device_info_set, member_index, device_info_data), "setupapi.dll"
     {% end %}
   end
 
   def setupDiDestroyDeviceInfoList(device_info_set : Win32cr::Devices::DeviceAndDriverInstallation::HDEVINFO) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetupDiDestroyDeviceInfoList(device_info_set)
+    Win32cr::LibCBridge.call C.SetupDiDestroyDeviceInfoList(device_info_set), "setupapi.dll"
     {% end %}
   end
 
   def setupDiEnumDeviceInterfaces(device_info_set : Win32cr::Devices::DeviceAndDriverInstallation::HDEVINFO, device_info_data : Win32cr::Devices::DeviceAndDriverInstallation::SP_DEVINFO_DATA*, interface_class_guid : LibC::GUID*, member_index : UInt32, device_interface_data : Win32cr::Devices::DeviceAndDriverInstallation::SP_DEVICE_INTERFACE_DATA*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetupDiEnumDeviceInterfaces(device_info_set, device_info_data, interface_class_guid, member_index, device_interface_data)
+    Win32cr::LibCBridge.call C.SetupDiEnumDeviceInterfaces(device_info_set, device_info_data, interface_class_guid, member_index, device_interface_data), "setupapi.dll"
     {% end %}
   end
 
   def setupDiCreateDeviceInterfaceA(device_info_set : Win32cr::Devices::DeviceAndDriverInstallation::HDEVINFO, device_info_data : Win32cr::Devices::DeviceAndDriverInstallation::SP_DEVINFO_DATA*, interface_class_guid : LibC::GUID*, reference_string : Win32cr::Foundation::PSTR, creation_flags : UInt32, device_interface_data : Win32cr::Devices::DeviceAndDriverInstallation::SP_DEVICE_INTERFACE_DATA*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetupDiCreateDeviceInterfaceA(device_info_set, device_info_data, interface_class_guid, reference_string, creation_flags, device_interface_data)
+    Win32cr::LibCBridge.call C.SetupDiCreateDeviceInterfaceA(device_info_set, device_info_data, interface_class_guid, reference_string, creation_flags, device_interface_data), "setupapi.dll"
     {% end %}
   end
 
   def setupDiCreateDeviceInterfaceW(device_info_set : Win32cr::Devices::DeviceAndDriverInstallation::HDEVINFO, device_info_data : Win32cr::Devices::DeviceAndDriverInstallation::SP_DEVINFO_DATA*, interface_class_guid : LibC::GUID*, reference_string : Win32cr::Foundation::PWSTR, creation_flags : UInt32, device_interface_data : Win32cr::Devices::DeviceAndDriverInstallation::SP_DEVICE_INTERFACE_DATA*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetupDiCreateDeviceInterfaceW(device_info_set, device_info_data, interface_class_guid, reference_string, creation_flags, device_interface_data)
+    Win32cr::LibCBridge.call C.SetupDiCreateDeviceInterfaceW(device_info_set, device_info_data, interface_class_guid, reference_string, creation_flags, device_interface_data), "setupapi.dll"
     {% end %}
   end
 
   def setupDiOpenDeviceInterfaceA(device_info_set : Win32cr::Devices::DeviceAndDriverInstallation::HDEVINFO, device_path : Win32cr::Foundation::PSTR, open_flags : UInt32, device_interface_data : Win32cr::Devices::DeviceAndDriverInstallation::SP_DEVICE_INTERFACE_DATA*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetupDiOpenDeviceInterfaceA(device_info_set, device_path, open_flags, device_interface_data)
+    Win32cr::LibCBridge.call C.SetupDiOpenDeviceInterfaceA(device_info_set, device_path, open_flags, device_interface_data), "setupapi.dll"
     {% end %}
   end
 
   def setupDiOpenDeviceInterfaceW(device_info_set : Win32cr::Devices::DeviceAndDriverInstallation::HDEVINFO, device_path : Win32cr::Foundation::PWSTR, open_flags : UInt32, device_interface_data : Win32cr::Devices::DeviceAndDriverInstallation::SP_DEVICE_INTERFACE_DATA*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetupDiOpenDeviceInterfaceW(device_info_set, device_path, open_flags, device_interface_data)
+    Win32cr::LibCBridge.call C.SetupDiOpenDeviceInterfaceW(device_info_set, device_path, open_flags, device_interface_data), "setupapi.dll"
     {% end %}
   end
 
   def setupDiGetDeviceInterfaceAlias(device_info_set : Win32cr::Devices::DeviceAndDriverInstallation::HDEVINFO, device_interface_data : Win32cr::Devices::DeviceAndDriverInstallation::SP_DEVICE_INTERFACE_DATA*, alias_interface_class_guid : LibC::GUID*, alias_device_interface_data : Win32cr::Devices::DeviceAndDriverInstallation::SP_DEVICE_INTERFACE_DATA*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetupDiGetDeviceInterfaceAlias(device_info_set, device_interface_data, alias_interface_class_guid, alias_device_interface_data)
+    Win32cr::LibCBridge.call C.SetupDiGetDeviceInterfaceAlias(device_info_set, device_interface_data, alias_interface_class_guid, alias_device_interface_data), "setupapi.dll"
     {% end %}
   end
 
   def setupDiDeleteDeviceInterfaceData(device_info_set : Win32cr::Devices::DeviceAndDriverInstallation::HDEVINFO, device_interface_data : Win32cr::Devices::DeviceAndDriverInstallation::SP_DEVICE_INTERFACE_DATA*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetupDiDeleteDeviceInterfaceData(device_info_set, device_interface_data)
+    Win32cr::LibCBridge.call C.SetupDiDeleteDeviceInterfaceData(device_info_set, device_interface_data), "setupapi.dll"
     {% end %}
   end
 
   def setupDiRemoveDeviceInterface(device_info_set : Win32cr::Devices::DeviceAndDriverInstallation::HDEVINFO, device_interface_data : Win32cr::Devices::DeviceAndDriverInstallation::SP_DEVICE_INTERFACE_DATA*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetupDiRemoveDeviceInterface(device_info_set, device_interface_data)
+    Win32cr::LibCBridge.call C.SetupDiRemoveDeviceInterface(device_info_set, device_interface_data), "setupapi.dll"
     {% end %}
   end
 
   def setupDiGetDeviceInterfaceDetailA(device_info_set : Win32cr::Devices::DeviceAndDriverInstallation::HDEVINFO, device_interface_data : Win32cr::Devices::DeviceAndDriverInstallation::SP_DEVICE_INTERFACE_DATA*, device_interface_detail_data : Win32cr::Devices::DeviceAndDriverInstallation::SP_DEVICE_INTERFACE_DETAIL_DATA_A*, device_interface_detail_data_size : UInt32, required_size : UInt32*, device_info_data : Win32cr::Devices::DeviceAndDriverInstallation::SP_DEVINFO_DATA*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetupDiGetDeviceInterfaceDetailA(device_info_set, device_interface_data, device_interface_detail_data, device_interface_detail_data_size, required_size, device_info_data)
+    Win32cr::LibCBridge.call C.SetupDiGetDeviceInterfaceDetailA(device_info_set, device_interface_data, device_interface_detail_data, device_interface_detail_data_size, required_size, device_info_data), "setupapi.dll"
     {% end %}
   end
 
   def setupDiGetDeviceInterfaceDetailW(device_info_set : Win32cr::Devices::DeviceAndDriverInstallation::HDEVINFO, device_interface_data : Win32cr::Devices::DeviceAndDriverInstallation::SP_DEVICE_INTERFACE_DATA*, device_interface_detail_data : Win32cr::Devices::DeviceAndDriverInstallation::SP_DEVICE_INTERFACE_DETAIL_DATA_W*, device_interface_detail_data_size : UInt32, required_size : UInt32*, device_info_data : Win32cr::Devices::DeviceAndDriverInstallation::SP_DEVINFO_DATA*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetupDiGetDeviceInterfaceDetailW(device_info_set, device_interface_data, device_interface_detail_data, device_interface_detail_data_size, required_size, device_info_data)
+    Win32cr::LibCBridge.call C.SetupDiGetDeviceInterfaceDetailW(device_info_set, device_interface_data, device_interface_detail_data, device_interface_detail_data_size, required_size, device_info_data), "setupapi.dll"
     {% end %}
   end
 
   def setupDiInstallDeviceInterfaces(device_info_set : Win32cr::Devices::DeviceAndDriverInstallation::HDEVINFO, device_info_data : Win32cr::Devices::DeviceAndDriverInstallation::SP_DEVINFO_DATA*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetupDiInstallDeviceInterfaces(device_info_set, device_info_data)
+    Win32cr::LibCBridge.call C.SetupDiInstallDeviceInterfaces(device_info_set, device_info_data), "setupapi.dll"
     {% end %}
   end
 
   def setupDiSetDeviceInterfaceDefault(device_info_set : Win32cr::Devices::DeviceAndDriverInstallation::HDEVINFO, device_interface_data : Win32cr::Devices::DeviceAndDriverInstallation::SP_DEVICE_INTERFACE_DATA*, flags : UInt32, reserved : Void*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetupDiSetDeviceInterfaceDefault(device_info_set, device_interface_data, flags, reserved)
+    Win32cr::LibCBridge.call C.SetupDiSetDeviceInterfaceDefault(device_info_set, device_interface_data, flags, reserved), "setupapi.dll"
     {% end %}
   end
 
   def setupDiRegisterDeviceInfo(device_info_set : Win32cr::Devices::DeviceAndDriverInstallation::HDEVINFO, device_info_data : Win32cr::Devices::DeviceAndDriverInstallation::SP_DEVINFO_DATA*, flags : UInt32, compare_proc : Win32cr::Devices::DeviceAndDriverInstallation::PSP_DETSIG_CMPPROC, compare_context : Void*, dup_device_info_data : Win32cr::Devices::DeviceAndDriverInstallation::SP_DEVINFO_DATA*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetupDiRegisterDeviceInfo(device_info_set, device_info_data, flags, compare_proc, compare_context, dup_device_info_data)
+    Win32cr::LibCBridge.call C.SetupDiRegisterDeviceInfo(device_info_set, device_info_data, flags, compare_proc, compare_context, dup_device_info_data), "setupapi.dll"
     {% end %}
   end
 
   def setupDiBuildDriverInfoList(device_info_set : Win32cr::Devices::DeviceAndDriverInstallation::HDEVINFO, device_info_data : Win32cr::Devices::DeviceAndDriverInstallation::SP_DEVINFO_DATA*, driver_type : Win32cr::Devices::DeviceAndDriverInstallation::SETUP_DI_DRIVER_TYPE) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetupDiBuildDriverInfoList(device_info_set, device_info_data, driver_type)
+    Win32cr::LibCBridge.call C.SetupDiBuildDriverInfoList(device_info_set, device_info_data, driver_type), "setupapi.dll"
     {% end %}
   end
 
   def setupDiCancelDriverInfoSearch(device_info_set : Win32cr::Devices::DeviceAndDriverInstallation::HDEVINFO) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetupDiCancelDriverInfoSearch(device_info_set)
+    Win32cr::LibCBridge.call C.SetupDiCancelDriverInfoSearch(device_info_set), "setupapi.dll"
     {% end %}
   end
 
   def setupDiEnumDriverInfoA(device_info_set : Win32cr::Devices::DeviceAndDriverInstallation::HDEVINFO, device_info_data : Win32cr::Devices::DeviceAndDriverInstallation::SP_DEVINFO_DATA*, driver_type : Win32cr::Devices::DeviceAndDriverInstallation::SETUP_DI_DRIVER_TYPE, member_index : UInt32, driver_info_data : Win32cr::Devices::DeviceAndDriverInstallation::SP_DRVINFO_DATA_V2_A*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetupDiEnumDriverInfoA(device_info_set, device_info_data, driver_type, member_index, driver_info_data)
+    Win32cr::LibCBridge.call C.SetupDiEnumDriverInfoA(device_info_set, device_info_data, driver_type, member_index, driver_info_data), "setupapi.dll"
     {% end %}
   end
 
   def setupDiEnumDriverInfoW(device_info_set : Win32cr::Devices::DeviceAndDriverInstallation::HDEVINFO, device_info_data : Win32cr::Devices::DeviceAndDriverInstallation::SP_DEVINFO_DATA*, driver_type : Win32cr::Devices::DeviceAndDriverInstallation::SETUP_DI_DRIVER_TYPE, member_index : UInt32, driver_info_data : Win32cr::Devices::DeviceAndDriverInstallation::SP_DRVINFO_DATA_V2_W*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetupDiEnumDriverInfoW(device_info_set, device_info_data, driver_type, member_index, driver_info_data)
+    Win32cr::LibCBridge.call C.SetupDiEnumDriverInfoW(device_info_set, device_info_data, driver_type, member_index, driver_info_data), "setupapi.dll"
     {% end %}
   end
 
   def setupDiGetSelectedDriverA(device_info_set : Win32cr::Devices::DeviceAndDriverInstallation::HDEVINFO, device_info_data : Win32cr::Devices::DeviceAndDriverInstallation::SP_DEVINFO_DATA*, driver_info_data : Win32cr::Devices::DeviceAndDriverInstallation::SP_DRVINFO_DATA_V2_A*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetupDiGetSelectedDriverA(device_info_set, device_info_data, driver_info_data)
+    Win32cr::LibCBridge.call C.SetupDiGetSelectedDriverA(device_info_set, device_info_data, driver_info_data), "setupapi.dll"
     {% end %}
   end
 
   def setupDiGetSelectedDriverW(device_info_set : Win32cr::Devices::DeviceAndDriverInstallation::HDEVINFO, device_info_data : Win32cr::Devices::DeviceAndDriverInstallation::SP_DEVINFO_DATA*, driver_info_data : Win32cr::Devices::DeviceAndDriverInstallation::SP_DRVINFO_DATA_V2_W*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetupDiGetSelectedDriverW(device_info_set, device_info_data, driver_info_data)
+    Win32cr::LibCBridge.call C.SetupDiGetSelectedDriverW(device_info_set, device_info_data, driver_info_data), "setupapi.dll"
     {% end %}
   end
 
   def setupDiSetSelectedDriverA(device_info_set : Win32cr::Devices::DeviceAndDriverInstallation::HDEVINFO, device_info_data : Win32cr::Devices::DeviceAndDriverInstallation::SP_DEVINFO_DATA*, driver_info_data : Win32cr::Devices::DeviceAndDriverInstallation::SP_DRVINFO_DATA_V2_A*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetupDiSetSelectedDriverA(device_info_set, device_info_data, driver_info_data)
+    Win32cr::LibCBridge.call C.SetupDiSetSelectedDriverA(device_info_set, device_info_data, driver_info_data), "setupapi.dll"
     {% end %}
   end
 
   def setupDiSetSelectedDriverW(device_info_set : Win32cr::Devices::DeviceAndDriverInstallation::HDEVINFO, device_info_data : Win32cr::Devices::DeviceAndDriverInstallation::SP_DEVINFO_DATA*, driver_info_data : Win32cr::Devices::DeviceAndDriverInstallation::SP_DRVINFO_DATA_V2_W*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetupDiSetSelectedDriverW(device_info_set, device_info_data, driver_info_data)
+    Win32cr::LibCBridge.call C.SetupDiSetSelectedDriverW(device_info_set, device_info_data, driver_info_data), "setupapi.dll"
     {% end %}
   end
 
   def setupDiGetDriverInfoDetailA(device_info_set : Win32cr::Devices::DeviceAndDriverInstallation::HDEVINFO, device_info_data : Win32cr::Devices::DeviceAndDriverInstallation::SP_DEVINFO_DATA*, driver_info_data : Win32cr::Devices::DeviceAndDriverInstallation::SP_DRVINFO_DATA_V2_A*, driver_info_detail_data : Win32cr::Devices::DeviceAndDriverInstallation::SP_DRVINFO_DETAIL_DATA_A*, driver_info_detail_data_size : UInt32, required_size : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetupDiGetDriverInfoDetailA(device_info_set, device_info_data, driver_info_data, driver_info_detail_data, driver_info_detail_data_size, required_size)
+    Win32cr::LibCBridge.call C.SetupDiGetDriverInfoDetailA(device_info_set, device_info_data, driver_info_data, driver_info_detail_data, driver_info_detail_data_size, required_size), "setupapi.dll"
     {% end %}
   end
 
   def setupDiGetDriverInfoDetailW(device_info_set : Win32cr::Devices::DeviceAndDriverInstallation::HDEVINFO, device_info_data : Win32cr::Devices::DeviceAndDriverInstallation::SP_DEVINFO_DATA*, driver_info_data : Win32cr::Devices::DeviceAndDriverInstallation::SP_DRVINFO_DATA_V2_W*, driver_info_detail_data : Win32cr::Devices::DeviceAndDriverInstallation::SP_DRVINFO_DETAIL_DATA_W*, driver_info_detail_data_size : UInt32, required_size : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetupDiGetDriverInfoDetailW(device_info_set, device_info_data, driver_info_data, driver_info_detail_data, driver_info_detail_data_size, required_size)
+    Win32cr::LibCBridge.call C.SetupDiGetDriverInfoDetailW(device_info_set, device_info_data, driver_info_data, driver_info_detail_data, driver_info_detail_data_size, required_size), "setupapi.dll"
     {% end %}
   end
 
   def setupDiDestroyDriverInfoList(device_info_set : Win32cr::Devices::DeviceAndDriverInstallation::HDEVINFO, device_info_data : Win32cr::Devices::DeviceAndDriverInstallation::SP_DEVINFO_DATA*, driver_type : Win32cr::Devices::DeviceAndDriverInstallation::SETUP_DI_DRIVER_TYPE) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetupDiDestroyDriverInfoList(device_info_set, device_info_data, driver_type)
+    Win32cr::LibCBridge.call C.SetupDiDestroyDriverInfoList(device_info_set, device_info_data, driver_type), "setupapi.dll"
     {% end %}
   end
 
   def setupDiGetClassDevsA(class_guid : LibC::GUID*, enumerator : Win32cr::Foundation::PSTR, hwndParent : Win32cr::Foundation::HWND, flags : Win32cr::Devices::DeviceAndDriverInstallation::SETUP_DI_GET_CLASS_DEVS_FLAGS) : Win32cr::Devices::DeviceAndDriverInstallation::HDEVINFO
     {% if !flag?(:docs) %}
-    C.SetupDiGetClassDevsA(class_guid, enumerator, hwndParent, flags)
+    Win32cr::LibCBridge.call C.SetupDiGetClassDevsA(class_guid, enumerator, hwndParent, flags), "setupapi.dll"
     {% end %}
   end
 
   def setupDiGetClassDevsW(class_guid : LibC::GUID*, enumerator : Win32cr::Foundation::PWSTR, hwndParent : Win32cr::Foundation::HWND, flags : Win32cr::Devices::DeviceAndDriverInstallation::SETUP_DI_GET_CLASS_DEVS_FLAGS) : Win32cr::Devices::DeviceAndDriverInstallation::HDEVINFO
     {% if !flag?(:docs) %}
-    C.SetupDiGetClassDevsW(class_guid, enumerator, hwndParent, flags)
+    Win32cr::LibCBridge.call C.SetupDiGetClassDevsW(class_guid, enumerator, hwndParent, flags), "setupapi.dll"
     {% end %}
   end
 
   def setupDiGetClassDevsExA(class_guid : LibC::GUID*, enumerator : Win32cr::Foundation::PSTR, hwndParent : Win32cr::Foundation::HWND, flags : Win32cr::Devices::DeviceAndDriverInstallation::SETUP_DI_GET_CLASS_DEVS_FLAGS, device_info_set : Win32cr::Devices::DeviceAndDriverInstallation::HDEVINFO, machine_name : Win32cr::Foundation::PSTR, reserved : Void*) : Win32cr::Devices::DeviceAndDriverInstallation::HDEVINFO
     {% if !flag?(:docs) %}
-    C.SetupDiGetClassDevsExA(class_guid, enumerator, hwndParent, flags, device_info_set, machine_name, reserved)
+    Win32cr::LibCBridge.call C.SetupDiGetClassDevsExA(class_guid, enumerator, hwndParent, flags, device_info_set, machine_name, reserved), "setupapi.dll"
     {% end %}
   end
 
   def setupDiGetClassDevsExW(class_guid : LibC::GUID*, enumerator : Win32cr::Foundation::PWSTR, hwndParent : Win32cr::Foundation::HWND, flags : Win32cr::Devices::DeviceAndDriverInstallation::SETUP_DI_GET_CLASS_DEVS_FLAGS, device_info_set : Win32cr::Devices::DeviceAndDriverInstallation::HDEVINFO, machine_name : Win32cr::Foundation::PWSTR, reserved : Void*) : Win32cr::Devices::DeviceAndDriverInstallation::HDEVINFO
     {% if !flag?(:docs) %}
-    C.SetupDiGetClassDevsExW(class_guid, enumerator, hwndParent, flags, device_info_set, machine_name, reserved)
+    Win32cr::LibCBridge.call C.SetupDiGetClassDevsExW(class_guid, enumerator, hwndParent, flags, device_info_set, machine_name, reserved), "setupapi.dll"
     {% end %}
   end
 
   def setupDiGetINFClassA(inf_name : Win32cr::Foundation::PSTR, class_guid : LibC::GUID*, class_name : Win32cr::Foundation::PSTR, class_name_size : UInt32, required_size : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetupDiGetINFClassA(inf_name, class_guid, class_name, class_name_size, required_size)
+    Win32cr::LibCBridge.call C.SetupDiGetINFClassA(inf_name, class_guid, class_name, class_name_size, required_size), "setupapi.dll"
     {% end %}
   end
 
   def setupDiGetINFClassW(inf_name : Win32cr::Foundation::PWSTR, class_guid : LibC::GUID*, class_name : Win32cr::Foundation::PWSTR, class_name_size : UInt32, required_size : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetupDiGetINFClassW(inf_name, class_guid, class_name, class_name_size, required_size)
+    Win32cr::LibCBridge.call C.SetupDiGetINFClassW(inf_name, class_guid, class_name, class_name_size, required_size), "setupapi.dll"
     {% end %}
   end
 
   def setupDiBuildClassInfoList(flags : UInt32, class_guid_list : LibC::GUID*, class_guid_list_size : UInt32, required_size : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetupDiBuildClassInfoList(flags, class_guid_list, class_guid_list_size, required_size)
+    Win32cr::LibCBridge.call C.SetupDiBuildClassInfoList(flags, class_guid_list, class_guid_list_size, required_size), "setupapi.dll"
     {% end %}
   end
 
   def setupDiBuildClassInfoListExA(flags : UInt32, class_guid_list : LibC::GUID*, class_guid_list_size : UInt32, required_size : UInt32*, machine_name : Win32cr::Foundation::PSTR, reserved : Void*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetupDiBuildClassInfoListExA(flags, class_guid_list, class_guid_list_size, required_size, machine_name, reserved)
+    Win32cr::LibCBridge.call C.SetupDiBuildClassInfoListExA(flags, class_guid_list, class_guid_list_size, required_size, machine_name, reserved), "setupapi.dll"
     {% end %}
   end
 
   def setupDiBuildClassInfoListExW(flags : UInt32, class_guid_list : LibC::GUID*, class_guid_list_size : UInt32, required_size : UInt32*, machine_name : Win32cr::Foundation::PWSTR, reserved : Void*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetupDiBuildClassInfoListExW(flags, class_guid_list, class_guid_list_size, required_size, machine_name, reserved)
+    Win32cr::LibCBridge.call C.SetupDiBuildClassInfoListExW(flags, class_guid_list, class_guid_list_size, required_size, machine_name, reserved), "setupapi.dll"
     {% end %}
   end
 
   def setupDiGetClassDescriptionA(class_guid : LibC::GUID*, class_description : Win32cr::Foundation::PSTR, class_description_size : UInt32, required_size : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetupDiGetClassDescriptionA(class_guid, class_description, class_description_size, required_size)
+    Win32cr::LibCBridge.call C.SetupDiGetClassDescriptionA(class_guid, class_description, class_description_size, required_size), "setupapi.dll"
     {% end %}
   end
 
   def setupDiGetClassDescriptionW(class_guid : LibC::GUID*, class_description : Win32cr::Foundation::PWSTR, class_description_size : UInt32, required_size : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetupDiGetClassDescriptionW(class_guid, class_description, class_description_size, required_size)
+    Win32cr::LibCBridge.call C.SetupDiGetClassDescriptionW(class_guid, class_description, class_description_size, required_size), "setupapi.dll"
     {% end %}
   end
 
   def setupDiGetClassDescriptionExA(class_guid : LibC::GUID*, class_description : Win32cr::Foundation::PSTR, class_description_size : UInt32, required_size : UInt32*, machine_name : Win32cr::Foundation::PSTR, reserved : Void*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetupDiGetClassDescriptionExA(class_guid, class_description, class_description_size, required_size, machine_name, reserved)
+    Win32cr::LibCBridge.call C.SetupDiGetClassDescriptionExA(class_guid, class_description, class_description_size, required_size, machine_name, reserved), "setupapi.dll"
     {% end %}
   end
 
   def setupDiGetClassDescriptionExW(class_guid : LibC::GUID*, class_description : Win32cr::Foundation::PWSTR, class_description_size : UInt32, required_size : UInt32*, machine_name : Win32cr::Foundation::PWSTR, reserved : Void*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetupDiGetClassDescriptionExW(class_guid, class_description, class_description_size, required_size, machine_name, reserved)
+    Win32cr::LibCBridge.call C.SetupDiGetClassDescriptionExW(class_guid, class_description, class_description_size, required_size, machine_name, reserved), "setupapi.dll"
     {% end %}
   end
 
   def setupDiCallClassInstaller(install_function : Win32cr::Devices::DeviceAndDriverInstallation::DI_FUNCTION, device_info_set : Win32cr::Devices::DeviceAndDriverInstallation::HDEVINFO, device_info_data : Win32cr::Devices::DeviceAndDriverInstallation::SP_DEVINFO_DATA*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetupDiCallClassInstaller(install_function, device_info_set, device_info_data)
+    Win32cr::LibCBridge.call C.SetupDiCallClassInstaller(install_function, device_info_set, device_info_data), "setupapi.dll"
     {% end %}
   end
 
   def setupDiSelectDevice(device_info_set : Win32cr::Devices::DeviceAndDriverInstallation::HDEVINFO, device_info_data : Win32cr::Devices::DeviceAndDriverInstallation::SP_DEVINFO_DATA*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetupDiSelectDevice(device_info_set, device_info_data)
+    Win32cr::LibCBridge.call C.SetupDiSelectDevice(device_info_set, device_info_data), "setupapi.dll"
     {% end %}
   end
 
   def setupDiSelectBestCompatDrv(device_info_set : Win32cr::Devices::DeviceAndDriverInstallation::HDEVINFO, device_info_data : Win32cr::Devices::DeviceAndDriverInstallation::SP_DEVINFO_DATA*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetupDiSelectBestCompatDrv(device_info_set, device_info_data)
+    Win32cr::LibCBridge.call C.SetupDiSelectBestCompatDrv(device_info_set, device_info_data), "setupapi.dll"
     {% end %}
   end
 
   def setupDiInstallDevice(device_info_set : Win32cr::Devices::DeviceAndDriverInstallation::HDEVINFO, device_info_data : Win32cr::Devices::DeviceAndDriverInstallation::SP_DEVINFO_DATA*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetupDiInstallDevice(device_info_set, device_info_data)
+    Win32cr::LibCBridge.call C.SetupDiInstallDevice(device_info_set, device_info_data), "setupapi.dll"
     {% end %}
   end
 
   def setupDiInstallDriverFiles(device_info_set : Win32cr::Devices::DeviceAndDriverInstallation::HDEVINFO, device_info_data : Win32cr::Devices::DeviceAndDriverInstallation::SP_DEVINFO_DATA*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetupDiInstallDriverFiles(device_info_set, device_info_data)
+    Win32cr::LibCBridge.call C.SetupDiInstallDriverFiles(device_info_set, device_info_data), "setupapi.dll"
     {% end %}
   end
 
   def setupDiRegisterCoDeviceInstallers(device_info_set : Win32cr::Devices::DeviceAndDriverInstallation::HDEVINFO, device_info_data : Win32cr::Devices::DeviceAndDriverInstallation::SP_DEVINFO_DATA*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetupDiRegisterCoDeviceInstallers(device_info_set, device_info_data)
+    Win32cr::LibCBridge.call C.SetupDiRegisterCoDeviceInstallers(device_info_set, device_info_data), "setupapi.dll"
     {% end %}
   end
 
   def setupDiRemoveDevice(device_info_set : Win32cr::Devices::DeviceAndDriverInstallation::HDEVINFO, device_info_data : Win32cr::Devices::DeviceAndDriverInstallation::SP_DEVINFO_DATA*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetupDiRemoveDevice(device_info_set, device_info_data)
+    Win32cr::LibCBridge.call C.SetupDiRemoveDevice(device_info_set, device_info_data), "setupapi.dll"
     {% end %}
   end
 
   def setupDiUnremoveDevice(device_info_set : Win32cr::Devices::DeviceAndDriverInstallation::HDEVINFO, device_info_data : Win32cr::Devices::DeviceAndDriverInstallation::SP_DEVINFO_DATA*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetupDiUnremoveDevice(device_info_set, device_info_data)
+    Win32cr::LibCBridge.call C.SetupDiUnremoveDevice(device_info_set, device_info_data), "setupapi.dll"
     {% end %}
   end
 
   def setupDiRestartDevices(device_info_set : Win32cr::Devices::DeviceAndDriverInstallation::HDEVINFO, device_info_data : Win32cr::Devices::DeviceAndDriverInstallation::SP_DEVINFO_DATA*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetupDiRestartDevices(device_info_set, device_info_data)
+    Win32cr::LibCBridge.call C.SetupDiRestartDevices(device_info_set, device_info_data), "setupapi.dll"
     {% end %}
   end
 
   def setupDiChangeState(device_info_set : Win32cr::Devices::DeviceAndDriverInstallation::HDEVINFO, device_info_data : Win32cr::Devices::DeviceAndDriverInstallation::SP_DEVINFO_DATA*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetupDiChangeState(device_info_set, device_info_data)
+    Win32cr::LibCBridge.call C.SetupDiChangeState(device_info_set, device_info_data), "setupapi.dll"
     {% end %}
   end
 
   def setupDiInstallClassA(hwndParent : Win32cr::Foundation::HWND, inf_file_name : Win32cr::Foundation::PSTR, flags : UInt32, file_queue : Void*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetupDiInstallClassA(hwndParent, inf_file_name, flags, file_queue)
+    Win32cr::LibCBridge.call C.SetupDiInstallClassA(hwndParent, inf_file_name, flags, file_queue), "setupapi.dll"
     {% end %}
   end
 
   def setupDiInstallClassW(hwndParent : Win32cr::Foundation::HWND, inf_file_name : Win32cr::Foundation::PWSTR, flags : UInt32, file_queue : Void*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetupDiInstallClassW(hwndParent, inf_file_name, flags, file_queue)
+    Win32cr::LibCBridge.call C.SetupDiInstallClassW(hwndParent, inf_file_name, flags, file_queue), "setupapi.dll"
     {% end %}
   end
 
   def setupDiInstallClassExA(hwndParent : Win32cr::Foundation::HWND, inf_file_name : Win32cr::Foundation::PSTR, flags : UInt32, file_queue : Void*, interface_class_guid : LibC::GUID*, reserved1 : Void*, reserved2 : Void*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetupDiInstallClassExA(hwndParent, inf_file_name, flags, file_queue, interface_class_guid, reserved1, reserved2)
+    Win32cr::LibCBridge.call C.SetupDiInstallClassExA(hwndParent, inf_file_name, flags, file_queue, interface_class_guid, reserved1, reserved2), "setupapi.dll"
     {% end %}
   end
 
   def setupDiInstallClassExW(hwndParent : Win32cr::Foundation::HWND, inf_file_name : Win32cr::Foundation::PWSTR, flags : UInt32, file_queue : Void*, interface_class_guid : LibC::GUID*, reserved1 : Void*, reserved2 : Void*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetupDiInstallClassExW(hwndParent, inf_file_name, flags, file_queue, interface_class_guid, reserved1, reserved2)
+    Win32cr::LibCBridge.call C.SetupDiInstallClassExW(hwndParent, inf_file_name, flags, file_queue, interface_class_guid, reserved1, reserved2), "setupapi.dll"
     {% end %}
   end
 
   def setupDiOpenClassRegKey(class_guid : LibC::GUID*, samDesired : UInt32) : Win32cr::System::Registry::HKEY
     {% if !flag?(:docs) %}
-    C.SetupDiOpenClassRegKey(class_guid, samDesired)
+    Win32cr::LibCBridge.call C.SetupDiOpenClassRegKey(class_guid, samDesired), "setupapi.dll"
     {% end %}
   end
 
   def setupDiOpenClassRegKeyExA(class_guid : LibC::GUID*, samDesired : UInt32, flags : UInt32, machine_name : Win32cr::Foundation::PSTR, reserved : Void*) : Win32cr::System::Registry::HKEY
     {% if !flag?(:docs) %}
-    C.SetupDiOpenClassRegKeyExA(class_guid, samDesired, flags, machine_name, reserved)
+    Win32cr::LibCBridge.call C.SetupDiOpenClassRegKeyExA(class_guid, samDesired, flags, machine_name, reserved), "setupapi.dll"
     {% end %}
   end
 
   def setupDiOpenClassRegKeyExW(class_guid : LibC::GUID*, samDesired : UInt32, flags : UInt32, machine_name : Win32cr::Foundation::PWSTR, reserved : Void*) : Win32cr::System::Registry::HKEY
     {% if !flag?(:docs) %}
-    C.SetupDiOpenClassRegKeyExW(class_guid, samDesired, flags, machine_name, reserved)
+    Win32cr::LibCBridge.call C.SetupDiOpenClassRegKeyExW(class_guid, samDesired, flags, machine_name, reserved), "setupapi.dll"
     {% end %}
   end
 
   def setupDiCreateDeviceInterfaceRegKeyA(device_info_set : Win32cr::Devices::DeviceAndDriverInstallation::HDEVINFO, device_interface_data : Win32cr::Devices::DeviceAndDriverInstallation::SP_DEVICE_INTERFACE_DATA*, reserved : UInt32, samDesired : UInt32, inf_handle : Void*, inf_section_name : Win32cr::Foundation::PSTR) : Win32cr::System::Registry::HKEY
     {% if !flag?(:docs) %}
-    C.SetupDiCreateDeviceInterfaceRegKeyA(device_info_set, device_interface_data, reserved, samDesired, inf_handle, inf_section_name)
+    Win32cr::LibCBridge.call C.SetupDiCreateDeviceInterfaceRegKeyA(device_info_set, device_interface_data, reserved, samDesired, inf_handle, inf_section_name), "setupapi.dll"
     {% end %}
   end
 
   def setupDiCreateDeviceInterfaceRegKeyW(device_info_set : Win32cr::Devices::DeviceAndDriverInstallation::HDEVINFO, device_interface_data : Win32cr::Devices::DeviceAndDriverInstallation::SP_DEVICE_INTERFACE_DATA*, reserved : UInt32, samDesired : UInt32, inf_handle : Void*, inf_section_name : Win32cr::Foundation::PWSTR) : Win32cr::System::Registry::HKEY
     {% if !flag?(:docs) %}
-    C.SetupDiCreateDeviceInterfaceRegKeyW(device_info_set, device_interface_data, reserved, samDesired, inf_handle, inf_section_name)
+    Win32cr::LibCBridge.call C.SetupDiCreateDeviceInterfaceRegKeyW(device_info_set, device_interface_data, reserved, samDesired, inf_handle, inf_section_name), "setupapi.dll"
     {% end %}
   end
 
   def setupDiOpenDeviceInterfaceRegKey(device_info_set : Win32cr::Devices::DeviceAndDriverInstallation::HDEVINFO, device_interface_data : Win32cr::Devices::DeviceAndDriverInstallation::SP_DEVICE_INTERFACE_DATA*, reserved : UInt32, samDesired : UInt32) : Win32cr::System::Registry::HKEY
     {% if !flag?(:docs) %}
-    C.SetupDiOpenDeviceInterfaceRegKey(device_info_set, device_interface_data, reserved, samDesired)
+    Win32cr::LibCBridge.call C.SetupDiOpenDeviceInterfaceRegKey(device_info_set, device_interface_data, reserved, samDesired), "setupapi.dll"
     {% end %}
   end
 
   def setupDiDeleteDeviceInterfaceRegKey(device_info_set : Win32cr::Devices::DeviceAndDriverInstallation::HDEVINFO, device_interface_data : Win32cr::Devices::DeviceAndDriverInstallation::SP_DEVICE_INTERFACE_DATA*, reserved : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetupDiDeleteDeviceInterfaceRegKey(device_info_set, device_interface_data, reserved)
+    Win32cr::LibCBridge.call C.SetupDiDeleteDeviceInterfaceRegKey(device_info_set, device_interface_data, reserved), "setupapi.dll"
     {% end %}
   end
 
   def setupDiCreateDevRegKeyA(device_info_set : Win32cr::Devices::DeviceAndDriverInstallation::HDEVINFO, device_info_data : Win32cr::Devices::DeviceAndDriverInstallation::SP_DEVINFO_DATA*, scope : UInt32, hw_profile : UInt32, key_type : UInt32, inf_handle : Void*, inf_section_name : Win32cr::Foundation::PSTR) : Win32cr::System::Registry::HKEY
     {% if !flag?(:docs) %}
-    C.SetupDiCreateDevRegKeyA(device_info_set, device_info_data, scope, hw_profile, key_type, inf_handle, inf_section_name)
+    Win32cr::LibCBridge.call C.SetupDiCreateDevRegKeyA(device_info_set, device_info_data, scope, hw_profile, key_type, inf_handle, inf_section_name), "setupapi.dll"
     {% end %}
   end
 
   def setupDiCreateDevRegKeyW(device_info_set : Win32cr::Devices::DeviceAndDriverInstallation::HDEVINFO, device_info_data : Win32cr::Devices::DeviceAndDriverInstallation::SP_DEVINFO_DATA*, scope : UInt32, hw_profile : UInt32, key_type : UInt32, inf_handle : Void*, inf_section_name : Win32cr::Foundation::PWSTR) : Win32cr::System::Registry::HKEY
     {% if !flag?(:docs) %}
-    C.SetupDiCreateDevRegKeyW(device_info_set, device_info_data, scope, hw_profile, key_type, inf_handle, inf_section_name)
+    Win32cr::LibCBridge.call C.SetupDiCreateDevRegKeyW(device_info_set, device_info_data, scope, hw_profile, key_type, inf_handle, inf_section_name), "setupapi.dll"
     {% end %}
   end
 
   def setupDiOpenDevRegKey(device_info_set : Win32cr::Devices::DeviceAndDriverInstallation::HDEVINFO, device_info_data : Win32cr::Devices::DeviceAndDriverInstallation::SP_DEVINFO_DATA*, scope : UInt32, hw_profile : UInt32, key_type : UInt32, samDesired : UInt32) : Win32cr::System::Registry::HKEY
     {% if !flag?(:docs) %}
-    C.SetupDiOpenDevRegKey(device_info_set, device_info_data, scope, hw_profile, key_type, samDesired)
+    Win32cr::LibCBridge.call C.SetupDiOpenDevRegKey(device_info_set, device_info_data, scope, hw_profile, key_type, samDesired), "setupapi.dll"
     {% end %}
   end
 
   def setupDiDeleteDevRegKey(device_info_set : Win32cr::Devices::DeviceAndDriverInstallation::HDEVINFO, device_info_data : Win32cr::Devices::DeviceAndDriverInstallation::SP_DEVINFO_DATA*, scope : UInt32, hw_profile : UInt32, key_type : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetupDiDeleteDevRegKey(device_info_set, device_info_data, scope, hw_profile, key_type)
+    Win32cr::LibCBridge.call C.SetupDiDeleteDevRegKey(device_info_set, device_info_data, scope, hw_profile, key_type), "setupapi.dll"
     {% end %}
   end
 
   def setupDiGetHwProfileList(hw_profile_list : UInt32*, hw_profile_list_size : UInt32, required_size : UInt32*, currently_active_index : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetupDiGetHwProfileList(hw_profile_list, hw_profile_list_size, required_size, currently_active_index)
+    Win32cr::LibCBridge.call C.SetupDiGetHwProfileList(hw_profile_list, hw_profile_list_size, required_size, currently_active_index), "setupapi.dll"
     {% end %}
   end
 
   def setupDiGetHwProfileListExA(hw_profile_list : UInt32*, hw_profile_list_size : UInt32, required_size : UInt32*, currently_active_index : UInt32*, machine_name : Win32cr::Foundation::PSTR, reserved : Void*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetupDiGetHwProfileListExA(hw_profile_list, hw_profile_list_size, required_size, currently_active_index, machine_name, reserved)
+    Win32cr::LibCBridge.call C.SetupDiGetHwProfileListExA(hw_profile_list, hw_profile_list_size, required_size, currently_active_index, machine_name, reserved), "setupapi.dll"
     {% end %}
   end
 
   def setupDiGetHwProfileListExW(hw_profile_list : UInt32*, hw_profile_list_size : UInt32, required_size : UInt32*, currently_active_index : UInt32*, machine_name : Win32cr::Foundation::PWSTR, reserved : Void*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetupDiGetHwProfileListExW(hw_profile_list, hw_profile_list_size, required_size, currently_active_index, machine_name, reserved)
+    Win32cr::LibCBridge.call C.SetupDiGetHwProfileListExW(hw_profile_list, hw_profile_list_size, required_size, currently_active_index, machine_name, reserved), "setupapi.dll"
     {% end %}
   end
 
   def setupDiGetDevicePropertyKeys(device_info_set : Win32cr::Devices::DeviceAndDriverInstallation::HDEVINFO, device_info_data : Win32cr::Devices::DeviceAndDriverInstallation::SP_DEVINFO_DATA*, property_key_array : Win32cr::Foundation::DEVPROPKEY*, property_key_count : UInt32, required_property_key_count : UInt32*, flags : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetupDiGetDevicePropertyKeys(device_info_set, device_info_data, property_key_array, property_key_count, required_property_key_count, flags)
+    Win32cr::LibCBridge.call C.SetupDiGetDevicePropertyKeys(device_info_set, device_info_data, property_key_array, property_key_count, required_property_key_count, flags), "setupapi.dll"
     {% end %}
   end
 
   def setupDiGetDevicePropertyW(device_info_set : Win32cr::Devices::DeviceAndDriverInstallation::HDEVINFO, device_info_data : Win32cr::Devices::DeviceAndDriverInstallation::SP_DEVINFO_DATA*, property_key : Win32cr::Foundation::DEVPROPKEY*, property_type : Win32cr::Devices::Properties::DEVPROPTYPE*, property_buffer : UInt8*, property_buffer_size : UInt32, required_size : UInt32*, flags : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetupDiGetDevicePropertyW(device_info_set, device_info_data, property_key, property_type, property_buffer, property_buffer_size, required_size, flags)
+    Win32cr::LibCBridge.call C.SetupDiGetDevicePropertyW(device_info_set, device_info_data, property_key, property_type, property_buffer, property_buffer_size, required_size, flags), "setupapi.dll"
     {% end %}
   end
 
   def setupDiSetDevicePropertyW(device_info_set : Win32cr::Devices::DeviceAndDriverInstallation::HDEVINFO, device_info_data : Win32cr::Devices::DeviceAndDriverInstallation::SP_DEVINFO_DATA*, property_key : Win32cr::Foundation::DEVPROPKEY*, property_type : Win32cr::Devices::Properties::DEVPROPTYPE, property_buffer : UInt8*, property_buffer_size : UInt32, flags : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetupDiSetDevicePropertyW(device_info_set, device_info_data, property_key, property_type, property_buffer, property_buffer_size, flags)
+    Win32cr::LibCBridge.call C.SetupDiSetDevicePropertyW(device_info_set, device_info_data, property_key, property_type, property_buffer, property_buffer_size, flags), "setupapi.dll"
     {% end %}
   end
 
   def setupDiGetDeviceInterfacePropertyKeys(device_info_set : Win32cr::Devices::DeviceAndDriverInstallation::HDEVINFO, device_interface_data : Win32cr::Devices::DeviceAndDriverInstallation::SP_DEVICE_INTERFACE_DATA*, property_key_array : Win32cr::Foundation::DEVPROPKEY*, property_key_count : UInt32, required_property_key_count : UInt32*, flags : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetupDiGetDeviceInterfacePropertyKeys(device_info_set, device_interface_data, property_key_array, property_key_count, required_property_key_count, flags)
+    Win32cr::LibCBridge.call C.SetupDiGetDeviceInterfacePropertyKeys(device_info_set, device_interface_data, property_key_array, property_key_count, required_property_key_count, flags), "setupapi.dll"
     {% end %}
   end
 
   def setupDiGetDeviceInterfacePropertyW(device_info_set : Win32cr::Devices::DeviceAndDriverInstallation::HDEVINFO, device_interface_data : Win32cr::Devices::DeviceAndDriverInstallation::SP_DEVICE_INTERFACE_DATA*, property_key : Win32cr::Foundation::DEVPROPKEY*, property_type : Win32cr::Devices::Properties::DEVPROPTYPE*, property_buffer : UInt8*, property_buffer_size : UInt32, required_size : UInt32*, flags : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetupDiGetDeviceInterfacePropertyW(device_info_set, device_interface_data, property_key, property_type, property_buffer, property_buffer_size, required_size, flags)
+    Win32cr::LibCBridge.call C.SetupDiGetDeviceInterfacePropertyW(device_info_set, device_interface_data, property_key, property_type, property_buffer, property_buffer_size, required_size, flags), "setupapi.dll"
     {% end %}
   end
 
   def setupDiSetDeviceInterfacePropertyW(device_info_set : Win32cr::Devices::DeviceAndDriverInstallation::HDEVINFO, device_interface_data : Win32cr::Devices::DeviceAndDriverInstallation::SP_DEVICE_INTERFACE_DATA*, property_key : Win32cr::Foundation::DEVPROPKEY*, property_type : Win32cr::Devices::Properties::DEVPROPTYPE, property_buffer : UInt8*, property_buffer_size : UInt32, flags : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetupDiSetDeviceInterfacePropertyW(device_info_set, device_interface_data, property_key, property_type, property_buffer, property_buffer_size, flags)
+    Win32cr::LibCBridge.call C.SetupDiSetDeviceInterfacePropertyW(device_info_set, device_interface_data, property_key, property_type, property_buffer, property_buffer_size, flags), "setupapi.dll"
     {% end %}
   end
 
   def setupDiGetClassPropertyKeys(class_guid : LibC::GUID*, property_key_array : Win32cr::Foundation::DEVPROPKEY*, property_key_count : UInt32, required_property_key_count : UInt32*, flags : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetupDiGetClassPropertyKeys(class_guid, property_key_array, property_key_count, required_property_key_count, flags)
+    Win32cr::LibCBridge.call C.SetupDiGetClassPropertyKeys(class_guid, property_key_array, property_key_count, required_property_key_count, flags), "setupapi.dll"
     {% end %}
   end
 
   def setupDiGetClassPropertyKeysExW(class_guid : LibC::GUID*, property_key_array : Win32cr::Foundation::DEVPROPKEY*, property_key_count : UInt32, required_property_key_count : UInt32*, flags : UInt32, machine_name : Win32cr::Foundation::PWSTR, reserved : Void*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetupDiGetClassPropertyKeysExW(class_guid, property_key_array, property_key_count, required_property_key_count, flags, machine_name, reserved)
+    Win32cr::LibCBridge.call C.SetupDiGetClassPropertyKeysExW(class_guid, property_key_array, property_key_count, required_property_key_count, flags, machine_name, reserved), "setupapi.dll"
     {% end %}
   end
 
   def setupDiGetClassPropertyW(class_guid : LibC::GUID*, property_key : Win32cr::Foundation::DEVPROPKEY*, property_type : Win32cr::Devices::Properties::DEVPROPTYPE*, property_buffer : UInt8*, property_buffer_size : UInt32, required_size : UInt32*, flags : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetupDiGetClassPropertyW(class_guid, property_key, property_type, property_buffer, property_buffer_size, required_size, flags)
+    Win32cr::LibCBridge.call C.SetupDiGetClassPropertyW(class_guid, property_key, property_type, property_buffer, property_buffer_size, required_size, flags), "setupapi.dll"
     {% end %}
   end
 
   def setupDiGetClassPropertyExW(class_guid : LibC::GUID*, property_key : Win32cr::Foundation::DEVPROPKEY*, property_type : Win32cr::Devices::Properties::DEVPROPTYPE*, property_buffer : UInt8*, property_buffer_size : UInt32, required_size : UInt32*, flags : UInt32, machine_name : Win32cr::Foundation::PWSTR, reserved : Void*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetupDiGetClassPropertyExW(class_guid, property_key, property_type, property_buffer, property_buffer_size, required_size, flags, machine_name, reserved)
+    Win32cr::LibCBridge.call C.SetupDiGetClassPropertyExW(class_guid, property_key, property_type, property_buffer, property_buffer_size, required_size, flags, machine_name, reserved), "setupapi.dll"
     {% end %}
   end
 
   def setupDiSetClassPropertyW(class_guid : LibC::GUID*, property_key : Win32cr::Foundation::DEVPROPKEY*, property_type : Win32cr::Devices::Properties::DEVPROPTYPE, property_buffer : UInt8*, property_buffer_size : UInt32, flags : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetupDiSetClassPropertyW(class_guid, property_key, property_type, property_buffer, property_buffer_size, flags)
+    Win32cr::LibCBridge.call C.SetupDiSetClassPropertyW(class_guid, property_key, property_type, property_buffer, property_buffer_size, flags), "setupapi.dll"
     {% end %}
   end
 
   def setupDiSetClassPropertyExW(class_guid : LibC::GUID*, property_key : Win32cr::Foundation::DEVPROPKEY*, property_type : Win32cr::Devices::Properties::DEVPROPTYPE, property_buffer : UInt8*, property_buffer_size : UInt32, flags : UInt32, machine_name : Win32cr::Foundation::PWSTR, reserved : Void*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetupDiSetClassPropertyExW(class_guid, property_key, property_type, property_buffer, property_buffer_size, flags, machine_name, reserved)
+    Win32cr::LibCBridge.call C.SetupDiSetClassPropertyExW(class_guid, property_key, property_type, property_buffer, property_buffer_size, flags, machine_name, reserved), "setupapi.dll"
     {% end %}
   end
 
   def setupDiGetDeviceRegistryPropertyA(device_info_set : Win32cr::Devices::DeviceAndDriverInstallation::HDEVINFO, device_info_data : Win32cr::Devices::DeviceAndDriverInstallation::SP_DEVINFO_DATA*, property : Win32cr::Devices::DeviceAndDriverInstallation::SETUP_DI_REGISTRY_PROPERTY, property_reg_data_type : UInt32*, property_buffer : UInt8*, property_buffer_size : UInt32, required_size : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetupDiGetDeviceRegistryPropertyA(device_info_set, device_info_data, property, property_reg_data_type, property_buffer, property_buffer_size, required_size)
+    Win32cr::LibCBridge.call C.SetupDiGetDeviceRegistryPropertyA(device_info_set, device_info_data, property, property_reg_data_type, property_buffer, property_buffer_size, required_size), "setupapi.dll"
     {% end %}
   end
 
   def setupDiGetDeviceRegistryPropertyW(device_info_set : Win32cr::Devices::DeviceAndDriverInstallation::HDEVINFO, device_info_data : Win32cr::Devices::DeviceAndDriverInstallation::SP_DEVINFO_DATA*, property : Win32cr::Devices::DeviceAndDriverInstallation::SETUP_DI_REGISTRY_PROPERTY, property_reg_data_type : UInt32*, property_buffer : UInt8*, property_buffer_size : UInt32, required_size : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetupDiGetDeviceRegistryPropertyW(device_info_set, device_info_data, property, property_reg_data_type, property_buffer, property_buffer_size, required_size)
+    Win32cr::LibCBridge.call C.SetupDiGetDeviceRegistryPropertyW(device_info_set, device_info_data, property, property_reg_data_type, property_buffer, property_buffer_size, required_size), "setupapi.dll"
     {% end %}
   end
 
   def setupDiGetClassRegistryPropertyA(class_guid : LibC::GUID*, property : UInt32, property_reg_data_type : UInt32*, property_buffer : UInt8*, property_buffer_size : UInt32, required_size : UInt32*, machine_name : Win32cr::Foundation::PSTR, reserved : Void*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetupDiGetClassRegistryPropertyA(class_guid, property, property_reg_data_type, property_buffer, property_buffer_size, required_size, machine_name, reserved)
+    Win32cr::LibCBridge.call C.SetupDiGetClassRegistryPropertyA(class_guid, property, property_reg_data_type, property_buffer, property_buffer_size, required_size, machine_name, reserved), "setupapi.dll"
     {% end %}
   end
 
   def setupDiGetClassRegistryPropertyW(class_guid : LibC::GUID*, property : UInt32, property_reg_data_type : UInt32*, property_buffer : UInt8*, property_buffer_size : UInt32, required_size : UInt32*, machine_name : Win32cr::Foundation::PWSTR, reserved : Void*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetupDiGetClassRegistryPropertyW(class_guid, property, property_reg_data_type, property_buffer, property_buffer_size, required_size, machine_name, reserved)
+    Win32cr::LibCBridge.call C.SetupDiGetClassRegistryPropertyW(class_guid, property, property_reg_data_type, property_buffer, property_buffer_size, required_size, machine_name, reserved), "setupapi.dll"
     {% end %}
   end
 
   def setupDiSetDeviceRegistryPropertyA(device_info_set : Win32cr::Devices::DeviceAndDriverInstallation::HDEVINFO, device_info_data : Win32cr::Devices::DeviceAndDriverInstallation::SP_DEVINFO_DATA*, property : Win32cr::Devices::DeviceAndDriverInstallation::SETUP_DI_REGISTRY_PROPERTY, property_buffer : UInt8*, property_buffer_size : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetupDiSetDeviceRegistryPropertyA(device_info_set, device_info_data, property, property_buffer, property_buffer_size)
+    Win32cr::LibCBridge.call C.SetupDiSetDeviceRegistryPropertyA(device_info_set, device_info_data, property, property_buffer, property_buffer_size), "setupapi.dll"
     {% end %}
   end
 
   def setupDiSetDeviceRegistryPropertyW(device_info_set : Win32cr::Devices::DeviceAndDriverInstallation::HDEVINFO, device_info_data : Win32cr::Devices::DeviceAndDriverInstallation::SP_DEVINFO_DATA*, property : Win32cr::Devices::DeviceAndDriverInstallation::SETUP_DI_REGISTRY_PROPERTY, property_buffer : UInt8*, property_buffer_size : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetupDiSetDeviceRegistryPropertyW(device_info_set, device_info_data, property, property_buffer, property_buffer_size)
+    Win32cr::LibCBridge.call C.SetupDiSetDeviceRegistryPropertyW(device_info_set, device_info_data, property, property_buffer, property_buffer_size), "setupapi.dll"
     {% end %}
   end
 
   def setupDiSetClassRegistryPropertyA(class_guid : LibC::GUID*, property : UInt32, property_buffer : UInt8*, property_buffer_size : UInt32, machine_name : Win32cr::Foundation::PSTR, reserved : Void*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetupDiSetClassRegistryPropertyA(class_guid, property, property_buffer, property_buffer_size, machine_name, reserved)
+    Win32cr::LibCBridge.call C.SetupDiSetClassRegistryPropertyA(class_guid, property, property_buffer, property_buffer_size, machine_name, reserved), "setupapi.dll"
     {% end %}
   end
 
   def setupDiSetClassRegistryPropertyW(class_guid : LibC::GUID*, property : UInt32, property_buffer : UInt8*, property_buffer_size : UInt32, machine_name : Win32cr::Foundation::PWSTR, reserved : Void*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetupDiSetClassRegistryPropertyW(class_guid, property, property_buffer, property_buffer_size, machine_name, reserved)
+    Win32cr::LibCBridge.call C.SetupDiSetClassRegistryPropertyW(class_guid, property, property_buffer, property_buffer_size, machine_name, reserved), "setupapi.dll"
     {% end %}
   end
 
   def setupDiGetDeviceInstallParamsA(device_info_set : Win32cr::Devices::DeviceAndDriverInstallation::HDEVINFO, device_info_data : Win32cr::Devices::DeviceAndDriverInstallation::SP_DEVINFO_DATA*, device_install_params : Win32cr::Devices::DeviceAndDriverInstallation::SP_DEVINSTALL_PARAMS_A*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetupDiGetDeviceInstallParamsA(device_info_set, device_info_data, device_install_params)
+    Win32cr::LibCBridge.call C.SetupDiGetDeviceInstallParamsA(device_info_set, device_info_data, device_install_params), "setupapi.dll"
     {% end %}
   end
 
   def setupDiGetDeviceInstallParamsW(device_info_set : Win32cr::Devices::DeviceAndDriverInstallation::HDEVINFO, device_info_data : Win32cr::Devices::DeviceAndDriverInstallation::SP_DEVINFO_DATA*, device_install_params : Win32cr::Devices::DeviceAndDriverInstallation::SP_DEVINSTALL_PARAMS_W*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetupDiGetDeviceInstallParamsW(device_info_set, device_info_data, device_install_params)
+    Win32cr::LibCBridge.call C.SetupDiGetDeviceInstallParamsW(device_info_set, device_info_data, device_install_params), "setupapi.dll"
     {% end %}
   end
 
   def setupDiGetClassInstallParamsA(device_info_set : Win32cr::Devices::DeviceAndDriverInstallation::HDEVINFO, device_info_data : Win32cr::Devices::DeviceAndDriverInstallation::SP_DEVINFO_DATA*, class_install_params : Win32cr::Devices::DeviceAndDriverInstallation::SP_CLASSINSTALL_HEADER*, class_install_params_size : UInt32, required_size : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetupDiGetClassInstallParamsA(device_info_set, device_info_data, class_install_params, class_install_params_size, required_size)
+    Win32cr::LibCBridge.call C.SetupDiGetClassInstallParamsA(device_info_set, device_info_data, class_install_params, class_install_params_size, required_size), "setupapi.dll"
     {% end %}
   end
 
   def setupDiGetClassInstallParamsW(device_info_set : Win32cr::Devices::DeviceAndDriverInstallation::HDEVINFO, device_info_data : Win32cr::Devices::DeviceAndDriverInstallation::SP_DEVINFO_DATA*, class_install_params : Win32cr::Devices::DeviceAndDriverInstallation::SP_CLASSINSTALL_HEADER*, class_install_params_size : UInt32, required_size : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetupDiGetClassInstallParamsW(device_info_set, device_info_data, class_install_params, class_install_params_size, required_size)
+    Win32cr::LibCBridge.call C.SetupDiGetClassInstallParamsW(device_info_set, device_info_data, class_install_params, class_install_params_size, required_size), "setupapi.dll"
     {% end %}
   end
 
   def setupDiSetDeviceInstallParamsA(device_info_set : Win32cr::Devices::DeviceAndDriverInstallation::HDEVINFO, device_info_data : Win32cr::Devices::DeviceAndDriverInstallation::SP_DEVINFO_DATA*, device_install_params : Win32cr::Devices::DeviceAndDriverInstallation::SP_DEVINSTALL_PARAMS_A*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetupDiSetDeviceInstallParamsA(device_info_set, device_info_data, device_install_params)
+    Win32cr::LibCBridge.call C.SetupDiSetDeviceInstallParamsA(device_info_set, device_info_data, device_install_params), "setupapi.dll"
     {% end %}
   end
 
   def setupDiSetDeviceInstallParamsW(device_info_set : Win32cr::Devices::DeviceAndDriverInstallation::HDEVINFO, device_info_data : Win32cr::Devices::DeviceAndDriverInstallation::SP_DEVINFO_DATA*, device_install_params : Win32cr::Devices::DeviceAndDriverInstallation::SP_DEVINSTALL_PARAMS_W*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetupDiSetDeviceInstallParamsW(device_info_set, device_info_data, device_install_params)
+    Win32cr::LibCBridge.call C.SetupDiSetDeviceInstallParamsW(device_info_set, device_info_data, device_install_params), "setupapi.dll"
     {% end %}
   end
 
   def setupDiSetClassInstallParamsA(device_info_set : Win32cr::Devices::DeviceAndDriverInstallation::HDEVINFO, device_info_data : Win32cr::Devices::DeviceAndDriverInstallation::SP_DEVINFO_DATA*, class_install_params : Win32cr::Devices::DeviceAndDriverInstallation::SP_CLASSINSTALL_HEADER*, class_install_params_size : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetupDiSetClassInstallParamsA(device_info_set, device_info_data, class_install_params, class_install_params_size)
+    Win32cr::LibCBridge.call C.SetupDiSetClassInstallParamsA(device_info_set, device_info_data, class_install_params, class_install_params_size), "setupapi.dll"
     {% end %}
   end
 
   def setupDiSetClassInstallParamsW(device_info_set : Win32cr::Devices::DeviceAndDriverInstallation::HDEVINFO, device_info_data : Win32cr::Devices::DeviceAndDriverInstallation::SP_DEVINFO_DATA*, class_install_params : Win32cr::Devices::DeviceAndDriverInstallation::SP_CLASSINSTALL_HEADER*, class_install_params_size : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetupDiSetClassInstallParamsW(device_info_set, device_info_data, class_install_params, class_install_params_size)
+    Win32cr::LibCBridge.call C.SetupDiSetClassInstallParamsW(device_info_set, device_info_data, class_install_params, class_install_params_size), "setupapi.dll"
     {% end %}
   end
 
   def setupDiGetDriverInstallParamsA(device_info_set : Win32cr::Devices::DeviceAndDriverInstallation::HDEVINFO, device_info_data : Win32cr::Devices::DeviceAndDriverInstallation::SP_DEVINFO_DATA*, driver_info_data : Win32cr::Devices::DeviceAndDriverInstallation::SP_DRVINFO_DATA_V2_A*, driver_install_params : Win32cr::Devices::DeviceAndDriverInstallation::SP_DRVINSTALL_PARAMS*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetupDiGetDriverInstallParamsA(device_info_set, device_info_data, driver_info_data, driver_install_params)
+    Win32cr::LibCBridge.call C.SetupDiGetDriverInstallParamsA(device_info_set, device_info_data, driver_info_data, driver_install_params), "setupapi.dll"
     {% end %}
   end
 
   def setupDiGetDriverInstallParamsW(device_info_set : Win32cr::Devices::DeviceAndDriverInstallation::HDEVINFO, device_info_data : Win32cr::Devices::DeviceAndDriverInstallation::SP_DEVINFO_DATA*, driver_info_data : Win32cr::Devices::DeviceAndDriverInstallation::SP_DRVINFO_DATA_V2_W*, driver_install_params : Win32cr::Devices::DeviceAndDriverInstallation::SP_DRVINSTALL_PARAMS*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetupDiGetDriverInstallParamsW(device_info_set, device_info_data, driver_info_data, driver_install_params)
+    Win32cr::LibCBridge.call C.SetupDiGetDriverInstallParamsW(device_info_set, device_info_data, driver_info_data, driver_install_params), "setupapi.dll"
     {% end %}
   end
 
   def setupDiSetDriverInstallParamsA(device_info_set : Win32cr::Devices::DeviceAndDriverInstallation::HDEVINFO, device_info_data : Win32cr::Devices::DeviceAndDriverInstallation::SP_DEVINFO_DATA*, driver_info_data : Win32cr::Devices::DeviceAndDriverInstallation::SP_DRVINFO_DATA_V2_A*, driver_install_params : Win32cr::Devices::DeviceAndDriverInstallation::SP_DRVINSTALL_PARAMS*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetupDiSetDriverInstallParamsA(device_info_set, device_info_data, driver_info_data, driver_install_params)
+    Win32cr::LibCBridge.call C.SetupDiSetDriverInstallParamsA(device_info_set, device_info_data, driver_info_data, driver_install_params), "setupapi.dll"
     {% end %}
   end
 
   def setupDiSetDriverInstallParamsW(device_info_set : Win32cr::Devices::DeviceAndDriverInstallation::HDEVINFO, device_info_data : Win32cr::Devices::DeviceAndDriverInstallation::SP_DEVINFO_DATA*, driver_info_data : Win32cr::Devices::DeviceAndDriverInstallation::SP_DRVINFO_DATA_V2_W*, driver_install_params : Win32cr::Devices::DeviceAndDriverInstallation::SP_DRVINSTALL_PARAMS*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetupDiSetDriverInstallParamsW(device_info_set, device_info_data, driver_info_data, driver_install_params)
+    Win32cr::LibCBridge.call C.SetupDiSetDriverInstallParamsW(device_info_set, device_info_data, driver_info_data, driver_install_params), "setupapi.dll"
     {% end %}
   end
 
   def setupDiLoadClassIcon(class_guid : LibC::GUID*, large_icon : Win32cr::UI::WindowsAndMessaging::HICON*, mini_icon_index : Int32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetupDiLoadClassIcon(class_guid, large_icon, mini_icon_index)
+    Win32cr::LibCBridge.call C.SetupDiLoadClassIcon(class_guid, large_icon, mini_icon_index), "setupapi.dll"
     {% end %}
   end
 
   def setupDiLoadDeviceIcon(device_info_set : Win32cr::Devices::DeviceAndDriverInstallation::HDEVINFO, device_info_data : Win32cr::Devices::DeviceAndDriverInstallation::SP_DEVINFO_DATA*, cxIcon : UInt32, cyIcon : UInt32, flags : UInt32, hIcon : Win32cr::UI::WindowsAndMessaging::HICON*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetupDiLoadDeviceIcon(device_info_set, device_info_data, cxIcon, cyIcon, flags, hIcon)
+    Win32cr::LibCBridge.call C.SetupDiLoadDeviceIcon(device_info_set, device_info_data, cxIcon, cyIcon, flags, hIcon), "setupapi.dll"
     {% end %}
   end
 
   def setupDiDrawMiniIcon(hdc : Win32cr::Graphics::Gdi::HDC, rc : Win32cr::Foundation::RECT, mini_icon_index : Int32, flags : UInt32) : Int32
     {% if !flag?(:docs) %}
-    C.SetupDiDrawMiniIcon(hdc, rc, mini_icon_index, flags)
+    Win32cr::LibCBridge.call C.SetupDiDrawMiniIcon(hdc, rc, mini_icon_index, flags), "setupapi.dll"
     {% end %}
   end
 
   def setupDiGetClassBitmapIndex(class_guid : LibC::GUID*, mini_icon_index : Int32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetupDiGetClassBitmapIndex(class_guid, mini_icon_index)
+    Win32cr::LibCBridge.call C.SetupDiGetClassBitmapIndex(class_guid, mini_icon_index), "setupapi.dll"
     {% end %}
   end
 
   def setupDiGetClassImageList(class_image_list_data : Win32cr::Devices::DeviceAndDriverInstallation::SP_CLASSIMAGELIST_DATA*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetupDiGetClassImageList(class_image_list_data)
+    Win32cr::LibCBridge.call C.SetupDiGetClassImageList(class_image_list_data), "setupapi.dll"
     {% end %}
   end
 
   def setupDiGetClassImageListExA(class_image_list_data : Win32cr::Devices::DeviceAndDriverInstallation::SP_CLASSIMAGELIST_DATA*, machine_name : Win32cr::Foundation::PSTR, reserved : Void*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetupDiGetClassImageListExA(class_image_list_data, machine_name, reserved)
+    Win32cr::LibCBridge.call C.SetupDiGetClassImageListExA(class_image_list_data, machine_name, reserved), "setupapi.dll"
     {% end %}
   end
 
   def setupDiGetClassImageListExW(class_image_list_data : Win32cr::Devices::DeviceAndDriverInstallation::SP_CLASSIMAGELIST_DATA*, machine_name : Win32cr::Foundation::PWSTR, reserved : Void*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetupDiGetClassImageListExW(class_image_list_data, machine_name, reserved)
+    Win32cr::LibCBridge.call C.SetupDiGetClassImageListExW(class_image_list_data, machine_name, reserved), "setupapi.dll"
     {% end %}
   end
 
   def setupDiGetClassImageIndex(class_image_list_data : Win32cr::Devices::DeviceAndDriverInstallation::SP_CLASSIMAGELIST_DATA*, class_guid : LibC::GUID*, image_index : Int32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetupDiGetClassImageIndex(class_image_list_data, class_guid, image_index)
+    Win32cr::LibCBridge.call C.SetupDiGetClassImageIndex(class_image_list_data, class_guid, image_index), "setupapi.dll"
     {% end %}
   end
 
   def setupDiDestroyClassImageList(class_image_list_data : Win32cr::Devices::DeviceAndDriverInstallation::SP_CLASSIMAGELIST_DATA*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetupDiDestroyClassImageList(class_image_list_data)
+    Win32cr::LibCBridge.call C.SetupDiDestroyClassImageList(class_image_list_data), "setupapi.dll"
     {% end %}
   end
 
   def setupDiGetClassDevPropertySheetsA(device_info_set : Win32cr::Devices::DeviceAndDriverInstallation::HDEVINFO, device_info_data : Win32cr::Devices::DeviceAndDriverInstallation::SP_DEVINFO_DATA*, property_sheet_header : Win32cr::UI::Controls::PROPSHEETHEADERA_V2*, property_sheet_header_page_list_size : UInt32, required_size : UInt32*, property_sheet_type : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetupDiGetClassDevPropertySheetsA(device_info_set, device_info_data, property_sheet_header, property_sheet_header_page_list_size, required_size, property_sheet_type)
+    Win32cr::LibCBridge.call C.SetupDiGetClassDevPropertySheetsA(device_info_set, device_info_data, property_sheet_header, property_sheet_header_page_list_size, required_size, property_sheet_type), "setupapi.dll"
     {% end %}
   end
 
   def setupDiGetClassDevPropertySheetsW(device_info_set : Win32cr::Devices::DeviceAndDriverInstallation::HDEVINFO, device_info_data : Win32cr::Devices::DeviceAndDriverInstallation::SP_DEVINFO_DATA*, property_sheet_header : Win32cr::UI::Controls::PROPSHEETHEADERW_V2*, property_sheet_header_page_list_size : UInt32, required_size : UInt32*, property_sheet_type : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetupDiGetClassDevPropertySheetsW(device_info_set, device_info_data, property_sheet_header, property_sheet_header_page_list_size, required_size, property_sheet_type)
+    Win32cr::LibCBridge.call C.SetupDiGetClassDevPropertySheetsW(device_info_set, device_info_data, property_sheet_header, property_sheet_header_page_list_size, required_size, property_sheet_type), "setupapi.dll"
     {% end %}
   end
 
   def setupDiAskForOEMDisk(device_info_set : Win32cr::Devices::DeviceAndDriverInstallation::HDEVINFO, device_info_data : Win32cr::Devices::DeviceAndDriverInstallation::SP_DEVINFO_DATA*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetupDiAskForOEMDisk(device_info_set, device_info_data)
+    Win32cr::LibCBridge.call C.SetupDiAskForOEMDisk(device_info_set, device_info_data), "setupapi.dll"
     {% end %}
   end
 
   def setupDiSelectOEMDrv(hwndParent : Win32cr::Foundation::HWND, device_info_set : Win32cr::Devices::DeviceAndDriverInstallation::HDEVINFO, device_info_data : Win32cr::Devices::DeviceAndDriverInstallation::SP_DEVINFO_DATA*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetupDiSelectOEMDrv(hwndParent, device_info_set, device_info_data)
+    Win32cr::LibCBridge.call C.SetupDiSelectOEMDrv(hwndParent, device_info_set, device_info_data), "setupapi.dll"
     {% end %}
   end
 
   def setupDiClassNameFromGuidA(class_guid : LibC::GUID*, class_name : Win32cr::Foundation::PSTR, class_name_size : UInt32, required_size : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetupDiClassNameFromGuidA(class_guid, class_name, class_name_size, required_size)
+    Win32cr::LibCBridge.call C.SetupDiClassNameFromGuidA(class_guid, class_name, class_name_size, required_size), "setupapi.dll"
     {% end %}
   end
 
   def setupDiClassNameFromGuidW(class_guid : LibC::GUID*, class_name : Win32cr::Foundation::PWSTR, class_name_size : UInt32, required_size : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetupDiClassNameFromGuidW(class_guid, class_name, class_name_size, required_size)
+    Win32cr::LibCBridge.call C.SetupDiClassNameFromGuidW(class_guid, class_name, class_name_size, required_size), "setupapi.dll"
     {% end %}
   end
 
   def setupDiClassNameFromGuidExA(class_guid : LibC::GUID*, class_name : Win32cr::Foundation::PSTR, class_name_size : UInt32, required_size : UInt32*, machine_name : Win32cr::Foundation::PSTR, reserved : Void*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetupDiClassNameFromGuidExA(class_guid, class_name, class_name_size, required_size, machine_name, reserved)
+    Win32cr::LibCBridge.call C.SetupDiClassNameFromGuidExA(class_guid, class_name, class_name_size, required_size, machine_name, reserved), "setupapi.dll"
     {% end %}
   end
 
   def setupDiClassNameFromGuidExW(class_guid : LibC::GUID*, class_name : Win32cr::Foundation::PWSTR, class_name_size : UInt32, required_size : UInt32*, machine_name : Win32cr::Foundation::PWSTR, reserved : Void*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetupDiClassNameFromGuidExW(class_guid, class_name, class_name_size, required_size, machine_name, reserved)
+    Win32cr::LibCBridge.call C.SetupDiClassNameFromGuidExW(class_guid, class_name, class_name_size, required_size, machine_name, reserved), "setupapi.dll"
     {% end %}
   end
 
   def setupDiClassGuidsFromNameA(class_name : Win32cr::Foundation::PSTR, class_guid_list : LibC::GUID*, class_guid_list_size : UInt32, required_size : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetupDiClassGuidsFromNameA(class_name, class_guid_list, class_guid_list_size, required_size)
+    Win32cr::LibCBridge.call C.SetupDiClassGuidsFromNameA(class_name, class_guid_list, class_guid_list_size, required_size), "setupapi.dll"
     {% end %}
   end
 
   def setupDiClassGuidsFromNameW(class_name : Win32cr::Foundation::PWSTR, class_guid_list : LibC::GUID*, class_guid_list_size : UInt32, required_size : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetupDiClassGuidsFromNameW(class_name, class_guid_list, class_guid_list_size, required_size)
+    Win32cr::LibCBridge.call C.SetupDiClassGuidsFromNameW(class_name, class_guid_list, class_guid_list_size, required_size), "setupapi.dll"
     {% end %}
   end
 
   def setupDiClassGuidsFromNameExA(class_name : Win32cr::Foundation::PSTR, class_guid_list : LibC::GUID*, class_guid_list_size : UInt32, required_size : UInt32*, machine_name : Win32cr::Foundation::PSTR, reserved : Void*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetupDiClassGuidsFromNameExA(class_name, class_guid_list, class_guid_list_size, required_size, machine_name, reserved)
+    Win32cr::LibCBridge.call C.SetupDiClassGuidsFromNameExA(class_name, class_guid_list, class_guid_list_size, required_size, machine_name, reserved), "setupapi.dll"
     {% end %}
   end
 
   def setupDiClassGuidsFromNameExW(class_name : Win32cr::Foundation::PWSTR, class_guid_list : LibC::GUID*, class_guid_list_size : UInt32, required_size : UInt32*, machine_name : Win32cr::Foundation::PWSTR, reserved : Void*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetupDiClassGuidsFromNameExW(class_name, class_guid_list, class_guid_list_size, required_size, machine_name, reserved)
+    Win32cr::LibCBridge.call C.SetupDiClassGuidsFromNameExW(class_name, class_guid_list, class_guid_list_size, required_size, machine_name, reserved), "setupapi.dll"
     {% end %}
   end
 
   def setupDiGetHwProfileFriendlyNameA(hw_profile : UInt32, friendly_name : Win32cr::Foundation::PSTR, friendly_name_size : UInt32, required_size : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetupDiGetHwProfileFriendlyNameA(hw_profile, friendly_name, friendly_name_size, required_size)
+    Win32cr::LibCBridge.call C.SetupDiGetHwProfileFriendlyNameA(hw_profile, friendly_name, friendly_name_size, required_size), "setupapi.dll"
     {% end %}
   end
 
   def setupDiGetHwProfileFriendlyNameW(hw_profile : UInt32, friendly_name : Win32cr::Foundation::PWSTR, friendly_name_size : UInt32, required_size : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetupDiGetHwProfileFriendlyNameW(hw_profile, friendly_name, friendly_name_size, required_size)
+    Win32cr::LibCBridge.call C.SetupDiGetHwProfileFriendlyNameW(hw_profile, friendly_name, friendly_name_size, required_size), "setupapi.dll"
     {% end %}
   end
 
   def setupDiGetHwProfileFriendlyNameExA(hw_profile : UInt32, friendly_name : Win32cr::Foundation::PSTR, friendly_name_size : UInt32, required_size : UInt32*, machine_name : Win32cr::Foundation::PSTR, reserved : Void*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetupDiGetHwProfileFriendlyNameExA(hw_profile, friendly_name, friendly_name_size, required_size, machine_name, reserved)
+    Win32cr::LibCBridge.call C.SetupDiGetHwProfileFriendlyNameExA(hw_profile, friendly_name, friendly_name_size, required_size, machine_name, reserved), "setupapi.dll"
     {% end %}
   end
 
   def setupDiGetHwProfileFriendlyNameExW(hw_profile : UInt32, friendly_name : Win32cr::Foundation::PWSTR, friendly_name_size : UInt32, required_size : UInt32*, machine_name : Win32cr::Foundation::PWSTR, reserved : Void*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetupDiGetHwProfileFriendlyNameExW(hw_profile, friendly_name, friendly_name_size, required_size, machine_name, reserved)
+    Win32cr::LibCBridge.call C.SetupDiGetHwProfileFriendlyNameExW(hw_profile, friendly_name, friendly_name_size, required_size, machine_name, reserved), "setupapi.dll"
     {% end %}
   end
 
   def setupDiGetWizardPage(device_info_set : Win32cr::Devices::DeviceAndDriverInstallation::HDEVINFO, device_info_data : Win32cr::Devices::DeviceAndDriverInstallation::SP_DEVINFO_DATA*, install_wizard_data : Win32cr::Devices::DeviceAndDriverInstallation::SP_INSTALLWIZARD_DATA*, page_type : UInt32, flags : UInt32) : Win32cr::UI::Controls::HPROPSHEETPAGE
     {% if !flag?(:docs) %}
-    C.SetupDiGetWizardPage(device_info_set, device_info_data, install_wizard_data, page_type, flags)
+    Win32cr::LibCBridge.call C.SetupDiGetWizardPage(device_info_set, device_info_data, install_wizard_data, page_type, flags), "setupapi.dll"
     {% end %}
   end
 
   def setupDiGetSelectedDevice(device_info_set : Win32cr::Devices::DeviceAndDriverInstallation::HDEVINFO, device_info_data : Win32cr::Devices::DeviceAndDriverInstallation::SP_DEVINFO_DATA*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetupDiGetSelectedDevice(device_info_set, device_info_data)
+    Win32cr::LibCBridge.call C.SetupDiGetSelectedDevice(device_info_set, device_info_data), "setupapi.dll"
     {% end %}
   end
 
   def setupDiSetSelectedDevice(device_info_set : Win32cr::Devices::DeviceAndDriverInstallation::HDEVINFO, device_info_data : Win32cr::Devices::DeviceAndDriverInstallation::SP_DEVINFO_DATA*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetupDiSetSelectedDevice(device_info_set, device_info_data)
+    Win32cr::LibCBridge.call C.SetupDiSetSelectedDevice(device_info_set, device_info_data), "setupapi.dll"
     {% end %}
   end
 
   def setupDiGetActualModelsSectionA(context : Win32cr::Devices::DeviceAndDriverInstallation::INFCONTEXT*, alternate_platform_info : Win32cr::Devices::DeviceAndDriverInstallation::SP_ALTPLATFORM_INFO_V2*, inf_section_with_ext : Win32cr::Foundation::PSTR, inf_section_with_ext_size : UInt32, required_size : UInt32*, reserved : Void*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetupDiGetActualModelsSectionA(context, alternate_platform_info, inf_section_with_ext, inf_section_with_ext_size, required_size, reserved)
+    Win32cr::LibCBridge.call C.SetupDiGetActualModelsSectionA(context, alternate_platform_info, inf_section_with_ext, inf_section_with_ext_size, required_size, reserved), "setupapi.dll"
     {% end %}
   end
 
   def setupDiGetActualModelsSectionW(context : Win32cr::Devices::DeviceAndDriverInstallation::INFCONTEXT*, alternate_platform_info : Win32cr::Devices::DeviceAndDriverInstallation::SP_ALTPLATFORM_INFO_V2*, inf_section_with_ext : Win32cr::Foundation::PWSTR, inf_section_with_ext_size : UInt32, required_size : UInt32*, reserved : Void*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetupDiGetActualModelsSectionW(context, alternate_platform_info, inf_section_with_ext, inf_section_with_ext_size, required_size, reserved)
+    Win32cr::LibCBridge.call C.SetupDiGetActualModelsSectionW(context, alternate_platform_info, inf_section_with_ext, inf_section_with_ext_size, required_size, reserved), "setupapi.dll"
     {% end %}
   end
 
   def setupDiGetActualSectionToInstallA(inf_handle : Void*, inf_section_name : Win32cr::Foundation::PSTR, inf_section_with_ext : Win32cr::Foundation::PSTR, inf_section_with_ext_size : UInt32, required_size : UInt32*, extension : Win32cr::Foundation::PSTR*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetupDiGetActualSectionToInstallA(inf_handle, inf_section_name, inf_section_with_ext, inf_section_with_ext_size, required_size, extension)
+    Win32cr::LibCBridge.call C.SetupDiGetActualSectionToInstallA(inf_handle, inf_section_name, inf_section_with_ext, inf_section_with_ext_size, required_size, extension), "setupapi.dll"
     {% end %}
   end
 
   def setupDiGetActualSectionToInstallW(inf_handle : Void*, inf_section_name : Win32cr::Foundation::PWSTR, inf_section_with_ext : Win32cr::Foundation::PWSTR, inf_section_with_ext_size : UInt32, required_size : UInt32*, extension : Win32cr::Foundation::PWSTR*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetupDiGetActualSectionToInstallW(inf_handle, inf_section_name, inf_section_with_ext, inf_section_with_ext_size, required_size, extension)
+    Win32cr::LibCBridge.call C.SetupDiGetActualSectionToInstallW(inf_handle, inf_section_name, inf_section_with_ext, inf_section_with_ext_size, required_size, extension), "setupapi.dll"
     {% end %}
   end
 
   def setupDiGetActualSectionToInstallExA(inf_handle : Void*, inf_section_name : Win32cr::Foundation::PSTR, alternate_platform_info : Win32cr::Devices::DeviceAndDriverInstallation::SP_ALTPLATFORM_INFO_V2*, inf_section_with_ext : Win32cr::Foundation::PSTR, inf_section_with_ext_size : UInt32, required_size : UInt32*, extension : Win32cr::Foundation::PSTR*, reserved : Void*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetupDiGetActualSectionToInstallExA(inf_handle, inf_section_name, alternate_platform_info, inf_section_with_ext, inf_section_with_ext_size, required_size, extension, reserved)
+    Win32cr::LibCBridge.call C.SetupDiGetActualSectionToInstallExA(inf_handle, inf_section_name, alternate_platform_info, inf_section_with_ext, inf_section_with_ext_size, required_size, extension, reserved), "setupapi.dll"
     {% end %}
   end
 
   def setupDiGetActualSectionToInstallExW(inf_handle : Void*, inf_section_name : Win32cr::Foundation::PWSTR, alternate_platform_info : Win32cr::Devices::DeviceAndDriverInstallation::SP_ALTPLATFORM_INFO_V2*, inf_section_with_ext : Win32cr::Foundation::PWSTR, inf_section_with_ext_size : UInt32, required_size : UInt32*, extension : Win32cr::Foundation::PWSTR*, reserved : Void*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetupDiGetActualSectionToInstallExW(inf_handle, inf_section_name, alternate_platform_info, inf_section_with_ext, inf_section_with_ext_size, required_size, extension, reserved)
+    Win32cr::LibCBridge.call C.SetupDiGetActualSectionToInstallExW(inf_handle, inf_section_name, alternate_platform_info, inf_section_with_ext, inf_section_with_ext_size, required_size, extension, reserved), "setupapi.dll"
     {% end %}
   end
 
   def setupEnumInfSectionsA(inf_handle : Void*, index : UInt32, buffer : Win32cr::Foundation::PSTR, size : UInt32, size_needed : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetupEnumInfSectionsA(inf_handle, index, buffer, size, size_needed)
+    Win32cr::LibCBridge.call C.SetupEnumInfSectionsA(inf_handle, index, buffer, size, size_needed), "setupapi.dll"
     {% end %}
   end
 
   def setupEnumInfSectionsW(inf_handle : Void*, index : UInt32, buffer : Win32cr::Foundation::PWSTR, size : UInt32, size_needed : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetupEnumInfSectionsW(inf_handle, index, buffer, size, size_needed)
+    Win32cr::LibCBridge.call C.SetupEnumInfSectionsW(inf_handle, index, buffer, size, size_needed), "setupapi.dll"
     {% end %}
   end
 
   def setupVerifyInfFileA(inf_name : Win32cr::Foundation::PSTR, alt_platform_info : Win32cr::Devices::DeviceAndDriverInstallation::SP_ALTPLATFORM_INFO_V2*, inf_signer_info : Win32cr::Devices::DeviceAndDriverInstallation::SP_INF_SIGNER_INFO_V2_A*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetupVerifyInfFileA(inf_name, alt_platform_info, inf_signer_info)
+    Win32cr::LibCBridge.call C.SetupVerifyInfFileA(inf_name, alt_platform_info, inf_signer_info), "setupapi.dll"
     {% end %}
   end
 
   def setupVerifyInfFileW(inf_name : Win32cr::Foundation::PWSTR, alt_platform_info : Win32cr::Devices::DeviceAndDriverInstallation::SP_ALTPLATFORM_INFO_V2*, inf_signer_info : Win32cr::Devices::DeviceAndDriverInstallation::SP_INF_SIGNER_INFO_V2_W*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetupVerifyInfFileW(inf_name, alt_platform_info, inf_signer_info)
+    Win32cr::LibCBridge.call C.SetupVerifyInfFileW(inf_name, alt_platform_info, inf_signer_info), "setupapi.dll"
     {% end %}
   end
 
   def setupDiGetCustomDevicePropertyA(device_info_set : Win32cr::Devices::DeviceAndDriverInstallation::HDEVINFO, device_info_data : Win32cr::Devices::DeviceAndDriverInstallation::SP_DEVINFO_DATA*, custom_property_name : Win32cr::Foundation::PSTR, flags : UInt32, property_reg_data_type : UInt32*, property_buffer : UInt8*, property_buffer_size : UInt32, required_size : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetupDiGetCustomDevicePropertyA(device_info_set, device_info_data, custom_property_name, flags, property_reg_data_type, property_buffer, property_buffer_size, required_size)
+    Win32cr::LibCBridge.call C.SetupDiGetCustomDevicePropertyA(device_info_set, device_info_data, custom_property_name, flags, property_reg_data_type, property_buffer, property_buffer_size, required_size), "setupapi.dll"
     {% end %}
   end
 
   def setupDiGetCustomDevicePropertyW(device_info_set : Win32cr::Devices::DeviceAndDriverInstallation::HDEVINFO, device_info_data : Win32cr::Devices::DeviceAndDriverInstallation::SP_DEVINFO_DATA*, custom_property_name : Win32cr::Foundation::PWSTR, flags : UInt32, property_reg_data_type : UInt32*, property_buffer : UInt8*, property_buffer_size : UInt32, required_size : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetupDiGetCustomDevicePropertyW(device_info_set, device_info_data, custom_property_name, flags, property_reg_data_type, property_buffer, property_buffer_size, required_size)
+    Win32cr::LibCBridge.call C.SetupDiGetCustomDevicePropertyW(device_info_set, device_info_data, custom_property_name, flags, property_reg_data_type, property_buffer, property_buffer_size, required_size), "setupapi.dll"
     {% end %}
   end
 
   def setupConfigureWmiFromInfSectionA(inf_handle : Void*, section_name : Win32cr::Foundation::PSTR, flags : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetupConfigureWmiFromInfSectionA(inf_handle, section_name, flags)
+    Win32cr::LibCBridge.call C.SetupConfigureWmiFromInfSectionA(inf_handle, section_name, flags), "setupapi.dll"
     {% end %}
   end
 
   def setupConfigureWmiFromInfSectionW(inf_handle : Void*, section_name : Win32cr::Foundation::PWSTR, flags : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetupConfigureWmiFromInfSectionW(inf_handle, section_name, flags)
+    Win32cr::LibCBridge.call C.SetupConfigureWmiFromInfSectionW(inf_handle, section_name, flags), "setupapi.dll"
     {% end %}
   end
 
   def cMAddEmptyLogConf(plcLogConf : LibC::UIntPtrT*, dnDevInst : UInt32, priority : Win32cr::Data::HtmlHelp::PRIORITY, ulFlags : UInt32) : Win32cr::Devices::DeviceAndDriverInstallation::CONFIGRET
     {% if !flag?(:docs) %}
-    C.CM_Add_Empty_Log_Conf(plcLogConf, dnDevInst, priority, ulFlags)
+    Win32cr::LibCBridge.call C.CM_Add_Empty_Log_Conf(plcLogConf, dnDevInst, priority, ulFlags), "cfgmgr32.dll"
     {% end %}
   end
 
   def cMAddEmptyLogConfEx(plcLogConf : LibC::UIntPtrT*, dnDevInst : UInt32, priority : Win32cr::Data::HtmlHelp::PRIORITY, ulFlags : UInt32, hMachine : LibC::IntPtrT) : Win32cr::Devices::DeviceAndDriverInstallation::CONFIGRET
     {% if !flag?(:docs) %}
-    C.CM_Add_Empty_Log_Conf_Ex(plcLogConf, dnDevInst, priority, ulFlags, hMachine)
+    Win32cr::LibCBridge.call C.CM_Add_Empty_Log_Conf_Ex(plcLogConf, dnDevInst, priority, ulFlags, hMachine), "cfgmgr32.dll"
     {% end %}
   end
 
   def cMAddIDA(dnDevInst : UInt32, pszID : Win32cr::Foundation::PSTR, ulFlags : UInt32) : Win32cr::Devices::DeviceAndDriverInstallation::CONFIGRET
     {% if !flag?(:docs) %}
-    C.CM_Add_IDA(dnDevInst, pszID, ulFlags)
+    Win32cr::LibCBridge.call C.CM_Add_IDA(dnDevInst, pszID, ulFlags), "cfgmgr32.dll"
     {% end %}
   end
 
   def cMAddIDW(dnDevInst : UInt32, pszID : Win32cr::Foundation::PWSTR, ulFlags : UInt32) : Win32cr::Devices::DeviceAndDriverInstallation::CONFIGRET
     {% if !flag?(:docs) %}
-    C.CM_Add_IDW(dnDevInst, pszID, ulFlags)
+    Win32cr::LibCBridge.call C.CM_Add_IDW(dnDevInst, pszID, ulFlags), "cfgmgr32.dll"
     {% end %}
   end
 
   def cMAddIDExA(dnDevInst : UInt32, pszID : Win32cr::Foundation::PSTR, ulFlags : UInt32, hMachine : LibC::IntPtrT) : Win32cr::Devices::DeviceAndDriverInstallation::CONFIGRET
     {% if !flag?(:docs) %}
-    C.CM_Add_ID_ExA(dnDevInst, pszID, ulFlags, hMachine)
+    Win32cr::LibCBridge.call C.CM_Add_ID_ExA(dnDevInst, pszID, ulFlags, hMachine), "cfgmgr32.dll"
     {% end %}
   end
 
   def cMAddIDExW(dnDevInst : UInt32, pszID : Win32cr::Foundation::PWSTR, ulFlags : UInt32, hMachine : LibC::IntPtrT) : Win32cr::Devices::DeviceAndDriverInstallation::CONFIGRET
     {% if !flag?(:docs) %}
-    C.CM_Add_ID_ExW(dnDevInst, pszID, ulFlags, hMachine)
+    Win32cr::LibCBridge.call C.CM_Add_ID_ExW(dnDevInst, pszID, ulFlags, hMachine), "cfgmgr32.dll"
     {% end %}
   end
 
   def cMAddRange(ullStartValue : UInt64, ullEndValue : UInt64, rlh : LibC::UIntPtrT, ulFlags : UInt32) : Win32cr::Devices::DeviceAndDriverInstallation::CONFIGRET
     {% if !flag?(:docs) %}
-    C.CM_Add_Range(ullStartValue, ullEndValue, rlh, ulFlags)
+    Win32cr::LibCBridge.call C.CM_Add_Range(ullStartValue, ullEndValue, rlh, ulFlags), "cfgmgr32.dll"
     {% end %}
   end
 
   def cMAddResDes(prdResDes : LibC::UIntPtrT*, lcLogConf : LibC::UIntPtrT, resource_id : UInt32, resource_data : Void*, resource_len : UInt32, ulFlags : UInt32) : Win32cr::Devices::DeviceAndDriverInstallation::CONFIGRET
     {% if !flag?(:docs) %}
-    C.CM_Add_Res_Des(prdResDes, lcLogConf, resource_id, resource_data, resource_len, ulFlags)
+    Win32cr::LibCBridge.call C.CM_Add_Res_Des(prdResDes, lcLogConf, resource_id, resource_data, resource_len, ulFlags), "cfgmgr32.dll"
     {% end %}
   end
 
   def cMAddResDesEx(prdResDes : LibC::UIntPtrT*, lcLogConf : LibC::UIntPtrT, resource_id : UInt32, resource_data : Void*, resource_len : UInt32, ulFlags : UInt32, hMachine : LibC::IntPtrT) : Win32cr::Devices::DeviceAndDriverInstallation::CONFIGRET
     {% if !flag?(:docs) %}
-    C.CM_Add_Res_Des_Ex(prdResDes, lcLogConf, resource_id, resource_data, resource_len, ulFlags, hMachine)
+    Win32cr::LibCBridge.call C.CM_Add_Res_Des_Ex(prdResDes, lcLogConf, resource_id, resource_data, resource_len, ulFlags, hMachine), "cfgmgr32.dll"
     {% end %}
   end
 
   def cMConnectMachineA(unc_server_name : Win32cr::Foundation::PSTR, phMachine : LibC::IntPtrT*) : Win32cr::Devices::DeviceAndDriverInstallation::CONFIGRET
     {% if !flag?(:docs) %}
-    C.CM_Connect_MachineA(unc_server_name, phMachine)
+    Win32cr::LibCBridge.call C.CM_Connect_MachineA(unc_server_name, phMachine), "cfgmgr32.dll"
     {% end %}
   end
 
   def cMConnectMachineW(unc_server_name : Win32cr::Foundation::PWSTR, phMachine : LibC::IntPtrT*) : Win32cr::Devices::DeviceAndDriverInstallation::CONFIGRET
     {% if !flag?(:docs) %}
-    C.CM_Connect_MachineW(unc_server_name, phMachine)
+    Win32cr::LibCBridge.call C.CM_Connect_MachineW(unc_server_name, phMachine), "cfgmgr32.dll"
     {% end %}
   end
 
   def cMCreateDevNodeA(pdnDevInst : UInt32*, pDeviceID : Win32cr::Foundation::PSTR, dnParent : UInt32, ulFlags : UInt32) : Win32cr::Devices::DeviceAndDriverInstallation::CONFIGRET
     {% if !flag?(:docs) %}
-    C.CM_Create_DevNodeA(pdnDevInst, pDeviceID, dnParent, ulFlags)
+    Win32cr::LibCBridge.call C.CM_Create_DevNodeA(pdnDevInst, pDeviceID, dnParent, ulFlags), "cfgmgr32.dll"
     {% end %}
   end
 
   def cMCreateDevNodeW(pdnDevInst : UInt32*, pDeviceID : Win32cr::Foundation::PWSTR, dnParent : UInt32, ulFlags : UInt32) : Win32cr::Devices::DeviceAndDriverInstallation::CONFIGRET
     {% if !flag?(:docs) %}
-    C.CM_Create_DevNodeW(pdnDevInst, pDeviceID, dnParent, ulFlags)
+    Win32cr::LibCBridge.call C.CM_Create_DevNodeW(pdnDevInst, pDeviceID, dnParent, ulFlags), "cfgmgr32.dll"
     {% end %}
   end
 
   def cMCreateDevNodeExA(pdnDevInst : UInt32*, pDeviceID : Win32cr::Foundation::PSTR, dnParent : UInt32, ulFlags : UInt32, hMachine : LibC::IntPtrT) : Win32cr::Devices::DeviceAndDriverInstallation::CONFIGRET
     {% if !flag?(:docs) %}
-    C.CM_Create_DevNode_ExA(pdnDevInst, pDeviceID, dnParent, ulFlags, hMachine)
+    Win32cr::LibCBridge.call C.CM_Create_DevNode_ExA(pdnDevInst, pDeviceID, dnParent, ulFlags, hMachine), "cfgmgr32.dll"
     {% end %}
   end
 
   def cMCreateDevNodeExW(pdnDevInst : UInt32*, pDeviceID : Win32cr::Foundation::PWSTR, dnParent : UInt32, ulFlags : UInt32, hMachine : LibC::IntPtrT) : Win32cr::Devices::DeviceAndDriverInstallation::CONFIGRET
     {% if !flag?(:docs) %}
-    C.CM_Create_DevNode_ExW(pdnDevInst, pDeviceID, dnParent, ulFlags, hMachine)
+    Win32cr::LibCBridge.call C.CM_Create_DevNode_ExW(pdnDevInst, pDeviceID, dnParent, ulFlags, hMachine), "cfgmgr32.dll"
     {% end %}
   end
 
   def cMCreateRangeList(prlh : LibC::UIntPtrT*, ulFlags : UInt32) : Win32cr::Devices::DeviceAndDriverInstallation::CONFIGRET
     {% if !flag?(:docs) %}
-    C.CM_Create_Range_List(prlh, ulFlags)
+    Win32cr::LibCBridge.call C.CM_Create_Range_List(prlh, ulFlags), "cfgmgr32.dll"
     {% end %}
   end
 
   def cMDeleteClassKey(class_guid : LibC::GUID*, ulFlags : UInt32) : Win32cr::Devices::DeviceAndDriverInstallation::CONFIGRET
     {% if !flag?(:docs) %}
-    C.CM_Delete_Class_Key(class_guid, ulFlags)
+    Win32cr::LibCBridge.call C.CM_Delete_Class_Key(class_guid, ulFlags), "cfgmgr32.dll"
     {% end %}
   end
 
   def cMDeleteClassKeyEx(class_guid : LibC::GUID*, ulFlags : UInt32, hMachine : LibC::IntPtrT) : Win32cr::Devices::DeviceAndDriverInstallation::CONFIGRET
     {% if !flag?(:docs) %}
-    C.CM_Delete_Class_Key_Ex(class_guid, ulFlags, hMachine)
+    Win32cr::LibCBridge.call C.CM_Delete_Class_Key_Ex(class_guid, ulFlags, hMachine), "cfgmgr32.dll"
     {% end %}
   end
 
   def cMDeleteDevNodeKey(dnDevNode : UInt32, ulHardwareProfile : UInt32, ulFlags : UInt32) : Win32cr::Devices::DeviceAndDriverInstallation::CONFIGRET
     {% if !flag?(:docs) %}
-    C.CM_Delete_DevNode_Key(dnDevNode, ulHardwareProfile, ulFlags)
+    Win32cr::LibCBridge.call C.CM_Delete_DevNode_Key(dnDevNode, ulHardwareProfile, ulFlags), "cfgmgr32.dll"
     {% end %}
   end
 
   def cMDeleteDevNodeKeyEx(dnDevNode : UInt32, ulHardwareProfile : UInt32, ulFlags : UInt32, hMachine : LibC::IntPtrT) : Win32cr::Devices::DeviceAndDriverInstallation::CONFIGRET
     {% if !flag?(:docs) %}
-    C.CM_Delete_DevNode_Key_Ex(dnDevNode, ulHardwareProfile, ulFlags, hMachine)
+    Win32cr::LibCBridge.call C.CM_Delete_DevNode_Key_Ex(dnDevNode, ulHardwareProfile, ulFlags, hMachine), "cfgmgr32.dll"
     {% end %}
   end
 
   def cMDeleteRange(ullStartValue : UInt64, ullEndValue : UInt64, rlh : LibC::UIntPtrT, ulFlags : UInt32) : Win32cr::Devices::DeviceAndDriverInstallation::CONFIGRET
     {% if !flag?(:docs) %}
-    C.CM_Delete_Range(ullStartValue, ullEndValue, rlh, ulFlags)
+    Win32cr::LibCBridge.call C.CM_Delete_Range(ullStartValue, ullEndValue, rlh, ulFlags), "cfgmgr32.dll"
     {% end %}
   end
 
   def cMDetectResourceConflict(dnDevInst : UInt32, resource_id : UInt32, resource_data : Void*, resource_len : UInt32, pbConflictDetected : Win32cr::Foundation::BOOL*, ulFlags : UInt32) : Win32cr::Devices::DeviceAndDriverInstallation::CONFIGRET
     {% if !flag?(:docs) %}
-    C.CM_Detect_Resource_Conflict(dnDevInst, resource_id, resource_data, resource_len, pbConflictDetected, ulFlags)
+    Win32cr::LibCBridge.call C.CM_Detect_Resource_Conflict(dnDevInst, resource_id, resource_data, resource_len, pbConflictDetected, ulFlags), "cfgmgr32.dll"
     {% end %}
   end
 
   def cMDetectResourceConflictEx(dnDevInst : UInt32, resource_id : UInt32, resource_data : Void*, resource_len : UInt32, pbConflictDetected : Win32cr::Foundation::BOOL*, ulFlags : UInt32, hMachine : LibC::IntPtrT) : Win32cr::Devices::DeviceAndDriverInstallation::CONFIGRET
     {% if !flag?(:docs) %}
-    C.CM_Detect_Resource_Conflict_Ex(dnDevInst, resource_id, resource_data, resource_len, pbConflictDetected, ulFlags, hMachine)
+    Win32cr::LibCBridge.call C.CM_Detect_Resource_Conflict_Ex(dnDevInst, resource_id, resource_data, resource_len, pbConflictDetected, ulFlags, hMachine), "cfgmgr32.dll"
     {% end %}
   end
 
   def cMDisableDevNode(dnDevInst : UInt32, ulFlags : UInt32) : Win32cr::Devices::DeviceAndDriverInstallation::CONFIGRET
     {% if !flag?(:docs) %}
-    C.CM_Disable_DevNode(dnDevInst, ulFlags)
+    Win32cr::LibCBridge.call C.CM_Disable_DevNode(dnDevInst, ulFlags), "cfgmgr32.dll"
     {% end %}
   end
 
   def cMDisableDevNodeEx(dnDevInst : UInt32, ulFlags : UInt32, hMachine : LibC::IntPtrT) : Win32cr::Devices::DeviceAndDriverInstallation::CONFIGRET
     {% if !flag?(:docs) %}
-    C.CM_Disable_DevNode_Ex(dnDevInst, ulFlags, hMachine)
+    Win32cr::LibCBridge.call C.CM_Disable_DevNode_Ex(dnDevInst, ulFlags, hMachine), "cfgmgr32.dll"
     {% end %}
   end
 
   def cMDisconnectMachine(hMachine : LibC::IntPtrT) : Win32cr::Devices::DeviceAndDriverInstallation::CONFIGRET
     {% if !flag?(:docs) %}
-    C.CM_Disconnect_Machine(hMachine)
+    Win32cr::LibCBridge.call C.CM_Disconnect_Machine(hMachine), "cfgmgr32.dll"
     {% end %}
   end
 
   def cMDupRangeList(rlhOld : LibC::UIntPtrT, rlhNew : LibC::UIntPtrT, ulFlags : UInt32) : Win32cr::Devices::DeviceAndDriverInstallation::CONFIGRET
     {% if !flag?(:docs) %}
-    C.CM_Dup_Range_List(rlhOld, rlhNew, ulFlags)
+    Win32cr::LibCBridge.call C.CM_Dup_Range_List(rlhOld, rlhNew, ulFlags), "cfgmgr32.dll"
     {% end %}
   end
 
   def cMEnableDevNode(dnDevInst : UInt32, ulFlags : UInt32) : Win32cr::Devices::DeviceAndDriverInstallation::CONFIGRET
     {% if !flag?(:docs) %}
-    C.CM_Enable_DevNode(dnDevInst, ulFlags)
+    Win32cr::LibCBridge.call C.CM_Enable_DevNode(dnDevInst, ulFlags), "cfgmgr32.dll"
     {% end %}
   end
 
   def cMEnableDevNodeEx(dnDevInst : UInt32, ulFlags : UInt32, hMachine : LibC::IntPtrT) : Win32cr::Devices::DeviceAndDriverInstallation::CONFIGRET
     {% if !flag?(:docs) %}
-    C.CM_Enable_DevNode_Ex(dnDevInst, ulFlags, hMachine)
+    Win32cr::LibCBridge.call C.CM_Enable_DevNode_Ex(dnDevInst, ulFlags, hMachine), "cfgmgr32.dll"
     {% end %}
   end
 
   def cMEnumerateClasses(ulClassIndex : UInt32, class_guid : LibC::GUID*, ulFlags : Win32cr::Devices::DeviceAndDriverInstallation::CM_ENUMERATE_FLAGS) : Win32cr::Devices::DeviceAndDriverInstallation::CONFIGRET
     {% if !flag?(:docs) %}
-    C.CM_Enumerate_Classes(ulClassIndex, class_guid, ulFlags)
+    Win32cr::LibCBridge.call C.CM_Enumerate_Classes(ulClassIndex, class_guid, ulFlags), "cfgmgr32.dll"
     {% end %}
   end
 
   def cMEnumerateClassesEx(ulClassIndex : UInt32, class_guid : LibC::GUID*, ulFlags : Win32cr::Devices::DeviceAndDriverInstallation::CM_ENUMERATE_FLAGS, hMachine : LibC::IntPtrT) : Win32cr::Devices::DeviceAndDriverInstallation::CONFIGRET
     {% if !flag?(:docs) %}
-    C.CM_Enumerate_Classes_Ex(ulClassIndex, class_guid, ulFlags, hMachine)
+    Win32cr::LibCBridge.call C.CM_Enumerate_Classes_Ex(ulClassIndex, class_guid, ulFlags, hMachine), "cfgmgr32.dll"
     {% end %}
   end
 
   def cMEnumerateEnumeratorsA(ulEnumIndex : UInt32, buffer : Win32cr::Foundation::PSTR, pulLength : UInt32*, ulFlags : UInt32) : Win32cr::Devices::DeviceAndDriverInstallation::CONFIGRET
     {% if !flag?(:docs) %}
-    C.CM_Enumerate_EnumeratorsA(ulEnumIndex, buffer, pulLength, ulFlags)
+    Win32cr::LibCBridge.call C.CM_Enumerate_EnumeratorsA(ulEnumIndex, buffer, pulLength, ulFlags), "cfgmgr32.dll"
     {% end %}
   end
 
   def cMEnumerateEnumeratorsW(ulEnumIndex : UInt32, buffer : Win32cr::Foundation::PWSTR, pulLength : UInt32*, ulFlags : UInt32) : Win32cr::Devices::DeviceAndDriverInstallation::CONFIGRET
     {% if !flag?(:docs) %}
-    C.CM_Enumerate_EnumeratorsW(ulEnumIndex, buffer, pulLength, ulFlags)
+    Win32cr::LibCBridge.call C.CM_Enumerate_EnumeratorsW(ulEnumIndex, buffer, pulLength, ulFlags), "cfgmgr32.dll"
     {% end %}
   end
 
   def cMEnumerateEnumeratorsExA(ulEnumIndex : UInt32, buffer : Win32cr::Foundation::PSTR, pulLength : UInt32*, ulFlags : UInt32, hMachine : LibC::IntPtrT) : Win32cr::Devices::DeviceAndDriverInstallation::CONFIGRET
     {% if !flag?(:docs) %}
-    C.CM_Enumerate_Enumerators_ExA(ulEnumIndex, buffer, pulLength, ulFlags, hMachine)
+    Win32cr::LibCBridge.call C.CM_Enumerate_Enumerators_ExA(ulEnumIndex, buffer, pulLength, ulFlags, hMachine), "cfgmgr32.dll"
     {% end %}
   end
 
   def cMEnumerateEnumeratorsExW(ulEnumIndex : UInt32, buffer : Win32cr::Foundation::PWSTR, pulLength : UInt32*, ulFlags : UInt32, hMachine : LibC::IntPtrT) : Win32cr::Devices::DeviceAndDriverInstallation::CONFIGRET
     {% if !flag?(:docs) %}
-    C.CM_Enumerate_Enumerators_ExW(ulEnumIndex, buffer, pulLength, ulFlags, hMachine)
+    Win32cr::LibCBridge.call C.CM_Enumerate_Enumerators_ExW(ulEnumIndex, buffer, pulLength, ulFlags, hMachine), "cfgmgr32.dll"
     {% end %}
   end
 
   def cMFindRange(pullStart : UInt64*, ullStart : UInt64, ulLength : UInt32, ullAlignment : UInt64, ullEnd : UInt64, rlh : LibC::UIntPtrT, ulFlags : UInt32) : Win32cr::Devices::DeviceAndDriverInstallation::CONFIGRET
     {% if !flag?(:docs) %}
-    C.CM_Find_Range(pullStart, ullStart, ulLength, ullAlignment, ullEnd, rlh, ulFlags)
+    Win32cr::LibCBridge.call C.CM_Find_Range(pullStart, ullStart, ulLength, ullAlignment, ullEnd, rlh, ulFlags), "cfgmgr32.dll"
     {% end %}
   end
 
   def cMFirstRange(rlh : LibC::UIntPtrT, pullStart : UInt64*, pullEnd : UInt64*, preElement : LibC::UIntPtrT*, ulFlags : UInt32) : Win32cr::Devices::DeviceAndDriverInstallation::CONFIGRET
     {% if !flag?(:docs) %}
-    C.CM_First_Range(rlh, pullStart, pullEnd, preElement, ulFlags)
+    Win32cr::LibCBridge.call C.CM_First_Range(rlh, pullStart, pullEnd, preElement, ulFlags), "cfgmgr32.dll"
     {% end %}
   end
 
   def cMFreeLogConf(lcLogConfToBeFreed : LibC::UIntPtrT, ulFlags : UInt32) : Win32cr::Devices::DeviceAndDriverInstallation::CONFIGRET
     {% if !flag?(:docs) %}
-    C.CM_Free_Log_Conf(lcLogConfToBeFreed, ulFlags)
+    Win32cr::LibCBridge.call C.CM_Free_Log_Conf(lcLogConfToBeFreed, ulFlags), "cfgmgr32.dll"
     {% end %}
   end
 
   def cMFreeLogConfEx(lcLogConfToBeFreed : LibC::UIntPtrT, ulFlags : UInt32, hMachine : LibC::IntPtrT) : Win32cr::Devices::DeviceAndDriverInstallation::CONFIGRET
     {% if !flag?(:docs) %}
-    C.CM_Free_Log_Conf_Ex(lcLogConfToBeFreed, ulFlags, hMachine)
+    Win32cr::LibCBridge.call C.CM_Free_Log_Conf_Ex(lcLogConfToBeFreed, ulFlags, hMachine), "cfgmgr32.dll"
     {% end %}
   end
 
   def cMFreeLogConfHandle(lcLogConf : LibC::UIntPtrT) : Win32cr::Devices::DeviceAndDriverInstallation::CONFIGRET
     {% if !flag?(:docs) %}
-    C.CM_Free_Log_Conf_Handle(lcLogConf)
+    Win32cr::LibCBridge.call C.CM_Free_Log_Conf_Handle(lcLogConf), "cfgmgr32.dll"
     {% end %}
   end
 
   def cMFreeRangeList(rlh : LibC::UIntPtrT, ulFlags : UInt32) : Win32cr::Devices::DeviceAndDriverInstallation::CONFIGRET
     {% if !flag?(:docs) %}
-    C.CM_Free_Range_List(rlh, ulFlags)
+    Win32cr::LibCBridge.call C.CM_Free_Range_List(rlh, ulFlags), "cfgmgr32.dll"
     {% end %}
   end
 
   def cMFreeResDes(prdResDes : LibC::UIntPtrT*, rdResDes : LibC::UIntPtrT, ulFlags : UInt32) : Win32cr::Devices::DeviceAndDriverInstallation::CONFIGRET
     {% if !flag?(:docs) %}
-    C.CM_Free_Res_Des(prdResDes, rdResDes, ulFlags)
+    Win32cr::LibCBridge.call C.CM_Free_Res_Des(prdResDes, rdResDes, ulFlags), "cfgmgr32.dll"
     {% end %}
   end
 
   def cMFreeResDesEx(prdResDes : LibC::UIntPtrT*, rdResDes : LibC::UIntPtrT, ulFlags : UInt32, hMachine : LibC::IntPtrT) : Win32cr::Devices::DeviceAndDriverInstallation::CONFIGRET
     {% if !flag?(:docs) %}
-    C.CM_Free_Res_Des_Ex(prdResDes, rdResDes, ulFlags, hMachine)
+    Win32cr::LibCBridge.call C.CM_Free_Res_Des_Ex(prdResDes, rdResDes, ulFlags, hMachine), "cfgmgr32.dll"
     {% end %}
   end
 
   def cMFreeResDesHandle(rdResDes : LibC::UIntPtrT) : Win32cr::Devices::DeviceAndDriverInstallation::CONFIGRET
     {% if !flag?(:docs) %}
-    C.CM_Free_Res_Des_Handle(rdResDes)
+    Win32cr::LibCBridge.call C.CM_Free_Res_Des_Handle(rdResDes), "cfgmgr32.dll"
     {% end %}
   end
 
   def cMGetChild(pdnDevInst : UInt32*, dnDevInst : UInt32, ulFlags : UInt32) : Win32cr::Devices::DeviceAndDriverInstallation::CONFIGRET
     {% if !flag?(:docs) %}
-    C.CM_Get_Child(pdnDevInst, dnDevInst, ulFlags)
+    Win32cr::LibCBridge.call C.CM_Get_Child(pdnDevInst, dnDevInst, ulFlags), "cfgmgr32.dll"
     {% end %}
   end
 
   def cMGetChildEx(pdnDevInst : UInt32*, dnDevInst : UInt32, ulFlags : UInt32, hMachine : LibC::IntPtrT) : Win32cr::Devices::DeviceAndDriverInstallation::CONFIGRET
     {% if !flag?(:docs) %}
-    C.CM_Get_Child_Ex(pdnDevInst, dnDevInst, ulFlags, hMachine)
+    Win32cr::LibCBridge.call C.CM_Get_Child_Ex(pdnDevInst, dnDevInst, ulFlags, hMachine), "cfgmgr32.dll"
     {% end %}
   end
 
   def cMGetClassNameA(class_guid : LibC::GUID*, buffer : Win32cr::Foundation::PSTR, pulLength : UInt32*, ulFlags : UInt32) : Win32cr::Devices::DeviceAndDriverInstallation::CONFIGRET
     {% if !flag?(:docs) %}
-    C.CM_Get_Class_NameA(class_guid, buffer, pulLength, ulFlags)
+    Win32cr::LibCBridge.call C.CM_Get_Class_NameA(class_guid, buffer, pulLength, ulFlags), "cfgmgr32.dll"
     {% end %}
   end
 
   def cMGetClassNameW(class_guid : LibC::GUID*, buffer : Win32cr::Foundation::PWSTR, pulLength : UInt32*, ulFlags : UInt32) : Win32cr::Devices::DeviceAndDriverInstallation::CONFIGRET
     {% if !flag?(:docs) %}
-    C.CM_Get_Class_NameW(class_guid, buffer, pulLength, ulFlags)
+    Win32cr::LibCBridge.call C.CM_Get_Class_NameW(class_guid, buffer, pulLength, ulFlags), "cfgmgr32.dll"
     {% end %}
   end
 
   def cMGetClassNameExA(class_guid : LibC::GUID*, buffer : Win32cr::Foundation::PSTR, pulLength : UInt32*, ulFlags : UInt32, hMachine : LibC::IntPtrT) : Win32cr::Devices::DeviceAndDriverInstallation::CONFIGRET
     {% if !flag?(:docs) %}
-    C.CM_Get_Class_Name_ExA(class_guid, buffer, pulLength, ulFlags, hMachine)
+    Win32cr::LibCBridge.call C.CM_Get_Class_Name_ExA(class_guid, buffer, pulLength, ulFlags, hMachine), "cfgmgr32.dll"
     {% end %}
   end
 
   def cMGetClassNameExW(class_guid : LibC::GUID*, buffer : Win32cr::Foundation::PWSTR, pulLength : UInt32*, ulFlags : UInt32, hMachine : LibC::IntPtrT) : Win32cr::Devices::DeviceAndDriverInstallation::CONFIGRET
     {% if !flag?(:docs) %}
-    C.CM_Get_Class_Name_ExW(class_guid, buffer, pulLength, ulFlags, hMachine)
+    Win32cr::LibCBridge.call C.CM_Get_Class_Name_ExW(class_guid, buffer, pulLength, ulFlags, hMachine), "cfgmgr32.dll"
     {% end %}
   end
 
   def cMGetClassKeyNameA(class_guid : LibC::GUID*, pszKeyName : Win32cr::Foundation::PSTR, pulLength : UInt32*, ulFlags : UInt32) : Win32cr::Devices::DeviceAndDriverInstallation::CONFIGRET
     {% if !flag?(:docs) %}
-    C.CM_Get_Class_Key_NameA(class_guid, pszKeyName, pulLength, ulFlags)
+    Win32cr::LibCBridge.call C.CM_Get_Class_Key_NameA(class_guid, pszKeyName, pulLength, ulFlags), "cfgmgr32.dll"
     {% end %}
   end
 
   def cMGetClassKeyNameW(class_guid : LibC::GUID*, pszKeyName : Win32cr::Foundation::PWSTR, pulLength : UInt32*, ulFlags : UInt32) : Win32cr::Devices::DeviceAndDriverInstallation::CONFIGRET
     {% if !flag?(:docs) %}
-    C.CM_Get_Class_Key_NameW(class_guid, pszKeyName, pulLength, ulFlags)
+    Win32cr::LibCBridge.call C.CM_Get_Class_Key_NameW(class_guid, pszKeyName, pulLength, ulFlags), "cfgmgr32.dll"
     {% end %}
   end
 
   def cMGetClassKeyNameExA(class_guid : LibC::GUID*, pszKeyName : Win32cr::Foundation::PSTR, pulLength : UInt32*, ulFlags : UInt32, hMachine : LibC::IntPtrT) : Win32cr::Devices::DeviceAndDriverInstallation::CONFIGRET
     {% if !flag?(:docs) %}
-    C.CM_Get_Class_Key_Name_ExA(class_guid, pszKeyName, pulLength, ulFlags, hMachine)
+    Win32cr::LibCBridge.call C.CM_Get_Class_Key_Name_ExA(class_guid, pszKeyName, pulLength, ulFlags, hMachine), "cfgmgr32.dll"
     {% end %}
   end
 
   def cMGetClassKeyNameExW(class_guid : LibC::GUID*, pszKeyName : Win32cr::Foundation::PWSTR, pulLength : UInt32*, ulFlags : UInt32, hMachine : LibC::IntPtrT) : Win32cr::Devices::DeviceAndDriverInstallation::CONFIGRET
     {% if !flag?(:docs) %}
-    C.CM_Get_Class_Key_Name_ExW(class_guid, pszKeyName, pulLength, ulFlags, hMachine)
+    Win32cr::LibCBridge.call C.CM_Get_Class_Key_Name_ExW(class_guid, pszKeyName, pulLength, ulFlags, hMachine), "cfgmgr32.dll"
     {% end %}
   end
 
   def cMGetDepth(pulDepth : UInt32*, dnDevInst : UInt32, ulFlags : UInt32) : Win32cr::Devices::DeviceAndDriverInstallation::CONFIGRET
     {% if !flag?(:docs) %}
-    C.CM_Get_Depth(pulDepth, dnDevInst, ulFlags)
+    Win32cr::LibCBridge.call C.CM_Get_Depth(pulDepth, dnDevInst, ulFlags), "cfgmgr32.dll"
     {% end %}
   end
 
   def cMGetDepthEx(pulDepth : UInt32*, dnDevInst : UInt32, ulFlags : UInt32, hMachine : LibC::IntPtrT) : Win32cr::Devices::DeviceAndDriverInstallation::CONFIGRET
     {% if !flag?(:docs) %}
-    C.CM_Get_Depth_Ex(pulDepth, dnDevInst, ulFlags, hMachine)
+    Win32cr::LibCBridge.call C.CM_Get_Depth_Ex(pulDepth, dnDevInst, ulFlags, hMachine), "cfgmgr32.dll"
     {% end %}
   end
 
   def cMGetDeviceIDA(dnDevInst : UInt32, buffer : Win32cr::Foundation::PSTR, buffer_len : UInt32, ulFlags : UInt32) : Win32cr::Devices::DeviceAndDriverInstallation::CONFIGRET
     {% if !flag?(:docs) %}
-    C.CM_Get_Device_IDA(dnDevInst, buffer, buffer_len, ulFlags)
+    Win32cr::LibCBridge.call C.CM_Get_Device_IDA(dnDevInst, buffer, buffer_len, ulFlags), "cfgmgr32.dll"
     {% end %}
   end
 
   def cMGetDeviceIDW(dnDevInst : UInt32, buffer : Win32cr::Foundation::PWSTR, buffer_len : UInt32, ulFlags : UInt32) : Win32cr::Devices::DeviceAndDriverInstallation::CONFIGRET
     {% if !flag?(:docs) %}
-    C.CM_Get_Device_IDW(dnDevInst, buffer, buffer_len, ulFlags)
+    Win32cr::LibCBridge.call C.CM_Get_Device_IDW(dnDevInst, buffer, buffer_len, ulFlags), "cfgmgr32.dll"
     {% end %}
   end
 
   def cMGetDeviceIDExA(dnDevInst : UInt32, buffer : Win32cr::Foundation::PSTR, buffer_len : UInt32, ulFlags : UInt32, hMachine : LibC::IntPtrT) : Win32cr::Devices::DeviceAndDriverInstallation::CONFIGRET
     {% if !flag?(:docs) %}
-    C.CM_Get_Device_ID_ExA(dnDevInst, buffer, buffer_len, ulFlags, hMachine)
+    Win32cr::LibCBridge.call C.CM_Get_Device_ID_ExA(dnDevInst, buffer, buffer_len, ulFlags, hMachine), "cfgmgr32.dll"
     {% end %}
   end
 
   def cMGetDeviceIDExW(dnDevInst : UInt32, buffer : Win32cr::Foundation::PWSTR, buffer_len : UInt32, ulFlags : UInt32, hMachine : LibC::IntPtrT) : Win32cr::Devices::DeviceAndDriverInstallation::CONFIGRET
     {% if !flag?(:docs) %}
-    C.CM_Get_Device_ID_ExW(dnDevInst, buffer, buffer_len, ulFlags, hMachine)
+    Win32cr::LibCBridge.call C.CM_Get_Device_ID_ExW(dnDevInst, buffer, buffer_len, ulFlags, hMachine), "cfgmgr32.dll"
     {% end %}
   end
 
   def cMGetDeviceIDListA(pszFilter : Win32cr::Foundation::PSTR, buffer : Win32cr::Foundation::PSTR, buffer_len : UInt32, ulFlags : UInt32) : Win32cr::Devices::DeviceAndDriverInstallation::CONFIGRET
     {% if !flag?(:docs) %}
-    C.CM_Get_Device_ID_ListA(pszFilter, buffer, buffer_len, ulFlags)
+    Win32cr::LibCBridge.call C.CM_Get_Device_ID_ListA(pszFilter, buffer, buffer_len, ulFlags), "cfgmgr32.dll"
     {% end %}
   end
 
   def cMGetDeviceIDListW(pszFilter : Win32cr::Foundation::PWSTR, buffer : Win32cr::Foundation::PWSTR, buffer_len : UInt32, ulFlags : UInt32) : Win32cr::Devices::DeviceAndDriverInstallation::CONFIGRET
     {% if !flag?(:docs) %}
-    C.CM_Get_Device_ID_ListW(pszFilter, buffer, buffer_len, ulFlags)
+    Win32cr::LibCBridge.call C.CM_Get_Device_ID_ListW(pszFilter, buffer, buffer_len, ulFlags), "cfgmgr32.dll"
     {% end %}
   end
 
   def cMGetDeviceIDListExA(pszFilter : Win32cr::Foundation::PSTR, buffer : Win32cr::Foundation::PSTR, buffer_len : UInt32, ulFlags : UInt32, hMachine : LibC::IntPtrT) : Win32cr::Devices::DeviceAndDriverInstallation::CONFIGRET
     {% if !flag?(:docs) %}
-    C.CM_Get_Device_ID_List_ExA(pszFilter, buffer, buffer_len, ulFlags, hMachine)
+    Win32cr::LibCBridge.call C.CM_Get_Device_ID_List_ExA(pszFilter, buffer, buffer_len, ulFlags, hMachine), "cfgmgr32.dll"
     {% end %}
   end
 
   def cMGetDeviceIDListExW(pszFilter : Win32cr::Foundation::PWSTR, buffer : Win32cr::Foundation::PWSTR, buffer_len : UInt32, ulFlags : UInt32, hMachine : LibC::IntPtrT) : Win32cr::Devices::DeviceAndDriverInstallation::CONFIGRET
     {% if !flag?(:docs) %}
-    C.CM_Get_Device_ID_List_ExW(pszFilter, buffer, buffer_len, ulFlags, hMachine)
+    Win32cr::LibCBridge.call C.CM_Get_Device_ID_List_ExW(pszFilter, buffer, buffer_len, ulFlags, hMachine), "cfgmgr32.dll"
     {% end %}
   end
 
   def cMGetDeviceIDListSizeA(pulLen : UInt32*, pszFilter : Win32cr::Foundation::PSTR, ulFlags : UInt32) : Win32cr::Devices::DeviceAndDriverInstallation::CONFIGRET
     {% if !flag?(:docs) %}
-    C.CM_Get_Device_ID_List_SizeA(pulLen, pszFilter, ulFlags)
+    Win32cr::LibCBridge.call C.CM_Get_Device_ID_List_SizeA(pulLen, pszFilter, ulFlags), "cfgmgr32.dll"
     {% end %}
   end
 
   def cMGetDeviceIDListSizeW(pulLen : UInt32*, pszFilter : Win32cr::Foundation::PWSTR, ulFlags : UInt32) : Win32cr::Devices::DeviceAndDriverInstallation::CONFIGRET
     {% if !flag?(:docs) %}
-    C.CM_Get_Device_ID_List_SizeW(pulLen, pszFilter, ulFlags)
+    Win32cr::LibCBridge.call C.CM_Get_Device_ID_List_SizeW(pulLen, pszFilter, ulFlags), "cfgmgr32.dll"
     {% end %}
   end
 
   def cMGetDeviceIDListSizeExA(pulLen : UInt32*, pszFilter : Win32cr::Foundation::PSTR, ulFlags : UInt32, hMachine : LibC::IntPtrT) : Win32cr::Devices::DeviceAndDriverInstallation::CONFIGRET
     {% if !flag?(:docs) %}
-    C.CM_Get_Device_ID_List_Size_ExA(pulLen, pszFilter, ulFlags, hMachine)
+    Win32cr::LibCBridge.call C.CM_Get_Device_ID_List_Size_ExA(pulLen, pszFilter, ulFlags, hMachine), "cfgmgr32.dll"
     {% end %}
   end
 
   def cMGetDeviceIDListSizeExW(pulLen : UInt32*, pszFilter : Win32cr::Foundation::PWSTR, ulFlags : UInt32, hMachine : LibC::IntPtrT) : Win32cr::Devices::DeviceAndDriverInstallation::CONFIGRET
     {% if !flag?(:docs) %}
-    C.CM_Get_Device_ID_List_Size_ExW(pulLen, pszFilter, ulFlags, hMachine)
+    Win32cr::LibCBridge.call C.CM_Get_Device_ID_List_Size_ExW(pulLen, pszFilter, ulFlags, hMachine), "cfgmgr32.dll"
     {% end %}
   end
 
   def cMGetDeviceIDSize(pulLen : UInt32*, dnDevInst : UInt32, ulFlags : UInt32) : Win32cr::Devices::DeviceAndDriverInstallation::CONFIGRET
     {% if !flag?(:docs) %}
-    C.CM_Get_Device_ID_Size(pulLen, dnDevInst, ulFlags)
+    Win32cr::LibCBridge.call C.CM_Get_Device_ID_Size(pulLen, dnDevInst, ulFlags), "cfgmgr32.dll"
     {% end %}
   end
 
   def cMGetDeviceIDSizeEx(pulLen : UInt32*, dnDevInst : UInt32, ulFlags : UInt32, hMachine : LibC::IntPtrT) : Win32cr::Devices::DeviceAndDriverInstallation::CONFIGRET
     {% if !flag?(:docs) %}
-    C.CM_Get_Device_ID_Size_Ex(pulLen, dnDevInst, ulFlags, hMachine)
+    Win32cr::LibCBridge.call C.CM_Get_Device_ID_Size_Ex(pulLen, dnDevInst, ulFlags, hMachine), "cfgmgr32.dll"
     {% end %}
   end
 
   def cMGetDevNodePropertyW(dnDevInst : UInt32, property_key : Win32cr::Foundation::DEVPROPKEY*, property_type : Win32cr::Devices::Properties::DEVPROPTYPE*, property_buffer : UInt8*, property_buffer_size : UInt32*, ulFlags : UInt32) : Win32cr::Devices::DeviceAndDriverInstallation::CONFIGRET
     {% if !flag?(:docs) %}
-    C.CM_Get_DevNode_PropertyW(dnDevInst, property_key, property_type, property_buffer, property_buffer_size, ulFlags)
+    Win32cr::LibCBridge.call C.CM_Get_DevNode_PropertyW(dnDevInst, property_key, property_type, property_buffer, property_buffer_size, ulFlags), "cfgmgr32.dll"
     {% end %}
   end
 
   def cMGetDevNodePropertyExW(dnDevInst : UInt32, property_key : Win32cr::Foundation::DEVPROPKEY*, property_type : Win32cr::Devices::Properties::DEVPROPTYPE*, property_buffer : UInt8*, property_buffer_size : UInt32*, ulFlags : UInt32, hMachine : LibC::IntPtrT) : Win32cr::Devices::DeviceAndDriverInstallation::CONFIGRET
     {% if !flag?(:docs) %}
-    C.CM_Get_DevNode_Property_ExW(dnDevInst, property_key, property_type, property_buffer, property_buffer_size, ulFlags, hMachine)
+    Win32cr::LibCBridge.call C.CM_Get_DevNode_Property_ExW(dnDevInst, property_key, property_type, property_buffer, property_buffer_size, ulFlags, hMachine), "cfgmgr32.dll"
     {% end %}
   end
 
   def cMGetDevNodePropertyKeys(dnDevInst : UInt32, property_key_array : Win32cr::Foundation::DEVPROPKEY*, property_key_count : UInt32*, ulFlags : UInt32) : Win32cr::Devices::DeviceAndDriverInstallation::CONFIGRET
     {% if !flag?(:docs) %}
-    C.CM_Get_DevNode_Property_Keys(dnDevInst, property_key_array, property_key_count, ulFlags)
+    Win32cr::LibCBridge.call C.CM_Get_DevNode_Property_Keys(dnDevInst, property_key_array, property_key_count, ulFlags), "cfgmgr32.dll"
     {% end %}
   end
 
   def cMGetDevNodePropertyKeysEx(dnDevInst : UInt32, property_key_array : Win32cr::Foundation::DEVPROPKEY*, property_key_count : UInt32*, ulFlags : UInt32, hMachine : LibC::IntPtrT) : Win32cr::Devices::DeviceAndDriverInstallation::CONFIGRET
     {% if !flag?(:docs) %}
-    C.CM_Get_DevNode_Property_Keys_Ex(dnDevInst, property_key_array, property_key_count, ulFlags, hMachine)
+    Win32cr::LibCBridge.call C.CM_Get_DevNode_Property_Keys_Ex(dnDevInst, property_key_array, property_key_count, ulFlags, hMachine), "cfgmgr32.dll"
     {% end %}
   end
 
   def cMGetDevNodeRegistryPropertyA(dnDevInst : UInt32, ulProperty : UInt32, pulRegDataType : UInt32*, buffer : Void*, pulLength : UInt32*, ulFlags : UInt32) : Win32cr::Devices::DeviceAndDriverInstallation::CONFIGRET
     {% if !flag?(:docs) %}
-    C.CM_Get_DevNode_Registry_PropertyA(dnDevInst, ulProperty, pulRegDataType, buffer, pulLength, ulFlags)
+    Win32cr::LibCBridge.call C.CM_Get_DevNode_Registry_PropertyA(dnDevInst, ulProperty, pulRegDataType, buffer, pulLength, ulFlags), "cfgmgr32.dll"
     {% end %}
   end
 
   def cMGetDevNodeRegistryPropertyW(dnDevInst : UInt32, ulProperty : UInt32, pulRegDataType : UInt32*, buffer : Void*, pulLength : UInt32*, ulFlags : UInt32) : Win32cr::Devices::DeviceAndDriverInstallation::CONFIGRET
     {% if !flag?(:docs) %}
-    C.CM_Get_DevNode_Registry_PropertyW(dnDevInst, ulProperty, pulRegDataType, buffer, pulLength, ulFlags)
+    Win32cr::LibCBridge.call C.CM_Get_DevNode_Registry_PropertyW(dnDevInst, ulProperty, pulRegDataType, buffer, pulLength, ulFlags), "cfgmgr32.dll"
     {% end %}
   end
 
   def cMGetDevNodeRegistryPropertyExA(dnDevInst : UInt32, ulProperty : UInt32, pulRegDataType : UInt32*, buffer : Void*, pulLength : UInt32*, ulFlags : UInt32, hMachine : LibC::IntPtrT) : Win32cr::Devices::DeviceAndDriverInstallation::CONFIGRET
     {% if !flag?(:docs) %}
-    C.CM_Get_DevNode_Registry_Property_ExA(dnDevInst, ulProperty, pulRegDataType, buffer, pulLength, ulFlags, hMachine)
+    Win32cr::LibCBridge.call C.CM_Get_DevNode_Registry_Property_ExA(dnDevInst, ulProperty, pulRegDataType, buffer, pulLength, ulFlags, hMachine), "cfgmgr32.dll"
     {% end %}
   end
 
   def cMGetDevNodeRegistryPropertyExW(dnDevInst : UInt32, ulProperty : UInt32, pulRegDataType : UInt32*, buffer : Void*, pulLength : UInt32*, ulFlags : UInt32, hMachine : LibC::IntPtrT) : Win32cr::Devices::DeviceAndDriverInstallation::CONFIGRET
     {% if !flag?(:docs) %}
-    C.CM_Get_DevNode_Registry_Property_ExW(dnDevInst, ulProperty, pulRegDataType, buffer, pulLength, ulFlags, hMachine)
+    Win32cr::LibCBridge.call C.CM_Get_DevNode_Registry_Property_ExW(dnDevInst, ulProperty, pulRegDataType, buffer, pulLength, ulFlags, hMachine), "cfgmgr32.dll"
     {% end %}
   end
 
   def cMGetDevNodeCustomPropertyA(dnDevInst : UInt32, pszCustomPropertyName : Win32cr::Foundation::PSTR, pulRegDataType : UInt32*, buffer : Void*, pulLength : UInt32*, ulFlags : UInt32) : Win32cr::Devices::DeviceAndDriverInstallation::CONFIGRET
     {% if !flag?(:docs) %}
-    C.CM_Get_DevNode_Custom_PropertyA(dnDevInst, pszCustomPropertyName, pulRegDataType, buffer, pulLength, ulFlags)
+    Win32cr::LibCBridge.call C.CM_Get_DevNode_Custom_PropertyA(dnDevInst, pszCustomPropertyName, pulRegDataType, buffer, pulLength, ulFlags), "cfgmgr32.dll"
     {% end %}
   end
 
   def cMGetDevNodeCustomPropertyW(dnDevInst : UInt32, pszCustomPropertyName : Win32cr::Foundation::PWSTR, pulRegDataType : UInt32*, buffer : Void*, pulLength : UInt32*, ulFlags : UInt32) : Win32cr::Devices::DeviceAndDriverInstallation::CONFIGRET
     {% if !flag?(:docs) %}
-    C.CM_Get_DevNode_Custom_PropertyW(dnDevInst, pszCustomPropertyName, pulRegDataType, buffer, pulLength, ulFlags)
+    Win32cr::LibCBridge.call C.CM_Get_DevNode_Custom_PropertyW(dnDevInst, pszCustomPropertyName, pulRegDataType, buffer, pulLength, ulFlags), "cfgmgr32.dll"
     {% end %}
   end
 
   def cMGetDevNodeCustomPropertyExA(dnDevInst : UInt32, pszCustomPropertyName : Win32cr::Foundation::PSTR, pulRegDataType : UInt32*, buffer : Void*, pulLength : UInt32*, ulFlags : UInt32, hMachine : LibC::IntPtrT) : Win32cr::Devices::DeviceAndDriverInstallation::CONFIGRET
     {% if !flag?(:docs) %}
-    C.CM_Get_DevNode_Custom_Property_ExA(dnDevInst, pszCustomPropertyName, pulRegDataType, buffer, pulLength, ulFlags, hMachine)
+    Win32cr::LibCBridge.call C.CM_Get_DevNode_Custom_Property_ExA(dnDevInst, pszCustomPropertyName, pulRegDataType, buffer, pulLength, ulFlags, hMachine), "cfgmgr32.dll"
     {% end %}
   end
 
   def cMGetDevNodeCustomPropertyExW(dnDevInst : UInt32, pszCustomPropertyName : Win32cr::Foundation::PWSTR, pulRegDataType : UInt32*, buffer : Void*, pulLength : UInt32*, ulFlags : UInt32, hMachine : LibC::IntPtrT) : Win32cr::Devices::DeviceAndDriverInstallation::CONFIGRET
     {% if !flag?(:docs) %}
-    C.CM_Get_DevNode_Custom_Property_ExW(dnDevInst, pszCustomPropertyName, pulRegDataType, buffer, pulLength, ulFlags, hMachine)
+    Win32cr::LibCBridge.call C.CM_Get_DevNode_Custom_Property_ExW(dnDevInst, pszCustomPropertyName, pulRegDataType, buffer, pulLength, ulFlags, hMachine), "cfgmgr32.dll"
     {% end %}
   end
 
   def cMGetDevNodeStatus(pulStatus : Win32cr::Devices::DeviceAndDriverInstallation::CM_DEVNODE_STATUS_FLAGS*, pulProblemNumber : Win32cr::Devices::DeviceAndDriverInstallation::CM_PROB*, dnDevInst : UInt32, ulFlags : UInt32) : Win32cr::Devices::DeviceAndDriverInstallation::CONFIGRET
     {% if !flag?(:docs) %}
-    C.CM_Get_DevNode_Status(pulStatus, pulProblemNumber, dnDevInst, ulFlags)
+    Win32cr::LibCBridge.call C.CM_Get_DevNode_Status(pulStatus, pulProblemNumber, dnDevInst, ulFlags), "cfgmgr32.dll"
     {% end %}
   end
 
   def cMGetDevNodeStatusEx(pulStatus : Win32cr::Devices::DeviceAndDriverInstallation::CM_DEVNODE_STATUS_FLAGS*, pulProblemNumber : Win32cr::Devices::DeviceAndDriverInstallation::CM_PROB*, dnDevInst : UInt32, ulFlags : UInt32, hMachine : LibC::IntPtrT) : Win32cr::Devices::DeviceAndDriverInstallation::CONFIGRET
     {% if !flag?(:docs) %}
-    C.CM_Get_DevNode_Status_Ex(pulStatus, pulProblemNumber, dnDevInst, ulFlags, hMachine)
+    Win32cr::LibCBridge.call C.CM_Get_DevNode_Status_Ex(pulStatus, pulProblemNumber, dnDevInst, ulFlags, hMachine), "cfgmgr32.dll"
     {% end %}
   end
 
   def cMGetFirstLogConf(plcLogConf : LibC::UIntPtrT*, dnDevInst : UInt32, ulFlags : Win32cr::Devices::DeviceAndDriverInstallation::CM_LOG_CONF) : Win32cr::Devices::DeviceAndDriverInstallation::CONFIGRET
     {% if !flag?(:docs) %}
-    C.CM_Get_First_Log_Conf(plcLogConf, dnDevInst, ulFlags)
+    Win32cr::LibCBridge.call C.CM_Get_First_Log_Conf(plcLogConf, dnDevInst, ulFlags), "cfgmgr32.dll"
     {% end %}
   end
 
   def cMGetFirstLogConfEx(plcLogConf : LibC::UIntPtrT*, dnDevInst : UInt32, ulFlags : Win32cr::Devices::DeviceAndDriverInstallation::CM_LOG_CONF, hMachine : LibC::IntPtrT) : Win32cr::Devices::DeviceAndDriverInstallation::CONFIGRET
     {% if !flag?(:docs) %}
-    C.CM_Get_First_Log_Conf_Ex(plcLogConf, dnDevInst, ulFlags, hMachine)
+    Win32cr::LibCBridge.call C.CM_Get_First_Log_Conf_Ex(plcLogConf, dnDevInst, ulFlags, hMachine), "cfgmgr32.dll"
     {% end %}
   end
 
   def cMGetGlobalState(pulState : UInt32*, ulFlags : UInt32) : Win32cr::Devices::DeviceAndDriverInstallation::CONFIGRET
     {% if !flag?(:docs) %}
-    C.CM_Get_Global_State(pulState, ulFlags)
+    Win32cr::LibCBridge.call C.CM_Get_Global_State(pulState, ulFlags), "cfgmgr32.dll"
     {% end %}
   end
 
   def cMGetGlobalStateEx(pulState : UInt32*, ulFlags : UInt32, hMachine : LibC::IntPtrT) : Win32cr::Devices::DeviceAndDriverInstallation::CONFIGRET
     {% if !flag?(:docs) %}
-    C.CM_Get_Global_State_Ex(pulState, ulFlags, hMachine)
+    Win32cr::LibCBridge.call C.CM_Get_Global_State_Ex(pulState, ulFlags, hMachine), "cfgmgr32.dll"
     {% end %}
   end
 
   def cMGetHardwareProfileInfoA(ulIndex : UInt32, pHWProfileInfo : Win32cr::Devices::DeviceAndDriverInstallation::HWPROFILEINFO_A*, ulFlags : UInt32) : Win32cr::Devices::DeviceAndDriverInstallation::CONFIGRET
     {% if !flag?(:docs) %}
-    C.CM_Get_Hardware_Profile_InfoA(ulIndex, pHWProfileInfo, ulFlags)
+    Win32cr::LibCBridge.call C.CM_Get_Hardware_Profile_InfoA(ulIndex, pHWProfileInfo, ulFlags), "cfgmgr32.dll"
     {% end %}
   end
 
   def cMGetHardwareProfileInfoExA(ulIndex : UInt32, pHWProfileInfo : Win32cr::Devices::DeviceAndDriverInstallation::HWPROFILEINFO_A*, ulFlags : UInt32, hMachine : LibC::IntPtrT) : Win32cr::Devices::DeviceAndDriverInstallation::CONFIGRET
     {% if !flag?(:docs) %}
-    C.CM_Get_Hardware_Profile_Info_ExA(ulIndex, pHWProfileInfo, ulFlags, hMachine)
+    Win32cr::LibCBridge.call C.CM_Get_Hardware_Profile_Info_ExA(ulIndex, pHWProfileInfo, ulFlags, hMachine), "cfgmgr32.dll"
     {% end %}
   end
 
   def cMGetHardwareProfileInfoW(ulIndex : UInt32, pHWProfileInfo : Win32cr::Devices::DeviceAndDriverInstallation::HWPROFILEINFO_W*, ulFlags : UInt32) : Win32cr::Devices::DeviceAndDriverInstallation::CONFIGRET
     {% if !flag?(:docs) %}
-    C.CM_Get_Hardware_Profile_InfoW(ulIndex, pHWProfileInfo, ulFlags)
+    Win32cr::LibCBridge.call C.CM_Get_Hardware_Profile_InfoW(ulIndex, pHWProfileInfo, ulFlags), "cfgmgr32.dll"
     {% end %}
   end
 
   def cMGetHardwareProfileInfoExW(ulIndex : UInt32, pHWProfileInfo : Win32cr::Devices::DeviceAndDriverInstallation::HWPROFILEINFO_W*, ulFlags : UInt32, hMachine : LibC::IntPtrT) : Win32cr::Devices::DeviceAndDriverInstallation::CONFIGRET
     {% if !flag?(:docs) %}
-    C.CM_Get_Hardware_Profile_Info_ExW(ulIndex, pHWProfileInfo, ulFlags, hMachine)
+    Win32cr::LibCBridge.call C.CM_Get_Hardware_Profile_Info_ExW(ulIndex, pHWProfileInfo, ulFlags, hMachine), "cfgmgr32.dll"
     {% end %}
   end
 
   def cMGetHWProfFlagsA(pDeviceID : Win32cr::Foundation::PSTR, ulHardwareProfile : UInt32, pulValue : UInt32*, ulFlags : UInt32) : Win32cr::Devices::DeviceAndDriverInstallation::CONFIGRET
     {% if !flag?(:docs) %}
-    C.CM_Get_HW_Prof_FlagsA(pDeviceID, ulHardwareProfile, pulValue, ulFlags)
+    Win32cr::LibCBridge.call C.CM_Get_HW_Prof_FlagsA(pDeviceID, ulHardwareProfile, pulValue, ulFlags), "cfgmgr32.dll"
     {% end %}
   end
 
   def cMGetHWProfFlagsW(pDeviceID : Win32cr::Foundation::PWSTR, ulHardwareProfile : UInt32, pulValue : UInt32*, ulFlags : UInt32) : Win32cr::Devices::DeviceAndDriverInstallation::CONFIGRET
     {% if !flag?(:docs) %}
-    C.CM_Get_HW_Prof_FlagsW(pDeviceID, ulHardwareProfile, pulValue, ulFlags)
+    Win32cr::LibCBridge.call C.CM_Get_HW_Prof_FlagsW(pDeviceID, ulHardwareProfile, pulValue, ulFlags), "cfgmgr32.dll"
     {% end %}
   end
 
   def cMGetHWProfFlagsExA(pDeviceID : Win32cr::Foundation::PSTR, ulHardwareProfile : UInt32, pulValue : UInt32*, ulFlags : UInt32, hMachine : LibC::IntPtrT) : Win32cr::Devices::DeviceAndDriverInstallation::CONFIGRET
     {% if !flag?(:docs) %}
-    C.CM_Get_HW_Prof_Flags_ExA(pDeviceID, ulHardwareProfile, pulValue, ulFlags, hMachine)
+    Win32cr::LibCBridge.call C.CM_Get_HW_Prof_Flags_ExA(pDeviceID, ulHardwareProfile, pulValue, ulFlags, hMachine), "cfgmgr32.dll"
     {% end %}
   end
 
   def cMGetHWProfFlagsExW(pDeviceID : Win32cr::Foundation::PWSTR, ulHardwareProfile : UInt32, pulValue : UInt32*, ulFlags : UInt32, hMachine : LibC::IntPtrT) : Win32cr::Devices::DeviceAndDriverInstallation::CONFIGRET
     {% if !flag?(:docs) %}
-    C.CM_Get_HW_Prof_Flags_ExW(pDeviceID, ulHardwareProfile, pulValue, ulFlags, hMachine)
+    Win32cr::LibCBridge.call C.CM_Get_HW_Prof_Flags_ExW(pDeviceID, ulHardwareProfile, pulValue, ulFlags, hMachine), "cfgmgr32.dll"
     {% end %}
   end
 
   def cMGetDeviceInterfaceAliasA(pszDeviceInterface : Win32cr::Foundation::PSTR, alias_interface_guid : LibC::GUID*, pszAliasDeviceInterface : Win32cr::Foundation::PSTR, pulLength : UInt32*, ulFlags : UInt32) : Win32cr::Devices::DeviceAndDriverInstallation::CONFIGRET
     {% if !flag?(:docs) %}
-    C.CM_Get_Device_Interface_AliasA(pszDeviceInterface, alias_interface_guid, pszAliasDeviceInterface, pulLength, ulFlags)
+    Win32cr::LibCBridge.call C.CM_Get_Device_Interface_AliasA(pszDeviceInterface, alias_interface_guid, pszAliasDeviceInterface, pulLength, ulFlags), "cfgmgr32.dll"
     {% end %}
   end
 
   def cMGetDeviceInterfaceAliasW(pszDeviceInterface : Win32cr::Foundation::PWSTR, alias_interface_guid : LibC::GUID*, pszAliasDeviceInterface : Win32cr::Foundation::PWSTR, pulLength : UInt32*, ulFlags : UInt32) : Win32cr::Devices::DeviceAndDriverInstallation::CONFIGRET
     {% if !flag?(:docs) %}
-    C.CM_Get_Device_Interface_AliasW(pszDeviceInterface, alias_interface_guid, pszAliasDeviceInterface, pulLength, ulFlags)
+    Win32cr::LibCBridge.call C.CM_Get_Device_Interface_AliasW(pszDeviceInterface, alias_interface_guid, pszAliasDeviceInterface, pulLength, ulFlags), "cfgmgr32.dll"
     {% end %}
   end
 
   def cMGetDeviceInterfaceAliasExA(pszDeviceInterface : Win32cr::Foundation::PSTR, alias_interface_guid : LibC::GUID*, pszAliasDeviceInterface : Win32cr::Foundation::PSTR, pulLength : UInt32*, ulFlags : UInt32, hMachine : LibC::IntPtrT) : Win32cr::Devices::DeviceAndDriverInstallation::CONFIGRET
     {% if !flag?(:docs) %}
-    C.CM_Get_Device_Interface_Alias_ExA(pszDeviceInterface, alias_interface_guid, pszAliasDeviceInterface, pulLength, ulFlags, hMachine)
+    Win32cr::LibCBridge.call C.CM_Get_Device_Interface_Alias_ExA(pszDeviceInterface, alias_interface_guid, pszAliasDeviceInterface, pulLength, ulFlags, hMachine), "cfgmgr32.dll"
     {% end %}
   end
 
   def cMGetDeviceInterfaceAliasExW(pszDeviceInterface : Win32cr::Foundation::PWSTR, alias_interface_guid : LibC::GUID*, pszAliasDeviceInterface : Win32cr::Foundation::PWSTR, pulLength : UInt32*, ulFlags : UInt32, hMachine : LibC::IntPtrT) : Win32cr::Devices::DeviceAndDriverInstallation::CONFIGRET
     {% if !flag?(:docs) %}
-    C.CM_Get_Device_Interface_Alias_ExW(pszDeviceInterface, alias_interface_guid, pszAliasDeviceInterface, pulLength, ulFlags, hMachine)
+    Win32cr::LibCBridge.call C.CM_Get_Device_Interface_Alias_ExW(pszDeviceInterface, alias_interface_guid, pszAliasDeviceInterface, pulLength, ulFlags, hMachine), "cfgmgr32.dll"
     {% end %}
   end
 
   def cMGetDeviceInterfaceListA(interface_class_guid : LibC::GUID*, pDeviceID : Win32cr::Foundation::PSTR, buffer : Win32cr::Foundation::PSTR, buffer_len : UInt32, ulFlags : Win32cr::Devices::DeviceAndDriverInstallation::CM_GET_DEVICE_INTERFACE_LIST_FLAGS) : Win32cr::Devices::DeviceAndDriverInstallation::CONFIGRET
     {% if !flag?(:docs) %}
-    C.CM_Get_Device_Interface_ListA(interface_class_guid, pDeviceID, buffer, buffer_len, ulFlags)
+    Win32cr::LibCBridge.call C.CM_Get_Device_Interface_ListA(interface_class_guid, pDeviceID, buffer, buffer_len, ulFlags), "cfgmgr32.dll"
     {% end %}
   end
 
   def cMGetDeviceInterfaceListW(interface_class_guid : LibC::GUID*, pDeviceID : Win32cr::Foundation::PWSTR, buffer : Win32cr::Foundation::PWSTR, buffer_len : UInt32, ulFlags : Win32cr::Devices::DeviceAndDriverInstallation::CM_GET_DEVICE_INTERFACE_LIST_FLAGS) : Win32cr::Devices::DeviceAndDriverInstallation::CONFIGRET
     {% if !flag?(:docs) %}
-    C.CM_Get_Device_Interface_ListW(interface_class_guid, pDeviceID, buffer, buffer_len, ulFlags)
+    Win32cr::LibCBridge.call C.CM_Get_Device_Interface_ListW(interface_class_guid, pDeviceID, buffer, buffer_len, ulFlags), "cfgmgr32.dll"
     {% end %}
   end
 
   def cMGetDeviceInterfaceListExA(interface_class_guid : LibC::GUID*, pDeviceID : Win32cr::Foundation::PSTR, buffer : Win32cr::Foundation::PSTR, buffer_len : UInt32, ulFlags : Win32cr::Devices::DeviceAndDriverInstallation::CM_GET_DEVICE_INTERFACE_LIST_FLAGS, hMachine : LibC::IntPtrT) : Win32cr::Devices::DeviceAndDriverInstallation::CONFIGRET
     {% if !flag?(:docs) %}
-    C.CM_Get_Device_Interface_List_ExA(interface_class_guid, pDeviceID, buffer, buffer_len, ulFlags, hMachine)
+    Win32cr::LibCBridge.call C.CM_Get_Device_Interface_List_ExA(interface_class_guid, pDeviceID, buffer, buffer_len, ulFlags, hMachine), "cfgmgr32.dll"
     {% end %}
   end
 
   def cMGetDeviceInterfaceListExW(interface_class_guid : LibC::GUID*, pDeviceID : Win32cr::Foundation::PWSTR, buffer : Win32cr::Foundation::PWSTR, buffer_len : UInt32, ulFlags : Win32cr::Devices::DeviceAndDriverInstallation::CM_GET_DEVICE_INTERFACE_LIST_FLAGS, hMachine : LibC::IntPtrT) : Win32cr::Devices::DeviceAndDriverInstallation::CONFIGRET
     {% if !flag?(:docs) %}
-    C.CM_Get_Device_Interface_List_ExW(interface_class_guid, pDeviceID, buffer, buffer_len, ulFlags, hMachine)
+    Win32cr::LibCBridge.call C.CM_Get_Device_Interface_List_ExW(interface_class_guid, pDeviceID, buffer, buffer_len, ulFlags, hMachine), "cfgmgr32.dll"
     {% end %}
   end
 
   def cMGetDeviceInterfaceListSizeA(pulLen : UInt32*, interface_class_guid : LibC::GUID*, pDeviceID : Win32cr::Foundation::PSTR, ulFlags : Win32cr::Devices::DeviceAndDriverInstallation::CM_GET_DEVICE_INTERFACE_LIST_FLAGS) : Win32cr::Devices::DeviceAndDriverInstallation::CONFIGRET
     {% if !flag?(:docs) %}
-    C.CM_Get_Device_Interface_List_SizeA(pulLen, interface_class_guid, pDeviceID, ulFlags)
+    Win32cr::LibCBridge.call C.CM_Get_Device_Interface_List_SizeA(pulLen, interface_class_guid, pDeviceID, ulFlags), "cfgmgr32.dll"
     {% end %}
   end
 
   def cMGetDeviceInterfaceListSizeW(pulLen : UInt32*, interface_class_guid : LibC::GUID*, pDeviceID : Win32cr::Foundation::PWSTR, ulFlags : Win32cr::Devices::DeviceAndDriverInstallation::CM_GET_DEVICE_INTERFACE_LIST_FLAGS) : Win32cr::Devices::DeviceAndDriverInstallation::CONFIGRET
     {% if !flag?(:docs) %}
-    C.CM_Get_Device_Interface_List_SizeW(pulLen, interface_class_guid, pDeviceID, ulFlags)
+    Win32cr::LibCBridge.call C.CM_Get_Device_Interface_List_SizeW(pulLen, interface_class_guid, pDeviceID, ulFlags), "cfgmgr32.dll"
     {% end %}
   end
 
   def cMGetDeviceInterfaceListSizeExA(pulLen : UInt32*, interface_class_guid : LibC::GUID*, pDeviceID : Win32cr::Foundation::PSTR, ulFlags : Win32cr::Devices::DeviceAndDriverInstallation::CM_GET_DEVICE_INTERFACE_LIST_FLAGS, hMachine : LibC::IntPtrT) : Win32cr::Devices::DeviceAndDriverInstallation::CONFIGRET
     {% if !flag?(:docs) %}
-    C.CM_Get_Device_Interface_List_Size_ExA(pulLen, interface_class_guid, pDeviceID, ulFlags, hMachine)
+    Win32cr::LibCBridge.call C.CM_Get_Device_Interface_List_Size_ExA(pulLen, interface_class_guid, pDeviceID, ulFlags, hMachine), "cfgmgr32.dll"
     {% end %}
   end
 
   def cMGetDeviceInterfaceListSizeExW(pulLen : UInt32*, interface_class_guid : LibC::GUID*, pDeviceID : Win32cr::Foundation::PWSTR, ulFlags : Win32cr::Devices::DeviceAndDriverInstallation::CM_GET_DEVICE_INTERFACE_LIST_FLAGS, hMachine : LibC::IntPtrT) : Win32cr::Devices::DeviceAndDriverInstallation::CONFIGRET
     {% if !flag?(:docs) %}
-    C.CM_Get_Device_Interface_List_Size_ExW(pulLen, interface_class_guid, pDeviceID, ulFlags, hMachine)
+    Win32cr::LibCBridge.call C.CM_Get_Device_Interface_List_Size_ExW(pulLen, interface_class_guid, pDeviceID, ulFlags, hMachine), "cfgmgr32.dll"
     {% end %}
   end
 
   def cMGetDeviceInterfacePropertyW(pszDeviceInterface : Win32cr::Foundation::PWSTR, property_key : Win32cr::Foundation::DEVPROPKEY*, property_type : Win32cr::Devices::Properties::DEVPROPTYPE*, property_buffer : UInt8*, property_buffer_size : UInt32*, ulFlags : UInt32) : Win32cr::Devices::DeviceAndDriverInstallation::CONFIGRET
     {% if !flag?(:docs) %}
-    C.CM_Get_Device_Interface_PropertyW(pszDeviceInterface, property_key, property_type, property_buffer, property_buffer_size, ulFlags)
+    Win32cr::LibCBridge.call C.CM_Get_Device_Interface_PropertyW(pszDeviceInterface, property_key, property_type, property_buffer, property_buffer_size, ulFlags), "cfgmgr32.dll"
     {% end %}
   end
 
   def cMGetDeviceInterfacePropertyExW(pszDeviceInterface : Win32cr::Foundation::PWSTR, property_key : Win32cr::Foundation::DEVPROPKEY*, property_type : Win32cr::Devices::Properties::DEVPROPTYPE*, property_buffer : UInt8*, property_buffer_size : UInt32*, ulFlags : UInt32, hMachine : LibC::IntPtrT) : Win32cr::Devices::DeviceAndDriverInstallation::CONFIGRET
     {% if !flag?(:docs) %}
-    C.CM_Get_Device_Interface_Property_ExW(pszDeviceInterface, property_key, property_type, property_buffer, property_buffer_size, ulFlags, hMachine)
+    Win32cr::LibCBridge.call C.CM_Get_Device_Interface_Property_ExW(pszDeviceInterface, property_key, property_type, property_buffer, property_buffer_size, ulFlags, hMachine), "cfgmgr32.dll"
     {% end %}
   end
 
   def cMGetDeviceInterfacePropertyKeysW(pszDeviceInterface : Win32cr::Foundation::PWSTR, property_key_array : Win32cr::Foundation::DEVPROPKEY*, property_key_count : UInt32*, ulFlags : UInt32) : Win32cr::Devices::DeviceAndDriverInstallation::CONFIGRET
     {% if !flag?(:docs) %}
-    C.CM_Get_Device_Interface_Property_KeysW(pszDeviceInterface, property_key_array, property_key_count, ulFlags)
+    Win32cr::LibCBridge.call C.CM_Get_Device_Interface_Property_KeysW(pszDeviceInterface, property_key_array, property_key_count, ulFlags), "cfgmgr32.dll"
     {% end %}
   end
 
   def cMGetDeviceInterfacePropertyKeysExW(pszDeviceInterface : Win32cr::Foundation::PWSTR, property_key_array : Win32cr::Foundation::DEVPROPKEY*, property_key_count : UInt32*, ulFlags : UInt32, hMachine : LibC::IntPtrT) : Win32cr::Devices::DeviceAndDriverInstallation::CONFIGRET
     {% if !flag?(:docs) %}
-    C.CM_Get_Device_Interface_Property_Keys_ExW(pszDeviceInterface, property_key_array, property_key_count, ulFlags, hMachine)
+    Win32cr::LibCBridge.call C.CM_Get_Device_Interface_Property_Keys_ExW(pszDeviceInterface, property_key_array, property_key_count, ulFlags, hMachine), "cfgmgr32.dll"
     {% end %}
   end
 
   def cMGetLogConfPriority(lcLogConf : LibC::UIntPtrT, pPriority : UInt32*, ulFlags : UInt32) : Win32cr::Devices::DeviceAndDriverInstallation::CONFIGRET
     {% if !flag?(:docs) %}
-    C.CM_Get_Log_Conf_Priority(lcLogConf, pPriority, ulFlags)
+    Win32cr::LibCBridge.call C.CM_Get_Log_Conf_Priority(lcLogConf, pPriority, ulFlags), "cfgmgr32.dll"
     {% end %}
   end
 
   def cMGetLogConfPriorityEx(lcLogConf : LibC::UIntPtrT, pPriority : UInt32*, ulFlags : UInt32, hMachine : LibC::IntPtrT) : Win32cr::Devices::DeviceAndDriverInstallation::CONFIGRET
     {% if !flag?(:docs) %}
-    C.CM_Get_Log_Conf_Priority_Ex(lcLogConf, pPriority, ulFlags, hMachine)
+    Win32cr::LibCBridge.call C.CM_Get_Log_Conf_Priority_Ex(lcLogConf, pPriority, ulFlags, hMachine), "cfgmgr32.dll"
     {% end %}
   end
 
   def cMGetNextLogConf(plcLogConf : LibC::UIntPtrT*, lcLogConf : LibC::UIntPtrT, ulFlags : UInt32) : Win32cr::Devices::DeviceAndDriverInstallation::CONFIGRET
     {% if !flag?(:docs) %}
-    C.CM_Get_Next_Log_Conf(plcLogConf, lcLogConf, ulFlags)
+    Win32cr::LibCBridge.call C.CM_Get_Next_Log_Conf(plcLogConf, lcLogConf, ulFlags), "cfgmgr32.dll"
     {% end %}
   end
 
   def cMGetNextLogConfEx(plcLogConf : LibC::UIntPtrT*, lcLogConf : LibC::UIntPtrT, ulFlags : UInt32, hMachine : LibC::IntPtrT) : Win32cr::Devices::DeviceAndDriverInstallation::CONFIGRET
     {% if !flag?(:docs) %}
-    C.CM_Get_Next_Log_Conf_Ex(plcLogConf, lcLogConf, ulFlags, hMachine)
+    Win32cr::LibCBridge.call C.CM_Get_Next_Log_Conf_Ex(plcLogConf, lcLogConf, ulFlags, hMachine), "cfgmgr32.dll"
     {% end %}
   end
 
   def cMGetParent(pdnDevInst : UInt32*, dnDevInst : UInt32, ulFlags : UInt32) : Win32cr::Devices::DeviceAndDriverInstallation::CONFIGRET
     {% if !flag?(:docs) %}
-    C.CM_Get_Parent(pdnDevInst, dnDevInst, ulFlags)
+    Win32cr::LibCBridge.call C.CM_Get_Parent(pdnDevInst, dnDevInst, ulFlags), "cfgmgr32.dll"
     {% end %}
   end
 
   def cMGetParentEx(pdnDevInst : UInt32*, dnDevInst : UInt32, ulFlags : UInt32, hMachine : LibC::IntPtrT) : Win32cr::Devices::DeviceAndDriverInstallation::CONFIGRET
     {% if !flag?(:docs) %}
-    C.CM_Get_Parent_Ex(pdnDevInst, dnDevInst, ulFlags, hMachine)
+    Win32cr::LibCBridge.call C.CM_Get_Parent_Ex(pdnDevInst, dnDevInst, ulFlags, hMachine), "cfgmgr32.dll"
     {% end %}
   end
 
   def cMGetResDesData(rdResDes : LibC::UIntPtrT, buffer : Void*, buffer_len : UInt32, ulFlags : UInt32) : Win32cr::Devices::DeviceAndDriverInstallation::CONFIGRET
     {% if !flag?(:docs) %}
-    C.CM_Get_Res_Des_Data(rdResDes, buffer, buffer_len, ulFlags)
+    Win32cr::LibCBridge.call C.CM_Get_Res_Des_Data(rdResDes, buffer, buffer_len, ulFlags), "cfgmgr32.dll"
     {% end %}
   end
 
   def cMGetResDesDataEx(rdResDes : LibC::UIntPtrT, buffer : Void*, buffer_len : UInt32, ulFlags : UInt32, hMachine : LibC::IntPtrT) : Win32cr::Devices::DeviceAndDriverInstallation::CONFIGRET
     {% if !flag?(:docs) %}
-    C.CM_Get_Res_Des_Data_Ex(rdResDes, buffer, buffer_len, ulFlags, hMachine)
+    Win32cr::LibCBridge.call C.CM_Get_Res_Des_Data_Ex(rdResDes, buffer, buffer_len, ulFlags, hMachine), "cfgmgr32.dll"
     {% end %}
   end
 
   def cMGetResDesDataSize(pulSize : UInt32*, rdResDes : LibC::UIntPtrT, ulFlags : UInt32) : Win32cr::Devices::DeviceAndDriverInstallation::CONFIGRET
     {% if !flag?(:docs) %}
-    C.CM_Get_Res_Des_Data_Size(pulSize, rdResDes, ulFlags)
+    Win32cr::LibCBridge.call C.CM_Get_Res_Des_Data_Size(pulSize, rdResDes, ulFlags), "cfgmgr32.dll"
     {% end %}
   end
 
   def cMGetResDesDataSizeEx(pulSize : UInt32*, rdResDes : LibC::UIntPtrT, ulFlags : UInt32, hMachine : LibC::IntPtrT) : Win32cr::Devices::DeviceAndDriverInstallation::CONFIGRET
     {% if !flag?(:docs) %}
-    C.CM_Get_Res_Des_Data_Size_Ex(pulSize, rdResDes, ulFlags, hMachine)
+    Win32cr::LibCBridge.call C.CM_Get_Res_Des_Data_Size_Ex(pulSize, rdResDes, ulFlags, hMachine), "cfgmgr32.dll"
     {% end %}
   end
 
   def cMGetSibling(pdnDevInst : UInt32*, dnDevInst : UInt32, ulFlags : UInt32) : Win32cr::Devices::DeviceAndDriverInstallation::CONFIGRET
     {% if !flag?(:docs) %}
-    C.CM_Get_Sibling(pdnDevInst, dnDevInst, ulFlags)
+    Win32cr::LibCBridge.call C.CM_Get_Sibling(pdnDevInst, dnDevInst, ulFlags), "cfgmgr32.dll"
     {% end %}
   end
 
   def cMGetSiblingEx(pdnDevInst : UInt32*, dnDevInst : UInt32, ulFlags : UInt32, hMachine : LibC::IntPtrT) : Win32cr::Devices::DeviceAndDriverInstallation::CONFIGRET
     {% if !flag?(:docs) %}
-    C.CM_Get_Sibling_Ex(pdnDevInst, dnDevInst, ulFlags, hMachine)
+    Win32cr::LibCBridge.call C.CM_Get_Sibling_Ex(pdnDevInst, dnDevInst, ulFlags, hMachine), "cfgmgr32.dll"
     {% end %}
   end
 
   def cMGetVersion : UInt16
     {% if !flag?(:docs) %}
-    C.CM_Get_Version
+    Win32cr::LibCBridge.call C.CM_Get_Version, "cfgmgr32.dll"
     {% end %}
   end
 
   def cMGetVersionEx(hMachine : LibC::IntPtrT) : UInt16
     {% if !flag?(:docs) %}
-    C.CM_Get_Version_Ex(hMachine)
+    Win32cr::LibCBridge.call C.CM_Get_Version_Ex(hMachine), "cfgmgr32.dll"
     {% end %}
   end
 
   def cMIsVersionAvailable(wVersion : UInt16) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.CM_Is_Version_Available(wVersion)
+    Win32cr::LibCBridge.call C.CM_Is_Version_Available(wVersion), "cfgmgr32.dll"
     {% end %}
   end
 
   def cMIsVersionAvailableEx(wVersion : UInt16, hMachine : LibC::IntPtrT) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.CM_Is_Version_Available_Ex(wVersion, hMachine)
+    Win32cr::LibCBridge.call C.CM_Is_Version_Available_Ex(wVersion, hMachine), "cfgmgr32.dll"
     {% end %}
   end
 
   def cMIntersectRangeList(rlhOld1 : LibC::UIntPtrT, rlhOld2 : LibC::UIntPtrT, rlhNew : LibC::UIntPtrT, ulFlags : UInt32) : Win32cr::Devices::DeviceAndDriverInstallation::CONFIGRET
     {% if !flag?(:docs) %}
-    C.CM_Intersect_Range_List(rlhOld1, rlhOld2, rlhNew, ulFlags)
+    Win32cr::LibCBridge.call C.CM_Intersect_Range_List(rlhOld1, rlhOld2, rlhNew, ulFlags), "cfgmgr32.dll"
     {% end %}
   end
 
   def cMInvertRangeList(rlhOld : LibC::UIntPtrT, rlhNew : LibC::UIntPtrT, ullMaxValue : UInt64, ulFlags : UInt32) : Win32cr::Devices::DeviceAndDriverInstallation::CONFIGRET
     {% if !flag?(:docs) %}
-    C.CM_Invert_Range_List(rlhOld, rlhNew, ullMaxValue, ulFlags)
+    Win32cr::LibCBridge.call C.CM_Invert_Range_List(rlhOld, rlhNew, ullMaxValue, ulFlags), "cfgmgr32.dll"
     {% end %}
   end
 
   def cMLocateDevNodeA(pdnDevInst : UInt32*, pDeviceID : Win32cr::Foundation::PSTR, ulFlags : Win32cr::Devices::DeviceAndDriverInstallation::CM_LOCATE_DEVNODE_FLAGS) : Win32cr::Devices::DeviceAndDriverInstallation::CONFIGRET
     {% if !flag?(:docs) %}
-    C.CM_Locate_DevNodeA(pdnDevInst, pDeviceID, ulFlags)
+    Win32cr::LibCBridge.call C.CM_Locate_DevNodeA(pdnDevInst, pDeviceID, ulFlags), "cfgmgr32.dll"
     {% end %}
   end
 
   def cMLocateDevNodeW(pdnDevInst : UInt32*, pDeviceID : Win32cr::Foundation::PWSTR, ulFlags : Win32cr::Devices::DeviceAndDriverInstallation::CM_LOCATE_DEVNODE_FLAGS) : Win32cr::Devices::DeviceAndDriverInstallation::CONFIGRET
     {% if !flag?(:docs) %}
-    C.CM_Locate_DevNodeW(pdnDevInst, pDeviceID, ulFlags)
+    Win32cr::LibCBridge.call C.CM_Locate_DevNodeW(pdnDevInst, pDeviceID, ulFlags), "cfgmgr32.dll"
     {% end %}
   end
 
   def cMLocateDevNodeExA(pdnDevInst : UInt32*, pDeviceID : Win32cr::Foundation::PSTR, ulFlags : UInt32, hMachine : LibC::IntPtrT) : Win32cr::Devices::DeviceAndDriverInstallation::CONFIGRET
     {% if !flag?(:docs) %}
-    C.CM_Locate_DevNode_ExA(pdnDevInst, pDeviceID, ulFlags, hMachine)
+    Win32cr::LibCBridge.call C.CM_Locate_DevNode_ExA(pdnDevInst, pDeviceID, ulFlags, hMachine), "cfgmgr32.dll"
     {% end %}
   end
 
   def cMLocateDevNodeExW(pdnDevInst : UInt32*, pDeviceID : Win32cr::Foundation::PWSTR, ulFlags : UInt32, hMachine : LibC::IntPtrT) : Win32cr::Devices::DeviceAndDriverInstallation::CONFIGRET
     {% if !flag?(:docs) %}
-    C.CM_Locate_DevNode_ExW(pdnDevInst, pDeviceID, ulFlags, hMachine)
+    Win32cr::LibCBridge.call C.CM_Locate_DevNode_ExW(pdnDevInst, pDeviceID, ulFlags, hMachine), "cfgmgr32.dll"
     {% end %}
   end
 
   def cMMergeRangeList(rlhOld1 : LibC::UIntPtrT, rlhOld2 : LibC::UIntPtrT, rlhNew : LibC::UIntPtrT, ulFlags : UInt32) : Win32cr::Devices::DeviceAndDriverInstallation::CONFIGRET
     {% if !flag?(:docs) %}
-    C.CM_Merge_Range_List(rlhOld1, rlhOld2, rlhNew, ulFlags)
+    Win32cr::LibCBridge.call C.CM_Merge_Range_List(rlhOld1, rlhOld2, rlhNew, ulFlags), "cfgmgr32.dll"
     {% end %}
   end
 
   def cMModifyResDes(prdResDes : LibC::UIntPtrT*, rdResDes : LibC::UIntPtrT, resource_id : UInt32, resource_data : Void*, resource_len : UInt32, ulFlags : UInt32) : Win32cr::Devices::DeviceAndDriverInstallation::CONFIGRET
     {% if !flag?(:docs) %}
-    C.CM_Modify_Res_Des(prdResDes, rdResDes, resource_id, resource_data, resource_len, ulFlags)
+    Win32cr::LibCBridge.call C.CM_Modify_Res_Des(prdResDes, rdResDes, resource_id, resource_data, resource_len, ulFlags), "cfgmgr32.dll"
     {% end %}
   end
 
   def cMModifyResDesEx(prdResDes : LibC::UIntPtrT*, rdResDes : LibC::UIntPtrT, resource_id : UInt32, resource_data : Void*, resource_len : UInt32, ulFlags : UInt32, hMachine : LibC::IntPtrT) : Win32cr::Devices::DeviceAndDriverInstallation::CONFIGRET
     {% if !flag?(:docs) %}
-    C.CM_Modify_Res_Des_Ex(prdResDes, rdResDes, resource_id, resource_data, resource_len, ulFlags, hMachine)
+    Win32cr::LibCBridge.call C.CM_Modify_Res_Des_Ex(prdResDes, rdResDes, resource_id, resource_data, resource_len, ulFlags, hMachine), "cfgmgr32.dll"
     {% end %}
   end
 
   def cMMoveDevNode(dnFromDevInst : UInt32, dnToDevInst : UInt32, ulFlags : UInt32) : Win32cr::Devices::DeviceAndDriverInstallation::CONFIGRET
     {% if !flag?(:docs) %}
-    C.CM_Move_DevNode(dnFromDevInst, dnToDevInst, ulFlags)
+    Win32cr::LibCBridge.call C.CM_Move_DevNode(dnFromDevInst, dnToDevInst, ulFlags), "cfgmgr32.dll"
     {% end %}
   end
 
   def cMMoveDevNodeEx(dnFromDevInst : UInt32, dnToDevInst : UInt32, ulFlags : UInt32, hMachine : LibC::IntPtrT) : Win32cr::Devices::DeviceAndDriverInstallation::CONFIGRET
     {% if !flag?(:docs) %}
-    C.CM_Move_DevNode_Ex(dnFromDevInst, dnToDevInst, ulFlags, hMachine)
+    Win32cr::LibCBridge.call C.CM_Move_DevNode_Ex(dnFromDevInst, dnToDevInst, ulFlags, hMachine), "cfgmgr32.dll"
     {% end %}
   end
 
   def cMNextRange(preElement : LibC::UIntPtrT*, pullStart : UInt64*, pullEnd : UInt64*, ulFlags : UInt32) : Win32cr::Devices::DeviceAndDriverInstallation::CONFIGRET
     {% if !flag?(:docs) %}
-    C.CM_Next_Range(preElement, pullStart, pullEnd, ulFlags)
+    Win32cr::LibCBridge.call C.CM_Next_Range(preElement, pullStart, pullEnd, ulFlags), "cfgmgr32.dll"
     {% end %}
   end
 
   def cMGetNextResDes(prdResDes : LibC::UIntPtrT*, rdResDes : LibC::UIntPtrT, for_resource : Win32cr::Devices::DeviceAndDriverInstallation::CM_RESTYPE, pResourceID : Win32cr::Devices::DeviceAndDriverInstallation::CM_RESTYPE*, ulFlags : UInt32) : Win32cr::Devices::DeviceAndDriverInstallation::CONFIGRET
     {% if !flag?(:docs) %}
-    C.CM_Get_Next_Res_Des(prdResDes, rdResDes, for_resource, pResourceID, ulFlags)
+    Win32cr::LibCBridge.call C.CM_Get_Next_Res_Des(prdResDes, rdResDes, for_resource, pResourceID, ulFlags), "cfgmgr32.dll"
     {% end %}
   end
 
   def cMGetNextResDesEx(prdResDes : LibC::UIntPtrT*, rdResDes : LibC::UIntPtrT, for_resource : Win32cr::Devices::DeviceAndDriverInstallation::CM_RESTYPE, pResourceID : Win32cr::Devices::DeviceAndDriverInstallation::CM_RESTYPE*, ulFlags : UInt32, hMachine : LibC::IntPtrT) : Win32cr::Devices::DeviceAndDriverInstallation::CONFIGRET
     {% if !flag?(:docs) %}
-    C.CM_Get_Next_Res_Des_Ex(prdResDes, rdResDes, for_resource, pResourceID, ulFlags, hMachine)
+    Win32cr::LibCBridge.call C.CM_Get_Next_Res_Des_Ex(prdResDes, rdResDes, for_resource, pResourceID, ulFlags, hMachine), "cfgmgr32.dll"
     {% end %}
   end
 
   def cMOpenClassKeyA(class_guid : LibC::GUID*, pszClassName : Win32cr::Foundation::PSTR, samDesired : UInt32, disposition : UInt32, phkClass : Win32cr::System::Registry::HKEY*, ulFlags : UInt32) : Win32cr::Devices::DeviceAndDriverInstallation::CONFIGRET
     {% if !flag?(:docs) %}
-    C.CM_Open_Class_KeyA(class_guid, pszClassName, samDesired, disposition, phkClass, ulFlags)
+    Win32cr::LibCBridge.call C.CM_Open_Class_KeyA(class_guid, pszClassName, samDesired, disposition, phkClass, ulFlags), "cfgmgr32.dll"
     {% end %}
   end
 
   def cMOpenClassKeyW(class_guid : LibC::GUID*, pszClassName : Win32cr::Foundation::PWSTR, samDesired : UInt32, disposition : UInt32, phkClass : Win32cr::System::Registry::HKEY*, ulFlags : UInt32) : Win32cr::Devices::DeviceAndDriverInstallation::CONFIGRET
     {% if !flag?(:docs) %}
-    C.CM_Open_Class_KeyW(class_guid, pszClassName, samDesired, disposition, phkClass, ulFlags)
+    Win32cr::LibCBridge.call C.CM_Open_Class_KeyW(class_guid, pszClassName, samDesired, disposition, phkClass, ulFlags), "cfgmgr32.dll"
     {% end %}
   end
 
   def cMOpenClassKeyExA(class_guid : LibC::GUID*, pszClassName : Win32cr::Foundation::PSTR, samDesired : UInt32, disposition : UInt32, phkClass : Win32cr::System::Registry::HKEY*, ulFlags : UInt32, hMachine : LibC::IntPtrT) : Win32cr::Devices::DeviceAndDriverInstallation::CONFIGRET
     {% if !flag?(:docs) %}
-    C.CM_Open_Class_Key_ExA(class_guid, pszClassName, samDesired, disposition, phkClass, ulFlags, hMachine)
+    Win32cr::LibCBridge.call C.CM_Open_Class_Key_ExA(class_guid, pszClassName, samDesired, disposition, phkClass, ulFlags, hMachine), "cfgmgr32.dll"
     {% end %}
   end
 
   def cMOpenClassKeyExW(class_guid : LibC::GUID*, pszClassName : Win32cr::Foundation::PWSTR, samDesired : UInt32, disposition : UInt32, phkClass : Win32cr::System::Registry::HKEY*, ulFlags : UInt32, hMachine : LibC::IntPtrT) : Win32cr::Devices::DeviceAndDriverInstallation::CONFIGRET
     {% if !flag?(:docs) %}
-    C.CM_Open_Class_Key_ExW(class_guid, pszClassName, samDesired, disposition, phkClass, ulFlags, hMachine)
+    Win32cr::LibCBridge.call C.CM_Open_Class_Key_ExW(class_guid, pszClassName, samDesired, disposition, phkClass, ulFlags, hMachine), "cfgmgr32.dll"
     {% end %}
   end
 
   def cMOpenDevNodeKey(dnDevNode : UInt32, samDesired : UInt32, ulHardwareProfile : UInt32, disposition : UInt32, phkDevice : Win32cr::System::Registry::HKEY*, ulFlags : UInt32) : Win32cr::Devices::DeviceAndDriverInstallation::CONFIGRET
     {% if !flag?(:docs) %}
-    C.CM_Open_DevNode_Key(dnDevNode, samDesired, ulHardwareProfile, disposition, phkDevice, ulFlags)
+    Win32cr::LibCBridge.call C.CM_Open_DevNode_Key(dnDevNode, samDesired, ulHardwareProfile, disposition, phkDevice, ulFlags), "cfgmgr32.dll"
     {% end %}
   end
 
   def cMOpenDevNodeKeyEx(dnDevNode : UInt32, samDesired : UInt32, ulHardwareProfile : UInt32, disposition : UInt32, phkDevice : Win32cr::System::Registry::HKEY*, ulFlags : UInt32, hMachine : LibC::IntPtrT) : Win32cr::Devices::DeviceAndDriverInstallation::CONFIGRET
     {% if !flag?(:docs) %}
-    C.CM_Open_DevNode_Key_Ex(dnDevNode, samDesired, ulHardwareProfile, disposition, phkDevice, ulFlags, hMachine)
+    Win32cr::LibCBridge.call C.CM_Open_DevNode_Key_Ex(dnDevNode, samDesired, ulHardwareProfile, disposition, phkDevice, ulFlags, hMachine), "cfgmgr32.dll"
     {% end %}
   end
 
   def cMOpenDeviceInterfaceKeyA(pszDeviceInterface : Win32cr::Foundation::PSTR, samDesired : UInt32, disposition : UInt32, phkDeviceInterface : Win32cr::System::Registry::HKEY*, ulFlags : UInt32) : Win32cr::Devices::DeviceAndDriverInstallation::CONFIGRET
     {% if !flag?(:docs) %}
-    C.CM_Open_Device_Interface_KeyA(pszDeviceInterface, samDesired, disposition, phkDeviceInterface, ulFlags)
+    Win32cr::LibCBridge.call C.CM_Open_Device_Interface_KeyA(pszDeviceInterface, samDesired, disposition, phkDeviceInterface, ulFlags), "cfgmgr32.dll"
     {% end %}
   end
 
   def cMOpenDeviceInterfaceKeyW(pszDeviceInterface : Win32cr::Foundation::PWSTR, samDesired : UInt32, disposition : UInt32, phkDeviceInterface : Win32cr::System::Registry::HKEY*, ulFlags : UInt32) : Win32cr::Devices::DeviceAndDriverInstallation::CONFIGRET
     {% if !flag?(:docs) %}
-    C.CM_Open_Device_Interface_KeyW(pszDeviceInterface, samDesired, disposition, phkDeviceInterface, ulFlags)
+    Win32cr::LibCBridge.call C.CM_Open_Device_Interface_KeyW(pszDeviceInterface, samDesired, disposition, phkDeviceInterface, ulFlags), "cfgmgr32.dll"
     {% end %}
   end
 
   def cMOpenDeviceInterfaceKeyExA(pszDeviceInterface : Win32cr::Foundation::PSTR, samDesired : UInt32, disposition : UInt32, phkDeviceInterface : Win32cr::System::Registry::HKEY*, ulFlags : UInt32, hMachine : LibC::IntPtrT) : Win32cr::Devices::DeviceAndDriverInstallation::CONFIGRET
     {% if !flag?(:docs) %}
-    C.CM_Open_Device_Interface_Key_ExA(pszDeviceInterface, samDesired, disposition, phkDeviceInterface, ulFlags, hMachine)
+    Win32cr::LibCBridge.call C.CM_Open_Device_Interface_Key_ExA(pszDeviceInterface, samDesired, disposition, phkDeviceInterface, ulFlags, hMachine), "cfgmgr32.dll"
     {% end %}
   end
 
   def cMOpenDeviceInterfaceKeyExW(pszDeviceInterface : Win32cr::Foundation::PWSTR, samDesired : UInt32, disposition : UInt32, phkDeviceInterface : Win32cr::System::Registry::HKEY*, ulFlags : UInt32, hMachine : LibC::IntPtrT) : Win32cr::Devices::DeviceAndDriverInstallation::CONFIGRET
     {% if !flag?(:docs) %}
-    C.CM_Open_Device_Interface_Key_ExW(pszDeviceInterface, samDesired, disposition, phkDeviceInterface, ulFlags, hMachine)
+    Win32cr::LibCBridge.call C.CM_Open_Device_Interface_Key_ExW(pszDeviceInterface, samDesired, disposition, phkDeviceInterface, ulFlags, hMachine), "cfgmgr32.dll"
     {% end %}
   end
 
   def cMDeleteDeviceInterfaceKeyA(pszDeviceInterface : Win32cr::Foundation::PSTR, ulFlags : UInt32) : Win32cr::Devices::DeviceAndDriverInstallation::CONFIGRET
     {% if !flag?(:docs) %}
-    C.CM_Delete_Device_Interface_KeyA(pszDeviceInterface, ulFlags)
+    Win32cr::LibCBridge.call C.CM_Delete_Device_Interface_KeyA(pszDeviceInterface, ulFlags), "cfgmgr32.dll"
     {% end %}
   end
 
   def cMDeleteDeviceInterfaceKeyW(pszDeviceInterface : Win32cr::Foundation::PWSTR, ulFlags : UInt32) : Win32cr::Devices::DeviceAndDriverInstallation::CONFIGRET
     {% if !flag?(:docs) %}
-    C.CM_Delete_Device_Interface_KeyW(pszDeviceInterface, ulFlags)
+    Win32cr::LibCBridge.call C.CM_Delete_Device_Interface_KeyW(pszDeviceInterface, ulFlags), "cfgmgr32.dll"
     {% end %}
   end
 
   def cMDeleteDeviceInterfaceKeyExA(pszDeviceInterface : Win32cr::Foundation::PSTR, ulFlags : UInt32, hMachine : LibC::IntPtrT) : Win32cr::Devices::DeviceAndDriverInstallation::CONFIGRET
     {% if !flag?(:docs) %}
-    C.CM_Delete_Device_Interface_Key_ExA(pszDeviceInterface, ulFlags, hMachine)
+    Win32cr::LibCBridge.call C.CM_Delete_Device_Interface_Key_ExA(pszDeviceInterface, ulFlags, hMachine), "cfgmgr32.dll"
     {% end %}
   end
 
   def cMDeleteDeviceInterfaceKeyExW(pszDeviceInterface : Win32cr::Foundation::PWSTR, ulFlags : UInt32, hMachine : LibC::IntPtrT) : Win32cr::Devices::DeviceAndDriverInstallation::CONFIGRET
     {% if !flag?(:docs) %}
-    C.CM_Delete_Device_Interface_Key_ExW(pszDeviceInterface, ulFlags, hMachine)
+    Win32cr::LibCBridge.call C.CM_Delete_Device_Interface_Key_ExW(pszDeviceInterface, ulFlags, hMachine), "cfgmgr32.dll"
     {% end %}
   end
 
   def cMQueryArbitratorFreeData(pData : Void*, data_len : UInt32, dnDevInst : UInt32, resource_id : UInt32, ulFlags : UInt32) : Win32cr::Devices::DeviceAndDriverInstallation::CONFIGRET
     {% if !flag?(:docs) %}
-    C.CM_Query_Arbitrator_Free_Data(pData, data_len, dnDevInst, resource_id, ulFlags)
+    Win32cr::LibCBridge.call C.CM_Query_Arbitrator_Free_Data(pData, data_len, dnDevInst, resource_id, ulFlags), "cfgmgr32.dll"
     {% end %}
   end
 
   def cMQueryArbitratorFreeDataEx(pData : Void*, data_len : UInt32, dnDevInst : UInt32, resource_id : UInt32, ulFlags : UInt32, hMachine : LibC::IntPtrT) : Win32cr::Devices::DeviceAndDriverInstallation::CONFIGRET
     {% if !flag?(:docs) %}
-    C.CM_Query_Arbitrator_Free_Data_Ex(pData, data_len, dnDevInst, resource_id, ulFlags, hMachine)
+    Win32cr::LibCBridge.call C.CM_Query_Arbitrator_Free_Data_Ex(pData, data_len, dnDevInst, resource_id, ulFlags, hMachine), "cfgmgr32.dll"
     {% end %}
   end
 
   def cMQueryArbitratorFreeSize(pulSize : UInt32*, dnDevInst : UInt32, resource_id : UInt32, ulFlags : UInt32) : Win32cr::Devices::DeviceAndDriverInstallation::CONFIGRET
     {% if !flag?(:docs) %}
-    C.CM_Query_Arbitrator_Free_Size(pulSize, dnDevInst, resource_id, ulFlags)
+    Win32cr::LibCBridge.call C.CM_Query_Arbitrator_Free_Size(pulSize, dnDevInst, resource_id, ulFlags), "cfgmgr32.dll"
     {% end %}
   end
 
   def cMQueryArbitratorFreeSizeEx(pulSize : UInt32*, dnDevInst : UInt32, resource_id : UInt32, ulFlags : UInt32, hMachine : LibC::IntPtrT) : Win32cr::Devices::DeviceAndDriverInstallation::CONFIGRET
     {% if !flag?(:docs) %}
-    C.CM_Query_Arbitrator_Free_Size_Ex(pulSize, dnDevInst, resource_id, ulFlags, hMachine)
+    Win32cr::LibCBridge.call C.CM_Query_Arbitrator_Free_Size_Ex(pulSize, dnDevInst, resource_id, ulFlags, hMachine), "cfgmgr32.dll"
     {% end %}
   end
 
   def cMQueryRemoveSubTree(dnAncestor : UInt32, ulFlags : UInt32) : Win32cr::Devices::DeviceAndDriverInstallation::CONFIGRET
     {% if !flag?(:docs) %}
-    C.CM_Query_Remove_SubTree(dnAncestor, ulFlags)
+    Win32cr::LibCBridge.call C.CM_Query_Remove_SubTree(dnAncestor, ulFlags), "cfgmgr32.dll"
     {% end %}
   end
 
   def cMQueryRemoveSubTreeEx(dnAncestor : UInt32, ulFlags : UInt32, hMachine : LibC::IntPtrT) : Win32cr::Devices::DeviceAndDriverInstallation::CONFIGRET
     {% if !flag?(:docs) %}
-    C.CM_Query_Remove_SubTree_Ex(dnAncestor, ulFlags, hMachine)
+    Win32cr::LibCBridge.call C.CM_Query_Remove_SubTree_Ex(dnAncestor, ulFlags, hMachine), "cfgmgr32.dll"
     {% end %}
   end
 
   def cMQueryAndRemoveSubTreeA(dnAncestor : UInt32, pVetoType : Win32cr::Devices::DeviceAndDriverInstallation::PNP_VETO_TYPE*, pszVetoName : Win32cr::Foundation::PSTR, ulNameLength : UInt32, ulFlags : UInt32) : Win32cr::Devices::DeviceAndDriverInstallation::CONFIGRET
     {% if !flag?(:docs) %}
-    C.CM_Query_And_Remove_SubTreeA(dnAncestor, pVetoType, pszVetoName, ulNameLength, ulFlags)
+    Win32cr::LibCBridge.call C.CM_Query_And_Remove_SubTreeA(dnAncestor, pVetoType, pszVetoName, ulNameLength, ulFlags), "cfgmgr32.dll"
     {% end %}
   end
 
   def cMQueryAndRemoveSubTreeW(dnAncestor : UInt32, pVetoType : Win32cr::Devices::DeviceAndDriverInstallation::PNP_VETO_TYPE*, pszVetoName : Win32cr::Foundation::PWSTR, ulNameLength : UInt32, ulFlags : UInt32) : Win32cr::Devices::DeviceAndDriverInstallation::CONFIGRET
     {% if !flag?(:docs) %}
-    C.CM_Query_And_Remove_SubTreeW(dnAncestor, pVetoType, pszVetoName, ulNameLength, ulFlags)
+    Win32cr::LibCBridge.call C.CM_Query_And_Remove_SubTreeW(dnAncestor, pVetoType, pszVetoName, ulNameLength, ulFlags), "cfgmgr32.dll"
     {% end %}
   end
 
   def cMQueryAndRemoveSubTreeExA(dnAncestor : UInt32, pVetoType : Win32cr::Devices::DeviceAndDriverInstallation::PNP_VETO_TYPE*, pszVetoName : Win32cr::Foundation::PSTR, ulNameLength : UInt32, ulFlags : UInt32, hMachine : LibC::IntPtrT) : Win32cr::Devices::DeviceAndDriverInstallation::CONFIGRET
     {% if !flag?(:docs) %}
-    C.CM_Query_And_Remove_SubTree_ExA(dnAncestor, pVetoType, pszVetoName, ulNameLength, ulFlags, hMachine)
+    Win32cr::LibCBridge.call C.CM_Query_And_Remove_SubTree_ExA(dnAncestor, pVetoType, pszVetoName, ulNameLength, ulFlags, hMachine), "cfgmgr32.dll"
     {% end %}
   end
 
   def cMQueryAndRemoveSubTreeExW(dnAncestor : UInt32, pVetoType : Win32cr::Devices::DeviceAndDriverInstallation::PNP_VETO_TYPE*, pszVetoName : Win32cr::Foundation::PWSTR, ulNameLength : UInt32, ulFlags : UInt32, hMachine : LibC::IntPtrT) : Win32cr::Devices::DeviceAndDriverInstallation::CONFIGRET
     {% if !flag?(:docs) %}
-    C.CM_Query_And_Remove_SubTree_ExW(dnAncestor, pVetoType, pszVetoName, ulNameLength, ulFlags, hMachine)
+    Win32cr::LibCBridge.call C.CM_Query_And_Remove_SubTree_ExW(dnAncestor, pVetoType, pszVetoName, ulNameLength, ulFlags, hMachine), "cfgmgr32.dll"
     {% end %}
   end
 
   def cMRequestDeviceEjectA(dnDevInst : UInt32, pVetoType : Win32cr::Devices::DeviceAndDriverInstallation::PNP_VETO_TYPE*, pszVetoName : Win32cr::Foundation::PSTR, ulNameLength : UInt32, ulFlags : UInt32) : Win32cr::Devices::DeviceAndDriverInstallation::CONFIGRET
     {% if !flag?(:docs) %}
-    C.CM_Request_Device_EjectA(dnDevInst, pVetoType, pszVetoName, ulNameLength, ulFlags)
+    Win32cr::LibCBridge.call C.CM_Request_Device_EjectA(dnDevInst, pVetoType, pszVetoName, ulNameLength, ulFlags), "cfgmgr32.dll"
     {% end %}
   end
 
   def cMRequestDeviceEjectExA(dnDevInst : UInt32, pVetoType : Win32cr::Devices::DeviceAndDriverInstallation::PNP_VETO_TYPE*, pszVetoName : Win32cr::Foundation::PSTR, ulNameLength : UInt32, ulFlags : UInt32, hMachine : LibC::IntPtrT) : Win32cr::Devices::DeviceAndDriverInstallation::CONFIGRET
     {% if !flag?(:docs) %}
-    C.CM_Request_Device_Eject_ExA(dnDevInst, pVetoType, pszVetoName, ulNameLength, ulFlags, hMachine)
+    Win32cr::LibCBridge.call C.CM_Request_Device_Eject_ExA(dnDevInst, pVetoType, pszVetoName, ulNameLength, ulFlags, hMachine), "cfgmgr32.dll"
     {% end %}
   end
 
   def cMRequestDeviceEjectW(dnDevInst : UInt32, pVetoType : Win32cr::Devices::DeviceAndDriverInstallation::PNP_VETO_TYPE*, pszVetoName : Win32cr::Foundation::PWSTR, ulNameLength : UInt32, ulFlags : UInt32) : Win32cr::Devices::DeviceAndDriverInstallation::CONFIGRET
     {% if !flag?(:docs) %}
-    C.CM_Request_Device_EjectW(dnDevInst, pVetoType, pszVetoName, ulNameLength, ulFlags)
+    Win32cr::LibCBridge.call C.CM_Request_Device_EjectW(dnDevInst, pVetoType, pszVetoName, ulNameLength, ulFlags), "cfgmgr32.dll"
     {% end %}
   end
 
   def cMRequestDeviceEjectExW(dnDevInst : UInt32, pVetoType : Win32cr::Devices::DeviceAndDriverInstallation::PNP_VETO_TYPE*, pszVetoName : Win32cr::Foundation::PWSTR, ulNameLength : UInt32, ulFlags : UInt32, hMachine : LibC::IntPtrT) : Win32cr::Devices::DeviceAndDriverInstallation::CONFIGRET
     {% if !flag?(:docs) %}
-    C.CM_Request_Device_Eject_ExW(dnDevInst, pVetoType, pszVetoName, ulNameLength, ulFlags, hMachine)
+    Win32cr::LibCBridge.call C.CM_Request_Device_Eject_ExW(dnDevInst, pVetoType, pszVetoName, ulNameLength, ulFlags, hMachine), "cfgmgr32.dll"
     {% end %}
   end
 
   def cMReenumerateDevNode(dnDevInst : UInt32, ulFlags : Win32cr::Devices::DeviceAndDriverInstallation::CM_REENUMERATE_FLAGS) : Win32cr::Devices::DeviceAndDriverInstallation::CONFIGRET
     {% if !flag?(:docs) %}
-    C.CM_Reenumerate_DevNode(dnDevInst, ulFlags)
+    Win32cr::LibCBridge.call C.CM_Reenumerate_DevNode(dnDevInst, ulFlags), "cfgmgr32.dll"
     {% end %}
   end
 
   def cMReenumerateDevNodeEx(dnDevInst : UInt32, ulFlags : UInt32, hMachine : LibC::IntPtrT) : Win32cr::Devices::DeviceAndDriverInstallation::CONFIGRET
     {% if !flag?(:docs) %}
-    C.CM_Reenumerate_DevNode_Ex(dnDevInst, ulFlags, hMachine)
+    Win32cr::LibCBridge.call C.CM_Reenumerate_DevNode_Ex(dnDevInst, ulFlags, hMachine), "cfgmgr32.dll"
     {% end %}
   end
 
   def cMRegisterDeviceInterfaceA(dnDevInst : UInt32, interface_class_guid : LibC::GUID*, pszReference : Win32cr::Foundation::PSTR, pszDeviceInterface : Win32cr::Foundation::PSTR, pulLength : UInt32*, ulFlags : UInt32) : Win32cr::Devices::DeviceAndDriverInstallation::CONFIGRET
     {% if !flag?(:docs) %}
-    C.CM_Register_Device_InterfaceA(dnDevInst, interface_class_guid, pszReference, pszDeviceInterface, pulLength, ulFlags)
+    Win32cr::LibCBridge.call C.CM_Register_Device_InterfaceA(dnDevInst, interface_class_guid, pszReference, pszDeviceInterface, pulLength, ulFlags), "cfgmgr32.dll"
     {% end %}
   end
 
   def cMRegisterDeviceInterfaceW(dnDevInst : UInt32, interface_class_guid : LibC::GUID*, pszReference : Win32cr::Foundation::PWSTR, pszDeviceInterface : Win32cr::Foundation::PWSTR, pulLength : UInt32*, ulFlags : UInt32) : Win32cr::Devices::DeviceAndDriverInstallation::CONFIGRET
     {% if !flag?(:docs) %}
-    C.CM_Register_Device_InterfaceW(dnDevInst, interface_class_guid, pszReference, pszDeviceInterface, pulLength, ulFlags)
+    Win32cr::LibCBridge.call C.CM_Register_Device_InterfaceW(dnDevInst, interface_class_guid, pszReference, pszDeviceInterface, pulLength, ulFlags), "cfgmgr32.dll"
     {% end %}
   end
 
   def cMRegisterDeviceInterfaceExA(dnDevInst : UInt32, interface_class_guid : LibC::GUID*, pszReference : Win32cr::Foundation::PSTR, pszDeviceInterface : Win32cr::Foundation::PSTR, pulLength : UInt32*, ulFlags : UInt32, hMachine : LibC::IntPtrT) : Win32cr::Devices::DeviceAndDriverInstallation::CONFIGRET
     {% if !flag?(:docs) %}
-    C.CM_Register_Device_Interface_ExA(dnDevInst, interface_class_guid, pszReference, pszDeviceInterface, pulLength, ulFlags, hMachine)
+    Win32cr::LibCBridge.call C.CM_Register_Device_Interface_ExA(dnDevInst, interface_class_guid, pszReference, pszDeviceInterface, pulLength, ulFlags, hMachine), "cfgmgr32.dll"
     {% end %}
   end
 
   def cMRegisterDeviceInterfaceExW(dnDevInst : UInt32, interface_class_guid : LibC::GUID*, pszReference : Win32cr::Foundation::PWSTR, pszDeviceInterface : Win32cr::Foundation::PWSTR, pulLength : UInt32*, ulFlags : UInt32, hMachine : LibC::IntPtrT) : Win32cr::Devices::DeviceAndDriverInstallation::CONFIGRET
     {% if !flag?(:docs) %}
-    C.CM_Register_Device_Interface_ExW(dnDevInst, interface_class_guid, pszReference, pszDeviceInterface, pulLength, ulFlags, hMachine)
+    Win32cr::LibCBridge.call C.CM_Register_Device_Interface_ExW(dnDevInst, interface_class_guid, pszReference, pszDeviceInterface, pulLength, ulFlags, hMachine), "cfgmgr32.dll"
     {% end %}
   end
 
   def cMSetDevNodeProblemEx(dnDevInst : UInt32, ulProblem : UInt32, ulFlags : UInt32, hMachine : LibC::IntPtrT) : Win32cr::Devices::DeviceAndDriverInstallation::CONFIGRET
     {% if !flag?(:docs) %}
-    C.CM_Set_DevNode_Problem_Ex(dnDevInst, ulProblem, ulFlags, hMachine)
+    Win32cr::LibCBridge.call C.CM_Set_DevNode_Problem_Ex(dnDevInst, ulProblem, ulFlags, hMachine), "cfgmgr32.dll"
     {% end %}
   end
 
   def cMSetDevNodeProblem(dnDevInst : UInt32, ulProblem : UInt32, ulFlags : UInt32) : Win32cr::Devices::DeviceAndDriverInstallation::CONFIGRET
     {% if !flag?(:docs) %}
-    C.CM_Set_DevNode_Problem(dnDevInst, ulProblem, ulFlags)
+    Win32cr::LibCBridge.call C.CM_Set_DevNode_Problem(dnDevInst, ulProblem, ulFlags), "cfgmgr32.dll"
     {% end %}
   end
 
   def cMUnregisterDeviceInterfaceA(pszDeviceInterface : Win32cr::Foundation::PSTR, ulFlags : UInt32) : Win32cr::Devices::DeviceAndDriverInstallation::CONFIGRET
     {% if !flag?(:docs) %}
-    C.CM_Unregister_Device_InterfaceA(pszDeviceInterface, ulFlags)
+    Win32cr::LibCBridge.call C.CM_Unregister_Device_InterfaceA(pszDeviceInterface, ulFlags), "cfgmgr32.dll"
     {% end %}
   end
 
   def cMUnregisterDeviceInterfaceW(pszDeviceInterface : Win32cr::Foundation::PWSTR, ulFlags : UInt32) : Win32cr::Devices::DeviceAndDriverInstallation::CONFIGRET
     {% if !flag?(:docs) %}
-    C.CM_Unregister_Device_InterfaceW(pszDeviceInterface, ulFlags)
+    Win32cr::LibCBridge.call C.CM_Unregister_Device_InterfaceW(pszDeviceInterface, ulFlags), "cfgmgr32.dll"
     {% end %}
   end
 
   def cMUnregisterDeviceInterfaceExA(pszDeviceInterface : Win32cr::Foundation::PSTR, ulFlags : UInt32, hMachine : LibC::IntPtrT) : Win32cr::Devices::DeviceAndDriverInstallation::CONFIGRET
     {% if !flag?(:docs) %}
-    C.CM_Unregister_Device_Interface_ExA(pszDeviceInterface, ulFlags, hMachine)
+    Win32cr::LibCBridge.call C.CM_Unregister_Device_Interface_ExA(pszDeviceInterface, ulFlags, hMachine), "cfgmgr32.dll"
     {% end %}
   end
 
   def cMUnregisterDeviceInterfaceExW(pszDeviceInterface : Win32cr::Foundation::PWSTR, ulFlags : UInt32, hMachine : LibC::IntPtrT) : Win32cr::Devices::DeviceAndDriverInstallation::CONFIGRET
     {% if !flag?(:docs) %}
-    C.CM_Unregister_Device_Interface_ExW(pszDeviceInterface, ulFlags, hMachine)
+    Win32cr::LibCBridge.call C.CM_Unregister_Device_Interface_ExW(pszDeviceInterface, ulFlags, hMachine), "cfgmgr32.dll"
     {% end %}
   end
 
   def cMRegisterDeviceDriver(dnDevInst : UInt32, ulFlags : UInt32) : Win32cr::Devices::DeviceAndDriverInstallation::CONFIGRET
     {% if !flag?(:docs) %}
-    C.CM_Register_Device_Driver(dnDevInst, ulFlags)
+    Win32cr::LibCBridge.call C.CM_Register_Device_Driver(dnDevInst, ulFlags), "cfgmgr32.dll"
     {% end %}
   end
 
   def cMRegisterDeviceDriverEx(dnDevInst : UInt32, ulFlags : UInt32, hMachine : LibC::IntPtrT) : Win32cr::Devices::DeviceAndDriverInstallation::CONFIGRET
     {% if !flag?(:docs) %}
-    C.CM_Register_Device_Driver_Ex(dnDevInst, ulFlags, hMachine)
+    Win32cr::LibCBridge.call C.CM_Register_Device_Driver_Ex(dnDevInst, ulFlags, hMachine), "cfgmgr32.dll"
     {% end %}
   end
 
   def cMRemoveSubTree(dnAncestor : UInt32, ulFlags : UInt32) : Win32cr::Devices::DeviceAndDriverInstallation::CONFIGRET
     {% if !flag?(:docs) %}
-    C.CM_Remove_SubTree(dnAncestor, ulFlags)
+    Win32cr::LibCBridge.call C.CM_Remove_SubTree(dnAncestor, ulFlags), "cfgmgr32.dll"
     {% end %}
   end
 
   def cMRemoveSubTreeEx(dnAncestor : UInt32, ulFlags : UInt32, hMachine : LibC::IntPtrT) : Win32cr::Devices::DeviceAndDriverInstallation::CONFIGRET
     {% if !flag?(:docs) %}
-    C.CM_Remove_SubTree_Ex(dnAncestor, ulFlags, hMachine)
+    Win32cr::LibCBridge.call C.CM_Remove_SubTree_Ex(dnAncestor, ulFlags, hMachine), "cfgmgr32.dll"
     {% end %}
   end
 
   def cMSetDevNodePropertyW(dnDevInst : UInt32, property_key : Win32cr::Foundation::DEVPROPKEY*, property_type : Win32cr::Devices::Properties::DEVPROPTYPE, property_buffer : UInt8*, property_buffer_size : UInt32, ulFlags : UInt32) : Win32cr::Devices::DeviceAndDriverInstallation::CONFIGRET
     {% if !flag?(:docs) %}
-    C.CM_Set_DevNode_PropertyW(dnDevInst, property_key, property_type, property_buffer, property_buffer_size, ulFlags)
+    Win32cr::LibCBridge.call C.CM_Set_DevNode_PropertyW(dnDevInst, property_key, property_type, property_buffer, property_buffer_size, ulFlags), "cfgmgr32.dll"
     {% end %}
   end
 
   def cMSetDevNodePropertyExW(dnDevInst : UInt32, property_key : Win32cr::Foundation::DEVPROPKEY*, property_type : Win32cr::Devices::Properties::DEVPROPTYPE, property_buffer : UInt8*, property_buffer_size : UInt32, ulFlags : UInt32, hMachine : LibC::IntPtrT) : Win32cr::Devices::DeviceAndDriverInstallation::CONFIGRET
     {% if !flag?(:docs) %}
-    C.CM_Set_DevNode_Property_ExW(dnDevInst, property_key, property_type, property_buffer, property_buffer_size, ulFlags, hMachine)
+    Win32cr::LibCBridge.call C.CM_Set_DevNode_Property_ExW(dnDevInst, property_key, property_type, property_buffer, property_buffer_size, ulFlags, hMachine), "cfgmgr32.dll"
     {% end %}
   end
 
   def cMSetDevNodeRegistryPropertyA(dnDevInst : UInt32, ulProperty : UInt32, buffer : Void*, ulLength : UInt32, ulFlags : UInt32) : Win32cr::Devices::DeviceAndDriverInstallation::CONFIGRET
     {% if !flag?(:docs) %}
-    C.CM_Set_DevNode_Registry_PropertyA(dnDevInst, ulProperty, buffer, ulLength, ulFlags)
+    Win32cr::LibCBridge.call C.CM_Set_DevNode_Registry_PropertyA(dnDevInst, ulProperty, buffer, ulLength, ulFlags), "cfgmgr32.dll"
     {% end %}
   end
 
   def cMSetDevNodeRegistryPropertyW(dnDevInst : UInt32, ulProperty : UInt32, buffer : Void*, ulLength : UInt32, ulFlags : UInt32) : Win32cr::Devices::DeviceAndDriverInstallation::CONFIGRET
     {% if !flag?(:docs) %}
-    C.CM_Set_DevNode_Registry_PropertyW(dnDevInst, ulProperty, buffer, ulLength, ulFlags)
+    Win32cr::LibCBridge.call C.CM_Set_DevNode_Registry_PropertyW(dnDevInst, ulProperty, buffer, ulLength, ulFlags), "cfgmgr32.dll"
     {% end %}
   end
 
   def cMSetDevNodeRegistryPropertyExA(dnDevInst : UInt32, ulProperty : UInt32, buffer : Void*, ulLength : UInt32, ulFlags : UInt32, hMachine : LibC::IntPtrT) : Win32cr::Devices::DeviceAndDriverInstallation::CONFIGRET
     {% if !flag?(:docs) %}
-    C.CM_Set_DevNode_Registry_Property_ExA(dnDevInst, ulProperty, buffer, ulLength, ulFlags, hMachine)
+    Win32cr::LibCBridge.call C.CM_Set_DevNode_Registry_Property_ExA(dnDevInst, ulProperty, buffer, ulLength, ulFlags, hMachine), "cfgmgr32.dll"
     {% end %}
   end
 
   def cMSetDevNodeRegistryPropertyExW(dnDevInst : UInt32, ulProperty : UInt32, buffer : Void*, ulLength : UInt32, ulFlags : UInt32, hMachine : LibC::IntPtrT) : Win32cr::Devices::DeviceAndDriverInstallation::CONFIGRET
     {% if !flag?(:docs) %}
-    C.CM_Set_DevNode_Registry_Property_ExW(dnDevInst, ulProperty, buffer, ulLength, ulFlags, hMachine)
+    Win32cr::LibCBridge.call C.CM_Set_DevNode_Registry_Property_ExW(dnDevInst, ulProperty, buffer, ulLength, ulFlags, hMachine), "cfgmgr32.dll"
     {% end %}
   end
 
   def cMSetDeviceInterfacePropertyW(pszDeviceInterface : Win32cr::Foundation::PWSTR, property_key : Win32cr::Foundation::DEVPROPKEY*, property_type : Win32cr::Devices::Properties::DEVPROPTYPE, property_buffer : UInt8*, property_buffer_size : UInt32, ulFlags : UInt32) : Win32cr::Devices::DeviceAndDriverInstallation::CONFIGRET
     {% if !flag?(:docs) %}
-    C.CM_Set_Device_Interface_PropertyW(pszDeviceInterface, property_key, property_type, property_buffer, property_buffer_size, ulFlags)
+    Win32cr::LibCBridge.call C.CM_Set_Device_Interface_PropertyW(pszDeviceInterface, property_key, property_type, property_buffer, property_buffer_size, ulFlags), "cfgmgr32.dll"
     {% end %}
   end
 
   def cMSetDeviceInterfacePropertyExW(pszDeviceInterface : Win32cr::Foundation::PWSTR, property_key : Win32cr::Foundation::DEVPROPKEY*, property_type : Win32cr::Devices::Properties::DEVPROPTYPE, property_buffer : UInt8*, property_buffer_size : UInt32, ulFlags : UInt32, hMachine : LibC::IntPtrT) : Win32cr::Devices::DeviceAndDriverInstallation::CONFIGRET
     {% if !flag?(:docs) %}
-    C.CM_Set_Device_Interface_Property_ExW(pszDeviceInterface, property_key, property_type, property_buffer, property_buffer_size, ulFlags, hMachine)
+    Win32cr::LibCBridge.call C.CM_Set_Device_Interface_Property_ExW(pszDeviceInterface, property_key, property_type, property_buffer, property_buffer_size, ulFlags, hMachine), "cfgmgr32.dll"
     {% end %}
   end
 
   def cMIsDockStationPresent(pbPresent : Win32cr::Foundation::BOOL*) : Win32cr::Devices::DeviceAndDriverInstallation::CONFIGRET
     {% if !flag?(:docs) %}
-    C.CM_Is_Dock_Station_Present(pbPresent)
+    Win32cr::LibCBridge.call C.CM_Is_Dock_Station_Present(pbPresent), "cfgmgr32.dll"
     {% end %}
   end
 
   def cMIsDockStationPresentEx(pbPresent : Win32cr::Foundation::BOOL*, hMachine : LibC::IntPtrT) : Win32cr::Devices::DeviceAndDriverInstallation::CONFIGRET
     {% if !flag?(:docs) %}
-    C.CM_Is_Dock_Station_Present_Ex(pbPresent, hMachine)
+    Win32cr::LibCBridge.call C.CM_Is_Dock_Station_Present_Ex(pbPresent, hMachine), "cfgmgr32.dll"
     {% end %}
   end
 
   def cMRequestEjectPC : Win32cr::Devices::DeviceAndDriverInstallation::CONFIGRET
     {% if !flag?(:docs) %}
-    C.CM_Request_Eject_PC
+    Win32cr::LibCBridge.call C.CM_Request_Eject_PC, "cfgmgr32.dll"
     {% end %}
   end
 
   def cMRequestEjectPCEx(hMachine : LibC::IntPtrT) : Win32cr::Devices::DeviceAndDriverInstallation::CONFIGRET
     {% if !flag?(:docs) %}
-    C.CM_Request_Eject_PC_Ex(hMachine)
+    Win32cr::LibCBridge.call C.CM_Request_Eject_PC_Ex(hMachine), "cfgmgr32.dll"
     {% end %}
   end
 
   def cMSetHWProfFlagsA(pDeviceID : Win32cr::Foundation::PSTR, ulConfig : UInt32, ulValue : UInt32, ulFlags : UInt32) : Win32cr::Devices::DeviceAndDriverInstallation::CONFIGRET
     {% if !flag?(:docs) %}
-    C.CM_Set_HW_Prof_FlagsA(pDeviceID, ulConfig, ulValue, ulFlags)
+    Win32cr::LibCBridge.call C.CM_Set_HW_Prof_FlagsA(pDeviceID, ulConfig, ulValue, ulFlags), "cfgmgr32.dll"
     {% end %}
   end
 
   def cMSetHWProfFlagsW(pDeviceID : Win32cr::Foundation::PWSTR, ulConfig : UInt32, ulValue : UInt32, ulFlags : UInt32) : Win32cr::Devices::DeviceAndDriverInstallation::CONFIGRET
     {% if !flag?(:docs) %}
-    C.CM_Set_HW_Prof_FlagsW(pDeviceID, ulConfig, ulValue, ulFlags)
+    Win32cr::LibCBridge.call C.CM_Set_HW_Prof_FlagsW(pDeviceID, ulConfig, ulValue, ulFlags), "cfgmgr32.dll"
     {% end %}
   end
 
   def cMSetHWProfFlagsExA(pDeviceID : Win32cr::Foundation::PSTR, ulConfig : UInt32, ulValue : UInt32, ulFlags : UInt32, hMachine : LibC::IntPtrT) : Win32cr::Devices::DeviceAndDriverInstallation::CONFIGRET
     {% if !flag?(:docs) %}
-    C.CM_Set_HW_Prof_Flags_ExA(pDeviceID, ulConfig, ulValue, ulFlags, hMachine)
+    Win32cr::LibCBridge.call C.CM_Set_HW_Prof_Flags_ExA(pDeviceID, ulConfig, ulValue, ulFlags, hMachine), "cfgmgr32.dll"
     {% end %}
   end
 
   def cMSetHWProfFlagsExW(pDeviceID : Win32cr::Foundation::PWSTR, ulConfig : UInt32, ulValue : UInt32, ulFlags : UInt32, hMachine : LibC::IntPtrT) : Win32cr::Devices::DeviceAndDriverInstallation::CONFIGRET
     {% if !flag?(:docs) %}
-    C.CM_Set_HW_Prof_Flags_ExW(pDeviceID, ulConfig, ulValue, ulFlags, hMachine)
+    Win32cr::LibCBridge.call C.CM_Set_HW_Prof_Flags_ExW(pDeviceID, ulConfig, ulValue, ulFlags, hMachine), "cfgmgr32.dll"
     {% end %}
   end
 
   def cMSetupDevNode(dnDevInst : UInt32, ulFlags : UInt32) : Win32cr::Devices::DeviceAndDriverInstallation::CONFIGRET
     {% if !flag?(:docs) %}
-    C.CM_Setup_DevNode(dnDevInst, ulFlags)
+    Win32cr::LibCBridge.call C.CM_Setup_DevNode(dnDevInst, ulFlags), "cfgmgr32.dll"
     {% end %}
   end
 
   def cMSetupDevNodeEx(dnDevInst : UInt32, ulFlags : UInt32, hMachine : LibC::IntPtrT) : Win32cr::Devices::DeviceAndDriverInstallation::CONFIGRET
     {% if !flag?(:docs) %}
-    C.CM_Setup_DevNode_Ex(dnDevInst, ulFlags, hMachine)
+    Win32cr::LibCBridge.call C.CM_Setup_DevNode_Ex(dnDevInst, ulFlags, hMachine), "cfgmgr32.dll"
     {% end %}
   end
 
   def cMTestRangeAvailable(ullStartValue : UInt64, ullEndValue : UInt64, rlh : LibC::UIntPtrT, ulFlags : UInt32) : Win32cr::Devices::DeviceAndDriverInstallation::CONFIGRET
     {% if !flag?(:docs) %}
-    C.CM_Test_Range_Available(ullStartValue, ullEndValue, rlh, ulFlags)
+    Win32cr::LibCBridge.call C.CM_Test_Range_Available(ullStartValue, ullEndValue, rlh, ulFlags), "cfgmgr32.dll"
     {% end %}
   end
 
   def cMUninstallDevNode(dnDevInst : UInt32, ulFlags : UInt32) : Win32cr::Devices::DeviceAndDriverInstallation::CONFIGRET
     {% if !flag?(:docs) %}
-    C.CM_Uninstall_DevNode(dnDevInst, ulFlags)
+    Win32cr::LibCBridge.call C.CM_Uninstall_DevNode(dnDevInst, ulFlags), "cfgmgr32.dll"
     {% end %}
   end
 
   def cMUninstallDevNodeEx(dnDevInst : UInt32, ulFlags : UInt32, hMachine : LibC::IntPtrT) : Win32cr::Devices::DeviceAndDriverInstallation::CONFIGRET
     {% if !flag?(:docs) %}
-    C.CM_Uninstall_DevNode_Ex(dnDevInst, ulFlags, hMachine)
+    Win32cr::LibCBridge.call C.CM_Uninstall_DevNode_Ex(dnDevInst, ulFlags, hMachine), "cfgmgr32.dll"
     {% end %}
   end
 
   def cMRunDetection(ulFlags : UInt32) : Win32cr::Devices::DeviceAndDriverInstallation::CONFIGRET
     {% if !flag?(:docs) %}
-    C.CM_Run_Detection(ulFlags)
+    Win32cr::LibCBridge.call C.CM_Run_Detection(ulFlags), "cfgmgr32.dll"
     {% end %}
   end
 
   def cMRunDetectionEx(ulFlags : UInt32, hMachine : LibC::IntPtrT) : Win32cr::Devices::DeviceAndDriverInstallation::CONFIGRET
     {% if !flag?(:docs) %}
-    C.CM_Run_Detection_Ex(ulFlags, hMachine)
+    Win32cr::LibCBridge.call C.CM_Run_Detection_Ex(ulFlags, hMachine), "cfgmgr32.dll"
     {% end %}
   end
 
   def cMSetHWProf(ulHardwareProfile : UInt32, ulFlags : UInt32) : Win32cr::Devices::DeviceAndDriverInstallation::CONFIGRET
     {% if !flag?(:docs) %}
-    C.CM_Set_HW_Prof(ulHardwareProfile, ulFlags)
+    Win32cr::LibCBridge.call C.CM_Set_HW_Prof(ulHardwareProfile, ulFlags), "cfgmgr32.dll"
     {% end %}
   end
 
   def cMSetHWProfEx(ulHardwareProfile : UInt32, ulFlags : UInt32, hMachine : LibC::IntPtrT) : Win32cr::Devices::DeviceAndDriverInstallation::CONFIGRET
     {% if !flag?(:docs) %}
-    C.CM_Set_HW_Prof_Ex(ulHardwareProfile, ulFlags, hMachine)
+    Win32cr::LibCBridge.call C.CM_Set_HW_Prof_Ex(ulHardwareProfile, ulFlags, hMachine), "cfgmgr32.dll"
     {% end %}
   end
 
   def cMQueryResourceConflictList(pclConflictList : LibC::UIntPtrT*, dnDevInst : UInt32, resource_id : Win32cr::Devices::DeviceAndDriverInstallation::CM_RESTYPE, resource_data : Void*, resource_len : UInt32, ulFlags : UInt32, hMachine : LibC::IntPtrT) : Win32cr::Devices::DeviceAndDriverInstallation::CONFIGRET
     {% if !flag?(:docs) %}
-    C.CM_Query_Resource_Conflict_List(pclConflictList, dnDevInst, resource_id, resource_data, resource_len, ulFlags, hMachine)
+    Win32cr::LibCBridge.call C.CM_Query_Resource_Conflict_List(pclConflictList, dnDevInst, resource_id, resource_data, resource_len, ulFlags, hMachine), "cfgmgr32.dll"
     {% end %}
   end
 
   def cMFreeResourceConflictHandle(clConflictList : LibC::UIntPtrT) : Win32cr::Devices::DeviceAndDriverInstallation::CONFIGRET
     {% if !flag?(:docs) %}
-    C.CM_Free_Resource_Conflict_Handle(clConflictList)
+    Win32cr::LibCBridge.call C.CM_Free_Resource_Conflict_Handle(clConflictList), "cfgmgr32.dll"
     {% end %}
   end
 
   def cMGetResourceConflictCount(clConflictList : LibC::UIntPtrT, pulCount : UInt32*) : Win32cr::Devices::DeviceAndDriverInstallation::CONFIGRET
     {% if !flag?(:docs) %}
-    C.CM_Get_Resource_Conflict_Count(clConflictList, pulCount)
+    Win32cr::LibCBridge.call C.CM_Get_Resource_Conflict_Count(clConflictList, pulCount), "cfgmgr32.dll"
     {% end %}
   end
 
   def cMGetResourceConflictDetailsA(clConflictList : LibC::UIntPtrT, ulIndex : UInt32, pConflictDetails : Win32cr::Devices::DeviceAndDriverInstallation::CONFLICT_DETAILS_A*) : Win32cr::Devices::DeviceAndDriverInstallation::CONFIGRET
     {% if !flag?(:docs) %}
-    C.CM_Get_Resource_Conflict_DetailsA(clConflictList, ulIndex, pConflictDetails)
+    Win32cr::LibCBridge.call C.CM_Get_Resource_Conflict_DetailsA(clConflictList, ulIndex, pConflictDetails), "cfgmgr32.dll"
     {% end %}
   end
 
   def cMGetResourceConflictDetailsW(clConflictList : LibC::UIntPtrT, ulIndex : UInt32, pConflictDetails : Win32cr::Devices::DeviceAndDriverInstallation::CONFLICT_DETAILS_W*) : Win32cr::Devices::DeviceAndDriverInstallation::CONFIGRET
     {% if !flag?(:docs) %}
-    C.CM_Get_Resource_Conflict_DetailsW(clConflictList, ulIndex, pConflictDetails)
+    Win32cr::LibCBridge.call C.CM_Get_Resource_Conflict_DetailsW(clConflictList, ulIndex, pConflictDetails), "cfgmgr32.dll"
     {% end %}
   end
 
   def cMGetClassPropertyW(class_guid : LibC::GUID*, property_key : Win32cr::Foundation::DEVPROPKEY*, property_type : Win32cr::Devices::Properties::DEVPROPTYPE*, property_buffer : UInt8*, property_buffer_size : UInt32*, ulFlags : UInt32) : Win32cr::Devices::DeviceAndDriverInstallation::CONFIGRET
     {% if !flag?(:docs) %}
-    C.CM_Get_Class_PropertyW(class_guid, property_key, property_type, property_buffer, property_buffer_size, ulFlags)
+    Win32cr::LibCBridge.call C.CM_Get_Class_PropertyW(class_guid, property_key, property_type, property_buffer, property_buffer_size, ulFlags), "cfgmgr32.dll"
     {% end %}
   end
 
   def cMGetClassPropertyExW(class_guid : LibC::GUID*, property_key : Win32cr::Foundation::DEVPROPKEY*, property_type : Win32cr::Devices::Properties::DEVPROPTYPE*, property_buffer : UInt8*, property_buffer_size : UInt32*, ulFlags : UInt32, hMachine : LibC::IntPtrT) : Win32cr::Devices::DeviceAndDriverInstallation::CONFIGRET
     {% if !flag?(:docs) %}
-    C.CM_Get_Class_Property_ExW(class_guid, property_key, property_type, property_buffer, property_buffer_size, ulFlags, hMachine)
+    Win32cr::LibCBridge.call C.CM_Get_Class_Property_ExW(class_guid, property_key, property_type, property_buffer, property_buffer_size, ulFlags, hMachine), "cfgmgr32.dll"
     {% end %}
   end
 
   def cMGetClassPropertyKeys(class_guid : LibC::GUID*, property_key_array : Win32cr::Foundation::DEVPROPKEY*, property_key_count : UInt32*, ulFlags : UInt32) : Win32cr::Devices::DeviceAndDriverInstallation::CONFIGRET
     {% if !flag?(:docs) %}
-    C.CM_Get_Class_Property_Keys(class_guid, property_key_array, property_key_count, ulFlags)
+    Win32cr::LibCBridge.call C.CM_Get_Class_Property_Keys(class_guid, property_key_array, property_key_count, ulFlags), "cfgmgr32.dll"
     {% end %}
   end
 
   def cMGetClassPropertyKeysEx(class_guid : LibC::GUID*, property_key_array : Win32cr::Foundation::DEVPROPKEY*, property_key_count : UInt32*, ulFlags : UInt32, hMachine : LibC::IntPtrT) : Win32cr::Devices::DeviceAndDriverInstallation::CONFIGRET
     {% if !flag?(:docs) %}
-    C.CM_Get_Class_Property_Keys_Ex(class_guid, property_key_array, property_key_count, ulFlags, hMachine)
+    Win32cr::LibCBridge.call C.CM_Get_Class_Property_Keys_Ex(class_guid, property_key_array, property_key_count, ulFlags, hMachine), "cfgmgr32.dll"
     {% end %}
   end
 
   def cMSetClassPropertyW(class_guid : LibC::GUID*, property_key : Win32cr::Foundation::DEVPROPKEY*, property_type : Win32cr::Devices::Properties::DEVPROPTYPE, property_buffer : UInt8*, property_buffer_size : UInt32, ulFlags : UInt32) : Win32cr::Devices::DeviceAndDriverInstallation::CONFIGRET
     {% if !flag?(:docs) %}
-    C.CM_Set_Class_PropertyW(class_guid, property_key, property_type, property_buffer, property_buffer_size, ulFlags)
+    Win32cr::LibCBridge.call C.CM_Set_Class_PropertyW(class_guid, property_key, property_type, property_buffer, property_buffer_size, ulFlags), "cfgmgr32.dll"
     {% end %}
   end
 
   def cMSetClassPropertyExW(class_guid : LibC::GUID*, property_key : Win32cr::Foundation::DEVPROPKEY*, property_type : Win32cr::Devices::Properties::DEVPROPTYPE, property_buffer : UInt8*, property_buffer_size : UInt32, ulFlags : UInt32, hMachine : LibC::IntPtrT) : Win32cr::Devices::DeviceAndDriverInstallation::CONFIGRET
     {% if !flag?(:docs) %}
-    C.CM_Set_Class_Property_ExW(class_guid, property_key, property_type, property_buffer, property_buffer_size, ulFlags, hMachine)
+    Win32cr::LibCBridge.call C.CM_Set_Class_Property_ExW(class_guid, property_key, property_type, property_buffer, property_buffer_size, ulFlags, hMachine), "cfgmgr32.dll"
     {% end %}
   end
 
   def cMGetClassRegistryPropertyA(class_guid : LibC::GUID*, ulProperty : UInt32, pulRegDataType : UInt32*, buffer : Void*, pulLength : UInt32*, ulFlags : UInt32, hMachine : LibC::IntPtrT) : Win32cr::Devices::DeviceAndDriverInstallation::CONFIGRET
     {% if !flag?(:docs) %}
-    C.CM_Get_Class_Registry_PropertyA(class_guid, ulProperty, pulRegDataType, buffer, pulLength, ulFlags, hMachine)
+    Win32cr::LibCBridge.call C.CM_Get_Class_Registry_PropertyA(class_guid, ulProperty, pulRegDataType, buffer, pulLength, ulFlags, hMachine), "cfgmgr32.dll"
     {% end %}
   end
 
   def cMGetClassRegistryPropertyW(class_guid : LibC::GUID*, ulProperty : UInt32, pulRegDataType : UInt32*, buffer : Void*, pulLength : UInt32*, ulFlags : UInt32, hMachine : LibC::IntPtrT) : Win32cr::Devices::DeviceAndDriverInstallation::CONFIGRET
     {% if !flag?(:docs) %}
-    C.CM_Get_Class_Registry_PropertyW(class_guid, ulProperty, pulRegDataType, buffer, pulLength, ulFlags, hMachine)
+    Win32cr::LibCBridge.call C.CM_Get_Class_Registry_PropertyW(class_guid, ulProperty, pulRegDataType, buffer, pulLength, ulFlags, hMachine), "cfgmgr32.dll"
     {% end %}
   end
 
   def cMSetClassRegistryPropertyA(class_guid : LibC::GUID*, ulProperty : UInt32, buffer : Void*, ulLength : UInt32, ulFlags : UInt32, hMachine : LibC::IntPtrT) : Win32cr::Devices::DeviceAndDriverInstallation::CONFIGRET
     {% if !flag?(:docs) %}
-    C.CM_Set_Class_Registry_PropertyA(class_guid, ulProperty, buffer, ulLength, ulFlags, hMachine)
+    Win32cr::LibCBridge.call C.CM_Set_Class_Registry_PropertyA(class_guid, ulProperty, buffer, ulLength, ulFlags, hMachine), "cfgmgr32.dll"
     {% end %}
   end
 
   def cMSetClassRegistryPropertyW(class_guid : LibC::GUID*, ulProperty : UInt32, buffer : Void*, ulLength : UInt32, ulFlags : UInt32, hMachine : LibC::IntPtrT) : Win32cr::Devices::DeviceAndDriverInstallation::CONFIGRET
     {% if !flag?(:docs) %}
-    C.CM_Set_Class_Registry_PropertyW(class_guid, ulProperty, buffer, ulLength, ulFlags, hMachine)
+    Win32cr::LibCBridge.call C.CM_Set_Class_Registry_PropertyW(class_guid, ulProperty, buffer, ulLength, ulFlags, hMachine), "cfgmgr32.dll"
     {% end %}
   end
 
   def cMPWaitNoPendingInstallEvents(dwTimeout : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.CMP_WaitNoPendingInstallEvents(dwTimeout)
+    Win32cr::LibCBridge.call C.CMP_WaitNoPendingInstallEvents(dwTimeout), "cfgmgr32.dll"
     {% end %}
   end
 
   def cMRegisterNotification(pFilter : Win32cr::Devices::DeviceAndDriverInstallation::CM_NOTIFY_FILTER*, pContext : Void*, pCallback : Win32cr::Devices::DeviceAndDriverInstallation::PCM_NOTIFY_CALLBACK, pNotifyContext : Win32cr::Devices::DeviceAndDriverInstallation::HCMNOTIFICATION*) : Win32cr::Devices::DeviceAndDriverInstallation::CONFIGRET
     {% if !flag?(:docs) %}
-    C.CM_Register_Notification(pFilter, pContext, pCallback, pNotifyContext)
+    Win32cr::LibCBridge.call C.CM_Register_Notification(pFilter, pContext, pCallback, pNotifyContext), "cfgmgr32.dll"
     {% end %}
   end
 
   def cMUnregisterNotification(notify_context : Win32cr::Devices::DeviceAndDriverInstallation::HCMNOTIFICATION) : Win32cr::Devices::DeviceAndDriverInstallation::CONFIGRET
     {% if !flag?(:docs) %}
-    C.CM_Unregister_Notification(notify_context)
+    Win32cr::LibCBridge.call C.CM_Unregister_Notification(notify_context), "cfgmgr32.dll"
     {% end %}
   end
 
   def cMMapCrToWin32Err(cm_return_code : Win32cr::Devices::DeviceAndDriverInstallation::CONFIGRET, default_err : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.CM_MapCrToWin32Err(cm_return_code, default_err)
+    Win32cr::LibCBridge.call C.CM_MapCrToWin32Err(cm_return_code, default_err), "cfgmgr32.dll"
     {% end %}
   end
 
   def updateDriverForPlugAndPlayDevicesA(hwndParent : Win32cr::Foundation::HWND, hardware_id : Win32cr::Foundation::PSTR, full_inf_path : Win32cr::Foundation::PSTR, install_flags : Win32cr::Devices::DeviceAndDriverInstallation::UPDATEDRIVERFORPLUGANDPLAYDEVICES_FLAGS, bRebootRequired : Win32cr::Foundation::BOOL*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.UpdateDriverForPlugAndPlayDevicesA(hwndParent, hardware_id, full_inf_path, install_flags, bRebootRequired)
+    Win32cr::LibCBridge.call C.UpdateDriverForPlugAndPlayDevicesA(hwndParent, hardware_id, full_inf_path, install_flags, bRebootRequired), "newdev.dll"
     {% end %}
   end
 
   def updateDriverForPlugAndPlayDevicesW(hwndParent : Win32cr::Foundation::HWND, hardware_id : Win32cr::Foundation::PWSTR, full_inf_path : Win32cr::Foundation::PWSTR, install_flags : Win32cr::Devices::DeviceAndDriverInstallation::UPDATEDRIVERFORPLUGANDPLAYDEVICES_FLAGS, bRebootRequired : Win32cr::Foundation::BOOL*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.UpdateDriverForPlugAndPlayDevicesW(hwndParent, hardware_id, full_inf_path, install_flags, bRebootRequired)
+    Win32cr::LibCBridge.call C.UpdateDriverForPlugAndPlayDevicesW(hwndParent, hardware_id, full_inf_path, install_flags, bRebootRequired), "newdev.dll"
     {% end %}
   end
 
   def diInstallDevice(hwndParent : Win32cr::Foundation::HWND, device_info_set : Win32cr::Devices::DeviceAndDriverInstallation::HDEVINFO, device_info_data : Win32cr::Devices::DeviceAndDriverInstallation::SP_DEVINFO_DATA*, driver_info_data : Win32cr::Devices::DeviceAndDriverInstallation::SP_DRVINFO_DATA_V2_W*, flags : Win32cr::Devices::DeviceAndDriverInstallation::DIINSTALLDEVICE_FLAGS, need_reboot : Win32cr::Foundation::BOOL*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.DiInstallDevice(hwndParent, device_info_set, device_info_data, driver_info_data, flags, need_reboot)
+    Win32cr::LibCBridge.call C.DiInstallDevice(hwndParent, device_info_set, device_info_data, driver_info_data, flags, need_reboot), "newdev.dll"
     {% end %}
   end
 
   def diInstallDriverW(hwndParent : Win32cr::Foundation::HWND, inf_path : Win32cr::Foundation::PWSTR, flags : Win32cr::Devices::DeviceAndDriverInstallation::DIINSTALLDRIVER_FLAGS, need_reboot : Win32cr::Foundation::BOOL*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.DiInstallDriverW(hwndParent, inf_path, flags, need_reboot)
+    Win32cr::LibCBridge.call C.DiInstallDriverW(hwndParent, inf_path, flags, need_reboot), "newdev.dll"
     {% end %}
   end
 
   def diInstallDriverA(hwndParent : Win32cr::Foundation::HWND, inf_path : Win32cr::Foundation::PSTR, flags : Win32cr::Devices::DeviceAndDriverInstallation::DIINSTALLDRIVER_FLAGS, need_reboot : Win32cr::Foundation::BOOL*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.DiInstallDriverA(hwndParent, inf_path, flags, need_reboot)
+    Win32cr::LibCBridge.call C.DiInstallDriverA(hwndParent, inf_path, flags, need_reboot), "newdev.dll"
     {% end %}
   end
 
   def diUninstallDevice(hwndParent : Win32cr::Foundation::HWND, device_info_set : Win32cr::Devices::DeviceAndDriverInstallation::HDEVINFO, device_info_data : Win32cr::Devices::DeviceAndDriverInstallation::SP_DEVINFO_DATA*, flags : UInt32, need_reboot : Win32cr::Foundation::BOOL*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.DiUninstallDevice(hwndParent, device_info_set, device_info_data, flags, need_reboot)
+    Win32cr::LibCBridge.call C.DiUninstallDevice(hwndParent, device_info_set, device_info_data, flags, need_reboot), "newdev.dll"
     {% end %}
   end
 
   def diUninstallDriverW(hwndParent : Win32cr::Foundation::HWND, inf_path : Win32cr::Foundation::PWSTR, flags : Win32cr::Devices::DeviceAndDriverInstallation::DIUNINSTALLDRIVER_FLAGS, need_reboot : Win32cr::Foundation::BOOL*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.DiUninstallDriverW(hwndParent, inf_path, flags, need_reboot)
+    Win32cr::LibCBridge.call C.DiUninstallDriverW(hwndParent, inf_path, flags, need_reboot), "newdev.dll"
     {% end %}
   end
 
   def diUninstallDriverA(hwndParent : Win32cr::Foundation::HWND, inf_path : Win32cr::Foundation::PSTR, flags : Win32cr::Devices::DeviceAndDriverInstallation::DIUNINSTALLDRIVER_FLAGS, need_reboot : Win32cr::Foundation::BOOL*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.DiUninstallDriverA(hwndParent, inf_path, flags, need_reboot)
+    Win32cr::LibCBridge.call C.DiUninstallDriverA(hwndParent, inf_path, flags, need_reboot), "newdev.dll"
     {% end %}
   end
 
   def diShowUpdateDevice(hwndParent : Win32cr::Foundation::HWND, device_info_set : Win32cr::Devices::DeviceAndDriverInstallation::HDEVINFO, device_info_data : Win32cr::Devices::DeviceAndDriverInstallation::SP_DEVINFO_DATA*, flags : UInt32, need_reboot : Win32cr::Foundation::BOOL*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.DiShowUpdateDevice(hwndParent, device_info_set, device_info_data, flags, need_reboot)
+    Win32cr::LibCBridge.call C.DiShowUpdateDevice(hwndParent, device_info_set, device_info_data, flags, need_reboot), "newdev.dll"
     {% end %}
   end
 
   def diRollbackDriver(device_info_set : Win32cr::Devices::DeviceAndDriverInstallation::HDEVINFO, device_info_data : Win32cr::Devices::DeviceAndDriverInstallation::SP_DEVINFO_DATA*, hwndParent : Win32cr::Foundation::HWND, flags : Win32cr::Devices::DeviceAndDriverInstallation::DIROLLBACKDRIVER_FLAGS, need_reboot : Win32cr::Foundation::BOOL*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.DiRollbackDriver(device_info_set, device_info_data, hwndParent, flags, need_reboot)
+    Win32cr::LibCBridge.call C.DiRollbackDriver(device_info_set, device_info_data, hwndParent, flags, need_reboot), "newdev.dll"
     {% end %}
   end
 
   def diShowUpdateDriver(hwndParent : Win32cr::Foundation::HWND, file_path : Win32cr::Foundation::PWSTR, flags : UInt32, need_reboot : Win32cr::Foundation::BOOL*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.DiShowUpdateDriver(hwndParent, file_path, flags, need_reboot)
+    Win32cr::LibCBridge.call C.DiShowUpdateDriver(hwndParent, file_path, flags, need_reboot), "newdev.dll"
     {% end %}
   end
 

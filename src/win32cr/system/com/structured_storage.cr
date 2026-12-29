@@ -2,6 +2,7 @@ require "./../com.cr"
 require "./../../foundation.cr"
 require "./../variant.cr"
 require "./../../security.cr"
+require "./../../libc_bridge.cr"
 
 module Win32cr::System::Com::StructuredStorage
   extend self
@@ -1247,745 +1248,745 @@ module Win32cr::System::Com::StructuredStorage
 
   def coGetInstanceFromFile(pServerInfo : Win32cr::System::Com::COSERVERINFO*, pClsid : LibC::GUID*, punkOuter : Void*, dwClsCtx : Win32cr::System::Com::CLSCTX, grfMode : UInt32, pwszName : Win32cr::Foundation::PWSTR, dwCount : UInt32, pResults : Win32cr::System::Com::MULTI_QI*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.CoGetInstanceFromFile(pServerInfo, pClsid, punkOuter, dwClsCtx, grfMode, pwszName, dwCount, pResults)
+    Win32cr::LibCBridge.call C.CoGetInstanceFromFile(pServerInfo, pClsid, punkOuter, dwClsCtx, grfMode, pwszName, dwCount, pResults), "ole32.dll"
     {% end %}
   end
 
   def coGetInstanceFromIStorage(pServerInfo : Win32cr::System::Com::COSERVERINFO*, pClsid : LibC::GUID*, punkOuter : Void*, dwClsCtx : Win32cr::System::Com::CLSCTX, pstg : Void*, dwCount : UInt32, pResults : Win32cr::System::Com::MULTI_QI*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.CoGetInstanceFromIStorage(pServerInfo, pClsid, punkOuter, dwClsCtx, pstg, dwCount, pResults)
+    Win32cr::LibCBridge.call C.CoGetInstanceFromIStorage(pServerInfo, pClsid, punkOuter, dwClsCtx, pstg, dwCount, pResults), "ole32.dll"
     {% end %}
   end
 
   def stgOpenAsyncDocfileOnIFillLockBytes(pflb : Void*, grfMode : UInt32, asyncFlags : UInt32, ppstgOpen : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.StgOpenAsyncDocfileOnIFillLockBytes(pflb, grfMode, asyncFlags, ppstgOpen)
+    Win32cr::LibCBridge.call C.StgOpenAsyncDocfileOnIFillLockBytes(pflb, grfMode, asyncFlags, ppstgOpen), "ole32.dll"
     {% end %}
   end
 
   def stgGetIFillLockBytesOnILockBytes(pilb : Void*, ppflb : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.StgGetIFillLockBytesOnILockBytes(pilb, ppflb)
+    Win32cr::LibCBridge.call C.StgGetIFillLockBytesOnILockBytes(pilb, ppflb), "ole32.dll"
     {% end %}
   end
 
   def stgGetIFillLockBytesOnFile(pwcsName : Win32cr::Foundation::PWSTR, ppflb : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.StgGetIFillLockBytesOnFile(pwcsName, ppflb)
+    Win32cr::LibCBridge.call C.StgGetIFillLockBytesOnFile(pwcsName, ppflb), "ole32.dll"
     {% end %}
   end
 
   def stgOpenLayoutDocfile(pwcsDfName : Win32cr::Foundation::PWSTR, grfMode : UInt32, reserved : UInt32, ppstgOpen : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.StgOpenLayoutDocfile(pwcsDfName, grfMode, reserved, ppstgOpen)
+    Win32cr::LibCBridge.call C.StgOpenLayoutDocfile(pwcsDfName, grfMode, reserved, ppstgOpen), "dflayout.dll"
     {% end %}
   end
 
   def createStreamOnHGlobal(hGlobal : Win32cr::Foundation::HGLOBAL, fDeleteOnRelease : Win32cr::Foundation::BOOL, ppstm : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.CreateStreamOnHGlobal(hGlobal, fDeleteOnRelease, ppstm)
+    Win32cr::LibCBridge.call C.CreateStreamOnHGlobal(hGlobal, fDeleteOnRelease, ppstm), "ole32.dll"
     {% end %}
   end
 
   def getHGlobalFromStream(pstm : Void*, phglobal : Win32cr::Foundation::HGLOBAL*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.GetHGlobalFromStream(pstm, phglobal)
+    Win32cr::LibCBridge.call C.GetHGlobalFromStream(pstm, phglobal), "ole32.dll"
     {% end %}
   end
 
   def coGetInterfaceAndReleaseStream(pStm : Void*, iid : LibC::GUID*, ppv : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.CoGetInterfaceAndReleaseStream(pStm, iid, ppv)
+    Win32cr::LibCBridge.call C.CoGetInterfaceAndReleaseStream(pStm, iid, ppv), "ole32.dll"
     {% end %}
   end
 
   def propVariantCopy(pvarDest : Win32cr::System::Com::StructuredStorage::PROPVARIANT*, pvarSrc : Win32cr::System::Com::StructuredStorage::PROPVARIANT*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.PropVariantCopy(pvarDest, pvarSrc)
+    Win32cr::LibCBridge.call C.PropVariantCopy(pvarDest, pvarSrc), "ole32.dll"
     {% end %}
   end
 
   def propVariantClear(pvar : Win32cr::System::Com::StructuredStorage::PROPVARIANT*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.PropVariantClear(pvar)
+    Win32cr::LibCBridge.call C.PropVariantClear(pvar), "ole32.dll"
     {% end %}
   end
 
   def freePropVariantArray(cVariants : UInt32, rgvars : Win32cr::System::Com::StructuredStorage::PROPVARIANT*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.FreePropVariantArray(cVariants, rgvars)
+    Win32cr::LibCBridge.call C.FreePropVariantArray(cVariants, rgvars), "ole32.dll"
     {% end %}
   end
 
   def stgCreateDocfile(pwcsName : Win32cr::Foundation::PWSTR, grfMode : Win32cr::System::Com::STGM, reserved : UInt32, ppstgOpen : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.StgCreateDocfile(pwcsName, grfMode, reserved, ppstgOpen)
+    Win32cr::LibCBridge.call C.StgCreateDocfile(pwcsName, grfMode, reserved, ppstgOpen), "ole32.dll"
     {% end %}
   end
 
   def stgCreateDocfileOnILockBytes(plkbyt : Void*, grfMode : Win32cr::System::Com::STGM, reserved : UInt32, ppstgOpen : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.StgCreateDocfileOnILockBytes(plkbyt, grfMode, reserved, ppstgOpen)
+    Win32cr::LibCBridge.call C.StgCreateDocfileOnILockBytes(plkbyt, grfMode, reserved, ppstgOpen), "ole32.dll"
     {% end %}
   end
 
   def stgOpenStorage(pwcsName : Win32cr::Foundation::PWSTR, pstgPriority : Void*, grfMode : Win32cr::System::Com::STGM, snbExclude : UInt16**, reserved : UInt32, ppstgOpen : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.StgOpenStorage(pwcsName, pstgPriority, grfMode, snbExclude, reserved, ppstgOpen)
+    Win32cr::LibCBridge.call C.StgOpenStorage(pwcsName, pstgPriority, grfMode, snbExclude, reserved, ppstgOpen), "ole32.dll"
     {% end %}
   end
 
   def stgOpenStorageOnILockBytes(plkbyt : Void*, pstgPriority : Void*, grfMode : Win32cr::System::Com::STGM, snbExclude : UInt16**, reserved : UInt32, ppstgOpen : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.StgOpenStorageOnILockBytes(plkbyt, pstgPriority, grfMode, snbExclude, reserved, ppstgOpen)
+    Win32cr::LibCBridge.call C.StgOpenStorageOnILockBytes(plkbyt, pstgPriority, grfMode, snbExclude, reserved, ppstgOpen), "ole32.dll"
     {% end %}
   end
 
   def stgIsStorageFile(pwcsName : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.StgIsStorageFile(pwcsName)
+    Win32cr::LibCBridge.call C.StgIsStorageFile(pwcsName), "ole32.dll"
     {% end %}
   end
 
   def stgIsStorageILockBytes(plkbyt : Void*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.StgIsStorageILockBytes(plkbyt)
+    Win32cr::LibCBridge.call C.StgIsStorageILockBytes(plkbyt), "ole32.dll"
     {% end %}
   end
 
   def stgSetTimes(lpszName : Win32cr::Foundation::PWSTR, pctime : Win32cr::Foundation::FILETIME*, patime : Win32cr::Foundation::FILETIME*, pmtime : Win32cr::Foundation::FILETIME*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.StgSetTimes(lpszName, pctime, patime, pmtime)
+    Win32cr::LibCBridge.call C.StgSetTimes(lpszName, pctime, patime, pmtime), "ole32.dll"
     {% end %}
   end
 
   def stgCreateStorageEx(pwcsName : Win32cr::Foundation::PWSTR, grfMode : Win32cr::System::Com::STGM, stgfmt : Win32cr::System::Com::StructuredStorage::STGFMT, grfAttrs : UInt32, pStgOptions : Win32cr::System::Com::StructuredStorage::STGOPTIONS*, pSecurityDescriptor : Win32cr::Security::PSECURITY_DESCRIPTOR, riid : LibC::GUID*, ppObjectOpen : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.StgCreateStorageEx(pwcsName, grfMode, stgfmt, grfAttrs, pStgOptions, pSecurityDescriptor, riid, ppObjectOpen)
+    Win32cr::LibCBridge.call C.StgCreateStorageEx(pwcsName, grfMode, stgfmt, grfAttrs, pStgOptions, pSecurityDescriptor, riid, ppObjectOpen), "ole32.dll"
     {% end %}
   end
 
   def stgOpenStorageEx(pwcsName : Win32cr::Foundation::PWSTR, grfMode : Win32cr::System::Com::STGM, stgfmt : Win32cr::System::Com::StructuredStorage::STGFMT, grfAttrs : UInt32, pStgOptions : Win32cr::System::Com::StructuredStorage::STGOPTIONS*, pSecurityDescriptor : Win32cr::Security::PSECURITY_DESCRIPTOR, riid : LibC::GUID*, ppObjectOpen : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.StgOpenStorageEx(pwcsName, grfMode, stgfmt, grfAttrs, pStgOptions, pSecurityDescriptor, riid, ppObjectOpen)
+    Win32cr::LibCBridge.call C.StgOpenStorageEx(pwcsName, grfMode, stgfmt, grfAttrs, pStgOptions, pSecurityDescriptor, riid, ppObjectOpen), "ole32.dll"
     {% end %}
   end
 
   def stgCreatePropStg(pUnk : Void*, fmtid : LibC::GUID*, pclsid : LibC::GUID*, grfFlags : UInt32, dwReserved : UInt32, ppPropStg : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.StgCreatePropStg(pUnk, fmtid, pclsid, grfFlags, dwReserved, ppPropStg)
+    Win32cr::LibCBridge.call C.StgCreatePropStg(pUnk, fmtid, pclsid, grfFlags, dwReserved, ppPropStg), "ole32.dll"
     {% end %}
   end
 
   def stgOpenPropStg(pUnk : Void*, fmtid : LibC::GUID*, grfFlags : UInt32, dwReserved : UInt32, ppPropStg : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.StgOpenPropStg(pUnk, fmtid, grfFlags, dwReserved, ppPropStg)
+    Win32cr::LibCBridge.call C.StgOpenPropStg(pUnk, fmtid, grfFlags, dwReserved, ppPropStg), "ole32.dll"
     {% end %}
   end
 
   def stgCreatePropSetStg(pStorage : Void*, dwReserved : UInt32, ppPropSetStg : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.StgCreatePropSetStg(pStorage, dwReserved, ppPropSetStg)
+    Win32cr::LibCBridge.call C.StgCreatePropSetStg(pStorage, dwReserved, ppPropSetStg), "ole32.dll"
     {% end %}
   end
 
   def fmtIdToPropStgName(pfmtid : LibC::GUID*, oszName : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.FmtIdToPropStgName(pfmtid, oszName)
+    Win32cr::LibCBridge.call C.FmtIdToPropStgName(pfmtid, oszName), "ole32.dll"
     {% end %}
   end
 
   def propStgNameToFmtId(oszName : Win32cr::Foundation::PWSTR, pfmtid : LibC::GUID*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.PropStgNameToFmtId(oszName, pfmtid)
+    Win32cr::LibCBridge.call C.PropStgNameToFmtId(oszName, pfmtid), "ole32.dll"
     {% end %}
   end
 
   def readClassStg(pStg : Void*, pclsid : LibC::GUID*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.ReadClassStg(pStg, pclsid)
+    Win32cr::LibCBridge.call C.ReadClassStg(pStg, pclsid), "ole32.dll"
     {% end %}
   end
 
   def writeClassStg(pStg : Void*, rclsid : LibC::GUID*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WriteClassStg(pStg, rclsid)
+    Win32cr::LibCBridge.call C.WriteClassStg(pStg, rclsid), "ole32.dll"
     {% end %}
   end
 
   def readClassStm(pStm : Void*, pclsid : LibC::GUID*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.ReadClassStm(pStm, pclsid)
+    Win32cr::LibCBridge.call C.ReadClassStm(pStm, pclsid), "ole32.dll"
     {% end %}
   end
 
   def writeClassStm(pStm : Void*, rclsid : LibC::GUID*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WriteClassStm(pStm, rclsid)
+    Win32cr::LibCBridge.call C.WriteClassStm(pStm, rclsid), "ole32.dll"
     {% end %}
   end
 
   def getHGlobalFromILockBytes(plkbyt : Void*, phglobal : Win32cr::Foundation::HGLOBAL*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.GetHGlobalFromILockBytes(plkbyt, phglobal)
+    Win32cr::LibCBridge.call C.GetHGlobalFromILockBytes(plkbyt, phglobal), "ole32.dll"
     {% end %}
   end
 
   def createILockBytesOnHGlobal(hGlobal : Win32cr::Foundation::HGLOBAL, fDeleteOnRelease : Win32cr::Foundation::BOOL, pplkbyt : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.CreateILockBytesOnHGlobal(hGlobal, fDeleteOnRelease, pplkbyt)
+    Win32cr::LibCBridge.call C.CreateILockBytesOnHGlobal(hGlobal, fDeleteOnRelease, pplkbyt), "ole32.dll"
     {% end %}
   end
 
   def getConvertStg(pStg : Void*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.GetConvertStg(pStg)
+    Win32cr::LibCBridge.call C.GetConvertStg(pStg), "ole32.dll"
     {% end %}
   end
 
   def stgConvertVariantToProperty(pvar : Win32cr::System::Com::StructuredStorage::PROPVARIANT*, code_page : UInt16, pprop : Win32cr::System::Com::StructuredStorage::SERIALIZEDPROPERTYVALUE*, pcb : UInt32*, pid : UInt32, fReserved : Win32cr::Foundation::BOOLEAN, pcIndirect : UInt32*) : Win32cr::System::Com::StructuredStorage::SERIALIZEDPROPERTYVALUE*
     {% if !flag?(:docs) %}
-    C.StgConvertVariantToProperty(pvar, code_page, pprop, pcb, pid, fReserved, pcIndirect)
+    Win32cr::LibCBridge.call C.StgConvertVariantToProperty(pvar, code_page, pprop, pcb, pid, fReserved, pcIndirect), "ole32.dll"
     {% end %}
   end
 
   def stgConvertPropertyToVariant(pprop : Win32cr::System::Com::StructuredStorage::SERIALIZEDPROPERTYVALUE*, code_page : UInt16, pvar : Win32cr::System::Com::StructuredStorage::PROPVARIANT*, pma : Void*) : Win32cr::Foundation::BOOLEAN
     {% if !flag?(:docs) %}
-    C.StgConvertPropertyToVariant(pprop, code_page, pvar, pma)
+    Win32cr::LibCBridge.call C.StgConvertPropertyToVariant(pprop, code_page, pvar, pma), "ole32.dll"
     {% end %}
   end
 
   def stgPropertyLengthAsVariant(pProp : Win32cr::System::Com::StructuredStorage::SERIALIZEDPROPERTYVALUE*, cbProp : UInt32, code_page : UInt16, bReserved : UInt8) : UInt32
     {% if !flag?(:docs) %}
-    C.StgPropertyLengthAsVariant(pProp, cbProp, code_page, bReserved)
+    Win32cr::LibCBridge.call C.StgPropertyLengthAsVariant(pProp, cbProp, code_page, bReserved), "ole32.dll"
     {% end %}
   end
 
   def writeFmtUserTypeStg(pstg : Void*, cf : UInt16, lpszUserType : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WriteFmtUserTypeStg(pstg, cf, lpszUserType)
+    Win32cr::LibCBridge.call C.WriteFmtUserTypeStg(pstg, cf, lpszUserType), "ole32.dll"
     {% end %}
   end
 
   def readFmtUserTypeStg(pstg : Void*, pcf : UInt16*, lplpszUserType : Win32cr::Foundation::PWSTR*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.ReadFmtUserTypeStg(pstg, pcf, lplpszUserType)
+    Win32cr::LibCBridge.call C.ReadFmtUserTypeStg(pstg, pcf, lplpszUserType), "ole32.dll"
     {% end %}
   end
 
   def oleConvertOLESTREAMToIStorage(lpolestream : Win32cr::System::Com::StructuredStorage::OLESTREAM*, pstg : Void*, ptd : Win32cr::System::Com::DVTARGETDEVICE*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.OleConvertOLESTREAMToIStorage(lpolestream, pstg, ptd)
+    Win32cr::LibCBridge.call C.OleConvertOLESTREAMToIStorage(lpolestream, pstg, ptd), "ole32.dll"
     {% end %}
   end
 
   def oleConvertIStorageToOLESTREAM(pstg : Void*, lpolestream : Win32cr::System::Com::StructuredStorage::OLESTREAM*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.OleConvertIStorageToOLESTREAM(pstg, lpolestream)
+    Win32cr::LibCBridge.call C.OleConvertIStorageToOLESTREAM(pstg, lpolestream), "ole32.dll"
     {% end %}
   end
 
   def setConvertStg(pStg : Void*, fConvert : Win32cr::Foundation::BOOL) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.SetConvertStg(pStg, fConvert)
+    Win32cr::LibCBridge.call C.SetConvertStg(pStg, fConvert), "ole32.dll"
     {% end %}
   end
 
   def oleConvertIStorageToOLESTREAMEx(pstg : Void*, cfFormat : UInt16, lWidth : Int32, lHeight : Int32, dwSize : UInt32, pmedium : Win32cr::System::Com::STGMEDIUM*, polestm : Win32cr::System::Com::StructuredStorage::OLESTREAM*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.OleConvertIStorageToOLESTREAMEx(pstg, cfFormat, lWidth, lHeight, dwSize, pmedium, polestm)
+    Win32cr::LibCBridge.call C.OleConvertIStorageToOLESTREAMEx(pstg, cfFormat, lWidth, lHeight, dwSize, pmedium, polestm), "ole32.dll"
     {% end %}
   end
 
   def oleConvertOLESTREAMToIStorageEx(polestm : Win32cr::System::Com::StructuredStorage::OLESTREAM*, pstg : Void*, pcfFormat : UInt16*, plwWidth : Int32*, plHeight : Int32*, pdwSize : UInt32*, pmedium : Win32cr::System::Com::STGMEDIUM*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.OleConvertOLESTREAMToIStorageEx(polestm, pstg, pcfFormat, plwWidth, plHeight, pdwSize, pmedium)
+    Win32cr::LibCBridge.call C.OleConvertOLESTREAMToIStorageEx(polestm, pstg, pcfFormat, plwWidth, plHeight, pdwSize, pmedium), "ole32.dll"
     {% end %}
   end
 
   def propVariantToWinRTPropertyValue(propvar : Win32cr::System::Com::StructuredStorage::PROPVARIANT*, riid : LibC::GUID*, ppv : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.PropVariantToWinRTPropertyValue(propvar, riid, ppv)
+    Win32cr::LibCBridge.call C.PropVariantToWinRTPropertyValue(propvar, riid, ppv), "propsys.dll"
     {% end %}
   end
 
   def winRTPropertyValueToPropVariant(punkPropertyValue : Void*, ppropvar : Win32cr::System::Com::StructuredStorage::PROPVARIANT*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WinRTPropertyValueToPropVariant(punkPropertyValue, ppropvar)
+    Win32cr::LibCBridge.call C.WinRTPropertyValueToPropVariant(punkPropertyValue, ppropvar), "propsys.dll"
     {% end %}
   end
 
   def initPropVariantFromResource(hinst : Win32cr::Foundation::HINSTANCE, id : UInt32, ppropvar : Win32cr::System::Com::StructuredStorage::PROPVARIANT*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.InitPropVariantFromResource(hinst, id, ppropvar)
+    Win32cr::LibCBridge.call C.InitPropVariantFromResource(hinst, id, ppropvar), "propsys.dll"
     {% end %}
   end
 
   def initPropVariantFromBuffer(pv : Void*, cb : UInt32, ppropvar : Win32cr::System::Com::StructuredStorage::PROPVARIANT*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.InitPropVariantFromBuffer(pv, cb, ppropvar)
+    Win32cr::LibCBridge.call C.InitPropVariantFromBuffer(pv, cb, ppropvar), "propsys.dll"
     {% end %}
   end
 
   def initPropVariantFromCLSID(clsid : LibC::GUID*, ppropvar : Win32cr::System::Com::StructuredStorage::PROPVARIANT*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.InitPropVariantFromCLSID(clsid, ppropvar)
+    Win32cr::LibCBridge.call C.InitPropVariantFromCLSID(clsid, ppropvar), "propsys.dll"
     {% end %}
   end
 
   def initPropVariantFromGUIDAsString(guid : LibC::GUID*, ppropvar : Win32cr::System::Com::StructuredStorage::PROPVARIANT*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.InitPropVariantFromGUIDAsString(guid, ppropvar)
+    Win32cr::LibCBridge.call C.InitPropVariantFromGUIDAsString(guid, ppropvar), "propsys.dll"
     {% end %}
   end
 
   def initPropVariantFromFileTime(pftIn : Win32cr::Foundation::FILETIME*, ppropvar : Win32cr::System::Com::StructuredStorage::PROPVARIANT*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.InitPropVariantFromFileTime(pftIn, ppropvar)
+    Win32cr::LibCBridge.call C.InitPropVariantFromFileTime(pftIn, ppropvar), "propsys.dll"
     {% end %}
   end
 
   def initPropVariantFromPropVariantVectorElem(propvarIn : Win32cr::System::Com::StructuredStorage::PROPVARIANT*, iElem : UInt32, ppropvar : Win32cr::System::Com::StructuredStorage::PROPVARIANT*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.InitPropVariantFromPropVariantVectorElem(propvarIn, iElem, ppropvar)
+    Win32cr::LibCBridge.call C.InitPropVariantFromPropVariantVectorElem(propvarIn, iElem, ppropvar), "propsys.dll"
     {% end %}
   end
 
   def initPropVariantVectorFromPropVariant(propvarSingle : Win32cr::System::Com::StructuredStorage::PROPVARIANT*, ppropvarVector : Win32cr::System::Com::StructuredStorage::PROPVARIANT*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.InitPropVariantVectorFromPropVariant(propvarSingle, ppropvarVector)
+    Win32cr::LibCBridge.call C.InitPropVariantVectorFromPropVariant(propvarSingle, ppropvarVector), "propsys.dll"
     {% end %}
   end
 
   def initPropVariantFromBooleanVector(prgf : Win32cr::Foundation::BOOL*, cElems : UInt32, ppropvar : Win32cr::System::Com::StructuredStorage::PROPVARIANT*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.InitPropVariantFromBooleanVector(prgf, cElems, ppropvar)
+    Win32cr::LibCBridge.call C.InitPropVariantFromBooleanVector(prgf, cElems, ppropvar), "propsys.dll"
     {% end %}
   end
 
   def initPropVariantFromInt16Vector(prgn : Int16*, cElems : UInt32, ppropvar : Win32cr::System::Com::StructuredStorage::PROPVARIANT*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.InitPropVariantFromInt16Vector(prgn, cElems, ppropvar)
+    Win32cr::LibCBridge.call C.InitPropVariantFromInt16Vector(prgn, cElems, ppropvar), "propsys.dll"
     {% end %}
   end
 
   def initPropVariantFromUInt16Vector(prgn : UInt16*, cElems : UInt32, ppropvar : Win32cr::System::Com::StructuredStorage::PROPVARIANT*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.InitPropVariantFromUInt16Vector(prgn, cElems, ppropvar)
+    Win32cr::LibCBridge.call C.InitPropVariantFromUInt16Vector(prgn, cElems, ppropvar), "propsys.dll"
     {% end %}
   end
 
   def initPropVariantFromInt32Vector(prgn : Int32*, cElems : UInt32, ppropvar : Win32cr::System::Com::StructuredStorage::PROPVARIANT*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.InitPropVariantFromInt32Vector(prgn, cElems, ppropvar)
+    Win32cr::LibCBridge.call C.InitPropVariantFromInt32Vector(prgn, cElems, ppropvar), "propsys.dll"
     {% end %}
   end
 
   def initPropVariantFromUInt32Vector(prgn : UInt32*, cElems : UInt32, ppropvar : Win32cr::System::Com::StructuredStorage::PROPVARIANT*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.InitPropVariantFromUInt32Vector(prgn, cElems, ppropvar)
+    Win32cr::LibCBridge.call C.InitPropVariantFromUInt32Vector(prgn, cElems, ppropvar), "propsys.dll"
     {% end %}
   end
 
   def initPropVariantFromInt64Vector(prgn : Int64*, cElems : UInt32, ppropvar : Win32cr::System::Com::StructuredStorage::PROPVARIANT*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.InitPropVariantFromInt64Vector(prgn, cElems, ppropvar)
+    Win32cr::LibCBridge.call C.InitPropVariantFromInt64Vector(prgn, cElems, ppropvar), "propsys.dll"
     {% end %}
   end
 
   def initPropVariantFromUInt64Vector(prgn : UInt64*, cElems : UInt32, ppropvar : Win32cr::System::Com::StructuredStorage::PROPVARIANT*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.InitPropVariantFromUInt64Vector(prgn, cElems, ppropvar)
+    Win32cr::LibCBridge.call C.InitPropVariantFromUInt64Vector(prgn, cElems, ppropvar), "propsys.dll"
     {% end %}
   end
 
   def initPropVariantFromDoubleVector(prgn : Float64*, cElems : UInt32, ppropvar : Win32cr::System::Com::StructuredStorage::PROPVARIANT*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.InitPropVariantFromDoubleVector(prgn, cElems, ppropvar)
+    Win32cr::LibCBridge.call C.InitPropVariantFromDoubleVector(prgn, cElems, ppropvar), "propsys.dll"
     {% end %}
   end
 
   def initPropVariantFromFileTimeVector(prgft : Win32cr::Foundation::FILETIME*, cElems : UInt32, ppropvar : Win32cr::System::Com::StructuredStorage::PROPVARIANT*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.InitPropVariantFromFileTimeVector(prgft, cElems, ppropvar)
+    Win32cr::LibCBridge.call C.InitPropVariantFromFileTimeVector(prgft, cElems, ppropvar), "propsys.dll"
     {% end %}
   end
 
   def initPropVariantFromStringVector(prgsz : Win32cr::Foundation::PWSTR*, cElems : UInt32, ppropvar : Win32cr::System::Com::StructuredStorage::PROPVARIANT*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.InitPropVariantFromStringVector(prgsz, cElems, ppropvar)
+    Win32cr::LibCBridge.call C.InitPropVariantFromStringVector(prgsz, cElems, ppropvar), "propsys.dll"
     {% end %}
   end
 
   def initPropVariantFromStringAsVector(psz : Win32cr::Foundation::PWSTR, ppropvar : Win32cr::System::Com::StructuredStorage::PROPVARIANT*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.InitPropVariantFromStringAsVector(psz, ppropvar)
+    Win32cr::LibCBridge.call C.InitPropVariantFromStringAsVector(psz, ppropvar), "propsys.dll"
     {% end %}
   end
 
   def propVariantToBooleanWithDefault(propvarIn : Win32cr::System::Com::StructuredStorage::PROPVARIANT*, fDefault : Win32cr::Foundation::BOOL) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.PropVariantToBooleanWithDefault(propvarIn, fDefault)
+    Win32cr::LibCBridge.call C.PropVariantToBooleanWithDefault(propvarIn, fDefault), "propsys.dll"
     {% end %}
   end
 
   def propVariantToInt16WithDefault(propvarIn : Win32cr::System::Com::StructuredStorage::PROPVARIANT*, iDefault : Int16) : Int16
     {% if !flag?(:docs) %}
-    C.PropVariantToInt16WithDefault(propvarIn, iDefault)
+    Win32cr::LibCBridge.call C.PropVariantToInt16WithDefault(propvarIn, iDefault), "propsys.dll"
     {% end %}
   end
 
   def propVariantToUInt16WithDefault(propvarIn : Win32cr::System::Com::StructuredStorage::PROPVARIANT*, uiDefault : UInt16) : UInt16
     {% if !flag?(:docs) %}
-    C.PropVariantToUInt16WithDefault(propvarIn, uiDefault)
+    Win32cr::LibCBridge.call C.PropVariantToUInt16WithDefault(propvarIn, uiDefault), "propsys.dll"
     {% end %}
   end
 
   def propVariantToInt32WithDefault(propvarIn : Win32cr::System::Com::StructuredStorage::PROPVARIANT*, lDefault : Int32) : Int32
     {% if !flag?(:docs) %}
-    C.PropVariantToInt32WithDefault(propvarIn, lDefault)
+    Win32cr::LibCBridge.call C.PropVariantToInt32WithDefault(propvarIn, lDefault), "propsys.dll"
     {% end %}
   end
 
   def propVariantToUInt32WithDefault(propvarIn : Win32cr::System::Com::StructuredStorage::PROPVARIANT*, ulDefault : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.PropVariantToUInt32WithDefault(propvarIn, ulDefault)
+    Win32cr::LibCBridge.call C.PropVariantToUInt32WithDefault(propvarIn, ulDefault), "propsys.dll"
     {% end %}
   end
 
   def propVariantToInt64WithDefault(propvarIn : Win32cr::System::Com::StructuredStorage::PROPVARIANT*, llDefault : Int64) : Int64
     {% if !flag?(:docs) %}
-    C.PropVariantToInt64WithDefault(propvarIn, llDefault)
+    Win32cr::LibCBridge.call C.PropVariantToInt64WithDefault(propvarIn, llDefault), "propsys.dll"
     {% end %}
   end
 
   def propVariantToUInt64WithDefault(propvarIn : Win32cr::System::Com::StructuredStorage::PROPVARIANT*, ullDefault : UInt64) : UInt64
     {% if !flag?(:docs) %}
-    C.PropVariantToUInt64WithDefault(propvarIn, ullDefault)
+    Win32cr::LibCBridge.call C.PropVariantToUInt64WithDefault(propvarIn, ullDefault), "propsys.dll"
     {% end %}
   end
 
   def propVariantToDoubleWithDefault(propvarIn : Win32cr::System::Com::StructuredStorage::PROPVARIANT*, dblDefault : Float64) : Float64
     {% if !flag?(:docs) %}
-    C.PropVariantToDoubleWithDefault(propvarIn, dblDefault)
+    Win32cr::LibCBridge.call C.PropVariantToDoubleWithDefault(propvarIn, dblDefault), "propsys.dll"
     {% end %}
   end
 
   def propVariantToStringWithDefault(propvarIn : Win32cr::System::Com::StructuredStorage::PROPVARIANT*, pszDefault : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::PWSTR
     {% if !flag?(:docs) %}
-    C.PropVariantToStringWithDefault(propvarIn, pszDefault)
+    Win32cr::LibCBridge.call C.PropVariantToStringWithDefault(propvarIn, pszDefault), "propsys.dll"
     {% end %}
   end
 
   def propVariantToBoolean(propvarIn : Win32cr::System::Com::StructuredStorage::PROPVARIANT*, pfRet : Win32cr::Foundation::BOOL*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.PropVariantToBoolean(propvarIn, pfRet)
+    Win32cr::LibCBridge.call C.PropVariantToBoolean(propvarIn, pfRet), "propsys.dll"
     {% end %}
   end
 
   def propVariantToInt16(propvarIn : Win32cr::System::Com::StructuredStorage::PROPVARIANT*, piRet : Int16*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.PropVariantToInt16(propvarIn, piRet)
+    Win32cr::LibCBridge.call C.PropVariantToInt16(propvarIn, piRet), "propsys.dll"
     {% end %}
   end
 
   def propVariantToUInt16(propvarIn : Win32cr::System::Com::StructuredStorage::PROPVARIANT*, puiRet : UInt16*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.PropVariantToUInt16(propvarIn, puiRet)
+    Win32cr::LibCBridge.call C.PropVariantToUInt16(propvarIn, puiRet), "propsys.dll"
     {% end %}
   end
 
   def propVariantToInt32(propvarIn : Win32cr::System::Com::StructuredStorage::PROPVARIANT*, plRet : Int32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.PropVariantToInt32(propvarIn, plRet)
+    Win32cr::LibCBridge.call C.PropVariantToInt32(propvarIn, plRet), "propsys.dll"
     {% end %}
   end
 
   def propVariantToUInt32(propvarIn : Win32cr::System::Com::StructuredStorage::PROPVARIANT*, pulRet : UInt32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.PropVariantToUInt32(propvarIn, pulRet)
+    Win32cr::LibCBridge.call C.PropVariantToUInt32(propvarIn, pulRet), "propsys.dll"
     {% end %}
   end
 
   def propVariantToInt64(propvarIn : Win32cr::System::Com::StructuredStorage::PROPVARIANT*, pllRet : Int64*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.PropVariantToInt64(propvarIn, pllRet)
+    Win32cr::LibCBridge.call C.PropVariantToInt64(propvarIn, pllRet), "propsys.dll"
     {% end %}
   end
 
   def propVariantToUInt64(propvarIn : Win32cr::System::Com::StructuredStorage::PROPVARIANT*, pullRet : UInt64*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.PropVariantToUInt64(propvarIn, pullRet)
+    Win32cr::LibCBridge.call C.PropVariantToUInt64(propvarIn, pullRet), "propsys.dll"
     {% end %}
   end
 
   def propVariantToDouble(propvarIn : Win32cr::System::Com::StructuredStorage::PROPVARIANT*, pdblRet : Float64*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.PropVariantToDouble(propvarIn, pdblRet)
+    Win32cr::LibCBridge.call C.PropVariantToDouble(propvarIn, pdblRet), "propsys.dll"
     {% end %}
   end
 
   def propVariantToBuffer(propvar : Win32cr::System::Com::StructuredStorage::PROPVARIANT*, pv : Void*, cb : UInt32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.PropVariantToBuffer(propvar, pv, cb)
+    Win32cr::LibCBridge.call C.PropVariantToBuffer(propvar, pv, cb), "propsys.dll"
     {% end %}
   end
 
   def propVariantToString(propvar : Win32cr::System::Com::StructuredStorage::PROPVARIANT*, psz : Win32cr::Foundation::PWSTR, cch : UInt32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.PropVariantToString(propvar, psz, cch)
+    Win32cr::LibCBridge.call C.PropVariantToString(propvar, psz, cch), "propsys.dll"
     {% end %}
   end
 
   def propVariantToGUID(propvar : Win32cr::System::Com::StructuredStorage::PROPVARIANT*, pguid : LibC::GUID*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.PropVariantToGUID(propvar, pguid)
+    Win32cr::LibCBridge.call C.PropVariantToGUID(propvar, pguid), "propsys.dll"
     {% end %}
   end
 
   def propVariantToStringAlloc(propvar : Win32cr::System::Com::StructuredStorage::PROPVARIANT*, ppszOut : Win32cr::Foundation::PWSTR*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.PropVariantToStringAlloc(propvar, ppszOut)
+    Win32cr::LibCBridge.call C.PropVariantToStringAlloc(propvar, ppszOut), "propsys.dll"
     {% end %}
   end
 
   def propVariantToBSTR(propvar : Win32cr::System::Com::StructuredStorage::PROPVARIANT*, pbstrOut : Win32cr::Foundation::BSTR*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.PropVariantToBSTR(propvar, pbstrOut)
+    Win32cr::LibCBridge.call C.PropVariantToBSTR(propvar, pbstrOut), "propsys.dll"
     {% end %}
   end
 
   def propVariantToFileTime(propvar : Win32cr::System::Com::StructuredStorage::PROPVARIANT*, pstfOut : Win32cr::System::Variant::PSTIME_FLAGS, pftOut : Win32cr::Foundation::FILETIME*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.PropVariantToFileTime(propvar, pstfOut, pftOut)
+    Win32cr::LibCBridge.call C.PropVariantToFileTime(propvar, pstfOut, pftOut), "propsys.dll"
     {% end %}
   end
 
   def propVariantGetElementCount(propvar : Win32cr::System::Com::StructuredStorage::PROPVARIANT*) : UInt32
     {% if !flag?(:docs) %}
-    C.PropVariantGetElementCount(propvar)
+    Win32cr::LibCBridge.call C.PropVariantGetElementCount(propvar), "propsys.dll"
     {% end %}
   end
 
   def propVariantToBooleanVector(propvar : Win32cr::System::Com::StructuredStorage::PROPVARIANT*, prgf : Win32cr::Foundation::BOOL*, crgf : UInt32, pcElem : UInt32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.PropVariantToBooleanVector(propvar, prgf, crgf, pcElem)
+    Win32cr::LibCBridge.call C.PropVariantToBooleanVector(propvar, prgf, crgf, pcElem), "propsys.dll"
     {% end %}
   end
 
   def propVariantToInt16Vector(propvar : Win32cr::System::Com::StructuredStorage::PROPVARIANT*, prgn : Int16*, crgn : UInt32, pcElem : UInt32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.PropVariantToInt16Vector(propvar, prgn, crgn, pcElem)
+    Win32cr::LibCBridge.call C.PropVariantToInt16Vector(propvar, prgn, crgn, pcElem), "propsys.dll"
     {% end %}
   end
 
   def propVariantToUInt16Vector(propvar : Win32cr::System::Com::StructuredStorage::PROPVARIANT*, prgn : UInt16*, crgn : UInt32, pcElem : UInt32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.PropVariantToUInt16Vector(propvar, prgn, crgn, pcElem)
+    Win32cr::LibCBridge.call C.PropVariantToUInt16Vector(propvar, prgn, crgn, pcElem), "propsys.dll"
     {% end %}
   end
 
   def propVariantToInt32Vector(propvar : Win32cr::System::Com::StructuredStorage::PROPVARIANT*, prgn : Int32*, crgn : UInt32, pcElem : UInt32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.PropVariantToInt32Vector(propvar, prgn, crgn, pcElem)
+    Win32cr::LibCBridge.call C.PropVariantToInt32Vector(propvar, prgn, crgn, pcElem), "propsys.dll"
     {% end %}
   end
 
   def propVariantToUInt32Vector(propvar : Win32cr::System::Com::StructuredStorage::PROPVARIANT*, prgn : UInt32*, crgn : UInt32, pcElem : UInt32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.PropVariantToUInt32Vector(propvar, prgn, crgn, pcElem)
+    Win32cr::LibCBridge.call C.PropVariantToUInt32Vector(propvar, prgn, crgn, pcElem), "propsys.dll"
     {% end %}
   end
 
   def propVariantToInt64Vector(propvar : Win32cr::System::Com::StructuredStorage::PROPVARIANT*, prgn : Int64*, crgn : UInt32, pcElem : UInt32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.PropVariantToInt64Vector(propvar, prgn, crgn, pcElem)
+    Win32cr::LibCBridge.call C.PropVariantToInt64Vector(propvar, prgn, crgn, pcElem), "propsys.dll"
     {% end %}
   end
 
   def propVariantToUInt64Vector(propvar : Win32cr::System::Com::StructuredStorage::PROPVARIANT*, prgn : UInt64*, crgn : UInt32, pcElem : UInt32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.PropVariantToUInt64Vector(propvar, prgn, crgn, pcElem)
+    Win32cr::LibCBridge.call C.PropVariantToUInt64Vector(propvar, prgn, crgn, pcElem), "propsys.dll"
     {% end %}
   end
 
   def propVariantToDoubleVector(propvar : Win32cr::System::Com::StructuredStorage::PROPVARIANT*, prgn : Float64*, crgn : UInt32, pcElem : UInt32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.PropVariantToDoubleVector(propvar, prgn, crgn, pcElem)
+    Win32cr::LibCBridge.call C.PropVariantToDoubleVector(propvar, prgn, crgn, pcElem), "propsys.dll"
     {% end %}
   end
 
   def propVariantToFileTimeVector(propvar : Win32cr::System::Com::StructuredStorage::PROPVARIANT*, prgft : Win32cr::Foundation::FILETIME*, crgft : UInt32, pcElem : UInt32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.PropVariantToFileTimeVector(propvar, prgft, crgft, pcElem)
+    Win32cr::LibCBridge.call C.PropVariantToFileTimeVector(propvar, prgft, crgft, pcElem), "propsys.dll"
     {% end %}
   end
 
   def propVariantToStringVector(propvar : Win32cr::System::Com::StructuredStorage::PROPVARIANT*, prgsz : Win32cr::Foundation::PWSTR*, crgsz : UInt32, pcElem : UInt32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.PropVariantToStringVector(propvar, prgsz, crgsz, pcElem)
+    Win32cr::LibCBridge.call C.PropVariantToStringVector(propvar, prgsz, crgsz, pcElem), "propsys.dll"
     {% end %}
   end
 
   def propVariantToBooleanVectorAlloc(propvar : Win32cr::System::Com::StructuredStorage::PROPVARIANT*, pprgf : Win32cr::Foundation::BOOL**, pcElem : UInt32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.PropVariantToBooleanVectorAlloc(propvar, pprgf, pcElem)
+    Win32cr::LibCBridge.call C.PropVariantToBooleanVectorAlloc(propvar, pprgf, pcElem), "propsys.dll"
     {% end %}
   end
 
   def propVariantToInt16VectorAlloc(propvar : Win32cr::System::Com::StructuredStorage::PROPVARIANT*, pprgn : Int16**, pcElem : UInt32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.PropVariantToInt16VectorAlloc(propvar, pprgn, pcElem)
+    Win32cr::LibCBridge.call C.PropVariantToInt16VectorAlloc(propvar, pprgn, pcElem), "propsys.dll"
     {% end %}
   end
 
   def propVariantToUInt16VectorAlloc(propvar : Win32cr::System::Com::StructuredStorage::PROPVARIANT*, pprgn : UInt16**, pcElem : UInt32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.PropVariantToUInt16VectorAlloc(propvar, pprgn, pcElem)
+    Win32cr::LibCBridge.call C.PropVariantToUInt16VectorAlloc(propvar, pprgn, pcElem), "propsys.dll"
     {% end %}
   end
 
   def propVariantToInt32VectorAlloc(propvar : Win32cr::System::Com::StructuredStorage::PROPVARIANT*, pprgn : Int32**, pcElem : UInt32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.PropVariantToInt32VectorAlloc(propvar, pprgn, pcElem)
+    Win32cr::LibCBridge.call C.PropVariantToInt32VectorAlloc(propvar, pprgn, pcElem), "propsys.dll"
     {% end %}
   end
 
   def propVariantToUInt32VectorAlloc(propvar : Win32cr::System::Com::StructuredStorage::PROPVARIANT*, pprgn : UInt32**, pcElem : UInt32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.PropVariantToUInt32VectorAlloc(propvar, pprgn, pcElem)
+    Win32cr::LibCBridge.call C.PropVariantToUInt32VectorAlloc(propvar, pprgn, pcElem), "propsys.dll"
     {% end %}
   end
 
   def propVariantToInt64VectorAlloc(propvar : Win32cr::System::Com::StructuredStorage::PROPVARIANT*, pprgn : Int64**, pcElem : UInt32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.PropVariantToInt64VectorAlloc(propvar, pprgn, pcElem)
+    Win32cr::LibCBridge.call C.PropVariantToInt64VectorAlloc(propvar, pprgn, pcElem), "propsys.dll"
     {% end %}
   end
 
   def propVariantToUInt64VectorAlloc(propvar : Win32cr::System::Com::StructuredStorage::PROPVARIANT*, pprgn : UInt64**, pcElem : UInt32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.PropVariantToUInt64VectorAlloc(propvar, pprgn, pcElem)
+    Win32cr::LibCBridge.call C.PropVariantToUInt64VectorAlloc(propvar, pprgn, pcElem), "propsys.dll"
     {% end %}
   end
 
   def propVariantToDoubleVectorAlloc(propvar : Win32cr::System::Com::StructuredStorage::PROPVARIANT*, pprgn : Float64**, pcElem : UInt32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.PropVariantToDoubleVectorAlloc(propvar, pprgn, pcElem)
+    Win32cr::LibCBridge.call C.PropVariantToDoubleVectorAlloc(propvar, pprgn, pcElem), "propsys.dll"
     {% end %}
   end
 
   def propVariantToFileTimeVectorAlloc(propvar : Win32cr::System::Com::StructuredStorage::PROPVARIANT*, pprgft : Win32cr::Foundation::FILETIME**, pcElem : UInt32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.PropVariantToFileTimeVectorAlloc(propvar, pprgft, pcElem)
+    Win32cr::LibCBridge.call C.PropVariantToFileTimeVectorAlloc(propvar, pprgft, pcElem), "propsys.dll"
     {% end %}
   end
 
   def propVariantToStringVectorAlloc(propvar : Win32cr::System::Com::StructuredStorage::PROPVARIANT*, pprgsz : Win32cr::Foundation::PWSTR**, pcElem : UInt32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.PropVariantToStringVectorAlloc(propvar, pprgsz, pcElem)
+    Win32cr::LibCBridge.call C.PropVariantToStringVectorAlloc(propvar, pprgsz, pcElem), "propsys.dll"
     {% end %}
   end
 
   def propVariantGetBooleanElem(propvar : Win32cr::System::Com::StructuredStorage::PROPVARIANT*, iElem : UInt32, pfVal : Win32cr::Foundation::BOOL*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.PropVariantGetBooleanElem(propvar, iElem, pfVal)
+    Win32cr::LibCBridge.call C.PropVariantGetBooleanElem(propvar, iElem, pfVal), "propsys.dll"
     {% end %}
   end
 
   def propVariantGetInt16Elem(propvar : Win32cr::System::Com::StructuredStorage::PROPVARIANT*, iElem : UInt32, pnVal : Int16*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.PropVariantGetInt16Elem(propvar, iElem, pnVal)
+    Win32cr::LibCBridge.call C.PropVariantGetInt16Elem(propvar, iElem, pnVal), "propsys.dll"
     {% end %}
   end
 
   def propVariantGetUInt16Elem(propvar : Win32cr::System::Com::StructuredStorage::PROPVARIANT*, iElem : UInt32, pnVal : UInt16*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.PropVariantGetUInt16Elem(propvar, iElem, pnVal)
+    Win32cr::LibCBridge.call C.PropVariantGetUInt16Elem(propvar, iElem, pnVal), "propsys.dll"
     {% end %}
   end
 
   def propVariantGetInt32Elem(propvar : Win32cr::System::Com::StructuredStorage::PROPVARIANT*, iElem : UInt32, pnVal : Int32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.PropVariantGetInt32Elem(propvar, iElem, pnVal)
+    Win32cr::LibCBridge.call C.PropVariantGetInt32Elem(propvar, iElem, pnVal), "propsys.dll"
     {% end %}
   end
 
   def propVariantGetUInt32Elem(propvar : Win32cr::System::Com::StructuredStorage::PROPVARIANT*, iElem : UInt32, pnVal : UInt32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.PropVariantGetUInt32Elem(propvar, iElem, pnVal)
+    Win32cr::LibCBridge.call C.PropVariantGetUInt32Elem(propvar, iElem, pnVal), "propsys.dll"
     {% end %}
   end
 
   def propVariantGetInt64Elem(propvar : Win32cr::System::Com::StructuredStorage::PROPVARIANT*, iElem : UInt32, pnVal : Int64*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.PropVariantGetInt64Elem(propvar, iElem, pnVal)
+    Win32cr::LibCBridge.call C.PropVariantGetInt64Elem(propvar, iElem, pnVal), "propsys.dll"
     {% end %}
   end
 
   def propVariantGetUInt64Elem(propvar : Win32cr::System::Com::StructuredStorage::PROPVARIANT*, iElem : UInt32, pnVal : UInt64*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.PropVariantGetUInt64Elem(propvar, iElem, pnVal)
+    Win32cr::LibCBridge.call C.PropVariantGetUInt64Elem(propvar, iElem, pnVal), "propsys.dll"
     {% end %}
   end
 
   def propVariantGetDoubleElem(propvar : Win32cr::System::Com::StructuredStorage::PROPVARIANT*, iElem : UInt32, pnVal : Float64*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.PropVariantGetDoubleElem(propvar, iElem, pnVal)
+    Win32cr::LibCBridge.call C.PropVariantGetDoubleElem(propvar, iElem, pnVal), "propsys.dll"
     {% end %}
   end
 
   def propVariantGetFileTimeElem(propvar : Win32cr::System::Com::StructuredStorage::PROPVARIANT*, iElem : UInt32, pftVal : Win32cr::Foundation::FILETIME*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.PropVariantGetFileTimeElem(propvar, iElem, pftVal)
+    Win32cr::LibCBridge.call C.PropVariantGetFileTimeElem(propvar, iElem, pftVal), "propsys.dll"
     {% end %}
   end
 
   def propVariantGetStringElem(propvar : Win32cr::System::Com::StructuredStorage::PROPVARIANT*, iElem : UInt32, ppszVal : Win32cr::Foundation::PWSTR*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.PropVariantGetStringElem(propvar, iElem, ppszVal)
+    Win32cr::LibCBridge.call C.PropVariantGetStringElem(propvar, iElem, ppszVal), "propsys.dll"
     {% end %}
   end
 
   def clearPropVariantArray(rgPropVar : Win32cr::System::Com::StructuredStorage::PROPVARIANT*, cVars : UInt32) : Void
     {% if !flag?(:docs) %}
-    C.ClearPropVariantArray(rgPropVar, cVars)
+    Win32cr::LibCBridge.call C.ClearPropVariantArray(rgPropVar, cVars), "propsys.dll"
     {% end %}
   end
 
   def propVariantCompareEx(propvar1 : Win32cr::System::Com::StructuredStorage::PROPVARIANT*, propvar2 : Win32cr::System::Com::StructuredStorage::PROPVARIANT*, unit : Win32cr::System::Com::StructuredStorage::PROPVAR_COMPARE_UNIT, flags : Win32cr::System::Com::StructuredStorage::PROPVAR_COMPARE_FLAGS) : Int32
     {% if !flag?(:docs) %}
-    C.PropVariantCompareEx(propvar1, propvar2, unit, flags)
+    Win32cr::LibCBridge.call C.PropVariantCompareEx(propvar1, propvar2, unit, flags), "propsys.dll"
     {% end %}
   end
 
   def propVariantChangeType(ppropvarDest : Win32cr::System::Com::StructuredStorage::PROPVARIANT*, propvarSrc : Win32cr::System::Com::StructuredStorage::PROPVARIANT*, flags : Win32cr::System::Com::StructuredStorage::PROPVAR_CHANGE_FLAGS, vt : Win32cr::System::Variant::VARENUM) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.PropVariantChangeType(ppropvarDest, propvarSrc, flags, vt)
+    Win32cr::LibCBridge.call C.PropVariantChangeType(ppropvarDest, propvarSrc, flags, vt), "propsys.dll"
     {% end %}
   end
 
   def propVariantToVariant(pPropVar : Win32cr::System::Com::StructuredStorage::PROPVARIANT*, pVar : Win32cr::System::Variant::VARIANT*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.PropVariantToVariant(pPropVar, pVar)
+    Win32cr::LibCBridge.call C.PropVariantToVariant(pPropVar, pVar), "propsys.dll"
     {% end %}
   end
 
   def variantToPropVariant(pVar : Win32cr::System::Variant::VARIANT*, pPropVar : Win32cr::System::Com::StructuredStorage::PROPVARIANT*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.VariantToPropVariant(pVar, pPropVar)
+    Win32cr::LibCBridge.call C.VariantToPropVariant(pVar, pPropVar), "propsys.dll"
     {% end %}
   end
 
   def stgSerializePropVariant(ppropvar : Win32cr::System::Com::StructuredStorage::PROPVARIANT*, ppProp : Win32cr::System::Com::StructuredStorage::SERIALIZEDPROPERTYVALUE**, pcb : UInt32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.StgSerializePropVariant(ppropvar, ppProp, pcb)
+    Win32cr::LibCBridge.call C.StgSerializePropVariant(ppropvar, ppProp, pcb), "propsys.dll"
     {% end %}
   end
 
   def stgDeserializePropVariant(pprop : Win32cr::System::Com::StructuredStorage::SERIALIZEDPROPERTYVALUE*, cbMax : UInt32, ppropvar : Win32cr::System::Com::StructuredStorage::PROPVARIANT*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.StgDeserializePropVariant(pprop, cbMax, ppropvar)
+    Win32cr::LibCBridge.call C.StgDeserializePropVariant(pprop, cbMax, ppropvar), "propsys.dll"
     {% end %}
   end
 

@@ -1,6 +1,7 @@
 require "./../security.cr"
 require "./../foundation.cr"
 require "./../graphics/gdi.cr"
+require "./../libc_bridge.cr"
 
 module Win32cr::System::DataExchange
   extend self
@@ -397,463 +398,463 @@ module Win32cr::System::DataExchange
 
   def ddeSetQualityOfService(hwndClient : Win32cr::Foundation::HWND, pqosNew : Win32cr::Security::SECURITY_QUALITY_OF_SERVICE*, pqosPrev : Win32cr::Security::SECURITY_QUALITY_OF_SERVICE*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.DdeSetQualityOfService(hwndClient, pqosNew, pqosPrev)
+    Win32cr::LibCBridge.call C.DdeSetQualityOfService(hwndClient, pqosNew, pqosPrev), "user32.dll"
     {% end %}
   end
 
   def impersonateDdeClientWindow(hWndClient : Win32cr::Foundation::HWND, hWndServer : Win32cr::Foundation::HWND) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.ImpersonateDdeClientWindow(hWndClient, hWndServer)
+    Win32cr::LibCBridge.call C.ImpersonateDdeClientWindow(hWndClient, hWndServer), "user32.dll"
     {% end %}
   end
 
   def packDDElParam(msg : UInt32, uiLo : LibC::UIntPtrT, uiHi : LibC::UIntPtrT) : Win32cr::Foundation::LPARAM
     {% if !flag?(:docs) %}
-    C.PackDDElParam(msg, uiLo, uiHi)
+    Win32cr::LibCBridge.call C.PackDDElParam(msg, uiLo, uiHi), "user32.dll"
     {% end %}
   end
 
   def unpackDDElParam(msg : UInt32, lParam : Win32cr::Foundation::LPARAM, puiLo : LibC::UIntPtrT*, puiHi : LibC::UIntPtrT*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.UnpackDDElParam(msg, lParam, puiLo, puiHi)
+    Win32cr::LibCBridge.call C.UnpackDDElParam(msg, lParam, puiLo, puiHi), "user32.dll"
     {% end %}
   end
 
   def freeDDElParam(msg : UInt32, lParam : Win32cr::Foundation::LPARAM) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.FreeDDElParam(msg, lParam)
+    Win32cr::LibCBridge.call C.FreeDDElParam(msg, lParam), "user32.dll"
     {% end %}
   end
 
   def reuseDDElParam(lParam : Win32cr::Foundation::LPARAM, msgIn : UInt32, msgOut : UInt32, uiLo : LibC::UIntPtrT, uiHi : LibC::UIntPtrT) : Win32cr::Foundation::LPARAM
     {% if !flag?(:docs) %}
-    C.ReuseDDElParam(lParam, msgIn, msgOut, uiLo, uiHi)
+    Win32cr::LibCBridge.call C.ReuseDDElParam(lParam, msgIn, msgOut, uiLo, uiHi), "user32.dll"
     {% end %}
   end
 
   def ddeInitializeA(pidInst : UInt32*, pfnCallback : Win32cr::System::DataExchange::PFNCALLBACK, afCmd : Win32cr::System::DataExchange::DDE_INITIALIZE_COMMAND, ulRes : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.DdeInitializeA(pidInst, pfnCallback, afCmd, ulRes)
+    Win32cr::LibCBridge.call C.DdeInitializeA(pidInst, pfnCallback, afCmd, ulRes), "user32.dll"
     {% end %}
   end
 
   def ddeInitializeW(pidInst : UInt32*, pfnCallback : Win32cr::System::DataExchange::PFNCALLBACK, afCmd : Win32cr::System::DataExchange::DDE_INITIALIZE_COMMAND, ulRes : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.DdeInitializeW(pidInst, pfnCallback, afCmd, ulRes)
+    Win32cr::LibCBridge.call C.DdeInitializeW(pidInst, pfnCallback, afCmd, ulRes), "user32.dll"
     {% end %}
   end
 
   def ddeUninitialize(idInst : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.DdeUninitialize(idInst)
+    Win32cr::LibCBridge.call C.DdeUninitialize(idInst), "user32.dll"
     {% end %}
   end
 
   def ddeConnectList(idInst : UInt32, hszService : Win32cr::System::DataExchange::HSZ, hszTopic : Win32cr::System::DataExchange::HSZ, hConvList : Win32cr::System::DataExchange::HCONVLIST, pCC : Win32cr::System::DataExchange::CONVCONTEXT*) : Win32cr::System::DataExchange::HCONVLIST
     {% if !flag?(:docs) %}
-    C.DdeConnectList(idInst, hszService, hszTopic, hConvList, pCC)
+    Win32cr::LibCBridge.call C.DdeConnectList(idInst, hszService, hszTopic, hConvList, pCC), "user32.dll"
     {% end %}
   end
 
   def ddeQueryNextServer(hConvList : Win32cr::System::DataExchange::HCONVLIST, hConvPrev : Win32cr::System::DataExchange::HCONV) : Win32cr::System::DataExchange::HCONV
     {% if !flag?(:docs) %}
-    C.DdeQueryNextServer(hConvList, hConvPrev)
+    Win32cr::LibCBridge.call C.DdeQueryNextServer(hConvList, hConvPrev), "user32.dll"
     {% end %}
   end
 
   def ddeDisconnectList(hConvList : Win32cr::System::DataExchange::HCONVLIST) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.DdeDisconnectList(hConvList)
+    Win32cr::LibCBridge.call C.DdeDisconnectList(hConvList), "user32.dll"
     {% end %}
   end
 
   def ddeConnect(idInst : UInt32, hszService : Win32cr::System::DataExchange::HSZ, hszTopic : Win32cr::System::DataExchange::HSZ, pCC : Win32cr::System::DataExchange::CONVCONTEXT*) : Win32cr::System::DataExchange::HCONV
     {% if !flag?(:docs) %}
-    C.DdeConnect(idInst, hszService, hszTopic, pCC)
+    Win32cr::LibCBridge.call C.DdeConnect(idInst, hszService, hszTopic, pCC), "user32.dll"
     {% end %}
   end
 
   def ddeDisconnect(hConv : Win32cr::System::DataExchange::HCONV) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.DdeDisconnect(hConv)
+    Win32cr::LibCBridge.call C.DdeDisconnect(hConv), "user32.dll"
     {% end %}
   end
 
   def ddeReconnect(hConv : Win32cr::System::DataExchange::HCONV) : Win32cr::System::DataExchange::HCONV
     {% if !flag?(:docs) %}
-    C.DdeReconnect(hConv)
+    Win32cr::LibCBridge.call C.DdeReconnect(hConv), "user32.dll"
     {% end %}
   end
 
   def ddeQueryConvInfo(hConv : Win32cr::System::DataExchange::HCONV, idTransaction : UInt32, pConvInfo : Win32cr::System::DataExchange::CONVINFO*) : UInt32
     {% if !flag?(:docs) %}
-    C.DdeQueryConvInfo(hConv, idTransaction, pConvInfo)
+    Win32cr::LibCBridge.call C.DdeQueryConvInfo(hConv, idTransaction, pConvInfo), "user32.dll"
     {% end %}
   end
 
   def ddeSetUserHandle(hConv : Win32cr::System::DataExchange::HCONV, id : UInt32, hUser : LibC::UIntPtrT) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.DdeSetUserHandle(hConv, id, hUser)
+    Win32cr::LibCBridge.call C.DdeSetUserHandle(hConv, id, hUser), "user32.dll"
     {% end %}
   end
 
   def ddeAbandonTransaction(idInst : UInt32, hConv : Win32cr::System::DataExchange::HCONV, idTransaction : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.DdeAbandonTransaction(idInst, hConv, idTransaction)
+    Win32cr::LibCBridge.call C.DdeAbandonTransaction(idInst, hConv, idTransaction), "user32.dll"
     {% end %}
   end
 
   def ddePostAdvise(idInst : UInt32, hszTopic : Win32cr::System::DataExchange::HSZ, hszItem : Win32cr::System::DataExchange::HSZ) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.DdePostAdvise(idInst, hszTopic, hszItem)
+    Win32cr::LibCBridge.call C.DdePostAdvise(idInst, hszTopic, hszItem), "user32.dll"
     {% end %}
   end
 
   def ddeEnableCallback(idInst : UInt32, hConv : Win32cr::System::DataExchange::HCONV, wCmd : Win32cr::System::DataExchange::DDE_ENABLE_CALLBACK_CMD) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.DdeEnableCallback(idInst, hConv, wCmd)
+    Win32cr::LibCBridge.call C.DdeEnableCallback(idInst, hConv, wCmd), "user32.dll"
     {% end %}
   end
 
   def ddeImpersonateClient(hConv : Win32cr::System::DataExchange::HCONV) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.DdeImpersonateClient(hConv)
+    Win32cr::LibCBridge.call C.DdeImpersonateClient(hConv), "user32.dll"
     {% end %}
   end
 
   def ddeNameService(idInst : UInt32, hsz1 : Win32cr::System::DataExchange::HSZ, hsz2 : Win32cr::System::DataExchange::HSZ, afCmd : Win32cr::System::DataExchange::DDE_NAME_SERVICE_CMD) : Win32cr::System::DataExchange::HDDEDATA
     {% if !flag?(:docs) %}
-    C.DdeNameService(idInst, hsz1, hsz2, afCmd)
+    Win32cr::LibCBridge.call C.DdeNameService(idInst, hsz1, hsz2, afCmd), "user32.dll"
     {% end %}
   end
 
   def ddeClientTransaction(pData : UInt8*, cbData : UInt32, hConv : Win32cr::System::DataExchange::HCONV, hszItem : Win32cr::System::DataExchange::HSZ, wFmt : UInt32, wType : Win32cr::System::DataExchange::DDE_CLIENT_TRANSACTION_TYPE, dwTimeout : UInt32, pdwResult : UInt32*) : Win32cr::System::DataExchange::HDDEDATA
     {% if !flag?(:docs) %}
-    C.DdeClientTransaction(pData, cbData, hConv, hszItem, wFmt, wType, dwTimeout, pdwResult)
+    Win32cr::LibCBridge.call C.DdeClientTransaction(pData, cbData, hConv, hszItem, wFmt, wType, dwTimeout, pdwResult), "user32.dll"
     {% end %}
   end
 
   def ddeCreateDataHandle(idInst : UInt32, pSrc : UInt8*, cb : UInt32, cbOff : UInt32, hszItem : Win32cr::System::DataExchange::HSZ, wFmt : UInt32, afCmd : UInt32) : Win32cr::System::DataExchange::HDDEDATA
     {% if !flag?(:docs) %}
-    C.DdeCreateDataHandle(idInst, pSrc, cb, cbOff, hszItem, wFmt, afCmd)
+    Win32cr::LibCBridge.call C.DdeCreateDataHandle(idInst, pSrc, cb, cbOff, hszItem, wFmt, afCmd), "user32.dll"
     {% end %}
   end
 
   def ddeAddData(hData : Win32cr::System::DataExchange::HDDEDATA, pSrc : UInt8*, cb : UInt32, cbOff : UInt32) : Win32cr::System::DataExchange::HDDEDATA
     {% if !flag?(:docs) %}
-    C.DdeAddData(hData, pSrc, cb, cbOff)
+    Win32cr::LibCBridge.call C.DdeAddData(hData, pSrc, cb, cbOff), "user32.dll"
     {% end %}
   end
 
   def ddeGetData(hData : Win32cr::System::DataExchange::HDDEDATA, pDst : UInt8*, cbMax : UInt32, cbOff : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.DdeGetData(hData, pDst, cbMax, cbOff)
+    Win32cr::LibCBridge.call C.DdeGetData(hData, pDst, cbMax, cbOff), "user32.dll"
     {% end %}
   end
 
   def ddeAccessData(hData : Win32cr::System::DataExchange::HDDEDATA, pcbDataSize : UInt32*) : UInt8*
     {% if !flag?(:docs) %}
-    C.DdeAccessData(hData, pcbDataSize)
+    Win32cr::LibCBridge.call C.DdeAccessData(hData, pcbDataSize), "user32.dll"
     {% end %}
   end
 
   def ddeUnaccessData(hData : Win32cr::System::DataExchange::HDDEDATA) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.DdeUnaccessData(hData)
+    Win32cr::LibCBridge.call C.DdeUnaccessData(hData), "user32.dll"
     {% end %}
   end
 
   def ddeFreeDataHandle(hData : Win32cr::System::DataExchange::HDDEDATA) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.DdeFreeDataHandle(hData)
+    Win32cr::LibCBridge.call C.DdeFreeDataHandle(hData), "user32.dll"
     {% end %}
   end
 
   def ddeGetLastError(idInst : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.DdeGetLastError(idInst)
+    Win32cr::LibCBridge.call C.DdeGetLastError(idInst), "user32.dll"
     {% end %}
   end
 
   def ddeCreateStringHandleA(idInst : UInt32, psz : Win32cr::Foundation::PSTR, iCodePage : Int32) : Win32cr::System::DataExchange::HSZ
     {% if !flag?(:docs) %}
-    C.DdeCreateStringHandleA(idInst, psz, iCodePage)
+    Win32cr::LibCBridge.call C.DdeCreateStringHandleA(idInst, psz, iCodePage), "user32.dll"
     {% end %}
   end
 
   def ddeCreateStringHandleW(idInst : UInt32, psz : Win32cr::Foundation::PWSTR, iCodePage : Int32) : Win32cr::System::DataExchange::HSZ
     {% if !flag?(:docs) %}
-    C.DdeCreateStringHandleW(idInst, psz, iCodePage)
+    Win32cr::LibCBridge.call C.DdeCreateStringHandleW(idInst, psz, iCodePage), "user32.dll"
     {% end %}
   end
 
   def ddeQueryStringA(idInst : UInt32, hsz : Win32cr::System::DataExchange::HSZ, psz : Win32cr::Foundation::PSTR, cchMax : UInt32, iCodePage : Int32) : UInt32
     {% if !flag?(:docs) %}
-    C.DdeQueryStringA(idInst, hsz, psz, cchMax, iCodePage)
+    Win32cr::LibCBridge.call C.DdeQueryStringA(idInst, hsz, psz, cchMax, iCodePage), "user32.dll"
     {% end %}
   end
 
   def ddeQueryStringW(idInst : UInt32, hsz : Win32cr::System::DataExchange::HSZ, psz : Win32cr::Foundation::PWSTR, cchMax : UInt32, iCodePage : Int32) : UInt32
     {% if !flag?(:docs) %}
-    C.DdeQueryStringW(idInst, hsz, psz, cchMax, iCodePage)
+    Win32cr::LibCBridge.call C.DdeQueryStringW(idInst, hsz, psz, cchMax, iCodePage), "user32.dll"
     {% end %}
   end
 
   def ddeFreeStringHandle(idInst : UInt32, hsz : Win32cr::System::DataExchange::HSZ) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.DdeFreeStringHandle(idInst, hsz)
+    Win32cr::LibCBridge.call C.DdeFreeStringHandle(idInst, hsz), "user32.dll"
     {% end %}
   end
 
   def ddeKeepStringHandle(idInst : UInt32, hsz : Win32cr::System::DataExchange::HSZ) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.DdeKeepStringHandle(idInst, hsz)
+    Win32cr::LibCBridge.call C.DdeKeepStringHandle(idInst, hsz), "user32.dll"
     {% end %}
   end
 
   def ddeCmpStringHandles(hsz1 : Win32cr::System::DataExchange::HSZ, hsz2 : Win32cr::System::DataExchange::HSZ) : Int32
     {% if !flag?(:docs) %}
-    C.DdeCmpStringHandles(hsz1, hsz2)
+    Win32cr::LibCBridge.call C.DdeCmpStringHandles(hsz1, hsz2), "user32.dll"
     {% end %}
   end
 
   def setWinMetaFileBits(nSize : UInt32, lpMeta16Data : UInt8*, hdcRef : Win32cr::Graphics::Gdi::HDC, lpMFP : Win32cr::System::DataExchange::METAFILEPICT*) : Win32cr::Graphics::Gdi::HENHMETAFILE
     {% if !flag?(:docs) %}
-    C.SetWinMetaFileBits(nSize, lpMeta16Data, hdcRef, lpMFP)
+    Win32cr::LibCBridge.call C.SetWinMetaFileBits(nSize, lpMeta16Data, hdcRef, lpMFP), "gdi32.dll"
     {% end %}
   end
 
   def openClipboard(hWndNewOwner : Win32cr::Foundation::HWND) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.OpenClipboard(hWndNewOwner)
+    Win32cr::LibCBridge.call C.OpenClipboard(hWndNewOwner), "user32.dll"
     {% end %}
   end
 
   def closeClipboard : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.CloseClipboard
+    Win32cr::LibCBridge.call C.CloseClipboard, "user32.dll"
     {% end %}
   end
 
   def getClipboardSequenceNumber : UInt32
     {% if !flag?(:docs) %}
-    C.GetClipboardSequenceNumber
+    Win32cr::LibCBridge.call C.GetClipboardSequenceNumber, "user32.dll"
     {% end %}
   end
 
   def getClipboardOwner : Win32cr::Foundation::HWND
     {% if !flag?(:docs) %}
-    C.GetClipboardOwner
+    Win32cr::LibCBridge.call C.GetClipboardOwner, "user32.dll"
     {% end %}
   end
 
   def setClipboardViewer(hWndNewViewer : Win32cr::Foundation::HWND) : Win32cr::Foundation::HWND
     {% if !flag?(:docs) %}
-    C.SetClipboardViewer(hWndNewViewer)
+    Win32cr::LibCBridge.call C.SetClipboardViewer(hWndNewViewer), "user32.dll"
     {% end %}
   end
 
   def getClipboardViewer : Win32cr::Foundation::HWND
     {% if !flag?(:docs) %}
-    C.GetClipboardViewer
+    Win32cr::LibCBridge.call C.GetClipboardViewer, "user32.dll"
     {% end %}
   end
 
   def changeClipboardChain(hWndRemove : Win32cr::Foundation::HWND, hWndNewNext : Win32cr::Foundation::HWND) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.ChangeClipboardChain(hWndRemove, hWndNewNext)
+    Win32cr::LibCBridge.call C.ChangeClipboardChain(hWndRemove, hWndNewNext), "user32.dll"
     {% end %}
   end
 
   def setClipboardData(uFormat : UInt32, hMem : Win32cr::Foundation::HANDLE) : Win32cr::Foundation::HANDLE
     {% if !flag?(:docs) %}
-    C.SetClipboardData(uFormat, hMem)
+    Win32cr::LibCBridge.call C.SetClipboardData(uFormat, hMem), "user32.dll"
     {% end %}
   end
 
   def getClipboardData(uFormat : UInt32) : Win32cr::Foundation::HANDLE
     {% if !flag?(:docs) %}
-    C.GetClipboardData(uFormat)
+    Win32cr::LibCBridge.call C.GetClipboardData(uFormat), "user32.dll"
     {% end %}
   end
 
   def registerClipboardFormatA(lpszFormat : Win32cr::Foundation::PSTR) : UInt32
     {% if !flag?(:docs) %}
-    C.RegisterClipboardFormatA(lpszFormat)
+    Win32cr::LibCBridge.call C.RegisterClipboardFormatA(lpszFormat), "user32.dll"
     {% end %}
   end
 
   def registerClipboardFormatW(lpszFormat : Win32cr::Foundation::PWSTR) : UInt32
     {% if !flag?(:docs) %}
-    C.RegisterClipboardFormatW(lpszFormat)
+    Win32cr::LibCBridge.call C.RegisterClipboardFormatW(lpszFormat), "user32.dll"
     {% end %}
   end
 
   def countClipboardFormats : Int32
     {% if !flag?(:docs) %}
-    C.CountClipboardFormats
+    Win32cr::LibCBridge.call C.CountClipboardFormats, "user32.dll"
     {% end %}
   end
 
   def enumClipboardFormats(format : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.EnumClipboardFormats(format)
+    Win32cr::LibCBridge.call C.EnumClipboardFormats(format), "user32.dll"
     {% end %}
   end
 
   def getClipboardFormatNameA(format : UInt32, lpszFormatName : Win32cr::Foundation::PSTR, cchMaxCount : Int32) : Int32
     {% if !flag?(:docs) %}
-    C.GetClipboardFormatNameA(format, lpszFormatName, cchMaxCount)
+    Win32cr::LibCBridge.call C.GetClipboardFormatNameA(format, lpszFormatName, cchMaxCount), "user32.dll"
     {% end %}
   end
 
   def getClipboardFormatNameW(format : UInt32, lpszFormatName : Win32cr::Foundation::PWSTR, cchMaxCount : Int32) : Int32
     {% if !flag?(:docs) %}
-    C.GetClipboardFormatNameW(format, lpszFormatName, cchMaxCount)
+    Win32cr::LibCBridge.call C.GetClipboardFormatNameW(format, lpszFormatName, cchMaxCount), "user32.dll"
     {% end %}
   end
 
   def emptyClipboard : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.EmptyClipboard
+    Win32cr::LibCBridge.call C.EmptyClipboard, "user32.dll"
     {% end %}
   end
 
   def isClipboardFormatAvailable(format : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.IsClipboardFormatAvailable(format)
+    Win32cr::LibCBridge.call C.IsClipboardFormatAvailable(format), "user32.dll"
     {% end %}
   end
 
   def getPriorityClipboardFormat(paFormatPriorityList : UInt32*, cFormats : Int32) : Int32
     {% if !flag?(:docs) %}
-    C.GetPriorityClipboardFormat(paFormatPriorityList, cFormats)
+    Win32cr::LibCBridge.call C.GetPriorityClipboardFormat(paFormatPriorityList, cFormats), "user32.dll"
     {% end %}
   end
 
   def getOpenClipboardWindow : Win32cr::Foundation::HWND
     {% if !flag?(:docs) %}
-    C.GetOpenClipboardWindow
+    Win32cr::LibCBridge.call C.GetOpenClipboardWindow, "user32.dll"
     {% end %}
   end
 
   def addClipboardFormatListener(hwnd : Win32cr::Foundation::HWND) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.AddClipboardFormatListener(hwnd)
+    Win32cr::LibCBridge.call C.AddClipboardFormatListener(hwnd), "user32.dll"
     {% end %}
   end
 
   def removeClipboardFormatListener(hwnd : Win32cr::Foundation::HWND) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.RemoveClipboardFormatListener(hwnd)
+    Win32cr::LibCBridge.call C.RemoveClipboardFormatListener(hwnd), "user32.dll"
     {% end %}
   end
 
   def getUpdatedClipboardFormats(lpuiFormats : UInt32*, cFormats : UInt32, pcFormatsOut : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetUpdatedClipboardFormats(lpuiFormats, cFormats, pcFormatsOut)
+    Win32cr::LibCBridge.call C.GetUpdatedClipboardFormats(lpuiFormats, cFormats, pcFormatsOut), "user32.dll"
     {% end %}
   end
 
   def globalDeleteAtom(nAtom : UInt16) : UInt16
     {% if !flag?(:docs) %}
-    C.GlobalDeleteAtom(nAtom)
+    Win32cr::LibCBridge.call C.GlobalDeleteAtom(nAtom), "kernel32.dll"
     {% end %}
   end
 
   def initAtomTable(nSize : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.InitAtomTable(nSize)
+    Win32cr::LibCBridge.call C.InitAtomTable(nSize), "kernel32.dll"
     {% end %}
   end
 
   def deleteAtom(nAtom : UInt16) : UInt16
     {% if !flag?(:docs) %}
-    C.DeleteAtom(nAtom)
+    Win32cr::LibCBridge.call C.DeleteAtom(nAtom), "kernel32.dll"
     {% end %}
   end
 
   def globalAddAtomA(lpString : Win32cr::Foundation::PSTR) : UInt16
     {% if !flag?(:docs) %}
-    C.GlobalAddAtomA(lpString)
+    Win32cr::LibCBridge.call C.GlobalAddAtomA(lpString), "kernel32.dll"
     {% end %}
   end
 
   def globalAddAtomW(lpString : Win32cr::Foundation::PWSTR) : UInt16
     {% if !flag?(:docs) %}
-    C.GlobalAddAtomW(lpString)
+    Win32cr::LibCBridge.call C.GlobalAddAtomW(lpString), "kernel32.dll"
     {% end %}
   end
 
   def globalAddAtomExA(lpString : Win32cr::Foundation::PSTR, flags : UInt32) : UInt16
     {% if !flag?(:docs) %}
-    C.GlobalAddAtomExA(lpString, flags)
+    Win32cr::LibCBridge.call C.GlobalAddAtomExA(lpString, flags), "kernel32.dll"
     {% end %}
   end
 
   def globalAddAtomExW(lpString : Win32cr::Foundation::PWSTR, flags : UInt32) : UInt16
     {% if !flag?(:docs) %}
-    C.GlobalAddAtomExW(lpString, flags)
+    Win32cr::LibCBridge.call C.GlobalAddAtomExW(lpString, flags), "kernel32.dll"
     {% end %}
   end
 
   def globalFindAtomA(lpString : Win32cr::Foundation::PSTR) : UInt16
     {% if !flag?(:docs) %}
-    C.GlobalFindAtomA(lpString)
+    Win32cr::LibCBridge.call C.GlobalFindAtomA(lpString), "kernel32.dll"
     {% end %}
   end
 
   def globalFindAtomW(lpString : Win32cr::Foundation::PWSTR) : UInt16
     {% if !flag?(:docs) %}
-    C.GlobalFindAtomW(lpString)
+    Win32cr::LibCBridge.call C.GlobalFindAtomW(lpString), "kernel32.dll"
     {% end %}
   end
 
   def globalGetAtomNameA(nAtom : UInt16, lpBuffer : Win32cr::Foundation::PSTR, nSize : Int32) : UInt32
     {% if !flag?(:docs) %}
-    C.GlobalGetAtomNameA(nAtom, lpBuffer, nSize)
+    Win32cr::LibCBridge.call C.GlobalGetAtomNameA(nAtom, lpBuffer, nSize), "kernel32.dll"
     {% end %}
   end
 
   def globalGetAtomNameW(nAtom : UInt16, lpBuffer : Win32cr::Foundation::PWSTR, nSize : Int32) : UInt32
     {% if !flag?(:docs) %}
-    C.GlobalGetAtomNameW(nAtom, lpBuffer, nSize)
+    Win32cr::LibCBridge.call C.GlobalGetAtomNameW(nAtom, lpBuffer, nSize), "kernel32.dll"
     {% end %}
   end
 
   def addAtomA(lpString : Win32cr::Foundation::PSTR) : UInt16
     {% if !flag?(:docs) %}
-    C.AddAtomA(lpString)
+    Win32cr::LibCBridge.call C.AddAtomA(lpString), "kernel32.dll"
     {% end %}
   end
 
   def addAtomW(lpString : Win32cr::Foundation::PWSTR) : UInt16
     {% if !flag?(:docs) %}
-    C.AddAtomW(lpString)
+    Win32cr::LibCBridge.call C.AddAtomW(lpString), "kernel32.dll"
     {% end %}
   end
 
   def findAtomA(lpString : Win32cr::Foundation::PSTR) : UInt16
     {% if !flag?(:docs) %}
-    C.FindAtomA(lpString)
+    Win32cr::LibCBridge.call C.FindAtomA(lpString), "kernel32.dll"
     {% end %}
   end
 
   def findAtomW(lpString : Win32cr::Foundation::PWSTR) : UInt16
     {% if !flag?(:docs) %}
-    C.FindAtomW(lpString)
+    Win32cr::LibCBridge.call C.FindAtomW(lpString), "kernel32.dll"
     {% end %}
   end
 
   def getAtomNameA(nAtom : UInt16, lpBuffer : Win32cr::Foundation::PSTR, nSize : Int32) : UInt32
     {% if !flag?(:docs) %}
-    C.GetAtomNameA(nAtom, lpBuffer, nSize)
+    Win32cr::LibCBridge.call C.GetAtomNameA(nAtom, lpBuffer, nSize), "kernel32.dll"
     {% end %}
   end
 
   def getAtomNameW(nAtom : UInt16, lpBuffer : Win32cr::Foundation::PWSTR, nSize : Int32) : UInt32
     {% if !flag?(:docs) %}
-    C.GetAtomNameW(nAtom, lpBuffer, nSize)
+    Win32cr::LibCBridge.call C.GetAtomNameW(nAtom, lpBuffer, nSize), "kernel32.dll"
     {% end %}
   end
 

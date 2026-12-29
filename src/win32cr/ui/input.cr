@@ -1,4 +1,5 @@
 require "./../foundation.cr"
+require "./../libc_bridge.cr"
 
 module Win32cr::UI::Input
   extend self
@@ -216,61 +217,61 @@ module Win32cr::UI::Input
 
   def getRawInputData(hRawInput : Win32cr::UI::Input::HRAWINPUT, uiCommand : Win32cr::UI::Input::RAW_INPUT_DATA_COMMAND_FLAGS, pData : Void*, pcbSize : UInt32*, cbSizeHeader : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.GetRawInputData(hRawInput, uiCommand, pData, pcbSize, cbSizeHeader)
+    Win32cr::LibCBridge.call C.GetRawInputData(hRawInput, uiCommand, pData, pcbSize, cbSizeHeader), "user32.dll"
     {% end %}
   end
 
   def getRawInputDeviceInfoA(hDevice : Win32cr::Foundation::HANDLE, uiCommand : Win32cr::UI::Input::RAW_INPUT_DEVICE_INFO_COMMAND, pData : Void*, pcbSize : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.GetRawInputDeviceInfoA(hDevice, uiCommand, pData, pcbSize)
+    Win32cr::LibCBridge.call C.GetRawInputDeviceInfoA(hDevice, uiCommand, pData, pcbSize), "user32.dll"
     {% end %}
   end
 
   def getRawInputDeviceInfoW(hDevice : Win32cr::Foundation::HANDLE, uiCommand : Win32cr::UI::Input::RAW_INPUT_DEVICE_INFO_COMMAND, pData : Void*, pcbSize : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.GetRawInputDeviceInfoW(hDevice, uiCommand, pData, pcbSize)
+    Win32cr::LibCBridge.call C.GetRawInputDeviceInfoW(hDevice, uiCommand, pData, pcbSize), "user32.dll"
     {% end %}
   end
 
   def getRawInputBuffer(pData : Win32cr::UI::Input::RAWINPUT*, pcbSize : UInt32*, cbSizeHeader : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.GetRawInputBuffer(pData, pcbSize, cbSizeHeader)
+    Win32cr::LibCBridge.call C.GetRawInputBuffer(pData, pcbSize, cbSizeHeader), "user32.dll"
     {% end %}
   end
 
   def registerRawInputDevices(pRawInputDevices : Win32cr::UI::Input::RAWINPUTDEVICE*, uiNumDevices : UInt32, cbSize : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.RegisterRawInputDevices(pRawInputDevices, uiNumDevices, cbSize)
+    Win32cr::LibCBridge.call C.RegisterRawInputDevices(pRawInputDevices, uiNumDevices, cbSize), "user32.dll"
     {% end %}
   end
 
   def getRegisteredRawInputDevices(pRawInputDevices : Win32cr::UI::Input::RAWINPUTDEVICE*, puiNumDevices : UInt32*, cbSize : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.GetRegisteredRawInputDevices(pRawInputDevices, puiNumDevices, cbSize)
+    Win32cr::LibCBridge.call C.GetRegisteredRawInputDevices(pRawInputDevices, puiNumDevices, cbSize), "user32.dll"
     {% end %}
   end
 
   def getRawInputDeviceList(pRawInputDeviceList : Win32cr::UI::Input::RAWINPUTDEVICELIST*, puiNumDevices : UInt32*, cbSize : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.GetRawInputDeviceList(pRawInputDeviceList, puiNumDevices, cbSize)
+    Win32cr::LibCBridge.call C.GetRawInputDeviceList(pRawInputDeviceList, puiNumDevices, cbSize), "user32.dll"
     {% end %}
   end
 
   def defRawInputProc(paRawInput : Win32cr::UI::Input::RAWINPUT**, nInput : Int32, cbSizeHeader : UInt32) : Win32cr::Foundation::LRESULT
     {% if !flag?(:docs) %}
-    C.DefRawInputProc(paRawInput, nInput, cbSizeHeader)
+    Win32cr::LibCBridge.call C.DefRawInputProc(paRawInput, nInput, cbSizeHeader), "user32.dll"
     {% end %}
   end
 
   def getCurrentInputMessageSource(inputMessageSource : Win32cr::UI::Input::INPUT_MESSAGE_SOURCE*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetCurrentInputMessageSource(inputMessageSource)
+    Win32cr::LibCBridge.call C.GetCurrentInputMessageSource(inputMessageSource), "user32.dll"
     {% end %}
   end
 
   def getCIMSSM(inputMessageSource : Win32cr::UI::Input::INPUT_MESSAGE_SOURCE*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetCIMSSM(inputMessageSource)
+    Win32cr::LibCBridge.call C.GetCIMSSM(inputMessageSource), "user32.dll"
     {% end %}
   end
 

@@ -7,6 +7,7 @@ require "./../ui/input/ime.cr"
 require "./../graphics/dxgi/common.cr"
 require "./../ui/windows_and_messaging.cr"
 require "./../system/diagnostics/debug/active_script.cr"
+require "./../libc_bridge.cr"
 
 module Win32cr::Web::MsHtml
   extend self
@@ -71181,7 +71182,7 @@ module Win32cr::Web::MsHtml
 
   def doPrivacyDlg(hwndOwner : Win32cr::Foundation::HWND, pszUrl : Win32cr::Foundation::PWSTR, pPrivacyEnum : Void*, fReportAllSites : Win32cr::Foundation::BOOL) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.DoPrivacyDlg(hwndOwner, pszUrl, pPrivacyEnum, fReportAllSites)
+    Win32cr::LibCBridge.call C.DoPrivacyDlg(hwndOwner, pszUrl, pPrivacyEnum, fReportAllSites), "shdocvw.dll"
     {% end %}
   end
 

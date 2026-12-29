@@ -1,6 +1,7 @@
 require "./../foundation.cr"
 require "./../graphics/gdi.cr"
 require "./shell.cr"
+require "./../libc_bridge.cr"
 
 module Win32cr::UI::WindowsAndMessaging
   extend self
@@ -3751,20 +3752,20 @@ module Win32cr::UI::WindowsAndMessaging
 
   def loadStringA(hInstance : Win32cr::Foundation::HINSTANCE, uID : UInt32, lpBuffer : Win32cr::Foundation::PSTR, cchBufferMax : Int32) : Int32
     {% if !flag?(:docs) %}
-    C.LoadStringA(hInstance, uID, lpBuffer, cchBufferMax)
+    Win32cr::LibCBridge.call C.LoadStringA(hInstance, uID, lpBuffer, cchBufferMax), "user32.dll"
     {% end %}
   end
 
   def loadStringW(hInstance : Win32cr::Foundation::HINSTANCE, uID : UInt32, lpBuffer : Win32cr::Foundation::PWSTR, cchBufferMax : Int32) : Int32
     {% if !flag?(:docs) %}
-    C.LoadStringW(hInstance, uID, lpBuffer, cchBufferMax)
+    Win32cr::LibCBridge.call C.LoadStringW(hInstance, uID, lpBuffer, cchBufferMax), "user32.dll"
     {% end %}
   end
 
 {% if flag?(:x86_64) || flag?(:aarch64) %}
   def getWindowLongPtrA(hWnd : Win32cr::Foundation::HWND, nIndex : Win32cr::UI::WindowsAndMessaging::WINDOW_LONG_PTR_INDEX) : LibC::IntPtrT
     {% if !flag?(:docs) %}
-    C.GetWindowLongPtrA(hWnd, nIndex)
+    Win32cr::LibCBridge.call C.GetWindowLongPtrA(hWnd, nIndex), "user32.dll"
     {% end %}
   end
 {% end %}
@@ -3772,7 +3773,7 @@ module Win32cr::UI::WindowsAndMessaging
 {% if flag?(:x86_64) || flag?(:aarch64) %}
   def getWindowLongPtrW(hWnd : Win32cr::Foundation::HWND, nIndex : Win32cr::UI::WindowsAndMessaging::WINDOW_LONG_PTR_INDEX) : LibC::IntPtrT
     {% if !flag?(:docs) %}
-    C.GetWindowLongPtrW(hWnd, nIndex)
+    Win32cr::LibCBridge.call C.GetWindowLongPtrW(hWnd, nIndex), "user32.dll"
     {% end %}
   end
 {% end %}
@@ -3780,7 +3781,7 @@ module Win32cr::UI::WindowsAndMessaging
 {% if flag?(:x86_64) || flag?(:aarch64) %}
   def setWindowLongPtrA(hWnd : Win32cr::Foundation::HWND, nIndex : Win32cr::UI::WindowsAndMessaging::WINDOW_LONG_PTR_INDEX, dwNewLong : LibC::IntPtrT) : LibC::IntPtrT
     {% if !flag?(:docs) %}
-    C.SetWindowLongPtrA(hWnd, nIndex, dwNewLong)
+    Win32cr::LibCBridge.call C.SetWindowLongPtrA(hWnd, nIndex, dwNewLong), "user32.dll"
     {% end %}
   end
 {% end %}
@@ -3788,7 +3789,7 @@ module Win32cr::UI::WindowsAndMessaging
 {% if flag?(:x86_64) || flag?(:aarch64) %}
   def setWindowLongPtrW(hWnd : Win32cr::Foundation::HWND, nIndex : Win32cr::UI::WindowsAndMessaging::WINDOW_LONG_PTR_INDEX, dwNewLong : LibC::IntPtrT) : LibC::IntPtrT
     {% if !flag?(:docs) %}
-    C.SetWindowLongPtrW(hWnd, nIndex, dwNewLong)
+    Win32cr::LibCBridge.call C.SetWindowLongPtrW(hWnd, nIndex, dwNewLong), "user32.dll"
     {% end %}
   end
 {% end %}
@@ -3796,7 +3797,7 @@ module Win32cr::UI::WindowsAndMessaging
 {% if flag?(:x86_64) || flag?(:aarch64) %}
   def getClassLongPtrA(hWnd : Win32cr::Foundation::HWND, nIndex : Win32cr::UI::WindowsAndMessaging::GET_CLASS_LONG_INDEX) : LibC::UIntPtrT
     {% if !flag?(:docs) %}
-    C.GetClassLongPtrA(hWnd, nIndex)
+    Win32cr::LibCBridge.call C.GetClassLongPtrA(hWnd, nIndex), "user32.dll"
     {% end %}
   end
 {% end %}
@@ -3804,7 +3805,7 @@ module Win32cr::UI::WindowsAndMessaging
 {% if flag?(:x86_64) || flag?(:aarch64) %}
   def getClassLongPtrW(hWnd : Win32cr::Foundation::HWND, nIndex : Win32cr::UI::WindowsAndMessaging::GET_CLASS_LONG_INDEX) : LibC::UIntPtrT
     {% if !flag?(:docs) %}
-    C.GetClassLongPtrW(hWnd, nIndex)
+    Win32cr::LibCBridge.call C.GetClassLongPtrW(hWnd, nIndex), "user32.dll"
     {% end %}
   end
 {% end %}
@@ -3812,7 +3813,7 @@ module Win32cr::UI::WindowsAndMessaging
 {% if flag?(:x86_64) || flag?(:aarch64) %}
   def setClassLongPtrA(hWnd : Win32cr::Foundation::HWND, nIndex : Win32cr::UI::WindowsAndMessaging::GET_CLASS_LONG_INDEX, dwNewLong : LibC::IntPtrT) : LibC::UIntPtrT
     {% if !flag?(:docs) %}
-    C.SetClassLongPtrA(hWnd, nIndex, dwNewLong)
+    Win32cr::LibCBridge.call C.SetClassLongPtrA(hWnd, nIndex, dwNewLong), "user32.dll"
     {% end %}
   end
 {% end %}
@@ -3820,2516 +3821,2516 @@ module Win32cr::UI::WindowsAndMessaging
 {% if flag?(:x86_64) || flag?(:aarch64) %}
   def setClassLongPtrW(hWnd : Win32cr::Foundation::HWND, nIndex : Win32cr::UI::WindowsAndMessaging::GET_CLASS_LONG_INDEX, dwNewLong : LibC::IntPtrT) : LibC::UIntPtrT
     {% if !flag?(:docs) %}
-    C.SetClassLongPtrW(hWnd, nIndex, dwNewLong)
+    Win32cr::LibCBridge.call C.SetClassLongPtrW(hWnd, nIndex, dwNewLong), "user32.dll"
     {% end %}
   end
 {% end %}
 
   def wvsprintfA(param0 : Win32cr::Foundation::PSTR, param1 : Win32cr::Foundation::PSTR, arglist : Int8*) : Int32
     {% if !flag?(:docs) %}
-    C.wvsprintfA(param0, param1, arglist)
+    Win32cr::LibCBridge.call C.wvsprintfA(param0, param1, arglist), "user32.dll"
     {% end %}
   end
 
   def wvsprintfW(param0 : Win32cr::Foundation::PWSTR, param1 : Win32cr::Foundation::PWSTR, arglist : Int8*) : Int32
     {% if !flag?(:docs) %}
-    C.wvsprintfW(param0, param1, arglist)
+    Win32cr::LibCBridge.call C.wvsprintfW(param0, param1, arglist), "user32.dll"
     {% end %}
   end
 
   def wsprintfA(param0 : Win32cr::Foundation::PSTR, param1 : Win32cr::Foundation::PSTR) : Int32
     {% if !flag?(:docs) %}
-    C.wsprintfA(param0, param1)
+    Win32cr::LibCBridge.call C.wsprintfA(param0, param1), "user32.dll"
     {% end %}
   end
 
   def wsprintfW(param0 : Win32cr::Foundation::PWSTR, param1 : Win32cr::Foundation::PWSTR) : Int32
     {% if !flag?(:docs) %}
-    C.wsprintfW(param0, param1)
+    Win32cr::LibCBridge.call C.wsprintfW(param0, param1), "user32.dll"
     {% end %}
   end
 
   def isHungAppWindow(hwnd : Win32cr::Foundation::HWND) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.IsHungAppWindow(hwnd)
+    Win32cr::LibCBridge.call C.IsHungAppWindow(hwnd), "user32.dll"
     {% end %}
   end
 
   def disableProcessWindowsGhosting : Void
     {% if !flag?(:docs) %}
-    C.DisableProcessWindowsGhosting
+    Win32cr::LibCBridge.call C.DisableProcessWindowsGhosting, "user32.dll"
     {% end %}
   end
 
   def registerWindowMessageA(lpString : Win32cr::Foundation::PSTR) : UInt32
     {% if !flag?(:docs) %}
-    C.RegisterWindowMessageA(lpString)
+    Win32cr::LibCBridge.call C.RegisterWindowMessageA(lpString), "user32.dll"
     {% end %}
   end
 
   def registerWindowMessageW(lpString : Win32cr::Foundation::PWSTR) : UInt32
     {% if !flag?(:docs) %}
-    C.RegisterWindowMessageW(lpString)
+    Win32cr::LibCBridge.call C.RegisterWindowMessageW(lpString), "user32.dll"
     {% end %}
   end
 
   def getMessageA(lpMsg : Win32cr::UI::WindowsAndMessaging::MSG*, hWnd : Win32cr::Foundation::HWND, wMsgFilterMin : UInt32, wMsgFilterMax : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetMessageA(lpMsg, hWnd, wMsgFilterMin, wMsgFilterMax)
+    Win32cr::LibCBridge.call C.GetMessageA(lpMsg, hWnd, wMsgFilterMin, wMsgFilterMax), "user32.dll"
     {% end %}
   end
 
   def getMessageW(lpMsg : Win32cr::UI::WindowsAndMessaging::MSG*, hWnd : Win32cr::Foundation::HWND, wMsgFilterMin : UInt32, wMsgFilterMax : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetMessageW(lpMsg, hWnd, wMsgFilterMin, wMsgFilterMax)
+    Win32cr::LibCBridge.call C.GetMessageW(lpMsg, hWnd, wMsgFilterMin, wMsgFilterMax), "user32.dll"
     {% end %}
   end
 
   def translateMessage(lpMsg : Win32cr::UI::WindowsAndMessaging::MSG*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.TranslateMessage(lpMsg)
+    Win32cr::LibCBridge.call C.TranslateMessage(lpMsg), "user32.dll"
     {% end %}
   end
 
   def dispatchMessageA(lpMsg : Win32cr::UI::WindowsAndMessaging::MSG*) : Win32cr::Foundation::LRESULT
     {% if !flag?(:docs) %}
-    C.DispatchMessageA(lpMsg)
+    Win32cr::LibCBridge.call C.DispatchMessageA(lpMsg), "user32.dll"
     {% end %}
   end
 
   def dispatchMessageW(lpMsg : Win32cr::UI::WindowsAndMessaging::MSG*) : Win32cr::Foundation::LRESULT
     {% if !flag?(:docs) %}
-    C.DispatchMessageW(lpMsg)
+    Win32cr::LibCBridge.call C.DispatchMessageW(lpMsg), "user32.dll"
     {% end %}
   end
 
   def setMessageQueue(cMessagesMax : Int32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetMessageQueue(cMessagesMax)
+    Win32cr::LibCBridge.call C.SetMessageQueue(cMessagesMax), "user32.dll"
     {% end %}
   end
 
   def peekMessageA(lpMsg : Win32cr::UI::WindowsAndMessaging::MSG*, hWnd : Win32cr::Foundation::HWND, wMsgFilterMin : UInt32, wMsgFilterMax : UInt32, wRemoveMsg : Win32cr::UI::WindowsAndMessaging::PEEK_MESSAGE_REMOVE_TYPE) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.PeekMessageA(lpMsg, hWnd, wMsgFilterMin, wMsgFilterMax, wRemoveMsg)
+    Win32cr::LibCBridge.call C.PeekMessageA(lpMsg, hWnd, wMsgFilterMin, wMsgFilterMax, wRemoveMsg), "user32.dll"
     {% end %}
   end
 
   def peekMessageW(lpMsg : Win32cr::UI::WindowsAndMessaging::MSG*, hWnd : Win32cr::Foundation::HWND, wMsgFilterMin : UInt32, wMsgFilterMax : UInt32, wRemoveMsg : Win32cr::UI::WindowsAndMessaging::PEEK_MESSAGE_REMOVE_TYPE) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.PeekMessageW(lpMsg, hWnd, wMsgFilterMin, wMsgFilterMax, wRemoveMsg)
+    Win32cr::LibCBridge.call C.PeekMessageW(lpMsg, hWnd, wMsgFilterMin, wMsgFilterMax, wRemoveMsg), "user32.dll"
     {% end %}
   end
 
   def getMessagePos : UInt32
     {% if !flag?(:docs) %}
-    C.GetMessagePos
+    Win32cr::LibCBridge.call C.GetMessagePos, "user32.dll"
     {% end %}
   end
 
   def getMessageTime : Int32
     {% if !flag?(:docs) %}
-    C.GetMessageTime
+    Win32cr::LibCBridge.call C.GetMessageTime, "user32.dll"
     {% end %}
   end
 
   def getMessageExtraInfo : Win32cr::Foundation::LPARAM
     {% if !flag?(:docs) %}
-    C.GetMessageExtraInfo
+    Win32cr::LibCBridge.call C.GetMessageExtraInfo, "user32.dll"
     {% end %}
   end
 
   def isWow64Message : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.IsWow64Message
+    Win32cr::LibCBridge.call C.IsWow64Message, "user32.dll"
     {% end %}
   end
 
   def setMessageExtraInfo(lParam : Win32cr::Foundation::LPARAM) : Win32cr::Foundation::LPARAM
     {% if !flag?(:docs) %}
-    C.SetMessageExtraInfo(lParam)
+    Win32cr::LibCBridge.call C.SetMessageExtraInfo(lParam), "user32.dll"
     {% end %}
   end
 
   def sendMessageA(hWnd : Win32cr::Foundation::HWND, msg : UInt32, wParam : Win32cr::Foundation::WPARAM, lParam : Win32cr::Foundation::LPARAM) : Win32cr::Foundation::LRESULT
     {% if !flag?(:docs) %}
-    C.SendMessageA(hWnd, msg, wParam, lParam)
+    Win32cr::LibCBridge.call C.SendMessageA(hWnd, msg, wParam, lParam), "user32.dll"
     {% end %}
   end
 
   def sendMessageW(hWnd : Win32cr::Foundation::HWND, msg : UInt32, wParam : Win32cr::Foundation::WPARAM, lParam : Win32cr::Foundation::LPARAM) : Win32cr::Foundation::LRESULT
     {% if !flag?(:docs) %}
-    C.SendMessageW(hWnd, msg, wParam, lParam)
+    Win32cr::LibCBridge.call C.SendMessageW(hWnd, msg, wParam, lParam), "user32.dll"
     {% end %}
   end
 
   def sendMessageTimeoutA(hWnd : Win32cr::Foundation::HWND, msg : UInt32, wParam : Win32cr::Foundation::WPARAM, lParam : Win32cr::Foundation::LPARAM, fuFlags : Win32cr::UI::WindowsAndMessaging::SEND_MESSAGE_TIMEOUT_FLAGS, uTimeout : UInt32, lpdwResult : LibC::UIntPtrT*) : Win32cr::Foundation::LRESULT
     {% if !flag?(:docs) %}
-    C.SendMessageTimeoutA(hWnd, msg, wParam, lParam, fuFlags, uTimeout, lpdwResult)
+    Win32cr::LibCBridge.call C.SendMessageTimeoutA(hWnd, msg, wParam, lParam, fuFlags, uTimeout, lpdwResult), "user32.dll"
     {% end %}
   end
 
   def sendMessageTimeoutW(hWnd : Win32cr::Foundation::HWND, msg : UInt32, wParam : Win32cr::Foundation::WPARAM, lParam : Win32cr::Foundation::LPARAM, fuFlags : Win32cr::UI::WindowsAndMessaging::SEND_MESSAGE_TIMEOUT_FLAGS, uTimeout : UInt32, lpdwResult : LibC::UIntPtrT*) : Win32cr::Foundation::LRESULT
     {% if !flag?(:docs) %}
-    C.SendMessageTimeoutW(hWnd, msg, wParam, lParam, fuFlags, uTimeout, lpdwResult)
+    Win32cr::LibCBridge.call C.SendMessageTimeoutW(hWnd, msg, wParam, lParam, fuFlags, uTimeout, lpdwResult), "user32.dll"
     {% end %}
   end
 
   def sendNotifyMessageA(hWnd : Win32cr::Foundation::HWND, msg : UInt32, wParam : Win32cr::Foundation::WPARAM, lParam : Win32cr::Foundation::LPARAM) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SendNotifyMessageA(hWnd, msg, wParam, lParam)
+    Win32cr::LibCBridge.call C.SendNotifyMessageA(hWnd, msg, wParam, lParam), "user32.dll"
     {% end %}
   end
 
   def sendNotifyMessageW(hWnd : Win32cr::Foundation::HWND, msg : UInt32, wParam : Win32cr::Foundation::WPARAM, lParam : Win32cr::Foundation::LPARAM) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SendNotifyMessageW(hWnd, msg, wParam, lParam)
+    Win32cr::LibCBridge.call C.SendNotifyMessageW(hWnd, msg, wParam, lParam), "user32.dll"
     {% end %}
   end
 
   def sendMessageCallbackA(hWnd : Win32cr::Foundation::HWND, msg : UInt32, wParam : Win32cr::Foundation::WPARAM, lParam : Win32cr::Foundation::LPARAM, lpResultCallBack : Win32cr::UI::WindowsAndMessaging::SENDASYNCPROC, dwData : LibC::UIntPtrT) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SendMessageCallbackA(hWnd, msg, wParam, lParam, lpResultCallBack, dwData)
+    Win32cr::LibCBridge.call C.SendMessageCallbackA(hWnd, msg, wParam, lParam, lpResultCallBack, dwData), "user32.dll"
     {% end %}
   end
 
   def sendMessageCallbackW(hWnd : Win32cr::Foundation::HWND, msg : UInt32, wParam : Win32cr::Foundation::WPARAM, lParam : Win32cr::Foundation::LPARAM, lpResultCallBack : Win32cr::UI::WindowsAndMessaging::SENDASYNCPROC, dwData : LibC::UIntPtrT) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SendMessageCallbackW(hWnd, msg, wParam, lParam, lpResultCallBack, dwData)
+    Win32cr::LibCBridge.call C.SendMessageCallbackW(hWnd, msg, wParam, lParam, lpResultCallBack, dwData), "user32.dll"
     {% end %}
   end
 
   def registerDeviceNotificationA(hRecipient : Win32cr::Foundation::HANDLE, notification_filter : Void*, flags : Win32cr::UI::WindowsAndMessaging::REGISTER_NOTIFICATION_FLAGS) : Win32cr::UI::WindowsAndMessaging::HDEVNOTIFY
     {% if !flag?(:docs) %}
-    C.RegisterDeviceNotificationA(hRecipient, notification_filter, flags)
+    Win32cr::LibCBridge.call C.RegisterDeviceNotificationA(hRecipient, notification_filter, flags), "user32.dll"
     {% end %}
   end
 
   def registerDeviceNotificationW(hRecipient : Win32cr::Foundation::HANDLE, notification_filter : Void*, flags : Win32cr::UI::WindowsAndMessaging::REGISTER_NOTIFICATION_FLAGS) : Win32cr::UI::WindowsAndMessaging::HDEVNOTIFY
     {% if !flag?(:docs) %}
-    C.RegisterDeviceNotificationW(hRecipient, notification_filter, flags)
+    Win32cr::LibCBridge.call C.RegisterDeviceNotificationW(hRecipient, notification_filter, flags), "user32.dll"
     {% end %}
   end
 
   def unregisterDeviceNotification(handle : Win32cr::UI::WindowsAndMessaging::HDEVNOTIFY) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.UnregisterDeviceNotification(handle)
+    Win32cr::LibCBridge.call C.UnregisterDeviceNotification(handle), "user32.dll"
     {% end %}
   end
 
   def postMessageA(hWnd : Win32cr::Foundation::HWND, msg : UInt32, wParam : Win32cr::Foundation::WPARAM, lParam : Win32cr::Foundation::LPARAM) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.PostMessageA(hWnd, msg, wParam, lParam)
+    Win32cr::LibCBridge.call C.PostMessageA(hWnd, msg, wParam, lParam), "user32.dll"
     {% end %}
   end
 
   def postMessageW(hWnd : Win32cr::Foundation::HWND, msg : UInt32, wParam : Win32cr::Foundation::WPARAM, lParam : Win32cr::Foundation::LPARAM) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.PostMessageW(hWnd, msg, wParam, lParam)
+    Win32cr::LibCBridge.call C.PostMessageW(hWnd, msg, wParam, lParam), "user32.dll"
     {% end %}
   end
 
   def postThreadMessageA(idThread : UInt32, msg : UInt32, wParam : Win32cr::Foundation::WPARAM, lParam : Win32cr::Foundation::LPARAM) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.PostThreadMessageA(idThread, msg, wParam, lParam)
+    Win32cr::LibCBridge.call C.PostThreadMessageA(idThread, msg, wParam, lParam), "user32.dll"
     {% end %}
   end
 
   def postThreadMessageW(idThread : UInt32, msg : UInt32, wParam : Win32cr::Foundation::WPARAM, lParam : Win32cr::Foundation::LPARAM) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.PostThreadMessageW(idThread, msg, wParam, lParam)
+    Win32cr::LibCBridge.call C.PostThreadMessageW(idThread, msg, wParam, lParam), "user32.dll"
     {% end %}
   end
 
   def replyMessage(lResult : Win32cr::Foundation::LRESULT) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.ReplyMessage(lResult)
+    Win32cr::LibCBridge.call C.ReplyMessage(lResult), "user32.dll"
     {% end %}
   end
 
   def waitMessage : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.WaitMessage
+    Win32cr::LibCBridge.call C.WaitMessage, "user32.dll"
     {% end %}
   end
 
   def defWindowProcA(hWnd : Win32cr::Foundation::HWND, msg : UInt32, wParam : Win32cr::Foundation::WPARAM, lParam : Win32cr::Foundation::LPARAM) : Win32cr::Foundation::LRESULT
     {% if !flag?(:docs) %}
-    C.DefWindowProcA(hWnd, msg, wParam, lParam)
+    Win32cr::LibCBridge.call C.DefWindowProcA(hWnd, msg, wParam, lParam), "user32.dll"
     {% end %}
   end
 
   def defWindowProcW(hWnd : Win32cr::Foundation::HWND, msg : UInt32, wParam : Win32cr::Foundation::WPARAM, lParam : Win32cr::Foundation::LPARAM) : Win32cr::Foundation::LRESULT
     {% if !flag?(:docs) %}
-    C.DefWindowProcW(hWnd, msg, wParam, lParam)
+    Win32cr::LibCBridge.call C.DefWindowProcW(hWnd, msg, wParam, lParam), "user32.dll"
     {% end %}
   end
 
   def postQuitMessage(nExitCode : Int32) : Void
     {% if !flag?(:docs) %}
-    C.PostQuitMessage(nExitCode)
+    Win32cr::LibCBridge.call C.PostQuitMessage(nExitCode), "user32.dll"
     {% end %}
   end
 
   def callWindowProcA(lpPrevWndFunc : Win32cr::UI::WindowsAndMessaging::WNDPROC, hWnd : Win32cr::Foundation::HWND, msg : UInt32, wParam : Win32cr::Foundation::WPARAM, lParam : Win32cr::Foundation::LPARAM) : Win32cr::Foundation::LRESULT
     {% if !flag?(:docs) %}
-    C.CallWindowProcA(lpPrevWndFunc, hWnd, msg, wParam, lParam)
+    Win32cr::LibCBridge.call C.CallWindowProcA(lpPrevWndFunc, hWnd, msg, wParam, lParam), "user32.dll"
     {% end %}
   end
 
   def callWindowProcW(lpPrevWndFunc : Win32cr::UI::WindowsAndMessaging::WNDPROC, hWnd : Win32cr::Foundation::HWND, msg : UInt32, wParam : Win32cr::Foundation::WPARAM, lParam : Win32cr::Foundation::LPARAM) : Win32cr::Foundation::LRESULT
     {% if !flag?(:docs) %}
-    C.CallWindowProcW(lpPrevWndFunc, hWnd, msg, wParam, lParam)
+    Win32cr::LibCBridge.call C.CallWindowProcW(lpPrevWndFunc, hWnd, msg, wParam, lParam), "user32.dll"
     {% end %}
   end
 
   def inSendMessage : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.InSendMessage
+    Win32cr::LibCBridge.call C.InSendMessage, "user32.dll"
     {% end %}
   end
 
   def inSendMessageEx(lpReserved : Void*) : UInt32
     {% if !flag?(:docs) %}
-    C.InSendMessageEx(lpReserved)
+    Win32cr::LibCBridge.call C.InSendMessageEx(lpReserved), "user32.dll"
     {% end %}
   end
 
   def registerClassA(lpWndClass : Win32cr::UI::WindowsAndMessaging::WNDCLASSA*) : UInt16
     {% if !flag?(:docs) %}
-    C.RegisterClassA(lpWndClass)
+    Win32cr::LibCBridge.call C.RegisterClassA(lpWndClass), "user32.dll"
     {% end %}
   end
 
   def registerClassW(lpWndClass : Win32cr::UI::WindowsAndMessaging::WNDCLASSW*) : UInt16
     {% if !flag?(:docs) %}
-    C.RegisterClassW(lpWndClass)
+    Win32cr::LibCBridge.call C.RegisterClassW(lpWndClass), "user32.dll"
     {% end %}
   end
 
   def unregisterClassA(lpClassName : Win32cr::Foundation::PSTR, hInstance : Win32cr::Foundation::HINSTANCE) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.UnregisterClassA(lpClassName, hInstance)
+    Win32cr::LibCBridge.call C.UnregisterClassA(lpClassName, hInstance), "user32.dll"
     {% end %}
   end
 
   def unregisterClassW(lpClassName : Win32cr::Foundation::PWSTR, hInstance : Win32cr::Foundation::HINSTANCE) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.UnregisterClassW(lpClassName, hInstance)
+    Win32cr::LibCBridge.call C.UnregisterClassW(lpClassName, hInstance), "user32.dll"
     {% end %}
   end
 
   def getClassInfoA(hInstance : Win32cr::Foundation::HINSTANCE, lpClassName : Win32cr::Foundation::PSTR, lpWndClass : Win32cr::UI::WindowsAndMessaging::WNDCLASSA*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetClassInfoA(hInstance, lpClassName, lpWndClass)
+    Win32cr::LibCBridge.call C.GetClassInfoA(hInstance, lpClassName, lpWndClass), "user32.dll"
     {% end %}
   end
 
   def getClassInfoW(hInstance : Win32cr::Foundation::HINSTANCE, lpClassName : Win32cr::Foundation::PWSTR, lpWndClass : Win32cr::UI::WindowsAndMessaging::WNDCLASSW*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetClassInfoW(hInstance, lpClassName, lpWndClass)
+    Win32cr::LibCBridge.call C.GetClassInfoW(hInstance, lpClassName, lpWndClass), "user32.dll"
     {% end %}
   end
 
   def registerClassExA(param0 : Win32cr::UI::WindowsAndMessaging::WNDCLASSEXA*) : UInt16
     {% if !flag?(:docs) %}
-    C.RegisterClassExA(param0)
+    Win32cr::LibCBridge.call C.RegisterClassExA(param0), "user32.dll"
     {% end %}
   end
 
   def registerClassExW(param0 : Win32cr::UI::WindowsAndMessaging::WNDCLASSEXW*) : UInt16
     {% if !flag?(:docs) %}
-    C.RegisterClassExW(param0)
+    Win32cr::LibCBridge.call C.RegisterClassExW(param0), "user32.dll"
     {% end %}
   end
 
   def getClassInfoExA(hInstance : Win32cr::Foundation::HINSTANCE, lpszClass : Win32cr::Foundation::PSTR, lpwcx : Win32cr::UI::WindowsAndMessaging::WNDCLASSEXA*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetClassInfoExA(hInstance, lpszClass, lpwcx)
+    Win32cr::LibCBridge.call C.GetClassInfoExA(hInstance, lpszClass, lpwcx), "user32.dll"
     {% end %}
   end
 
   def getClassInfoExW(hInstance : Win32cr::Foundation::HINSTANCE, lpszClass : Win32cr::Foundation::PWSTR, lpwcx : Win32cr::UI::WindowsAndMessaging::WNDCLASSEXW*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetClassInfoExW(hInstance, lpszClass, lpwcx)
+    Win32cr::LibCBridge.call C.GetClassInfoExW(hInstance, lpszClass, lpwcx), "user32.dll"
     {% end %}
   end
 
   def createWindowExA(dwExStyle : UInt32, lpClassName : Win32cr::Foundation::PSTR, lpWindowName : Win32cr::Foundation::PSTR, dwStyle : UInt32, x : Int32, y : Int32, nWidth : Int32, nHeight : Int32, hWndParent : Win32cr::Foundation::HWND, hMenu : Win32cr::UI::WindowsAndMessaging::HMENU, hInstance : Win32cr::Foundation::HINSTANCE, lpParam : Void*) : Win32cr::Foundation::HWND
     {% if !flag?(:docs) %}
-    C.CreateWindowExA(dwExStyle, lpClassName, lpWindowName, dwStyle, x, y, nWidth, nHeight, hWndParent, hMenu, hInstance, lpParam)
+    Win32cr::LibCBridge.call C.CreateWindowExA(dwExStyle, lpClassName, lpWindowName, dwStyle, x, y, nWidth, nHeight, hWndParent, hMenu, hInstance, lpParam), "user32.dll"
     {% end %}
   end
 
   def createWindowExW(dwExStyle : UInt32, lpClassName : Win32cr::Foundation::PWSTR, lpWindowName : Win32cr::Foundation::PWSTR, dwStyle : UInt32, x : Int32, y : Int32, nWidth : Int32, nHeight : Int32, hWndParent : Win32cr::Foundation::HWND, hMenu : Win32cr::UI::WindowsAndMessaging::HMENU, hInstance : Win32cr::Foundation::HINSTANCE, lpParam : Void*) : Win32cr::Foundation::HWND
     {% if !flag?(:docs) %}
-    C.CreateWindowExW(dwExStyle, lpClassName, lpWindowName, dwStyle, x, y, nWidth, nHeight, hWndParent, hMenu, hInstance, lpParam)
+    Win32cr::LibCBridge.call C.CreateWindowExW(dwExStyle, lpClassName, lpWindowName, dwStyle, x, y, nWidth, nHeight, hWndParent, hMenu, hInstance, lpParam), "user32.dll"
     {% end %}
   end
 
   def isWindow(hWnd : Win32cr::Foundation::HWND) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.IsWindow(hWnd)
+    Win32cr::LibCBridge.call C.IsWindow(hWnd), "user32.dll"
     {% end %}
   end
 
   def isMenu(hMenu : Win32cr::UI::WindowsAndMessaging::HMENU) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.IsMenu(hMenu)
+    Win32cr::LibCBridge.call C.IsMenu(hMenu), "user32.dll"
     {% end %}
   end
 
   def isChild(hWndParent : Win32cr::Foundation::HWND, hWnd : Win32cr::Foundation::HWND) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.IsChild(hWndParent, hWnd)
+    Win32cr::LibCBridge.call C.IsChild(hWndParent, hWnd), "user32.dll"
     {% end %}
   end
 
   def destroyWindow(hWnd : Win32cr::Foundation::HWND) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.DestroyWindow(hWnd)
+    Win32cr::LibCBridge.call C.DestroyWindow(hWnd), "user32.dll"
     {% end %}
   end
 
   def showWindow(hWnd : Win32cr::Foundation::HWND, nCmdShow : Win32cr::UI::WindowsAndMessaging::SHOW_WINDOW_CMD) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.ShowWindow(hWnd, nCmdShow)
+    Win32cr::LibCBridge.call C.ShowWindow(hWnd, nCmdShow), "user32.dll"
     {% end %}
   end
 
   def animateWindow(hWnd : Win32cr::Foundation::HWND, dwTime : UInt32, dwFlags : Win32cr::UI::WindowsAndMessaging::ANIMATE_WINDOW_FLAGS) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.AnimateWindow(hWnd, dwTime, dwFlags)
+    Win32cr::LibCBridge.call C.AnimateWindow(hWnd, dwTime, dwFlags), "user32.dll"
     {% end %}
   end
 
   def updateLayeredWindow(hWnd : Win32cr::Foundation::HWND, hdcDst : Win32cr::Graphics::Gdi::HDC, pptDst : Win32cr::Foundation::POINT*, psize : Win32cr::Foundation::SIZE*, hdcSrc : Win32cr::Graphics::Gdi::HDC, pptSrc : Win32cr::Foundation::POINT*, crKey : Win32cr::Foundation::COLORREF, pblend : Win32cr::Graphics::Gdi::BLENDFUNCTION*, dwFlags : Win32cr::UI::WindowsAndMessaging::UPDATE_LAYERED_WINDOW_FLAGS) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.UpdateLayeredWindow(hWnd, hdcDst, pptDst, psize, hdcSrc, pptSrc, crKey, pblend, dwFlags)
+    Win32cr::LibCBridge.call C.UpdateLayeredWindow(hWnd, hdcDst, pptDst, psize, hdcSrc, pptSrc, crKey, pblend, dwFlags), "user32.dll"
     {% end %}
   end
 
   def updateLayeredWindowIndirect(hWnd : Win32cr::Foundation::HWND, pULWInfo : Win32cr::UI::WindowsAndMessaging::UPDATELAYEREDWINDOWINFO*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.UpdateLayeredWindowIndirect(hWnd, pULWInfo)
+    Win32cr::LibCBridge.call C.UpdateLayeredWindowIndirect(hWnd, pULWInfo), "user32.dll"
     {% end %}
   end
 
   def getLayeredWindowAttributes(hwnd : Win32cr::Foundation::HWND, pcrKey : Win32cr::Foundation::COLORREF*, pbAlpha : UInt8*, pdwFlags : Win32cr::UI::WindowsAndMessaging::LAYERED_WINDOW_ATTRIBUTES_FLAGS*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetLayeredWindowAttributes(hwnd, pcrKey, pbAlpha, pdwFlags)
+    Win32cr::LibCBridge.call C.GetLayeredWindowAttributes(hwnd, pcrKey, pbAlpha, pdwFlags), "user32.dll"
     {% end %}
   end
 
   def setLayeredWindowAttributes(hwnd : Win32cr::Foundation::HWND, crKey : Win32cr::Foundation::COLORREF, bAlpha : UInt8, dwFlags : Win32cr::UI::WindowsAndMessaging::LAYERED_WINDOW_ATTRIBUTES_FLAGS) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetLayeredWindowAttributes(hwnd, crKey, bAlpha, dwFlags)
+    Win32cr::LibCBridge.call C.SetLayeredWindowAttributes(hwnd, crKey, bAlpha, dwFlags), "user32.dll"
     {% end %}
   end
 
   def showWindowAsync(hWnd : Win32cr::Foundation::HWND, nCmdShow : Win32cr::UI::WindowsAndMessaging::SHOW_WINDOW_CMD) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.ShowWindowAsync(hWnd, nCmdShow)
+    Win32cr::LibCBridge.call C.ShowWindowAsync(hWnd, nCmdShow), "user32.dll"
     {% end %}
   end
 
   def flashWindow(hWnd : Win32cr::Foundation::HWND, bInvert : Win32cr::Foundation::BOOL) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.FlashWindow(hWnd, bInvert)
+    Win32cr::LibCBridge.call C.FlashWindow(hWnd, bInvert), "user32.dll"
     {% end %}
   end
 
   def flashWindowEx(pfwi : Win32cr::UI::WindowsAndMessaging::FLASHWINFO*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.FlashWindowEx(pfwi)
+    Win32cr::LibCBridge.call C.FlashWindowEx(pfwi), "user32.dll"
     {% end %}
   end
 
   def showOwnedPopups(hWnd : Win32cr::Foundation::HWND, fShow : Win32cr::Foundation::BOOL) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.ShowOwnedPopups(hWnd, fShow)
+    Win32cr::LibCBridge.call C.ShowOwnedPopups(hWnd, fShow), "user32.dll"
     {% end %}
   end
 
   def openIcon(hWnd : Win32cr::Foundation::HWND) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.OpenIcon(hWnd)
+    Win32cr::LibCBridge.call C.OpenIcon(hWnd), "user32.dll"
     {% end %}
   end
 
   def closeWindow(hWnd : Win32cr::Foundation::HWND) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.CloseWindow(hWnd)
+    Win32cr::LibCBridge.call C.CloseWindow(hWnd), "user32.dll"
     {% end %}
   end
 
   def moveWindow(hWnd : Win32cr::Foundation::HWND, x : Int32, y : Int32, nWidth : Int32, nHeight : Int32, bRepaint : Win32cr::Foundation::BOOL) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.MoveWindow(hWnd, x, y, nWidth, nHeight, bRepaint)
+    Win32cr::LibCBridge.call C.MoveWindow(hWnd, x, y, nWidth, nHeight, bRepaint), "user32.dll"
     {% end %}
   end
 
   def setWindowPos(hWnd : Win32cr::Foundation::HWND, hWndInsertAfter : Win32cr::Foundation::HWND, x : Int32, y : Int32, cx : Int32, cy : Int32, uFlags : Win32cr::UI::WindowsAndMessaging::SET_WINDOW_POS_FLAGS) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetWindowPos(hWnd, hWndInsertAfter, x, y, cx, cy, uFlags)
+    Win32cr::LibCBridge.call C.SetWindowPos(hWnd, hWndInsertAfter, x, y, cx, cy, uFlags), "user32.dll"
     {% end %}
   end
 
   def getWindowPlacement(hWnd : Win32cr::Foundation::HWND, lpwndpl : Win32cr::UI::WindowsAndMessaging::WINDOWPLACEMENT*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetWindowPlacement(hWnd, lpwndpl)
+    Win32cr::LibCBridge.call C.GetWindowPlacement(hWnd, lpwndpl), "user32.dll"
     {% end %}
   end
 
   def setWindowPlacement(hWnd : Win32cr::Foundation::HWND, lpwndpl : Win32cr::UI::WindowsAndMessaging::WINDOWPLACEMENT*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetWindowPlacement(hWnd, lpwndpl)
+    Win32cr::LibCBridge.call C.SetWindowPlacement(hWnd, lpwndpl), "user32.dll"
     {% end %}
   end
 
   def getWindowDisplayAffinity(hWnd : Win32cr::Foundation::HWND, pdwAffinity : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetWindowDisplayAffinity(hWnd, pdwAffinity)
+    Win32cr::LibCBridge.call C.GetWindowDisplayAffinity(hWnd, pdwAffinity), "user32.dll"
     {% end %}
   end
 
   def setWindowDisplayAffinity(hWnd : Win32cr::Foundation::HWND, dwAffinity : Win32cr::UI::WindowsAndMessaging::WINDOW_DISPLAY_AFFINITY) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetWindowDisplayAffinity(hWnd, dwAffinity)
+    Win32cr::LibCBridge.call C.SetWindowDisplayAffinity(hWnd, dwAffinity), "user32.dll"
     {% end %}
   end
 
   def beginDeferWindowPos(nNumWindows : Int32) : Win32cr::UI::WindowsAndMessaging::HDWP
     {% if !flag?(:docs) %}
-    C.BeginDeferWindowPos(nNumWindows)
+    Win32cr::LibCBridge.call C.BeginDeferWindowPos(nNumWindows), "user32.dll"
     {% end %}
   end
 
   def deferWindowPos(hWinPosInfo : Win32cr::UI::WindowsAndMessaging::HDWP, hWnd : Win32cr::Foundation::HWND, hWndInsertAfter : Win32cr::Foundation::HWND, x : Int32, y : Int32, cx : Int32, cy : Int32, uFlags : Win32cr::UI::WindowsAndMessaging::SET_WINDOW_POS_FLAGS) : Win32cr::UI::WindowsAndMessaging::HDWP
     {% if !flag?(:docs) %}
-    C.DeferWindowPos(hWinPosInfo, hWnd, hWndInsertAfter, x, y, cx, cy, uFlags)
+    Win32cr::LibCBridge.call C.DeferWindowPos(hWinPosInfo, hWnd, hWndInsertAfter, x, y, cx, cy, uFlags), "user32.dll"
     {% end %}
   end
 
   def endDeferWindowPos(hWinPosInfo : Win32cr::UI::WindowsAndMessaging::HDWP) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.EndDeferWindowPos(hWinPosInfo)
+    Win32cr::LibCBridge.call C.EndDeferWindowPos(hWinPosInfo), "user32.dll"
     {% end %}
   end
 
   def isWindowVisible(hWnd : Win32cr::Foundation::HWND) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.IsWindowVisible(hWnd)
+    Win32cr::LibCBridge.call C.IsWindowVisible(hWnd), "user32.dll"
     {% end %}
   end
 
   def isIconic(hWnd : Win32cr::Foundation::HWND) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.IsIconic(hWnd)
+    Win32cr::LibCBridge.call C.IsIconic(hWnd), "user32.dll"
     {% end %}
   end
 
   def anyPopup : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.AnyPopup
+    Win32cr::LibCBridge.call C.AnyPopup, "user32.dll"
     {% end %}
   end
 
   def bringWindowToTop(hWnd : Win32cr::Foundation::HWND) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.BringWindowToTop(hWnd)
+    Win32cr::LibCBridge.call C.BringWindowToTop(hWnd), "user32.dll"
     {% end %}
   end
 
   def isZoomed(hWnd : Win32cr::Foundation::HWND) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.IsZoomed(hWnd)
+    Win32cr::LibCBridge.call C.IsZoomed(hWnd), "user32.dll"
     {% end %}
   end
 
   def createDialogParamA(hInstance : Win32cr::Foundation::HINSTANCE, lpTemplateName : Win32cr::Foundation::PSTR, hWndParent : Win32cr::Foundation::HWND, lpDialogFunc : Win32cr::UI::WindowsAndMessaging::DLGPROC, dwInitParam : Win32cr::Foundation::LPARAM) : Win32cr::Foundation::HWND
     {% if !flag?(:docs) %}
-    C.CreateDialogParamA(hInstance, lpTemplateName, hWndParent, lpDialogFunc, dwInitParam)
+    Win32cr::LibCBridge.call C.CreateDialogParamA(hInstance, lpTemplateName, hWndParent, lpDialogFunc, dwInitParam), "user32.dll"
     {% end %}
   end
 
   def createDialogParamW(hInstance : Win32cr::Foundation::HINSTANCE, lpTemplateName : Win32cr::Foundation::PWSTR, hWndParent : Win32cr::Foundation::HWND, lpDialogFunc : Win32cr::UI::WindowsAndMessaging::DLGPROC, dwInitParam : Win32cr::Foundation::LPARAM) : Win32cr::Foundation::HWND
     {% if !flag?(:docs) %}
-    C.CreateDialogParamW(hInstance, lpTemplateName, hWndParent, lpDialogFunc, dwInitParam)
+    Win32cr::LibCBridge.call C.CreateDialogParamW(hInstance, lpTemplateName, hWndParent, lpDialogFunc, dwInitParam), "user32.dll"
     {% end %}
   end
 
   def createDialogIndirectParamA(hInstance : Win32cr::Foundation::HINSTANCE, lpTemplate : Win32cr::UI::WindowsAndMessaging::DLGTEMPLATE*, hWndParent : Win32cr::Foundation::HWND, lpDialogFunc : Win32cr::UI::WindowsAndMessaging::DLGPROC, dwInitParam : Win32cr::Foundation::LPARAM) : Win32cr::Foundation::HWND
     {% if !flag?(:docs) %}
-    C.CreateDialogIndirectParamA(hInstance, lpTemplate, hWndParent, lpDialogFunc, dwInitParam)
+    Win32cr::LibCBridge.call C.CreateDialogIndirectParamA(hInstance, lpTemplate, hWndParent, lpDialogFunc, dwInitParam), "user32.dll"
     {% end %}
   end
 
   def createDialogIndirectParamW(hInstance : Win32cr::Foundation::HINSTANCE, lpTemplate : Win32cr::UI::WindowsAndMessaging::DLGTEMPLATE*, hWndParent : Win32cr::Foundation::HWND, lpDialogFunc : Win32cr::UI::WindowsAndMessaging::DLGPROC, dwInitParam : Win32cr::Foundation::LPARAM) : Win32cr::Foundation::HWND
     {% if !flag?(:docs) %}
-    C.CreateDialogIndirectParamW(hInstance, lpTemplate, hWndParent, lpDialogFunc, dwInitParam)
+    Win32cr::LibCBridge.call C.CreateDialogIndirectParamW(hInstance, lpTemplate, hWndParent, lpDialogFunc, dwInitParam), "user32.dll"
     {% end %}
   end
 
   def dialogBoxParamA(hInstance : Win32cr::Foundation::HINSTANCE, lpTemplateName : Win32cr::Foundation::PSTR, hWndParent : Win32cr::Foundation::HWND, lpDialogFunc : Win32cr::UI::WindowsAndMessaging::DLGPROC, dwInitParam : Win32cr::Foundation::LPARAM) : LibC::IntPtrT
     {% if !flag?(:docs) %}
-    C.DialogBoxParamA(hInstance, lpTemplateName, hWndParent, lpDialogFunc, dwInitParam)
+    Win32cr::LibCBridge.call C.DialogBoxParamA(hInstance, lpTemplateName, hWndParent, lpDialogFunc, dwInitParam), "user32.dll"
     {% end %}
   end
 
   def dialogBoxParamW(hInstance : Win32cr::Foundation::HINSTANCE, lpTemplateName : Win32cr::Foundation::PWSTR, hWndParent : Win32cr::Foundation::HWND, lpDialogFunc : Win32cr::UI::WindowsAndMessaging::DLGPROC, dwInitParam : Win32cr::Foundation::LPARAM) : LibC::IntPtrT
     {% if !flag?(:docs) %}
-    C.DialogBoxParamW(hInstance, lpTemplateName, hWndParent, lpDialogFunc, dwInitParam)
+    Win32cr::LibCBridge.call C.DialogBoxParamW(hInstance, lpTemplateName, hWndParent, lpDialogFunc, dwInitParam), "user32.dll"
     {% end %}
   end
 
   def dialogBoxIndirectParamA(hInstance : Win32cr::Foundation::HINSTANCE, hDialogTemplate : Win32cr::UI::WindowsAndMessaging::DLGTEMPLATE*, hWndParent : Win32cr::Foundation::HWND, lpDialogFunc : Win32cr::UI::WindowsAndMessaging::DLGPROC, dwInitParam : Win32cr::Foundation::LPARAM) : LibC::IntPtrT
     {% if !flag?(:docs) %}
-    C.DialogBoxIndirectParamA(hInstance, hDialogTemplate, hWndParent, lpDialogFunc, dwInitParam)
+    Win32cr::LibCBridge.call C.DialogBoxIndirectParamA(hInstance, hDialogTemplate, hWndParent, lpDialogFunc, dwInitParam), "user32.dll"
     {% end %}
   end
 
   def dialogBoxIndirectParamW(hInstance : Win32cr::Foundation::HINSTANCE, hDialogTemplate : Win32cr::UI::WindowsAndMessaging::DLGTEMPLATE*, hWndParent : Win32cr::Foundation::HWND, lpDialogFunc : Win32cr::UI::WindowsAndMessaging::DLGPROC, dwInitParam : Win32cr::Foundation::LPARAM) : LibC::IntPtrT
     {% if !flag?(:docs) %}
-    C.DialogBoxIndirectParamW(hInstance, hDialogTemplate, hWndParent, lpDialogFunc, dwInitParam)
+    Win32cr::LibCBridge.call C.DialogBoxIndirectParamW(hInstance, hDialogTemplate, hWndParent, lpDialogFunc, dwInitParam), "user32.dll"
     {% end %}
   end
 
   def endDialog(hDlg : Win32cr::Foundation::HWND, nResult : LibC::IntPtrT) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.EndDialog(hDlg, nResult)
+    Win32cr::LibCBridge.call C.EndDialog(hDlg, nResult), "user32.dll"
     {% end %}
   end
 
   def getDlgItem(hDlg : Win32cr::Foundation::HWND, nIDDlgItem : Int32) : Win32cr::Foundation::HWND
     {% if !flag?(:docs) %}
-    C.GetDlgItem(hDlg, nIDDlgItem)
+    Win32cr::LibCBridge.call C.GetDlgItem(hDlg, nIDDlgItem), "user32.dll"
     {% end %}
   end
 
   def setDlgItemInt(hDlg : Win32cr::Foundation::HWND, nIDDlgItem : Int32, uValue : UInt32, bSigned : Win32cr::Foundation::BOOL) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetDlgItemInt(hDlg, nIDDlgItem, uValue, bSigned)
+    Win32cr::LibCBridge.call C.SetDlgItemInt(hDlg, nIDDlgItem, uValue, bSigned), "user32.dll"
     {% end %}
   end
 
   def getDlgItemInt(hDlg : Win32cr::Foundation::HWND, nIDDlgItem : Int32, lpTranslated : Win32cr::Foundation::BOOL*, bSigned : Win32cr::Foundation::BOOL) : UInt32
     {% if !flag?(:docs) %}
-    C.GetDlgItemInt(hDlg, nIDDlgItem, lpTranslated, bSigned)
+    Win32cr::LibCBridge.call C.GetDlgItemInt(hDlg, nIDDlgItem, lpTranslated, bSigned), "user32.dll"
     {% end %}
   end
 
   def setDlgItemTextA(hDlg : Win32cr::Foundation::HWND, nIDDlgItem : Int32, lpString : Win32cr::Foundation::PSTR) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetDlgItemTextA(hDlg, nIDDlgItem, lpString)
+    Win32cr::LibCBridge.call C.SetDlgItemTextA(hDlg, nIDDlgItem, lpString), "user32.dll"
     {% end %}
   end
 
   def setDlgItemTextW(hDlg : Win32cr::Foundation::HWND, nIDDlgItem : Int32, lpString : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetDlgItemTextW(hDlg, nIDDlgItem, lpString)
+    Win32cr::LibCBridge.call C.SetDlgItemTextW(hDlg, nIDDlgItem, lpString), "user32.dll"
     {% end %}
   end
 
   def getDlgItemTextA(hDlg : Win32cr::Foundation::HWND, nIDDlgItem : Int32, lpString : Win32cr::Foundation::PSTR, cchMax : Int32) : UInt32
     {% if !flag?(:docs) %}
-    C.GetDlgItemTextA(hDlg, nIDDlgItem, lpString, cchMax)
+    Win32cr::LibCBridge.call C.GetDlgItemTextA(hDlg, nIDDlgItem, lpString, cchMax), "user32.dll"
     {% end %}
   end
 
   def getDlgItemTextW(hDlg : Win32cr::Foundation::HWND, nIDDlgItem : Int32, lpString : Win32cr::Foundation::PWSTR, cchMax : Int32) : UInt32
     {% if !flag?(:docs) %}
-    C.GetDlgItemTextW(hDlg, nIDDlgItem, lpString, cchMax)
+    Win32cr::LibCBridge.call C.GetDlgItemTextW(hDlg, nIDDlgItem, lpString, cchMax), "user32.dll"
     {% end %}
   end
 
   def sendDlgItemMessageA(hDlg : Win32cr::Foundation::HWND, nIDDlgItem : Int32, msg : UInt32, wParam : Win32cr::Foundation::WPARAM, lParam : Win32cr::Foundation::LPARAM) : Win32cr::Foundation::LRESULT
     {% if !flag?(:docs) %}
-    C.SendDlgItemMessageA(hDlg, nIDDlgItem, msg, wParam, lParam)
+    Win32cr::LibCBridge.call C.SendDlgItemMessageA(hDlg, nIDDlgItem, msg, wParam, lParam), "user32.dll"
     {% end %}
   end
 
   def sendDlgItemMessageW(hDlg : Win32cr::Foundation::HWND, nIDDlgItem : Int32, msg : UInt32, wParam : Win32cr::Foundation::WPARAM, lParam : Win32cr::Foundation::LPARAM) : Win32cr::Foundation::LRESULT
     {% if !flag?(:docs) %}
-    C.SendDlgItemMessageW(hDlg, nIDDlgItem, msg, wParam, lParam)
+    Win32cr::LibCBridge.call C.SendDlgItemMessageW(hDlg, nIDDlgItem, msg, wParam, lParam), "user32.dll"
     {% end %}
   end
 
   def getNextDlgGroupItem(hDlg : Win32cr::Foundation::HWND, hCtl : Win32cr::Foundation::HWND, bPrevious : Win32cr::Foundation::BOOL) : Win32cr::Foundation::HWND
     {% if !flag?(:docs) %}
-    C.GetNextDlgGroupItem(hDlg, hCtl, bPrevious)
+    Win32cr::LibCBridge.call C.GetNextDlgGroupItem(hDlg, hCtl, bPrevious), "user32.dll"
     {% end %}
   end
 
   def getNextDlgTabItem(hDlg : Win32cr::Foundation::HWND, hCtl : Win32cr::Foundation::HWND, bPrevious : Win32cr::Foundation::BOOL) : Win32cr::Foundation::HWND
     {% if !flag?(:docs) %}
-    C.GetNextDlgTabItem(hDlg, hCtl, bPrevious)
+    Win32cr::LibCBridge.call C.GetNextDlgTabItem(hDlg, hCtl, bPrevious), "user32.dll"
     {% end %}
   end
 
   def getDlgCtrlID(hWnd : Win32cr::Foundation::HWND) : Int32
     {% if !flag?(:docs) %}
-    C.GetDlgCtrlID(hWnd)
+    Win32cr::LibCBridge.call C.GetDlgCtrlID(hWnd), "user32.dll"
     {% end %}
   end
 
   def getDialogBaseUnits : Int32
     {% if !flag?(:docs) %}
-    C.GetDialogBaseUnits
+    Win32cr::LibCBridge.call C.GetDialogBaseUnits, "user32.dll"
     {% end %}
   end
 
   def defDlgProcA(hDlg : Win32cr::Foundation::HWND, msg : UInt32, wParam : Win32cr::Foundation::WPARAM, lParam : Win32cr::Foundation::LPARAM) : Win32cr::Foundation::LRESULT
     {% if !flag?(:docs) %}
-    C.DefDlgProcA(hDlg, msg, wParam, lParam)
+    Win32cr::LibCBridge.call C.DefDlgProcA(hDlg, msg, wParam, lParam), "user32.dll"
     {% end %}
   end
 
   def defDlgProcW(hDlg : Win32cr::Foundation::HWND, msg : UInt32, wParam : Win32cr::Foundation::WPARAM, lParam : Win32cr::Foundation::LPARAM) : Win32cr::Foundation::LRESULT
     {% if !flag?(:docs) %}
-    C.DefDlgProcW(hDlg, msg, wParam, lParam)
+    Win32cr::LibCBridge.call C.DefDlgProcW(hDlg, msg, wParam, lParam), "user32.dll"
     {% end %}
   end
 
   def callMsgFilterA(lpMsg : Win32cr::UI::WindowsAndMessaging::MSG*, nCode : Int32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.CallMsgFilterA(lpMsg, nCode)
+    Win32cr::LibCBridge.call C.CallMsgFilterA(lpMsg, nCode), "user32.dll"
     {% end %}
   end
 
   def callMsgFilterW(lpMsg : Win32cr::UI::WindowsAndMessaging::MSG*, nCode : Int32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.CallMsgFilterW(lpMsg, nCode)
+    Win32cr::LibCBridge.call C.CallMsgFilterW(lpMsg, nCode), "user32.dll"
     {% end %}
   end
 
   def charToOemA(pSrc : Win32cr::Foundation::PSTR, pDst : Win32cr::Foundation::PSTR) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.CharToOemA(pSrc, pDst)
+    Win32cr::LibCBridge.call C.CharToOemA(pSrc, pDst), "user32.dll"
     {% end %}
   end
 
   def charToOemW(pSrc : Win32cr::Foundation::PWSTR, pDst : Win32cr::Foundation::PSTR) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.CharToOemW(pSrc, pDst)
+    Win32cr::LibCBridge.call C.CharToOemW(pSrc, pDst), "user32.dll"
     {% end %}
   end
 
   def oemToCharA(pSrc : Win32cr::Foundation::PSTR, pDst : Win32cr::Foundation::PSTR) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.OemToCharA(pSrc, pDst)
+    Win32cr::LibCBridge.call C.OemToCharA(pSrc, pDst), "user32.dll"
     {% end %}
   end
 
   def oemToCharW(pSrc : Win32cr::Foundation::PSTR, pDst : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.OemToCharW(pSrc, pDst)
+    Win32cr::LibCBridge.call C.OemToCharW(pSrc, pDst), "user32.dll"
     {% end %}
   end
 
   def charToOemBuffA(lpszSrc : Win32cr::Foundation::PSTR, lpszDst : Win32cr::Foundation::PSTR, cchDstLength : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.CharToOemBuffA(lpszSrc, lpszDst, cchDstLength)
+    Win32cr::LibCBridge.call C.CharToOemBuffA(lpszSrc, lpszDst, cchDstLength), "user32.dll"
     {% end %}
   end
 
   def charToOemBuffW(lpszSrc : Win32cr::Foundation::PWSTR, lpszDst : Win32cr::Foundation::PSTR, cchDstLength : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.CharToOemBuffW(lpszSrc, lpszDst, cchDstLength)
+    Win32cr::LibCBridge.call C.CharToOemBuffW(lpszSrc, lpszDst, cchDstLength), "user32.dll"
     {% end %}
   end
 
   def oemToCharBuffA(lpszSrc : Win32cr::Foundation::PSTR, lpszDst : Win32cr::Foundation::PSTR, cchDstLength : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.OemToCharBuffA(lpszSrc, lpszDst, cchDstLength)
+    Win32cr::LibCBridge.call C.OemToCharBuffA(lpszSrc, lpszDst, cchDstLength), "user32.dll"
     {% end %}
   end
 
   def oemToCharBuffW(lpszSrc : Win32cr::Foundation::PSTR, lpszDst : Win32cr::Foundation::PWSTR, cchDstLength : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.OemToCharBuffW(lpszSrc, lpszDst, cchDstLength)
+    Win32cr::LibCBridge.call C.OemToCharBuffW(lpszSrc, lpszDst, cchDstLength), "user32.dll"
     {% end %}
   end
 
   def charUpperA(lpsz : Win32cr::Foundation::PSTR) : Win32cr::Foundation::PSTR
     {% if !flag?(:docs) %}
-    C.CharUpperA(lpsz)
+    Win32cr::LibCBridge.call C.CharUpperA(lpsz), "user32.dll"
     {% end %}
   end
 
   def charUpperW(lpsz : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::PWSTR
     {% if !flag?(:docs) %}
-    C.CharUpperW(lpsz)
+    Win32cr::LibCBridge.call C.CharUpperW(lpsz), "user32.dll"
     {% end %}
   end
 
   def charUpperBuffA(lpsz : Win32cr::Foundation::PSTR, cchLength : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.CharUpperBuffA(lpsz, cchLength)
+    Win32cr::LibCBridge.call C.CharUpperBuffA(lpsz, cchLength), "user32.dll"
     {% end %}
   end
 
   def charUpperBuffW(lpsz : Win32cr::Foundation::PWSTR, cchLength : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.CharUpperBuffW(lpsz, cchLength)
+    Win32cr::LibCBridge.call C.CharUpperBuffW(lpsz, cchLength), "user32.dll"
     {% end %}
   end
 
   def charLowerA(lpsz : Win32cr::Foundation::PSTR) : Win32cr::Foundation::PSTR
     {% if !flag?(:docs) %}
-    C.CharLowerA(lpsz)
+    Win32cr::LibCBridge.call C.CharLowerA(lpsz), "user32.dll"
     {% end %}
   end
 
   def charLowerW(lpsz : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::PWSTR
     {% if !flag?(:docs) %}
-    C.CharLowerW(lpsz)
+    Win32cr::LibCBridge.call C.CharLowerW(lpsz), "user32.dll"
     {% end %}
   end
 
   def charLowerBuffA(lpsz : Win32cr::Foundation::PSTR, cchLength : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.CharLowerBuffA(lpsz, cchLength)
+    Win32cr::LibCBridge.call C.CharLowerBuffA(lpsz, cchLength), "user32.dll"
     {% end %}
   end
 
   def charLowerBuffW(lpsz : Win32cr::Foundation::PWSTR, cchLength : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.CharLowerBuffW(lpsz, cchLength)
+    Win32cr::LibCBridge.call C.CharLowerBuffW(lpsz, cchLength), "user32.dll"
     {% end %}
   end
 
   def charNextA(lpsz : Win32cr::Foundation::PSTR) : Win32cr::Foundation::PSTR
     {% if !flag?(:docs) %}
-    C.CharNextA(lpsz)
+    Win32cr::LibCBridge.call C.CharNextA(lpsz), "user32.dll"
     {% end %}
   end
 
   def charNextW(lpsz : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::PWSTR
     {% if !flag?(:docs) %}
-    C.CharNextW(lpsz)
+    Win32cr::LibCBridge.call C.CharNextW(lpsz), "user32.dll"
     {% end %}
   end
 
   def charPrevA(lpszStart : Win32cr::Foundation::PSTR, lpszCurrent : Win32cr::Foundation::PSTR) : Win32cr::Foundation::PSTR
     {% if !flag?(:docs) %}
-    C.CharPrevA(lpszStart, lpszCurrent)
+    Win32cr::LibCBridge.call C.CharPrevA(lpszStart, lpszCurrent), "user32.dll"
     {% end %}
   end
 
   def charPrevW(lpszStart : Win32cr::Foundation::PWSTR, lpszCurrent : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::PWSTR
     {% if !flag?(:docs) %}
-    C.CharPrevW(lpszStart, lpszCurrent)
+    Win32cr::LibCBridge.call C.CharPrevW(lpszStart, lpszCurrent), "user32.dll"
     {% end %}
   end
 
   def charNextExA(code_page : UInt16, lpCurrentChar : Win32cr::Foundation::PSTR, dwFlags : UInt32) : Win32cr::Foundation::PSTR
     {% if !flag?(:docs) %}
-    C.CharNextExA(code_page, lpCurrentChar, dwFlags)
+    Win32cr::LibCBridge.call C.CharNextExA(code_page, lpCurrentChar, dwFlags), "user32.dll"
     {% end %}
   end
 
   def charPrevExA(code_page : UInt16, lpStart : Win32cr::Foundation::PSTR, lpCurrentChar : Win32cr::Foundation::PSTR, dwFlags : UInt32) : Win32cr::Foundation::PSTR
     {% if !flag?(:docs) %}
-    C.CharPrevExA(code_page, lpStart, lpCurrentChar, dwFlags)
+    Win32cr::LibCBridge.call C.CharPrevExA(code_page, lpStart, lpCurrentChar, dwFlags), "user32.dll"
     {% end %}
   end
 
   def isCharAlphaA(ch : Win32cr::Foundation::CHAR) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.IsCharAlphaA(ch)
+    Win32cr::LibCBridge.call C.IsCharAlphaA(ch), "user32.dll"
     {% end %}
   end
 
   def isCharAlphaW(ch : UInt16) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.IsCharAlphaW(ch)
+    Win32cr::LibCBridge.call C.IsCharAlphaW(ch), "user32.dll"
     {% end %}
   end
 
   def isCharAlphaNumericA(ch : Win32cr::Foundation::CHAR) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.IsCharAlphaNumericA(ch)
+    Win32cr::LibCBridge.call C.IsCharAlphaNumericA(ch), "user32.dll"
     {% end %}
   end
 
   def isCharAlphaNumericW(ch : UInt16) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.IsCharAlphaNumericW(ch)
+    Win32cr::LibCBridge.call C.IsCharAlphaNumericW(ch), "user32.dll"
     {% end %}
   end
 
   def isCharUpperA(ch : Win32cr::Foundation::CHAR) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.IsCharUpperA(ch)
+    Win32cr::LibCBridge.call C.IsCharUpperA(ch), "user32.dll"
     {% end %}
   end
 
   def isCharUpperW(ch : UInt16) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.IsCharUpperW(ch)
+    Win32cr::LibCBridge.call C.IsCharUpperW(ch), "user32.dll"
     {% end %}
   end
 
   def isCharLowerA(ch : Win32cr::Foundation::CHAR) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.IsCharLowerA(ch)
+    Win32cr::LibCBridge.call C.IsCharLowerA(ch), "user32.dll"
     {% end %}
   end
 
   def isCharLowerW(ch : UInt16) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.IsCharLowerW(ch)
+    Win32cr::LibCBridge.call C.IsCharLowerW(ch), "user32.dll"
     {% end %}
   end
 
   def reportWindowContentInertia(hWnd : Win32cr::Foundation::HWND, bStartInertia : Win32cr::Foundation::BOOL) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.ReportWindowContentInertia(hWnd, bStartInertia)
+    Win32cr::LibCBridge.call C.ReportWindowContentInertia(hWnd, bStartInertia), "user32.dll"
     {% end %}
   end
 
   def getInputState : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetInputState
+    Win32cr::LibCBridge.call C.GetInputState, "user32.dll"
     {% end %}
   end
 
   def getQueueStatus(flags : Win32cr::UI::WindowsAndMessaging::QUEUE_STATUS_FLAGS) : UInt32
     {% if !flag?(:docs) %}
-    C.GetQueueStatus(flags)
+    Win32cr::LibCBridge.call C.GetQueueStatus(flags), "user32.dll"
     {% end %}
   end
 
   def msgWaitForMultipleObjects(nCount : UInt32, pHandles : Win32cr::Foundation::HANDLE*, fWaitAll : Win32cr::Foundation::BOOL, dwMilliseconds : UInt32, dwWakeMask : Win32cr::UI::WindowsAndMessaging::QUEUE_STATUS_FLAGS) : Win32cr::Foundation::WAIT_EVENT
     {% if !flag?(:docs) %}
-    C.MsgWaitForMultipleObjects(nCount, pHandles, fWaitAll, dwMilliseconds, dwWakeMask)
+    Win32cr::LibCBridge.call C.MsgWaitForMultipleObjects(nCount, pHandles, fWaitAll, dwMilliseconds, dwWakeMask), "user32.dll"
     {% end %}
   end
 
   def msgWaitForMultipleObjectsEx(nCount : UInt32, pHandles : Win32cr::Foundation::HANDLE*, dwMilliseconds : UInt32, dwWakeMask : Win32cr::UI::WindowsAndMessaging::QUEUE_STATUS_FLAGS, dwFlags : Win32cr::UI::WindowsAndMessaging::MSG_WAIT_FOR_MULTIPLE_OBJECTS_EX_FLAGS) : Win32cr::Foundation::WAIT_EVENT
     {% if !flag?(:docs) %}
-    C.MsgWaitForMultipleObjectsEx(nCount, pHandles, dwMilliseconds, dwWakeMask, dwFlags)
+    Win32cr::LibCBridge.call C.MsgWaitForMultipleObjectsEx(nCount, pHandles, dwMilliseconds, dwWakeMask, dwFlags), "user32.dll"
     {% end %}
   end
 
   def setTimer(hWnd : Win32cr::Foundation::HWND, nIDEvent : LibC::UIntPtrT, uElapse : UInt32, lpTimerFunc : Win32cr::UI::WindowsAndMessaging::TIMERPROC) : LibC::UIntPtrT
     {% if !flag?(:docs) %}
-    C.SetTimer(hWnd, nIDEvent, uElapse, lpTimerFunc)
+    Win32cr::LibCBridge.call C.SetTimer(hWnd, nIDEvent, uElapse, lpTimerFunc), "user32.dll"
     {% end %}
   end
 
   def setCoalescableTimer(hWnd : Win32cr::Foundation::HWND, nIDEvent : LibC::UIntPtrT, uElapse : UInt32, lpTimerFunc : Win32cr::UI::WindowsAndMessaging::TIMERPROC, uToleranceDelay : UInt32) : LibC::UIntPtrT
     {% if !flag?(:docs) %}
-    C.SetCoalescableTimer(hWnd, nIDEvent, uElapse, lpTimerFunc, uToleranceDelay)
+    Win32cr::LibCBridge.call C.SetCoalescableTimer(hWnd, nIDEvent, uElapse, lpTimerFunc, uToleranceDelay), "user32.dll"
     {% end %}
   end
 
   def killTimer(hWnd : Win32cr::Foundation::HWND, uIDEvent : LibC::UIntPtrT) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.KillTimer(hWnd, uIDEvent)
+    Win32cr::LibCBridge.call C.KillTimer(hWnd, uIDEvent), "user32.dll"
     {% end %}
   end
 
   def isWindowUnicode(hWnd : Win32cr::Foundation::HWND) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.IsWindowUnicode(hWnd)
+    Win32cr::LibCBridge.call C.IsWindowUnicode(hWnd), "user32.dll"
     {% end %}
   end
 
   def loadAcceleratorsA(hInstance : Win32cr::Foundation::HINSTANCE, lpTableName : Win32cr::Foundation::PSTR) : Win32cr::UI::WindowsAndMessaging::HACCEL
     {% if !flag?(:docs) %}
-    C.LoadAcceleratorsA(hInstance, lpTableName)
+    Win32cr::LibCBridge.call C.LoadAcceleratorsA(hInstance, lpTableName), "user32.dll"
     {% end %}
   end
 
   def loadAcceleratorsW(hInstance : Win32cr::Foundation::HINSTANCE, lpTableName : Win32cr::Foundation::PWSTR) : Win32cr::UI::WindowsAndMessaging::HACCEL
     {% if !flag?(:docs) %}
-    C.LoadAcceleratorsW(hInstance, lpTableName)
+    Win32cr::LibCBridge.call C.LoadAcceleratorsW(hInstance, lpTableName), "user32.dll"
     {% end %}
   end
 
   def createAcceleratorTableA(paccel : Win32cr::UI::WindowsAndMessaging::ACCEL*, cAccel : Int32) : Win32cr::UI::WindowsAndMessaging::HACCEL
     {% if !flag?(:docs) %}
-    C.CreateAcceleratorTableA(paccel, cAccel)
+    Win32cr::LibCBridge.call C.CreateAcceleratorTableA(paccel, cAccel), "user32.dll"
     {% end %}
   end
 
   def createAcceleratorTableW(paccel : Win32cr::UI::WindowsAndMessaging::ACCEL*, cAccel : Int32) : Win32cr::UI::WindowsAndMessaging::HACCEL
     {% if !flag?(:docs) %}
-    C.CreateAcceleratorTableW(paccel, cAccel)
+    Win32cr::LibCBridge.call C.CreateAcceleratorTableW(paccel, cAccel), "user32.dll"
     {% end %}
   end
 
   def destroyAcceleratorTable(hAccel : Win32cr::UI::WindowsAndMessaging::HACCEL) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.DestroyAcceleratorTable(hAccel)
+    Win32cr::LibCBridge.call C.DestroyAcceleratorTable(hAccel), "user32.dll"
     {% end %}
   end
 
   def copyAcceleratorTableA(hAccelSrc : Win32cr::UI::WindowsAndMessaging::HACCEL, lpAccelDst : Win32cr::UI::WindowsAndMessaging::ACCEL*, cAccelEntries : Int32) : Int32
     {% if !flag?(:docs) %}
-    C.CopyAcceleratorTableA(hAccelSrc, lpAccelDst, cAccelEntries)
+    Win32cr::LibCBridge.call C.CopyAcceleratorTableA(hAccelSrc, lpAccelDst, cAccelEntries), "user32.dll"
     {% end %}
   end
 
   def copyAcceleratorTableW(hAccelSrc : Win32cr::UI::WindowsAndMessaging::HACCEL, lpAccelDst : Win32cr::UI::WindowsAndMessaging::ACCEL*, cAccelEntries : Int32) : Int32
     {% if !flag?(:docs) %}
-    C.CopyAcceleratorTableW(hAccelSrc, lpAccelDst, cAccelEntries)
+    Win32cr::LibCBridge.call C.CopyAcceleratorTableW(hAccelSrc, lpAccelDst, cAccelEntries), "user32.dll"
     {% end %}
   end
 
   def translateAcceleratorA(hWnd : Win32cr::Foundation::HWND, hAccTable : Win32cr::UI::WindowsAndMessaging::HACCEL, lpMsg : Win32cr::UI::WindowsAndMessaging::MSG*) : Int32
     {% if !flag?(:docs) %}
-    C.TranslateAcceleratorA(hWnd, hAccTable, lpMsg)
+    Win32cr::LibCBridge.call C.TranslateAcceleratorA(hWnd, hAccTable, lpMsg), "user32.dll"
     {% end %}
   end
 
   def translateAcceleratorW(hWnd : Win32cr::Foundation::HWND, hAccTable : Win32cr::UI::WindowsAndMessaging::HACCEL, lpMsg : Win32cr::UI::WindowsAndMessaging::MSG*) : Int32
     {% if !flag?(:docs) %}
-    C.TranslateAcceleratorW(hWnd, hAccTable, lpMsg)
+    Win32cr::LibCBridge.call C.TranslateAcceleratorW(hWnd, hAccTable, lpMsg), "user32.dll"
     {% end %}
   end
 
   def getSystemMetrics(nIndex : Win32cr::UI::WindowsAndMessaging::SYSTEM_METRICS_INDEX) : Int32
     {% if !flag?(:docs) %}
-    C.GetSystemMetrics(nIndex)
+    Win32cr::LibCBridge.call C.GetSystemMetrics(nIndex), "user32.dll"
     {% end %}
   end
 
   def loadMenuA(hInstance : Win32cr::Foundation::HINSTANCE, lpMenuName : Win32cr::Foundation::PSTR) : Win32cr::UI::WindowsAndMessaging::HMENU
     {% if !flag?(:docs) %}
-    C.LoadMenuA(hInstance, lpMenuName)
+    Win32cr::LibCBridge.call C.LoadMenuA(hInstance, lpMenuName), "user32.dll"
     {% end %}
   end
 
   def loadMenuW(hInstance : Win32cr::Foundation::HINSTANCE, lpMenuName : Win32cr::Foundation::PWSTR) : Win32cr::UI::WindowsAndMessaging::HMENU
     {% if !flag?(:docs) %}
-    C.LoadMenuW(hInstance, lpMenuName)
+    Win32cr::LibCBridge.call C.LoadMenuW(hInstance, lpMenuName), "user32.dll"
     {% end %}
   end
 
   def loadMenuIndirectA(lpMenuTemplate : Void*) : Win32cr::UI::WindowsAndMessaging::HMENU
     {% if !flag?(:docs) %}
-    C.LoadMenuIndirectA(lpMenuTemplate)
+    Win32cr::LibCBridge.call C.LoadMenuIndirectA(lpMenuTemplate), "user32.dll"
     {% end %}
   end
 
   def loadMenuIndirectW(lpMenuTemplate : Void*) : Win32cr::UI::WindowsAndMessaging::HMENU
     {% if !flag?(:docs) %}
-    C.LoadMenuIndirectW(lpMenuTemplate)
+    Win32cr::LibCBridge.call C.LoadMenuIndirectW(lpMenuTemplate), "user32.dll"
     {% end %}
   end
 
   def getMenu(hWnd : Win32cr::Foundation::HWND) : Win32cr::UI::WindowsAndMessaging::HMENU
     {% if !flag?(:docs) %}
-    C.GetMenu(hWnd)
+    Win32cr::LibCBridge.call C.GetMenu(hWnd), "user32.dll"
     {% end %}
   end
 
   def setMenu(hWnd : Win32cr::Foundation::HWND, hMenu : Win32cr::UI::WindowsAndMessaging::HMENU) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetMenu(hWnd, hMenu)
+    Win32cr::LibCBridge.call C.SetMenu(hWnd, hMenu), "user32.dll"
     {% end %}
   end
 
   def changeMenuA(hMenu : Win32cr::UI::WindowsAndMessaging::HMENU, cmd : UInt32, lpszNewItem : Win32cr::Foundation::PSTR, cmdInsert : UInt32, flags : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.ChangeMenuA(hMenu, cmd, lpszNewItem, cmdInsert, flags)
+    Win32cr::LibCBridge.call C.ChangeMenuA(hMenu, cmd, lpszNewItem, cmdInsert, flags), "user32.dll"
     {% end %}
   end
 
   def changeMenuW(hMenu : Win32cr::UI::WindowsAndMessaging::HMENU, cmd : UInt32, lpszNewItem : Win32cr::Foundation::PWSTR, cmdInsert : UInt32, flags : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.ChangeMenuW(hMenu, cmd, lpszNewItem, cmdInsert, flags)
+    Win32cr::LibCBridge.call C.ChangeMenuW(hMenu, cmd, lpszNewItem, cmdInsert, flags), "user32.dll"
     {% end %}
   end
 
   def hiliteMenuItem(hWnd : Win32cr::Foundation::HWND, hMenu : Win32cr::UI::WindowsAndMessaging::HMENU, uIDHiliteItem : UInt32, uHilite : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.HiliteMenuItem(hWnd, hMenu, uIDHiliteItem, uHilite)
+    Win32cr::LibCBridge.call C.HiliteMenuItem(hWnd, hMenu, uIDHiliteItem, uHilite), "user32.dll"
     {% end %}
   end
 
   def getMenuStringA(hMenu : Win32cr::UI::WindowsAndMessaging::HMENU, uIDItem : UInt32, lpString : Win32cr::Foundation::PSTR, cchMax : Int32, flags : Win32cr::UI::WindowsAndMessaging::MENU_ITEM_FLAGS) : Int32
     {% if !flag?(:docs) %}
-    C.GetMenuStringA(hMenu, uIDItem, lpString, cchMax, flags)
+    Win32cr::LibCBridge.call C.GetMenuStringA(hMenu, uIDItem, lpString, cchMax, flags), "user32.dll"
     {% end %}
   end
 
   def getMenuStringW(hMenu : Win32cr::UI::WindowsAndMessaging::HMENU, uIDItem : UInt32, lpString : Win32cr::Foundation::PWSTR, cchMax : Int32, flags : Win32cr::UI::WindowsAndMessaging::MENU_ITEM_FLAGS) : Int32
     {% if !flag?(:docs) %}
-    C.GetMenuStringW(hMenu, uIDItem, lpString, cchMax, flags)
+    Win32cr::LibCBridge.call C.GetMenuStringW(hMenu, uIDItem, lpString, cchMax, flags), "user32.dll"
     {% end %}
   end
 
   def getMenuState(hMenu : Win32cr::UI::WindowsAndMessaging::HMENU, uId : UInt32, uFlags : Win32cr::UI::WindowsAndMessaging::MENU_ITEM_FLAGS) : UInt32
     {% if !flag?(:docs) %}
-    C.GetMenuState(hMenu, uId, uFlags)
+    Win32cr::LibCBridge.call C.GetMenuState(hMenu, uId, uFlags), "user32.dll"
     {% end %}
   end
 
   def drawMenuBar(hWnd : Win32cr::Foundation::HWND) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.DrawMenuBar(hWnd)
+    Win32cr::LibCBridge.call C.DrawMenuBar(hWnd), "user32.dll"
     {% end %}
   end
 
   def getSystemMenu(hWnd : Win32cr::Foundation::HWND, bRevert : Win32cr::Foundation::BOOL) : Win32cr::UI::WindowsAndMessaging::HMENU
     {% if !flag?(:docs) %}
-    C.GetSystemMenu(hWnd, bRevert)
+    Win32cr::LibCBridge.call C.GetSystemMenu(hWnd, bRevert), "user32.dll"
     {% end %}
   end
 
   def createMenu : Win32cr::UI::WindowsAndMessaging::HMENU
     {% if !flag?(:docs) %}
-    C.CreateMenu
+    Win32cr::LibCBridge.call C.CreateMenu, "user32.dll"
     {% end %}
   end
 
   def createPopupMenu : Win32cr::UI::WindowsAndMessaging::HMENU
     {% if !flag?(:docs) %}
-    C.CreatePopupMenu
+    Win32cr::LibCBridge.call C.CreatePopupMenu, "user32.dll"
     {% end %}
   end
 
   def destroyMenu(hMenu : Win32cr::UI::WindowsAndMessaging::HMENU) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.DestroyMenu(hMenu)
+    Win32cr::LibCBridge.call C.DestroyMenu(hMenu), "user32.dll"
     {% end %}
   end
 
   def checkMenuItem(hMenu : Win32cr::UI::WindowsAndMessaging::HMENU, uIDCheckItem : UInt32, uCheck : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.CheckMenuItem(hMenu, uIDCheckItem, uCheck)
+    Win32cr::LibCBridge.call C.CheckMenuItem(hMenu, uIDCheckItem, uCheck), "user32.dll"
     {% end %}
   end
 
   def enableMenuItem(hMenu : Win32cr::UI::WindowsAndMessaging::HMENU, uIDEnableItem : UInt32, uEnable : Win32cr::UI::WindowsAndMessaging::MENU_ITEM_FLAGS) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.EnableMenuItem(hMenu, uIDEnableItem, uEnable)
+    Win32cr::LibCBridge.call C.EnableMenuItem(hMenu, uIDEnableItem, uEnable), "user32.dll"
     {% end %}
   end
 
   def getSubMenu(hMenu : Win32cr::UI::WindowsAndMessaging::HMENU, nPos : Int32) : Win32cr::UI::WindowsAndMessaging::HMENU
     {% if !flag?(:docs) %}
-    C.GetSubMenu(hMenu, nPos)
+    Win32cr::LibCBridge.call C.GetSubMenu(hMenu, nPos), "user32.dll"
     {% end %}
   end
 
   def getMenuItemID(hMenu : Win32cr::UI::WindowsAndMessaging::HMENU, nPos : Int32) : UInt32
     {% if !flag?(:docs) %}
-    C.GetMenuItemID(hMenu, nPos)
+    Win32cr::LibCBridge.call C.GetMenuItemID(hMenu, nPos), "user32.dll"
     {% end %}
   end
 
   def getMenuItemCount(hMenu : Win32cr::UI::WindowsAndMessaging::HMENU) : Int32
     {% if !flag?(:docs) %}
-    C.GetMenuItemCount(hMenu)
+    Win32cr::LibCBridge.call C.GetMenuItemCount(hMenu), "user32.dll"
     {% end %}
   end
 
   def insertMenuA(hMenu : Win32cr::UI::WindowsAndMessaging::HMENU, uPosition : UInt32, uFlags : Win32cr::UI::WindowsAndMessaging::MENU_ITEM_FLAGS, uIDNewItem : LibC::UIntPtrT, lpNewItem : Win32cr::Foundation::PSTR) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.InsertMenuA(hMenu, uPosition, uFlags, uIDNewItem, lpNewItem)
+    Win32cr::LibCBridge.call C.InsertMenuA(hMenu, uPosition, uFlags, uIDNewItem, lpNewItem), "user32.dll"
     {% end %}
   end
 
   def insertMenuW(hMenu : Win32cr::UI::WindowsAndMessaging::HMENU, uPosition : UInt32, uFlags : Win32cr::UI::WindowsAndMessaging::MENU_ITEM_FLAGS, uIDNewItem : LibC::UIntPtrT, lpNewItem : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.InsertMenuW(hMenu, uPosition, uFlags, uIDNewItem, lpNewItem)
+    Win32cr::LibCBridge.call C.InsertMenuW(hMenu, uPosition, uFlags, uIDNewItem, lpNewItem), "user32.dll"
     {% end %}
   end
 
   def appendMenuA(hMenu : Win32cr::UI::WindowsAndMessaging::HMENU, uFlags : Win32cr::UI::WindowsAndMessaging::MENU_ITEM_FLAGS, uIDNewItem : LibC::UIntPtrT, lpNewItem : Win32cr::Foundation::PSTR) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.AppendMenuA(hMenu, uFlags, uIDNewItem, lpNewItem)
+    Win32cr::LibCBridge.call C.AppendMenuA(hMenu, uFlags, uIDNewItem, lpNewItem), "user32.dll"
     {% end %}
   end
 
   def appendMenuW(hMenu : Win32cr::UI::WindowsAndMessaging::HMENU, uFlags : Win32cr::UI::WindowsAndMessaging::MENU_ITEM_FLAGS, uIDNewItem : LibC::UIntPtrT, lpNewItem : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.AppendMenuW(hMenu, uFlags, uIDNewItem, lpNewItem)
+    Win32cr::LibCBridge.call C.AppendMenuW(hMenu, uFlags, uIDNewItem, lpNewItem), "user32.dll"
     {% end %}
   end
 
   def modifyMenuA(hMnu : Win32cr::UI::WindowsAndMessaging::HMENU, uPosition : UInt32, uFlags : Win32cr::UI::WindowsAndMessaging::MENU_ITEM_FLAGS, uIDNewItem : LibC::UIntPtrT, lpNewItem : Win32cr::Foundation::PSTR) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.ModifyMenuA(hMnu, uPosition, uFlags, uIDNewItem, lpNewItem)
+    Win32cr::LibCBridge.call C.ModifyMenuA(hMnu, uPosition, uFlags, uIDNewItem, lpNewItem), "user32.dll"
     {% end %}
   end
 
   def modifyMenuW(hMnu : Win32cr::UI::WindowsAndMessaging::HMENU, uPosition : UInt32, uFlags : Win32cr::UI::WindowsAndMessaging::MENU_ITEM_FLAGS, uIDNewItem : LibC::UIntPtrT, lpNewItem : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.ModifyMenuW(hMnu, uPosition, uFlags, uIDNewItem, lpNewItem)
+    Win32cr::LibCBridge.call C.ModifyMenuW(hMnu, uPosition, uFlags, uIDNewItem, lpNewItem), "user32.dll"
     {% end %}
   end
 
   def removeMenu(hMenu : Win32cr::UI::WindowsAndMessaging::HMENU, uPosition : UInt32, uFlags : Win32cr::UI::WindowsAndMessaging::MENU_ITEM_FLAGS) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.RemoveMenu(hMenu, uPosition, uFlags)
+    Win32cr::LibCBridge.call C.RemoveMenu(hMenu, uPosition, uFlags), "user32.dll"
     {% end %}
   end
 
   def deleteMenu(hMenu : Win32cr::UI::WindowsAndMessaging::HMENU, uPosition : UInt32, uFlags : Win32cr::UI::WindowsAndMessaging::MENU_ITEM_FLAGS) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.DeleteMenu(hMenu, uPosition, uFlags)
+    Win32cr::LibCBridge.call C.DeleteMenu(hMenu, uPosition, uFlags), "user32.dll"
     {% end %}
   end
 
   def setMenuItemBitmaps(hMenu : Win32cr::UI::WindowsAndMessaging::HMENU, uPosition : UInt32, uFlags : Win32cr::UI::WindowsAndMessaging::MENU_ITEM_FLAGS, hBitmapUnchecked : Win32cr::Graphics::Gdi::HBITMAP, hBitmapChecked : Win32cr::Graphics::Gdi::HBITMAP) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetMenuItemBitmaps(hMenu, uPosition, uFlags, hBitmapUnchecked, hBitmapChecked)
+    Win32cr::LibCBridge.call C.SetMenuItemBitmaps(hMenu, uPosition, uFlags, hBitmapUnchecked, hBitmapChecked), "user32.dll"
     {% end %}
   end
 
   def getMenuCheckMarkDimensions : Int32
     {% if !flag?(:docs) %}
-    C.GetMenuCheckMarkDimensions
+    Win32cr::LibCBridge.call C.GetMenuCheckMarkDimensions, "user32.dll"
     {% end %}
   end
 
   def trackPopupMenu(hMenu : Win32cr::UI::WindowsAndMessaging::HMENU, uFlags : Win32cr::UI::WindowsAndMessaging::TRACK_POPUP_MENU_FLAGS, x : Int32, y : Int32, nReserved : Int32, hWnd : Win32cr::Foundation::HWND, prcRect : Win32cr::Foundation::RECT*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.TrackPopupMenu(hMenu, uFlags, x, y, nReserved, hWnd, prcRect)
+    Win32cr::LibCBridge.call C.TrackPopupMenu(hMenu, uFlags, x, y, nReserved, hWnd, prcRect), "user32.dll"
     {% end %}
   end
 
   def trackPopupMenuEx(hMenu : Win32cr::UI::WindowsAndMessaging::HMENU, uFlags : UInt32, x : Int32, y : Int32, hwnd : Win32cr::Foundation::HWND, lptpm : Win32cr::UI::WindowsAndMessaging::TPMPARAMS*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.TrackPopupMenuEx(hMenu, uFlags, x, y, hwnd, lptpm)
+    Win32cr::LibCBridge.call C.TrackPopupMenuEx(hMenu, uFlags, x, y, hwnd, lptpm), "user32.dll"
     {% end %}
   end
 
   def calculatePopupWindowPosition(anchorPoint : Win32cr::Foundation::POINT*, windowSize : Win32cr::Foundation::SIZE*, flags : UInt32, excludeRect : Win32cr::Foundation::RECT*, popupWindowPosition : Win32cr::Foundation::RECT*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.CalculatePopupWindowPosition(anchorPoint, windowSize, flags, excludeRect, popupWindowPosition)
+    Win32cr::LibCBridge.call C.CalculatePopupWindowPosition(anchorPoint, windowSize, flags, excludeRect, popupWindowPosition), "user32.dll"
     {% end %}
   end
 
   def getMenuInfo(param0 : Win32cr::UI::WindowsAndMessaging::HMENU, param1 : Win32cr::UI::WindowsAndMessaging::MENUINFO*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetMenuInfo(param0, param1)
+    Win32cr::LibCBridge.call C.GetMenuInfo(param0, param1), "user32.dll"
     {% end %}
   end
 
   def setMenuInfo(param0 : Win32cr::UI::WindowsAndMessaging::HMENU, param1 : Win32cr::UI::WindowsAndMessaging::MENUINFO*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetMenuInfo(param0, param1)
+    Win32cr::LibCBridge.call C.SetMenuInfo(param0, param1), "user32.dll"
     {% end %}
   end
 
   def endMenu : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.EndMenu
+    Win32cr::LibCBridge.call C.EndMenu, "user32.dll"
     {% end %}
   end
 
   def insertMenuItemA(hmenu : Win32cr::UI::WindowsAndMessaging::HMENU, item : UInt32, fByPosition : Win32cr::Foundation::BOOL, lpmi : Win32cr::UI::WindowsAndMessaging::MENUITEMINFOA*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.InsertMenuItemA(hmenu, item, fByPosition, lpmi)
+    Win32cr::LibCBridge.call C.InsertMenuItemA(hmenu, item, fByPosition, lpmi), "user32.dll"
     {% end %}
   end
 
   def insertMenuItemW(hmenu : Win32cr::UI::WindowsAndMessaging::HMENU, item : UInt32, fByPosition : Win32cr::Foundation::BOOL, lpmi : Win32cr::UI::WindowsAndMessaging::MENUITEMINFOW*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.InsertMenuItemW(hmenu, item, fByPosition, lpmi)
+    Win32cr::LibCBridge.call C.InsertMenuItemW(hmenu, item, fByPosition, lpmi), "user32.dll"
     {% end %}
   end
 
   def getMenuItemInfoA(hmenu : Win32cr::UI::WindowsAndMessaging::HMENU, item : UInt32, fByPosition : Win32cr::Foundation::BOOL, lpmii : Win32cr::UI::WindowsAndMessaging::MENUITEMINFOA*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetMenuItemInfoA(hmenu, item, fByPosition, lpmii)
+    Win32cr::LibCBridge.call C.GetMenuItemInfoA(hmenu, item, fByPosition, lpmii), "user32.dll"
     {% end %}
   end
 
   def getMenuItemInfoW(hmenu : Win32cr::UI::WindowsAndMessaging::HMENU, item : UInt32, fByPosition : Win32cr::Foundation::BOOL, lpmii : Win32cr::UI::WindowsAndMessaging::MENUITEMINFOW*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetMenuItemInfoW(hmenu, item, fByPosition, lpmii)
+    Win32cr::LibCBridge.call C.GetMenuItemInfoW(hmenu, item, fByPosition, lpmii), "user32.dll"
     {% end %}
   end
 
   def setMenuItemInfoA(hmenu : Win32cr::UI::WindowsAndMessaging::HMENU, item : UInt32, fByPositon : Win32cr::Foundation::BOOL, lpmii : Win32cr::UI::WindowsAndMessaging::MENUITEMINFOA*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetMenuItemInfoA(hmenu, item, fByPositon, lpmii)
+    Win32cr::LibCBridge.call C.SetMenuItemInfoA(hmenu, item, fByPositon, lpmii), "user32.dll"
     {% end %}
   end
 
   def setMenuItemInfoW(hmenu : Win32cr::UI::WindowsAndMessaging::HMENU, item : UInt32, fByPositon : Win32cr::Foundation::BOOL, lpmii : Win32cr::UI::WindowsAndMessaging::MENUITEMINFOW*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetMenuItemInfoW(hmenu, item, fByPositon, lpmii)
+    Win32cr::LibCBridge.call C.SetMenuItemInfoW(hmenu, item, fByPositon, lpmii), "user32.dll"
     {% end %}
   end
 
   def getMenuDefaultItem(hMenu : Win32cr::UI::WindowsAndMessaging::HMENU, fByPos : UInt32, gmdiFlags : Win32cr::UI::WindowsAndMessaging::GET_MENU_DEFAULT_ITEM_FLAGS) : UInt32
     {% if !flag?(:docs) %}
-    C.GetMenuDefaultItem(hMenu, fByPos, gmdiFlags)
+    Win32cr::LibCBridge.call C.GetMenuDefaultItem(hMenu, fByPos, gmdiFlags), "user32.dll"
     {% end %}
   end
 
   def setMenuDefaultItem(hMenu : Win32cr::UI::WindowsAndMessaging::HMENU, uItem : UInt32, fByPos : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetMenuDefaultItem(hMenu, uItem, fByPos)
+    Win32cr::LibCBridge.call C.SetMenuDefaultItem(hMenu, uItem, fByPos), "user32.dll"
     {% end %}
   end
 
   def getMenuItemRect(hWnd : Win32cr::Foundation::HWND, hMenu : Win32cr::UI::WindowsAndMessaging::HMENU, uItem : UInt32, lprcItem : Win32cr::Foundation::RECT*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetMenuItemRect(hWnd, hMenu, uItem, lprcItem)
+    Win32cr::LibCBridge.call C.GetMenuItemRect(hWnd, hMenu, uItem, lprcItem), "user32.dll"
     {% end %}
   end
 
   def menuItemFromPoint(hWnd : Win32cr::Foundation::HWND, hMenu : Win32cr::UI::WindowsAndMessaging::HMENU, ptScreen : Win32cr::Foundation::POINT) : Int32
     {% if !flag?(:docs) %}
-    C.MenuItemFromPoint(hWnd, hMenu, ptScreen)
+    Win32cr::LibCBridge.call C.MenuItemFromPoint(hWnd, hMenu, ptScreen), "user32.dll"
     {% end %}
   end
 
   def dragObject(hwndParent : Win32cr::Foundation::HWND, hwndFrom : Win32cr::Foundation::HWND, fmt : UInt32, data : LibC::UIntPtrT, hcur : Win32cr::UI::WindowsAndMessaging::HCURSOR) : UInt32
     {% if !flag?(:docs) %}
-    C.DragObject(hwndParent, hwndFrom, fmt, data, hcur)
+    Win32cr::LibCBridge.call C.DragObject(hwndParent, hwndFrom, fmt, data, hcur), "user32.dll"
     {% end %}
   end
 
   def drawIcon(hDC : Win32cr::Graphics::Gdi::HDC, x : Int32, y : Int32, hIcon : Win32cr::UI::WindowsAndMessaging::HICON) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.DrawIcon(hDC, x, y, hIcon)
+    Win32cr::LibCBridge.call C.DrawIcon(hDC, x, y, hIcon), "user32.dll"
     {% end %}
   end
 
   def getForegroundWindow : Win32cr::Foundation::HWND
     {% if !flag?(:docs) %}
-    C.GetForegroundWindow
+    Win32cr::LibCBridge.call C.GetForegroundWindow, "user32.dll"
     {% end %}
   end
 
   def switchToThisWindow(hwnd : Win32cr::Foundation::HWND, fUnknown : Win32cr::Foundation::BOOL) : Void
     {% if !flag?(:docs) %}
-    C.SwitchToThisWindow(hwnd, fUnknown)
+    Win32cr::LibCBridge.call C.SwitchToThisWindow(hwnd, fUnknown), "user32.dll"
     {% end %}
   end
 
   def setForegroundWindow(hWnd : Win32cr::Foundation::HWND) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetForegroundWindow(hWnd)
+    Win32cr::LibCBridge.call C.SetForegroundWindow(hWnd), "user32.dll"
     {% end %}
   end
 
   def allowSetForegroundWindow(dwProcessId : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.AllowSetForegroundWindow(dwProcessId)
+    Win32cr::LibCBridge.call C.AllowSetForegroundWindow(dwProcessId), "user32.dll"
     {% end %}
   end
 
   def lockSetForegroundWindow(uLockCode : Win32cr::UI::WindowsAndMessaging::FOREGROUND_WINDOW_LOCK_CODE) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.LockSetForegroundWindow(uLockCode)
+    Win32cr::LibCBridge.call C.LockSetForegroundWindow(uLockCode), "user32.dll"
     {% end %}
   end
 
   def scrollWindow(hWnd : Win32cr::Foundation::HWND, x_amount : Int32, y_amount : Int32, lpRect : Win32cr::Foundation::RECT*, lpClipRect : Win32cr::Foundation::RECT*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.ScrollWindow(hWnd, x_amount, y_amount, lpRect, lpClipRect)
+    Win32cr::LibCBridge.call C.ScrollWindow(hWnd, x_amount, y_amount, lpRect, lpClipRect), "user32.dll"
     {% end %}
   end
 
   def scrollDC(hDC : Win32cr::Graphics::Gdi::HDC, dx : Int32, dy : Int32, lprcScroll : Win32cr::Foundation::RECT*, lprcClip : Win32cr::Foundation::RECT*, hrgnUpdate : Win32cr::Graphics::Gdi::HRGN, lprcUpdate : Win32cr::Foundation::RECT*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.ScrollDC(hDC, dx, dy, lprcScroll, lprcClip, hrgnUpdate, lprcUpdate)
+    Win32cr::LibCBridge.call C.ScrollDC(hDC, dx, dy, lprcScroll, lprcClip, hrgnUpdate, lprcUpdate), "user32.dll"
     {% end %}
   end
 
   def scrollWindowEx(hWnd : Win32cr::Foundation::HWND, dx : Int32, dy : Int32, prcScroll : Win32cr::Foundation::RECT*, prcClip : Win32cr::Foundation::RECT*, hrgnUpdate : Win32cr::Graphics::Gdi::HRGN, prcUpdate : Win32cr::Foundation::RECT*, flags : Win32cr::UI::WindowsAndMessaging::SCROLL_WINDOW_FLAGS) : Int32
     {% if !flag?(:docs) %}
-    C.ScrollWindowEx(hWnd, dx, dy, prcScroll, prcClip, hrgnUpdate, prcUpdate, flags)
+    Win32cr::LibCBridge.call C.ScrollWindowEx(hWnd, dx, dy, prcScroll, prcClip, hrgnUpdate, prcUpdate, flags), "user32.dll"
     {% end %}
   end
 
   def getScrollPos(hWnd : Win32cr::Foundation::HWND, nBar : Win32cr::UI::WindowsAndMessaging::SCROLLBAR_CONSTANTS) : Int32
     {% if !flag?(:docs) %}
-    C.GetScrollPos(hWnd, nBar)
+    Win32cr::LibCBridge.call C.GetScrollPos(hWnd, nBar), "user32.dll"
     {% end %}
   end
 
   def getScrollRange(hWnd : Win32cr::Foundation::HWND, nBar : Win32cr::UI::WindowsAndMessaging::SCROLLBAR_CONSTANTS, lpMinPos : Int32*, lpMaxPos : Int32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetScrollRange(hWnd, nBar, lpMinPos, lpMaxPos)
+    Win32cr::LibCBridge.call C.GetScrollRange(hWnd, nBar, lpMinPos, lpMaxPos), "user32.dll"
     {% end %}
   end
 
   def setPropA(hWnd : Win32cr::Foundation::HWND, lpString : Win32cr::Foundation::PSTR, hData : Win32cr::Foundation::HANDLE) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetPropA(hWnd, lpString, hData)
+    Win32cr::LibCBridge.call C.SetPropA(hWnd, lpString, hData), "user32.dll"
     {% end %}
   end
 
   def setPropW(hWnd : Win32cr::Foundation::HWND, lpString : Win32cr::Foundation::PWSTR, hData : Win32cr::Foundation::HANDLE) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetPropW(hWnd, lpString, hData)
+    Win32cr::LibCBridge.call C.SetPropW(hWnd, lpString, hData), "user32.dll"
     {% end %}
   end
 
   def getPropA(hWnd : Win32cr::Foundation::HWND, lpString : Win32cr::Foundation::PSTR) : Win32cr::Foundation::HANDLE
     {% if !flag?(:docs) %}
-    C.GetPropA(hWnd, lpString)
+    Win32cr::LibCBridge.call C.GetPropA(hWnd, lpString), "user32.dll"
     {% end %}
   end
 
   def getPropW(hWnd : Win32cr::Foundation::HWND, lpString : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::HANDLE
     {% if !flag?(:docs) %}
-    C.GetPropW(hWnd, lpString)
+    Win32cr::LibCBridge.call C.GetPropW(hWnd, lpString), "user32.dll"
     {% end %}
   end
 
   def removePropA(hWnd : Win32cr::Foundation::HWND, lpString : Win32cr::Foundation::PSTR) : Win32cr::Foundation::HANDLE
     {% if !flag?(:docs) %}
-    C.RemovePropA(hWnd, lpString)
+    Win32cr::LibCBridge.call C.RemovePropA(hWnd, lpString), "user32.dll"
     {% end %}
   end
 
   def removePropW(hWnd : Win32cr::Foundation::HWND, lpString : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::HANDLE
     {% if !flag?(:docs) %}
-    C.RemovePropW(hWnd, lpString)
+    Win32cr::LibCBridge.call C.RemovePropW(hWnd, lpString), "user32.dll"
     {% end %}
   end
 
   def enumPropsExA(hWnd : Win32cr::Foundation::HWND, lpEnumFunc : Win32cr::UI::WindowsAndMessaging::PROPENUMPROCEXA, lParam : Win32cr::Foundation::LPARAM) : Int32
     {% if !flag?(:docs) %}
-    C.EnumPropsExA(hWnd, lpEnumFunc, lParam)
+    Win32cr::LibCBridge.call C.EnumPropsExA(hWnd, lpEnumFunc, lParam), "user32.dll"
     {% end %}
   end
 
   def enumPropsExW(hWnd : Win32cr::Foundation::HWND, lpEnumFunc : Win32cr::UI::WindowsAndMessaging::PROPENUMPROCEXW, lParam : Win32cr::Foundation::LPARAM) : Int32
     {% if !flag?(:docs) %}
-    C.EnumPropsExW(hWnd, lpEnumFunc, lParam)
+    Win32cr::LibCBridge.call C.EnumPropsExW(hWnd, lpEnumFunc, lParam), "user32.dll"
     {% end %}
   end
 
   def enumPropsA(hWnd : Win32cr::Foundation::HWND, lpEnumFunc : Win32cr::UI::WindowsAndMessaging::PROPENUMPROCA) : Int32
     {% if !flag?(:docs) %}
-    C.EnumPropsA(hWnd, lpEnumFunc)
+    Win32cr::LibCBridge.call C.EnumPropsA(hWnd, lpEnumFunc), "user32.dll"
     {% end %}
   end
 
   def enumPropsW(hWnd : Win32cr::Foundation::HWND, lpEnumFunc : Win32cr::UI::WindowsAndMessaging::PROPENUMPROCW) : Int32
     {% if !flag?(:docs) %}
-    C.EnumPropsW(hWnd, lpEnumFunc)
+    Win32cr::LibCBridge.call C.EnumPropsW(hWnd, lpEnumFunc), "user32.dll"
     {% end %}
   end
 
   def setWindowTextA(hWnd : Win32cr::Foundation::HWND, lpString : Win32cr::Foundation::PSTR) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetWindowTextA(hWnd, lpString)
+    Win32cr::LibCBridge.call C.SetWindowTextA(hWnd, lpString), "user32.dll"
     {% end %}
   end
 
   def setWindowTextW(hWnd : Win32cr::Foundation::HWND, lpString : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetWindowTextW(hWnd, lpString)
+    Win32cr::LibCBridge.call C.SetWindowTextW(hWnd, lpString), "user32.dll"
     {% end %}
   end
 
   def getWindowTextA(hWnd : Win32cr::Foundation::HWND, lpString : Win32cr::Foundation::PSTR, nMaxCount : Int32) : Int32
     {% if !flag?(:docs) %}
-    C.GetWindowTextA(hWnd, lpString, nMaxCount)
+    Win32cr::LibCBridge.call C.GetWindowTextA(hWnd, lpString, nMaxCount), "user32.dll"
     {% end %}
   end
 
   def getWindowTextW(hWnd : Win32cr::Foundation::HWND, lpString : Win32cr::Foundation::PWSTR, nMaxCount : Int32) : Int32
     {% if !flag?(:docs) %}
-    C.GetWindowTextW(hWnd, lpString, nMaxCount)
+    Win32cr::LibCBridge.call C.GetWindowTextW(hWnd, lpString, nMaxCount), "user32.dll"
     {% end %}
   end
 
   def getWindowTextLengthA(hWnd : Win32cr::Foundation::HWND) : Int32
     {% if !flag?(:docs) %}
-    C.GetWindowTextLengthA(hWnd)
+    Win32cr::LibCBridge.call C.GetWindowTextLengthA(hWnd), "user32.dll"
     {% end %}
   end
 
   def getWindowTextLengthW(hWnd : Win32cr::Foundation::HWND) : Int32
     {% if !flag?(:docs) %}
-    C.GetWindowTextLengthW(hWnd)
+    Win32cr::LibCBridge.call C.GetWindowTextLengthW(hWnd), "user32.dll"
     {% end %}
   end
 
   def getClientRect(hWnd : Win32cr::Foundation::HWND, lpRect : Win32cr::Foundation::RECT*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetClientRect(hWnd, lpRect)
+    Win32cr::LibCBridge.call C.GetClientRect(hWnd, lpRect), "user32.dll"
     {% end %}
   end
 
   def getWindowRect(hWnd : Win32cr::Foundation::HWND, lpRect : Win32cr::Foundation::RECT*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetWindowRect(hWnd, lpRect)
+    Win32cr::LibCBridge.call C.GetWindowRect(hWnd, lpRect), "user32.dll"
     {% end %}
   end
 
   def adjustWindowRect(lpRect : Win32cr::Foundation::RECT*, dwStyle : Win32cr::UI::WindowsAndMessaging::WINDOW_STYLE, bMenu : Win32cr::Foundation::BOOL) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.AdjustWindowRect(lpRect, dwStyle, bMenu)
+    Win32cr::LibCBridge.call C.AdjustWindowRect(lpRect, dwStyle, bMenu), "user32.dll"
     {% end %}
   end
 
   def adjustWindowRectEx(lpRect : Win32cr::Foundation::RECT*, dwStyle : Win32cr::UI::WindowsAndMessaging::WINDOW_STYLE, bMenu : Win32cr::Foundation::BOOL, dwExStyle : Win32cr::UI::WindowsAndMessaging::WINDOW_EX_STYLE) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.AdjustWindowRectEx(lpRect, dwStyle, bMenu, dwExStyle)
+    Win32cr::LibCBridge.call C.AdjustWindowRectEx(lpRect, dwStyle, bMenu, dwExStyle), "user32.dll"
     {% end %}
   end
 
   def messageBoxA(hWnd : Win32cr::Foundation::HWND, lpText : Win32cr::Foundation::PSTR, lpCaption : Win32cr::Foundation::PSTR, uType : Win32cr::UI::WindowsAndMessaging::MESSAGEBOX_STYLE) : Win32cr::UI::WindowsAndMessaging::MESSAGEBOX_RESULT
     {% if !flag?(:docs) %}
-    C.MessageBoxA(hWnd, lpText, lpCaption, uType)
+    Win32cr::LibCBridge.call C.MessageBoxA(hWnd, lpText, lpCaption, uType), "user32.dll"
     {% end %}
   end
 
   def messageBoxW(hWnd : Win32cr::Foundation::HWND, lpText : Win32cr::Foundation::PWSTR, lpCaption : Win32cr::Foundation::PWSTR, uType : Win32cr::UI::WindowsAndMessaging::MESSAGEBOX_STYLE) : Win32cr::UI::WindowsAndMessaging::MESSAGEBOX_RESULT
     {% if !flag?(:docs) %}
-    C.MessageBoxW(hWnd, lpText, lpCaption, uType)
+    Win32cr::LibCBridge.call C.MessageBoxW(hWnd, lpText, lpCaption, uType), "user32.dll"
     {% end %}
   end
 
   def messageBoxExA(hWnd : Win32cr::Foundation::HWND, lpText : Win32cr::Foundation::PSTR, lpCaption : Win32cr::Foundation::PSTR, uType : Win32cr::UI::WindowsAndMessaging::MESSAGEBOX_STYLE, wLanguageId : UInt16) : Win32cr::UI::WindowsAndMessaging::MESSAGEBOX_RESULT
     {% if !flag?(:docs) %}
-    C.MessageBoxExA(hWnd, lpText, lpCaption, uType, wLanguageId)
+    Win32cr::LibCBridge.call C.MessageBoxExA(hWnd, lpText, lpCaption, uType, wLanguageId), "user32.dll"
     {% end %}
   end
 
   def messageBoxExW(hWnd : Win32cr::Foundation::HWND, lpText : Win32cr::Foundation::PWSTR, lpCaption : Win32cr::Foundation::PWSTR, uType : Win32cr::UI::WindowsAndMessaging::MESSAGEBOX_STYLE, wLanguageId : UInt16) : Win32cr::UI::WindowsAndMessaging::MESSAGEBOX_RESULT
     {% if !flag?(:docs) %}
-    C.MessageBoxExW(hWnd, lpText, lpCaption, uType, wLanguageId)
+    Win32cr::LibCBridge.call C.MessageBoxExW(hWnd, lpText, lpCaption, uType, wLanguageId), "user32.dll"
     {% end %}
   end
 
   def messageBoxIndirectA(lpmbp : Win32cr::UI::WindowsAndMessaging::MSGBOXPARAMSA*) : Win32cr::UI::WindowsAndMessaging::MESSAGEBOX_RESULT
     {% if !flag?(:docs) %}
-    C.MessageBoxIndirectA(lpmbp)
+    Win32cr::LibCBridge.call C.MessageBoxIndirectA(lpmbp), "user32.dll"
     {% end %}
   end
 
   def messageBoxIndirectW(lpmbp : Win32cr::UI::WindowsAndMessaging::MSGBOXPARAMSW*) : Win32cr::UI::WindowsAndMessaging::MESSAGEBOX_RESULT
     {% if !flag?(:docs) %}
-    C.MessageBoxIndirectW(lpmbp)
+    Win32cr::LibCBridge.call C.MessageBoxIndirectW(lpmbp), "user32.dll"
     {% end %}
   end
 
   def showCursor(bShow : Win32cr::Foundation::BOOL) : Int32
     {% if !flag?(:docs) %}
-    C.ShowCursor(bShow)
+    Win32cr::LibCBridge.call C.ShowCursor(bShow), "user32.dll"
     {% end %}
   end
 
   def setCursorPos(x : Int32, y : Int32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetCursorPos(x, y)
+    Win32cr::LibCBridge.call C.SetCursorPos(x, y), "user32.dll"
     {% end %}
   end
 
   def setPhysicalCursorPos(x : Int32, y : Int32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetPhysicalCursorPos(x, y)
+    Win32cr::LibCBridge.call C.SetPhysicalCursorPos(x, y), "user32.dll"
     {% end %}
   end
 
   def setCursor(hCursor : Win32cr::UI::WindowsAndMessaging::HCURSOR) : Win32cr::UI::WindowsAndMessaging::HCURSOR
     {% if !flag?(:docs) %}
-    C.SetCursor(hCursor)
+    Win32cr::LibCBridge.call C.SetCursor(hCursor), "user32.dll"
     {% end %}
   end
 
   def getCursorPos(lpPoint : Win32cr::Foundation::POINT*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetCursorPos(lpPoint)
+    Win32cr::LibCBridge.call C.GetCursorPos(lpPoint), "user32.dll"
     {% end %}
   end
 
   def getPhysicalCursorPos(lpPoint : Win32cr::Foundation::POINT*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetPhysicalCursorPos(lpPoint)
+    Win32cr::LibCBridge.call C.GetPhysicalCursorPos(lpPoint), "user32.dll"
     {% end %}
   end
 
   def getClipCursor(lpRect : Win32cr::Foundation::RECT*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetClipCursor(lpRect)
+    Win32cr::LibCBridge.call C.GetClipCursor(lpRect), "user32.dll"
     {% end %}
   end
 
   def getCursor : Win32cr::UI::WindowsAndMessaging::HCURSOR
     {% if !flag?(:docs) %}
-    C.GetCursor
+    Win32cr::LibCBridge.call C.GetCursor, "user32.dll"
     {% end %}
   end
 
   def createCaret(hWnd : Win32cr::Foundation::HWND, hBitmap : Win32cr::Graphics::Gdi::HBITMAP, nWidth : Int32, nHeight : Int32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.CreateCaret(hWnd, hBitmap, nWidth, nHeight)
+    Win32cr::LibCBridge.call C.CreateCaret(hWnd, hBitmap, nWidth, nHeight), "user32.dll"
     {% end %}
   end
 
   def getCaretBlinkTime : UInt32
     {% if !flag?(:docs) %}
-    C.GetCaretBlinkTime
+    Win32cr::LibCBridge.call C.GetCaretBlinkTime, "user32.dll"
     {% end %}
   end
 
   def setCaretBlinkTime(uMSeconds : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetCaretBlinkTime(uMSeconds)
+    Win32cr::LibCBridge.call C.SetCaretBlinkTime(uMSeconds), "user32.dll"
     {% end %}
   end
 
   def destroyCaret : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.DestroyCaret
+    Win32cr::LibCBridge.call C.DestroyCaret, "user32.dll"
     {% end %}
   end
 
   def hideCaret(hWnd : Win32cr::Foundation::HWND) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.HideCaret(hWnd)
+    Win32cr::LibCBridge.call C.HideCaret(hWnd), "user32.dll"
     {% end %}
   end
 
   def showCaret(hWnd : Win32cr::Foundation::HWND) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.ShowCaret(hWnd)
+    Win32cr::LibCBridge.call C.ShowCaret(hWnd), "user32.dll"
     {% end %}
   end
 
   def setCaretPos(x : Int32, y : Int32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetCaretPos(x, y)
+    Win32cr::LibCBridge.call C.SetCaretPos(x, y), "user32.dll"
     {% end %}
   end
 
   def getCaretPos(lpPoint : Win32cr::Foundation::POINT*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetCaretPos(lpPoint)
+    Win32cr::LibCBridge.call C.GetCaretPos(lpPoint), "user32.dll"
     {% end %}
   end
 
   def logicalToPhysicalPoint(hWnd : Win32cr::Foundation::HWND, lpPoint : Win32cr::Foundation::POINT*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.LogicalToPhysicalPoint(hWnd, lpPoint)
+    Win32cr::LibCBridge.call C.LogicalToPhysicalPoint(hWnd, lpPoint), "user32.dll"
     {% end %}
   end
 
   def physicalToLogicalPoint(hWnd : Win32cr::Foundation::HWND, lpPoint : Win32cr::Foundation::POINT*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.PhysicalToLogicalPoint(hWnd, lpPoint)
+    Win32cr::LibCBridge.call C.PhysicalToLogicalPoint(hWnd, lpPoint), "user32.dll"
     {% end %}
   end
 
   def windowFromPoint(point : Win32cr::Foundation::POINT) : Win32cr::Foundation::HWND
     {% if !flag?(:docs) %}
-    C.WindowFromPoint(point)
+    Win32cr::LibCBridge.call C.WindowFromPoint(point), "user32.dll"
     {% end %}
   end
 
   def windowFromPhysicalPoint(point : Win32cr::Foundation::POINT) : Win32cr::Foundation::HWND
     {% if !flag?(:docs) %}
-    C.WindowFromPhysicalPoint(point)
+    Win32cr::LibCBridge.call C.WindowFromPhysicalPoint(point), "user32.dll"
     {% end %}
   end
 
   def childWindowFromPoint(hWndParent : Win32cr::Foundation::HWND, point : Win32cr::Foundation::POINT) : Win32cr::Foundation::HWND
     {% if !flag?(:docs) %}
-    C.ChildWindowFromPoint(hWndParent, point)
+    Win32cr::LibCBridge.call C.ChildWindowFromPoint(hWndParent, point), "user32.dll"
     {% end %}
   end
 
   def clipCursor(lpRect : Win32cr::Foundation::RECT*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.ClipCursor(lpRect)
+    Win32cr::LibCBridge.call C.ClipCursor(lpRect), "user32.dll"
     {% end %}
   end
 
   def childWindowFromPointEx(hwnd : Win32cr::Foundation::HWND, pt : Win32cr::Foundation::POINT, flags : Win32cr::UI::WindowsAndMessaging::CWP_FLAGS) : Win32cr::Foundation::HWND
     {% if !flag?(:docs) %}
-    C.ChildWindowFromPointEx(hwnd, pt, flags)
+    Win32cr::LibCBridge.call C.ChildWindowFromPointEx(hwnd, pt, flags), "user32.dll"
     {% end %}
   end
 
   def getWindowWord(hWnd : Win32cr::Foundation::HWND, nIndex : Int32) : UInt16
     {% if !flag?(:docs) %}
-    C.GetWindowWord(hWnd, nIndex)
+    Win32cr::LibCBridge.call C.GetWindowWord(hWnd, nIndex), "user32.dll"
     {% end %}
   end
 
   def setWindowWord(hWnd : Win32cr::Foundation::HWND, nIndex : Int32, wNewWord : UInt16) : UInt16
     {% if !flag?(:docs) %}
-    C.SetWindowWord(hWnd, nIndex, wNewWord)
+    Win32cr::LibCBridge.call C.SetWindowWord(hWnd, nIndex, wNewWord), "user32.dll"
     {% end %}
   end
 
   def getWindowLongA(hWnd : Win32cr::Foundation::HWND, nIndex : Win32cr::UI::WindowsAndMessaging::WINDOW_LONG_PTR_INDEX) : Int32
     {% if !flag?(:docs) %}
-    C.GetWindowLongA(hWnd, nIndex)
+    Win32cr::LibCBridge.call C.GetWindowLongA(hWnd, nIndex), "user32.dll"
     {% end %}
   end
 
   def getWindowLongW(hWnd : Win32cr::Foundation::HWND, nIndex : Win32cr::UI::WindowsAndMessaging::WINDOW_LONG_PTR_INDEX) : Int32
     {% if !flag?(:docs) %}
-    C.GetWindowLongW(hWnd, nIndex)
+    Win32cr::LibCBridge.call C.GetWindowLongW(hWnd, nIndex), "user32.dll"
     {% end %}
   end
 
   def setWindowLongA(hWnd : Win32cr::Foundation::HWND, nIndex : Win32cr::UI::WindowsAndMessaging::WINDOW_LONG_PTR_INDEX, dwNewLong : Int32) : Int32
     {% if !flag?(:docs) %}
-    C.SetWindowLongA(hWnd, nIndex, dwNewLong)
+    Win32cr::LibCBridge.call C.SetWindowLongA(hWnd, nIndex, dwNewLong), "user32.dll"
     {% end %}
   end
 
   def setWindowLongW(hWnd : Win32cr::Foundation::HWND, nIndex : Win32cr::UI::WindowsAndMessaging::WINDOW_LONG_PTR_INDEX, dwNewLong : Int32) : Int32
     {% if !flag?(:docs) %}
-    C.SetWindowLongW(hWnd, nIndex, dwNewLong)
+    Win32cr::LibCBridge.call C.SetWindowLongW(hWnd, nIndex, dwNewLong), "user32.dll"
     {% end %}
   end
 
   def getClassWord(hWnd : Win32cr::Foundation::HWND, nIndex : Int32) : UInt16
     {% if !flag?(:docs) %}
-    C.GetClassWord(hWnd, nIndex)
+    Win32cr::LibCBridge.call C.GetClassWord(hWnd, nIndex), "user32.dll"
     {% end %}
   end
 
   def setClassWord(hWnd : Win32cr::Foundation::HWND, nIndex : Int32, wNewWord : UInt16) : UInt16
     {% if !flag?(:docs) %}
-    C.SetClassWord(hWnd, nIndex, wNewWord)
+    Win32cr::LibCBridge.call C.SetClassWord(hWnd, nIndex, wNewWord), "user32.dll"
     {% end %}
   end
 
   def getClassLongA(hWnd : Win32cr::Foundation::HWND, nIndex : Win32cr::UI::WindowsAndMessaging::GET_CLASS_LONG_INDEX) : UInt32
     {% if !flag?(:docs) %}
-    C.GetClassLongA(hWnd, nIndex)
+    Win32cr::LibCBridge.call C.GetClassLongA(hWnd, nIndex), "user32.dll"
     {% end %}
   end
 
   def getClassLongW(hWnd : Win32cr::Foundation::HWND, nIndex : Win32cr::UI::WindowsAndMessaging::GET_CLASS_LONG_INDEX) : UInt32
     {% if !flag?(:docs) %}
-    C.GetClassLongW(hWnd, nIndex)
+    Win32cr::LibCBridge.call C.GetClassLongW(hWnd, nIndex), "user32.dll"
     {% end %}
   end
 
   def setClassLongA(hWnd : Win32cr::Foundation::HWND, nIndex : Win32cr::UI::WindowsAndMessaging::GET_CLASS_LONG_INDEX, dwNewLong : Int32) : UInt32
     {% if !flag?(:docs) %}
-    C.SetClassLongA(hWnd, nIndex, dwNewLong)
+    Win32cr::LibCBridge.call C.SetClassLongA(hWnd, nIndex, dwNewLong), "user32.dll"
     {% end %}
   end
 
   def setClassLongW(hWnd : Win32cr::Foundation::HWND, nIndex : Win32cr::UI::WindowsAndMessaging::GET_CLASS_LONG_INDEX, dwNewLong : Int32) : UInt32
     {% if !flag?(:docs) %}
-    C.SetClassLongW(hWnd, nIndex, dwNewLong)
+    Win32cr::LibCBridge.call C.SetClassLongW(hWnd, nIndex, dwNewLong), "user32.dll"
     {% end %}
   end
 
   def getProcessDefaultLayout(pdwDefaultLayout : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetProcessDefaultLayout(pdwDefaultLayout)
+    Win32cr::LibCBridge.call C.GetProcessDefaultLayout(pdwDefaultLayout), "user32.dll"
     {% end %}
   end
 
   def setProcessDefaultLayout(dwDefaultLayout : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetProcessDefaultLayout(dwDefaultLayout)
+    Win32cr::LibCBridge.call C.SetProcessDefaultLayout(dwDefaultLayout), "user32.dll"
     {% end %}
   end
 
   def getDesktopWindow : Win32cr::Foundation::HWND
     {% if !flag?(:docs) %}
-    C.GetDesktopWindow
+    Win32cr::LibCBridge.call C.GetDesktopWindow, "user32.dll"
     {% end %}
   end
 
   def getParent(hWnd : Win32cr::Foundation::HWND) : Win32cr::Foundation::HWND
     {% if !flag?(:docs) %}
-    C.GetParent(hWnd)
+    Win32cr::LibCBridge.call C.GetParent(hWnd), "user32.dll"
     {% end %}
   end
 
   def setParent(hWndChild : Win32cr::Foundation::HWND, hWndNewParent : Win32cr::Foundation::HWND) : Win32cr::Foundation::HWND
     {% if !flag?(:docs) %}
-    C.SetParent(hWndChild, hWndNewParent)
+    Win32cr::LibCBridge.call C.SetParent(hWndChild, hWndNewParent), "user32.dll"
     {% end %}
   end
 
   def enumChildWindows(hWndParent : Win32cr::Foundation::HWND, lpEnumFunc : Win32cr::UI::WindowsAndMessaging::WNDENUMPROC, lParam : Win32cr::Foundation::LPARAM) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.EnumChildWindows(hWndParent, lpEnumFunc, lParam)
+    Win32cr::LibCBridge.call C.EnumChildWindows(hWndParent, lpEnumFunc, lParam), "user32.dll"
     {% end %}
   end
 
   def findWindowA(lpClassName : Win32cr::Foundation::PSTR, lpWindowName : Win32cr::Foundation::PSTR) : Win32cr::Foundation::HWND
     {% if !flag?(:docs) %}
-    C.FindWindowA(lpClassName, lpWindowName)
+    Win32cr::LibCBridge.call C.FindWindowA(lpClassName, lpWindowName), "user32.dll"
     {% end %}
   end
 
   def findWindowW(lpClassName : Win32cr::Foundation::PWSTR, lpWindowName : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::HWND
     {% if !flag?(:docs) %}
-    C.FindWindowW(lpClassName, lpWindowName)
+    Win32cr::LibCBridge.call C.FindWindowW(lpClassName, lpWindowName), "user32.dll"
     {% end %}
   end
 
   def findWindowExA(hWndParent : Win32cr::Foundation::HWND, hWndChildAfter : Win32cr::Foundation::HWND, lpszClass : Win32cr::Foundation::PSTR, lpszWindow : Win32cr::Foundation::PSTR) : Win32cr::Foundation::HWND
     {% if !flag?(:docs) %}
-    C.FindWindowExA(hWndParent, hWndChildAfter, lpszClass, lpszWindow)
+    Win32cr::LibCBridge.call C.FindWindowExA(hWndParent, hWndChildAfter, lpszClass, lpszWindow), "user32.dll"
     {% end %}
   end
 
   def findWindowExW(hWndParent : Win32cr::Foundation::HWND, hWndChildAfter : Win32cr::Foundation::HWND, lpszClass : Win32cr::Foundation::PWSTR, lpszWindow : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::HWND
     {% if !flag?(:docs) %}
-    C.FindWindowExW(hWndParent, hWndChildAfter, lpszClass, lpszWindow)
+    Win32cr::LibCBridge.call C.FindWindowExW(hWndParent, hWndChildAfter, lpszClass, lpszWindow), "user32.dll"
     {% end %}
   end
 
   def getShellWindow : Win32cr::Foundation::HWND
     {% if !flag?(:docs) %}
-    C.GetShellWindow
+    Win32cr::LibCBridge.call C.GetShellWindow, "user32.dll"
     {% end %}
   end
 
   def registerShellHookWindow(hwnd : Win32cr::Foundation::HWND) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.RegisterShellHookWindow(hwnd)
+    Win32cr::LibCBridge.call C.RegisterShellHookWindow(hwnd), "user32.dll"
     {% end %}
   end
 
   def deregisterShellHookWindow(hwnd : Win32cr::Foundation::HWND) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.DeregisterShellHookWindow(hwnd)
+    Win32cr::LibCBridge.call C.DeregisterShellHookWindow(hwnd), "user32.dll"
     {% end %}
   end
 
   def enumWindows(lpEnumFunc : Win32cr::UI::WindowsAndMessaging::WNDENUMPROC, lParam : Win32cr::Foundation::LPARAM) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.EnumWindows(lpEnumFunc, lParam)
+    Win32cr::LibCBridge.call C.EnumWindows(lpEnumFunc, lParam), "user32.dll"
     {% end %}
   end
 
   def enumThreadWindows(dwThreadId : UInt32, lpfn : Win32cr::UI::WindowsAndMessaging::WNDENUMPROC, lParam : Win32cr::Foundation::LPARAM) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.EnumThreadWindows(dwThreadId, lpfn, lParam)
+    Win32cr::LibCBridge.call C.EnumThreadWindows(dwThreadId, lpfn, lParam), "user32.dll"
     {% end %}
   end
 
   def getClassNameA(hWnd : Win32cr::Foundation::HWND, lpClassName : Win32cr::Foundation::PSTR, nMaxCount : Int32) : Int32
     {% if !flag?(:docs) %}
-    C.GetClassNameA(hWnd, lpClassName, nMaxCount)
+    Win32cr::LibCBridge.call C.GetClassNameA(hWnd, lpClassName, nMaxCount), "user32.dll"
     {% end %}
   end
 
   def getClassNameW(hWnd : Win32cr::Foundation::HWND, lpClassName : Win32cr::Foundation::PWSTR, nMaxCount : Int32) : Int32
     {% if !flag?(:docs) %}
-    C.GetClassNameW(hWnd, lpClassName, nMaxCount)
+    Win32cr::LibCBridge.call C.GetClassNameW(hWnd, lpClassName, nMaxCount), "user32.dll"
     {% end %}
   end
 
   def getTopWindow(hWnd : Win32cr::Foundation::HWND) : Win32cr::Foundation::HWND
     {% if !flag?(:docs) %}
-    C.GetTopWindow(hWnd)
+    Win32cr::LibCBridge.call C.GetTopWindow(hWnd), "user32.dll"
     {% end %}
   end
 
   def getWindowThreadProcessId(hWnd : Win32cr::Foundation::HWND, lpdwProcessId : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.GetWindowThreadProcessId(hWnd, lpdwProcessId)
+    Win32cr::LibCBridge.call C.GetWindowThreadProcessId(hWnd, lpdwProcessId), "user32.dll"
     {% end %}
   end
 
   def isGUIThread(bConvert : Win32cr::Foundation::BOOL) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.IsGUIThread(bConvert)
+    Win32cr::LibCBridge.call C.IsGUIThread(bConvert), "user32.dll"
     {% end %}
   end
 
   def getLastActivePopup(hWnd : Win32cr::Foundation::HWND) : Win32cr::Foundation::HWND
     {% if !flag?(:docs) %}
-    C.GetLastActivePopup(hWnd)
+    Win32cr::LibCBridge.call C.GetLastActivePopup(hWnd), "user32.dll"
     {% end %}
   end
 
   def getWindow(hWnd : Win32cr::Foundation::HWND, uCmd : Win32cr::UI::WindowsAndMessaging::GET_WINDOW_CMD) : Win32cr::Foundation::HWND
     {% if !flag?(:docs) %}
-    C.GetWindow(hWnd, uCmd)
+    Win32cr::LibCBridge.call C.GetWindow(hWnd, uCmd), "user32.dll"
     {% end %}
   end
 
   def setWindowsHookA(nFilterType : Int32, pfnFilterProc : Win32cr::UI::WindowsAndMessaging::HOOKPROC) : Win32cr::UI::WindowsAndMessaging::HHOOK
     {% if !flag?(:docs) %}
-    C.SetWindowsHookA(nFilterType, pfnFilterProc)
+    Win32cr::LibCBridge.call C.SetWindowsHookA(nFilterType, pfnFilterProc), "user32.dll"
     {% end %}
   end
 
   def setWindowsHookW(nFilterType : Int32, pfnFilterProc : Win32cr::UI::WindowsAndMessaging::HOOKPROC) : Win32cr::UI::WindowsAndMessaging::HHOOK
     {% if !flag?(:docs) %}
-    C.SetWindowsHookW(nFilterType, pfnFilterProc)
+    Win32cr::LibCBridge.call C.SetWindowsHookW(nFilterType, pfnFilterProc), "user32.dll"
     {% end %}
   end
 
   def unhookWindowsHook(nCode : Int32, pfnFilterProc : Win32cr::UI::WindowsAndMessaging::HOOKPROC) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.UnhookWindowsHook(nCode, pfnFilterProc)
+    Win32cr::LibCBridge.call C.UnhookWindowsHook(nCode, pfnFilterProc), "user32.dll"
     {% end %}
   end
 
   def setWindowsHookExA(idHook : Win32cr::UI::WindowsAndMessaging::WINDOWS_HOOK_ID, lpfn : Win32cr::UI::WindowsAndMessaging::HOOKPROC, hmod : Win32cr::Foundation::HINSTANCE, dwThreadId : UInt32) : Win32cr::UI::WindowsAndMessaging::HHOOK
     {% if !flag?(:docs) %}
-    C.SetWindowsHookExA(idHook, lpfn, hmod, dwThreadId)
+    Win32cr::LibCBridge.call C.SetWindowsHookExA(idHook, lpfn, hmod, dwThreadId), "user32.dll"
     {% end %}
   end
 
   def setWindowsHookExW(idHook : Win32cr::UI::WindowsAndMessaging::WINDOWS_HOOK_ID, lpfn : Win32cr::UI::WindowsAndMessaging::HOOKPROC, hmod : Win32cr::Foundation::HINSTANCE, dwThreadId : UInt32) : Win32cr::UI::WindowsAndMessaging::HHOOK
     {% if !flag?(:docs) %}
-    C.SetWindowsHookExW(idHook, lpfn, hmod, dwThreadId)
+    Win32cr::LibCBridge.call C.SetWindowsHookExW(idHook, lpfn, hmod, dwThreadId), "user32.dll"
     {% end %}
   end
 
   def unhookWindowsHookEx(hhk : Win32cr::UI::WindowsAndMessaging::HHOOK) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.UnhookWindowsHookEx(hhk)
+    Win32cr::LibCBridge.call C.UnhookWindowsHookEx(hhk), "user32.dll"
     {% end %}
   end
 
   def callNextHookEx(hhk : Win32cr::UI::WindowsAndMessaging::HHOOK, nCode : Int32, wParam : Win32cr::Foundation::WPARAM, lParam : Win32cr::Foundation::LPARAM) : Win32cr::Foundation::LRESULT
     {% if !flag?(:docs) %}
-    C.CallNextHookEx(hhk, nCode, wParam, lParam)
+    Win32cr::LibCBridge.call C.CallNextHookEx(hhk, nCode, wParam, lParam), "user32.dll"
     {% end %}
   end
 
   def checkMenuRadioItem(hmenu : Win32cr::UI::WindowsAndMessaging::HMENU, first : UInt32, last : UInt32, check : UInt32, flags : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.CheckMenuRadioItem(hmenu, first, last, check, flags)
+    Win32cr::LibCBridge.call C.CheckMenuRadioItem(hmenu, first, last, check, flags), "user32.dll"
     {% end %}
   end
 
   def loadCursorA(hInstance : Win32cr::Foundation::HINSTANCE, lpCursorName : Win32cr::Foundation::PSTR) : Win32cr::UI::WindowsAndMessaging::HCURSOR
     {% if !flag?(:docs) %}
-    C.LoadCursorA(hInstance, lpCursorName)
+    Win32cr::LibCBridge.call C.LoadCursorA(hInstance, lpCursorName), "user32.dll"
     {% end %}
   end
 
   def loadCursorW(hInstance : Win32cr::Foundation::HINSTANCE, lpCursorName : Win32cr::Foundation::PWSTR) : Win32cr::UI::WindowsAndMessaging::HCURSOR
     {% if !flag?(:docs) %}
-    C.LoadCursorW(hInstance, lpCursorName)
+    Win32cr::LibCBridge.call C.LoadCursorW(hInstance, lpCursorName), "user32.dll"
     {% end %}
   end
 
   def loadCursorFromFileA(lpFileName : Win32cr::Foundation::PSTR) : Win32cr::UI::WindowsAndMessaging::HCURSOR
     {% if !flag?(:docs) %}
-    C.LoadCursorFromFileA(lpFileName)
+    Win32cr::LibCBridge.call C.LoadCursorFromFileA(lpFileName), "user32.dll"
     {% end %}
   end
 
   def loadCursorFromFileW(lpFileName : Win32cr::Foundation::PWSTR) : Win32cr::UI::WindowsAndMessaging::HCURSOR
     {% if !flag?(:docs) %}
-    C.LoadCursorFromFileW(lpFileName)
+    Win32cr::LibCBridge.call C.LoadCursorFromFileW(lpFileName), "user32.dll"
     {% end %}
   end
 
   def createCursor(hInst : Win32cr::Foundation::HINSTANCE, xHotSpot : Int32, yHotSpot : Int32, nWidth : Int32, nHeight : Int32, pvANDPlane : Void*, pvXORPlane : Void*) : Win32cr::UI::WindowsAndMessaging::HCURSOR
     {% if !flag?(:docs) %}
-    C.CreateCursor(hInst, xHotSpot, yHotSpot, nWidth, nHeight, pvANDPlane, pvXORPlane)
+    Win32cr::LibCBridge.call C.CreateCursor(hInst, xHotSpot, yHotSpot, nWidth, nHeight, pvANDPlane, pvXORPlane), "user32.dll"
     {% end %}
   end
 
   def destroyCursor(hCursor : Win32cr::UI::WindowsAndMessaging::HCURSOR) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.DestroyCursor(hCursor)
+    Win32cr::LibCBridge.call C.DestroyCursor(hCursor), "user32.dll"
     {% end %}
   end
 
   def setSystemCursor(hcur : Win32cr::UI::WindowsAndMessaging::HCURSOR, id : Win32cr::UI::WindowsAndMessaging::SYSTEM_CURSOR_ID) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetSystemCursor(hcur, id)
+    Win32cr::LibCBridge.call C.SetSystemCursor(hcur, id), "user32.dll"
     {% end %}
   end
 
   def loadIconA(hInstance : Win32cr::Foundation::HINSTANCE, lpIconName : Win32cr::Foundation::PSTR) : Win32cr::UI::WindowsAndMessaging::HICON
     {% if !flag?(:docs) %}
-    C.LoadIconA(hInstance, lpIconName)
+    Win32cr::LibCBridge.call C.LoadIconA(hInstance, lpIconName), "user32.dll"
     {% end %}
   end
 
   def loadIconW(hInstance : Win32cr::Foundation::HINSTANCE, lpIconName : Win32cr::Foundation::PWSTR) : Win32cr::UI::WindowsAndMessaging::HICON
     {% if !flag?(:docs) %}
-    C.LoadIconW(hInstance, lpIconName)
+    Win32cr::LibCBridge.call C.LoadIconW(hInstance, lpIconName), "user32.dll"
     {% end %}
   end
 
   def privateExtractIconsA(szFileName : Win32cr::Foundation::PSTR, nIconIndex : Int32, cxIcon : Int32, cyIcon : Int32, phicon : Win32cr::UI::WindowsAndMessaging::HICON*, piconid : UInt32*, nIcons : UInt32, flags : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.PrivateExtractIconsA(szFileName, nIconIndex, cxIcon, cyIcon, phicon, piconid, nIcons, flags)
+    Win32cr::LibCBridge.call C.PrivateExtractIconsA(szFileName, nIconIndex, cxIcon, cyIcon, phicon, piconid, nIcons, flags), "user32.dll"
     {% end %}
   end
 
   def privateExtractIconsW(szFileName : Win32cr::Foundation::PWSTR, nIconIndex : Int32, cxIcon : Int32, cyIcon : Int32, phicon : Win32cr::UI::WindowsAndMessaging::HICON*, piconid : UInt32*, nIcons : UInt32, flags : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.PrivateExtractIconsW(szFileName, nIconIndex, cxIcon, cyIcon, phicon, piconid, nIcons, flags)
+    Win32cr::LibCBridge.call C.PrivateExtractIconsW(szFileName, nIconIndex, cxIcon, cyIcon, phicon, piconid, nIcons, flags), "user32.dll"
     {% end %}
   end
 
   def createIcon(hInstance : Win32cr::Foundation::HINSTANCE, nWidth : Int32, nHeight : Int32, cPlanes : UInt8, cBitsPixel : UInt8, lpbANDbits : UInt8*, lpbXORbits : UInt8*) : Win32cr::UI::WindowsAndMessaging::HICON
     {% if !flag?(:docs) %}
-    C.CreateIcon(hInstance, nWidth, nHeight, cPlanes, cBitsPixel, lpbANDbits, lpbXORbits)
+    Win32cr::LibCBridge.call C.CreateIcon(hInstance, nWidth, nHeight, cPlanes, cBitsPixel, lpbANDbits, lpbXORbits), "user32.dll"
     {% end %}
   end
 
   def destroyIcon(hIcon : Win32cr::UI::WindowsAndMessaging::HICON) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.DestroyIcon(hIcon)
+    Win32cr::LibCBridge.call C.DestroyIcon(hIcon), "user32.dll"
     {% end %}
   end
 
   def lookupIconIdFromDirectory(presbits : UInt8*, fIcon : Win32cr::Foundation::BOOL) : Int32
     {% if !flag?(:docs) %}
-    C.LookupIconIdFromDirectory(presbits, fIcon)
+    Win32cr::LibCBridge.call C.LookupIconIdFromDirectory(presbits, fIcon), "user32.dll"
     {% end %}
   end
 
   def lookupIconIdFromDirectoryEx(presbits : UInt8*, fIcon : Win32cr::Foundation::BOOL, cxDesired : Int32, cyDesired : Int32, flags : Win32cr::UI::WindowsAndMessaging::IMAGE_FLAGS) : Int32
     {% if !flag?(:docs) %}
-    C.LookupIconIdFromDirectoryEx(presbits, fIcon, cxDesired, cyDesired, flags)
+    Win32cr::LibCBridge.call C.LookupIconIdFromDirectoryEx(presbits, fIcon, cxDesired, cyDesired, flags), "user32.dll"
     {% end %}
   end
 
   def createIconFromResource(presbits : UInt8*, dwResSize : UInt32, fIcon : Win32cr::Foundation::BOOL, dwVer : UInt32) : Win32cr::UI::WindowsAndMessaging::HICON
     {% if !flag?(:docs) %}
-    C.CreateIconFromResource(presbits, dwResSize, fIcon, dwVer)
+    Win32cr::LibCBridge.call C.CreateIconFromResource(presbits, dwResSize, fIcon, dwVer), "user32.dll"
     {% end %}
   end
 
   def createIconFromResourceEx(presbits : UInt8*, dwResSize : UInt32, fIcon : Win32cr::Foundation::BOOL, dwVer : UInt32, cxDesired : Int32, cyDesired : Int32, flags : Win32cr::UI::WindowsAndMessaging::IMAGE_FLAGS) : Win32cr::UI::WindowsAndMessaging::HICON
     {% if !flag?(:docs) %}
-    C.CreateIconFromResourceEx(presbits, dwResSize, fIcon, dwVer, cxDesired, cyDesired, flags)
+    Win32cr::LibCBridge.call C.CreateIconFromResourceEx(presbits, dwResSize, fIcon, dwVer, cxDesired, cyDesired, flags), "user32.dll"
     {% end %}
   end
 
   def loadImageA(hInst : Win32cr::Foundation::HINSTANCE, name : Win32cr::Foundation::PSTR, type__ : Win32cr::UI::WindowsAndMessaging::GDI_IMAGE_TYPE, cx : Int32, cy : Int32, fuLoad : Win32cr::UI::WindowsAndMessaging::IMAGE_FLAGS) : Win32cr::Foundation::HANDLE
     {% if !flag?(:docs) %}
-    C.LoadImageA(hInst, name, type__, cx, cy, fuLoad)
+    Win32cr::LibCBridge.call C.LoadImageA(hInst, name, type__, cx, cy, fuLoad), "user32.dll"
     {% end %}
   end
 
   def loadImageW(hInst : Win32cr::Foundation::HINSTANCE, name : Win32cr::Foundation::PWSTR, type__ : Win32cr::UI::WindowsAndMessaging::GDI_IMAGE_TYPE, cx : Int32, cy : Int32, fuLoad : Win32cr::UI::WindowsAndMessaging::IMAGE_FLAGS) : Win32cr::Foundation::HANDLE
     {% if !flag?(:docs) %}
-    C.LoadImageW(hInst, name, type__, cx, cy, fuLoad)
+    Win32cr::LibCBridge.call C.LoadImageW(hInst, name, type__, cx, cy, fuLoad), "user32.dll"
     {% end %}
   end
 
   def copyImage(h : Win32cr::Foundation::HANDLE, type__ : Win32cr::UI::WindowsAndMessaging::GDI_IMAGE_TYPE, cx : Int32, cy : Int32, flags : Win32cr::UI::WindowsAndMessaging::IMAGE_FLAGS) : Win32cr::Foundation::HANDLE
     {% if !flag?(:docs) %}
-    C.CopyImage(h, type__, cx, cy, flags)
+    Win32cr::LibCBridge.call C.CopyImage(h, type__, cx, cy, flags), "user32.dll"
     {% end %}
   end
 
   def drawIconEx(hdc : Win32cr::Graphics::Gdi::HDC, xLeft : Int32, yTop : Int32, hIcon : Win32cr::UI::WindowsAndMessaging::HICON, cxWidth : Int32, cyWidth : Int32, istepIfAniCur : UInt32, hbrFlickerFreeDraw : Win32cr::Graphics::Gdi::HBRUSH, diFlags : Win32cr::UI::WindowsAndMessaging::DI_FLAGS) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.DrawIconEx(hdc, xLeft, yTop, hIcon, cxWidth, cyWidth, istepIfAniCur, hbrFlickerFreeDraw, diFlags)
+    Win32cr::LibCBridge.call C.DrawIconEx(hdc, xLeft, yTop, hIcon, cxWidth, cyWidth, istepIfAniCur, hbrFlickerFreeDraw, diFlags), "user32.dll"
     {% end %}
   end
 
   def createIconIndirect(piconinfo : Win32cr::UI::WindowsAndMessaging::ICONINFO*) : Win32cr::UI::WindowsAndMessaging::HICON
     {% if !flag?(:docs) %}
-    C.CreateIconIndirect(piconinfo)
+    Win32cr::LibCBridge.call C.CreateIconIndirect(piconinfo), "user32.dll"
     {% end %}
   end
 
   def copyIcon(hIcon : Win32cr::UI::WindowsAndMessaging::HICON) : Win32cr::UI::WindowsAndMessaging::HICON
     {% if !flag?(:docs) %}
-    C.CopyIcon(hIcon)
+    Win32cr::LibCBridge.call C.CopyIcon(hIcon), "user32.dll"
     {% end %}
   end
 
   def getIconInfo(hIcon : Win32cr::UI::WindowsAndMessaging::HICON, piconinfo : Win32cr::UI::WindowsAndMessaging::ICONINFO*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetIconInfo(hIcon, piconinfo)
+    Win32cr::LibCBridge.call C.GetIconInfo(hIcon, piconinfo), "user32.dll"
     {% end %}
   end
 
   def getIconInfoExA(hicon : Win32cr::UI::WindowsAndMessaging::HICON, piconinfo : Win32cr::UI::WindowsAndMessaging::ICONINFOEXA*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetIconInfoExA(hicon, piconinfo)
+    Win32cr::LibCBridge.call C.GetIconInfoExA(hicon, piconinfo), "user32.dll"
     {% end %}
   end
 
   def getIconInfoExW(hicon : Win32cr::UI::WindowsAndMessaging::HICON, piconinfo : Win32cr::UI::WindowsAndMessaging::ICONINFOEXW*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetIconInfoExW(hicon, piconinfo)
+    Win32cr::LibCBridge.call C.GetIconInfoExW(hicon, piconinfo), "user32.dll"
     {% end %}
   end
 
   def isDialogMessageA(hDlg : Win32cr::Foundation::HWND, lpMsg : Win32cr::UI::WindowsAndMessaging::MSG*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.IsDialogMessageA(hDlg, lpMsg)
+    Win32cr::LibCBridge.call C.IsDialogMessageA(hDlg, lpMsg), "user32.dll"
     {% end %}
   end
 
   def isDialogMessageW(hDlg : Win32cr::Foundation::HWND, lpMsg : Win32cr::UI::WindowsAndMessaging::MSG*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.IsDialogMessageW(hDlg, lpMsg)
+    Win32cr::LibCBridge.call C.IsDialogMessageW(hDlg, lpMsg), "user32.dll"
     {% end %}
   end
 
   def mapDialogRect(hDlg : Win32cr::Foundation::HWND, lpRect : Win32cr::Foundation::RECT*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.MapDialogRect(hDlg, lpRect)
+    Win32cr::LibCBridge.call C.MapDialogRect(hDlg, lpRect), "user32.dll"
     {% end %}
   end
 
   def getScrollInfo(hwnd : Win32cr::Foundation::HWND, nBar : Win32cr::UI::WindowsAndMessaging::SCROLLBAR_CONSTANTS, lpsi : Win32cr::UI::WindowsAndMessaging::SCROLLINFO*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetScrollInfo(hwnd, nBar, lpsi)
+    Win32cr::LibCBridge.call C.GetScrollInfo(hwnd, nBar, lpsi), "user32.dll"
     {% end %}
   end
 
   def defFrameProcA(hWnd : Win32cr::Foundation::HWND, hWndMDIClient : Win32cr::Foundation::HWND, uMsg : UInt32, wParam : Win32cr::Foundation::WPARAM, lParam : Win32cr::Foundation::LPARAM) : Win32cr::Foundation::LRESULT
     {% if !flag?(:docs) %}
-    C.DefFrameProcA(hWnd, hWndMDIClient, uMsg, wParam, lParam)
+    Win32cr::LibCBridge.call C.DefFrameProcA(hWnd, hWndMDIClient, uMsg, wParam, lParam), "user32.dll"
     {% end %}
   end
 
   def defFrameProcW(hWnd : Win32cr::Foundation::HWND, hWndMDIClient : Win32cr::Foundation::HWND, uMsg : UInt32, wParam : Win32cr::Foundation::WPARAM, lParam : Win32cr::Foundation::LPARAM) : Win32cr::Foundation::LRESULT
     {% if !flag?(:docs) %}
-    C.DefFrameProcW(hWnd, hWndMDIClient, uMsg, wParam, lParam)
+    Win32cr::LibCBridge.call C.DefFrameProcW(hWnd, hWndMDIClient, uMsg, wParam, lParam), "user32.dll"
     {% end %}
   end
 
   def defMDIChildProcA(hWnd : Win32cr::Foundation::HWND, uMsg : UInt32, wParam : Win32cr::Foundation::WPARAM, lParam : Win32cr::Foundation::LPARAM) : Win32cr::Foundation::LRESULT
     {% if !flag?(:docs) %}
-    C.DefMDIChildProcA(hWnd, uMsg, wParam, lParam)
+    Win32cr::LibCBridge.call C.DefMDIChildProcA(hWnd, uMsg, wParam, lParam), "user32.dll"
     {% end %}
   end
 
   def defMDIChildProcW(hWnd : Win32cr::Foundation::HWND, uMsg : UInt32, wParam : Win32cr::Foundation::WPARAM, lParam : Win32cr::Foundation::LPARAM) : Win32cr::Foundation::LRESULT
     {% if !flag?(:docs) %}
-    C.DefMDIChildProcW(hWnd, uMsg, wParam, lParam)
+    Win32cr::LibCBridge.call C.DefMDIChildProcW(hWnd, uMsg, wParam, lParam), "user32.dll"
     {% end %}
   end
 
   def translateMDISysAccel(hWndClient : Win32cr::Foundation::HWND, lpMsg : Win32cr::UI::WindowsAndMessaging::MSG*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.TranslateMDISysAccel(hWndClient, lpMsg)
+    Win32cr::LibCBridge.call C.TranslateMDISysAccel(hWndClient, lpMsg), "user32.dll"
     {% end %}
   end
 
   def arrangeIconicWindows(hWnd : Win32cr::Foundation::HWND) : UInt32
     {% if !flag?(:docs) %}
-    C.ArrangeIconicWindows(hWnd)
+    Win32cr::LibCBridge.call C.ArrangeIconicWindows(hWnd), "user32.dll"
     {% end %}
   end
 
   def createMDIWindowA(lpClassName : Win32cr::Foundation::PSTR, lpWindowName : Win32cr::Foundation::PSTR, dwStyle : Win32cr::UI::WindowsAndMessaging::WINDOW_STYLE, x : Int32, y : Int32, nWidth : Int32, nHeight : Int32, hWndParent : Win32cr::Foundation::HWND, hInstance : Win32cr::Foundation::HINSTANCE, lParam : Win32cr::Foundation::LPARAM) : Win32cr::Foundation::HWND
     {% if !flag?(:docs) %}
-    C.CreateMDIWindowA(lpClassName, lpWindowName, dwStyle, x, y, nWidth, nHeight, hWndParent, hInstance, lParam)
+    Win32cr::LibCBridge.call C.CreateMDIWindowA(lpClassName, lpWindowName, dwStyle, x, y, nWidth, nHeight, hWndParent, hInstance, lParam), "user32.dll"
     {% end %}
   end
 
   def createMDIWindowW(lpClassName : Win32cr::Foundation::PWSTR, lpWindowName : Win32cr::Foundation::PWSTR, dwStyle : Win32cr::UI::WindowsAndMessaging::WINDOW_STYLE, x : Int32, y : Int32, nWidth : Int32, nHeight : Int32, hWndParent : Win32cr::Foundation::HWND, hInstance : Win32cr::Foundation::HINSTANCE, lParam : Win32cr::Foundation::LPARAM) : Win32cr::Foundation::HWND
     {% if !flag?(:docs) %}
-    C.CreateMDIWindowW(lpClassName, lpWindowName, dwStyle, x, y, nWidth, nHeight, hWndParent, hInstance, lParam)
+    Win32cr::LibCBridge.call C.CreateMDIWindowW(lpClassName, lpWindowName, dwStyle, x, y, nWidth, nHeight, hWndParent, hInstance, lParam), "user32.dll"
     {% end %}
   end
 
   def tileWindows(hwndParent : Win32cr::Foundation::HWND, wHow : Win32cr::UI::WindowsAndMessaging::TILE_WINDOWS_HOW, lpRect : Win32cr::Foundation::RECT*, cKids : UInt32, lpKids : Win32cr::Foundation::HWND*) : UInt16
     {% if !flag?(:docs) %}
-    C.TileWindows(hwndParent, wHow, lpRect, cKids, lpKids)
+    Win32cr::LibCBridge.call C.TileWindows(hwndParent, wHow, lpRect, cKids, lpKids), "user32.dll"
     {% end %}
   end
 
   def cascadeWindows(hwndParent : Win32cr::Foundation::HWND, wHow : Win32cr::UI::WindowsAndMessaging::CASCADE_WINDOWS_HOW, lpRect : Win32cr::Foundation::RECT*, cKids : UInt32, lpKids : Win32cr::Foundation::HWND*) : UInt16
     {% if !flag?(:docs) %}
-    C.CascadeWindows(hwndParent, wHow, lpRect, cKids, lpKids)
+    Win32cr::LibCBridge.call C.CascadeWindows(hwndParent, wHow, lpRect, cKids, lpKids), "user32.dll"
     {% end %}
   end
 
   def systemParametersInfoA(uiAction : Win32cr::UI::WindowsAndMessaging::SYSTEM_PARAMETERS_INFO_ACTION, uiParam : UInt32, pvParam : Void*, fWinIni : Win32cr::UI::WindowsAndMessaging::SYSTEM_PARAMETERS_INFO_UPDATE_FLAGS) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SystemParametersInfoA(uiAction, uiParam, pvParam, fWinIni)
+    Win32cr::LibCBridge.call C.SystemParametersInfoA(uiAction, uiParam, pvParam, fWinIni), "user32.dll"
     {% end %}
   end
 
   def systemParametersInfoW(uiAction : Win32cr::UI::WindowsAndMessaging::SYSTEM_PARAMETERS_INFO_ACTION, uiParam : UInt32, pvParam : Void*, fWinIni : Win32cr::UI::WindowsAndMessaging::SYSTEM_PARAMETERS_INFO_UPDATE_FLAGS) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SystemParametersInfoW(uiAction, uiParam, pvParam, fWinIni)
+    Win32cr::LibCBridge.call C.SystemParametersInfoW(uiAction, uiParam, pvParam, fWinIni), "user32.dll"
     {% end %}
   end
 
   def soundSentry : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SoundSentry
+    Win32cr::LibCBridge.call C.SoundSentry, "user32.dll"
     {% end %}
   end
 
   def setDebugErrorLevel(dwLevel : UInt32) : Void
     {% if !flag?(:docs) %}
-    C.SetDebugErrorLevel(dwLevel)
+    Win32cr::LibCBridge.call C.SetDebugErrorLevel(dwLevel), "user32.dll"
     {% end %}
   end
 
   def internalGetWindowText(hWnd : Win32cr::Foundation::HWND, pString : Win32cr::Foundation::PWSTR, cchMaxCount : Int32) : Int32
     {% if !flag?(:docs) %}
-    C.InternalGetWindowText(hWnd, pString, cchMaxCount)
+    Win32cr::LibCBridge.call C.InternalGetWindowText(hWnd, pString, cchMaxCount), "user32.dll"
     {% end %}
   end
 
   def cancelShutdown : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.CancelShutdown
+    Win32cr::LibCBridge.call C.CancelShutdown, "user32.dll"
     {% end %}
   end
 
   def getGUIThreadInfo(idThread : UInt32, pgui : Win32cr::UI::WindowsAndMessaging::GUITHREADINFO*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetGUIThreadInfo(idThread, pgui)
+    Win32cr::LibCBridge.call C.GetGUIThreadInfo(idThread, pgui), "user32.dll"
     {% end %}
   end
 
   def setProcessDPIAware : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetProcessDPIAware
+    Win32cr::LibCBridge.call C.SetProcessDPIAware, "user32.dll"
     {% end %}
   end
 
   def isProcessDPIAware : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.IsProcessDPIAware
+    Win32cr::LibCBridge.call C.IsProcessDPIAware, "user32.dll"
     {% end %}
   end
 
   def inheritWindowMonitor(hwnd : Win32cr::Foundation::HWND, hwndInherit : Win32cr::Foundation::HWND) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.InheritWindowMonitor(hwnd, hwndInherit)
+    Win32cr::LibCBridge.call C.InheritWindowMonitor(hwnd, hwndInherit), "user32.dll"
     {% end %}
   end
 
   def getWindowModuleFileNameA(hwnd : Win32cr::Foundation::HWND, pszFileName : Win32cr::Foundation::PSTR, cchFileNameMax : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.GetWindowModuleFileNameA(hwnd, pszFileName, cchFileNameMax)
+    Win32cr::LibCBridge.call C.GetWindowModuleFileNameA(hwnd, pszFileName, cchFileNameMax), "user32.dll"
     {% end %}
   end
 
   def getWindowModuleFileNameW(hwnd : Win32cr::Foundation::HWND, pszFileName : Win32cr::Foundation::PWSTR, cchFileNameMax : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.GetWindowModuleFileNameW(hwnd, pszFileName, cchFileNameMax)
+    Win32cr::LibCBridge.call C.GetWindowModuleFileNameW(hwnd, pszFileName, cchFileNameMax), "user32.dll"
     {% end %}
   end
 
   def getCursorInfo(pci : Win32cr::UI::WindowsAndMessaging::CURSORINFO*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetCursorInfo(pci)
+    Win32cr::LibCBridge.call C.GetCursorInfo(pci), "user32.dll"
     {% end %}
   end
 
   def getWindowInfo(hwnd : Win32cr::Foundation::HWND, pwi : Win32cr::UI::WindowsAndMessaging::WINDOWINFO*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetWindowInfo(hwnd, pwi)
+    Win32cr::LibCBridge.call C.GetWindowInfo(hwnd, pwi), "user32.dll"
     {% end %}
   end
 
   def getTitleBarInfo(hwnd : Win32cr::Foundation::HWND, pti : Win32cr::UI::WindowsAndMessaging::TITLEBARINFO*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetTitleBarInfo(hwnd, pti)
+    Win32cr::LibCBridge.call C.GetTitleBarInfo(hwnd, pti), "user32.dll"
     {% end %}
   end
 
   def getMenuBarInfo(hwnd : Win32cr::Foundation::HWND, idObject : Win32cr::UI::WindowsAndMessaging::OBJECT_IDENTIFIER, idItem : Int32, pmbi : Win32cr::UI::WindowsAndMessaging::MENUBARINFO*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetMenuBarInfo(hwnd, idObject, idItem, pmbi)
+    Win32cr::LibCBridge.call C.GetMenuBarInfo(hwnd, idObject, idItem, pmbi), "user32.dll"
     {% end %}
   end
 
   def getScrollBarInfo(hwnd : Win32cr::Foundation::HWND, idObject : Win32cr::UI::WindowsAndMessaging::OBJECT_IDENTIFIER, psbi : Win32cr::UI::WindowsAndMessaging::SCROLLBARINFO*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetScrollBarInfo(hwnd, idObject, psbi)
+    Win32cr::LibCBridge.call C.GetScrollBarInfo(hwnd, idObject, psbi), "user32.dll"
     {% end %}
   end
 
   def getAncestor(hwnd : Win32cr::Foundation::HWND, gaFlags : Win32cr::UI::WindowsAndMessaging::GET_ANCESTOR_FLAGS) : Win32cr::Foundation::HWND
     {% if !flag?(:docs) %}
-    C.GetAncestor(hwnd, gaFlags)
+    Win32cr::LibCBridge.call C.GetAncestor(hwnd, gaFlags), "user32.dll"
     {% end %}
   end
 
   def realChildWindowFromPoint(hwndParent : Win32cr::Foundation::HWND, ptParentClientCoords : Win32cr::Foundation::POINT) : Win32cr::Foundation::HWND
     {% if !flag?(:docs) %}
-    C.RealChildWindowFromPoint(hwndParent, ptParentClientCoords)
+    Win32cr::LibCBridge.call C.RealChildWindowFromPoint(hwndParent, ptParentClientCoords), "user32.dll"
     {% end %}
   end
 
   def realGetWindowClassA(hwnd : Win32cr::Foundation::HWND, ptszClassName : Win32cr::Foundation::PSTR, cchClassNameMax : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.RealGetWindowClassA(hwnd, ptszClassName, cchClassNameMax)
+    Win32cr::LibCBridge.call C.RealGetWindowClassA(hwnd, ptszClassName, cchClassNameMax), "user32.dll"
     {% end %}
   end
 
   def realGetWindowClassW(hwnd : Win32cr::Foundation::HWND, ptszClassName : Win32cr::Foundation::PWSTR, cchClassNameMax : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.RealGetWindowClassW(hwnd, ptszClassName, cchClassNameMax)
+    Win32cr::LibCBridge.call C.RealGetWindowClassW(hwnd, ptszClassName, cchClassNameMax), "user32.dll"
     {% end %}
   end
 
   def getAltTabInfoA(hwnd : Win32cr::Foundation::HWND, iItem : Int32, pati : Win32cr::UI::WindowsAndMessaging::ALTTABINFO*, pszItemText : Win32cr::Foundation::PSTR, cchItemText : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetAltTabInfoA(hwnd, iItem, pati, pszItemText, cchItemText)
+    Win32cr::LibCBridge.call C.GetAltTabInfoA(hwnd, iItem, pati, pszItemText, cchItemText), "user32.dll"
     {% end %}
   end
 
   def getAltTabInfoW(hwnd : Win32cr::Foundation::HWND, iItem : Int32, pati : Win32cr::UI::WindowsAndMessaging::ALTTABINFO*, pszItemText : Win32cr::Foundation::PWSTR, cchItemText : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetAltTabInfoW(hwnd, iItem, pati, pszItemText, cchItemText)
+    Win32cr::LibCBridge.call C.GetAltTabInfoW(hwnd, iItem, pati, pszItemText, cchItemText), "user32.dll"
     {% end %}
   end
 
   def registerTouchpadCapableWindow(hWnd : Win32cr::Foundation::HWND, fEnable : Win32cr::Foundation::BOOL) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.RegisterTouchpadCapableWindow(hWnd, fEnable)
+    Win32cr::LibCBridge.call C.RegisterTouchpadCapableWindow(hWnd, fEnable), "user32.dll"
     {% end %}
   end
 
   def registerTouchpadCapableThread(fEnable : Win32cr::Foundation::BOOL) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.RegisterTouchpadCapableThread(fEnable)
+    Win32cr::LibCBridge.call C.RegisterTouchpadCapableThread(fEnable), "user32.dll"
     {% end %}
   end
 
   def setMaxTouchpadSensitivity(maxSensitivity : Win32cr::Foundation::BOOL) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetMaxTouchpadSensitivity(maxSensitivity)
+    Win32cr::LibCBridge.call C.SetMaxTouchpadSensitivity(maxSensitivity), "user32.dll"
     {% end %}
   end
 
   def changeWindowMessageFilter(message : UInt32, dwFlag : Win32cr::UI::WindowsAndMessaging::CHANGE_WINDOW_MESSAGE_FILTER_FLAGS) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.ChangeWindowMessageFilter(message, dwFlag)
+    Win32cr::LibCBridge.call C.ChangeWindowMessageFilter(message, dwFlag), "user32.dll"
     {% end %}
   end
 
   def changeWindowMessageFilterEx(hwnd : Win32cr::Foundation::HWND, message : UInt32, action : Win32cr::UI::WindowsAndMessaging::WINDOW_MESSAGE_FILTER_ACTION, pChangeFilterStruct : Win32cr::UI::WindowsAndMessaging::CHANGEFILTERSTRUCT*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.ChangeWindowMessageFilterEx(hwnd, message, action, pChangeFilterStruct)
+    Win32cr::LibCBridge.call C.ChangeWindowMessageFilterEx(hwnd, message, action, pChangeFilterStruct), "user32.dll"
     {% end %}
   end
 
   def convertToInterceptWindow(topLevelWindow : Win32cr::Foundation::HWND) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.ConvertToInterceptWindow(topLevelWindow)
+    Win32cr::LibCBridge.call C.ConvertToInterceptWindow(topLevelWindow), "user32.dll"
     {% end %}
   end
 
   def isInterceptWindow(topLevelWindow : Win32cr::Foundation::HWND, isIntercept : Win32cr::Foundation::BOOL*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.IsInterceptWindow(topLevelWindow, isIntercept)
+    Win32cr::LibCBridge.call C.IsInterceptWindow(topLevelWindow, isIntercept), "user32.dll"
     {% end %}
   end
 
   def applyWindowAction(hwnd : Win32cr::Foundation::HWND, pAction : Win32cr::UI::WindowsAndMessaging::WINDOW_ACTION*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.ApplyWindowAction(hwnd, pAction)
+    Win32cr::LibCBridge.call C.ApplyWindowAction(hwnd, pAction), "user32.dll"
     {% end %}
   end
 
   def setAdditionalForegroundBoostProcesses(topLevelWindow : Win32cr::Foundation::HWND, processHandleCount : UInt32, processHandleArray : Win32cr::Foundation::HANDLE*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetAdditionalForegroundBoostProcesses(topLevelWindow, processHandleCount, processHandleArray)
+    Win32cr::LibCBridge.call C.SetAdditionalForegroundBoostProcesses(topLevelWindow, processHandleCount, processHandleArray), "user32.dll"
     {% end %}
   end
 
   def registerForTooltipDismissNotification(hWnd : Win32cr::Foundation::HWND, tdFlags : Win32cr::UI::WindowsAndMessaging::TOOLTIP_DISMISS_FLAGS) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.RegisterForTooltipDismissNotification(hWnd, tdFlags)
+    Win32cr::LibCBridge.call C.RegisterForTooltipDismissNotification(hWnd, tdFlags), "user32.dll"
     {% end %}
   end
 
   def convertPrimaryPointerToMouseDrag : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.ConvertPrimaryPointerToMouseDrag
+    Win32cr::LibCBridge.call C.ConvertPrimaryPointerToMouseDrag, "user32.dll"
     {% end %}
   end
 
   def isWindowArranged(hwnd : Win32cr::Foundation::HWND) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.IsWindowArranged(hwnd)
+    Win32cr::LibCBridge.call C.IsWindowArranged(hwnd), "user32.dll"
     {% end %}
   end
 
   def getCurrentMonitorTopologyId : UInt32
     {% if !flag?(:docs) %}
-    C.GetCurrentMonitorTopologyId
+    Win32cr::LibCBridge.call C.GetCurrentMonitorTopologyId, "user32.dll"
     {% end %}
   end
 
   def registerCloakedNotification(hwnd : Win32cr::Foundation::HWND, fRegister : Win32cr::Foundation::BOOL) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.RegisterCloakedNotification(hwnd, fRegister)
+    Win32cr::LibCBridge.call C.RegisterCloakedNotification(hwnd, fRegister), "user32.dll"
     {% end %}
   end
 
   def enterMoveSizeLoop(hwnd : Win32cr::Foundation::HWND, ptCursor : Win32cr::Foundation::POINT, moveSizeCode : Win32cr::UI::WindowsAndMessaging::MOVESIZE_OPERATION) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.EnterMoveSizeLoop(hwnd, ptCursor, moveSizeCode)
+    Win32cr::LibCBridge.call C.EnterMoveSizeLoop(hwnd, ptCursor, moveSizeCode), "user32.dll"
     {% end %}
   end
 
   def createResourceIndexer(projectRoot : Win32cr::Foundation::PWSTR, extensionDllPath : Win32cr::Foundation::PWSTR, ppResourceIndexer : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.CreateResourceIndexer(projectRoot, extensionDllPath, ppResourceIndexer)
+    Win32cr::LibCBridge.call C.CreateResourceIndexer(projectRoot, extensionDllPath, ppResourceIndexer), "mrmsupport.dll"
     {% end %}
   end
 
   def destroyResourceIndexer(resourceIndexer : Void*) : Void
     {% if !flag?(:docs) %}
-    C.DestroyResourceIndexer(resourceIndexer)
+    Win32cr::LibCBridge.call C.DestroyResourceIndexer(resourceIndexer), "mrmsupport.dll"
     {% end %}
   end
 
   def indexFilePath(resourceIndexer : Void*, filePath : Win32cr::Foundation::PWSTR, ppResourceUri : Win32cr::Foundation::PWSTR*, pQualifierCount : UInt32*, ppQualifiers : Win32cr::UI::WindowsAndMessaging::IndexedResourceQualifier**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.IndexFilePath(resourceIndexer, filePath, ppResourceUri, pQualifierCount, ppQualifiers)
+    Win32cr::LibCBridge.call C.IndexFilePath(resourceIndexer, filePath, ppResourceUri, pQualifierCount, ppQualifiers), "mrmsupport.dll"
     {% end %}
   end
 
   def destroyIndexedResults(resourceUri : Win32cr::Foundation::PWSTR, qualifierCount : UInt32, qualifiers : Win32cr::UI::WindowsAndMessaging::IndexedResourceQualifier*) : Void
     {% if !flag?(:docs) %}
-    C.DestroyIndexedResults(resourceUri, qualifierCount, qualifiers)
+    Win32cr::LibCBridge.call C.DestroyIndexedResults(resourceUri, qualifierCount, qualifiers), "mrmsupport.dll"
     {% end %}
   end
 
   def mrmCreateResourceIndexer(packageFamilyName : Win32cr::Foundation::PWSTR, projectRoot : Win32cr::Foundation::PWSTR, platformVersion : Win32cr::UI::WindowsAndMessaging::MrmPlatformVersion, defaultQualifiers : Win32cr::Foundation::PWSTR, indexer : Win32cr::UI::WindowsAndMessaging::MrmResourceIndexerHandle*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.MrmCreateResourceIndexer(packageFamilyName, projectRoot, platformVersion, defaultQualifiers, indexer)
+    Win32cr::LibCBridge.call C.MrmCreateResourceIndexer(packageFamilyName, projectRoot, platformVersion, defaultQualifiers, indexer), "mrmsupport.dll"
     {% end %}
   end
 
   def mrmCreateResourceIndexerFromPreviousSchemaFile(projectRoot : Win32cr::Foundation::PWSTR, platformVersion : Win32cr::UI::WindowsAndMessaging::MrmPlatformVersion, defaultQualifiers : Win32cr::Foundation::PWSTR, schemaFile : Win32cr::Foundation::PWSTR, indexer : Win32cr::UI::WindowsAndMessaging::MrmResourceIndexerHandle*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.MrmCreateResourceIndexerFromPreviousSchemaFile(projectRoot, platformVersion, defaultQualifiers, schemaFile, indexer)
+    Win32cr::LibCBridge.call C.MrmCreateResourceIndexerFromPreviousSchemaFile(projectRoot, platformVersion, defaultQualifiers, schemaFile, indexer), "mrmsupport.dll"
     {% end %}
   end
 
   def mrmCreateResourceIndexerFromPreviousPriFile(projectRoot : Win32cr::Foundation::PWSTR, platformVersion : Win32cr::UI::WindowsAndMessaging::MrmPlatformVersion, defaultQualifiers : Win32cr::Foundation::PWSTR, priFile : Win32cr::Foundation::PWSTR, indexer : Win32cr::UI::WindowsAndMessaging::MrmResourceIndexerHandle*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.MrmCreateResourceIndexerFromPreviousPriFile(projectRoot, platformVersion, defaultQualifiers, priFile, indexer)
+    Win32cr::LibCBridge.call C.MrmCreateResourceIndexerFromPreviousPriFile(projectRoot, platformVersion, defaultQualifiers, priFile, indexer), "mrmsupport.dll"
     {% end %}
   end
 
   def mrmCreateResourceIndexerFromPreviousSchemaData(projectRoot : Win32cr::Foundation::PWSTR, platformVersion : Win32cr::UI::WindowsAndMessaging::MrmPlatformVersion, defaultQualifiers : Win32cr::Foundation::PWSTR, schemaXmlData : UInt8*, schemaXmlSize : UInt32, indexer : Win32cr::UI::WindowsAndMessaging::MrmResourceIndexerHandle*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.MrmCreateResourceIndexerFromPreviousSchemaData(projectRoot, platformVersion, defaultQualifiers, schemaXmlData, schemaXmlSize, indexer)
+    Win32cr::LibCBridge.call C.MrmCreateResourceIndexerFromPreviousSchemaData(projectRoot, platformVersion, defaultQualifiers, schemaXmlData, schemaXmlSize, indexer), "mrmsupport.dll"
     {% end %}
   end
 
   def mrmCreateResourceIndexerFromPreviousPriData(projectRoot : Win32cr::Foundation::PWSTR, platformVersion : Win32cr::UI::WindowsAndMessaging::MrmPlatformVersion, defaultQualifiers : Win32cr::Foundation::PWSTR, priData : UInt8*, priSize : UInt32, indexer : Win32cr::UI::WindowsAndMessaging::MrmResourceIndexerHandle*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.MrmCreateResourceIndexerFromPreviousPriData(projectRoot, platformVersion, defaultQualifiers, priData, priSize, indexer)
+    Win32cr::LibCBridge.call C.MrmCreateResourceIndexerFromPreviousPriData(projectRoot, platformVersion, defaultQualifiers, priData, priSize, indexer), "mrmsupport.dll"
     {% end %}
   end
 
   def mrmCreateResourceIndexerWithFlags(packageFamilyName : Win32cr::Foundation::PWSTR, projectRoot : Win32cr::Foundation::PWSTR, platformVersion : Win32cr::UI::WindowsAndMessaging::MrmPlatformVersion, defaultQualifiers : Win32cr::Foundation::PWSTR, flags : Win32cr::UI::WindowsAndMessaging::MrmIndexerFlags, indexer : Win32cr::UI::WindowsAndMessaging::MrmResourceIndexerHandle*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.MrmCreateResourceIndexerWithFlags(packageFamilyName, projectRoot, platformVersion, defaultQualifiers, flags, indexer)
+    Win32cr::LibCBridge.call C.MrmCreateResourceIndexerWithFlags(packageFamilyName, projectRoot, platformVersion, defaultQualifiers, flags, indexer), "mrmsupport.dll"
     {% end %}
   end
 
   def mrmIndexString(indexer : Win32cr::UI::WindowsAndMessaging::MrmResourceIndexerHandle, resourceUri : Win32cr::Foundation::PWSTR, resourceString : Win32cr::Foundation::PWSTR, qualifiers : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.MrmIndexString(indexer, resourceUri, resourceString, qualifiers)
+    Win32cr::LibCBridge.call C.MrmIndexString(indexer, resourceUri, resourceString, qualifiers), "mrmsupport.dll"
     {% end %}
   end
 
   def mrmIndexEmbeddedData(indexer : Win32cr::UI::WindowsAndMessaging::MrmResourceIndexerHandle, resourceUri : Win32cr::Foundation::PWSTR, embeddedData : UInt8*, embeddedDataSize : UInt32, qualifiers : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.MrmIndexEmbeddedData(indexer, resourceUri, embeddedData, embeddedDataSize, qualifiers)
+    Win32cr::LibCBridge.call C.MrmIndexEmbeddedData(indexer, resourceUri, embeddedData, embeddedDataSize, qualifiers), "mrmsupport.dll"
     {% end %}
   end
 
   def mrmIndexFile(indexer : Win32cr::UI::WindowsAndMessaging::MrmResourceIndexerHandle, resourceUri : Win32cr::Foundation::PWSTR, filePath : Win32cr::Foundation::PWSTR, qualifiers : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.MrmIndexFile(indexer, resourceUri, filePath, qualifiers)
+    Win32cr::LibCBridge.call C.MrmIndexFile(indexer, resourceUri, filePath, qualifiers), "mrmsupport.dll"
     {% end %}
   end
 
   def mrmIndexFileAutoQualifiers(indexer : Win32cr::UI::WindowsAndMessaging::MrmResourceIndexerHandle, filePath : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.MrmIndexFileAutoQualifiers(indexer, filePath)
+    Win32cr::LibCBridge.call C.MrmIndexFileAutoQualifiers(indexer, filePath), "mrmsupport.dll"
     {% end %}
   end
 
   def mrmIndexResourceContainerAutoQualifiers(indexer : Win32cr::UI::WindowsAndMessaging::MrmResourceIndexerHandle, containerPath : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.MrmIndexResourceContainerAutoQualifiers(indexer, containerPath)
+    Win32cr::LibCBridge.call C.MrmIndexResourceContainerAutoQualifiers(indexer, containerPath), "mrmsupport.dll"
     {% end %}
   end
 
   def mrmCreateResourceFile(indexer : Win32cr::UI::WindowsAndMessaging::MrmResourceIndexerHandle, packagingMode : Win32cr::UI::WindowsAndMessaging::MrmPackagingMode, packagingOptions : Win32cr::UI::WindowsAndMessaging::MrmPackagingOptions, outputDirectory : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.MrmCreateResourceFile(indexer, packagingMode, packagingOptions, outputDirectory)
+    Win32cr::LibCBridge.call C.MrmCreateResourceFile(indexer, packagingMode, packagingOptions, outputDirectory), "mrmsupport.dll"
     {% end %}
   end
 
   def mrmCreateResourceFileWithChecksum(indexer : Win32cr::UI::WindowsAndMessaging::MrmResourceIndexerHandle, packagingMode : Win32cr::UI::WindowsAndMessaging::MrmPackagingMode, packagingOptions : Win32cr::UI::WindowsAndMessaging::MrmPackagingOptions, checksum : UInt32, outputDirectory : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.MrmCreateResourceFileWithChecksum(indexer, packagingMode, packagingOptions, checksum, outputDirectory)
+    Win32cr::LibCBridge.call C.MrmCreateResourceFileWithChecksum(indexer, packagingMode, packagingOptions, checksum, outputDirectory), "mrmsupport.dll"
     {% end %}
   end
 
   def mrmCreateResourceFileInMemory(indexer : Win32cr::UI::WindowsAndMessaging::MrmResourceIndexerHandle, packagingMode : Win32cr::UI::WindowsAndMessaging::MrmPackagingMode, packagingOptions : Win32cr::UI::WindowsAndMessaging::MrmPackagingOptions, outputPriData : UInt8**, outputPriSize : UInt32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.MrmCreateResourceFileInMemory(indexer, packagingMode, packagingOptions, outputPriData, outputPriSize)
+    Win32cr::LibCBridge.call C.MrmCreateResourceFileInMemory(indexer, packagingMode, packagingOptions, outputPriData, outputPriSize), "mrmsupport.dll"
     {% end %}
   end
 
   def mrmPeekResourceIndexerMessages(handle : Win32cr::UI::WindowsAndMessaging::MrmResourceIndexerHandle, messages : Win32cr::UI::WindowsAndMessaging::MrmResourceIndexerMessage**, numMsgs : UInt32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.MrmPeekResourceIndexerMessages(handle, messages, numMsgs)
+    Win32cr::LibCBridge.call C.MrmPeekResourceIndexerMessages(handle, messages, numMsgs), "mrmsupport.dll"
     {% end %}
   end
 
   def mrmDestroyIndexerAndMessages(indexer : Win32cr::UI::WindowsAndMessaging::MrmResourceIndexerHandle) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.MrmDestroyIndexerAndMessages(indexer)
+    Win32cr::LibCBridge.call C.MrmDestroyIndexerAndMessages(indexer), "mrmsupport.dll"
     {% end %}
   end
 
   def mrmFreeMemory(data : UInt8*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.MrmFreeMemory(data)
+    Win32cr::LibCBridge.call C.MrmFreeMemory(data), "mrmsupport.dll"
     {% end %}
   end
 
   def mrmDumpPriFile(indexFileName : Win32cr::Foundation::PWSTR, schemaPriFile : Win32cr::Foundation::PWSTR, dumpType : Win32cr::UI::WindowsAndMessaging::MrmDumpType, outputXmlFile : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.MrmDumpPriFile(indexFileName, schemaPriFile, dumpType, outputXmlFile)
+    Win32cr::LibCBridge.call C.MrmDumpPriFile(indexFileName, schemaPriFile, dumpType, outputXmlFile), "mrmsupport.dll"
     {% end %}
   end
 
   def mrmDumpPriFileInMemory(indexFileName : Win32cr::Foundation::PWSTR, schemaPriFile : Win32cr::Foundation::PWSTR, dumpType : Win32cr::UI::WindowsAndMessaging::MrmDumpType, outputXmlData : UInt8**, outputXmlSize : UInt32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.MrmDumpPriFileInMemory(indexFileName, schemaPriFile, dumpType, outputXmlData, outputXmlSize)
+    Win32cr::LibCBridge.call C.MrmDumpPriFileInMemory(indexFileName, schemaPriFile, dumpType, outputXmlData, outputXmlSize), "mrmsupport.dll"
     {% end %}
   end
 
   def mrmDumpPriDataInMemory(inputPriData : UInt8*, inputPriSize : UInt32, schemaPriData : UInt8*, schemaPriSize : UInt32, dumpType : Win32cr::UI::WindowsAndMessaging::MrmDumpType, outputXmlData : UInt8**, outputXmlSize : UInt32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.MrmDumpPriDataInMemory(inputPriData, inputPriSize, schemaPriData, schemaPriSize, dumpType, outputXmlData, outputXmlSize)
+    Win32cr::LibCBridge.call C.MrmDumpPriDataInMemory(inputPriData, inputPriSize, schemaPriData, schemaPriSize, dumpType, outputXmlData, outputXmlSize), "mrmsupport.dll"
     {% end %}
   end
 
   def mrmCreateConfig(platformVersion : Win32cr::UI::WindowsAndMessaging::MrmPlatformVersion, defaultQualifiers : Win32cr::Foundation::PWSTR, outputXmlFile : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.MrmCreateConfig(platformVersion, defaultQualifiers, outputXmlFile)
+    Win32cr::LibCBridge.call C.MrmCreateConfig(platformVersion, defaultQualifiers, outputXmlFile), "mrmsupport.dll"
     {% end %}
   end
 
   def mrmCreateConfigInMemory(platformVersion : Win32cr::UI::WindowsAndMessaging::MrmPlatformVersion, defaultQualifiers : Win32cr::Foundation::PWSTR, outputXmlData : UInt8**, outputXmlSize : UInt32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.MrmCreateConfigInMemory(platformVersion, defaultQualifiers, outputXmlData, outputXmlSize)
+    Win32cr::LibCBridge.call C.MrmCreateConfigInMemory(platformVersion, defaultQualifiers, outputXmlData, outputXmlSize), "mrmsupport.dll"
     {% end %}
   end
 
   def mrmGetPriFileContentChecksum(priFile : Win32cr::Foundation::PWSTR, checksum : UInt32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.MrmGetPriFileContentChecksum(priFile, checksum)
+    Win32cr::LibCBridge.call C.MrmGetPriFileContentChecksum(priFile, checksum), "mrmsupport.dll"
     {% end %}
   end
 

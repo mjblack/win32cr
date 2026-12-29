@@ -1,5 +1,6 @@
 require "./../../foundation.cr"
 require "./../../system/com.cr"
+require "./../../libc_bridge.cr"
 
 module Win32cr::AI::MachineLearning::WinML
   extend self
@@ -1115,13 +1116,13 @@ module Win32cr::AI::MachineLearning::WinML
 
   def winMLCreateRuntime(runtime : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WinMLCreateRuntime(runtime)
+    Win32cr::LibCBridge.call C.WinMLCreateRuntime(runtime), "winml.dll"
     {% end %}
   end
 
   def mLCreateOperatorRegistry(registry : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.MLCreateOperatorRegistry(registry)
+    Win32cr::LibCBridge.call C.MLCreateOperatorRegistry(registry), "windows.ai.machinelearning.dll"
     {% end %}
   end
 

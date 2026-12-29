@@ -2,6 +2,7 @@ require "./../../foundation.cr"
 require "./../controls.cr"
 require "./../../graphics/gdi.cr"
 require "./../../system/com.cr"
+require "./../../libc_bridge.cr"
 
 module Win32cr::UI::Controls::Dialogs
   extend self
@@ -1333,127 +1334,127 @@ module Win32cr::UI::Controls::Dialogs
 
   def getOpenFileNameA(param0 : Win32cr::UI::Controls::Dialogs::OPENFILENAMEA*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetOpenFileNameA(param0)
+    Win32cr::LibCBridge.call C.GetOpenFileNameA(param0), "comdlg32.dll"
     {% end %}
   end
 
   def getOpenFileNameW(param0 : Win32cr::UI::Controls::Dialogs::OPENFILENAMEW*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetOpenFileNameW(param0)
+    Win32cr::LibCBridge.call C.GetOpenFileNameW(param0), "comdlg32.dll"
     {% end %}
   end
 
   def getSaveFileNameA(param0 : Win32cr::UI::Controls::Dialogs::OPENFILENAMEA*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetSaveFileNameA(param0)
+    Win32cr::LibCBridge.call C.GetSaveFileNameA(param0), "comdlg32.dll"
     {% end %}
   end
 
   def getSaveFileNameW(param0 : Win32cr::UI::Controls::Dialogs::OPENFILENAMEW*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetSaveFileNameW(param0)
+    Win32cr::LibCBridge.call C.GetSaveFileNameW(param0), "comdlg32.dll"
     {% end %}
   end
 
   def getFileTitleA(param0 : Win32cr::Foundation::PSTR, buf : Win32cr::Foundation::PSTR, cchSize : UInt16) : Int16
     {% if !flag?(:docs) %}
-    C.GetFileTitleA(param0, buf, cchSize)
+    Win32cr::LibCBridge.call C.GetFileTitleA(param0, buf, cchSize), "comdlg32.dll"
     {% end %}
   end
 
   def getFileTitleW(param0 : Win32cr::Foundation::PWSTR, buf : Win32cr::Foundation::PWSTR, cchSize : UInt16) : Int16
     {% if !flag?(:docs) %}
-    C.GetFileTitleW(param0, buf, cchSize)
+    Win32cr::LibCBridge.call C.GetFileTitleW(param0, buf, cchSize), "comdlg32.dll"
     {% end %}
   end
 
   def chooseColorA(param0 : Win32cr::UI::Controls::Dialogs::CHOOSECOLORA*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.ChooseColorA(param0)
+    Win32cr::LibCBridge.call C.ChooseColorA(param0), "comdlg32.dll"
     {% end %}
   end
 
   def chooseColorW(param0 : Win32cr::UI::Controls::Dialogs::CHOOSECOLORW*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.ChooseColorW(param0)
+    Win32cr::LibCBridge.call C.ChooseColorW(param0), "comdlg32.dll"
     {% end %}
   end
 
   def findTextA(param0 : Win32cr::UI::Controls::Dialogs::FINDREPLACEA*) : Win32cr::Foundation::HWND
     {% if !flag?(:docs) %}
-    C.FindTextA(param0)
+    Win32cr::LibCBridge.call C.FindTextA(param0), "comdlg32.dll"
     {% end %}
   end
 
   def findTextW(param0 : Win32cr::UI::Controls::Dialogs::FINDREPLACEW*) : Win32cr::Foundation::HWND
     {% if !flag?(:docs) %}
-    C.FindTextW(param0)
+    Win32cr::LibCBridge.call C.FindTextW(param0), "comdlg32.dll"
     {% end %}
   end
 
   def replaceTextA(param0 : Win32cr::UI::Controls::Dialogs::FINDREPLACEA*) : Win32cr::Foundation::HWND
     {% if !flag?(:docs) %}
-    C.ReplaceTextA(param0)
+    Win32cr::LibCBridge.call C.ReplaceTextA(param0), "comdlg32.dll"
     {% end %}
   end
 
   def replaceTextW(param0 : Win32cr::UI::Controls::Dialogs::FINDREPLACEW*) : Win32cr::Foundation::HWND
     {% if !flag?(:docs) %}
-    C.ReplaceTextW(param0)
+    Win32cr::LibCBridge.call C.ReplaceTextW(param0), "comdlg32.dll"
     {% end %}
   end
 
   def chooseFontA(param0 : Win32cr::UI::Controls::Dialogs::CHOOSEFONTA*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.ChooseFontA(param0)
+    Win32cr::LibCBridge.call C.ChooseFontA(param0), "comdlg32.dll"
     {% end %}
   end
 
   def chooseFontW(param0 : Win32cr::UI::Controls::Dialogs::CHOOSEFONTW*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.ChooseFontW(param0)
+    Win32cr::LibCBridge.call C.ChooseFontW(param0), "comdlg32.dll"
     {% end %}
   end
 
   def printDlgA(pPD : Win32cr::UI::Controls::Dialogs::PRINTDLGA*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.PrintDlgA(pPD)
+    Win32cr::LibCBridge.call C.PrintDlgA(pPD), "comdlg32.dll"
     {% end %}
   end
 
   def printDlgW(pPD : Win32cr::UI::Controls::Dialogs::PRINTDLGW*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.PrintDlgW(pPD)
+    Win32cr::LibCBridge.call C.PrintDlgW(pPD), "comdlg32.dll"
     {% end %}
   end
 
   def printDlgExA(pPD : Win32cr::UI::Controls::Dialogs::PRINTDLGEXA*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.PrintDlgExA(pPD)
+    Win32cr::LibCBridge.call C.PrintDlgExA(pPD), "comdlg32.dll"
     {% end %}
   end
 
   def printDlgExW(pPD : Win32cr::UI::Controls::Dialogs::PRINTDLGEXW*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.PrintDlgExW(pPD)
+    Win32cr::LibCBridge.call C.PrintDlgExW(pPD), "comdlg32.dll"
     {% end %}
   end
 
   def commDlgExtendedError : Win32cr::UI::Controls::Dialogs::COMMON_DLG_ERRORS
     {% if !flag?(:docs) %}
-    C.CommDlgExtendedError
+    Win32cr::LibCBridge.call C.CommDlgExtendedError, "comdlg32.dll"
     {% end %}
   end
 
   def pageSetupDlgA(param0 : Win32cr::UI::Controls::Dialogs::PAGESETUPDLGA*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.PageSetupDlgA(param0)
+    Win32cr::LibCBridge.call C.PageSetupDlgA(param0), "comdlg32.dll"
     {% end %}
   end
 
   def pageSetupDlgW(param0 : Win32cr::UI::Controls::Dialogs::PAGESETUPDLGW*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.PageSetupDlgW(param0)
+    Win32cr::LibCBridge.call C.PageSetupDlgW(param0), "comdlg32.dll"
     {% end %}
   end
 

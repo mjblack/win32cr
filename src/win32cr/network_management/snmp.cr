@@ -1,4 +1,5 @@
 require "./../foundation.cr"
+require "./../libc_bridge.cr"
 
 module Win32cr::NetworkManagement::Snmp
   extend self
@@ -362,505 +363,505 @@ module Win32cr::NetworkManagement::Snmp
 
   def snmpUtilOidCpy(pOidDst : Win32cr::NetworkManagement::Snmp::AsnObjectIdentifier*, pOidSrc : Win32cr::NetworkManagement::Snmp::AsnObjectIdentifier*) : Int32
     {% if !flag?(:docs) %}
-    C.SnmpUtilOidCpy(pOidDst, pOidSrc)
+    Win32cr::LibCBridge.call C.SnmpUtilOidCpy(pOidDst, pOidSrc), "snmpapi.dll"
     {% end %}
   end
 
   def snmpUtilOidAppend(pOidDst : Win32cr::NetworkManagement::Snmp::AsnObjectIdentifier*, pOidSrc : Win32cr::NetworkManagement::Snmp::AsnObjectIdentifier*) : Int32
     {% if !flag?(:docs) %}
-    C.SnmpUtilOidAppend(pOidDst, pOidSrc)
+    Win32cr::LibCBridge.call C.SnmpUtilOidAppend(pOidDst, pOidSrc), "snmpapi.dll"
     {% end %}
   end
 
   def snmpUtilOidNCmp(pOid1 : Win32cr::NetworkManagement::Snmp::AsnObjectIdentifier*, pOid2 : Win32cr::NetworkManagement::Snmp::AsnObjectIdentifier*, nSubIds : UInt32) : Int32
     {% if !flag?(:docs) %}
-    C.SnmpUtilOidNCmp(pOid1, pOid2, nSubIds)
+    Win32cr::LibCBridge.call C.SnmpUtilOidNCmp(pOid1, pOid2, nSubIds), "snmpapi.dll"
     {% end %}
   end
 
   def snmpUtilOidCmp(pOid1 : Win32cr::NetworkManagement::Snmp::AsnObjectIdentifier*, pOid2 : Win32cr::NetworkManagement::Snmp::AsnObjectIdentifier*) : Int32
     {% if !flag?(:docs) %}
-    C.SnmpUtilOidCmp(pOid1, pOid2)
+    Win32cr::LibCBridge.call C.SnmpUtilOidCmp(pOid1, pOid2), "snmpapi.dll"
     {% end %}
   end
 
   def snmpUtilOidFree(pOid : Win32cr::NetworkManagement::Snmp::AsnObjectIdentifier*) : Void
     {% if !flag?(:docs) %}
-    C.SnmpUtilOidFree(pOid)
+    Win32cr::LibCBridge.call C.SnmpUtilOidFree(pOid), "snmpapi.dll"
     {% end %}
   end
 
   def snmpUtilOctetsCmp(pOctets1 : Win32cr::NetworkManagement::Snmp::AsnOctetString*, pOctets2 : Win32cr::NetworkManagement::Snmp::AsnOctetString*) : Int32
     {% if !flag?(:docs) %}
-    C.SnmpUtilOctetsCmp(pOctets1, pOctets2)
+    Win32cr::LibCBridge.call C.SnmpUtilOctetsCmp(pOctets1, pOctets2), "snmpapi.dll"
     {% end %}
   end
 
   def snmpUtilOctetsNCmp(pOctets1 : Win32cr::NetworkManagement::Snmp::AsnOctetString*, pOctets2 : Win32cr::NetworkManagement::Snmp::AsnOctetString*, nChars : UInt32) : Int32
     {% if !flag?(:docs) %}
-    C.SnmpUtilOctetsNCmp(pOctets1, pOctets2, nChars)
+    Win32cr::LibCBridge.call C.SnmpUtilOctetsNCmp(pOctets1, pOctets2, nChars), "snmpapi.dll"
     {% end %}
   end
 
   def snmpUtilOctetsCpy(pOctetsDst : Win32cr::NetworkManagement::Snmp::AsnOctetString*, pOctetsSrc : Win32cr::NetworkManagement::Snmp::AsnOctetString*) : Int32
     {% if !flag?(:docs) %}
-    C.SnmpUtilOctetsCpy(pOctetsDst, pOctetsSrc)
+    Win32cr::LibCBridge.call C.SnmpUtilOctetsCpy(pOctetsDst, pOctetsSrc), "snmpapi.dll"
     {% end %}
   end
 
   def snmpUtilOctetsFree(pOctets : Win32cr::NetworkManagement::Snmp::AsnOctetString*) : Void
     {% if !flag?(:docs) %}
-    C.SnmpUtilOctetsFree(pOctets)
+    Win32cr::LibCBridge.call C.SnmpUtilOctetsFree(pOctets), "snmpapi.dll"
     {% end %}
   end
 
   def snmpUtilAsnAnyCpy(pAnyDst : Win32cr::NetworkManagement::Snmp::AsnAny*, pAnySrc : Win32cr::NetworkManagement::Snmp::AsnAny*) : Int32
     {% if !flag?(:docs) %}
-    C.SnmpUtilAsnAnyCpy(pAnyDst, pAnySrc)
+    Win32cr::LibCBridge.call C.SnmpUtilAsnAnyCpy(pAnyDst, pAnySrc), "snmpapi.dll"
     {% end %}
   end
 
   def snmpUtilAsnAnyFree(pAny : Win32cr::NetworkManagement::Snmp::AsnAny*) : Void
     {% if !flag?(:docs) %}
-    C.SnmpUtilAsnAnyFree(pAny)
+    Win32cr::LibCBridge.call C.SnmpUtilAsnAnyFree(pAny), "snmpapi.dll"
     {% end %}
   end
 
   def snmpUtilVarBindCpy(pVbDst : Win32cr::NetworkManagement::Snmp::SnmpVarBind*, pVbSrc : Win32cr::NetworkManagement::Snmp::SnmpVarBind*) : Int32
     {% if !flag?(:docs) %}
-    C.SnmpUtilVarBindCpy(pVbDst, pVbSrc)
+    Win32cr::LibCBridge.call C.SnmpUtilVarBindCpy(pVbDst, pVbSrc), "snmpapi.dll"
     {% end %}
   end
 
   def snmpUtilVarBindFree(pVb : Win32cr::NetworkManagement::Snmp::SnmpVarBind*) : Void
     {% if !flag?(:docs) %}
-    C.SnmpUtilVarBindFree(pVb)
+    Win32cr::LibCBridge.call C.SnmpUtilVarBindFree(pVb), "snmpapi.dll"
     {% end %}
   end
 
   def snmpUtilVarBindListCpy(pVblDst : Win32cr::NetworkManagement::Snmp::SnmpVarBindList*, pVblSrc : Win32cr::NetworkManagement::Snmp::SnmpVarBindList*) : Int32
     {% if !flag?(:docs) %}
-    C.SnmpUtilVarBindListCpy(pVblDst, pVblSrc)
+    Win32cr::LibCBridge.call C.SnmpUtilVarBindListCpy(pVblDst, pVblSrc), "snmpapi.dll"
     {% end %}
   end
 
   def snmpUtilVarBindListFree(pVbl : Win32cr::NetworkManagement::Snmp::SnmpVarBindList*) : Void
     {% if !flag?(:docs) %}
-    C.SnmpUtilVarBindListFree(pVbl)
+    Win32cr::LibCBridge.call C.SnmpUtilVarBindListFree(pVbl), "snmpapi.dll"
     {% end %}
   end
 
   def snmpUtilMemFree(pMem : Void*) : Void
     {% if !flag?(:docs) %}
-    C.SnmpUtilMemFree(pMem)
+    Win32cr::LibCBridge.call C.SnmpUtilMemFree(pMem), "snmpapi.dll"
     {% end %}
   end
 
   def snmpUtilMemAlloc(nBytes : UInt32) : Void*
     {% if !flag?(:docs) %}
-    C.SnmpUtilMemAlloc(nBytes)
+    Win32cr::LibCBridge.call C.SnmpUtilMemAlloc(nBytes), "snmpapi.dll"
     {% end %}
   end
 
   def snmpUtilMemReAlloc(pMem : Void*, nBytes : UInt32) : Void*
     {% if !flag?(:docs) %}
-    C.SnmpUtilMemReAlloc(pMem, nBytes)
+    Win32cr::LibCBridge.call C.SnmpUtilMemReAlloc(pMem, nBytes), "snmpapi.dll"
     {% end %}
   end
 
   def snmpUtilOidToA(oid : Win32cr::NetworkManagement::Snmp::AsnObjectIdentifier*) : Win32cr::Foundation::PSTR
     {% if !flag?(:docs) %}
-    C.SnmpUtilOidToA(oid)
+    Win32cr::LibCBridge.call C.SnmpUtilOidToA(oid), "snmpapi.dll"
     {% end %}
   end
 
   def snmpUtilIdsToA(ids : UInt32*, id_length : UInt32) : Win32cr::Foundation::PSTR
     {% if !flag?(:docs) %}
-    C.SnmpUtilIdsToA(ids, id_length)
+    Win32cr::LibCBridge.call C.SnmpUtilIdsToA(ids, id_length), "snmpapi.dll"
     {% end %}
   end
 
   def snmpUtilPrintOid(oid : Win32cr::NetworkManagement::Snmp::AsnObjectIdentifier*) : Void
     {% if !flag?(:docs) %}
-    C.SnmpUtilPrintOid(oid)
+    Win32cr::LibCBridge.call C.SnmpUtilPrintOid(oid), "snmpapi.dll"
     {% end %}
   end
 
   def snmpUtilPrintAsnAny(pAny : Win32cr::NetworkManagement::Snmp::AsnAny*) : Void
     {% if !flag?(:docs) %}
-    C.SnmpUtilPrintAsnAny(pAny)
+    Win32cr::LibCBridge.call C.SnmpUtilPrintAsnAny(pAny), "snmpapi.dll"
     {% end %}
   end
 
   def snmpSvcGetUptime : UInt32
     {% if !flag?(:docs) %}
-    C.SnmpSvcGetUptime
+    Win32cr::LibCBridge.call C.SnmpSvcGetUptime, "snmpapi.dll"
     {% end %}
   end
 
   def snmpSvcSetLogLevel(nLogLevel : Win32cr::NetworkManagement::Snmp::SNMP_LOG) : Void
     {% if !flag?(:docs) %}
-    C.SnmpSvcSetLogLevel(nLogLevel)
+    Win32cr::LibCBridge.call C.SnmpSvcSetLogLevel(nLogLevel), "snmpapi.dll"
     {% end %}
   end
 
   def snmpSvcSetLogType(nLogType : Win32cr::NetworkManagement::Snmp::SNMP_OUTPUT_LOG_TYPE) : Void
     {% if !flag?(:docs) %}
-    C.SnmpSvcSetLogType(nLogType)
+    Win32cr::LibCBridge.call C.SnmpSvcSetLogType(nLogType), "snmpapi.dll"
     {% end %}
   end
 
   def snmpUtilDbgPrint(nLogLevel : Win32cr::NetworkManagement::Snmp::SNMP_LOG, szFormat : Win32cr::Foundation::PSTR) : Void
     {% if !flag?(:docs) %}
-    C.SnmpUtilDbgPrint(nLogLevel, szFormat)
+    Win32cr::LibCBridge.call C.SnmpUtilDbgPrint(nLogLevel, szFormat), "snmpapi.dll"
     {% end %}
   end
 
   def snmpMgrOpen(lpAgentAddress : Win32cr::Foundation::PSTR, lpAgentCommunity : Win32cr::Foundation::PSTR, nTimeOut : Int32, nRetries : Int32) : Void*
     {% if !flag?(:docs) %}
-    C.SnmpMgrOpen(lpAgentAddress, lpAgentCommunity, nTimeOut, nRetries)
+    Win32cr::LibCBridge.call C.SnmpMgrOpen(lpAgentAddress, lpAgentCommunity, nTimeOut, nRetries), "mgmtapi.dll"
     {% end %}
   end
 
   def snmpMgrCtl(session : Void*, dwCtlCode : UInt32, lpvInBuffer : Void*, cbInBuffer : UInt32, lpvOUTBuffer : Void*, cbOUTBuffer : UInt32, lpcbBytesReturned : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SnmpMgrCtl(session, dwCtlCode, lpvInBuffer, cbInBuffer, lpvOUTBuffer, cbOUTBuffer, lpcbBytesReturned)
+    Win32cr::LibCBridge.call C.SnmpMgrCtl(session, dwCtlCode, lpvInBuffer, cbInBuffer, lpvOUTBuffer, cbOUTBuffer, lpcbBytesReturned), "mgmtapi.dll"
     {% end %}
   end
 
   def snmpMgrClose(session : Void*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SnmpMgrClose(session)
+    Win32cr::LibCBridge.call C.SnmpMgrClose(session), "mgmtapi.dll"
     {% end %}
   end
 
   def snmpMgrRequest(session : Void*, requestType : UInt8, variableBindings : Win32cr::NetworkManagement::Snmp::SnmpVarBindList*, errorStatus : Win32cr::NetworkManagement::Snmp::SNMP_ERROR_STATUS*, errorIndex : Int32*) : Int32
     {% if !flag?(:docs) %}
-    C.SnmpMgrRequest(session, requestType, variableBindings, errorStatus, errorIndex)
+    Win32cr::LibCBridge.call C.SnmpMgrRequest(session, requestType, variableBindings, errorStatus, errorIndex), "mgmtapi.dll"
     {% end %}
   end
 
   def snmpMgrStrToOid(string : Win32cr::Foundation::PSTR, oid : Win32cr::NetworkManagement::Snmp::AsnObjectIdentifier*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SnmpMgrStrToOid(string, oid)
+    Win32cr::LibCBridge.call C.SnmpMgrStrToOid(string, oid), "mgmtapi.dll"
     {% end %}
   end
 
   def snmpMgrOidToStr(oid : Win32cr::NetworkManagement::Snmp::AsnObjectIdentifier*, string : Win32cr::Foundation::PSTR*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SnmpMgrOidToStr(oid, string)
+    Win32cr::LibCBridge.call C.SnmpMgrOidToStr(oid, string), "mgmtapi.dll"
     {% end %}
   end
 
   def snmpMgrTrapListen(phTrapAvailable : Win32cr::Foundation::HANDLE*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SnmpMgrTrapListen(phTrapAvailable)
+    Win32cr::LibCBridge.call C.SnmpMgrTrapListen(phTrapAvailable), "mgmtapi.dll"
     {% end %}
   end
 
   def snmpMgrGetTrap(enterprise : Win32cr::NetworkManagement::Snmp::AsnObjectIdentifier*, ip_address : Win32cr::NetworkManagement::Snmp::AsnOctetString*, genericTrap : Win32cr::NetworkManagement::Snmp::SNMP_GENERICTRAP*, specificTrap : Int32*, timeStamp : UInt32*, variableBindings : Win32cr::NetworkManagement::Snmp::SnmpVarBindList*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SnmpMgrGetTrap(enterprise, ip_address, genericTrap, specificTrap, timeStamp, variableBindings)
+    Win32cr::LibCBridge.call C.SnmpMgrGetTrap(enterprise, ip_address, genericTrap, specificTrap, timeStamp, variableBindings), "mgmtapi.dll"
     {% end %}
   end
 
   def snmpMgrGetTrapEx(enterprise : Win32cr::NetworkManagement::Snmp::AsnObjectIdentifier*, agentAddress : Win32cr::NetworkManagement::Snmp::AsnOctetString*, sourceAddress : Win32cr::NetworkManagement::Snmp::AsnOctetString*, genericTrap : Win32cr::NetworkManagement::Snmp::SNMP_GENERICTRAP*, specificTrap : Int32*, community : Win32cr::NetworkManagement::Snmp::AsnOctetString*, timeStamp : UInt32*, variableBindings : Win32cr::NetworkManagement::Snmp::SnmpVarBindList*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SnmpMgrGetTrapEx(enterprise, agentAddress, sourceAddress, genericTrap, specificTrap, community, timeStamp, variableBindings)
+    Win32cr::LibCBridge.call C.SnmpMgrGetTrapEx(enterprise, agentAddress, sourceAddress, genericTrap, specificTrap, community, timeStamp, variableBindings), "mgmtapi.dll"
     {% end %}
   end
 
   def snmpGetTranslateMode(nTranslateMode : Win32cr::NetworkManagement::Snmp::SNMP_API_TRANSLATE_MODE*) : UInt32
     {% if !flag?(:docs) %}
-    C.SnmpGetTranslateMode(nTranslateMode)
+    Win32cr::LibCBridge.call C.SnmpGetTranslateMode(nTranslateMode), "wsnmp32.dll"
     {% end %}
   end
 
   def snmpSetTranslateMode(nTranslateMode : Win32cr::NetworkManagement::Snmp::SNMP_API_TRANSLATE_MODE) : UInt32
     {% if !flag?(:docs) %}
-    C.SnmpSetTranslateMode(nTranslateMode)
+    Win32cr::LibCBridge.call C.SnmpSetTranslateMode(nTranslateMode), "wsnmp32.dll"
     {% end %}
   end
 
   def snmpGetRetransmitMode(nRetransmitMode : Win32cr::NetworkManagement::Snmp::SNMP_STATUS*) : UInt32
     {% if !flag?(:docs) %}
-    C.SnmpGetRetransmitMode(nRetransmitMode)
+    Win32cr::LibCBridge.call C.SnmpGetRetransmitMode(nRetransmitMode), "wsnmp32.dll"
     {% end %}
   end
 
   def snmpSetRetransmitMode(nRetransmitMode : Win32cr::NetworkManagement::Snmp::SNMP_STATUS) : UInt32
     {% if !flag?(:docs) %}
-    C.SnmpSetRetransmitMode(nRetransmitMode)
+    Win32cr::LibCBridge.call C.SnmpSetRetransmitMode(nRetransmitMode), "wsnmp32.dll"
     {% end %}
   end
 
   def snmpGetTimeout(hEntity : LibC::IntPtrT, nPolicyTimeout : UInt32*, nActualTimeout : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.SnmpGetTimeout(hEntity, nPolicyTimeout, nActualTimeout)
+    Win32cr::LibCBridge.call C.SnmpGetTimeout(hEntity, nPolicyTimeout, nActualTimeout), "wsnmp32.dll"
     {% end %}
   end
 
   def snmpSetTimeout(hEntity : LibC::IntPtrT, nPolicyTimeout : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.SnmpSetTimeout(hEntity, nPolicyTimeout)
+    Win32cr::LibCBridge.call C.SnmpSetTimeout(hEntity, nPolicyTimeout), "wsnmp32.dll"
     {% end %}
   end
 
   def snmpGetRetry(hEntity : LibC::IntPtrT, nPolicyRetry : UInt32*, nActualRetry : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.SnmpGetRetry(hEntity, nPolicyRetry, nActualRetry)
+    Win32cr::LibCBridge.call C.SnmpGetRetry(hEntity, nPolicyRetry, nActualRetry), "wsnmp32.dll"
     {% end %}
   end
 
   def snmpSetRetry(hEntity : LibC::IntPtrT, nPolicyRetry : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.SnmpSetRetry(hEntity, nPolicyRetry)
+    Win32cr::LibCBridge.call C.SnmpSetRetry(hEntity, nPolicyRetry), "wsnmp32.dll"
     {% end %}
   end
 
   def snmpGetVendorInfo(vendorInfo : Win32cr::NetworkManagement::Snmp::Smivendorinfo*) : UInt32
     {% if !flag?(:docs) %}
-    C.SnmpGetVendorInfo(vendorInfo)
+    Win32cr::LibCBridge.call C.SnmpGetVendorInfo(vendorInfo), "wsnmp32.dll"
     {% end %}
   end
 
   def snmpStartup(nMajorVersion : UInt32*, nMinorVersion : UInt32*, nLevel : UInt32*, nTranslateMode : Win32cr::NetworkManagement::Snmp::SNMP_API_TRANSLATE_MODE*, nRetransmitMode : Win32cr::NetworkManagement::Snmp::SNMP_STATUS*) : UInt32
     {% if !flag?(:docs) %}
-    C.SnmpStartup(nMajorVersion, nMinorVersion, nLevel, nTranslateMode, nRetransmitMode)
+    Win32cr::LibCBridge.call C.SnmpStartup(nMajorVersion, nMinorVersion, nLevel, nTranslateMode, nRetransmitMode), "wsnmp32.dll"
     {% end %}
   end
 
   def snmpCleanup : UInt32
     {% if !flag?(:docs) %}
-    C.SnmpCleanup
+    Win32cr::LibCBridge.call C.SnmpCleanup, "wsnmp32.dll"
     {% end %}
   end
 
   def snmpOpen(hWnd : Win32cr::Foundation::HWND, wMsg : UInt32) : LibC::IntPtrT
     {% if !flag?(:docs) %}
-    C.SnmpOpen(hWnd, wMsg)
+    Win32cr::LibCBridge.call C.SnmpOpen(hWnd, wMsg), "wsnmp32.dll"
     {% end %}
   end
 
   def snmpClose(session : LibC::IntPtrT) : UInt32
     {% if !flag?(:docs) %}
-    C.SnmpClose(session)
+    Win32cr::LibCBridge.call C.SnmpClose(session), "wsnmp32.dll"
     {% end %}
   end
 
   def snmpSendMsg(session : LibC::IntPtrT, srcEntity : LibC::IntPtrT, dstEntity : LibC::IntPtrT, context : LibC::IntPtrT, pdu : LibC::IntPtrT) : UInt32
     {% if !flag?(:docs) %}
-    C.SnmpSendMsg(session, srcEntity, dstEntity, context, pdu)
+    Win32cr::LibCBridge.call C.SnmpSendMsg(session, srcEntity, dstEntity, context, pdu), "wsnmp32.dll"
     {% end %}
   end
 
   def snmpRecvMsg(session : LibC::IntPtrT, srcEntity : LibC::IntPtrT*, dstEntity : LibC::IntPtrT*, context : LibC::IntPtrT*, pdu : LibC::IntPtrT*) : UInt32
     {% if !flag?(:docs) %}
-    C.SnmpRecvMsg(session, srcEntity, dstEntity, context, pdu)
+    Win32cr::LibCBridge.call C.SnmpRecvMsg(session, srcEntity, dstEntity, context, pdu), "wsnmp32.dll"
     {% end %}
   end
 
   def snmpRegister(session : LibC::IntPtrT, srcEntity : LibC::IntPtrT, dstEntity : LibC::IntPtrT, context : LibC::IntPtrT, notification : Win32cr::NetworkManagement::Snmp::Smioid*, state : Win32cr::NetworkManagement::Snmp::SNMP_STATUS) : UInt32
     {% if !flag?(:docs) %}
-    C.SnmpRegister(session, srcEntity, dstEntity, context, notification, state)
+    Win32cr::LibCBridge.call C.SnmpRegister(session, srcEntity, dstEntity, context, notification, state), "wsnmp32.dll"
     {% end %}
   end
 
   def snmpCreateSession(hWnd : Win32cr::Foundation::HWND, wMsg : UInt32, fCallBack : Win32cr::NetworkManagement::Snmp::SNMPAPI_CALLBACK, lpClientData : Void*) : LibC::IntPtrT
     {% if !flag?(:docs) %}
-    C.SnmpCreateSession(hWnd, wMsg, fCallBack, lpClientData)
+    Win32cr::LibCBridge.call C.SnmpCreateSession(hWnd, wMsg, fCallBack, lpClientData), "wsnmp32.dll"
     {% end %}
   end
 
   def snmpListen(hEntity : LibC::IntPtrT, lStatus : Win32cr::NetworkManagement::Snmp::SNMP_STATUS) : UInt32
     {% if !flag?(:docs) %}
-    C.SnmpListen(hEntity, lStatus)
+    Win32cr::LibCBridge.call C.SnmpListen(hEntity, lStatus), "wsnmp32.dll"
     {% end %}
   end
 
   def snmpListenEx(hEntity : LibC::IntPtrT, lStatus : UInt32, nUseEntityAddr : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.SnmpListenEx(hEntity, lStatus, nUseEntityAddr)
+    Win32cr::LibCBridge.call C.SnmpListenEx(hEntity, lStatus, nUseEntityAddr), "wsnmp32.dll"
     {% end %}
   end
 
   def snmpCancelMsg(session : LibC::IntPtrT, reqId : Int32) : UInt32
     {% if !flag?(:docs) %}
-    C.SnmpCancelMsg(session, reqId)
+    Win32cr::LibCBridge.call C.SnmpCancelMsg(session, reqId), "wsnmp32.dll"
     {% end %}
   end
 
   def snmpStartupEx(nMajorVersion : UInt32*, nMinorVersion : UInt32*, nLevel : UInt32*, nTranslateMode : Win32cr::NetworkManagement::Snmp::SNMP_API_TRANSLATE_MODE*, nRetransmitMode : Win32cr::NetworkManagement::Snmp::SNMP_STATUS*) : UInt32
     {% if !flag?(:docs) %}
-    C.SnmpStartupEx(nMajorVersion, nMinorVersion, nLevel, nTranslateMode, nRetransmitMode)
+    Win32cr::LibCBridge.call C.SnmpStartupEx(nMajorVersion, nMinorVersion, nLevel, nTranslateMode, nRetransmitMode), "wsnmp32.dll"
     {% end %}
   end
 
   def snmpCleanupEx : UInt32
     {% if !flag?(:docs) %}
-    C.SnmpCleanupEx
+    Win32cr::LibCBridge.call C.SnmpCleanupEx, "wsnmp32.dll"
     {% end %}
   end
 
   def snmpStrToEntity(session : LibC::IntPtrT, string : Win32cr::Foundation::PSTR) : LibC::IntPtrT
     {% if !flag?(:docs) %}
-    C.SnmpStrToEntity(session, string)
+    Win32cr::LibCBridge.call C.SnmpStrToEntity(session, string), "wsnmp32.dll"
     {% end %}
   end
 
   def snmpEntityToStr(entity : LibC::IntPtrT, size : UInt32, string : Win32cr::Foundation::PSTR) : UInt32
     {% if !flag?(:docs) %}
-    C.SnmpEntityToStr(entity, size, string)
+    Win32cr::LibCBridge.call C.SnmpEntityToStr(entity, size, string), "wsnmp32.dll"
     {% end %}
   end
 
   def snmpFreeEntity(entity : LibC::IntPtrT) : UInt32
     {% if !flag?(:docs) %}
-    C.SnmpFreeEntity(entity)
+    Win32cr::LibCBridge.call C.SnmpFreeEntity(entity), "wsnmp32.dll"
     {% end %}
   end
 
   def snmpStrToContext(session : LibC::IntPtrT, string : Win32cr::NetworkManagement::Snmp::Smioctets*) : LibC::IntPtrT
     {% if !flag?(:docs) %}
-    C.SnmpStrToContext(session, string)
+    Win32cr::LibCBridge.call C.SnmpStrToContext(session, string), "wsnmp32.dll"
     {% end %}
   end
 
   def snmpContextToStr(context : LibC::IntPtrT, string : Win32cr::NetworkManagement::Snmp::Smioctets*) : UInt32
     {% if !flag?(:docs) %}
-    C.SnmpContextToStr(context, string)
+    Win32cr::LibCBridge.call C.SnmpContextToStr(context, string), "wsnmp32.dll"
     {% end %}
   end
 
   def snmpFreeContext(context : LibC::IntPtrT) : UInt32
     {% if !flag?(:docs) %}
-    C.SnmpFreeContext(context)
+    Win32cr::LibCBridge.call C.SnmpFreeContext(context), "wsnmp32.dll"
     {% end %}
   end
 
   def snmpSetPort(hEntity : LibC::IntPtrT, nPort : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.SnmpSetPort(hEntity, nPort)
+    Win32cr::LibCBridge.call C.SnmpSetPort(hEntity, nPort), "wsnmp32.dll"
     {% end %}
   end
 
   def snmpCreatePdu(session : LibC::IntPtrT, pdu_type : Win32cr::NetworkManagement::Snmp::SNMP_PDU_TYPE, request_id : Int32, error_status : Int32, error_index : Int32, varbindlist : LibC::IntPtrT) : LibC::IntPtrT
     {% if !flag?(:docs) %}
-    C.SnmpCreatePdu(session, pdu_type, request_id, error_status, error_index, varbindlist)
+    Win32cr::LibCBridge.call C.SnmpCreatePdu(session, pdu_type, request_id, error_status, error_index, varbindlist), "wsnmp32.dll"
     {% end %}
   end
 
   def snmpGetPduData(pdu : LibC::IntPtrT, pdu_type : Win32cr::NetworkManagement::Snmp::SNMP_PDU_TYPE*, request_id : Int32*, error_status : Win32cr::NetworkManagement::Snmp::SNMP_ERROR*, error_index : Int32*, varbindlist : LibC::IntPtrT*) : UInt32
     {% if !flag?(:docs) %}
-    C.SnmpGetPduData(pdu, pdu_type, request_id, error_status, error_index, varbindlist)
+    Win32cr::LibCBridge.call C.SnmpGetPduData(pdu, pdu_type, request_id, error_status, error_index, varbindlist), "wsnmp32.dll"
     {% end %}
   end
 
   def snmpSetPduData(pdu : LibC::IntPtrT, pdu_type : Int32*, request_id : Int32*, non_repeaters : Int32*, max_repetitions : Int32*, varbindlist : LibC::IntPtrT*) : UInt32
     {% if !flag?(:docs) %}
-    C.SnmpSetPduData(pdu, pdu_type, request_id, non_repeaters, max_repetitions, varbindlist)
+    Win32cr::LibCBridge.call C.SnmpSetPduData(pdu, pdu_type, request_id, non_repeaters, max_repetitions, varbindlist), "wsnmp32.dll"
     {% end %}
   end
 
   def snmpDuplicatePdu(session : LibC::IntPtrT, pdu : LibC::IntPtrT) : LibC::IntPtrT
     {% if !flag?(:docs) %}
-    C.SnmpDuplicatePdu(session, pdu)
+    Win32cr::LibCBridge.call C.SnmpDuplicatePdu(session, pdu), "wsnmp32.dll"
     {% end %}
   end
 
   def snmpFreePdu(pdu : LibC::IntPtrT) : UInt32
     {% if !flag?(:docs) %}
-    C.SnmpFreePdu(pdu)
+    Win32cr::LibCBridge.call C.SnmpFreePdu(pdu), "wsnmp32.dll"
     {% end %}
   end
 
   def snmpCreateVbl(session : LibC::IntPtrT, name : Win32cr::NetworkManagement::Snmp::Smioid*, value : Win32cr::NetworkManagement::Snmp::Smivalue*) : LibC::IntPtrT
     {% if !flag?(:docs) %}
-    C.SnmpCreateVbl(session, name, value)
+    Win32cr::LibCBridge.call C.SnmpCreateVbl(session, name, value), "wsnmp32.dll"
     {% end %}
   end
 
   def snmpDuplicateVbl(session : LibC::IntPtrT, vbl : LibC::IntPtrT) : LibC::IntPtrT
     {% if !flag?(:docs) %}
-    C.SnmpDuplicateVbl(session, vbl)
+    Win32cr::LibCBridge.call C.SnmpDuplicateVbl(session, vbl), "wsnmp32.dll"
     {% end %}
   end
 
   def snmpFreeVbl(vbl : LibC::IntPtrT) : UInt32
     {% if !flag?(:docs) %}
-    C.SnmpFreeVbl(vbl)
+    Win32cr::LibCBridge.call C.SnmpFreeVbl(vbl), "wsnmp32.dll"
     {% end %}
   end
 
   def snmpCountVbl(vbl : LibC::IntPtrT) : UInt32
     {% if !flag?(:docs) %}
-    C.SnmpCountVbl(vbl)
+    Win32cr::LibCBridge.call C.SnmpCountVbl(vbl), "wsnmp32.dll"
     {% end %}
   end
 
   def snmpGetVb(vbl : LibC::IntPtrT, index : UInt32, name : Win32cr::NetworkManagement::Snmp::Smioid*, value : Win32cr::NetworkManagement::Snmp::Smivalue*) : UInt32
     {% if !flag?(:docs) %}
-    C.SnmpGetVb(vbl, index, name, value)
+    Win32cr::LibCBridge.call C.SnmpGetVb(vbl, index, name, value), "wsnmp32.dll"
     {% end %}
   end
 
   def snmpSetVb(vbl : LibC::IntPtrT, index : UInt32, name : Win32cr::NetworkManagement::Snmp::Smioid*, value : Win32cr::NetworkManagement::Snmp::Smivalue*) : UInt32
     {% if !flag?(:docs) %}
-    C.SnmpSetVb(vbl, index, name, value)
+    Win32cr::LibCBridge.call C.SnmpSetVb(vbl, index, name, value), "wsnmp32.dll"
     {% end %}
   end
 
   def snmpDeleteVb(vbl : LibC::IntPtrT, index : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.SnmpDeleteVb(vbl, index)
+    Win32cr::LibCBridge.call C.SnmpDeleteVb(vbl, index), "wsnmp32.dll"
     {% end %}
   end
 
   def snmpGetLastError(session : LibC::IntPtrT) : UInt32
     {% if !flag?(:docs) %}
-    C.SnmpGetLastError(session)
+    Win32cr::LibCBridge.call C.SnmpGetLastError(session), "wsnmp32.dll"
     {% end %}
   end
 
   def snmpStrToOid(string : Win32cr::Foundation::PSTR, dstOID : Win32cr::NetworkManagement::Snmp::Smioid*) : UInt32
     {% if !flag?(:docs) %}
-    C.SnmpStrToOid(string, dstOID)
+    Win32cr::LibCBridge.call C.SnmpStrToOid(string, dstOID), "wsnmp32.dll"
     {% end %}
   end
 
   def snmpOidToStr(srcOID : Win32cr::NetworkManagement::Snmp::Smioid*, size : UInt32, string : Win32cr::Foundation::PSTR) : UInt32
     {% if !flag?(:docs) %}
-    C.SnmpOidToStr(srcOID, size, string)
+    Win32cr::LibCBridge.call C.SnmpOidToStr(srcOID, size, string), "wsnmp32.dll"
     {% end %}
   end
 
   def snmpOidCopy(srcOID : Win32cr::NetworkManagement::Snmp::Smioid*, dstOID : Win32cr::NetworkManagement::Snmp::Smioid*) : UInt32
     {% if !flag?(:docs) %}
-    C.SnmpOidCopy(srcOID, dstOID)
+    Win32cr::LibCBridge.call C.SnmpOidCopy(srcOID, dstOID), "wsnmp32.dll"
     {% end %}
   end
 
   def snmpOidCompare(xOID : Win32cr::NetworkManagement::Snmp::Smioid*, yOID : Win32cr::NetworkManagement::Snmp::Smioid*, maxlen : UInt32, result : Int32*) : UInt32
     {% if !flag?(:docs) %}
-    C.SnmpOidCompare(xOID, yOID, maxlen, result)
+    Win32cr::LibCBridge.call C.SnmpOidCompare(xOID, yOID, maxlen, result), "wsnmp32.dll"
     {% end %}
   end
 
   def snmpEncodeMsg(session : LibC::IntPtrT, srcEntity : LibC::IntPtrT, dstEntity : LibC::IntPtrT, context : LibC::IntPtrT, pdu : LibC::IntPtrT, msgBufDesc : Win32cr::NetworkManagement::Snmp::Smioctets*) : UInt32
     {% if !flag?(:docs) %}
-    C.SnmpEncodeMsg(session, srcEntity, dstEntity, context, pdu, msgBufDesc)
+    Win32cr::LibCBridge.call C.SnmpEncodeMsg(session, srcEntity, dstEntity, context, pdu, msgBufDesc), "wsnmp32.dll"
     {% end %}
   end
 
   def snmpDecodeMsg(session : LibC::IntPtrT, srcEntity : LibC::IntPtrT*, dstEntity : LibC::IntPtrT*, context : LibC::IntPtrT*, pdu : LibC::IntPtrT*, msgBufDesc : Win32cr::NetworkManagement::Snmp::Smioctets*) : UInt32
     {% if !flag?(:docs) %}
-    C.SnmpDecodeMsg(session, srcEntity, dstEntity, context, pdu, msgBufDesc)
+    Win32cr::LibCBridge.call C.SnmpDecodeMsg(session, srcEntity, dstEntity, context, pdu, msgBufDesc), "wsnmp32.dll"
     {% end %}
   end
 
   def snmpFreeDescriptor(syntax : UInt32, descriptor : Win32cr::NetworkManagement::Snmp::Smioctets*) : UInt32
     {% if !flag?(:docs) %}
-    C.SnmpFreeDescriptor(syntax, descriptor)
+    Win32cr::LibCBridge.call C.SnmpFreeDescriptor(syntax, descriptor), "wsnmp32.dll"
     {% end %}
   end
 
