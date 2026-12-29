@@ -13,8 +13,17 @@ on:
     types: [opened, synchronize, reopened, ready_for_review]
 
 jobs:
-  build-x64:
-    runs-on: windows-latest
+  build:
+    name: build-${{ matrix.arch }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: windows-latest
+            arch: x86_64
+          - os: windows-11-arm
+            arch: aarch64
+    runs-on: ${{ matrix.os }}
 
     steps:
       - uses: actions/checkout@v4
@@ -23,22 +32,38 @@ jobs:
         uses: crystal-lang/install-crystal@v1
         with:
           crystal: 1.22.3
+          arch: ${{ matrix.arch }}
 
+      # An x64 compiler would also run on ARM64, emulated, and test x64 again.
+      - name: Check that Crystal targets ${{ matrix.arch }}
+        shell: pwsh
+        run: |
+          crystal version
+          if (-not (crystal version | Select-String '^Default target: ${{ matrix.arch }}-')) {
+            throw "This Crystal does not build for ${{ matrix.arch }}"
+          }
+
+      # The bindings are the same files for every architecture and both ways of
+      # calling functions, so generating and comparing them once is enough.
       - name: Install dependencies
+        if: ${{ matrix.arch == 'x86_64' }}
         run: shards install --skip-postinstall
 
       # Builds winmd from lib/winmd, fetches the pinned Windows.Win32.winmd and
       # regenerates src/win32cr with the override files in this repo.
       - name: Generate bindings
+        if: ${{ matrix.arch == 'x86_64' }}
         shell: pwsh
         run: ./build.ps1
 
       - name: WinMD version
+        if: ${{ matrix.arch == 'x86_64' }}
         run: bin\winmd.exe --version
 
       # The committed bindings must be exactly what build.ps1 produces for the
       # pinned metadata; regenerate with the "Update Windows metadata" workflow.
       - name: Check committed bindings are up to date
+        if: ${{ matrix.arch == 'x86_64' }}
         shell: pwsh
         run: |
           $changed = git status --porcelain src
@@ -50,8 +75,13 @@ jobs:
           Write-Host "Regenerated bindings match the committed ones."
 
       - name: Check the import libraries
+        if: ${{ matrix.arch == 'x86_64' }}
         shell: pwsh
         run: ./scripts/check_libraries.ps1
+
+      - name: Type-check all bindings
+        shell: pwsh
+        run: ./scripts/check_bindings.ps1
 
       - name: Run tests
         run: crystal spec --error-trace
@@ -61,38 +91,7 @@ jobs:
         with:
           limit-access-to-actor: true
         timeout-minutes: 15
-        if: ${{ failure() }}
-
-  # The bindings are the same files for every architecture and both ways of
-  # calling functions, and the job above checks that they are up to date, so the
-  # other jobs only compile and run them.
-  build-arm64:
-    runs-on: windows-11-arm
-
-    steps:
-      - uses: actions/checkout@v4
-
-      - name: Install Crystal
-        uses: crystal-lang/install-crystal@v1
-        with:
-          crystal: 1.22.3
-          arch: aarch64
-
-      # An x64 compiler would also run here, emulated, and test x64 again.
-      - name: Check that Crystal targets ARM64
-        shell: pwsh
-        run: |
-          crystal version
-          if (-not (crystal version | Select-String '^Default target: aarch64-')) {
-            throw "This Crystal does not build for ARM64"
-          }
-
-      - name: Type-check all bindings
-        shell: pwsh
-        run: ./scripts/check_bindings.ps1
-
-      - name: Run tests
-        run: crystal spec --error-trace
+        if: ${{ failure() && matrix.arch == 'x86_64' }}
 
   # Links the import libraries instead of loading functions at runtime.
   link:

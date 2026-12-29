@@ -6,8 +6,17 @@ on:
     - cron: "0 0 * * *"
 
 jobs:
-  build-x64:
-    runs-on: windows-latest
+  build:
+    name: build-${{ matrix.arch }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: windows-latest
+            arch: x86_64
+          - os: windows-11-arm
+            arch: aarch64
+    runs-on: ${{ matrix.os }}
 
     steps:
       - uses: actions/checkout@v4
@@ -16,48 +25,31 @@ jobs:
         uses: crystal-lang/install-crystal@v1
         with:
           crystal: latest
+          arch: ${{ matrix.arch }}
 
-      - name: Crystal version
-        run: crystal version
+      # An x64 compiler would also run on ARM64, emulated, and test x64 again.
+      - name: Check that Crystal targets ${{ matrix.arch }}
+        shell: pwsh
+        run: |
+          crystal version
+          if (-not (crystal version | Select-String '^Default target: ${{ matrix.arch }}-')) {
+            throw "This Crystal does not build for ${{ matrix.arch }}"
+          }
 
+      # The bindings are the same files for every architecture, so generating them
+      # once is enough. The other jobs use the committed ones, as programs do.
       - name: Install dependencies
+        if: ${{ matrix.arch == 'x86_64' }}
         run: shards install --skip-postinstall
 
       - name: Generate bindings
+        if: ${{ matrix.arch == 'x86_64' }}
         shell: pwsh
         run: ./build.ps1
 
       - name: WinMD version
+        if: ${{ matrix.arch == 'x86_64' }}
         run: bin\winmd.exe --version
-
-      - name: Type-check all bindings
-        shell: pwsh
-        run: ./scripts/check_bindings.ps1
-
-      - name: Run tests
-        run: crystal spec --error-trace
-
-  # The other jobs use the committed bindings, as programs do.
-  build-arm64:
-    runs-on: windows-11-arm
-
-    steps:
-      - uses: actions/checkout@v4
-
-      - name: Install latest Crystal
-        uses: crystal-lang/install-crystal@v1
-        with:
-          crystal: latest
-          arch: aarch64
-
-      # An x64 compiler would also run here, emulated, and test x64 again.
-      - name: Check that Crystal targets ARM64
-        shell: pwsh
-        run: |
-          crystal version
-          if (-not (crystal version | Select-String '^Default target: aarch64-')) {
-            throw "This Crystal does not build for ARM64"
-          }
 
       - name: Type-check all bindings
         shell: pwsh
