@@ -11,6 +11,14 @@ on:
       - master
       - 'development/**'
     types: [opened, synchronize, reopened, ready_for_review]
+  # release_template.yml runs these checks on the commit that it releases.
+  workflow_call:
+    inputs:
+      ref:
+        description: "Commit to check; empty for the one that started the run"
+        required: false
+        type: string
+        default: ""
 
 # An update of a pull request cancels the run of the previous version. Other runs
 # are in a group of their own, so that every commit on master is tested.
@@ -33,6 +41,8 @@ jobs:
 
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.ref }}
 
       - name: Install Crystal
         uses: crystal-lang/install-crystal@v1
@@ -92,12 +102,24 @@ jobs:
       - name: Run tests
         run: crystal spec --error-trace
 
+      - name: Compile examples
+        shell: pwsh
+        run: |
+          $failed = 0
+          foreach ($file in @("examples/com/file_open_dialog.cr", "examples/com/malloc.cr", "examples/messagebox/messagebox.cr", "examples/pipes.cr", "examples/textbox.cr")) {
+            Write-Host "== $file"
+            crystal build --no-codegen $file
+            if ($LASTEXITCODE -ne 0) { $failed++ }
+          }
+          if ($failed -gt 0) { throw "$failed example(s) no longer compile" }
+
       - name: Setup tmate session
         uses: mxschmitt/action-tmate@v3
         with:
           limit-access-to-actor: true
         timeout-minutes: 15
-        if: ${{ failure() && matrix.arch == 'x86_64' }}
+        # Not for a release, which would wait for it.
+        if: ${{ failure() && matrix.arch == 'x86_64' && !inputs.ref }}
 
   # Links the import libraries instead of loading functions at runtime.
   link:
@@ -116,6 +138,8 @@ jobs:
 
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.ref }}
 
       - name: Install Crystal
         uses: crystal-lang/install-crystal@v1
