@@ -37,10 +37,46 @@ jobs:
       - name: Run tests
         run: crystal spec --error-trace
 
-  # Links the import libraries instead of loading functions at runtime. Uses the
-  # committed bindings, as programs do.
+  # The other jobs use the committed bindings, as programs do.
+  arm64:
+    runs-on: windows-11-arm
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install latest Crystal
+        uses: crystal-lang/install-crystal@v1
+        with:
+          crystal: latest
+          arch: aarch64
+
+      # An x64 compiler would also run here, emulated, and test x64 again.
+      - name: Check that Crystal targets ARM64
+        shell: pwsh
+        run: |
+          crystal version
+          if (-not (crystal version | Select-String '^Default target: aarch64-')) {
+            throw "This Crystal does not build for ARM64"
+          }
+
+      - name: Type-check all bindings
+        shell: pwsh
+        run: ./scripts/check_bindings.ps1
+
+      - name: Run tests
+        run: crystal spec --error-trace
+
+  # Links the import libraries instead of loading functions at runtime.
   link:
-    runs-on: windows-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: windows-latest
+            arch: x86_64
+          - os: windows-11-arm
+            arch: aarch64
+    runs-on: ${{ matrix.os }}
     env:
       # Added to every crystal command, also those that the specs run.
       CRYSTAL_OPTS: -Dwin32cr_link
@@ -52,9 +88,15 @@ jobs:
         uses: crystal-lang/install-crystal@v1
         with:
           crystal: latest
+          arch: ${{ matrix.arch }}
 
-      - name: Crystal version
-        run: crystal version
+      - name: Check that Crystal targets ${{ matrix.arch }}
+        shell: pwsh
+        run: |
+          crystal version
+          if (-not (crystal version | Select-String '^Default target: ${{ matrix.arch }}-')) {
+            throw "This Crystal does not build for ${{ matrix.arch }}"
+          }
 
       - name: Type-check all bindings
         shell: pwsh
