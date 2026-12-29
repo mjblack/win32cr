@@ -111,11 +111,12 @@ It releases what is on `master`, with the metadata version pinned in
 `winmd.version`. Do not change the version in `shard.yml` yourself.
 
 Both this workflow and **Update Windows metadata** use
-`.github/workflows/release_template.yml`. It regenerates the bindings, checks the
-import libraries, runs the specs and example builds, bumps `shard.yml`, commits to
-`master`, tags and publishes a release. The notes summarize the added and removed
-symbols and list the pull requests since the previous release. With the dry-run
-option it stops before the commit, and the summary of the run shows the notes.
+`.github/workflows/release_template.yml`. It bumps `shard.yml` in a commit on a
+temporary branch and runs the CI workflow on it. If that passes, it moves the
+commit to `master`, tags it and publishes a release. New checks only have to be
+added to `crystal.yml`. The notes summarize the added and removed symbols and list
+the pull requests since the previous release. With the dry-run option it stops
+after the checks, and the summary of the run shows the notes.
 
 The workflows push with the `RELEASE_TOKEN` secret (a repository admin's
 fine-grained token with contents write access) so the commit passes the branch
