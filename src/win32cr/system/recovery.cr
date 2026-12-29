@@ -1,5 +1,6 @@
 require "./../foundation.cr"
 require "./windows_programming.cr"
+require "./../libc_bridge.cr"
 
 module Win32cr::System::Recovery
   extend self
@@ -14,49 +15,49 @@ module Win32cr::System::Recovery
 
   def registerApplicationRecoveryCallback(pRecoveyCallback : Win32cr::System::WindowsProgramming::APPLICATION_RECOVERY_CALLBACK, pvParameter : Void*, dwPingInterval : UInt32, dwFlags : UInt32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.RegisterApplicationRecoveryCallback(pRecoveyCallback, pvParameter, dwPingInterval, dwFlags)
+    Win32cr::LibCBridge.call C.RegisterApplicationRecoveryCallback(pRecoveyCallback, pvParameter, dwPingInterval, dwFlags), "kernel32.dll"
     {% end %}
   end
 
   def unregisterApplicationRecoveryCallback : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.UnregisterApplicationRecoveryCallback
+    Win32cr::LibCBridge.call C.UnregisterApplicationRecoveryCallback, "kernel32.dll"
     {% end %}
   end
 
   def registerApplicationRestart(pwzCommandline : Win32cr::Foundation::PWSTR, dwFlags : Win32cr::System::Recovery::REGISTER_APPLICATION_RESTART_FLAGS) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.RegisterApplicationRestart(pwzCommandline, dwFlags)
+    Win32cr::LibCBridge.call C.RegisterApplicationRestart(pwzCommandline, dwFlags), "kernel32.dll"
     {% end %}
   end
 
   def unregisterApplicationRestart : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.UnregisterApplicationRestart
+    Win32cr::LibCBridge.call C.UnregisterApplicationRestart, "kernel32.dll"
     {% end %}
   end
 
   def getApplicationRecoveryCallback(hProcess : Win32cr::Foundation::HANDLE, pRecoveryCallback : Win32cr::System::WindowsProgramming::APPLICATION_RECOVERY_CALLBACK*, ppvParameter : Void**, pdwPingInterval : UInt32*, pdwFlags : UInt32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.GetApplicationRecoveryCallback(hProcess, pRecoveryCallback, ppvParameter, pdwPingInterval, pdwFlags)
+    Win32cr::LibCBridge.call C.GetApplicationRecoveryCallback(hProcess, pRecoveryCallback, ppvParameter, pdwPingInterval, pdwFlags), "kernel32.dll"
     {% end %}
   end
 
   def getApplicationRestartSettings(hProcess : Win32cr::Foundation::HANDLE, pwzCommandline : Win32cr::Foundation::PWSTR, pcchSize : UInt32*, pdwFlags : UInt32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.GetApplicationRestartSettings(hProcess, pwzCommandline, pcchSize, pdwFlags)
+    Win32cr::LibCBridge.call C.GetApplicationRestartSettings(hProcess, pwzCommandline, pcchSize, pdwFlags), "kernel32.dll"
     {% end %}
   end
 
   def applicationRecoveryInProgress(pbCancelled : Win32cr::Foundation::BOOL*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.ApplicationRecoveryInProgress(pbCancelled)
+    Win32cr::LibCBridge.call C.ApplicationRecoveryInProgress(pbCancelled), "kernel32.dll"
     {% end %}
   end
 
   def applicationRecoveryFinished(bSuccess : Win32cr::Foundation::BOOL) : Void
     {% if !flag?(:docs) %}
-    C.ApplicationRecoveryFinished(bSuccess)
+    Win32cr::LibCBridge.call C.ApplicationRecoveryFinished(bSuccess), "kernel32.dll"
     {% end %}
   end
 

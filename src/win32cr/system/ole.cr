@@ -8,6 +8,7 @@ require "./com/structured_storage.cr"
 require "./../ui/controls/dialogs.cr"
 require "./../ui/controls.cr"
 require "./memory.cr"
+require "./../libc_bridge.cr"
 
 module Win32cr::System::Ole
   extend self
@@ -7130,2689 +7131,2693 @@ module Win32cr::System::Ole
 
   def safeArrayAllocDescriptor(cDims : UInt32, ppsaOut : Win32cr::System::Com::SAFEARRAY**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.SafeArrayAllocDescriptor(cDims, ppsaOut)
+    Win32cr::LibCBridge.call C.SafeArrayAllocDescriptor(cDims, ppsaOut), "oleaut32.dll"
     {% end %}
   end
 
   def safeArrayAllocDescriptorEx(vt : Win32cr::System::Variant::VARENUM, cDims : UInt32, ppsaOut : Win32cr::System::Com::SAFEARRAY**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.SafeArrayAllocDescriptorEx(vt, cDims, ppsaOut)
+    Win32cr::LibCBridge.call C.SafeArrayAllocDescriptorEx(vt, cDims, ppsaOut), "oleaut32.dll"
     {% end %}
   end
 
   def safeArrayAllocData(psa : Win32cr::System::Com::SAFEARRAY*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.SafeArrayAllocData(psa)
+    Win32cr::LibCBridge.call C.SafeArrayAllocData(psa), "oleaut32.dll"
     {% end %}
   end
 
   def safeArrayCreate(vt : Win32cr::System::Variant::VARENUM, cDims : UInt32, rgsabound : Win32cr::System::Com::SAFEARRAYBOUND*) : Win32cr::System::Com::SAFEARRAY*
     {% if !flag?(:docs) %}
-    C.SafeArrayCreate(vt, cDims, rgsabound)
+    Win32cr::LibCBridge.call C.SafeArrayCreate(vt, cDims, rgsabound), "oleaut32.dll"
     {% end %}
   end
 
   def safeArrayCreateEx(vt : Win32cr::System::Variant::VARENUM, cDims : UInt32, rgsabound : Win32cr::System::Com::SAFEARRAYBOUND*, pvExtra : Void*) : Win32cr::System::Com::SAFEARRAY*
     {% if !flag?(:docs) %}
-    C.SafeArrayCreateEx(vt, cDims, rgsabound, pvExtra)
+    Win32cr::LibCBridge.call C.SafeArrayCreateEx(vt, cDims, rgsabound, pvExtra), "oleaut32.dll"
     {% end %}
   end
 
   def safeArrayCopyData(psaSource : Win32cr::System::Com::SAFEARRAY*, psaTarget : Win32cr::System::Com::SAFEARRAY*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.SafeArrayCopyData(psaSource, psaTarget)
+    Win32cr::LibCBridge.call C.SafeArrayCopyData(psaSource, psaTarget), "oleaut32.dll"
     {% end %}
   end
 
   def safeArrayReleaseDescriptor(psa : Win32cr::System::Com::SAFEARRAY*) : Void
     {% if !flag?(:docs) %}
-    C.SafeArrayReleaseDescriptor(psa)
+    Win32cr::LibCBridge.call C.SafeArrayReleaseDescriptor(psa), "oleaut32.dll"
     {% end %}
   end
 
   def safeArrayDestroyDescriptor(psa : Win32cr::System::Com::SAFEARRAY*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.SafeArrayDestroyDescriptor(psa)
+    Win32cr::LibCBridge.call C.SafeArrayDestroyDescriptor(psa), "oleaut32.dll"
     {% end %}
   end
 
   def safeArrayReleaseData(pData : Void*) : Void
     {% if !flag?(:docs) %}
-    C.SafeArrayReleaseData(pData)
+    Win32cr::LibCBridge.call C.SafeArrayReleaseData(pData), "oleaut32.dll"
     {% end %}
   end
 
   def safeArrayDestroyData(psa : Win32cr::System::Com::SAFEARRAY*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.SafeArrayDestroyData(psa)
+    Win32cr::LibCBridge.call C.SafeArrayDestroyData(psa), "oleaut32.dll"
     {% end %}
   end
 
   def safeArrayAddRef(psa : Win32cr::System::Com::SAFEARRAY*, ppDataToRelease : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.SafeArrayAddRef(psa, ppDataToRelease)
+    Win32cr::LibCBridge.call C.SafeArrayAddRef(psa, ppDataToRelease), "oleaut32.dll"
     {% end %}
   end
 
   def safeArrayDestroy(psa : Win32cr::System::Com::SAFEARRAY*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.SafeArrayDestroy(psa)
+    Win32cr::LibCBridge.call C.SafeArrayDestroy(psa), "oleaut32.dll"
     {% end %}
   end
 
   def safeArrayRedim(psa : Win32cr::System::Com::SAFEARRAY*, psaboundNew : Win32cr::System::Com::SAFEARRAYBOUND*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.SafeArrayRedim(psa, psaboundNew)
+    Win32cr::LibCBridge.call C.SafeArrayRedim(psa, psaboundNew), "oleaut32.dll"
     {% end %}
   end
 
   def safeArrayGetDim(psa : Win32cr::System::Com::SAFEARRAY*) : UInt32
     {% if !flag?(:docs) %}
-    C.SafeArrayGetDim(psa)
+    Win32cr::LibCBridge.call C.SafeArrayGetDim(psa), "oleaut32.dll"
     {% end %}
   end
 
   def safeArrayGetElemsize(psa : Win32cr::System::Com::SAFEARRAY*) : UInt32
     {% if !flag?(:docs) %}
-    C.SafeArrayGetElemsize(psa)
+    Win32cr::LibCBridge.call C.SafeArrayGetElemsize(psa), "oleaut32.dll"
     {% end %}
   end
 
   def safeArrayGetUBound(psa : Win32cr::System::Com::SAFEARRAY*, nDim : UInt32, plUbound : Int32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.SafeArrayGetUBound(psa, nDim, plUbound)
+    Win32cr::LibCBridge.call C.SafeArrayGetUBound(psa, nDim, plUbound), "oleaut32.dll"
     {% end %}
   end
 
   def safeArrayGetLBound(psa : Win32cr::System::Com::SAFEARRAY*, nDim : UInt32, plLbound : Int32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.SafeArrayGetLBound(psa, nDim, plLbound)
+    Win32cr::LibCBridge.call C.SafeArrayGetLBound(psa, nDim, plLbound), "oleaut32.dll"
     {% end %}
   end
 
   def safeArrayLock(psa : Win32cr::System::Com::SAFEARRAY*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.SafeArrayLock(psa)
+    Win32cr::LibCBridge.call C.SafeArrayLock(psa), "oleaut32.dll"
     {% end %}
   end
 
   def safeArrayUnlock(psa : Win32cr::System::Com::SAFEARRAY*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.SafeArrayUnlock(psa)
+    Win32cr::LibCBridge.call C.SafeArrayUnlock(psa), "oleaut32.dll"
     {% end %}
   end
 
   def safeArrayAccessData(psa : Win32cr::System::Com::SAFEARRAY*, ppvData : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.SafeArrayAccessData(psa, ppvData)
+    Win32cr::LibCBridge.call C.SafeArrayAccessData(psa, ppvData), "oleaut32.dll"
     {% end %}
   end
 
   def safeArrayUnaccessData(psa : Win32cr::System::Com::SAFEARRAY*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.SafeArrayUnaccessData(psa)
+    Win32cr::LibCBridge.call C.SafeArrayUnaccessData(psa), "oleaut32.dll"
     {% end %}
   end
 
   def safeArrayGetElement(psa : Win32cr::System::Com::SAFEARRAY*, rgIndices : Int32*, pv : Void*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.SafeArrayGetElement(psa, rgIndices, pv)
+    Win32cr::LibCBridge.call C.SafeArrayGetElement(psa, rgIndices, pv), "oleaut32.dll"
     {% end %}
   end
 
   def safeArrayPutElement(psa : Win32cr::System::Com::SAFEARRAY*, rgIndices : Int32*, pv : Void*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.SafeArrayPutElement(psa, rgIndices, pv)
+    Win32cr::LibCBridge.call C.SafeArrayPutElement(psa, rgIndices, pv), "oleaut32.dll"
     {% end %}
   end
 
   def safeArrayCopy(psa : Win32cr::System::Com::SAFEARRAY*, ppsaOut : Win32cr::System::Com::SAFEARRAY**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.SafeArrayCopy(psa, ppsaOut)
+    Win32cr::LibCBridge.call C.SafeArrayCopy(psa, ppsaOut), "oleaut32.dll"
     {% end %}
   end
 
   def safeArrayPtrOfIndex(psa : Win32cr::System::Com::SAFEARRAY*, rgIndices : Int32*, ppvData : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.SafeArrayPtrOfIndex(psa, rgIndices, ppvData)
+    Win32cr::LibCBridge.call C.SafeArrayPtrOfIndex(psa, rgIndices, ppvData), "oleaut32.dll"
     {% end %}
   end
 
   def safeArraySetRecordInfo(psa : Win32cr::System::Com::SAFEARRAY*, prinfo : Void*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.SafeArraySetRecordInfo(psa, prinfo)
+    Win32cr::LibCBridge.call C.SafeArraySetRecordInfo(psa, prinfo), "oleaut32.dll"
     {% end %}
   end
 
   def safeArrayGetRecordInfo(psa : Win32cr::System::Com::SAFEARRAY*, prinfo : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.SafeArrayGetRecordInfo(psa, prinfo)
+    Win32cr::LibCBridge.call C.SafeArrayGetRecordInfo(psa, prinfo), "oleaut32.dll"
     {% end %}
   end
 
   def safeArraySetIID(psa : Win32cr::System::Com::SAFEARRAY*, guid : LibC::GUID*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.SafeArraySetIID(psa, guid)
+    Win32cr::LibCBridge.call C.SafeArraySetIID(psa, guid), "oleaut32.dll"
     {% end %}
   end
 
   def safeArrayGetIID(psa : Win32cr::System::Com::SAFEARRAY*, pguid : LibC::GUID*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.SafeArrayGetIID(psa, pguid)
+    Win32cr::LibCBridge.call C.SafeArrayGetIID(psa, pguid), "oleaut32.dll"
     {% end %}
   end
 
   def safeArrayGetVartype(psa : Win32cr::System::Com::SAFEARRAY*, pvt : Win32cr::System::Variant::VARENUM*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.SafeArrayGetVartype(psa, pvt)
+    Win32cr::LibCBridge.call C.SafeArrayGetVartype(psa, pvt), "oleaut32.dll"
     {% end %}
   end
 
   def safeArrayCreateVector(vt : Win32cr::System::Variant::VARENUM, lLbound : Int32, cElements : UInt32) : Win32cr::System::Com::SAFEARRAY*
     {% if !flag?(:docs) %}
-    C.SafeArrayCreateVector(vt, lLbound, cElements)
+    Win32cr::LibCBridge.call C.SafeArrayCreateVector(vt, lLbound, cElements), "oleaut32.dll"
     {% end %}
   end
 
   def safeArrayCreateVectorEx(vt : Win32cr::System::Variant::VARENUM, lLbound : Int32, cElements : UInt32, pvExtra : Void*) : Win32cr::System::Com::SAFEARRAY*
     {% if !flag?(:docs) %}
-    C.SafeArrayCreateVectorEx(vt, lLbound, cElements, pvExtra)
+    Win32cr::LibCBridge.call C.SafeArrayCreateVectorEx(vt, lLbound, cElements, pvExtra), "oleaut32.dll"
     {% end %}
   end
 
   def vectorFromBstr(bstr : Win32cr::Foundation::BSTR, ppsa : Win32cr::System::Com::SAFEARRAY**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.VectorFromBstr(bstr, ppsa)
+    Win32cr::LibCBridge.call C.VectorFromBstr(bstr, ppsa), "oleaut32.dll"
     {% end %}
   end
 
   def bstrFromVector(psa : Win32cr::System::Com::SAFEARRAY*, pbstr : Win32cr::Foundation::BSTR*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.BstrFromVector(psa, pbstr)
+    Win32cr::LibCBridge.call C.BstrFromVector(psa, pbstr), "oleaut32.dll"
     {% end %}
   end
 
   def varUI1FromI2(sIn : Int16, pbOut : UInt8*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.VarUI1FromI2(sIn, pbOut)
+    Win32cr::LibCBridge.call C.VarUI1FromI2(sIn, pbOut), "oleaut32.dll"
     {% end %}
   end
 
   def varUI1FromI4(lIn : Int32, pbOut : UInt8*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.VarUI1FromI4(lIn, pbOut)
+    Win32cr::LibCBridge.call C.VarUI1FromI4(lIn, pbOut), "oleaut32.dll"
     {% end %}
   end
 
   def varUI1FromI8(i64In : Int64, pbOut : UInt8*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.VarUI1FromI8(i64In, pbOut)
+    Win32cr::LibCBridge.call C.VarUI1FromI8(i64In, pbOut), "oleaut32.dll"
     {% end %}
   end
 
   def varUI1FromR4(fltIn : Float32, pbOut : UInt8*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.VarUI1FromR4(fltIn, pbOut)
+    Win32cr::LibCBridge.call C.VarUI1FromR4(fltIn, pbOut), "oleaut32.dll"
     {% end %}
   end
 
   def varUI1FromR8(dblIn : Float64, pbOut : UInt8*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.VarUI1FromR8(dblIn, pbOut)
+    Win32cr::LibCBridge.call C.VarUI1FromR8(dblIn, pbOut), "oleaut32.dll"
     {% end %}
   end
 
   def varUI1FromCy(cyIn : Win32cr::System::Com::CY, pbOut : UInt8*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.VarUI1FromCy(cyIn, pbOut)
+    Win32cr::LibCBridge.call C.VarUI1FromCy(cyIn, pbOut), "oleaut32.dll"
     {% end %}
   end
 
   def varUI1FromDate(dateIn : Float64, pbOut : UInt8*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.VarUI1FromDate(dateIn, pbOut)
+    Win32cr::LibCBridge.call C.VarUI1FromDate(dateIn, pbOut), "oleaut32.dll"
     {% end %}
   end
 
   def varUI1FromStr(strIn : Win32cr::Foundation::PWSTR, lcid : UInt32, dwFlags : UInt32, pbOut : UInt8*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.VarUI1FromStr(strIn, lcid, dwFlags, pbOut)
+    Win32cr::LibCBridge.call C.VarUI1FromStr(strIn, lcid, dwFlags, pbOut), "oleaut32.dll"
     {% end %}
   end
 
   def varUI1FromDisp(pdispIn : Void*, lcid : UInt32, pbOut : UInt8*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.VarUI1FromDisp(pdispIn, lcid, pbOut)
+    Win32cr::LibCBridge.call C.VarUI1FromDisp(pdispIn, lcid, pbOut), "oleaut32.dll"
     {% end %}
   end
 
   def varUI1FromBool(boolIn : Win32cr::Foundation::VARIANT_BOOL, pbOut : UInt8*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.VarUI1FromBool(boolIn, pbOut)
+    Win32cr::LibCBridge.call C.VarUI1FromBool(boolIn, pbOut), "oleaut32.dll"
     {% end %}
   end
 
   def varUI1FromI1(cIn : Win32cr::Foundation::CHAR, pbOut : UInt8*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.VarUI1FromI1(cIn, pbOut)
+    Win32cr::LibCBridge.call C.VarUI1FromI1(cIn, pbOut), "oleaut32.dll"
     {% end %}
   end
 
   def varUI1FromUI2(uiIn : UInt16, pbOut : UInt8*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.VarUI1FromUI2(uiIn, pbOut)
+    Win32cr::LibCBridge.call C.VarUI1FromUI2(uiIn, pbOut), "oleaut32.dll"
     {% end %}
   end
 
   def varUI1FromUI4(ulIn : UInt32, pbOut : UInt8*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.VarUI1FromUI4(ulIn, pbOut)
+    Win32cr::LibCBridge.call C.VarUI1FromUI4(ulIn, pbOut), "oleaut32.dll"
     {% end %}
   end
 
   def varUI1FromUI8(ui64In : UInt64, pbOut : UInt8*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.VarUI1FromUI8(ui64In, pbOut)
+    Win32cr::LibCBridge.call C.VarUI1FromUI8(ui64In, pbOut), "oleaut32.dll"
     {% end %}
   end
 
   def varUI1FromDec(pdecIn : Win32cr::Foundation::DECIMAL*, pbOut : UInt8*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.VarUI1FromDec(pdecIn, pbOut)
+    Win32cr::LibCBridge.call C.VarUI1FromDec(pdecIn, pbOut), "oleaut32.dll"
     {% end %}
   end
 
   def varI2FromUI1(bIn : UInt8, psOut : Int16*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.VarI2FromUI1(bIn, psOut)
+    Win32cr::LibCBridge.call C.VarI2FromUI1(bIn, psOut), "oleaut32.dll"
     {% end %}
   end
 
   def varI2FromI4(lIn : Int32, psOut : Int16*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.VarI2FromI4(lIn, psOut)
+    Win32cr::LibCBridge.call C.VarI2FromI4(lIn, psOut), "oleaut32.dll"
     {% end %}
   end
 
   def varI2FromI8(i64In : Int64, psOut : Int16*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.VarI2FromI8(i64In, psOut)
+    Win32cr::LibCBridge.call C.VarI2FromI8(i64In, psOut), "oleaut32.dll"
     {% end %}
   end
 
   def varI2FromR4(fltIn : Float32, psOut : Int16*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.VarI2FromR4(fltIn, psOut)
+    Win32cr::LibCBridge.call C.VarI2FromR4(fltIn, psOut), "oleaut32.dll"
     {% end %}
   end
 
   def varI2FromR8(dblIn : Float64, psOut : Int16*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.VarI2FromR8(dblIn, psOut)
+    Win32cr::LibCBridge.call C.VarI2FromR8(dblIn, psOut), "oleaut32.dll"
     {% end %}
   end
 
   def varI2FromCy(cyIn : Win32cr::System::Com::CY, psOut : Int16*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.VarI2FromCy(cyIn, psOut)
+    Win32cr::LibCBridge.call C.VarI2FromCy(cyIn, psOut), "oleaut32.dll"
     {% end %}
   end
 
   def varI2FromDate(dateIn : Float64, psOut : Int16*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.VarI2FromDate(dateIn, psOut)
+    Win32cr::LibCBridge.call C.VarI2FromDate(dateIn, psOut), "oleaut32.dll"
     {% end %}
   end
 
   def varI2FromStr(strIn : Win32cr::Foundation::PWSTR, lcid : UInt32, dwFlags : UInt32, psOut : Int16*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.VarI2FromStr(strIn, lcid, dwFlags, psOut)
+    Win32cr::LibCBridge.call C.VarI2FromStr(strIn, lcid, dwFlags, psOut), "oleaut32.dll"
     {% end %}
   end
 
   def varI2FromDisp(pdispIn : Void*, lcid : UInt32, psOut : Int16*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.VarI2FromDisp(pdispIn, lcid, psOut)
+    Win32cr::LibCBridge.call C.VarI2FromDisp(pdispIn, lcid, psOut), "oleaut32.dll"
     {% end %}
   end
 
   def varI2FromBool(boolIn : Win32cr::Foundation::VARIANT_BOOL, psOut : Int16*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.VarI2FromBool(boolIn, psOut)
+    Win32cr::LibCBridge.call C.VarI2FromBool(boolIn, psOut), "oleaut32.dll"
     {% end %}
   end
 
   def varI2FromI1(cIn : Win32cr::Foundation::CHAR, psOut : Int16*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.VarI2FromI1(cIn, psOut)
+    Win32cr::LibCBridge.call C.VarI2FromI1(cIn, psOut), "oleaut32.dll"
     {% end %}
   end
 
   def varI2FromUI2(uiIn : UInt16, psOut : Int16*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.VarI2FromUI2(uiIn, psOut)
+    Win32cr::LibCBridge.call C.VarI2FromUI2(uiIn, psOut), "oleaut32.dll"
     {% end %}
   end
 
   def varI2FromUI4(ulIn : UInt32, psOut : Int16*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.VarI2FromUI4(ulIn, psOut)
+    Win32cr::LibCBridge.call C.VarI2FromUI4(ulIn, psOut), "oleaut32.dll"
     {% end %}
   end
 
   def varI2FromUI8(ui64In : UInt64, psOut : Int16*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.VarI2FromUI8(ui64In, psOut)
+    Win32cr::LibCBridge.call C.VarI2FromUI8(ui64In, psOut), "oleaut32.dll"
     {% end %}
   end
 
   def varI2FromDec(pdecIn : Win32cr::Foundation::DECIMAL*, psOut : Int16*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.VarI2FromDec(pdecIn, psOut)
+    Win32cr::LibCBridge.call C.VarI2FromDec(pdecIn, psOut), "oleaut32.dll"
     {% end %}
   end
 
   def varI4FromUI1(bIn : UInt8, plOut : Int32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.VarI4FromUI1(bIn, plOut)
+    Win32cr::LibCBridge.call C.VarI4FromUI1(bIn, plOut), "oleaut32.dll"
     {% end %}
   end
 
   def varI4FromI2(sIn : Int16, plOut : Int32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.VarI4FromI2(sIn, plOut)
+    Win32cr::LibCBridge.call C.VarI4FromI2(sIn, plOut), "oleaut32.dll"
     {% end %}
   end
 
   def varI4FromI8(i64In : Int64, plOut : Int32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.VarI4FromI8(i64In, plOut)
+    Win32cr::LibCBridge.call C.VarI4FromI8(i64In, plOut), "oleaut32.dll"
     {% end %}
   end
 
   def varI4FromR4(fltIn : Float32, plOut : Int32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.VarI4FromR4(fltIn, plOut)
+    Win32cr::LibCBridge.call C.VarI4FromR4(fltIn, plOut), "oleaut32.dll"
     {% end %}
   end
 
   def varI4FromR8(dblIn : Float64, plOut : Int32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.VarI4FromR8(dblIn, plOut)
+    Win32cr::LibCBridge.call C.VarI4FromR8(dblIn, plOut), "oleaut32.dll"
     {% end %}
   end
 
   def varI4FromCy(cyIn : Win32cr::System::Com::CY, plOut : Int32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.VarI4FromCy(cyIn, plOut)
+    Win32cr::LibCBridge.call C.VarI4FromCy(cyIn, plOut), "oleaut32.dll"
     {% end %}
   end
 
   def varI4FromDate(dateIn : Float64, plOut : Int32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.VarI4FromDate(dateIn, plOut)
+    Win32cr::LibCBridge.call C.VarI4FromDate(dateIn, plOut), "oleaut32.dll"
     {% end %}
   end
 
   def varI4FromStr(strIn : Win32cr::Foundation::PWSTR, lcid : UInt32, dwFlags : UInt32, plOut : Int32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.VarI4FromStr(strIn, lcid, dwFlags, plOut)
+    Win32cr::LibCBridge.call C.VarI4FromStr(strIn, lcid, dwFlags, plOut), "oleaut32.dll"
     {% end %}
   end
 
   def varI4FromDisp(pdispIn : Void*, lcid : UInt32, plOut : Int32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.VarI4FromDisp(pdispIn, lcid, plOut)
+    Win32cr::LibCBridge.call C.VarI4FromDisp(pdispIn, lcid, plOut), "oleaut32.dll"
     {% end %}
   end
 
   def varI4FromBool(boolIn : Win32cr::Foundation::VARIANT_BOOL, plOut : Int32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.VarI4FromBool(boolIn, plOut)
+    Win32cr::LibCBridge.call C.VarI4FromBool(boolIn, plOut), "oleaut32.dll"
     {% end %}
   end
 
   def varI4FromI1(cIn : Win32cr::Foundation::CHAR, plOut : Int32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.VarI4FromI1(cIn, plOut)
+    Win32cr::LibCBridge.call C.VarI4FromI1(cIn, plOut), "oleaut32.dll"
     {% end %}
   end
 
   def varI4FromUI2(uiIn : UInt16, plOut : Int32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.VarI4FromUI2(uiIn, plOut)
+    Win32cr::LibCBridge.call C.VarI4FromUI2(uiIn, plOut), "oleaut32.dll"
     {% end %}
   end
 
   def varI4FromUI4(ulIn : UInt32, plOut : Int32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.VarI4FromUI4(ulIn, plOut)
+    Win32cr::LibCBridge.call C.VarI4FromUI4(ulIn, plOut), "oleaut32.dll"
     {% end %}
   end
 
   def varI4FromUI8(ui64In : UInt64, plOut : Int32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.VarI4FromUI8(ui64In, plOut)
+    Win32cr::LibCBridge.call C.VarI4FromUI8(ui64In, plOut), "oleaut32.dll"
     {% end %}
   end
 
   def varI4FromDec(pdecIn : Win32cr::Foundation::DECIMAL*, plOut : Int32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.VarI4FromDec(pdecIn, plOut)
+    Win32cr::LibCBridge.call C.VarI4FromDec(pdecIn, plOut), "oleaut32.dll"
     {% end %}
   end
 
   def varI8FromUI1(bIn : UInt8, pi64Out : Int64*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.VarI8FromUI1(bIn, pi64Out)
+    Win32cr::LibCBridge.call C.VarI8FromUI1(bIn, pi64Out), "oleaut32.dll"
     {% end %}
   end
 
   def varI8FromI2(sIn : Int16, pi64Out : Int64*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.VarI8FromI2(sIn, pi64Out)
+    Win32cr::LibCBridge.call C.VarI8FromI2(sIn, pi64Out), "oleaut32.dll"
     {% end %}
   end
 
   def varI8FromR4(fltIn : Float32, pi64Out : Int64*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.VarI8FromR4(fltIn, pi64Out)
+    Win32cr::LibCBridge.call C.VarI8FromR4(fltIn, pi64Out), "oleaut32.dll"
     {% end %}
   end
 
   def varI8FromR8(dblIn : Float64, pi64Out : Int64*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.VarI8FromR8(dblIn, pi64Out)
+    Win32cr::LibCBridge.call C.VarI8FromR8(dblIn, pi64Out), "oleaut32.dll"
     {% end %}
   end
 
   def varI8FromCy(cyIn : Win32cr::System::Com::CY, pi64Out : Int64*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.VarI8FromCy(cyIn, pi64Out)
+    Win32cr::LibCBridge.call C.VarI8FromCy(cyIn, pi64Out), "oleaut32.dll"
     {% end %}
   end
 
   def varI8FromDate(dateIn : Float64, pi64Out : Int64*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.VarI8FromDate(dateIn, pi64Out)
+    Win32cr::LibCBridge.call C.VarI8FromDate(dateIn, pi64Out), "oleaut32.dll"
     {% end %}
   end
 
   def varI8FromStr(strIn : Win32cr::Foundation::PWSTR, lcid : UInt32, dwFlags : UInt32, pi64Out : Int64*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.VarI8FromStr(strIn, lcid, dwFlags, pi64Out)
+    Win32cr::LibCBridge.call C.VarI8FromStr(strIn, lcid, dwFlags, pi64Out), "oleaut32.dll"
     {% end %}
   end
 
   def varI8FromDisp(pdispIn : Void*, lcid : UInt32, pi64Out : Int64*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.VarI8FromDisp(pdispIn, lcid, pi64Out)
+    Win32cr::LibCBridge.call C.VarI8FromDisp(pdispIn, lcid, pi64Out), "oleaut32.dll"
     {% end %}
   end
 
   def varI8FromBool(boolIn : Win32cr::Foundation::VARIANT_BOOL, pi64Out : Int64*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.VarI8FromBool(boolIn, pi64Out)
+    Win32cr::LibCBridge.call C.VarI8FromBool(boolIn, pi64Out), "oleaut32.dll"
     {% end %}
   end
 
   def varI8FromI1(cIn : Win32cr::Foundation::CHAR, pi64Out : Int64*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.VarI8FromI1(cIn, pi64Out)
+    Win32cr::LibCBridge.call C.VarI8FromI1(cIn, pi64Out), "oleaut32.dll"
     {% end %}
   end
 
   def varI8FromUI2(uiIn : UInt16, pi64Out : Int64*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.VarI8FromUI2(uiIn, pi64Out)
+    Win32cr::LibCBridge.call C.VarI8FromUI2(uiIn, pi64Out), "oleaut32.dll"
     {% end %}
   end
 
   def varI8FromUI4(ulIn : UInt32, pi64Out : Int64*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.VarI8FromUI4(ulIn, pi64Out)
+    Win32cr::LibCBridge.call C.VarI8FromUI4(ulIn, pi64Out), "oleaut32.dll"
     {% end %}
   end
 
   def varI8FromUI8(ui64In : UInt64, pi64Out : Int64*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.VarI8FromUI8(ui64In, pi64Out)
+    Win32cr::LibCBridge.call C.VarI8FromUI8(ui64In, pi64Out), "oleaut32.dll"
     {% end %}
   end
 
   def varI8FromDec(pdecIn : Win32cr::Foundation::DECIMAL*, pi64Out : Int64*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.VarI8FromDec(pdecIn, pi64Out)
+    Win32cr::LibCBridge.call C.VarI8FromDec(pdecIn, pi64Out), "oleaut32.dll"
     {% end %}
   end
 
   def varR4FromUI1(bIn : UInt8, pfltOut : Float32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.VarR4FromUI1(bIn, pfltOut)
+    Win32cr::LibCBridge.call C.VarR4FromUI1(bIn, pfltOut), "oleaut32.dll"
     {% end %}
   end
 
   def varR4FromI2(sIn : Int16, pfltOut : Float32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.VarR4FromI2(sIn, pfltOut)
+    Win32cr::LibCBridge.call C.VarR4FromI2(sIn, pfltOut), "oleaut32.dll"
     {% end %}
   end
 
   def varR4FromI4(lIn : Int32, pfltOut : Float32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.VarR4FromI4(lIn, pfltOut)
+    Win32cr::LibCBridge.call C.VarR4FromI4(lIn, pfltOut), "oleaut32.dll"
     {% end %}
   end
 
   def varR4FromI8(i64In : Int64, pfltOut : Float32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.VarR4FromI8(i64In, pfltOut)
+    Win32cr::LibCBridge.call C.VarR4FromI8(i64In, pfltOut), "oleaut32.dll"
     {% end %}
   end
 
   def varR4FromR8(dblIn : Float64, pfltOut : Float32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.VarR4FromR8(dblIn, pfltOut)
+    Win32cr::LibCBridge.call C.VarR4FromR8(dblIn, pfltOut), "oleaut32.dll"
     {% end %}
   end
 
   def varR4FromCy(cyIn : Win32cr::System::Com::CY, pfltOut : Float32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.VarR4FromCy(cyIn, pfltOut)
+    Win32cr::LibCBridge.call C.VarR4FromCy(cyIn, pfltOut), "oleaut32.dll"
     {% end %}
   end
 
   def varR4FromDate(dateIn : Float64, pfltOut : Float32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.VarR4FromDate(dateIn, pfltOut)
+    Win32cr::LibCBridge.call C.VarR4FromDate(dateIn, pfltOut), "oleaut32.dll"
     {% end %}
   end
 
   def varR4FromStr(strIn : Win32cr::Foundation::PWSTR, lcid : UInt32, dwFlags : UInt32, pfltOut : Float32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.VarR4FromStr(strIn, lcid, dwFlags, pfltOut)
+    Win32cr::LibCBridge.call C.VarR4FromStr(strIn, lcid, dwFlags, pfltOut), "oleaut32.dll"
     {% end %}
   end
 
   def varR4FromDisp(pdispIn : Void*, lcid : UInt32, pfltOut : Float32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.VarR4FromDisp(pdispIn, lcid, pfltOut)
+    Win32cr::LibCBridge.call C.VarR4FromDisp(pdispIn, lcid, pfltOut), "oleaut32.dll"
     {% end %}
   end
 
   def varR4FromBool(boolIn : Win32cr::Foundation::VARIANT_BOOL, pfltOut : Float32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.VarR4FromBool(boolIn, pfltOut)
+    Win32cr::LibCBridge.call C.VarR4FromBool(boolIn, pfltOut), "oleaut32.dll"
     {% end %}
   end
 
   def varR4FromI1(cIn : Win32cr::Foundation::CHAR, pfltOut : Float32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.VarR4FromI1(cIn, pfltOut)
+    Win32cr::LibCBridge.call C.VarR4FromI1(cIn, pfltOut), "oleaut32.dll"
     {% end %}
   end
 
   def varR4FromUI2(uiIn : UInt16, pfltOut : Float32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.VarR4FromUI2(uiIn, pfltOut)
+    Win32cr::LibCBridge.call C.VarR4FromUI2(uiIn, pfltOut), "oleaut32.dll"
     {% end %}
   end
 
   def varR4FromUI4(ulIn : UInt32, pfltOut : Float32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.VarR4FromUI4(ulIn, pfltOut)
+    Win32cr::LibCBridge.call C.VarR4FromUI4(ulIn, pfltOut), "oleaut32.dll"
     {% end %}
   end
 
   def varR4FromUI8(ui64In : UInt64, pfltOut : Float32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.VarR4FromUI8(ui64In, pfltOut)
+    Win32cr::LibCBridge.call C.VarR4FromUI8(ui64In, pfltOut), "oleaut32.dll"
     {% end %}
   end
 
   def varR4FromDec(pdecIn : Win32cr::Foundation::DECIMAL*, pfltOut : Float32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.VarR4FromDec(pdecIn, pfltOut)
+    Win32cr::LibCBridge.call C.VarR4FromDec(pdecIn, pfltOut), "oleaut32.dll"
     {% end %}
   end
 
   def varR8FromUI1(bIn : UInt8, pdblOut : Float64*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.VarR8FromUI1(bIn, pdblOut)
+    Win32cr::LibCBridge.call C.VarR8FromUI1(bIn, pdblOut), "oleaut32.dll"
     {% end %}
   end
 
   def varR8FromI2(sIn : Int16, pdblOut : Float64*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.VarR8FromI2(sIn, pdblOut)
+    Win32cr::LibCBridge.call C.VarR8FromI2(sIn, pdblOut), "oleaut32.dll"
     {% end %}
   end
 
   def varR8FromI4(lIn : Int32, pdblOut : Float64*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.VarR8FromI4(lIn, pdblOut)
+    Win32cr::LibCBridge.call C.VarR8FromI4(lIn, pdblOut), "oleaut32.dll"
     {% end %}
   end
 
   def varR8FromI8(i64In : Int64, pdblOut : Float64*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.VarR8FromI8(i64In, pdblOut)
+    Win32cr::LibCBridge.call C.VarR8FromI8(i64In, pdblOut), "oleaut32.dll"
     {% end %}
   end
 
   def varR8FromR4(fltIn : Float32, pdblOut : Float64*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.VarR8FromR4(fltIn, pdblOut)
+    Win32cr::LibCBridge.call C.VarR8FromR4(fltIn, pdblOut), "oleaut32.dll"
     {% end %}
   end
 
   def varR8FromCy(cyIn : Win32cr::System::Com::CY, pdblOut : Float64*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.VarR8FromCy(cyIn, pdblOut)
+    Win32cr::LibCBridge.call C.VarR8FromCy(cyIn, pdblOut), "oleaut32.dll"
     {% end %}
   end
 
   def varR8FromDate(dateIn : Float64, pdblOut : Float64*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.VarR8FromDate(dateIn, pdblOut)
+    Win32cr::LibCBridge.call C.VarR8FromDate(dateIn, pdblOut), "oleaut32.dll"
     {% end %}
   end
 
   def varR8FromStr(strIn : Win32cr::Foundation::PWSTR, lcid : UInt32, dwFlags : UInt32, pdblOut : Float64*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.VarR8FromStr(strIn, lcid, dwFlags, pdblOut)
+    Win32cr::LibCBridge.call C.VarR8FromStr(strIn, lcid, dwFlags, pdblOut), "oleaut32.dll"
     {% end %}
   end
 
   def varR8FromDisp(pdispIn : Void*, lcid : UInt32, pdblOut : Float64*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.VarR8FromDisp(pdispIn, lcid, pdblOut)
+    Win32cr::LibCBridge.call C.VarR8FromDisp(pdispIn, lcid, pdblOut), "oleaut32.dll"
     {% end %}
   end
 
   def varR8FromBool(boolIn : Win32cr::Foundation::VARIANT_BOOL, pdblOut : Float64*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.VarR8FromBool(boolIn, pdblOut)
+    Win32cr::LibCBridge.call C.VarR8FromBool(boolIn, pdblOut), "oleaut32.dll"
     {% end %}
   end
 
   def varR8FromI1(cIn : Win32cr::Foundation::CHAR, pdblOut : Float64*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.VarR8FromI1(cIn, pdblOut)
+    Win32cr::LibCBridge.call C.VarR8FromI1(cIn, pdblOut), "oleaut32.dll"
     {% end %}
   end
 
   def varR8FromUI2(uiIn : UInt16, pdblOut : Float64*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.VarR8FromUI2(uiIn, pdblOut)
+    Win32cr::LibCBridge.call C.VarR8FromUI2(uiIn, pdblOut), "oleaut32.dll"
     {% end %}
   end
 
   def varR8FromUI4(ulIn : UInt32, pdblOut : Float64*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.VarR8FromUI4(ulIn, pdblOut)
+    Win32cr::LibCBridge.call C.VarR8FromUI4(ulIn, pdblOut), "oleaut32.dll"
     {% end %}
   end
 
   def varR8FromUI8(ui64In : UInt64, pdblOut : Float64*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.VarR8FromUI8(ui64In, pdblOut)
+    Win32cr::LibCBridge.call C.VarR8FromUI8(ui64In, pdblOut), "oleaut32.dll"
     {% end %}
   end
 
   def varR8FromDec(pdecIn : Win32cr::Foundation::DECIMAL*, pdblOut : Float64*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.VarR8FromDec(pdecIn, pdblOut)
+    Win32cr::LibCBridge.call C.VarR8FromDec(pdecIn, pdblOut), "oleaut32.dll"
     {% end %}
   end
 
   def varDateFromUI1(bIn : UInt8, pdateOut : Float64*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.VarDateFromUI1(bIn, pdateOut)
+    Win32cr::LibCBridge.call C.VarDateFromUI1(bIn, pdateOut), "oleaut32.dll"
     {% end %}
   end
 
   def varDateFromI2(sIn : Int16, pdateOut : Float64*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.VarDateFromI2(sIn, pdateOut)
+    Win32cr::LibCBridge.call C.VarDateFromI2(sIn, pdateOut), "oleaut32.dll"
     {% end %}
   end
 
   def varDateFromI4(lIn : Int32, pdateOut : Float64*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.VarDateFromI4(lIn, pdateOut)
+    Win32cr::LibCBridge.call C.VarDateFromI4(lIn, pdateOut), "oleaut32.dll"
     {% end %}
   end
 
   def varDateFromI8(i64In : Int64, pdateOut : Float64*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.VarDateFromI8(i64In, pdateOut)
+    Win32cr::LibCBridge.call C.VarDateFromI8(i64In, pdateOut), "oleaut32.dll"
     {% end %}
   end
 
   def varDateFromR4(fltIn : Float32, pdateOut : Float64*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.VarDateFromR4(fltIn, pdateOut)
+    Win32cr::LibCBridge.call C.VarDateFromR4(fltIn, pdateOut), "oleaut32.dll"
     {% end %}
   end
 
   def varDateFromR8(dblIn : Float64, pdateOut : Float64*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.VarDateFromR8(dblIn, pdateOut)
+    Win32cr::LibCBridge.call C.VarDateFromR8(dblIn, pdateOut), "oleaut32.dll"
     {% end %}
   end
 
   def varDateFromCy(cyIn : Win32cr::System::Com::CY, pdateOut : Float64*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.VarDateFromCy(cyIn, pdateOut)
+    Win32cr::LibCBridge.call C.VarDateFromCy(cyIn, pdateOut), "oleaut32.dll"
     {% end %}
   end
 
   def varDateFromStr(strIn : Win32cr::Foundation::PWSTR, lcid : UInt32, dwFlags : UInt32, pdateOut : Float64*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.VarDateFromStr(strIn, lcid, dwFlags, pdateOut)
+    Win32cr::LibCBridge.call C.VarDateFromStr(strIn, lcid, dwFlags, pdateOut), "oleaut32.dll"
     {% end %}
   end
 
   def varDateFromDisp(pdispIn : Void*, lcid : UInt32, pdateOut : Float64*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.VarDateFromDisp(pdispIn, lcid, pdateOut)
+    Win32cr::LibCBridge.call C.VarDateFromDisp(pdispIn, lcid, pdateOut), "oleaut32.dll"
     {% end %}
   end
 
   def varDateFromBool(boolIn : Win32cr::Foundation::VARIANT_BOOL, pdateOut : Float64*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.VarDateFromBool(boolIn, pdateOut)
+    Win32cr::LibCBridge.call C.VarDateFromBool(boolIn, pdateOut), "oleaut32.dll"
     {% end %}
   end
 
   def varDateFromI1(cIn : Win32cr::Foundation::CHAR, pdateOut : Float64*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.VarDateFromI1(cIn, pdateOut)
+    Win32cr::LibCBridge.call C.VarDateFromI1(cIn, pdateOut), "oleaut32.dll"
     {% end %}
   end
 
   def varDateFromUI2(uiIn : UInt16, pdateOut : Float64*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.VarDateFromUI2(uiIn, pdateOut)
+    Win32cr::LibCBridge.call C.VarDateFromUI2(uiIn, pdateOut), "oleaut32.dll"
     {% end %}
   end
 
   def varDateFromUI4(ulIn : UInt32, pdateOut : Float64*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.VarDateFromUI4(ulIn, pdateOut)
+    Win32cr::LibCBridge.call C.VarDateFromUI4(ulIn, pdateOut), "oleaut32.dll"
     {% end %}
   end
 
   def varDateFromUI8(ui64In : UInt64, pdateOut : Float64*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.VarDateFromUI8(ui64In, pdateOut)
+    Win32cr::LibCBridge.call C.VarDateFromUI8(ui64In, pdateOut), "oleaut32.dll"
     {% end %}
   end
 
   def varDateFromDec(pdecIn : Win32cr::Foundation::DECIMAL*, pdateOut : Float64*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.VarDateFromDec(pdecIn, pdateOut)
+    Win32cr::LibCBridge.call C.VarDateFromDec(pdecIn, pdateOut), "oleaut32.dll"
     {% end %}
   end
 
   def varCyFromUI1(bIn : UInt8, pcyOut : Win32cr::System::Com::CY*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.VarCyFromUI1(bIn, pcyOut)
+    Win32cr::LibCBridge.call C.VarCyFromUI1(bIn, pcyOut), "oleaut32.dll"
     {% end %}
   end
 
   def varCyFromI2(sIn : Int16, pcyOut : Win32cr::System::Com::CY*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.VarCyFromI2(sIn, pcyOut)
+    Win32cr::LibCBridge.call C.VarCyFromI2(sIn, pcyOut), "oleaut32.dll"
     {% end %}
   end
 
   def varCyFromI4(lIn : Int32, pcyOut : Win32cr::System::Com::CY*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.VarCyFromI4(lIn, pcyOut)
+    Win32cr::LibCBridge.call C.VarCyFromI4(lIn, pcyOut), "oleaut32.dll"
     {% end %}
   end
 
   def varCyFromI8(i64In : Int64, pcyOut : Win32cr::System::Com::CY*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.VarCyFromI8(i64In, pcyOut)
+    Win32cr::LibCBridge.call C.VarCyFromI8(i64In, pcyOut), "oleaut32.dll"
     {% end %}
   end
 
   def varCyFromR4(fltIn : Float32, pcyOut : Win32cr::System::Com::CY*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.VarCyFromR4(fltIn, pcyOut)
+    Win32cr::LibCBridge.call C.VarCyFromR4(fltIn, pcyOut), "oleaut32.dll"
     {% end %}
   end
 
   def varCyFromR8(dblIn : Float64, pcyOut : Win32cr::System::Com::CY*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.VarCyFromR8(dblIn, pcyOut)
+    Win32cr::LibCBridge.call C.VarCyFromR8(dblIn, pcyOut), "oleaut32.dll"
     {% end %}
   end
 
   def varCyFromDate(dateIn : Float64, pcyOut : Win32cr::System::Com::CY*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.VarCyFromDate(dateIn, pcyOut)
+    Win32cr::LibCBridge.call C.VarCyFromDate(dateIn, pcyOut), "oleaut32.dll"
     {% end %}
   end
 
   def varCyFromStr(strIn : Win32cr::Foundation::PWSTR, lcid : UInt32, dwFlags : UInt32, pcyOut : Win32cr::System::Com::CY*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.VarCyFromStr(strIn, lcid, dwFlags, pcyOut)
+    Win32cr::LibCBridge.call C.VarCyFromStr(strIn, lcid, dwFlags, pcyOut), "oleaut32.dll"
     {% end %}
   end
 
   def varCyFromDisp(pdispIn : Void*, lcid : UInt32, pcyOut : Win32cr::System::Com::CY*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.VarCyFromDisp(pdispIn, lcid, pcyOut)
+    Win32cr::LibCBridge.call C.VarCyFromDisp(pdispIn, lcid, pcyOut), "oleaut32.dll"
     {% end %}
   end
 
   def varCyFromBool(boolIn : Win32cr::Foundation::VARIANT_BOOL, pcyOut : Win32cr::System::Com::CY*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.VarCyFromBool(boolIn, pcyOut)
+    Win32cr::LibCBridge.call C.VarCyFromBool(boolIn, pcyOut), "oleaut32.dll"
     {% end %}
   end
 
   def varCyFromI1(cIn : Win32cr::Foundation::CHAR, pcyOut : Win32cr::System::Com::CY*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.VarCyFromI1(cIn, pcyOut)
+    Win32cr::LibCBridge.call C.VarCyFromI1(cIn, pcyOut), "oleaut32.dll"
     {% end %}
   end
 
   def varCyFromUI2(uiIn : UInt16, pcyOut : Win32cr::System::Com::CY*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.VarCyFromUI2(uiIn, pcyOut)
+    Win32cr::LibCBridge.call C.VarCyFromUI2(uiIn, pcyOut), "oleaut32.dll"
     {% end %}
   end
 
   def varCyFromUI4(ulIn : UInt32, pcyOut : Win32cr::System::Com::CY*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.VarCyFromUI4(ulIn, pcyOut)
+    Win32cr::LibCBridge.call C.VarCyFromUI4(ulIn, pcyOut), "oleaut32.dll"
     {% end %}
   end
 
   def varCyFromUI8(ui64In : UInt64, pcyOut : Win32cr::System::Com::CY*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.VarCyFromUI8(ui64In, pcyOut)
+    Win32cr::LibCBridge.call C.VarCyFromUI8(ui64In, pcyOut), "oleaut32.dll"
     {% end %}
   end
 
   def varCyFromDec(pdecIn : Win32cr::Foundation::DECIMAL*, pcyOut : Win32cr::System::Com::CY*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.VarCyFromDec(pdecIn, pcyOut)
+    Win32cr::LibCBridge.call C.VarCyFromDec(pdecIn, pcyOut), "oleaut32.dll"
     {% end %}
   end
 
   def varBstrFromUI1(bVal : UInt8, lcid : UInt32, dwFlags : UInt32, pbstrOut : Win32cr::Foundation::BSTR*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.VarBstrFromUI1(bVal, lcid, dwFlags, pbstrOut)
+    Win32cr::LibCBridge.call C.VarBstrFromUI1(bVal, lcid, dwFlags, pbstrOut), "oleaut32.dll"
     {% end %}
   end
 
   def varBstrFromI2(iVal : Int16, lcid : UInt32, dwFlags : UInt32, pbstrOut : Win32cr::Foundation::BSTR*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.VarBstrFromI2(iVal, lcid, dwFlags, pbstrOut)
+    Win32cr::LibCBridge.call C.VarBstrFromI2(iVal, lcid, dwFlags, pbstrOut), "oleaut32.dll"
     {% end %}
   end
 
   def varBstrFromI4(lIn : Int32, lcid : UInt32, dwFlags : UInt32, pbstrOut : Win32cr::Foundation::BSTR*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.VarBstrFromI4(lIn, lcid, dwFlags, pbstrOut)
+    Win32cr::LibCBridge.call C.VarBstrFromI4(lIn, lcid, dwFlags, pbstrOut), "oleaut32.dll"
     {% end %}
   end
 
   def varBstrFromI8(i64In : Int64, lcid : UInt32, dwFlags : UInt32, pbstrOut : Win32cr::Foundation::BSTR*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.VarBstrFromI8(i64In, lcid, dwFlags, pbstrOut)
+    Win32cr::LibCBridge.call C.VarBstrFromI8(i64In, lcid, dwFlags, pbstrOut), "oleaut32.dll"
     {% end %}
   end
 
   def varBstrFromR4(fltIn : Float32, lcid : UInt32, dwFlags : UInt32, pbstrOut : Win32cr::Foundation::BSTR*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.VarBstrFromR4(fltIn, lcid, dwFlags, pbstrOut)
+    Win32cr::LibCBridge.call C.VarBstrFromR4(fltIn, lcid, dwFlags, pbstrOut), "oleaut32.dll"
     {% end %}
   end
 
   def varBstrFromR8(dblIn : Float64, lcid : UInt32, dwFlags : UInt32, pbstrOut : Win32cr::Foundation::BSTR*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.VarBstrFromR8(dblIn, lcid, dwFlags, pbstrOut)
+    Win32cr::LibCBridge.call C.VarBstrFromR8(dblIn, lcid, dwFlags, pbstrOut), "oleaut32.dll"
     {% end %}
   end
 
   def varBstrFromCy(cyIn : Win32cr::System::Com::CY, lcid : UInt32, dwFlags : UInt32, pbstrOut : Win32cr::Foundation::BSTR*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.VarBstrFromCy(cyIn, lcid, dwFlags, pbstrOut)
+    Win32cr::LibCBridge.call C.VarBstrFromCy(cyIn, lcid, dwFlags, pbstrOut), "oleaut32.dll"
     {% end %}
   end
 
   def varBstrFromDate(dateIn : Float64, lcid : UInt32, dwFlags : UInt32, pbstrOut : Win32cr::Foundation::BSTR*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.VarBstrFromDate(dateIn, lcid, dwFlags, pbstrOut)
+    Win32cr::LibCBridge.call C.VarBstrFromDate(dateIn, lcid, dwFlags, pbstrOut), "oleaut32.dll"
     {% end %}
   end
 
   def varBstrFromDisp(pdispIn : Void*, lcid : UInt32, dwFlags : UInt32, pbstrOut : Win32cr::Foundation::BSTR*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.VarBstrFromDisp(pdispIn, lcid, dwFlags, pbstrOut)
+    Win32cr::LibCBridge.call C.VarBstrFromDisp(pdispIn, lcid, dwFlags, pbstrOut), "oleaut32.dll"
     {% end %}
   end
 
   def varBstrFromBool(boolIn : Win32cr::Foundation::VARIANT_BOOL, lcid : UInt32, dwFlags : UInt32, pbstrOut : Win32cr::Foundation::BSTR*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.VarBstrFromBool(boolIn, lcid, dwFlags, pbstrOut)
+    Win32cr::LibCBridge.call C.VarBstrFromBool(boolIn, lcid, dwFlags, pbstrOut), "oleaut32.dll"
     {% end %}
   end
 
   def varBstrFromI1(cIn : Win32cr::Foundation::CHAR, lcid : UInt32, dwFlags : UInt32, pbstrOut : Win32cr::Foundation::BSTR*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.VarBstrFromI1(cIn, lcid, dwFlags, pbstrOut)
+    Win32cr::LibCBridge.call C.VarBstrFromI1(cIn, lcid, dwFlags, pbstrOut), "oleaut32.dll"
     {% end %}
   end
 
   def varBstrFromUI2(uiIn : UInt16, lcid : UInt32, dwFlags : UInt32, pbstrOut : Win32cr::Foundation::BSTR*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.VarBstrFromUI2(uiIn, lcid, dwFlags, pbstrOut)
+    Win32cr::LibCBridge.call C.VarBstrFromUI2(uiIn, lcid, dwFlags, pbstrOut), "oleaut32.dll"
     {% end %}
   end
 
   def varBstrFromUI4(ulIn : UInt32, lcid : UInt32, dwFlags : UInt32, pbstrOut : Win32cr::Foundation::BSTR*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.VarBstrFromUI4(ulIn, lcid, dwFlags, pbstrOut)
+    Win32cr::LibCBridge.call C.VarBstrFromUI4(ulIn, lcid, dwFlags, pbstrOut), "oleaut32.dll"
     {% end %}
   end
 
   def varBstrFromUI8(ui64In : UInt64, lcid : UInt32, dwFlags : UInt32, pbstrOut : Win32cr::Foundation::BSTR*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.VarBstrFromUI8(ui64In, lcid, dwFlags, pbstrOut)
+    Win32cr::LibCBridge.call C.VarBstrFromUI8(ui64In, lcid, dwFlags, pbstrOut), "oleaut32.dll"
     {% end %}
   end
 
   def varBstrFromDec(pdecIn : Win32cr::Foundation::DECIMAL*, lcid : UInt32, dwFlags : UInt32, pbstrOut : Win32cr::Foundation::BSTR*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.VarBstrFromDec(pdecIn, lcid, dwFlags, pbstrOut)
+    Win32cr::LibCBridge.call C.VarBstrFromDec(pdecIn, lcid, dwFlags, pbstrOut), "oleaut32.dll"
     {% end %}
   end
 
   def varBoolFromUI1(bIn : UInt8, pboolOut : Win32cr::Foundation::VARIANT_BOOL*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.VarBoolFromUI1(bIn, pboolOut)
+    Win32cr::LibCBridge.call C.VarBoolFromUI1(bIn, pboolOut), "oleaut32.dll"
     {% end %}
   end
 
   def varBoolFromI2(sIn : Int16, pboolOut : Win32cr::Foundation::VARIANT_BOOL*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.VarBoolFromI2(sIn, pboolOut)
+    Win32cr::LibCBridge.call C.VarBoolFromI2(sIn, pboolOut), "oleaut32.dll"
     {% end %}
   end
 
   def varBoolFromI4(lIn : Int32, pboolOut : Win32cr::Foundation::VARIANT_BOOL*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.VarBoolFromI4(lIn, pboolOut)
+    Win32cr::LibCBridge.call C.VarBoolFromI4(lIn, pboolOut), "oleaut32.dll"
     {% end %}
   end
 
   def varBoolFromI8(i64In : Int64, pboolOut : Win32cr::Foundation::VARIANT_BOOL*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.VarBoolFromI8(i64In, pboolOut)
+    Win32cr::LibCBridge.call C.VarBoolFromI8(i64In, pboolOut), "oleaut32.dll"
     {% end %}
   end
 
   def varBoolFromR4(fltIn : Float32, pboolOut : Win32cr::Foundation::VARIANT_BOOL*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.VarBoolFromR4(fltIn, pboolOut)
+    Win32cr::LibCBridge.call C.VarBoolFromR4(fltIn, pboolOut), "oleaut32.dll"
     {% end %}
   end
 
   def varBoolFromR8(dblIn : Float64, pboolOut : Win32cr::Foundation::VARIANT_BOOL*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.VarBoolFromR8(dblIn, pboolOut)
+    Win32cr::LibCBridge.call C.VarBoolFromR8(dblIn, pboolOut), "oleaut32.dll"
     {% end %}
   end
 
   def varBoolFromDate(dateIn : Float64, pboolOut : Win32cr::Foundation::VARIANT_BOOL*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.VarBoolFromDate(dateIn, pboolOut)
+    Win32cr::LibCBridge.call C.VarBoolFromDate(dateIn, pboolOut), "oleaut32.dll"
     {% end %}
   end
 
   def varBoolFromCy(cyIn : Win32cr::System::Com::CY, pboolOut : Win32cr::Foundation::VARIANT_BOOL*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.VarBoolFromCy(cyIn, pboolOut)
+    Win32cr::LibCBridge.call C.VarBoolFromCy(cyIn, pboolOut), "oleaut32.dll"
     {% end %}
   end
 
   def varBoolFromStr(strIn : Win32cr::Foundation::PWSTR, lcid : UInt32, dwFlags : UInt32, pboolOut : Win32cr::Foundation::VARIANT_BOOL*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.VarBoolFromStr(strIn, lcid, dwFlags, pboolOut)
+    Win32cr::LibCBridge.call C.VarBoolFromStr(strIn, lcid, dwFlags, pboolOut), "oleaut32.dll"
     {% end %}
   end
 
   def varBoolFromDisp(pdispIn : Void*, lcid : UInt32, pboolOut : Win32cr::Foundation::VARIANT_BOOL*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.VarBoolFromDisp(pdispIn, lcid, pboolOut)
+    Win32cr::LibCBridge.call C.VarBoolFromDisp(pdispIn, lcid, pboolOut), "oleaut32.dll"
     {% end %}
   end
 
   def varBoolFromI1(cIn : Win32cr::Foundation::CHAR, pboolOut : Win32cr::Foundation::VARIANT_BOOL*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.VarBoolFromI1(cIn, pboolOut)
+    Win32cr::LibCBridge.call C.VarBoolFromI1(cIn, pboolOut), "oleaut32.dll"
     {% end %}
   end
 
   def varBoolFromUI2(uiIn : UInt16, pboolOut : Win32cr::Foundation::VARIANT_BOOL*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.VarBoolFromUI2(uiIn, pboolOut)
+    Win32cr::LibCBridge.call C.VarBoolFromUI2(uiIn, pboolOut), "oleaut32.dll"
     {% end %}
   end
 
   def varBoolFromUI4(ulIn : UInt32, pboolOut : Win32cr::Foundation::VARIANT_BOOL*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.VarBoolFromUI4(ulIn, pboolOut)
+    Win32cr::LibCBridge.call C.VarBoolFromUI4(ulIn, pboolOut), "oleaut32.dll"
     {% end %}
   end
 
   def varBoolFromUI8(i64In : UInt64, pboolOut : Win32cr::Foundation::VARIANT_BOOL*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.VarBoolFromUI8(i64In, pboolOut)
+    Win32cr::LibCBridge.call C.VarBoolFromUI8(i64In, pboolOut), "oleaut32.dll"
     {% end %}
   end
 
   def varBoolFromDec(pdecIn : Win32cr::Foundation::DECIMAL*, pboolOut : Win32cr::Foundation::VARIANT_BOOL*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.VarBoolFromDec(pdecIn, pboolOut)
+    Win32cr::LibCBridge.call C.VarBoolFromDec(pdecIn, pboolOut), "oleaut32.dll"
     {% end %}
   end
 
   def varI1FromUI1(bIn : UInt8, pcOut : Win32cr::Foundation::PSTR) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.VarI1FromUI1(bIn, pcOut)
+    Win32cr::LibCBridge.call C.VarI1FromUI1(bIn, pcOut), "oleaut32.dll"
     {% end %}
   end
 
   def varI1FromI2(uiIn : Int16, pcOut : Win32cr::Foundation::PSTR) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.VarI1FromI2(uiIn, pcOut)
+    Win32cr::LibCBridge.call C.VarI1FromI2(uiIn, pcOut), "oleaut32.dll"
     {% end %}
   end
 
   def varI1FromI4(lIn : Int32, pcOut : Win32cr::Foundation::PSTR) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.VarI1FromI4(lIn, pcOut)
+    Win32cr::LibCBridge.call C.VarI1FromI4(lIn, pcOut), "oleaut32.dll"
     {% end %}
   end
 
   def varI1FromI8(i64In : Int64, pcOut : Win32cr::Foundation::PSTR) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.VarI1FromI8(i64In, pcOut)
+    Win32cr::LibCBridge.call C.VarI1FromI8(i64In, pcOut), "oleaut32.dll"
     {% end %}
   end
 
   def varI1FromR4(fltIn : Float32, pcOut : Win32cr::Foundation::PSTR) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.VarI1FromR4(fltIn, pcOut)
+    Win32cr::LibCBridge.call C.VarI1FromR4(fltIn, pcOut), "oleaut32.dll"
     {% end %}
   end
 
   def varI1FromR8(dblIn : Float64, pcOut : Win32cr::Foundation::PSTR) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.VarI1FromR8(dblIn, pcOut)
+    Win32cr::LibCBridge.call C.VarI1FromR8(dblIn, pcOut), "oleaut32.dll"
     {% end %}
   end
 
   def varI1FromDate(dateIn : Float64, pcOut : Win32cr::Foundation::PSTR) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.VarI1FromDate(dateIn, pcOut)
+    Win32cr::LibCBridge.call C.VarI1FromDate(dateIn, pcOut), "oleaut32.dll"
     {% end %}
   end
 
   def varI1FromCy(cyIn : Win32cr::System::Com::CY, pcOut : Win32cr::Foundation::PSTR) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.VarI1FromCy(cyIn, pcOut)
+    Win32cr::LibCBridge.call C.VarI1FromCy(cyIn, pcOut), "oleaut32.dll"
     {% end %}
   end
 
   def varI1FromStr(strIn : Win32cr::Foundation::PWSTR, lcid : UInt32, dwFlags : UInt32, pcOut : Win32cr::Foundation::PSTR) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.VarI1FromStr(strIn, lcid, dwFlags, pcOut)
+    Win32cr::LibCBridge.call C.VarI1FromStr(strIn, lcid, dwFlags, pcOut), "oleaut32.dll"
     {% end %}
   end
 
   def varI1FromDisp(pdispIn : Void*, lcid : UInt32, pcOut : Win32cr::Foundation::PSTR) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.VarI1FromDisp(pdispIn, lcid, pcOut)
+    Win32cr::LibCBridge.call C.VarI1FromDisp(pdispIn, lcid, pcOut), "oleaut32.dll"
     {% end %}
   end
 
   def varI1FromBool(boolIn : Win32cr::Foundation::VARIANT_BOOL, pcOut : Win32cr::Foundation::PSTR) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.VarI1FromBool(boolIn, pcOut)
+    Win32cr::LibCBridge.call C.VarI1FromBool(boolIn, pcOut), "oleaut32.dll"
     {% end %}
   end
 
   def varI1FromUI2(uiIn : UInt16, pcOut : Win32cr::Foundation::PSTR) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.VarI1FromUI2(uiIn, pcOut)
+    Win32cr::LibCBridge.call C.VarI1FromUI2(uiIn, pcOut), "oleaut32.dll"
     {% end %}
   end
 
   def varI1FromUI4(ulIn : UInt32, pcOut : Win32cr::Foundation::PSTR) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.VarI1FromUI4(ulIn, pcOut)
+    Win32cr::LibCBridge.call C.VarI1FromUI4(ulIn, pcOut), "oleaut32.dll"
     {% end %}
   end
 
   def varI1FromUI8(i64In : UInt64, pcOut : Win32cr::Foundation::PSTR) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.VarI1FromUI8(i64In, pcOut)
+    Win32cr::LibCBridge.call C.VarI1FromUI8(i64In, pcOut), "oleaut32.dll"
     {% end %}
   end
 
   def varI1FromDec(pdecIn : Win32cr::Foundation::DECIMAL*, pcOut : Win32cr::Foundation::PSTR) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.VarI1FromDec(pdecIn, pcOut)
+    Win32cr::LibCBridge.call C.VarI1FromDec(pdecIn, pcOut), "oleaut32.dll"
     {% end %}
   end
 
   def varUI2FromUI1(bIn : UInt8, puiOut : UInt16*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.VarUI2FromUI1(bIn, puiOut)
+    Win32cr::LibCBridge.call C.VarUI2FromUI1(bIn, puiOut), "oleaut32.dll"
     {% end %}
   end
 
   def varUI2FromI2(uiIn : Int16, puiOut : UInt16*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.VarUI2FromI2(uiIn, puiOut)
+    Win32cr::LibCBridge.call C.VarUI2FromI2(uiIn, puiOut), "oleaut32.dll"
     {% end %}
   end
 
   def varUI2FromI4(lIn : Int32, puiOut : UInt16*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.VarUI2FromI4(lIn, puiOut)
+    Win32cr::LibCBridge.call C.VarUI2FromI4(lIn, puiOut), "oleaut32.dll"
     {% end %}
   end
 
   def varUI2FromI8(i64In : Int64, puiOut : UInt16*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.VarUI2FromI8(i64In, puiOut)
+    Win32cr::LibCBridge.call C.VarUI2FromI8(i64In, puiOut), "oleaut32.dll"
     {% end %}
   end
 
   def varUI2FromR4(fltIn : Float32, puiOut : UInt16*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.VarUI2FromR4(fltIn, puiOut)
+    Win32cr::LibCBridge.call C.VarUI2FromR4(fltIn, puiOut), "oleaut32.dll"
     {% end %}
   end
 
   def varUI2FromR8(dblIn : Float64, puiOut : UInt16*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.VarUI2FromR8(dblIn, puiOut)
+    Win32cr::LibCBridge.call C.VarUI2FromR8(dblIn, puiOut), "oleaut32.dll"
     {% end %}
   end
 
   def varUI2FromDate(dateIn : Float64, puiOut : UInt16*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.VarUI2FromDate(dateIn, puiOut)
+    Win32cr::LibCBridge.call C.VarUI2FromDate(dateIn, puiOut), "oleaut32.dll"
     {% end %}
   end
 
   def varUI2FromCy(cyIn : Win32cr::System::Com::CY, puiOut : UInt16*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.VarUI2FromCy(cyIn, puiOut)
+    Win32cr::LibCBridge.call C.VarUI2FromCy(cyIn, puiOut), "oleaut32.dll"
     {% end %}
   end
 
   def varUI2FromStr(strIn : Win32cr::Foundation::PWSTR, lcid : UInt32, dwFlags : UInt32, puiOut : UInt16*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.VarUI2FromStr(strIn, lcid, dwFlags, puiOut)
+    Win32cr::LibCBridge.call C.VarUI2FromStr(strIn, lcid, dwFlags, puiOut), "oleaut32.dll"
     {% end %}
   end
 
   def varUI2FromDisp(pdispIn : Void*, lcid : UInt32, puiOut : UInt16*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.VarUI2FromDisp(pdispIn, lcid, puiOut)
+    Win32cr::LibCBridge.call C.VarUI2FromDisp(pdispIn, lcid, puiOut), "oleaut32.dll"
     {% end %}
   end
 
   def varUI2FromBool(boolIn : Win32cr::Foundation::VARIANT_BOOL, puiOut : UInt16*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.VarUI2FromBool(boolIn, puiOut)
+    Win32cr::LibCBridge.call C.VarUI2FromBool(boolIn, puiOut), "oleaut32.dll"
     {% end %}
   end
 
   def varUI2FromI1(cIn : Win32cr::Foundation::CHAR, puiOut : UInt16*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.VarUI2FromI1(cIn, puiOut)
+    Win32cr::LibCBridge.call C.VarUI2FromI1(cIn, puiOut), "oleaut32.dll"
     {% end %}
   end
 
   def varUI2FromUI4(ulIn : UInt32, puiOut : UInt16*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.VarUI2FromUI4(ulIn, puiOut)
+    Win32cr::LibCBridge.call C.VarUI2FromUI4(ulIn, puiOut), "oleaut32.dll"
     {% end %}
   end
 
   def varUI2FromUI8(i64In : UInt64, puiOut : UInt16*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.VarUI2FromUI8(i64In, puiOut)
+    Win32cr::LibCBridge.call C.VarUI2FromUI8(i64In, puiOut), "oleaut32.dll"
     {% end %}
   end
 
   def varUI2FromDec(pdecIn : Win32cr::Foundation::DECIMAL*, puiOut : UInt16*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.VarUI2FromDec(pdecIn, puiOut)
+    Win32cr::LibCBridge.call C.VarUI2FromDec(pdecIn, puiOut), "oleaut32.dll"
     {% end %}
   end
 
   def varUI4FromUI1(bIn : UInt8, pulOut : UInt32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.VarUI4FromUI1(bIn, pulOut)
+    Win32cr::LibCBridge.call C.VarUI4FromUI1(bIn, pulOut), "oleaut32.dll"
     {% end %}
   end
 
   def varUI4FromI2(uiIn : Int16, pulOut : UInt32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.VarUI4FromI2(uiIn, pulOut)
+    Win32cr::LibCBridge.call C.VarUI4FromI2(uiIn, pulOut), "oleaut32.dll"
     {% end %}
   end
 
   def varUI4FromI4(lIn : Int32, pulOut : UInt32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.VarUI4FromI4(lIn, pulOut)
+    Win32cr::LibCBridge.call C.VarUI4FromI4(lIn, pulOut), "oleaut32.dll"
     {% end %}
   end
 
   def varUI4FromI8(i64In : Int64, plOut : UInt32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.VarUI4FromI8(i64In, plOut)
+    Win32cr::LibCBridge.call C.VarUI4FromI8(i64In, plOut), "oleaut32.dll"
     {% end %}
   end
 
   def varUI4FromR4(fltIn : Float32, pulOut : UInt32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.VarUI4FromR4(fltIn, pulOut)
+    Win32cr::LibCBridge.call C.VarUI4FromR4(fltIn, pulOut), "oleaut32.dll"
     {% end %}
   end
 
   def varUI4FromR8(dblIn : Float64, pulOut : UInt32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.VarUI4FromR8(dblIn, pulOut)
+    Win32cr::LibCBridge.call C.VarUI4FromR8(dblIn, pulOut), "oleaut32.dll"
     {% end %}
   end
 
   def varUI4FromDate(dateIn : Float64, pulOut : UInt32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.VarUI4FromDate(dateIn, pulOut)
+    Win32cr::LibCBridge.call C.VarUI4FromDate(dateIn, pulOut), "oleaut32.dll"
     {% end %}
   end
 
   def varUI4FromCy(cyIn : Win32cr::System::Com::CY, pulOut : UInt32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.VarUI4FromCy(cyIn, pulOut)
+    Win32cr::LibCBridge.call C.VarUI4FromCy(cyIn, pulOut), "oleaut32.dll"
     {% end %}
   end
 
   def varUI4FromStr(strIn : Win32cr::Foundation::PWSTR, lcid : UInt32, dwFlags : UInt32, pulOut : UInt32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.VarUI4FromStr(strIn, lcid, dwFlags, pulOut)
+    Win32cr::LibCBridge.call C.VarUI4FromStr(strIn, lcid, dwFlags, pulOut), "oleaut32.dll"
     {% end %}
   end
 
   def varUI4FromDisp(pdispIn : Void*, lcid : UInt32, pulOut : UInt32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.VarUI4FromDisp(pdispIn, lcid, pulOut)
+    Win32cr::LibCBridge.call C.VarUI4FromDisp(pdispIn, lcid, pulOut), "oleaut32.dll"
     {% end %}
   end
 
   def varUI4FromBool(boolIn : Win32cr::Foundation::VARIANT_BOOL, pulOut : UInt32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.VarUI4FromBool(boolIn, pulOut)
+    Win32cr::LibCBridge.call C.VarUI4FromBool(boolIn, pulOut), "oleaut32.dll"
     {% end %}
   end
 
   def varUI4FromI1(cIn : Win32cr::Foundation::CHAR, pulOut : UInt32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.VarUI4FromI1(cIn, pulOut)
+    Win32cr::LibCBridge.call C.VarUI4FromI1(cIn, pulOut), "oleaut32.dll"
     {% end %}
   end
 
   def varUI4FromUI2(uiIn : UInt16, pulOut : UInt32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.VarUI4FromUI2(uiIn, pulOut)
+    Win32cr::LibCBridge.call C.VarUI4FromUI2(uiIn, pulOut), "oleaut32.dll"
     {% end %}
   end
 
   def varUI4FromUI8(ui64In : UInt64, plOut : UInt32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.VarUI4FromUI8(ui64In, plOut)
+    Win32cr::LibCBridge.call C.VarUI4FromUI8(ui64In, plOut), "oleaut32.dll"
     {% end %}
   end
 
   def varUI4FromDec(pdecIn : Win32cr::Foundation::DECIMAL*, pulOut : UInt32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.VarUI4FromDec(pdecIn, pulOut)
+    Win32cr::LibCBridge.call C.VarUI4FromDec(pdecIn, pulOut), "oleaut32.dll"
     {% end %}
   end
 
   def varUI8FromUI1(bIn : UInt8, pi64Out : UInt64*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.VarUI8FromUI1(bIn, pi64Out)
+    Win32cr::LibCBridge.call C.VarUI8FromUI1(bIn, pi64Out), "oleaut32.dll"
     {% end %}
   end
 
   def varUI8FromI2(sIn : Int16, pi64Out : UInt64*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.VarUI8FromI2(sIn, pi64Out)
+    Win32cr::LibCBridge.call C.VarUI8FromI2(sIn, pi64Out), "oleaut32.dll"
     {% end %}
   end
 
   def varUI8FromI8(ui64In : Int64, pi64Out : UInt64*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.VarUI8FromI8(ui64In, pi64Out)
+    Win32cr::LibCBridge.call C.VarUI8FromI8(ui64In, pi64Out), "oleaut32.dll"
     {% end %}
   end
 
   def varUI8FromR4(fltIn : Float32, pi64Out : UInt64*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.VarUI8FromR4(fltIn, pi64Out)
+    Win32cr::LibCBridge.call C.VarUI8FromR4(fltIn, pi64Out), "oleaut32.dll"
     {% end %}
   end
 
   def varUI8FromR8(dblIn : Float64, pi64Out : UInt64*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.VarUI8FromR8(dblIn, pi64Out)
+    Win32cr::LibCBridge.call C.VarUI8FromR8(dblIn, pi64Out), "oleaut32.dll"
     {% end %}
   end
 
   def varUI8FromCy(cyIn : Win32cr::System::Com::CY, pi64Out : UInt64*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.VarUI8FromCy(cyIn, pi64Out)
+    Win32cr::LibCBridge.call C.VarUI8FromCy(cyIn, pi64Out), "oleaut32.dll"
     {% end %}
   end
 
   def varUI8FromDate(dateIn : Float64, pi64Out : UInt64*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.VarUI8FromDate(dateIn, pi64Out)
+    Win32cr::LibCBridge.call C.VarUI8FromDate(dateIn, pi64Out), "oleaut32.dll"
     {% end %}
   end
 
   def varUI8FromStr(strIn : Win32cr::Foundation::PWSTR, lcid : UInt32, dwFlags : UInt32, pi64Out : UInt64*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.VarUI8FromStr(strIn, lcid, dwFlags, pi64Out)
+    Win32cr::LibCBridge.call C.VarUI8FromStr(strIn, lcid, dwFlags, pi64Out), "oleaut32.dll"
     {% end %}
   end
 
   def varUI8FromDisp(pdispIn : Void*, lcid : UInt32, pi64Out : UInt64*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.VarUI8FromDisp(pdispIn, lcid, pi64Out)
+    Win32cr::LibCBridge.call C.VarUI8FromDisp(pdispIn, lcid, pi64Out), "oleaut32.dll"
     {% end %}
   end
 
   def varUI8FromBool(boolIn : Win32cr::Foundation::VARIANT_BOOL, pi64Out : UInt64*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.VarUI8FromBool(boolIn, pi64Out)
+    Win32cr::LibCBridge.call C.VarUI8FromBool(boolIn, pi64Out), "oleaut32.dll"
     {% end %}
   end
 
   def varUI8FromI1(cIn : Win32cr::Foundation::CHAR, pi64Out : UInt64*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.VarUI8FromI1(cIn, pi64Out)
+    Win32cr::LibCBridge.call C.VarUI8FromI1(cIn, pi64Out), "oleaut32.dll"
     {% end %}
   end
 
   def varUI8FromUI2(uiIn : UInt16, pi64Out : UInt64*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.VarUI8FromUI2(uiIn, pi64Out)
+    Win32cr::LibCBridge.call C.VarUI8FromUI2(uiIn, pi64Out), "oleaut32.dll"
     {% end %}
   end
 
   def varUI8FromUI4(ulIn : UInt32, pi64Out : UInt64*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.VarUI8FromUI4(ulIn, pi64Out)
+    Win32cr::LibCBridge.call C.VarUI8FromUI4(ulIn, pi64Out), "oleaut32.dll"
     {% end %}
   end
 
   def varUI8FromDec(pdecIn : Win32cr::Foundation::DECIMAL*, pi64Out : UInt64*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.VarUI8FromDec(pdecIn, pi64Out)
+    Win32cr::LibCBridge.call C.VarUI8FromDec(pdecIn, pi64Out), "oleaut32.dll"
     {% end %}
   end
 
   def varDecFromUI1(bIn : UInt8, pdecOut : Win32cr::Foundation::DECIMAL*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.VarDecFromUI1(bIn, pdecOut)
+    Win32cr::LibCBridge.call C.VarDecFromUI1(bIn, pdecOut), "oleaut32.dll"
     {% end %}
   end
 
   def varDecFromI2(uiIn : Int16, pdecOut : Win32cr::Foundation::DECIMAL*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.VarDecFromI2(uiIn, pdecOut)
+    Win32cr::LibCBridge.call C.VarDecFromI2(uiIn, pdecOut), "oleaut32.dll"
     {% end %}
   end
 
   def varDecFromI4(lIn : Int32, pdecOut : Win32cr::Foundation::DECIMAL*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.VarDecFromI4(lIn, pdecOut)
+    Win32cr::LibCBridge.call C.VarDecFromI4(lIn, pdecOut), "oleaut32.dll"
     {% end %}
   end
 
   def varDecFromI8(i64In : Int64, pdecOut : Win32cr::Foundation::DECIMAL*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.VarDecFromI8(i64In, pdecOut)
+    Win32cr::LibCBridge.call C.VarDecFromI8(i64In, pdecOut), "oleaut32.dll"
     {% end %}
   end
 
   def varDecFromR4(fltIn : Float32, pdecOut : Win32cr::Foundation::DECIMAL*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.VarDecFromR4(fltIn, pdecOut)
+    Win32cr::LibCBridge.call C.VarDecFromR4(fltIn, pdecOut), "oleaut32.dll"
     {% end %}
   end
 
   def varDecFromR8(dblIn : Float64, pdecOut : Win32cr::Foundation::DECIMAL*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.VarDecFromR8(dblIn, pdecOut)
+    Win32cr::LibCBridge.call C.VarDecFromR8(dblIn, pdecOut), "oleaut32.dll"
     {% end %}
   end
 
   def varDecFromDate(dateIn : Float64, pdecOut : Win32cr::Foundation::DECIMAL*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.VarDecFromDate(dateIn, pdecOut)
+    Win32cr::LibCBridge.call C.VarDecFromDate(dateIn, pdecOut), "oleaut32.dll"
     {% end %}
   end
 
   def varDecFromCy(cyIn : Win32cr::System::Com::CY, pdecOut : Win32cr::Foundation::DECIMAL*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.VarDecFromCy(cyIn, pdecOut)
+    Win32cr::LibCBridge.call C.VarDecFromCy(cyIn, pdecOut), "oleaut32.dll"
     {% end %}
   end
 
   def varDecFromStr(strIn : Win32cr::Foundation::PWSTR, lcid : UInt32, dwFlags : UInt32, pdecOut : Win32cr::Foundation::DECIMAL*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.VarDecFromStr(strIn, lcid, dwFlags, pdecOut)
+    Win32cr::LibCBridge.call C.VarDecFromStr(strIn, lcid, dwFlags, pdecOut), "oleaut32.dll"
     {% end %}
   end
 
   def varDecFromDisp(pdispIn : Void*, lcid : UInt32, pdecOut : Win32cr::Foundation::DECIMAL*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.VarDecFromDisp(pdispIn, lcid, pdecOut)
+    Win32cr::LibCBridge.call C.VarDecFromDisp(pdispIn, lcid, pdecOut), "oleaut32.dll"
     {% end %}
   end
 
   def varDecFromBool(boolIn : Win32cr::Foundation::VARIANT_BOOL, pdecOut : Win32cr::Foundation::DECIMAL*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.VarDecFromBool(boolIn, pdecOut)
+    Win32cr::LibCBridge.call C.VarDecFromBool(boolIn, pdecOut), "oleaut32.dll"
     {% end %}
   end
 
   def varDecFromI1(cIn : Win32cr::Foundation::CHAR, pdecOut : Win32cr::Foundation::DECIMAL*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.VarDecFromI1(cIn, pdecOut)
+    Win32cr::LibCBridge.call C.VarDecFromI1(cIn, pdecOut), "oleaut32.dll"
     {% end %}
   end
 
   def varDecFromUI2(uiIn : UInt16, pdecOut : Win32cr::Foundation::DECIMAL*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.VarDecFromUI2(uiIn, pdecOut)
+    Win32cr::LibCBridge.call C.VarDecFromUI2(uiIn, pdecOut), "oleaut32.dll"
     {% end %}
   end
 
   def varDecFromUI4(ulIn : UInt32, pdecOut : Win32cr::Foundation::DECIMAL*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.VarDecFromUI4(ulIn, pdecOut)
+    Win32cr::LibCBridge.call C.VarDecFromUI4(ulIn, pdecOut), "oleaut32.dll"
     {% end %}
   end
 
   def varDecFromUI8(ui64In : UInt64, pdecOut : Win32cr::Foundation::DECIMAL*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.VarDecFromUI8(ui64In, pdecOut)
+    Win32cr::LibCBridge.call C.VarDecFromUI8(ui64In, pdecOut), "oleaut32.dll"
     {% end %}
   end
 
   def varParseNumFromStr(strIn : Win32cr::Foundation::PWSTR, lcid : UInt32, dwFlags : UInt32, pnumprs : Win32cr::System::Ole::NUMPARSE*, rgbDig : UInt8*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.VarParseNumFromStr(strIn, lcid, dwFlags, pnumprs, rgbDig)
+    Win32cr::LibCBridge.call C.VarParseNumFromStr(strIn, lcid, dwFlags, pnumprs, rgbDig), "oleaut32.dll"
     {% end %}
   end
 
   def varNumFromParseNum(pnumprs : Win32cr::System::Ole::NUMPARSE*, rgbDig : UInt8*, dwVtBits : UInt32, pvar : Win32cr::System::Variant::VARIANT*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.VarNumFromParseNum(pnumprs, rgbDig, dwVtBits, pvar)
+    Win32cr::LibCBridge.call C.VarNumFromParseNum(pnumprs, rgbDig, dwVtBits, pvar), "oleaut32.dll"
     {% end %}
   end
 
   def varAdd(pvarLeft : Win32cr::System::Variant::VARIANT*, pvarRight : Win32cr::System::Variant::VARIANT*, pvarResult : Win32cr::System::Variant::VARIANT*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.VarAdd(pvarLeft, pvarRight, pvarResult)
+    Win32cr::LibCBridge.call C.VarAdd(pvarLeft, pvarRight, pvarResult), "oleaut32.dll"
     {% end %}
   end
 
   def varAnd(pvarLeft : Win32cr::System::Variant::VARIANT*, pvarRight : Win32cr::System::Variant::VARIANT*, pvarResult : Win32cr::System::Variant::VARIANT*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.VarAnd(pvarLeft, pvarRight, pvarResult)
+    Win32cr::LibCBridge.call C.VarAnd(pvarLeft, pvarRight, pvarResult), "oleaut32.dll"
     {% end %}
   end
 
   def varCat(pvarLeft : Win32cr::System::Variant::VARIANT*, pvarRight : Win32cr::System::Variant::VARIANT*, pvarResult : Win32cr::System::Variant::VARIANT*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.VarCat(pvarLeft, pvarRight, pvarResult)
+    Win32cr::LibCBridge.call C.VarCat(pvarLeft, pvarRight, pvarResult), "oleaut32.dll"
     {% end %}
   end
 
   def varDiv(pvarLeft : Win32cr::System::Variant::VARIANT*, pvarRight : Win32cr::System::Variant::VARIANT*, pvarResult : Win32cr::System::Variant::VARIANT*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.VarDiv(pvarLeft, pvarRight, pvarResult)
+    Win32cr::LibCBridge.call C.VarDiv(pvarLeft, pvarRight, pvarResult), "oleaut32.dll"
     {% end %}
   end
 
   def varEqv(pvarLeft : Win32cr::System::Variant::VARIANT*, pvarRight : Win32cr::System::Variant::VARIANT*, pvarResult : Win32cr::System::Variant::VARIANT*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.VarEqv(pvarLeft, pvarRight, pvarResult)
+    Win32cr::LibCBridge.call C.VarEqv(pvarLeft, pvarRight, pvarResult), "oleaut32.dll"
     {% end %}
   end
 
   def varIdiv(pvarLeft : Win32cr::System::Variant::VARIANT*, pvarRight : Win32cr::System::Variant::VARIANT*, pvarResult : Win32cr::System::Variant::VARIANT*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.VarIdiv(pvarLeft, pvarRight, pvarResult)
+    Win32cr::LibCBridge.call C.VarIdiv(pvarLeft, pvarRight, pvarResult), "oleaut32.dll"
     {% end %}
   end
 
   def varImp(pvarLeft : Win32cr::System::Variant::VARIANT*, pvarRight : Win32cr::System::Variant::VARIANT*, pvarResult : Win32cr::System::Variant::VARIANT*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.VarImp(pvarLeft, pvarRight, pvarResult)
+    Win32cr::LibCBridge.call C.VarImp(pvarLeft, pvarRight, pvarResult), "oleaut32.dll"
     {% end %}
   end
 
   def varMod(pvarLeft : Win32cr::System::Variant::VARIANT*, pvarRight : Win32cr::System::Variant::VARIANT*, pvarResult : Win32cr::System::Variant::VARIANT*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.VarMod(pvarLeft, pvarRight, pvarResult)
+    Win32cr::LibCBridge.call C.VarMod(pvarLeft, pvarRight, pvarResult), "oleaut32.dll"
     {% end %}
   end
 
   def varMul(pvarLeft : Win32cr::System::Variant::VARIANT*, pvarRight : Win32cr::System::Variant::VARIANT*, pvarResult : Win32cr::System::Variant::VARIANT*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.VarMul(pvarLeft, pvarRight, pvarResult)
+    Win32cr::LibCBridge.call C.VarMul(pvarLeft, pvarRight, pvarResult), "oleaut32.dll"
     {% end %}
   end
 
   def varOr(pvarLeft : Win32cr::System::Variant::VARIANT*, pvarRight : Win32cr::System::Variant::VARIANT*, pvarResult : Win32cr::System::Variant::VARIANT*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.VarOr(pvarLeft, pvarRight, pvarResult)
+    Win32cr::LibCBridge.call C.VarOr(pvarLeft, pvarRight, pvarResult), "oleaut32.dll"
     {% end %}
   end
 
   def varPow(pvarLeft : Win32cr::System::Variant::VARIANT*, pvarRight : Win32cr::System::Variant::VARIANT*, pvarResult : Win32cr::System::Variant::VARIANT*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.VarPow(pvarLeft, pvarRight, pvarResult)
+    Win32cr::LibCBridge.call C.VarPow(pvarLeft, pvarRight, pvarResult), "oleaut32.dll"
     {% end %}
   end
 
   def varSub(pvarLeft : Win32cr::System::Variant::VARIANT*, pvarRight : Win32cr::System::Variant::VARIANT*, pvarResult : Win32cr::System::Variant::VARIANT*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.VarSub(pvarLeft, pvarRight, pvarResult)
+    Win32cr::LibCBridge.call C.VarSub(pvarLeft, pvarRight, pvarResult), "oleaut32.dll"
     {% end %}
   end
 
   def varXor(pvarLeft : Win32cr::System::Variant::VARIANT*, pvarRight : Win32cr::System::Variant::VARIANT*, pvarResult : Win32cr::System::Variant::VARIANT*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.VarXor(pvarLeft, pvarRight, pvarResult)
+    Win32cr::LibCBridge.call C.VarXor(pvarLeft, pvarRight, pvarResult), "oleaut32.dll"
     {% end %}
   end
 
   def varAbs(pvarIn : Win32cr::System::Variant::VARIANT*, pvarResult : Win32cr::System::Variant::VARIANT*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.VarAbs(pvarIn, pvarResult)
+    Win32cr::LibCBridge.call C.VarAbs(pvarIn, pvarResult), "oleaut32.dll"
     {% end %}
   end
 
   def varFix(pvarIn : Win32cr::System::Variant::VARIANT*, pvarResult : Win32cr::System::Variant::VARIANT*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.VarFix(pvarIn, pvarResult)
+    Win32cr::LibCBridge.call C.VarFix(pvarIn, pvarResult), "oleaut32.dll"
     {% end %}
   end
 
   def varInt(pvarIn : Win32cr::System::Variant::VARIANT*, pvarResult : Win32cr::System::Variant::VARIANT*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.VarInt(pvarIn, pvarResult)
+    Win32cr::LibCBridge.call C.VarInt(pvarIn, pvarResult), "oleaut32.dll"
     {% end %}
   end
 
   def varNeg(pvarIn : Win32cr::System::Variant::VARIANT*, pvarResult : Win32cr::System::Variant::VARIANT*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.VarNeg(pvarIn, pvarResult)
+    Win32cr::LibCBridge.call C.VarNeg(pvarIn, pvarResult), "oleaut32.dll"
     {% end %}
   end
 
   def varNot(pvarIn : Win32cr::System::Variant::VARIANT*, pvarResult : Win32cr::System::Variant::VARIANT*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.VarNot(pvarIn, pvarResult)
+    Win32cr::LibCBridge.call C.VarNot(pvarIn, pvarResult), "oleaut32.dll"
     {% end %}
   end
 
   def varRound(pvarIn : Win32cr::System::Variant::VARIANT*, cDecimals : Int32, pvarResult : Win32cr::System::Variant::VARIANT*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.VarRound(pvarIn, cDecimals, pvarResult)
+    Win32cr::LibCBridge.call C.VarRound(pvarIn, cDecimals, pvarResult), "oleaut32.dll"
     {% end %}
   end
 
   def varCmp(pvarLeft : Win32cr::System::Variant::VARIANT*, pvarRight : Win32cr::System::Variant::VARIANT*, lcid : UInt32, dwFlags : UInt32) : Win32cr::System::Ole::VARCMP
     {% if !flag?(:docs) %}
-    C.VarCmp(pvarLeft, pvarRight, lcid, dwFlags)
+    Win32cr::LibCBridge.call C.VarCmp(pvarLeft, pvarRight, lcid, dwFlags), "oleaut32.dll"
     {% end %}
   end
 
   def varDecAdd(pdecLeft : Win32cr::Foundation::DECIMAL*, pdecRight : Win32cr::Foundation::DECIMAL*, pdecResult : Win32cr::Foundation::DECIMAL*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.VarDecAdd(pdecLeft, pdecRight, pdecResult)
+    Win32cr::LibCBridge.call C.VarDecAdd(pdecLeft, pdecRight, pdecResult), "oleaut32.dll"
     {% end %}
   end
 
   def varDecDiv(pdecLeft : Win32cr::Foundation::DECIMAL*, pdecRight : Win32cr::Foundation::DECIMAL*, pdecResult : Win32cr::Foundation::DECIMAL*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.VarDecDiv(pdecLeft, pdecRight, pdecResult)
+    Win32cr::LibCBridge.call C.VarDecDiv(pdecLeft, pdecRight, pdecResult), "oleaut32.dll"
     {% end %}
   end
 
   def varDecMul(pdecLeft : Win32cr::Foundation::DECIMAL*, pdecRight : Win32cr::Foundation::DECIMAL*, pdecResult : Win32cr::Foundation::DECIMAL*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.VarDecMul(pdecLeft, pdecRight, pdecResult)
+    Win32cr::LibCBridge.call C.VarDecMul(pdecLeft, pdecRight, pdecResult), "oleaut32.dll"
     {% end %}
   end
 
   def varDecSub(pdecLeft : Win32cr::Foundation::DECIMAL*, pdecRight : Win32cr::Foundation::DECIMAL*, pdecResult : Win32cr::Foundation::DECIMAL*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.VarDecSub(pdecLeft, pdecRight, pdecResult)
+    Win32cr::LibCBridge.call C.VarDecSub(pdecLeft, pdecRight, pdecResult), "oleaut32.dll"
     {% end %}
   end
 
   def varDecAbs(pdecIn : Win32cr::Foundation::DECIMAL*, pdecResult : Win32cr::Foundation::DECIMAL*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.VarDecAbs(pdecIn, pdecResult)
+    Win32cr::LibCBridge.call C.VarDecAbs(pdecIn, pdecResult), "oleaut32.dll"
     {% end %}
   end
 
   def varDecFix(pdecIn : Win32cr::Foundation::DECIMAL*, pdecResult : Win32cr::Foundation::DECIMAL*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.VarDecFix(pdecIn, pdecResult)
+    Win32cr::LibCBridge.call C.VarDecFix(pdecIn, pdecResult), "oleaut32.dll"
     {% end %}
   end
 
   def varDecInt(pdecIn : Win32cr::Foundation::DECIMAL*, pdecResult : Win32cr::Foundation::DECIMAL*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.VarDecInt(pdecIn, pdecResult)
+    Win32cr::LibCBridge.call C.VarDecInt(pdecIn, pdecResult), "oleaut32.dll"
     {% end %}
   end
 
   def varDecNeg(pdecIn : Win32cr::Foundation::DECIMAL*, pdecResult : Win32cr::Foundation::DECIMAL*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.VarDecNeg(pdecIn, pdecResult)
+    Win32cr::LibCBridge.call C.VarDecNeg(pdecIn, pdecResult), "oleaut32.dll"
     {% end %}
   end
 
   def varDecRound(pdecIn : Win32cr::Foundation::DECIMAL*, cDecimals : Int32, pdecResult : Win32cr::Foundation::DECIMAL*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.VarDecRound(pdecIn, cDecimals, pdecResult)
+    Win32cr::LibCBridge.call C.VarDecRound(pdecIn, cDecimals, pdecResult), "oleaut32.dll"
     {% end %}
   end
 
   def varDecCmp(pdecLeft : Win32cr::Foundation::DECIMAL*, pdecRight : Win32cr::Foundation::DECIMAL*) : Win32cr::System::Ole::VARCMP
     {% if !flag?(:docs) %}
-    C.VarDecCmp(pdecLeft, pdecRight)
+    Win32cr::LibCBridge.call C.VarDecCmp(pdecLeft, pdecRight), "oleaut32.dll"
     {% end %}
   end
 
   def varDecCmpR8(pdecLeft : Win32cr::Foundation::DECIMAL*, dblRight : Float64) : Win32cr::System::Ole::VARCMP
     {% if !flag?(:docs) %}
-    C.VarDecCmpR8(pdecLeft, dblRight)
+    Win32cr::LibCBridge.call C.VarDecCmpR8(pdecLeft, dblRight), "oleaut32.dll"
     {% end %}
   end
 
   def varCyAdd(cyLeft : Win32cr::System::Com::CY, cyRight : Win32cr::System::Com::CY, pcyResult : Win32cr::System::Com::CY*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.VarCyAdd(cyLeft, cyRight, pcyResult)
+    Win32cr::LibCBridge.call C.VarCyAdd(cyLeft, cyRight, pcyResult), "oleaut32.dll"
     {% end %}
   end
 
   def varCyMul(cyLeft : Win32cr::System::Com::CY, cyRight : Win32cr::System::Com::CY, pcyResult : Win32cr::System::Com::CY*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.VarCyMul(cyLeft, cyRight, pcyResult)
+    Win32cr::LibCBridge.call C.VarCyMul(cyLeft, cyRight, pcyResult), "oleaut32.dll"
     {% end %}
   end
 
   def varCyMulI4(cyLeft : Win32cr::System::Com::CY, lRight : Int32, pcyResult : Win32cr::System::Com::CY*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.VarCyMulI4(cyLeft, lRight, pcyResult)
+    Win32cr::LibCBridge.call C.VarCyMulI4(cyLeft, lRight, pcyResult), "oleaut32.dll"
     {% end %}
   end
 
   def varCyMulI8(cyLeft : Win32cr::System::Com::CY, lRight : Int64, pcyResult : Win32cr::System::Com::CY*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.VarCyMulI8(cyLeft, lRight, pcyResult)
+    Win32cr::LibCBridge.call C.VarCyMulI8(cyLeft, lRight, pcyResult), "oleaut32.dll"
     {% end %}
   end
 
   def varCySub(cyLeft : Win32cr::System::Com::CY, cyRight : Win32cr::System::Com::CY, pcyResult : Win32cr::System::Com::CY*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.VarCySub(cyLeft, cyRight, pcyResult)
+    Win32cr::LibCBridge.call C.VarCySub(cyLeft, cyRight, pcyResult), "oleaut32.dll"
     {% end %}
   end
 
   def varCyAbs(cyIn : Win32cr::System::Com::CY, pcyResult : Win32cr::System::Com::CY*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.VarCyAbs(cyIn, pcyResult)
+    Win32cr::LibCBridge.call C.VarCyAbs(cyIn, pcyResult), "oleaut32.dll"
     {% end %}
   end
 
   def varCyFix(cyIn : Win32cr::System::Com::CY, pcyResult : Win32cr::System::Com::CY*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.VarCyFix(cyIn, pcyResult)
+    Win32cr::LibCBridge.call C.VarCyFix(cyIn, pcyResult), "oleaut32.dll"
     {% end %}
   end
 
   def varCyInt(cyIn : Win32cr::System::Com::CY, pcyResult : Win32cr::System::Com::CY*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.VarCyInt(cyIn, pcyResult)
+    Win32cr::LibCBridge.call C.VarCyInt(cyIn, pcyResult), "oleaut32.dll"
     {% end %}
   end
 
   def varCyNeg(cyIn : Win32cr::System::Com::CY, pcyResult : Win32cr::System::Com::CY*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.VarCyNeg(cyIn, pcyResult)
+    Win32cr::LibCBridge.call C.VarCyNeg(cyIn, pcyResult), "oleaut32.dll"
     {% end %}
   end
 
   def varCyRound(cyIn : Win32cr::System::Com::CY, cDecimals : Int32, pcyResult : Win32cr::System::Com::CY*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.VarCyRound(cyIn, cDecimals, pcyResult)
+    Win32cr::LibCBridge.call C.VarCyRound(cyIn, cDecimals, pcyResult), "oleaut32.dll"
     {% end %}
   end
 
   def varCyCmp(cyLeft : Win32cr::System::Com::CY, cyRight : Win32cr::System::Com::CY) : Win32cr::System::Ole::VARCMP
     {% if !flag?(:docs) %}
-    C.VarCyCmp(cyLeft, cyRight)
+    Win32cr::LibCBridge.call C.VarCyCmp(cyLeft, cyRight), "oleaut32.dll"
     {% end %}
   end
 
   def varCyCmpR8(cyLeft : Win32cr::System::Com::CY, dblRight : Float64) : Win32cr::System::Ole::VARCMP
     {% if !flag?(:docs) %}
-    C.VarCyCmpR8(cyLeft, dblRight)
+    Win32cr::LibCBridge.call C.VarCyCmpR8(cyLeft, dblRight), "oleaut32.dll"
     {% end %}
   end
 
   def varBstrCat(bstrLeft : Win32cr::Foundation::BSTR, bstrRight : Win32cr::Foundation::BSTR, pbstrResult : Win32cr::Foundation::BSTR*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.VarBstrCat(bstrLeft, bstrRight, pbstrResult)
+    Win32cr::LibCBridge.call C.VarBstrCat(bstrLeft, bstrRight, pbstrResult), "oleaut32.dll"
     {% end %}
   end
 
   def varBstrCmp(bstrLeft : Win32cr::Foundation::BSTR, bstrRight : Win32cr::Foundation::BSTR, lcid : UInt32, dwFlags : UInt32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.VarBstrCmp(bstrLeft, bstrRight, lcid, dwFlags)
+    Win32cr::LibCBridge.call C.VarBstrCmp(bstrLeft, bstrRight, lcid, dwFlags), "oleaut32.dll"
     {% end %}
   end
 
   def varR8Pow(dblLeft : Float64, dblRight : Float64, pdblResult : Float64*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.VarR8Pow(dblLeft, dblRight, pdblResult)
+    Win32cr::LibCBridge.call C.VarR8Pow(dblLeft, dblRight, pdblResult), "oleaut32.dll"
     {% end %}
   end
 
   def varR4CmpR8(fltLeft : Float32, dblRight : Float64) : Win32cr::System::Ole::VARCMP
     {% if !flag?(:docs) %}
-    C.VarR4CmpR8(fltLeft, dblRight)
+    Win32cr::LibCBridge.call C.VarR4CmpR8(fltLeft, dblRight), "oleaut32.dll"
     {% end %}
   end
 
   def varR8Round(dblIn : Float64, cDecimals : Int32, pdblResult : Float64*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.VarR8Round(dblIn, cDecimals, pdblResult)
+    Win32cr::LibCBridge.call C.VarR8Round(dblIn, cDecimals, pdblResult), "oleaut32.dll"
     {% end %}
   end
 
   def varDateFromUdate(pudateIn : Win32cr::System::Ole::UDATE*, dwFlags : UInt32, pdateOut : Float64*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.VarDateFromUdate(pudateIn, dwFlags, pdateOut)
+    Win32cr::LibCBridge.call C.VarDateFromUdate(pudateIn, dwFlags, pdateOut), "oleaut32.dll"
     {% end %}
   end
 
   def varDateFromUdateEx(pudateIn : Win32cr::System::Ole::UDATE*, lcid : UInt32, dwFlags : UInt32, pdateOut : Float64*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.VarDateFromUdateEx(pudateIn, lcid, dwFlags, pdateOut)
+    Win32cr::LibCBridge.call C.VarDateFromUdateEx(pudateIn, lcid, dwFlags, pdateOut), "oleaut32.dll"
     {% end %}
   end
 
   def varUdateFromDate(dateIn : Float64, dwFlags : UInt32, pudateOut : Win32cr::System::Ole::UDATE*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.VarUdateFromDate(dateIn, dwFlags, pudateOut)
+    Win32cr::LibCBridge.call C.VarUdateFromDate(dateIn, dwFlags, pudateOut), "oleaut32.dll"
     {% end %}
   end
 
   def getAltMonthNames(lcid : UInt32, prgp : Win32cr::Foundation::PWSTR**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.GetAltMonthNames(lcid, prgp)
+    Win32cr::LibCBridge.call C.GetAltMonthNames(lcid, prgp), "oleaut32.dll"
     {% end %}
   end
 
   def varFormat(pvarIn : Win32cr::System::Variant::VARIANT*, pstrFormat : Win32cr::Foundation::PWSTR, iFirstDay : Win32cr::System::Ole::VARFORMAT_FIRST_DAY, iFirstWeek : Win32cr::System::Ole::VARFORMAT_FIRST_WEEK, dwFlags : UInt32, pbstrOut : Win32cr::Foundation::BSTR*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.VarFormat(pvarIn, pstrFormat, iFirstDay, iFirstWeek, dwFlags, pbstrOut)
+    Win32cr::LibCBridge.call C.VarFormat(pvarIn, pstrFormat, iFirstDay, iFirstWeek, dwFlags, pbstrOut), "oleaut32.dll"
     {% end %}
   end
 
   def varFormatDateTime(pvarIn : Win32cr::System::Variant::VARIANT*, iNamedFormat : Win32cr::System::Ole::VARFORMAT_NAMED_FORMAT, dwFlags : UInt32, pbstrOut : Win32cr::Foundation::BSTR*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.VarFormatDateTime(pvarIn, iNamedFormat, dwFlags, pbstrOut)
+    Win32cr::LibCBridge.call C.VarFormatDateTime(pvarIn, iNamedFormat, dwFlags, pbstrOut), "oleaut32.dll"
     {% end %}
   end
 
   def varFormatNumber(pvarIn : Win32cr::System::Variant::VARIANT*, iNumDig : Int32, iIncLead : Win32cr::System::Ole::VARFORMAT_LEADING_DIGIT, iUseParens : Win32cr::System::Ole::VARFORMAT_PARENTHESES, iGroup : Win32cr::System::Ole::VARFORMAT_GROUP, dwFlags : UInt32, pbstrOut : Win32cr::Foundation::BSTR*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.VarFormatNumber(pvarIn, iNumDig, iIncLead, iUseParens, iGroup, dwFlags, pbstrOut)
+    Win32cr::LibCBridge.call C.VarFormatNumber(pvarIn, iNumDig, iIncLead, iUseParens, iGroup, dwFlags, pbstrOut), "oleaut32.dll"
     {% end %}
   end
 
   def varFormatPercent(pvarIn : Win32cr::System::Variant::VARIANT*, iNumDig : Int32, iIncLead : Win32cr::System::Ole::VARFORMAT_LEADING_DIGIT, iUseParens : Win32cr::System::Ole::VARFORMAT_PARENTHESES, iGroup : Win32cr::System::Ole::VARFORMAT_GROUP, dwFlags : UInt32, pbstrOut : Win32cr::Foundation::BSTR*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.VarFormatPercent(pvarIn, iNumDig, iIncLead, iUseParens, iGroup, dwFlags, pbstrOut)
+    Win32cr::LibCBridge.call C.VarFormatPercent(pvarIn, iNumDig, iIncLead, iUseParens, iGroup, dwFlags, pbstrOut), "oleaut32.dll"
     {% end %}
   end
 
   def varFormatCurrency(pvarIn : Win32cr::System::Variant::VARIANT*, iNumDig : Int32, iIncLead : Int32, iUseParens : Int32, iGroup : Int32, dwFlags : UInt32, pbstrOut : Win32cr::Foundation::BSTR*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.VarFormatCurrency(pvarIn, iNumDig, iIncLead, iUseParens, iGroup, dwFlags, pbstrOut)
+    Win32cr::LibCBridge.call C.VarFormatCurrency(pvarIn, iNumDig, iIncLead, iUseParens, iGroup, dwFlags, pbstrOut), "oleaut32.dll"
     {% end %}
   end
 
   def varWeekdayName(iWeekday : Int32, fAbbrev : Int32, iFirstDay : Int32, dwFlags : UInt32, pbstrOut : Win32cr::Foundation::BSTR*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.VarWeekdayName(iWeekday, fAbbrev, iFirstDay, dwFlags, pbstrOut)
+    Win32cr::LibCBridge.call C.VarWeekdayName(iWeekday, fAbbrev, iFirstDay, dwFlags, pbstrOut), "oleaut32.dll"
     {% end %}
   end
 
   def varMonthName(iMonth : Int32, fAbbrev : Int32, dwFlags : UInt32, pbstrOut : Win32cr::Foundation::BSTR*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.VarMonthName(iMonth, fAbbrev, dwFlags, pbstrOut)
+    Win32cr::LibCBridge.call C.VarMonthName(iMonth, fAbbrev, dwFlags, pbstrOut), "oleaut32.dll"
     {% end %}
   end
 
   def varFormatFromTokens(pvarIn : Win32cr::System::Variant::VARIANT*, pstrFormat : Win32cr::Foundation::PWSTR, pbTokCur : UInt8*, dwFlags : UInt32, pbstrOut : Win32cr::Foundation::BSTR*, lcid : UInt32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.VarFormatFromTokens(pvarIn, pstrFormat, pbTokCur, dwFlags, pbstrOut, lcid)
+    Win32cr::LibCBridge.call C.VarFormatFromTokens(pvarIn, pstrFormat, pbTokCur, dwFlags, pbstrOut, lcid), "oleaut32.dll"
     {% end %}
   end
 
   def varTokenizeFormatString(pstrFormat : Win32cr::Foundation::PWSTR, rgbTok : UInt8*, cbTok : Int32, iFirstDay : Win32cr::System::Ole::VARFORMAT_FIRST_DAY, iFirstWeek : Win32cr::System::Ole::VARFORMAT_FIRST_WEEK, lcid : UInt32, pcbActual : Int32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.VarTokenizeFormatString(pstrFormat, rgbTok, cbTok, iFirstDay, iFirstWeek, lcid, pcbActual)
+    Win32cr::LibCBridge.call C.VarTokenizeFormatString(pstrFormat, rgbTok, cbTok, iFirstDay, iFirstWeek, lcid, pcbActual), "oleaut32.dll"
     {% end %}
   end
 
   def lHashValOfNameSysA(syskind : Win32cr::System::Com::SYSKIND, lcid : UInt32, szName : Win32cr::Foundation::PSTR) : UInt32
     {% if !flag?(:docs) %}
-    C.LHashValOfNameSysA(syskind, lcid, szName)
+    Win32cr::LibCBridge.call C.LHashValOfNameSysA(syskind, lcid, szName), "oleaut32.dll"
     {% end %}
   end
 
   def lHashValOfNameSys(syskind : Win32cr::System::Com::SYSKIND, lcid : UInt32, szName : Win32cr::Foundation::PWSTR) : UInt32
     {% if !flag?(:docs) %}
-    C.LHashValOfNameSys(syskind, lcid, szName)
+    Win32cr::LibCBridge.call C.LHashValOfNameSys(syskind, lcid, szName), "oleaut32.dll"
     {% end %}
   end
 
   def loadTypeLib(szFile : Win32cr::Foundation::PWSTR, pptlib : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.LoadTypeLib(szFile, pptlib)
+    Win32cr::LibCBridge.call C.LoadTypeLib(szFile, pptlib), "oleaut32.dll"
     {% end %}
   end
 
   def loadTypeLibEx(szFile : Win32cr::Foundation::PWSTR, regkind : Win32cr::System::Ole::REGKIND, pptlib : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.LoadTypeLibEx(szFile, regkind, pptlib)
+    Win32cr::LibCBridge.call C.LoadTypeLibEx(szFile, regkind, pptlib), "oleaut32.dll"
     {% end %}
   end
 
   def loadRegTypeLib(rguid : LibC::GUID*, wVerMajor : UInt16, wVerMinor : UInt16, lcid : UInt32, pptlib : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.LoadRegTypeLib(rguid, wVerMajor, wVerMinor, lcid, pptlib)
+    Win32cr::LibCBridge.call C.LoadRegTypeLib(rguid, wVerMajor, wVerMinor, lcid, pptlib), "oleaut32.dll"
     {% end %}
   end
 
   def queryPathOfRegTypeLib(guid : LibC::GUID*, wMaj : UInt16, wMin : UInt16, lcid : UInt32, lpbstrPathName : Win32cr::Foundation::BSTR*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.QueryPathOfRegTypeLib(guid, wMaj, wMin, lcid, lpbstrPathName)
+    Win32cr::LibCBridge.call C.QueryPathOfRegTypeLib(guid, wMaj, wMin, lcid, lpbstrPathName), "oleaut32.dll"
     {% end %}
   end
 
   def registerTypeLib(ptlib : Void*, szFullPath : Win32cr::Foundation::PWSTR, szHelpDir : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.RegisterTypeLib(ptlib, szFullPath, szHelpDir)
+    Win32cr::LibCBridge.call C.RegisterTypeLib(ptlib, szFullPath, szHelpDir), "oleaut32.dll"
     {% end %}
   end
 
   def unRegisterTypeLib(libID : LibC::GUID*, wVerMajor : UInt16, wVerMinor : UInt16, lcid : UInt32, syskind : Win32cr::System::Com::SYSKIND) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.UnRegisterTypeLib(libID, wVerMajor, wVerMinor, lcid, syskind)
+    Win32cr::LibCBridge.call C.UnRegisterTypeLib(libID, wVerMajor, wVerMinor, lcid, syskind), "oleaut32.dll"
     {% end %}
   end
 
   def registerTypeLibForUser(ptlib : Void*, szFullPath : Win32cr::Foundation::PWSTR, szHelpDir : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.RegisterTypeLibForUser(ptlib, szFullPath, szHelpDir)
+    Win32cr::LibCBridge.call C.RegisterTypeLibForUser(ptlib, szFullPath, szHelpDir), "oleaut32.dll"
     {% end %}
   end
 
   def unRegisterTypeLibForUser(libID : LibC::GUID*, wMajorVerNum : UInt16, wMinorVerNum : UInt16, lcid : UInt32, syskind : Win32cr::System::Com::SYSKIND) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.UnRegisterTypeLibForUser(libID, wMajorVerNum, wMinorVerNum, lcid, syskind)
+    Win32cr::LibCBridge.call C.UnRegisterTypeLibForUser(libID, wMajorVerNum, wMinorVerNum, lcid, syskind), "oleaut32.dll"
     {% end %}
   end
 
   def createTypeLib(syskind : Win32cr::System::Com::SYSKIND, szFile : Win32cr::Foundation::PWSTR, ppctlib : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.CreateTypeLib(syskind, szFile, ppctlib)
+    Win32cr::LibCBridge.call C.CreateTypeLib(syskind, szFile, ppctlib), "oleaut32.dll"
     {% end %}
   end
 
   def createTypeLib2(syskind : Win32cr::System::Com::SYSKIND, szFile : Win32cr::Foundation::PWSTR, ppctlib : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.CreateTypeLib2(syskind, szFile, ppctlib)
+    Win32cr::LibCBridge.call C.CreateTypeLib2(syskind, szFile, ppctlib), "oleaut32.dll"
     {% end %}
   end
 
   def dispGetParam(pdispparams : Win32cr::System::Com::DISPPARAMS*, position : UInt32, vtTarg : Win32cr::System::Variant::VARENUM, pvarResult : Win32cr::System::Variant::VARIANT*, puArgErr : UInt32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.DispGetParam(pdispparams, position, vtTarg, pvarResult, puArgErr)
+    Win32cr::LibCBridge.call C.DispGetParam(pdispparams, position, vtTarg, pvarResult, puArgErr), "oleaut32.dll"
     {% end %}
   end
 
   def dispGetIDsOfNames(ptinfo : Void*, rgszNames : Win32cr::Foundation::PWSTR*, cNames : UInt32, rgdispid : Int32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.DispGetIDsOfNames(ptinfo, rgszNames, cNames, rgdispid)
+    Win32cr::LibCBridge.call C.DispGetIDsOfNames(ptinfo, rgszNames, cNames, rgdispid), "oleaut32.dll"
     {% end %}
   end
 
   def dispInvoke(_this : Void*, ptinfo : Void*, dispidMember : Int32, wFlags : UInt16, pparams : Win32cr::System::Com::DISPPARAMS*, pvarResult : Win32cr::System::Variant::VARIANT*, pexcepinfo : Win32cr::System::Com::EXCEPINFO*, puArgErr : UInt32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.DispInvoke(_this, ptinfo, dispidMember, wFlags, pparams, pvarResult, pexcepinfo, puArgErr)
+    Win32cr::LibCBridge.call C.DispInvoke(_this, ptinfo, dispidMember, wFlags, pparams, pvarResult, pexcepinfo, puArgErr), "oleaut32.dll"
     {% end %}
   end
 
   def createDispTypeInfo(pidata : Win32cr::System::Ole::INTERFACEDATA*, lcid : UInt32, pptinfo : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.CreateDispTypeInfo(pidata, lcid, pptinfo)
+    Win32cr::LibCBridge.call C.CreateDispTypeInfo(pidata, lcid, pptinfo), "oleaut32.dll"
     {% end %}
   end
 
   def createStdDispatch(punkOuter : Void*, pvThis : Void*, ptinfo : Void*, ppunkStdDisp : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.CreateStdDispatch(punkOuter, pvThis, ptinfo, ppunkStdDisp)
+    Win32cr::LibCBridge.call C.CreateStdDispatch(punkOuter, pvThis, ptinfo, ppunkStdDisp), "oleaut32.dll"
     {% end %}
   end
 
   def dispCallFunc(pvInstance : Void*, oVft : LibC::UIntPtrT, cc : Win32cr::System::Com::CALLCONV, vtReturn : Win32cr::System::Variant::VARENUM, cActuals : UInt32, prgvt : UInt16*, prgpvarg : Win32cr::System::Variant::VARIANT**, pvargResult : Win32cr::System::Variant::VARIANT*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.DispCallFunc(pvInstance, oVft, cc, vtReturn, cActuals, prgvt, prgpvarg, pvargResult)
+    Win32cr::LibCBridge.call C.DispCallFunc(pvInstance, oVft, cc, vtReturn, cActuals, prgvt, prgpvarg, pvargResult), "oleaut32.dll"
     {% end %}
   end
 
   def registerActiveObject(punk : Void*, rclsid : LibC::GUID*, dwFlags : Win32cr::System::Ole::ACTIVEOBJECT_FLAGS, pdwRegister : UInt32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.RegisterActiveObject(punk, rclsid, dwFlags, pdwRegister)
+    Win32cr::LibCBridge.call C.RegisterActiveObject(punk, rclsid, dwFlags, pdwRegister), "oleaut32.dll"
     {% end %}
   end
 
   def revokeActiveObject(dwRegister : UInt32, pvReserved : Void*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.RevokeActiveObject(dwRegister, pvReserved)
+    Win32cr::LibCBridge.call C.RevokeActiveObject(dwRegister, pvReserved), "oleaut32.dll"
     {% end %}
   end
 
   def getActiveObject(rclsid : LibC::GUID*, pvReserved : Void*, ppunk : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.GetActiveObject(rclsid, pvReserved, ppunk)
+    Win32cr::LibCBridge.call C.GetActiveObject(rclsid, pvReserved, ppunk), "oleaut32.dll"
     {% end %}
   end
 
   def createErrorInfo(pperrinfo : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.CreateErrorInfo(pperrinfo)
+    Win32cr::LibCBridge.call C.CreateErrorInfo(pperrinfo), "oleaut32.dll"
     {% end %}
   end
 
   def getRecordInfoFromTypeInfo(pTypeInfo : Void*, ppRecInfo : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.GetRecordInfoFromTypeInfo(pTypeInfo, ppRecInfo)
+    Win32cr::LibCBridge.call C.GetRecordInfoFromTypeInfo(pTypeInfo, ppRecInfo), "oleaut32.dll"
     {% end %}
   end
 
   def getRecordInfoFromGuids(rGuidTypeLib : LibC::GUID*, uVerMajor : UInt32, uVerMinor : UInt32, lcid : UInt32, rGuidTypeInfo : LibC::GUID*, ppRecInfo : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.GetRecordInfoFromGuids(rGuidTypeLib, uVerMajor, uVerMinor, lcid, rGuidTypeInfo, ppRecInfo)
+    Win32cr::LibCBridge.call C.GetRecordInfoFromGuids(rGuidTypeLib, uVerMajor, uVerMinor, lcid, rGuidTypeInfo, ppRecInfo), "oleaut32.dll"
     {% end %}
   end
 
   def oaBuildVersion : UInt32
     {% if !flag?(:docs) %}
-    C.OaBuildVersion
+    Win32cr::LibCBridge.call C.OaBuildVersion, "oleaut32.dll"
     {% end %}
   end
 
   def clearCustData(pCustData : Win32cr::System::Com::CUSTDATA*) : Void
     {% if !flag?(:docs) %}
-    C.ClearCustData(pCustData)
+    Win32cr::LibCBridge.call C.ClearCustData(pCustData), "oleaut32.dll"
     {% end %}
   end
 
   def oaEnablePerUserTLibRegistration : Void
     {% if !flag?(:docs) %}
-    C.OaEnablePerUserTLibRegistration
+    Win32cr::LibCBridge.call C.OaEnablePerUserTLibRegistration, "oleaut32.dll"
     {% end %}
   end
 
   def oleBuildVersion : UInt32
     {% if !flag?(:docs) %}
-    C.OleBuildVersion
+    Win32cr::LibCBridge.call C.OleBuildVersion, "ole32.dll"
     {% end %}
   end
 
   def oleInitialize(pvReserved : Void*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.OleInitialize(pvReserved)
+    Win32cr::LibCBridge.call C.OleInitialize(pvReserved), "ole32.dll"
     {% end %}
   end
 
   def oleUninitialize : Void
     {% if !flag?(:docs) %}
-    C.OleUninitialize
+    Win32cr::LibCBridge.call C.OleUninitialize, "ole32.dll"
     {% end %}
   end
 
   def oleQueryLinkFromData(pSrcDataObject : Void*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.OleQueryLinkFromData(pSrcDataObject)
+    Win32cr::LibCBridge.call C.OleQueryLinkFromData(pSrcDataObject), "ole32.dll"
     {% end %}
   end
 
   def oleQueryCreateFromData(pSrcDataObject : Void*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.OleQueryCreateFromData(pSrcDataObject)
+    Win32cr::LibCBridge.call C.OleQueryCreateFromData(pSrcDataObject), "ole32.dll"
     {% end %}
   end
 
   def oleCreate(rclsid : LibC::GUID*, riid : LibC::GUID*, renderopt : Win32cr::System::Ole::OLERENDER, pFormatEtc : Win32cr::System::Com::FORMATETC*, pClientSite : Void*, pStg : Void*, ppvObj : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.OleCreate(rclsid, riid, renderopt, pFormatEtc, pClientSite, pStg, ppvObj)
+    Win32cr::LibCBridge.call C.OleCreate(rclsid, riid, renderopt, pFormatEtc, pClientSite, pStg, ppvObj), "ole32.dll"
     {% end %}
   end
 
   def oleCreateEx(rclsid : LibC::GUID*, riid : LibC::GUID*, dwFlags : Win32cr::System::Ole::OLECREATE, renderopt : Win32cr::System::Ole::OLERENDER, cFormats : UInt32, rgAdvf : UInt32*, rgFormatEtc : Win32cr::System::Com::FORMATETC*, lpAdviseSink : Void*, rgdwConnection : UInt32*, pClientSite : Void*, pStg : Void*, ppvObj : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.OleCreateEx(rclsid, riid, dwFlags, renderopt, cFormats, rgAdvf, rgFormatEtc, lpAdviseSink, rgdwConnection, pClientSite, pStg, ppvObj)
+    Win32cr::LibCBridge.call C.OleCreateEx(rclsid, riid, dwFlags, renderopt, cFormats, rgAdvf, rgFormatEtc, lpAdviseSink, rgdwConnection, pClientSite, pStg, ppvObj), "ole32.dll"
     {% end %}
   end
 
   def oleCreateFromData(pSrcDataObj : Void*, riid : LibC::GUID*, renderopt : Win32cr::System::Ole::OLERENDER, pFormatEtc : Win32cr::System::Com::FORMATETC*, pClientSite : Void*, pStg : Void*, ppvObj : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.OleCreateFromData(pSrcDataObj, riid, renderopt, pFormatEtc, pClientSite, pStg, ppvObj)
+    Win32cr::LibCBridge.call C.OleCreateFromData(pSrcDataObj, riid, renderopt, pFormatEtc, pClientSite, pStg, ppvObj), "ole32.dll"
     {% end %}
   end
 
   def oleCreateFromDataEx(pSrcDataObj : Void*, riid : LibC::GUID*, dwFlags : Win32cr::System::Ole::OLECREATE, renderopt : Win32cr::System::Ole::OLERENDER, cFormats : UInt32, rgAdvf : UInt32*, rgFormatEtc : Win32cr::System::Com::FORMATETC*, lpAdviseSink : Void*, rgdwConnection : UInt32*, pClientSite : Void*, pStg : Void*, ppvObj : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.OleCreateFromDataEx(pSrcDataObj, riid, dwFlags, renderopt, cFormats, rgAdvf, rgFormatEtc, lpAdviseSink, rgdwConnection, pClientSite, pStg, ppvObj)
+    Win32cr::LibCBridge.call C.OleCreateFromDataEx(pSrcDataObj, riid, dwFlags, renderopt, cFormats, rgAdvf, rgFormatEtc, lpAdviseSink, rgdwConnection, pClientSite, pStg, ppvObj), "ole32.dll"
     {% end %}
   end
 
   def oleCreateLinkFromData(pSrcDataObj : Void*, riid : LibC::GUID*, renderopt : Win32cr::System::Ole::OLERENDER, pFormatEtc : Win32cr::System::Com::FORMATETC*, pClientSite : Void*, pStg : Void*, ppvObj : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.OleCreateLinkFromData(pSrcDataObj, riid, renderopt, pFormatEtc, pClientSite, pStg, ppvObj)
+    Win32cr::LibCBridge.call C.OleCreateLinkFromData(pSrcDataObj, riid, renderopt, pFormatEtc, pClientSite, pStg, ppvObj), "ole32.dll"
     {% end %}
   end
 
   def oleCreateLinkFromDataEx(pSrcDataObj : Void*, riid : LibC::GUID*, dwFlags : Win32cr::System::Ole::OLECREATE, renderopt : Win32cr::System::Ole::OLERENDER, cFormats : UInt32, rgAdvf : UInt32*, rgFormatEtc : Win32cr::System::Com::FORMATETC*, lpAdviseSink : Void*, rgdwConnection : UInt32*, pClientSite : Void*, pStg : Void*, ppvObj : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.OleCreateLinkFromDataEx(pSrcDataObj, riid, dwFlags, renderopt, cFormats, rgAdvf, rgFormatEtc, lpAdviseSink, rgdwConnection, pClientSite, pStg, ppvObj)
+    Win32cr::LibCBridge.call C.OleCreateLinkFromDataEx(pSrcDataObj, riid, dwFlags, renderopt, cFormats, rgAdvf, rgFormatEtc, lpAdviseSink, rgdwConnection, pClientSite, pStg, ppvObj), "ole32.dll"
     {% end %}
   end
 
   def oleCreateStaticFromData(pSrcDataObj : Void*, iid : LibC::GUID*, renderopt : Win32cr::System::Ole::OLERENDER, pFormatEtc : Win32cr::System::Com::FORMATETC*, pClientSite : Void*, pStg : Void*, ppvObj : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.OleCreateStaticFromData(pSrcDataObj, iid, renderopt, pFormatEtc, pClientSite, pStg, ppvObj)
+    Win32cr::LibCBridge.call C.OleCreateStaticFromData(pSrcDataObj, iid, renderopt, pFormatEtc, pClientSite, pStg, ppvObj), "ole32.dll"
     {% end %}
   end
 
   def oleCreateLink(pmkLinkSrc : Void*, riid : LibC::GUID*, renderopt : Win32cr::System::Ole::OLERENDER, lpFormatEtc : Win32cr::System::Com::FORMATETC*, pClientSite : Void*, pStg : Void*, ppvObj : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.OleCreateLink(pmkLinkSrc, riid, renderopt, lpFormatEtc, pClientSite, pStg, ppvObj)
+    Win32cr::LibCBridge.call C.OleCreateLink(pmkLinkSrc, riid, renderopt, lpFormatEtc, pClientSite, pStg, ppvObj), "ole32.dll"
     {% end %}
   end
 
   def oleCreateLinkEx(pmkLinkSrc : Void*, riid : LibC::GUID*, dwFlags : Win32cr::System::Ole::OLECREATE, renderopt : Win32cr::System::Ole::OLERENDER, cFormats : UInt32, rgAdvf : UInt32*, rgFormatEtc : Win32cr::System::Com::FORMATETC*, lpAdviseSink : Void*, rgdwConnection : UInt32*, pClientSite : Void*, pStg : Void*, ppvObj : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.OleCreateLinkEx(pmkLinkSrc, riid, dwFlags, renderopt, cFormats, rgAdvf, rgFormatEtc, lpAdviseSink, rgdwConnection, pClientSite, pStg, ppvObj)
+    Win32cr::LibCBridge.call C.OleCreateLinkEx(pmkLinkSrc, riid, dwFlags, renderopt, cFormats, rgAdvf, rgFormatEtc, lpAdviseSink, rgdwConnection, pClientSite, pStg, ppvObj), "ole32.dll"
     {% end %}
   end
 
   def oleCreateLinkToFile(lpszFileName : Win32cr::Foundation::PWSTR, riid : LibC::GUID*, renderopt : Win32cr::System::Ole::OLERENDER, lpFormatEtc : Win32cr::System::Com::FORMATETC*, pClientSite : Void*, pStg : Void*, ppvObj : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.OleCreateLinkToFile(lpszFileName, riid, renderopt, lpFormatEtc, pClientSite, pStg, ppvObj)
+    Win32cr::LibCBridge.call C.OleCreateLinkToFile(lpszFileName, riid, renderopt, lpFormatEtc, pClientSite, pStg, ppvObj), "ole32.dll"
     {% end %}
   end
 
   def oleCreateLinkToFileEx(lpszFileName : Win32cr::Foundation::PWSTR, riid : LibC::GUID*, dwFlags : Win32cr::System::Ole::OLECREATE, renderopt : Win32cr::System::Ole::OLERENDER, cFormats : UInt32, rgAdvf : UInt32*, rgFormatEtc : Win32cr::System::Com::FORMATETC*, lpAdviseSink : Void*, rgdwConnection : UInt32*, pClientSite : Void*, pStg : Void*, ppvObj : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.OleCreateLinkToFileEx(lpszFileName, riid, dwFlags, renderopt, cFormats, rgAdvf, rgFormatEtc, lpAdviseSink, rgdwConnection, pClientSite, pStg, ppvObj)
+    Win32cr::LibCBridge.call C.OleCreateLinkToFileEx(lpszFileName, riid, dwFlags, renderopt, cFormats, rgAdvf, rgFormatEtc, lpAdviseSink, rgdwConnection, pClientSite, pStg, ppvObj), "ole32.dll"
     {% end %}
   end
 
   def oleCreateFromFile(rclsid : LibC::GUID*, lpszFileName : Win32cr::Foundation::PWSTR, riid : LibC::GUID*, renderopt : Win32cr::System::Ole::OLERENDER, lpFormatEtc : Win32cr::System::Com::FORMATETC*, pClientSite : Void*, pStg : Void*, ppvObj : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.OleCreateFromFile(rclsid, lpszFileName, riid, renderopt, lpFormatEtc, pClientSite, pStg, ppvObj)
+    Win32cr::LibCBridge.call C.OleCreateFromFile(rclsid, lpszFileName, riid, renderopt, lpFormatEtc, pClientSite, pStg, ppvObj), "ole32.dll"
     {% end %}
   end
 
   def oleCreateFromFileEx(rclsid : LibC::GUID*, lpszFileName : Win32cr::Foundation::PWSTR, riid : LibC::GUID*, dwFlags : Win32cr::System::Ole::OLECREATE, renderopt : Win32cr::System::Ole::OLERENDER, cFormats : UInt32, rgAdvf : UInt32*, rgFormatEtc : Win32cr::System::Com::FORMATETC*, lpAdviseSink : Void*, rgdwConnection : UInt32*, pClientSite : Void*, pStg : Void*, ppvObj : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.OleCreateFromFileEx(rclsid, lpszFileName, riid, dwFlags, renderopt, cFormats, rgAdvf, rgFormatEtc, lpAdviseSink, rgdwConnection, pClientSite, pStg, ppvObj)
+    Win32cr::LibCBridge.call C.OleCreateFromFileEx(rclsid, lpszFileName, riid, dwFlags, renderopt, cFormats, rgAdvf, rgFormatEtc, lpAdviseSink, rgdwConnection, pClientSite, pStg, ppvObj), "ole32.dll"
     {% end %}
   end
 
   def oleLoad(pStg : Void*, riid : LibC::GUID*, pClientSite : Void*, ppvObj : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.OleLoad(pStg, riid, pClientSite, ppvObj)
+    Win32cr::LibCBridge.call C.OleLoad(pStg, riid, pClientSite, ppvObj), "ole32.dll"
     {% end %}
   end
 
   def oleSave(pPS : Void*, pStg : Void*, fSameAsLoad : Win32cr::Foundation::BOOL) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.OleSave(pPS, pStg, fSameAsLoad)
+    Win32cr::LibCBridge.call C.OleSave(pPS, pStg, fSameAsLoad), "ole32.dll"
     {% end %}
   end
 
   def oleLoadFromStream(pStm : Void*, iidInterface : LibC::GUID*, ppvObj : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.OleLoadFromStream(pStm, iidInterface, ppvObj)
+    Win32cr::LibCBridge.call C.OleLoadFromStream(pStm, iidInterface, ppvObj), "ole32.dll"
     {% end %}
   end
 
   def oleSaveToStream(pPStm : Void*, pStm : Void*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.OleSaveToStream(pPStm, pStm)
+    Win32cr::LibCBridge.call C.OleSaveToStream(pPStm, pStm), "ole32.dll"
     {% end %}
   end
 
   def oleSetContainedObject(pUnknown : Void*, fContained : Win32cr::Foundation::BOOL) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.OleSetContainedObject(pUnknown, fContained)
+    Win32cr::LibCBridge.call C.OleSetContainedObject(pUnknown, fContained), "ole32.dll"
     {% end %}
   end
 
   def oleNoteObjectVisible(pUnknown : Void*, fVisible : Win32cr::Foundation::BOOL) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.OleNoteObjectVisible(pUnknown, fVisible)
+    Win32cr::LibCBridge.call C.OleNoteObjectVisible(pUnknown, fVisible), "ole32.dll"
     {% end %}
   end
 
   def registerDragDrop(hwnd : Win32cr::Foundation::HWND, pDropTarget : Void*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.RegisterDragDrop(hwnd, pDropTarget)
+    Win32cr::LibCBridge.call C.RegisterDragDrop(hwnd, pDropTarget), "ole32.dll"
     {% end %}
   end
 
   def revokeDragDrop(hwnd : Win32cr::Foundation::HWND) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.RevokeDragDrop(hwnd)
+    Win32cr::LibCBridge.call C.RevokeDragDrop(hwnd), "ole32.dll"
     {% end %}
   end
 
   def doDragDrop(pDataObj : Void*, pDropSource : Void*, dwOKEffects : Win32cr::System::Ole::DROPEFFECT, pdwEffect : Win32cr::System::Ole::DROPEFFECT*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.DoDragDrop(pDataObj, pDropSource, dwOKEffects, pdwEffect)
+    Win32cr::LibCBridge.call C.DoDragDrop(pDataObj, pDropSource, dwOKEffects, pdwEffect), "ole32.dll"
     {% end %}
   end
 
   def oleSetClipboard(pDataObj : Void*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.OleSetClipboard(pDataObj)
+    Win32cr::LibCBridge.call C.OleSetClipboard(pDataObj), "ole32.dll"
     {% end %}
   end
 
   def oleGetClipboard(ppDataObj : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.OleGetClipboard(ppDataObj)
+    Win32cr::LibCBridge.call C.OleGetClipboard(ppDataObj), "ole32.dll"
     {% end %}
   end
 
   def oleGetClipboardWithEnterpriseInfo(dataObject : Void**, dataEnterpriseId : Win32cr::Foundation::PWSTR*, sourceDescription : Win32cr::Foundation::PWSTR*, targetDescription : Win32cr::Foundation::PWSTR*, dataDescription : Win32cr::Foundation::PWSTR*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.OleGetClipboardWithEnterpriseInfo(dataObject, dataEnterpriseId, sourceDescription, targetDescription, dataDescription)
+    Win32cr::LibCBridge.call C.OleGetClipboardWithEnterpriseInfo(dataObject, dataEnterpriseId, sourceDescription, targetDescription, dataDescription), "ole32.dll"
     {% end %}
   end
 
   def oleFlushClipboard : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.OleFlushClipboard
+    Win32cr::LibCBridge.call C.OleFlushClipboard, "ole32.dll"
     {% end %}
   end
 
   def oleIsCurrentClipboard(pDataObj : Void*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.OleIsCurrentClipboard(pDataObj)
+    Win32cr::LibCBridge.call C.OleIsCurrentClipboard(pDataObj), "ole32.dll"
     {% end %}
   end
 
   def oleCreateMenuDescriptor(hmenuCombined : Win32cr::UI::WindowsAndMessaging::HMENU, lpMenuWidths : Win32cr::System::Ole::OLEMENUGROUPWIDTHS*) : LibC::IntPtrT
     {% if !flag?(:docs) %}
-    C.OleCreateMenuDescriptor(hmenuCombined, lpMenuWidths)
+    Win32cr::LibCBridge.call C.OleCreateMenuDescriptor(hmenuCombined, lpMenuWidths), "ole32.dll"
     {% end %}
   end
 
   def oleSetMenuDescriptor(holemenu : LibC::IntPtrT, hwndFrame : Win32cr::Foundation::HWND, hwndActiveObject : Win32cr::Foundation::HWND, lpFrame : Void*, lpActiveObj : Void*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.OleSetMenuDescriptor(holemenu, hwndFrame, hwndActiveObject, lpFrame, lpActiveObj)
+    Win32cr::LibCBridge.call C.OleSetMenuDescriptor(holemenu, hwndFrame, hwndActiveObject, lpFrame, lpActiveObj), "ole32.dll"
     {% end %}
   end
 
   def oleDestroyMenuDescriptor(holemenu : LibC::IntPtrT) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.OleDestroyMenuDescriptor(holemenu)
+    Win32cr::LibCBridge.call C.OleDestroyMenuDescriptor(holemenu), "ole32.dll"
     {% end %}
   end
 
   def oleTranslateAccelerator(lpFrame : Void*, lpFrameInfo : Win32cr::System::Ole::OLEINPLACEFRAMEINFO*, lpmsg : Win32cr::UI::WindowsAndMessaging::MSG*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.OleTranslateAccelerator(lpFrame, lpFrameInfo, lpmsg)
+    Win32cr::LibCBridge.call C.OleTranslateAccelerator(lpFrame, lpFrameInfo, lpmsg), "ole32.dll"
     {% end %}
   end
 
   def oleDuplicateData(hSrc : Win32cr::Foundation::HANDLE, cfFormat : Win32cr::System::Ole::CLIPBOARD_FORMAT, uiFlags : Win32cr::System::Memory::GLOBAL_ALLOC_FLAGS) : Win32cr::Foundation::HANDLE
     {% if !flag?(:docs) %}
-    C.OleDuplicateData(hSrc, cfFormat, uiFlags)
+    Win32cr::LibCBridge.call C.OleDuplicateData(hSrc, cfFormat, uiFlags), "ole32.dll"
     {% end %}
   end
 
   def oleDraw(pUnknown : Void*, dwAspect : UInt32, hdcDraw : Win32cr::Graphics::Gdi::HDC, lprcBounds : Win32cr::Foundation::RECT*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.OleDraw(pUnknown, dwAspect, hdcDraw, lprcBounds)
+    Win32cr::LibCBridge.call C.OleDraw(pUnknown, dwAspect, hdcDraw, lprcBounds), "ole32.dll"
     {% end %}
   end
 
   def oleRun(pUnknown : Void*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.OleRun(pUnknown)
+    Win32cr::LibCBridge.call C.OleRun(pUnknown), "ole32.dll"
     {% end %}
   end
 
   def oleIsRunning(pObject : Void*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.OleIsRunning(pObject)
+    Win32cr::LibCBridge.call C.OleIsRunning(pObject), "ole32.dll"
     {% end %}
   end
 
   def oleLockRunning(pUnknown : Void*, fLock : Win32cr::Foundation::BOOL, fLastUnlockCloses : Win32cr::Foundation::BOOL) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.OleLockRunning(pUnknown, fLock, fLastUnlockCloses)
+    Win32cr::LibCBridge.call C.OleLockRunning(pUnknown, fLock, fLastUnlockCloses), "ole32.dll"
     {% end %}
   end
 
   def releaseStgMedium(param0 : Win32cr::System::Com::STGMEDIUM*) : Void
     {% if !flag?(:docs) %}
-    C.ReleaseStgMedium(param0)
+    Win32cr::LibCBridge.call C.ReleaseStgMedium(param0), "ole32.dll"
     {% end %}
   end
 
   def createOleAdviseHolder(ppOAHolder : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.CreateOleAdviseHolder(ppOAHolder)
+    Win32cr::LibCBridge.call C.CreateOleAdviseHolder(ppOAHolder), "ole32.dll"
     {% end %}
   end
 
   def oleCreateDefaultHandler(clsid : LibC::GUID*, pUnkOuter : Void*, riid : LibC::GUID*, lplpObj : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.OleCreateDefaultHandler(clsid, pUnkOuter, riid, lplpObj)
+    Win32cr::LibCBridge.call C.OleCreateDefaultHandler(clsid, pUnkOuter, riid, lplpObj), "ole32.dll"
     {% end %}
   end
 
   def oleCreateEmbeddingHelper(clsid : LibC::GUID*, pUnkOuter : Void*, flags : Win32cr::System::Ole::EMBDHLP_FLAGS, pCF : Void*, riid : LibC::GUID*, lplpObj : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.OleCreateEmbeddingHelper(clsid, pUnkOuter, flags, pCF, riid, lplpObj)
+    Win32cr::LibCBridge.call C.OleCreateEmbeddingHelper(clsid, pUnkOuter, flags, pCF, riid, lplpObj), "ole32.dll"
     {% end %}
   end
 
   def isAccelerator(hAccel : Win32cr::UI::WindowsAndMessaging::HACCEL, cAccelEntries : Int32, lpMsg : Win32cr::UI::WindowsAndMessaging::MSG*, lpwCmd : UInt16*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.IsAccelerator(hAccel, cAccelEntries, lpMsg, lpwCmd)
+    Win32cr::LibCBridge.call C.IsAccelerator(hAccel, cAccelEntries, lpMsg, lpwCmd), "ole32.dll"
     {% end %}
   end
 
   def oleGetIconOfFile(lpszPath : Win32cr::Foundation::PWSTR, fUseFileAsLabel : Win32cr::Foundation::BOOL) : Win32cr::Foundation::HGLOBAL
     {% if !flag?(:docs) %}
-    C.OleGetIconOfFile(lpszPath, fUseFileAsLabel)
+    Win32cr::LibCBridge.call C.OleGetIconOfFile(lpszPath, fUseFileAsLabel), "ole32.dll"
     {% end %}
   end
 
   def oleGetIconOfClass(rclsid : LibC::GUID*, lpszLabel : Win32cr::Foundation::PWSTR, fUseTypeAsLabel : Win32cr::Foundation::BOOL) : Win32cr::Foundation::HGLOBAL
     {% if !flag?(:docs) %}
-    C.OleGetIconOfClass(rclsid, lpszLabel, fUseTypeAsLabel)
+    Win32cr::LibCBridge.call C.OleGetIconOfClass(rclsid, lpszLabel, fUseTypeAsLabel), "ole32.dll"
     {% end %}
   end
 
   def oleMetafilePictFromIconAndLabel(hIcon : Win32cr::UI::WindowsAndMessaging::HICON, lpszLabel : Win32cr::Foundation::PWSTR, lpszSourceFile : Win32cr::Foundation::PWSTR, iIconIndex : UInt32) : Win32cr::Foundation::HGLOBAL
     {% if !flag?(:docs) %}
-    C.OleMetafilePictFromIconAndLabel(hIcon, lpszLabel, lpszSourceFile, iIconIndex)
+    Win32cr::LibCBridge.call C.OleMetafilePictFromIconAndLabel(hIcon, lpszLabel, lpszSourceFile, iIconIndex), "ole32.dll"
     {% end %}
   end
 
   def oleRegGetUserType(clsid : LibC::GUID*, dwFormOfType : Win32cr::System::Ole::USERCLASSTYPE, pszUserType : Win32cr::Foundation::PWSTR*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.OleRegGetUserType(clsid, dwFormOfType, pszUserType)
+    Win32cr::LibCBridge.call C.OleRegGetUserType(clsid, dwFormOfType, pszUserType), "ole32.dll"
     {% end %}
   end
 
   def oleRegGetMiscStatus(clsid : LibC::GUID*, dwAspect : UInt32, pdwStatus : UInt32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.OleRegGetMiscStatus(clsid, dwAspect, pdwStatus)
+    Win32cr::LibCBridge.call C.OleRegGetMiscStatus(clsid, dwAspect, pdwStatus), "ole32.dll"
     {% end %}
   end
 
   def oleRegEnumFormatEtc(clsid : LibC::GUID*, dwDirection : UInt32, ppenum : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.OleRegEnumFormatEtc(clsid, dwDirection, ppenum)
+    Win32cr::LibCBridge.call C.OleRegEnumFormatEtc(clsid, dwDirection, ppenum), "ole32.dll"
     {% end %}
   end
 
   def oleRegEnumVerbs(clsid : LibC::GUID*, ppenum : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.OleRegEnumVerbs(clsid, ppenum)
+    Win32cr::LibCBridge.call C.OleRegEnumVerbs(clsid, ppenum), "ole32.dll"
     {% end %}
   end
 
   def oleConvertOLESTREAMToIStorage2(lpolestream : Win32cr::System::Com::StructuredStorage::OLESTREAM*, pstg : Void*, ptd : Win32cr::System::Com::DVTARGETDEVICE*, opt : UInt32, pvCallbackContext : Void*, pQueryConvertOLELinkCallback : Win32cr::System::Ole::OLESTREAMQUERYCONVERTOLELINKCALLBACK) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.OleConvertOLESTREAMToIStorage2(lpolestream, pstg, ptd, opt, pvCallbackContext, pQueryConvertOLELinkCallback)
+    Win32cr::LibCBridge.call C.OleConvertOLESTREAMToIStorage2(lpolestream, pstg, ptd, opt, pvCallbackContext, pQueryConvertOLELinkCallback), "ole32.dll"
     {% end %}
   end
 
   def oleDoAutoConvert(pStg : Void*, pClsidNew : LibC::GUID*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.OleDoAutoConvert(pStg, pClsidNew)
+    Win32cr::LibCBridge.call C.OleDoAutoConvert(pStg, pClsidNew), "ole32.dll"
     {% end %}
   end
 
   def oleGetAutoConvert(clsidOld : LibC::GUID*, pClsidNew : LibC::GUID*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.OleGetAutoConvert(clsidOld, pClsidNew)
+    Win32cr::LibCBridge.call C.OleGetAutoConvert(clsidOld, pClsidNew), "ole32.dll"
     {% end %}
   end
 
   def oleSetAutoConvert(clsidOld : LibC::GUID*, clsidNew : LibC::GUID*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.OleSetAutoConvert(clsidOld, clsidNew)
+    Win32cr::LibCBridge.call C.OleSetAutoConvert(clsidOld, clsidNew), "ole32.dll"
     {% end %}
   end
 
   def oleConvertOLESTREAMToIStorageEx2(polestm : Win32cr::System::Com::StructuredStorage::OLESTREAM*, pstg : Void*, pcfFormat : UInt16*, plwWidth : Int32*, plHeight : Int32*, pdwSize : UInt32*, pmedium : Win32cr::System::Com::STGMEDIUM*, opt : UInt32, pvCallbackContext : Void*, pQueryConvertOLELinkCallback : Win32cr::System::Ole::OLESTREAMQUERYCONVERTOLELINKCALLBACK) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.OleConvertOLESTREAMToIStorageEx2(polestm, pstg, pcfFormat, plwWidth, plHeight, pdwSize, pmedium, opt, pvCallbackContext, pQueryConvertOLELinkCallback)
+    Win32cr::LibCBridge.call C.OleConvertOLESTREAMToIStorageEx2(polestm, pstg, pcfFormat, plwWidth, plHeight, pdwSize, pmedium, opt, pvCallbackContext, pQueryConvertOLELinkCallback), "ole32.dll"
     {% end %}
   end
 
   def hRGNUserSize(param0 : UInt32*, param1 : UInt32, param2 : Win32cr::Graphics::Gdi::HRGN*) : UInt32
     {% if !flag?(:docs) %}
-    C.HRGN_UserSize(param0, param1, param2)
+    Win32cr::LibCBridge.call C.HRGN_UserSize(param0, param1, param2), "ole32.dll"
     {% end %}
   end
 
   def hRGNUserMarshal(param0 : UInt32*, param1 : UInt8*, param2 : Win32cr::Graphics::Gdi::HRGN*) : UInt8*
     {% if !flag?(:docs) %}
-    C.HRGN_UserMarshal(param0, param1, param2)
+    Win32cr::LibCBridge.call C.HRGN_UserMarshal(param0, param1, param2), "ole32.dll"
     {% end %}
   end
 
   def hRGNUserUnmarshal(param0 : UInt32*, param1 : UInt8*, param2 : Win32cr::Graphics::Gdi::HRGN*) : UInt8*
     {% if !flag?(:docs) %}
-    C.HRGN_UserUnmarshal(param0, param1, param2)
+    Win32cr::LibCBridge.call C.HRGN_UserUnmarshal(param0, param1, param2), "ole32.dll"
     {% end %}
   end
 
   def hRGNUserFree(param0 : UInt32*, param1 : Win32cr::Graphics::Gdi::HRGN*) : Void
     {% if !flag?(:docs) %}
-    C.HRGN_UserFree(param0, param1)
+    Win32cr::LibCBridge.call C.HRGN_UserFree(param0, param1), "ole32.dll"
     {% end %}
   end
 
+  # Loaded from `api-ms-win-core-marshal-l1-1-0.dll` at runtime: there is no import library for it.
   def hRGNUserSize64(param0 : UInt32*, param1 : UInt32, param2 : Win32cr::Graphics::Gdi::HRGN*) : UInt32
     {% if !flag?(:docs) %}
-    C.HRGN_UserSize64(param0, param1, param2)
+    Win32cr::LibCBridge.call C.HRGN_UserSize64(param0, param1, param2), "api-ms-win-core-marshal-l1-1-0.dll", link: false
     {% end %}
   end
 
+  # Loaded from `api-ms-win-core-marshal-l1-1-0.dll` at runtime: there is no import library for it.
   def hRGNUserMarshal64(param0 : UInt32*, param1 : UInt8*, param2 : Win32cr::Graphics::Gdi::HRGN*) : UInt8*
     {% if !flag?(:docs) %}
-    C.HRGN_UserMarshal64(param0, param1, param2)
+    Win32cr::LibCBridge.call C.HRGN_UserMarshal64(param0, param1, param2), "api-ms-win-core-marshal-l1-1-0.dll", link: false
     {% end %}
   end
 
+  # Loaded from `api-ms-win-core-marshal-l1-1-0.dll` at runtime: there is no import library for it.
   def hRGNUserUnmarshal64(param0 : UInt32*, param1 : UInt8*, param2 : Win32cr::Graphics::Gdi::HRGN*) : UInt8*
     {% if !flag?(:docs) %}
-    C.HRGN_UserUnmarshal64(param0, param1, param2)
+    Win32cr::LibCBridge.call C.HRGN_UserUnmarshal64(param0, param1, param2), "api-ms-win-core-marshal-l1-1-0.dll", link: false
     {% end %}
   end
 
+  # Loaded from `api-ms-win-core-marshal-l1-1-0.dll` at runtime: there is no import library for it.
   def hRGNUserFree64(param0 : UInt32*, param1 : Win32cr::Graphics::Gdi::HRGN*) : Void
     {% if !flag?(:docs) %}
-    C.HRGN_UserFree64(param0, param1)
+    Win32cr::LibCBridge.call C.HRGN_UserFree64(param0, param1), "api-ms-win-core-marshal-l1-1-0.dll", link: false
     {% end %}
   end
 
   def oleCreatePropertyFrame(hwndOwner : Win32cr::Foundation::HWND, x : UInt32, y : UInt32, lpszCaption : Win32cr::Foundation::PWSTR, cObjects : UInt32, ppUnk : Void**, cPages : UInt32, pPageClsID : LibC::GUID*, lcid : UInt32, dwReserved : UInt32, pvReserved : Void*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.OleCreatePropertyFrame(hwndOwner, x, y, lpszCaption, cObjects, ppUnk, cPages, pPageClsID, lcid, dwReserved, pvReserved)
+    Win32cr::LibCBridge.call C.OleCreatePropertyFrame(hwndOwner, x, y, lpszCaption, cObjects, ppUnk, cPages, pPageClsID, lcid, dwReserved, pvReserved), "oleaut32.dll"
     {% end %}
   end
 
   def oleCreatePropertyFrameIndirect(lpParams : Win32cr::System::Ole::OCPFIPARAMS*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.OleCreatePropertyFrameIndirect(lpParams)
+    Win32cr::LibCBridge.call C.OleCreatePropertyFrameIndirect(lpParams), "oleaut32.dll"
     {% end %}
   end
 
   def oleTranslateColor(clr : UInt32, hpal : Win32cr::Graphics::Gdi::HPALETTE, lpcolorref : Win32cr::Foundation::COLORREF*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.OleTranslateColor(clr, hpal, lpcolorref)
+    Win32cr::LibCBridge.call C.OleTranslateColor(clr, hpal, lpcolorref), "oleaut32.dll"
     {% end %}
   end
 
   def oleCreateFontIndirect(lpFontDesc : Win32cr::System::Ole::FONTDESC*, riid : LibC::GUID*, lplpvObj : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.OleCreateFontIndirect(lpFontDesc, riid, lplpvObj)
+    Win32cr::LibCBridge.call C.OleCreateFontIndirect(lpFontDesc, riid, lplpvObj), "oleaut32.dll"
     {% end %}
   end
 
   def oleCreatePictureIndirect(lpPictDesc : Win32cr::System::Ole::PICTDESC*, riid : LibC::GUID*, fOwn : Win32cr::Foundation::BOOL, lplpvObj : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.OleCreatePictureIndirect(lpPictDesc, riid, fOwn, lplpvObj)
+    Win32cr::LibCBridge.call C.OleCreatePictureIndirect(lpPictDesc, riid, fOwn, lplpvObj), "oleaut32.dll"
     {% end %}
   end
 
   def oleLoadPicture(lpstream : Void*, lSize : Int32, fRunmode : Win32cr::Foundation::BOOL, riid : LibC::GUID*, lplpvObj : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.OleLoadPicture(lpstream, lSize, fRunmode, riid, lplpvObj)
+    Win32cr::LibCBridge.call C.OleLoadPicture(lpstream, lSize, fRunmode, riid, lplpvObj), "oleaut32.dll"
     {% end %}
   end
 
   def oleLoadPictureEx(lpstream : Void*, lSize : Int32, fRunmode : Win32cr::Foundation::BOOL, riid : LibC::GUID*, xSizeDesired : UInt32, ySizeDesired : UInt32, dwFlags : Win32cr::System::Ole::LOAD_PICTURE_FLAGS, lplpvObj : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.OleLoadPictureEx(lpstream, lSize, fRunmode, riid, xSizeDesired, ySizeDesired, dwFlags, lplpvObj)
+    Win32cr::LibCBridge.call C.OleLoadPictureEx(lpstream, lSize, fRunmode, riid, xSizeDesired, ySizeDesired, dwFlags, lplpvObj), "oleaut32.dll"
     {% end %}
   end
 
   def oleLoadPicturePath(szURLorPath : Win32cr::Foundation::PWSTR, punkCaller : Void*, dwReserved : UInt32, clrReserved : UInt32, riid : LibC::GUID*, ppvRet : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.OleLoadPicturePath(szURLorPath, punkCaller, dwReserved, clrReserved, riid, ppvRet)
+    Win32cr::LibCBridge.call C.OleLoadPicturePath(szURLorPath, punkCaller, dwReserved, clrReserved, riid, ppvRet), "oleaut32.dll"
     {% end %}
   end
 
   def oleLoadPictureFile(varFileName : Win32cr::System::Variant::VARIANT, lplpdispPicture : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.OleLoadPictureFile(varFileName, lplpdispPicture)
+    Win32cr::LibCBridge.call C.OleLoadPictureFile(varFileName, lplpdispPicture), "oleaut32.dll"
     {% end %}
   end
 
   def oleLoadPictureFileEx(varFileName : Win32cr::System::Variant::VARIANT, xSizeDesired : UInt32, ySizeDesired : UInt32, dwFlags : Win32cr::System::Ole::LOAD_PICTURE_FLAGS, lplpdispPicture : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.OleLoadPictureFileEx(varFileName, xSizeDesired, ySizeDesired, dwFlags, lplpdispPicture)
+    Win32cr::LibCBridge.call C.OleLoadPictureFileEx(varFileName, xSizeDesired, ySizeDesired, dwFlags, lplpdispPicture), "oleaut32.dll"
     {% end %}
   end
 
   def oleSavePictureFile(lpdispPicture : Void*, bstrFileName : Win32cr::Foundation::BSTR) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.OleSavePictureFile(lpdispPicture, bstrFileName)
+    Win32cr::LibCBridge.call C.OleSavePictureFile(lpdispPicture, bstrFileName), "oleaut32.dll"
     {% end %}
   end
 
   def oleIconToCursor(hinstExe : Win32cr::Foundation::HINSTANCE, hIcon : Win32cr::UI::WindowsAndMessaging::HICON) : Win32cr::UI::WindowsAndMessaging::HCURSOR
     {% if !flag?(:docs) %}
-    C.OleIconToCursor(hinstExe, hIcon)
+    Win32cr::LibCBridge.call C.OleIconToCursor(hinstExe, hIcon), "oleaut32.dll"
     {% end %}
   end
 
   def oleUIAddVerbMenuW(lpOleObj : Void*, lpszShortType : Win32cr::Foundation::PWSTR, hMenu : Win32cr::UI::WindowsAndMessaging::HMENU, uPos : UInt32, uIDVerbMin : UInt32, uIDVerbMax : UInt32, bAddConvert : Win32cr::Foundation::BOOL, idConvert : UInt32, lphMenu : Win32cr::UI::WindowsAndMessaging::HMENU*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.OleUIAddVerbMenuW(lpOleObj, lpszShortType, hMenu, uPos, uIDVerbMin, uIDVerbMax, bAddConvert, idConvert, lphMenu)
+    Win32cr::LibCBridge.call C.OleUIAddVerbMenuW(lpOleObj, lpszShortType, hMenu, uPos, uIDVerbMin, uIDVerbMax, bAddConvert, idConvert, lphMenu), "oledlg.dll"
     {% end %}
   end
 
   def oleUIAddVerbMenuA(lpOleObj : Void*, lpszShortType : Win32cr::Foundation::PSTR, hMenu : Win32cr::UI::WindowsAndMessaging::HMENU, uPos : UInt32, uIDVerbMin : UInt32, uIDVerbMax : UInt32, bAddConvert : Win32cr::Foundation::BOOL, idConvert : UInt32, lphMenu : Win32cr::UI::WindowsAndMessaging::HMENU*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.OleUIAddVerbMenuA(lpOleObj, lpszShortType, hMenu, uPos, uIDVerbMin, uIDVerbMax, bAddConvert, idConvert, lphMenu)
+    Win32cr::LibCBridge.call C.OleUIAddVerbMenuA(lpOleObj, lpszShortType, hMenu, uPos, uIDVerbMin, uIDVerbMax, bAddConvert, idConvert, lphMenu), "oledlg.dll"
     {% end %}
   end
 
   def oleUIInsertObjectW(param0 : Win32cr::System::Ole::OLEUIINSERTOBJECTW*) : UInt32
     {% if !flag?(:docs) %}
-    C.OleUIInsertObjectW(param0)
+    Win32cr::LibCBridge.call C.OleUIInsertObjectW(param0), "oledlg.dll"
     {% end %}
   end
 
   def oleUIInsertObjectA(param0 : Win32cr::System::Ole::OLEUIINSERTOBJECTA*) : UInt32
     {% if !flag?(:docs) %}
-    C.OleUIInsertObjectA(param0)
+    Win32cr::LibCBridge.call C.OleUIInsertObjectA(param0), "oledlg.dll"
     {% end %}
   end
 
   def oleUIPasteSpecialW(param0 : Win32cr::System::Ole::OLEUIPASTESPECIALW*) : UInt32
     {% if !flag?(:docs) %}
-    C.OleUIPasteSpecialW(param0)
+    Win32cr::LibCBridge.call C.OleUIPasteSpecialW(param0), "oledlg.dll"
     {% end %}
   end
 
   def oleUIPasteSpecialA(param0 : Win32cr::System::Ole::OLEUIPASTESPECIALA*) : UInt32
     {% if !flag?(:docs) %}
-    C.OleUIPasteSpecialA(param0)
+    Win32cr::LibCBridge.call C.OleUIPasteSpecialA(param0), "oledlg.dll"
     {% end %}
   end
 
   def oleUIEditLinksW(param0 : Win32cr::System::Ole::OLEUIEDITLINKSW*) : UInt32
     {% if !flag?(:docs) %}
-    C.OleUIEditLinksW(param0)
+    Win32cr::LibCBridge.call C.OleUIEditLinksW(param0), "oledlg.dll"
     {% end %}
   end
 
   def oleUIEditLinksA(param0 : Win32cr::System::Ole::OLEUIEDITLINKSA*) : UInt32
     {% if !flag?(:docs) %}
-    C.OleUIEditLinksA(param0)
+    Win32cr::LibCBridge.call C.OleUIEditLinksA(param0), "oledlg.dll"
     {% end %}
   end
 
   def oleUIChangeIconW(param0 : Win32cr::System::Ole::OLEUICHANGEICONW*) : UInt32
     {% if !flag?(:docs) %}
-    C.OleUIChangeIconW(param0)
+    Win32cr::LibCBridge.call C.OleUIChangeIconW(param0), "oledlg.dll"
     {% end %}
   end
 
   def oleUIChangeIconA(param0 : Win32cr::System::Ole::OLEUICHANGEICONA*) : UInt32
     {% if !flag?(:docs) %}
-    C.OleUIChangeIconA(param0)
+    Win32cr::LibCBridge.call C.OleUIChangeIconA(param0), "oledlg.dll"
     {% end %}
   end
 
   def oleUIConvertW(param0 : Win32cr::System::Ole::OLEUICONVERTW*) : UInt32
     {% if !flag?(:docs) %}
-    C.OleUIConvertW(param0)
+    Win32cr::LibCBridge.call C.OleUIConvertW(param0), "oledlg.dll"
     {% end %}
   end
 
   def oleUIConvertA(param0 : Win32cr::System::Ole::OLEUICONVERTA*) : UInt32
     {% if !flag?(:docs) %}
-    C.OleUIConvertA(param0)
+    Win32cr::LibCBridge.call C.OleUIConvertA(param0), "oledlg.dll"
     {% end %}
   end
 
   def oleUICanConvertOrActivateAs(rClsid : LibC::GUID*, fIsLinkedObject : Win32cr::Foundation::BOOL, wFormat : UInt16) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.OleUICanConvertOrActivateAs(rClsid, fIsLinkedObject, wFormat)
+    Win32cr::LibCBridge.call C.OleUICanConvertOrActivateAs(rClsid, fIsLinkedObject, wFormat), "oledlg.dll"
     {% end %}
   end
 
   def oleUIBusyW(param0 : Win32cr::System::Ole::OLEUIBUSYW*) : UInt32
     {% if !flag?(:docs) %}
-    C.OleUIBusyW(param0)
+    Win32cr::LibCBridge.call C.OleUIBusyW(param0), "oledlg.dll"
     {% end %}
   end
 
   def oleUIBusyA(param0 : Win32cr::System::Ole::OLEUIBUSYA*) : UInt32
     {% if !flag?(:docs) %}
-    C.OleUIBusyA(param0)
+    Win32cr::LibCBridge.call C.OleUIBusyA(param0), "oledlg.dll"
     {% end %}
   end
 
   def oleUIChangeSourceW(param0 : Win32cr::System::Ole::OLEUICHANGESOURCEW*) : UInt32
     {% if !flag?(:docs) %}
-    C.OleUIChangeSourceW(param0)
+    Win32cr::LibCBridge.call C.OleUIChangeSourceW(param0), "oledlg.dll"
     {% end %}
   end
 
   def oleUIChangeSourceA(param0 : Win32cr::System::Ole::OLEUICHANGESOURCEA*) : UInt32
     {% if !flag?(:docs) %}
-    C.OleUIChangeSourceA(param0)
+    Win32cr::LibCBridge.call C.OleUIChangeSourceA(param0), "oledlg.dll"
     {% end %}
   end
 
   def oleUIObjectPropertiesW(param0 : Win32cr::System::Ole::OLEUIOBJECTPROPSW*) : UInt32
     {% if !flag?(:docs) %}
-    C.OleUIObjectPropertiesW(param0)
+    Win32cr::LibCBridge.call C.OleUIObjectPropertiesW(param0), "oledlg.dll"
     {% end %}
   end
 
   def oleUIObjectPropertiesA(param0 : Win32cr::System::Ole::OLEUIOBJECTPROPSA*) : UInt32
     {% if !flag?(:docs) %}
-    C.OleUIObjectPropertiesA(param0)
+    Win32cr::LibCBridge.call C.OleUIObjectPropertiesA(param0), "oledlg.dll"
     {% end %}
   end
 
   def oleUIPromptUserW(nTemplate : Int32, hwndParent : Win32cr::Foundation::HWND) : Int32
     {% if !flag?(:docs) %}
-    C.OleUIPromptUserW(nTemplate, hwndParent)
+    Win32cr::LibCBridge.call C.OleUIPromptUserW(nTemplate, hwndParent), "oledlg.dll"
     {% end %}
   end
 
   def oleUIPromptUserA(nTemplate : Int32, hwndParent : Win32cr::Foundation::HWND) : Int32
     {% if !flag?(:docs) %}
-    C.OleUIPromptUserA(nTemplate, hwndParent)
+    Win32cr::LibCBridge.call C.OleUIPromptUserA(nTemplate, hwndParent), "oledlg.dll"
     {% end %}
   end
 
   def oleUIUpdateLinksW(lpOleUILinkCntr : Void*, hwndParent : Win32cr::Foundation::HWND, lpszTitle : Win32cr::Foundation::PWSTR, cLinks : Int32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.OleUIUpdateLinksW(lpOleUILinkCntr, hwndParent, lpszTitle, cLinks)
+    Win32cr::LibCBridge.call C.OleUIUpdateLinksW(lpOleUILinkCntr, hwndParent, lpszTitle, cLinks), "oledlg.dll"
     {% end %}
   end
 
   def oleUIUpdateLinksA(lpOleUILinkCntr : Void*, hwndParent : Win32cr::Foundation::HWND, lpszTitle : Win32cr::Foundation::PSTR, cLinks : Int32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.OleUIUpdateLinksA(lpOleUILinkCntr, hwndParent, lpszTitle, cLinks)
+    Win32cr::LibCBridge.call C.OleUIUpdateLinksA(lpOleUILinkCntr, hwndParent, lpszTitle, cLinks), "oledlg.dll"
     {% end %}
   end
 
@@ -11048,17 +11053,13 @@ module Win32cr::System::Ole
     # :nodoc:
     fun HRGN_UserFree(param0 : UInt32*, param1 : Win32cr::Graphics::Gdi::HRGN*) : Void
 
-    # :nodoc:
-    fun HRGN_UserSize64(param0 : UInt32*, param1 : UInt32, param2 : Win32cr::Graphics::Gdi::HRGN*) : UInt32
+    # HRGN_UserSize64 is loaded from api-ms-win-core-marshal-l1-1-0.dll at runtime; there is no import library for it.
 
-    # :nodoc:
-    fun HRGN_UserMarshal64(param0 : UInt32*, param1 : UInt8*, param2 : Win32cr::Graphics::Gdi::HRGN*) : UInt8*
+    # HRGN_UserMarshal64 is loaded from api-ms-win-core-marshal-l1-1-0.dll at runtime; there is no import library for it.
 
-    # :nodoc:
-    fun HRGN_UserUnmarshal64(param0 : UInt32*, param1 : UInt8*, param2 : Win32cr::Graphics::Gdi::HRGN*) : UInt8*
+    # HRGN_UserUnmarshal64 is loaded from api-ms-win-core-marshal-l1-1-0.dll at runtime; there is no import library for it.
 
-    # :nodoc:
-    fun HRGN_UserFree64(param0 : UInt32*, param1 : Win32cr::Graphics::Gdi::HRGN*) : Void
+    # HRGN_UserFree64 is loaded from api-ms-win-core-marshal-l1-1-0.dll at runtime; there is no import library for it.
 
     # :nodoc:
     fun OleCreatePropertyFrame(hwndOwner : Win32cr::Foundation::HWND, x : UInt32, y : UInt32, lpszCaption : Win32cr::Foundation::PWSTR, cObjects : UInt32, ppUnk : Void**, cPages : UInt32, pPageClsID : LibC::GUID*, lcid : UInt32, dwReserved : UInt32, pvReserved : Void*) : Win32cr::Foundation::HRESULT

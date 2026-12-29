@@ -6,6 +6,7 @@ require "./../media.cr"
 require "./../ui/controls.cr"
 require "./../system/io.cr"
 require "./../ui/controls/dialogs.cr"
+require "./../libc_bridge.cr"
 
 module Win32cr::Media::Multimedia
   extend self
@@ -6854,1021 +6855,1022 @@ module Win32cr::Media::Multimedia
 
   def mciSendCommandA(mciId : UInt32, uMsg : UInt32, dwParam1 : LibC::UIntPtrT, dwParam2 : LibC::UIntPtrT) : UInt32
     {% if !flag?(:docs) %}
-    C.mciSendCommandA(mciId, uMsg, dwParam1, dwParam2)
+    Win32cr::LibCBridge.call C.mciSendCommandA(mciId, uMsg, dwParam1, dwParam2), "winmm.dll"
     {% end %}
   end
 
   def mciSendCommandW(mciId : UInt32, uMsg : UInt32, dwParam1 : LibC::UIntPtrT, dwParam2 : LibC::UIntPtrT) : UInt32
     {% if !flag?(:docs) %}
-    C.mciSendCommandW(mciId, uMsg, dwParam1, dwParam2)
+    Win32cr::LibCBridge.call C.mciSendCommandW(mciId, uMsg, dwParam1, dwParam2), "winmm.dll"
     {% end %}
   end
 
   def mciSendStringA(lpstrCommand : Win32cr::Foundation::PSTR, lpstrReturnString : Win32cr::Foundation::PSTR, uReturnLength : UInt32, hwndCallback : Win32cr::Foundation::HWND) : UInt32
     {% if !flag?(:docs) %}
-    C.mciSendStringA(lpstrCommand, lpstrReturnString, uReturnLength, hwndCallback)
+    Win32cr::LibCBridge.call C.mciSendStringA(lpstrCommand, lpstrReturnString, uReturnLength, hwndCallback), "winmm.dll"
     {% end %}
   end
 
   def mciSendStringW(lpstrCommand : Win32cr::Foundation::PWSTR, lpstrReturnString : Win32cr::Foundation::PWSTR, uReturnLength : UInt32, hwndCallback : Win32cr::Foundation::HWND) : UInt32
     {% if !flag?(:docs) %}
-    C.mciSendStringW(lpstrCommand, lpstrReturnString, uReturnLength, hwndCallback)
+    Win32cr::LibCBridge.call C.mciSendStringW(lpstrCommand, lpstrReturnString, uReturnLength, hwndCallback), "winmm.dll"
     {% end %}
   end
 
   def mciGetDeviceIDA(pszDevice : Win32cr::Foundation::PSTR) : UInt32
     {% if !flag?(:docs) %}
-    C.mciGetDeviceIDA(pszDevice)
+    Win32cr::LibCBridge.call C.mciGetDeviceIDA(pszDevice), "winmm.dll"
     {% end %}
   end
 
   def mciGetDeviceIDW(pszDevice : Win32cr::Foundation::PWSTR) : UInt32
     {% if !flag?(:docs) %}
-    C.mciGetDeviceIDW(pszDevice)
+    Win32cr::LibCBridge.call C.mciGetDeviceIDW(pszDevice), "winmm.dll"
     {% end %}
   end
 
   def mciGetDeviceIDFromElementIDA(dwElementID : UInt32, lpstrType : Win32cr::Foundation::PSTR) : UInt32
     {% if !flag?(:docs) %}
-    C.mciGetDeviceIDFromElementIDA(dwElementID, lpstrType)
+    Win32cr::LibCBridge.call C.mciGetDeviceIDFromElementIDA(dwElementID, lpstrType), "winmm.dll"
     {% end %}
   end
 
   def mciGetDeviceIDFromElementIDW(dwElementID : UInt32, lpstrType : Win32cr::Foundation::PWSTR) : UInt32
     {% if !flag?(:docs) %}
-    C.mciGetDeviceIDFromElementIDW(dwElementID, lpstrType)
+    Win32cr::LibCBridge.call C.mciGetDeviceIDFromElementIDW(dwElementID, lpstrType), "winmm.dll"
     {% end %}
   end
 
   def mciGetErrorStringA(mcierr : UInt32, pszText : Win32cr::Foundation::PSTR, cchText : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.mciGetErrorStringA(mcierr, pszText, cchText)
+    Win32cr::LibCBridge.call C.mciGetErrorStringA(mcierr, pszText, cchText), "winmm.dll"
     {% end %}
   end
 
   def mciGetErrorStringW(mcierr : UInt32, pszText : Win32cr::Foundation::PWSTR, cchText : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.mciGetErrorStringW(mcierr, pszText, cchText)
+    Win32cr::LibCBridge.call C.mciGetErrorStringW(mcierr, pszText, cchText), "winmm.dll"
     {% end %}
   end
 
   def mciSetYieldProc(mciId : UInt32, fpYieldProc : Win32cr::Media::Multimedia::YIELDPROC, dwYieldData : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.mciSetYieldProc(mciId, fpYieldProc, dwYieldData)
+    Win32cr::LibCBridge.call C.mciSetYieldProc(mciId, fpYieldProc, dwYieldData), "winmm.dll"
     {% end %}
   end
 
   def mciGetCreatorTask(mciId : UInt32) : Win32cr::Foundation::HTASK
     {% if !flag?(:docs) %}
-    C.mciGetCreatorTask(mciId)
+    Win32cr::LibCBridge.call C.mciGetCreatorTask(mciId), "winmm.dll"
     {% end %}
   end
 
   def mciGetYieldProc(mciId : UInt32, pdwYieldData : UInt32*) : Win32cr::Media::Multimedia::YIELDPROC
     {% if !flag?(:docs) %}
-    C.mciGetYieldProc(mciId, pdwYieldData)
+    Win32cr::LibCBridge.call C.mciGetYieldProc(mciId, pdwYieldData), "winmm.dll"
     {% end %}
   end
 
   def mciGetDriverData(wDeviceID : UInt32) : LibC::UIntPtrT
     {% if !flag?(:docs) %}
-    C.mciGetDriverData(wDeviceID)
+    Win32cr::LibCBridge.call C.mciGetDriverData(wDeviceID), "winmm.dll"
     {% end %}
   end
 
   def mciLoadCommandResource(hInstance : Win32cr::Foundation::HANDLE, lpResName : Win32cr::Foundation::PWSTR, wType : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.mciLoadCommandResource(hInstance, lpResName, wType)
+    Win32cr::LibCBridge.call C.mciLoadCommandResource(hInstance, lpResName, wType), "winmm.dll"
     {% end %}
   end
 
   def mciSetDriverData(wDeviceID : UInt32, dwData : LibC::UIntPtrT) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.mciSetDriverData(wDeviceID, dwData)
+    Win32cr::LibCBridge.call C.mciSetDriverData(wDeviceID, dwData), "winmm.dll"
     {% end %}
   end
 
   def mciDriverYield(wDeviceID : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.mciDriverYield(wDeviceID)
+    Win32cr::LibCBridge.call C.mciDriverYield(wDeviceID), "winmm.dll"
     {% end %}
   end
 
   def mciDriverNotify(hwndCallback : Win32cr::Foundation::HANDLE, wDeviceID : UInt32, uStatus : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.mciDriverNotify(hwndCallback, wDeviceID, uStatus)
+    Win32cr::LibCBridge.call C.mciDriverNotify(hwndCallback, wDeviceID, uStatus), "winmm.dll"
     {% end %}
   end
 
   def mciFreeCommandResource(wTable : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.mciFreeCommandResource(wTable)
+    Win32cr::LibCBridge.call C.mciFreeCommandResource(wTable), "winmm.dll"
     {% end %}
   end
 
   def closeDriver(hDriver : Win32cr::Media::Multimedia::HDRVR, lParam1 : Win32cr::Foundation::LPARAM, lParam2 : Win32cr::Foundation::LPARAM) : Win32cr::Foundation::LRESULT
     {% if !flag?(:docs) %}
-    C.CloseDriver(hDriver, lParam1, lParam2)
+    Win32cr::LibCBridge.call C.CloseDriver(hDriver, lParam1, lParam2), "winmm.dll"
     {% end %}
   end
 
   def openDriver(szDriverName : Win32cr::Foundation::PWSTR, szSectionName : Win32cr::Foundation::PWSTR, lParam2 : Win32cr::Foundation::LPARAM) : Win32cr::Media::Multimedia::HDRVR
     {% if !flag?(:docs) %}
-    C.OpenDriver(szDriverName, szSectionName, lParam2)
+    Win32cr::LibCBridge.call C.OpenDriver(szDriverName, szSectionName, lParam2), "winmm.dll"
     {% end %}
   end
 
   def sendDriverMessage(hDriver : Win32cr::Media::Multimedia::HDRVR, message : UInt32, lParam1 : Win32cr::Foundation::LPARAM, lParam2 : Win32cr::Foundation::LPARAM) : Win32cr::Foundation::LRESULT
     {% if !flag?(:docs) %}
-    C.SendDriverMessage(hDriver, message, lParam1, lParam2)
+    Win32cr::LibCBridge.call C.SendDriverMessage(hDriver, message, lParam1, lParam2), "winmm.dll"
     {% end %}
   end
 
   def drvGetModuleHandle(hDriver : Win32cr::Media::Multimedia::HDRVR) : Win32cr::Foundation::HMODULE
     {% if !flag?(:docs) %}
-    C.DrvGetModuleHandle(hDriver)
+    Win32cr::LibCBridge.call C.DrvGetModuleHandle(hDriver), "winmm.dll"
     {% end %}
   end
 
   def getDriverModuleHandle(hDriver : Win32cr::Media::Multimedia::HDRVR) : Win32cr::Foundation::HMODULE
     {% if !flag?(:docs) %}
-    C.GetDriverModuleHandle(hDriver)
+    Win32cr::LibCBridge.call C.GetDriverModuleHandle(hDriver), "winmm.dll"
     {% end %}
   end
 
   def defDriverProc(dwDriverIdentifier : LibC::UIntPtrT, hdrvr : Win32cr::Media::Multimedia::HDRVR, uMsg : UInt32, lParam1 : Win32cr::Foundation::LPARAM, lParam2 : Win32cr::Foundation::LPARAM) : Win32cr::Foundation::LRESULT
     {% if !flag?(:docs) %}
-    C.DefDriverProc(dwDriverIdentifier, hdrvr, uMsg, lParam1, lParam2)
+    Win32cr::LibCBridge.call C.DefDriverProc(dwDriverIdentifier, hdrvr, uMsg, lParam1, lParam2), "winmm.dll"
     {% end %}
   end
 
   def driverCallback(dwCallback : LibC::UIntPtrT, dwFlags : UInt32, hDevice : Win32cr::Media::Multimedia::HDRVR, dwMsg : UInt32, dwUser : LibC::UIntPtrT, dwParam1 : LibC::UIntPtrT, dwParam2 : LibC::UIntPtrT) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.DriverCallback(dwCallback, dwFlags, hDevice, dwMsg, dwUser, dwParam1, dwParam2)
+    Win32cr::LibCBridge.call C.DriverCallback(dwCallback, dwFlags, hDevice, dwMsg, dwUser, dwParam1, dwParam2), "winmm.dll"
     {% end %}
   end
 
+  # Loaded from `api-ms-win-mm-misc-l1-1-1.dll` at runtime: there is no import library for it.
   def sndOpenSound(event_name : Win32cr::Foundation::PWSTR, app_name : Win32cr::Foundation::PWSTR, flags : Int32, file_handle : Win32cr::Foundation::HANDLE*) : Int32
     {% if !flag?(:docs) %}
-    C.sndOpenSound(event_name, app_name, flags, file_handle)
+    Win32cr::LibCBridge.call C.sndOpenSound(event_name, app_name, flags, file_handle), "api-ms-win-mm-misc-l1-1-1.dll", link: false
     {% end %}
   end
 
   def mmDrvInstall(hDriver : Win32cr::Media::Multimedia::HDRVR, wszDrvEntry : Win32cr::Foundation::PWSTR, drvMessage : Win32cr::Media::Multimedia::DRIVERMSGPROC, wFlags : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.mmDrvInstall(hDriver, wszDrvEntry, drvMessage, wFlags)
+    Win32cr::LibCBridge.call C.mmDrvInstall(hDriver, wszDrvEntry, drvMessage, wFlags), "winmm.dll"
     {% end %}
   end
 
   def mmioStringToFOURCCA(sz : Win32cr::Foundation::PSTR, uFlags : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.mmioStringToFOURCCA(sz, uFlags)
+    Win32cr::LibCBridge.call C.mmioStringToFOURCCA(sz, uFlags), "winmm.dll"
     {% end %}
   end
 
   def mmioStringToFOURCCW(sz : Win32cr::Foundation::PWSTR, uFlags : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.mmioStringToFOURCCW(sz, uFlags)
+    Win32cr::LibCBridge.call C.mmioStringToFOURCCW(sz, uFlags), "winmm.dll"
     {% end %}
   end
 
   def mmioInstallIOProcA(fccIOProc : UInt32, pIOProc : Win32cr::Media::Multimedia::LPMMIOPROC, dwFlags : UInt32) : Win32cr::Media::Multimedia::LPMMIOPROC
     {% if !flag?(:docs) %}
-    C.mmioInstallIOProcA(fccIOProc, pIOProc, dwFlags)
+    Win32cr::LibCBridge.call C.mmioInstallIOProcA(fccIOProc, pIOProc, dwFlags), "winmm.dll"
     {% end %}
   end
 
   def mmioInstallIOProcW(fccIOProc : UInt32, pIOProc : Win32cr::Media::Multimedia::LPMMIOPROC, dwFlags : UInt32) : Win32cr::Media::Multimedia::LPMMIOPROC
     {% if !flag?(:docs) %}
-    C.mmioInstallIOProcW(fccIOProc, pIOProc, dwFlags)
+    Win32cr::LibCBridge.call C.mmioInstallIOProcW(fccIOProc, pIOProc, dwFlags), "winmm.dll"
     {% end %}
   end
 
   def mmioOpenA(pszFileName : Win32cr::Foundation::PSTR, pmmioinfo : Win32cr::Media::Multimedia::MMIOINFO*, fdwOpen : UInt32) : Win32cr::Media::Multimedia::HMMIO
     {% if !flag?(:docs) %}
-    C.mmioOpenA(pszFileName, pmmioinfo, fdwOpen)
+    Win32cr::LibCBridge.call C.mmioOpenA(pszFileName, pmmioinfo, fdwOpen), "winmm.dll"
     {% end %}
   end
 
   def mmioOpenW(pszFileName : Win32cr::Foundation::PWSTR, pmmioinfo : Win32cr::Media::Multimedia::MMIOINFO*, fdwOpen : UInt32) : Win32cr::Media::Multimedia::HMMIO
     {% if !flag?(:docs) %}
-    C.mmioOpenW(pszFileName, pmmioinfo, fdwOpen)
+    Win32cr::LibCBridge.call C.mmioOpenW(pszFileName, pmmioinfo, fdwOpen), "winmm.dll"
     {% end %}
   end
 
   def mmioRenameA(pszFileName : Win32cr::Foundation::PSTR, pszNewFileName : Win32cr::Foundation::PSTR, pmmioinfo : Win32cr::Media::Multimedia::MMIOINFO*, fdwRename : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.mmioRenameA(pszFileName, pszNewFileName, pmmioinfo, fdwRename)
+    Win32cr::LibCBridge.call C.mmioRenameA(pszFileName, pszNewFileName, pmmioinfo, fdwRename), "winmm.dll"
     {% end %}
   end
 
   def mmioRenameW(pszFileName : Win32cr::Foundation::PWSTR, pszNewFileName : Win32cr::Foundation::PWSTR, pmmioinfo : Win32cr::Media::Multimedia::MMIOINFO*, fdwRename : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.mmioRenameW(pszFileName, pszNewFileName, pmmioinfo, fdwRename)
+    Win32cr::LibCBridge.call C.mmioRenameW(pszFileName, pszNewFileName, pmmioinfo, fdwRename), "winmm.dll"
     {% end %}
   end
 
   def mmioClose(hmmio : Win32cr::Media::Multimedia::HMMIO, fuClose : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.mmioClose(hmmio, fuClose)
+    Win32cr::LibCBridge.call C.mmioClose(hmmio, fuClose), "winmm.dll"
     {% end %}
   end
 
   def mmioRead(hmmio : Win32cr::Media::Multimedia::HMMIO, pch : Int8*, cch : Int32) : Int32
     {% if !flag?(:docs) %}
-    C.mmioRead(hmmio, pch, cch)
+    Win32cr::LibCBridge.call C.mmioRead(hmmio, pch, cch), "winmm.dll"
     {% end %}
   end
 
   def mmioWrite(hmmio : Win32cr::Media::Multimedia::HMMIO, pch : Win32cr::Foundation::PSTR, cch : Int32) : Int32
     {% if !flag?(:docs) %}
-    C.mmioWrite(hmmio, pch, cch)
+    Win32cr::LibCBridge.call C.mmioWrite(hmmio, pch, cch), "winmm.dll"
     {% end %}
   end
 
   def mmioSeek(hmmio : Win32cr::Media::Multimedia::HMMIO, lOffset : Int32, iOrigin : Int32) : Int32
     {% if !flag?(:docs) %}
-    C.mmioSeek(hmmio, lOffset, iOrigin)
+    Win32cr::LibCBridge.call C.mmioSeek(hmmio, lOffset, iOrigin), "winmm.dll"
     {% end %}
   end
 
   def mmioGetInfo(hmmio : Win32cr::Media::Multimedia::HMMIO, pmmioinfo : Win32cr::Media::Multimedia::MMIOINFO*, fuInfo : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.mmioGetInfo(hmmio, pmmioinfo, fuInfo)
+    Win32cr::LibCBridge.call C.mmioGetInfo(hmmio, pmmioinfo, fuInfo), "winmm.dll"
     {% end %}
   end
 
   def mmioSetInfo(hmmio : Win32cr::Media::Multimedia::HMMIO, pmmioinfo : Win32cr::Media::Multimedia::MMIOINFO*, fuInfo : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.mmioSetInfo(hmmio, pmmioinfo, fuInfo)
+    Win32cr::LibCBridge.call C.mmioSetInfo(hmmio, pmmioinfo, fuInfo), "winmm.dll"
     {% end %}
   end
 
   def mmioSetBuffer(hmmio : Win32cr::Media::Multimedia::HMMIO, pchBuffer : Win32cr::Foundation::PSTR, cchBuffer : Int32, fuBuffer : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.mmioSetBuffer(hmmio, pchBuffer, cchBuffer, fuBuffer)
+    Win32cr::LibCBridge.call C.mmioSetBuffer(hmmio, pchBuffer, cchBuffer, fuBuffer), "winmm.dll"
     {% end %}
   end
 
   def mmioFlush(hmmio : Win32cr::Media::Multimedia::HMMIO, fuFlush : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.mmioFlush(hmmio, fuFlush)
+    Win32cr::LibCBridge.call C.mmioFlush(hmmio, fuFlush), "winmm.dll"
     {% end %}
   end
 
   def mmioAdvance(hmmio : Win32cr::Media::Multimedia::HMMIO, pmmioinfo : Win32cr::Media::Multimedia::MMIOINFO*, fuAdvance : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.mmioAdvance(hmmio, pmmioinfo, fuAdvance)
+    Win32cr::LibCBridge.call C.mmioAdvance(hmmio, pmmioinfo, fuAdvance), "winmm.dll"
     {% end %}
   end
 
   def mmioSendMessage(hmmio : Win32cr::Media::Multimedia::HMMIO, uMsg : UInt32, lParam1 : Win32cr::Foundation::LPARAM, lParam2 : Win32cr::Foundation::LPARAM) : Win32cr::Foundation::LRESULT
     {% if !flag?(:docs) %}
-    C.mmioSendMessage(hmmio, uMsg, lParam1, lParam2)
+    Win32cr::LibCBridge.call C.mmioSendMessage(hmmio, uMsg, lParam1, lParam2), "winmm.dll"
     {% end %}
   end
 
   def mmioDescend(hmmio : Win32cr::Media::Multimedia::HMMIO, pmmcki : Win32cr::Media::Multimedia::MMCKINFO*, pmmckiParent : Win32cr::Media::Multimedia::MMCKINFO*, fuDescend : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.mmioDescend(hmmio, pmmcki, pmmckiParent, fuDescend)
+    Win32cr::LibCBridge.call C.mmioDescend(hmmio, pmmcki, pmmckiParent, fuDescend), "winmm.dll"
     {% end %}
   end
 
   def mmioAscend(hmmio : Win32cr::Media::Multimedia::HMMIO, pmmcki : Win32cr::Media::Multimedia::MMCKINFO*, fuAscend : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.mmioAscend(hmmio, pmmcki, fuAscend)
+    Win32cr::LibCBridge.call C.mmioAscend(hmmio, pmmcki, fuAscend), "winmm.dll"
     {% end %}
   end
 
   def mmioCreateChunk(hmmio : Win32cr::Media::Multimedia::HMMIO, pmmcki : Win32cr::Media::Multimedia::MMCKINFO*, fuCreate : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.mmioCreateChunk(hmmio, pmmcki, fuCreate)
+    Win32cr::LibCBridge.call C.mmioCreateChunk(hmmio, pmmcki, fuCreate), "winmm.dll"
     {% end %}
   end
 
   def joyGetPosEx(uJoyID : UInt32, pji : Win32cr::Media::Multimedia::JOYINFOEX*) : UInt32
     {% if !flag?(:docs) %}
-    C.joyGetPosEx(uJoyID, pji)
+    Win32cr::LibCBridge.call C.joyGetPosEx(uJoyID, pji), "winmm.dll"
     {% end %}
   end
 
   def joyGetNumDevs : UInt32
     {% if !flag?(:docs) %}
-    C.joyGetNumDevs
+    Win32cr::LibCBridge.call C.joyGetNumDevs, "winmm.dll"
     {% end %}
   end
 
   def joyGetDevCapsA(uJoyID : LibC::UIntPtrT, pjc : Win32cr::Media::Multimedia::JOYCAPSA*, cbjc : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.joyGetDevCapsA(uJoyID, pjc, cbjc)
+    Win32cr::LibCBridge.call C.joyGetDevCapsA(uJoyID, pjc, cbjc), "winmm.dll"
     {% end %}
   end
 
   def joyGetDevCapsW(uJoyID : LibC::UIntPtrT, pjc : Win32cr::Media::Multimedia::JOYCAPSW*, cbjc : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.joyGetDevCapsW(uJoyID, pjc, cbjc)
+    Win32cr::LibCBridge.call C.joyGetDevCapsW(uJoyID, pjc, cbjc), "winmm.dll"
     {% end %}
   end
 
   def joyGetPos(uJoyID : UInt32, pji : Win32cr::Media::Multimedia::JOYINFO*) : UInt32
     {% if !flag?(:docs) %}
-    C.joyGetPos(uJoyID, pji)
+    Win32cr::LibCBridge.call C.joyGetPos(uJoyID, pji), "winmm.dll"
     {% end %}
   end
 
   def joyGetThreshold(uJoyID : UInt32, puThreshold : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.joyGetThreshold(uJoyID, puThreshold)
+    Win32cr::LibCBridge.call C.joyGetThreshold(uJoyID, puThreshold), "winmm.dll"
     {% end %}
   end
 
   def joyReleaseCapture(uJoyID : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.joyReleaseCapture(uJoyID)
+    Win32cr::LibCBridge.call C.joyReleaseCapture(uJoyID), "winmm.dll"
     {% end %}
   end
 
   def joySetCapture(hwnd : Win32cr::Foundation::HWND, uJoyID : UInt32, uPeriod : UInt32, fChanged : Win32cr::Foundation::BOOL) : UInt32
     {% if !flag?(:docs) %}
-    C.joySetCapture(hwnd, uJoyID, uPeriod, fChanged)
+    Win32cr::LibCBridge.call C.joySetCapture(hwnd, uJoyID, uPeriod, fChanged), "winmm.dll"
     {% end %}
   end
 
   def joySetThreshold(uJoyID : UInt32, uThreshold : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.joySetThreshold(uJoyID, uThreshold)
+    Win32cr::LibCBridge.call C.joySetThreshold(uJoyID, uThreshold), "winmm.dll"
     {% end %}
   end
 
   def videoForWindowsVersion : UInt32
     {% if !flag?(:docs) %}
-    C.VideoForWindowsVersion
+    Win32cr::LibCBridge.call C.VideoForWindowsVersion, "msvfw32.dll"
     {% end %}
   end
 
   def iCInfo(fccType : UInt32, fccHandler : UInt32, lpicinfo : Win32cr::Media::Multimedia::ICINFO*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.ICInfo(fccType, fccHandler, lpicinfo)
+    Win32cr::LibCBridge.call C.ICInfo(fccType, fccHandler, lpicinfo), "msvfw32.dll"
     {% end %}
   end
 
   def iCInstall(fccType : UInt32, fccHandler : UInt32, lParam : Win32cr::Foundation::LPARAM, szDesc : Win32cr::Foundation::PSTR, wFlags : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.ICInstall(fccType, fccHandler, lParam, szDesc, wFlags)
+    Win32cr::LibCBridge.call C.ICInstall(fccType, fccHandler, lParam, szDesc, wFlags), "msvfw32.dll"
     {% end %}
   end
 
   def iCRemove(fccType : UInt32, fccHandler : UInt32, wFlags : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.ICRemove(fccType, fccHandler, wFlags)
+    Win32cr::LibCBridge.call C.ICRemove(fccType, fccHandler, wFlags), "msvfw32.dll"
     {% end %}
   end
 
   def iCGetInfo(hic : Win32cr::Media::Multimedia::HIC, picinfo : Win32cr::Media::Multimedia::ICINFO*, cb : UInt32) : Win32cr::Foundation::LRESULT
     {% if !flag?(:docs) %}
-    C.ICGetInfo(hic, picinfo, cb)
+    Win32cr::LibCBridge.call C.ICGetInfo(hic, picinfo, cb), "msvfw32.dll"
     {% end %}
   end
 
   def iCOpen(fccType : UInt32, fccHandler : UInt32, wMode : UInt32) : Win32cr::Media::Multimedia::HIC
     {% if !flag?(:docs) %}
-    C.ICOpen(fccType, fccHandler, wMode)
+    Win32cr::LibCBridge.call C.ICOpen(fccType, fccHandler, wMode), "msvfw32.dll"
     {% end %}
   end
 
   def iCOpenFunction(fccType : UInt32, fccHandler : UInt32, wMode : UInt32, lpfnHandler : Win32cr::Foundation::FARPROC) : Win32cr::Media::Multimedia::HIC
     {% if !flag?(:docs) %}
-    C.ICOpenFunction(fccType, fccHandler, wMode, lpfnHandler)
+    Win32cr::LibCBridge.call C.ICOpenFunction(fccType, fccHandler, wMode, lpfnHandler), "msvfw32.dll"
     {% end %}
   end
 
   def iCClose(hic : Win32cr::Media::Multimedia::HIC) : Win32cr::Foundation::LRESULT
     {% if !flag?(:docs) %}
-    C.ICClose(hic)
+    Win32cr::LibCBridge.call C.ICClose(hic), "msvfw32.dll"
     {% end %}
   end
 
   def iCSendMessage(hic : Win32cr::Media::Multimedia::HIC, msg : UInt32, dw1 : LibC::UIntPtrT, dw2 : LibC::UIntPtrT) : Win32cr::Foundation::LRESULT
     {% if !flag?(:docs) %}
-    C.ICSendMessage(hic, msg, dw1, dw2)
+    Win32cr::LibCBridge.call C.ICSendMessage(hic, msg, dw1, dw2), "msvfw32.dll"
     {% end %}
   end
 
   def iCCompress(hic : Win32cr::Media::Multimedia::HIC, dwFlags : UInt32, lpbiOutput : Win32cr::Graphics::Gdi::BITMAPINFOHEADER*, lpData : Void*, lpbiInput : Win32cr::Graphics::Gdi::BITMAPINFOHEADER*, lpBits : Void*, lpckid : UInt32*, lpdwFlags : UInt32*, lFrameNum : Int32, dwFrameSize : UInt32, dwQuality : UInt32, lpbiPrev : Win32cr::Graphics::Gdi::BITMAPINFOHEADER*, lpPrev : Void*) : UInt32
     {% if !flag?(:docs) %}
-    C.ICCompress(hic, dwFlags, lpbiOutput, lpData, lpbiInput, lpBits, lpckid, lpdwFlags, lFrameNum, dwFrameSize, dwQuality, lpbiPrev, lpPrev)
+    Win32cr::LibCBridge.call C.ICCompress(hic, dwFlags, lpbiOutput, lpData, lpbiInput, lpBits, lpckid, lpdwFlags, lFrameNum, dwFrameSize, dwQuality, lpbiPrev, lpPrev), "msvfw32.dll"
     {% end %}
   end
 
   def iCDecompress(hic : Win32cr::Media::Multimedia::HIC, dwFlags : UInt32, lpbiFormat : Win32cr::Graphics::Gdi::BITMAPINFOHEADER*, lpData : Void*, lpbi : Win32cr::Graphics::Gdi::BITMAPINFOHEADER*, lpBits : Void*) : UInt32
     {% if !flag?(:docs) %}
-    C.ICDecompress(hic, dwFlags, lpbiFormat, lpData, lpbi, lpBits)
+    Win32cr::LibCBridge.call C.ICDecompress(hic, dwFlags, lpbiFormat, lpData, lpbi, lpBits), "msvfw32.dll"
     {% end %}
   end
 
   def iCDrawBegin(hic : Win32cr::Media::Multimedia::HIC, dwFlags : UInt32, hpal : Win32cr::Graphics::Gdi::HPALETTE, hwnd : Win32cr::Foundation::HWND, hdc : Win32cr::Graphics::Gdi::HDC, xDst : Int32, yDst : Int32, dxDst : Int32, dyDst : Int32, lpbi : Win32cr::Graphics::Gdi::BITMAPINFOHEADER*, xSrc : Int32, ySrc : Int32, dxSrc : Int32, dySrc : Int32, dwRate : UInt32, dwScale : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.ICDrawBegin(hic, dwFlags, hpal, hwnd, hdc, xDst, yDst, dxDst, dyDst, lpbi, xSrc, ySrc, dxSrc, dySrc, dwRate, dwScale)
+    Win32cr::LibCBridge.call C.ICDrawBegin(hic, dwFlags, hpal, hwnd, hdc, xDst, yDst, dxDst, dyDst, lpbi, xSrc, ySrc, dxSrc, dySrc, dwRate, dwScale), "msvfw32.dll"
     {% end %}
   end
 
   def iCDraw(hic : Win32cr::Media::Multimedia::HIC, dwFlags : UInt32, lpFormat : Void*, lpData : Void*, cbData : UInt32, lTime : Int32) : UInt32
     {% if !flag?(:docs) %}
-    C.ICDraw(hic, dwFlags, lpFormat, lpData, cbData, lTime)
+    Win32cr::LibCBridge.call C.ICDraw(hic, dwFlags, lpFormat, lpData, cbData, lTime), "msvfw32.dll"
     {% end %}
   end
 
   def iCLocate(fccType : UInt32, fccHandler : UInt32, lpbiIn : Win32cr::Graphics::Gdi::BITMAPINFOHEADER*, lpbiOut : Win32cr::Graphics::Gdi::BITMAPINFOHEADER*, wFlags : UInt16) : Win32cr::Media::Multimedia::HIC
     {% if !flag?(:docs) %}
-    C.ICLocate(fccType, fccHandler, lpbiIn, lpbiOut, wFlags)
+    Win32cr::LibCBridge.call C.ICLocate(fccType, fccHandler, lpbiIn, lpbiOut, wFlags), "msvfw32.dll"
     {% end %}
   end
 
   def iCGetDisplayFormat(hic : Win32cr::Media::Multimedia::HIC, lpbiIn : Win32cr::Graphics::Gdi::BITMAPINFOHEADER*, lpbiOut : Win32cr::Graphics::Gdi::BITMAPINFOHEADER*, bit_depth : Int32, dx : Int32, dy : Int32) : Win32cr::Media::Multimedia::HIC
     {% if !flag?(:docs) %}
-    C.ICGetDisplayFormat(hic, lpbiIn, lpbiOut, bit_depth, dx, dy)
+    Win32cr::LibCBridge.call C.ICGetDisplayFormat(hic, lpbiIn, lpbiOut, bit_depth, dx, dy), "msvfw32.dll"
     {% end %}
   end
 
   def iCImageCompress(hic : Win32cr::Media::Multimedia::HIC, uiFlags : UInt32, lpbiIn : Win32cr::Graphics::Gdi::BITMAPINFO*, lpBits : Void*, lpbiOut : Win32cr::Graphics::Gdi::BITMAPINFO*, lQuality : Int32, plSize : Int32*) : Win32cr::Foundation::HANDLE
     {% if !flag?(:docs) %}
-    C.ICImageCompress(hic, uiFlags, lpbiIn, lpBits, lpbiOut, lQuality, plSize)
+    Win32cr::LibCBridge.call C.ICImageCompress(hic, uiFlags, lpbiIn, lpBits, lpbiOut, lQuality, plSize), "msvfw32.dll"
     {% end %}
   end
 
   def iCImageDecompress(hic : Win32cr::Media::Multimedia::HIC, uiFlags : UInt32, lpbiIn : Win32cr::Graphics::Gdi::BITMAPINFO*, lpBits : Void*, lpbiOut : Win32cr::Graphics::Gdi::BITMAPINFO*) : Win32cr::Foundation::HANDLE
     {% if !flag?(:docs) %}
-    C.ICImageDecompress(hic, uiFlags, lpbiIn, lpBits, lpbiOut)
+    Win32cr::LibCBridge.call C.ICImageDecompress(hic, uiFlags, lpbiIn, lpBits, lpbiOut), "msvfw32.dll"
     {% end %}
   end
 
   def iCCompressorChoose(hwnd : Win32cr::Foundation::HWND, uiFlags : UInt32, pvIn : Void*, lpData : Void*, pc : Win32cr::Media::Multimedia::COMPVARS*, lpszTitle : Win32cr::Foundation::PSTR) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.ICCompressorChoose(hwnd, uiFlags, pvIn, lpData, pc, lpszTitle)
+    Win32cr::LibCBridge.call C.ICCompressorChoose(hwnd, uiFlags, pvIn, lpData, pc, lpszTitle), "msvfw32.dll"
     {% end %}
   end
 
   def iCSeqCompressFrameStart(pc : Win32cr::Media::Multimedia::COMPVARS*, lpbiIn : Win32cr::Graphics::Gdi::BITMAPINFO*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.ICSeqCompressFrameStart(pc, lpbiIn)
+    Win32cr::LibCBridge.call C.ICSeqCompressFrameStart(pc, lpbiIn), "msvfw32.dll"
     {% end %}
   end
 
   def iCSeqCompressFrameEnd(pc : Win32cr::Media::Multimedia::COMPVARS*) : Void
     {% if !flag?(:docs) %}
-    C.ICSeqCompressFrameEnd(pc)
+    Win32cr::LibCBridge.call C.ICSeqCompressFrameEnd(pc), "msvfw32.dll"
     {% end %}
   end
 
   def iCSeqCompressFrame(pc : Win32cr::Media::Multimedia::COMPVARS*, uiFlags : UInt32, lpBits : Void*, pfKey : Win32cr::Foundation::BOOL*, plSize : Int32*) : Void*
     {% if !flag?(:docs) %}
-    C.ICSeqCompressFrame(pc, uiFlags, lpBits, pfKey, plSize)
+    Win32cr::LibCBridge.call C.ICSeqCompressFrame(pc, uiFlags, lpBits, pfKey, plSize), "msvfw32.dll"
     {% end %}
   end
 
   def iCCompressorFree(pc : Win32cr::Media::Multimedia::COMPVARS*) : Void
     {% if !flag?(:docs) %}
-    C.ICCompressorFree(pc)
+    Win32cr::LibCBridge.call C.ICCompressorFree(pc), "msvfw32.dll"
     {% end %}
   end
 
   def drawDibOpen : LibC::IntPtrT
     {% if !flag?(:docs) %}
-    C.DrawDibOpen
+    Win32cr::LibCBridge.call C.DrawDibOpen, "msvfw32.dll"
     {% end %}
   end
 
   def drawDibClose(hdd : LibC::IntPtrT) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.DrawDibClose(hdd)
+    Win32cr::LibCBridge.call C.DrawDibClose(hdd), "msvfw32.dll"
     {% end %}
   end
 
   def drawDibGetBuffer(hdd : LibC::IntPtrT, lpbi : Win32cr::Graphics::Gdi::BITMAPINFOHEADER*, dwSize : UInt32, dwFlags : UInt32) : Void*
     {% if !flag?(:docs) %}
-    C.DrawDibGetBuffer(hdd, lpbi, dwSize, dwFlags)
+    Win32cr::LibCBridge.call C.DrawDibGetBuffer(hdd, lpbi, dwSize, dwFlags), "msvfw32.dll"
     {% end %}
   end
 
   def drawDibGetPalette(hdd : LibC::IntPtrT) : Win32cr::Graphics::Gdi::HPALETTE
     {% if !flag?(:docs) %}
-    C.DrawDibGetPalette(hdd)
+    Win32cr::LibCBridge.call C.DrawDibGetPalette(hdd), "msvfw32.dll"
     {% end %}
   end
 
   def drawDibSetPalette(hdd : LibC::IntPtrT, hpal : Win32cr::Graphics::Gdi::HPALETTE) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.DrawDibSetPalette(hdd, hpal)
+    Win32cr::LibCBridge.call C.DrawDibSetPalette(hdd, hpal), "msvfw32.dll"
     {% end %}
   end
 
   def drawDibChangePalette(hdd : LibC::IntPtrT, iStart : Int32, iLen : Int32, lppe : Win32cr::Graphics::Gdi::PALETTEENTRY*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.DrawDibChangePalette(hdd, iStart, iLen, lppe)
+    Win32cr::LibCBridge.call C.DrawDibChangePalette(hdd, iStart, iLen, lppe), "msvfw32.dll"
     {% end %}
   end
 
   def drawDibRealize(hdd : LibC::IntPtrT, hdc : Win32cr::Graphics::Gdi::HDC, fBackground : Win32cr::Foundation::BOOL) : UInt32
     {% if !flag?(:docs) %}
-    C.DrawDibRealize(hdd, hdc, fBackground)
+    Win32cr::LibCBridge.call C.DrawDibRealize(hdd, hdc, fBackground), "msvfw32.dll"
     {% end %}
   end
 
   def drawDibStart(hdd : LibC::IntPtrT, rate : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.DrawDibStart(hdd, rate)
+    Win32cr::LibCBridge.call C.DrawDibStart(hdd, rate), "msvfw32.dll"
     {% end %}
   end
 
   def drawDibStop(hdd : LibC::IntPtrT) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.DrawDibStop(hdd)
+    Win32cr::LibCBridge.call C.DrawDibStop(hdd), "msvfw32.dll"
     {% end %}
   end
 
   def drawDibBegin(hdd : LibC::IntPtrT, hdc : Win32cr::Graphics::Gdi::HDC, dxDst : Int32, dyDst : Int32, lpbi : Win32cr::Graphics::Gdi::BITMAPINFOHEADER*, dxSrc : Int32, dySrc : Int32, wFlags : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.DrawDibBegin(hdd, hdc, dxDst, dyDst, lpbi, dxSrc, dySrc, wFlags)
+    Win32cr::LibCBridge.call C.DrawDibBegin(hdd, hdc, dxDst, dyDst, lpbi, dxSrc, dySrc, wFlags), "msvfw32.dll"
     {% end %}
   end
 
   def drawDibDraw(hdd : LibC::IntPtrT, hdc : Win32cr::Graphics::Gdi::HDC, xDst : Int32, yDst : Int32, dxDst : Int32, dyDst : Int32, lpbi : Win32cr::Graphics::Gdi::BITMAPINFOHEADER*, lpBits : Void*, xSrc : Int32, ySrc : Int32, dxSrc : Int32, dySrc : Int32, wFlags : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.DrawDibDraw(hdd, hdc, xDst, yDst, dxDst, dyDst, lpbi, lpBits, xSrc, ySrc, dxSrc, dySrc, wFlags)
+    Win32cr::LibCBridge.call C.DrawDibDraw(hdd, hdc, xDst, yDst, dxDst, dyDst, lpbi, lpBits, xSrc, ySrc, dxSrc, dySrc, wFlags), "msvfw32.dll"
     {% end %}
   end
 
   def drawDibEnd(hdd : LibC::IntPtrT) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.DrawDibEnd(hdd)
+    Win32cr::LibCBridge.call C.DrawDibEnd(hdd), "msvfw32.dll"
     {% end %}
   end
 
   def drawDibTime(hdd : LibC::IntPtrT, lpddtime : Win32cr::Media::Multimedia::DRAWDIBTIME*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.DrawDibTime(hdd, lpddtime)
+    Win32cr::LibCBridge.call C.DrawDibTime(hdd, lpddtime), "msvfw32.dll"
     {% end %}
   end
 
   def drawDibProfileDisplay(lpbi : Win32cr::Graphics::Gdi::BITMAPINFOHEADER*) : Win32cr::Foundation::LRESULT
     {% if !flag?(:docs) %}
-    C.DrawDibProfileDisplay(lpbi)
+    Win32cr::LibCBridge.call C.DrawDibProfileDisplay(lpbi), "msvfw32.dll"
     {% end %}
   end
 
   def aVIFileInit : Void
     {% if !flag?(:docs) %}
-    C.AVIFileInit
+    Win32cr::LibCBridge.call C.AVIFileInit, "avifil32.dll"
     {% end %}
   end
 
   def aVIFileExit : Void
     {% if !flag?(:docs) %}
-    C.AVIFileExit
+    Win32cr::LibCBridge.call C.AVIFileExit, "avifil32.dll"
     {% end %}
   end
 
   def aVIFileAddRef(pfile : Void*) : UInt32
     {% if !flag?(:docs) %}
-    C.AVIFileAddRef(pfile)
+    Win32cr::LibCBridge.call C.AVIFileAddRef(pfile), "avifil32.dll"
     {% end %}
   end
 
   def aVIFileRelease(pfile : Void*) : UInt32
     {% if !flag?(:docs) %}
-    C.AVIFileRelease(pfile)
+    Win32cr::LibCBridge.call C.AVIFileRelease(pfile), "avifil32.dll"
     {% end %}
   end
 
   def aVIFileOpenA(ppfile : Void**, szFile : Win32cr::Foundation::PSTR, uMode : UInt32, lpHandler : LibC::GUID*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.AVIFileOpenA(ppfile, szFile, uMode, lpHandler)
+    Win32cr::LibCBridge.call C.AVIFileOpenA(ppfile, szFile, uMode, lpHandler), "avifil32.dll"
     {% end %}
   end
 
   def aVIFileOpenW(ppfile : Void**, szFile : Win32cr::Foundation::PWSTR, uMode : UInt32, lpHandler : LibC::GUID*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.AVIFileOpenW(ppfile, szFile, uMode, lpHandler)
+    Win32cr::LibCBridge.call C.AVIFileOpenW(ppfile, szFile, uMode, lpHandler), "avifil32.dll"
     {% end %}
   end
 
   def aVIFileInfoW(pfile : Void*, pfi : Win32cr::Media::Multimedia::AVIFILEINFOW*, lSize : Int32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.AVIFileInfoW(pfile, pfi, lSize)
+    Win32cr::LibCBridge.call C.AVIFileInfoW(pfile, pfi, lSize), "avifil32.dll"
     {% end %}
   end
 
   def aVIFileInfoA(pfile : Void*, pfi : Win32cr::Media::Multimedia::AVIFILEINFOA*, lSize : Int32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.AVIFileInfoA(pfile, pfi, lSize)
+    Win32cr::LibCBridge.call C.AVIFileInfoA(pfile, pfi, lSize), "avifil32.dll"
     {% end %}
   end
 
   def aVIFileGetStream(pfile : Void*, ppavi : Void**, fccType : UInt32, lParam : Int32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.AVIFileGetStream(pfile, ppavi, fccType, lParam)
+    Win32cr::LibCBridge.call C.AVIFileGetStream(pfile, ppavi, fccType, lParam), "avifil32.dll"
     {% end %}
   end
 
   def aVIFileCreateStreamW(pfile : Void*, ppavi : Void**, psi : Win32cr::Media::Multimedia::AVISTREAMINFOW*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.AVIFileCreateStreamW(pfile, ppavi, psi)
+    Win32cr::LibCBridge.call C.AVIFileCreateStreamW(pfile, ppavi, psi), "avifil32.dll"
     {% end %}
   end
 
   def aVIFileCreateStreamA(pfile : Void*, ppavi : Void**, psi : Win32cr::Media::Multimedia::AVISTREAMINFOA*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.AVIFileCreateStreamA(pfile, ppavi, psi)
+    Win32cr::LibCBridge.call C.AVIFileCreateStreamA(pfile, ppavi, psi), "avifil32.dll"
     {% end %}
   end
 
   def aVIFileWriteData(pfile : Void*, ckid : UInt32, lpData : Void*, cbData : Int32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.AVIFileWriteData(pfile, ckid, lpData, cbData)
+    Win32cr::LibCBridge.call C.AVIFileWriteData(pfile, ckid, lpData, cbData), "avifil32.dll"
     {% end %}
   end
 
   def aVIFileReadData(pfile : Void*, ckid : UInt32, lpData : Void*, lpcbData : Int32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.AVIFileReadData(pfile, ckid, lpData, lpcbData)
+    Win32cr::LibCBridge.call C.AVIFileReadData(pfile, ckid, lpData, lpcbData), "avifil32.dll"
     {% end %}
   end
 
   def aVIFileEndRecord(pfile : Void*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.AVIFileEndRecord(pfile)
+    Win32cr::LibCBridge.call C.AVIFileEndRecord(pfile), "avifil32.dll"
     {% end %}
   end
 
   def aVIStreamAddRef(pavi : Void*) : UInt32
     {% if !flag?(:docs) %}
-    C.AVIStreamAddRef(pavi)
+    Win32cr::LibCBridge.call C.AVIStreamAddRef(pavi), "avifil32.dll"
     {% end %}
   end
 
   def aVIStreamRelease(pavi : Void*) : UInt32
     {% if !flag?(:docs) %}
-    C.AVIStreamRelease(pavi)
+    Win32cr::LibCBridge.call C.AVIStreamRelease(pavi), "avifil32.dll"
     {% end %}
   end
 
   def aVIStreamInfoW(pavi : Void*, psi : Win32cr::Media::Multimedia::AVISTREAMINFOW*, lSize : Int32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.AVIStreamInfoW(pavi, psi, lSize)
+    Win32cr::LibCBridge.call C.AVIStreamInfoW(pavi, psi, lSize), "avifil32.dll"
     {% end %}
   end
 
   def aVIStreamInfoA(pavi : Void*, psi : Win32cr::Media::Multimedia::AVISTREAMINFOA*, lSize : Int32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.AVIStreamInfoA(pavi, psi, lSize)
+    Win32cr::LibCBridge.call C.AVIStreamInfoA(pavi, psi, lSize), "avifil32.dll"
     {% end %}
   end
 
   def aVIStreamFindSample(pavi : Void*, lPos : Int32, lFlags : Int32) : Int32
     {% if !flag?(:docs) %}
-    C.AVIStreamFindSample(pavi, lPos, lFlags)
+    Win32cr::LibCBridge.call C.AVIStreamFindSample(pavi, lPos, lFlags), "avifil32.dll"
     {% end %}
   end
 
   def aVIStreamReadFormat(pavi : Void*, lPos : Int32, lpFormat : Void*, lpcbFormat : Int32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.AVIStreamReadFormat(pavi, lPos, lpFormat, lpcbFormat)
+    Win32cr::LibCBridge.call C.AVIStreamReadFormat(pavi, lPos, lpFormat, lpcbFormat), "avifil32.dll"
     {% end %}
   end
 
   def aVIStreamSetFormat(pavi : Void*, lPos : Int32, lpFormat : Void*, cbFormat : Int32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.AVIStreamSetFormat(pavi, lPos, lpFormat, cbFormat)
+    Win32cr::LibCBridge.call C.AVIStreamSetFormat(pavi, lPos, lpFormat, cbFormat), "avifil32.dll"
     {% end %}
   end
 
   def aVIStreamReadData(pavi : Void*, fcc : UInt32, lp : Void*, lpcb : Int32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.AVIStreamReadData(pavi, fcc, lp, lpcb)
+    Win32cr::LibCBridge.call C.AVIStreamReadData(pavi, fcc, lp, lpcb), "avifil32.dll"
     {% end %}
   end
 
   def aVIStreamWriteData(pavi : Void*, fcc : UInt32, lp : Void*, cb : Int32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.AVIStreamWriteData(pavi, fcc, lp, cb)
+    Win32cr::LibCBridge.call C.AVIStreamWriteData(pavi, fcc, lp, cb), "avifil32.dll"
     {% end %}
   end
 
   def aVIStreamRead(pavi : Void*, lStart : Int32, lSamples : Int32, lpBuffer : Void*, cbBuffer : Int32, plBytes : Int32*, plSamples : Int32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.AVIStreamRead(pavi, lStart, lSamples, lpBuffer, cbBuffer, plBytes, plSamples)
+    Win32cr::LibCBridge.call C.AVIStreamRead(pavi, lStart, lSamples, lpBuffer, cbBuffer, plBytes, plSamples), "avifil32.dll"
     {% end %}
   end
 
   def aVIStreamWrite(pavi : Void*, lStart : Int32, lSamples : Int32, lpBuffer : Void*, cbBuffer : Int32, dwFlags : UInt32, plSampWritten : Int32*, plBytesWritten : Int32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.AVIStreamWrite(pavi, lStart, lSamples, lpBuffer, cbBuffer, dwFlags, plSampWritten, plBytesWritten)
+    Win32cr::LibCBridge.call C.AVIStreamWrite(pavi, lStart, lSamples, lpBuffer, cbBuffer, dwFlags, plSampWritten, plBytesWritten), "avifil32.dll"
     {% end %}
   end
 
   def aVIStreamStart(pavi : Void*) : Int32
     {% if !flag?(:docs) %}
-    C.AVIStreamStart(pavi)
+    Win32cr::LibCBridge.call C.AVIStreamStart(pavi), "avifil32.dll"
     {% end %}
   end
 
   def aVIStreamLength(pavi : Void*) : Int32
     {% if !flag?(:docs) %}
-    C.AVIStreamLength(pavi)
+    Win32cr::LibCBridge.call C.AVIStreamLength(pavi), "avifil32.dll"
     {% end %}
   end
 
   def aVIStreamTimeToSample(pavi : Void*, lTime : Int32) : Int32
     {% if !flag?(:docs) %}
-    C.AVIStreamTimeToSample(pavi, lTime)
+    Win32cr::LibCBridge.call C.AVIStreamTimeToSample(pavi, lTime), "avifil32.dll"
     {% end %}
   end
 
   def aVIStreamSampleToTime(pavi : Void*, lSample : Int32) : Int32
     {% if !flag?(:docs) %}
-    C.AVIStreamSampleToTime(pavi, lSample)
+    Win32cr::LibCBridge.call C.AVIStreamSampleToTime(pavi, lSample), "avifil32.dll"
     {% end %}
   end
 
   def aVIStreamBeginStreaming(pavi : Void*, lStart : Int32, lEnd : Int32, lRate : Int32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.AVIStreamBeginStreaming(pavi, lStart, lEnd, lRate)
+    Win32cr::LibCBridge.call C.AVIStreamBeginStreaming(pavi, lStart, lEnd, lRate), "avifil32.dll"
     {% end %}
   end
 
   def aVIStreamEndStreaming(pavi : Void*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.AVIStreamEndStreaming(pavi)
+    Win32cr::LibCBridge.call C.AVIStreamEndStreaming(pavi), "avifil32.dll"
     {% end %}
   end
 
   def aVIStreamGetFrameOpen(pavi : Void*, lpbiWanted : Win32cr::Graphics::Gdi::BITMAPINFOHEADER*) : Void*
     {% if !flag?(:docs) %}
-    C.AVIStreamGetFrameOpen(pavi, lpbiWanted)
+    Win32cr::LibCBridge.call C.AVIStreamGetFrameOpen(pavi, lpbiWanted), "avifil32.dll"
     {% end %}
   end
 
   def aVIStreamGetFrame(pg : Void*, lPos : Int32) : Void*
     {% if !flag?(:docs) %}
-    C.AVIStreamGetFrame(pg, lPos)
+    Win32cr::LibCBridge.call C.AVIStreamGetFrame(pg, lPos), "avifil32.dll"
     {% end %}
   end
 
   def aVIStreamGetFrameClose(pg : Void*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.AVIStreamGetFrameClose(pg)
+    Win32cr::LibCBridge.call C.AVIStreamGetFrameClose(pg), "avifil32.dll"
     {% end %}
   end
 
   def aVIStreamOpenFromFileA(ppavi : Void**, szFile : Win32cr::Foundation::PSTR, fccType : UInt32, lParam : Int32, mode : UInt32, pclsidHandler : LibC::GUID*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.AVIStreamOpenFromFileA(ppavi, szFile, fccType, lParam, mode, pclsidHandler)
+    Win32cr::LibCBridge.call C.AVIStreamOpenFromFileA(ppavi, szFile, fccType, lParam, mode, pclsidHandler), "avifil32.dll"
     {% end %}
   end
 
   def aVIStreamOpenFromFileW(ppavi : Void**, szFile : Win32cr::Foundation::PWSTR, fccType : UInt32, lParam : Int32, mode : UInt32, pclsidHandler : LibC::GUID*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.AVIStreamOpenFromFileW(ppavi, szFile, fccType, lParam, mode, pclsidHandler)
+    Win32cr::LibCBridge.call C.AVIStreamOpenFromFileW(ppavi, szFile, fccType, lParam, mode, pclsidHandler), "avifil32.dll"
     {% end %}
   end
 
   def aVIStreamCreate(ppavi : Void**, lParam1 : Int32, lParam2 : Int32, pclsidHandler : LibC::GUID*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.AVIStreamCreate(ppavi, lParam1, lParam2, pclsidHandler)
+    Win32cr::LibCBridge.call C.AVIStreamCreate(ppavi, lParam1, lParam2, pclsidHandler), "avifil32.dll"
     {% end %}
   end
 
   def aVIMakeCompressedStream(ppsCompressed : Void**, ppsSource : Void*, lpOptions : Win32cr::Media::Multimedia::AVICOMPRESSOPTIONS*, pclsidHandler : LibC::GUID*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.AVIMakeCompressedStream(ppsCompressed, ppsSource, lpOptions, pclsidHandler)
+    Win32cr::LibCBridge.call C.AVIMakeCompressedStream(ppsCompressed, ppsSource, lpOptions, pclsidHandler), "avifil32.dll"
     {% end %}
   end
 
   def aVISaveA(szFile : Win32cr::Foundation::PSTR, pclsidHandler : LibC::GUID*, lpfnCallback : Win32cr::Media::Multimedia::AVISAVECALLBACK, nStreams : Int32, pfile : Void*, lpOptions : Win32cr::Media::Multimedia::AVICOMPRESSOPTIONS*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.AVISaveA(szFile, pclsidHandler, lpfnCallback, nStreams, pfile, lpOptions)
+    Win32cr::LibCBridge.call C.AVISaveA(szFile, pclsidHandler, lpfnCallback, nStreams, pfile, lpOptions), "avifil32.dll"
     {% end %}
   end
 
   def aVISaveVA(szFile : Win32cr::Foundation::PSTR, pclsidHandler : LibC::GUID*, lpfnCallback : Win32cr::Media::Multimedia::AVISAVECALLBACK, nStreams : Int32, ppavi : Void**, plpOptions : Win32cr::Media::Multimedia::AVICOMPRESSOPTIONS**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.AVISaveVA(szFile, pclsidHandler, lpfnCallback, nStreams, ppavi, plpOptions)
+    Win32cr::LibCBridge.call C.AVISaveVA(szFile, pclsidHandler, lpfnCallback, nStreams, ppavi, plpOptions), "avifil32.dll"
     {% end %}
   end
 
   def aVISaveW(szFile : Win32cr::Foundation::PWSTR, pclsidHandler : LibC::GUID*, lpfnCallback : Win32cr::Media::Multimedia::AVISAVECALLBACK, nStreams : Int32, pfile : Void*, lpOptions : Win32cr::Media::Multimedia::AVICOMPRESSOPTIONS*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.AVISaveW(szFile, pclsidHandler, lpfnCallback, nStreams, pfile, lpOptions)
+    Win32cr::LibCBridge.call C.AVISaveW(szFile, pclsidHandler, lpfnCallback, nStreams, pfile, lpOptions), "avifil32.dll"
     {% end %}
   end
 
   def aVISaveVW(szFile : Win32cr::Foundation::PWSTR, pclsidHandler : LibC::GUID*, lpfnCallback : Win32cr::Media::Multimedia::AVISAVECALLBACK, nStreams : Int32, ppavi : Void**, plpOptions : Win32cr::Media::Multimedia::AVICOMPRESSOPTIONS**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.AVISaveVW(szFile, pclsidHandler, lpfnCallback, nStreams, ppavi, plpOptions)
+    Win32cr::LibCBridge.call C.AVISaveVW(szFile, pclsidHandler, lpfnCallback, nStreams, ppavi, plpOptions), "avifil32.dll"
     {% end %}
   end
 
   def aVISaveOptions(hwnd : Win32cr::Foundation::HWND, uiFlags : UInt32, nStreams : Int32, ppavi : Void**, plpOptions : Win32cr::Media::Multimedia::AVICOMPRESSOPTIONS**) : LibC::IntPtrT
     {% if !flag?(:docs) %}
-    C.AVISaveOptions(hwnd, uiFlags, nStreams, ppavi, plpOptions)
+    Win32cr::LibCBridge.call C.AVISaveOptions(hwnd, uiFlags, nStreams, ppavi, plpOptions), "avifil32.dll"
     {% end %}
   end
 
   def aVISaveOptionsFree(nStreams : Int32, plpOptions : Win32cr::Media::Multimedia::AVICOMPRESSOPTIONS**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.AVISaveOptionsFree(nStreams, plpOptions)
+    Win32cr::LibCBridge.call C.AVISaveOptionsFree(nStreams, plpOptions), "avifil32.dll"
     {% end %}
   end
 
   def aVIBuildFilterW(lpszFilter : Win32cr::Foundation::PWSTR, cbFilter : Int32, fSaving : Win32cr::Foundation::BOOL) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.AVIBuildFilterW(lpszFilter, cbFilter, fSaving)
+    Win32cr::LibCBridge.call C.AVIBuildFilterW(lpszFilter, cbFilter, fSaving), "avifil32.dll"
     {% end %}
   end
 
   def aVIBuildFilterA(lpszFilter : Win32cr::Foundation::PSTR, cbFilter : Int32, fSaving : Win32cr::Foundation::BOOL) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.AVIBuildFilterA(lpszFilter, cbFilter, fSaving)
+    Win32cr::LibCBridge.call C.AVIBuildFilterA(lpszFilter, cbFilter, fSaving), "avifil32.dll"
     {% end %}
   end
 
   def aVIMakeFileFromStreams(ppfile : Void**, nStreams : Int32, papStreams : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.AVIMakeFileFromStreams(ppfile, nStreams, papStreams)
+    Win32cr::LibCBridge.call C.AVIMakeFileFromStreams(ppfile, nStreams, papStreams), "avifil32.dll"
     {% end %}
   end
 
   def aVIMakeStreamFromClipboard(cfFormat : UInt32, hGlobal : Win32cr::Foundation::HANDLE, ppstream : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.AVIMakeStreamFromClipboard(cfFormat, hGlobal, ppstream)
+    Win32cr::LibCBridge.call C.AVIMakeStreamFromClipboard(cfFormat, hGlobal, ppstream), "avifil32.dll"
     {% end %}
   end
 
   def aVIPutFileOnClipboard(pf : Void*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.AVIPutFileOnClipboard(pf)
+    Win32cr::LibCBridge.call C.AVIPutFileOnClipboard(pf), "avifil32.dll"
     {% end %}
   end
 
   def aVIGetFromClipboard(lppf : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.AVIGetFromClipboard(lppf)
+    Win32cr::LibCBridge.call C.AVIGetFromClipboard(lppf), "avifil32.dll"
     {% end %}
   end
 
   def aVIClearClipboard : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.AVIClearClipboard
+    Win32cr::LibCBridge.call C.AVIClearClipboard, "avifil32.dll"
     {% end %}
   end
 
   def createEditableStream(ppsEditable : Void**, psSource : Void*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.CreateEditableStream(ppsEditable, psSource)
+    Win32cr::LibCBridge.call C.CreateEditableStream(ppsEditable, psSource), "avifil32.dll"
     {% end %}
   end
 
   def editStreamCut(pavi : Void*, plStart : Int32*, plLength : Int32*, ppResult : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.EditStreamCut(pavi, plStart, plLength, ppResult)
+    Win32cr::LibCBridge.call C.EditStreamCut(pavi, plStart, plLength, ppResult), "avifil32.dll"
     {% end %}
   end
 
   def editStreamCopy(pavi : Void*, plStart : Int32*, plLength : Int32*, ppResult : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.EditStreamCopy(pavi, plStart, plLength, ppResult)
+    Win32cr::LibCBridge.call C.EditStreamCopy(pavi, plStart, plLength, ppResult), "avifil32.dll"
     {% end %}
   end
 
   def editStreamPaste(pavi : Void*, plPos : Int32*, plLength : Int32*, pstream : Void*, lStart : Int32, lEnd : Int32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.EditStreamPaste(pavi, plPos, plLength, pstream, lStart, lEnd)
+    Win32cr::LibCBridge.call C.EditStreamPaste(pavi, plPos, plLength, pstream, lStart, lEnd), "avifil32.dll"
     {% end %}
   end
 
   def editStreamClone(pavi : Void*, ppResult : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.EditStreamClone(pavi, ppResult)
+    Win32cr::LibCBridge.call C.EditStreamClone(pavi, ppResult), "avifil32.dll"
     {% end %}
   end
 
   def editStreamSetNameA(pavi : Void*, lpszName : Win32cr::Foundation::PSTR) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.EditStreamSetNameA(pavi, lpszName)
+    Win32cr::LibCBridge.call C.EditStreamSetNameA(pavi, lpszName), "avifil32.dll"
     {% end %}
   end
 
   def editStreamSetNameW(pavi : Void*, lpszName : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.EditStreamSetNameW(pavi, lpszName)
+    Win32cr::LibCBridge.call C.EditStreamSetNameW(pavi, lpszName), "avifil32.dll"
     {% end %}
   end
 
   def editStreamSetInfoW(pavi : Void*, lpInfo : Win32cr::Media::Multimedia::AVISTREAMINFOW*, cbInfo : Int32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.EditStreamSetInfoW(pavi, lpInfo, cbInfo)
+    Win32cr::LibCBridge.call C.EditStreamSetInfoW(pavi, lpInfo, cbInfo), "avifil32.dll"
     {% end %}
   end
 
   def editStreamSetInfoA(pavi : Void*, lpInfo : Win32cr::Media::Multimedia::AVISTREAMINFOA*, cbInfo : Int32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.EditStreamSetInfoA(pavi, lpInfo, cbInfo)
+    Win32cr::LibCBridge.call C.EditStreamSetInfoA(pavi, lpInfo, cbInfo), "avifil32.dll"
     {% end %}
   end
 
   def mCIWndCreateA(hwndParent : Win32cr::Foundation::HWND, hInstance : Win32cr::Foundation::HINSTANCE, dwStyle : UInt32, szFile : Win32cr::Foundation::PSTR) : Win32cr::Foundation::HWND
     {% if !flag?(:docs) %}
-    C.MCIWndCreateA(hwndParent, hInstance, dwStyle, szFile)
+    Win32cr::LibCBridge.call C.MCIWndCreateA(hwndParent, hInstance, dwStyle, szFile), "msvfw32.dll"
     {% end %}
   end
 
   def mCIWndCreateW(hwndParent : Win32cr::Foundation::HWND, hInstance : Win32cr::Foundation::HINSTANCE, dwStyle : UInt32, szFile : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::HWND
     {% if !flag?(:docs) %}
-    C.MCIWndCreateW(hwndParent, hInstance, dwStyle, szFile)
+    Win32cr::LibCBridge.call C.MCIWndCreateW(hwndParent, hInstance, dwStyle, szFile), "msvfw32.dll"
     {% end %}
   end
 
   def mCIWndRegisterClass : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.MCIWndRegisterClass
+    Win32cr::LibCBridge.call C.MCIWndRegisterClass, "msvfw32.dll"
     {% end %}
   end
 
   def capCreateCaptureWindowA(lpszWindowName : Win32cr::Foundation::PSTR, dwStyle : UInt32, x : Int32, y : Int32, nWidth : Int32, nHeight : Int32, hwndParent : Win32cr::Foundation::HWND, nID : Int32) : Win32cr::Foundation::HWND
     {% if !flag?(:docs) %}
-    C.capCreateCaptureWindowA(lpszWindowName, dwStyle, x, y, nWidth, nHeight, hwndParent, nID)
+    Win32cr::LibCBridge.call C.capCreateCaptureWindowA(lpszWindowName, dwStyle, x, y, nWidth, nHeight, hwndParent, nID), "avicap32.dll"
     {% end %}
   end
 
   def capGetDriverDescriptionA(wDriverIndex : UInt32, lpszName : Win32cr::Foundation::PSTR, cbName : Int32, lpszVer : Win32cr::Foundation::PSTR, cbVer : Int32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.capGetDriverDescriptionA(wDriverIndex, lpszName, cbName, lpszVer, cbVer)
+    Win32cr::LibCBridge.call C.capGetDriverDescriptionA(wDriverIndex, lpszName, cbName, lpszVer, cbVer), "avicap32.dll"
     {% end %}
   end
 
   def capCreateCaptureWindowW(lpszWindowName : Win32cr::Foundation::PWSTR, dwStyle : UInt32, x : Int32, y : Int32, nWidth : Int32, nHeight : Int32, hwndParent : Win32cr::Foundation::HWND, nID : Int32) : Win32cr::Foundation::HWND
     {% if !flag?(:docs) %}
-    C.capCreateCaptureWindowW(lpszWindowName, dwStyle, x, y, nWidth, nHeight, hwndParent, nID)
+    Win32cr::LibCBridge.call C.capCreateCaptureWindowW(lpszWindowName, dwStyle, x, y, nWidth, nHeight, hwndParent, nID), "avicap32.dll"
     {% end %}
   end
 
   def capGetDriverDescriptionW(wDriverIndex : UInt32, lpszName : Win32cr::Foundation::PWSTR, cbName : Int32, lpszVer : Win32cr::Foundation::PWSTR, cbVer : Int32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.capGetDriverDescriptionW(wDriverIndex, lpszName, cbName, lpszVer, cbVer)
+    Win32cr::LibCBridge.call C.capGetDriverDescriptionW(wDriverIndex, lpszName, cbName, lpszVer, cbVer), "avicap32.dll"
     {% end %}
   end
 
   def getOpenFileNamePreviewA(lpofn : Win32cr::UI::Controls::Dialogs::OPENFILENAMEA*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetOpenFileNamePreviewA(lpofn)
+    Win32cr::LibCBridge.call C.GetOpenFileNamePreviewA(lpofn), "msvfw32.dll"
     {% end %}
   end
 
   def getSaveFileNamePreviewA(lpofn : Win32cr::UI::Controls::Dialogs::OPENFILENAMEA*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetSaveFileNamePreviewA(lpofn)
+    Win32cr::LibCBridge.call C.GetSaveFileNamePreviewA(lpofn), "msvfw32.dll"
     {% end %}
   end
 
   def getOpenFileNamePreviewW(lpofn : Win32cr::UI::Controls::Dialogs::OPENFILENAMEW*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetOpenFileNamePreviewW(lpofn)
+    Win32cr::LibCBridge.call C.GetOpenFileNamePreviewW(lpofn), "msvfw32.dll"
     {% end %}
   end
 
   def getSaveFileNamePreviewW(lpofn : Win32cr::UI::Controls::Dialogs::OPENFILENAMEW*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetSaveFileNamePreviewW(lpofn)
+    Win32cr::LibCBridge.call C.GetSaveFileNamePreviewW(lpofn), "msvfw32.dll"
     {% end %}
   end
 
   def mmTaskCreate(lpfn : Win32cr::Media::Multimedia::LPTASKCALLBACK, lph : Win32cr::Foundation::HANDLE*, dwInst : LibC::UIntPtrT) : UInt32
     {% if !flag?(:docs) %}
-    C.mmTaskCreate(lpfn, lph, dwInst)
+    Win32cr::LibCBridge.call C.mmTaskCreate(lpfn, lph, dwInst), "winmm.dll"
     {% end %}
   end
 
   def mmTaskBlock(h : UInt32) : Void
     {% if !flag?(:docs) %}
-    C.mmTaskBlock(h)
+    Win32cr::LibCBridge.call C.mmTaskBlock(h), "winmm.dll"
     {% end %}
   end
 
   def mmTaskSignal(h : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.mmTaskSignal(h)
+    Win32cr::LibCBridge.call C.mmTaskSignal(h), "winmm.dll"
     {% end %}
   end
 
   def mmTaskYield : Void
     {% if !flag?(:docs) %}
-    C.mmTaskYield
+    Win32cr::LibCBridge.call C.mmTaskYield, "winmm.dll"
     {% end %}
   end
 
   def mmGetCurrentTask : UInt32
     {% if !flag?(:docs) %}
-    C.mmGetCurrentTask
+    Win32cr::LibCBridge.call C.mmGetCurrentTask, "winmm.dll"
     {% end %}
   end
 
@@ -7956,8 +7958,7 @@ module Win32cr::Media::Multimedia
     # :nodoc:
     fun DriverCallback(dwCallback : LibC::UIntPtrT, dwFlags : UInt32, hDevice : Win32cr::Media::Multimedia::HDRVR, dwMsg : UInt32, dwUser : LibC::UIntPtrT, dwParam1 : LibC::UIntPtrT, dwParam2 : LibC::UIntPtrT) : Win32cr::Foundation::BOOL
 
-    # :nodoc:
-    fun sndOpenSound(event_name : Win32cr::Foundation::PWSTR, app_name : Win32cr::Foundation::PWSTR, flags : Int32, file_handle : Win32cr::Foundation::HANDLE*) : Int32
+    # sndOpenSound is loaded from api-ms-win-mm-misc-l1-1-1.dll at runtime; there is no import library for it.
 
     # :nodoc:
     fun mmDrvInstall(hDriver : Win32cr::Media::Multimedia::HDRVR, wszDrvEntry : Win32cr::Foundation::PWSTR, drvMessage : Win32cr::Media::Multimedia::DRIVERMSGPROC, wFlags : UInt32) : UInt32

@@ -1,6 +1,7 @@
 require "./../../foundation.cr"
 require "./../com.cr"
 require "./../variant.cr"
+require "./../../libc_bridge.cr"
 
 module Win32cr::System::Com::CallObj
   extend self
@@ -400,13 +401,13 @@ module Win32cr::System::Com::CallObj
 
   def coGetInterceptor(iidIntercepted : LibC::GUID*, punkOuter : Void*, iid : LibC::GUID*, ppv : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.CoGetInterceptor(iidIntercepted, punkOuter, iid, ppv)
+    Win32cr::LibCBridge.call C.CoGetInterceptor(iidIntercepted, punkOuter, iid, ppv), "ole32.dll"
     {% end %}
   end
 
   def coGetInterceptorFromTypeInfo(iidIntercepted : LibC::GUID*, punkOuter : Void*, typeInfo : Void*, iid : LibC::GUID*, ppv : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.CoGetInterceptorFromTypeInfo(iidIntercepted, punkOuter, typeInfo, iid, ppv)
+    Win32cr::LibCBridge.call C.CoGetInterceptorFromTypeInfo(iidIntercepted, punkOuter, typeInfo, iid, ppv), "ole32.dll"
     {% end %}
   end
 

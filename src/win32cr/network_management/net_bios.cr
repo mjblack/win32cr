@@ -1,4 +1,5 @@
 require "./../foundation.cr"
+require "./../libc_bridge.cr"
 
 module Win32cr::NetworkManagement::NetBios
   extend self
@@ -238,7 +239,7 @@ module Win32cr::NetworkManagement::NetBios
 
   def netbios(pncb : Win32cr::NetworkManagement::NetBios::NCB*) : UInt8
     {% if !flag?(:docs) %}
-    C.Netbios(pncb)
+    Win32cr::LibCBridge.call C.Netbios(pncb), "netapi32.dll"
     {% end %}
   end
 

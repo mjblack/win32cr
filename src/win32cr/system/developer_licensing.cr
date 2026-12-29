@@ -1,4 +1,5 @@
 require "./../foundation.cr"
+require "./../libc_bridge.cr"
 
 module Win32cr::System::DeveloperLicensing
   extend self
@@ -6,19 +7,19 @@ module Win32cr::System::DeveloperLicensing
 
   def checkDeveloperLicense(pExpiration : Win32cr::Foundation::FILETIME*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.CheckDeveloperLicense(pExpiration)
+    Win32cr::LibCBridge.call C.CheckDeveloperLicense(pExpiration), "wsclient.dll"
     {% end %}
   end
 
   def acquireDeveloperLicense(hwndParent : Win32cr::Foundation::HWND, pExpiration : Win32cr::Foundation::FILETIME*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.AcquireDeveloperLicense(hwndParent, pExpiration)
+    Win32cr::LibCBridge.call C.AcquireDeveloperLicense(hwndParent, pExpiration), "wsclient.dll"
     {% end %}
   end
 
   def removeDeveloperLicense(hwndParent : Win32cr::Foundation::HWND) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.RemoveDeveloperLicense(hwndParent)
+    Win32cr::LibCBridge.call C.RemoveDeveloperLicense(hwndParent), "wsclient.dll"
     {% end %}
   end
 

@@ -2,6 +2,7 @@ require "./../system/win_rt.cr"
 require "./../foundation.cr"
 require "./../system/com.cr"
 require "./../storage/packaging/appx.cr"
+require "./../libc_bridge.cr"
 
 module Win32cr::Security::EnterpriseData
   extend self
@@ -209,85 +210,85 @@ module Win32cr::Security::EnterpriseData
 
   def srpCreateThreadNetworkContext(enterpriseId : Win32cr::Foundation::PWSTR, threadNetworkContext : Win32cr::Security::EnterpriseData::HTHREAD_NETWORK_CONTEXT*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.SrpCreateThreadNetworkContext(enterpriseId, threadNetworkContext)
+    Win32cr::LibCBridge.call C.SrpCreateThreadNetworkContext(enterpriseId, threadNetworkContext), "srpapi.dll"
     {% end %}
   end
 
   def srpCloseThreadNetworkContext(threadNetworkContext : Win32cr::Security::EnterpriseData::HTHREAD_NETWORK_CONTEXT*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.SrpCloseThreadNetworkContext(threadNetworkContext)
+    Win32cr::LibCBridge.call C.SrpCloseThreadNetworkContext(threadNetworkContext), "srpapi.dll"
     {% end %}
   end
 
   def srpSetTokenEnterpriseId(tokenHandle : Win32cr::Foundation::HANDLE, enterpriseId : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.SrpSetTokenEnterpriseId(tokenHandle, enterpriseId)
+    Win32cr::LibCBridge.call C.SrpSetTokenEnterpriseId(tokenHandle, enterpriseId), "srpapi.dll"
     {% end %}
   end
 
   def srpGetEnterpriseIds(tokenHandle : Win32cr::Foundation::HANDLE, numberOfBytes : UInt32*, enterpriseIds : Win32cr::Foundation::PWSTR*, enterpriseIdCount : UInt32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.SrpGetEnterpriseIds(tokenHandle, numberOfBytes, enterpriseIds, enterpriseIdCount)
+    Win32cr::LibCBridge.call C.SrpGetEnterpriseIds(tokenHandle, numberOfBytes, enterpriseIds, enterpriseIdCount), "srpapi.dll"
     {% end %}
   end
 
   def srpEnablePermissiveModeFileEncryption(enterpriseId : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.SrpEnablePermissiveModeFileEncryption(enterpriseId)
+    Win32cr::LibCBridge.call C.SrpEnablePermissiveModeFileEncryption(enterpriseId), "srpapi.dll"
     {% end %}
   end
 
   def srpDisablePermissiveModeFileEncryption : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.SrpDisablePermissiveModeFileEncryption
+    Win32cr::LibCBridge.call C.SrpDisablePermissiveModeFileEncryption, "srpapi.dll"
     {% end %}
   end
 
   def srpGetEnterprisePolicy(tokenHandle : Win32cr::Foundation::HANDLE, policyFlags : Win32cr::Security::EnterpriseData::ENTERPRISE_DATA_POLICIES*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.SrpGetEnterprisePolicy(tokenHandle, policyFlags)
+    Win32cr::LibCBridge.call C.SrpGetEnterprisePolicy(tokenHandle, policyFlags), "srpapi.dll"
     {% end %}
   end
 
   def srpIsTokenService(token_handle : Win32cr::Foundation::HANDLE, is_token_service : UInt8*) : Win32cr::Foundation::NTSTATUS
     {% if !flag?(:docs) %}
-    C.SrpIsTokenService(token_handle, is_token_service)
+    Win32cr::LibCBridge.call C.SrpIsTokenService(token_handle, is_token_service), "srpapi.dll"
     {% end %}
   end
 
   def srpDoesPolicyAllowAppExecution(packageId : Win32cr::Storage::Packaging::Appx::PACKAGE_ID*, isAllowed : Win32cr::Foundation::BOOL*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.SrpDoesPolicyAllowAppExecution(packageId, isAllowed)
+    Win32cr::LibCBridge.call C.SrpDoesPolicyAllowAppExecution(packageId, isAllowed), "srpapi.dll"
     {% end %}
   end
 
   def srpIsAllowed(file_info : Win32cr::Security::EnterpriseData::SRP_REQUEST_*) : Win32cr::Foundation::NTSTATUS
     {% if !flag?(:docs) %}
-    C.SrpIsAllowed(file_info)
+    Win32cr::LibCBridge.call C.SrpIsAllowed(file_info), "srpapi.dll"
     {% end %}
   end
 
   def srpHostingInitialize(version : Win32cr::Security::EnterpriseData::SRPHOSTING_VERSION, type__ : Win32cr::Security::EnterpriseData::SRPHOSTING_TYPE, pvData : Void*, cbData : UInt32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.SrpHostingInitialize(version, type__, pvData, cbData)
+    Win32cr::LibCBridge.call C.SrpHostingInitialize(version, type__, pvData, cbData), "srpapi.dll"
     {% end %}
   end
 
   def srpHostingTerminate(type__ : Win32cr::Security::EnterpriseData::SRPHOSTING_TYPE) : Void
     {% if !flag?(:docs) %}
-    C.SrpHostingTerminate(type__)
+    Win32cr::LibCBridge.call C.SrpHostingTerminate(type__), "srpapi.dll"
     {% end %}
   end
 
   def protectFileToEnterpriseIdentity(fileOrFolderPath : Win32cr::Foundation::PWSTR, identity : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.ProtectFileToEnterpriseIdentity(fileOrFolderPath, identity)
+    Win32cr::LibCBridge.call C.ProtectFileToEnterpriseIdentity(fileOrFolderPath, identity), "efswrt.dll"
     {% end %}
   end
 
   def unprotectFile(fileOrFolderPath : Win32cr::Foundation::PWSTR, options : Win32cr::Security::EnterpriseData::FILE_UNPROTECT_OPTIONS*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.UnprotectFile(fileOrFolderPath, options)
+    Win32cr::LibCBridge.call C.UnprotectFile(fileOrFolderPath, options), "efswrt.dll"
     {% end %}
   end
 

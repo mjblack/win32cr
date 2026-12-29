@@ -3,6 +3,7 @@ require "./ndis.cr"
 require "./../security/extensible_authentication_protocol.cr"
 require "./../system/com.cr"
 require "./../system/remote_desktop.cr"
+require "./../libc_bridge.cr"
 
 module Win32cr::NetworkManagement::WiFi
   extend self
@@ -5340,367 +5341,368 @@ module Win32cr::NetworkManagement::WiFi
 
   def wlanOpenHandle(dwClientVersion : UInt32, pReserved : Void*, pdwNegotiatedVersion : UInt32*, phClientHandle : Win32cr::Foundation::HANDLE*) : UInt32
     {% if !flag?(:docs) %}
-    C.WlanOpenHandle(dwClientVersion, pReserved, pdwNegotiatedVersion, phClientHandle)
+    Win32cr::LibCBridge.call C.WlanOpenHandle(dwClientVersion, pReserved, pdwNegotiatedVersion, phClientHandle), "wlanapi.dll"
     {% end %}
   end
 
   def wlanCloseHandle(hClientHandle : Win32cr::Foundation::HANDLE, pReserved : Void*) : UInt32
     {% if !flag?(:docs) %}
-    C.WlanCloseHandle(hClientHandle, pReserved)
+    Win32cr::LibCBridge.call C.WlanCloseHandle(hClientHandle, pReserved), "wlanapi.dll"
     {% end %}
   end
 
   def wlanEnumInterfaces(hClientHandle : Win32cr::Foundation::HANDLE, pReserved : Void*, ppInterfaceList : Win32cr::NetworkManagement::WiFi::WLAN_INTERFACE_INFO_LIST**) : UInt32
     {% if !flag?(:docs) %}
-    C.WlanEnumInterfaces(hClientHandle, pReserved, ppInterfaceList)
+    Win32cr::LibCBridge.call C.WlanEnumInterfaces(hClientHandle, pReserved, ppInterfaceList), "wlanapi.dll"
     {% end %}
   end
 
   def wlanSetAutoConfigParameter(hClientHandle : Win32cr::Foundation::HANDLE, op_code : Win32cr::NetworkManagement::WiFi::WLAN_AUTOCONF_OPCODE, dwDataSize : UInt32, pData : Void*, pReserved : Void*) : UInt32
     {% if !flag?(:docs) %}
-    C.WlanSetAutoConfigParameter(hClientHandle, op_code, dwDataSize, pData, pReserved)
+    Win32cr::LibCBridge.call C.WlanSetAutoConfigParameter(hClientHandle, op_code, dwDataSize, pData, pReserved), "wlanapi.dll"
     {% end %}
   end
 
   def wlanQueryAutoConfigParameter(hClientHandle : Win32cr::Foundation::HANDLE, op_code : Win32cr::NetworkManagement::WiFi::WLAN_AUTOCONF_OPCODE, pReserved : Void*, pdwDataSize : UInt32*, ppData : Void**, pWlanOpcodeValueType : Win32cr::NetworkManagement::WiFi::WLAN_OPCODE_VALUE_TYPE*) : UInt32
     {% if !flag?(:docs) %}
-    C.WlanQueryAutoConfigParameter(hClientHandle, op_code, pReserved, pdwDataSize, ppData, pWlanOpcodeValueType)
+    Win32cr::LibCBridge.call C.WlanQueryAutoConfigParameter(hClientHandle, op_code, pReserved, pdwDataSize, ppData, pWlanOpcodeValueType), "wlanapi.dll"
     {% end %}
   end
 
   def wlanGetInterfaceCapability(hClientHandle : Win32cr::Foundation::HANDLE, pInterfaceGuid : LibC::GUID*, pReserved : Void*, ppCapability : Win32cr::NetworkManagement::WiFi::WLAN_INTERFACE_CAPABILITY**) : UInt32
     {% if !flag?(:docs) %}
-    C.WlanGetInterfaceCapability(hClientHandle, pInterfaceGuid, pReserved, ppCapability)
+    Win32cr::LibCBridge.call C.WlanGetInterfaceCapability(hClientHandle, pInterfaceGuid, pReserved, ppCapability), "wlanapi.dll"
     {% end %}
   end
 
   def wlanSetInterface(hClientHandle : Win32cr::Foundation::HANDLE, pInterfaceGuid : LibC::GUID*, op_code : Win32cr::NetworkManagement::WiFi::WLAN_INTF_OPCODE, dwDataSize : UInt32, pData : Void*, pReserved : Void*) : UInt32
     {% if !flag?(:docs) %}
-    C.WlanSetInterface(hClientHandle, pInterfaceGuid, op_code, dwDataSize, pData, pReserved)
+    Win32cr::LibCBridge.call C.WlanSetInterface(hClientHandle, pInterfaceGuid, op_code, dwDataSize, pData, pReserved), "wlanapi.dll"
     {% end %}
   end
 
   def wlanQueryInterface(hClientHandle : Win32cr::Foundation::HANDLE, pInterfaceGuid : LibC::GUID*, op_code : Win32cr::NetworkManagement::WiFi::WLAN_INTF_OPCODE, pReserved : Void*, pdwDataSize : UInt32*, ppData : Void**, pWlanOpcodeValueType : Win32cr::NetworkManagement::WiFi::WLAN_OPCODE_VALUE_TYPE*) : UInt32
     {% if !flag?(:docs) %}
-    C.WlanQueryInterface(hClientHandle, pInterfaceGuid, op_code, pReserved, pdwDataSize, ppData, pWlanOpcodeValueType)
+    Win32cr::LibCBridge.call C.WlanQueryInterface(hClientHandle, pInterfaceGuid, op_code, pReserved, pdwDataSize, ppData, pWlanOpcodeValueType), "wlanapi.dll"
     {% end %}
   end
 
   def wlanIhvControl(hClientHandle : Win32cr::Foundation::HANDLE, pInterfaceGuid : LibC::GUID*, type__ : Win32cr::NetworkManagement::WiFi::WLAN_IHV_CONTROL_TYPE, dwInBufferSize : UInt32, pInBuffer : Void*, dwOutBufferSize : UInt32, pOutBuffer : Void*, pdwBytesReturned : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.WlanIhvControl(hClientHandle, pInterfaceGuid, type__, dwInBufferSize, pInBuffer, dwOutBufferSize, pOutBuffer, pdwBytesReturned)
+    Win32cr::LibCBridge.call C.WlanIhvControl(hClientHandle, pInterfaceGuid, type__, dwInBufferSize, pInBuffer, dwOutBufferSize, pOutBuffer, pdwBytesReturned), "wlanapi.dll"
     {% end %}
   end
 
   def wlanScan(hClientHandle : Win32cr::Foundation::HANDLE, pInterfaceGuid : LibC::GUID*, pDot11Ssid : Win32cr::NetworkManagement::WiFi::DOT11_SSID*, pIeData : Win32cr::NetworkManagement::WiFi::WLAN_RAW_DATA*, pReserved : Void*) : UInt32
     {% if !flag?(:docs) %}
-    C.WlanScan(hClientHandle, pInterfaceGuid, pDot11Ssid, pIeData, pReserved)
+    Win32cr::LibCBridge.call C.WlanScan(hClientHandle, pInterfaceGuid, pDot11Ssid, pIeData, pReserved), "wlanapi.dll"
     {% end %}
   end
 
   def wlanGetAvailableNetworkList(hClientHandle : Win32cr::Foundation::HANDLE, pInterfaceGuid : LibC::GUID*, dwFlags : UInt32, pReserved : Void*, ppAvailableNetworkList : Win32cr::NetworkManagement::WiFi::WLAN_AVAILABLE_NETWORK_LIST**) : UInt32
     {% if !flag?(:docs) %}
-    C.WlanGetAvailableNetworkList(hClientHandle, pInterfaceGuid, dwFlags, pReserved, ppAvailableNetworkList)
+    Win32cr::LibCBridge.call C.WlanGetAvailableNetworkList(hClientHandle, pInterfaceGuid, dwFlags, pReserved, ppAvailableNetworkList), "wlanapi.dll"
     {% end %}
   end
 
   def wlanGetAvailableNetworkList2(hClientHandle : Win32cr::Foundation::HANDLE, pInterfaceGuid : LibC::GUID*, dwFlags : UInt32, pReserved : Void*, ppAvailableNetworkList : Win32cr::NetworkManagement::WiFi::WLAN_AVAILABLE_NETWORK_LIST_V2**) : UInt32
     {% if !flag?(:docs) %}
-    C.WlanGetAvailableNetworkList2(hClientHandle, pInterfaceGuid, dwFlags, pReserved, ppAvailableNetworkList)
+    Win32cr::LibCBridge.call C.WlanGetAvailableNetworkList2(hClientHandle, pInterfaceGuid, dwFlags, pReserved, ppAvailableNetworkList), "wlanapi.dll"
     {% end %}
   end
 
   def wlanGetNetworkBssList(hClientHandle : Win32cr::Foundation::HANDLE, pInterfaceGuid : LibC::GUID*, pDot11Ssid : Win32cr::NetworkManagement::WiFi::DOT11_SSID*, dot11BssType : Win32cr::NetworkManagement::WiFi::DOT11_BSS_TYPE, bSecurityEnabled : Win32cr::Foundation::BOOL, pReserved : Void*, ppWlanBssList : Win32cr::NetworkManagement::WiFi::WLAN_BSS_LIST**) : UInt32
     {% if !flag?(:docs) %}
-    C.WlanGetNetworkBssList(hClientHandle, pInterfaceGuid, pDot11Ssid, dot11BssType, bSecurityEnabled, pReserved, ppWlanBssList)
+    Win32cr::LibCBridge.call C.WlanGetNetworkBssList(hClientHandle, pInterfaceGuid, pDot11Ssid, dot11BssType, bSecurityEnabled, pReserved, ppWlanBssList), "wlanapi.dll"
     {% end %}
   end
 
   def wlanConnect(hClientHandle : Win32cr::Foundation::HANDLE, pInterfaceGuid : LibC::GUID*, pConnectionParameters : Win32cr::NetworkManagement::WiFi::WLAN_CONNECTION_PARAMETERS*, pReserved : Void*) : UInt32
     {% if !flag?(:docs) %}
-    C.WlanConnect(hClientHandle, pInterfaceGuid, pConnectionParameters, pReserved)
+    Win32cr::LibCBridge.call C.WlanConnect(hClientHandle, pInterfaceGuid, pConnectionParameters, pReserved), "wlanapi.dll"
     {% end %}
   end
 
+  # Loaded from `wlanapi.dll` at runtime: there is no import library for it.
   def wlanConnect2(hClientHandle : Win32cr::Foundation::HANDLE, pInterfaceGuid : LibC::GUID*, pConnectionParameters : Win32cr::NetworkManagement::WiFi::WLAN_CONNECTION_PARAMETERS_V2*, pReserved : Void*) : UInt32
     {% if !flag?(:docs) %}
-    C.WlanConnect2(hClientHandle, pInterfaceGuid, pConnectionParameters, pReserved)
+    Win32cr::LibCBridge.call C.WlanConnect2(hClientHandle, pInterfaceGuid, pConnectionParameters, pReserved), "wlanapi.dll", link: false
     {% end %}
   end
 
   def wlanDisconnect(hClientHandle : Win32cr::Foundation::HANDLE, pInterfaceGuid : LibC::GUID*, pReserved : Void*) : UInt32
     {% if !flag?(:docs) %}
-    C.WlanDisconnect(hClientHandle, pInterfaceGuid, pReserved)
+    Win32cr::LibCBridge.call C.WlanDisconnect(hClientHandle, pInterfaceGuid, pReserved), "wlanapi.dll"
     {% end %}
   end
 
   def wlanRegisterNotification(hClientHandle : Win32cr::Foundation::HANDLE, dwNotifSource : Win32cr::NetworkManagement::WiFi::WLAN_NOTIFICATION_SOURCES, bIgnoreDuplicate : Win32cr::Foundation::BOOL, funcCallback : Win32cr::NetworkManagement::WiFi::WLAN_NOTIFICATION_CALLBACK, pCallbackContext : Void*, pReserved : Void*, pdwPrevNotifSource : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.WlanRegisterNotification(hClientHandle, dwNotifSource, bIgnoreDuplicate, funcCallback, pCallbackContext, pReserved, pdwPrevNotifSource)
+    Win32cr::LibCBridge.call C.WlanRegisterNotification(hClientHandle, dwNotifSource, bIgnoreDuplicate, funcCallback, pCallbackContext, pReserved, pdwPrevNotifSource), "wlanapi.dll"
     {% end %}
   end
 
   def wlanGetProfile(hClientHandle : Win32cr::Foundation::HANDLE, pInterfaceGuid : LibC::GUID*, strProfileName : Win32cr::Foundation::PWSTR, pReserved : Void*, pstrProfileXml : Win32cr::Foundation::PWSTR*, pdwFlags : UInt32*, pdwGrantedAccess : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.WlanGetProfile(hClientHandle, pInterfaceGuid, strProfileName, pReserved, pstrProfileXml, pdwFlags, pdwGrantedAccess)
+    Win32cr::LibCBridge.call C.WlanGetProfile(hClientHandle, pInterfaceGuid, strProfileName, pReserved, pstrProfileXml, pdwFlags, pdwGrantedAccess), "wlanapi.dll"
     {% end %}
   end
 
   def wlanSetProfileEapUserData(hClientHandle : Win32cr::Foundation::HANDLE, pInterfaceGuid : LibC::GUID*, strProfileName : Win32cr::Foundation::PWSTR, eapType : Win32cr::Security::ExtensibleAuthenticationProtocol::EAP_METHOD_TYPE, dwFlags : Win32cr::NetworkManagement::WiFi::WLAN_SET_EAPHOST_FLAGS, dwEapUserDataSize : UInt32, pbEapUserData : UInt8*, pReserved : Void*) : UInt32
     {% if !flag?(:docs) %}
-    C.WlanSetProfileEapUserData(hClientHandle, pInterfaceGuid, strProfileName, eapType, dwFlags, dwEapUserDataSize, pbEapUserData, pReserved)
+    Win32cr::LibCBridge.call C.WlanSetProfileEapUserData(hClientHandle, pInterfaceGuid, strProfileName, eapType, dwFlags, dwEapUserDataSize, pbEapUserData, pReserved), "wlanapi.dll"
     {% end %}
   end
 
   def wlanSetProfileEapXmlUserData(hClientHandle : Win32cr::Foundation::HANDLE, pInterfaceGuid : LibC::GUID*, strProfileName : Win32cr::Foundation::PWSTR, dwFlags : Win32cr::NetworkManagement::WiFi::WLAN_SET_EAPHOST_FLAGS, strEapXmlUserData : Win32cr::Foundation::PWSTR, pReserved : Void*) : UInt32
     {% if !flag?(:docs) %}
-    C.WlanSetProfileEapXmlUserData(hClientHandle, pInterfaceGuid, strProfileName, dwFlags, strEapXmlUserData, pReserved)
+    Win32cr::LibCBridge.call C.WlanSetProfileEapXmlUserData(hClientHandle, pInterfaceGuid, strProfileName, dwFlags, strEapXmlUserData, pReserved), "wlanapi.dll"
     {% end %}
   end
 
   def wlanSetProfile(hClientHandle : Win32cr::Foundation::HANDLE, pInterfaceGuid : LibC::GUID*, dwFlags : UInt32, strProfileXml : Win32cr::Foundation::PWSTR, strAllUserProfileSecurity : Win32cr::Foundation::PWSTR, bOverwrite : Win32cr::Foundation::BOOL, pReserved : Void*, pdwReasonCode : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.WlanSetProfile(hClientHandle, pInterfaceGuid, dwFlags, strProfileXml, strAllUserProfileSecurity, bOverwrite, pReserved, pdwReasonCode)
+    Win32cr::LibCBridge.call C.WlanSetProfile(hClientHandle, pInterfaceGuid, dwFlags, strProfileXml, strAllUserProfileSecurity, bOverwrite, pReserved, pdwReasonCode), "wlanapi.dll"
     {% end %}
   end
 
   def wlanDeleteProfile(hClientHandle : Win32cr::Foundation::HANDLE, pInterfaceGuid : LibC::GUID*, strProfileName : Win32cr::Foundation::PWSTR, pReserved : Void*) : UInt32
     {% if !flag?(:docs) %}
-    C.WlanDeleteProfile(hClientHandle, pInterfaceGuid, strProfileName, pReserved)
+    Win32cr::LibCBridge.call C.WlanDeleteProfile(hClientHandle, pInterfaceGuid, strProfileName, pReserved), "wlanapi.dll"
     {% end %}
   end
 
   def wlanRenameProfile(hClientHandle : Win32cr::Foundation::HANDLE, pInterfaceGuid : LibC::GUID*, strOldProfileName : Win32cr::Foundation::PWSTR, strNewProfileName : Win32cr::Foundation::PWSTR, pReserved : Void*) : UInt32
     {% if !flag?(:docs) %}
-    C.WlanRenameProfile(hClientHandle, pInterfaceGuid, strOldProfileName, strNewProfileName, pReserved)
+    Win32cr::LibCBridge.call C.WlanRenameProfile(hClientHandle, pInterfaceGuid, strOldProfileName, strNewProfileName, pReserved), "wlanapi.dll"
     {% end %}
   end
 
   def wlanGetProfileList(hClientHandle : Win32cr::Foundation::HANDLE, pInterfaceGuid : LibC::GUID*, pReserved : Void*, ppProfileList : Win32cr::NetworkManagement::WiFi::WLAN_PROFILE_INFO_LIST**) : UInt32
     {% if !flag?(:docs) %}
-    C.WlanGetProfileList(hClientHandle, pInterfaceGuid, pReserved, ppProfileList)
+    Win32cr::LibCBridge.call C.WlanGetProfileList(hClientHandle, pInterfaceGuid, pReserved, ppProfileList), "wlanapi.dll"
     {% end %}
   end
 
   def wlanSetProfileList(hClientHandle : Win32cr::Foundation::HANDLE, pInterfaceGuid : LibC::GUID*, dwItems : UInt32, strProfileNames : Win32cr::Foundation::PWSTR*, pReserved : Void*) : UInt32
     {% if !flag?(:docs) %}
-    C.WlanSetProfileList(hClientHandle, pInterfaceGuid, dwItems, strProfileNames, pReserved)
+    Win32cr::LibCBridge.call C.WlanSetProfileList(hClientHandle, pInterfaceGuid, dwItems, strProfileNames, pReserved), "wlanapi.dll"
     {% end %}
   end
 
   def wlanSetProfilePosition(hClientHandle : Win32cr::Foundation::HANDLE, pInterfaceGuid : LibC::GUID*, strProfileName : Win32cr::Foundation::PWSTR, dwPosition : UInt32, pReserved : Void*) : UInt32
     {% if !flag?(:docs) %}
-    C.WlanSetProfilePosition(hClientHandle, pInterfaceGuid, strProfileName, dwPosition, pReserved)
+    Win32cr::LibCBridge.call C.WlanSetProfilePosition(hClientHandle, pInterfaceGuid, strProfileName, dwPosition, pReserved), "wlanapi.dll"
     {% end %}
   end
 
   def wlanSetProfileCustomUserData(hClientHandle : Win32cr::Foundation::HANDLE, pInterfaceGuid : LibC::GUID*, strProfileName : Win32cr::Foundation::PWSTR, dwDataSize : UInt32, pData : UInt8*, pReserved : Void*) : UInt32
     {% if !flag?(:docs) %}
-    C.WlanSetProfileCustomUserData(hClientHandle, pInterfaceGuid, strProfileName, dwDataSize, pData, pReserved)
+    Win32cr::LibCBridge.call C.WlanSetProfileCustomUserData(hClientHandle, pInterfaceGuid, strProfileName, dwDataSize, pData, pReserved), "wlanapi.dll"
     {% end %}
   end
 
   def wlanGetProfileCustomUserData(hClientHandle : Win32cr::Foundation::HANDLE, pInterfaceGuid : LibC::GUID*, strProfileName : Win32cr::Foundation::PWSTR, pReserved : Void*, pdwDataSize : UInt32*, ppData : UInt8**) : UInt32
     {% if !flag?(:docs) %}
-    C.WlanGetProfileCustomUserData(hClientHandle, pInterfaceGuid, strProfileName, pReserved, pdwDataSize, ppData)
+    Win32cr::LibCBridge.call C.WlanGetProfileCustomUserData(hClientHandle, pInterfaceGuid, strProfileName, pReserved, pdwDataSize, ppData), "wlanapi.dll"
     {% end %}
   end
 
   def wlanSetFilterList(hClientHandle : Win32cr::Foundation::HANDLE, wlanFilterListType : Win32cr::NetworkManagement::WiFi::WLAN_FILTER_LIST_TYPE, pNetworkList : Win32cr::NetworkManagement::WiFi::DOT11_NETWORK_LIST*, pReserved : Void*) : UInt32
     {% if !flag?(:docs) %}
-    C.WlanSetFilterList(hClientHandle, wlanFilterListType, pNetworkList, pReserved)
+    Win32cr::LibCBridge.call C.WlanSetFilterList(hClientHandle, wlanFilterListType, pNetworkList, pReserved), "wlanapi.dll"
     {% end %}
   end
 
   def wlanGetFilterList(hClientHandle : Win32cr::Foundation::HANDLE, wlanFilterListType : Win32cr::NetworkManagement::WiFi::WLAN_FILTER_LIST_TYPE, pReserved : Void*, ppNetworkList : Win32cr::NetworkManagement::WiFi::DOT11_NETWORK_LIST**) : UInt32
     {% if !flag?(:docs) %}
-    C.WlanGetFilterList(hClientHandle, wlanFilterListType, pReserved, ppNetworkList)
+    Win32cr::LibCBridge.call C.WlanGetFilterList(hClientHandle, wlanFilterListType, pReserved, ppNetworkList), "wlanapi.dll"
     {% end %}
   end
 
   def wlanSetPsdIEDataList(hClientHandle : Win32cr::Foundation::HANDLE, strFormat : Win32cr::Foundation::PWSTR, pPsdIEDataList : Win32cr::NetworkManagement::WiFi::WLAN_RAW_DATA_LIST*, pReserved : Void*) : UInt32
     {% if !flag?(:docs) %}
-    C.WlanSetPsdIEDataList(hClientHandle, strFormat, pPsdIEDataList, pReserved)
+    Win32cr::LibCBridge.call C.WlanSetPsdIEDataList(hClientHandle, strFormat, pPsdIEDataList, pReserved), "wlanapi.dll"
     {% end %}
   end
 
   def wlanSaveTemporaryProfile(hClientHandle : Win32cr::Foundation::HANDLE, pInterfaceGuid : LibC::GUID*, strProfileName : Win32cr::Foundation::PWSTR, strAllUserProfileSecurity : Win32cr::Foundation::PWSTR, dwFlags : UInt32, bOverWrite : Win32cr::Foundation::BOOL, pReserved : Void*) : UInt32
     {% if !flag?(:docs) %}
-    C.WlanSaveTemporaryProfile(hClientHandle, pInterfaceGuid, strProfileName, strAllUserProfileSecurity, dwFlags, bOverWrite, pReserved)
+    Win32cr::LibCBridge.call C.WlanSaveTemporaryProfile(hClientHandle, pInterfaceGuid, strProfileName, strAllUserProfileSecurity, dwFlags, bOverWrite, pReserved), "wlanapi.dll"
     {% end %}
   end
 
   def wlanDeviceServiceCommand(hClientHandle : Win32cr::Foundation::HANDLE, pInterfaceGuid : LibC::GUID*, pDeviceServiceGuid : LibC::GUID*, dwOpCode : UInt32, dwInBufferSize : UInt32, pInBuffer : Void*, dwOutBufferSize : UInt32, pOutBuffer : Void*, pdwBytesReturned : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.WlanDeviceServiceCommand(hClientHandle, pInterfaceGuid, pDeviceServiceGuid, dwOpCode, dwInBufferSize, pInBuffer, dwOutBufferSize, pOutBuffer, pdwBytesReturned)
+    Win32cr::LibCBridge.call C.WlanDeviceServiceCommand(hClientHandle, pInterfaceGuid, pDeviceServiceGuid, dwOpCode, dwInBufferSize, pInBuffer, dwOutBufferSize, pOutBuffer, pdwBytesReturned), "wlanapi.dll"
     {% end %}
   end
 
   def wlanGetSupportedDeviceServices(hClientHandle : Win32cr::Foundation::HANDLE, pInterfaceGuid : LibC::GUID*, ppDevSvcGuidList : Win32cr::NetworkManagement::WiFi::WLAN_DEVICE_SERVICE_GUID_LIST**) : UInt32
     {% if !flag?(:docs) %}
-    C.WlanGetSupportedDeviceServices(hClientHandle, pInterfaceGuid, ppDevSvcGuidList)
+    Win32cr::LibCBridge.call C.WlanGetSupportedDeviceServices(hClientHandle, pInterfaceGuid, ppDevSvcGuidList), "wlanapi.dll"
     {% end %}
   end
 
   def wlanRegisterDeviceServiceNotification(hClientHandle : Win32cr::Foundation::HANDLE, pDevSvcGuidList : Win32cr::NetworkManagement::WiFi::WLAN_DEVICE_SERVICE_GUID_LIST*) : UInt32
     {% if !flag?(:docs) %}
-    C.WlanRegisterDeviceServiceNotification(hClientHandle, pDevSvcGuidList)
+    Win32cr::LibCBridge.call C.WlanRegisterDeviceServiceNotification(hClientHandle, pDevSvcGuidList), "wlanapi.dll"
     {% end %}
   end
 
   def wlanExtractPsdIEDataList(hClientHandle : Win32cr::Foundation::HANDLE, dwIeDataSize : UInt32, pRawIeData : UInt8*, strFormat : Win32cr::Foundation::PWSTR, pReserved : Void*, ppPsdIEDataList : Win32cr::NetworkManagement::WiFi::WLAN_RAW_DATA_LIST**) : UInt32
     {% if !flag?(:docs) %}
-    C.WlanExtractPsdIEDataList(hClientHandle, dwIeDataSize, pRawIeData, strFormat, pReserved, ppPsdIEDataList)
+    Win32cr::LibCBridge.call C.WlanExtractPsdIEDataList(hClientHandle, dwIeDataSize, pRawIeData, strFormat, pReserved, ppPsdIEDataList), "wlanapi.dll"
     {% end %}
   end
 
   def wlanReasonCodeToString(dwReasonCode : UInt32, dwBufferSize : UInt32, pStringBuffer : Win32cr::Foundation::PWSTR, pReserved : Void*) : UInt32
     {% if !flag?(:docs) %}
-    C.WlanReasonCodeToString(dwReasonCode, dwBufferSize, pStringBuffer, pReserved)
+    Win32cr::LibCBridge.call C.WlanReasonCodeToString(dwReasonCode, dwBufferSize, pStringBuffer, pReserved), "wlanapi.dll"
     {% end %}
   end
 
   def wlanAllocateMemory(dwMemorySize : UInt32) : Void*
     {% if !flag?(:docs) %}
-    C.WlanAllocateMemory(dwMemorySize)
+    Win32cr::LibCBridge.call C.WlanAllocateMemory(dwMemorySize), "wlanapi.dll"
     {% end %}
   end
 
   def wlanFreeMemory(pMemory : Void*) : Void
     {% if !flag?(:docs) %}
-    C.WlanFreeMemory(pMemory)
+    Win32cr::LibCBridge.call C.WlanFreeMemory(pMemory), "wlanapi.dll"
     {% end %}
   end
 
   def wlanSetSecuritySettings(hClientHandle : Win32cr::Foundation::HANDLE, securable_object : Win32cr::NetworkManagement::WiFi::WLAN_SECURABLE_OBJECT, strModifiedSDDL : Win32cr::Foundation::PWSTR) : UInt32
     {% if !flag?(:docs) %}
-    C.WlanSetSecuritySettings(hClientHandle, securable_object, strModifiedSDDL)
+    Win32cr::LibCBridge.call C.WlanSetSecuritySettings(hClientHandle, securable_object, strModifiedSDDL), "wlanapi.dll"
     {% end %}
   end
 
   def wlanGetSecuritySettings(hClientHandle : Win32cr::Foundation::HANDLE, securable_object : Win32cr::NetworkManagement::WiFi::WLAN_SECURABLE_OBJECT, pValueType : Win32cr::NetworkManagement::WiFi::WLAN_OPCODE_VALUE_TYPE*, pstrCurrentSDDL : Win32cr::Foundation::PWSTR*, pdwGrantedAccess : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.WlanGetSecuritySettings(hClientHandle, securable_object, pValueType, pstrCurrentSDDL, pdwGrantedAccess)
+    Win32cr::LibCBridge.call C.WlanGetSecuritySettings(hClientHandle, securable_object, pValueType, pstrCurrentSDDL, pdwGrantedAccess), "wlanapi.dll"
     {% end %}
   end
 
   def wlanUIEditProfile(dwClientVersion : UInt32, wstrProfileName : Win32cr::Foundation::PWSTR, pInterfaceGuid : LibC::GUID*, hWnd : Win32cr::Foundation::HWND, wlStartPage : Win32cr::NetworkManagement::WiFi::WL_DISPLAY_PAGES, pReserved : Void*, pWlanReasonCode : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.WlanUIEditProfile(dwClientVersion, wstrProfileName, pInterfaceGuid, hWnd, wlStartPage, pReserved, pWlanReasonCode)
+    Win32cr::LibCBridge.call C.WlanUIEditProfile(dwClientVersion, wstrProfileName, pInterfaceGuid, hWnd, wlStartPage, pReserved, pWlanReasonCode), "wlanui.dll"
     {% end %}
   end
 
   def wlanHostedNetworkStartUsing(hClientHandle : Win32cr::Foundation::HANDLE, pFailReason : Win32cr::NetworkManagement::WiFi::WLAN_HOSTED_NETWORK_REASON*, pvReserved : Void*) : UInt32
     {% if !flag?(:docs) %}
-    C.WlanHostedNetworkStartUsing(hClientHandle, pFailReason, pvReserved)
+    Win32cr::LibCBridge.call C.WlanHostedNetworkStartUsing(hClientHandle, pFailReason, pvReserved), "wlanapi.dll"
     {% end %}
   end
 
   def wlanHostedNetworkStopUsing(hClientHandle : Win32cr::Foundation::HANDLE, pFailReason : Win32cr::NetworkManagement::WiFi::WLAN_HOSTED_NETWORK_REASON*, pvReserved : Void*) : UInt32
     {% if !flag?(:docs) %}
-    C.WlanHostedNetworkStopUsing(hClientHandle, pFailReason, pvReserved)
+    Win32cr::LibCBridge.call C.WlanHostedNetworkStopUsing(hClientHandle, pFailReason, pvReserved), "wlanapi.dll"
     {% end %}
   end
 
   def wlanHostedNetworkForceStart(hClientHandle : Win32cr::Foundation::HANDLE, pFailReason : Win32cr::NetworkManagement::WiFi::WLAN_HOSTED_NETWORK_REASON*, pvReserved : Void*) : UInt32
     {% if !flag?(:docs) %}
-    C.WlanHostedNetworkForceStart(hClientHandle, pFailReason, pvReserved)
+    Win32cr::LibCBridge.call C.WlanHostedNetworkForceStart(hClientHandle, pFailReason, pvReserved), "wlanapi.dll"
     {% end %}
   end
 
   def wlanHostedNetworkForceStop(hClientHandle : Win32cr::Foundation::HANDLE, pFailReason : Win32cr::NetworkManagement::WiFi::WLAN_HOSTED_NETWORK_REASON*, pvReserved : Void*) : UInt32
     {% if !flag?(:docs) %}
-    C.WlanHostedNetworkForceStop(hClientHandle, pFailReason, pvReserved)
+    Win32cr::LibCBridge.call C.WlanHostedNetworkForceStop(hClientHandle, pFailReason, pvReserved), "wlanapi.dll"
     {% end %}
   end
 
   def wlanHostedNetworkQueryProperty(hClientHandle : Win32cr::Foundation::HANDLE, op_code : Win32cr::NetworkManagement::WiFi::WLAN_HOSTED_NETWORK_OPCODE, pdwDataSize : UInt32*, ppvData : Void**, pWlanOpcodeValueType : Win32cr::NetworkManagement::WiFi::WLAN_OPCODE_VALUE_TYPE*, pvReserved : Void*) : UInt32
     {% if !flag?(:docs) %}
-    C.WlanHostedNetworkQueryProperty(hClientHandle, op_code, pdwDataSize, ppvData, pWlanOpcodeValueType, pvReserved)
+    Win32cr::LibCBridge.call C.WlanHostedNetworkQueryProperty(hClientHandle, op_code, pdwDataSize, ppvData, pWlanOpcodeValueType, pvReserved), "wlanapi.dll"
     {% end %}
   end
 
   def wlanHostedNetworkSetProperty(hClientHandle : Win32cr::Foundation::HANDLE, op_code : Win32cr::NetworkManagement::WiFi::WLAN_HOSTED_NETWORK_OPCODE, dwDataSize : UInt32, pvData : Void*, pFailReason : Win32cr::NetworkManagement::WiFi::WLAN_HOSTED_NETWORK_REASON*, pvReserved : Void*) : UInt32
     {% if !flag?(:docs) %}
-    C.WlanHostedNetworkSetProperty(hClientHandle, op_code, dwDataSize, pvData, pFailReason, pvReserved)
+    Win32cr::LibCBridge.call C.WlanHostedNetworkSetProperty(hClientHandle, op_code, dwDataSize, pvData, pFailReason, pvReserved), "wlanapi.dll"
     {% end %}
   end
 
   def wlanHostedNetworkInitSettings(hClientHandle : Win32cr::Foundation::HANDLE, pFailReason : Win32cr::NetworkManagement::WiFi::WLAN_HOSTED_NETWORK_REASON*, pvReserved : Void*) : UInt32
     {% if !flag?(:docs) %}
-    C.WlanHostedNetworkInitSettings(hClientHandle, pFailReason, pvReserved)
+    Win32cr::LibCBridge.call C.WlanHostedNetworkInitSettings(hClientHandle, pFailReason, pvReserved), "wlanapi.dll"
     {% end %}
   end
 
   def wlanHostedNetworkRefreshSecuritySettings(hClientHandle : Win32cr::Foundation::HANDLE, pFailReason : Win32cr::NetworkManagement::WiFi::WLAN_HOSTED_NETWORK_REASON*, pvReserved : Void*) : UInt32
     {% if !flag?(:docs) %}
-    C.WlanHostedNetworkRefreshSecuritySettings(hClientHandle, pFailReason, pvReserved)
+    Win32cr::LibCBridge.call C.WlanHostedNetworkRefreshSecuritySettings(hClientHandle, pFailReason, pvReserved), "wlanapi.dll"
     {% end %}
   end
 
   def wlanHostedNetworkQueryStatus(hClientHandle : Win32cr::Foundation::HANDLE, ppWlanHostedNetworkStatus : Win32cr::NetworkManagement::WiFi::WLAN_HOSTED_NETWORK_STATUS**, pvReserved : Void*) : UInt32
     {% if !flag?(:docs) %}
-    C.WlanHostedNetworkQueryStatus(hClientHandle, ppWlanHostedNetworkStatus, pvReserved)
+    Win32cr::LibCBridge.call C.WlanHostedNetworkQueryStatus(hClientHandle, ppWlanHostedNetworkStatus, pvReserved), "wlanapi.dll"
     {% end %}
   end
 
   def wlanHostedNetworkSetSecondaryKey(hClientHandle : Win32cr::Foundation::HANDLE, dwKeyLength : UInt32, pucKeyData : UInt8*, bIsPassPhrase : Win32cr::Foundation::BOOL, bPersistent : Win32cr::Foundation::BOOL, pFailReason : Win32cr::NetworkManagement::WiFi::WLAN_HOSTED_NETWORK_REASON*, pvReserved : Void*) : UInt32
     {% if !flag?(:docs) %}
-    C.WlanHostedNetworkSetSecondaryKey(hClientHandle, dwKeyLength, pucKeyData, bIsPassPhrase, bPersistent, pFailReason, pvReserved)
+    Win32cr::LibCBridge.call C.WlanHostedNetworkSetSecondaryKey(hClientHandle, dwKeyLength, pucKeyData, bIsPassPhrase, bPersistent, pFailReason, pvReserved), "wlanapi.dll"
     {% end %}
   end
 
   def wlanHostedNetworkQuerySecondaryKey(hClientHandle : Win32cr::Foundation::HANDLE, pdwKeyLength : UInt32*, ppucKeyData : UInt8**, pbIsPassPhrase : Win32cr::Foundation::BOOL*, pbPersistent : Win32cr::Foundation::BOOL*, pFailReason : Win32cr::NetworkManagement::WiFi::WLAN_HOSTED_NETWORK_REASON*, pvReserved : Void*) : UInt32
     {% if !flag?(:docs) %}
-    C.WlanHostedNetworkQuerySecondaryKey(hClientHandle, pdwKeyLength, ppucKeyData, pbIsPassPhrase, pbPersistent, pFailReason, pvReserved)
+    Win32cr::LibCBridge.call C.WlanHostedNetworkQuerySecondaryKey(hClientHandle, pdwKeyLength, ppucKeyData, pbIsPassPhrase, pbPersistent, pFailReason, pvReserved), "wlanapi.dll"
     {% end %}
   end
 
   def wlanRegisterVirtualStationNotification(hClientHandle : Win32cr::Foundation::HANDLE, bRegister : Win32cr::Foundation::BOOL, pReserved : Void*) : UInt32
     {% if !flag?(:docs) %}
-    C.WlanRegisterVirtualStationNotification(hClientHandle, bRegister, pReserved)
+    Win32cr::LibCBridge.call C.WlanRegisterVirtualStationNotification(hClientHandle, bRegister, pReserved), "wlanapi.dll"
     {% end %}
   end
 
   def wFDOpenHandle(dwClientVersion : UInt32, pdwNegotiatedVersion : UInt32*, phClientHandle : Win32cr::Foundation::HANDLE*) : UInt32
     {% if !flag?(:docs) %}
-    C.WFDOpenHandle(dwClientVersion, pdwNegotiatedVersion, phClientHandle)
+    Win32cr::LibCBridge.call C.WFDOpenHandle(dwClientVersion, pdwNegotiatedVersion, phClientHandle), "wlanapi.dll"
     {% end %}
   end
 
   def wFDCloseHandle(hClientHandle : Win32cr::Foundation::HANDLE) : UInt32
     {% if !flag?(:docs) %}
-    C.WFDCloseHandle(hClientHandle)
+    Win32cr::LibCBridge.call C.WFDCloseHandle(hClientHandle), "wlanapi.dll"
     {% end %}
   end
 
   def wFDStartOpenSession(hClientHandle : Win32cr::Foundation::HANDLE, pDeviceAddress : UInt8**, pvContext : Void*, pfnCallback : Win32cr::NetworkManagement::WiFi::WFD_OPEN_SESSION_COMPLETE_CALLBACK, phSessionHandle : Win32cr::Foundation::HANDLE*) : UInt32
     {% if !flag?(:docs) %}
-    C.WFDStartOpenSession(hClientHandle, pDeviceAddress, pvContext, pfnCallback, phSessionHandle)
+    Win32cr::LibCBridge.call C.WFDStartOpenSession(hClientHandle, pDeviceAddress, pvContext, pfnCallback, phSessionHandle), "wlanapi.dll"
     {% end %}
   end
 
   def wFDCancelOpenSession(hSessionHandle : Win32cr::Foundation::HANDLE) : UInt32
     {% if !flag?(:docs) %}
-    C.WFDCancelOpenSession(hSessionHandle)
+    Win32cr::LibCBridge.call C.WFDCancelOpenSession(hSessionHandle), "wlanapi.dll"
     {% end %}
   end
 
   def wFDOpenLegacySession(hClientHandle : Win32cr::Foundation::HANDLE, pLegacyMacAddress : UInt8**, phSessionHandle : Win32cr::Foundation::HANDLE*, pGuidSessionInterface : LibC::GUID*) : UInt32
     {% if !flag?(:docs) %}
-    C.WFDOpenLegacySession(hClientHandle, pLegacyMacAddress, phSessionHandle, pGuidSessionInterface)
+    Win32cr::LibCBridge.call C.WFDOpenLegacySession(hClientHandle, pLegacyMacAddress, phSessionHandle, pGuidSessionInterface), "wlanapi.dll"
     {% end %}
   end
 
   def wFDCloseSession(hSessionHandle : Win32cr::Foundation::HANDLE) : UInt32
     {% if !flag?(:docs) %}
-    C.WFDCloseSession(hSessionHandle)
+    Win32cr::LibCBridge.call C.WFDCloseSession(hSessionHandle), "wlanapi.dll"
     {% end %}
   end
 
   def wFDUpdateDeviceVisibility(pDeviceAddress : UInt8**) : UInt32
     {% if !flag?(:docs) %}
-    C.WFDUpdateDeviceVisibility(pDeviceAddress)
+    Win32cr::LibCBridge.call C.WFDUpdateDeviceVisibility(pDeviceAddress), "wlanapi.dll"
     {% end %}
   end
 
@@ -5750,8 +5752,7 @@ module Win32cr::NetworkManagement::WiFi
     # :nodoc:
     fun WlanConnect(hClientHandle : Win32cr::Foundation::HANDLE, pInterfaceGuid : LibC::GUID*, pConnectionParameters : Win32cr::NetworkManagement::WiFi::WLAN_CONNECTION_PARAMETERS*, pReserved : Void*) : UInt32
 
-    # :nodoc:
-    fun WlanConnect2(hClientHandle : Win32cr::Foundation::HANDLE, pInterfaceGuid : LibC::GUID*, pConnectionParameters : Win32cr::NetworkManagement::WiFi::WLAN_CONNECTION_PARAMETERS_V2*, pReserved : Void*) : UInt32
+    # WlanConnect2 is loaded from wlanapi.dll at runtime; there is no import library for it.
 
     # :nodoc:
     fun WlanDisconnect(hClientHandle : Win32cr::Foundation::HANDLE, pInterfaceGuid : LibC::GUID*, pReserved : Void*) : UInt32

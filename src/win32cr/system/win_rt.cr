@@ -2,6 +2,7 @@ require "./com.cr"
 require "./../foundation.cr"
 require "./../ui/shell/properties_system.cr"
 require "./com/marshal.cr"
+require "./../libc_bridge.cr"
 
 module Win32cr::System::WinRT
   extend self
@@ -1691,402 +1692,405 @@ module Win32cr::System::WinRT
 
   def coDecodeProxy(dwClientPid : UInt32, ui64ProxyAddress : UInt64, pServerInformation : Win32cr::System::WinRT::ServerInformation*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.CoDecodeProxy(dwClientPid, ui64ProxyAddress, pServerInformation)
+    Win32cr::LibCBridge.call C.CoDecodeProxy(dwClientPid, ui64ProxyAddress, pServerInformation), "ole32.dll"
     {% end %}
   end
 
   def roGetAgileReference(options : Win32cr::System::WinRT::AgileReferenceOptions, riid : LibC::GUID*, pUnk : Void*, ppAgileReference : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.RoGetAgileReference(options, riid, pUnk, ppAgileReference)
+    Win32cr::LibCBridge.call C.RoGetAgileReference(options, riid, pUnk, ppAgileReference), "ole32.dll"
     {% end %}
   end
 
   def hSTRINGUserSize(param0 : UInt32*, param1 : UInt32, param2 : Win32cr::System::WinRT::HSTRING*) : UInt32
     {% if !flag?(:docs) %}
-    C.HSTRING_UserSize(param0, param1, param2)
+    Win32cr::LibCBridge.call C.HSTRING_UserSize(param0, param1, param2), "api-ms-win-core-winrt-string-l1-1-0.dll"
     {% end %}
   end
 
   def hSTRINGUserMarshal(param0 : UInt32*, param1 : UInt8*, param2 : Win32cr::System::WinRT::HSTRING*) : UInt8*
     {% if !flag?(:docs) %}
-    C.HSTRING_UserMarshal(param0, param1, param2)
+    Win32cr::LibCBridge.call C.HSTRING_UserMarshal(param0, param1, param2), "api-ms-win-core-winrt-string-l1-1-0.dll"
     {% end %}
   end
 
   def hSTRINGUserUnmarshal(param0 : UInt32*, param1 : UInt8*, param2 : Win32cr::System::WinRT::HSTRING*) : UInt8*
     {% if !flag?(:docs) %}
-    C.HSTRING_UserUnmarshal(param0, param1, param2)
+    Win32cr::LibCBridge.call C.HSTRING_UserUnmarshal(param0, param1, param2), "api-ms-win-core-winrt-string-l1-1-0.dll"
     {% end %}
   end
 
   def hSTRINGUserFree(param0 : UInt32*, param1 : Win32cr::System::WinRT::HSTRING*) : Void
     {% if !flag?(:docs) %}
-    C.HSTRING_UserFree(param0, param1)
+    Win32cr::LibCBridge.call C.HSTRING_UserFree(param0, param1), "api-ms-win-core-winrt-string-l1-1-0.dll"
     {% end %}
   end
 
   def hSTRINGUserSize64(param0 : UInt32*, param1 : UInt32, param2 : Win32cr::System::WinRT::HSTRING*) : UInt32
     {% if !flag?(:docs) %}
-    C.HSTRING_UserSize64(param0, param1, param2)
+    Win32cr::LibCBridge.call C.HSTRING_UserSize64(param0, param1, param2), "api-ms-win-core-winrt-string-l1-1-0.dll"
     {% end %}
   end
 
   def hSTRINGUserMarshal64(param0 : UInt32*, param1 : UInt8*, param2 : Win32cr::System::WinRT::HSTRING*) : UInt8*
     {% if !flag?(:docs) %}
-    C.HSTRING_UserMarshal64(param0, param1, param2)
+    Win32cr::LibCBridge.call C.HSTRING_UserMarshal64(param0, param1, param2), "api-ms-win-core-winrt-string-l1-1-0.dll"
     {% end %}
   end
 
   def hSTRINGUserUnmarshal64(param0 : UInt32*, param1 : UInt8*, param2 : Win32cr::System::WinRT::HSTRING*) : UInt8*
     {% if !flag?(:docs) %}
-    C.HSTRING_UserUnmarshal64(param0, param1, param2)
+    Win32cr::LibCBridge.call C.HSTRING_UserUnmarshal64(param0, param1, param2), "api-ms-win-core-winrt-string-l1-1-0.dll"
     {% end %}
   end
 
   def hSTRINGUserFree64(param0 : UInt32*, param1 : Win32cr::System::WinRT::HSTRING*) : Void
     {% if !flag?(:docs) %}
-    C.HSTRING_UserFree64(param0, param1)
+    Win32cr::LibCBridge.call C.HSTRING_UserFree64(param0, param1), "api-ms-win-core-winrt-string-l1-1-0.dll"
     {% end %}
   end
 
   def windowsCreateString(sourceString : Win32cr::Foundation::PWSTR, length : UInt32, string : Win32cr::System::WinRT::HSTRING*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WindowsCreateString(sourceString, length, string)
+    Win32cr::LibCBridge.call C.WindowsCreateString(sourceString, length, string), "api-ms-win-core-winrt-string-l1-1-0.dll"
     {% end %}
   end
 
   def windowsCreateStringReference(sourceString : Win32cr::Foundation::PWSTR, length : UInt32, hstringHeader : Win32cr::System::WinRT::HSTRING_HEADER*, string : Win32cr::System::WinRT::HSTRING*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WindowsCreateStringReference(sourceString, length, hstringHeader, string)
+    Win32cr::LibCBridge.call C.WindowsCreateStringReference(sourceString, length, hstringHeader, string), "api-ms-win-core-winrt-string-l1-1-0.dll"
     {% end %}
   end
 
   def windowsDeleteString(string : Win32cr::System::WinRT::HSTRING) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WindowsDeleteString(string)
+    Win32cr::LibCBridge.call C.WindowsDeleteString(string), "api-ms-win-core-winrt-string-l1-1-0.dll"
     {% end %}
   end
 
   def windowsDuplicateString(string : Win32cr::System::WinRT::HSTRING, newString : Win32cr::System::WinRT::HSTRING*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WindowsDuplicateString(string, newString)
+    Win32cr::LibCBridge.call C.WindowsDuplicateString(string, newString), "api-ms-win-core-winrt-string-l1-1-0.dll"
     {% end %}
   end
 
   def windowsGetStringLen(string : Win32cr::System::WinRT::HSTRING) : UInt32
     {% if !flag?(:docs) %}
-    C.WindowsGetStringLen(string)
+    Win32cr::LibCBridge.call C.WindowsGetStringLen(string), "api-ms-win-core-winrt-string-l1-1-0.dll"
     {% end %}
   end
 
   def windowsGetStringRawBuffer(string : Win32cr::System::WinRT::HSTRING, length : UInt32*) : Win32cr::Foundation::PWSTR
     {% if !flag?(:docs) %}
-    C.WindowsGetStringRawBuffer(string, length)
+    Win32cr::LibCBridge.call C.WindowsGetStringRawBuffer(string, length), "api-ms-win-core-winrt-string-l1-1-0.dll"
     {% end %}
   end
 
   def windowsIsStringEmpty(string : Win32cr::System::WinRT::HSTRING) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.WindowsIsStringEmpty(string)
+    Win32cr::LibCBridge.call C.WindowsIsStringEmpty(string), "api-ms-win-core-winrt-string-l1-1-0.dll"
     {% end %}
   end
 
   def windowsStringHasEmbeddedNull(string : Win32cr::System::WinRT::HSTRING, hasEmbedNull : Win32cr::Foundation::BOOL*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WindowsStringHasEmbeddedNull(string, hasEmbedNull)
+    Win32cr::LibCBridge.call C.WindowsStringHasEmbeddedNull(string, hasEmbedNull), "api-ms-win-core-winrt-string-l1-1-0.dll"
     {% end %}
   end
 
   def windowsCompareStringOrdinal(string1 : Win32cr::System::WinRT::HSTRING, string2 : Win32cr::System::WinRT::HSTRING, result : Int32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WindowsCompareStringOrdinal(string1, string2, result)
+    Win32cr::LibCBridge.call C.WindowsCompareStringOrdinal(string1, string2, result), "api-ms-win-core-winrt-string-l1-1-0.dll"
     {% end %}
   end
 
   def windowsSubstring(string : Win32cr::System::WinRT::HSTRING, startIndex : UInt32, newString : Win32cr::System::WinRT::HSTRING*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WindowsSubstring(string, startIndex, newString)
+    Win32cr::LibCBridge.call C.WindowsSubstring(string, startIndex, newString), "api-ms-win-core-winrt-string-l1-1-0.dll"
     {% end %}
   end
 
   def windowsSubstringWithSpecifiedLength(string : Win32cr::System::WinRT::HSTRING, startIndex : UInt32, length : UInt32, newString : Win32cr::System::WinRT::HSTRING*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WindowsSubstringWithSpecifiedLength(string, startIndex, length, newString)
+    Win32cr::LibCBridge.call C.WindowsSubstringWithSpecifiedLength(string, startIndex, length, newString), "api-ms-win-core-winrt-string-l1-1-0.dll"
     {% end %}
   end
 
   def windowsConcatString(string1 : Win32cr::System::WinRT::HSTRING, string2 : Win32cr::System::WinRT::HSTRING, newString : Win32cr::System::WinRT::HSTRING*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WindowsConcatString(string1, string2, newString)
+    Win32cr::LibCBridge.call C.WindowsConcatString(string1, string2, newString), "api-ms-win-core-winrt-string-l1-1-0.dll"
     {% end %}
   end
 
   def windowsReplaceString(string : Win32cr::System::WinRT::HSTRING, stringReplaced : Win32cr::System::WinRT::HSTRING, stringReplaceWith : Win32cr::System::WinRT::HSTRING, newString : Win32cr::System::WinRT::HSTRING*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WindowsReplaceString(string, stringReplaced, stringReplaceWith, newString)
+    Win32cr::LibCBridge.call C.WindowsReplaceString(string, stringReplaced, stringReplaceWith, newString), "api-ms-win-core-winrt-string-l1-1-0.dll"
     {% end %}
   end
 
   def windowsTrimStringStart(string : Win32cr::System::WinRT::HSTRING, trimString : Win32cr::System::WinRT::HSTRING, newString : Win32cr::System::WinRT::HSTRING*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WindowsTrimStringStart(string, trimString, newString)
+    Win32cr::LibCBridge.call C.WindowsTrimStringStart(string, trimString, newString), "api-ms-win-core-winrt-string-l1-1-0.dll"
     {% end %}
   end
 
   def windowsTrimStringEnd(string : Win32cr::System::WinRT::HSTRING, trimString : Win32cr::System::WinRT::HSTRING, newString : Win32cr::System::WinRT::HSTRING*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WindowsTrimStringEnd(string, trimString, newString)
+    Win32cr::LibCBridge.call C.WindowsTrimStringEnd(string, trimString, newString), "api-ms-win-core-winrt-string-l1-1-0.dll"
     {% end %}
   end
 
   def windowsPreallocateStringBuffer(length : UInt32, charBuffer : UInt16**, bufferHandle : Win32cr::System::WinRT::HSTRING_BUFFER*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WindowsPreallocateStringBuffer(length, charBuffer, bufferHandle)
+    Win32cr::LibCBridge.call C.WindowsPreallocateStringBuffer(length, charBuffer, bufferHandle), "api-ms-win-core-winrt-string-l1-1-0.dll"
     {% end %}
   end
 
   def windowsPromoteStringBuffer(bufferHandle : Win32cr::System::WinRT::HSTRING_BUFFER, string : Win32cr::System::WinRT::HSTRING*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WindowsPromoteStringBuffer(bufferHandle, string)
+    Win32cr::LibCBridge.call C.WindowsPromoteStringBuffer(bufferHandle, string), "api-ms-win-core-winrt-string-l1-1-0.dll"
     {% end %}
   end
 
   def windowsDeleteStringBuffer(bufferHandle : Win32cr::System::WinRT::HSTRING_BUFFER) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WindowsDeleteStringBuffer(bufferHandle)
+    Win32cr::LibCBridge.call C.WindowsDeleteStringBuffer(bufferHandle), "api-ms-win-core-winrt-string-l1-1-0.dll"
     {% end %}
   end
 
   def windowsInspectString(targetHString : LibC::UIntPtrT, machine : UInt16, callback : Win32cr::System::WinRT::PINSPECT_HSTRING_CALLBACK, context : Void*, length : UInt32*, targetStringAddress : LibC::UIntPtrT*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WindowsInspectString(targetHString, machine, callback, context, length, targetStringAddress)
+    Win32cr::LibCBridge.call C.WindowsInspectString(targetHString, machine, callback, context, length, targetStringAddress), "api-ms-win-core-winrt-string-l1-1-0.dll"
     {% end %}
   end
 
+  # Loaded from `api-ms-win-core-winrt-string-l1-1-1.dll` at runtime: there is no import library for it.
   def windowsInspectString2(targetHString : UInt64, machine : UInt16, callback : Win32cr::System::WinRT::PINSPECT_HSTRING_CALLBACK2, context : Void*, length : UInt32*, targetStringAddress : UInt64*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WindowsInspectString2(targetHString, machine, callback, context, length, targetStringAddress)
+    Win32cr::LibCBridge.call C.WindowsInspectString2(targetHString, machine, callback, context, length, targetStringAddress), "api-ms-win-core-winrt-string-l1-1-1.dll", link: false
     {% end %}
   end
 
   def createDispatcherQueueController(options : Win32cr::System::WinRT::DispatcherQueueOptions, dispatcherQueueController : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.CreateDispatcherQueueController(options, dispatcherQueueController)
+    Win32cr::LibCBridge.call C.CreateDispatcherQueueController(options, dispatcherQueueController), "coremessaging.dll"
     {% end %}
   end
 
   def roInitialize(initType : Win32cr::System::WinRT::RO_INIT_TYPE) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.RoInitialize(initType)
+    Win32cr::LibCBridge.call C.RoInitialize(initType), "api-ms-win-core-winrt-l1-1-0.dll"
     {% end %}
   end
 
   def roUninitialize : Void
     {% if !flag?(:docs) %}
-    C.RoUninitialize
+    Win32cr::LibCBridge.call C.RoUninitialize, "api-ms-win-core-winrt-l1-1-0.dll"
     {% end %}
   end
 
   def roActivateInstance(activatableClassId : Win32cr::System::WinRT::HSTRING, instance : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.RoActivateInstance(activatableClassId, instance)
+    Win32cr::LibCBridge.call C.RoActivateInstance(activatableClassId, instance), "api-ms-win-core-winrt-l1-1-0.dll"
     {% end %}
   end
 
   def roRegisterActivationFactories(activatableClassIds : Win32cr::System::WinRT::HSTRING*, activationFactoryCallbacks : Win32cr::System::WinRT::PFNGETACTIVATIONFACTORY*, count : UInt32, cookie : Win32cr::System::WinRT::RO_REGISTRATION_COOKIE*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.RoRegisterActivationFactories(activatableClassIds, activationFactoryCallbacks, count, cookie)
+    Win32cr::LibCBridge.call C.RoRegisterActivationFactories(activatableClassIds, activationFactoryCallbacks, count, cookie), "api-ms-win-core-winrt-l1-1-0.dll"
     {% end %}
   end
 
   def roRevokeActivationFactories(cookie : Win32cr::System::WinRT::RO_REGISTRATION_COOKIE) : Void
     {% if !flag?(:docs) %}
-    C.RoRevokeActivationFactories(cookie)
+    Win32cr::LibCBridge.call C.RoRevokeActivationFactories(cookie), "api-ms-win-core-winrt-l1-1-0.dll"
     {% end %}
   end
 
   def roGetActivationFactory(activatableClassId : Win32cr::System::WinRT::HSTRING, iid : LibC::GUID*, factory : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.RoGetActivationFactory(activatableClassId, iid, factory)
+    Win32cr::LibCBridge.call C.RoGetActivationFactory(activatableClassId, iid, factory), "api-ms-win-core-winrt-l1-1-0.dll"
     {% end %}
   end
 
   def roRegisterForApartmentShutdown(callbackObject : Void*, apartmentIdentifier : UInt64*, regCookie : Win32cr::System::WinRT::APARTMENT_SHUTDOWN_REGISTRATION_COOKIE*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.RoRegisterForApartmentShutdown(callbackObject, apartmentIdentifier, regCookie)
+    Win32cr::LibCBridge.call C.RoRegisterForApartmentShutdown(callbackObject, apartmentIdentifier, regCookie), "api-ms-win-core-winrt-l1-1-0.dll"
     {% end %}
   end
 
   def roUnregisterForApartmentShutdown(regCookie : Win32cr::System::WinRT::APARTMENT_SHUTDOWN_REGISTRATION_COOKIE) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.RoUnregisterForApartmentShutdown(regCookie)
+    Win32cr::LibCBridge.call C.RoUnregisterForApartmentShutdown(regCookie), "api-ms-win-core-winrt-l1-1-0.dll"
     {% end %}
   end
 
   def roGetApartmentIdentifier(apartmentIdentifier : UInt64*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.RoGetApartmentIdentifier(apartmentIdentifier)
+    Win32cr::LibCBridge.call C.RoGetApartmentIdentifier(apartmentIdentifier), "api-ms-win-core-winrt-l1-1-0.dll"
     {% end %}
   end
 
   def roGetBufferMarshaler(bufferMarshaler : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.RoGetBufferMarshaler(bufferMarshaler)
+    Win32cr::LibCBridge.call C.RoGetBufferMarshaler(bufferMarshaler), "api-ms-win-core-winrt-robuffer-l1-1-0.dll"
     {% end %}
   end
 
   def roGetErrorReportingFlags(pflags : UInt32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.RoGetErrorReportingFlags(pflags)
+    Win32cr::LibCBridge.call C.RoGetErrorReportingFlags(pflags), "api-ms-win-core-winrt-error-l1-1-0.dll"
     {% end %}
   end
 
   def roSetErrorReportingFlags(flags : UInt32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.RoSetErrorReportingFlags(flags)
+    Win32cr::LibCBridge.call C.RoSetErrorReportingFlags(flags), "api-ms-win-core-winrt-error-l1-1-0.dll"
     {% end %}
   end
 
   def roResolveRestrictedErrorInfoReference(reference : Win32cr::Foundation::PWSTR, ppRestrictedErrorInfo : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.RoResolveRestrictedErrorInfoReference(reference, ppRestrictedErrorInfo)
+    Win32cr::LibCBridge.call C.RoResolveRestrictedErrorInfoReference(reference, ppRestrictedErrorInfo), "api-ms-win-core-winrt-error-l1-1-0.dll"
     {% end %}
   end
 
   def setRestrictedErrorInfo(pRestrictedErrorInfo : Void*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.SetRestrictedErrorInfo(pRestrictedErrorInfo)
+    Win32cr::LibCBridge.call C.SetRestrictedErrorInfo(pRestrictedErrorInfo), "api-ms-win-core-winrt-error-l1-1-0.dll"
     {% end %}
   end
 
   def getRestrictedErrorInfo(ppRestrictedErrorInfo : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.GetRestrictedErrorInfo(ppRestrictedErrorInfo)
+    Win32cr::LibCBridge.call C.GetRestrictedErrorInfo(ppRestrictedErrorInfo), "api-ms-win-core-winrt-error-l1-1-0.dll"
     {% end %}
   end
 
   def roOriginateErrorW(error : Win32cr::Foundation::HRESULT, cchMax : UInt32, message : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.RoOriginateErrorW(error, cchMax, message)
+    Win32cr::LibCBridge.call C.RoOriginateErrorW(error, cchMax, message), "api-ms-win-core-winrt-error-l1-1-0.dll"
     {% end %}
   end
 
   def roOriginateError(error : Win32cr::Foundation::HRESULT, message : Win32cr::System::WinRT::HSTRING) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.RoOriginateError(error, message)
+    Win32cr::LibCBridge.call C.RoOriginateError(error, message), "api-ms-win-core-winrt-error-l1-1-0.dll"
     {% end %}
   end
 
   def roTransformErrorW(oldError : Win32cr::Foundation::HRESULT, newError : Win32cr::Foundation::HRESULT, cchMax : UInt32, message : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.RoTransformErrorW(oldError, newError, cchMax, message)
+    Win32cr::LibCBridge.call C.RoTransformErrorW(oldError, newError, cchMax, message), "api-ms-win-core-winrt-error-l1-1-0.dll"
     {% end %}
   end
 
   def roTransformError(oldError : Win32cr::Foundation::HRESULT, newError : Win32cr::Foundation::HRESULT, message : Win32cr::System::WinRT::HSTRING) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.RoTransformError(oldError, newError, message)
+    Win32cr::LibCBridge.call C.RoTransformError(oldError, newError, message), "api-ms-win-core-winrt-error-l1-1-0.dll"
     {% end %}
   end
 
   def roCaptureErrorContext(hr : Win32cr::Foundation::HRESULT) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.RoCaptureErrorContext(hr)
+    Win32cr::LibCBridge.call C.RoCaptureErrorContext(hr), "api-ms-win-core-winrt-error-l1-1-0.dll"
     {% end %}
   end
 
   def roFailFastWithErrorContext(hrError : Win32cr::Foundation::HRESULT) : Void
     {% if !flag?(:docs) %}
-    C.RoFailFastWithErrorContext(hrError)
+    Win32cr::LibCBridge.call C.RoFailFastWithErrorContext(hrError), "api-ms-win-core-winrt-error-l1-1-0.dll"
     {% end %}
   end
 
   def roOriginateLanguageException(error : Win32cr::Foundation::HRESULT, message : Win32cr::System::WinRT::HSTRING, languageException : Void*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.RoOriginateLanguageException(error, message, languageException)
+    Win32cr::LibCBridge.call C.RoOriginateLanguageException(error, message, languageException), "api-ms-win-core-winrt-error-l1-1-1.dll"
     {% end %}
   end
 
   def roClearError : Void
     {% if !flag?(:docs) %}
-    C.RoClearError
+    Win32cr::LibCBridge.call C.RoClearError, "api-ms-win-core-winrt-error-l1-1-1.dll"
     {% end %}
   end
 
   def roReportUnhandledError(pRestrictedErrorInfo : Void*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.RoReportUnhandledError(pRestrictedErrorInfo)
+    Win32cr::LibCBridge.call C.RoReportUnhandledError(pRestrictedErrorInfo), "api-ms-win-core-winrt-error-l1-1-1.dll"
     {% end %}
   end
 
   def roInspectThreadErrorInfo(targetTebAddress : LibC::UIntPtrT, machine : UInt16, readMemoryCallback : Win32cr::System::WinRT::PINSPECT_MEMORY_CALLBACK, context : Void*, targetErrorInfoAddress : LibC::UIntPtrT*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.RoInspectThreadErrorInfo(targetTebAddress, machine, readMemoryCallback, context, targetErrorInfoAddress)
+    Win32cr::LibCBridge.call C.RoInspectThreadErrorInfo(targetTebAddress, machine, readMemoryCallback, context, targetErrorInfoAddress), "api-ms-win-core-winrt-error-l1-1-1.dll"
     {% end %}
   end
 
   def roInspectCapturedStackBackTrace(targetErrorInfoAddress : LibC::UIntPtrT, machine : UInt16, readMemoryCallback : Win32cr::System::WinRT::PINSPECT_MEMORY_CALLBACK, context : Void*, frameCount : UInt32*, targetBackTraceAddress : LibC::UIntPtrT*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.RoInspectCapturedStackBackTrace(targetErrorInfoAddress, machine, readMemoryCallback, context, frameCount, targetBackTraceAddress)
+    Win32cr::LibCBridge.call C.RoInspectCapturedStackBackTrace(targetErrorInfoAddress, machine, readMemoryCallback, context, frameCount, targetBackTraceAddress), "api-ms-win-core-winrt-error-l1-1-1.dll"
     {% end %}
   end
 
   def roGetMatchingRestrictedErrorInfo(hrIn : Win32cr::Foundation::HRESULT, ppRestrictedErrorInfo : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.RoGetMatchingRestrictedErrorInfo(hrIn, ppRestrictedErrorInfo)
+    Win32cr::LibCBridge.call C.RoGetMatchingRestrictedErrorInfo(hrIn, ppRestrictedErrorInfo), "api-ms-win-core-winrt-error-l1-1-1.dll"
     {% end %}
   end
 
   def roReportFailedDelegate(punkDelegate : Void*, pRestrictedErrorInfo : Void*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.RoReportFailedDelegate(punkDelegate, pRestrictedErrorInfo)
+    Win32cr::LibCBridge.call C.RoReportFailedDelegate(punkDelegate, pRestrictedErrorInfo), "api-ms-win-core-winrt-error-l1-1-1.dll"
     {% end %}
   end
 
   def isErrorPropagationEnabled : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.IsErrorPropagationEnabled
+    Win32cr::LibCBridge.call C.IsErrorPropagationEnabled, "api-ms-win-core-winrt-error-l1-1-1.dll"
     {% end %}
   end
 
   def roGetServerActivatableClasses(serverName : Win32cr::System::WinRT::HSTRING, activatableClassIds : Win32cr::System::WinRT::HSTRING**, count : UInt32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.RoGetServerActivatableClasses(serverName, activatableClassIds, count)
+    Win32cr::LibCBridge.call C.RoGetServerActivatableClasses(serverName, activatableClassIds, count), "api-ms-win-core-winrt-registration-l1-1-0.dll"
     {% end %}
   end
 
   def createRandomAccessStreamOnFile(filePath : Win32cr::Foundation::PWSTR, accessMode : UInt32, riid : LibC::GUID*, ppv : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.CreateRandomAccessStreamOnFile(filePath, accessMode, riid, ppv)
+    Win32cr::LibCBridge.call C.CreateRandomAccessStreamOnFile(filePath, accessMode, riid, ppv), "api-ms-win-shcore-stream-winrt-l1-1-0.dll"
     {% end %}
   end
 
   def createRandomAccessStreamOverStream(stream : Void*, options : Win32cr::System::WinRT::BSOS_OPTIONS, riid : LibC::GUID*, ppv : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.CreateRandomAccessStreamOverStream(stream, options, riid, ppv)
+    Win32cr::LibCBridge.call C.CreateRandomAccessStreamOverStream(stream, options, riid, ppv), "api-ms-win-shcore-stream-winrt-l1-1-0.dll"
     {% end %}
   end
 
   def createStreamOverRandomAccessStream(randomAccessStream : Void*, riid : LibC::GUID*, ppv : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.CreateStreamOverRandomAccessStream(randomAccessStream, riid, ppv)
+    Win32cr::LibCBridge.call C.CreateStreamOverRandomAccessStream(randomAccessStream, riid, ppv), "api-ms-win-shcore-stream-winrt-l1-1-0.dll"
     {% end %}
   end
 
   def createControlInput(riid : LibC::GUID*, ppv : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.CreateControlInput(riid, ppv)
+    Win32cr::LibCBridge.call C.CreateControlInput(riid, ppv), "windows.ui.dll"
     {% end %}
   end
 
   def createControlInputEx(pCoreWindow : Void*, riid : LibC::GUID*, ppv : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.CreateControlInputEx(pCoreWindow, riid, ppv)
+    Win32cr::LibCBridge.call C.CreateControlInputEx(pCoreWindow, riid, ppv), "windows.ui.dll"
     {% end %}
   end
 
   @[Link("ole32")]
+  @[Link("runtimeobject")]
   @[Link("coremessaging")]
+  @[Link("shcore")]
   @[Link("windows.ui")]
   {% if !flag?(:docs) %}
   lib C
@@ -2177,8 +2181,7 @@ module Win32cr::System::WinRT
     # :nodoc:
     fun WindowsInspectString(targetHString : LibC::UIntPtrT, machine : UInt16, callback : Win32cr::System::WinRT::PINSPECT_HSTRING_CALLBACK, context : Void*, length : UInt32*, targetStringAddress : LibC::UIntPtrT*) : Win32cr::Foundation::HRESULT
 
-    # :nodoc:
-    fun WindowsInspectString2(targetHString : UInt64, machine : UInt16, callback : Win32cr::System::WinRT::PINSPECT_HSTRING_CALLBACK2, context : Void*, length : UInt32*, targetStringAddress : UInt64*) : Win32cr::Foundation::HRESULT
+    # WindowsInspectString2 is loaded from api-ms-win-core-winrt-string-l1-1-1.dll at runtime; there is no import library for it.
 
     # :nodoc:
     fun CreateDispatcherQueueController(options : Win32cr::System::WinRT::DispatcherQueueOptions, dispatcherQueueController : Void**) : Win32cr::Foundation::HRESULT

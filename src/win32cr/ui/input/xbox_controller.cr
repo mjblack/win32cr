@@ -1,4 +1,5 @@
 require "./../../foundation.cr"
+require "./../../libc_bridge.cr"
 
 module Win32cr::UI::Input::XboxController
   extend self
@@ -176,43 +177,43 @@ module Win32cr::UI::Input::XboxController
 
   def xInputGetState(dwUserIndex : UInt32, pState : Win32cr::UI::Input::XboxController::XINPUT_STATE*) : UInt32
     {% if !flag?(:docs) %}
-    C.XInputGetState(dwUserIndex, pState)
+    Win32cr::LibCBridge.call C.XInputGetState(dwUserIndex, pState), "xinput1_4.dll"
     {% end %}
   end
 
   def xInputSetState(dwUserIndex : UInt32, pVibration : Win32cr::UI::Input::XboxController::XINPUT_VIBRATION*) : UInt32
     {% if !flag?(:docs) %}
-    C.XInputSetState(dwUserIndex, pVibration)
+    Win32cr::LibCBridge.call C.XInputSetState(dwUserIndex, pVibration), "xinput1_4.dll"
     {% end %}
   end
 
   def xInputGetCapabilities(dwUserIndex : UInt32, dwFlags : Win32cr::UI::Input::XboxController::XINPUT_FLAG, pCapabilities : Win32cr::UI::Input::XboxController::XINPUT_CAPABILITIES*) : UInt32
     {% if !flag?(:docs) %}
-    C.XInputGetCapabilities(dwUserIndex, dwFlags, pCapabilities)
+    Win32cr::LibCBridge.call C.XInputGetCapabilities(dwUserIndex, dwFlags, pCapabilities), "xinput1_4.dll"
     {% end %}
   end
 
   def xInputEnable(enable : Win32cr::Foundation::BOOL) : Void
     {% if !flag?(:docs) %}
-    C.XInputEnable(enable)
+    Win32cr::LibCBridge.call C.XInputEnable(enable), "xinput1_4.dll"
     {% end %}
   end
 
   def xInputGetAudioDeviceIds(dwUserIndex : UInt32, pRenderDeviceId : Win32cr::Foundation::PWSTR, pRenderCount : UInt32*, pCaptureDeviceId : Win32cr::Foundation::PWSTR, pCaptureCount : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.XInputGetAudioDeviceIds(dwUserIndex, pRenderDeviceId, pRenderCount, pCaptureDeviceId, pCaptureCount)
+    Win32cr::LibCBridge.call C.XInputGetAudioDeviceIds(dwUserIndex, pRenderDeviceId, pRenderCount, pCaptureDeviceId, pCaptureCount), "xinput1_4.dll"
     {% end %}
   end
 
   def xInputGetBatteryInformation(dwUserIndex : UInt32, devType : Win32cr::UI::Input::XboxController::BATTERY_DEVTYPE, pBatteryInformation : Win32cr::UI::Input::XboxController::XINPUT_BATTERY_INFORMATION*) : UInt32
     {% if !flag?(:docs) %}
-    C.XInputGetBatteryInformation(dwUserIndex, devType, pBatteryInformation)
+    Win32cr::LibCBridge.call C.XInputGetBatteryInformation(dwUserIndex, devType, pBatteryInformation), "xinput1_4.dll"
     {% end %}
   end
 
   def xInputGetKeystroke(dwUserIndex : UInt32, dwReserved : UInt32, pKeystroke : Win32cr::UI::Input::XboxController::XINPUT_KEYSTROKE*) : UInt32
     {% if !flag?(:docs) %}
-    C.XInputGetKeystroke(dwUserIndex, dwReserved, pKeystroke)
+    Win32cr::LibCBridge.call C.XInputGetKeystroke(dwUserIndex, dwReserved, pKeystroke), "xinput1_4.dll"
     {% end %}
   end
 

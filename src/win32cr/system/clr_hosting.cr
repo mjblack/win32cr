@@ -3465,247 +3465,247 @@ module Win32cr::System::ClrHosting
   # Loaded from `mscoree.dll` at runtime: there is no import library for it.
   def getCORSystemDirectory(pbuffer : Win32cr::Foundation::PWSTR, cchBuffer : UInt32, dwLength : UInt32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    Win32cr::LibCBridge.proc("mscoree.dll", "GetCORSystemDirectory", Proc(Win32cr::Foundation::PWSTR, UInt32, UInt32*, Win32cr::Foundation::HRESULT)).call(pbuffer, cchBuffer, dwLength)
+    Win32cr::LibCBridge.call C.GetCORSystemDirectory(pbuffer, cchBuffer, dwLength), "mscoree.dll", link: false
     {% end %}
   end
 
   # Loaded from `mscoree.dll` at runtime: there is no import library for it.
   def getCORVersion(pbBuffer : Win32cr::Foundation::PWSTR, cchBuffer : UInt32, dwLength : UInt32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    Win32cr::LibCBridge.proc("mscoree.dll", "GetCORVersion", Proc(Win32cr::Foundation::PWSTR, UInt32, UInt32*, Win32cr::Foundation::HRESULT)).call(pbBuffer, cchBuffer, dwLength)
+    Win32cr::LibCBridge.call C.GetCORVersion(pbBuffer, cchBuffer, dwLength), "mscoree.dll", link: false
     {% end %}
   end
 
   # Loaded from `mscoree.dll` at runtime: there is no import library for it.
   def getFileVersion(szFilename : Win32cr::Foundation::PWSTR, szBuffer : Win32cr::Foundation::PWSTR, cchBuffer : UInt32, dwLength : UInt32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    Win32cr::LibCBridge.proc("mscoree.dll", "GetFileVersion", Proc(Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, UInt32, UInt32*, Win32cr::Foundation::HRESULT)).call(szFilename, szBuffer, cchBuffer, dwLength)
+    Win32cr::LibCBridge.call C.GetFileVersion(szFilename, szBuffer, cchBuffer, dwLength), "mscoree.dll", link: false
     {% end %}
   end
 
   # Loaded from `mscoree.dll` at runtime: there is no import library for it.
   def getCORRequiredVersion(pbuffer : Win32cr::Foundation::PWSTR, cchBuffer : UInt32, dwLength : UInt32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    Win32cr::LibCBridge.proc("mscoree.dll", "GetCORRequiredVersion", Proc(Win32cr::Foundation::PWSTR, UInt32, UInt32*, Win32cr::Foundation::HRESULT)).call(pbuffer, cchBuffer, dwLength)
+    Win32cr::LibCBridge.call C.GetCORRequiredVersion(pbuffer, cchBuffer, dwLength), "mscoree.dll", link: false
     {% end %}
   end
 
   # Loaded from `mscoree.dll` at runtime: there is no import library for it.
   def getRequestedRuntimeInfo(pExe : Win32cr::Foundation::PWSTR, pwszVersion : Win32cr::Foundation::PWSTR, pConfigurationFile : Win32cr::Foundation::PWSTR, startupFlags : UInt32, runtimeInfoFlags : UInt32, pDirectory : Win32cr::Foundation::PWSTR, dwDirectory : UInt32, dwDirectoryLength : UInt32*, pVersion : Win32cr::Foundation::PWSTR, cchBuffer : UInt32, dwlength : UInt32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    Win32cr::LibCBridge.proc("mscoree.dll", "GetRequestedRuntimeInfo", Proc(Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, UInt32, UInt32, Win32cr::Foundation::PWSTR, UInt32, UInt32*, Win32cr::Foundation::PWSTR, UInt32, UInt32*, Win32cr::Foundation::HRESULT)).call(pExe, pwszVersion, pConfigurationFile, startupFlags, runtimeInfoFlags, pDirectory, dwDirectory, dwDirectoryLength, pVersion, cchBuffer, dwlength)
+    Win32cr::LibCBridge.call C.GetRequestedRuntimeInfo(pExe, pwszVersion, pConfigurationFile, startupFlags, runtimeInfoFlags, pDirectory, dwDirectory, dwDirectoryLength, pVersion, cchBuffer, dwlength), "mscoree.dll", link: false
     {% end %}
   end
 
   # Loaded from `mscoree.dll` at runtime: there is no import library for it.
   def getRequestedRuntimeVersion(pExe : Win32cr::Foundation::PWSTR, pVersion : Win32cr::Foundation::PWSTR, cchBuffer : UInt32, dwLength : UInt32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    Win32cr::LibCBridge.proc("mscoree.dll", "GetRequestedRuntimeVersion", Proc(Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, UInt32, UInt32*, Win32cr::Foundation::HRESULT)).call(pExe, pVersion, cchBuffer, dwLength)
+    Win32cr::LibCBridge.call C.GetRequestedRuntimeVersion(pExe, pVersion, cchBuffer, dwLength), "mscoree.dll", link: false
     {% end %}
   end
 
   # Loaded from `mscoree.dll` at runtime: there is no import library for it.
   def corBindToRuntimeHost(pwszVersion : Win32cr::Foundation::PWSTR, pwszBuildFlavor : Win32cr::Foundation::PWSTR, pwszHostConfigFile : Win32cr::Foundation::PWSTR, pReserved : Void*, startupFlags : UInt32, rclsid : LibC::GUID*, riid : LibC::GUID*, ppv : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    Win32cr::LibCBridge.proc("mscoree.dll", "CorBindToRuntimeHost", Proc(Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Void*, UInt32, LibC::GUID*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)).call(pwszVersion, pwszBuildFlavor, pwszHostConfigFile, pReserved, startupFlags, rclsid, riid, ppv)
+    Win32cr::LibCBridge.call C.CorBindToRuntimeHost(pwszVersion, pwszBuildFlavor, pwszHostConfigFile, pReserved, startupFlags, rclsid, riid, ppv), "mscoree.dll", link: false
     {% end %}
   end
 
   # Loaded from `mscoree.dll` at runtime: there is no import library for it.
   def corBindToRuntimeEx(pwszVersion : Win32cr::Foundation::PWSTR, pwszBuildFlavor : Win32cr::Foundation::PWSTR, startupFlags : UInt32, rclsid : LibC::GUID*, riid : LibC::GUID*, ppv : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    Win32cr::LibCBridge.proc("mscoree.dll", "CorBindToRuntimeEx", Proc(Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, UInt32, LibC::GUID*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)).call(pwszVersion, pwszBuildFlavor, startupFlags, rclsid, riid, ppv)
+    Win32cr::LibCBridge.call C.CorBindToRuntimeEx(pwszVersion, pwszBuildFlavor, startupFlags, rclsid, riid, ppv), "mscoree.dll", link: false
     {% end %}
   end
 
   # Loaded from `mscoree.dll` at runtime: there is no import library for it.
   def corBindToRuntimeByCfg(pCfgStream : Void*, reserved : UInt32, startupFlags : UInt32, rclsid : LibC::GUID*, riid : LibC::GUID*, ppv : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    Win32cr::LibCBridge.proc("mscoree.dll", "CorBindToRuntimeByCfg", Proc(Void*, UInt32, UInt32, LibC::GUID*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)).call(pCfgStream, reserved, startupFlags, rclsid, riid, ppv)
+    Win32cr::LibCBridge.call C.CorBindToRuntimeByCfg(pCfgStream, reserved, startupFlags, rclsid, riid, ppv), "mscoree.dll", link: false
     {% end %}
   end
 
   # Loaded from `mscoree.dll` at runtime: there is no import library for it.
   def corBindToRuntime(pwszVersion : Win32cr::Foundation::PWSTR, pwszBuildFlavor : Win32cr::Foundation::PWSTR, rclsid : LibC::GUID*, riid : LibC::GUID*, ppv : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    Win32cr::LibCBridge.proc("mscoree.dll", "CorBindToRuntime", Proc(Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, LibC::GUID*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)).call(pwszVersion, pwszBuildFlavor, rclsid, riid, ppv)
+    Win32cr::LibCBridge.call C.CorBindToRuntime(pwszVersion, pwszBuildFlavor, rclsid, riid, ppv), "mscoree.dll", link: false
     {% end %}
   end
 
   # Loaded from `mscoree.dll` at runtime: there is no import library for it.
   def corBindToCurrentRuntime(pwszFileName : Win32cr::Foundation::PWSTR, rclsid : LibC::GUID*, riid : LibC::GUID*, ppv : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    Win32cr::LibCBridge.proc("mscoree.dll", "CorBindToCurrentRuntime", Proc(Win32cr::Foundation::PWSTR, LibC::GUID*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)).call(pwszFileName, rclsid, riid, ppv)
+    Win32cr::LibCBridge.call C.CorBindToCurrentRuntime(pwszFileName, rclsid, riid, ppv), "mscoree.dll", link: false
     {% end %}
   end
 
   # Loaded from `mscoree.dll` at runtime: there is no import library for it.
   def clrCreateManagedInstance(pTypeName : Win32cr::Foundation::PWSTR, riid : LibC::GUID*, ppObject : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    Win32cr::LibCBridge.proc("mscoree.dll", "ClrCreateManagedInstance", Proc(Win32cr::Foundation::PWSTR, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)).call(pTypeName, riid, ppObject)
+    Win32cr::LibCBridge.call C.ClrCreateManagedInstance(pTypeName, riid, ppObject), "mscoree.dll", link: false
     {% end %}
   end
 
   # Loaded from `mscoree.dll` at runtime: there is no import library for it.
   def corMarkThreadInThreadPool : Void
     {% if !flag?(:docs) %}
-    Win32cr::LibCBridge.proc("mscoree.dll", "CorMarkThreadInThreadPool", Proc(Nil)).call()
+    Win32cr::LibCBridge.call C.CorMarkThreadInThreadPool, "mscoree.dll", link: false
     {% end %}
   end
 
   # Loaded from `mscoree.dll` at runtime: there is no import library for it.
   def runDll32ShimW(hwnd : Win32cr::Foundation::HWND, hinst : Win32cr::Foundation::HINSTANCE, lpszCmdLine : Win32cr::Foundation::PWSTR, nCmdShow : Int32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    Win32cr::LibCBridge.proc("mscoree.dll", "RunDll32ShimW", Proc(Win32cr::Foundation::HWND, Win32cr::Foundation::HINSTANCE, Win32cr::Foundation::PWSTR, Int32, Win32cr::Foundation::HRESULT)).call(hwnd, hinst, lpszCmdLine, nCmdShow)
+    Win32cr::LibCBridge.call C.RunDll32ShimW(hwnd, hinst, lpszCmdLine, nCmdShow), "mscoree.dll", link: false
     {% end %}
   end
 
   # Loaded from `mscoree.dll` at runtime: there is no import library for it.
   def loadLibraryShim(szDllName : Win32cr::Foundation::PWSTR, szVersion : Win32cr::Foundation::PWSTR, pvReserved : Void*, phModDll : Win32cr::Foundation::HMODULE*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    Win32cr::LibCBridge.proc("mscoree.dll", "LoadLibraryShim", Proc(Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Void*, Win32cr::Foundation::HMODULE*, Win32cr::Foundation::HRESULT)).call(szDllName, szVersion, pvReserved, phModDll)
+    Win32cr::LibCBridge.call C.LoadLibraryShim(szDllName, szVersion, pvReserved, phModDll), "mscoree.dll", link: false
     {% end %}
   end
 
   # Loaded from `mscoree.dll` at runtime: there is no import library for it.
   def callFunctionShim(szDllName : Win32cr::Foundation::PWSTR, szFunctionName : Win32cr::Foundation::PSTR, lpvArgument1 : Void*, lpvArgument2 : Void*, szVersion : Win32cr::Foundation::PWSTR, pvReserved : Void*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    Win32cr::LibCBridge.proc("mscoree.dll", "CallFunctionShim", Proc(Win32cr::Foundation::PWSTR, Win32cr::Foundation::PSTR, Void*, Void*, Win32cr::Foundation::PWSTR, Void*, Win32cr::Foundation::HRESULT)).call(szDllName, szFunctionName, lpvArgument1, lpvArgument2, szVersion, pvReserved)
+    Win32cr::LibCBridge.call C.CallFunctionShim(szDllName, szFunctionName, lpvArgument1, lpvArgument2, szVersion, pvReserved), "mscoree.dll", link: false
     {% end %}
   end
 
   # Loaded from `mscoree.dll` at runtime: there is no import library for it.
   def getRealProcAddress(pwszProcName : Win32cr::Foundation::PSTR, ppv : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    Win32cr::LibCBridge.proc("mscoree.dll", "GetRealProcAddress", Proc(Win32cr::Foundation::PSTR, Void**, Win32cr::Foundation::HRESULT)).call(pwszProcName, ppv)
+    Win32cr::LibCBridge.call C.GetRealProcAddress(pwszProcName, ppv), "mscoree.dll", link: false
     {% end %}
   end
 
   # Loaded from `mscoree.dll` at runtime: there is no import library for it.
   def corExitProcess(exitCode : Int32) : Void
     {% if !flag?(:docs) %}
-    Win32cr::LibCBridge.proc("mscoree.dll", "CorExitProcess", Proc(Int32, Nil)).call(exitCode)
+    Win32cr::LibCBridge.call C.CorExitProcess(exitCode), "mscoree.dll", link: false
     {% end %}
   end
 
   # Loaded from `mscoree.dll` at runtime: there is no import library for it.
   def loadStringRC(iResouceID : UInt32, szBuffer : Win32cr::Foundation::PWSTR, iMax : Int32, bQuiet : Int32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    Win32cr::LibCBridge.proc("mscoree.dll", "LoadStringRC", Proc(UInt32, Win32cr::Foundation::PWSTR, Int32, Int32, Win32cr::Foundation::HRESULT)).call(iResouceID, szBuffer, iMax, bQuiet)
+    Win32cr::LibCBridge.call C.LoadStringRC(iResouceID, szBuffer, iMax, bQuiet), "mscoree.dll", link: false
     {% end %}
   end
 
   # Loaded from `mscoree.dll` at runtime: there is no import library for it.
   def loadStringRCEx(lcid : UInt32, iResouceID : UInt32, szBuffer : Win32cr::Foundation::PWSTR, iMax : Int32, bQuiet : Int32, pcwchUsed : Int32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    Win32cr::LibCBridge.proc("mscoree.dll", "LoadStringRCEx", Proc(UInt32, UInt32, Win32cr::Foundation::PWSTR, Int32, Int32, Int32*, Win32cr::Foundation::HRESULT)).call(lcid, iResouceID, szBuffer, iMax, bQuiet, pcwchUsed)
+    Win32cr::LibCBridge.call C.LoadStringRCEx(lcid, iResouceID, szBuffer, iMax, bQuiet, pcwchUsed), "mscoree.dll", link: false
     {% end %}
   end
 
   # Loaded from `mscoree.dll` at runtime: there is no import library for it.
   def lockClrVersion(hostCallback : Win32cr::System::ClrHosting::FLockClrVersionCallback, pBeginHostSetup : Win32cr::System::ClrHosting::FLockClrVersionCallback*, pEndHostSetup : Win32cr::System::ClrHosting::FLockClrVersionCallback*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    Win32cr::LibCBridge.proc("mscoree.dll", "LockClrVersion", Proc(Void*, Win32cr::System::ClrHosting::FLockClrVersionCallback*, Win32cr::System::ClrHosting::FLockClrVersionCallback*, Win32cr::Foundation::HRESULT)).call(Win32cr::LibCBridge.arg(hostCallback, ::Pointer(Void)), pBeginHostSetup, pEndHostSetup)
+    Win32cr::LibCBridge.call C.LockClrVersion(hostCallback, pBeginHostSetup, pEndHostSetup), "mscoree.dll", link: false
     {% end %}
   end
 
   # Loaded from `mscoree.dll` at runtime: there is no import library for it.
   def createDebuggingInterfaceFromVersion(iDebuggerVersion : Int32, szDebuggeeVersion : Win32cr::Foundation::PWSTR, ppCordb : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    Win32cr::LibCBridge.proc("mscoree.dll", "CreateDebuggingInterfaceFromVersion", Proc(Int32, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT)).call(iDebuggerVersion, szDebuggeeVersion, ppCordb)
+    Win32cr::LibCBridge.call C.CreateDebuggingInterfaceFromVersion(iDebuggerVersion, szDebuggeeVersion, ppCordb), "mscoree.dll", link: false
     {% end %}
   end
 
   # Loaded from `mscoree.dll` at runtime: there is no import library for it.
   def getVersionFromProcess(hProcess : Win32cr::Foundation::HANDLE, pVersion : Win32cr::Foundation::PWSTR, cchBuffer : UInt32, dwLength : UInt32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    Win32cr::LibCBridge.proc("mscoree.dll", "GetVersionFromProcess", Proc(Win32cr::Foundation::HANDLE, Win32cr::Foundation::PWSTR, UInt32, UInt32*, Win32cr::Foundation::HRESULT)).call(hProcess, pVersion, cchBuffer, dwLength)
+    Win32cr::LibCBridge.call C.GetVersionFromProcess(hProcess, pVersion, cchBuffer, dwLength), "mscoree.dll", link: false
     {% end %}
   end
 
   # Loaded from `mscoree.dll` at runtime: there is no import library for it.
   def corLaunchApplication(dwClickOnceHost : Win32cr::System::ClrHosting::HOST_TYPE, pwzAppFullName : Win32cr::Foundation::PWSTR, dwManifestPaths : UInt32, ppwzManifestPaths : Win32cr::Foundation::PWSTR*, dwActivationData : UInt32, ppwzActivationData : Win32cr::Foundation::PWSTR*, lpProcessInformation : Win32cr::System::Threading::PROCESS_INFORMATION*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    Win32cr::LibCBridge.proc("mscoree.dll", "CorLaunchApplication", Proc(Win32cr::System::ClrHosting::HOST_TYPE, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::PWSTR*, UInt32, Win32cr::Foundation::PWSTR*, Win32cr::System::Threading::PROCESS_INFORMATION*, Win32cr::Foundation::HRESULT)).call(dwClickOnceHost, pwzAppFullName, dwManifestPaths, ppwzManifestPaths, dwActivationData, ppwzActivationData, lpProcessInformation)
+    Win32cr::LibCBridge.call C.CorLaunchApplication(dwClickOnceHost, pwzAppFullName, dwManifestPaths, ppwzManifestPaths, dwActivationData, ppwzActivationData, lpProcessInformation), "mscoree.dll", link: false
     {% end %}
   end
 
   # Loaded from `mscoree.dll` at runtime: there is no import library for it.
   def getRequestedRuntimeVersionForCLSID(rclsid : LibC::GUID*, pVersion : Win32cr::Foundation::PWSTR, cchBuffer : UInt32, dwLength : UInt32*, dwResolutionFlags : Win32cr::System::ClrHosting::CLSID_RESOLUTION_FLAGS) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    Win32cr::LibCBridge.proc("mscoree.dll", "GetRequestedRuntimeVersionForCLSID", Proc(LibC::GUID*, Win32cr::Foundation::PWSTR, UInt32, UInt32*, Win32cr::System::ClrHosting::CLSID_RESOLUTION_FLAGS, Win32cr::Foundation::HRESULT)).call(rclsid, pVersion, cchBuffer, dwLength, dwResolutionFlags)
+    Win32cr::LibCBridge.call C.GetRequestedRuntimeVersionForCLSID(rclsid, pVersion, cchBuffer, dwLength, dwResolutionFlags), "mscoree.dll", link: false
     {% end %}
   end
 
   # Loaded from `mscoree.dll` at runtime: there is no import library for it.
   def getCLRIdentityManager(riid : LibC::GUID*, ppManager : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    Win32cr::LibCBridge.proc("mscoree.dll", "GetCLRIdentityManager", Proc(LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)).call(riid, ppManager)
+    Win32cr::LibCBridge.call C.GetCLRIdentityManager(riid, ppManager), "mscoree.dll", link: false
     {% end %}
   end
 
   # Loaded from `mscoree.dll` at runtime: there is no import library for it.
   def cLRCreateInstance(clsid : LibC::GUID*, riid : LibC::GUID*, ppInterface : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    Win32cr::LibCBridge.proc("mscoree.dll", "CLRCreateInstance", Proc(LibC::GUID*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)).call(clsid, riid, ppInterface)
+    Win32cr::LibCBridge.call C.CLRCreateInstance(clsid, riid, ppInterface), "mscoree.dll", link: false
     {% end %}
   end
 
   {% if !flag?(:docs) %}
   lib C
-    # GetCORSystemDirectory is loaded from mscoree.dll at runtime; there is no import library.
+    # GetCORSystemDirectory is loaded from mscoree.dll at runtime; there is no import library for it.
 
-    # GetCORVersion is loaded from mscoree.dll at runtime; there is no import library.
+    # GetCORVersion is loaded from mscoree.dll at runtime; there is no import library for it.
 
-    # GetFileVersion is loaded from mscoree.dll at runtime; there is no import library.
+    # GetFileVersion is loaded from mscoree.dll at runtime; there is no import library for it.
 
-    # GetCORRequiredVersion is loaded from mscoree.dll at runtime; there is no import library.
+    # GetCORRequiredVersion is loaded from mscoree.dll at runtime; there is no import library for it.
 
-    # GetRequestedRuntimeInfo is loaded from mscoree.dll at runtime; there is no import library.
+    # GetRequestedRuntimeInfo is loaded from mscoree.dll at runtime; there is no import library for it.
 
-    # GetRequestedRuntimeVersion is loaded from mscoree.dll at runtime; there is no import library.
+    # GetRequestedRuntimeVersion is loaded from mscoree.dll at runtime; there is no import library for it.
 
-    # CorBindToRuntimeHost is loaded from mscoree.dll at runtime; there is no import library.
+    # CorBindToRuntimeHost is loaded from mscoree.dll at runtime; there is no import library for it.
 
-    # CorBindToRuntimeEx is loaded from mscoree.dll at runtime; there is no import library.
+    # CorBindToRuntimeEx is loaded from mscoree.dll at runtime; there is no import library for it.
 
-    # CorBindToRuntimeByCfg is loaded from mscoree.dll at runtime; there is no import library.
+    # CorBindToRuntimeByCfg is loaded from mscoree.dll at runtime; there is no import library for it.
 
-    # CorBindToRuntime is loaded from mscoree.dll at runtime; there is no import library.
+    # CorBindToRuntime is loaded from mscoree.dll at runtime; there is no import library for it.
 
-    # CorBindToCurrentRuntime is loaded from mscoree.dll at runtime; there is no import library.
+    # CorBindToCurrentRuntime is loaded from mscoree.dll at runtime; there is no import library for it.
 
-    # ClrCreateManagedInstance is loaded from mscoree.dll at runtime; there is no import library.
+    # ClrCreateManagedInstance is loaded from mscoree.dll at runtime; there is no import library for it.
 
-    # CorMarkThreadInThreadPool is loaded from mscoree.dll at runtime; there is no import library.
+    # CorMarkThreadInThreadPool is loaded from mscoree.dll at runtime; there is no import library for it.
 
-    # RunDll32ShimW is loaded from mscoree.dll at runtime; there is no import library.
+    # RunDll32ShimW is loaded from mscoree.dll at runtime; there is no import library for it.
 
-    # LoadLibraryShim is loaded from mscoree.dll at runtime; there is no import library.
+    # LoadLibraryShim is loaded from mscoree.dll at runtime; there is no import library for it.
 
-    # CallFunctionShim is loaded from mscoree.dll at runtime; there is no import library.
+    # CallFunctionShim is loaded from mscoree.dll at runtime; there is no import library for it.
 
-    # GetRealProcAddress is loaded from mscoree.dll at runtime; there is no import library.
+    # GetRealProcAddress is loaded from mscoree.dll at runtime; there is no import library for it.
 
-    # CorExitProcess is loaded from mscoree.dll at runtime; there is no import library.
+    # CorExitProcess is loaded from mscoree.dll at runtime; there is no import library for it.
 
-    # LoadStringRC is loaded from mscoree.dll at runtime; there is no import library.
+    # LoadStringRC is loaded from mscoree.dll at runtime; there is no import library for it.
 
-    # LoadStringRCEx is loaded from mscoree.dll at runtime; there is no import library.
+    # LoadStringRCEx is loaded from mscoree.dll at runtime; there is no import library for it.
 
-    # LockClrVersion is loaded from mscoree.dll at runtime; there is no import library.
+    # LockClrVersion is loaded from mscoree.dll at runtime; there is no import library for it.
 
-    # CreateDebuggingInterfaceFromVersion is loaded from mscoree.dll at runtime; there is no import library.
+    # CreateDebuggingInterfaceFromVersion is loaded from mscoree.dll at runtime; there is no import library for it.
 
-    # GetVersionFromProcess is loaded from mscoree.dll at runtime; there is no import library.
+    # GetVersionFromProcess is loaded from mscoree.dll at runtime; there is no import library for it.
 
-    # CorLaunchApplication is loaded from mscoree.dll at runtime; there is no import library.
+    # CorLaunchApplication is loaded from mscoree.dll at runtime; there is no import library for it.
 
-    # GetRequestedRuntimeVersionForCLSID is loaded from mscoree.dll at runtime; there is no import library.
+    # GetRequestedRuntimeVersionForCLSID is loaded from mscoree.dll at runtime; there is no import library for it.
 
-    # GetCLRIdentityManager is loaded from mscoree.dll at runtime; there is no import library.
+    # GetCLRIdentityManager is loaded from mscoree.dll at runtime; there is no import library for it.
 
-    # CLRCreateInstance is loaded from mscoree.dll at runtime; there is no import library.
+    # CLRCreateInstance is loaded from mscoree.dll at runtime; there is no import library for it.
 
   end
   {% end %}

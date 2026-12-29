@@ -7,6 +7,7 @@ require "./wmi.cr"
 require "./../ui/controls.cr"
 require "./../security.cr"
 require "./../ui/shell.cr"
+require "./../libc_bridge.cr"
 
 module Win32cr::System::GroupPolicy
   extend self
@@ -4412,193 +4413,193 @@ module Win32cr::System::GroupPolicy
 
   def refreshPolicy(bMachine : Win32cr::Foundation::BOOL) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.RefreshPolicy(bMachine)
+    Win32cr::LibCBridge.call C.RefreshPolicy(bMachine), "userenv.dll"
     {% end %}
   end
 
   def refreshPolicyEx(bMachine : Win32cr::Foundation::BOOL, dwOptions : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.RefreshPolicyEx(bMachine, dwOptions)
+    Win32cr::LibCBridge.call C.RefreshPolicyEx(bMachine, dwOptions), "userenv.dll"
     {% end %}
   end
 
   def enterCriticalPolicySection(bMachine : Win32cr::Foundation::BOOL) : Win32cr::Foundation::HANDLE
     {% if !flag?(:docs) %}
-    C.EnterCriticalPolicySection(bMachine)
+    Win32cr::LibCBridge.call C.EnterCriticalPolicySection(bMachine), "userenv.dll"
     {% end %}
   end
 
   def leaveCriticalPolicySection(hSection : Win32cr::Foundation::HANDLE) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.LeaveCriticalPolicySection(hSection)
+    Win32cr::LibCBridge.call C.LeaveCriticalPolicySection(hSection), "userenv.dll"
     {% end %}
   end
 
   def registerGPNotification(hEvent : Win32cr::Foundation::HANDLE, bMachine : Win32cr::Foundation::BOOL) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.RegisterGPNotification(hEvent, bMachine)
+    Win32cr::LibCBridge.call C.RegisterGPNotification(hEvent, bMachine), "userenv.dll"
     {% end %}
   end
 
   def unregisterGPNotification(hEvent : Win32cr::Foundation::HANDLE) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.UnregisterGPNotification(hEvent)
+    Win32cr::LibCBridge.call C.UnregisterGPNotification(hEvent), "userenv.dll"
     {% end %}
   end
 
   def getGPOListA(hToken : Win32cr::Foundation::HANDLE, lpName : Win32cr::Foundation::PSTR, lpHostName : Win32cr::Foundation::PSTR, lpComputerName : Win32cr::Foundation::PSTR, dwFlags : UInt32, pGPOList : Win32cr::System::GroupPolicy::GROUP_POLICY_OBJECTA**) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetGPOListA(hToken, lpName, lpHostName, lpComputerName, dwFlags, pGPOList)
+    Win32cr::LibCBridge.call C.GetGPOListA(hToken, lpName, lpHostName, lpComputerName, dwFlags, pGPOList), "userenv.dll"
     {% end %}
   end
 
   def getGPOListW(hToken : Win32cr::Foundation::HANDLE, lpName : Win32cr::Foundation::PWSTR, lpHostName : Win32cr::Foundation::PWSTR, lpComputerName : Win32cr::Foundation::PWSTR, dwFlags : UInt32, pGPOList : Win32cr::System::GroupPolicy::GROUP_POLICY_OBJECTW**) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetGPOListW(hToken, lpName, lpHostName, lpComputerName, dwFlags, pGPOList)
+    Win32cr::LibCBridge.call C.GetGPOListW(hToken, lpName, lpHostName, lpComputerName, dwFlags, pGPOList), "userenv.dll"
     {% end %}
   end
 
   def freeGPOListA(pGPOList : Win32cr::System::GroupPolicy::GROUP_POLICY_OBJECTA*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.FreeGPOListA(pGPOList)
+    Win32cr::LibCBridge.call C.FreeGPOListA(pGPOList), "userenv.dll"
     {% end %}
   end
 
   def freeGPOListW(pGPOList : Win32cr::System::GroupPolicy::GROUP_POLICY_OBJECTW*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.FreeGPOListW(pGPOList)
+    Win32cr::LibCBridge.call C.FreeGPOListW(pGPOList), "userenv.dll"
     {% end %}
   end
 
   def getAppliedGPOListA(dwFlags : UInt32, pMachineName : Win32cr::Foundation::PSTR, pSidUser : Win32cr::Security::PSID, pGuidExtension : LibC::GUID*, ppGPOList : Win32cr::System::GroupPolicy::GROUP_POLICY_OBJECTA**) : UInt32
     {% if !flag?(:docs) %}
-    C.GetAppliedGPOListA(dwFlags, pMachineName, pSidUser, pGuidExtension, ppGPOList)
+    Win32cr::LibCBridge.call C.GetAppliedGPOListA(dwFlags, pMachineName, pSidUser, pGuidExtension, ppGPOList), "userenv.dll"
     {% end %}
   end
 
   def getAppliedGPOListW(dwFlags : UInt32, pMachineName : Win32cr::Foundation::PWSTR, pSidUser : Win32cr::Security::PSID, pGuidExtension : LibC::GUID*, ppGPOList : Win32cr::System::GroupPolicy::GROUP_POLICY_OBJECTW**) : UInt32
     {% if !flag?(:docs) %}
-    C.GetAppliedGPOListW(dwFlags, pMachineName, pSidUser, pGuidExtension, ppGPOList)
+    Win32cr::LibCBridge.call C.GetAppliedGPOListW(dwFlags, pMachineName, pSidUser, pGuidExtension, ppGPOList), "userenv.dll"
     {% end %}
   end
 
   def processGroupPolicyCompleted(extensionId : LibC::GUID*, pAsyncHandle : LibC::UIntPtrT, dwStatus : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.ProcessGroupPolicyCompleted(extensionId, pAsyncHandle, dwStatus)
+    Win32cr::LibCBridge.call C.ProcessGroupPolicyCompleted(extensionId, pAsyncHandle, dwStatus), "userenv.dll"
     {% end %}
   end
 
   def processGroupPolicyCompletedEx(extensionId : LibC::GUID*, pAsyncHandle : LibC::UIntPtrT, dwStatus : UInt32, rsop_status : Win32cr::Foundation::HRESULT) : UInt32
     {% if !flag?(:docs) %}
-    C.ProcessGroupPolicyCompletedEx(extensionId, pAsyncHandle, dwStatus, rsop_status)
+    Win32cr::LibCBridge.call C.ProcessGroupPolicyCompletedEx(extensionId, pAsyncHandle, dwStatus, rsop_status), "userenv.dll"
     {% end %}
   end
 
   def rsopAccessCheckByType(pSecurityDescriptor : Win32cr::Security::PSECURITY_DESCRIPTOR, pPrincipalSelfSid : Win32cr::Security::PSID, pRsopToken : Void*, dwDesiredAccessMask : UInt32, pObjectTypeList : Win32cr::Security::OBJECT_TYPE_LIST*, object_type_list_length : UInt32, pGenericMapping : Win32cr::Security::GENERIC_MAPPING*, pPrivilegeSet : Win32cr::Security::PRIVILEGE_SET*, pdwPrivilegeSetLength : UInt32*, pdwGrantedAccessMask : UInt32*, pbAccessStatus : Win32cr::Foundation::BOOL*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.RsopAccessCheckByType(pSecurityDescriptor, pPrincipalSelfSid, pRsopToken, dwDesiredAccessMask, pObjectTypeList, object_type_list_length, pGenericMapping, pPrivilegeSet, pdwPrivilegeSetLength, pdwGrantedAccessMask, pbAccessStatus)
+    Win32cr::LibCBridge.call C.RsopAccessCheckByType(pSecurityDescriptor, pPrincipalSelfSid, pRsopToken, dwDesiredAccessMask, pObjectTypeList, object_type_list_length, pGenericMapping, pPrivilegeSet, pdwPrivilegeSetLength, pdwGrantedAccessMask, pbAccessStatus), "userenv.dll"
     {% end %}
   end
 
   def rsopFileAccessCheck(pszFileName : Win32cr::Foundation::PWSTR, pRsopToken : Void*, dwDesiredAccessMask : UInt32, pdwGrantedAccessMask : UInt32*, pbAccessStatus : Win32cr::Foundation::BOOL*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.RsopFileAccessCheck(pszFileName, pRsopToken, dwDesiredAccessMask, pdwGrantedAccessMask, pbAccessStatus)
+    Win32cr::LibCBridge.call C.RsopFileAccessCheck(pszFileName, pRsopToken, dwDesiredAccessMask, pdwGrantedAccessMask, pbAccessStatus), "userenv.dll"
     {% end %}
   end
 
   def rsopSetPolicySettingStatus(dwFlags : UInt32, pServices : Void*, pSettingInstance : Void*, nInfo : UInt32, pStatus : Win32cr::System::GroupPolicy::POLICYSETTINGSTATUSINFO*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.RsopSetPolicySettingStatus(dwFlags, pServices, pSettingInstance, nInfo, pStatus)
+    Win32cr::LibCBridge.call C.RsopSetPolicySettingStatus(dwFlags, pServices, pSettingInstance, nInfo, pStatus), "userenv.dll"
     {% end %}
   end
 
   def rsopResetPolicySettingStatus(dwFlags : UInt32, pServices : Void*, pSettingInstance : Void*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.RsopResetPolicySettingStatus(dwFlags, pServices, pSettingInstance)
+    Win32cr::LibCBridge.call C.RsopResetPolicySettingStatus(dwFlags, pServices, pSettingInstance), "userenv.dll"
     {% end %}
   end
 
   def generateGPNotification(bMachine : Win32cr::Foundation::BOOL, lpwszMgmtProduct : Win32cr::Foundation::PWSTR, dwMgmtProductOptions : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.GenerateGPNotification(bMachine, lpwszMgmtProduct, dwMgmtProductOptions)
+    Win32cr::LibCBridge.call C.GenerateGPNotification(bMachine, lpwszMgmtProduct, dwMgmtProductOptions), "userenv.dll"
     {% end %}
   end
 
   def installApplication(pInstallInfo : Win32cr::System::GroupPolicy::INSTALLDATA*) : UInt32
     {% if !flag?(:docs) %}
-    C.InstallApplication(pInstallInfo)
+    Win32cr::LibCBridge.call C.InstallApplication(pInstallInfo), "advapi32.dll"
     {% end %}
   end
 
   def uninstallApplication(product_code : Win32cr::Foundation::PWSTR, dwStatus : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.UninstallApplication(product_code, dwStatus)
+    Win32cr::LibCBridge.call C.UninstallApplication(product_code, dwStatus), "advapi32.dll"
     {% end %}
   end
 
   def commandLineFromMsiDescriptor(descriptor : Win32cr::Foundation::PWSTR, command_line : Win32cr::Foundation::PWSTR, command_line_length : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.CommandLineFromMsiDescriptor(descriptor, command_line, command_line_length)
+    Win32cr::LibCBridge.call C.CommandLineFromMsiDescriptor(descriptor, command_line, command_line_length), "advapi32.dll"
     {% end %}
   end
 
   def getManagedApplications(pCategory : LibC::GUID*, dwQueryFlags : UInt32, dwInfoLevel : UInt32, pdwApps : UInt32*, prgManagedApps : Win32cr::System::GroupPolicy::MANAGEDAPPLICATION**) : UInt32
     {% if !flag?(:docs) %}
-    C.GetManagedApplications(pCategory, dwQueryFlags, dwInfoLevel, pdwApps, prgManagedApps)
+    Win32cr::LibCBridge.call C.GetManagedApplications(pCategory, dwQueryFlags, dwInfoLevel, pdwApps, prgManagedApps), "advapi32.dll"
     {% end %}
   end
 
   def getLocalManagedApplications(bUserApps : Win32cr::Foundation::BOOL, pdwApps : UInt32*, prgLocalApps : Win32cr::System::GroupPolicy::LOCALMANAGEDAPPLICATION**) : UInt32
     {% if !flag?(:docs) %}
-    C.GetLocalManagedApplications(bUserApps, pdwApps, prgLocalApps)
+    Win32cr::LibCBridge.call C.GetLocalManagedApplications(bUserApps, pdwApps, prgLocalApps), "advapi32.dll"
     {% end %}
   end
 
   def getLocalManagedApplicationData(product_code : Win32cr::Foundation::PWSTR, display_name : Win32cr::Foundation::PWSTR*, support_url : Win32cr::Foundation::PWSTR*) : Void
     {% if !flag?(:docs) %}
-    C.GetLocalManagedApplicationData(product_code, display_name, support_url)
+    Win32cr::LibCBridge.call C.GetLocalManagedApplicationData(product_code, display_name, support_url), "advapi32.dll"
     {% end %}
   end
 
   def getManagedApplicationCategories(dwReserved : UInt32, pAppCategory : Win32cr::UI::Shell::APPCATEGORYINFOLIST*) : UInt32
     {% if !flag?(:docs) %}
-    C.GetManagedApplicationCategories(dwReserved, pAppCategory)
+    Win32cr::LibCBridge.call C.GetManagedApplicationCategories(dwReserved, pAppCategory), "advapi32.dll"
     {% end %}
   end
 
   def createGPOLink(lpGPO : Win32cr::Foundation::PWSTR, lpContainer : Win32cr::Foundation::PWSTR, fHighPriority : Win32cr::Foundation::BOOL) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.CreateGPOLink(lpGPO, lpContainer, fHighPriority)
+    Win32cr::LibCBridge.call C.CreateGPOLink(lpGPO, lpContainer, fHighPriority), "gpedit.dll"
     {% end %}
   end
 
   def deleteGPOLink(lpGPO : Win32cr::Foundation::PWSTR, lpContainer : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.DeleteGPOLink(lpGPO, lpContainer)
+    Win32cr::LibCBridge.call C.DeleteGPOLink(lpGPO, lpContainer), "gpedit.dll"
     {% end %}
   end
 
   def deleteAllGPOLinks(lpContainer : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.DeleteAllGPOLinks(lpContainer)
+    Win32cr::LibCBridge.call C.DeleteAllGPOLinks(lpContainer), "gpedit.dll"
     {% end %}
   end
 
   def browseForGPO(lpBrowseInfo : Win32cr::System::GroupPolicy::GPOBROWSEINFO*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.BrowseForGPO(lpBrowseInfo)
+    Win32cr::LibCBridge.call C.BrowseForGPO(lpBrowseInfo), "gpedit.dll"
     {% end %}
   end
 
   def importRSoPData(lpNameSpace : Win32cr::Foundation::PWSTR, lpFileName : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.ImportRSoPData(lpNameSpace, lpFileName)
+    Win32cr::LibCBridge.call C.ImportRSoPData(lpNameSpace, lpFileName), "gpedit.dll"
     {% end %}
   end
 
   def exportRSoPData(lpNameSpace : Win32cr::Foundation::PWSTR, lpFileName : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.ExportRSoPData(lpNameSpace, lpFileName)
+    Win32cr::LibCBridge.call C.ExportRSoPData(lpNameSpace, lpFileName), "gpedit.dll"
     {% end %}
   end
 

@@ -1,5 +1,6 @@
 require "./../../system/com.cr"
 require "./../../foundation.cr"
+require "./../../libc_bridge.cr"
 
 module Win32cr::Data::Xml::XmlLite
   extend self
@@ -584,37 +585,37 @@ module Win32cr::Data::Xml::XmlLite
 
   def createXmlReader(riid : LibC::GUID*, ppvObject : Void**, pMalloc : Void*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.CreateXmlReader(riid, ppvObject, pMalloc)
+    Win32cr::LibCBridge.call C.CreateXmlReader(riid, ppvObject, pMalloc), "xmllite.dll"
     {% end %}
   end
 
   def createXmlReaderInputWithEncodingCodePage(pInputStream : Void*, pMalloc : Void*, nEncodingCodePage : UInt32, fEncodingHint : Win32cr::Foundation::BOOL, pwszBaseUri : Win32cr::Foundation::PWSTR, ppInput : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.CreateXmlReaderInputWithEncodingCodePage(pInputStream, pMalloc, nEncodingCodePage, fEncodingHint, pwszBaseUri, ppInput)
+    Win32cr::LibCBridge.call C.CreateXmlReaderInputWithEncodingCodePage(pInputStream, pMalloc, nEncodingCodePage, fEncodingHint, pwszBaseUri, ppInput), "xmllite.dll"
     {% end %}
   end
 
   def createXmlReaderInputWithEncodingName(pInputStream : Void*, pMalloc : Void*, pwszEncodingName : Win32cr::Foundation::PWSTR, fEncodingHint : Win32cr::Foundation::BOOL, pwszBaseUri : Win32cr::Foundation::PWSTR, ppInput : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.CreateXmlReaderInputWithEncodingName(pInputStream, pMalloc, pwszEncodingName, fEncodingHint, pwszBaseUri, ppInput)
+    Win32cr::LibCBridge.call C.CreateXmlReaderInputWithEncodingName(pInputStream, pMalloc, pwszEncodingName, fEncodingHint, pwszBaseUri, ppInput), "xmllite.dll"
     {% end %}
   end
 
   def createXmlWriter(riid : LibC::GUID*, ppvObject : Void**, pMalloc : Void*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.CreateXmlWriter(riid, ppvObject, pMalloc)
+    Win32cr::LibCBridge.call C.CreateXmlWriter(riid, ppvObject, pMalloc), "xmllite.dll"
     {% end %}
   end
 
   def createXmlWriterOutputWithEncodingCodePage(pOutputStream : Void*, pMalloc : Void*, nEncodingCodePage : UInt32, ppOutput : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.CreateXmlWriterOutputWithEncodingCodePage(pOutputStream, pMalloc, nEncodingCodePage, ppOutput)
+    Win32cr::LibCBridge.call C.CreateXmlWriterOutputWithEncodingCodePage(pOutputStream, pMalloc, nEncodingCodePage, ppOutput), "xmllite.dll"
     {% end %}
   end
 
   def createXmlWriterOutputWithEncodingName(pOutputStream : Void*, pMalloc : Void*, pwszEncodingName : Win32cr::Foundation::PWSTR, ppOutput : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.CreateXmlWriterOutputWithEncodingName(pOutputStream, pMalloc, pwszEncodingName, ppOutput)
+    Win32cr::LibCBridge.call C.CreateXmlWriterOutputWithEncodingName(pOutputStream, pMalloc, pwszEncodingName, ppOutput), "xmllite.dll"
     {% end %}
   end
 

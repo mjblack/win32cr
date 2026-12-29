@@ -4,6 +4,7 @@ require "./../system/com.cr"
 require "./packaging/opc.cr"
 require "./../security.cr"
 require "./../security/cryptography.cr"
+require "./../libc_bridge.cr"
 
 module Win32cr::Storage::Xps
   extend self
@@ -5575,73 +5576,73 @@ module Win32cr::Storage::Xps
 
   def deviceCapabilitiesA(pDevice : Win32cr::Foundation::PSTR, pPort : Win32cr::Foundation::PSTR, fwCapability : Win32cr::Storage::Xps::PRINTER_DEVICE_CAPABILITIES, pOutput : Win32cr::Foundation::PSTR, pDevMode : Win32cr::Graphics::Gdi::DEVMODEA*) : Int32
     {% if !flag?(:docs) %}
-    C.DeviceCapabilitiesA(pDevice, pPort, fwCapability, pOutput, pDevMode)
+    Win32cr::LibCBridge.call C.DeviceCapabilitiesA(pDevice, pPort, fwCapability, pOutput, pDevMode), "winspool.drv"
     {% end %}
   end
 
   def deviceCapabilitiesW(pDevice : Win32cr::Foundation::PWSTR, pPort : Win32cr::Foundation::PWSTR, fwCapability : Win32cr::Storage::Xps::PRINTER_DEVICE_CAPABILITIES, pOutput : Win32cr::Foundation::PWSTR, pDevMode : Win32cr::Graphics::Gdi::DEVMODEW*) : Int32
     {% if !flag?(:docs) %}
-    C.DeviceCapabilitiesW(pDevice, pPort, fwCapability, pOutput, pDevMode)
+    Win32cr::LibCBridge.call C.DeviceCapabilitiesW(pDevice, pPort, fwCapability, pOutput, pDevMode), "winspool.drv"
     {% end %}
   end
 
   def escape(hdc : Win32cr::Graphics::Gdi::HDC, iEscape : Int32, cjIn : Int32, pvIn : Win32cr::Foundation::PSTR, pvOut : Void*) : Int32
     {% if !flag?(:docs) %}
-    C.Escape(hdc, iEscape, cjIn, pvIn, pvOut)
+    Win32cr::LibCBridge.call C.Escape(hdc, iEscape, cjIn, pvIn, pvOut), "gdi32.dll"
     {% end %}
   end
 
   def extEscape(hdc : Win32cr::Graphics::Gdi::HDC, iEscape : Int32, cjInput : Int32, lpInData : Win32cr::Foundation::PSTR, cjOutput : Int32, lpOutData : Win32cr::Foundation::PSTR) : Int32
     {% if !flag?(:docs) %}
-    C.ExtEscape(hdc, iEscape, cjInput, lpInData, cjOutput, lpOutData)
+    Win32cr::LibCBridge.call C.ExtEscape(hdc, iEscape, cjInput, lpInData, cjOutput, lpOutData), "gdi32.dll"
     {% end %}
   end
 
   def startDocA(hdc : Win32cr::Graphics::Gdi::HDC, lpdi : Win32cr::Storage::Xps::DOCINFOA*) : Int32
     {% if !flag?(:docs) %}
-    C.StartDocA(hdc, lpdi)
+    Win32cr::LibCBridge.call C.StartDocA(hdc, lpdi), "gdi32.dll"
     {% end %}
   end
 
   def startDocW(hdc : Win32cr::Graphics::Gdi::HDC, lpdi : Win32cr::Storage::Xps::DOCINFOW*) : Int32
     {% if !flag?(:docs) %}
-    C.StartDocW(hdc, lpdi)
+    Win32cr::LibCBridge.call C.StartDocW(hdc, lpdi), "gdi32.dll"
     {% end %}
   end
 
   def endDoc(hdc : Win32cr::Graphics::Gdi::HDC) : Int32
     {% if !flag?(:docs) %}
-    C.EndDoc(hdc)
+    Win32cr::LibCBridge.call C.EndDoc(hdc), "gdi32.dll"
     {% end %}
   end
 
   def startPage(hdc : Win32cr::Graphics::Gdi::HDC) : Int32
     {% if !flag?(:docs) %}
-    C.StartPage(hdc)
+    Win32cr::LibCBridge.call C.StartPage(hdc), "gdi32.dll"
     {% end %}
   end
 
   def endPage(hdc : Win32cr::Graphics::Gdi::HDC) : Int32
     {% if !flag?(:docs) %}
-    C.EndPage(hdc)
+    Win32cr::LibCBridge.call C.EndPage(hdc), "gdi32.dll"
     {% end %}
   end
 
   def abortDoc(hdc : Win32cr::Graphics::Gdi::HDC) : Int32
     {% if !flag?(:docs) %}
-    C.AbortDoc(hdc)
+    Win32cr::LibCBridge.call C.AbortDoc(hdc), "gdi32.dll"
     {% end %}
   end
 
   def setAbortProc(hdc : Win32cr::Graphics::Gdi::HDC, proc : Win32cr::Storage::Xps::ABORTPROC) : Int32
     {% if !flag?(:docs) %}
-    C.SetAbortProc(hdc, proc)
+    Win32cr::LibCBridge.call C.SetAbortProc(hdc, proc), "gdi32.dll"
     {% end %}
   end
 
   def printWindow(hwnd : Win32cr::Foundation::HWND, hdcBlt : Win32cr::Graphics::Gdi::HDC, nFlags : Win32cr::Storage::Xps::PRINT_WINDOW_FLAGS) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.PrintWindow(hwnd, hdcBlt, nFlags)
+    Win32cr::LibCBridge.call C.PrintWindow(hwnd, hdcBlt, nFlags), "user32.dll"
     {% end %}
   end
 

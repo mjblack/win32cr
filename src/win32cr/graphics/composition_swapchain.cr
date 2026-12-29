@@ -1,6 +1,7 @@
 require "./../system/com.cr"
 require "./../foundation.cr"
 require "./dxgi/common.cr"
+require "./../libc_bridge.cr"
 
 module Win32cr::Graphics::CompositionSwapchain
   extend self
@@ -577,7 +578,7 @@ module Win32cr::Graphics::CompositionSwapchain
 
   def createPresentationFactory(d3dDevice : Void*, riid : LibC::GUID*, presentationFactory : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.CreatePresentationFactory(d3dDevice, riid, presentationFactory)
+    Win32cr::LibCBridge.call C.CreatePresentationFactory(d3dDevice, riid, presentationFactory), "dcomp.dll"
     {% end %}
   end
 

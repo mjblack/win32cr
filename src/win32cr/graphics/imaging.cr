@@ -4473,55 +4473,55 @@ module Win32cr::Graphics::Imaging
 
   def wICConvertBitmapSource(dstFormat : LibC::GUID*, pISrc : Void*, ppIDst : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WICConvertBitmapSource(dstFormat, pISrc, ppIDst)
+    Win32cr::LibCBridge.call C.WICConvertBitmapSource(dstFormat, pISrc, ppIDst), "windowscodecs.dll"
     {% end %}
   end
 
   def wICCreateBitmapFromSection(width : UInt32, height : UInt32, pixelFormat : LibC::GUID*, hSection : Win32cr::Foundation::HANDLE, stride : UInt32, offset : UInt32, ppIBitmap : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WICCreateBitmapFromSection(width, height, pixelFormat, hSection, stride, offset, ppIBitmap)
+    Win32cr::LibCBridge.call C.WICCreateBitmapFromSection(width, height, pixelFormat, hSection, stride, offset, ppIBitmap), "windowscodecs.dll"
     {% end %}
   end
 
   def wICCreateBitmapFromSectionEx(width : UInt32, height : UInt32, pixelFormat : LibC::GUID*, hSection : Win32cr::Foundation::HANDLE, stride : UInt32, offset : UInt32, desiredAccessLevel : Win32cr::Graphics::Imaging::WICSectionAccessLevel, ppIBitmap : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WICCreateBitmapFromSectionEx(width, height, pixelFormat, hSection, stride, offset, desiredAccessLevel, ppIBitmap)
+    Win32cr::LibCBridge.call C.WICCreateBitmapFromSectionEx(width, height, pixelFormat, hSection, stride, offset, desiredAccessLevel, ppIBitmap), "windowscodecs.dll"
     {% end %}
   end
 
   def wICMapGuidToShortName(guid : LibC::GUID*, cchName : UInt32, wzName : Win32cr::Foundation::PWSTR, pcchActual : UInt32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WICMapGuidToShortName(guid, cchName, wzName, pcchActual)
+    Win32cr::LibCBridge.call C.WICMapGuidToShortName(guid, cchName, wzName, pcchActual), "windowscodecs.dll"
     {% end %}
   end
 
   def wICMapShortNameToGuid(wzName : Win32cr::Foundation::PWSTR, pguid : LibC::GUID*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WICMapShortNameToGuid(wzName, pguid)
+    Win32cr::LibCBridge.call C.WICMapShortNameToGuid(wzName, pguid), "windowscodecs.dll"
     {% end %}
   end
 
   def wICMapSchemaToName(guidMetadataFormat : LibC::GUID*, pwzSchema : Win32cr::Foundation::PWSTR, cchName : UInt32, wzName : Win32cr::Foundation::PWSTR, pcchActual : UInt32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WICMapSchemaToName(guidMetadataFormat, pwzSchema, cchName, wzName, pcchActual)
+    Win32cr::LibCBridge.call C.WICMapSchemaToName(guidMetadataFormat, pwzSchema, cchName, wzName, pcchActual), "windowscodecs.dll"
     {% end %}
   end
 
   def wICMatchMetadataContent(guidContainerFormat : LibC::GUID*, pguidVendor : LibC::GUID*, pIStream : Void*, pguidMetadataFormat : LibC::GUID*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WICMatchMetadataContent(guidContainerFormat, pguidVendor, pIStream, pguidMetadataFormat)
+    Win32cr::LibCBridge.call C.WICMatchMetadataContent(guidContainerFormat, pguidVendor, pIStream, pguidMetadataFormat), "windowscodecs.dll"
     {% end %}
   end
 
   def wICSerializeMetadataContent(guidContainerFormat : LibC::GUID*, pIWriter : Void*, dwPersistOptions : UInt32, pIStream : Void*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WICSerializeMetadataContent(guidContainerFormat, pIWriter, dwPersistOptions, pIStream)
+    Win32cr::LibCBridge.call C.WICSerializeMetadataContent(guidContainerFormat, pIWriter, dwPersistOptions, pIStream), "windowscodecs.dll"
     {% end %}
   end
 
   def wICGetMetadataContentSize(guidContainerFormat : LibC::GUID*, pIWriter : Void*, pcbSize : UInt64*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WICGetMetadataContentSize(guidContainerFormat, pIWriter, pcbSize)
+    Win32cr::LibCBridge.call C.WICGetMetadataContentSize(guidContainerFormat, pIWriter, pcbSize), "windowscodecs.dll"
     {% end %}
   end
 

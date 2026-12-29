@@ -1,3 +1,4 @@
+require "./../../libc_bridge.cr"
 
 module Win32cr::System::Memory::NonVolatile
   extend self
@@ -14,7 +15,7 @@ module Win32cr::System::Memory::NonVolatile
 {% if flag?(:x86_64) || flag?(:aarch64) %}
   def rtlGetNonVolatileToken(nv_buffer : Void*, size : LibC::UIntPtrT, nv_token : Void**) : UInt32
     {% if !flag?(:docs) %}
-    C.RtlGetNonVolatileToken(nv_buffer, size, nv_token)
+    Win32cr::LibCBridge.call C.RtlGetNonVolatileToken(nv_buffer, size, nv_token), "ntdll.dll"
     {% end %}
   end
 {% end %}
@@ -22,7 +23,7 @@ module Win32cr::System::Memory::NonVolatile
 {% if flag?(:x86_64) || flag?(:aarch64) %}
   def rtlFreeNonVolatileToken(nv_token : Void*) : UInt32
     {% if !flag?(:docs) %}
-    C.RtlFreeNonVolatileToken(nv_token)
+    Win32cr::LibCBridge.call C.RtlFreeNonVolatileToken(nv_token), "ntdll.dll"
     {% end %}
   end
 {% end %}
@@ -30,7 +31,7 @@ module Win32cr::System::Memory::NonVolatile
 {% if flag?(:x86_64) || flag?(:aarch64) %}
   def rtlFlushNonVolatileMemory(nv_token : Void*, nv_buffer : Void*, size : LibC::UIntPtrT, flags : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.RtlFlushNonVolatileMemory(nv_token, nv_buffer, size, flags)
+    Win32cr::LibCBridge.call C.RtlFlushNonVolatileMemory(nv_token, nv_buffer, size, flags), "ntdll.dll"
     {% end %}
   end
 {% end %}
@@ -38,7 +39,7 @@ module Win32cr::System::Memory::NonVolatile
 {% if flag?(:x86_64) || flag?(:aarch64) %}
   def rtlDrainNonVolatileFlush(nv_token : Void*) : UInt32
     {% if !flag?(:docs) %}
-    C.RtlDrainNonVolatileFlush(nv_token)
+    Win32cr::LibCBridge.call C.RtlDrainNonVolatileFlush(nv_token), "ntdll.dll"
     {% end %}
   end
 {% end %}
@@ -46,7 +47,7 @@ module Win32cr::System::Memory::NonVolatile
 {% if flag?(:x86_64) || flag?(:aarch64) %}
   def rtlWriteNonVolatileMemory(nv_token : Void*, nv_destination : Void*, source : Void*, size : LibC::UIntPtrT, flags : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.RtlWriteNonVolatileMemory(nv_token, nv_destination, source, size, flags)
+    Win32cr::LibCBridge.call C.RtlWriteNonVolatileMemory(nv_token, nv_destination, source, size, flags), "ntdll.dll"
     {% end %}
   end
 {% end %}
@@ -54,7 +55,7 @@ module Win32cr::System::Memory::NonVolatile
 {% if flag?(:x86_64) || flag?(:aarch64) %}
   def rtlFillNonVolatileMemory(nv_token : Void*, nv_destination : Void*, size : LibC::UIntPtrT, value : UInt8, flags : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.RtlFillNonVolatileMemory(nv_token, nv_destination, size, value, flags)
+    Win32cr::LibCBridge.call C.RtlFillNonVolatileMemory(nv_token, nv_destination, size, value, flags), "ntdll.dll"
     {% end %}
   end
 {% end %}
@@ -62,7 +63,7 @@ module Win32cr::System::Memory::NonVolatile
 {% if flag?(:x86_64) || flag?(:aarch64) %}
   def rtlFlushNonVolatileMemoryRanges(nv_token : Void*, nv_ranges : Win32cr::System::Memory::NonVolatile::NV_MEMORY_RANGE*, num_ranges : LibC::UIntPtrT, flags : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.RtlFlushNonVolatileMemoryRanges(nv_token, nv_ranges, num_ranges, flags)
+    Win32cr::LibCBridge.call C.RtlFlushNonVolatileMemoryRanges(nv_token, nv_ranges, num_ranges, flags), "ntdll.dll"
     {% end %}
   end
 {% end %}

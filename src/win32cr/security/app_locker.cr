@@ -1,6 +1,7 @@
 require "./../foundation.cr"
 require "./cryptography.cr"
 require "./../security.cr"
+require "./../libc_bridge.cr"
 
 module Win32cr::Security::AppLocker
   extend self
@@ -184,61 +185,61 @@ module Win32cr::Security::AppLocker
 
   def saferGetPolicyInformation(dwScopeId : UInt32, safer_policy_info_class : Win32cr::Security::AppLocker::SAFER_POLICY_INFO_CLASS, info_buffer_size : UInt32, info_buffer : Void*, info_buffer_ret_size : UInt32*, lpReserved : Void*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SaferGetPolicyInformation(dwScopeId, safer_policy_info_class, info_buffer_size, info_buffer, info_buffer_ret_size, lpReserved)
+    Win32cr::LibCBridge.call C.SaferGetPolicyInformation(dwScopeId, safer_policy_info_class, info_buffer_size, info_buffer, info_buffer_ret_size, lpReserved), "advapi32.dll"
     {% end %}
   end
 
   def saferSetPolicyInformation(dwScopeId : UInt32, safer_policy_info_class : Win32cr::Security::AppLocker::SAFER_POLICY_INFO_CLASS, info_buffer_size : UInt32, info_buffer : Void*, lpReserved : Void*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SaferSetPolicyInformation(dwScopeId, safer_policy_info_class, info_buffer_size, info_buffer, lpReserved)
+    Win32cr::LibCBridge.call C.SaferSetPolicyInformation(dwScopeId, safer_policy_info_class, info_buffer_size, info_buffer, lpReserved), "advapi32.dll"
     {% end %}
   end
 
   def saferCreateLevel(dwScopeId : UInt32, dwLevelId : UInt32, open_flags : UInt32, pLevelHandle : Win32cr::Security::SAFER_LEVEL_HANDLE*, lpReserved : Void*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SaferCreateLevel(dwScopeId, dwLevelId, open_flags, pLevelHandle, lpReserved)
+    Win32cr::LibCBridge.call C.SaferCreateLevel(dwScopeId, dwLevelId, open_flags, pLevelHandle, lpReserved), "advapi32.dll"
     {% end %}
   end
 
   def saferCloseLevel(hLevelHandle : Win32cr::Security::SAFER_LEVEL_HANDLE) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SaferCloseLevel(hLevelHandle)
+    Win32cr::LibCBridge.call C.SaferCloseLevel(hLevelHandle), "advapi32.dll"
     {% end %}
   end
 
   def saferIdentifyLevel(dwNumProperties : UInt32, pCodeProperties : Win32cr::Security::AppLocker::SAFER_CODE_PROPERTIES_V2*, pLevelHandle : Win32cr::Security::SAFER_LEVEL_HANDLE*, lpReserved : Void*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SaferIdentifyLevel(dwNumProperties, pCodeProperties, pLevelHandle, lpReserved)
+    Win32cr::LibCBridge.call C.SaferIdentifyLevel(dwNumProperties, pCodeProperties, pLevelHandle, lpReserved), "advapi32.dll"
     {% end %}
   end
 
   def saferComputeTokenFromLevel(level_handle : Win32cr::Security::SAFER_LEVEL_HANDLE, in_access_token : Win32cr::Foundation::HANDLE, out_access_token : Win32cr::Foundation::HANDLE*, dwFlags : Win32cr::Security::AppLocker::SAFER_COMPUTE_TOKEN_FROM_LEVEL_FLAGS, lpReserved : Void*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SaferComputeTokenFromLevel(level_handle, in_access_token, out_access_token, dwFlags, lpReserved)
+    Win32cr::LibCBridge.call C.SaferComputeTokenFromLevel(level_handle, in_access_token, out_access_token, dwFlags, lpReserved), "advapi32.dll"
     {% end %}
   end
 
   def saferGetLevelInformation(level_handle : Win32cr::Security::SAFER_LEVEL_HANDLE, dwInfoType : Win32cr::Security::AppLocker::SAFER_OBJECT_INFO_CLASS, lpQueryBuffer : Void*, dwInBufferSize : UInt32, lpdwOutBufferSize : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SaferGetLevelInformation(level_handle, dwInfoType, lpQueryBuffer, dwInBufferSize, lpdwOutBufferSize)
+    Win32cr::LibCBridge.call C.SaferGetLevelInformation(level_handle, dwInfoType, lpQueryBuffer, dwInBufferSize, lpdwOutBufferSize), "advapi32.dll"
     {% end %}
   end
 
   def saferSetLevelInformation(level_handle : Win32cr::Security::SAFER_LEVEL_HANDLE, dwInfoType : Win32cr::Security::AppLocker::SAFER_OBJECT_INFO_CLASS, lpQueryBuffer : Void*, dwInBufferSize : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SaferSetLevelInformation(level_handle, dwInfoType, lpQueryBuffer, dwInBufferSize)
+    Win32cr::LibCBridge.call C.SaferSetLevelInformation(level_handle, dwInfoType, lpQueryBuffer, dwInBufferSize), "advapi32.dll"
     {% end %}
   end
 
   def saferRecordEventLogEntry(hLevel : Win32cr::Security::SAFER_LEVEL_HANDLE, szTargetPath : Win32cr::Foundation::PWSTR, lpReserved : Void*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SaferRecordEventLogEntry(hLevel, szTargetPath, lpReserved)
+    Win32cr::LibCBridge.call C.SaferRecordEventLogEntry(hLevel, szTargetPath, lpReserved), "advapi32.dll"
     {% end %}
   end
 
   def saferiIsExecutableFileType(szFullPathname : Win32cr::Foundation::PWSTR, bFromShellExecute : Win32cr::Foundation::BOOLEAN) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SaferiIsExecutableFileType(szFullPathname, bFromShellExecute)
+    Win32cr::LibCBridge.call C.SaferiIsExecutableFileType(szFullPathname, bFromShellExecute), "advapi32.dll"
     {% end %}
   end
 

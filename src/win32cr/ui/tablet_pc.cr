@@ -4,6 +4,7 @@ require "./../system/variant.cr"
 require "./../graphics/gdi.cr"
 require "./../system/ole.cr"
 require "./controls.cr"
+require "./../libc_bridge.cr"
 
 module Win32cr::UI::TabletPC
   extend self
@@ -7336,229 +7337,240 @@ module Win32cr::UI::TabletPC
 
   def createRecognizer(pCLSID : LibC::GUID*, phrec : Win32cr::UI::TabletPC::HRECOGNIZER*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.CreateRecognizer(pCLSID, phrec)
+    Win32cr::LibCBridge.call C.CreateRecognizer(pCLSID, phrec), "inkobjcore.dll"
     {% end %}
   end
 
   def destroyRecognizer(hrec : Win32cr::UI::TabletPC::HRECOGNIZER) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.DestroyRecognizer(hrec)
+    Win32cr::LibCBridge.call C.DestroyRecognizer(hrec), "inkobjcore.dll"
     {% end %}
   end
 
   def getRecoAttributes(hrec : Win32cr::UI::TabletPC::HRECOGNIZER, pRecoAttrs : Win32cr::UI::TabletPC::RECO_ATTRS*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.GetRecoAttributes(hrec, pRecoAttrs)
+    Win32cr::LibCBridge.call C.GetRecoAttributes(hrec, pRecoAttrs), "inkobjcore.dll"
     {% end %}
   end
 
   def createContext(hrec : Win32cr::UI::TabletPC::HRECOGNIZER, phrc : Win32cr::UI::TabletPC::HRECOCONTEXT*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.CreateContext(hrec, phrc)
+    Win32cr::LibCBridge.call C.CreateContext(hrec, phrc), "inkobjcore.dll"
     {% end %}
   end
 
   def destroyContext(hrc : Win32cr::UI::TabletPC::HRECOCONTEXT) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.DestroyContext(hrc)
+    Win32cr::LibCBridge.call C.DestroyContext(hrc), "inkobjcore.dll"
     {% end %}
   end
 
   def getResultPropertyList(hrec : Win32cr::UI::TabletPC::HRECOGNIZER, pPropertyCount : UInt32*, pPropertyGuid : LibC::GUID*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.GetResultPropertyList(hrec, pPropertyCount, pPropertyGuid)
+    Win32cr::LibCBridge.call C.GetResultPropertyList(hrec, pPropertyCount, pPropertyGuid), "inkobjcore.dll"
     {% end %}
   end
 
+  # Loaded from `inkobjcore.dll` at runtime: there is no import library for it.
   def getPreferredPacketDescription(hrec : Win32cr::UI::TabletPC::HRECOGNIZER, pPacketDescription : Win32cr::UI::TabletPC::PACKET_DESCRIPTION*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.GetPreferredPacketDescription(hrec, pPacketDescription)
+    Win32cr::LibCBridge.call C.GetPreferredPacketDescription(hrec, pPacketDescription), "inkobjcore.dll", link: false
     {% end %}
   end
 
   def getUnicodeRanges(hrec : Win32cr::UI::TabletPC::HRECOGNIZER, pcRanges : UInt32*, pcr : Win32cr::UI::TabletPC::CHARACTER_RANGE*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.GetUnicodeRanges(hrec, pcRanges, pcr)
+    Win32cr::LibCBridge.call C.GetUnicodeRanges(hrec, pcRanges, pcr), "inkobjcore.dll"
     {% end %}
   end
 
   def addStroke(hrc : Win32cr::UI::TabletPC::HRECOCONTEXT, pPacketDesc : Win32cr::UI::TabletPC::PACKET_DESCRIPTION*, cbPacket : UInt32, pPacket : UInt8*, pXForm : Win32cr::Graphics::Gdi::XFORM*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.AddStroke(hrc, pPacketDesc, cbPacket, pPacket, pXForm)
+    Win32cr::LibCBridge.call C.AddStroke(hrc, pPacketDesc, cbPacket, pPacket, pXForm), "inkobjcore.dll"
     {% end %}
   end
 
   def getBestResultString(hrc : Win32cr::UI::TabletPC::HRECOCONTEXT, pcSize : UInt32*, pwcBestResult : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.GetBestResultString(hrc, pcSize, pwcBestResult)
+    Win32cr::LibCBridge.call C.GetBestResultString(hrc, pcSize, pwcBestResult), "inkobjcore.dll"
     {% end %}
   end
 
+  # Loaded from `inkobjcore.dll` at runtime: there is no import library for it.
   def destroyAlternate(hrcalt : Win32cr::UI::TabletPC::HRECOALT) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.DestroyAlternate(hrcalt)
+    Win32cr::LibCBridge.call C.DestroyAlternate(hrcalt), "inkobjcore.dll", link: false
     {% end %}
   end
 
   def setGuide(hrc : Win32cr::UI::TabletPC::HRECOCONTEXT, pGuide : Win32cr::UI::TabletPC::RECO_GUIDE*, iIndex : UInt32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.SetGuide(hrc, pGuide, iIndex)
+    Win32cr::LibCBridge.call C.SetGuide(hrc, pGuide, iIndex), "inkobjcore.dll"
     {% end %}
   end
 
+  # Loaded from `inkobjcore.dll` at runtime: there is no import library for it.
   def getGuide(hrc : Win32cr::UI::TabletPC::HRECOCONTEXT, pGuide : Win32cr::UI::TabletPC::RECO_GUIDE*, piIndex : UInt32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.GetGuide(hrc, pGuide, piIndex)
+    Win32cr::LibCBridge.call C.GetGuide(hrc, pGuide, piIndex), "inkobjcore.dll", link: false
     {% end %}
   end
 
   def adviseInkChange(hrc : Win32cr::UI::TabletPC::HRECOCONTEXT, bNewStroke : Win32cr::Foundation::BOOL) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.AdviseInkChange(hrc, bNewStroke)
+    Win32cr::LibCBridge.call C.AdviseInkChange(hrc, bNewStroke), "inkobjcore.dll"
     {% end %}
   end
 
+  # Loaded from `inkobjcore.dll` at runtime: there is no import library for it.
   def setCACMode(hrc : Win32cr::UI::TabletPC::HRECOCONTEXT, iMode : Int32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.SetCACMode(hrc, iMode)
+    Win32cr::LibCBridge.call C.SetCACMode(hrc, iMode), "inkobjcore.dll", link: false
     {% end %}
   end
 
   def endInkInput(hrc : Win32cr::UI::TabletPC::HRECOCONTEXT) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.EndInkInput(hrc)
+    Win32cr::LibCBridge.call C.EndInkInput(hrc), "inkobjcore.dll"
     {% end %}
   end
 
+  # Loaded from `inkobjcore.dll` at runtime: there is no import library for it.
   def cloneContext(hrc : Win32cr::UI::TabletPC::HRECOCONTEXT, pCloneHrc : Win32cr::UI::TabletPC::HRECOCONTEXT*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.CloneContext(hrc, pCloneHrc)
+    Win32cr::LibCBridge.call C.CloneContext(hrc, pCloneHrc), "inkobjcore.dll", link: false
     {% end %}
   end
 
+  # Loaded from `inkobjcore.dll` at runtime: there is no import library for it.
   def resetContext(hrc : Win32cr::UI::TabletPC::HRECOCONTEXT) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.ResetContext(hrc)
+    Win32cr::LibCBridge.call C.ResetContext(hrc), "inkobjcore.dll", link: false
     {% end %}
   end
 
   def process(hrc : Win32cr::UI::TabletPC::HRECOCONTEXT, pbPartialProcessing : Win32cr::Foundation::BOOL*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.Process(hrc, pbPartialProcessing)
+    Win32cr::LibCBridge.call C.Process(hrc, pbPartialProcessing), "inkobjcore.dll"
     {% end %}
   end
 
   def setFactoid(hrc : Win32cr::UI::TabletPC::HRECOCONTEXT, cwcFactoid : UInt32, pwcFactoid : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.SetFactoid(hrc, cwcFactoid, pwcFactoid)
+    Win32cr::LibCBridge.call C.SetFactoid(hrc, cwcFactoid, pwcFactoid), "inkobjcore.dll"
     {% end %}
   end
 
   def setFlags(hrc : Win32cr::UI::TabletPC::HRECOCONTEXT, dwFlags : UInt32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.SetFlags(hrc, dwFlags)
+    Win32cr::LibCBridge.call C.SetFlags(hrc, dwFlags), "inkobjcore.dll"
     {% end %}
   end
 
   def getLatticePtr(hrc : Win32cr::UI::TabletPC::HRECOCONTEXT, ppLattice : Win32cr::UI::TabletPC::RECO_LATTICE**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.GetLatticePtr(hrc, ppLattice)
+    Win32cr::LibCBridge.call C.GetLatticePtr(hrc, ppLattice), "inkobjcore.dll"
     {% end %}
   end
 
   def setTextContext(hrc : Win32cr::UI::TabletPC::HRECOCONTEXT, cwcBefore : UInt32, pwcBefore : Win32cr::Foundation::PWSTR, cwcAfter : UInt32, pwcAfter : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.SetTextContext(hrc, cwcBefore, pwcBefore, cwcAfter, pwcAfter)
+    Win32cr::LibCBridge.call C.SetTextContext(hrc, cwcBefore, pwcBefore, cwcAfter, pwcAfter), "inkobjcore.dll"
     {% end %}
   end
 
+  # Loaded from `inkobjcore.dll` at runtime: there is no import library for it.
   def getEnabledUnicodeRanges(hrc : Win32cr::UI::TabletPC::HRECOCONTEXT, pcRanges : UInt32*, pcr : Win32cr::UI::TabletPC::CHARACTER_RANGE*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.GetEnabledUnicodeRanges(hrc, pcRanges, pcr)
+    Win32cr::LibCBridge.call C.GetEnabledUnicodeRanges(hrc, pcRanges, pcr), "inkobjcore.dll", link: false
     {% end %}
   end
 
   def setEnabledUnicodeRanges(hrc : Win32cr::UI::TabletPC::HRECOCONTEXT, cRanges : UInt32, pcr : Win32cr::UI::TabletPC::CHARACTER_RANGE*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.SetEnabledUnicodeRanges(hrc, cRanges, pcr)
+    Win32cr::LibCBridge.call C.SetEnabledUnicodeRanges(hrc, cRanges, pcr), "inkobjcore.dll"
     {% end %}
   end
 
+  # Loaded from `inkobjcore.dll` at runtime: there is no import library for it.
   def getContextPropertyList(hrc : Win32cr::UI::TabletPC::HRECOCONTEXT, pcProperties : UInt32*, pPropertyGUIDS : LibC::GUID*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.GetContextPropertyList(hrc, pcProperties, pPropertyGUIDS)
+    Win32cr::LibCBridge.call C.GetContextPropertyList(hrc, pcProperties, pPropertyGUIDS), "inkobjcore.dll", link: false
     {% end %}
   end
 
+  # Loaded from `inkobjcore.dll` at runtime: there is no import library for it.
   def getContextPropertyValue(hrc : Win32cr::UI::TabletPC::HRECOCONTEXT, pGuid : LibC::GUID*, pcbSize : UInt32*, pProperty : UInt8*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.GetContextPropertyValue(hrc, pGuid, pcbSize, pProperty)
+    Win32cr::LibCBridge.call C.GetContextPropertyValue(hrc, pGuid, pcbSize, pProperty), "inkobjcore.dll", link: false
     {% end %}
   end
 
+  # Loaded from `inkobjcore.dll` at runtime: there is no import library for it.
   def setContextPropertyValue(hrc : Win32cr::UI::TabletPC::HRECOCONTEXT, pGuid : LibC::GUID*, cbSize : UInt32, pProperty : UInt8*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.SetContextPropertyValue(hrc, pGuid, cbSize, pProperty)
+    Win32cr::LibCBridge.call C.SetContextPropertyValue(hrc, pGuid, cbSize, pProperty), "inkobjcore.dll", link: false
     {% end %}
   end
 
   def isStringSupported(hrc : Win32cr::UI::TabletPC::HRECOCONTEXT, wcString : UInt32, pwcString : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.IsStringSupported(hrc, wcString, pwcString)
+    Win32cr::LibCBridge.call C.IsStringSupported(hrc, wcString, pwcString), "inkobjcore.dll"
     {% end %}
   end
 
   def setWordList(hrc : Win32cr::UI::TabletPC::HRECOCONTEXT, hwl : Win32cr::UI::TabletPC::HRECOWORDLIST) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.SetWordList(hrc, hwl)
+    Win32cr::LibCBridge.call C.SetWordList(hrc, hwl), "inkobjcore.dll"
     {% end %}
   end
 
+  # Loaded from `inkobjcore.dll` at runtime: there is no import library for it.
   def getContextPreferenceFlags(hrc : Win32cr::UI::TabletPC::HRECOCONTEXT, pdwContextPreferenceFlags : UInt32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.GetContextPreferenceFlags(hrc, pdwContextPreferenceFlags)
+    Win32cr::LibCBridge.call C.GetContextPreferenceFlags(hrc, pdwContextPreferenceFlags), "inkobjcore.dll", link: false
     {% end %}
   end
 
   def getRightSeparator(hrc : Win32cr::UI::TabletPC::HRECOCONTEXT, pcSize : UInt32*, pwcRightSeparator : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.GetRightSeparator(hrc, pcSize, pwcRightSeparator)
+    Win32cr::LibCBridge.call C.GetRightSeparator(hrc, pcSize, pwcRightSeparator), "inkobjcore.dll"
     {% end %}
   end
 
   def getLeftSeparator(hrc : Win32cr::UI::TabletPC::HRECOCONTEXT, pcSize : UInt32*, pwcLeftSeparator : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.GetLeftSeparator(hrc, pcSize, pwcLeftSeparator)
+    Win32cr::LibCBridge.call C.GetLeftSeparator(hrc, pcSize, pwcLeftSeparator), "inkobjcore.dll"
     {% end %}
   end
 
   def destroyWordList(hwl : Win32cr::UI::TabletPC::HRECOWORDLIST) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.DestroyWordList(hwl)
+    Win32cr::LibCBridge.call C.DestroyWordList(hwl), "inkobjcore.dll"
     {% end %}
   end
 
   def addWordsToWordList(hwl : Win32cr::UI::TabletPC::HRECOWORDLIST, pwcWords : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.AddWordsToWordList(hwl, pwcWords)
+    Win32cr::LibCBridge.call C.AddWordsToWordList(hwl, pwcWords), "inkobjcore.dll"
     {% end %}
   end
 
   def makeWordList(hrec : Win32cr::UI::TabletPC::HRECOGNIZER, pBuffer : Win32cr::Foundation::PWSTR, phwl : Win32cr::UI::TabletPC::HRECOWORDLIST*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.MakeWordList(hrec, pBuffer, phwl)
+    Win32cr::LibCBridge.call C.MakeWordList(hrec, pBuffer, phwl), "inkobjcore.dll"
     {% end %}
   end
 
   def getAllRecognizers(recognizerClsids : LibC::GUID**, count : UInt32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.GetAllRecognizers(recognizerClsids, count)
+    Win32cr::LibCBridge.call C.GetAllRecognizers(recognizerClsids, count), "inkobjcore.dll"
     {% end %}
   end
 
   def loadCachedAttributes(clsid : LibC::GUID, pRecoAttributes : Win32cr::UI::TabletPC::RECO_ATTRS*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.LoadCachedAttributes(clsid, pRecoAttributes)
+    Win32cr::LibCBridge.call C.LoadCachedAttributes(clsid, pRecoAttributes), "inkobjcore.dll"
     {% end %}
   end
 
@@ -7583,8 +7595,7 @@ module Win32cr::UI::TabletPC
     # :nodoc:
     fun GetResultPropertyList(hrec : Win32cr::UI::TabletPC::HRECOGNIZER, pPropertyCount : UInt32*, pPropertyGuid : LibC::GUID*) : Win32cr::Foundation::HRESULT
 
-    # :nodoc:
-    fun GetPreferredPacketDescription(hrec : Win32cr::UI::TabletPC::HRECOGNIZER, pPacketDescription : Win32cr::UI::TabletPC::PACKET_DESCRIPTION*) : Win32cr::Foundation::HRESULT
+    # GetPreferredPacketDescription is loaded from inkobjcore.dll at runtime; there is no import library for it.
 
     # :nodoc:
     fun GetUnicodeRanges(hrec : Win32cr::UI::TabletPC::HRECOGNIZER, pcRanges : UInt32*, pcr : Win32cr::UI::TabletPC::CHARACTER_RANGE*) : Win32cr::Foundation::HRESULT
@@ -7595,29 +7606,24 @@ module Win32cr::UI::TabletPC
     # :nodoc:
     fun GetBestResultString(hrc : Win32cr::UI::TabletPC::HRECOCONTEXT, pcSize : UInt32*, pwcBestResult : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::HRESULT
 
-    # :nodoc:
-    fun DestroyAlternate(hrcalt : Win32cr::UI::TabletPC::HRECOALT) : Win32cr::Foundation::HRESULT
+    # DestroyAlternate is loaded from inkobjcore.dll at runtime; there is no import library for it.
 
     # :nodoc:
     fun SetGuide(hrc : Win32cr::UI::TabletPC::HRECOCONTEXT, pGuide : Win32cr::UI::TabletPC::RECO_GUIDE*, iIndex : UInt32) : Win32cr::Foundation::HRESULT
 
-    # :nodoc:
-    fun GetGuide(hrc : Win32cr::UI::TabletPC::HRECOCONTEXT, pGuide : Win32cr::UI::TabletPC::RECO_GUIDE*, piIndex : UInt32*) : Win32cr::Foundation::HRESULT
+    # GetGuide is loaded from inkobjcore.dll at runtime; there is no import library for it.
 
     # :nodoc:
     fun AdviseInkChange(hrc : Win32cr::UI::TabletPC::HRECOCONTEXT, bNewStroke : Win32cr::Foundation::BOOL) : Win32cr::Foundation::HRESULT
 
-    # :nodoc:
-    fun SetCACMode(hrc : Win32cr::UI::TabletPC::HRECOCONTEXT, iMode : Int32) : Win32cr::Foundation::HRESULT
+    # SetCACMode is loaded from inkobjcore.dll at runtime; there is no import library for it.
 
     # :nodoc:
     fun EndInkInput(hrc : Win32cr::UI::TabletPC::HRECOCONTEXT) : Win32cr::Foundation::HRESULT
 
-    # :nodoc:
-    fun CloneContext(hrc : Win32cr::UI::TabletPC::HRECOCONTEXT, pCloneHrc : Win32cr::UI::TabletPC::HRECOCONTEXT*) : Win32cr::Foundation::HRESULT
+    # CloneContext is loaded from inkobjcore.dll at runtime; there is no import library for it.
 
-    # :nodoc:
-    fun ResetContext(hrc : Win32cr::UI::TabletPC::HRECOCONTEXT) : Win32cr::Foundation::HRESULT
+    # ResetContext is loaded from inkobjcore.dll at runtime; there is no import library for it.
 
     # :nodoc:
     fun Process(hrc : Win32cr::UI::TabletPC::HRECOCONTEXT, pbPartialProcessing : Win32cr::Foundation::BOOL*) : Win32cr::Foundation::HRESULT
@@ -7634,20 +7640,16 @@ module Win32cr::UI::TabletPC
     # :nodoc:
     fun SetTextContext(hrc : Win32cr::UI::TabletPC::HRECOCONTEXT, cwcBefore : UInt32, pwcBefore : Win32cr::Foundation::PWSTR, cwcAfter : UInt32, pwcAfter : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::HRESULT
 
-    # :nodoc:
-    fun GetEnabledUnicodeRanges(hrc : Win32cr::UI::TabletPC::HRECOCONTEXT, pcRanges : UInt32*, pcr : Win32cr::UI::TabletPC::CHARACTER_RANGE*) : Win32cr::Foundation::HRESULT
+    # GetEnabledUnicodeRanges is loaded from inkobjcore.dll at runtime; there is no import library for it.
 
     # :nodoc:
     fun SetEnabledUnicodeRanges(hrc : Win32cr::UI::TabletPC::HRECOCONTEXT, cRanges : UInt32, pcr : Win32cr::UI::TabletPC::CHARACTER_RANGE*) : Win32cr::Foundation::HRESULT
 
-    # :nodoc:
-    fun GetContextPropertyList(hrc : Win32cr::UI::TabletPC::HRECOCONTEXT, pcProperties : UInt32*, pPropertyGUIDS : LibC::GUID*) : Win32cr::Foundation::HRESULT
+    # GetContextPropertyList is loaded from inkobjcore.dll at runtime; there is no import library for it.
 
-    # :nodoc:
-    fun GetContextPropertyValue(hrc : Win32cr::UI::TabletPC::HRECOCONTEXT, pGuid : LibC::GUID*, pcbSize : UInt32*, pProperty : UInt8*) : Win32cr::Foundation::HRESULT
+    # GetContextPropertyValue is loaded from inkobjcore.dll at runtime; there is no import library for it.
 
-    # :nodoc:
-    fun SetContextPropertyValue(hrc : Win32cr::UI::TabletPC::HRECOCONTEXT, pGuid : LibC::GUID*, cbSize : UInt32, pProperty : UInt8*) : Win32cr::Foundation::HRESULT
+    # SetContextPropertyValue is loaded from inkobjcore.dll at runtime; there is no import library for it.
 
     # :nodoc:
     fun IsStringSupported(hrc : Win32cr::UI::TabletPC::HRECOCONTEXT, wcString : UInt32, pwcString : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::HRESULT
@@ -7655,8 +7657,7 @@ module Win32cr::UI::TabletPC
     # :nodoc:
     fun SetWordList(hrc : Win32cr::UI::TabletPC::HRECOCONTEXT, hwl : Win32cr::UI::TabletPC::HRECOWORDLIST) : Win32cr::Foundation::HRESULT
 
-    # :nodoc:
-    fun GetContextPreferenceFlags(hrc : Win32cr::UI::TabletPC::HRECOCONTEXT, pdwContextPreferenceFlags : UInt32*) : Win32cr::Foundation::HRESULT
+    # GetContextPreferenceFlags is loaded from inkobjcore.dll at runtime; there is no import library for it.
 
     # :nodoc:
     fun GetRightSeparator(hrc : Win32cr::UI::TabletPC::HRECOCONTEXT, pcSize : UInt32*, pwcRightSeparator : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::HRESULT

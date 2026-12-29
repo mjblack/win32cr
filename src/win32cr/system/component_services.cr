@@ -3,6 +3,7 @@ require "./../foundation.cr"
 require "./variant.cr"
 require "./distributed_transaction_coordinator.cr"
 require "./../security.cr"
+require "./../libc_bridge.cr"
 
 module Win32cr::System::ComponentServices
   extend self
@@ -6789,55 +6790,55 @@ module Win32cr::System::ComponentServices
 
   def coGetDefaultContext(aptType : Win32cr::System::Com::APTTYPE, riid : LibC::GUID*, ppv : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.CoGetDefaultContext(aptType, riid, ppv)
+    Win32cr::LibCBridge.call C.CoGetDefaultContext(aptType, riid, ppv), "ole32.dll"
     {% end %}
   end
 
   def coCreateActivity(pIUnknown : Void*, riid : LibC::GUID*, ppObj : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.CoCreateActivity(pIUnknown, riid, ppObj)
+    Win32cr::LibCBridge.call C.CoCreateActivity(pIUnknown, riid, ppObj), "comsvcs.dll"
     {% end %}
   end
 
   def coEnterServiceDomain(pConfigObject : Void*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.CoEnterServiceDomain(pConfigObject)
+    Win32cr::LibCBridge.call C.CoEnterServiceDomain(pConfigObject), "comsvcs.dll"
     {% end %}
   end
 
   def coLeaveServiceDomain(pUnkStatus : Void*) : Void
     {% if !flag?(:docs) %}
-    C.CoLeaveServiceDomain(pUnkStatus)
+    Win32cr::LibCBridge.call C.CoLeaveServiceDomain(pUnkStatus), "comsvcs.dll"
     {% end %}
   end
 
   def getManagedExtensions(dwExts : UInt32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.GetManagedExtensions(dwExts)
+    Win32cr::LibCBridge.call C.GetManagedExtensions(dwExts), "comsvcs.dll"
     {% end %}
   end
 
   def safeRef(rid : LibC::GUID*, pUnk : Void*) : Void*
     {% if !flag?(:docs) %}
-    C.SafeRef(rid, pUnk)
+    Win32cr::LibCBridge.call C.SafeRef(rid, pUnk), "comsvcs.dll"
     {% end %}
   end
 
   def recycleSurrogate(lReasonCode : Int32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.RecycleSurrogate(lReasonCode)
+    Win32cr::LibCBridge.call C.RecycleSurrogate(lReasonCode), "comsvcs.dll"
     {% end %}
   end
 
   def mTSCreateActivity(riid : LibC::GUID*, ppobj : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.MTSCreateActivity(riid, ppobj)
+    Win32cr::LibCBridge.call C.MTSCreateActivity(riid, ppobj), "comsvcs.dll"
     {% end %}
   end
 
   def getDispenserManager(param0 : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.GetDispenserManager(param0)
+    Win32cr::LibCBridge.call C.GetDispenserManager(param0), "mtxdm.dll"
     {% end %}
   end
 

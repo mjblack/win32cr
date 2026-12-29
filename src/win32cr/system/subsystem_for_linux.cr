@@ -1,4 +1,5 @@
 require "./../foundation.cr"
+require "./../libc_bridge.cr"
 
 module Win32cr::System::SubsystemForLinux
   extend self
@@ -11,70 +12,70 @@ module Win32cr::System::SubsystemForLinux
     WSL_DISTRIBUTION_FLAGS_ENABLE_DRIVE_MOUNTING = 4_i32
   end
 
+  # Loaded from `api-ms-win-wsl-api-l1-1-0.dll` at runtime: there is no import library for it.
   def wslIsDistributionRegistered(distributionName : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.WslIsDistributionRegistered(distributionName)
+    Win32cr::LibCBridge.call C.WslIsDistributionRegistered(distributionName), "api-ms-win-wsl-api-l1-1-0.dll", link: false
     {% end %}
   end
 
+  # Loaded from `api-ms-win-wsl-api-l1-1-0.dll` at runtime: there is no import library for it.
   def wslRegisterDistribution(distributionName : Win32cr::Foundation::PWSTR, tarGzFilename : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WslRegisterDistribution(distributionName, tarGzFilename)
+    Win32cr::LibCBridge.call C.WslRegisterDistribution(distributionName, tarGzFilename), "api-ms-win-wsl-api-l1-1-0.dll", link: false
     {% end %}
   end
 
+  # Loaded from `api-ms-win-wsl-api-l1-1-0.dll` at runtime: there is no import library for it.
   def wslUnregisterDistribution(distributionName : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WslUnregisterDistribution(distributionName)
+    Win32cr::LibCBridge.call C.WslUnregisterDistribution(distributionName), "api-ms-win-wsl-api-l1-1-0.dll", link: false
     {% end %}
   end
 
+  # Loaded from `api-ms-win-wsl-api-l1-1-0.dll` at runtime: there is no import library for it.
   def wslConfigureDistribution(distributionName : Win32cr::Foundation::PWSTR, defaultUID : UInt32, wslDistributionFlags : Win32cr::System::SubsystemForLinux::WSL_DISTRIBUTION_FLAGS) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WslConfigureDistribution(distributionName, defaultUID, wslDistributionFlags)
+    Win32cr::LibCBridge.call C.WslConfigureDistribution(distributionName, defaultUID, wslDistributionFlags), "api-ms-win-wsl-api-l1-1-0.dll", link: false
     {% end %}
   end
 
+  # Loaded from `api-ms-win-wsl-api-l1-1-0.dll` at runtime: there is no import library for it.
   def wslGetDistributionConfiguration(distributionName : Win32cr::Foundation::PWSTR, distributionVersion : UInt32*, defaultUID : UInt32*, wslDistributionFlags : Win32cr::System::SubsystemForLinux::WSL_DISTRIBUTION_FLAGS*, defaultEnvironmentVariables : Win32cr::Foundation::PSTR**, defaultEnvironmentVariableCount : UInt32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WslGetDistributionConfiguration(distributionName, distributionVersion, defaultUID, wslDistributionFlags, defaultEnvironmentVariables, defaultEnvironmentVariableCount)
+    Win32cr::LibCBridge.call C.WslGetDistributionConfiguration(distributionName, distributionVersion, defaultUID, wslDistributionFlags, defaultEnvironmentVariables, defaultEnvironmentVariableCount), "api-ms-win-wsl-api-l1-1-0.dll", link: false
     {% end %}
   end
 
+  # Loaded from `api-ms-win-wsl-api-l1-1-0.dll` at runtime: there is no import library for it.
   def wslLaunchInteractive(distributionName : Win32cr::Foundation::PWSTR, command : Win32cr::Foundation::PWSTR, useCurrentWorkingDirectory : Win32cr::Foundation::BOOL, exitCode : UInt32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WslLaunchInteractive(distributionName, command, useCurrentWorkingDirectory, exitCode)
+    Win32cr::LibCBridge.call C.WslLaunchInteractive(distributionName, command, useCurrentWorkingDirectory, exitCode), "api-ms-win-wsl-api-l1-1-0.dll", link: false
     {% end %}
   end
 
+  # Loaded from `api-ms-win-wsl-api-l1-1-0.dll` at runtime: there is no import library for it.
   def wslLaunch(distributionName : Win32cr::Foundation::PWSTR, command : Win32cr::Foundation::PWSTR, useCurrentWorkingDirectory : Win32cr::Foundation::BOOL, stdIn : Win32cr::Foundation::HANDLE, stdOut : Win32cr::Foundation::HANDLE, stdErr : Win32cr::Foundation::HANDLE, process : Win32cr::Foundation::HANDLE*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WslLaunch(distributionName, command, useCurrentWorkingDirectory, stdIn, stdOut, stdErr, process)
+    Win32cr::LibCBridge.call C.WslLaunch(distributionName, command, useCurrentWorkingDirectory, stdIn, stdOut, stdErr, process), "api-ms-win-wsl-api-l1-1-0.dll", link: false
     {% end %}
   end
 
   {% if !flag?(:docs) %}
   lib C
-    # :nodoc:
-    fun WslIsDistributionRegistered(distributionName : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::BOOL
+    # WslIsDistributionRegistered is loaded from api-ms-win-wsl-api-l1-1-0.dll at runtime; there is no import library for it.
 
-    # :nodoc:
-    fun WslRegisterDistribution(distributionName : Win32cr::Foundation::PWSTR, tarGzFilename : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::HRESULT
+    # WslRegisterDistribution is loaded from api-ms-win-wsl-api-l1-1-0.dll at runtime; there is no import library for it.
 
-    # :nodoc:
-    fun WslUnregisterDistribution(distributionName : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::HRESULT
+    # WslUnregisterDistribution is loaded from api-ms-win-wsl-api-l1-1-0.dll at runtime; there is no import library for it.
 
-    # :nodoc:
-    fun WslConfigureDistribution(distributionName : Win32cr::Foundation::PWSTR, defaultUID : UInt32, wslDistributionFlags : Win32cr::System::SubsystemForLinux::WSL_DISTRIBUTION_FLAGS) : Win32cr::Foundation::HRESULT
+    # WslConfigureDistribution is loaded from api-ms-win-wsl-api-l1-1-0.dll at runtime; there is no import library for it.
 
-    # :nodoc:
-    fun WslGetDistributionConfiguration(distributionName : Win32cr::Foundation::PWSTR, distributionVersion : UInt32*, defaultUID : UInt32*, wslDistributionFlags : Win32cr::System::SubsystemForLinux::WSL_DISTRIBUTION_FLAGS*, defaultEnvironmentVariables : Win32cr::Foundation::PSTR**, defaultEnvironmentVariableCount : UInt32*) : Win32cr::Foundation::HRESULT
+    # WslGetDistributionConfiguration is loaded from api-ms-win-wsl-api-l1-1-0.dll at runtime; there is no import library for it.
 
-    # :nodoc:
-    fun WslLaunchInteractive(distributionName : Win32cr::Foundation::PWSTR, command : Win32cr::Foundation::PWSTR, useCurrentWorkingDirectory : Win32cr::Foundation::BOOL, exitCode : UInt32*) : Win32cr::Foundation::HRESULT
+    # WslLaunchInteractive is loaded from api-ms-win-wsl-api-l1-1-0.dll at runtime; there is no import library for it.
 
-    # :nodoc:
-    fun WslLaunch(distributionName : Win32cr::Foundation::PWSTR, command : Win32cr::Foundation::PWSTR, useCurrentWorkingDirectory : Win32cr::Foundation::BOOL, stdIn : Win32cr::Foundation::HANDLE, stdOut : Win32cr::Foundation::HANDLE, stdErr : Win32cr::Foundation::HANDLE, process : Win32cr::Foundation::HANDLE*) : Win32cr::Foundation::HRESULT
+    # WslLaunch is loaded from api-ms-win-wsl-api-l1-1-0.dll at runtime; there is no import library for it.
 
   end
   {% end %}

@@ -100,92 +100,92 @@ module Win32cr::System::TpmBaseServices
 
   def tbsiContextCreate(pContextParams : Win32cr::System::TpmBaseServices::TBS_CONTEXT_PARAMS*, phContext : Void**) : UInt32
     {% if !flag?(:docs) %}
-    C.Tbsi_Context_Create(pContextParams, phContext)
+    Win32cr::LibCBridge.call C.Tbsi_Context_Create(pContextParams, phContext), "tbs.dll"
     {% end %}
   end
 
   def tbsiTpmVendorMaintenanceMode(pContextParams : Win32cr::System::TpmBaseServices::TBS_CONTEXT_PARAMS*, phContext : Void**) : UInt32
     {% if !flag?(:docs) %}
-    C.Tbsi_Tpm_Vendor_Maintenance_Mode(pContextParams, phContext)
+    Win32cr::LibCBridge.call C.Tbsi_Tpm_Vendor_Maintenance_Mode(pContextParams, phContext), "tbs.dll"
     {% end %}
   end
 
   def tbsipContextClose(hContext : Void*) : UInt32
     {% if !flag?(:docs) %}
-    C.Tbsip_Context_Close(hContext)
+    Win32cr::LibCBridge.call C.Tbsip_Context_Close(hContext), "tbs.dll"
     {% end %}
   end
 
   def tbsipSubmitCommand(hContext : Void*, locality : Win32cr::System::TpmBaseServices::TBS_COMMAND_LOCALITY, priority : Win32cr::System::TpmBaseServices::TBS_COMMAND_PRIORITY, pabCommand : UInt8*, cbCommand : UInt32, pabResult : UInt8*, pcbResult : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.Tbsip_Submit_Command(hContext, locality, priority, pabCommand, cbCommand, pabResult, pcbResult)
+    Win32cr::LibCBridge.call C.Tbsip_Submit_Command(hContext, locality, priority, pabCommand, cbCommand, pabResult, pcbResult), "tbs.dll"
     {% end %}
   end
 
   def tbsipCancelCommands(hContext : Void*) : UInt32
     {% if !flag?(:docs) %}
-    C.Tbsip_Cancel_Commands(hContext)
+    Win32cr::LibCBridge.call C.Tbsip_Cancel_Commands(hContext), "tbs.dll"
     {% end %}
   end
 
   def tbsiPhysicalPresenceCommand(hContext : Void*, pabInput : UInt8*, cbInput : UInt32, pabOutput : UInt8*, pcbOutput : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.Tbsi_Physical_Presence_Command(hContext, pabInput, cbInput, pabOutput, pcbOutput)
+    Win32cr::LibCBridge.call C.Tbsi_Physical_Presence_Command(hContext, pabInput, cbInput, pabOutput, pcbOutput), "tbs.dll"
     {% end %}
   end
 
   def tbsiGetTCGLog(hContext : Void*, pOutputBuf : UInt8*, pOutputBufLen : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.Tbsi_Get_TCG_Log(hContext, pOutputBuf, pOutputBufLen)
+    Win32cr::LibCBridge.call C.Tbsi_Get_TCG_Log(hContext, pOutputBuf, pOutputBufLen), "tbs.dll"
     {% end %}
   end
 
   def tbsiGetDeviceInfo(size : UInt32, info : Void*) : UInt32
     {% if !flag?(:docs) %}
-    C.Tbsi_GetDeviceInfo(size, info)
+    Win32cr::LibCBridge.call C.Tbsi_GetDeviceInfo(size, info), "tbs.dll"
     {% end %}
   end
 
   def tbsiGetOwnerAuth(hContext : Void*, ownerauthType : UInt32, pOutputBuf : UInt8*, pOutputBufLen : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.Tbsi_Get_OwnerAuth(hContext, ownerauthType, pOutputBuf, pOutputBufLen)
+    Win32cr::LibCBridge.call C.Tbsi_Get_OwnerAuth(hContext, ownerauthType, pOutputBuf, pOutputBufLen), "tbs.dll"
     {% end %}
   end
 
   def tbsiRevokeAttestation : UInt32
     {% if !flag?(:docs) %}
-    C.Tbsi_Revoke_Attestation
+    Win32cr::LibCBridge.call C.Tbsi_Revoke_Attestation, "tbs.dll"
     {% end %}
   end
 
   # Loaded from `tbs.dll` at runtime: `dsound.dll` exports a different `GetDeviceID`.
   def getDeviceID(pbWindowsAIK : UInt8*, cbWindowsAIK : UInt32, pcbResult : UInt32*, pfProtectedByTPM : Win32cr::Foundation::BOOL*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    Win32cr::LibCBridge.proc("tbs.dll", "GetDeviceID", Proc(UInt8*, UInt32, UInt32*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)).call(pbWindowsAIK, cbWindowsAIK, pcbResult, pfProtectedByTPM)
+    Win32cr::LibCBridge.call C.GetDeviceID(pbWindowsAIK, cbWindowsAIK, pcbResult, pfProtectedByTPM), "tbs.dll", link: false
     {% end %}
   end
 
   def getDeviceIDString(pszWindowsAIK : Win32cr::Foundation::PWSTR, cchWindowsAIK : UInt32, pcchResult : UInt32*, pfProtectedByTPM : Win32cr::Foundation::BOOL*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.GetDeviceIDString(pszWindowsAIK, cchWindowsAIK, pcchResult, pfProtectedByTPM)
+    Win32cr::LibCBridge.call C.GetDeviceIDString(pszWindowsAIK, cchWindowsAIK, pcchResult, pfProtectedByTPM), "tbs.dll"
     {% end %}
   end
 
   def tbsiCreateWindowsKey(keyHandle : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.Tbsi_Create_Windows_Key(keyHandle)
+    Win32cr::LibCBridge.call C.Tbsi_Create_Windows_Key(keyHandle), "tbs.dll"
     {% end %}
   end
 
   def tbsiGetTCGLogEx(logType : UInt32, pbOutput : UInt8*, pcbOutput : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.Tbsi_Get_TCG_Log_Ex(logType, pbOutput, pcbOutput)
+    Win32cr::LibCBridge.call C.Tbsi_Get_TCG_Log_Ex(logType, pbOutput, pcbOutput), "tbs.dll"
     {% end %}
   end
 
   def tbsiIsTpmPresent : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.Tbsi_Is_Tpm_Present
+    Win32cr::LibCBridge.call C.Tbsi_Is_Tpm_Present, "tbs.dll"
     {% end %}
   end
 

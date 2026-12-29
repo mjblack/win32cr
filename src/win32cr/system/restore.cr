@@ -1,4 +1,5 @@
 require "./../foundation.cr"
+require "./../libc_bridge.cr"
 
 module Win32cr::System::Restore
   extend self
@@ -79,19 +80,19 @@ module Win32cr::System::Restore
 
   def sRSetRestorePointA(pRestorePtSpec : Win32cr::System::Restore::RESTOREPOINTINFOA*, pSMgrStatus : Win32cr::System::Restore::STATEMGRSTATUS*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SRSetRestorePointA(pRestorePtSpec, pSMgrStatus)
+    Win32cr::LibCBridge.call C.SRSetRestorePointA(pRestorePtSpec, pSMgrStatus), "sfc.dll"
     {% end %}
   end
 
   def sRSetRestorePointW(pRestorePtSpec : Win32cr::System::Restore::RESTOREPOINTINFOW*, pSMgrStatus : Win32cr::System::Restore::STATEMGRSTATUS*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SRSetRestorePointW(pRestorePtSpec, pSMgrStatus)
+    Win32cr::LibCBridge.call C.SRSetRestorePointW(pRestorePtSpec, pSMgrStatus), "sfc.dll"
     {% end %}
   end
 
   def sRRemoveRestorePoint(dwRPNum : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.SRRemoveRestorePoint(dwRPNum)
+    Win32cr::LibCBridge.call C.SRRemoveRestorePoint(dwRPNum), "srclient.dll"
     {% end %}
   end
 

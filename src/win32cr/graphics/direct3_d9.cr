@@ -3,6 +3,7 @@ require "./direct3_d.cr"
 require "./../system/com.cr"
 require "./gdi.cr"
 require "./direct_draw.cr"
+require "./../libc_bridge.cr"
 
 module Win32cr::Graphics::Direct3D9
   extend self
@@ -5642,55 +5643,55 @@ module Win32cr::Graphics::Direct3D9
 
   def direct3DCreate9(sdk_version : UInt32) : Void*
     {% if !flag?(:docs) %}
-    C.Direct3DCreate9(sdk_version)
+    Win32cr::LibCBridge.call C.Direct3DCreate9(sdk_version), "d3d9.dll"
     {% end %}
   end
 
   def d3DPERFBeginEvent(col : UInt32, wszName : Win32cr::Foundation::PWSTR) : Int32
     {% if !flag?(:docs) %}
-    C.D3DPERF_BeginEvent(col, wszName)
+    Win32cr::LibCBridge.call C.D3DPERF_BeginEvent(col, wszName), "d3d9.dll"
     {% end %}
   end
 
   def d3DPERFEndEvent : Int32
     {% if !flag?(:docs) %}
-    C.D3DPERF_EndEvent
+    Win32cr::LibCBridge.call C.D3DPERF_EndEvent, "d3d9.dll"
     {% end %}
   end
 
   def d3DPERFSetMarker(col : UInt32, wszName : Win32cr::Foundation::PWSTR) : Void
     {% if !flag?(:docs) %}
-    C.D3DPERF_SetMarker(col, wszName)
+    Win32cr::LibCBridge.call C.D3DPERF_SetMarker(col, wszName), "d3d9.dll"
     {% end %}
   end
 
   def d3DPERFSetRegion(col : UInt32, wszName : Win32cr::Foundation::PWSTR) : Void
     {% if !flag?(:docs) %}
-    C.D3DPERF_SetRegion(col, wszName)
+    Win32cr::LibCBridge.call C.D3DPERF_SetRegion(col, wszName), "d3d9.dll"
     {% end %}
   end
 
   def d3DPERFQueryRepeatFrame : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.D3DPERF_QueryRepeatFrame
+    Win32cr::LibCBridge.call C.D3DPERF_QueryRepeatFrame, "d3d9.dll"
     {% end %}
   end
 
   def d3DPERFSetOptions(dwOptions : UInt32) : Void
     {% if !flag?(:docs) %}
-    C.D3DPERF_SetOptions(dwOptions)
+    Win32cr::LibCBridge.call C.D3DPERF_SetOptions(dwOptions), "d3d9.dll"
     {% end %}
   end
 
   def d3DPERFGetStatus : UInt32
     {% if !flag?(:docs) %}
-    C.D3DPERF_GetStatus
+    Win32cr::LibCBridge.call C.D3DPERF_GetStatus, "d3d9.dll"
     {% end %}
   end
 
   def direct3DCreate9Ex(sdk_version : UInt32, param1 : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.Direct3DCreate9Ex(sdk_version, param1)
+    Win32cr::LibCBridge.call C.Direct3DCreate9Ex(sdk_version, param1), "d3d9.dll"
     {% end %}
   end
 

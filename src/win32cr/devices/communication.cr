@@ -1,5 +1,6 @@
 require "./../foundation.cr"
 require "./../system/io.cr"
+require "./../libc_bridge.cr"
 
 module Win32cr::Devices::Communication
   extend self
@@ -327,181 +328,183 @@ module Win32cr::Devices::Communication
 
   def clearCommBreak(hFile : Win32cr::Foundation::HANDLE) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.ClearCommBreak(hFile)
+    Win32cr::LibCBridge.call C.ClearCommBreak(hFile), "kernel32.dll"
     {% end %}
   end
 
   def clearCommError(hFile : Win32cr::Foundation::HANDLE, lpErrors : Win32cr::Devices::Communication::CLEAR_COMM_ERROR_FLAGS*, lpStat : Win32cr::Devices::Communication::COMSTAT*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.ClearCommError(hFile, lpErrors, lpStat)
+    Win32cr::LibCBridge.call C.ClearCommError(hFile, lpErrors, lpStat), "kernel32.dll"
     {% end %}
   end
 
   def setupComm(hFile : Win32cr::Foundation::HANDLE, dwInQueue : UInt32, dwOutQueue : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetupComm(hFile, dwInQueue, dwOutQueue)
+    Win32cr::LibCBridge.call C.SetupComm(hFile, dwInQueue, dwOutQueue), "kernel32.dll"
     {% end %}
   end
 
   def escapeCommFunction(hFile : Win32cr::Foundation::HANDLE, dwFunc : Win32cr::Devices::Communication::ESCAPE_COMM_FUNCTION) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.EscapeCommFunction(hFile, dwFunc)
+    Win32cr::LibCBridge.call C.EscapeCommFunction(hFile, dwFunc), "kernel32.dll"
     {% end %}
   end
 
   def getCommConfig(hCommDev : Win32cr::Foundation::HANDLE, lpCC : Win32cr::Devices::Communication::COMMCONFIG*, lpdwSize : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetCommConfig(hCommDev, lpCC, lpdwSize)
+    Win32cr::LibCBridge.call C.GetCommConfig(hCommDev, lpCC, lpdwSize), "kernel32.dll"
     {% end %}
   end
 
   def getCommMask(hFile : Win32cr::Foundation::HANDLE, lpEvtMask : Win32cr::Devices::Communication::COMM_EVENT_MASK*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetCommMask(hFile, lpEvtMask)
+    Win32cr::LibCBridge.call C.GetCommMask(hFile, lpEvtMask), "kernel32.dll"
     {% end %}
   end
 
   def getCommProperties(hFile : Win32cr::Foundation::HANDLE, lpCommProp : Win32cr::Devices::Communication::COMMPROP*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetCommProperties(hFile, lpCommProp)
+    Win32cr::LibCBridge.call C.GetCommProperties(hFile, lpCommProp), "kernel32.dll"
     {% end %}
   end
 
   def getCommModemStatus(hFile : Win32cr::Foundation::HANDLE, lpModemStat : Win32cr::Devices::Communication::MODEM_STATUS_FLAGS*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetCommModemStatus(hFile, lpModemStat)
+    Win32cr::LibCBridge.call C.GetCommModemStatus(hFile, lpModemStat), "kernel32.dll"
     {% end %}
   end
 
   def getCommState(hFile : Win32cr::Foundation::HANDLE, lpDCB : Win32cr::Devices::Communication::DCB*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetCommState(hFile, lpDCB)
+    Win32cr::LibCBridge.call C.GetCommState(hFile, lpDCB), "kernel32.dll"
     {% end %}
   end
 
   def getCommTimeouts(hFile : Win32cr::Foundation::HANDLE, lpCommTimeouts : Win32cr::Devices::Communication::COMMTIMEOUTS*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetCommTimeouts(hFile, lpCommTimeouts)
+    Win32cr::LibCBridge.call C.GetCommTimeouts(hFile, lpCommTimeouts), "kernel32.dll"
     {% end %}
   end
 
   def purgeComm(hFile : Win32cr::Foundation::HANDLE, dwFlags : Win32cr::Devices::Communication::PURGE_COMM_FLAGS) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.PurgeComm(hFile, dwFlags)
+    Win32cr::LibCBridge.call C.PurgeComm(hFile, dwFlags), "kernel32.dll"
     {% end %}
   end
 
   def setCommBreak(hFile : Win32cr::Foundation::HANDLE) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetCommBreak(hFile)
+    Win32cr::LibCBridge.call C.SetCommBreak(hFile), "kernel32.dll"
     {% end %}
   end
 
   def setCommConfig(hCommDev : Win32cr::Foundation::HANDLE, lpCC : Win32cr::Devices::Communication::COMMCONFIG*, dwSize : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetCommConfig(hCommDev, lpCC, dwSize)
+    Win32cr::LibCBridge.call C.SetCommConfig(hCommDev, lpCC, dwSize), "kernel32.dll"
     {% end %}
   end
 
   def setCommMask(hFile : Win32cr::Foundation::HANDLE, dwEvtMask : Win32cr::Devices::Communication::COMM_EVENT_MASK) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetCommMask(hFile, dwEvtMask)
+    Win32cr::LibCBridge.call C.SetCommMask(hFile, dwEvtMask), "kernel32.dll"
     {% end %}
   end
 
   def setCommState(hFile : Win32cr::Foundation::HANDLE, lpDCB : Win32cr::Devices::Communication::DCB*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetCommState(hFile, lpDCB)
+    Win32cr::LibCBridge.call C.SetCommState(hFile, lpDCB), "kernel32.dll"
     {% end %}
   end
 
   def setCommTimeouts(hFile : Win32cr::Foundation::HANDLE, lpCommTimeouts : Win32cr::Devices::Communication::COMMTIMEOUTS*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetCommTimeouts(hFile, lpCommTimeouts)
+    Win32cr::LibCBridge.call C.SetCommTimeouts(hFile, lpCommTimeouts), "kernel32.dll"
     {% end %}
   end
 
   def transmitCommChar(hFile : Win32cr::Foundation::HANDLE, cChar : Win32cr::Foundation::CHAR) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.TransmitCommChar(hFile, cChar)
+    Win32cr::LibCBridge.call C.TransmitCommChar(hFile, cChar), "kernel32.dll"
     {% end %}
   end
 
   def waitCommEvent(hFile : Win32cr::Foundation::HANDLE, lpEvtMask : Win32cr::Devices::Communication::COMM_EVENT_MASK*, lpOverlapped : Win32cr::System::IO::OVERLAPPED*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.WaitCommEvent(hFile, lpEvtMask, lpOverlapped)
+    Win32cr::LibCBridge.call C.WaitCommEvent(hFile, lpEvtMask, lpOverlapped), "kernel32.dll"
     {% end %}
   end
 
+  # Loaded from `api-ms-win-core-comm-l1-1-1.dll` at runtime: there is no import library for it.
   def openCommPort(uPortNumber : UInt32, dwDesiredAccess : UInt32, dwFlagsAndAttributes : UInt32) : Win32cr::Foundation::HANDLE
     {% if !flag?(:docs) %}
-    C.OpenCommPort(uPortNumber, dwDesiredAccess, dwFlagsAndAttributes)
+    Win32cr::LibCBridge.call C.OpenCommPort(uPortNumber, dwDesiredAccess, dwFlagsAndAttributes), "api-ms-win-core-comm-l1-1-1.dll", link: false
     {% end %}
   end
 
+  # Loaded from `api-ms-win-core-comm-l1-1-2.dll` at runtime: there is no import library for it.
   def getCommPorts(lpPortNumbers : UInt32*, uPortNumbersCount : UInt32, puPortNumbersFound : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.GetCommPorts(lpPortNumbers, uPortNumbersCount, puPortNumbersFound)
+    Win32cr::LibCBridge.call C.GetCommPorts(lpPortNumbers, uPortNumbersCount, puPortNumbersFound), "api-ms-win-core-comm-l1-1-2.dll", link: false
     {% end %}
   end
 
   def buildCommDCBA(lpDef : Win32cr::Foundation::PSTR, lpDCB : Win32cr::Devices::Communication::DCB*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.BuildCommDCBA(lpDef, lpDCB)
+    Win32cr::LibCBridge.call C.BuildCommDCBA(lpDef, lpDCB), "kernel32.dll"
     {% end %}
   end
 
   def buildCommDCBW(lpDef : Win32cr::Foundation::PWSTR, lpDCB : Win32cr::Devices::Communication::DCB*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.BuildCommDCBW(lpDef, lpDCB)
+    Win32cr::LibCBridge.call C.BuildCommDCBW(lpDef, lpDCB), "kernel32.dll"
     {% end %}
   end
 
   def buildCommDCBAndTimeoutsA(lpDef : Win32cr::Foundation::PSTR, lpDCB : Win32cr::Devices::Communication::DCB*, lpCommTimeouts : Win32cr::Devices::Communication::COMMTIMEOUTS*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.BuildCommDCBAndTimeoutsA(lpDef, lpDCB, lpCommTimeouts)
+    Win32cr::LibCBridge.call C.BuildCommDCBAndTimeoutsA(lpDef, lpDCB, lpCommTimeouts), "kernel32.dll"
     {% end %}
   end
 
   def buildCommDCBAndTimeoutsW(lpDef : Win32cr::Foundation::PWSTR, lpDCB : Win32cr::Devices::Communication::DCB*, lpCommTimeouts : Win32cr::Devices::Communication::COMMTIMEOUTS*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.BuildCommDCBAndTimeoutsW(lpDef, lpDCB, lpCommTimeouts)
+    Win32cr::LibCBridge.call C.BuildCommDCBAndTimeoutsW(lpDef, lpDCB, lpCommTimeouts), "kernel32.dll"
     {% end %}
   end
 
   def commConfigDialogA(lpszName : Win32cr::Foundation::PSTR, hWnd : Win32cr::Foundation::HWND, lpCC : Win32cr::Devices::Communication::COMMCONFIG*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.CommConfigDialogA(lpszName, hWnd, lpCC)
+    Win32cr::LibCBridge.call C.CommConfigDialogA(lpszName, hWnd, lpCC), "kernel32.dll"
     {% end %}
   end
 
   def commConfigDialogW(lpszName : Win32cr::Foundation::PWSTR, hWnd : Win32cr::Foundation::HWND, lpCC : Win32cr::Devices::Communication::COMMCONFIG*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.CommConfigDialogW(lpszName, hWnd, lpCC)
+    Win32cr::LibCBridge.call C.CommConfigDialogW(lpszName, hWnd, lpCC), "kernel32.dll"
     {% end %}
   end
 
   def getDefaultCommConfigA(lpszName : Win32cr::Foundation::PSTR, lpCC : Win32cr::Devices::Communication::COMMCONFIG*, lpdwSize : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetDefaultCommConfigA(lpszName, lpCC, lpdwSize)
+    Win32cr::LibCBridge.call C.GetDefaultCommConfigA(lpszName, lpCC, lpdwSize), "kernel32.dll"
     {% end %}
   end
 
   def getDefaultCommConfigW(lpszName : Win32cr::Foundation::PWSTR, lpCC : Win32cr::Devices::Communication::COMMCONFIG*, lpdwSize : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetDefaultCommConfigW(lpszName, lpCC, lpdwSize)
+    Win32cr::LibCBridge.call C.GetDefaultCommConfigW(lpszName, lpCC, lpdwSize), "kernel32.dll"
     {% end %}
   end
 
   def setDefaultCommConfigA(lpszName : Win32cr::Foundation::PSTR, lpCC : Win32cr::Devices::Communication::COMMCONFIG*, dwSize : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetDefaultCommConfigA(lpszName, lpCC, dwSize)
+    Win32cr::LibCBridge.call C.SetDefaultCommConfigA(lpszName, lpCC, dwSize), "kernel32.dll"
     {% end %}
   end
 
   def setDefaultCommConfigW(lpszName : Win32cr::Foundation::PWSTR, lpCC : Win32cr::Devices::Communication::COMMCONFIG*, dwSize : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetDefaultCommConfigW(lpszName, lpCC, dwSize)
+    Win32cr::LibCBridge.call C.SetDefaultCommConfigW(lpszName, lpCC, dwSize), "kernel32.dll"
     {% end %}
   end
 
@@ -562,11 +565,9 @@ module Win32cr::Devices::Communication
     # :nodoc:
     fun WaitCommEvent(hFile : Win32cr::Foundation::HANDLE, lpEvtMask : Win32cr::Devices::Communication::COMM_EVENT_MASK*, lpOverlapped : Win32cr::System::IO::OVERLAPPED*) : Win32cr::Foundation::BOOL
 
-    # :nodoc:
-    fun OpenCommPort(uPortNumber : UInt32, dwDesiredAccess : UInt32, dwFlagsAndAttributes : UInt32) : Win32cr::Foundation::HANDLE
+    # OpenCommPort is loaded from api-ms-win-core-comm-l1-1-1.dll at runtime; there is no import library for it.
 
-    # :nodoc:
-    fun GetCommPorts(lpPortNumbers : UInt32*, uPortNumbersCount : UInt32, puPortNumbersFound : UInt32*) : UInt32
+    # GetCommPorts is loaded from api-ms-win-core-comm-l1-1-2.dll at runtime; there is no import library for it.
 
     # :nodoc:
     fun BuildCommDCBA(lpDef : Win32cr::Foundation::PSTR, lpDCB : Win32cr::Devices::Communication::DCB*) : Win32cr::Foundation::BOOL

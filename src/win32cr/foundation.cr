@@ -10829,61 +10829,61 @@ module Win32cr::Foundation
 
   def sysAllocString(psz : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::BSTR
     {% if !flag?(:docs) %}
-    C.SysAllocString(psz)
+    Win32cr::LibCBridge.call C.SysAllocString(psz), "oleaut32.dll"
     {% end %}
   end
 
   def sysReAllocString(pbstr : Win32cr::Foundation::BSTR*, psz : Win32cr::Foundation::PWSTR) : Int32
     {% if !flag?(:docs) %}
-    C.SysReAllocString(pbstr, psz)
+    Win32cr::LibCBridge.call C.SysReAllocString(pbstr, psz), "oleaut32.dll"
     {% end %}
   end
 
   def sysAllocStringLen(strIn : Win32cr::Foundation::PWSTR, ui : UInt32) : Win32cr::Foundation::BSTR
     {% if !flag?(:docs) %}
-    C.SysAllocStringLen(strIn, ui)
+    Win32cr::LibCBridge.call C.SysAllocStringLen(strIn, ui), "oleaut32.dll"
     {% end %}
   end
 
   def sysReAllocStringLen(pbstr : Win32cr::Foundation::BSTR*, psz : Win32cr::Foundation::PWSTR, len : UInt32) : Int32
     {% if !flag?(:docs) %}
-    C.SysReAllocStringLen(pbstr, psz, len)
+    Win32cr::LibCBridge.call C.SysReAllocStringLen(pbstr, psz, len), "oleaut32.dll"
     {% end %}
   end
 
   def sysAddRefString(bstrString : Win32cr::Foundation::BSTR) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.SysAddRefString(bstrString)
+    Win32cr::LibCBridge.call C.SysAddRefString(bstrString), "oleaut32.dll"
     {% end %}
   end
 
   def sysReleaseString(bstrString : Win32cr::Foundation::BSTR) : Void
     {% if !flag?(:docs) %}
-    C.SysReleaseString(bstrString)
+    Win32cr::LibCBridge.call C.SysReleaseString(bstrString), "oleaut32.dll"
     {% end %}
   end
 
   def sysFreeString(bstrString : Win32cr::Foundation::BSTR) : Void
     {% if !flag?(:docs) %}
-    C.SysFreeString(bstrString)
+    Win32cr::LibCBridge.call C.SysFreeString(bstrString), "oleaut32.dll"
     {% end %}
   end
 
   def sysStringLen(pbstr : Win32cr::Foundation::BSTR) : UInt32
     {% if !flag?(:docs) %}
-    C.SysStringLen(pbstr)
+    Win32cr::LibCBridge.call C.SysStringLen(pbstr), "oleaut32.dll"
     {% end %}
   end
 
   def sysStringByteLen(bstr : Win32cr::Foundation::BSTR) : UInt32
     {% if !flag?(:docs) %}
-    C.SysStringByteLen(bstr)
+    Win32cr::LibCBridge.call C.SysStringByteLen(bstr), "oleaut32.dll"
     {% end %}
   end
 
   def sysAllocStringByteLen(psz : Win32cr::Foundation::PSTR, len : UInt32) : Win32cr::Foundation::BSTR
     {% if !flag?(:docs) %}
-    C.SysAllocStringByteLen(psz, len)
+    Win32cr::LibCBridge.call C.SysAllocStringByteLen(psz, len), "oleaut32.dll"
     {% end %}
   end
 
@@ -10901,21 +10901,22 @@ module Win32cr::Foundation
     {% end %}
   end
 
+  # Loaded from `api-ms-win-core-handle-l1-1-0.dll` at runtime: there is no import library for it.
   def compareObjectHandles(hFirstObjectHandle : Win32cr::Foundation::HANDLE, hSecondObjectHandle : Win32cr::Foundation::HANDLE) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.CompareObjectHandles(hFirstObjectHandle, hSecondObjectHandle)
+    Win32cr::LibCBridge.call C.CompareObjectHandles(hFirstObjectHandle, hSecondObjectHandle), "api-ms-win-core-handle-l1-1-0.dll", link: false
     {% end %}
   end
 
   def getHandleInformation(hObject : Win32cr::Foundation::HANDLE, lpdwFlags : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetHandleInformation(hObject, lpdwFlags)
+    Win32cr::LibCBridge.call C.GetHandleInformation(hObject, lpdwFlags), "kernel32.dll"
     {% end %}
   end
 
   def setHandleInformation(hObject : Win32cr::Foundation::HANDLE, dwMask : UInt32, dwFlags : Win32cr::Foundation::HANDLE_FLAGS) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetHandleInformation(hObject, dwMask, dwFlags)
+    Win32cr::LibCBridge.call C.SetHandleInformation(hObject, dwMask, dwFlags), "kernel32.dll"
     {% end %}
   end
 
@@ -10942,13 +10943,13 @@ module Win32cr::Foundation
 
   def setLastErrorEx(dwErrCode : Win32cr::Foundation::WIN32_ERROR, dwType : UInt32) : Void
     {% if !flag?(:docs) %}
-    C.SetLastErrorEx(dwErrCode, dwType)
+    Win32cr::LibCBridge.call C.SetLastErrorEx(dwErrCode, dwType), "user32.dll"
     {% end %}
   end
 
   def globalFree(hMem : Win32cr::Foundation::HGLOBAL) : Win32cr::Foundation::HGLOBAL
     {% if !flag?(:docs) %}
-    C.GlobalFree(hMem)
+    Win32cr::LibCBridge.call C.GlobalFree(hMem), "kernel32.dll"
     {% end %}
   end
 
@@ -11010,8 +11011,7 @@ module Win32cr::Foundation
     # :nodoc:
     #fun DuplicateHandle(hSourceProcessHandle : Win32cr::Foundation::HANDLE, hSourceHandle : Win32cr::Foundation::HANDLE, hTargetProcessHandle : Win32cr::Foundation::HANDLE, lpTargetHandle : Win32cr::Foundation::HANDLE*, dwDesiredAccess : UInt32, bInheritHandle : Win32cr::Foundation::BOOL, dwOptions : Win32cr::Foundation::DUPLICATE_HANDLE_OPTIONS) : Win32cr::Foundation::BOOL
 
-    # :nodoc:
-    fun CompareObjectHandles(hFirstObjectHandle : Win32cr::Foundation::HANDLE, hSecondObjectHandle : Win32cr::Foundation::HANDLE) : Win32cr::Foundation::BOOL
+    # CompareObjectHandles is loaded from api-ms-win-core-handle-l1-1-0.dll at runtime; there is no import library for it.
 
     # :nodoc:
     fun GetHandleInformation(hObject : Win32cr::Foundation::HANDLE, lpdwFlags : UInt32*) : Win32cr::Foundation::BOOL

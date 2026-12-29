@@ -1,4 +1,5 @@
 require "./../foundation.cr"
+require "./../libc_bridge.cr"
 
 module Win32cr::Devices::Bluetooth
   extend self
@@ -1592,283 +1593,283 @@ module Win32cr::Devices::Bluetooth
 
   def bluetoothFindFirstRadio(pbtfrp : Win32cr::Devices::Bluetooth::BLUETOOTH_FIND_RADIO_PARAMS*, phRadio : Win32cr::Foundation::HANDLE*) : Win32cr::Devices::Bluetooth::HBLUETOOTH_RADIO_FIND
     {% if !flag?(:docs) %}
-    C.BluetoothFindFirstRadio(pbtfrp, phRadio)
+    Win32cr::LibCBridge.call C.BluetoothFindFirstRadio(pbtfrp, phRadio), "bluetoothapis.dll"
     {% end %}
   end
 
   def bluetoothFindNextRadio(hFind : Win32cr::Devices::Bluetooth::HBLUETOOTH_RADIO_FIND, phRadio : Win32cr::Foundation::HANDLE*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.BluetoothFindNextRadio(hFind, phRadio)
+    Win32cr::LibCBridge.call C.BluetoothFindNextRadio(hFind, phRadio), "bluetoothapis.dll"
     {% end %}
   end
 
   def bluetoothFindRadioClose(hFind : Win32cr::Devices::Bluetooth::HBLUETOOTH_RADIO_FIND) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.BluetoothFindRadioClose(hFind)
+    Win32cr::LibCBridge.call C.BluetoothFindRadioClose(hFind), "bluetoothapis.dll"
     {% end %}
   end
 
   def bluetoothGetRadioInfo(hRadio : Win32cr::Foundation::HANDLE, pRadioInfo : Win32cr::Devices::Bluetooth::BLUETOOTH_RADIO_INFO*) : UInt32
     {% if !flag?(:docs) %}
-    C.BluetoothGetRadioInfo(hRadio, pRadioInfo)
+    Win32cr::LibCBridge.call C.BluetoothGetRadioInfo(hRadio, pRadioInfo), "bluetoothapis.dll"
     {% end %}
   end
 
   def bluetoothFindFirstDevice(pbtsp : Win32cr::Devices::Bluetooth::BLUETOOTH_DEVICE_SEARCH_PARAMS*, pbtdi : Win32cr::Devices::Bluetooth::BLUETOOTH_DEVICE_INFO*) : Win32cr::Devices::Bluetooth::HBLUETOOTH_DEVICE_FIND
     {% if !flag?(:docs) %}
-    C.BluetoothFindFirstDevice(pbtsp, pbtdi)
+    Win32cr::LibCBridge.call C.BluetoothFindFirstDevice(pbtsp, pbtdi), "bluetoothapis.dll"
     {% end %}
   end
 
   def bluetoothFindNextDevice(hFind : Win32cr::Devices::Bluetooth::HBLUETOOTH_DEVICE_FIND, pbtdi : Win32cr::Devices::Bluetooth::BLUETOOTH_DEVICE_INFO*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.BluetoothFindNextDevice(hFind, pbtdi)
+    Win32cr::LibCBridge.call C.BluetoothFindNextDevice(hFind, pbtdi), "bluetoothapis.dll"
     {% end %}
   end
 
   def bluetoothFindDeviceClose(hFind : Win32cr::Devices::Bluetooth::HBLUETOOTH_DEVICE_FIND) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.BluetoothFindDeviceClose(hFind)
+    Win32cr::LibCBridge.call C.BluetoothFindDeviceClose(hFind), "bluetoothapis.dll"
     {% end %}
   end
 
   def bluetoothGetDeviceInfo(hRadio : Win32cr::Foundation::HANDLE, pbtdi : Win32cr::Devices::Bluetooth::BLUETOOTH_DEVICE_INFO*) : UInt32
     {% if !flag?(:docs) %}
-    C.BluetoothGetDeviceInfo(hRadio, pbtdi)
+    Win32cr::LibCBridge.call C.BluetoothGetDeviceInfo(hRadio, pbtdi), "bluetoothapis.dll"
     {% end %}
   end
 
   def bluetoothUpdateDeviceRecord(pbtdi : Win32cr::Devices::Bluetooth::BLUETOOTH_DEVICE_INFO*) : UInt32
     {% if !flag?(:docs) %}
-    C.BluetoothUpdateDeviceRecord(pbtdi)
+    Win32cr::LibCBridge.call C.BluetoothUpdateDeviceRecord(pbtdi), "bluetoothapis.dll"
     {% end %}
   end
 
   def bluetoothRemoveDevice(pAddress : Win32cr::Devices::Bluetooth::BLUETOOTH_ADDRESS*) : UInt32
     {% if !flag?(:docs) %}
-    C.BluetoothRemoveDevice(pAddress)
+    Win32cr::LibCBridge.call C.BluetoothRemoveDevice(pAddress), "bluetoothapis.dll"
     {% end %}
   end
 
   def bluetoothSelectDevices(pbtsdp : Win32cr::Devices::Bluetooth::BLUETOOTH_SELECT_DEVICE_PARAMS*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.BluetoothSelectDevices(pbtsdp)
+    Win32cr::LibCBridge.call C.BluetoothSelectDevices(pbtsdp), "bthprops.cpl"
     {% end %}
   end
 
   def bluetoothSelectDevicesFree(pbtsdp : Win32cr::Devices::Bluetooth::BLUETOOTH_SELECT_DEVICE_PARAMS*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.BluetoothSelectDevicesFree(pbtsdp)
+    Win32cr::LibCBridge.call C.BluetoothSelectDevicesFree(pbtsdp), "bthprops.cpl"
     {% end %}
   end
 
   def bluetoothDisplayDeviceProperties(hwndParent : Win32cr::Foundation::HWND, pbtdi : Win32cr::Devices::Bluetooth::BLUETOOTH_DEVICE_INFO*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.BluetoothDisplayDeviceProperties(hwndParent, pbtdi)
+    Win32cr::LibCBridge.call C.BluetoothDisplayDeviceProperties(hwndParent, pbtdi), "bthprops.cpl"
     {% end %}
   end
 
   def bluetoothAuthenticateDevice(hwndParent : Win32cr::Foundation::HWND, hRadio : Win32cr::Foundation::HANDLE, pbtbi : Win32cr::Devices::Bluetooth::BLUETOOTH_DEVICE_INFO*, pszPasskey : Win32cr::Foundation::PWSTR, ulPasskeyLength : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.BluetoothAuthenticateDevice(hwndParent, hRadio, pbtbi, pszPasskey, ulPasskeyLength)
+    Win32cr::LibCBridge.call C.BluetoothAuthenticateDevice(hwndParent, hRadio, pbtbi, pszPasskey, ulPasskeyLength), "bthprops.cpl"
     {% end %}
   end
 
   def bluetoothAuthenticateDeviceEx(hwndParentIn : Win32cr::Foundation::HWND, hRadioIn : Win32cr::Foundation::HANDLE, pbtdiInout : Win32cr::Devices::Bluetooth::BLUETOOTH_DEVICE_INFO*, pbtOobData : Win32cr::Devices::Bluetooth::BLUETOOTH_OOB_DATA_INFO*, authenticationRequirement : Win32cr::Devices::Bluetooth::AUTHENTICATION_REQUIREMENTS) : UInt32
     {% if !flag?(:docs) %}
-    C.BluetoothAuthenticateDeviceEx(hwndParentIn, hRadioIn, pbtdiInout, pbtOobData, authenticationRequirement)
+    Win32cr::LibCBridge.call C.BluetoothAuthenticateDeviceEx(hwndParentIn, hRadioIn, pbtdiInout, pbtOobData, authenticationRequirement), "bthprops.cpl"
     {% end %}
   end
 
   def bluetoothAuthenticateMultipleDevices(hwndParent : Win32cr::Foundation::HWND, hRadio : Win32cr::Foundation::HANDLE, cDevices : UInt32, rgbtdi : Win32cr::Devices::Bluetooth::BLUETOOTH_DEVICE_INFO*) : UInt32
     {% if !flag?(:docs) %}
-    C.BluetoothAuthenticateMultipleDevices(hwndParent, hRadio, cDevices, rgbtdi)
+    Win32cr::LibCBridge.call C.BluetoothAuthenticateMultipleDevices(hwndParent, hRadio, cDevices, rgbtdi), "bthprops.cpl"
     {% end %}
   end
 
   def bluetoothSetServiceState(hRadio : Win32cr::Foundation::HANDLE, pbtdi : Win32cr::Devices::Bluetooth::BLUETOOTH_DEVICE_INFO*, pGuidService : LibC::GUID*, dwServiceFlags : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.BluetoothSetServiceState(hRadio, pbtdi, pGuidService, dwServiceFlags)
+    Win32cr::LibCBridge.call C.BluetoothSetServiceState(hRadio, pbtdi, pGuidService, dwServiceFlags), "bluetoothapis.dll"
     {% end %}
   end
 
   def bluetoothEnumerateInstalledServices(hRadio : Win32cr::Foundation::HANDLE, pbtdi : Win32cr::Devices::Bluetooth::BLUETOOTH_DEVICE_INFO*, pcServiceInout : UInt32*, pGuidServices : LibC::GUID*) : UInt32
     {% if !flag?(:docs) %}
-    C.BluetoothEnumerateInstalledServices(hRadio, pbtdi, pcServiceInout, pGuidServices)
+    Win32cr::LibCBridge.call C.BluetoothEnumerateInstalledServices(hRadio, pbtdi, pcServiceInout, pGuidServices), "bluetoothapis.dll"
     {% end %}
   end
 
   def bluetoothEnableDiscovery(hRadio : Win32cr::Foundation::HANDLE, fEnabled : Win32cr::Foundation::BOOL) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.BluetoothEnableDiscovery(hRadio, fEnabled)
+    Win32cr::LibCBridge.call C.BluetoothEnableDiscovery(hRadio, fEnabled), "bluetoothapis.dll"
     {% end %}
   end
 
   def bluetoothIsDiscoverable(hRadio : Win32cr::Foundation::HANDLE) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.BluetoothIsDiscoverable(hRadio)
+    Win32cr::LibCBridge.call C.BluetoothIsDiscoverable(hRadio), "bluetoothapis.dll"
     {% end %}
   end
 
   def bluetoothEnableIncomingConnections(hRadio : Win32cr::Foundation::HANDLE, fEnabled : Win32cr::Foundation::BOOL) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.BluetoothEnableIncomingConnections(hRadio, fEnabled)
+    Win32cr::LibCBridge.call C.BluetoothEnableIncomingConnections(hRadio, fEnabled), "bluetoothapis.dll"
     {% end %}
   end
 
   def bluetoothIsConnectable(hRadio : Win32cr::Foundation::HANDLE) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.BluetoothIsConnectable(hRadio)
+    Win32cr::LibCBridge.call C.BluetoothIsConnectable(hRadio), "bluetoothapis.dll"
     {% end %}
   end
 
   def bluetoothRegisterForAuthentication(pbtdi : Win32cr::Devices::Bluetooth::BLUETOOTH_DEVICE_INFO*, phRegHandle : LibC::IntPtrT*, pfnCallback : Win32cr::Devices::Bluetooth::PFN_AUTHENTICATION_CALLBACK, pvParam : Void*) : UInt32
     {% if !flag?(:docs) %}
-    C.BluetoothRegisterForAuthentication(pbtdi, phRegHandle, pfnCallback, pvParam)
+    Win32cr::LibCBridge.call C.BluetoothRegisterForAuthentication(pbtdi, phRegHandle, pfnCallback, pvParam), "bluetoothapis.dll"
     {% end %}
   end
 
   def bluetoothRegisterForAuthenticationEx(pbtdiIn : Win32cr::Devices::Bluetooth::BLUETOOTH_DEVICE_INFO*, phRegHandleOut : LibC::IntPtrT*, pfnCallbackIn : Win32cr::Devices::Bluetooth::PFN_AUTHENTICATION_CALLBACK_EX, pvParam : Void*) : UInt32
     {% if !flag?(:docs) %}
-    C.BluetoothRegisterForAuthenticationEx(pbtdiIn, phRegHandleOut, pfnCallbackIn, pvParam)
+    Win32cr::LibCBridge.call C.BluetoothRegisterForAuthenticationEx(pbtdiIn, phRegHandleOut, pfnCallbackIn, pvParam), "bluetoothapis.dll"
     {% end %}
   end
 
   def bluetoothUnregisterAuthentication(hRegHandle : LibC::IntPtrT) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.BluetoothUnregisterAuthentication(hRegHandle)
+    Win32cr::LibCBridge.call C.BluetoothUnregisterAuthentication(hRegHandle), "bluetoothapis.dll"
     {% end %}
   end
 
   def bluetoothSendAuthenticationResponse(hRadio : Win32cr::Foundation::HANDLE, pbtdi : Win32cr::Devices::Bluetooth::BLUETOOTH_DEVICE_INFO*, pszPasskey : Win32cr::Foundation::PWSTR) : UInt32
     {% if !flag?(:docs) %}
-    C.BluetoothSendAuthenticationResponse(hRadio, pbtdi, pszPasskey)
+    Win32cr::LibCBridge.call C.BluetoothSendAuthenticationResponse(hRadio, pbtdi, pszPasskey), "bluetoothapis.dll"
     {% end %}
   end
 
   def bluetoothSendAuthenticationResponseEx(hRadioIn : Win32cr::Foundation::HANDLE, pauthResponse : Win32cr::Devices::Bluetooth::BLUETOOTH_AUTHENTICATE_RESPONSE*) : UInt32
     {% if !flag?(:docs) %}
-    C.BluetoothSendAuthenticationResponseEx(hRadioIn, pauthResponse)
+    Win32cr::LibCBridge.call C.BluetoothSendAuthenticationResponseEx(hRadioIn, pauthResponse), "bluetoothapis.dll"
     {% end %}
   end
 
   def bluetoothSdpGetElementData(pSdpStream : UInt8*, cbSdpStreamLength : UInt32, pData : Win32cr::Devices::Bluetooth::SDP_ELEMENT_DATA*) : UInt32
     {% if !flag?(:docs) %}
-    C.BluetoothSdpGetElementData(pSdpStream, cbSdpStreamLength, pData)
+    Win32cr::LibCBridge.call C.BluetoothSdpGetElementData(pSdpStream, cbSdpStreamLength, pData), "bluetoothapis.dll"
     {% end %}
   end
 
   def bluetoothSdpGetContainerElementData(pContainerStream : UInt8*, cbContainerLength : UInt32, pElement : LibC::IntPtrT*, pData : Win32cr::Devices::Bluetooth::SDP_ELEMENT_DATA*) : UInt32
     {% if !flag?(:docs) %}
-    C.BluetoothSdpGetContainerElementData(pContainerStream, cbContainerLength, pElement, pData)
+    Win32cr::LibCBridge.call C.BluetoothSdpGetContainerElementData(pContainerStream, cbContainerLength, pElement, pData), "bluetoothapis.dll"
     {% end %}
   end
 
   def bluetoothSdpGetAttributeValue(pRecordStream : UInt8*, cbRecordLength : UInt32, usAttributeId : UInt16, pAttributeData : Win32cr::Devices::Bluetooth::SDP_ELEMENT_DATA*) : UInt32
     {% if !flag?(:docs) %}
-    C.BluetoothSdpGetAttributeValue(pRecordStream, cbRecordLength, usAttributeId, pAttributeData)
+    Win32cr::LibCBridge.call C.BluetoothSdpGetAttributeValue(pRecordStream, cbRecordLength, usAttributeId, pAttributeData), "bluetoothapis.dll"
     {% end %}
   end
 
   def bluetoothSdpGetString(pRecordStream : UInt8*, cbRecordLength : UInt32, pStringData : Win32cr::Devices::Bluetooth::SDP_STRING_TYPE_DATA*, usStringOffset : UInt16, pszString : Win32cr::Foundation::PWSTR, pcchStringLength : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.BluetoothSdpGetString(pRecordStream, cbRecordLength, pStringData, usStringOffset, pszString, pcchStringLength)
+    Win32cr::LibCBridge.call C.BluetoothSdpGetString(pRecordStream, cbRecordLength, pStringData, usStringOffset, pszString, pcchStringLength), "bluetoothapis.dll"
     {% end %}
   end
 
   def bluetoothSdpEnumAttributes(pSDPStream : UInt8*, cbStreamSize : UInt32, pfnCallback : Win32cr::Devices::Bluetooth::PFN_BLUETOOTH_ENUM_ATTRIBUTES_CALLBACK, pvParam : Void*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.BluetoothSdpEnumAttributes(pSDPStream, cbStreamSize, pfnCallback, pvParam)
+    Win32cr::LibCBridge.call C.BluetoothSdpEnumAttributes(pSDPStream, cbStreamSize, pfnCallback, pvParam), "bluetoothapis.dll"
     {% end %}
   end
 
   def bluetoothSetLocalServiceInfo(hRadioIn : Win32cr::Foundation::HANDLE, pClassGuid : LibC::GUID*, ulInstance : UInt32, pServiceInfoIn : Win32cr::Devices::Bluetooth::BLUETOOTH_LOCAL_SERVICE_INFO*) : UInt32
     {% if !flag?(:docs) %}
-    C.BluetoothSetLocalServiceInfo(hRadioIn, pClassGuid, ulInstance, pServiceInfoIn)
+    Win32cr::LibCBridge.call C.BluetoothSetLocalServiceInfo(hRadioIn, pClassGuid, ulInstance, pServiceInfoIn), "bluetoothapis.dll"
     {% end %}
   end
 
   def bluetoothIsVersionAvailable(major_version : UInt8, minor_version : UInt8) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.BluetoothIsVersionAvailable(major_version, minor_version)
+    Win32cr::LibCBridge.call C.BluetoothIsVersionAvailable(major_version, minor_version), "bluetoothapis.dll"
     {% end %}
   end
 
   def bluetoothGATTGetServices(hDevice : Win32cr::Foundation::HANDLE, services_buffer_count : UInt16, services_buffer : Win32cr::Devices::Bluetooth::BTH_LE_GATT_SERVICE*, services_buffer_actual : UInt16*, flags : UInt32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.BluetoothGATTGetServices(hDevice, services_buffer_count, services_buffer, services_buffer_actual, flags)
+    Win32cr::LibCBridge.call C.BluetoothGATTGetServices(hDevice, services_buffer_count, services_buffer, services_buffer_actual, flags), "bluetoothapis.dll"
     {% end %}
   end
 
   def bluetoothGATTGetIncludedServices(hDevice : Win32cr::Foundation::HANDLE, parent_service : Win32cr::Devices::Bluetooth::BTH_LE_GATT_SERVICE*, included_services_buffer_count : UInt16, included_services_buffer : Win32cr::Devices::Bluetooth::BTH_LE_GATT_SERVICE*, included_services_buffer_actual : UInt16*, flags : UInt32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.BluetoothGATTGetIncludedServices(hDevice, parent_service, included_services_buffer_count, included_services_buffer, included_services_buffer_actual, flags)
+    Win32cr::LibCBridge.call C.BluetoothGATTGetIncludedServices(hDevice, parent_service, included_services_buffer_count, included_services_buffer, included_services_buffer_actual, flags), "bluetoothapis.dll"
     {% end %}
   end
 
   def bluetoothGATTGetCharacteristics(hDevice : Win32cr::Foundation::HANDLE, service : Win32cr::Devices::Bluetooth::BTH_LE_GATT_SERVICE*, characteristics_buffer_count : UInt16, characteristics_buffer : Win32cr::Devices::Bluetooth::BTH_LE_GATT_CHARACTERISTIC*, characteristics_buffer_actual : UInt16*, flags : UInt32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.BluetoothGATTGetCharacteristics(hDevice, service, characteristics_buffer_count, characteristics_buffer, characteristics_buffer_actual, flags)
+    Win32cr::LibCBridge.call C.BluetoothGATTGetCharacteristics(hDevice, service, characteristics_buffer_count, characteristics_buffer, characteristics_buffer_actual, flags), "bluetoothapis.dll"
     {% end %}
   end
 
   def bluetoothGATTGetDescriptors(hDevice : Win32cr::Foundation::HANDLE, characteristic : Win32cr::Devices::Bluetooth::BTH_LE_GATT_CHARACTERISTIC*, descriptors_buffer_count : UInt16, descriptors_buffer : Win32cr::Devices::Bluetooth::BTH_LE_GATT_DESCRIPTOR*, descriptors_buffer_actual : UInt16*, flags : UInt32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.BluetoothGATTGetDescriptors(hDevice, characteristic, descriptors_buffer_count, descriptors_buffer, descriptors_buffer_actual, flags)
+    Win32cr::LibCBridge.call C.BluetoothGATTGetDescriptors(hDevice, characteristic, descriptors_buffer_count, descriptors_buffer, descriptors_buffer_actual, flags), "bluetoothapis.dll"
     {% end %}
   end
 
   def bluetoothGATTGetCharacteristicValue(hDevice : Win32cr::Foundation::HANDLE, characteristic : Win32cr::Devices::Bluetooth::BTH_LE_GATT_CHARACTERISTIC*, characteristic_value_data_size : UInt32, characteristic_value : Win32cr::Devices::Bluetooth::BTH_LE_GATT_CHARACTERISTIC_VALUE*, characteristic_value_size_required : UInt16*, flags : UInt32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.BluetoothGATTGetCharacteristicValue(hDevice, characteristic, characteristic_value_data_size, characteristic_value, characteristic_value_size_required, flags)
+    Win32cr::LibCBridge.call C.BluetoothGATTGetCharacteristicValue(hDevice, characteristic, characteristic_value_data_size, characteristic_value, characteristic_value_size_required, flags), "bluetoothapis.dll"
     {% end %}
   end
 
   def bluetoothGATTGetDescriptorValue(hDevice : Win32cr::Foundation::HANDLE, descriptor : Win32cr::Devices::Bluetooth::BTH_LE_GATT_DESCRIPTOR*, descriptor_value_data_size : UInt32, descriptor_value : Win32cr::Devices::Bluetooth::BTH_LE_GATT_DESCRIPTOR_VALUE*, descriptor_value_size_required : UInt16*, flags : UInt32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.BluetoothGATTGetDescriptorValue(hDevice, descriptor, descriptor_value_data_size, descriptor_value, descriptor_value_size_required, flags)
+    Win32cr::LibCBridge.call C.BluetoothGATTGetDescriptorValue(hDevice, descriptor, descriptor_value_data_size, descriptor_value, descriptor_value_size_required, flags), "bluetoothapis.dll"
     {% end %}
   end
 
   def bluetoothGATTBeginReliableWrite(hDevice : Win32cr::Foundation::HANDLE, reliable_write_context : UInt64*, flags : UInt32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.BluetoothGATTBeginReliableWrite(hDevice, reliable_write_context, flags)
+    Win32cr::LibCBridge.call C.BluetoothGATTBeginReliableWrite(hDevice, reliable_write_context, flags), "bluetoothapis.dll"
     {% end %}
   end
 
   def bluetoothGATTSetCharacteristicValue(hDevice : Win32cr::Foundation::HANDLE, characteristic : Win32cr::Devices::Bluetooth::BTH_LE_GATT_CHARACTERISTIC*, characteristic_value : Win32cr::Devices::Bluetooth::BTH_LE_GATT_CHARACTERISTIC_VALUE*, reliable_write_context : UInt64, flags : UInt32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.BluetoothGATTSetCharacteristicValue(hDevice, characteristic, characteristic_value, reliable_write_context, flags)
+    Win32cr::LibCBridge.call C.BluetoothGATTSetCharacteristicValue(hDevice, characteristic, characteristic_value, reliable_write_context, flags), "bluetoothapis.dll"
     {% end %}
   end
 
   def bluetoothGATTEndReliableWrite(hDevice : Win32cr::Foundation::HANDLE, reliable_write_context : UInt64, flags : UInt32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.BluetoothGATTEndReliableWrite(hDevice, reliable_write_context, flags)
+    Win32cr::LibCBridge.call C.BluetoothGATTEndReliableWrite(hDevice, reliable_write_context, flags), "bluetoothapis.dll"
     {% end %}
   end
 
   def bluetoothGATTAbortReliableWrite(hDevice : Win32cr::Foundation::HANDLE, reliable_write_context : UInt64, flags : UInt32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.BluetoothGATTAbortReliableWrite(hDevice, reliable_write_context, flags)
+    Win32cr::LibCBridge.call C.BluetoothGATTAbortReliableWrite(hDevice, reliable_write_context, flags), "bluetoothapis.dll"
     {% end %}
   end
 
   def bluetoothGATTSetDescriptorValue(hDevice : Win32cr::Foundation::HANDLE, descriptor : Win32cr::Devices::Bluetooth::BTH_LE_GATT_DESCRIPTOR*, descriptor_value : Win32cr::Devices::Bluetooth::BTH_LE_GATT_DESCRIPTOR_VALUE*, flags : UInt32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.BluetoothGATTSetDescriptorValue(hDevice, descriptor, descriptor_value, flags)
+    Win32cr::LibCBridge.call C.BluetoothGATTSetDescriptorValue(hDevice, descriptor, descriptor_value, flags), "bluetoothapis.dll"
     {% end %}
   end
 
   def bluetoothGATTRegisterEvent(hService : Win32cr::Foundation::HANDLE, event_type : Win32cr::Devices::Bluetooth::BTH_LE_GATT_EVENT_TYPE, event_parameter_in : Void*, callback : Win32cr::Devices::Bluetooth::PFNBLUETOOTH_GATT_EVENT_CALLBACK, callback_context : Void*, pEventHandle : LibC::IntPtrT*, flags : UInt32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.BluetoothGATTRegisterEvent(hService, event_type, event_parameter_in, callback, callback_context, pEventHandle, flags)
+    Win32cr::LibCBridge.call C.BluetoothGATTRegisterEvent(hService, event_type, event_parameter_in, callback, callback_context, pEventHandle, flags), "bluetoothapis.dll"
     {% end %}
   end
 
   def bluetoothGATTUnregisterEvent(event_handle : LibC::IntPtrT, flags : UInt32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.BluetoothGATTUnregisterEvent(event_handle, flags)
+    Win32cr::LibCBridge.call C.BluetoothGATTUnregisterEvent(event_handle, flags), "bluetoothapis.dll"
     {% end %}
   end
 

@@ -1066,175 +1066,175 @@ module Win32cr::System::Registry
 
   def regOverridePredefKey(hKey : Win32cr::System::Registry::HKEY, hNewHKey : Win32cr::System::Registry::HKEY) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.RegOverridePredefKey(hKey, hNewHKey)
+    Win32cr::LibCBridge.call C.RegOverridePredefKey(hKey, hNewHKey), "advapi32.dll"
     {% end %}
   end
 
   def regOpenUserClassesRoot(hToken : Win32cr::Foundation::HANDLE, dwOptions : UInt32, samDesired : UInt32, phkResult : Win32cr::System::Registry::HKEY*) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.RegOpenUserClassesRoot(hToken, dwOptions, samDesired, phkResult)
+    Win32cr::LibCBridge.call C.RegOpenUserClassesRoot(hToken, dwOptions, samDesired, phkResult), "advapi32.dll"
     {% end %}
   end
 
   def regOpenCurrentUser(samDesired : UInt32, phkResult : Win32cr::System::Registry::HKEY*) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.RegOpenCurrentUser(samDesired, phkResult)
+    Win32cr::LibCBridge.call C.RegOpenCurrentUser(samDesired, phkResult), "advapi32.dll"
     {% end %}
   end
 
   def regDisablePredefinedCache : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.RegDisablePredefinedCache
+    Win32cr::LibCBridge.call C.RegDisablePredefinedCache, "advapi32.dll"
     {% end %}
   end
 
   def regDisablePredefinedCacheEx : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.RegDisablePredefinedCacheEx
+    Win32cr::LibCBridge.call C.RegDisablePredefinedCacheEx, "advapi32.dll"
     {% end %}
   end
 
   def regConnectRegistryA(lpMachineName : Win32cr::Foundation::PSTR, hKey : Win32cr::System::Registry::HKEY, phkResult : Win32cr::System::Registry::HKEY*) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.RegConnectRegistryA(lpMachineName, hKey, phkResult)
+    Win32cr::LibCBridge.call C.RegConnectRegistryA(lpMachineName, hKey, phkResult), "advapi32.dll"
     {% end %}
   end
 
   def regConnectRegistryW(lpMachineName : Win32cr::Foundation::PWSTR, hKey : Win32cr::System::Registry::HKEY, phkResult : Win32cr::System::Registry::HKEY*) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.RegConnectRegistryW(lpMachineName, hKey, phkResult)
+    Win32cr::LibCBridge.call C.RegConnectRegistryW(lpMachineName, hKey, phkResult), "advapi32.dll"
     {% end %}
   end
 
   def regConnectRegistryExA(lpMachineName : Win32cr::Foundation::PSTR, hKey : Win32cr::System::Registry::HKEY, flags : UInt32, phkResult : Win32cr::System::Registry::HKEY*) : Int32
     {% if !flag?(:docs) %}
-    C.RegConnectRegistryExA(lpMachineName, hKey, flags, phkResult)
+    Win32cr::LibCBridge.call C.RegConnectRegistryExA(lpMachineName, hKey, flags, phkResult), "advapi32.dll"
     {% end %}
   end
 
   def regConnectRegistryExW(lpMachineName : Win32cr::Foundation::PWSTR, hKey : Win32cr::System::Registry::HKEY, flags : UInt32, phkResult : Win32cr::System::Registry::HKEY*) : Int32
     {% if !flag?(:docs) %}
-    C.RegConnectRegistryExW(lpMachineName, hKey, flags, phkResult)
+    Win32cr::LibCBridge.call C.RegConnectRegistryExW(lpMachineName, hKey, flags, phkResult), "advapi32.dll"
     {% end %}
   end
 
   def regCreateKeyA(hKey : Win32cr::System::Registry::HKEY, lpSubKey : Win32cr::Foundation::PSTR, phkResult : Win32cr::System::Registry::HKEY*) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.RegCreateKeyA(hKey, lpSubKey, phkResult)
+    Win32cr::LibCBridge.call C.RegCreateKeyA(hKey, lpSubKey, phkResult), "advapi32.dll"
     {% end %}
   end
 
   def regCreateKeyW(hKey : Win32cr::System::Registry::HKEY, lpSubKey : Win32cr::Foundation::PWSTR, phkResult : Win32cr::System::Registry::HKEY*) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.RegCreateKeyW(hKey, lpSubKey, phkResult)
+    Win32cr::LibCBridge.call C.RegCreateKeyW(hKey, lpSubKey, phkResult), "advapi32.dll"
     {% end %}
   end
 
   def regCreateKeyExA(hKey : Win32cr::System::Registry::HKEY, lpSubKey : Win32cr::Foundation::PSTR, reserved : UInt32, lpClass : Win32cr::Foundation::PSTR, dwOptions : Win32cr::System::Registry::REG_OPEN_CREATE_OPTIONS, samDesired : Win32cr::System::Registry::REG_SAM_FLAGS, lpSecurityAttributes : Win32cr::Security::SECURITY_ATTRIBUTES*, phkResult : Win32cr::System::Registry::HKEY*, lpdwDisposition : Win32cr::System::Registry::REG_CREATE_KEY_DISPOSITION*) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.RegCreateKeyExA(hKey, lpSubKey, reserved, lpClass, dwOptions, samDesired, lpSecurityAttributes, phkResult, lpdwDisposition)
+    Win32cr::LibCBridge.call C.RegCreateKeyExA(hKey, lpSubKey, reserved, lpClass, dwOptions, samDesired, lpSecurityAttributes, phkResult, lpdwDisposition), "advapi32.dll"
     {% end %}
   end
 
   def regCreateKeyExW(hKey : Win32cr::System::Registry::HKEY, lpSubKey : Win32cr::Foundation::PWSTR, reserved : UInt32, lpClass : Win32cr::Foundation::PWSTR, dwOptions : Win32cr::System::Registry::REG_OPEN_CREATE_OPTIONS, samDesired : Win32cr::System::Registry::REG_SAM_FLAGS, lpSecurityAttributes : Win32cr::Security::SECURITY_ATTRIBUTES*, phkResult : Win32cr::System::Registry::HKEY*, lpdwDisposition : Win32cr::System::Registry::REG_CREATE_KEY_DISPOSITION*) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.RegCreateKeyExW(hKey, lpSubKey, reserved, lpClass, dwOptions, samDesired, lpSecurityAttributes, phkResult, lpdwDisposition)
+    Win32cr::LibCBridge.call C.RegCreateKeyExW(hKey, lpSubKey, reserved, lpClass, dwOptions, samDesired, lpSecurityAttributes, phkResult, lpdwDisposition), "advapi32.dll"
     {% end %}
   end
 
   def regCreateKeyTransactedA(hKey : Win32cr::System::Registry::HKEY, lpSubKey : Win32cr::Foundation::PSTR, reserved : UInt32, lpClass : Win32cr::Foundation::PSTR, dwOptions : Win32cr::System::Registry::REG_OPEN_CREATE_OPTIONS, samDesired : Win32cr::System::Registry::REG_SAM_FLAGS, lpSecurityAttributes : Win32cr::Security::SECURITY_ATTRIBUTES*, phkResult : Win32cr::System::Registry::HKEY*, lpdwDisposition : Win32cr::System::Registry::REG_CREATE_KEY_DISPOSITION*, hTransaction : Win32cr::Foundation::HANDLE, pExtendedParemeter : Void*) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.RegCreateKeyTransactedA(hKey, lpSubKey, reserved, lpClass, dwOptions, samDesired, lpSecurityAttributes, phkResult, lpdwDisposition, hTransaction, pExtendedParemeter)
+    Win32cr::LibCBridge.call C.RegCreateKeyTransactedA(hKey, lpSubKey, reserved, lpClass, dwOptions, samDesired, lpSecurityAttributes, phkResult, lpdwDisposition, hTransaction, pExtendedParemeter), "advapi32.dll"
     {% end %}
   end
 
   def regCreateKeyTransactedW(hKey : Win32cr::System::Registry::HKEY, lpSubKey : Win32cr::Foundation::PWSTR, reserved : UInt32, lpClass : Win32cr::Foundation::PWSTR, dwOptions : Win32cr::System::Registry::REG_OPEN_CREATE_OPTIONS, samDesired : Win32cr::System::Registry::REG_SAM_FLAGS, lpSecurityAttributes : Win32cr::Security::SECURITY_ATTRIBUTES*, phkResult : Win32cr::System::Registry::HKEY*, lpdwDisposition : Win32cr::System::Registry::REG_CREATE_KEY_DISPOSITION*, hTransaction : Win32cr::Foundation::HANDLE, pExtendedParemeter : Void*) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.RegCreateKeyTransactedW(hKey, lpSubKey, reserved, lpClass, dwOptions, samDesired, lpSecurityAttributes, phkResult, lpdwDisposition, hTransaction, pExtendedParemeter)
+    Win32cr::LibCBridge.call C.RegCreateKeyTransactedW(hKey, lpSubKey, reserved, lpClass, dwOptions, samDesired, lpSecurityAttributes, phkResult, lpdwDisposition, hTransaction, pExtendedParemeter), "advapi32.dll"
     {% end %}
   end
 
   def regDeleteKeyA(hKey : Win32cr::System::Registry::HKEY, lpSubKey : Win32cr::Foundation::PSTR) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.RegDeleteKeyA(hKey, lpSubKey)
+    Win32cr::LibCBridge.call C.RegDeleteKeyA(hKey, lpSubKey), "advapi32.dll"
     {% end %}
   end
 
   def regDeleteKeyW(hKey : Win32cr::System::Registry::HKEY, lpSubKey : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.RegDeleteKeyW(hKey, lpSubKey)
+    Win32cr::LibCBridge.call C.RegDeleteKeyW(hKey, lpSubKey), "advapi32.dll"
     {% end %}
   end
 
   def regDeleteKeyExA(hKey : Win32cr::System::Registry::HKEY, lpSubKey : Win32cr::Foundation::PSTR, samDesired : UInt32, reserved : UInt32) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.RegDeleteKeyExA(hKey, lpSubKey, samDesired, reserved)
+    Win32cr::LibCBridge.call C.RegDeleteKeyExA(hKey, lpSubKey, samDesired, reserved), "advapi32.dll"
     {% end %}
   end
 
   def regDeleteKeyExW(hKey : Win32cr::System::Registry::HKEY, lpSubKey : Win32cr::Foundation::PWSTR, samDesired : UInt32, reserved : UInt32) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.RegDeleteKeyExW(hKey, lpSubKey, samDesired, reserved)
+    Win32cr::LibCBridge.call C.RegDeleteKeyExW(hKey, lpSubKey, samDesired, reserved), "advapi32.dll"
     {% end %}
   end
 
   def regDeleteKeyTransactedA(hKey : Win32cr::System::Registry::HKEY, lpSubKey : Win32cr::Foundation::PSTR, samDesired : UInt32, reserved : UInt32, hTransaction : Win32cr::Foundation::HANDLE, pExtendedParameter : Void*) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.RegDeleteKeyTransactedA(hKey, lpSubKey, samDesired, reserved, hTransaction, pExtendedParameter)
+    Win32cr::LibCBridge.call C.RegDeleteKeyTransactedA(hKey, lpSubKey, samDesired, reserved, hTransaction, pExtendedParameter), "advapi32.dll"
     {% end %}
   end
 
   def regDeleteKeyTransactedW(hKey : Win32cr::System::Registry::HKEY, lpSubKey : Win32cr::Foundation::PWSTR, samDesired : UInt32, reserved : UInt32, hTransaction : Win32cr::Foundation::HANDLE, pExtendedParameter : Void*) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.RegDeleteKeyTransactedW(hKey, lpSubKey, samDesired, reserved, hTransaction, pExtendedParameter)
+    Win32cr::LibCBridge.call C.RegDeleteKeyTransactedW(hKey, lpSubKey, samDesired, reserved, hTransaction, pExtendedParameter), "advapi32.dll"
     {% end %}
   end
 
   def regDisableReflectionKey(hBase : Win32cr::System::Registry::HKEY) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.RegDisableReflectionKey(hBase)
+    Win32cr::LibCBridge.call C.RegDisableReflectionKey(hBase), "advapi32.dll"
     {% end %}
   end
 
   def regEnableReflectionKey(hBase : Win32cr::System::Registry::HKEY) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.RegEnableReflectionKey(hBase)
+    Win32cr::LibCBridge.call C.RegEnableReflectionKey(hBase), "advapi32.dll"
     {% end %}
   end
 
   def regQueryReflectionKey(hBase : Win32cr::System::Registry::HKEY, bIsReflectionDisabled : Win32cr::Foundation::BOOL*) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.RegQueryReflectionKey(hBase, bIsReflectionDisabled)
+    Win32cr::LibCBridge.call C.RegQueryReflectionKey(hBase, bIsReflectionDisabled), "advapi32.dll"
     {% end %}
   end
 
   def regDeleteValueA(hKey : Win32cr::System::Registry::HKEY, lpValueName : Win32cr::Foundation::PSTR) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.RegDeleteValueA(hKey, lpValueName)
+    Win32cr::LibCBridge.call C.RegDeleteValueA(hKey, lpValueName), "advapi32.dll"
     {% end %}
   end
 
   def regDeleteValueW(hKey : Win32cr::System::Registry::HKEY, lpValueName : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.RegDeleteValueW(hKey, lpValueName)
+    Win32cr::LibCBridge.call C.RegDeleteValueW(hKey, lpValueName), "advapi32.dll"
     {% end %}
   end
 
   def regEnumKeyA(hKey : Win32cr::System::Registry::HKEY, dwIndex : UInt32, lpName : Win32cr::Foundation::PSTR, cchName : UInt32) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.RegEnumKeyA(hKey, dwIndex, lpName, cchName)
+    Win32cr::LibCBridge.call C.RegEnumKeyA(hKey, dwIndex, lpName, cchName), "advapi32.dll"
     {% end %}
   end
 
   def regEnumKeyW(hKey : Win32cr::System::Registry::HKEY, dwIndex : UInt32, lpName : Win32cr::Foundation::PWSTR, cchName : UInt32) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.RegEnumKeyW(hKey, dwIndex, lpName, cchName)
+    Win32cr::LibCBridge.call C.RegEnumKeyW(hKey, dwIndex, lpName, cchName), "advapi32.dll"
     {% end %}
   end
 
   def regEnumKeyExA(hKey : Win32cr::System::Registry::HKEY, dwIndex : UInt32, lpName : Win32cr::Foundation::PSTR, lpcchName : UInt32*, lpReserved : UInt32*, lpClass : Win32cr::Foundation::PSTR, lpcchClass : UInt32*, lpftLastWriteTime : Win32cr::Foundation::FILETIME*) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.RegEnumKeyExA(hKey, dwIndex, lpName, lpcchName, lpReserved, lpClass, lpcchClass, lpftLastWriteTime)
+    Win32cr::LibCBridge.call C.RegEnumKeyExA(hKey, dwIndex, lpName, lpcchName, lpReserved, lpClass, lpcchClass, lpftLastWriteTime), "advapi32.dll"
     {% end %}
   end
 
@@ -1247,61 +1247,61 @@ module Win32cr::System::Registry
 
   def regEnumValueA(hKey : Win32cr::System::Registry::HKEY, dwIndex : UInt32, lpValueName : Win32cr::Foundation::PSTR, lpcchValueName : UInt32*, lpReserved : UInt32*, lpType : UInt32*, lpData : UInt8*, lpcbData : UInt32*) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.RegEnumValueA(hKey, dwIndex, lpValueName, lpcchValueName, lpReserved, lpType, lpData, lpcbData)
+    Win32cr::LibCBridge.call C.RegEnumValueA(hKey, dwIndex, lpValueName, lpcchValueName, lpReserved, lpType, lpData, lpcbData), "advapi32.dll"
     {% end %}
   end
 
   def regEnumValueW(hKey : Win32cr::System::Registry::HKEY, dwIndex : UInt32, lpValueName : Win32cr::Foundation::PWSTR, lpcchValueName : UInt32*, lpReserved : UInt32*, lpType : UInt32*, lpData : UInt8*, lpcbData : UInt32*) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.RegEnumValueW(hKey, dwIndex, lpValueName, lpcchValueName, lpReserved, lpType, lpData, lpcbData)
+    Win32cr::LibCBridge.call C.RegEnumValueW(hKey, dwIndex, lpValueName, lpcchValueName, lpReserved, lpType, lpData, lpcbData), "advapi32.dll"
     {% end %}
   end
 
   def regFlushKey(hKey : Win32cr::System::Registry::HKEY) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.RegFlushKey(hKey)
+    Win32cr::LibCBridge.call C.RegFlushKey(hKey), "advapi32.dll"
     {% end %}
   end
 
   def regGetKeySecurity(hKey : Win32cr::System::Registry::HKEY, security_information : Win32cr::Security::OBJECT_SECURITY_INFORMATION, pSecurityDescriptor : Win32cr::Security::PSECURITY_DESCRIPTOR, lpcbSecurityDescriptor : UInt32*) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.RegGetKeySecurity(hKey, security_information, pSecurityDescriptor, lpcbSecurityDescriptor)
+    Win32cr::LibCBridge.call C.RegGetKeySecurity(hKey, security_information, pSecurityDescriptor, lpcbSecurityDescriptor), "advapi32.dll"
     {% end %}
   end
 
   def regLoadKeyA(hKey : Win32cr::System::Registry::HKEY, lpSubKey : Win32cr::Foundation::PSTR, lpFile : Win32cr::Foundation::PSTR) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.RegLoadKeyA(hKey, lpSubKey, lpFile)
+    Win32cr::LibCBridge.call C.RegLoadKeyA(hKey, lpSubKey, lpFile), "advapi32.dll"
     {% end %}
   end
 
   def regLoadKeyW(hKey : Win32cr::System::Registry::HKEY, lpSubKey : Win32cr::Foundation::PWSTR, lpFile : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.RegLoadKeyW(hKey, lpSubKey, lpFile)
+    Win32cr::LibCBridge.call C.RegLoadKeyW(hKey, lpSubKey, lpFile), "advapi32.dll"
     {% end %}
   end
 
   def regNotifyChangeKeyValue(hKey : Win32cr::System::Registry::HKEY, bWatchSubtree : Win32cr::Foundation::BOOL, dwNotifyFilter : Win32cr::System::Registry::REG_NOTIFY_FILTER, hEvent : Win32cr::Foundation::HANDLE, fAsynchronous : Win32cr::Foundation::BOOL) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.RegNotifyChangeKeyValue(hKey, bWatchSubtree, dwNotifyFilter, hEvent, fAsynchronous)
+    Win32cr::LibCBridge.call C.RegNotifyChangeKeyValue(hKey, bWatchSubtree, dwNotifyFilter, hEvent, fAsynchronous), "advapi32.dll"
     {% end %}
   end
 
   def regOpenKeyA(hKey : Win32cr::System::Registry::HKEY, lpSubKey : Win32cr::Foundation::PSTR, phkResult : Win32cr::System::Registry::HKEY*) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.RegOpenKeyA(hKey, lpSubKey, phkResult)
+    Win32cr::LibCBridge.call C.RegOpenKeyA(hKey, lpSubKey, phkResult), "advapi32.dll"
     {% end %}
   end
 
   def regOpenKeyW(hKey : Win32cr::System::Registry::HKEY, lpSubKey : Win32cr::Foundation::PWSTR, phkResult : Win32cr::System::Registry::HKEY*) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.RegOpenKeyW(hKey, lpSubKey, phkResult)
+    Win32cr::LibCBridge.call C.RegOpenKeyW(hKey, lpSubKey, phkResult), "advapi32.dll"
     {% end %}
   end
 
   def regOpenKeyExA(hKey : Win32cr::System::Registry::HKEY, lpSubKey : Win32cr::Foundation::PSTR, ulOptions : UInt32, samDesired : Win32cr::System::Registry::REG_SAM_FLAGS, phkResult : Win32cr::System::Registry::HKEY*) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.RegOpenKeyExA(hKey, lpSubKey, ulOptions, samDesired, phkResult)
+    Win32cr::LibCBridge.call C.RegOpenKeyExA(hKey, lpSubKey, ulOptions, samDesired, phkResult), "advapi32.dll"
     {% end %}
   end
 
@@ -1314,19 +1314,19 @@ module Win32cr::System::Registry
 
   def regOpenKeyTransactedA(hKey : Win32cr::System::Registry::HKEY, lpSubKey : Win32cr::Foundation::PSTR, ulOptions : UInt32, samDesired : Win32cr::System::Registry::REG_SAM_FLAGS, phkResult : Win32cr::System::Registry::HKEY*, hTransaction : Win32cr::Foundation::HANDLE, pExtendedParemeter : Void*) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.RegOpenKeyTransactedA(hKey, lpSubKey, ulOptions, samDesired, phkResult, hTransaction, pExtendedParemeter)
+    Win32cr::LibCBridge.call C.RegOpenKeyTransactedA(hKey, lpSubKey, ulOptions, samDesired, phkResult, hTransaction, pExtendedParemeter), "advapi32.dll"
     {% end %}
   end
 
   def regOpenKeyTransactedW(hKey : Win32cr::System::Registry::HKEY, lpSubKey : Win32cr::Foundation::PWSTR, ulOptions : UInt32, samDesired : Win32cr::System::Registry::REG_SAM_FLAGS, phkResult : Win32cr::System::Registry::HKEY*, hTransaction : Win32cr::Foundation::HANDLE, pExtendedParemeter : Void*) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.RegOpenKeyTransactedW(hKey, lpSubKey, ulOptions, samDesired, phkResult, hTransaction, pExtendedParemeter)
+    Win32cr::LibCBridge.call C.RegOpenKeyTransactedW(hKey, lpSubKey, ulOptions, samDesired, phkResult, hTransaction, pExtendedParemeter), "advapi32.dll"
     {% end %}
   end
 
   def regQueryInfoKeyA(hKey : Win32cr::System::Registry::HKEY, lpClass : Win32cr::Foundation::PSTR, lpcchClass : UInt32*, lpReserved : UInt32*, lpcSubKeys : UInt32*, lpcbMaxSubKeyLen : UInt32*, lpcbMaxClassLen : UInt32*, lpcValues : UInt32*, lpcbMaxValueNameLen : UInt32*, lpcbMaxValueLen : UInt32*, lpcbSecurityDescriptor : UInt32*, lpftLastWriteTime : Win32cr::Foundation::FILETIME*) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.RegQueryInfoKeyA(hKey, lpClass, lpcchClass, lpReserved, lpcSubKeys, lpcbMaxSubKeyLen, lpcbMaxClassLen, lpcValues, lpcbMaxValueNameLen, lpcbMaxValueLen, lpcbSecurityDescriptor, lpftLastWriteTime)
+    Win32cr::LibCBridge.call C.RegQueryInfoKeyA(hKey, lpClass, lpcchClass, lpReserved, lpcSubKeys, lpcbMaxSubKeyLen, lpcbMaxClassLen, lpcValues, lpcbMaxValueNameLen, lpcbMaxValueLen, lpcbSecurityDescriptor, lpftLastWriteTime), "advapi32.dll"
     {% end %}
   end
 
@@ -1339,31 +1339,31 @@ module Win32cr::System::Registry
 
   def regQueryValueA(hKey : Win32cr::System::Registry::HKEY, lpSubKey : Win32cr::Foundation::PSTR, lpData : Win32cr::Foundation::PSTR, lpcbData : Int32*) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.RegQueryValueA(hKey, lpSubKey, lpData, lpcbData)
+    Win32cr::LibCBridge.call C.RegQueryValueA(hKey, lpSubKey, lpData, lpcbData), "advapi32.dll"
     {% end %}
   end
 
   def regQueryValueW(hKey : Win32cr::System::Registry::HKEY, lpSubKey : Win32cr::Foundation::PWSTR, lpData : Win32cr::Foundation::PWSTR, lpcbData : Int32*) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.RegQueryValueW(hKey, lpSubKey, lpData, lpcbData)
+    Win32cr::LibCBridge.call C.RegQueryValueW(hKey, lpSubKey, lpData, lpcbData), "advapi32.dll"
     {% end %}
   end
 
   def regQueryMultipleValuesA(hKey : Win32cr::System::Registry::HKEY, val_list : Win32cr::System::Registry::VALENTA*, num_vals : UInt32, lpValueBuf : Win32cr::Foundation::PSTR, ldwTotsize : UInt32*) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.RegQueryMultipleValuesA(hKey, val_list, num_vals, lpValueBuf, ldwTotsize)
+    Win32cr::LibCBridge.call C.RegQueryMultipleValuesA(hKey, val_list, num_vals, lpValueBuf, ldwTotsize), "advapi32.dll"
     {% end %}
   end
 
   def regQueryMultipleValuesW(hKey : Win32cr::System::Registry::HKEY, val_list : Win32cr::System::Registry::VALENTW*, num_vals : UInt32, lpValueBuf : Win32cr::Foundation::PWSTR, ldwTotsize : UInt32*) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.RegQueryMultipleValuesW(hKey, val_list, num_vals, lpValueBuf, ldwTotsize)
+    Win32cr::LibCBridge.call C.RegQueryMultipleValuesW(hKey, val_list, num_vals, lpValueBuf, ldwTotsize), "advapi32.dll"
     {% end %}
   end
 
   def regQueryValueExA(hKey : Win32cr::System::Registry::HKEY, lpValueName : Win32cr::Foundation::PSTR, lpReserved : UInt32*, lpType : Win32cr::System::Registry::REG_VALUE_TYPE*, lpData : UInt8*, lpcbData : UInt32*) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.RegQueryValueExA(hKey, lpValueName, lpReserved, lpType, lpData, lpcbData)
+    Win32cr::LibCBridge.call C.RegQueryValueExA(hKey, lpValueName, lpReserved, lpType, lpData, lpcbData), "advapi32.dll"
     {% end %}
   end
 
@@ -1376,187 +1376,188 @@ module Win32cr::System::Registry
 
   def regReplaceKeyA(hKey : Win32cr::System::Registry::HKEY, lpSubKey : Win32cr::Foundation::PSTR, lpNewFile : Win32cr::Foundation::PSTR, lpOldFile : Win32cr::Foundation::PSTR) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.RegReplaceKeyA(hKey, lpSubKey, lpNewFile, lpOldFile)
+    Win32cr::LibCBridge.call C.RegReplaceKeyA(hKey, lpSubKey, lpNewFile, lpOldFile), "advapi32.dll"
     {% end %}
   end
 
   def regReplaceKeyW(hKey : Win32cr::System::Registry::HKEY, lpSubKey : Win32cr::Foundation::PWSTR, lpNewFile : Win32cr::Foundation::PWSTR, lpOldFile : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.RegReplaceKeyW(hKey, lpSubKey, lpNewFile, lpOldFile)
+    Win32cr::LibCBridge.call C.RegReplaceKeyW(hKey, lpSubKey, lpNewFile, lpOldFile), "advapi32.dll"
     {% end %}
   end
 
   def regRestoreKeyA(hKey : Win32cr::System::Registry::HKEY, lpFile : Win32cr::Foundation::PSTR, dwFlags : Win32cr::System::Registry::REG_RESTORE_KEY_FLAGS) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.RegRestoreKeyA(hKey, lpFile, dwFlags)
+    Win32cr::LibCBridge.call C.RegRestoreKeyA(hKey, lpFile, dwFlags), "advapi32.dll"
     {% end %}
   end
 
   def regRestoreKeyW(hKey : Win32cr::System::Registry::HKEY, lpFile : Win32cr::Foundation::PWSTR, dwFlags : Win32cr::System::Registry::REG_RESTORE_KEY_FLAGS) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.RegRestoreKeyW(hKey, lpFile, dwFlags)
+    Win32cr::LibCBridge.call C.RegRestoreKeyW(hKey, lpFile, dwFlags), "advapi32.dll"
     {% end %}
   end
 
   def regRenameKey(hKey : Win32cr::System::Registry::HKEY, lpSubKeyName : Win32cr::Foundation::PWSTR, lpNewKeyName : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.RegRenameKey(hKey, lpSubKeyName, lpNewKeyName)
+    Win32cr::LibCBridge.call C.RegRenameKey(hKey, lpSubKeyName, lpNewKeyName), "advapi32.dll"
     {% end %}
   end
 
   def regSaveKeyA(hKey : Win32cr::System::Registry::HKEY, lpFile : Win32cr::Foundation::PSTR, lpSecurityAttributes : Win32cr::Security::SECURITY_ATTRIBUTES*) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.RegSaveKeyA(hKey, lpFile, lpSecurityAttributes)
+    Win32cr::LibCBridge.call C.RegSaveKeyA(hKey, lpFile, lpSecurityAttributes), "advapi32.dll"
     {% end %}
   end
 
   def regSaveKeyW(hKey : Win32cr::System::Registry::HKEY, lpFile : Win32cr::Foundation::PWSTR, lpSecurityAttributes : Win32cr::Security::SECURITY_ATTRIBUTES*) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.RegSaveKeyW(hKey, lpFile, lpSecurityAttributes)
+    Win32cr::LibCBridge.call C.RegSaveKeyW(hKey, lpFile, lpSecurityAttributes), "advapi32.dll"
     {% end %}
   end
 
   def regSetKeySecurity(hKey : Win32cr::System::Registry::HKEY, security_information : Win32cr::Security::OBJECT_SECURITY_INFORMATION, pSecurityDescriptor : Win32cr::Security::PSECURITY_DESCRIPTOR) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.RegSetKeySecurity(hKey, security_information, pSecurityDescriptor)
+    Win32cr::LibCBridge.call C.RegSetKeySecurity(hKey, security_information, pSecurityDescriptor), "advapi32.dll"
     {% end %}
   end
 
   def regSetValueA(hKey : Win32cr::System::Registry::HKEY, lpSubKey : Win32cr::Foundation::PSTR, dwType : Win32cr::System::Registry::REG_VALUE_TYPE, lpData : Win32cr::Foundation::PSTR, cbData : UInt32) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.RegSetValueA(hKey, lpSubKey, dwType, lpData, cbData)
+    Win32cr::LibCBridge.call C.RegSetValueA(hKey, lpSubKey, dwType, lpData, cbData), "advapi32.dll"
     {% end %}
   end
 
   def regSetValueW(hKey : Win32cr::System::Registry::HKEY, lpSubKey : Win32cr::Foundation::PWSTR, dwType : Win32cr::System::Registry::REG_VALUE_TYPE, lpData : Win32cr::Foundation::PWSTR, cbData : UInt32) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.RegSetValueW(hKey, lpSubKey, dwType, lpData, cbData)
+    Win32cr::LibCBridge.call C.RegSetValueW(hKey, lpSubKey, dwType, lpData, cbData), "advapi32.dll"
     {% end %}
   end
 
   def regSetValueExA(hKey : Win32cr::System::Registry::HKEY, lpValueName : Win32cr::Foundation::PSTR, reserved : UInt32, dwType : Win32cr::System::Registry::REG_VALUE_TYPE, lpData : UInt8*, cbData : UInt32) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.RegSetValueExA(hKey, lpValueName, reserved, dwType, lpData, cbData)
+    Win32cr::LibCBridge.call C.RegSetValueExA(hKey, lpValueName, reserved, dwType, lpData, cbData), "advapi32.dll"
     {% end %}
   end
 
   def regSetValueExW(hKey : Win32cr::System::Registry::HKEY, lpValueName : Win32cr::Foundation::PWSTR, reserved : UInt32, dwType : Win32cr::System::Registry::REG_VALUE_TYPE, lpData : UInt8*, cbData : UInt32) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.RegSetValueExW(hKey, lpValueName, reserved, dwType, lpData, cbData)
+    Win32cr::LibCBridge.call C.RegSetValueExW(hKey, lpValueName, reserved, dwType, lpData, cbData), "advapi32.dll"
     {% end %}
   end
 
   def regUnLoadKeyA(hKey : Win32cr::System::Registry::HKEY, lpSubKey : Win32cr::Foundation::PSTR) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.RegUnLoadKeyA(hKey, lpSubKey)
+    Win32cr::LibCBridge.call C.RegUnLoadKeyA(hKey, lpSubKey), "advapi32.dll"
     {% end %}
   end
 
   def regUnLoadKeyW(hKey : Win32cr::System::Registry::HKEY, lpSubKey : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.RegUnLoadKeyW(hKey, lpSubKey)
+    Win32cr::LibCBridge.call C.RegUnLoadKeyW(hKey, lpSubKey), "advapi32.dll"
     {% end %}
   end
 
   def regDeleteKeyValueA(hKey : Win32cr::System::Registry::HKEY, lpSubKey : Win32cr::Foundation::PSTR, lpValueName : Win32cr::Foundation::PSTR) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.RegDeleteKeyValueA(hKey, lpSubKey, lpValueName)
+    Win32cr::LibCBridge.call C.RegDeleteKeyValueA(hKey, lpSubKey, lpValueName), "advapi32.dll"
     {% end %}
   end
 
   def regDeleteKeyValueW(hKey : Win32cr::System::Registry::HKEY, lpSubKey : Win32cr::Foundation::PWSTR, lpValueName : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.RegDeleteKeyValueW(hKey, lpSubKey, lpValueName)
+    Win32cr::LibCBridge.call C.RegDeleteKeyValueW(hKey, lpSubKey, lpValueName), "advapi32.dll"
     {% end %}
   end
 
   def regSetKeyValueA(hKey : Win32cr::System::Registry::HKEY, lpSubKey : Win32cr::Foundation::PSTR, lpValueName : Win32cr::Foundation::PSTR, dwType : UInt32, lpData : Void*, cbData : UInt32) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.RegSetKeyValueA(hKey, lpSubKey, lpValueName, dwType, lpData, cbData)
+    Win32cr::LibCBridge.call C.RegSetKeyValueA(hKey, lpSubKey, lpValueName, dwType, lpData, cbData), "advapi32.dll"
     {% end %}
   end
 
   def regSetKeyValueW(hKey : Win32cr::System::Registry::HKEY, lpSubKey : Win32cr::Foundation::PWSTR, lpValueName : Win32cr::Foundation::PWSTR, dwType : UInt32, lpData : Void*, cbData : UInt32) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.RegSetKeyValueW(hKey, lpSubKey, lpValueName, dwType, lpData, cbData)
+    Win32cr::LibCBridge.call C.RegSetKeyValueW(hKey, lpSubKey, lpValueName, dwType, lpData, cbData), "advapi32.dll"
     {% end %}
   end
 
   def regDeleteTreeA(hKey : Win32cr::System::Registry::HKEY, lpSubKey : Win32cr::Foundation::PSTR) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.RegDeleteTreeA(hKey, lpSubKey)
+    Win32cr::LibCBridge.call C.RegDeleteTreeA(hKey, lpSubKey), "advapi32.dll"
     {% end %}
   end
 
   def regDeleteTreeW(hKey : Win32cr::System::Registry::HKEY, lpSubKey : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.RegDeleteTreeW(hKey, lpSubKey)
+    Win32cr::LibCBridge.call C.RegDeleteTreeW(hKey, lpSubKey), "advapi32.dll"
     {% end %}
   end
 
   def regCopyTreeA(hKeySrc : Win32cr::System::Registry::HKEY, lpSubKey : Win32cr::Foundation::PSTR, hKeyDest : Win32cr::System::Registry::HKEY) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.RegCopyTreeA(hKeySrc, lpSubKey, hKeyDest)
+    Win32cr::LibCBridge.call C.RegCopyTreeA(hKeySrc, lpSubKey, hKeyDest), "advapi32.dll"
     {% end %}
   end
 
   def regGetValueA(hkey : Win32cr::System::Registry::HKEY, lpSubKey : Win32cr::Foundation::PSTR, lpValue : Win32cr::Foundation::PSTR, dwFlags : Win32cr::System::Registry::REG_ROUTINE_FLAGS, pdwType : Win32cr::System::Registry::REG_VALUE_TYPE*, pvData : Void*, pcbData : UInt32*) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.RegGetValueA(hkey, lpSubKey, lpValue, dwFlags, pdwType, pvData, pcbData)
+    Win32cr::LibCBridge.call C.RegGetValueA(hkey, lpSubKey, lpValue, dwFlags, pdwType, pvData, pcbData), "advapi32.dll"
     {% end %}
   end
 
   def regGetValueW(hkey : Win32cr::System::Registry::HKEY, lpSubKey : Win32cr::Foundation::PWSTR, lpValue : Win32cr::Foundation::PWSTR, dwFlags : Win32cr::System::Registry::REG_ROUTINE_FLAGS, pdwType : Win32cr::System::Registry::REG_VALUE_TYPE*, pvData : Void*, pcbData : UInt32*) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.RegGetValueW(hkey, lpSubKey, lpValue, dwFlags, pdwType, pvData, pcbData)
+    Win32cr::LibCBridge.call C.RegGetValueW(hkey, lpSubKey, lpValue, dwFlags, pdwType, pvData, pcbData), "advapi32.dll"
     {% end %}
   end
 
   def regCopyTreeW(hKeySrc : Win32cr::System::Registry::HKEY, lpSubKey : Win32cr::Foundation::PWSTR, hKeyDest : Win32cr::System::Registry::HKEY) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.RegCopyTreeW(hKeySrc, lpSubKey, hKeyDest)
+    Win32cr::LibCBridge.call C.RegCopyTreeW(hKeySrc, lpSubKey, hKeyDest), "advapi32.dll"
     {% end %}
   end
 
   def regLoadMUIStringA(hKey : Win32cr::System::Registry::HKEY, pszValue : Win32cr::Foundation::PSTR, pszOutBuf : Win32cr::Foundation::PSTR, cbOutBuf : UInt32, pcbData : UInt32*, flags : UInt32, pszDirectory : Win32cr::Foundation::PSTR) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.RegLoadMUIStringA(hKey, pszValue, pszOutBuf, cbOutBuf, pcbData, flags, pszDirectory)
+    Win32cr::LibCBridge.call C.RegLoadMUIStringA(hKey, pszValue, pszOutBuf, cbOutBuf, pcbData, flags, pszDirectory), "advapi32.dll"
     {% end %}
   end
 
   def regLoadMUIStringW(hKey : Win32cr::System::Registry::HKEY, pszValue : Win32cr::Foundation::PWSTR, pszOutBuf : Win32cr::Foundation::PWSTR, cbOutBuf : UInt32, pcbData : UInt32*, flags : UInt32, pszDirectory : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.RegLoadMUIStringW(hKey, pszValue, pszOutBuf, cbOutBuf, pcbData, flags, pszDirectory)
+    Win32cr::LibCBridge.call C.RegLoadMUIStringW(hKey, pszValue, pszOutBuf, cbOutBuf, pcbData, flags, pszDirectory), "advapi32.dll"
     {% end %}
   end
 
   def regLoadAppKeyA(lpFile : Win32cr::Foundation::PSTR, phkResult : Win32cr::System::Registry::HKEY*, samDesired : UInt32, dwOptions : UInt32, reserved : UInt32) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.RegLoadAppKeyA(lpFile, phkResult, samDesired, dwOptions, reserved)
+    Win32cr::LibCBridge.call C.RegLoadAppKeyA(lpFile, phkResult, samDesired, dwOptions, reserved), "advapi32.dll"
     {% end %}
   end
 
   def regLoadAppKeyW(lpFile : Win32cr::Foundation::PWSTR, phkResult : Win32cr::System::Registry::HKEY*, samDesired : UInt32, dwOptions : UInt32, reserved : UInt32) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.RegLoadAppKeyW(lpFile, phkResult, samDesired, dwOptions, reserved)
+    Win32cr::LibCBridge.call C.RegLoadAppKeyW(lpFile, phkResult, samDesired, dwOptions, reserved), "advapi32.dll"
     {% end %}
   end
 
   def regSaveKeyExA(hKey : Win32cr::System::Registry::HKEY, lpFile : Win32cr::Foundation::PSTR, lpSecurityAttributes : Win32cr::Security::SECURITY_ATTRIBUTES*, flags : Win32cr::System::Registry::REG_SAVE_FORMAT) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.RegSaveKeyExA(hKey, lpFile, lpSecurityAttributes, flags)
+    Win32cr::LibCBridge.call C.RegSaveKeyExA(hKey, lpFile, lpSecurityAttributes, flags), "advapi32.dll"
     {% end %}
   end
 
   def regSaveKeyExW(hKey : Win32cr::System::Registry::HKEY, lpFile : Win32cr::Foundation::PWSTR, lpSecurityAttributes : Win32cr::Security::SECURITY_ATTRIBUTES*, flags : Win32cr::System::Registry::REG_SAVE_FORMAT) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.RegSaveKeyExW(hKey, lpFile, lpSecurityAttributes, flags)
+    Win32cr::LibCBridge.call C.RegSaveKeyExW(hKey, lpFile, lpSecurityAttributes, flags), "advapi32.dll"
     {% end %}
   end
 
+  # Loaded from `api-ms-win-core-state-helpers-l1-1-0.dll` at runtime: there is no import library for it.
   def getRegistryValueWithFallbackW(hkeyPrimary : Win32cr::System::Registry::HKEY, pwszPrimarySubKey : Win32cr::Foundation::PWSTR, hkeyFallback : Win32cr::System::Registry::HKEY, pwszFallbackSubKey : Win32cr::Foundation::PWSTR, pwszValue : Win32cr::Foundation::PWSTR, dwFlags : UInt32, pdwType : UInt32*, pvData : Void*, cbDataIn : UInt32, pcbDataOut : UInt32*) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.GetRegistryValueWithFallbackW(hkeyPrimary, pwszPrimarySubKey, hkeyFallback, pwszFallbackSubKey, pwszValue, dwFlags, pdwType, pvData, cbDataIn, pcbDataOut)
+    Win32cr::LibCBridge.call C.GetRegistryValueWithFallbackW(hkeyPrimary, pwszPrimarySubKey, hkeyFallback, pwszFallbackSubKey, pwszValue, dwFlags, pdwType, pvData, cbDataIn, pcbDataOut), "api-ms-win-core-state-helpers-l1-1-0.dll", link: false
     {% end %}
   end
 
@@ -1814,8 +1815,7 @@ module Win32cr::System::Registry
     # :nodoc:
     fun RegSaveKeyExW(hKey : Win32cr::System::Registry::HKEY, lpFile : Win32cr::Foundation::PWSTR, lpSecurityAttributes : Win32cr::Security::SECURITY_ATTRIBUTES*, flags : Win32cr::System::Registry::REG_SAVE_FORMAT) : Win32cr::Foundation::WIN32_ERROR
 
-    # :nodoc:
-    fun GetRegistryValueWithFallbackW(hkeyPrimary : Win32cr::System::Registry::HKEY, pwszPrimarySubKey : Win32cr::Foundation::PWSTR, hkeyFallback : Win32cr::System::Registry::HKEY, pwszFallbackSubKey : Win32cr::Foundation::PWSTR, pwszValue : Win32cr::Foundation::PWSTR, dwFlags : UInt32, pdwType : UInt32*, pvData : Void*, cbDataIn : UInt32, pcbDataOut : UInt32*) : Win32cr::Foundation::WIN32_ERROR
+    # GetRegistryValueWithFallbackW is loaded from api-ms-win-core-state-helpers-l1-1-0.dll at runtime; there is no import library for it.
 
   end
   {% end %}

@@ -135,31 +135,31 @@ module Win32cr::System::Diagnostics::ToolHelp
 
   def heap32ListFirst(hSnapshot : Win32cr::Foundation::HANDLE, lphl : Win32cr::System::Diagnostics::ToolHelp::HEAPLIST32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.Heap32ListFirst(hSnapshot, lphl)
+    Win32cr::LibCBridge.call C.Heap32ListFirst(hSnapshot, lphl), "kernel32.dll"
     {% end %}
   end
 
   def heap32ListNext(hSnapshot : Win32cr::Foundation::HANDLE, lphl : Win32cr::System::Diagnostics::ToolHelp::HEAPLIST32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.Heap32ListNext(hSnapshot, lphl)
+    Win32cr::LibCBridge.call C.Heap32ListNext(hSnapshot, lphl), "kernel32.dll"
     {% end %}
   end
 
   def heap32First(lphe : Win32cr::System::Diagnostics::ToolHelp::HEAPENTRY32*, th32ProcessID : UInt32, th32HeapID : LibC::UIntPtrT) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.Heap32First(lphe, th32ProcessID, th32HeapID)
+    Win32cr::LibCBridge.call C.Heap32First(lphe, th32ProcessID, th32HeapID), "kernel32.dll"
     {% end %}
   end
 
   def heap32Next(lphe : Win32cr::System::Diagnostics::ToolHelp::HEAPENTRY32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.Heap32Next(lphe)
+    Win32cr::LibCBridge.call C.Heap32Next(lphe), "kernel32.dll"
     {% end %}
   end
 
   def toolhelp32ReadProcessMemory(th32ProcessID : UInt32, lpBaseAddress : Void*, lpBuffer : Void*, cbRead : LibC::UIntPtrT, lpNumberOfBytesRead : LibC::UIntPtrT*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.Toolhelp32ReadProcessMemory(th32ProcessID, lpBaseAddress, lpBuffer, cbRead, lpNumberOfBytesRead)
+    Win32cr::LibCBridge.call C.Toolhelp32ReadProcessMemory(th32ProcessID, lpBaseAddress, lpBuffer, cbRead, lpNumberOfBytesRead), "kernel32.dll"
     {% end %}
   end
 
@@ -179,49 +179,49 @@ module Win32cr::System::Diagnostics::ToolHelp
 
   def process32First(hSnapshot : Win32cr::Foundation::HANDLE, lppe : Win32cr::System::Diagnostics::ToolHelp::PROCESSENTRY32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.Process32First(hSnapshot, lppe)
+    Win32cr::LibCBridge.call C.Process32First(hSnapshot, lppe), "kernel32.dll"
     {% end %}
   end
 
   def process32Next(hSnapshot : Win32cr::Foundation::HANDLE, lppe : Win32cr::System::Diagnostics::ToolHelp::PROCESSENTRY32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.Process32Next(hSnapshot, lppe)
+    Win32cr::LibCBridge.call C.Process32Next(hSnapshot, lppe), "kernel32.dll"
     {% end %}
   end
 
   def thread32First(hSnapshot : Win32cr::Foundation::HANDLE, lpte : Win32cr::System::Diagnostics::ToolHelp::THREADENTRY32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.Thread32First(hSnapshot, lpte)
+    Win32cr::LibCBridge.call C.Thread32First(hSnapshot, lpte), "kernel32.dll"
     {% end %}
   end
 
   def thread32Next(hSnapshot : Win32cr::Foundation::HANDLE, lpte : Win32cr::System::Diagnostics::ToolHelp::THREADENTRY32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.Thread32Next(hSnapshot, lpte)
+    Win32cr::LibCBridge.call C.Thread32Next(hSnapshot, lpte), "kernel32.dll"
     {% end %}
   end
 
   def module32FirstW(hSnapshot : Win32cr::Foundation::HANDLE, lpme : Win32cr::System::Diagnostics::ToolHelp::MODULEENTRY32W*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.Module32FirstW(hSnapshot, lpme)
+    Win32cr::LibCBridge.call C.Module32FirstW(hSnapshot, lpme), "kernel32.dll"
     {% end %}
   end
 
   def module32NextW(hSnapshot : Win32cr::Foundation::HANDLE, lpme : Win32cr::System::Diagnostics::ToolHelp::MODULEENTRY32W*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.Module32NextW(hSnapshot, lpme)
+    Win32cr::LibCBridge.call C.Module32NextW(hSnapshot, lpme), "kernel32.dll"
     {% end %}
   end
 
   def module32First(hSnapshot : Win32cr::Foundation::HANDLE, lpme : Win32cr::System::Diagnostics::ToolHelp::MODULEENTRY32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.Module32First(hSnapshot, lpme)
+    Win32cr::LibCBridge.call C.Module32First(hSnapshot, lpme), "kernel32.dll"
     {% end %}
   end
 
   def module32Next(hSnapshot : Win32cr::Foundation::HANDLE, lpme : Win32cr::System::Diagnostics::ToolHelp::MODULEENTRY32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.Module32Next(hSnapshot, lpme)
+    Win32cr::LibCBridge.call C.Module32Next(hSnapshot, lpme), "kernel32.dll"
     {% end %}
   end
 

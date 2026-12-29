@@ -1,5 +1,6 @@
 require "./../foundation.cr"
 require "./diagnostics/debug.cr"
+require "./../libc_bridge.cr"
 
 module Win32cr::System::Kernel
   extend self
@@ -372,43 +373,43 @@ module Win32cr::System::Kernel
 
   def rtlInitializeSListHead(list_head : Win32cr::System::Kernel::SLIST_HEADER*) : Void
     {% if !flag?(:docs) %}
-    C.RtlInitializeSListHead(list_head)
+    Win32cr::LibCBridge.call C.RtlInitializeSListHead(list_head), "ntdll.dll"
     {% end %}
   end
 
   def rtlFirstEntrySList(list_head : Win32cr::System::Kernel::SLIST_HEADER*) : Win32cr::System::Kernel::SLIST_ENTRY*
     {% if !flag?(:docs) %}
-    C.RtlFirstEntrySList(list_head)
+    Win32cr::LibCBridge.call C.RtlFirstEntrySList(list_head), "ntdll.dll"
     {% end %}
   end
 
   def rtlInterlockedPopEntrySList(list_head : Win32cr::System::Kernel::SLIST_HEADER*) : Win32cr::System::Kernel::SLIST_ENTRY*
     {% if !flag?(:docs) %}
-    C.RtlInterlockedPopEntrySList(list_head)
+    Win32cr::LibCBridge.call C.RtlInterlockedPopEntrySList(list_head), "ntdll.dll"
     {% end %}
   end
 
   def rtlInterlockedPushEntrySList(list_head : Win32cr::System::Kernel::SLIST_HEADER*, list_entry : Win32cr::System::Kernel::SLIST_ENTRY*) : Win32cr::System::Kernel::SLIST_ENTRY*
     {% if !flag?(:docs) %}
-    C.RtlInterlockedPushEntrySList(list_head, list_entry)
+    Win32cr::LibCBridge.call C.RtlInterlockedPushEntrySList(list_head, list_entry), "ntdll.dll"
     {% end %}
   end
 
   def rtlInterlockedPushListSListEx(list_head : Win32cr::System::Kernel::SLIST_HEADER*, list : Win32cr::System::Kernel::SLIST_ENTRY*, list_end : Win32cr::System::Kernel::SLIST_ENTRY*, count : UInt32) : Win32cr::System::Kernel::SLIST_ENTRY*
     {% if !flag?(:docs) %}
-    C.RtlInterlockedPushListSListEx(list_head, list, list_end, count)
+    Win32cr::LibCBridge.call C.RtlInterlockedPushListSListEx(list_head, list, list_end, count), "ntdll.dll"
     {% end %}
   end
 
   def rtlInterlockedFlushSList(list_head : Win32cr::System::Kernel::SLIST_HEADER*) : Win32cr::System::Kernel::SLIST_ENTRY*
     {% if !flag?(:docs) %}
-    C.RtlInterlockedFlushSList(list_head)
+    Win32cr::LibCBridge.call C.RtlInterlockedFlushSList(list_head), "ntdll.dll"
     {% end %}
   end
 
   def rtlQueryDepthSList(list_head : Win32cr::System::Kernel::SLIST_HEADER*) : UInt16
     {% if !flag?(:docs) %}
-    C.RtlQueryDepthSList(list_head)
+    Win32cr::LibCBridge.call C.RtlQueryDepthSList(list_head), "ntdll.dll"
     {% end %}
   end
 

@@ -1,5 +1,6 @@
 require "./../../foundation.cr"
 require "./../../system/com.cr"
+require "./../../libc_bridge.cr"
 
 module Win32cr::AI::MachineLearning::DirectML
   extend self
@@ -2860,13 +2861,13 @@ module Win32cr::AI::MachineLearning::DirectML
 
   def dMLCreateDevice(d3d12Device : Void*, flags : Win32cr::AI::MachineLearning::DirectML::DML_CREATE_DEVICE_FLAGS, riid : LibC::GUID*, ppv : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.DMLCreateDevice(d3d12Device, flags, riid, ppv)
+    Win32cr::LibCBridge.call C.DMLCreateDevice(d3d12Device, flags, riid, ppv), "directml.dll"
     {% end %}
   end
 
   def dMLCreateDevice1(d3d12Device : Void*, flags : Win32cr::AI::MachineLearning::DirectML::DML_CREATE_DEVICE_FLAGS, minimumFeatureLevel : Win32cr::AI::MachineLearning::DirectML::DML_FEATURE_LEVEL, riid : LibC::GUID*, ppv : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.DMLCreateDevice1(d3d12Device, flags, minimumFeatureLevel, riid, ppv)
+    Win32cr::LibCBridge.call C.DMLCreateDevice1(d3d12Device, flags, minimumFeatureLevel, riid, ppv), "directml.dll"
     {% end %}
   end
 

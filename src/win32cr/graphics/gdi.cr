@@ -1,4 +1,5 @@
 require "./../foundation.cr"
+require "./../libc_bridge.cr"
 
 module Win32cr::Graphics::Gdi
   extend self
@@ -3931,2377 +3932,2377 @@ module Win32cr::Graphics::Gdi
 
   def getObjectA(h : Win32cr::Graphics::Gdi::HGDIOBJ, c : Int32, pv : Void*) : Int32
     {% if !flag?(:docs) %}
-    C.GetObjectA(h, c, pv)
+    Win32cr::LibCBridge.call C.GetObjectA(h, c, pv), "gdi32.dll"
     {% end %}
   end
 
   def addFontResourceA(param0 : Win32cr::Foundation::PSTR) : Int32
     {% if !flag?(:docs) %}
-    C.AddFontResourceA(param0)
+    Win32cr::LibCBridge.call C.AddFontResourceA(param0), "gdi32.dll"
     {% end %}
   end
 
   def addFontResourceW(param0 : Win32cr::Foundation::PWSTR) : Int32
     {% if !flag?(:docs) %}
-    C.AddFontResourceW(param0)
+    Win32cr::LibCBridge.call C.AddFontResourceW(param0), "gdi32.dll"
     {% end %}
   end
 
   def animatePalette(hPal : Win32cr::Graphics::Gdi::HPALETTE, iStartIndex : UInt32, cEntries : UInt32, ppe : Win32cr::Graphics::Gdi::PALETTEENTRY*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.AnimatePalette(hPal, iStartIndex, cEntries, ppe)
+    Win32cr::LibCBridge.call C.AnimatePalette(hPal, iStartIndex, cEntries, ppe), "gdi32.dll"
     {% end %}
   end
 
   def arc(hdc : Win32cr::Graphics::Gdi::HDC, x1 : Int32, y1 : Int32, x2 : Int32, y2 : Int32, x3 : Int32, y3 : Int32, x4 : Int32, y4 : Int32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.Arc(hdc, x1, y1, x2, y2, x3, y3, x4, y4)
+    Win32cr::LibCBridge.call C.Arc(hdc, x1, y1, x2, y2, x3, y3, x4, y4), "gdi32.dll"
     {% end %}
   end
 
   def bitBlt(hdc : Win32cr::Graphics::Gdi::HDC, x : Int32, y : Int32, cx : Int32, cy : Int32, hdcSrc : Win32cr::Graphics::Gdi::HDC, x1 : Int32, y1 : Int32, rop : Win32cr::Graphics::Gdi::ROP_CODE) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.BitBlt(hdc, x, y, cx, cy, hdcSrc, x1, y1, rop)
+    Win32cr::LibCBridge.call C.BitBlt(hdc, x, y, cx, cy, hdcSrc, x1, y1, rop), "gdi32.dll"
     {% end %}
   end
 
   def cancelDC(hdc : Win32cr::Graphics::Gdi::HDC) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.CancelDC(hdc)
+    Win32cr::LibCBridge.call C.CancelDC(hdc), "gdi32.dll"
     {% end %}
   end
 
   def chord(hdc : Win32cr::Graphics::Gdi::HDC, x1 : Int32, y1 : Int32, x2 : Int32, y2 : Int32, x3 : Int32, y3 : Int32, x4 : Int32, y4 : Int32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.Chord(hdc, x1, y1, x2, y2, x3, y3, x4, y4)
+    Win32cr::LibCBridge.call C.Chord(hdc, x1, y1, x2, y2, x3, y3, x4, y4), "gdi32.dll"
     {% end %}
   end
 
   def closeMetaFile(hdc : Win32cr::Graphics::Gdi::HDC) : Win32cr::Graphics::Gdi::HMETAFILE
     {% if !flag?(:docs) %}
-    C.CloseMetaFile(hdc)
+    Win32cr::LibCBridge.call C.CloseMetaFile(hdc), "gdi32.dll"
     {% end %}
   end
 
   def combineRgn(hrgnDst : Win32cr::Graphics::Gdi::HRGN, hrgnSrc1 : Win32cr::Graphics::Gdi::HRGN, hrgnSrc2 : Win32cr::Graphics::Gdi::HRGN, iMode : Win32cr::Graphics::Gdi::RGN_COMBINE_MODE) : Win32cr::Graphics::Gdi::GDI_REGION_TYPE
     {% if !flag?(:docs) %}
-    C.CombineRgn(hrgnDst, hrgnSrc1, hrgnSrc2, iMode)
+    Win32cr::LibCBridge.call C.CombineRgn(hrgnDst, hrgnSrc1, hrgnSrc2, iMode), "gdi32.dll"
     {% end %}
   end
 
   def copyMetaFileA(param0 : Win32cr::Graphics::Gdi::HMETAFILE, param1 : Win32cr::Foundation::PSTR) : Win32cr::Graphics::Gdi::HMETAFILE
     {% if !flag?(:docs) %}
-    C.CopyMetaFileA(param0, param1)
+    Win32cr::LibCBridge.call C.CopyMetaFileA(param0, param1), "gdi32.dll"
     {% end %}
   end
 
   def copyMetaFileW(param0 : Win32cr::Graphics::Gdi::HMETAFILE, param1 : Win32cr::Foundation::PWSTR) : Win32cr::Graphics::Gdi::HMETAFILE
     {% if !flag?(:docs) %}
-    C.CopyMetaFileW(param0, param1)
+    Win32cr::LibCBridge.call C.CopyMetaFileW(param0, param1), "gdi32.dll"
     {% end %}
   end
 
   def createBitmap(nWidth : Int32, nHeight : Int32, nPlanes : UInt32, nBitCount : UInt32, lpBits : Void*) : Win32cr::Graphics::Gdi::HBITMAP
     {% if !flag?(:docs) %}
-    C.CreateBitmap(nWidth, nHeight, nPlanes, nBitCount, lpBits)
+    Win32cr::LibCBridge.call C.CreateBitmap(nWidth, nHeight, nPlanes, nBitCount, lpBits), "gdi32.dll"
     {% end %}
   end
 
   def createBitmapIndirect(pbm : Win32cr::Graphics::Gdi::BITMAP*) : Win32cr::Graphics::Gdi::HBITMAP
     {% if !flag?(:docs) %}
-    C.CreateBitmapIndirect(pbm)
+    Win32cr::LibCBridge.call C.CreateBitmapIndirect(pbm), "gdi32.dll"
     {% end %}
   end
 
   def createBrushIndirect(plbrush : Win32cr::Graphics::Gdi::LOGBRUSH*) : Win32cr::Graphics::Gdi::HBRUSH
     {% if !flag?(:docs) %}
-    C.CreateBrushIndirect(plbrush)
+    Win32cr::LibCBridge.call C.CreateBrushIndirect(plbrush), "gdi32.dll"
     {% end %}
   end
 
   def createCompatibleBitmap(hdc : Win32cr::Graphics::Gdi::HDC, cx : Int32, cy : Int32) : Win32cr::Graphics::Gdi::HBITMAP
     {% if !flag?(:docs) %}
-    C.CreateCompatibleBitmap(hdc, cx, cy)
+    Win32cr::LibCBridge.call C.CreateCompatibleBitmap(hdc, cx, cy), "gdi32.dll"
     {% end %}
   end
 
   def createDiscardableBitmap(hdc : Win32cr::Graphics::Gdi::HDC, cx : Int32, cy : Int32) : Win32cr::Graphics::Gdi::HBITMAP
     {% if !flag?(:docs) %}
-    C.CreateDiscardableBitmap(hdc, cx, cy)
+    Win32cr::LibCBridge.call C.CreateDiscardableBitmap(hdc, cx, cy), "gdi32.dll"
     {% end %}
   end
 
   def createCompatibleDC(hdc : Win32cr::Graphics::Gdi::HDC) : Win32cr::Graphics::Gdi::HDC
     {% if !flag?(:docs) %}
-    C.CreateCompatibleDC(hdc)
+    Win32cr::LibCBridge.call C.CreateCompatibleDC(hdc), "gdi32.dll"
     {% end %}
   end
 
   def createDCA(pwszDriver : Win32cr::Foundation::PSTR, pwszDevice : Win32cr::Foundation::PSTR, pszPort : Win32cr::Foundation::PSTR, pdm : Win32cr::Graphics::Gdi::DEVMODEA*) : Win32cr::Graphics::Gdi::HDC
     {% if !flag?(:docs) %}
-    C.CreateDCA(pwszDriver, pwszDevice, pszPort, pdm)
+    Win32cr::LibCBridge.call C.CreateDCA(pwszDriver, pwszDevice, pszPort, pdm), "gdi32.dll"
     {% end %}
   end
 
   def createDCW(pwszDriver : Win32cr::Foundation::PWSTR, pwszDevice : Win32cr::Foundation::PWSTR, pszPort : Win32cr::Foundation::PWSTR, pdm : Win32cr::Graphics::Gdi::DEVMODEW*) : Win32cr::Graphics::Gdi::HDC
     {% if !flag?(:docs) %}
-    C.CreateDCW(pwszDriver, pwszDevice, pszPort, pdm)
+    Win32cr::LibCBridge.call C.CreateDCW(pwszDriver, pwszDevice, pszPort, pdm), "gdi32.dll"
     {% end %}
   end
 
   def createDIBitmap(hdc : Win32cr::Graphics::Gdi::HDC, pbmih : Win32cr::Graphics::Gdi::BITMAPINFOHEADER*, flInit : UInt32, pjBits : Void*, pbmi : Win32cr::Graphics::Gdi::BITMAPINFO*, iUsage : Win32cr::Graphics::Gdi::DIB_USAGE) : Win32cr::Graphics::Gdi::HBITMAP
     {% if !flag?(:docs) %}
-    C.CreateDIBitmap(hdc, pbmih, flInit, pjBits, pbmi, iUsage)
+    Win32cr::LibCBridge.call C.CreateDIBitmap(hdc, pbmih, flInit, pjBits, pbmi, iUsage), "gdi32.dll"
     {% end %}
   end
 
   def createDIBPatternBrush(h : Win32cr::Foundation::HGLOBAL, iUsage : Win32cr::Graphics::Gdi::DIB_USAGE) : Win32cr::Graphics::Gdi::HBRUSH
     {% if !flag?(:docs) %}
-    C.CreateDIBPatternBrush(h, iUsage)
+    Win32cr::LibCBridge.call C.CreateDIBPatternBrush(h, iUsage), "gdi32.dll"
     {% end %}
   end
 
   def createDIBPatternBrushPt(lpPackedDIB : Void*, iUsage : Win32cr::Graphics::Gdi::DIB_USAGE) : Win32cr::Graphics::Gdi::HBRUSH
     {% if !flag?(:docs) %}
-    C.CreateDIBPatternBrushPt(lpPackedDIB, iUsage)
+    Win32cr::LibCBridge.call C.CreateDIBPatternBrushPt(lpPackedDIB, iUsage), "gdi32.dll"
     {% end %}
   end
 
   def createEllipticRgn(x1 : Int32, y1 : Int32, x2 : Int32, y2 : Int32) : Win32cr::Graphics::Gdi::HRGN
     {% if !flag?(:docs) %}
-    C.CreateEllipticRgn(x1, y1, x2, y2)
+    Win32cr::LibCBridge.call C.CreateEllipticRgn(x1, y1, x2, y2), "gdi32.dll"
     {% end %}
   end
 
   def createEllipticRgnIndirect(lprect : Win32cr::Foundation::RECT*) : Win32cr::Graphics::Gdi::HRGN
     {% if !flag?(:docs) %}
-    C.CreateEllipticRgnIndirect(lprect)
+    Win32cr::LibCBridge.call C.CreateEllipticRgnIndirect(lprect), "gdi32.dll"
     {% end %}
   end
 
   def createFontIndirectA(lplf : Win32cr::Graphics::Gdi::LOGFONTA*) : Win32cr::Graphics::Gdi::HFONT
     {% if !flag?(:docs) %}
-    C.CreateFontIndirectA(lplf)
+    Win32cr::LibCBridge.call C.CreateFontIndirectA(lplf), "gdi32.dll"
     {% end %}
   end
 
   def createFontIndirectW(lplf : Win32cr::Graphics::Gdi::LOGFONTW*) : Win32cr::Graphics::Gdi::HFONT
     {% if !flag?(:docs) %}
-    C.CreateFontIndirectW(lplf)
+    Win32cr::LibCBridge.call C.CreateFontIndirectW(lplf), "gdi32.dll"
     {% end %}
   end
 
   def createFontA(cHeight : Int32, cWidth : Int32, cEscapement : Int32, cOrientation : Int32, cWeight : Int32, bItalic : UInt32, bUnderline : UInt32, bStrikeOut : UInt32, iCharSet : Win32cr::Graphics::Gdi::FONT_CHARSET, iOutPrecision : Win32cr::Graphics::Gdi::FONT_OUTPUT_PRECISION, iClipPrecision : Win32cr::Graphics::Gdi::FONT_CLIP_PRECISION, iQuality : Win32cr::Graphics::Gdi::FONT_QUALITY, iPitchAndFamily : UInt32, pszFaceName : Win32cr::Foundation::PSTR) : Win32cr::Graphics::Gdi::HFONT
     {% if !flag?(:docs) %}
-    C.CreateFontA(cHeight, cWidth, cEscapement, cOrientation, cWeight, bItalic, bUnderline, bStrikeOut, iCharSet, iOutPrecision, iClipPrecision, iQuality, iPitchAndFamily, pszFaceName)
+    Win32cr::LibCBridge.call C.CreateFontA(cHeight, cWidth, cEscapement, cOrientation, cWeight, bItalic, bUnderline, bStrikeOut, iCharSet, iOutPrecision, iClipPrecision, iQuality, iPitchAndFamily, pszFaceName), "gdi32.dll"
     {% end %}
   end
 
   def createFontW(cHeight : Int32, cWidth : Int32, cEscapement : Int32, cOrientation : Int32, cWeight : Int32, bItalic : UInt32, bUnderline : UInt32, bStrikeOut : UInt32, iCharSet : Win32cr::Graphics::Gdi::FONT_CHARSET, iOutPrecision : Win32cr::Graphics::Gdi::FONT_OUTPUT_PRECISION, iClipPrecision : Win32cr::Graphics::Gdi::FONT_CLIP_PRECISION, iQuality : Win32cr::Graphics::Gdi::FONT_QUALITY, iPitchAndFamily : UInt32, pszFaceName : Win32cr::Foundation::PWSTR) : Win32cr::Graphics::Gdi::HFONT
     {% if !flag?(:docs) %}
-    C.CreateFontW(cHeight, cWidth, cEscapement, cOrientation, cWeight, bItalic, bUnderline, bStrikeOut, iCharSet, iOutPrecision, iClipPrecision, iQuality, iPitchAndFamily, pszFaceName)
+    Win32cr::LibCBridge.call C.CreateFontW(cHeight, cWidth, cEscapement, cOrientation, cWeight, bItalic, bUnderline, bStrikeOut, iCharSet, iOutPrecision, iClipPrecision, iQuality, iPitchAndFamily, pszFaceName), "gdi32.dll"
     {% end %}
   end
 
   def createHatchBrush(iHatch : Win32cr::Graphics::Gdi::HATCH_BRUSH_STYLE, color : Win32cr::Foundation::COLORREF) : Win32cr::Graphics::Gdi::HBRUSH
     {% if !flag?(:docs) %}
-    C.CreateHatchBrush(iHatch, color)
+    Win32cr::LibCBridge.call C.CreateHatchBrush(iHatch, color), "gdi32.dll"
     {% end %}
   end
 
   def createICA(pszDriver : Win32cr::Foundation::PSTR, pszDevice : Win32cr::Foundation::PSTR, pszPort : Win32cr::Foundation::PSTR, pdm : Win32cr::Graphics::Gdi::DEVMODEA*) : Win32cr::Graphics::Gdi::HDC
     {% if !flag?(:docs) %}
-    C.CreateICA(pszDriver, pszDevice, pszPort, pdm)
+    Win32cr::LibCBridge.call C.CreateICA(pszDriver, pszDevice, pszPort, pdm), "gdi32.dll"
     {% end %}
   end
 
   def createICW(pszDriver : Win32cr::Foundation::PWSTR, pszDevice : Win32cr::Foundation::PWSTR, pszPort : Win32cr::Foundation::PWSTR, pdm : Win32cr::Graphics::Gdi::DEVMODEW*) : Win32cr::Graphics::Gdi::HDC
     {% if !flag?(:docs) %}
-    C.CreateICW(pszDriver, pszDevice, pszPort, pdm)
+    Win32cr::LibCBridge.call C.CreateICW(pszDriver, pszDevice, pszPort, pdm), "gdi32.dll"
     {% end %}
   end
 
   def createMetaFileA(pszFile : Win32cr::Foundation::PSTR) : Win32cr::Graphics::Gdi::HDC
     {% if !flag?(:docs) %}
-    C.CreateMetaFileA(pszFile)
+    Win32cr::LibCBridge.call C.CreateMetaFileA(pszFile), "gdi32.dll"
     {% end %}
   end
 
   def createMetaFileW(pszFile : Win32cr::Foundation::PWSTR) : Win32cr::Graphics::Gdi::HDC
     {% if !flag?(:docs) %}
-    C.CreateMetaFileW(pszFile)
+    Win32cr::LibCBridge.call C.CreateMetaFileW(pszFile), "gdi32.dll"
     {% end %}
   end
 
   def createPalette(plpal : Win32cr::Graphics::Gdi::LOGPALETTE*) : Win32cr::Graphics::Gdi::HPALETTE
     {% if !flag?(:docs) %}
-    C.CreatePalette(plpal)
+    Win32cr::LibCBridge.call C.CreatePalette(plpal), "gdi32.dll"
     {% end %}
   end
 
   def createPen(iStyle : Win32cr::Graphics::Gdi::PEN_STYLE, cWidth : Int32, color : Win32cr::Foundation::COLORREF) : Win32cr::Graphics::Gdi::HPEN
     {% if !flag?(:docs) %}
-    C.CreatePen(iStyle, cWidth, color)
+    Win32cr::LibCBridge.call C.CreatePen(iStyle, cWidth, color), "gdi32.dll"
     {% end %}
   end
 
   def createPenIndirect(plpen : Win32cr::Graphics::Gdi::LOGPEN*) : Win32cr::Graphics::Gdi::HPEN
     {% if !flag?(:docs) %}
-    C.CreatePenIndirect(plpen)
+    Win32cr::LibCBridge.call C.CreatePenIndirect(plpen), "gdi32.dll"
     {% end %}
   end
 
   def createPolyPolygonRgn(pptl : Win32cr::Foundation::POINT*, pc : Int32*, cPoly : Int32, iMode : Win32cr::Graphics::Gdi::CREATE_POLYGON_RGN_MODE) : Win32cr::Graphics::Gdi::HRGN
     {% if !flag?(:docs) %}
-    C.CreatePolyPolygonRgn(pptl, pc, cPoly, iMode)
+    Win32cr::LibCBridge.call C.CreatePolyPolygonRgn(pptl, pc, cPoly, iMode), "gdi32.dll"
     {% end %}
   end
 
   def createPatternBrush(hbm : Win32cr::Graphics::Gdi::HBITMAP) : Win32cr::Graphics::Gdi::HBRUSH
     {% if !flag?(:docs) %}
-    C.CreatePatternBrush(hbm)
+    Win32cr::LibCBridge.call C.CreatePatternBrush(hbm), "gdi32.dll"
     {% end %}
   end
 
   def createRectRgn(x1 : Int32, y1 : Int32, x2 : Int32, y2 : Int32) : Win32cr::Graphics::Gdi::HRGN
     {% if !flag?(:docs) %}
-    C.CreateRectRgn(x1, y1, x2, y2)
+    Win32cr::LibCBridge.call C.CreateRectRgn(x1, y1, x2, y2), "gdi32.dll"
     {% end %}
   end
 
   def createRectRgnIndirect(lprect : Win32cr::Foundation::RECT*) : Win32cr::Graphics::Gdi::HRGN
     {% if !flag?(:docs) %}
-    C.CreateRectRgnIndirect(lprect)
+    Win32cr::LibCBridge.call C.CreateRectRgnIndirect(lprect), "gdi32.dll"
     {% end %}
   end
 
   def createRoundRectRgn(x1 : Int32, y1 : Int32, x2 : Int32, y2 : Int32, w : Int32, h : Int32) : Win32cr::Graphics::Gdi::HRGN
     {% if !flag?(:docs) %}
-    C.CreateRoundRectRgn(x1, y1, x2, y2, w, h)
+    Win32cr::LibCBridge.call C.CreateRoundRectRgn(x1, y1, x2, y2, w, h), "gdi32.dll"
     {% end %}
   end
 
   def createScalableFontResourceA(fdwHidden : UInt32, lpszFont : Win32cr::Foundation::PSTR, lpszFile : Win32cr::Foundation::PSTR, lpszPath : Win32cr::Foundation::PSTR) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.CreateScalableFontResourceA(fdwHidden, lpszFont, lpszFile, lpszPath)
+    Win32cr::LibCBridge.call C.CreateScalableFontResourceA(fdwHidden, lpszFont, lpszFile, lpszPath), "gdi32.dll"
     {% end %}
   end
 
   def createScalableFontResourceW(fdwHidden : UInt32, lpszFont : Win32cr::Foundation::PWSTR, lpszFile : Win32cr::Foundation::PWSTR, lpszPath : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.CreateScalableFontResourceW(fdwHidden, lpszFont, lpszFile, lpszPath)
+    Win32cr::LibCBridge.call C.CreateScalableFontResourceW(fdwHidden, lpszFont, lpszFile, lpszPath), "gdi32.dll"
     {% end %}
   end
 
   def createSolidBrush(color : Win32cr::Foundation::COLORREF) : Win32cr::Graphics::Gdi::HBRUSH
     {% if !flag?(:docs) %}
-    C.CreateSolidBrush(color)
+    Win32cr::LibCBridge.call C.CreateSolidBrush(color), "gdi32.dll"
     {% end %}
   end
 
   def deleteDC(hdc : Win32cr::Graphics::Gdi::HDC) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.DeleteDC(hdc)
+    Win32cr::LibCBridge.call C.DeleteDC(hdc), "gdi32.dll"
     {% end %}
   end
 
   def deleteMetaFile(hmf : Win32cr::Graphics::Gdi::HMETAFILE) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.DeleteMetaFile(hmf)
+    Win32cr::LibCBridge.call C.DeleteMetaFile(hmf), "gdi32.dll"
     {% end %}
   end
 
   def deleteObject(ho : Win32cr::Graphics::Gdi::HGDIOBJ) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.DeleteObject(ho)
+    Win32cr::LibCBridge.call C.DeleteObject(ho), "gdi32.dll"
     {% end %}
   end
 
   def drawEscape(hdc : Win32cr::Graphics::Gdi::HDC, iEscape : Int32, cjIn : Int32, lpIn : Win32cr::Foundation::PSTR) : Int32
     {% if !flag?(:docs) %}
-    C.DrawEscape(hdc, iEscape, cjIn, lpIn)
+    Win32cr::LibCBridge.call C.DrawEscape(hdc, iEscape, cjIn, lpIn), "gdi32.dll"
     {% end %}
   end
 
   def ellipse(hdc : Win32cr::Graphics::Gdi::HDC, left : Int32, top : Int32, right : Int32, bottom : Int32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.Ellipse(hdc, left, top, right, bottom)
+    Win32cr::LibCBridge.call C.Ellipse(hdc, left, top, right, bottom), "gdi32.dll"
     {% end %}
   end
 
   def enumFontFamiliesExA(hdc : Win32cr::Graphics::Gdi::HDC, lpLogfont : Win32cr::Graphics::Gdi::LOGFONTA*, lpProc : Win32cr::Graphics::Gdi::FONTENUMPROCA, lParam : Win32cr::Foundation::LPARAM, dwFlags : UInt32) : Int32
     {% if !flag?(:docs) %}
-    C.EnumFontFamiliesExA(hdc, lpLogfont, lpProc, lParam, dwFlags)
+    Win32cr::LibCBridge.call C.EnumFontFamiliesExA(hdc, lpLogfont, lpProc, lParam, dwFlags), "gdi32.dll"
     {% end %}
   end
 
   def enumFontFamiliesExW(hdc : Win32cr::Graphics::Gdi::HDC, lpLogfont : Win32cr::Graphics::Gdi::LOGFONTW*, lpProc : Win32cr::Graphics::Gdi::FONTENUMPROCW, lParam : Win32cr::Foundation::LPARAM, dwFlags : UInt32) : Int32
     {% if !flag?(:docs) %}
-    C.EnumFontFamiliesExW(hdc, lpLogfont, lpProc, lParam, dwFlags)
+    Win32cr::LibCBridge.call C.EnumFontFamiliesExW(hdc, lpLogfont, lpProc, lParam, dwFlags), "gdi32.dll"
     {% end %}
   end
 
   def enumFontFamiliesA(hdc : Win32cr::Graphics::Gdi::HDC, lpLogfont : Win32cr::Foundation::PSTR, lpProc : Win32cr::Graphics::Gdi::FONTENUMPROCA, lParam : Win32cr::Foundation::LPARAM) : Int32
     {% if !flag?(:docs) %}
-    C.EnumFontFamiliesA(hdc, lpLogfont, lpProc, lParam)
+    Win32cr::LibCBridge.call C.EnumFontFamiliesA(hdc, lpLogfont, lpProc, lParam), "gdi32.dll"
     {% end %}
   end
 
   def enumFontFamiliesW(hdc : Win32cr::Graphics::Gdi::HDC, lpLogfont : Win32cr::Foundation::PWSTR, lpProc : Win32cr::Graphics::Gdi::FONTENUMPROCW, lParam : Win32cr::Foundation::LPARAM) : Int32
     {% if !flag?(:docs) %}
-    C.EnumFontFamiliesW(hdc, lpLogfont, lpProc, lParam)
+    Win32cr::LibCBridge.call C.EnumFontFamiliesW(hdc, lpLogfont, lpProc, lParam), "gdi32.dll"
     {% end %}
   end
 
   def enumFontsA(hdc : Win32cr::Graphics::Gdi::HDC, lpLogfont : Win32cr::Foundation::PSTR, lpProc : Win32cr::Graphics::Gdi::FONTENUMPROCA, lParam : Win32cr::Foundation::LPARAM) : Int32
     {% if !flag?(:docs) %}
-    C.EnumFontsA(hdc, lpLogfont, lpProc, lParam)
+    Win32cr::LibCBridge.call C.EnumFontsA(hdc, lpLogfont, lpProc, lParam), "gdi32.dll"
     {% end %}
   end
 
   def enumFontsW(hdc : Win32cr::Graphics::Gdi::HDC, lpLogfont : Win32cr::Foundation::PWSTR, lpProc : Win32cr::Graphics::Gdi::FONTENUMPROCW, lParam : Win32cr::Foundation::LPARAM) : Int32
     {% if !flag?(:docs) %}
-    C.EnumFontsW(hdc, lpLogfont, lpProc, lParam)
+    Win32cr::LibCBridge.call C.EnumFontsW(hdc, lpLogfont, lpProc, lParam), "gdi32.dll"
     {% end %}
   end
 
   def enumObjects(hdc : Win32cr::Graphics::Gdi::HDC, nType : Win32cr::Graphics::Gdi::OBJ_TYPE, lpFunc : Win32cr::Graphics::Gdi::GOBJENUMPROC, lParam : Win32cr::Foundation::LPARAM) : Int32
     {% if !flag?(:docs) %}
-    C.EnumObjects(hdc, nType, lpFunc, lParam)
+    Win32cr::LibCBridge.call C.EnumObjects(hdc, nType, lpFunc, lParam), "gdi32.dll"
     {% end %}
   end
 
   def equalRgn(hrgn1 : Win32cr::Graphics::Gdi::HRGN, hrgn2 : Win32cr::Graphics::Gdi::HRGN) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.EqualRgn(hrgn1, hrgn2)
+    Win32cr::LibCBridge.call C.EqualRgn(hrgn1, hrgn2), "gdi32.dll"
     {% end %}
   end
 
   def excludeClipRect(hdc : Win32cr::Graphics::Gdi::HDC, left : Int32, top : Int32, right : Int32, bottom : Int32) : Win32cr::Graphics::Gdi::GDI_REGION_TYPE
     {% if !flag?(:docs) %}
-    C.ExcludeClipRect(hdc, left, top, right, bottom)
+    Win32cr::LibCBridge.call C.ExcludeClipRect(hdc, left, top, right, bottom), "gdi32.dll"
     {% end %}
   end
 
   def extCreateRegion(lpx : Win32cr::Graphics::Gdi::XFORM*, nCount : UInt32, lpData : Win32cr::Graphics::Gdi::RGNDATA*) : Win32cr::Graphics::Gdi::HRGN
     {% if !flag?(:docs) %}
-    C.ExtCreateRegion(lpx, nCount, lpData)
+    Win32cr::LibCBridge.call C.ExtCreateRegion(lpx, nCount, lpData), "gdi32.dll"
     {% end %}
   end
 
   def extFloodFill(hdc : Win32cr::Graphics::Gdi::HDC, x : Int32, y : Int32, color : Win32cr::Foundation::COLORREF, type__ : Win32cr::Graphics::Gdi::EXT_FLOOD_FILL_TYPE) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.ExtFloodFill(hdc, x, y, color, type__)
+    Win32cr::LibCBridge.call C.ExtFloodFill(hdc, x, y, color, type__), "gdi32.dll"
     {% end %}
   end
 
   def fillRgn(hdc : Win32cr::Graphics::Gdi::HDC, hrgn : Win32cr::Graphics::Gdi::HRGN, hbr : Win32cr::Graphics::Gdi::HBRUSH) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.FillRgn(hdc, hrgn, hbr)
+    Win32cr::LibCBridge.call C.FillRgn(hdc, hrgn, hbr), "gdi32.dll"
     {% end %}
   end
 
   def floodFill(hdc : Win32cr::Graphics::Gdi::HDC, x : Int32, y : Int32, color : Win32cr::Foundation::COLORREF) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.FloodFill(hdc, x, y, color)
+    Win32cr::LibCBridge.call C.FloodFill(hdc, x, y, color), "gdi32.dll"
     {% end %}
   end
 
   def frameRgn(hdc : Win32cr::Graphics::Gdi::HDC, hrgn : Win32cr::Graphics::Gdi::HRGN, hbr : Win32cr::Graphics::Gdi::HBRUSH, w : Int32, h : Int32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.FrameRgn(hdc, hrgn, hbr, w, h)
+    Win32cr::LibCBridge.call C.FrameRgn(hdc, hrgn, hbr, w, h), "gdi32.dll"
     {% end %}
   end
 
   def getROP2(hdc : Win32cr::Graphics::Gdi::HDC) : Win32cr::Graphics::Gdi::R2_MODE
     {% if !flag?(:docs) %}
-    C.GetROP2(hdc)
+    Win32cr::LibCBridge.call C.GetROP2(hdc), "gdi32.dll"
     {% end %}
   end
 
   def getAspectRatioFilterEx(hdc : Win32cr::Graphics::Gdi::HDC, lpsize : Win32cr::Foundation::SIZE*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetAspectRatioFilterEx(hdc, lpsize)
+    Win32cr::LibCBridge.call C.GetAspectRatioFilterEx(hdc, lpsize), "gdi32.dll"
     {% end %}
   end
 
   def getBkColor(hdc : Win32cr::Graphics::Gdi::HDC) : Win32cr::Foundation::COLORREF
     {% if !flag?(:docs) %}
-    C.GetBkColor(hdc)
+    Win32cr::LibCBridge.call C.GetBkColor(hdc), "gdi32.dll"
     {% end %}
   end
 
   def getDCBrushColor(hdc : Win32cr::Graphics::Gdi::HDC) : Win32cr::Foundation::COLORREF
     {% if !flag?(:docs) %}
-    C.GetDCBrushColor(hdc)
+    Win32cr::LibCBridge.call C.GetDCBrushColor(hdc), "gdi32.dll"
     {% end %}
   end
 
   def getDCPenColor(hdc : Win32cr::Graphics::Gdi::HDC) : Win32cr::Foundation::COLORREF
     {% if !flag?(:docs) %}
-    C.GetDCPenColor(hdc)
+    Win32cr::LibCBridge.call C.GetDCPenColor(hdc), "gdi32.dll"
     {% end %}
   end
 
   def getBkMode(hdc : Win32cr::Graphics::Gdi::HDC) : Int32
     {% if !flag?(:docs) %}
-    C.GetBkMode(hdc)
+    Win32cr::LibCBridge.call C.GetBkMode(hdc), "gdi32.dll"
     {% end %}
   end
 
   def getBitmapBits(hbit : Win32cr::Graphics::Gdi::HBITMAP, cb : Int32, lpvBits : Void*) : Int32
     {% if !flag?(:docs) %}
-    C.GetBitmapBits(hbit, cb, lpvBits)
+    Win32cr::LibCBridge.call C.GetBitmapBits(hbit, cb, lpvBits), "gdi32.dll"
     {% end %}
   end
 
   def getBitmapDimensionEx(hbit : Win32cr::Graphics::Gdi::HBITMAP, lpsize : Win32cr::Foundation::SIZE*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetBitmapDimensionEx(hbit, lpsize)
+    Win32cr::LibCBridge.call C.GetBitmapDimensionEx(hbit, lpsize), "gdi32.dll"
     {% end %}
   end
 
   def getBoundsRect(hdc : Win32cr::Graphics::Gdi::HDC, lprect : Win32cr::Foundation::RECT*, flags : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.GetBoundsRect(hdc, lprect, flags)
+    Win32cr::LibCBridge.call C.GetBoundsRect(hdc, lprect, flags), "gdi32.dll"
     {% end %}
   end
 
   def getBrushOrgEx(hdc : Win32cr::Graphics::Gdi::HDC, lppt : Win32cr::Foundation::POINT*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetBrushOrgEx(hdc, lppt)
+    Win32cr::LibCBridge.call C.GetBrushOrgEx(hdc, lppt), "gdi32.dll"
     {% end %}
   end
 
   def getCharWidthA(hdc : Win32cr::Graphics::Gdi::HDC, iFirst : UInt32, iLast : UInt32, lpBuffer : Int32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetCharWidthA(hdc, iFirst, iLast, lpBuffer)
+    Win32cr::LibCBridge.call C.GetCharWidthA(hdc, iFirst, iLast, lpBuffer), "gdi32.dll"
     {% end %}
   end
 
   def getCharWidthW(hdc : Win32cr::Graphics::Gdi::HDC, iFirst : UInt32, iLast : UInt32, lpBuffer : Int32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetCharWidthW(hdc, iFirst, iLast, lpBuffer)
+    Win32cr::LibCBridge.call C.GetCharWidthW(hdc, iFirst, iLast, lpBuffer), "gdi32.dll"
     {% end %}
   end
 
   def getCharWidth32A(hdc : Win32cr::Graphics::Gdi::HDC, iFirst : UInt32, iLast : UInt32, lpBuffer : Int32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetCharWidth32A(hdc, iFirst, iLast, lpBuffer)
+    Win32cr::LibCBridge.call C.GetCharWidth32A(hdc, iFirst, iLast, lpBuffer), "gdi32.dll"
     {% end %}
   end
 
   def getCharWidth32W(hdc : Win32cr::Graphics::Gdi::HDC, iFirst : UInt32, iLast : UInt32, lpBuffer : Int32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetCharWidth32W(hdc, iFirst, iLast, lpBuffer)
+    Win32cr::LibCBridge.call C.GetCharWidth32W(hdc, iFirst, iLast, lpBuffer), "gdi32.dll"
     {% end %}
   end
 
   def getCharWidthFloatA(hdc : Win32cr::Graphics::Gdi::HDC, iFirst : UInt32, iLast : UInt32, lpBuffer : Float32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetCharWidthFloatA(hdc, iFirst, iLast, lpBuffer)
+    Win32cr::LibCBridge.call C.GetCharWidthFloatA(hdc, iFirst, iLast, lpBuffer), "gdi32.dll"
     {% end %}
   end
 
   def getCharWidthFloatW(hdc : Win32cr::Graphics::Gdi::HDC, iFirst : UInt32, iLast : UInt32, lpBuffer : Float32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetCharWidthFloatW(hdc, iFirst, iLast, lpBuffer)
+    Win32cr::LibCBridge.call C.GetCharWidthFloatW(hdc, iFirst, iLast, lpBuffer), "gdi32.dll"
     {% end %}
   end
 
   def getCharABCWidthsA(hdc : Win32cr::Graphics::Gdi::HDC, wFirst : UInt32, wLast : UInt32, lpABC : Win32cr::Graphics::Gdi::ABC*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetCharABCWidthsA(hdc, wFirst, wLast, lpABC)
+    Win32cr::LibCBridge.call C.GetCharABCWidthsA(hdc, wFirst, wLast, lpABC), "gdi32.dll"
     {% end %}
   end
 
   def getCharABCWidthsW(hdc : Win32cr::Graphics::Gdi::HDC, wFirst : UInt32, wLast : UInt32, lpABC : Win32cr::Graphics::Gdi::ABC*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetCharABCWidthsW(hdc, wFirst, wLast, lpABC)
+    Win32cr::LibCBridge.call C.GetCharABCWidthsW(hdc, wFirst, wLast, lpABC), "gdi32.dll"
     {% end %}
   end
 
   def getCharABCWidthsFloatA(hdc : Win32cr::Graphics::Gdi::HDC, iFirst : UInt32, iLast : UInt32, lpABC : Win32cr::Graphics::Gdi::ABCFLOAT*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetCharABCWidthsFloatA(hdc, iFirst, iLast, lpABC)
+    Win32cr::LibCBridge.call C.GetCharABCWidthsFloatA(hdc, iFirst, iLast, lpABC), "gdi32.dll"
     {% end %}
   end
 
   def getCharABCWidthsFloatW(hdc : Win32cr::Graphics::Gdi::HDC, iFirst : UInt32, iLast : UInt32, lpABC : Win32cr::Graphics::Gdi::ABCFLOAT*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetCharABCWidthsFloatW(hdc, iFirst, iLast, lpABC)
+    Win32cr::LibCBridge.call C.GetCharABCWidthsFloatW(hdc, iFirst, iLast, lpABC), "gdi32.dll"
     {% end %}
   end
 
   def getClipBox(hdc : Win32cr::Graphics::Gdi::HDC, lprect : Win32cr::Foundation::RECT*) : Win32cr::Graphics::Gdi::GDI_REGION_TYPE
     {% if !flag?(:docs) %}
-    C.GetClipBox(hdc, lprect)
+    Win32cr::LibCBridge.call C.GetClipBox(hdc, lprect), "gdi32.dll"
     {% end %}
   end
 
   def getClipRgn(hdc : Win32cr::Graphics::Gdi::HDC, hrgn : Win32cr::Graphics::Gdi::HRGN) : Int32
     {% if !flag?(:docs) %}
-    C.GetClipRgn(hdc, hrgn)
+    Win32cr::LibCBridge.call C.GetClipRgn(hdc, hrgn), "gdi32.dll"
     {% end %}
   end
 
   def getMetaRgn(hdc : Win32cr::Graphics::Gdi::HDC, hrgn : Win32cr::Graphics::Gdi::HRGN) : Int32
     {% if !flag?(:docs) %}
-    C.GetMetaRgn(hdc, hrgn)
+    Win32cr::LibCBridge.call C.GetMetaRgn(hdc, hrgn), "gdi32.dll"
     {% end %}
   end
 
   def getCurrentObject(hdc : Win32cr::Graphics::Gdi::HDC, type__ : Win32cr::Graphics::Gdi::OBJ_TYPE) : Win32cr::Graphics::Gdi::HGDIOBJ
     {% if !flag?(:docs) %}
-    C.GetCurrentObject(hdc, type__)
+    Win32cr::LibCBridge.call C.GetCurrentObject(hdc, type__), "gdi32.dll"
     {% end %}
   end
 
   def getCurrentPositionEx(hdc : Win32cr::Graphics::Gdi::HDC, lppt : Win32cr::Foundation::POINT*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetCurrentPositionEx(hdc, lppt)
+    Win32cr::LibCBridge.call C.GetCurrentPositionEx(hdc, lppt), "gdi32.dll"
     {% end %}
   end
 
   def getDeviceCaps(hdc : Win32cr::Graphics::Gdi::HDC, index : Win32cr::Graphics::Gdi::GET_DEVICE_CAPS_INDEX) : Int32
     {% if !flag?(:docs) %}
-    C.GetDeviceCaps(hdc, index)
+    Win32cr::LibCBridge.call C.GetDeviceCaps(hdc, index), "gdi32.dll"
     {% end %}
   end
 
   def getDIBits(hdc : Win32cr::Graphics::Gdi::HDC, hbm : Win32cr::Graphics::Gdi::HBITMAP, start : UInt32, cLines : UInt32, lpvBits : Void*, lpbmi : Win32cr::Graphics::Gdi::BITMAPINFO*, usage : Win32cr::Graphics::Gdi::DIB_USAGE) : Int32
     {% if !flag?(:docs) %}
-    C.GetDIBits(hdc, hbm, start, cLines, lpvBits, lpbmi, usage)
+    Win32cr::LibCBridge.call C.GetDIBits(hdc, hbm, start, cLines, lpvBits, lpbmi, usage), "gdi32.dll"
     {% end %}
   end
 
   def getFontData(hdc : Win32cr::Graphics::Gdi::HDC, dwTable : UInt32, dwOffset : UInt32, pvBuffer : Void*, cjBuffer : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.GetFontData(hdc, dwTable, dwOffset, pvBuffer, cjBuffer)
+    Win32cr::LibCBridge.call C.GetFontData(hdc, dwTable, dwOffset, pvBuffer, cjBuffer), "gdi32.dll"
     {% end %}
   end
 
   def getGlyphOutlineA(hdc : Win32cr::Graphics::Gdi::HDC, uChar : UInt32, fuFormat : Win32cr::Graphics::Gdi::GET_GLYPH_OUTLINE_FORMAT, lpgm : Win32cr::Graphics::Gdi::GLYPHMETRICS*, cjBuffer : UInt32, pvBuffer : Void*, lpmat2 : Win32cr::Graphics::Gdi::MAT2*) : UInt32
     {% if !flag?(:docs) %}
-    C.GetGlyphOutlineA(hdc, uChar, fuFormat, lpgm, cjBuffer, pvBuffer, lpmat2)
+    Win32cr::LibCBridge.call C.GetGlyphOutlineA(hdc, uChar, fuFormat, lpgm, cjBuffer, pvBuffer, lpmat2), "gdi32.dll"
     {% end %}
   end
 
   def getGlyphOutlineW(hdc : Win32cr::Graphics::Gdi::HDC, uChar : UInt32, fuFormat : Win32cr::Graphics::Gdi::GET_GLYPH_OUTLINE_FORMAT, lpgm : Win32cr::Graphics::Gdi::GLYPHMETRICS*, cjBuffer : UInt32, pvBuffer : Void*, lpmat2 : Win32cr::Graphics::Gdi::MAT2*) : UInt32
     {% if !flag?(:docs) %}
-    C.GetGlyphOutlineW(hdc, uChar, fuFormat, lpgm, cjBuffer, pvBuffer, lpmat2)
+    Win32cr::LibCBridge.call C.GetGlyphOutlineW(hdc, uChar, fuFormat, lpgm, cjBuffer, pvBuffer, lpmat2), "gdi32.dll"
     {% end %}
   end
 
   def getGraphicsMode(hdc : Win32cr::Graphics::Gdi::HDC) : Int32
     {% if !flag?(:docs) %}
-    C.GetGraphicsMode(hdc)
+    Win32cr::LibCBridge.call C.GetGraphicsMode(hdc), "gdi32.dll"
     {% end %}
   end
 
   def getMapMode(hdc : Win32cr::Graphics::Gdi::HDC) : Win32cr::Graphics::Gdi::HDC_MAP_MODE
     {% if !flag?(:docs) %}
-    C.GetMapMode(hdc)
+    Win32cr::LibCBridge.call C.GetMapMode(hdc), "gdi32.dll"
     {% end %}
   end
 
   def getMetaFileBitsEx(hMF : Win32cr::Graphics::Gdi::HMETAFILE, cbBuffer : UInt32, lpData : Void*) : UInt32
     {% if !flag?(:docs) %}
-    C.GetMetaFileBitsEx(hMF, cbBuffer, lpData)
+    Win32cr::LibCBridge.call C.GetMetaFileBitsEx(hMF, cbBuffer, lpData), "gdi32.dll"
     {% end %}
   end
 
   def getMetaFileA(lpName : Win32cr::Foundation::PSTR) : Win32cr::Graphics::Gdi::HMETAFILE
     {% if !flag?(:docs) %}
-    C.GetMetaFileA(lpName)
+    Win32cr::LibCBridge.call C.GetMetaFileA(lpName), "gdi32.dll"
     {% end %}
   end
 
   def getMetaFileW(lpName : Win32cr::Foundation::PWSTR) : Win32cr::Graphics::Gdi::HMETAFILE
     {% if !flag?(:docs) %}
-    C.GetMetaFileW(lpName)
+    Win32cr::LibCBridge.call C.GetMetaFileW(lpName), "gdi32.dll"
     {% end %}
   end
 
   def getNearestColor(hdc : Win32cr::Graphics::Gdi::HDC, color : Win32cr::Foundation::COLORREF) : Win32cr::Foundation::COLORREF
     {% if !flag?(:docs) %}
-    C.GetNearestColor(hdc, color)
+    Win32cr::LibCBridge.call C.GetNearestColor(hdc, color), "gdi32.dll"
     {% end %}
   end
 
   def getNearestPaletteIndex(h : Win32cr::Graphics::Gdi::HPALETTE, color : Win32cr::Foundation::COLORREF) : UInt32
     {% if !flag?(:docs) %}
-    C.GetNearestPaletteIndex(h, color)
+    Win32cr::LibCBridge.call C.GetNearestPaletteIndex(h, color), "gdi32.dll"
     {% end %}
   end
 
   def getObjectType(h : Win32cr::Graphics::Gdi::HGDIOBJ) : UInt32
     {% if !flag?(:docs) %}
-    C.GetObjectType(h)
+    Win32cr::LibCBridge.call C.GetObjectType(h), "gdi32.dll"
     {% end %}
   end
 
   def getOutlineTextMetricsA(hdc : Win32cr::Graphics::Gdi::HDC, cjCopy : UInt32, potm : Win32cr::Graphics::Gdi::OUTLINETEXTMETRICA*) : UInt32
     {% if !flag?(:docs) %}
-    C.GetOutlineTextMetricsA(hdc, cjCopy, potm)
+    Win32cr::LibCBridge.call C.GetOutlineTextMetricsA(hdc, cjCopy, potm), "gdi32.dll"
     {% end %}
   end
 
   def getOutlineTextMetricsW(hdc : Win32cr::Graphics::Gdi::HDC, cjCopy : UInt32, potm : Win32cr::Graphics::Gdi::OUTLINETEXTMETRICW*) : UInt32
     {% if !flag?(:docs) %}
-    C.GetOutlineTextMetricsW(hdc, cjCopy, potm)
+    Win32cr::LibCBridge.call C.GetOutlineTextMetricsW(hdc, cjCopy, potm), "gdi32.dll"
     {% end %}
   end
 
   def getPaletteEntries(hpal : Win32cr::Graphics::Gdi::HPALETTE, iStart : UInt32, cEntries : UInt32, pPalEntries : Win32cr::Graphics::Gdi::PALETTEENTRY*) : UInt32
     {% if !flag?(:docs) %}
-    C.GetPaletteEntries(hpal, iStart, cEntries, pPalEntries)
+    Win32cr::LibCBridge.call C.GetPaletteEntries(hpal, iStart, cEntries, pPalEntries), "gdi32.dll"
     {% end %}
   end
 
   def getPixel(hdc : Win32cr::Graphics::Gdi::HDC, x : Int32, y : Int32) : Win32cr::Foundation::COLORREF
     {% if !flag?(:docs) %}
-    C.GetPixel(hdc, x, y)
+    Win32cr::LibCBridge.call C.GetPixel(hdc, x, y), "gdi32.dll"
     {% end %}
   end
 
   def getPolyFillMode(hdc : Win32cr::Graphics::Gdi::HDC) : Int32
     {% if !flag?(:docs) %}
-    C.GetPolyFillMode(hdc)
+    Win32cr::LibCBridge.call C.GetPolyFillMode(hdc), "gdi32.dll"
     {% end %}
   end
 
   def getRasterizerCaps(lpraststat : Win32cr::Graphics::Gdi::RASTERIZER_STATUS*, cjBytes : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetRasterizerCaps(lpraststat, cjBytes)
+    Win32cr::LibCBridge.call C.GetRasterizerCaps(lpraststat, cjBytes), "gdi32.dll"
     {% end %}
   end
 
   def getRandomRgn(hdc : Win32cr::Graphics::Gdi::HDC, hrgn : Win32cr::Graphics::Gdi::HRGN, i : Int32) : Int32
     {% if !flag?(:docs) %}
-    C.GetRandomRgn(hdc, hrgn, i)
+    Win32cr::LibCBridge.call C.GetRandomRgn(hdc, hrgn, i), "gdi32.dll"
     {% end %}
   end
 
   def getRegionData(hrgn : Win32cr::Graphics::Gdi::HRGN, nCount : UInt32, lpRgnData : Win32cr::Graphics::Gdi::RGNDATA*) : UInt32
     {% if !flag?(:docs) %}
-    C.GetRegionData(hrgn, nCount, lpRgnData)
+    Win32cr::LibCBridge.call C.GetRegionData(hrgn, nCount, lpRgnData), "gdi32.dll"
     {% end %}
   end
 
   def getRgnBox(hrgn : Win32cr::Graphics::Gdi::HRGN, lprc : Win32cr::Foundation::RECT*) : Win32cr::Graphics::Gdi::GDI_REGION_TYPE
     {% if !flag?(:docs) %}
-    C.GetRgnBox(hrgn, lprc)
+    Win32cr::LibCBridge.call C.GetRgnBox(hrgn, lprc), "gdi32.dll"
     {% end %}
   end
 
   def getStockObject(i : Win32cr::Graphics::Gdi::GET_STOCK_OBJECT_FLAGS) : Win32cr::Graphics::Gdi::HGDIOBJ
     {% if !flag?(:docs) %}
-    C.GetStockObject(i)
+    Win32cr::LibCBridge.call C.GetStockObject(i), "gdi32.dll"
     {% end %}
   end
 
   def getStretchBltMode(hdc : Win32cr::Graphics::Gdi::HDC) : Int32
     {% if !flag?(:docs) %}
-    C.GetStretchBltMode(hdc)
+    Win32cr::LibCBridge.call C.GetStretchBltMode(hdc), "gdi32.dll"
     {% end %}
   end
 
   def getSystemPaletteEntries(hdc : Win32cr::Graphics::Gdi::HDC, iStart : UInt32, cEntries : UInt32, pPalEntries : Win32cr::Graphics::Gdi::PALETTEENTRY*) : UInt32
     {% if !flag?(:docs) %}
-    C.GetSystemPaletteEntries(hdc, iStart, cEntries, pPalEntries)
+    Win32cr::LibCBridge.call C.GetSystemPaletteEntries(hdc, iStart, cEntries, pPalEntries), "gdi32.dll"
     {% end %}
   end
 
   def getSystemPaletteUse(hdc : Win32cr::Graphics::Gdi::HDC) : UInt32
     {% if !flag?(:docs) %}
-    C.GetSystemPaletteUse(hdc)
+    Win32cr::LibCBridge.call C.GetSystemPaletteUse(hdc), "gdi32.dll"
     {% end %}
   end
 
   def getTextCharacterExtra(hdc : Win32cr::Graphics::Gdi::HDC) : Int32
     {% if !flag?(:docs) %}
-    C.GetTextCharacterExtra(hdc)
+    Win32cr::LibCBridge.call C.GetTextCharacterExtra(hdc), "gdi32.dll"
     {% end %}
   end
 
   def getTextAlign(hdc : Win32cr::Graphics::Gdi::HDC) : Win32cr::Graphics::Gdi::TEXT_ALIGN_OPTIONS
     {% if !flag?(:docs) %}
-    C.GetTextAlign(hdc)
+    Win32cr::LibCBridge.call C.GetTextAlign(hdc), "gdi32.dll"
     {% end %}
   end
 
   def getTextColor(hdc : Win32cr::Graphics::Gdi::HDC) : Win32cr::Foundation::COLORREF
     {% if !flag?(:docs) %}
-    C.GetTextColor(hdc)
+    Win32cr::LibCBridge.call C.GetTextColor(hdc), "gdi32.dll"
     {% end %}
   end
 
   def getTextExtentPointA(hdc : Win32cr::Graphics::Gdi::HDC, lpString : Win32cr::Foundation::PSTR, c : Int32, lpsz : Win32cr::Foundation::SIZE*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetTextExtentPointA(hdc, lpString, c, lpsz)
+    Win32cr::LibCBridge.call C.GetTextExtentPointA(hdc, lpString, c, lpsz), "gdi32.dll"
     {% end %}
   end
 
   def getTextExtentPointW(hdc : Win32cr::Graphics::Gdi::HDC, lpString : Win32cr::Foundation::PWSTR, c : Int32, lpsz : Win32cr::Foundation::SIZE*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetTextExtentPointW(hdc, lpString, c, lpsz)
+    Win32cr::LibCBridge.call C.GetTextExtentPointW(hdc, lpString, c, lpsz), "gdi32.dll"
     {% end %}
   end
 
   def getTextExtentPoint32A(hdc : Win32cr::Graphics::Gdi::HDC, lpString : Win32cr::Foundation::PSTR, c : Int32, psizl : Win32cr::Foundation::SIZE*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetTextExtentPoint32A(hdc, lpString, c, psizl)
+    Win32cr::LibCBridge.call C.GetTextExtentPoint32A(hdc, lpString, c, psizl), "gdi32.dll"
     {% end %}
   end
 
   def getTextExtentPoint32W(hdc : Win32cr::Graphics::Gdi::HDC, lpString : Win32cr::Foundation::PWSTR, c : Int32, psizl : Win32cr::Foundation::SIZE*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetTextExtentPoint32W(hdc, lpString, c, psizl)
+    Win32cr::LibCBridge.call C.GetTextExtentPoint32W(hdc, lpString, c, psizl), "gdi32.dll"
     {% end %}
   end
 
   def getTextExtentExPointA(hdc : Win32cr::Graphics::Gdi::HDC, lpszString : Win32cr::Foundation::PSTR, cchString : Int32, nMaxExtent : Int32, lpnFit : Int32*, lpnDx : Int32*, lpSize : Win32cr::Foundation::SIZE*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetTextExtentExPointA(hdc, lpszString, cchString, nMaxExtent, lpnFit, lpnDx, lpSize)
+    Win32cr::LibCBridge.call C.GetTextExtentExPointA(hdc, lpszString, cchString, nMaxExtent, lpnFit, lpnDx, lpSize), "gdi32.dll"
     {% end %}
   end
 
   def getTextExtentExPointW(hdc : Win32cr::Graphics::Gdi::HDC, lpszString : Win32cr::Foundation::PWSTR, cchString : Int32, nMaxExtent : Int32, lpnFit : Int32*, lpnDx : Int32*, lpSize : Win32cr::Foundation::SIZE*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetTextExtentExPointW(hdc, lpszString, cchString, nMaxExtent, lpnFit, lpnDx, lpSize)
+    Win32cr::LibCBridge.call C.GetTextExtentExPointW(hdc, lpszString, cchString, nMaxExtent, lpnFit, lpnDx, lpSize), "gdi32.dll"
     {% end %}
   end
 
   def getFontLanguageInfo(hdc : Win32cr::Graphics::Gdi::HDC) : UInt32
     {% if !flag?(:docs) %}
-    C.GetFontLanguageInfo(hdc)
+    Win32cr::LibCBridge.call C.GetFontLanguageInfo(hdc), "gdi32.dll"
     {% end %}
   end
 
   def getCharacterPlacementA(hdc : Win32cr::Graphics::Gdi::HDC, lpString : Win32cr::Foundation::PSTR, nCount : Int32, nMexExtent : Int32, lpResults : Win32cr::Graphics::Gdi::GCP_RESULTSA*, dwFlags : Win32cr::Graphics::Gdi::GET_CHARACTER_PLACEMENT_FLAGS) : UInt32
     {% if !flag?(:docs) %}
-    C.GetCharacterPlacementA(hdc, lpString, nCount, nMexExtent, lpResults, dwFlags)
+    Win32cr::LibCBridge.call C.GetCharacterPlacementA(hdc, lpString, nCount, nMexExtent, lpResults, dwFlags), "gdi32.dll"
     {% end %}
   end
 
   def getCharacterPlacementW(hdc : Win32cr::Graphics::Gdi::HDC, lpString : Win32cr::Foundation::PWSTR, nCount : Int32, nMexExtent : Int32, lpResults : Win32cr::Graphics::Gdi::GCP_RESULTSW*, dwFlags : Win32cr::Graphics::Gdi::GET_CHARACTER_PLACEMENT_FLAGS) : UInt32
     {% if !flag?(:docs) %}
-    C.GetCharacterPlacementW(hdc, lpString, nCount, nMexExtent, lpResults, dwFlags)
+    Win32cr::LibCBridge.call C.GetCharacterPlacementW(hdc, lpString, nCount, nMexExtent, lpResults, dwFlags), "gdi32.dll"
     {% end %}
   end
 
   def getFontUnicodeRanges(hdc : Win32cr::Graphics::Gdi::HDC, lpgs : Win32cr::Graphics::Gdi::GLYPHSET*) : UInt32
     {% if !flag?(:docs) %}
-    C.GetFontUnicodeRanges(hdc, lpgs)
+    Win32cr::LibCBridge.call C.GetFontUnicodeRanges(hdc, lpgs), "gdi32.dll"
     {% end %}
   end
 
   def getGlyphIndicesA(hdc : Win32cr::Graphics::Gdi::HDC, lpstr : Win32cr::Foundation::PSTR, c : Int32, pgi : UInt16*, fl : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.GetGlyphIndicesA(hdc, lpstr, c, pgi, fl)
+    Win32cr::LibCBridge.call C.GetGlyphIndicesA(hdc, lpstr, c, pgi, fl), "gdi32.dll"
     {% end %}
   end
 
   def getGlyphIndicesW(hdc : Win32cr::Graphics::Gdi::HDC, lpstr : Win32cr::Foundation::PWSTR, c : Int32, pgi : UInt16*, fl : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.GetGlyphIndicesW(hdc, lpstr, c, pgi, fl)
+    Win32cr::LibCBridge.call C.GetGlyphIndicesW(hdc, lpstr, c, pgi, fl), "gdi32.dll"
     {% end %}
   end
 
   def getTextExtentPointI(hdc : Win32cr::Graphics::Gdi::HDC, pgiIn : UInt16*, cgi : Int32, psize : Win32cr::Foundation::SIZE*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetTextExtentPointI(hdc, pgiIn, cgi, psize)
+    Win32cr::LibCBridge.call C.GetTextExtentPointI(hdc, pgiIn, cgi, psize), "gdi32.dll"
     {% end %}
   end
 
   def getTextExtentExPointI(hdc : Win32cr::Graphics::Gdi::HDC, lpwszString : UInt16*, cwchString : Int32, nMaxExtent : Int32, lpnFit : Int32*, lpnDx : Int32*, lpSize : Win32cr::Foundation::SIZE*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetTextExtentExPointI(hdc, lpwszString, cwchString, nMaxExtent, lpnFit, lpnDx, lpSize)
+    Win32cr::LibCBridge.call C.GetTextExtentExPointI(hdc, lpwszString, cwchString, nMaxExtent, lpnFit, lpnDx, lpSize), "gdi32.dll"
     {% end %}
   end
 
   def getCharWidthI(hdc : Win32cr::Graphics::Gdi::HDC, giFirst : UInt32, cgi : UInt32, pgi : UInt16*, piWidths : Int32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetCharWidthI(hdc, giFirst, cgi, pgi, piWidths)
+    Win32cr::LibCBridge.call C.GetCharWidthI(hdc, giFirst, cgi, pgi, piWidths), "gdi32.dll"
     {% end %}
   end
 
   def getCharABCWidthsI(hdc : Win32cr::Graphics::Gdi::HDC, giFirst : UInt32, cgi : UInt32, pgi : UInt16*, pabc : Win32cr::Graphics::Gdi::ABC*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetCharABCWidthsI(hdc, giFirst, cgi, pgi, pabc)
+    Win32cr::LibCBridge.call C.GetCharABCWidthsI(hdc, giFirst, cgi, pgi, pabc), "gdi32.dll"
     {% end %}
   end
 
   def addFontResourceExA(name : Win32cr::Foundation::PSTR, fl : Win32cr::Graphics::Gdi::FONT_RESOURCE_CHARACTERISTICS, res : Void*) : Int32
     {% if !flag?(:docs) %}
-    C.AddFontResourceExA(name, fl, res)
+    Win32cr::LibCBridge.call C.AddFontResourceExA(name, fl, res), "gdi32.dll"
     {% end %}
   end
 
   def addFontResourceExW(name : Win32cr::Foundation::PWSTR, fl : Win32cr::Graphics::Gdi::FONT_RESOURCE_CHARACTERISTICS, res : Void*) : Int32
     {% if !flag?(:docs) %}
-    C.AddFontResourceExW(name, fl, res)
+    Win32cr::LibCBridge.call C.AddFontResourceExW(name, fl, res), "gdi32.dll"
     {% end %}
   end
 
   def removeFontResourceExA(name : Win32cr::Foundation::PSTR, fl : UInt32, pdv : Void*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.RemoveFontResourceExA(name, fl, pdv)
+    Win32cr::LibCBridge.call C.RemoveFontResourceExA(name, fl, pdv), "gdi32.dll"
     {% end %}
   end
 
   def removeFontResourceExW(name : Win32cr::Foundation::PWSTR, fl : UInt32, pdv : Void*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.RemoveFontResourceExW(name, fl, pdv)
+    Win32cr::LibCBridge.call C.RemoveFontResourceExW(name, fl, pdv), "gdi32.dll"
     {% end %}
   end
 
   def addFontMemResourceEx(pFileView : Void*, cjSize : UInt32, pvResrved : Void*, pNumFonts : UInt32*) : Win32cr::Foundation::HANDLE
     {% if !flag?(:docs) %}
-    C.AddFontMemResourceEx(pFileView, cjSize, pvResrved, pNumFonts)
+    Win32cr::LibCBridge.call C.AddFontMemResourceEx(pFileView, cjSize, pvResrved, pNumFonts), "gdi32.dll"
     {% end %}
   end
 
   def removeFontMemResourceEx(h : Win32cr::Foundation::HANDLE) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.RemoveFontMemResourceEx(h)
+    Win32cr::LibCBridge.call C.RemoveFontMemResourceEx(h), "gdi32.dll"
     {% end %}
   end
 
   def createFontIndirectExA(param0 : Win32cr::Graphics::Gdi::ENUMLOGFONTEXDVA*) : Win32cr::Graphics::Gdi::HFONT
     {% if !flag?(:docs) %}
-    C.CreateFontIndirectExA(param0)
+    Win32cr::LibCBridge.call C.CreateFontIndirectExA(param0), "gdi32.dll"
     {% end %}
   end
 
   def createFontIndirectExW(param0 : Win32cr::Graphics::Gdi::ENUMLOGFONTEXDVW*) : Win32cr::Graphics::Gdi::HFONT
     {% if !flag?(:docs) %}
-    C.CreateFontIndirectExW(param0)
+    Win32cr::LibCBridge.call C.CreateFontIndirectExW(param0), "gdi32.dll"
     {% end %}
   end
 
   def getViewportExtEx(hdc : Win32cr::Graphics::Gdi::HDC, lpsize : Win32cr::Foundation::SIZE*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetViewportExtEx(hdc, lpsize)
+    Win32cr::LibCBridge.call C.GetViewportExtEx(hdc, lpsize), "gdi32.dll"
     {% end %}
   end
 
   def getViewportOrgEx(hdc : Win32cr::Graphics::Gdi::HDC, lppoint : Win32cr::Foundation::POINT*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetViewportOrgEx(hdc, lppoint)
+    Win32cr::LibCBridge.call C.GetViewportOrgEx(hdc, lppoint), "gdi32.dll"
     {% end %}
   end
 
   def getWindowExtEx(hdc : Win32cr::Graphics::Gdi::HDC, lpsize : Win32cr::Foundation::SIZE*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetWindowExtEx(hdc, lpsize)
+    Win32cr::LibCBridge.call C.GetWindowExtEx(hdc, lpsize), "gdi32.dll"
     {% end %}
   end
 
   def getWindowOrgEx(hdc : Win32cr::Graphics::Gdi::HDC, lppoint : Win32cr::Foundation::POINT*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetWindowOrgEx(hdc, lppoint)
+    Win32cr::LibCBridge.call C.GetWindowOrgEx(hdc, lppoint), "gdi32.dll"
     {% end %}
   end
 
   def intersectClipRect(hdc : Win32cr::Graphics::Gdi::HDC, left : Int32, top : Int32, right : Int32, bottom : Int32) : Win32cr::Graphics::Gdi::GDI_REGION_TYPE
     {% if !flag?(:docs) %}
-    C.IntersectClipRect(hdc, left, top, right, bottom)
+    Win32cr::LibCBridge.call C.IntersectClipRect(hdc, left, top, right, bottom), "gdi32.dll"
     {% end %}
   end
 
   def invertRgn(hdc : Win32cr::Graphics::Gdi::HDC, hrgn : Win32cr::Graphics::Gdi::HRGN) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.InvertRgn(hdc, hrgn)
+    Win32cr::LibCBridge.call C.InvertRgn(hdc, hrgn), "gdi32.dll"
     {% end %}
   end
 
   def lineDDA(xStart : Int32, yStart : Int32, xEnd : Int32, yEnd : Int32, lpProc : Win32cr::Graphics::Gdi::LINEDDAPROC, data : Win32cr::Foundation::LPARAM) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.LineDDA(xStart, yStart, xEnd, yEnd, lpProc, data)
+    Win32cr::LibCBridge.call C.LineDDA(xStart, yStart, xEnd, yEnd, lpProc, data), "gdi32.dll"
     {% end %}
   end
 
   def lineTo(hdc : Win32cr::Graphics::Gdi::HDC, x : Int32, y : Int32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.LineTo(hdc, x, y)
+    Win32cr::LibCBridge.call C.LineTo(hdc, x, y), "gdi32.dll"
     {% end %}
   end
 
   def maskBlt(hdcDest : Win32cr::Graphics::Gdi::HDC, xDest : Int32, yDest : Int32, width : Int32, height : Int32, hdcSrc : Win32cr::Graphics::Gdi::HDC, xSrc : Int32, ySrc : Int32, hbmMask : Win32cr::Graphics::Gdi::HBITMAP, xMask : Int32, yMask : Int32, rop : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.MaskBlt(hdcDest, xDest, yDest, width, height, hdcSrc, xSrc, ySrc, hbmMask, xMask, yMask, rop)
+    Win32cr::LibCBridge.call C.MaskBlt(hdcDest, xDest, yDest, width, height, hdcSrc, xSrc, ySrc, hbmMask, xMask, yMask, rop), "gdi32.dll"
     {% end %}
   end
 
   def plgBlt(hdcDest : Win32cr::Graphics::Gdi::HDC, lpPoint : Win32cr::Foundation::POINT*, hdcSrc : Win32cr::Graphics::Gdi::HDC, xSrc : Int32, ySrc : Int32, width : Int32, height : Int32, hbmMask : Win32cr::Graphics::Gdi::HBITMAP, xMask : Int32, yMask : Int32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.PlgBlt(hdcDest, lpPoint, hdcSrc, xSrc, ySrc, width, height, hbmMask, xMask, yMask)
+    Win32cr::LibCBridge.call C.PlgBlt(hdcDest, lpPoint, hdcSrc, xSrc, ySrc, width, height, hbmMask, xMask, yMask), "gdi32.dll"
     {% end %}
   end
 
   def offsetClipRgn(hdc : Win32cr::Graphics::Gdi::HDC, x : Int32, y : Int32) : Win32cr::Graphics::Gdi::GDI_REGION_TYPE
     {% if !flag?(:docs) %}
-    C.OffsetClipRgn(hdc, x, y)
+    Win32cr::LibCBridge.call C.OffsetClipRgn(hdc, x, y), "gdi32.dll"
     {% end %}
   end
 
   def offsetRgn(hrgn : Win32cr::Graphics::Gdi::HRGN, x : Int32, y : Int32) : Win32cr::Graphics::Gdi::GDI_REGION_TYPE
     {% if !flag?(:docs) %}
-    C.OffsetRgn(hrgn, x, y)
+    Win32cr::LibCBridge.call C.OffsetRgn(hrgn, x, y), "gdi32.dll"
     {% end %}
   end
 
   def patBlt(hdc : Win32cr::Graphics::Gdi::HDC, x : Int32, y : Int32, w : Int32, h : Int32, rop : Win32cr::Graphics::Gdi::ROP_CODE) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.PatBlt(hdc, x, y, w, h, rop)
+    Win32cr::LibCBridge.call C.PatBlt(hdc, x, y, w, h, rop), "gdi32.dll"
     {% end %}
   end
 
   def pie(hdc : Win32cr::Graphics::Gdi::HDC, left : Int32, top : Int32, right : Int32, bottom : Int32, xr1 : Int32, yr1 : Int32, xr2 : Int32, yr2 : Int32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.Pie(hdc, left, top, right, bottom, xr1, yr1, xr2, yr2)
+    Win32cr::LibCBridge.call C.Pie(hdc, left, top, right, bottom, xr1, yr1, xr2, yr2), "gdi32.dll"
     {% end %}
   end
 
   def playMetaFile(hdc : Win32cr::Graphics::Gdi::HDC, hmf : Win32cr::Graphics::Gdi::HMETAFILE) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.PlayMetaFile(hdc, hmf)
+    Win32cr::LibCBridge.call C.PlayMetaFile(hdc, hmf), "gdi32.dll"
     {% end %}
   end
 
   def paintRgn(hdc : Win32cr::Graphics::Gdi::HDC, hrgn : Win32cr::Graphics::Gdi::HRGN) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.PaintRgn(hdc, hrgn)
+    Win32cr::LibCBridge.call C.PaintRgn(hdc, hrgn), "gdi32.dll"
     {% end %}
   end
 
   def polyPolygon(hdc : Win32cr::Graphics::Gdi::HDC, apt : Win32cr::Foundation::POINT*, asz : Int32*, csz : Int32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.PolyPolygon(hdc, apt, asz, csz)
+    Win32cr::LibCBridge.call C.PolyPolygon(hdc, apt, asz, csz), "gdi32.dll"
     {% end %}
   end
 
   def ptInRegion(hrgn : Win32cr::Graphics::Gdi::HRGN, x : Int32, y : Int32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.PtInRegion(hrgn, x, y)
+    Win32cr::LibCBridge.call C.PtInRegion(hrgn, x, y), "gdi32.dll"
     {% end %}
   end
 
   def ptVisible(hdc : Win32cr::Graphics::Gdi::HDC, x : Int32, y : Int32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.PtVisible(hdc, x, y)
+    Win32cr::LibCBridge.call C.PtVisible(hdc, x, y), "gdi32.dll"
     {% end %}
   end
 
   def rectInRegion(hrgn : Win32cr::Graphics::Gdi::HRGN, lprect : Win32cr::Foundation::RECT*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.RectInRegion(hrgn, lprect)
+    Win32cr::LibCBridge.call C.RectInRegion(hrgn, lprect), "gdi32.dll"
     {% end %}
   end
 
   def rectVisible(hdc : Win32cr::Graphics::Gdi::HDC, lprect : Win32cr::Foundation::RECT*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.RectVisible(hdc, lprect)
+    Win32cr::LibCBridge.call C.RectVisible(hdc, lprect), "gdi32.dll"
     {% end %}
   end
 
   def rectangle(hdc : Win32cr::Graphics::Gdi::HDC, left : Int32, top : Int32, right : Int32, bottom : Int32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.Rectangle(hdc, left, top, right, bottom)
+    Win32cr::LibCBridge.call C.Rectangle(hdc, left, top, right, bottom), "gdi32.dll"
     {% end %}
   end
 
   def restoreDC(hdc : Win32cr::Graphics::Gdi::HDC, nSavedDC : Int32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.RestoreDC(hdc, nSavedDC)
+    Win32cr::LibCBridge.call C.RestoreDC(hdc, nSavedDC), "gdi32.dll"
     {% end %}
   end
 
   def resetDCA(hdc : Win32cr::Graphics::Gdi::HDC, lpdm : Win32cr::Graphics::Gdi::DEVMODEA*) : Win32cr::Graphics::Gdi::HDC
     {% if !flag?(:docs) %}
-    C.ResetDCA(hdc, lpdm)
+    Win32cr::LibCBridge.call C.ResetDCA(hdc, lpdm), "gdi32.dll"
     {% end %}
   end
 
   def resetDCW(hdc : Win32cr::Graphics::Gdi::HDC, lpdm : Win32cr::Graphics::Gdi::DEVMODEW*) : Win32cr::Graphics::Gdi::HDC
     {% if !flag?(:docs) %}
-    C.ResetDCW(hdc, lpdm)
+    Win32cr::LibCBridge.call C.ResetDCW(hdc, lpdm), "gdi32.dll"
     {% end %}
   end
 
   def realizePalette(hdc : Win32cr::Graphics::Gdi::HDC) : UInt32
     {% if !flag?(:docs) %}
-    C.RealizePalette(hdc)
+    Win32cr::LibCBridge.call C.RealizePalette(hdc), "gdi32.dll"
     {% end %}
   end
 
   def removeFontResourceA(lpFileName : Win32cr::Foundation::PSTR) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.RemoveFontResourceA(lpFileName)
+    Win32cr::LibCBridge.call C.RemoveFontResourceA(lpFileName), "gdi32.dll"
     {% end %}
   end
 
   def removeFontResourceW(lpFileName : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.RemoveFontResourceW(lpFileName)
+    Win32cr::LibCBridge.call C.RemoveFontResourceW(lpFileName), "gdi32.dll"
     {% end %}
   end
 
   def roundRect(hdc : Win32cr::Graphics::Gdi::HDC, left : Int32, top : Int32, right : Int32, bottom : Int32, width : Int32, height : Int32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.RoundRect(hdc, left, top, right, bottom, width, height)
+    Win32cr::LibCBridge.call C.RoundRect(hdc, left, top, right, bottom, width, height), "gdi32.dll"
     {% end %}
   end
 
   def resizePalette(hpal : Win32cr::Graphics::Gdi::HPALETTE, n : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.ResizePalette(hpal, n)
+    Win32cr::LibCBridge.call C.ResizePalette(hpal, n), "gdi32.dll"
     {% end %}
   end
 
   def saveDC(hdc : Win32cr::Graphics::Gdi::HDC) : Int32
     {% if !flag?(:docs) %}
-    C.SaveDC(hdc)
+    Win32cr::LibCBridge.call C.SaveDC(hdc), "gdi32.dll"
     {% end %}
   end
 
   def selectClipRgn(hdc : Win32cr::Graphics::Gdi::HDC, hrgn : Win32cr::Graphics::Gdi::HRGN) : Win32cr::Graphics::Gdi::GDI_REGION_TYPE
     {% if !flag?(:docs) %}
-    C.SelectClipRgn(hdc, hrgn)
+    Win32cr::LibCBridge.call C.SelectClipRgn(hdc, hrgn), "gdi32.dll"
     {% end %}
   end
 
   def extSelectClipRgn(hdc : Win32cr::Graphics::Gdi::HDC, hrgn : Win32cr::Graphics::Gdi::HRGN, mode : Win32cr::Graphics::Gdi::RGN_COMBINE_MODE) : Win32cr::Graphics::Gdi::GDI_REGION_TYPE
     {% if !flag?(:docs) %}
-    C.ExtSelectClipRgn(hdc, hrgn, mode)
+    Win32cr::LibCBridge.call C.ExtSelectClipRgn(hdc, hrgn, mode), "gdi32.dll"
     {% end %}
   end
 
   def setMetaRgn(hdc : Win32cr::Graphics::Gdi::HDC) : Win32cr::Graphics::Gdi::GDI_REGION_TYPE
     {% if !flag?(:docs) %}
-    C.SetMetaRgn(hdc)
+    Win32cr::LibCBridge.call C.SetMetaRgn(hdc), "gdi32.dll"
     {% end %}
   end
 
   def selectObject(hdc : Win32cr::Graphics::Gdi::HDC, h : Win32cr::Graphics::Gdi::HGDIOBJ) : Win32cr::Graphics::Gdi::HGDIOBJ
     {% if !flag?(:docs) %}
-    C.SelectObject(hdc, h)
+    Win32cr::LibCBridge.call C.SelectObject(hdc, h), "gdi32.dll"
     {% end %}
   end
 
   def selectPalette(hdc : Win32cr::Graphics::Gdi::HDC, hPal : Win32cr::Graphics::Gdi::HPALETTE, bForceBkgd : Win32cr::Foundation::BOOL) : Win32cr::Graphics::Gdi::HPALETTE
     {% if !flag?(:docs) %}
-    C.SelectPalette(hdc, hPal, bForceBkgd)
+    Win32cr::LibCBridge.call C.SelectPalette(hdc, hPal, bForceBkgd), "gdi32.dll"
     {% end %}
   end
 
   def setBkColor(hdc : Win32cr::Graphics::Gdi::HDC, color : Win32cr::Foundation::COLORREF) : Win32cr::Foundation::COLORREF
     {% if !flag?(:docs) %}
-    C.SetBkColor(hdc, color)
+    Win32cr::LibCBridge.call C.SetBkColor(hdc, color), "gdi32.dll"
     {% end %}
   end
 
   def setDCBrushColor(hdc : Win32cr::Graphics::Gdi::HDC, color : Win32cr::Foundation::COLORREF) : Win32cr::Foundation::COLORREF
     {% if !flag?(:docs) %}
-    C.SetDCBrushColor(hdc, color)
+    Win32cr::LibCBridge.call C.SetDCBrushColor(hdc, color), "gdi32.dll"
     {% end %}
   end
 
   def setDCPenColor(hdc : Win32cr::Graphics::Gdi::HDC, color : Win32cr::Foundation::COLORREF) : Win32cr::Foundation::COLORREF
     {% if !flag?(:docs) %}
-    C.SetDCPenColor(hdc, color)
+    Win32cr::LibCBridge.call C.SetDCPenColor(hdc, color), "gdi32.dll"
     {% end %}
   end
 
   def setBkMode(hdc : Win32cr::Graphics::Gdi::HDC, mode : Win32cr::Graphics::Gdi::BACKGROUND_MODE) : Int32
     {% if !flag?(:docs) %}
-    C.SetBkMode(hdc, mode)
+    Win32cr::LibCBridge.call C.SetBkMode(hdc, mode), "gdi32.dll"
     {% end %}
   end
 
   def setBitmapBits(hbm : Win32cr::Graphics::Gdi::HBITMAP, cb : UInt32, pvBits : Void*) : Int32
     {% if !flag?(:docs) %}
-    C.SetBitmapBits(hbm, cb, pvBits)
+    Win32cr::LibCBridge.call C.SetBitmapBits(hbm, cb, pvBits), "gdi32.dll"
     {% end %}
   end
 
   def setBoundsRect(hdc : Win32cr::Graphics::Gdi::HDC, lprect : Win32cr::Foundation::RECT*, flags : Win32cr::Graphics::Gdi::SET_BOUNDS_RECT_FLAGS) : UInt32
     {% if !flag?(:docs) %}
-    C.SetBoundsRect(hdc, lprect, flags)
+    Win32cr::LibCBridge.call C.SetBoundsRect(hdc, lprect, flags), "gdi32.dll"
     {% end %}
   end
 
   def setDIBits(hdc : Win32cr::Graphics::Gdi::HDC, hbm : Win32cr::Graphics::Gdi::HBITMAP, start : UInt32, cLines : UInt32, lpBits : Void*, lpbmi : Win32cr::Graphics::Gdi::BITMAPINFO*, color_use : Win32cr::Graphics::Gdi::DIB_USAGE) : Int32
     {% if !flag?(:docs) %}
-    C.SetDIBits(hdc, hbm, start, cLines, lpBits, lpbmi, color_use)
+    Win32cr::LibCBridge.call C.SetDIBits(hdc, hbm, start, cLines, lpBits, lpbmi, color_use), "gdi32.dll"
     {% end %}
   end
 
   def setDIBitsToDevice(hdc : Win32cr::Graphics::Gdi::HDC, xDest : Int32, yDest : Int32, w : UInt32, h : UInt32, xSrc : Int32, ySrc : Int32, start_scan : UInt32, cLines : UInt32, lpvBits : Void*, lpbmi : Win32cr::Graphics::Gdi::BITMAPINFO*, color_use : Win32cr::Graphics::Gdi::DIB_USAGE) : Int32
     {% if !flag?(:docs) %}
-    C.SetDIBitsToDevice(hdc, xDest, yDest, w, h, xSrc, ySrc, start_scan, cLines, lpvBits, lpbmi, color_use)
+    Win32cr::LibCBridge.call C.SetDIBitsToDevice(hdc, xDest, yDest, w, h, xSrc, ySrc, start_scan, cLines, lpvBits, lpbmi, color_use), "gdi32.dll"
     {% end %}
   end
 
   def setMapperFlags(hdc : Win32cr::Graphics::Gdi::HDC, flags : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.SetMapperFlags(hdc, flags)
+    Win32cr::LibCBridge.call C.SetMapperFlags(hdc, flags), "gdi32.dll"
     {% end %}
   end
 
   def setGraphicsMode(hdc : Win32cr::Graphics::Gdi::HDC, iMode : Win32cr::Graphics::Gdi::GRAPHICS_MODE) : Int32
     {% if !flag?(:docs) %}
-    C.SetGraphicsMode(hdc, iMode)
+    Win32cr::LibCBridge.call C.SetGraphicsMode(hdc, iMode), "gdi32.dll"
     {% end %}
   end
 
   def setMapMode(hdc : Win32cr::Graphics::Gdi::HDC, iMode : Win32cr::Graphics::Gdi::HDC_MAP_MODE) : Int32
     {% if !flag?(:docs) %}
-    C.SetMapMode(hdc, iMode)
+    Win32cr::LibCBridge.call C.SetMapMode(hdc, iMode), "gdi32.dll"
     {% end %}
   end
 
   def setLayout(hdc : Win32cr::Graphics::Gdi::HDC, l : Win32cr::Graphics::Gdi::DC_LAYOUT) : UInt32
     {% if !flag?(:docs) %}
-    C.SetLayout(hdc, l)
+    Win32cr::LibCBridge.call C.SetLayout(hdc, l), "gdi32.dll"
     {% end %}
   end
 
   def getLayout(hdc : Win32cr::Graphics::Gdi::HDC) : UInt32
     {% if !flag?(:docs) %}
-    C.GetLayout(hdc)
+    Win32cr::LibCBridge.call C.GetLayout(hdc), "gdi32.dll"
     {% end %}
   end
 
   def setMetaFileBitsEx(cbBuffer : UInt32, lpData : UInt8*) : Win32cr::Graphics::Gdi::HMETAFILE
     {% if !flag?(:docs) %}
-    C.SetMetaFileBitsEx(cbBuffer, lpData)
+    Win32cr::LibCBridge.call C.SetMetaFileBitsEx(cbBuffer, lpData), "gdi32.dll"
     {% end %}
   end
 
   def setPaletteEntries(hpal : Win32cr::Graphics::Gdi::HPALETTE, iStart : UInt32, cEntries : UInt32, pPalEntries : Win32cr::Graphics::Gdi::PALETTEENTRY*) : UInt32
     {% if !flag?(:docs) %}
-    C.SetPaletteEntries(hpal, iStart, cEntries, pPalEntries)
+    Win32cr::LibCBridge.call C.SetPaletteEntries(hpal, iStart, cEntries, pPalEntries), "gdi32.dll"
     {% end %}
   end
 
   def setPixel(hdc : Win32cr::Graphics::Gdi::HDC, x : Int32, y : Int32, color : Win32cr::Foundation::COLORREF) : Win32cr::Foundation::COLORREF
     {% if !flag?(:docs) %}
-    C.SetPixel(hdc, x, y, color)
+    Win32cr::LibCBridge.call C.SetPixel(hdc, x, y, color), "gdi32.dll"
     {% end %}
   end
 
   def setPixelV(hdc : Win32cr::Graphics::Gdi::HDC, x : Int32, y : Int32, color : Win32cr::Foundation::COLORREF) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetPixelV(hdc, x, y, color)
+    Win32cr::LibCBridge.call C.SetPixelV(hdc, x, y, color), "gdi32.dll"
     {% end %}
   end
 
   def setPolyFillMode(hdc : Win32cr::Graphics::Gdi::HDC, mode : Win32cr::Graphics::Gdi::CREATE_POLYGON_RGN_MODE) : Int32
     {% if !flag?(:docs) %}
-    C.SetPolyFillMode(hdc, mode)
+    Win32cr::LibCBridge.call C.SetPolyFillMode(hdc, mode), "gdi32.dll"
     {% end %}
   end
 
   def stretchBlt(hdcDest : Win32cr::Graphics::Gdi::HDC, xDest : Int32, yDest : Int32, wDest : Int32, hDest : Int32, hdcSrc : Win32cr::Graphics::Gdi::HDC, xSrc : Int32, ySrc : Int32, wSrc : Int32, hSrc : Int32, rop : Win32cr::Graphics::Gdi::ROP_CODE) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.StretchBlt(hdcDest, xDest, yDest, wDest, hDest, hdcSrc, xSrc, ySrc, wSrc, hSrc, rop)
+    Win32cr::LibCBridge.call C.StretchBlt(hdcDest, xDest, yDest, wDest, hDest, hdcSrc, xSrc, ySrc, wSrc, hSrc, rop), "gdi32.dll"
     {% end %}
   end
 
   def setRectRgn(hrgn : Win32cr::Graphics::Gdi::HRGN, left : Int32, top : Int32, right : Int32, bottom : Int32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetRectRgn(hrgn, left, top, right, bottom)
+    Win32cr::LibCBridge.call C.SetRectRgn(hrgn, left, top, right, bottom), "gdi32.dll"
     {% end %}
   end
 
   def stretchDIBits(hdc : Win32cr::Graphics::Gdi::HDC, xDest : Int32, yDest : Int32, dest_width : Int32, dest_height : Int32, xSrc : Int32, ySrc : Int32, src_width : Int32, src_height : Int32, lpBits : Void*, lpbmi : Win32cr::Graphics::Gdi::BITMAPINFO*, iUsage : Win32cr::Graphics::Gdi::DIB_USAGE, rop : Win32cr::Graphics::Gdi::ROP_CODE) : Int32
     {% if !flag?(:docs) %}
-    C.StretchDIBits(hdc, xDest, yDest, dest_width, dest_height, xSrc, ySrc, src_width, src_height, lpBits, lpbmi, iUsage, rop)
+    Win32cr::LibCBridge.call C.StretchDIBits(hdc, xDest, yDest, dest_width, dest_height, xSrc, ySrc, src_width, src_height, lpBits, lpbmi, iUsage, rop), "gdi32.dll"
     {% end %}
   end
 
   def setROP2(hdc : Win32cr::Graphics::Gdi::HDC, rop2 : Win32cr::Graphics::Gdi::R2_MODE) : Int32
     {% if !flag?(:docs) %}
-    C.SetROP2(hdc, rop2)
+    Win32cr::LibCBridge.call C.SetROP2(hdc, rop2), "gdi32.dll"
     {% end %}
   end
 
   def setStretchBltMode(hdc : Win32cr::Graphics::Gdi::HDC, mode : Win32cr::Graphics::Gdi::STRETCH_BLT_MODE) : Int32
     {% if !flag?(:docs) %}
-    C.SetStretchBltMode(hdc, mode)
+    Win32cr::LibCBridge.call C.SetStretchBltMode(hdc, mode), "gdi32.dll"
     {% end %}
   end
 
   def setSystemPaletteUse(hdc : Win32cr::Graphics::Gdi::HDC, use : Win32cr::Graphics::Gdi::SYSTEM_PALETTE_USE) : UInt32
     {% if !flag?(:docs) %}
-    C.SetSystemPaletteUse(hdc, use)
+    Win32cr::LibCBridge.call C.SetSystemPaletteUse(hdc, use), "gdi32.dll"
     {% end %}
   end
 
   def setTextCharacterExtra(hdc : Win32cr::Graphics::Gdi::HDC, extra : Int32) : Int32
     {% if !flag?(:docs) %}
-    C.SetTextCharacterExtra(hdc, extra)
+    Win32cr::LibCBridge.call C.SetTextCharacterExtra(hdc, extra), "gdi32.dll"
     {% end %}
   end
 
   def setTextColor(hdc : Win32cr::Graphics::Gdi::HDC, color : Win32cr::Foundation::COLORREF) : Win32cr::Foundation::COLORREF
     {% if !flag?(:docs) %}
-    C.SetTextColor(hdc, color)
+    Win32cr::LibCBridge.call C.SetTextColor(hdc, color), "gdi32.dll"
     {% end %}
   end
 
   def setTextAlign(hdc : Win32cr::Graphics::Gdi::HDC, align : Win32cr::Graphics::Gdi::TEXT_ALIGN_OPTIONS) : UInt32
     {% if !flag?(:docs) %}
-    C.SetTextAlign(hdc, align)
+    Win32cr::LibCBridge.call C.SetTextAlign(hdc, align), "gdi32.dll"
     {% end %}
   end
 
   def setTextJustification(hdc : Win32cr::Graphics::Gdi::HDC, extra : Int32, count : Int32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetTextJustification(hdc, extra, count)
+    Win32cr::LibCBridge.call C.SetTextJustification(hdc, extra, count), "gdi32.dll"
     {% end %}
   end
 
   def updateColors(hdc : Win32cr::Graphics::Gdi::HDC) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.UpdateColors(hdc)
+    Win32cr::LibCBridge.call C.UpdateColors(hdc), "gdi32.dll"
     {% end %}
   end
 
   def alphaBlend(hdcDest : Win32cr::Graphics::Gdi::HDC, xoriginDest : Int32, yoriginDest : Int32, wDest : Int32, hDest : Int32, hdcSrc : Win32cr::Graphics::Gdi::HDC, xoriginSrc : Int32, yoriginSrc : Int32, wSrc : Int32, hSrc : Int32, ftn : Win32cr::Graphics::Gdi::BLENDFUNCTION) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.AlphaBlend(hdcDest, xoriginDest, yoriginDest, wDest, hDest, hdcSrc, xoriginSrc, yoriginSrc, wSrc, hSrc, ftn)
+    Win32cr::LibCBridge.call C.AlphaBlend(hdcDest, xoriginDest, yoriginDest, wDest, hDest, hdcSrc, xoriginSrc, yoriginSrc, wSrc, hSrc, ftn), "msimg32.dll"
     {% end %}
   end
 
   def transparentBlt(hdcDest : Win32cr::Graphics::Gdi::HDC, xoriginDest : Int32, yoriginDest : Int32, wDest : Int32, hDest : Int32, hdcSrc : Win32cr::Graphics::Gdi::HDC, xoriginSrc : Int32, yoriginSrc : Int32, wSrc : Int32, hSrc : Int32, crTransparent : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.TransparentBlt(hdcDest, xoriginDest, yoriginDest, wDest, hDest, hdcSrc, xoriginSrc, yoriginSrc, wSrc, hSrc, crTransparent)
+    Win32cr::LibCBridge.call C.TransparentBlt(hdcDest, xoriginDest, yoriginDest, wDest, hDest, hdcSrc, xoriginSrc, yoriginSrc, wSrc, hSrc, crTransparent), "msimg32.dll"
     {% end %}
   end
 
   def gradientFill(hdc : Win32cr::Graphics::Gdi::HDC, pVertex : Win32cr::Graphics::Gdi::TRIVERTEX*, nVertex : UInt32, pMesh : Void*, nMesh : UInt32, ulMode : Win32cr::Graphics::Gdi::GRADIENT_FILL) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GradientFill(hdc, pVertex, nVertex, pMesh, nMesh, ulMode)
+    Win32cr::LibCBridge.call C.GradientFill(hdc, pVertex, nVertex, pMesh, nMesh, ulMode), "msimg32.dll"
     {% end %}
   end
 
   def gdiAlphaBlend(hdcDest : Win32cr::Graphics::Gdi::HDC, xoriginDest : Int32, yoriginDest : Int32, wDest : Int32, hDest : Int32, hdcSrc : Win32cr::Graphics::Gdi::HDC, xoriginSrc : Int32, yoriginSrc : Int32, wSrc : Int32, hSrc : Int32, ftn : Win32cr::Graphics::Gdi::BLENDFUNCTION) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GdiAlphaBlend(hdcDest, xoriginDest, yoriginDest, wDest, hDest, hdcSrc, xoriginSrc, yoriginSrc, wSrc, hSrc, ftn)
+    Win32cr::LibCBridge.call C.GdiAlphaBlend(hdcDest, xoriginDest, yoriginDest, wDest, hDest, hdcSrc, xoriginSrc, yoriginSrc, wSrc, hSrc, ftn), "gdi32.dll"
     {% end %}
   end
 
   def gdiTransparentBlt(hdcDest : Win32cr::Graphics::Gdi::HDC, xoriginDest : Int32, yoriginDest : Int32, wDest : Int32, hDest : Int32, hdcSrc : Win32cr::Graphics::Gdi::HDC, xoriginSrc : Int32, yoriginSrc : Int32, wSrc : Int32, hSrc : Int32, crTransparent : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GdiTransparentBlt(hdcDest, xoriginDest, yoriginDest, wDest, hDest, hdcSrc, xoriginSrc, yoriginSrc, wSrc, hSrc, crTransparent)
+    Win32cr::LibCBridge.call C.GdiTransparentBlt(hdcDest, xoriginDest, yoriginDest, wDest, hDest, hdcSrc, xoriginSrc, yoriginSrc, wSrc, hSrc, crTransparent), "gdi32.dll"
     {% end %}
   end
 
   def gdiGradientFill(hdc : Win32cr::Graphics::Gdi::HDC, pVertex : Win32cr::Graphics::Gdi::TRIVERTEX*, nVertex : UInt32, pMesh : Void*, nCount : UInt32, ulMode : Win32cr::Graphics::Gdi::GRADIENT_FILL) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GdiGradientFill(hdc, pVertex, nVertex, pMesh, nCount, ulMode)
+    Win32cr::LibCBridge.call C.GdiGradientFill(hdc, pVertex, nVertex, pMesh, nCount, ulMode), "gdi32.dll"
     {% end %}
   end
 
   def playMetaFileRecord(hdc : Win32cr::Graphics::Gdi::HDC, lpHandleTable : Win32cr::Graphics::Gdi::HANDLETABLE*, lpMR : Win32cr::Graphics::Gdi::METARECORD*, noObjs : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.PlayMetaFileRecord(hdc, lpHandleTable, lpMR, noObjs)
+    Win32cr::LibCBridge.call C.PlayMetaFileRecord(hdc, lpHandleTable, lpMR, noObjs), "gdi32.dll"
     {% end %}
   end
 
   def enumMetaFile(hdc : Win32cr::Graphics::Gdi::HDC, hmf : Win32cr::Graphics::Gdi::HMETAFILE, proc : Win32cr::Graphics::Gdi::MFENUMPROC, param3 : Win32cr::Foundation::LPARAM) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.EnumMetaFile(hdc, hmf, proc, param3)
+    Win32cr::LibCBridge.call C.EnumMetaFile(hdc, hmf, proc, param3), "gdi32.dll"
     {% end %}
   end
 
   def closeEnhMetaFile(hdc : Win32cr::Graphics::Gdi::HDC) : Win32cr::Graphics::Gdi::HENHMETAFILE
     {% if !flag?(:docs) %}
-    C.CloseEnhMetaFile(hdc)
+    Win32cr::LibCBridge.call C.CloseEnhMetaFile(hdc), "gdi32.dll"
     {% end %}
   end
 
   def copyEnhMetaFileA(hEnh : Win32cr::Graphics::Gdi::HENHMETAFILE, lpFileName : Win32cr::Foundation::PSTR) : Win32cr::Graphics::Gdi::HENHMETAFILE
     {% if !flag?(:docs) %}
-    C.CopyEnhMetaFileA(hEnh, lpFileName)
+    Win32cr::LibCBridge.call C.CopyEnhMetaFileA(hEnh, lpFileName), "gdi32.dll"
     {% end %}
   end
 
   def copyEnhMetaFileW(hEnh : Win32cr::Graphics::Gdi::HENHMETAFILE, lpFileName : Win32cr::Foundation::PWSTR) : Win32cr::Graphics::Gdi::HENHMETAFILE
     {% if !flag?(:docs) %}
-    C.CopyEnhMetaFileW(hEnh, lpFileName)
+    Win32cr::LibCBridge.call C.CopyEnhMetaFileW(hEnh, lpFileName), "gdi32.dll"
     {% end %}
   end
 
   def createEnhMetaFileA(hdc : Win32cr::Graphics::Gdi::HDC, lpFilename : Win32cr::Foundation::PSTR, lprc : Win32cr::Foundation::RECT*, lpDesc : Win32cr::Foundation::PSTR) : Win32cr::Graphics::Gdi::HDC
     {% if !flag?(:docs) %}
-    C.CreateEnhMetaFileA(hdc, lpFilename, lprc, lpDesc)
+    Win32cr::LibCBridge.call C.CreateEnhMetaFileA(hdc, lpFilename, lprc, lpDesc), "gdi32.dll"
     {% end %}
   end
 
   def createEnhMetaFileW(hdc : Win32cr::Graphics::Gdi::HDC, lpFilename : Win32cr::Foundation::PWSTR, lprc : Win32cr::Foundation::RECT*, lpDesc : Win32cr::Foundation::PWSTR) : Win32cr::Graphics::Gdi::HDC
     {% if !flag?(:docs) %}
-    C.CreateEnhMetaFileW(hdc, lpFilename, lprc, lpDesc)
+    Win32cr::LibCBridge.call C.CreateEnhMetaFileW(hdc, lpFilename, lprc, lpDesc), "gdi32.dll"
     {% end %}
   end
 
   def deleteEnhMetaFile(hmf : Win32cr::Graphics::Gdi::HENHMETAFILE) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.DeleteEnhMetaFile(hmf)
+    Win32cr::LibCBridge.call C.DeleteEnhMetaFile(hmf), "gdi32.dll"
     {% end %}
   end
 
   def enumEnhMetaFile(hdc : Win32cr::Graphics::Gdi::HDC, hmf : Win32cr::Graphics::Gdi::HENHMETAFILE, proc : Win32cr::Graphics::Gdi::ENHMFENUMPROC, param3 : Void*, lpRect : Win32cr::Foundation::RECT*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.EnumEnhMetaFile(hdc, hmf, proc, param3, lpRect)
+    Win32cr::LibCBridge.call C.EnumEnhMetaFile(hdc, hmf, proc, param3, lpRect), "gdi32.dll"
     {% end %}
   end
 
   def getEnhMetaFileA(lpName : Win32cr::Foundation::PSTR) : Win32cr::Graphics::Gdi::HENHMETAFILE
     {% if !flag?(:docs) %}
-    C.GetEnhMetaFileA(lpName)
+    Win32cr::LibCBridge.call C.GetEnhMetaFileA(lpName), "gdi32.dll"
     {% end %}
   end
 
   def getEnhMetaFileW(lpName : Win32cr::Foundation::PWSTR) : Win32cr::Graphics::Gdi::HENHMETAFILE
     {% if !flag?(:docs) %}
-    C.GetEnhMetaFileW(lpName)
+    Win32cr::LibCBridge.call C.GetEnhMetaFileW(lpName), "gdi32.dll"
     {% end %}
   end
 
   def getEnhMetaFileBits(hEMF : Win32cr::Graphics::Gdi::HENHMETAFILE, nSize : UInt32, lpData : UInt8*) : UInt32
     {% if !flag?(:docs) %}
-    C.GetEnhMetaFileBits(hEMF, nSize, lpData)
+    Win32cr::LibCBridge.call C.GetEnhMetaFileBits(hEMF, nSize, lpData), "gdi32.dll"
     {% end %}
   end
 
   def getEnhMetaFileDescriptionA(hemf : Win32cr::Graphics::Gdi::HENHMETAFILE, cchBuffer : UInt32, lpDescription : Win32cr::Foundation::PSTR) : UInt32
     {% if !flag?(:docs) %}
-    C.GetEnhMetaFileDescriptionA(hemf, cchBuffer, lpDescription)
+    Win32cr::LibCBridge.call C.GetEnhMetaFileDescriptionA(hemf, cchBuffer, lpDescription), "gdi32.dll"
     {% end %}
   end
 
   def getEnhMetaFileDescriptionW(hemf : Win32cr::Graphics::Gdi::HENHMETAFILE, cchBuffer : UInt32, lpDescription : Win32cr::Foundation::PWSTR) : UInt32
     {% if !flag?(:docs) %}
-    C.GetEnhMetaFileDescriptionW(hemf, cchBuffer, lpDescription)
+    Win32cr::LibCBridge.call C.GetEnhMetaFileDescriptionW(hemf, cchBuffer, lpDescription), "gdi32.dll"
     {% end %}
   end
 
   def getEnhMetaFileHeader(hemf : Win32cr::Graphics::Gdi::HENHMETAFILE, nSize : UInt32, lpEnhMetaHeader : Win32cr::Graphics::Gdi::ENHMETAHEADER*) : UInt32
     {% if !flag?(:docs) %}
-    C.GetEnhMetaFileHeader(hemf, nSize, lpEnhMetaHeader)
+    Win32cr::LibCBridge.call C.GetEnhMetaFileHeader(hemf, nSize, lpEnhMetaHeader), "gdi32.dll"
     {% end %}
   end
 
   def getEnhMetaFilePaletteEntries(hemf : Win32cr::Graphics::Gdi::HENHMETAFILE, nNumEntries : UInt32, lpPaletteEntries : Win32cr::Graphics::Gdi::PALETTEENTRY*) : UInt32
     {% if !flag?(:docs) %}
-    C.GetEnhMetaFilePaletteEntries(hemf, nNumEntries, lpPaletteEntries)
+    Win32cr::LibCBridge.call C.GetEnhMetaFilePaletteEntries(hemf, nNumEntries, lpPaletteEntries), "gdi32.dll"
     {% end %}
   end
 
   def getWinMetaFileBits(hemf : Win32cr::Graphics::Gdi::HENHMETAFILE, cbData16 : UInt32, pData16 : UInt8*, iMapMode : Int32, hdcRef : Win32cr::Graphics::Gdi::HDC) : UInt32
     {% if !flag?(:docs) %}
-    C.GetWinMetaFileBits(hemf, cbData16, pData16, iMapMode, hdcRef)
+    Win32cr::LibCBridge.call C.GetWinMetaFileBits(hemf, cbData16, pData16, iMapMode, hdcRef), "gdi32.dll"
     {% end %}
   end
 
   def playEnhMetaFile(hdc : Win32cr::Graphics::Gdi::HDC, hmf : Win32cr::Graphics::Gdi::HENHMETAFILE, lprect : Win32cr::Foundation::RECT*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.PlayEnhMetaFile(hdc, hmf, lprect)
+    Win32cr::LibCBridge.call C.PlayEnhMetaFile(hdc, hmf, lprect), "gdi32.dll"
     {% end %}
   end
 
   def playEnhMetaFileRecord(hdc : Win32cr::Graphics::Gdi::HDC, pht : Win32cr::Graphics::Gdi::HANDLETABLE*, pmr : Win32cr::Graphics::Gdi::ENHMETARECORD*, cht : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.PlayEnhMetaFileRecord(hdc, pht, pmr, cht)
+    Win32cr::LibCBridge.call C.PlayEnhMetaFileRecord(hdc, pht, pmr, cht), "gdi32.dll"
     {% end %}
   end
 
   def setEnhMetaFileBits(nSize : UInt32, pb : UInt8*) : Win32cr::Graphics::Gdi::HENHMETAFILE
     {% if !flag?(:docs) %}
-    C.SetEnhMetaFileBits(nSize, pb)
+    Win32cr::LibCBridge.call C.SetEnhMetaFileBits(nSize, pb), "gdi32.dll"
     {% end %}
   end
 
   def gdiComment(hdc : Win32cr::Graphics::Gdi::HDC, nSize : UInt32, lpData : UInt8*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GdiComment(hdc, nSize, lpData)
+    Win32cr::LibCBridge.call C.GdiComment(hdc, nSize, lpData), "gdi32.dll"
     {% end %}
   end
 
   def getTextMetricsA(hdc : Win32cr::Graphics::Gdi::HDC, lptm : Win32cr::Graphics::Gdi::TEXTMETRICA*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetTextMetricsA(hdc, lptm)
+    Win32cr::LibCBridge.call C.GetTextMetricsA(hdc, lptm), "gdi32.dll"
     {% end %}
   end
 
   def getTextMetricsW(hdc : Win32cr::Graphics::Gdi::HDC, lptm : Win32cr::Graphics::Gdi::TEXTMETRICW*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetTextMetricsW(hdc, lptm)
+    Win32cr::LibCBridge.call C.GetTextMetricsW(hdc, lptm), "gdi32.dll"
     {% end %}
   end
 
   def angleArc(hdc : Win32cr::Graphics::Gdi::HDC, x : Int32, y : Int32, r : UInt32, start_angle : Float32, sweep_angle : Float32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.AngleArc(hdc, x, y, r, start_angle, sweep_angle)
+    Win32cr::LibCBridge.call C.AngleArc(hdc, x, y, r, start_angle, sweep_angle), "gdi32.dll"
     {% end %}
   end
 
   def polyPolyline(hdc : Win32cr::Graphics::Gdi::HDC, apt : Win32cr::Foundation::POINT*, asz : UInt32*, csz : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.PolyPolyline(hdc, apt, asz, csz)
+    Win32cr::LibCBridge.call C.PolyPolyline(hdc, apt, asz, csz), "gdi32.dll"
     {% end %}
   end
 
   def getWorldTransform(hdc : Win32cr::Graphics::Gdi::HDC, lpxf : Win32cr::Graphics::Gdi::XFORM*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetWorldTransform(hdc, lpxf)
+    Win32cr::LibCBridge.call C.GetWorldTransform(hdc, lpxf), "gdi32.dll"
     {% end %}
   end
 
   def setWorldTransform(hdc : Win32cr::Graphics::Gdi::HDC, lpxf : Win32cr::Graphics::Gdi::XFORM*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetWorldTransform(hdc, lpxf)
+    Win32cr::LibCBridge.call C.SetWorldTransform(hdc, lpxf), "gdi32.dll"
     {% end %}
   end
 
   def modifyWorldTransform(hdc : Win32cr::Graphics::Gdi::HDC, lpxf : Win32cr::Graphics::Gdi::XFORM*, mode : Win32cr::Graphics::Gdi::MODIFY_WORLD_TRANSFORM_MODE) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.ModifyWorldTransform(hdc, lpxf, mode)
+    Win32cr::LibCBridge.call C.ModifyWorldTransform(hdc, lpxf, mode), "gdi32.dll"
     {% end %}
   end
 
   def combineTransform(lpxfOut : Win32cr::Graphics::Gdi::XFORM*, lpxf1 : Win32cr::Graphics::Gdi::XFORM*, lpxf2 : Win32cr::Graphics::Gdi::XFORM*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.CombineTransform(lpxfOut, lpxf1, lpxf2)
+    Win32cr::LibCBridge.call C.CombineTransform(lpxfOut, lpxf1, lpxf2), "gdi32.dll"
     {% end %}
   end
 
   def createDIBSection(hdc : Win32cr::Graphics::Gdi::HDC, pbmi : Win32cr::Graphics::Gdi::BITMAPINFO*, usage : Win32cr::Graphics::Gdi::DIB_USAGE, ppvBits : Void**, hSection : Win32cr::Foundation::HANDLE, offset : UInt32) : Win32cr::Graphics::Gdi::HBITMAP
     {% if !flag?(:docs) %}
-    C.CreateDIBSection(hdc, pbmi, usage, ppvBits, hSection, offset)
+    Win32cr::LibCBridge.call C.CreateDIBSection(hdc, pbmi, usage, ppvBits, hSection, offset), "gdi32.dll"
     {% end %}
   end
 
   def getDIBColorTable(hdc : Win32cr::Graphics::Gdi::HDC, iStart : UInt32, cEntries : UInt32, prgbq : Win32cr::Graphics::Gdi::RGBQUAD*) : UInt32
     {% if !flag?(:docs) %}
-    C.GetDIBColorTable(hdc, iStart, cEntries, prgbq)
+    Win32cr::LibCBridge.call C.GetDIBColorTable(hdc, iStart, cEntries, prgbq), "gdi32.dll"
     {% end %}
   end
 
   def setDIBColorTable(hdc : Win32cr::Graphics::Gdi::HDC, iStart : UInt32, cEntries : UInt32, prgbq : Win32cr::Graphics::Gdi::RGBQUAD*) : UInt32
     {% if !flag?(:docs) %}
-    C.SetDIBColorTable(hdc, iStart, cEntries, prgbq)
+    Win32cr::LibCBridge.call C.SetDIBColorTable(hdc, iStart, cEntries, prgbq), "gdi32.dll"
     {% end %}
   end
 
   def setColorAdjustment(hdc : Win32cr::Graphics::Gdi::HDC, lpca : Win32cr::Graphics::Gdi::COLORADJUSTMENT*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetColorAdjustment(hdc, lpca)
+    Win32cr::LibCBridge.call C.SetColorAdjustment(hdc, lpca), "gdi32.dll"
     {% end %}
   end
 
   def getColorAdjustment(hdc : Win32cr::Graphics::Gdi::HDC, lpca : Win32cr::Graphics::Gdi::COLORADJUSTMENT*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetColorAdjustment(hdc, lpca)
+    Win32cr::LibCBridge.call C.GetColorAdjustment(hdc, lpca), "gdi32.dll"
     {% end %}
   end
 
   def createHalftonePalette(hdc : Win32cr::Graphics::Gdi::HDC) : Win32cr::Graphics::Gdi::HPALETTE
     {% if !flag?(:docs) %}
-    C.CreateHalftonePalette(hdc)
+    Win32cr::LibCBridge.call C.CreateHalftonePalette(hdc), "gdi32.dll"
     {% end %}
   end
 
   def abortPath(hdc : Win32cr::Graphics::Gdi::HDC) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.AbortPath(hdc)
+    Win32cr::LibCBridge.call C.AbortPath(hdc), "gdi32.dll"
     {% end %}
   end
 
   def arcTo(hdc : Win32cr::Graphics::Gdi::HDC, left : Int32, top : Int32, right : Int32, bottom : Int32, xr1 : Int32, yr1 : Int32, xr2 : Int32, yr2 : Int32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.ArcTo(hdc, left, top, right, bottom, xr1, yr1, xr2, yr2)
+    Win32cr::LibCBridge.call C.ArcTo(hdc, left, top, right, bottom, xr1, yr1, xr2, yr2), "gdi32.dll"
     {% end %}
   end
 
   def beginPath(hdc : Win32cr::Graphics::Gdi::HDC) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.BeginPath(hdc)
+    Win32cr::LibCBridge.call C.BeginPath(hdc), "gdi32.dll"
     {% end %}
   end
 
   def closeFigure(hdc : Win32cr::Graphics::Gdi::HDC) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.CloseFigure(hdc)
+    Win32cr::LibCBridge.call C.CloseFigure(hdc), "gdi32.dll"
     {% end %}
   end
 
   def endPath(hdc : Win32cr::Graphics::Gdi::HDC) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.EndPath(hdc)
+    Win32cr::LibCBridge.call C.EndPath(hdc), "gdi32.dll"
     {% end %}
   end
 
   def fillPath(hdc : Win32cr::Graphics::Gdi::HDC) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.FillPath(hdc)
+    Win32cr::LibCBridge.call C.FillPath(hdc), "gdi32.dll"
     {% end %}
   end
 
   def flattenPath(hdc : Win32cr::Graphics::Gdi::HDC) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.FlattenPath(hdc)
+    Win32cr::LibCBridge.call C.FlattenPath(hdc), "gdi32.dll"
     {% end %}
   end
 
   def getPath(hdc : Win32cr::Graphics::Gdi::HDC, apt : Win32cr::Foundation::POINT*, aj : UInt8*, cpt : Int32) : Int32
     {% if !flag?(:docs) %}
-    C.GetPath(hdc, apt, aj, cpt)
+    Win32cr::LibCBridge.call C.GetPath(hdc, apt, aj, cpt), "gdi32.dll"
     {% end %}
   end
 
   def pathToRegion(hdc : Win32cr::Graphics::Gdi::HDC) : Win32cr::Graphics::Gdi::HRGN
     {% if !flag?(:docs) %}
-    C.PathToRegion(hdc)
+    Win32cr::LibCBridge.call C.PathToRegion(hdc), "gdi32.dll"
     {% end %}
   end
 
   def polyDraw(hdc : Win32cr::Graphics::Gdi::HDC, apt : Win32cr::Foundation::POINT*, aj : UInt8*, cpt : Int32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.PolyDraw(hdc, apt, aj, cpt)
+    Win32cr::LibCBridge.call C.PolyDraw(hdc, apt, aj, cpt), "gdi32.dll"
     {% end %}
   end
 
   def selectClipPath(hdc : Win32cr::Graphics::Gdi::HDC, mode : Win32cr::Graphics::Gdi::RGN_COMBINE_MODE) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SelectClipPath(hdc, mode)
+    Win32cr::LibCBridge.call C.SelectClipPath(hdc, mode), "gdi32.dll"
     {% end %}
   end
 
   def setArcDirection(hdc : Win32cr::Graphics::Gdi::HDC, dir : Win32cr::Graphics::Gdi::ARC_DIRECTION) : Int32
     {% if !flag?(:docs) %}
-    C.SetArcDirection(hdc, dir)
+    Win32cr::LibCBridge.call C.SetArcDirection(hdc, dir), "gdi32.dll"
     {% end %}
   end
 
   def setMiterLimit(hdc : Win32cr::Graphics::Gdi::HDC, limit : Float32, old : Float32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetMiterLimit(hdc, limit, old)
+    Win32cr::LibCBridge.call C.SetMiterLimit(hdc, limit, old), "gdi32.dll"
     {% end %}
   end
 
   def strokeAndFillPath(hdc : Win32cr::Graphics::Gdi::HDC) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.StrokeAndFillPath(hdc)
+    Win32cr::LibCBridge.call C.StrokeAndFillPath(hdc), "gdi32.dll"
     {% end %}
   end
 
   def strokePath(hdc : Win32cr::Graphics::Gdi::HDC) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.StrokePath(hdc)
+    Win32cr::LibCBridge.call C.StrokePath(hdc), "gdi32.dll"
     {% end %}
   end
 
   def widenPath(hdc : Win32cr::Graphics::Gdi::HDC) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.WidenPath(hdc)
+    Win32cr::LibCBridge.call C.WidenPath(hdc), "gdi32.dll"
     {% end %}
   end
 
   def extCreatePen(iPenStyle : Win32cr::Graphics::Gdi::PEN_STYLE, cWidth : UInt32, plbrush : Win32cr::Graphics::Gdi::LOGBRUSH*, cStyle : UInt32, pstyle : UInt32*) : Win32cr::Graphics::Gdi::HPEN
     {% if !flag?(:docs) %}
-    C.ExtCreatePen(iPenStyle, cWidth, plbrush, cStyle, pstyle)
+    Win32cr::LibCBridge.call C.ExtCreatePen(iPenStyle, cWidth, plbrush, cStyle, pstyle), "gdi32.dll"
     {% end %}
   end
 
   def getMiterLimit(hdc : Win32cr::Graphics::Gdi::HDC, plimit : Float32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetMiterLimit(hdc, plimit)
+    Win32cr::LibCBridge.call C.GetMiterLimit(hdc, plimit), "gdi32.dll"
     {% end %}
   end
 
   def getArcDirection(hdc : Win32cr::Graphics::Gdi::HDC) : Int32
     {% if !flag?(:docs) %}
-    C.GetArcDirection(hdc)
+    Win32cr::LibCBridge.call C.GetArcDirection(hdc), "gdi32.dll"
     {% end %}
   end
 
   def getObjectW(h : Win32cr::Graphics::Gdi::HGDIOBJ, c : Int32, pv : Void*) : Int32
     {% if !flag?(:docs) %}
-    C.GetObjectW(h, c, pv)
+    Win32cr::LibCBridge.call C.GetObjectW(h, c, pv), "gdi32.dll"
     {% end %}
   end
 
   def moveToEx(hdc : Win32cr::Graphics::Gdi::HDC, x : Int32, y : Int32, lppt : Win32cr::Foundation::POINT*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.MoveToEx(hdc, x, y, lppt)
+    Win32cr::LibCBridge.call C.MoveToEx(hdc, x, y, lppt), "gdi32.dll"
     {% end %}
   end
 
   def textOutA(hdc : Win32cr::Graphics::Gdi::HDC, x : Int32, y : Int32, lpString : Win32cr::Foundation::PSTR, c : Int32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.TextOutA(hdc, x, y, lpString, c)
+    Win32cr::LibCBridge.call C.TextOutA(hdc, x, y, lpString, c), "gdi32.dll"
     {% end %}
   end
 
   def textOutW(hdc : Win32cr::Graphics::Gdi::HDC, x : Int32, y : Int32, lpString : Win32cr::Foundation::PWSTR, c : Int32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.TextOutW(hdc, x, y, lpString, c)
+    Win32cr::LibCBridge.call C.TextOutW(hdc, x, y, lpString, c), "gdi32.dll"
     {% end %}
   end
 
   def extTextOutA(hdc : Win32cr::Graphics::Gdi::HDC, x : Int32, y : Int32, options : Win32cr::Graphics::Gdi::ETO_OPTIONS, lprect : Win32cr::Foundation::RECT*, lpString : Win32cr::Foundation::PSTR, c : UInt32, lpDx : Int32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.ExtTextOutA(hdc, x, y, options, lprect, lpString, c, lpDx)
+    Win32cr::LibCBridge.call C.ExtTextOutA(hdc, x, y, options, lprect, lpString, c, lpDx), "gdi32.dll"
     {% end %}
   end
 
   def extTextOutW(hdc : Win32cr::Graphics::Gdi::HDC, x : Int32, y : Int32, options : Win32cr::Graphics::Gdi::ETO_OPTIONS, lprect : Win32cr::Foundation::RECT*, lpString : Win32cr::Foundation::PWSTR, c : UInt32, lpDx : Int32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.ExtTextOutW(hdc, x, y, options, lprect, lpString, c, lpDx)
+    Win32cr::LibCBridge.call C.ExtTextOutW(hdc, x, y, options, lprect, lpString, c, lpDx), "gdi32.dll"
     {% end %}
   end
 
   def polyTextOutA(hdc : Win32cr::Graphics::Gdi::HDC, ppt : Win32cr::Graphics::Gdi::POLYTEXTA*, nstrings : Int32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.PolyTextOutA(hdc, ppt, nstrings)
+    Win32cr::LibCBridge.call C.PolyTextOutA(hdc, ppt, nstrings), "gdi32.dll"
     {% end %}
   end
 
   def polyTextOutW(hdc : Win32cr::Graphics::Gdi::HDC, ppt : Win32cr::Graphics::Gdi::POLYTEXTW*, nstrings : Int32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.PolyTextOutW(hdc, ppt, nstrings)
+    Win32cr::LibCBridge.call C.PolyTextOutW(hdc, ppt, nstrings), "gdi32.dll"
     {% end %}
   end
 
   def createPolygonRgn(pptl : Win32cr::Foundation::POINT*, cPoint : Int32, iMode : Win32cr::Graphics::Gdi::CREATE_POLYGON_RGN_MODE) : Win32cr::Graphics::Gdi::HRGN
     {% if !flag?(:docs) %}
-    C.CreatePolygonRgn(pptl, cPoint, iMode)
+    Win32cr::LibCBridge.call C.CreatePolygonRgn(pptl, cPoint, iMode), "gdi32.dll"
     {% end %}
   end
 
   def dPtoLP(hdc : Win32cr::Graphics::Gdi::HDC, lppt : Win32cr::Foundation::POINT*, c : Int32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.DPtoLP(hdc, lppt, c)
+    Win32cr::LibCBridge.call C.DPtoLP(hdc, lppt, c), "gdi32.dll"
     {% end %}
   end
 
   def lPtoDP(hdc : Win32cr::Graphics::Gdi::HDC, lppt : Win32cr::Foundation::POINT*, c : Int32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.LPtoDP(hdc, lppt, c)
+    Win32cr::LibCBridge.call C.LPtoDP(hdc, lppt, c), "gdi32.dll"
     {% end %}
   end
 
   def polygon(hdc : Win32cr::Graphics::Gdi::HDC, apt : Win32cr::Foundation::POINT*, cpt : Int32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.Polygon(hdc, apt, cpt)
+    Win32cr::LibCBridge.call C.Polygon(hdc, apt, cpt), "gdi32.dll"
     {% end %}
   end
 
   def polyline(hdc : Win32cr::Graphics::Gdi::HDC, apt : Win32cr::Foundation::POINT*, cpt : Int32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.Polyline(hdc, apt, cpt)
+    Win32cr::LibCBridge.call C.Polyline(hdc, apt, cpt), "gdi32.dll"
     {% end %}
   end
 
   def polyBezier(hdc : Win32cr::Graphics::Gdi::HDC, apt : Win32cr::Foundation::POINT*, cpt : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.PolyBezier(hdc, apt, cpt)
+    Win32cr::LibCBridge.call C.PolyBezier(hdc, apt, cpt), "gdi32.dll"
     {% end %}
   end
 
   def polyBezierTo(hdc : Win32cr::Graphics::Gdi::HDC, apt : Win32cr::Foundation::POINT*, cpt : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.PolyBezierTo(hdc, apt, cpt)
+    Win32cr::LibCBridge.call C.PolyBezierTo(hdc, apt, cpt), "gdi32.dll"
     {% end %}
   end
 
   def polylineTo(hdc : Win32cr::Graphics::Gdi::HDC, apt : Win32cr::Foundation::POINT*, cpt : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.PolylineTo(hdc, apt, cpt)
+    Win32cr::LibCBridge.call C.PolylineTo(hdc, apt, cpt), "gdi32.dll"
     {% end %}
   end
 
   def setViewportExtEx(hdc : Win32cr::Graphics::Gdi::HDC, x : Int32, y : Int32, lpsz : Win32cr::Foundation::SIZE*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetViewportExtEx(hdc, x, y, lpsz)
+    Win32cr::LibCBridge.call C.SetViewportExtEx(hdc, x, y, lpsz), "gdi32.dll"
     {% end %}
   end
 
   def setViewportOrgEx(hdc : Win32cr::Graphics::Gdi::HDC, x : Int32, y : Int32, lppt : Win32cr::Foundation::POINT*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetViewportOrgEx(hdc, x, y, lppt)
+    Win32cr::LibCBridge.call C.SetViewportOrgEx(hdc, x, y, lppt), "gdi32.dll"
     {% end %}
   end
 
   def setWindowExtEx(hdc : Win32cr::Graphics::Gdi::HDC, x : Int32, y : Int32, lpsz : Win32cr::Foundation::SIZE*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetWindowExtEx(hdc, x, y, lpsz)
+    Win32cr::LibCBridge.call C.SetWindowExtEx(hdc, x, y, lpsz), "gdi32.dll"
     {% end %}
   end
 
   def setWindowOrgEx(hdc : Win32cr::Graphics::Gdi::HDC, x : Int32, y : Int32, lppt : Win32cr::Foundation::POINT*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetWindowOrgEx(hdc, x, y, lppt)
+    Win32cr::LibCBridge.call C.SetWindowOrgEx(hdc, x, y, lppt), "gdi32.dll"
     {% end %}
   end
 
   def offsetViewportOrgEx(hdc : Win32cr::Graphics::Gdi::HDC, x : Int32, y : Int32, lppt : Win32cr::Foundation::POINT*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.OffsetViewportOrgEx(hdc, x, y, lppt)
+    Win32cr::LibCBridge.call C.OffsetViewportOrgEx(hdc, x, y, lppt), "gdi32.dll"
     {% end %}
   end
 
   def offsetWindowOrgEx(hdc : Win32cr::Graphics::Gdi::HDC, x : Int32, y : Int32, lppt : Win32cr::Foundation::POINT*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.OffsetWindowOrgEx(hdc, x, y, lppt)
+    Win32cr::LibCBridge.call C.OffsetWindowOrgEx(hdc, x, y, lppt), "gdi32.dll"
     {% end %}
   end
 
   def scaleViewportExtEx(hdc : Win32cr::Graphics::Gdi::HDC, xn : Int32, dx : Int32, yn : Int32, yd : Int32, lpsz : Win32cr::Foundation::SIZE*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.ScaleViewportExtEx(hdc, xn, dx, yn, yd, lpsz)
+    Win32cr::LibCBridge.call C.ScaleViewportExtEx(hdc, xn, dx, yn, yd, lpsz), "gdi32.dll"
     {% end %}
   end
 
   def scaleWindowExtEx(hdc : Win32cr::Graphics::Gdi::HDC, xn : Int32, xd : Int32, yn : Int32, yd : Int32, lpsz : Win32cr::Foundation::SIZE*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.ScaleWindowExtEx(hdc, xn, xd, yn, yd, lpsz)
+    Win32cr::LibCBridge.call C.ScaleWindowExtEx(hdc, xn, xd, yn, yd, lpsz), "gdi32.dll"
     {% end %}
   end
 
   def setBitmapDimensionEx(hbm : Win32cr::Graphics::Gdi::HBITMAP, w : Int32, h : Int32, lpsz : Win32cr::Foundation::SIZE*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetBitmapDimensionEx(hbm, w, h, lpsz)
+    Win32cr::LibCBridge.call C.SetBitmapDimensionEx(hbm, w, h, lpsz), "gdi32.dll"
     {% end %}
   end
 
   def setBrushOrgEx(hdc : Win32cr::Graphics::Gdi::HDC, x : Int32, y : Int32, lppt : Win32cr::Foundation::POINT*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetBrushOrgEx(hdc, x, y, lppt)
+    Win32cr::LibCBridge.call C.SetBrushOrgEx(hdc, x, y, lppt), "gdi32.dll"
     {% end %}
   end
 
   def getTextFaceA(hdc : Win32cr::Graphics::Gdi::HDC, c : Int32, lpName : Win32cr::Foundation::PSTR) : Int32
     {% if !flag?(:docs) %}
-    C.GetTextFaceA(hdc, c, lpName)
+    Win32cr::LibCBridge.call C.GetTextFaceA(hdc, c, lpName), "gdi32.dll"
     {% end %}
   end
 
   def getTextFaceW(hdc : Win32cr::Graphics::Gdi::HDC, c : Int32, lpName : Win32cr::Foundation::PWSTR) : Int32
     {% if !flag?(:docs) %}
-    C.GetTextFaceW(hdc, c, lpName)
+    Win32cr::LibCBridge.call C.GetTextFaceW(hdc, c, lpName), "gdi32.dll"
     {% end %}
   end
 
   def getKerningPairsA(hdc : Win32cr::Graphics::Gdi::HDC, nPairs : UInt32, lpKernPair : Win32cr::Graphics::Gdi::KERNINGPAIR*) : UInt32
     {% if !flag?(:docs) %}
-    C.GetKerningPairsA(hdc, nPairs, lpKernPair)
+    Win32cr::LibCBridge.call C.GetKerningPairsA(hdc, nPairs, lpKernPair), "gdi32.dll"
     {% end %}
   end
 
   def getKerningPairsW(hdc : Win32cr::Graphics::Gdi::HDC, nPairs : UInt32, lpKernPair : Win32cr::Graphics::Gdi::KERNINGPAIR*) : UInt32
     {% if !flag?(:docs) %}
-    C.GetKerningPairsW(hdc, nPairs, lpKernPair)
+    Win32cr::LibCBridge.call C.GetKerningPairsW(hdc, nPairs, lpKernPair), "gdi32.dll"
     {% end %}
   end
 
   def getDCOrgEx(hdc : Win32cr::Graphics::Gdi::HDC, lppt : Win32cr::Foundation::POINT*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetDCOrgEx(hdc, lppt)
+    Win32cr::LibCBridge.call C.GetDCOrgEx(hdc, lppt), "gdi32.dll"
     {% end %}
   end
 
   def fixBrushOrgEx(hdc : Win32cr::Graphics::Gdi::HDC, x : Int32, y : Int32, ptl : Win32cr::Foundation::POINT*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.FixBrushOrgEx(hdc, x, y, ptl)
+    Win32cr::LibCBridge.call C.FixBrushOrgEx(hdc, x, y, ptl), "gdi32.dll"
     {% end %}
   end
 
   def unrealizeObject(h : Win32cr::Graphics::Gdi::HGDIOBJ) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.UnrealizeObject(h)
+    Win32cr::LibCBridge.call C.UnrealizeObject(h), "gdi32.dll"
     {% end %}
   end
 
   def gdiFlush : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GdiFlush
+    Win32cr::LibCBridge.call C.GdiFlush, "gdi32.dll"
     {% end %}
   end
 
   def gdiSetBatchLimit(dw : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.GdiSetBatchLimit(dw)
+    Win32cr::LibCBridge.call C.GdiSetBatchLimit(dw), "gdi32.dll"
     {% end %}
   end
 
   def gdiGetBatchLimit : UInt32
     {% if !flag?(:docs) %}
-    C.GdiGetBatchLimit
+    Win32cr::LibCBridge.call C.GdiGetBatchLimit, "gdi32.dll"
     {% end %}
   end
 
   def wglSwapMultipleBuffers(param0 : UInt32, param1 : Win32cr::Graphics::Gdi::WGLSWAP*) : UInt32
     {% if !flag?(:docs) %}
-    C.wglSwapMultipleBuffers(param0, param1)
+    Win32cr::LibCBridge.call C.wglSwapMultipleBuffers(param0, param1), "opengl32.dll"
     {% end %}
   end
 
   def createFontPackage(puchSrcBuffer : UInt8*, ulSrcBufferSize : UInt32, ppuchFontPackageBuffer : UInt8**, pulFontPackageBufferSize : UInt32*, pulBytesWritten : UInt32*, usFlag : UInt16, usTTCIndex : UInt16, usSubsetFormat : UInt16, usSubsetLanguage : UInt16, usSubsetPlatform : Win32cr::Graphics::Gdi::CREATE_FONT_PACKAGE_SUBSET_PLATFORM, usSubsetEncoding : Win32cr::Graphics::Gdi::CREATE_FONT_PACKAGE_SUBSET_ENCODING, pusSubsetKeepList : UInt16*, usSubsetListCount : UInt16, lpfnAllocate : Win32cr::Graphics::Gdi::CFP_ALLOCPROC, lpfnReAllocate : Win32cr::Graphics::Gdi::CFP_REALLOCPROC, lpfnFree : Win32cr::Graphics::Gdi::CFP_FREEPROC, lpvReserved : Void*) : UInt32
     {% if !flag?(:docs) %}
-    C.CreateFontPackage(puchSrcBuffer, ulSrcBufferSize, ppuchFontPackageBuffer, pulFontPackageBufferSize, pulBytesWritten, usFlag, usTTCIndex, usSubsetFormat, usSubsetLanguage, usSubsetPlatform, usSubsetEncoding, pusSubsetKeepList, usSubsetListCount, lpfnAllocate, lpfnReAllocate, lpfnFree, lpvReserved)
+    Win32cr::LibCBridge.call C.CreateFontPackage(puchSrcBuffer, ulSrcBufferSize, ppuchFontPackageBuffer, pulFontPackageBufferSize, pulBytesWritten, usFlag, usTTCIndex, usSubsetFormat, usSubsetLanguage, usSubsetPlatform, usSubsetEncoding, pusSubsetKeepList, usSubsetListCount, lpfnAllocate, lpfnReAllocate, lpfnFree, lpvReserved), "fontsub.dll"
     {% end %}
   end
 
   def mergeFontPackage(puchMergeFontBuffer : UInt8*, ulMergeFontBufferSize : UInt32, puchFontPackageBuffer : UInt8*, ulFontPackageBufferSize : UInt32, ppuchDestBuffer : UInt8**, pulDestBufferSize : UInt32*, pulBytesWritten : UInt32*, usMode : UInt16, lpfnAllocate : Win32cr::Graphics::Gdi::CFP_ALLOCPROC, lpfnReAllocate : Win32cr::Graphics::Gdi::CFP_REALLOCPROC, lpfnFree : Win32cr::Graphics::Gdi::CFP_FREEPROC, lpvReserved : Void*) : UInt32
     {% if !flag?(:docs) %}
-    C.MergeFontPackage(puchMergeFontBuffer, ulMergeFontBufferSize, puchFontPackageBuffer, ulFontPackageBufferSize, ppuchDestBuffer, pulDestBufferSize, pulBytesWritten, usMode, lpfnAllocate, lpfnReAllocate, lpfnFree, lpvReserved)
+    Win32cr::LibCBridge.call C.MergeFontPackage(puchMergeFontBuffer, ulMergeFontBufferSize, puchFontPackageBuffer, ulFontPackageBufferSize, ppuchDestBuffer, pulDestBufferSize, pulBytesWritten, usMode, lpfnAllocate, lpfnReAllocate, lpfnFree, lpvReserved), "fontsub.dll"
     {% end %}
   end
 
   def tTEmbedFont(hDC : Win32cr::Graphics::Gdi::HDC, ulFlags : Win32cr::Graphics::Gdi::TTEMBED_FLAGS, ulCharSet : Win32cr::Graphics::Gdi::EMBED_FONT_CHARSET, pulPrivStatus : Win32cr::Graphics::Gdi::EMBEDDED_FONT_PRIV_STATUS*, pulStatus : UInt32*, lpfnWriteToStream : Win32cr::Graphics::Gdi::WRITEEMBEDPROC, lpvWriteStream : Void*, pusCharCodeSet : UInt16*, usCharCodeCount : UInt16, usLanguage : UInt16, pTTEmbedInfo : Win32cr::Graphics::Gdi::TTEMBEDINFO*) : Int32
     {% if !flag?(:docs) %}
-    C.TTEmbedFont(hDC, ulFlags, ulCharSet, pulPrivStatus, pulStatus, lpfnWriteToStream, lpvWriteStream, pusCharCodeSet, usCharCodeCount, usLanguage, pTTEmbedInfo)
+    Win32cr::LibCBridge.call C.TTEmbedFont(hDC, ulFlags, ulCharSet, pulPrivStatus, pulStatus, lpfnWriteToStream, lpvWriteStream, pusCharCodeSet, usCharCodeCount, usLanguage, pTTEmbedInfo), "t2embed.dll"
     {% end %}
   end
 
   def tTEmbedFontFromFileA(hDC : Win32cr::Graphics::Gdi::HDC, szFontFileName : Win32cr::Foundation::PSTR, usTTCIndex : UInt16, ulFlags : Win32cr::Graphics::Gdi::TTEMBED_FLAGS, ulCharSet : Win32cr::Graphics::Gdi::EMBED_FONT_CHARSET, pulPrivStatus : Win32cr::Graphics::Gdi::EMBEDDED_FONT_PRIV_STATUS*, pulStatus : UInt32*, lpfnWriteToStream : Win32cr::Graphics::Gdi::WRITEEMBEDPROC, lpvWriteStream : Void*, pusCharCodeSet : UInt16*, usCharCodeCount : UInt16, usLanguage : UInt16, pTTEmbedInfo : Win32cr::Graphics::Gdi::TTEMBEDINFO*) : Int32
     {% if !flag?(:docs) %}
-    C.TTEmbedFontFromFileA(hDC, szFontFileName, usTTCIndex, ulFlags, ulCharSet, pulPrivStatus, pulStatus, lpfnWriteToStream, lpvWriteStream, pusCharCodeSet, usCharCodeCount, usLanguage, pTTEmbedInfo)
+    Win32cr::LibCBridge.call C.TTEmbedFontFromFileA(hDC, szFontFileName, usTTCIndex, ulFlags, ulCharSet, pulPrivStatus, pulStatus, lpfnWriteToStream, lpvWriteStream, pusCharCodeSet, usCharCodeCount, usLanguage, pTTEmbedInfo), "t2embed.dll"
     {% end %}
   end
 
   def tTLoadEmbeddedFont(phFontReference : Win32cr::Foundation::HANDLE*, ulFlags : UInt32, pulPrivStatus : Win32cr::Graphics::Gdi::EMBEDDED_FONT_PRIV_STATUS*, ulPrivs : Win32cr::Graphics::Gdi::FONT_LICENSE_PRIVS, pulStatus : Win32cr::Graphics::Gdi::TTLOAD_EMBEDDED_FONT_STATUS*, lpfnReadFromStream : Win32cr::Graphics::Gdi::READEMBEDPROC, lpvReadStream : Void*, szWinFamilyName : Win32cr::Foundation::PWSTR, szMacFamilyName : Win32cr::Foundation::PSTR, pTTLoadInfo : Win32cr::Graphics::Gdi::TTLOADINFO*) : Int32
     {% if !flag?(:docs) %}
-    C.TTLoadEmbeddedFont(phFontReference, ulFlags, pulPrivStatus, ulPrivs, pulStatus, lpfnReadFromStream, lpvReadStream, szWinFamilyName, szMacFamilyName, pTTLoadInfo)
+    Win32cr::LibCBridge.call C.TTLoadEmbeddedFont(phFontReference, ulFlags, pulPrivStatus, ulPrivs, pulStatus, lpfnReadFromStream, lpvReadStream, szWinFamilyName, szMacFamilyName, pTTLoadInfo), "t2embed.dll"
     {% end %}
   end
 
   def tTGetEmbeddedFontInfo(ulFlags : Win32cr::Graphics::Gdi::TTEMBED_FLAGS, pulPrivStatus : UInt32*, ulPrivs : Win32cr::Graphics::Gdi::FONT_LICENSE_PRIVS, pulStatus : UInt32*, lpfnReadFromStream : Win32cr::Graphics::Gdi::READEMBEDPROC, lpvReadStream : Void*, pTTLoadInfo : Win32cr::Graphics::Gdi::TTLOADINFO*) : Int32
     {% if !flag?(:docs) %}
-    C.TTGetEmbeddedFontInfo(ulFlags, pulPrivStatus, ulPrivs, pulStatus, lpfnReadFromStream, lpvReadStream, pTTLoadInfo)
+    Win32cr::LibCBridge.call C.TTGetEmbeddedFontInfo(ulFlags, pulPrivStatus, ulPrivs, pulStatus, lpfnReadFromStream, lpvReadStream, pTTLoadInfo), "t2embed.dll"
     {% end %}
   end
 
   def tTDeleteEmbeddedFont(hFontReference : Win32cr::Foundation::HANDLE, ulFlags : UInt32, pulStatus : UInt32*) : Int32
     {% if !flag?(:docs) %}
-    C.TTDeleteEmbeddedFont(hFontReference, ulFlags, pulStatus)
+    Win32cr::LibCBridge.call C.TTDeleteEmbeddedFont(hFontReference, ulFlags, pulStatus), "t2embed.dll"
     {% end %}
   end
 
   def tTGetEmbeddingType(hDC : Win32cr::Graphics::Gdi::HDC, pulEmbedType : Win32cr::Graphics::Gdi::EMBEDDED_FONT_PRIV_STATUS*) : Int32
     {% if !flag?(:docs) %}
-    C.TTGetEmbeddingType(hDC, pulEmbedType)
+    Win32cr::LibCBridge.call C.TTGetEmbeddingType(hDC, pulEmbedType), "t2embed.dll"
     {% end %}
   end
 
   def tTCharToUnicode(hDC : Win32cr::Graphics::Gdi::HDC, pucCharCodes : UInt8*, ulCharCodeSize : UInt32, pusShortCodes : UInt16*, ulShortCodeSize : UInt32, ulFlags : UInt32) : Int32
     {% if !flag?(:docs) %}
-    C.TTCharToUnicode(hDC, pucCharCodes, ulCharCodeSize, pusShortCodes, ulShortCodeSize, ulFlags)
+    Win32cr::LibCBridge.call C.TTCharToUnicode(hDC, pucCharCodes, ulCharCodeSize, pusShortCodes, ulShortCodeSize, ulFlags), "t2embed.dll"
     {% end %}
   end
 
   def tTRunValidationTests(hDC : Win32cr::Graphics::Gdi::HDC, pTestParam : Win32cr::Graphics::Gdi::TTVALIDATIONTESTSPARAMS*) : Int32
     {% if !flag?(:docs) %}
-    C.TTRunValidationTests(hDC, pTestParam)
+    Win32cr::LibCBridge.call C.TTRunValidationTests(hDC, pTestParam), "t2embed.dll"
     {% end %}
   end
 
   def tTIsEmbeddingEnabled(hDC : Win32cr::Graphics::Gdi::HDC, pbEnabled : Win32cr::Foundation::BOOL*) : Int32
     {% if !flag?(:docs) %}
-    C.TTIsEmbeddingEnabled(hDC, pbEnabled)
+    Win32cr::LibCBridge.call C.TTIsEmbeddingEnabled(hDC, pbEnabled), "t2embed.dll"
     {% end %}
   end
 
   def tTIsEmbeddingEnabledForFacename(lpszFacename : Win32cr::Foundation::PSTR, pbEnabled : Win32cr::Foundation::BOOL*) : Int32
     {% if !flag?(:docs) %}
-    C.TTIsEmbeddingEnabledForFacename(lpszFacename, pbEnabled)
+    Win32cr::LibCBridge.call C.TTIsEmbeddingEnabledForFacename(lpszFacename, pbEnabled), "t2embed.dll"
     {% end %}
   end
 
   def tTEnableEmbeddingForFacename(lpszFacename : Win32cr::Foundation::PSTR, bEnable : Win32cr::Foundation::BOOL) : Int32
     {% if !flag?(:docs) %}
-    C.TTEnableEmbeddingForFacename(lpszFacename, bEnable)
+    Win32cr::LibCBridge.call C.TTEnableEmbeddingForFacename(lpszFacename, bEnable), "t2embed.dll"
     {% end %}
   end
 
   def tTEmbedFontEx(hDC : Win32cr::Graphics::Gdi::HDC, ulFlags : Win32cr::Graphics::Gdi::TTEMBED_FLAGS, ulCharSet : Win32cr::Graphics::Gdi::EMBED_FONT_CHARSET, pulPrivStatus : Win32cr::Graphics::Gdi::EMBEDDED_FONT_PRIV_STATUS*, pulStatus : UInt32*, lpfnWriteToStream : Win32cr::Graphics::Gdi::WRITEEMBEDPROC, lpvWriteStream : Void*, pulCharCodeSet : UInt32*, usCharCodeCount : UInt16, usLanguage : UInt16, pTTEmbedInfo : Win32cr::Graphics::Gdi::TTEMBEDINFO*) : Int32
     {% if !flag?(:docs) %}
-    C.TTEmbedFontEx(hDC, ulFlags, ulCharSet, pulPrivStatus, pulStatus, lpfnWriteToStream, lpvWriteStream, pulCharCodeSet, usCharCodeCount, usLanguage, pTTEmbedInfo)
+    Win32cr::LibCBridge.call C.TTEmbedFontEx(hDC, ulFlags, ulCharSet, pulPrivStatus, pulStatus, lpfnWriteToStream, lpvWriteStream, pulCharCodeSet, usCharCodeCount, usLanguage, pTTEmbedInfo), "t2embed.dll"
     {% end %}
   end
 
   def tTRunValidationTestsEx(hDC : Win32cr::Graphics::Gdi::HDC, pTestParam : Win32cr::Graphics::Gdi::TTVALIDATIONTESTSPARAMSEX*) : Int32
     {% if !flag?(:docs) %}
-    C.TTRunValidationTestsEx(hDC, pTestParam)
+    Win32cr::LibCBridge.call C.TTRunValidationTestsEx(hDC, pTestParam), "t2embed.dll"
     {% end %}
   end
 
   def tTGetNewFontName(phFontReference : Win32cr::Foundation::HANDLE*, wzWinFamilyName : Win32cr::Foundation::PWSTR, cchMaxWinName : Int32, szMacFamilyName : Win32cr::Foundation::PSTR, cchMaxMacName : Int32) : Int32
     {% if !flag?(:docs) %}
-    C.TTGetNewFontName(phFontReference, wzWinFamilyName, cchMaxWinName, szMacFamilyName, cchMaxMacName)
+    Win32cr::LibCBridge.call C.TTGetNewFontName(phFontReference, wzWinFamilyName, cchMaxWinName, szMacFamilyName, cchMaxMacName), "t2embed.dll"
     {% end %}
   end
 
   def drawEdge(hdc : Win32cr::Graphics::Gdi::HDC, qrc : Win32cr::Foundation::RECT*, edge : Win32cr::Graphics::Gdi::DRAWEDGE_FLAGS, grfFlags : Win32cr::Graphics::Gdi::DRAW_EDGE_FLAGS) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.DrawEdge(hdc, qrc, edge, grfFlags)
+    Win32cr::LibCBridge.call C.DrawEdge(hdc, qrc, edge, grfFlags), "user32.dll"
     {% end %}
   end
 
   def drawFrameControl(hdc : Win32cr::Graphics::Gdi::HDC, lprc : Win32cr::Foundation::RECT*, uType : UInt32, uState : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.DrawFrameControl(hdc, lprc, uType, uState)
+    Win32cr::LibCBridge.call C.DrawFrameControl(hdc, lprc, uType, uState), "user32.dll"
     {% end %}
   end
 
   def drawCaption(hwnd : Win32cr::Foundation::HWND, hdc : Win32cr::Graphics::Gdi::HDC, lprect : Win32cr::Foundation::RECT*, flags : Win32cr::Graphics::Gdi::DRAW_CAPTION_FLAGS) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.DrawCaption(hwnd, hdc, lprect, flags)
+    Win32cr::LibCBridge.call C.DrawCaption(hwnd, hdc, lprect, flags), "user32.dll"
     {% end %}
   end
 
   def drawAnimatedRects(hwnd : Win32cr::Foundation::HWND, idAni : Int32, lprcFrom : Win32cr::Foundation::RECT*, lprcTo : Win32cr::Foundation::RECT*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.DrawAnimatedRects(hwnd, idAni, lprcFrom, lprcTo)
+    Win32cr::LibCBridge.call C.DrawAnimatedRects(hwnd, idAni, lprcFrom, lprcTo), "user32.dll"
     {% end %}
   end
 
   def drawTextA(hdc : Win32cr::Graphics::Gdi::HDC, lpchText : Win32cr::Foundation::PSTR, cchText : Int32, lprc : Win32cr::Foundation::RECT*, format : Win32cr::Graphics::Gdi::DRAW_TEXT_FORMAT) : Int32
     {% if !flag?(:docs) %}
-    C.DrawTextA(hdc, lpchText, cchText, lprc, format)
+    Win32cr::LibCBridge.call C.DrawTextA(hdc, lpchText, cchText, lprc, format), "user32.dll"
     {% end %}
   end
 
   def drawTextW(hdc : Win32cr::Graphics::Gdi::HDC, lpchText : Win32cr::Foundation::PWSTR, cchText : Int32, lprc : Win32cr::Foundation::RECT*, format : Win32cr::Graphics::Gdi::DRAW_TEXT_FORMAT) : Int32
     {% if !flag?(:docs) %}
-    C.DrawTextW(hdc, lpchText, cchText, lprc, format)
+    Win32cr::LibCBridge.call C.DrawTextW(hdc, lpchText, cchText, lprc, format), "user32.dll"
     {% end %}
   end
 
   def drawTextExA(hdc : Win32cr::Graphics::Gdi::HDC, lpchText : Win32cr::Foundation::PSTR, cchText : Int32, lprc : Win32cr::Foundation::RECT*, format : Win32cr::Graphics::Gdi::DRAW_TEXT_FORMAT, lpdtp : Win32cr::Graphics::Gdi::DRAWTEXTPARAMS*) : Int32
     {% if !flag?(:docs) %}
-    C.DrawTextExA(hdc, lpchText, cchText, lprc, format, lpdtp)
+    Win32cr::LibCBridge.call C.DrawTextExA(hdc, lpchText, cchText, lprc, format, lpdtp), "user32.dll"
     {% end %}
   end
 
   def drawTextExW(hdc : Win32cr::Graphics::Gdi::HDC, lpchText : Win32cr::Foundation::PWSTR, cchText : Int32, lprc : Win32cr::Foundation::RECT*, format : Win32cr::Graphics::Gdi::DRAW_TEXT_FORMAT, lpdtp : Win32cr::Graphics::Gdi::DRAWTEXTPARAMS*) : Int32
     {% if !flag?(:docs) %}
-    C.DrawTextExW(hdc, lpchText, cchText, lprc, format, lpdtp)
+    Win32cr::LibCBridge.call C.DrawTextExW(hdc, lpchText, cchText, lprc, format, lpdtp), "user32.dll"
     {% end %}
   end
 
   def grayStringA(hDC : Win32cr::Graphics::Gdi::HDC, hBrush : Win32cr::Graphics::Gdi::HBRUSH, lpOutputFunc : Win32cr::Graphics::Gdi::GRAYSTRINGPROC, lpData : Win32cr::Foundation::LPARAM, nCount : Int32, x : Int32, y : Int32, nWidth : Int32, nHeight : Int32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GrayStringA(hDC, hBrush, lpOutputFunc, lpData, nCount, x, y, nWidth, nHeight)
+    Win32cr::LibCBridge.call C.GrayStringA(hDC, hBrush, lpOutputFunc, lpData, nCount, x, y, nWidth, nHeight), "user32.dll"
     {% end %}
   end
 
   def grayStringW(hDC : Win32cr::Graphics::Gdi::HDC, hBrush : Win32cr::Graphics::Gdi::HBRUSH, lpOutputFunc : Win32cr::Graphics::Gdi::GRAYSTRINGPROC, lpData : Win32cr::Foundation::LPARAM, nCount : Int32, x : Int32, y : Int32, nWidth : Int32, nHeight : Int32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GrayStringW(hDC, hBrush, lpOutputFunc, lpData, nCount, x, y, nWidth, nHeight)
+    Win32cr::LibCBridge.call C.GrayStringW(hDC, hBrush, lpOutputFunc, lpData, nCount, x, y, nWidth, nHeight), "user32.dll"
     {% end %}
   end
 
   def drawStateA(hdc : Win32cr::Graphics::Gdi::HDC, hbrFore : Win32cr::Graphics::Gdi::HBRUSH, qfnCallBack : Win32cr::Graphics::Gdi::DRAWSTATEPROC, lData : Win32cr::Foundation::LPARAM, wData : Win32cr::Foundation::WPARAM, x : Int32, y : Int32, cx : Int32, cy : Int32, uFlags : Win32cr::Graphics::Gdi::DRAWSTATE_FLAGS) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.DrawStateA(hdc, hbrFore, qfnCallBack, lData, wData, x, y, cx, cy, uFlags)
+    Win32cr::LibCBridge.call C.DrawStateA(hdc, hbrFore, qfnCallBack, lData, wData, x, y, cx, cy, uFlags), "user32.dll"
     {% end %}
   end
 
   def drawStateW(hdc : Win32cr::Graphics::Gdi::HDC, hbrFore : Win32cr::Graphics::Gdi::HBRUSH, qfnCallBack : Win32cr::Graphics::Gdi::DRAWSTATEPROC, lData : Win32cr::Foundation::LPARAM, wData : Win32cr::Foundation::WPARAM, x : Int32, y : Int32, cx : Int32, cy : Int32, uFlags : Win32cr::Graphics::Gdi::DRAWSTATE_FLAGS) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.DrawStateW(hdc, hbrFore, qfnCallBack, lData, wData, x, y, cx, cy, uFlags)
+    Win32cr::LibCBridge.call C.DrawStateW(hdc, hbrFore, qfnCallBack, lData, wData, x, y, cx, cy, uFlags), "user32.dll"
     {% end %}
   end
 
   def tabbedTextOutA(hdc : Win32cr::Graphics::Gdi::HDC, x : Int32, y : Int32, lpString : Win32cr::Foundation::PSTR, chCount : Int32, nTabPositions : Int32, lpnTabStopPositions : Int32*, nTabOrigin : Int32) : Int32
     {% if !flag?(:docs) %}
-    C.TabbedTextOutA(hdc, x, y, lpString, chCount, nTabPositions, lpnTabStopPositions, nTabOrigin)
+    Win32cr::LibCBridge.call C.TabbedTextOutA(hdc, x, y, lpString, chCount, nTabPositions, lpnTabStopPositions, nTabOrigin), "user32.dll"
     {% end %}
   end
 
   def tabbedTextOutW(hdc : Win32cr::Graphics::Gdi::HDC, x : Int32, y : Int32, lpString : Win32cr::Foundation::PWSTR, chCount : Int32, nTabPositions : Int32, lpnTabStopPositions : Int32*, nTabOrigin : Int32) : Int32
     {% if !flag?(:docs) %}
-    C.TabbedTextOutW(hdc, x, y, lpString, chCount, nTabPositions, lpnTabStopPositions, nTabOrigin)
+    Win32cr::LibCBridge.call C.TabbedTextOutW(hdc, x, y, lpString, chCount, nTabPositions, lpnTabStopPositions, nTabOrigin), "user32.dll"
     {% end %}
   end
 
   def getTabbedTextExtentA(hdc : Win32cr::Graphics::Gdi::HDC, lpString : Win32cr::Foundation::PSTR, chCount : Int32, nTabPositions : Int32, lpnTabStopPositions : Int32*) : UInt32
     {% if !flag?(:docs) %}
-    C.GetTabbedTextExtentA(hdc, lpString, chCount, nTabPositions, lpnTabStopPositions)
+    Win32cr::LibCBridge.call C.GetTabbedTextExtentA(hdc, lpString, chCount, nTabPositions, lpnTabStopPositions), "user32.dll"
     {% end %}
   end
 
   def getTabbedTextExtentW(hdc : Win32cr::Graphics::Gdi::HDC, lpString : Win32cr::Foundation::PWSTR, chCount : Int32, nTabPositions : Int32, lpnTabStopPositions : Int32*) : UInt32
     {% if !flag?(:docs) %}
-    C.GetTabbedTextExtentW(hdc, lpString, chCount, nTabPositions, lpnTabStopPositions)
+    Win32cr::LibCBridge.call C.GetTabbedTextExtentW(hdc, lpString, chCount, nTabPositions, lpnTabStopPositions), "user32.dll"
     {% end %}
   end
 
   def updateWindow(hWnd : Win32cr::Foundation::HWND) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.UpdateWindow(hWnd)
+    Win32cr::LibCBridge.call C.UpdateWindow(hWnd), "user32.dll"
     {% end %}
   end
 
   def paintDesktop(hdc : Win32cr::Graphics::Gdi::HDC) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.PaintDesktop(hdc)
+    Win32cr::LibCBridge.call C.PaintDesktop(hdc), "user32.dll"
     {% end %}
   end
 
   def windowFromDC(hDC : Win32cr::Graphics::Gdi::HDC) : Win32cr::Foundation::HWND
     {% if !flag?(:docs) %}
-    C.WindowFromDC(hDC)
+    Win32cr::LibCBridge.call C.WindowFromDC(hDC), "user32.dll"
     {% end %}
   end
 
   def getDC(hWnd : Win32cr::Foundation::HWND) : Win32cr::Graphics::Gdi::HDC
     {% if !flag?(:docs) %}
-    C.GetDC(hWnd)
+    Win32cr::LibCBridge.call C.GetDC(hWnd), "user32.dll"
     {% end %}
   end
 
   def getDCEx(hWnd : Win32cr::Foundation::HWND, hrgnClip : Win32cr::Graphics::Gdi::HRGN, flags : Win32cr::Graphics::Gdi::GET_DCX_FLAGS) : Win32cr::Graphics::Gdi::HDC
     {% if !flag?(:docs) %}
-    C.GetDCEx(hWnd, hrgnClip, flags)
+    Win32cr::LibCBridge.call C.GetDCEx(hWnd, hrgnClip, flags), "user32.dll"
     {% end %}
   end
 
   def getWindowDC(hWnd : Win32cr::Foundation::HWND) : Win32cr::Graphics::Gdi::HDC
     {% if !flag?(:docs) %}
-    C.GetWindowDC(hWnd)
+    Win32cr::LibCBridge.call C.GetWindowDC(hWnd), "user32.dll"
     {% end %}
   end
 
   def releaseDC(hWnd : Win32cr::Foundation::HWND, hDC : Win32cr::Graphics::Gdi::HDC) : Int32
     {% if !flag?(:docs) %}
-    C.ReleaseDC(hWnd, hDC)
+    Win32cr::LibCBridge.call C.ReleaseDC(hWnd, hDC), "user32.dll"
     {% end %}
   end
 
   def beginPaint(hWnd : Win32cr::Foundation::HWND, lpPaint : Win32cr::Graphics::Gdi::PAINTSTRUCT*) : Win32cr::Graphics::Gdi::HDC
     {% if !flag?(:docs) %}
-    C.BeginPaint(hWnd, lpPaint)
+    Win32cr::LibCBridge.call C.BeginPaint(hWnd, lpPaint), "user32.dll"
     {% end %}
   end
 
   def endPaint(hWnd : Win32cr::Foundation::HWND, lpPaint : Win32cr::Graphics::Gdi::PAINTSTRUCT*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.EndPaint(hWnd, lpPaint)
+    Win32cr::LibCBridge.call C.EndPaint(hWnd, lpPaint), "user32.dll"
     {% end %}
   end
 
   def getUpdateRect(hWnd : Win32cr::Foundation::HWND, lpRect : Win32cr::Foundation::RECT*, bErase : Win32cr::Foundation::BOOL) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetUpdateRect(hWnd, lpRect, bErase)
+    Win32cr::LibCBridge.call C.GetUpdateRect(hWnd, lpRect, bErase), "user32.dll"
     {% end %}
   end
 
   def getUpdateRgn(hWnd : Win32cr::Foundation::HWND, hRgn : Win32cr::Graphics::Gdi::HRGN, bErase : Win32cr::Foundation::BOOL) : Win32cr::Graphics::Gdi::GDI_REGION_TYPE
     {% if !flag?(:docs) %}
-    C.GetUpdateRgn(hWnd, hRgn, bErase)
+    Win32cr::LibCBridge.call C.GetUpdateRgn(hWnd, hRgn, bErase), "user32.dll"
     {% end %}
   end
 
   def setWindowRgn(hWnd : Win32cr::Foundation::HWND, hRgn : Win32cr::Graphics::Gdi::HRGN, bRedraw : Win32cr::Foundation::BOOL) : Int32
     {% if !flag?(:docs) %}
-    C.SetWindowRgn(hWnd, hRgn, bRedraw)
+    Win32cr::LibCBridge.call C.SetWindowRgn(hWnd, hRgn, bRedraw), "user32.dll"
     {% end %}
   end
 
   def getWindowRgn(hWnd : Win32cr::Foundation::HWND, hRgn : Win32cr::Graphics::Gdi::HRGN) : Win32cr::Graphics::Gdi::GDI_REGION_TYPE
     {% if !flag?(:docs) %}
-    C.GetWindowRgn(hWnd, hRgn)
+    Win32cr::LibCBridge.call C.GetWindowRgn(hWnd, hRgn), "user32.dll"
     {% end %}
   end
 
   def getWindowRgnBox(hWnd : Win32cr::Foundation::HWND, lprc : Win32cr::Foundation::RECT*) : Win32cr::Graphics::Gdi::GDI_REGION_TYPE
     {% if !flag?(:docs) %}
-    C.GetWindowRgnBox(hWnd, lprc)
+    Win32cr::LibCBridge.call C.GetWindowRgnBox(hWnd, lprc), "user32.dll"
     {% end %}
   end
 
   def excludeUpdateRgn(hDC : Win32cr::Graphics::Gdi::HDC, hWnd : Win32cr::Foundation::HWND) : Int32
     {% if !flag?(:docs) %}
-    C.ExcludeUpdateRgn(hDC, hWnd)
+    Win32cr::LibCBridge.call C.ExcludeUpdateRgn(hDC, hWnd), "user32.dll"
     {% end %}
   end
 
   def invalidateRect(hWnd : Win32cr::Foundation::HWND, lpRect : Win32cr::Foundation::RECT*, bErase : Win32cr::Foundation::BOOL) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.InvalidateRect(hWnd, lpRect, bErase)
+    Win32cr::LibCBridge.call C.InvalidateRect(hWnd, lpRect, bErase), "user32.dll"
     {% end %}
   end
 
   def validateRect(hWnd : Win32cr::Foundation::HWND, lpRect : Win32cr::Foundation::RECT*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.ValidateRect(hWnd, lpRect)
+    Win32cr::LibCBridge.call C.ValidateRect(hWnd, lpRect), "user32.dll"
     {% end %}
   end
 
   def invalidateRgn(hWnd : Win32cr::Foundation::HWND, hRgn : Win32cr::Graphics::Gdi::HRGN, bErase : Win32cr::Foundation::BOOL) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.InvalidateRgn(hWnd, hRgn, bErase)
+    Win32cr::LibCBridge.call C.InvalidateRgn(hWnd, hRgn, bErase), "user32.dll"
     {% end %}
   end
 
   def validateRgn(hWnd : Win32cr::Foundation::HWND, hRgn : Win32cr::Graphics::Gdi::HRGN) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.ValidateRgn(hWnd, hRgn)
+    Win32cr::LibCBridge.call C.ValidateRgn(hWnd, hRgn), "user32.dll"
     {% end %}
   end
 
   def redrawWindow(hWnd : Win32cr::Foundation::HWND, lprcUpdate : Win32cr::Foundation::RECT*, hrgnUpdate : Win32cr::Graphics::Gdi::HRGN, flags : Win32cr::Graphics::Gdi::REDRAW_WINDOW_FLAGS) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.RedrawWindow(hWnd, lprcUpdate, hrgnUpdate, flags)
+    Win32cr::LibCBridge.call C.RedrawWindow(hWnd, lprcUpdate, hrgnUpdate, flags), "user32.dll"
     {% end %}
   end
 
   def lockWindowUpdate(hWndLock : Win32cr::Foundation::HWND) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.LockWindowUpdate(hWndLock)
+    Win32cr::LibCBridge.call C.LockWindowUpdate(hWndLock), "user32.dll"
     {% end %}
   end
 
   def clientToScreen(hWnd : Win32cr::Foundation::HWND, lpPoint : Win32cr::Foundation::POINT*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.ClientToScreen(hWnd, lpPoint)
+    Win32cr::LibCBridge.call C.ClientToScreen(hWnd, lpPoint), "user32.dll"
     {% end %}
   end
 
   def screenToClient(hWnd : Win32cr::Foundation::HWND, lpPoint : Win32cr::Foundation::POINT*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.ScreenToClient(hWnd, lpPoint)
+    Win32cr::LibCBridge.call C.ScreenToClient(hWnd, lpPoint), "user32.dll"
     {% end %}
   end
 
   def mapWindowPoints(hWndFrom : Win32cr::Foundation::HWND, hWndTo : Win32cr::Foundation::HWND, lpPoints : Win32cr::Foundation::POINT*, cPoints : UInt32) : Int32
     {% if !flag?(:docs) %}
-    C.MapWindowPoints(hWndFrom, hWndTo, lpPoints, cPoints)
+    Win32cr::LibCBridge.call C.MapWindowPoints(hWndFrom, hWndTo, lpPoints, cPoints), "user32.dll"
     {% end %}
   end
 
   def getSysColor(nIndex : Win32cr::Graphics::Gdi::SYS_COLOR_INDEX) : UInt32
     {% if !flag?(:docs) %}
-    C.GetSysColor(nIndex)
+    Win32cr::LibCBridge.call C.GetSysColor(nIndex), "user32.dll"
     {% end %}
   end
 
   def getSysColorBrush(nIndex : Win32cr::Graphics::Gdi::SYS_COLOR_INDEX) : Win32cr::Graphics::Gdi::HBRUSH
     {% if !flag?(:docs) %}
-    C.GetSysColorBrush(nIndex)
+    Win32cr::LibCBridge.call C.GetSysColorBrush(nIndex), "user32.dll"
     {% end %}
   end
 
   def setSysColors(cElements : Int32, lpaElements : Int32*, lpaRgbValues : Win32cr::Foundation::COLORREF*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetSysColors(cElements, lpaElements, lpaRgbValues)
+    Win32cr::LibCBridge.call C.SetSysColors(cElements, lpaElements, lpaRgbValues), "user32.dll"
     {% end %}
   end
 
   def drawFocusRect(hDC : Win32cr::Graphics::Gdi::HDC, lprc : Win32cr::Foundation::RECT*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.DrawFocusRect(hDC, lprc)
+    Win32cr::LibCBridge.call C.DrawFocusRect(hDC, lprc), "user32.dll"
     {% end %}
   end
 
   def fillRect(hDC : Win32cr::Graphics::Gdi::HDC, lprc : Win32cr::Foundation::RECT*, hbr : Win32cr::Graphics::Gdi::HBRUSH) : Int32
     {% if !flag?(:docs) %}
-    C.FillRect(hDC, lprc, hbr)
+    Win32cr::LibCBridge.call C.FillRect(hDC, lprc, hbr), "user32.dll"
     {% end %}
   end
 
   def frameRect(hDC : Win32cr::Graphics::Gdi::HDC, lprc : Win32cr::Foundation::RECT*, hbr : Win32cr::Graphics::Gdi::HBRUSH) : Int32
     {% if !flag?(:docs) %}
-    C.FrameRect(hDC, lprc, hbr)
+    Win32cr::LibCBridge.call C.FrameRect(hDC, lprc, hbr), "user32.dll"
     {% end %}
   end
 
   def invertRect(hDC : Win32cr::Graphics::Gdi::HDC, lprc : Win32cr::Foundation::RECT*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.InvertRect(hDC, lprc)
+    Win32cr::LibCBridge.call C.InvertRect(hDC, lprc), "user32.dll"
     {% end %}
   end
 
   def setRect(lprc : Win32cr::Foundation::RECT*, xLeft : Int32, yTop : Int32, xRight : Int32, yBottom : Int32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetRect(lprc, xLeft, yTop, xRight, yBottom)
+    Win32cr::LibCBridge.call C.SetRect(lprc, xLeft, yTop, xRight, yBottom), "user32.dll"
     {% end %}
   end
 
   def setRectEmpty(lprc : Win32cr::Foundation::RECT*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetRectEmpty(lprc)
+    Win32cr::LibCBridge.call C.SetRectEmpty(lprc), "user32.dll"
     {% end %}
   end
 
   def copyRect(lprcDst : Win32cr::Foundation::RECT*, lprcSrc : Win32cr::Foundation::RECT*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.CopyRect(lprcDst, lprcSrc)
+    Win32cr::LibCBridge.call C.CopyRect(lprcDst, lprcSrc), "user32.dll"
     {% end %}
   end
 
   def inflateRect(lprc : Win32cr::Foundation::RECT*, dx : Int32, dy : Int32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.InflateRect(lprc, dx, dy)
+    Win32cr::LibCBridge.call C.InflateRect(lprc, dx, dy), "user32.dll"
     {% end %}
   end
 
   def intersectRect(lprcDst : Win32cr::Foundation::RECT*, lprcSrc1 : Win32cr::Foundation::RECT*, lprcSrc2 : Win32cr::Foundation::RECT*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.IntersectRect(lprcDst, lprcSrc1, lprcSrc2)
+    Win32cr::LibCBridge.call C.IntersectRect(lprcDst, lprcSrc1, lprcSrc2), "user32.dll"
     {% end %}
   end
 
   def unionRect(lprcDst : Win32cr::Foundation::RECT*, lprcSrc1 : Win32cr::Foundation::RECT*, lprcSrc2 : Win32cr::Foundation::RECT*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.UnionRect(lprcDst, lprcSrc1, lprcSrc2)
+    Win32cr::LibCBridge.call C.UnionRect(lprcDst, lprcSrc1, lprcSrc2), "user32.dll"
     {% end %}
   end
 
   def subtractRect(lprcDst : Win32cr::Foundation::RECT*, lprcSrc1 : Win32cr::Foundation::RECT*, lprcSrc2 : Win32cr::Foundation::RECT*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SubtractRect(lprcDst, lprcSrc1, lprcSrc2)
+    Win32cr::LibCBridge.call C.SubtractRect(lprcDst, lprcSrc1, lprcSrc2), "user32.dll"
     {% end %}
   end
 
   def offsetRect(lprc : Win32cr::Foundation::RECT*, dx : Int32, dy : Int32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.OffsetRect(lprc, dx, dy)
+    Win32cr::LibCBridge.call C.OffsetRect(lprc, dx, dy), "user32.dll"
     {% end %}
   end
 
   def isRectEmpty(lprc : Win32cr::Foundation::RECT*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.IsRectEmpty(lprc)
+    Win32cr::LibCBridge.call C.IsRectEmpty(lprc), "user32.dll"
     {% end %}
   end
 
   def equalRect(lprc1 : Win32cr::Foundation::RECT*, lprc2 : Win32cr::Foundation::RECT*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.EqualRect(lprc1, lprc2)
+    Win32cr::LibCBridge.call C.EqualRect(lprc1, lprc2), "user32.dll"
     {% end %}
   end
 
   def ptInRect(lprc : Win32cr::Foundation::RECT*, pt : Win32cr::Foundation::POINT) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.PtInRect(lprc, pt)
+    Win32cr::LibCBridge.call C.PtInRect(lprc, pt), "user32.dll"
     {% end %}
   end
 
   def loadBitmapA(hInstance : Win32cr::Foundation::HINSTANCE, lpBitmapName : Win32cr::Foundation::PSTR) : Win32cr::Graphics::Gdi::HBITMAP
     {% if !flag?(:docs) %}
-    C.LoadBitmapA(hInstance, lpBitmapName)
+    Win32cr::LibCBridge.call C.LoadBitmapA(hInstance, lpBitmapName), "user32.dll"
     {% end %}
   end
 
   def loadBitmapW(hInstance : Win32cr::Foundation::HINSTANCE, lpBitmapName : Win32cr::Foundation::PWSTR) : Win32cr::Graphics::Gdi::HBITMAP
     {% if !flag?(:docs) %}
-    C.LoadBitmapW(hInstance, lpBitmapName)
+    Win32cr::LibCBridge.call C.LoadBitmapW(hInstance, lpBitmapName), "user32.dll"
     {% end %}
   end
 
   def changeDisplaySettingsA(lpDevMode : Win32cr::Graphics::Gdi::DEVMODEA*, dwFlags : Win32cr::Graphics::Gdi::CDS_TYPE) : Win32cr::Graphics::Gdi::DISP_CHANGE
     {% if !flag?(:docs) %}
-    C.ChangeDisplaySettingsA(lpDevMode, dwFlags)
+    Win32cr::LibCBridge.call C.ChangeDisplaySettingsA(lpDevMode, dwFlags), "user32.dll"
     {% end %}
   end
 
   def changeDisplaySettingsW(lpDevMode : Win32cr::Graphics::Gdi::DEVMODEW*, dwFlags : Win32cr::Graphics::Gdi::CDS_TYPE) : Win32cr::Graphics::Gdi::DISP_CHANGE
     {% if !flag?(:docs) %}
-    C.ChangeDisplaySettingsW(lpDevMode, dwFlags)
+    Win32cr::LibCBridge.call C.ChangeDisplaySettingsW(lpDevMode, dwFlags), "user32.dll"
     {% end %}
   end
 
   def changeDisplaySettingsExA(lpszDeviceName : Win32cr::Foundation::PSTR, lpDevMode : Win32cr::Graphics::Gdi::DEVMODEA*, hwnd : Win32cr::Foundation::HWND, dwflags : Win32cr::Graphics::Gdi::CDS_TYPE, lParam : Void*) : Win32cr::Graphics::Gdi::DISP_CHANGE
     {% if !flag?(:docs) %}
-    C.ChangeDisplaySettingsExA(lpszDeviceName, lpDevMode, hwnd, dwflags, lParam)
+    Win32cr::LibCBridge.call C.ChangeDisplaySettingsExA(lpszDeviceName, lpDevMode, hwnd, dwflags, lParam), "user32.dll"
     {% end %}
   end
 
   def changeDisplaySettingsExW(lpszDeviceName : Win32cr::Foundation::PWSTR, lpDevMode : Win32cr::Graphics::Gdi::DEVMODEW*, hwnd : Win32cr::Foundation::HWND, dwflags : Win32cr::Graphics::Gdi::CDS_TYPE, lParam : Void*) : Win32cr::Graphics::Gdi::DISP_CHANGE
     {% if !flag?(:docs) %}
-    C.ChangeDisplaySettingsExW(lpszDeviceName, lpDevMode, hwnd, dwflags, lParam)
+    Win32cr::LibCBridge.call C.ChangeDisplaySettingsExW(lpszDeviceName, lpDevMode, hwnd, dwflags, lParam), "user32.dll"
     {% end %}
   end
 
   def enumDisplaySettingsA(lpszDeviceName : Win32cr::Foundation::PSTR, iModeNum : Win32cr::Graphics::Gdi::ENUM_DISPLAY_SETTINGS_MODE, lpDevMode : Win32cr::Graphics::Gdi::DEVMODEA*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.EnumDisplaySettingsA(lpszDeviceName, iModeNum, lpDevMode)
+    Win32cr::LibCBridge.call C.EnumDisplaySettingsA(lpszDeviceName, iModeNum, lpDevMode), "user32.dll"
     {% end %}
   end
 
   def enumDisplaySettingsW(lpszDeviceName : Win32cr::Foundation::PWSTR, iModeNum : Win32cr::Graphics::Gdi::ENUM_DISPLAY_SETTINGS_MODE, lpDevMode : Win32cr::Graphics::Gdi::DEVMODEW*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.EnumDisplaySettingsW(lpszDeviceName, iModeNum, lpDevMode)
+    Win32cr::LibCBridge.call C.EnumDisplaySettingsW(lpszDeviceName, iModeNum, lpDevMode), "user32.dll"
     {% end %}
   end
 
   def enumDisplaySettingsExA(lpszDeviceName : Win32cr::Foundation::PSTR, iModeNum : Win32cr::Graphics::Gdi::ENUM_DISPLAY_SETTINGS_MODE, lpDevMode : Win32cr::Graphics::Gdi::DEVMODEA*, dwFlags : Win32cr::Graphics::Gdi::ENUM_DISPLAY_SETTINGS_FLAGS) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.EnumDisplaySettingsExA(lpszDeviceName, iModeNum, lpDevMode, dwFlags)
+    Win32cr::LibCBridge.call C.EnumDisplaySettingsExA(lpszDeviceName, iModeNum, lpDevMode, dwFlags), "user32.dll"
     {% end %}
   end
 
   def enumDisplaySettingsExW(lpszDeviceName : Win32cr::Foundation::PWSTR, iModeNum : Win32cr::Graphics::Gdi::ENUM_DISPLAY_SETTINGS_MODE, lpDevMode : Win32cr::Graphics::Gdi::DEVMODEW*, dwFlags : Win32cr::Graphics::Gdi::ENUM_DISPLAY_SETTINGS_FLAGS) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.EnumDisplaySettingsExW(lpszDeviceName, iModeNum, lpDevMode, dwFlags)
+    Win32cr::LibCBridge.call C.EnumDisplaySettingsExW(lpszDeviceName, iModeNum, lpDevMode, dwFlags), "user32.dll"
     {% end %}
   end
 
   def enumDisplayDevicesA(lpDevice : Win32cr::Foundation::PSTR, iDevNum : UInt32, lpDisplayDevice : Win32cr::Graphics::Gdi::DISPLAY_DEVICEA*, dwFlags : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.EnumDisplayDevicesA(lpDevice, iDevNum, lpDisplayDevice, dwFlags)
+    Win32cr::LibCBridge.call C.EnumDisplayDevicesA(lpDevice, iDevNum, lpDisplayDevice, dwFlags), "user32.dll"
     {% end %}
   end
 
   def enumDisplayDevicesW(lpDevice : Win32cr::Foundation::PWSTR, iDevNum : UInt32, lpDisplayDevice : Win32cr::Graphics::Gdi::DISPLAY_DEVICEW*, dwFlags : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.EnumDisplayDevicesW(lpDevice, iDevNum, lpDisplayDevice, dwFlags)
+    Win32cr::LibCBridge.call C.EnumDisplayDevicesW(lpDevice, iDevNum, lpDisplayDevice, dwFlags), "user32.dll"
     {% end %}
   end
 
   def monitorFromPoint(pt : Win32cr::Foundation::POINT, dwFlags : Win32cr::Graphics::Gdi::MONITOR_FROM_FLAGS) : Win32cr::Graphics::Gdi::HMONITOR
     {% if !flag?(:docs) %}
-    C.MonitorFromPoint(pt, dwFlags)
+    Win32cr::LibCBridge.call C.MonitorFromPoint(pt, dwFlags), "user32.dll"
     {% end %}
   end
 
   def monitorFromRect(lprc : Win32cr::Foundation::RECT*, dwFlags : Win32cr::Graphics::Gdi::MONITOR_FROM_FLAGS) : Win32cr::Graphics::Gdi::HMONITOR
     {% if !flag?(:docs) %}
-    C.MonitorFromRect(lprc, dwFlags)
+    Win32cr::LibCBridge.call C.MonitorFromRect(lprc, dwFlags), "user32.dll"
     {% end %}
   end
 
   def monitorFromWindow(hwnd : Win32cr::Foundation::HWND, dwFlags : Win32cr::Graphics::Gdi::MONITOR_FROM_FLAGS) : Win32cr::Graphics::Gdi::HMONITOR
     {% if !flag?(:docs) %}
-    C.MonitorFromWindow(hwnd, dwFlags)
+    Win32cr::LibCBridge.call C.MonitorFromWindow(hwnd, dwFlags), "user32.dll"
     {% end %}
   end
 
   def getMonitorInfoA(hMonitor : Win32cr::Graphics::Gdi::HMONITOR, lpmi : Win32cr::Graphics::Gdi::MONITORINFO*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetMonitorInfoA(hMonitor, lpmi)
+    Win32cr::LibCBridge.call C.GetMonitorInfoA(hMonitor, lpmi), "user32.dll"
     {% end %}
   end
 
   def getMonitorInfoW(hMonitor : Win32cr::Graphics::Gdi::HMONITOR, lpmi : Win32cr::Graphics::Gdi::MONITORINFO*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetMonitorInfoW(hMonitor, lpmi)
+    Win32cr::LibCBridge.call C.GetMonitorInfoW(hMonitor, lpmi), "user32.dll"
     {% end %}
   end
 
   def enumDisplayMonitors(hdc : Win32cr::Graphics::Gdi::HDC, lprcClip : Win32cr::Foundation::RECT*, lpfnEnum : Win32cr::Graphics::Gdi::MONITORENUMPROC, dwData : Win32cr::Foundation::LPARAM) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.EnumDisplayMonitors(hdc, lprcClip, lpfnEnum, dwData)
+    Win32cr::LibCBridge.call C.EnumDisplayMonitors(hdc, lprcClip, lpfnEnum, dwData), "user32.dll"
     {% end %}
   end
 

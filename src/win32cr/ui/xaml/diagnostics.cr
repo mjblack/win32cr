@@ -584,22 +584,22 @@ module Win32cr::UI::Xaml::Diagnostics
   # Loaded from `windows.ui.xaml.dll` at runtime: there is no import library for it.
   def initializeXamlDiagnostic(endPointName : Win32cr::Foundation::PWSTR, pid : UInt32, wszDllXamlDiagnostics : Win32cr::Foundation::PWSTR, wszTAPDllName : Win32cr::Foundation::PWSTR, tapClsid : LibC::GUID) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    Win32cr::LibCBridge.proc("windows.ui.xaml.dll", "InitializeXamlDiagnostic", Proc(Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, LibC::GUID, Win32cr::Foundation::HRESULT)).call(endPointName, pid, wszDllXamlDiagnostics, wszTAPDllName, tapClsid)
+    Win32cr::LibCBridge.call C.InitializeXamlDiagnostic(endPointName, pid, wszDllXamlDiagnostics, wszTAPDllName, tapClsid), "windows.ui.xaml.dll", link: false
     {% end %}
   end
 
   # Loaded from `windows.ui.xaml.dll` at runtime: there is no import library for it.
   def initializeXamlDiagnosticsEx(endPointName : Win32cr::Foundation::PWSTR, pid : UInt32, wszDllXamlDiagnostics : Win32cr::Foundation::PWSTR, wszTAPDllName : Win32cr::Foundation::PWSTR, tapClsid : LibC::GUID, wszInitializationData : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    Win32cr::LibCBridge.proc("windows.ui.xaml.dll", "InitializeXamlDiagnosticsEx", Proc(Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, LibC::GUID, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)).call(endPointName, pid, wszDllXamlDiagnostics, wszTAPDllName, tapClsid, wszInitializationData)
+    Win32cr::LibCBridge.call C.InitializeXamlDiagnosticsEx(endPointName, pid, wszDllXamlDiagnostics, wszTAPDllName, tapClsid, wszInitializationData), "windows.ui.xaml.dll", link: false
     {% end %}
   end
 
   {% if !flag?(:docs) %}
   lib C
-    # InitializeXamlDiagnostic is loaded from windows.ui.xaml.dll at runtime; there is no import library.
+    # InitializeXamlDiagnostic is loaded from windows.ui.xaml.dll at runtime; there is no import library for it.
 
-    # InitializeXamlDiagnosticsEx is loaded from windows.ui.xaml.dll at runtime; there is no import library.
+    # InitializeXamlDiagnosticsEx is loaded from windows.ui.xaml.dll at runtime; there is no import library for it.
 
   end
   {% end %}

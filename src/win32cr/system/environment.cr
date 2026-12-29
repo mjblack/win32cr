@@ -256,25 +256,25 @@ module Win32cr::System::Environment
 
   def setEnvironmentStringsW(new_environment : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetEnvironmentStringsW(new_environment)
+    Win32cr::LibCBridge.call C.SetEnvironmentStringsW(new_environment), "kernel32.dll"
     {% end %}
   end
 
   def getCommandLineA : Win32cr::Foundation::PSTR
     {% if !flag?(:docs) %}
-    C.GetCommandLineA
+    Win32cr::LibCBridge.call C.GetCommandLineA, "kernel32.dll"
     {% end %}
   end
 
   def getCommandLineW : Win32cr::Foundation::PWSTR
     {% if !flag?(:docs) %}
-    C.GetCommandLineW
+    Win32cr::LibCBridge.call C.GetCommandLineW, "kernel32.dll"
     {% end %}
   end
 
   def getEnvironmentStrings : Win32cr::Foundation::PSTR
     {% if !flag?(:docs) %}
-    C.GetEnvironmentStrings
+    Win32cr::LibCBridge.call C.GetEnvironmentStrings, "kernel32.dll"
     {% end %}
   end
 
@@ -287,7 +287,7 @@ module Win32cr::System::Environment
 
   def freeEnvironmentStringsA(penv : Win32cr::Foundation::PSTR) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.FreeEnvironmentStringsA(penv)
+    Win32cr::LibCBridge.call C.FreeEnvironmentStringsA(penv), "kernel32.dll"
     {% end %}
   end
 
@@ -300,7 +300,7 @@ module Win32cr::System::Environment
 
   def getEnvironmentVariableA(lpName : Win32cr::Foundation::PSTR, lpBuffer : Win32cr::Foundation::PSTR, nSize : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.GetEnvironmentVariableA(lpName, lpBuffer, nSize)
+    Win32cr::LibCBridge.call C.GetEnvironmentVariableA(lpName, lpBuffer, nSize), "kernel32.dll"
     {% end %}
   end
 
@@ -313,7 +313,7 @@ module Win32cr::System::Environment
 
   def setEnvironmentVariableA(lpName : Win32cr::Foundation::PSTR, lpValue : Win32cr::Foundation::PSTR) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetEnvironmentVariableA(lpName, lpValue)
+    Win32cr::LibCBridge.call C.SetEnvironmentVariableA(lpName, lpValue), "kernel32.dll"
     {% end %}
   end
 
@@ -326,19 +326,19 @@ module Win32cr::System::Environment
 
   def expandEnvironmentStringsA(lpSrc : Win32cr::Foundation::PSTR, lpDst : Win32cr::Foundation::PSTR, nSize : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.ExpandEnvironmentStringsA(lpSrc, lpDst, nSize)
+    Win32cr::LibCBridge.call C.ExpandEnvironmentStringsA(lpSrc, lpDst, nSize), "kernel32.dll"
     {% end %}
   end
 
   def expandEnvironmentStringsW(lpSrc : Win32cr::Foundation::PWSTR, lpDst : Win32cr::Foundation::PWSTR, nSize : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.ExpandEnvironmentStringsW(lpSrc, lpDst, nSize)
+    Win32cr::LibCBridge.call C.ExpandEnvironmentStringsW(lpSrc, lpDst, nSize), "kernel32.dll"
     {% end %}
   end
 
   def setCurrentDirectoryA(lpPathName : Win32cr::Foundation::PSTR) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetCurrentDirectoryA(lpPathName)
+    Win32cr::LibCBridge.call C.SetCurrentDirectoryA(lpPathName), "kernel32.dll"
     {% end %}
   end
 
@@ -351,7 +351,7 @@ module Win32cr::System::Environment
 
   def getCurrentDirectoryA(nBufferLength : UInt32, lpBuffer : Win32cr::Foundation::PSTR) : UInt32
     {% if !flag?(:docs) %}
-    C.GetCurrentDirectoryA(nBufferLength, lpBuffer)
+    Win32cr::LibCBridge.call C.GetCurrentDirectoryA(nBufferLength, lpBuffer), "kernel32.dll"
     {% end %}
   end
 
@@ -364,151 +364,166 @@ module Win32cr::System::Environment
 
   def needCurrentDirectoryForExePathA(exe_name : Win32cr::Foundation::PSTR) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.NeedCurrentDirectoryForExePathA(exe_name)
+    Win32cr::LibCBridge.call C.NeedCurrentDirectoryForExePathA(exe_name), "kernel32.dll"
     {% end %}
   end
 
   def needCurrentDirectoryForExePathW(exe_name : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.NeedCurrentDirectoryForExePathW(exe_name)
+    Win32cr::LibCBridge.call C.NeedCurrentDirectoryForExePathW(exe_name), "kernel32.dll"
     {% end %}
   end
 
   def createEnvironmentBlock(lpEnvironment : Void**, hToken : Win32cr::Foundation::HANDLE, bInherit : Win32cr::Foundation::BOOL) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.CreateEnvironmentBlock(lpEnvironment, hToken, bInherit)
+    Win32cr::LibCBridge.call C.CreateEnvironmentBlock(lpEnvironment, hToken, bInherit), "userenv.dll"
     {% end %}
   end
 
   def destroyEnvironmentBlock(lpEnvironment : Void*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.DestroyEnvironmentBlock(lpEnvironment)
+    Win32cr::LibCBridge.call C.DestroyEnvironmentBlock(lpEnvironment), "userenv.dll"
     {% end %}
   end
 
   def expandEnvironmentStringsForUserA(hToken : Win32cr::Foundation::HANDLE, lpSrc : Win32cr::Foundation::PSTR, lpDest : Win32cr::Foundation::PSTR, dwSize : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.ExpandEnvironmentStringsForUserA(hToken, lpSrc, lpDest, dwSize)
+    Win32cr::LibCBridge.call C.ExpandEnvironmentStringsForUserA(hToken, lpSrc, lpDest, dwSize), "userenv.dll"
     {% end %}
   end
 
   def expandEnvironmentStringsForUserW(hToken : Win32cr::Foundation::HANDLE, lpSrc : Win32cr::Foundation::PWSTR, lpDest : Win32cr::Foundation::PWSTR, dwSize : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.ExpandEnvironmentStringsForUserW(hToken, lpSrc, lpDest, dwSize)
+    Win32cr::LibCBridge.call C.ExpandEnvironmentStringsForUserW(hToken, lpSrc, lpDest, dwSize), "userenv.dll"
     {% end %}
   end
 
   def isEnclaveTypeSupported(flEnclaveType : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.IsEnclaveTypeSupported(flEnclaveType)
+    Win32cr::LibCBridge.call C.IsEnclaveTypeSupported(flEnclaveType), "kernel32.dll"
     {% end %}
   end
 
   def createEnclave(hProcess : Win32cr::Foundation::HANDLE, lpAddress : Void*, dwSize : LibC::UIntPtrT, dwInitialCommitment : LibC::UIntPtrT, flEnclaveType : UInt32, lpEnclaveInformation : Void*, dwInfoLength : UInt32, lpEnclaveError : UInt32*) : Void*
     {% if !flag?(:docs) %}
-    C.CreateEnclave(hProcess, lpAddress, dwSize, dwInitialCommitment, flEnclaveType, lpEnclaveInformation, dwInfoLength, lpEnclaveError)
+    Win32cr::LibCBridge.call C.CreateEnclave(hProcess, lpAddress, dwSize, dwInitialCommitment, flEnclaveType, lpEnclaveInformation, dwInfoLength, lpEnclaveError), "kernel32.dll"
     {% end %}
   end
 
   def loadEnclaveData(hProcess : Win32cr::Foundation::HANDLE, lpAddress : Void*, lpBuffer : Void*, nSize : LibC::UIntPtrT, flProtect : UInt32, lpPageInformation : Void*, dwInfoLength : UInt32, lpNumberOfBytesWritten : LibC::UIntPtrT*, lpEnclaveError : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.LoadEnclaveData(hProcess, lpAddress, lpBuffer, nSize, flProtect, lpPageInformation, dwInfoLength, lpNumberOfBytesWritten, lpEnclaveError)
+    Win32cr::LibCBridge.call C.LoadEnclaveData(hProcess, lpAddress, lpBuffer, nSize, flProtect, lpPageInformation, dwInfoLength, lpNumberOfBytesWritten, lpEnclaveError), "kernel32.dll"
     {% end %}
   end
 
   def initializeEnclave(hProcess : Win32cr::Foundation::HANDLE, lpAddress : Void*, lpEnclaveInformation : Void*, dwInfoLength : UInt32, lpEnclaveError : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.InitializeEnclave(hProcess, lpAddress, lpEnclaveInformation, dwInfoLength, lpEnclaveError)
+    Win32cr::LibCBridge.call C.InitializeEnclave(hProcess, lpAddress, lpEnclaveInformation, dwInfoLength, lpEnclaveError), "kernel32.dll"
     {% end %}
   end
 
+  # Loaded from `api-ms-win-core-enclave-l1-1-1.dll` at runtime: there is no import library for it.
   def loadEnclaveImageA(lpEnclaveAddress : Void*, lpImageName : Win32cr::Foundation::PSTR) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.LoadEnclaveImageA(lpEnclaveAddress, lpImageName)
+    Win32cr::LibCBridge.call C.LoadEnclaveImageA(lpEnclaveAddress, lpImageName), "api-ms-win-core-enclave-l1-1-1.dll", link: false
     {% end %}
   end
 
+  # Loaded from `api-ms-win-core-enclave-l1-1-1.dll` at runtime: there is no import library for it.
   def loadEnclaveImageW(lpEnclaveAddress : Void*, lpImageName : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.LoadEnclaveImageW(lpEnclaveAddress, lpImageName)
+    Win32cr::LibCBridge.call C.LoadEnclaveImageW(lpEnclaveAddress, lpImageName), "api-ms-win-core-enclave-l1-1-1.dll", link: false
     {% end %}
   end
 
+  # Loaded from `vertdll.dll` at runtime: there is no import library for it.
   def callEnclave(lpRoutine : LibC::IntPtrT, lpParameter : Void*, fWaitForThread : Win32cr::Foundation::BOOL, lpReturnValue : Void**) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.CallEnclave(lpRoutine, lpParameter, fWaitForThread, lpReturnValue)
+    Win32cr::LibCBridge.call C.CallEnclave(lpRoutine, lpParameter, fWaitForThread, lpReturnValue), "vertdll.dll", link: false
     {% end %}
   end
 
+  # Loaded from `vertdll.dll` at runtime: there is no import library for it.
   def terminateEnclave(lpAddress : Void*, fWait : Win32cr::Foundation::BOOL) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.TerminateEnclave(lpAddress, fWait)
+    Win32cr::LibCBridge.call C.TerminateEnclave(lpAddress, fWait), "vertdll.dll", link: false
     {% end %}
   end
 
+  # Loaded from `api-ms-win-core-enclave-l1-1-1.dll` at runtime: there is no import library for it.
   def deleteEnclave(lpAddress : Void*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.DeleteEnclave(lpAddress)
+    Win32cr::LibCBridge.call C.DeleteEnclave(lpAddress), "api-ms-win-core-enclave-l1-1-1.dll", link: false
     {% end %}
   end
 
+  # Loaded from `vertdll.dll` at runtime: there is no import library for it.
   def enclaveGetAttestationReport(enclave_data : UInt8*, report : Void*, buffer_size : UInt32, output_size : UInt32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.EnclaveGetAttestationReport(enclave_data, report, buffer_size, output_size)
+    Win32cr::LibCBridge.call C.EnclaveGetAttestationReport(enclave_data, report, buffer_size, output_size), "vertdll.dll", link: false
     {% end %}
   end
 
+  # Loaded from `vertdll.dll` at runtime: there is no import library for it.
   def enclaveVerifyAttestationReport(enclave_type : UInt32, report : Void*, report_size : UInt32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.EnclaveVerifyAttestationReport(enclave_type, report, report_size)
+    Win32cr::LibCBridge.call C.EnclaveVerifyAttestationReport(enclave_type, report, report_size), "vertdll.dll", link: false
     {% end %}
   end
 
+  # Loaded from `vertdll.dll` at runtime: there is no import library for it.
   def enclaveSealData(data_to_encrypt : Void*, data_to_encrypt_size : UInt32, identity_policy : Win32cr::System::Environment::ENCLAVE_SEALING_IDENTITY_POLICY, runtime_policy : UInt32, protected_blob : Void*, buffer_size : UInt32, protected_blob_size : UInt32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.EnclaveSealData(data_to_encrypt, data_to_encrypt_size, identity_policy, runtime_policy, protected_blob, buffer_size, protected_blob_size)
+    Win32cr::LibCBridge.call C.EnclaveSealData(data_to_encrypt, data_to_encrypt_size, identity_policy, runtime_policy, protected_blob, buffer_size, protected_blob_size), "vertdll.dll", link: false
     {% end %}
   end
 
+  # Loaded from `vertdll.dll` at runtime: there is no import library for it.
   def enclaveUnsealData(protected_blob : Void*, protected_blob_size : UInt32, decrypted_data : Void*, buffer_size : UInt32, decrypted_data_size : UInt32*, sealing_identity : Win32cr::System::Environment::ENCLAVE_IDENTITY*, unsealing_flags : UInt32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.EnclaveUnsealData(protected_blob, protected_blob_size, decrypted_data, buffer_size, decrypted_data_size, sealing_identity, unsealing_flags)
+    Win32cr::LibCBridge.call C.EnclaveUnsealData(protected_blob, protected_blob_size, decrypted_data, buffer_size, decrypted_data_size, sealing_identity, unsealing_flags), "vertdll.dll", link: false
     {% end %}
   end
 
+  # Loaded from `vertdll.dll` at runtime: there is no import library for it.
   def enclaveEncryptDataForTrustlet(data_to_encrypt : Void*, data_to_encrypt_size : UInt32, trustlet_binding_data : Win32cr::System::Environment::TRUSTLET_BINDING_DATA*, encrypted_data : Void*, buffer_size : UInt32, encrypted_data_size : UInt32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.EnclaveEncryptDataForTrustlet(data_to_encrypt, data_to_encrypt_size, trustlet_binding_data, encrypted_data, buffer_size, encrypted_data_size)
+    Win32cr::LibCBridge.call C.EnclaveEncryptDataForTrustlet(data_to_encrypt, data_to_encrypt_size, trustlet_binding_data, encrypted_data, buffer_size, encrypted_data_size), "vertdll.dll", link: false
     {% end %}
   end
 
+  # Loaded from `vertdll.dll` at runtime: there is no import library for it.
   def enclaveGetEnclaveInformation(information_size : UInt32, enclave_information : Win32cr::System::Environment::ENCLAVE_INFORMATION*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.EnclaveGetEnclaveInformation(information_size, enclave_information)
+    Win32cr::LibCBridge.call C.EnclaveGetEnclaveInformation(information_size, enclave_information), "vertdll.dll", link: false
     {% end %}
   end
 
+  # Loaded from `vertdll.dll` at runtime: there is no import library for it.
   def enclaveUsesAttestedKeys : Win32cr::Foundation::BOOLEAN
     {% if !flag?(:docs) %}
-    C.EnclaveUsesAttestedKeys
+    Win32cr::LibCBridge.call C.EnclaveUsesAttestedKeys, "vertdll.dll", link: false
     {% end %}
   end
 
+  # Loaded from `vertdll.dll` at runtime: there is no import library for it.
   def enclaveRestrictContainingProcessAccess(restrict_access : Win32cr::Foundation::BOOL, previously_restricted : Win32cr::Foundation::BOOL*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.EnclaveRestrictContainingProcessAccess(restrict_access, previously_restricted)
+    Win32cr::LibCBridge.call C.EnclaveRestrictContainingProcessAccess(restrict_access, previously_restricted), "vertdll.dll", link: false
     {% end %}
   end
 
+  # Loaded from `vertdll.dll` at runtime: there is no import library for it.
   def enclaveCopyIntoEnclave(enclave_address : Void*, unsecure_address : Void*, number_of_bytes : LibC::UIntPtrT) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.EnclaveCopyIntoEnclave(enclave_address, unsecure_address, number_of_bytes)
+    Win32cr::LibCBridge.call C.EnclaveCopyIntoEnclave(enclave_address, unsecure_address, number_of_bytes), "vertdll.dll", link: false
     {% end %}
   end
 
+  # Loaded from `vertdll.dll` at runtime: there is no import library for it.
   def enclaveCopyOutOfEnclave(unsecure_address : Void*, enclave_address : Void*, number_of_bytes : LibC::UIntPtrT) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.EnclaveCopyOutOfEnclave(unsecure_address, enclave_address, number_of_bytes)
+    Win32cr::LibCBridge.call C.EnclaveCopyOutOfEnclave(unsecure_address, enclave_address, number_of_bytes), "vertdll.dll", link: false
     {% end %}
   end
 
@@ -603,50 +618,35 @@ module Win32cr::System::Environment
     # :nodoc:
     fun InitializeEnclave(hProcess : Win32cr::Foundation::HANDLE, lpAddress : Void*, lpEnclaveInformation : Void*, dwInfoLength : UInt32, lpEnclaveError : UInt32*) : Win32cr::Foundation::BOOL
 
-    # :nodoc:
-    fun LoadEnclaveImageA(lpEnclaveAddress : Void*, lpImageName : Win32cr::Foundation::PSTR) : Win32cr::Foundation::BOOL
+    # LoadEnclaveImageA is loaded from api-ms-win-core-enclave-l1-1-1.dll at runtime; there is no import library for it.
 
-    # :nodoc:
-    fun LoadEnclaveImageW(lpEnclaveAddress : Void*, lpImageName : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::BOOL
+    # LoadEnclaveImageW is loaded from api-ms-win-core-enclave-l1-1-1.dll at runtime; there is no import library for it.
 
-    # :nodoc:
-    fun CallEnclave(lpRoutine : LibC::IntPtrT, lpParameter : Void*, fWaitForThread : Win32cr::Foundation::BOOL, lpReturnValue : Void**) : Win32cr::Foundation::BOOL
+    # CallEnclave is loaded from vertdll.dll at runtime; there is no import library for it.
 
-    # :nodoc:
-    fun TerminateEnclave(lpAddress : Void*, fWait : Win32cr::Foundation::BOOL) : Win32cr::Foundation::BOOL
+    # TerminateEnclave is loaded from vertdll.dll at runtime; there is no import library for it.
 
-    # :nodoc:
-    fun DeleteEnclave(lpAddress : Void*) : Win32cr::Foundation::BOOL
+    # DeleteEnclave is loaded from api-ms-win-core-enclave-l1-1-1.dll at runtime; there is no import library for it.
 
-    # :nodoc:
-    fun EnclaveGetAttestationReport(enclave_data : UInt8*, report : Void*, buffer_size : UInt32, output_size : UInt32*) : Win32cr::Foundation::HRESULT
+    # EnclaveGetAttestationReport is loaded from vertdll.dll at runtime; there is no import library for it.
 
-    # :nodoc:
-    fun EnclaveVerifyAttestationReport(enclave_type : UInt32, report : Void*, report_size : UInt32) : Win32cr::Foundation::HRESULT
+    # EnclaveVerifyAttestationReport is loaded from vertdll.dll at runtime; there is no import library for it.
 
-    # :nodoc:
-    fun EnclaveSealData(data_to_encrypt : Void*, data_to_encrypt_size : UInt32, identity_policy : Win32cr::System::Environment::ENCLAVE_SEALING_IDENTITY_POLICY, runtime_policy : UInt32, protected_blob : Void*, buffer_size : UInt32, protected_blob_size : UInt32*) : Win32cr::Foundation::HRESULT
+    # EnclaveSealData is loaded from vertdll.dll at runtime; there is no import library for it.
 
-    # :nodoc:
-    fun EnclaveUnsealData(protected_blob : Void*, protected_blob_size : UInt32, decrypted_data : Void*, buffer_size : UInt32, decrypted_data_size : UInt32*, sealing_identity : Win32cr::System::Environment::ENCLAVE_IDENTITY*, unsealing_flags : UInt32*) : Win32cr::Foundation::HRESULT
+    # EnclaveUnsealData is loaded from vertdll.dll at runtime; there is no import library for it.
 
-    # :nodoc:
-    fun EnclaveEncryptDataForTrustlet(data_to_encrypt : Void*, data_to_encrypt_size : UInt32, trustlet_binding_data : Win32cr::System::Environment::TRUSTLET_BINDING_DATA*, encrypted_data : Void*, buffer_size : UInt32, encrypted_data_size : UInt32*) : Win32cr::Foundation::HRESULT
+    # EnclaveEncryptDataForTrustlet is loaded from vertdll.dll at runtime; there is no import library for it.
 
-    # :nodoc:
-    fun EnclaveGetEnclaveInformation(information_size : UInt32, enclave_information : Win32cr::System::Environment::ENCLAVE_INFORMATION*) : Win32cr::Foundation::HRESULT
+    # EnclaveGetEnclaveInformation is loaded from vertdll.dll at runtime; there is no import library for it.
 
-    # :nodoc:
-    fun EnclaveUsesAttestedKeys : Win32cr::Foundation::BOOLEAN
+    # EnclaveUsesAttestedKeys is loaded from vertdll.dll at runtime; there is no import library for it.
 
-    # :nodoc:
-    fun EnclaveRestrictContainingProcessAccess(restrict_access : Win32cr::Foundation::BOOL, previously_restricted : Win32cr::Foundation::BOOL*) : Win32cr::Foundation::HRESULT
+    # EnclaveRestrictContainingProcessAccess is loaded from vertdll.dll at runtime; there is no import library for it.
 
-    # :nodoc:
-    fun EnclaveCopyIntoEnclave(enclave_address : Void*, unsecure_address : Void*, number_of_bytes : LibC::UIntPtrT) : Win32cr::Foundation::HRESULT
+    # EnclaveCopyIntoEnclave is loaded from vertdll.dll at runtime; there is no import library for it.
 
-    # :nodoc:
-    fun EnclaveCopyOutOfEnclave(unsecure_address : Void*, enclave_address : Void*, number_of_bytes : LibC::UIntPtrT) : Win32cr::Foundation::HRESULT
+    # EnclaveCopyOutOfEnclave is loaded from vertdll.dll at runtime; there is no import library for it.
 
   end
   {% end %}

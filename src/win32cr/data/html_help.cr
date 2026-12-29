@@ -950,22 +950,22 @@ module Win32cr::Data::HtmlHelp
   # Loaded from `hhctrl.ocx` at runtime: there is no import library for it.
   def htmlHelpA(hwndCaller : Win32cr::Foundation::HWND, pszFile : Win32cr::Foundation::PSTR, uCommand : Win32cr::Data::HtmlHelp::HTML_HELP_COMMAND, dwData : LibC::UIntPtrT) : Win32cr::Foundation::HWND
     {% if !flag?(:docs) %}
-    Win32cr::LibCBridge.proc("hhctrl.ocx", "HtmlHelpA", Proc(Win32cr::Foundation::HWND, Win32cr::Foundation::PSTR, Win32cr::Data::HtmlHelp::HTML_HELP_COMMAND, LibC::UIntPtrT, Win32cr::Foundation::HWND)).call(hwndCaller, pszFile, uCommand, dwData)
+    Win32cr::LibCBridge.call C.HtmlHelpA(hwndCaller, pszFile, uCommand, dwData), "hhctrl.ocx", link: false
     {% end %}
   end
 
   # Loaded from `hhctrl.ocx` at runtime: there is no import library for it.
   def htmlHelpW(hwndCaller : Win32cr::Foundation::HWND, pszFile : Win32cr::Foundation::PWSTR, uCommand : Win32cr::Data::HtmlHelp::HTML_HELP_COMMAND, dwData : LibC::UIntPtrT) : Win32cr::Foundation::HWND
     {% if !flag?(:docs) %}
-    Win32cr::LibCBridge.proc("hhctrl.ocx", "HtmlHelpW", Proc(Win32cr::Foundation::HWND, Win32cr::Foundation::PWSTR, Win32cr::Data::HtmlHelp::HTML_HELP_COMMAND, LibC::UIntPtrT, Win32cr::Foundation::HWND)).call(hwndCaller, pszFile, uCommand, dwData)
+    Win32cr::LibCBridge.call C.HtmlHelpW(hwndCaller, pszFile, uCommand, dwData), "hhctrl.ocx", link: false
     {% end %}
   end
 
   {% if !flag?(:docs) %}
   lib C
-    # HtmlHelpA is loaded from hhctrl.ocx at runtime; there is no import library.
+    # HtmlHelpA is loaded from hhctrl.ocx at runtime; there is no import library for it.
 
-    # HtmlHelpW is loaded from hhctrl.ocx at runtime; there is no import library.
+    # HtmlHelpW is loaded from hhctrl.ocx at runtime; there is no import library for it.
 
   end
   {% end %}

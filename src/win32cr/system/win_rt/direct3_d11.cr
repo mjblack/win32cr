@@ -2,6 +2,7 @@ require "./../com.cr"
 require "./../../foundation.cr"
 require "./../../graphics/dxgi.cr"
 require "./../win_rt.cr"
+require "./../../libc_bridge.cr"
 
 module Win32cr::System::WinRT::Direct3D11
   extend self
@@ -40,13 +41,13 @@ module Win32cr::System::WinRT::Direct3D11
 
   def createDirect3D11DeviceFromDXGIDevice(dxgiDevice : Void*, graphicsDevice : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.CreateDirect3D11DeviceFromDXGIDevice(dxgiDevice, graphicsDevice)
+    Win32cr::LibCBridge.call C.CreateDirect3D11DeviceFromDXGIDevice(dxgiDevice, graphicsDevice), "d3d11.dll"
     {% end %}
   end
 
   def createDirect3D11SurfaceFromDXGISurface(dgxiSurface : Void*, graphicsSurface : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.CreateDirect3D11SurfaceFromDXGISurface(dgxiSurface, graphicsSurface)
+    Win32cr::LibCBridge.call C.CreateDirect3D11SurfaceFromDXGISurface(dgxiSurface, graphicsSurface), "d3d11.dll"
     {% end %}
   end
 

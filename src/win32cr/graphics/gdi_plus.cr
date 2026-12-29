@@ -3,6 +3,7 @@ require "./gdi.cr"
 require "./../system/com.cr"
 require "./direct_draw.cr"
 require "./../ui/windows_and_messaging.cr"
+require "./../libc_bridge.cr"
 
 module Win32cr::Graphics::GdiPlus
   extend self
@@ -1869,3775 +1870,3775 @@ module Win32cr::Graphics::GdiPlus
 
   def gdipAlloc(size : LibC::UIntPtrT) : Void*
     {% if !flag?(:docs) %}
-    C.GdipAlloc(size)
+    Win32cr::LibCBridge.call C.GdipAlloc(size), "gdiplus.dll"
     {% end %}
   end
 
   def gdipFree(ptr : Void*) : Void
     {% if !flag?(:docs) %}
-    C.GdipFree(ptr)
+    Win32cr::LibCBridge.call C.GdipFree(ptr), "gdiplus.dll"
     {% end %}
   end
 
   def gdiplusStartup(token : LibC::UIntPtrT*, input : Win32cr::Graphics::GdiPlus::GdiplusStartupInput*, output : Win32cr::Graphics::GdiPlus::GdiplusStartupOutput*) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdiplusStartup(token, input, output)
+    Win32cr::LibCBridge.call C.GdiplusStartup(token, input, output), "gdiplus.dll"
     {% end %}
   end
 
   def gdiplusShutdown(token : LibC::UIntPtrT) : Void
     {% if !flag?(:docs) %}
-    C.GdiplusShutdown(token)
+    Win32cr::LibCBridge.call C.GdiplusShutdown(token), "gdiplus.dll"
     {% end %}
   end
 
   def gdipCreateEffect(guid : LibC::GUID, effect : Win32cr::Graphics::GdiPlus::CGpEffect**) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipCreateEffect(guid, effect)
+    Win32cr::LibCBridge.call C.GdipCreateEffect(guid, effect), "gdiplus.dll"
     {% end %}
   end
 
   def gdipDeleteEffect(effect : Win32cr::Graphics::GdiPlus::CGpEffect*) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipDeleteEffect(effect)
+    Win32cr::LibCBridge.call C.GdipDeleteEffect(effect), "gdiplus.dll"
     {% end %}
   end
 
   def gdipGetEffectParameterSize(effect : Win32cr::Graphics::GdiPlus::CGpEffect*, size : UInt32*) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipGetEffectParameterSize(effect, size)
+    Win32cr::LibCBridge.call C.GdipGetEffectParameterSize(effect, size), "gdiplus.dll"
     {% end %}
   end
 
   def gdipSetEffectParameters(effect : Win32cr::Graphics::GdiPlus::CGpEffect*, params : Void*, size : UInt32) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipSetEffectParameters(effect, params, size)
+    Win32cr::LibCBridge.call C.GdipSetEffectParameters(effect, params, size), "gdiplus.dll"
     {% end %}
   end
 
   def gdipGetEffectParameters(effect : Win32cr::Graphics::GdiPlus::CGpEffect*, size : UInt32*, params : Void*) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipGetEffectParameters(effect, size, params)
+    Win32cr::LibCBridge.call C.GdipGetEffectParameters(effect, size, params), "gdiplus.dll"
     {% end %}
   end
 
   def gdipCreatePath(brushMode : Win32cr::Graphics::GdiPlus::FillMode, path : Win32cr::Graphics::GdiPlus::GpPath**) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipCreatePath(brushMode, path)
+    Win32cr::LibCBridge.call C.GdipCreatePath(brushMode, path), "gdiplus.dll"
     {% end %}
   end
 
   def gdipCreatePath2(param0 : Win32cr::Graphics::GdiPlus::PointF*, param1 : UInt8*, param2 : Int32, param3 : Win32cr::Graphics::GdiPlus::FillMode, path : Win32cr::Graphics::GdiPlus::GpPath**) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipCreatePath2(param0, param1, param2, param3, path)
+    Win32cr::LibCBridge.call C.GdipCreatePath2(param0, param1, param2, param3, path), "gdiplus.dll"
     {% end %}
   end
 
   def gdipCreatePath2I(param0 : Win32cr::Graphics::GdiPlus::Point*, param1 : UInt8*, param2 : Int32, param3 : Win32cr::Graphics::GdiPlus::FillMode, path : Win32cr::Graphics::GdiPlus::GpPath**) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipCreatePath2I(param0, param1, param2, param3, path)
+    Win32cr::LibCBridge.call C.GdipCreatePath2I(param0, param1, param2, param3, path), "gdiplus.dll"
     {% end %}
   end
 
   def gdipClonePath(path : Win32cr::Graphics::GdiPlus::GpPath*, clonePath : Win32cr::Graphics::GdiPlus::GpPath**) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipClonePath(path, clonePath)
+    Win32cr::LibCBridge.call C.GdipClonePath(path, clonePath), "gdiplus.dll"
     {% end %}
   end
 
   def gdipDeletePath(path : Win32cr::Graphics::GdiPlus::GpPath*) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipDeletePath(path)
+    Win32cr::LibCBridge.call C.GdipDeletePath(path), "gdiplus.dll"
     {% end %}
   end
 
   def gdipResetPath(path : Win32cr::Graphics::GdiPlus::GpPath*) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipResetPath(path)
+    Win32cr::LibCBridge.call C.GdipResetPath(path), "gdiplus.dll"
     {% end %}
   end
 
   def gdipGetPointCount(path : Win32cr::Graphics::GdiPlus::GpPath*, count : Int32*) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipGetPointCount(path, count)
+    Win32cr::LibCBridge.call C.GdipGetPointCount(path, count), "gdiplus.dll"
     {% end %}
   end
 
   def gdipGetPathTypes(path : Win32cr::Graphics::GdiPlus::GpPath*, types : UInt8*, count : Int32) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipGetPathTypes(path, types, count)
+    Win32cr::LibCBridge.call C.GdipGetPathTypes(path, types, count), "gdiplus.dll"
     {% end %}
   end
 
   def gdipGetPathPoints(param0 : Win32cr::Graphics::GdiPlus::GpPath*, points : Win32cr::Graphics::GdiPlus::PointF*, count : Int32) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipGetPathPoints(param0, points, count)
+    Win32cr::LibCBridge.call C.GdipGetPathPoints(param0, points, count), "gdiplus.dll"
     {% end %}
   end
 
   def gdipGetPathPointsI(param0 : Win32cr::Graphics::GdiPlus::GpPath*, points : Win32cr::Graphics::GdiPlus::Point*, count : Int32) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipGetPathPointsI(param0, points, count)
+    Win32cr::LibCBridge.call C.GdipGetPathPointsI(param0, points, count), "gdiplus.dll"
     {% end %}
   end
 
   def gdipGetPathFillMode(path : Win32cr::Graphics::GdiPlus::GpPath*, fillmode : Win32cr::Graphics::GdiPlus::FillMode*) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipGetPathFillMode(path, fillmode)
+    Win32cr::LibCBridge.call C.GdipGetPathFillMode(path, fillmode), "gdiplus.dll"
     {% end %}
   end
 
   def gdipSetPathFillMode(path : Win32cr::Graphics::GdiPlus::GpPath*, fillmode : Win32cr::Graphics::GdiPlus::FillMode) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipSetPathFillMode(path, fillmode)
+    Win32cr::LibCBridge.call C.GdipSetPathFillMode(path, fillmode), "gdiplus.dll"
     {% end %}
   end
 
   def gdipGetPathData(path : Win32cr::Graphics::GdiPlus::GpPath*, pathData : Win32cr::Graphics::GdiPlus::PathData*) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipGetPathData(path, pathData)
+    Win32cr::LibCBridge.call C.GdipGetPathData(path, pathData), "gdiplus.dll"
     {% end %}
   end
 
   def gdipStartPathFigure(path : Win32cr::Graphics::GdiPlus::GpPath*) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipStartPathFigure(path)
+    Win32cr::LibCBridge.call C.GdipStartPathFigure(path), "gdiplus.dll"
     {% end %}
   end
 
   def gdipClosePathFigure(path : Win32cr::Graphics::GdiPlus::GpPath*) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipClosePathFigure(path)
+    Win32cr::LibCBridge.call C.GdipClosePathFigure(path), "gdiplus.dll"
     {% end %}
   end
 
   def gdipClosePathFigures(path : Win32cr::Graphics::GdiPlus::GpPath*) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipClosePathFigures(path)
+    Win32cr::LibCBridge.call C.GdipClosePathFigures(path), "gdiplus.dll"
     {% end %}
   end
 
   def gdipSetPathMarker(path : Win32cr::Graphics::GdiPlus::GpPath*) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipSetPathMarker(path)
+    Win32cr::LibCBridge.call C.GdipSetPathMarker(path), "gdiplus.dll"
     {% end %}
   end
 
   def gdipClearPathMarkers(path : Win32cr::Graphics::GdiPlus::GpPath*) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipClearPathMarkers(path)
+    Win32cr::LibCBridge.call C.GdipClearPathMarkers(path), "gdiplus.dll"
     {% end %}
   end
 
   def gdipReversePath(path : Win32cr::Graphics::GdiPlus::GpPath*) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipReversePath(path)
+    Win32cr::LibCBridge.call C.GdipReversePath(path), "gdiplus.dll"
     {% end %}
   end
 
   def gdipGetPathLastPoint(path : Win32cr::Graphics::GdiPlus::GpPath*, lastPoint : Win32cr::Graphics::GdiPlus::PointF*) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipGetPathLastPoint(path, lastPoint)
+    Win32cr::LibCBridge.call C.GdipGetPathLastPoint(path, lastPoint), "gdiplus.dll"
     {% end %}
   end
 
   def gdipAddPathLine(path : Win32cr::Graphics::GdiPlus::GpPath*, x1 : Float32, y1 : Float32, x2 : Float32, y2 : Float32) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipAddPathLine(path, x1, y1, x2, y2)
+    Win32cr::LibCBridge.call C.GdipAddPathLine(path, x1, y1, x2, y2), "gdiplus.dll"
     {% end %}
   end
 
   def gdipAddPathLine2(path : Win32cr::Graphics::GdiPlus::GpPath*, points : Win32cr::Graphics::GdiPlus::PointF*, count : Int32) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipAddPathLine2(path, points, count)
+    Win32cr::LibCBridge.call C.GdipAddPathLine2(path, points, count), "gdiplus.dll"
     {% end %}
   end
 
   def gdipAddPathArc(path : Win32cr::Graphics::GdiPlus::GpPath*, x : Float32, y : Float32, width : Float32, height : Float32, startAngle : Float32, sweepAngle : Float32) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipAddPathArc(path, x, y, width, height, startAngle, sweepAngle)
+    Win32cr::LibCBridge.call C.GdipAddPathArc(path, x, y, width, height, startAngle, sweepAngle), "gdiplus.dll"
     {% end %}
   end
 
   def gdipAddPathBezier(path : Win32cr::Graphics::GdiPlus::GpPath*, x1 : Float32, y1 : Float32, x2 : Float32, y2 : Float32, x3 : Float32, y3 : Float32, x4 : Float32, y4 : Float32) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipAddPathBezier(path, x1, y1, x2, y2, x3, y3, x4, y4)
+    Win32cr::LibCBridge.call C.GdipAddPathBezier(path, x1, y1, x2, y2, x3, y3, x4, y4), "gdiplus.dll"
     {% end %}
   end
 
   def gdipAddPathBeziers(path : Win32cr::Graphics::GdiPlus::GpPath*, points : Win32cr::Graphics::GdiPlus::PointF*, count : Int32) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipAddPathBeziers(path, points, count)
+    Win32cr::LibCBridge.call C.GdipAddPathBeziers(path, points, count), "gdiplus.dll"
     {% end %}
   end
 
   def gdipAddPathCurve(path : Win32cr::Graphics::GdiPlus::GpPath*, points : Win32cr::Graphics::GdiPlus::PointF*, count : Int32) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipAddPathCurve(path, points, count)
+    Win32cr::LibCBridge.call C.GdipAddPathCurve(path, points, count), "gdiplus.dll"
     {% end %}
   end
 
   def gdipAddPathCurve2(path : Win32cr::Graphics::GdiPlus::GpPath*, points : Win32cr::Graphics::GdiPlus::PointF*, count : Int32, tension : Float32) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipAddPathCurve2(path, points, count, tension)
+    Win32cr::LibCBridge.call C.GdipAddPathCurve2(path, points, count, tension), "gdiplus.dll"
     {% end %}
   end
 
   def gdipAddPathCurve3(path : Win32cr::Graphics::GdiPlus::GpPath*, points : Win32cr::Graphics::GdiPlus::PointF*, count : Int32, offset : Int32, numberOfSegments : Int32, tension : Float32) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipAddPathCurve3(path, points, count, offset, numberOfSegments, tension)
+    Win32cr::LibCBridge.call C.GdipAddPathCurve3(path, points, count, offset, numberOfSegments, tension), "gdiplus.dll"
     {% end %}
   end
 
   def gdipAddPathClosedCurve(path : Win32cr::Graphics::GdiPlus::GpPath*, points : Win32cr::Graphics::GdiPlus::PointF*, count : Int32) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipAddPathClosedCurve(path, points, count)
+    Win32cr::LibCBridge.call C.GdipAddPathClosedCurve(path, points, count), "gdiplus.dll"
     {% end %}
   end
 
   def gdipAddPathClosedCurve2(path : Win32cr::Graphics::GdiPlus::GpPath*, points : Win32cr::Graphics::GdiPlus::PointF*, count : Int32, tension : Float32) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipAddPathClosedCurve2(path, points, count, tension)
+    Win32cr::LibCBridge.call C.GdipAddPathClosedCurve2(path, points, count, tension), "gdiplus.dll"
     {% end %}
   end
 
   def gdipAddPathRectangle(path : Win32cr::Graphics::GdiPlus::GpPath*, x : Float32, y : Float32, width : Float32, height : Float32) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipAddPathRectangle(path, x, y, width, height)
+    Win32cr::LibCBridge.call C.GdipAddPathRectangle(path, x, y, width, height), "gdiplus.dll"
     {% end %}
   end
 
   def gdipAddPathRectangles(path : Win32cr::Graphics::GdiPlus::GpPath*, rects : Win32cr::Graphics::GdiPlus::RectF*, count : Int32) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipAddPathRectangles(path, rects, count)
+    Win32cr::LibCBridge.call C.GdipAddPathRectangles(path, rects, count), "gdiplus.dll"
     {% end %}
   end
 
   def gdipAddPathEllipse(path : Win32cr::Graphics::GdiPlus::GpPath*, x : Float32, y : Float32, width : Float32, height : Float32) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipAddPathEllipse(path, x, y, width, height)
+    Win32cr::LibCBridge.call C.GdipAddPathEllipse(path, x, y, width, height), "gdiplus.dll"
     {% end %}
   end
 
   def gdipAddPathPie(path : Win32cr::Graphics::GdiPlus::GpPath*, x : Float32, y : Float32, width : Float32, height : Float32, startAngle : Float32, sweepAngle : Float32) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipAddPathPie(path, x, y, width, height, startAngle, sweepAngle)
+    Win32cr::LibCBridge.call C.GdipAddPathPie(path, x, y, width, height, startAngle, sweepAngle), "gdiplus.dll"
     {% end %}
   end
 
   def gdipAddPathPolygon(path : Win32cr::Graphics::GdiPlus::GpPath*, points : Win32cr::Graphics::GdiPlus::PointF*, count : Int32) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipAddPathPolygon(path, points, count)
+    Win32cr::LibCBridge.call C.GdipAddPathPolygon(path, points, count), "gdiplus.dll"
     {% end %}
   end
 
   def gdipAddPathPath(path : Win32cr::Graphics::GdiPlus::GpPath*, addingPath : Win32cr::Graphics::GdiPlus::GpPath*, connect : Win32cr::Foundation::BOOL) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipAddPathPath(path, addingPath, connect)
+    Win32cr::LibCBridge.call C.GdipAddPathPath(path, addingPath, connect), "gdiplus.dll"
     {% end %}
   end
 
   def gdipAddPathString(path : Win32cr::Graphics::GdiPlus::GpPath*, string : Win32cr::Foundation::PWSTR, length : Int32, family : Win32cr::Graphics::GdiPlus::GpFontFamily*, style : Int32, emSize : Float32, layoutRect : Win32cr::Graphics::GdiPlus::RectF*, format : Win32cr::Graphics::GdiPlus::GpStringFormat*) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipAddPathString(path, string, length, family, style, emSize, layoutRect, format)
+    Win32cr::LibCBridge.call C.GdipAddPathString(path, string, length, family, style, emSize, layoutRect, format), "gdiplus.dll"
     {% end %}
   end
 
   def gdipAddPathStringI(path : Win32cr::Graphics::GdiPlus::GpPath*, string : Win32cr::Foundation::PWSTR, length : Int32, family : Win32cr::Graphics::GdiPlus::GpFontFamily*, style : Int32, emSize : Float32, layoutRect : Win32cr::Graphics::GdiPlus::Rect*, format : Win32cr::Graphics::GdiPlus::GpStringFormat*) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipAddPathStringI(path, string, length, family, style, emSize, layoutRect, format)
+    Win32cr::LibCBridge.call C.GdipAddPathStringI(path, string, length, family, style, emSize, layoutRect, format), "gdiplus.dll"
     {% end %}
   end
 
   def gdipAddPathLineI(path : Win32cr::Graphics::GdiPlus::GpPath*, x1 : Int32, y1 : Int32, x2 : Int32, y2 : Int32) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipAddPathLineI(path, x1, y1, x2, y2)
+    Win32cr::LibCBridge.call C.GdipAddPathLineI(path, x1, y1, x2, y2), "gdiplus.dll"
     {% end %}
   end
 
   def gdipAddPathLine2I(path : Win32cr::Graphics::GdiPlus::GpPath*, points : Win32cr::Graphics::GdiPlus::Point*, count : Int32) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipAddPathLine2I(path, points, count)
+    Win32cr::LibCBridge.call C.GdipAddPathLine2I(path, points, count), "gdiplus.dll"
     {% end %}
   end
 
   def gdipAddPathArcI(path : Win32cr::Graphics::GdiPlus::GpPath*, x : Int32, y : Int32, width : Int32, height : Int32, startAngle : Float32, sweepAngle : Float32) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipAddPathArcI(path, x, y, width, height, startAngle, sweepAngle)
+    Win32cr::LibCBridge.call C.GdipAddPathArcI(path, x, y, width, height, startAngle, sweepAngle), "gdiplus.dll"
     {% end %}
   end
 
   def gdipAddPathBezierI(path : Win32cr::Graphics::GdiPlus::GpPath*, x1 : Int32, y1 : Int32, x2 : Int32, y2 : Int32, x3 : Int32, y3 : Int32, x4 : Int32, y4 : Int32) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipAddPathBezierI(path, x1, y1, x2, y2, x3, y3, x4, y4)
+    Win32cr::LibCBridge.call C.GdipAddPathBezierI(path, x1, y1, x2, y2, x3, y3, x4, y4), "gdiplus.dll"
     {% end %}
   end
 
   def gdipAddPathBeziersI(path : Win32cr::Graphics::GdiPlus::GpPath*, points : Win32cr::Graphics::GdiPlus::Point*, count : Int32) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipAddPathBeziersI(path, points, count)
+    Win32cr::LibCBridge.call C.GdipAddPathBeziersI(path, points, count), "gdiplus.dll"
     {% end %}
   end
 
   def gdipAddPathCurveI(path : Win32cr::Graphics::GdiPlus::GpPath*, points : Win32cr::Graphics::GdiPlus::Point*, count : Int32) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipAddPathCurveI(path, points, count)
+    Win32cr::LibCBridge.call C.GdipAddPathCurveI(path, points, count), "gdiplus.dll"
     {% end %}
   end
 
   def gdipAddPathCurve2I(path : Win32cr::Graphics::GdiPlus::GpPath*, points : Win32cr::Graphics::GdiPlus::Point*, count : Int32, tension : Float32) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipAddPathCurve2I(path, points, count, tension)
+    Win32cr::LibCBridge.call C.GdipAddPathCurve2I(path, points, count, tension), "gdiplus.dll"
     {% end %}
   end
 
   def gdipAddPathCurve3I(path : Win32cr::Graphics::GdiPlus::GpPath*, points : Win32cr::Graphics::GdiPlus::Point*, count : Int32, offset : Int32, numberOfSegments : Int32, tension : Float32) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipAddPathCurve3I(path, points, count, offset, numberOfSegments, tension)
+    Win32cr::LibCBridge.call C.GdipAddPathCurve3I(path, points, count, offset, numberOfSegments, tension), "gdiplus.dll"
     {% end %}
   end
 
   def gdipAddPathClosedCurveI(path : Win32cr::Graphics::GdiPlus::GpPath*, points : Win32cr::Graphics::GdiPlus::Point*, count : Int32) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipAddPathClosedCurveI(path, points, count)
+    Win32cr::LibCBridge.call C.GdipAddPathClosedCurveI(path, points, count), "gdiplus.dll"
     {% end %}
   end
 
   def gdipAddPathClosedCurve2I(path : Win32cr::Graphics::GdiPlus::GpPath*, points : Win32cr::Graphics::GdiPlus::Point*, count : Int32, tension : Float32) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipAddPathClosedCurve2I(path, points, count, tension)
+    Win32cr::LibCBridge.call C.GdipAddPathClosedCurve2I(path, points, count, tension), "gdiplus.dll"
     {% end %}
   end
 
   def gdipAddPathRectangleI(path : Win32cr::Graphics::GdiPlus::GpPath*, x : Int32, y : Int32, width : Int32, height : Int32) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipAddPathRectangleI(path, x, y, width, height)
+    Win32cr::LibCBridge.call C.GdipAddPathRectangleI(path, x, y, width, height), "gdiplus.dll"
     {% end %}
   end
 
   def gdipAddPathRectanglesI(path : Win32cr::Graphics::GdiPlus::GpPath*, rects : Win32cr::Graphics::GdiPlus::Rect*, count : Int32) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipAddPathRectanglesI(path, rects, count)
+    Win32cr::LibCBridge.call C.GdipAddPathRectanglesI(path, rects, count), "gdiplus.dll"
     {% end %}
   end
 
   def gdipAddPathEllipseI(path : Win32cr::Graphics::GdiPlus::GpPath*, x : Int32, y : Int32, width : Int32, height : Int32) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipAddPathEllipseI(path, x, y, width, height)
+    Win32cr::LibCBridge.call C.GdipAddPathEllipseI(path, x, y, width, height), "gdiplus.dll"
     {% end %}
   end
 
   def gdipAddPathPieI(path : Win32cr::Graphics::GdiPlus::GpPath*, x : Int32, y : Int32, width : Int32, height : Int32, startAngle : Float32, sweepAngle : Float32) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipAddPathPieI(path, x, y, width, height, startAngle, sweepAngle)
+    Win32cr::LibCBridge.call C.GdipAddPathPieI(path, x, y, width, height, startAngle, sweepAngle), "gdiplus.dll"
     {% end %}
   end
 
   def gdipAddPathPolygonI(path : Win32cr::Graphics::GdiPlus::GpPath*, points : Win32cr::Graphics::GdiPlus::Point*, count : Int32) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipAddPathPolygonI(path, points, count)
+    Win32cr::LibCBridge.call C.GdipAddPathPolygonI(path, points, count), "gdiplus.dll"
     {% end %}
   end
 
   def gdipFlattenPath(path : Win32cr::Graphics::GdiPlus::GpPath*, matrix : Win32cr::Graphics::GdiPlus::Matrix*, flatness : Float32) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipFlattenPath(path, matrix, flatness)
+    Win32cr::LibCBridge.call C.GdipFlattenPath(path, matrix, flatness), "gdiplus.dll"
     {% end %}
   end
 
   def gdipWindingModeOutline(path : Win32cr::Graphics::GdiPlus::GpPath*, matrix : Win32cr::Graphics::GdiPlus::Matrix*, flatness : Float32) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipWindingModeOutline(path, matrix, flatness)
+    Win32cr::LibCBridge.call C.GdipWindingModeOutline(path, matrix, flatness), "gdiplus.dll"
     {% end %}
   end
 
   def gdipWidenPath(nativePath : Win32cr::Graphics::GdiPlus::GpPath*, pen : Win32cr::Graphics::GdiPlus::GpPen*, matrix : Win32cr::Graphics::GdiPlus::Matrix*, flatness : Float32) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipWidenPath(nativePath, pen, matrix, flatness)
+    Win32cr::LibCBridge.call C.GdipWidenPath(nativePath, pen, matrix, flatness), "gdiplus.dll"
     {% end %}
   end
 
   def gdipWarpPath(path : Win32cr::Graphics::GdiPlus::GpPath*, matrix : Win32cr::Graphics::GdiPlus::Matrix*, points : Win32cr::Graphics::GdiPlus::PointF*, count : Int32, srcx : Float32, srcy : Float32, srcwidth : Float32, srcheight : Float32, warpMode : Win32cr::Graphics::GdiPlus::WarpMode, flatness : Float32) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipWarpPath(path, matrix, points, count, srcx, srcy, srcwidth, srcheight, warpMode, flatness)
+    Win32cr::LibCBridge.call C.GdipWarpPath(path, matrix, points, count, srcx, srcy, srcwidth, srcheight, warpMode, flatness), "gdiplus.dll"
     {% end %}
   end
 
   def gdipTransformPath(path : Win32cr::Graphics::GdiPlus::GpPath*, matrix : Win32cr::Graphics::GdiPlus::Matrix*) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipTransformPath(path, matrix)
+    Win32cr::LibCBridge.call C.GdipTransformPath(path, matrix), "gdiplus.dll"
     {% end %}
   end
 
   def gdipGetPathWorldBounds(path : Win32cr::Graphics::GdiPlus::GpPath*, bounds : Win32cr::Graphics::GdiPlus::RectF*, matrix : Win32cr::Graphics::GdiPlus::Matrix*, pen : Win32cr::Graphics::GdiPlus::GpPen*) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipGetPathWorldBounds(path, bounds, matrix, pen)
+    Win32cr::LibCBridge.call C.GdipGetPathWorldBounds(path, bounds, matrix, pen), "gdiplus.dll"
     {% end %}
   end
 
   def gdipGetPathWorldBoundsI(path : Win32cr::Graphics::GdiPlus::GpPath*, bounds : Win32cr::Graphics::GdiPlus::Rect*, matrix : Win32cr::Graphics::GdiPlus::Matrix*, pen : Win32cr::Graphics::GdiPlus::GpPen*) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipGetPathWorldBoundsI(path, bounds, matrix, pen)
+    Win32cr::LibCBridge.call C.GdipGetPathWorldBoundsI(path, bounds, matrix, pen), "gdiplus.dll"
     {% end %}
   end
 
   def gdipIsVisiblePathPoint(path : Win32cr::Graphics::GdiPlus::GpPath*, x : Float32, y : Float32, graphics : Win32cr::Graphics::GdiPlus::GpGraphics*, result : Win32cr::Foundation::BOOL*) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipIsVisiblePathPoint(path, x, y, graphics, result)
+    Win32cr::LibCBridge.call C.GdipIsVisiblePathPoint(path, x, y, graphics, result), "gdiplus.dll"
     {% end %}
   end
 
   def gdipIsVisiblePathPointI(path : Win32cr::Graphics::GdiPlus::GpPath*, x : Int32, y : Int32, graphics : Win32cr::Graphics::GdiPlus::GpGraphics*, result : Win32cr::Foundation::BOOL*) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipIsVisiblePathPointI(path, x, y, graphics, result)
+    Win32cr::LibCBridge.call C.GdipIsVisiblePathPointI(path, x, y, graphics, result), "gdiplus.dll"
     {% end %}
   end
 
   def gdipIsOutlineVisiblePathPoint(path : Win32cr::Graphics::GdiPlus::GpPath*, x : Float32, y : Float32, pen : Win32cr::Graphics::GdiPlus::GpPen*, graphics : Win32cr::Graphics::GdiPlus::GpGraphics*, result : Win32cr::Foundation::BOOL*) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipIsOutlineVisiblePathPoint(path, x, y, pen, graphics, result)
+    Win32cr::LibCBridge.call C.GdipIsOutlineVisiblePathPoint(path, x, y, pen, graphics, result), "gdiplus.dll"
     {% end %}
   end
 
   def gdipIsOutlineVisiblePathPointI(path : Win32cr::Graphics::GdiPlus::GpPath*, x : Int32, y : Int32, pen : Win32cr::Graphics::GdiPlus::GpPen*, graphics : Win32cr::Graphics::GdiPlus::GpGraphics*, result : Win32cr::Foundation::BOOL*) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipIsOutlineVisiblePathPointI(path, x, y, pen, graphics, result)
+    Win32cr::LibCBridge.call C.GdipIsOutlineVisiblePathPointI(path, x, y, pen, graphics, result), "gdiplus.dll"
     {% end %}
   end
 
   def gdipCreatePathIter(iterator : Win32cr::Graphics::GdiPlus::GpPathIterator**, path : Win32cr::Graphics::GdiPlus::GpPath*) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipCreatePathIter(iterator, path)
+    Win32cr::LibCBridge.call C.GdipCreatePathIter(iterator, path), "gdiplus.dll"
     {% end %}
   end
 
   def gdipDeletePathIter(iterator : Win32cr::Graphics::GdiPlus::GpPathIterator*) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipDeletePathIter(iterator)
+    Win32cr::LibCBridge.call C.GdipDeletePathIter(iterator), "gdiplus.dll"
     {% end %}
   end
 
   def gdipPathIterNextSubpath(iterator : Win32cr::Graphics::GdiPlus::GpPathIterator*, resultCount : Int32*, startIndex : Int32*, endIndex : Int32*, isClosed : Win32cr::Foundation::BOOL*) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipPathIterNextSubpath(iterator, resultCount, startIndex, endIndex, isClosed)
+    Win32cr::LibCBridge.call C.GdipPathIterNextSubpath(iterator, resultCount, startIndex, endIndex, isClosed), "gdiplus.dll"
     {% end %}
   end
 
   def gdipPathIterNextSubpathPath(iterator : Win32cr::Graphics::GdiPlus::GpPathIterator*, resultCount : Int32*, path : Win32cr::Graphics::GdiPlus::GpPath*, isClosed : Win32cr::Foundation::BOOL*) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipPathIterNextSubpathPath(iterator, resultCount, path, isClosed)
+    Win32cr::LibCBridge.call C.GdipPathIterNextSubpathPath(iterator, resultCount, path, isClosed), "gdiplus.dll"
     {% end %}
   end
 
   def gdipPathIterNextPathType(iterator : Win32cr::Graphics::GdiPlus::GpPathIterator*, resultCount : Int32*, pathType : UInt8*, startIndex : Int32*, endIndex : Int32*) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipPathIterNextPathType(iterator, resultCount, pathType, startIndex, endIndex)
+    Win32cr::LibCBridge.call C.GdipPathIterNextPathType(iterator, resultCount, pathType, startIndex, endIndex), "gdiplus.dll"
     {% end %}
   end
 
   def gdipPathIterNextMarker(iterator : Win32cr::Graphics::GdiPlus::GpPathIterator*, resultCount : Int32*, startIndex : Int32*, endIndex : Int32*) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipPathIterNextMarker(iterator, resultCount, startIndex, endIndex)
+    Win32cr::LibCBridge.call C.GdipPathIterNextMarker(iterator, resultCount, startIndex, endIndex), "gdiplus.dll"
     {% end %}
   end
 
   def gdipPathIterNextMarkerPath(iterator : Win32cr::Graphics::GdiPlus::GpPathIterator*, resultCount : Int32*, path : Win32cr::Graphics::GdiPlus::GpPath*) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipPathIterNextMarkerPath(iterator, resultCount, path)
+    Win32cr::LibCBridge.call C.GdipPathIterNextMarkerPath(iterator, resultCount, path), "gdiplus.dll"
     {% end %}
   end
 
   def gdipPathIterGetCount(iterator : Win32cr::Graphics::GdiPlus::GpPathIterator*, count : Int32*) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipPathIterGetCount(iterator, count)
+    Win32cr::LibCBridge.call C.GdipPathIterGetCount(iterator, count), "gdiplus.dll"
     {% end %}
   end
 
   def gdipPathIterGetSubpathCount(iterator : Win32cr::Graphics::GdiPlus::GpPathIterator*, count : Int32*) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipPathIterGetSubpathCount(iterator, count)
+    Win32cr::LibCBridge.call C.GdipPathIterGetSubpathCount(iterator, count), "gdiplus.dll"
     {% end %}
   end
 
   def gdipPathIterIsValid(iterator : Win32cr::Graphics::GdiPlus::GpPathIterator*, valid : Win32cr::Foundation::BOOL*) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipPathIterIsValid(iterator, valid)
+    Win32cr::LibCBridge.call C.GdipPathIterIsValid(iterator, valid), "gdiplus.dll"
     {% end %}
   end
 
   def gdipPathIterHasCurve(iterator : Win32cr::Graphics::GdiPlus::GpPathIterator*, hasCurve : Win32cr::Foundation::BOOL*) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipPathIterHasCurve(iterator, hasCurve)
+    Win32cr::LibCBridge.call C.GdipPathIterHasCurve(iterator, hasCurve), "gdiplus.dll"
     {% end %}
   end
 
   def gdipPathIterRewind(iterator : Win32cr::Graphics::GdiPlus::GpPathIterator*) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipPathIterRewind(iterator)
+    Win32cr::LibCBridge.call C.GdipPathIterRewind(iterator), "gdiplus.dll"
     {% end %}
   end
 
   def gdipPathIterEnumerate(iterator : Win32cr::Graphics::GdiPlus::GpPathIterator*, resultCount : Int32*, points : Win32cr::Graphics::GdiPlus::PointF*, types : UInt8*, count : Int32) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipPathIterEnumerate(iterator, resultCount, points, types, count)
+    Win32cr::LibCBridge.call C.GdipPathIterEnumerate(iterator, resultCount, points, types, count), "gdiplus.dll"
     {% end %}
   end
 
   def gdipPathIterCopyData(iterator : Win32cr::Graphics::GdiPlus::GpPathIterator*, resultCount : Int32*, points : Win32cr::Graphics::GdiPlus::PointF*, types : UInt8*, startIndex : Int32, endIndex : Int32) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipPathIterCopyData(iterator, resultCount, points, types, startIndex, endIndex)
+    Win32cr::LibCBridge.call C.GdipPathIterCopyData(iterator, resultCount, points, types, startIndex, endIndex), "gdiplus.dll"
     {% end %}
   end
 
   def gdipCreateMatrix(matrix : Win32cr::Graphics::GdiPlus::Matrix**) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipCreateMatrix(matrix)
+    Win32cr::LibCBridge.call C.GdipCreateMatrix(matrix), "gdiplus.dll"
     {% end %}
   end
 
   def gdipCreateMatrix2(m11 : Float32, m12 : Float32, m21 : Float32, m22 : Float32, dx : Float32, dy : Float32, matrix : Win32cr::Graphics::GdiPlus::Matrix**) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipCreateMatrix2(m11, m12, m21, m22, dx, dy, matrix)
+    Win32cr::LibCBridge.call C.GdipCreateMatrix2(m11, m12, m21, m22, dx, dy, matrix), "gdiplus.dll"
     {% end %}
   end
 
   def gdipCreateMatrix3(rect : Win32cr::Graphics::GdiPlus::RectF*, dstplg : Win32cr::Graphics::GdiPlus::PointF*, matrix : Win32cr::Graphics::GdiPlus::Matrix**) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipCreateMatrix3(rect, dstplg, matrix)
+    Win32cr::LibCBridge.call C.GdipCreateMatrix3(rect, dstplg, matrix), "gdiplus.dll"
     {% end %}
   end
 
   def gdipCreateMatrix3I(rect : Win32cr::Graphics::GdiPlus::Rect*, dstplg : Win32cr::Graphics::GdiPlus::Point*, matrix : Win32cr::Graphics::GdiPlus::Matrix**) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipCreateMatrix3I(rect, dstplg, matrix)
+    Win32cr::LibCBridge.call C.GdipCreateMatrix3I(rect, dstplg, matrix), "gdiplus.dll"
     {% end %}
   end
 
   def gdipCloneMatrix(matrix : Win32cr::Graphics::GdiPlus::Matrix*, cloneMatrix : Win32cr::Graphics::GdiPlus::Matrix**) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipCloneMatrix(matrix, cloneMatrix)
+    Win32cr::LibCBridge.call C.GdipCloneMatrix(matrix, cloneMatrix), "gdiplus.dll"
     {% end %}
   end
 
   def gdipDeleteMatrix(matrix : Win32cr::Graphics::GdiPlus::Matrix*) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipDeleteMatrix(matrix)
+    Win32cr::LibCBridge.call C.GdipDeleteMatrix(matrix), "gdiplus.dll"
     {% end %}
   end
 
   def gdipSetMatrixElements(matrix : Win32cr::Graphics::GdiPlus::Matrix*, m11 : Float32, m12 : Float32, m21 : Float32, m22 : Float32, dx : Float32, dy : Float32) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipSetMatrixElements(matrix, m11, m12, m21, m22, dx, dy)
+    Win32cr::LibCBridge.call C.GdipSetMatrixElements(matrix, m11, m12, m21, m22, dx, dy), "gdiplus.dll"
     {% end %}
   end
 
   def gdipMultiplyMatrix(matrix : Win32cr::Graphics::GdiPlus::Matrix*, matrix2 : Win32cr::Graphics::GdiPlus::Matrix*, order : Win32cr::Graphics::GdiPlus::MatrixOrder) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipMultiplyMatrix(matrix, matrix2, order)
+    Win32cr::LibCBridge.call C.GdipMultiplyMatrix(matrix, matrix2, order), "gdiplus.dll"
     {% end %}
   end
 
   def gdipTranslateMatrix(matrix : Win32cr::Graphics::GdiPlus::Matrix*, offsetX : Float32, offsetY : Float32, order : Win32cr::Graphics::GdiPlus::MatrixOrder) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipTranslateMatrix(matrix, offsetX, offsetY, order)
+    Win32cr::LibCBridge.call C.GdipTranslateMatrix(matrix, offsetX, offsetY, order), "gdiplus.dll"
     {% end %}
   end
 
   def gdipScaleMatrix(matrix : Win32cr::Graphics::GdiPlus::Matrix*, scaleX : Float32, scaleY : Float32, order : Win32cr::Graphics::GdiPlus::MatrixOrder) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipScaleMatrix(matrix, scaleX, scaleY, order)
+    Win32cr::LibCBridge.call C.GdipScaleMatrix(matrix, scaleX, scaleY, order), "gdiplus.dll"
     {% end %}
   end
 
   def gdipRotateMatrix(matrix : Win32cr::Graphics::GdiPlus::Matrix*, angle : Float32, order : Win32cr::Graphics::GdiPlus::MatrixOrder) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipRotateMatrix(matrix, angle, order)
+    Win32cr::LibCBridge.call C.GdipRotateMatrix(matrix, angle, order), "gdiplus.dll"
     {% end %}
   end
 
   def gdipShearMatrix(matrix : Win32cr::Graphics::GdiPlus::Matrix*, shearX : Float32, shearY : Float32, order : Win32cr::Graphics::GdiPlus::MatrixOrder) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipShearMatrix(matrix, shearX, shearY, order)
+    Win32cr::LibCBridge.call C.GdipShearMatrix(matrix, shearX, shearY, order), "gdiplus.dll"
     {% end %}
   end
 
   def gdipInvertMatrix(matrix : Win32cr::Graphics::GdiPlus::Matrix*) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipInvertMatrix(matrix)
+    Win32cr::LibCBridge.call C.GdipInvertMatrix(matrix), "gdiplus.dll"
     {% end %}
   end
 
   def gdipTransformMatrixPoints(matrix : Win32cr::Graphics::GdiPlus::Matrix*, pts : Win32cr::Graphics::GdiPlus::PointF*, count : Int32) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipTransformMatrixPoints(matrix, pts, count)
+    Win32cr::LibCBridge.call C.GdipTransformMatrixPoints(matrix, pts, count), "gdiplus.dll"
     {% end %}
   end
 
   def gdipTransformMatrixPointsI(matrix : Win32cr::Graphics::GdiPlus::Matrix*, pts : Win32cr::Graphics::GdiPlus::Point*, count : Int32) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipTransformMatrixPointsI(matrix, pts, count)
+    Win32cr::LibCBridge.call C.GdipTransformMatrixPointsI(matrix, pts, count), "gdiplus.dll"
     {% end %}
   end
 
   def gdipVectorTransformMatrixPoints(matrix : Win32cr::Graphics::GdiPlus::Matrix*, pts : Win32cr::Graphics::GdiPlus::PointF*, count : Int32) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipVectorTransformMatrixPoints(matrix, pts, count)
+    Win32cr::LibCBridge.call C.GdipVectorTransformMatrixPoints(matrix, pts, count), "gdiplus.dll"
     {% end %}
   end
 
   def gdipVectorTransformMatrixPointsI(matrix : Win32cr::Graphics::GdiPlus::Matrix*, pts : Win32cr::Graphics::GdiPlus::Point*, count : Int32) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipVectorTransformMatrixPointsI(matrix, pts, count)
+    Win32cr::LibCBridge.call C.GdipVectorTransformMatrixPointsI(matrix, pts, count), "gdiplus.dll"
     {% end %}
   end
 
   def gdipGetMatrixElements(matrix : Win32cr::Graphics::GdiPlus::Matrix*, matrixOut : Float32*) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipGetMatrixElements(matrix, matrixOut)
+    Win32cr::LibCBridge.call C.GdipGetMatrixElements(matrix, matrixOut), "gdiplus.dll"
     {% end %}
   end
 
   def gdipIsMatrixInvertible(matrix : Win32cr::Graphics::GdiPlus::Matrix*, result : Win32cr::Foundation::BOOL*) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipIsMatrixInvertible(matrix, result)
+    Win32cr::LibCBridge.call C.GdipIsMatrixInvertible(matrix, result), "gdiplus.dll"
     {% end %}
   end
 
   def gdipIsMatrixIdentity(matrix : Win32cr::Graphics::GdiPlus::Matrix*, result : Win32cr::Foundation::BOOL*) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipIsMatrixIdentity(matrix, result)
+    Win32cr::LibCBridge.call C.GdipIsMatrixIdentity(matrix, result), "gdiplus.dll"
     {% end %}
   end
 
   def gdipIsMatrixEqual(matrix : Win32cr::Graphics::GdiPlus::Matrix*, matrix2 : Win32cr::Graphics::GdiPlus::Matrix*, result : Win32cr::Foundation::BOOL*) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipIsMatrixEqual(matrix, matrix2, result)
+    Win32cr::LibCBridge.call C.GdipIsMatrixEqual(matrix, matrix2, result), "gdiplus.dll"
     {% end %}
   end
 
   def gdipCreateRegion(region : Win32cr::Graphics::GdiPlus::GpRegion**) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipCreateRegion(region)
+    Win32cr::LibCBridge.call C.GdipCreateRegion(region), "gdiplus.dll"
     {% end %}
   end
 
   def gdipCreateRegionRect(rect : Win32cr::Graphics::GdiPlus::RectF*, region : Win32cr::Graphics::GdiPlus::GpRegion**) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipCreateRegionRect(rect, region)
+    Win32cr::LibCBridge.call C.GdipCreateRegionRect(rect, region), "gdiplus.dll"
     {% end %}
   end
 
   def gdipCreateRegionRectI(rect : Win32cr::Graphics::GdiPlus::Rect*, region : Win32cr::Graphics::GdiPlus::GpRegion**) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipCreateRegionRectI(rect, region)
+    Win32cr::LibCBridge.call C.GdipCreateRegionRectI(rect, region), "gdiplus.dll"
     {% end %}
   end
 
   def gdipCreateRegionPath(path : Win32cr::Graphics::GdiPlus::GpPath*, region : Win32cr::Graphics::GdiPlus::GpRegion**) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipCreateRegionPath(path, region)
+    Win32cr::LibCBridge.call C.GdipCreateRegionPath(path, region), "gdiplus.dll"
     {% end %}
   end
 
   def gdipCreateRegionRgnData(regionData : UInt8*, size : Int32, region : Win32cr::Graphics::GdiPlus::GpRegion**) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipCreateRegionRgnData(regionData, size, region)
+    Win32cr::LibCBridge.call C.GdipCreateRegionRgnData(regionData, size, region), "gdiplus.dll"
     {% end %}
   end
 
   def gdipCreateRegionHrgn(hRgn : Win32cr::Graphics::Gdi::HRGN, region : Win32cr::Graphics::GdiPlus::GpRegion**) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipCreateRegionHrgn(hRgn, region)
+    Win32cr::LibCBridge.call C.GdipCreateRegionHrgn(hRgn, region), "gdiplus.dll"
     {% end %}
   end
 
   def gdipCloneRegion(region : Win32cr::Graphics::GdiPlus::GpRegion*, cloneRegion : Win32cr::Graphics::GdiPlus::GpRegion**) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipCloneRegion(region, cloneRegion)
+    Win32cr::LibCBridge.call C.GdipCloneRegion(region, cloneRegion), "gdiplus.dll"
     {% end %}
   end
 
   def gdipDeleteRegion(region : Win32cr::Graphics::GdiPlus::GpRegion*) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipDeleteRegion(region)
+    Win32cr::LibCBridge.call C.GdipDeleteRegion(region), "gdiplus.dll"
     {% end %}
   end
 
   def gdipSetInfinite(region : Win32cr::Graphics::GdiPlus::GpRegion*) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipSetInfinite(region)
+    Win32cr::LibCBridge.call C.GdipSetInfinite(region), "gdiplus.dll"
     {% end %}
   end
 
   def gdipSetEmpty(region : Win32cr::Graphics::GdiPlus::GpRegion*) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipSetEmpty(region)
+    Win32cr::LibCBridge.call C.GdipSetEmpty(region), "gdiplus.dll"
     {% end %}
   end
 
   def gdipCombineRegionRect(region : Win32cr::Graphics::GdiPlus::GpRegion*, rect : Win32cr::Graphics::GdiPlus::RectF*, combineMode : Win32cr::Graphics::GdiPlus::CombineMode) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipCombineRegionRect(region, rect, combineMode)
+    Win32cr::LibCBridge.call C.GdipCombineRegionRect(region, rect, combineMode), "gdiplus.dll"
     {% end %}
   end
 
   def gdipCombineRegionRectI(region : Win32cr::Graphics::GdiPlus::GpRegion*, rect : Win32cr::Graphics::GdiPlus::Rect*, combineMode : Win32cr::Graphics::GdiPlus::CombineMode) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipCombineRegionRectI(region, rect, combineMode)
+    Win32cr::LibCBridge.call C.GdipCombineRegionRectI(region, rect, combineMode), "gdiplus.dll"
     {% end %}
   end
 
   def gdipCombineRegionPath(region : Win32cr::Graphics::GdiPlus::GpRegion*, path : Win32cr::Graphics::GdiPlus::GpPath*, combineMode : Win32cr::Graphics::GdiPlus::CombineMode) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipCombineRegionPath(region, path, combineMode)
+    Win32cr::LibCBridge.call C.GdipCombineRegionPath(region, path, combineMode), "gdiplus.dll"
     {% end %}
   end
 
   def gdipCombineRegionRegion(region : Win32cr::Graphics::GdiPlus::GpRegion*, region2 : Win32cr::Graphics::GdiPlus::GpRegion*, combineMode : Win32cr::Graphics::GdiPlus::CombineMode) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipCombineRegionRegion(region, region2, combineMode)
+    Win32cr::LibCBridge.call C.GdipCombineRegionRegion(region, region2, combineMode), "gdiplus.dll"
     {% end %}
   end
 
   def gdipTranslateRegion(region : Win32cr::Graphics::GdiPlus::GpRegion*, dx : Float32, dy : Float32) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipTranslateRegion(region, dx, dy)
+    Win32cr::LibCBridge.call C.GdipTranslateRegion(region, dx, dy), "gdiplus.dll"
     {% end %}
   end
 
   def gdipTranslateRegionI(region : Win32cr::Graphics::GdiPlus::GpRegion*, dx : Int32, dy : Int32) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipTranslateRegionI(region, dx, dy)
+    Win32cr::LibCBridge.call C.GdipTranslateRegionI(region, dx, dy), "gdiplus.dll"
     {% end %}
   end
 
   def gdipTransformRegion(region : Win32cr::Graphics::GdiPlus::GpRegion*, matrix : Win32cr::Graphics::GdiPlus::Matrix*) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipTransformRegion(region, matrix)
+    Win32cr::LibCBridge.call C.GdipTransformRegion(region, matrix), "gdiplus.dll"
     {% end %}
   end
 
   def gdipGetRegionBounds(region : Win32cr::Graphics::GdiPlus::GpRegion*, graphics : Win32cr::Graphics::GdiPlus::GpGraphics*, rect : Win32cr::Graphics::GdiPlus::RectF*) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipGetRegionBounds(region, graphics, rect)
+    Win32cr::LibCBridge.call C.GdipGetRegionBounds(region, graphics, rect), "gdiplus.dll"
     {% end %}
   end
 
   def gdipGetRegionBoundsI(region : Win32cr::Graphics::GdiPlus::GpRegion*, graphics : Win32cr::Graphics::GdiPlus::GpGraphics*, rect : Win32cr::Graphics::GdiPlus::Rect*) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipGetRegionBoundsI(region, graphics, rect)
+    Win32cr::LibCBridge.call C.GdipGetRegionBoundsI(region, graphics, rect), "gdiplus.dll"
     {% end %}
   end
 
   def gdipGetRegionHRgn(region : Win32cr::Graphics::GdiPlus::GpRegion*, graphics : Win32cr::Graphics::GdiPlus::GpGraphics*, hRgn : Win32cr::Graphics::Gdi::HRGN*) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipGetRegionHRgn(region, graphics, hRgn)
+    Win32cr::LibCBridge.call C.GdipGetRegionHRgn(region, graphics, hRgn), "gdiplus.dll"
     {% end %}
   end
 
   def gdipIsEmptyRegion(region : Win32cr::Graphics::GdiPlus::GpRegion*, graphics : Win32cr::Graphics::GdiPlus::GpGraphics*, result : Win32cr::Foundation::BOOL*) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipIsEmptyRegion(region, graphics, result)
+    Win32cr::LibCBridge.call C.GdipIsEmptyRegion(region, graphics, result), "gdiplus.dll"
     {% end %}
   end
 
   def gdipIsInfiniteRegion(region : Win32cr::Graphics::GdiPlus::GpRegion*, graphics : Win32cr::Graphics::GdiPlus::GpGraphics*, result : Win32cr::Foundation::BOOL*) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipIsInfiniteRegion(region, graphics, result)
+    Win32cr::LibCBridge.call C.GdipIsInfiniteRegion(region, graphics, result), "gdiplus.dll"
     {% end %}
   end
 
   def gdipIsEqualRegion(region : Win32cr::Graphics::GdiPlus::GpRegion*, region2 : Win32cr::Graphics::GdiPlus::GpRegion*, graphics : Win32cr::Graphics::GdiPlus::GpGraphics*, result : Win32cr::Foundation::BOOL*) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipIsEqualRegion(region, region2, graphics, result)
+    Win32cr::LibCBridge.call C.GdipIsEqualRegion(region, region2, graphics, result), "gdiplus.dll"
     {% end %}
   end
 
   def gdipGetRegionDataSize(region : Win32cr::Graphics::GdiPlus::GpRegion*, bufferSize : UInt32*) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipGetRegionDataSize(region, bufferSize)
+    Win32cr::LibCBridge.call C.GdipGetRegionDataSize(region, bufferSize), "gdiplus.dll"
     {% end %}
   end
 
   def gdipGetRegionData(region : Win32cr::Graphics::GdiPlus::GpRegion*, buffer : UInt8*, bufferSize : UInt32, sizeFilled : UInt32*) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipGetRegionData(region, buffer, bufferSize, sizeFilled)
+    Win32cr::LibCBridge.call C.GdipGetRegionData(region, buffer, bufferSize, sizeFilled), "gdiplus.dll"
     {% end %}
   end
 
   def gdipIsVisibleRegionPoint(region : Win32cr::Graphics::GdiPlus::GpRegion*, x : Float32, y : Float32, graphics : Win32cr::Graphics::GdiPlus::GpGraphics*, result : Win32cr::Foundation::BOOL*) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipIsVisibleRegionPoint(region, x, y, graphics, result)
+    Win32cr::LibCBridge.call C.GdipIsVisibleRegionPoint(region, x, y, graphics, result), "gdiplus.dll"
     {% end %}
   end
 
   def gdipIsVisibleRegionPointI(region : Win32cr::Graphics::GdiPlus::GpRegion*, x : Int32, y : Int32, graphics : Win32cr::Graphics::GdiPlus::GpGraphics*, result : Win32cr::Foundation::BOOL*) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipIsVisibleRegionPointI(region, x, y, graphics, result)
+    Win32cr::LibCBridge.call C.GdipIsVisibleRegionPointI(region, x, y, graphics, result), "gdiplus.dll"
     {% end %}
   end
 
   def gdipIsVisibleRegionRect(region : Win32cr::Graphics::GdiPlus::GpRegion*, x : Float32, y : Float32, width : Float32, height : Float32, graphics : Win32cr::Graphics::GdiPlus::GpGraphics*, result : Win32cr::Foundation::BOOL*) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipIsVisibleRegionRect(region, x, y, width, height, graphics, result)
+    Win32cr::LibCBridge.call C.GdipIsVisibleRegionRect(region, x, y, width, height, graphics, result), "gdiplus.dll"
     {% end %}
   end
 
   def gdipIsVisibleRegionRectI(region : Win32cr::Graphics::GdiPlus::GpRegion*, x : Int32, y : Int32, width : Int32, height : Int32, graphics : Win32cr::Graphics::GdiPlus::GpGraphics*, result : Win32cr::Foundation::BOOL*) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipIsVisibleRegionRectI(region, x, y, width, height, graphics, result)
+    Win32cr::LibCBridge.call C.GdipIsVisibleRegionRectI(region, x, y, width, height, graphics, result), "gdiplus.dll"
     {% end %}
   end
 
   def gdipGetRegionScansCount(region : Win32cr::Graphics::GdiPlus::GpRegion*, count : UInt32*, matrix : Win32cr::Graphics::GdiPlus::Matrix*) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipGetRegionScansCount(region, count, matrix)
+    Win32cr::LibCBridge.call C.GdipGetRegionScansCount(region, count, matrix), "gdiplus.dll"
     {% end %}
   end
 
   def gdipGetRegionScans(region : Win32cr::Graphics::GdiPlus::GpRegion*, rects : Win32cr::Graphics::GdiPlus::RectF*, count : Int32*, matrix : Win32cr::Graphics::GdiPlus::Matrix*) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipGetRegionScans(region, rects, count, matrix)
+    Win32cr::LibCBridge.call C.GdipGetRegionScans(region, rects, count, matrix), "gdiplus.dll"
     {% end %}
   end
 
   def gdipGetRegionScansI(region : Win32cr::Graphics::GdiPlus::GpRegion*, rects : Win32cr::Graphics::GdiPlus::Rect*, count : Int32*, matrix : Win32cr::Graphics::GdiPlus::Matrix*) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipGetRegionScansI(region, rects, count, matrix)
+    Win32cr::LibCBridge.call C.GdipGetRegionScansI(region, rects, count, matrix), "gdiplus.dll"
     {% end %}
   end
 
   def gdipCloneBrush(brush : Win32cr::Graphics::GdiPlus::GpBrush*, cloneBrush : Win32cr::Graphics::GdiPlus::GpBrush**) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipCloneBrush(brush, cloneBrush)
+    Win32cr::LibCBridge.call C.GdipCloneBrush(brush, cloneBrush), "gdiplus.dll"
     {% end %}
   end
 
   def gdipDeleteBrush(brush : Win32cr::Graphics::GdiPlus::GpBrush*) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipDeleteBrush(brush)
+    Win32cr::LibCBridge.call C.GdipDeleteBrush(brush), "gdiplus.dll"
     {% end %}
   end
 
   def gdipGetBrushType(brush : Win32cr::Graphics::GdiPlus::GpBrush*, type__ : Win32cr::Graphics::GdiPlus::BrushType*) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipGetBrushType(brush, type__)
+    Win32cr::LibCBridge.call C.GdipGetBrushType(brush, type__), "gdiplus.dll"
     {% end %}
   end
 
   def gdipCreateHatchBrush(hatchstyle : Win32cr::Graphics::GdiPlus::HatchStyle, forecol : UInt32, backcol : UInt32, brush : Win32cr::Graphics::GdiPlus::GpHatch**) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipCreateHatchBrush(hatchstyle, forecol, backcol, brush)
+    Win32cr::LibCBridge.call C.GdipCreateHatchBrush(hatchstyle, forecol, backcol, brush), "gdiplus.dll"
     {% end %}
   end
 
   def gdipGetHatchStyle(brush : Win32cr::Graphics::GdiPlus::GpHatch*, hatchstyle : Win32cr::Graphics::GdiPlus::HatchStyle*) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipGetHatchStyle(brush, hatchstyle)
+    Win32cr::LibCBridge.call C.GdipGetHatchStyle(brush, hatchstyle), "gdiplus.dll"
     {% end %}
   end
 
   def gdipGetHatchForegroundColor(brush : Win32cr::Graphics::GdiPlus::GpHatch*, forecol : UInt32*) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipGetHatchForegroundColor(brush, forecol)
+    Win32cr::LibCBridge.call C.GdipGetHatchForegroundColor(brush, forecol), "gdiplus.dll"
     {% end %}
   end
 
   def gdipGetHatchBackgroundColor(brush : Win32cr::Graphics::GdiPlus::GpHatch*, backcol : UInt32*) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipGetHatchBackgroundColor(brush, backcol)
+    Win32cr::LibCBridge.call C.GdipGetHatchBackgroundColor(brush, backcol), "gdiplus.dll"
     {% end %}
   end
 
   def gdipCreateTexture(image : Win32cr::Graphics::GdiPlus::GpImage*, wrapmode : Win32cr::Graphics::GdiPlus::WrapMode, texture : Win32cr::Graphics::GdiPlus::GpTexture**) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipCreateTexture(image, wrapmode, texture)
+    Win32cr::LibCBridge.call C.GdipCreateTexture(image, wrapmode, texture), "gdiplus.dll"
     {% end %}
   end
 
   def gdipCreateTexture2(image : Win32cr::Graphics::GdiPlus::GpImage*, wrapmode : Win32cr::Graphics::GdiPlus::WrapMode, x : Float32, y : Float32, width : Float32, height : Float32, texture : Win32cr::Graphics::GdiPlus::GpTexture**) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipCreateTexture2(image, wrapmode, x, y, width, height, texture)
+    Win32cr::LibCBridge.call C.GdipCreateTexture2(image, wrapmode, x, y, width, height, texture), "gdiplus.dll"
     {% end %}
   end
 
   def gdipCreateTextureIA(image : Win32cr::Graphics::GdiPlus::GpImage*, imageAttributes : Win32cr::Graphics::GdiPlus::GpImageAttributes*, x : Float32, y : Float32, width : Float32, height : Float32, texture : Win32cr::Graphics::GdiPlus::GpTexture**) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipCreateTextureIA(image, imageAttributes, x, y, width, height, texture)
+    Win32cr::LibCBridge.call C.GdipCreateTextureIA(image, imageAttributes, x, y, width, height, texture), "gdiplus.dll"
     {% end %}
   end
 
   def gdipCreateTexture2I(image : Win32cr::Graphics::GdiPlus::GpImage*, wrapmode : Win32cr::Graphics::GdiPlus::WrapMode, x : Int32, y : Int32, width : Int32, height : Int32, texture : Win32cr::Graphics::GdiPlus::GpTexture**) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipCreateTexture2I(image, wrapmode, x, y, width, height, texture)
+    Win32cr::LibCBridge.call C.GdipCreateTexture2I(image, wrapmode, x, y, width, height, texture), "gdiplus.dll"
     {% end %}
   end
 
   def gdipCreateTextureIAI(image : Win32cr::Graphics::GdiPlus::GpImage*, imageAttributes : Win32cr::Graphics::GdiPlus::GpImageAttributes*, x : Int32, y : Int32, width : Int32, height : Int32, texture : Win32cr::Graphics::GdiPlus::GpTexture**) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipCreateTextureIAI(image, imageAttributes, x, y, width, height, texture)
+    Win32cr::LibCBridge.call C.GdipCreateTextureIAI(image, imageAttributes, x, y, width, height, texture), "gdiplus.dll"
     {% end %}
   end
 
   def gdipGetTextureTransform(brush : Win32cr::Graphics::GdiPlus::GpTexture*, matrix : Win32cr::Graphics::GdiPlus::Matrix*) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipGetTextureTransform(brush, matrix)
+    Win32cr::LibCBridge.call C.GdipGetTextureTransform(brush, matrix), "gdiplus.dll"
     {% end %}
   end
 
   def gdipSetTextureTransform(brush : Win32cr::Graphics::GdiPlus::GpTexture*, matrix : Win32cr::Graphics::GdiPlus::Matrix*) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipSetTextureTransform(brush, matrix)
+    Win32cr::LibCBridge.call C.GdipSetTextureTransform(brush, matrix), "gdiplus.dll"
     {% end %}
   end
 
   def gdipResetTextureTransform(brush : Win32cr::Graphics::GdiPlus::GpTexture*) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipResetTextureTransform(brush)
+    Win32cr::LibCBridge.call C.GdipResetTextureTransform(brush), "gdiplus.dll"
     {% end %}
   end
 
   def gdipMultiplyTextureTransform(brush : Win32cr::Graphics::GdiPlus::GpTexture*, matrix : Win32cr::Graphics::GdiPlus::Matrix*, order : Win32cr::Graphics::GdiPlus::MatrixOrder) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipMultiplyTextureTransform(brush, matrix, order)
+    Win32cr::LibCBridge.call C.GdipMultiplyTextureTransform(brush, matrix, order), "gdiplus.dll"
     {% end %}
   end
 
   def gdipTranslateTextureTransform(brush : Win32cr::Graphics::GdiPlus::GpTexture*, dx : Float32, dy : Float32, order : Win32cr::Graphics::GdiPlus::MatrixOrder) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipTranslateTextureTransform(brush, dx, dy, order)
+    Win32cr::LibCBridge.call C.GdipTranslateTextureTransform(brush, dx, dy, order), "gdiplus.dll"
     {% end %}
   end
 
   def gdipScaleTextureTransform(brush : Win32cr::Graphics::GdiPlus::GpTexture*, sx : Float32, sy : Float32, order : Win32cr::Graphics::GdiPlus::MatrixOrder) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipScaleTextureTransform(brush, sx, sy, order)
+    Win32cr::LibCBridge.call C.GdipScaleTextureTransform(brush, sx, sy, order), "gdiplus.dll"
     {% end %}
   end
 
   def gdipRotateTextureTransform(brush : Win32cr::Graphics::GdiPlus::GpTexture*, angle : Float32, order : Win32cr::Graphics::GdiPlus::MatrixOrder) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipRotateTextureTransform(brush, angle, order)
+    Win32cr::LibCBridge.call C.GdipRotateTextureTransform(brush, angle, order), "gdiplus.dll"
     {% end %}
   end
 
   def gdipSetTextureWrapMode(brush : Win32cr::Graphics::GdiPlus::GpTexture*, wrapmode : Win32cr::Graphics::GdiPlus::WrapMode) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipSetTextureWrapMode(brush, wrapmode)
+    Win32cr::LibCBridge.call C.GdipSetTextureWrapMode(brush, wrapmode), "gdiplus.dll"
     {% end %}
   end
 
   def gdipGetTextureWrapMode(brush : Win32cr::Graphics::GdiPlus::GpTexture*, wrapmode : Win32cr::Graphics::GdiPlus::WrapMode*) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipGetTextureWrapMode(brush, wrapmode)
+    Win32cr::LibCBridge.call C.GdipGetTextureWrapMode(brush, wrapmode), "gdiplus.dll"
     {% end %}
   end
 
   def gdipGetTextureImage(brush : Win32cr::Graphics::GdiPlus::GpTexture*, image : Win32cr::Graphics::GdiPlus::GpImage**) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipGetTextureImage(brush, image)
+    Win32cr::LibCBridge.call C.GdipGetTextureImage(brush, image), "gdiplus.dll"
     {% end %}
   end
 
   def gdipCreateSolidFill(color : UInt32, brush : Win32cr::Graphics::GdiPlus::GpSolidFill**) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipCreateSolidFill(color, brush)
+    Win32cr::LibCBridge.call C.GdipCreateSolidFill(color, brush), "gdiplus.dll"
     {% end %}
   end
 
   def gdipSetSolidFillColor(brush : Win32cr::Graphics::GdiPlus::GpSolidFill*, color : UInt32) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipSetSolidFillColor(brush, color)
+    Win32cr::LibCBridge.call C.GdipSetSolidFillColor(brush, color), "gdiplus.dll"
     {% end %}
   end
 
   def gdipGetSolidFillColor(brush : Win32cr::Graphics::GdiPlus::GpSolidFill*, color : UInt32*) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipGetSolidFillColor(brush, color)
+    Win32cr::LibCBridge.call C.GdipGetSolidFillColor(brush, color), "gdiplus.dll"
     {% end %}
   end
 
   def gdipCreateLineBrush(point1 : Win32cr::Graphics::GdiPlus::PointF*, point2 : Win32cr::Graphics::GdiPlus::PointF*, color1 : UInt32, color2 : UInt32, wrapMode : Win32cr::Graphics::GdiPlus::WrapMode, lineGradient : Win32cr::Graphics::GdiPlus::GpLineGradient**) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipCreateLineBrush(point1, point2, color1, color2, wrapMode, lineGradient)
+    Win32cr::LibCBridge.call C.GdipCreateLineBrush(point1, point2, color1, color2, wrapMode, lineGradient), "gdiplus.dll"
     {% end %}
   end
 
   def gdipCreateLineBrushI(point1 : Win32cr::Graphics::GdiPlus::Point*, point2 : Win32cr::Graphics::GdiPlus::Point*, color1 : UInt32, color2 : UInt32, wrapMode : Win32cr::Graphics::GdiPlus::WrapMode, lineGradient : Win32cr::Graphics::GdiPlus::GpLineGradient**) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipCreateLineBrushI(point1, point2, color1, color2, wrapMode, lineGradient)
+    Win32cr::LibCBridge.call C.GdipCreateLineBrushI(point1, point2, color1, color2, wrapMode, lineGradient), "gdiplus.dll"
     {% end %}
   end
 
   def gdipCreateLineBrushFromRect(rect : Win32cr::Graphics::GdiPlus::RectF*, color1 : UInt32, color2 : UInt32, mode : Win32cr::Graphics::GdiPlus::LinearGradientMode, wrapMode : Win32cr::Graphics::GdiPlus::WrapMode, lineGradient : Win32cr::Graphics::GdiPlus::GpLineGradient**) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipCreateLineBrushFromRect(rect, color1, color2, mode, wrapMode, lineGradient)
+    Win32cr::LibCBridge.call C.GdipCreateLineBrushFromRect(rect, color1, color2, mode, wrapMode, lineGradient), "gdiplus.dll"
     {% end %}
   end
 
   def gdipCreateLineBrushFromRectI(rect : Win32cr::Graphics::GdiPlus::Rect*, color1 : UInt32, color2 : UInt32, mode : Win32cr::Graphics::GdiPlus::LinearGradientMode, wrapMode : Win32cr::Graphics::GdiPlus::WrapMode, lineGradient : Win32cr::Graphics::GdiPlus::GpLineGradient**) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipCreateLineBrushFromRectI(rect, color1, color2, mode, wrapMode, lineGradient)
+    Win32cr::LibCBridge.call C.GdipCreateLineBrushFromRectI(rect, color1, color2, mode, wrapMode, lineGradient), "gdiplus.dll"
     {% end %}
   end
 
   def gdipCreateLineBrushFromRectWithAngle(rect : Win32cr::Graphics::GdiPlus::RectF*, color1 : UInt32, color2 : UInt32, angle : Float32, isAngleScalable : Win32cr::Foundation::BOOL, wrapMode : Win32cr::Graphics::GdiPlus::WrapMode, lineGradient : Win32cr::Graphics::GdiPlus::GpLineGradient**) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipCreateLineBrushFromRectWithAngle(rect, color1, color2, angle, isAngleScalable, wrapMode, lineGradient)
+    Win32cr::LibCBridge.call C.GdipCreateLineBrushFromRectWithAngle(rect, color1, color2, angle, isAngleScalable, wrapMode, lineGradient), "gdiplus.dll"
     {% end %}
   end
 
   def gdipCreateLineBrushFromRectWithAngleI(rect : Win32cr::Graphics::GdiPlus::Rect*, color1 : UInt32, color2 : UInt32, angle : Float32, isAngleScalable : Win32cr::Foundation::BOOL, wrapMode : Win32cr::Graphics::GdiPlus::WrapMode, lineGradient : Win32cr::Graphics::GdiPlus::GpLineGradient**) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipCreateLineBrushFromRectWithAngleI(rect, color1, color2, angle, isAngleScalable, wrapMode, lineGradient)
+    Win32cr::LibCBridge.call C.GdipCreateLineBrushFromRectWithAngleI(rect, color1, color2, angle, isAngleScalable, wrapMode, lineGradient), "gdiplus.dll"
     {% end %}
   end
 
   def gdipSetLineColors(brush : Win32cr::Graphics::GdiPlus::GpLineGradient*, color1 : UInt32, color2 : UInt32) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipSetLineColors(brush, color1, color2)
+    Win32cr::LibCBridge.call C.GdipSetLineColors(brush, color1, color2), "gdiplus.dll"
     {% end %}
   end
 
   def gdipGetLineColors(brush : Win32cr::Graphics::GdiPlus::GpLineGradient*, colors : UInt32*) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipGetLineColors(brush, colors)
+    Win32cr::LibCBridge.call C.GdipGetLineColors(brush, colors), "gdiplus.dll"
     {% end %}
   end
 
   def gdipGetLineRect(brush : Win32cr::Graphics::GdiPlus::GpLineGradient*, rect : Win32cr::Graphics::GdiPlus::RectF*) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipGetLineRect(brush, rect)
+    Win32cr::LibCBridge.call C.GdipGetLineRect(brush, rect), "gdiplus.dll"
     {% end %}
   end
 
   def gdipGetLineRectI(brush : Win32cr::Graphics::GdiPlus::GpLineGradient*, rect : Win32cr::Graphics::GdiPlus::Rect*) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipGetLineRectI(brush, rect)
+    Win32cr::LibCBridge.call C.GdipGetLineRectI(brush, rect), "gdiplus.dll"
     {% end %}
   end
 
   def gdipSetLineGammaCorrection(brush : Win32cr::Graphics::GdiPlus::GpLineGradient*, useGammaCorrection : Win32cr::Foundation::BOOL) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipSetLineGammaCorrection(brush, useGammaCorrection)
+    Win32cr::LibCBridge.call C.GdipSetLineGammaCorrection(brush, useGammaCorrection), "gdiplus.dll"
     {% end %}
   end
 
   def gdipGetLineGammaCorrection(brush : Win32cr::Graphics::GdiPlus::GpLineGradient*, useGammaCorrection : Win32cr::Foundation::BOOL*) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipGetLineGammaCorrection(brush, useGammaCorrection)
+    Win32cr::LibCBridge.call C.GdipGetLineGammaCorrection(brush, useGammaCorrection), "gdiplus.dll"
     {% end %}
   end
 
   def gdipGetLineBlendCount(brush : Win32cr::Graphics::GdiPlus::GpLineGradient*, count : Int32*) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipGetLineBlendCount(brush, count)
+    Win32cr::LibCBridge.call C.GdipGetLineBlendCount(brush, count), "gdiplus.dll"
     {% end %}
   end
 
   def gdipGetLineBlend(brush : Win32cr::Graphics::GdiPlus::GpLineGradient*, blend : Float32*, positions : Float32*, count : Int32) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipGetLineBlend(brush, blend, positions, count)
+    Win32cr::LibCBridge.call C.GdipGetLineBlend(brush, blend, positions, count), "gdiplus.dll"
     {% end %}
   end
 
   def gdipSetLineBlend(brush : Win32cr::Graphics::GdiPlus::GpLineGradient*, blend : Float32*, positions : Float32*, count : Int32) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipSetLineBlend(brush, blend, positions, count)
+    Win32cr::LibCBridge.call C.GdipSetLineBlend(brush, blend, positions, count), "gdiplus.dll"
     {% end %}
   end
 
   def gdipGetLinePresetBlendCount(brush : Win32cr::Graphics::GdiPlus::GpLineGradient*, count : Int32*) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipGetLinePresetBlendCount(brush, count)
+    Win32cr::LibCBridge.call C.GdipGetLinePresetBlendCount(brush, count), "gdiplus.dll"
     {% end %}
   end
 
   def gdipGetLinePresetBlend(brush : Win32cr::Graphics::GdiPlus::GpLineGradient*, blend : UInt32*, positions : Float32*, count : Int32) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipGetLinePresetBlend(brush, blend, positions, count)
+    Win32cr::LibCBridge.call C.GdipGetLinePresetBlend(brush, blend, positions, count), "gdiplus.dll"
     {% end %}
   end
 
   def gdipSetLinePresetBlend(brush : Win32cr::Graphics::GdiPlus::GpLineGradient*, blend : UInt32*, positions : Float32*, count : Int32) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipSetLinePresetBlend(brush, blend, positions, count)
+    Win32cr::LibCBridge.call C.GdipSetLinePresetBlend(brush, blend, positions, count), "gdiplus.dll"
     {% end %}
   end
 
   def gdipSetLineSigmaBlend(brush : Win32cr::Graphics::GdiPlus::GpLineGradient*, focus : Float32, scale : Float32) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipSetLineSigmaBlend(brush, focus, scale)
+    Win32cr::LibCBridge.call C.GdipSetLineSigmaBlend(brush, focus, scale), "gdiplus.dll"
     {% end %}
   end
 
   def gdipSetLineLinearBlend(brush : Win32cr::Graphics::GdiPlus::GpLineGradient*, focus : Float32, scale : Float32) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipSetLineLinearBlend(brush, focus, scale)
+    Win32cr::LibCBridge.call C.GdipSetLineLinearBlend(brush, focus, scale), "gdiplus.dll"
     {% end %}
   end
 
   def gdipSetLineWrapMode(brush : Win32cr::Graphics::GdiPlus::GpLineGradient*, wrapmode : Win32cr::Graphics::GdiPlus::WrapMode) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipSetLineWrapMode(brush, wrapmode)
+    Win32cr::LibCBridge.call C.GdipSetLineWrapMode(brush, wrapmode), "gdiplus.dll"
     {% end %}
   end
 
   def gdipGetLineWrapMode(brush : Win32cr::Graphics::GdiPlus::GpLineGradient*, wrapmode : Win32cr::Graphics::GdiPlus::WrapMode*) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipGetLineWrapMode(brush, wrapmode)
+    Win32cr::LibCBridge.call C.GdipGetLineWrapMode(brush, wrapmode), "gdiplus.dll"
     {% end %}
   end
 
   def gdipGetLineTransform(brush : Win32cr::Graphics::GdiPlus::GpLineGradient*, matrix : Win32cr::Graphics::GdiPlus::Matrix*) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipGetLineTransform(brush, matrix)
+    Win32cr::LibCBridge.call C.GdipGetLineTransform(brush, matrix), "gdiplus.dll"
     {% end %}
   end
 
   def gdipSetLineTransform(brush : Win32cr::Graphics::GdiPlus::GpLineGradient*, matrix : Win32cr::Graphics::GdiPlus::Matrix*) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipSetLineTransform(brush, matrix)
+    Win32cr::LibCBridge.call C.GdipSetLineTransform(brush, matrix), "gdiplus.dll"
     {% end %}
   end
 
   def gdipResetLineTransform(brush : Win32cr::Graphics::GdiPlus::GpLineGradient*) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipResetLineTransform(brush)
+    Win32cr::LibCBridge.call C.GdipResetLineTransform(brush), "gdiplus.dll"
     {% end %}
   end
 
   def gdipMultiplyLineTransform(brush : Win32cr::Graphics::GdiPlus::GpLineGradient*, matrix : Win32cr::Graphics::GdiPlus::Matrix*, order : Win32cr::Graphics::GdiPlus::MatrixOrder) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipMultiplyLineTransform(brush, matrix, order)
+    Win32cr::LibCBridge.call C.GdipMultiplyLineTransform(brush, matrix, order), "gdiplus.dll"
     {% end %}
   end
 
   def gdipTranslateLineTransform(brush : Win32cr::Graphics::GdiPlus::GpLineGradient*, dx : Float32, dy : Float32, order : Win32cr::Graphics::GdiPlus::MatrixOrder) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipTranslateLineTransform(brush, dx, dy, order)
+    Win32cr::LibCBridge.call C.GdipTranslateLineTransform(brush, dx, dy, order), "gdiplus.dll"
     {% end %}
   end
 
   def gdipScaleLineTransform(brush : Win32cr::Graphics::GdiPlus::GpLineGradient*, sx : Float32, sy : Float32, order : Win32cr::Graphics::GdiPlus::MatrixOrder) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipScaleLineTransform(brush, sx, sy, order)
+    Win32cr::LibCBridge.call C.GdipScaleLineTransform(brush, sx, sy, order), "gdiplus.dll"
     {% end %}
   end
 
   def gdipRotateLineTransform(brush : Win32cr::Graphics::GdiPlus::GpLineGradient*, angle : Float32, order : Win32cr::Graphics::GdiPlus::MatrixOrder) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipRotateLineTransform(brush, angle, order)
+    Win32cr::LibCBridge.call C.GdipRotateLineTransform(brush, angle, order), "gdiplus.dll"
     {% end %}
   end
 
   def gdipCreatePathGradient(points : Win32cr::Graphics::GdiPlus::PointF*, count : Int32, wrapMode : Win32cr::Graphics::GdiPlus::WrapMode, polyGradient : Win32cr::Graphics::GdiPlus::GpPathGradient**) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipCreatePathGradient(points, count, wrapMode, polyGradient)
+    Win32cr::LibCBridge.call C.GdipCreatePathGradient(points, count, wrapMode, polyGradient), "gdiplus.dll"
     {% end %}
   end
 
   def gdipCreatePathGradientI(points : Win32cr::Graphics::GdiPlus::Point*, count : Int32, wrapMode : Win32cr::Graphics::GdiPlus::WrapMode, polyGradient : Win32cr::Graphics::GdiPlus::GpPathGradient**) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipCreatePathGradientI(points, count, wrapMode, polyGradient)
+    Win32cr::LibCBridge.call C.GdipCreatePathGradientI(points, count, wrapMode, polyGradient), "gdiplus.dll"
     {% end %}
   end
 
   def gdipCreatePathGradientFromPath(path : Win32cr::Graphics::GdiPlus::GpPath*, polyGradient : Win32cr::Graphics::GdiPlus::GpPathGradient**) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipCreatePathGradientFromPath(path, polyGradient)
+    Win32cr::LibCBridge.call C.GdipCreatePathGradientFromPath(path, polyGradient), "gdiplus.dll"
     {% end %}
   end
 
   def gdipGetPathGradientCenterColor(brush : Win32cr::Graphics::GdiPlus::GpPathGradient*, colors : UInt32*) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipGetPathGradientCenterColor(brush, colors)
+    Win32cr::LibCBridge.call C.GdipGetPathGradientCenterColor(brush, colors), "gdiplus.dll"
     {% end %}
   end
 
   def gdipSetPathGradientCenterColor(brush : Win32cr::Graphics::GdiPlus::GpPathGradient*, colors : UInt32) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipSetPathGradientCenterColor(brush, colors)
+    Win32cr::LibCBridge.call C.GdipSetPathGradientCenterColor(brush, colors), "gdiplus.dll"
     {% end %}
   end
 
   def gdipGetPathGradientSurroundColorsWithCount(brush : Win32cr::Graphics::GdiPlus::GpPathGradient*, color : UInt32*, count : Int32*) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipGetPathGradientSurroundColorsWithCount(brush, color, count)
+    Win32cr::LibCBridge.call C.GdipGetPathGradientSurroundColorsWithCount(brush, color, count), "gdiplus.dll"
     {% end %}
   end
 
   def gdipSetPathGradientSurroundColorsWithCount(brush : Win32cr::Graphics::GdiPlus::GpPathGradient*, color : UInt32*, count : Int32*) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipSetPathGradientSurroundColorsWithCount(brush, color, count)
+    Win32cr::LibCBridge.call C.GdipSetPathGradientSurroundColorsWithCount(brush, color, count), "gdiplus.dll"
     {% end %}
   end
 
   def gdipGetPathGradientPath(brush : Win32cr::Graphics::GdiPlus::GpPathGradient*, path : Win32cr::Graphics::GdiPlus::GpPath*) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipGetPathGradientPath(brush, path)
+    Win32cr::LibCBridge.call C.GdipGetPathGradientPath(brush, path), "gdiplus.dll"
     {% end %}
   end
 
   def gdipSetPathGradientPath(brush : Win32cr::Graphics::GdiPlus::GpPathGradient*, path : Win32cr::Graphics::GdiPlus::GpPath*) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipSetPathGradientPath(brush, path)
+    Win32cr::LibCBridge.call C.GdipSetPathGradientPath(brush, path), "gdiplus.dll"
     {% end %}
   end
 
   def gdipGetPathGradientCenterPoint(brush : Win32cr::Graphics::GdiPlus::GpPathGradient*, points : Win32cr::Graphics::GdiPlus::PointF*) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipGetPathGradientCenterPoint(brush, points)
+    Win32cr::LibCBridge.call C.GdipGetPathGradientCenterPoint(brush, points), "gdiplus.dll"
     {% end %}
   end
 
   def gdipGetPathGradientCenterPointI(brush : Win32cr::Graphics::GdiPlus::GpPathGradient*, points : Win32cr::Graphics::GdiPlus::Point*) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipGetPathGradientCenterPointI(brush, points)
+    Win32cr::LibCBridge.call C.GdipGetPathGradientCenterPointI(brush, points), "gdiplus.dll"
     {% end %}
   end
 
   def gdipSetPathGradientCenterPoint(brush : Win32cr::Graphics::GdiPlus::GpPathGradient*, points : Win32cr::Graphics::GdiPlus::PointF*) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipSetPathGradientCenterPoint(brush, points)
+    Win32cr::LibCBridge.call C.GdipSetPathGradientCenterPoint(brush, points), "gdiplus.dll"
     {% end %}
   end
 
   def gdipSetPathGradientCenterPointI(brush : Win32cr::Graphics::GdiPlus::GpPathGradient*, points : Win32cr::Graphics::GdiPlus::Point*) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipSetPathGradientCenterPointI(brush, points)
+    Win32cr::LibCBridge.call C.GdipSetPathGradientCenterPointI(brush, points), "gdiplus.dll"
     {% end %}
   end
 
   def gdipGetPathGradientRect(brush : Win32cr::Graphics::GdiPlus::GpPathGradient*, rect : Win32cr::Graphics::GdiPlus::RectF*) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipGetPathGradientRect(brush, rect)
+    Win32cr::LibCBridge.call C.GdipGetPathGradientRect(brush, rect), "gdiplus.dll"
     {% end %}
   end
 
   def gdipGetPathGradientRectI(brush : Win32cr::Graphics::GdiPlus::GpPathGradient*, rect : Win32cr::Graphics::GdiPlus::Rect*) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipGetPathGradientRectI(brush, rect)
+    Win32cr::LibCBridge.call C.GdipGetPathGradientRectI(brush, rect), "gdiplus.dll"
     {% end %}
   end
 
   def gdipGetPathGradientPointCount(brush : Win32cr::Graphics::GdiPlus::GpPathGradient*, count : Int32*) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipGetPathGradientPointCount(brush, count)
+    Win32cr::LibCBridge.call C.GdipGetPathGradientPointCount(brush, count), "gdiplus.dll"
     {% end %}
   end
 
   def gdipGetPathGradientSurroundColorCount(brush : Win32cr::Graphics::GdiPlus::GpPathGradient*, count : Int32*) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipGetPathGradientSurroundColorCount(brush, count)
+    Win32cr::LibCBridge.call C.GdipGetPathGradientSurroundColorCount(brush, count), "gdiplus.dll"
     {% end %}
   end
 
   def gdipSetPathGradientGammaCorrection(brush : Win32cr::Graphics::GdiPlus::GpPathGradient*, useGammaCorrection : Win32cr::Foundation::BOOL) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipSetPathGradientGammaCorrection(brush, useGammaCorrection)
+    Win32cr::LibCBridge.call C.GdipSetPathGradientGammaCorrection(brush, useGammaCorrection), "gdiplus.dll"
     {% end %}
   end
 
   def gdipGetPathGradientGammaCorrection(brush : Win32cr::Graphics::GdiPlus::GpPathGradient*, useGammaCorrection : Win32cr::Foundation::BOOL*) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipGetPathGradientGammaCorrection(brush, useGammaCorrection)
+    Win32cr::LibCBridge.call C.GdipGetPathGradientGammaCorrection(brush, useGammaCorrection), "gdiplus.dll"
     {% end %}
   end
 
   def gdipGetPathGradientBlendCount(brush : Win32cr::Graphics::GdiPlus::GpPathGradient*, count : Int32*) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipGetPathGradientBlendCount(brush, count)
+    Win32cr::LibCBridge.call C.GdipGetPathGradientBlendCount(brush, count), "gdiplus.dll"
     {% end %}
   end
 
   def gdipGetPathGradientBlend(brush : Win32cr::Graphics::GdiPlus::GpPathGradient*, blend : Float32*, positions : Float32*, count : Int32) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipGetPathGradientBlend(brush, blend, positions, count)
+    Win32cr::LibCBridge.call C.GdipGetPathGradientBlend(brush, blend, positions, count), "gdiplus.dll"
     {% end %}
   end
 
   def gdipSetPathGradientBlend(brush : Win32cr::Graphics::GdiPlus::GpPathGradient*, blend : Float32*, positions : Float32*, count : Int32) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipSetPathGradientBlend(brush, blend, positions, count)
+    Win32cr::LibCBridge.call C.GdipSetPathGradientBlend(brush, blend, positions, count), "gdiplus.dll"
     {% end %}
   end
 
   def gdipGetPathGradientPresetBlendCount(brush : Win32cr::Graphics::GdiPlus::GpPathGradient*, count : Int32*) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipGetPathGradientPresetBlendCount(brush, count)
+    Win32cr::LibCBridge.call C.GdipGetPathGradientPresetBlendCount(brush, count), "gdiplus.dll"
     {% end %}
   end
 
   def gdipGetPathGradientPresetBlend(brush : Win32cr::Graphics::GdiPlus::GpPathGradient*, blend : UInt32*, positions : Float32*, count : Int32) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipGetPathGradientPresetBlend(brush, blend, positions, count)
+    Win32cr::LibCBridge.call C.GdipGetPathGradientPresetBlend(brush, blend, positions, count), "gdiplus.dll"
     {% end %}
   end
 
   def gdipSetPathGradientPresetBlend(brush : Win32cr::Graphics::GdiPlus::GpPathGradient*, blend : UInt32*, positions : Float32*, count : Int32) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipSetPathGradientPresetBlend(brush, blend, positions, count)
+    Win32cr::LibCBridge.call C.GdipSetPathGradientPresetBlend(brush, blend, positions, count), "gdiplus.dll"
     {% end %}
   end
 
   def gdipSetPathGradientSigmaBlend(brush : Win32cr::Graphics::GdiPlus::GpPathGradient*, focus : Float32, scale : Float32) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipSetPathGradientSigmaBlend(brush, focus, scale)
+    Win32cr::LibCBridge.call C.GdipSetPathGradientSigmaBlend(brush, focus, scale), "gdiplus.dll"
     {% end %}
   end
 
   def gdipSetPathGradientLinearBlend(brush : Win32cr::Graphics::GdiPlus::GpPathGradient*, focus : Float32, scale : Float32) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipSetPathGradientLinearBlend(brush, focus, scale)
+    Win32cr::LibCBridge.call C.GdipSetPathGradientLinearBlend(brush, focus, scale), "gdiplus.dll"
     {% end %}
   end
 
   def gdipGetPathGradientWrapMode(brush : Win32cr::Graphics::GdiPlus::GpPathGradient*, wrapmode : Win32cr::Graphics::GdiPlus::WrapMode*) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipGetPathGradientWrapMode(brush, wrapmode)
+    Win32cr::LibCBridge.call C.GdipGetPathGradientWrapMode(brush, wrapmode), "gdiplus.dll"
     {% end %}
   end
 
   def gdipSetPathGradientWrapMode(brush : Win32cr::Graphics::GdiPlus::GpPathGradient*, wrapmode : Win32cr::Graphics::GdiPlus::WrapMode) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipSetPathGradientWrapMode(brush, wrapmode)
+    Win32cr::LibCBridge.call C.GdipSetPathGradientWrapMode(brush, wrapmode), "gdiplus.dll"
     {% end %}
   end
 
   def gdipGetPathGradientTransform(brush : Win32cr::Graphics::GdiPlus::GpPathGradient*, matrix : Win32cr::Graphics::GdiPlus::Matrix*) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipGetPathGradientTransform(brush, matrix)
+    Win32cr::LibCBridge.call C.GdipGetPathGradientTransform(brush, matrix), "gdiplus.dll"
     {% end %}
   end
 
   def gdipSetPathGradientTransform(brush : Win32cr::Graphics::GdiPlus::GpPathGradient*, matrix : Win32cr::Graphics::GdiPlus::Matrix*) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipSetPathGradientTransform(brush, matrix)
+    Win32cr::LibCBridge.call C.GdipSetPathGradientTransform(brush, matrix), "gdiplus.dll"
     {% end %}
   end
 
   def gdipResetPathGradientTransform(brush : Win32cr::Graphics::GdiPlus::GpPathGradient*) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipResetPathGradientTransform(brush)
+    Win32cr::LibCBridge.call C.GdipResetPathGradientTransform(brush), "gdiplus.dll"
     {% end %}
   end
 
   def gdipMultiplyPathGradientTransform(brush : Win32cr::Graphics::GdiPlus::GpPathGradient*, matrix : Win32cr::Graphics::GdiPlus::Matrix*, order : Win32cr::Graphics::GdiPlus::MatrixOrder) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipMultiplyPathGradientTransform(brush, matrix, order)
+    Win32cr::LibCBridge.call C.GdipMultiplyPathGradientTransform(brush, matrix, order), "gdiplus.dll"
     {% end %}
   end
 
   def gdipTranslatePathGradientTransform(brush : Win32cr::Graphics::GdiPlus::GpPathGradient*, dx : Float32, dy : Float32, order : Win32cr::Graphics::GdiPlus::MatrixOrder) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipTranslatePathGradientTransform(brush, dx, dy, order)
+    Win32cr::LibCBridge.call C.GdipTranslatePathGradientTransform(brush, dx, dy, order), "gdiplus.dll"
     {% end %}
   end
 
   def gdipScalePathGradientTransform(brush : Win32cr::Graphics::GdiPlus::GpPathGradient*, sx : Float32, sy : Float32, order : Win32cr::Graphics::GdiPlus::MatrixOrder) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipScalePathGradientTransform(brush, sx, sy, order)
+    Win32cr::LibCBridge.call C.GdipScalePathGradientTransform(brush, sx, sy, order), "gdiplus.dll"
     {% end %}
   end
 
   def gdipRotatePathGradientTransform(brush : Win32cr::Graphics::GdiPlus::GpPathGradient*, angle : Float32, order : Win32cr::Graphics::GdiPlus::MatrixOrder) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipRotatePathGradientTransform(brush, angle, order)
+    Win32cr::LibCBridge.call C.GdipRotatePathGradientTransform(brush, angle, order), "gdiplus.dll"
     {% end %}
   end
 
   def gdipGetPathGradientFocusScales(brush : Win32cr::Graphics::GdiPlus::GpPathGradient*, xScale : Float32*, yScale : Float32*) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipGetPathGradientFocusScales(brush, xScale, yScale)
+    Win32cr::LibCBridge.call C.GdipGetPathGradientFocusScales(brush, xScale, yScale), "gdiplus.dll"
     {% end %}
   end
 
   def gdipSetPathGradientFocusScales(brush : Win32cr::Graphics::GdiPlus::GpPathGradient*, xScale : Float32, yScale : Float32) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipSetPathGradientFocusScales(brush, xScale, yScale)
+    Win32cr::LibCBridge.call C.GdipSetPathGradientFocusScales(brush, xScale, yScale), "gdiplus.dll"
     {% end %}
   end
 
   def gdipCreatePen1(color : UInt32, width : Float32, unit : Win32cr::Graphics::GdiPlus::Unit, pen : Win32cr::Graphics::GdiPlus::GpPen**) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipCreatePen1(color, width, unit, pen)
+    Win32cr::LibCBridge.call C.GdipCreatePen1(color, width, unit, pen), "gdiplus.dll"
     {% end %}
   end
 
   def gdipCreatePen2(brush : Win32cr::Graphics::GdiPlus::GpBrush*, width : Float32, unit : Win32cr::Graphics::GdiPlus::Unit, pen : Win32cr::Graphics::GdiPlus::GpPen**) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipCreatePen2(brush, width, unit, pen)
+    Win32cr::LibCBridge.call C.GdipCreatePen2(brush, width, unit, pen), "gdiplus.dll"
     {% end %}
   end
 
   def gdipClonePen(pen : Win32cr::Graphics::GdiPlus::GpPen*, clonepen : Win32cr::Graphics::GdiPlus::GpPen**) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipClonePen(pen, clonepen)
+    Win32cr::LibCBridge.call C.GdipClonePen(pen, clonepen), "gdiplus.dll"
     {% end %}
   end
 
   def gdipDeletePen(pen : Win32cr::Graphics::GdiPlus::GpPen*) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipDeletePen(pen)
+    Win32cr::LibCBridge.call C.GdipDeletePen(pen), "gdiplus.dll"
     {% end %}
   end
 
   def gdipSetPenWidth(pen : Win32cr::Graphics::GdiPlus::GpPen*, width : Float32) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipSetPenWidth(pen, width)
+    Win32cr::LibCBridge.call C.GdipSetPenWidth(pen, width), "gdiplus.dll"
     {% end %}
   end
 
   def gdipGetPenWidth(pen : Win32cr::Graphics::GdiPlus::GpPen*, width : Float32*) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipGetPenWidth(pen, width)
+    Win32cr::LibCBridge.call C.GdipGetPenWidth(pen, width), "gdiplus.dll"
     {% end %}
   end
 
   def gdipSetPenUnit(pen : Win32cr::Graphics::GdiPlus::GpPen*, unit : Win32cr::Graphics::GdiPlus::Unit) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipSetPenUnit(pen, unit)
+    Win32cr::LibCBridge.call C.GdipSetPenUnit(pen, unit), "gdiplus.dll"
     {% end %}
   end
 
   def gdipGetPenUnit(pen : Win32cr::Graphics::GdiPlus::GpPen*, unit : Win32cr::Graphics::GdiPlus::Unit*) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipGetPenUnit(pen, unit)
+    Win32cr::LibCBridge.call C.GdipGetPenUnit(pen, unit), "gdiplus.dll"
     {% end %}
   end
 
   def gdipSetPenLineCap197819(pen : Win32cr::Graphics::GdiPlus::GpPen*, startCap : Win32cr::Graphics::GdiPlus::LineCap, endCap : Win32cr::Graphics::GdiPlus::LineCap, dashCap : Win32cr::Graphics::GdiPlus::DashCap) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipSetPenLineCap197819(pen, startCap, endCap, dashCap)
+    Win32cr::LibCBridge.call C.GdipSetPenLineCap197819(pen, startCap, endCap, dashCap), "gdiplus.dll"
     {% end %}
   end
 
   def gdipSetPenStartCap(pen : Win32cr::Graphics::GdiPlus::GpPen*, startCap : Win32cr::Graphics::GdiPlus::LineCap) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipSetPenStartCap(pen, startCap)
+    Win32cr::LibCBridge.call C.GdipSetPenStartCap(pen, startCap), "gdiplus.dll"
     {% end %}
   end
 
   def gdipSetPenEndCap(pen : Win32cr::Graphics::GdiPlus::GpPen*, endCap : Win32cr::Graphics::GdiPlus::LineCap) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipSetPenEndCap(pen, endCap)
+    Win32cr::LibCBridge.call C.GdipSetPenEndCap(pen, endCap), "gdiplus.dll"
     {% end %}
   end
 
   def gdipSetPenDashCap197819(pen : Win32cr::Graphics::GdiPlus::GpPen*, dashCap : Win32cr::Graphics::GdiPlus::DashCap) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipSetPenDashCap197819(pen, dashCap)
+    Win32cr::LibCBridge.call C.GdipSetPenDashCap197819(pen, dashCap), "gdiplus.dll"
     {% end %}
   end
 
   def gdipGetPenStartCap(pen : Win32cr::Graphics::GdiPlus::GpPen*, startCap : Win32cr::Graphics::GdiPlus::LineCap*) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipGetPenStartCap(pen, startCap)
+    Win32cr::LibCBridge.call C.GdipGetPenStartCap(pen, startCap), "gdiplus.dll"
     {% end %}
   end
 
   def gdipGetPenEndCap(pen : Win32cr::Graphics::GdiPlus::GpPen*, endCap : Win32cr::Graphics::GdiPlus::LineCap*) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipGetPenEndCap(pen, endCap)
+    Win32cr::LibCBridge.call C.GdipGetPenEndCap(pen, endCap), "gdiplus.dll"
     {% end %}
   end
 
   def gdipGetPenDashCap197819(pen : Win32cr::Graphics::GdiPlus::GpPen*, dashCap : Win32cr::Graphics::GdiPlus::DashCap*) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipGetPenDashCap197819(pen, dashCap)
+    Win32cr::LibCBridge.call C.GdipGetPenDashCap197819(pen, dashCap), "gdiplus.dll"
     {% end %}
   end
 
   def gdipSetPenLineJoin(pen : Win32cr::Graphics::GdiPlus::GpPen*, lineJoin : Win32cr::Graphics::GdiPlus::LineJoin) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipSetPenLineJoin(pen, lineJoin)
+    Win32cr::LibCBridge.call C.GdipSetPenLineJoin(pen, lineJoin), "gdiplus.dll"
     {% end %}
   end
 
   def gdipGetPenLineJoin(pen : Win32cr::Graphics::GdiPlus::GpPen*, lineJoin : Win32cr::Graphics::GdiPlus::LineJoin*) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipGetPenLineJoin(pen, lineJoin)
+    Win32cr::LibCBridge.call C.GdipGetPenLineJoin(pen, lineJoin), "gdiplus.dll"
     {% end %}
   end
 
   def gdipSetPenCustomStartCap(pen : Win32cr::Graphics::GdiPlus::GpPen*, customCap : Win32cr::Graphics::GdiPlus::GpCustomLineCap*) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipSetPenCustomStartCap(pen, customCap)
+    Win32cr::LibCBridge.call C.GdipSetPenCustomStartCap(pen, customCap), "gdiplus.dll"
     {% end %}
   end
 
   def gdipGetPenCustomStartCap(pen : Win32cr::Graphics::GdiPlus::GpPen*, customCap : Win32cr::Graphics::GdiPlus::GpCustomLineCap**) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipGetPenCustomStartCap(pen, customCap)
+    Win32cr::LibCBridge.call C.GdipGetPenCustomStartCap(pen, customCap), "gdiplus.dll"
     {% end %}
   end
 
   def gdipSetPenCustomEndCap(pen : Win32cr::Graphics::GdiPlus::GpPen*, customCap : Win32cr::Graphics::GdiPlus::GpCustomLineCap*) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipSetPenCustomEndCap(pen, customCap)
+    Win32cr::LibCBridge.call C.GdipSetPenCustomEndCap(pen, customCap), "gdiplus.dll"
     {% end %}
   end
 
   def gdipGetPenCustomEndCap(pen : Win32cr::Graphics::GdiPlus::GpPen*, customCap : Win32cr::Graphics::GdiPlus::GpCustomLineCap**) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipGetPenCustomEndCap(pen, customCap)
+    Win32cr::LibCBridge.call C.GdipGetPenCustomEndCap(pen, customCap), "gdiplus.dll"
     {% end %}
   end
 
   def gdipSetPenMiterLimit(pen : Win32cr::Graphics::GdiPlus::GpPen*, miterLimit : Float32) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipSetPenMiterLimit(pen, miterLimit)
+    Win32cr::LibCBridge.call C.GdipSetPenMiterLimit(pen, miterLimit), "gdiplus.dll"
     {% end %}
   end
 
   def gdipGetPenMiterLimit(pen : Win32cr::Graphics::GdiPlus::GpPen*, miterLimit : Float32*) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipGetPenMiterLimit(pen, miterLimit)
+    Win32cr::LibCBridge.call C.GdipGetPenMiterLimit(pen, miterLimit), "gdiplus.dll"
     {% end %}
   end
 
   def gdipSetPenMode(pen : Win32cr::Graphics::GdiPlus::GpPen*, penMode : Win32cr::Graphics::GdiPlus::PenAlignment) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipSetPenMode(pen, penMode)
+    Win32cr::LibCBridge.call C.GdipSetPenMode(pen, penMode), "gdiplus.dll"
     {% end %}
   end
 
   def gdipGetPenMode(pen : Win32cr::Graphics::GdiPlus::GpPen*, penMode : Win32cr::Graphics::GdiPlus::PenAlignment*) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipGetPenMode(pen, penMode)
+    Win32cr::LibCBridge.call C.GdipGetPenMode(pen, penMode), "gdiplus.dll"
     {% end %}
   end
 
   def gdipSetPenTransform(pen : Win32cr::Graphics::GdiPlus::GpPen*, matrix : Win32cr::Graphics::GdiPlus::Matrix*) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipSetPenTransform(pen, matrix)
+    Win32cr::LibCBridge.call C.GdipSetPenTransform(pen, matrix), "gdiplus.dll"
     {% end %}
   end
 
   def gdipGetPenTransform(pen : Win32cr::Graphics::GdiPlus::GpPen*, matrix : Win32cr::Graphics::GdiPlus::Matrix*) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipGetPenTransform(pen, matrix)
+    Win32cr::LibCBridge.call C.GdipGetPenTransform(pen, matrix), "gdiplus.dll"
     {% end %}
   end
 
   def gdipResetPenTransform(pen : Win32cr::Graphics::GdiPlus::GpPen*) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipResetPenTransform(pen)
+    Win32cr::LibCBridge.call C.GdipResetPenTransform(pen), "gdiplus.dll"
     {% end %}
   end
 
   def gdipMultiplyPenTransform(pen : Win32cr::Graphics::GdiPlus::GpPen*, matrix : Win32cr::Graphics::GdiPlus::Matrix*, order : Win32cr::Graphics::GdiPlus::MatrixOrder) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipMultiplyPenTransform(pen, matrix, order)
+    Win32cr::LibCBridge.call C.GdipMultiplyPenTransform(pen, matrix, order), "gdiplus.dll"
     {% end %}
   end
 
   def gdipTranslatePenTransform(pen : Win32cr::Graphics::GdiPlus::GpPen*, dx : Float32, dy : Float32, order : Win32cr::Graphics::GdiPlus::MatrixOrder) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipTranslatePenTransform(pen, dx, dy, order)
+    Win32cr::LibCBridge.call C.GdipTranslatePenTransform(pen, dx, dy, order), "gdiplus.dll"
     {% end %}
   end
 
   def gdipScalePenTransform(pen : Win32cr::Graphics::GdiPlus::GpPen*, sx : Float32, sy : Float32, order : Win32cr::Graphics::GdiPlus::MatrixOrder) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipScalePenTransform(pen, sx, sy, order)
+    Win32cr::LibCBridge.call C.GdipScalePenTransform(pen, sx, sy, order), "gdiplus.dll"
     {% end %}
   end
 
   def gdipRotatePenTransform(pen : Win32cr::Graphics::GdiPlus::GpPen*, angle : Float32, order : Win32cr::Graphics::GdiPlus::MatrixOrder) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipRotatePenTransform(pen, angle, order)
+    Win32cr::LibCBridge.call C.GdipRotatePenTransform(pen, angle, order), "gdiplus.dll"
     {% end %}
   end
 
   def gdipSetPenColor(pen : Win32cr::Graphics::GdiPlus::GpPen*, argb : UInt32) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipSetPenColor(pen, argb)
+    Win32cr::LibCBridge.call C.GdipSetPenColor(pen, argb), "gdiplus.dll"
     {% end %}
   end
 
   def gdipGetPenColor(pen : Win32cr::Graphics::GdiPlus::GpPen*, argb : UInt32*) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipGetPenColor(pen, argb)
+    Win32cr::LibCBridge.call C.GdipGetPenColor(pen, argb), "gdiplus.dll"
     {% end %}
   end
 
   def gdipSetPenBrushFill(pen : Win32cr::Graphics::GdiPlus::GpPen*, brush : Win32cr::Graphics::GdiPlus::GpBrush*) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipSetPenBrushFill(pen, brush)
+    Win32cr::LibCBridge.call C.GdipSetPenBrushFill(pen, brush), "gdiplus.dll"
     {% end %}
   end
 
   def gdipGetPenBrushFill(pen : Win32cr::Graphics::GdiPlus::GpPen*, brush : Win32cr::Graphics::GdiPlus::GpBrush**) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipGetPenBrushFill(pen, brush)
+    Win32cr::LibCBridge.call C.GdipGetPenBrushFill(pen, brush), "gdiplus.dll"
     {% end %}
   end
 
   def gdipGetPenFillType(pen : Win32cr::Graphics::GdiPlus::GpPen*, type__ : Win32cr::Graphics::GdiPlus::PenType*) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipGetPenFillType(pen, type__)
+    Win32cr::LibCBridge.call C.GdipGetPenFillType(pen, type__), "gdiplus.dll"
     {% end %}
   end
 
   def gdipGetPenDashStyle(pen : Win32cr::Graphics::GdiPlus::GpPen*, dashstyle : Win32cr::Graphics::GdiPlus::DashStyle*) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipGetPenDashStyle(pen, dashstyle)
+    Win32cr::LibCBridge.call C.GdipGetPenDashStyle(pen, dashstyle), "gdiplus.dll"
     {% end %}
   end
 
   def gdipSetPenDashStyle(pen : Win32cr::Graphics::GdiPlus::GpPen*, dashstyle : Win32cr::Graphics::GdiPlus::DashStyle) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipSetPenDashStyle(pen, dashstyle)
+    Win32cr::LibCBridge.call C.GdipSetPenDashStyle(pen, dashstyle), "gdiplus.dll"
     {% end %}
   end
 
   def gdipGetPenDashOffset(pen : Win32cr::Graphics::GdiPlus::GpPen*, offset : Float32*) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipGetPenDashOffset(pen, offset)
+    Win32cr::LibCBridge.call C.GdipGetPenDashOffset(pen, offset), "gdiplus.dll"
     {% end %}
   end
 
   def gdipSetPenDashOffset(pen : Win32cr::Graphics::GdiPlus::GpPen*, offset : Float32) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipSetPenDashOffset(pen, offset)
+    Win32cr::LibCBridge.call C.GdipSetPenDashOffset(pen, offset), "gdiplus.dll"
     {% end %}
   end
 
   def gdipGetPenDashCount(pen : Win32cr::Graphics::GdiPlus::GpPen*, count : Int32*) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipGetPenDashCount(pen, count)
+    Win32cr::LibCBridge.call C.GdipGetPenDashCount(pen, count), "gdiplus.dll"
     {% end %}
   end
 
   def gdipSetPenDashArray(pen : Win32cr::Graphics::GdiPlus::GpPen*, dash : Float32*, count : Int32) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipSetPenDashArray(pen, dash, count)
+    Win32cr::LibCBridge.call C.GdipSetPenDashArray(pen, dash, count), "gdiplus.dll"
     {% end %}
   end
 
   def gdipGetPenDashArray(pen : Win32cr::Graphics::GdiPlus::GpPen*, dash : Float32*, count : Int32) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipGetPenDashArray(pen, dash, count)
+    Win32cr::LibCBridge.call C.GdipGetPenDashArray(pen, dash, count), "gdiplus.dll"
     {% end %}
   end
 
   def gdipGetPenCompoundCount(pen : Win32cr::Graphics::GdiPlus::GpPen*, count : Int32*) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipGetPenCompoundCount(pen, count)
+    Win32cr::LibCBridge.call C.GdipGetPenCompoundCount(pen, count), "gdiplus.dll"
     {% end %}
   end
 
   def gdipSetPenCompoundArray(pen : Win32cr::Graphics::GdiPlus::GpPen*, dash : Float32*, count : Int32) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipSetPenCompoundArray(pen, dash, count)
+    Win32cr::LibCBridge.call C.GdipSetPenCompoundArray(pen, dash, count), "gdiplus.dll"
     {% end %}
   end
 
   def gdipGetPenCompoundArray(pen : Win32cr::Graphics::GdiPlus::GpPen*, dash : Float32*, count : Int32) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipGetPenCompoundArray(pen, dash, count)
+    Win32cr::LibCBridge.call C.GdipGetPenCompoundArray(pen, dash, count), "gdiplus.dll"
     {% end %}
   end
 
   def gdipCreateCustomLineCap(fillPath : Win32cr::Graphics::GdiPlus::GpPath*, strokePath : Win32cr::Graphics::GdiPlus::GpPath*, baseCap : Win32cr::Graphics::GdiPlus::LineCap, baseInset : Float32, customCap : Win32cr::Graphics::GdiPlus::GpCustomLineCap**) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipCreateCustomLineCap(fillPath, strokePath, baseCap, baseInset, customCap)
+    Win32cr::LibCBridge.call C.GdipCreateCustomLineCap(fillPath, strokePath, baseCap, baseInset, customCap), "gdiplus.dll"
     {% end %}
   end
 
   def gdipDeleteCustomLineCap(customCap : Win32cr::Graphics::GdiPlus::GpCustomLineCap*) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipDeleteCustomLineCap(customCap)
+    Win32cr::LibCBridge.call C.GdipDeleteCustomLineCap(customCap), "gdiplus.dll"
     {% end %}
   end
 
   def gdipCloneCustomLineCap(customCap : Win32cr::Graphics::GdiPlus::GpCustomLineCap*, clonedCap : Win32cr::Graphics::GdiPlus::GpCustomLineCap**) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipCloneCustomLineCap(customCap, clonedCap)
+    Win32cr::LibCBridge.call C.GdipCloneCustomLineCap(customCap, clonedCap), "gdiplus.dll"
     {% end %}
   end
 
   def gdipGetCustomLineCapType(customCap : Win32cr::Graphics::GdiPlus::GpCustomLineCap*, capType : Win32cr::Graphics::GdiPlus::CustomLineCapType*) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipGetCustomLineCapType(customCap, capType)
+    Win32cr::LibCBridge.call C.GdipGetCustomLineCapType(customCap, capType), "gdiplus.dll"
     {% end %}
   end
 
   def gdipSetCustomLineCapStrokeCaps(customCap : Win32cr::Graphics::GdiPlus::GpCustomLineCap*, startCap : Win32cr::Graphics::GdiPlus::LineCap, endCap : Win32cr::Graphics::GdiPlus::LineCap) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipSetCustomLineCapStrokeCaps(customCap, startCap, endCap)
+    Win32cr::LibCBridge.call C.GdipSetCustomLineCapStrokeCaps(customCap, startCap, endCap), "gdiplus.dll"
     {% end %}
   end
 
   def gdipGetCustomLineCapStrokeCaps(customCap : Win32cr::Graphics::GdiPlus::GpCustomLineCap*, startCap : Win32cr::Graphics::GdiPlus::LineCap*, endCap : Win32cr::Graphics::GdiPlus::LineCap*) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipGetCustomLineCapStrokeCaps(customCap, startCap, endCap)
+    Win32cr::LibCBridge.call C.GdipGetCustomLineCapStrokeCaps(customCap, startCap, endCap), "gdiplus.dll"
     {% end %}
   end
 
   def gdipSetCustomLineCapStrokeJoin(customCap : Win32cr::Graphics::GdiPlus::GpCustomLineCap*, lineJoin : Win32cr::Graphics::GdiPlus::LineJoin) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipSetCustomLineCapStrokeJoin(customCap, lineJoin)
+    Win32cr::LibCBridge.call C.GdipSetCustomLineCapStrokeJoin(customCap, lineJoin), "gdiplus.dll"
     {% end %}
   end
 
   def gdipGetCustomLineCapStrokeJoin(customCap : Win32cr::Graphics::GdiPlus::GpCustomLineCap*, lineJoin : Win32cr::Graphics::GdiPlus::LineJoin*) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipGetCustomLineCapStrokeJoin(customCap, lineJoin)
+    Win32cr::LibCBridge.call C.GdipGetCustomLineCapStrokeJoin(customCap, lineJoin), "gdiplus.dll"
     {% end %}
   end
 
   def gdipSetCustomLineCapBaseCap(customCap : Win32cr::Graphics::GdiPlus::GpCustomLineCap*, baseCap : Win32cr::Graphics::GdiPlus::LineCap) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipSetCustomLineCapBaseCap(customCap, baseCap)
+    Win32cr::LibCBridge.call C.GdipSetCustomLineCapBaseCap(customCap, baseCap), "gdiplus.dll"
     {% end %}
   end
 
   def gdipGetCustomLineCapBaseCap(customCap : Win32cr::Graphics::GdiPlus::GpCustomLineCap*, baseCap : Win32cr::Graphics::GdiPlus::LineCap*) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipGetCustomLineCapBaseCap(customCap, baseCap)
+    Win32cr::LibCBridge.call C.GdipGetCustomLineCapBaseCap(customCap, baseCap), "gdiplus.dll"
     {% end %}
   end
 
   def gdipSetCustomLineCapBaseInset(customCap : Win32cr::Graphics::GdiPlus::GpCustomLineCap*, inset : Float32) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipSetCustomLineCapBaseInset(customCap, inset)
+    Win32cr::LibCBridge.call C.GdipSetCustomLineCapBaseInset(customCap, inset), "gdiplus.dll"
     {% end %}
   end
 
   def gdipGetCustomLineCapBaseInset(customCap : Win32cr::Graphics::GdiPlus::GpCustomLineCap*, inset : Float32*) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipGetCustomLineCapBaseInset(customCap, inset)
+    Win32cr::LibCBridge.call C.GdipGetCustomLineCapBaseInset(customCap, inset), "gdiplus.dll"
     {% end %}
   end
 
   def gdipSetCustomLineCapWidthScale(customCap : Win32cr::Graphics::GdiPlus::GpCustomLineCap*, widthScale : Float32) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipSetCustomLineCapWidthScale(customCap, widthScale)
+    Win32cr::LibCBridge.call C.GdipSetCustomLineCapWidthScale(customCap, widthScale), "gdiplus.dll"
     {% end %}
   end
 
   def gdipGetCustomLineCapWidthScale(customCap : Win32cr::Graphics::GdiPlus::GpCustomLineCap*, widthScale : Float32*) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipGetCustomLineCapWidthScale(customCap, widthScale)
+    Win32cr::LibCBridge.call C.GdipGetCustomLineCapWidthScale(customCap, widthScale), "gdiplus.dll"
     {% end %}
   end
 
   def gdipCreateAdjustableArrowCap(height : Float32, width : Float32, isFilled : Win32cr::Foundation::BOOL, cap : Win32cr::Graphics::GdiPlus::GpAdjustableArrowCap**) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipCreateAdjustableArrowCap(height, width, isFilled, cap)
+    Win32cr::LibCBridge.call C.GdipCreateAdjustableArrowCap(height, width, isFilled, cap), "gdiplus.dll"
     {% end %}
   end
 
   def gdipSetAdjustableArrowCapHeight(cap : Win32cr::Graphics::GdiPlus::GpAdjustableArrowCap*, height : Float32) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipSetAdjustableArrowCapHeight(cap, height)
+    Win32cr::LibCBridge.call C.GdipSetAdjustableArrowCapHeight(cap, height), "gdiplus.dll"
     {% end %}
   end
 
   def gdipGetAdjustableArrowCapHeight(cap : Win32cr::Graphics::GdiPlus::GpAdjustableArrowCap*, height : Float32*) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipGetAdjustableArrowCapHeight(cap, height)
+    Win32cr::LibCBridge.call C.GdipGetAdjustableArrowCapHeight(cap, height), "gdiplus.dll"
     {% end %}
   end
 
   def gdipSetAdjustableArrowCapWidth(cap : Win32cr::Graphics::GdiPlus::GpAdjustableArrowCap*, width : Float32) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipSetAdjustableArrowCapWidth(cap, width)
+    Win32cr::LibCBridge.call C.GdipSetAdjustableArrowCapWidth(cap, width), "gdiplus.dll"
     {% end %}
   end
 
   def gdipGetAdjustableArrowCapWidth(cap : Win32cr::Graphics::GdiPlus::GpAdjustableArrowCap*, width : Float32*) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipGetAdjustableArrowCapWidth(cap, width)
+    Win32cr::LibCBridge.call C.GdipGetAdjustableArrowCapWidth(cap, width), "gdiplus.dll"
     {% end %}
   end
 
   def gdipSetAdjustableArrowCapMiddleInset(cap : Win32cr::Graphics::GdiPlus::GpAdjustableArrowCap*, middleInset : Float32) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipSetAdjustableArrowCapMiddleInset(cap, middleInset)
+    Win32cr::LibCBridge.call C.GdipSetAdjustableArrowCapMiddleInset(cap, middleInset), "gdiplus.dll"
     {% end %}
   end
 
   def gdipGetAdjustableArrowCapMiddleInset(cap : Win32cr::Graphics::GdiPlus::GpAdjustableArrowCap*, middleInset : Float32*) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipGetAdjustableArrowCapMiddleInset(cap, middleInset)
+    Win32cr::LibCBridge.call C.GdipGetAdjustableArrowCapMiddleInset(cap, middleInset), "gdiplus.dll"
     {% end %}
   end
 
   def gdipSetAdjustableArrowCapFillState(cap : Win32cr::Graphics::GdiPlus::GpAdjustableArrowCap*, fillState : Win32cr::Foundation::BOOL) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipSetAdjustableArrowCapFillState(cap, fillState)
+    Win32cr::LibCBridge.call C.GdipSetAdjustableArrowCapFillState(cap, fillState), "gdiplus.dll"
     {% end %}
   end
 
   def gdipGetAdjustableArrowCapFillState(cap : Win32cr::Graphics::GdiPlus::GpAdjustableArrowCap*, fillState : Win32cr::Foundation::BOOL*) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipGetAdjustableArrowCapFillState(cap, fillState)
+    Win32cr::LibCBridge.call C.GdipGetAdjustableArrowCapFillState(cap, fillState), "gdiplus.dll"
     {% end %}
   end
 
   def gdipLoadImageFromStream(stream : Void*, image : Win32cr::Graphics::GdiPlus::GpImage**) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipLoadImageFromStream(stream, image)
+    Win32cr::LibCBridge.call C.GdipLoadImageFromStream(stream, image), "gdiplus.dll"
     {% end %}
   end
 
   def gdipLoadImageFromFile(filename : Win32cr::Foundation::PWSTR, image : Win32cr::Graphics::GdiPlus::GpImage**) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipLoadImageFromFile(filename, image)
+    Win32cr::LibCBridge.call C.GdipLoadImageFromFile(filename, image), "gdiplus.dll"
     {% end %}
   end
 
   def gdipLoadImageFromStreamICM(stream : Void*, image : Win32cr::Graphics::GdiPlus::GpImage**) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipLoadImageFromStreamICM(stream, image)
+    Win32cr::LibCBridge.call C.GdipLoadImageFromStreamICM(stream, image), "gdiplus.dll"
     {% end %}
   end
 
   def gdipLoadImageFromFileICM(filename : Win32cr::Foundation::PWSTR, image : Win32cr::Graphics::GdiPlus::GpImage**) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipLoadImageFromFileICM(filename, image)
+    Win32cr::LibCBridge.call C.GdipLoadImageFromFileICM(filename, image), "gdiplus.dll"
     {% end %}
   end
 
   def gdipCloneImage(image : Win32cr::Graphics::GdiPlus::GpImage*, cloneImage : Win32cr::Graphics::GdiPlus::GpImage**) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipCloneImage(image, cloneImage)
+    Win32cr::LibCBridge.call C.GdipCloneImage(image, cloneImage), "gdiplus.dll"
     {% end %}
   end
 
   def gdipDisposeImage(image : Win32cr::Graphics::GdiPlus::GpImage*) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipDisposeImage(image)
+    Win32cr::LibCBridge.call C.GdipDisposeImage(image), "gdiplus.dll"
     {% end %}
   end
 
   def gdipSaveImageToFile(image : Win32cr::Graphics::GdiPlus::GpImage*, filename : Win32cr::Foundation::PWSTR, clsidEncoder : LibC::GUID*, encoderParams : Win32cr::Graphics::GdiPlus::EncoderParameters*) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipSaveImageToFile(image, filename, clsidEncoder, encoderParams)
+    Win32cr::LibCBridge.call C.GdipSaveImageToFile(image, filename, clsidEncoder, encoderParams), "gdiplus.dll"
     {% end %}
   end
 
   def gdipSaveImageToStream(image : Win32cr::Graphics::GdiPlus::GpImage*, stream : Void*, clsidEncoder : LibC::GUID*, encoderParams : Win32cr::Graphics::GdiPlus::EncoderParameters*) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipSaveImageToStream(image, stream, clsidEncoder, encoderParams)
+    Win32cr::LibCBridge.call C.GdipSaveImageToStream(image, stream, clsidEncoder, encoderParams), "gdiplus.dll"
     {% end %}
   end
 
   def gdipSaveAdd(image : Win32cr::Graphics::GdiPlus::GpImage*, encoderParams : Win32cr::Graphics::GdiPlus::EncoderParameters*) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipSaveAdd(image, encoderParams)
+    Win32cr::LibCBridge.call C.GdipSaveAdd(image, encoderParams), "gdiplus.dll"
     {% end %}
   end
 
   def gdipSaveAddImage(image : Win32cr::Graphics::GdiPlus::GpImage*, newImage : Win32cr::Graphics::GdiPlus::GpImage*, encoderParams : Win32cr::Graphics::GdiPlus::EncoderParameters*) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipSaveAddImage(image, newImage, encoderParams)
+    Win32cr::LibCBridge.call C.GdipSaveAddImage(image, newImage, encoderParams), "gdiplus.dll"
     {% end %}
   end
 
   def gdipGetImageGraphicsContext(image : Win32cr::Graphics::GdiPlus::GpImage*, graphics : Win32cr::Graphics::GdiPlus::GpGraphics**) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipGetImageGraphicsContext(image, graphics)
+    Win32cr::LibCBridge.call C.GdipGetImageGraphicsContext(image, graphics), "gdiplus.dll"
     {% end %}
   end
 
   def gdipGetImageBounds(image : Win32cr::Graphics::GdiPlus::GpImage*, srcRect : Win32cr::Graphics::GdiPlus::RectF*, srcUnit : Win32cr::Graphics::GdiPlus::Unit*) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipGetImageBounds(image, srcRect, srcUnit)
+    Win32cr::LibCBridge.call C.GdipGetImageBounds(image, srcRect, srcUnit), "gdiplus.dll"
     {% end %}
   end
 
   def gdipGetImageDimension(image : Win32cr::Graphics::GdiPlus::GpImage*, width : Float32*, height : Float32*) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipGetImageDimension(image, width, height)
+    Win32cr::LibCBridge.call C.GdipGetImageDimension(image, width, height), "gdiplus.dll"
     {% end %}
   end
 
   def gdipGetImageType(image : Win32cr::Graphics::GdiPlus::GpImage*, type__ : Win32cr::Graphics::GdiPlus::ImageType*) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipGetImageType(image, type__)
+    Win32cr::LibCBridge.call C.GdipGetImageType(image, type__), "gdiplus.dll"
     {% end %}
   end
 
   def gdipGetImageWidth(image : Win32cr::Graphics::GdiPlus::GpImage*, width : UInt32*) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipGetImageWidth(image, width)
+    Win32cr::LibCBridge.call C.GdipGetImageWidth(image, width), "gdiplus.dll"
     {% end %}
   end
 
   def gdipGetImageHeight(image : Win32cr::Graphics::GdiPlus::GpImage*, height : UInt32*) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipGetImageHeight(image, height)
+    Win32cr::LibCBridge.call C.GdipGetImageHeight(image, height), "gdiplus.dll"
     {% end %}
   end
 
   def gdipGetImageHorizontalResolution(image : Win32cr::Graphics::GdiPlus::GpImage*, resolution : Float32*) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipGetImageHorizontalResolution(image, resolution)
+    Win32cr::LibCBridge.call C.GdipGetImageHorizontalResolution(image, resolution), "gdiplus.dll"
     {% end %}
   end
 
   def gdipGetImageVerticalResolution(image : Win32cr::Graphics::GdiPlus::GpImage*, resolution : Float32*) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipGetImageVerticalResolution(image, resolution)
+    Win32cr::LibCBridge.call C.GdipGetImageVerticalResolution(image, resolution), "gdiplus.dll"
     {% end %}
   end
 
   def gdipGetImageFlags(image : Win32cr::Graphics::GdiPlus::GpImage*, flags : UInt32*) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipGetImageFlags(image, flags)
+    Win32cr::LibCBridge.call C.GdipGetImageFlags(image, flags), "gdiplus.dll"
     {% end %}
   end
 
   def gdipGetImageRawFormat(image : Win32cr::Graphics::GdiPlus::GpImage*, format : LibC::GUID*) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipGetImageRawFormat(image, format)
+    Win32cr::LibCBridge.call C.GdipGetImageRawFormat(image, format), "gdiplus.dll"
     {% end %}
   end
 
   def gdipGetImagePixelFormat(image : Win32cr::Graphics::GdiPlus::GpImage*, format : Int32*) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipGetImagePixelFormat(image, format)
+    Win32cr::LibCBridge.call C.GdipGetImagePixelFormat(image, format), "gdiplus.dll"
     {% end %}
   end
 
   def gdipGetImageThumbnail(image : Win32cr::Graphics::GdiPlus::GpImage*, thumbWidth : UInt32, thumbHeight : UInt32, thumbImage : Win32cr::Graphics::GdiPlus::GpImage**, callback : LibC::IntPtrT, callbackData : Void*) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipGetImageThumbnail(image, thumbWidth, thumbHeight, thumbImage, callback, callbackData)
+    Win32cr::LibCBridge.call C.GdipGetImageThumbnail(image, thumbWidth, thumbHeight, thumbImage, callback, callbackData), "gdiplus.dll"
     {% end %}
   end
 
   def gdipGetEncoderParameterListSize(image : Win32cr::Graphics::GdiPlus::GpImage*, clsidEncoder : LibC::GUID*, size : UInt32*) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipGetEncoderParameterListSize(image, clsidEncoder, size)
+    Win32cr::LibCBridge.call C.GdipGetEncoderParameterListSize(image, clsidEncoder, size), "gdiplus.dll"
     {% end %}
   end
 
   def gdipGetEncoderParameterList(image : Win32cr::Graphics::GdiPlus::GpImage*, clsidEncoder : LibC::GUID*, size : UInt32, buffer : Win32cr::Graphics::GdiPlus::EncoderParameters*) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipGetEncoderParameterList(image, clsidEncoder, size, buffer)
+    Win32cr::LibCBridge.call C.GdipGetEncoderParameterList(image, clsidEncoder, size, buffer), "gdiplus.dll"
     {% end %}
   end
 
   def gdipImageGetFrameDimensionsCount(image : Win32cr::Graphics::GdiPlus::GpImage*, count : UInt32*) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipImageGetFrameDimensionsCount(image, count)
+    Win32cr::LibCBridge.call C.GdipImageGetFrameDimensionsCount(image, count), "gdiplus.dll"
     {% end %}
   end
 
   def gdipImageGetFrameDimensionsList(image : Win32cr::Graphics::GdiPlus::GpImage*, dimensionIDs : LibC::GUID*, count : UInt32) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipImageGetFrameDimensionsList(image, dimensionIDs, count)
+    Win32cr::LibCBridge.call C.GdipImageGetFrameDimensionsList(image, dimensionIDs, count), "gdiplus.dll"
     {% end %}
   end
 
   def gdipImageGetFrameCount(image : Win32cr::Graphics::GdiPlus::GpImage*, dimensionID : LibC::GUID*, count : UInt32*) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipImageGetFrameCount(image, dimensionID, count)
+    Win32cr::LibCBridge.call C.GdipImageGetFrameCount(image, dimensionID, count), "gdiplus.dll"
     {% end %}
   end
 
   def gdipImageSelectActiveFrame(image : Win32cr::Graphics::GdiPlus::GpImage*, dimensionID : LibC::GUID*, frameIndex : UInt32) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipImageSelectActiveFrame(image, dimensionID, frameIndex)
+    Win32cr::LibCBridge.call C.GdipImageSelectActiveFrame(image, dimensionID, frameIndex), "gdiplus.dll"
     {% end %}
   end
 
   def gdipImageRotateFlip(image : Win32cr::Graphics::GdiPlus::GpImage*, rfType : Win32cr::Graphics::GdiPlus::RotateFlipType) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipImageRotateFlip(image, rfType)
+    Win32cr::LibCBridge.call C.GdipImageRotateFlip(image, rfType), "gdiplus.dll"
     {% end %}
   end
 
   def gdipGetImagePalette(image : Win32cr::Graphics::GdiPlus::GpImage*, palette : Win32cr::Graphics::GdiPlus::ColorPalette*, size : Int32) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipGetImagePalette(image, palette, size)
+    Win32cr::LibCBridge.call C.GdipGetImagePalette(image, palette, size), "gdiplus.dll"
     {% end %}
   end
 
   def gdipSetImagePalette(image : Win32cr::Graphics::GdiPlus::GpImage*, palette : Win32cr::Graphics::GdiPlus::ColorPalette*) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipSetImagePalette(image, palette)
+    Win32cr::LibCBridge.call C.GdipSetImagePalette(image, palette), "gdiplus.dll"
     {% end %}
   end
 
   def gdipGetImagePaletteSize(image : Win32cr::Graphics::GdiPlus::GpImage*, size : Int32*) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipGetImagePaletteSize(image, size)
+    Win32cr::LibCBridge.call C.GdipGetImagePaletteSize(image, size), "gdiplus.dll"
     {% end %}
   end
 
   def gdipGetPropertyCount(image : Win32cr::Graphics::GdiPlus::GpImage*, numOfProperty : UInt32*) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipGetPropertyCount(image, numOfProperty)
+    Win32cr::LibCBridge.call C.GdipGetPropertyCount(image, numOfProperty), "gdiplus.dll"
     {% end %}
   end
 
   def gdipGetPropertyIdList(image : Win32cr::Graphics::GdiPlus::GpImage*, numOfProperty : UInt32, list : UInt32*) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipGetPropertyIdList(image, numOfProperty, list)
+    Win32cr::LibCBridge.call C.GdipGetPropertyIdList(image, numOfProperty, list), "gdiplus.dll"
     {% end %}
   end
 
   def gdipGetPropertyItemSize(image : Win32cr::Graphics::GdiPlus::GpImage*, propId : UInt32, size : UInt32*) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipGetPropertyItemSize(image, propId, size)
+    Win32cr::LibCBridge.call C.GdipGetPropertyItemSize(image, propId, size), "gdiplus.dll"
     {% end %}
   end
 
   def gdipGetPropertyItem(image : Win32cr::Graphics::GdiPlus::GpImage*, propId : UInt32, propSize : UInt32, buffer : Win32cr::Graphics::GdiPlus::PropertyItem*) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipGetPropertyItem(image, propId, propSize, buffer)
+    Win32cr::LibCBridge.call C.GdipGetPropertyItem(image, propId, propSize, buffer), "gdiplus.dll"
     {% end %}
   end
 
   def gdipGetPropertySize(image : Win32cr::Graphics::GdiPlus::GpImage*, totalBufferSize : UInt32*, numProperties : UInt32*) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipGetPropertySize(image, totalBufferSize, numProperties)
+    Win32cr::LibCBridge.call C.GdipGetPropertySize(image, totalBufferSize, numProperties), "gdiplus.dll"
     {% end %}
   end
 
   def gdipGetAllPropertyItems(image : Win32cr::Graphics::GdiPlus::GpImage*, totalBufferSize : UInt32, numProperties : UInt32, allItems : Win32cr::Graphics::GdiPlus::PropertyItem*) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipGetAllPropertyItems(image, totalBufferSize, numProperties, allItems)
+    Win32cr::LibCBridge.call C.GdipGetAllPropertyItems(image, totalBufferSize, numProperties, allItems), "gdiplus.dll"
     {% end %}
   end
 
   def gdipRemovePropertyItem(image : Win32cr::Graphics::GdiPlus::GpImage*, propId : UInt32) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipRemovePropertyItem(image, propId)
+    Win32cr::LibCBridge.call C.GdipRemovePropertyItem(image, propId), "gdiplus.dll"
     {% end %}
   end
 
   def gdipSetPropertyItem(image : Win32cr::Graphics::GdiPlus::GpImage*, item : Win32cr::Graphics::GdiPlus::PropertyItem*) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipSetPropertyItem(image, item)
+    Win32cr::LibCBridge.call C.GdipSetPropertyItem(image, item), "gdiplus.dll"
     {% end %}
   end
 
   def gdipFindFirstImageItem(image : Win32cr::Graphics::GdiPlus::GpImage*, item : Win32cr::Graphics::GdiPlus::ImageItemData*) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipFindFirstImageItem(image, item)
+    Win32cr::LibCBridge.call C.GdipFindFirstImageItem(image, item), "gdiplus.dll"
     {% end %}
   end
 
   def gdipFindNextImageItem(image : Win32cr::Graphics::GdiPlus::GpImage*, item : Win32cr::Graphics::GdiPlus::ImageItemData*) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipFindNextImageItem(image, item)
+    Win32cr::LibCBridge.call C.GdipFindNextImageItem(image, item), "gdiplus.dll"
     {% end %}
   end
 
   def gdipGetImageItemData(image : Win32cr::Graphics::GdiPlus::GpImage*, item : Win32cr::Graphics::GdiPlus::ImageItemData*) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipGetImageItemData(image, item)
+    Win32cr::LibCBridge.call C.GdipGetImageItemData(image, item), "gdiplus.dll"
     {% end %}
   end
 
   def gdipImageForceValidation(image : Win32cr::Graphics::GdiPlus::GpImage*) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipImageForceValidation(image)
+    Win32cr::LibCBridge.call C.GdipImageForceValidation(image), "gdiplus.dll"
     {% end %}
   end
 
   def gdipCreateBitmapFromStream(stream : Void*, bitmap : Win32cr::Graphics::GdiPlus::GpBitmap**) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipCreateBitmapFromStream(stream, bitmap)
+    Win32cr::LibCBridge.call C.GdipCreateBitmapFromStream(stream, bitmap), "gdiplus.dll"
     {% end %}
   end
 
   def gdipCreateBitmapFromFile(filename : Win32cr::Foundation::PWSTR, bitmap : Win32cr::Graphics::GdiPlus::GpBitmap**) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipCreateBitmapFromFile(filename, bitmap)
+    Win32cr::LibCBridge.call C.GdipCreateBitmapFromFile(filename, bitmap), "gdiplus.dll"
     {% end %}
   end
 
   def gdipCreateBitmapFromStreamICM(stream : Void*, bitmap : Win32cr::Graphics::GdiPlus::GpBitmap**) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipCreateBitmapFromStreamICM(stream, bitmap)
+    Win32cr::LibCBridge.call C.GdipCreateBitmapFromStreamICM(stream, bitmap), "gdiplus.dll"
     {% end %}
   end
 
   def gdipCreateBitmapFromFileICM(filename : Win32cr::Foundation::PWSTR, bitmap : Win32cr::Graphics::GdiPlus::GpBitmap**) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipCreateBitmapFromFileICM(filename, bitmap)
+    Win32cr::LibCBridge.call C.GdipCreateBitmapFromFileICM(filename, bitmap), "gdiplus.dll"
     {% end %}
   end
 
   def gdipCreateBitmapFromScan0(width : Int32, height : Int32, stride : Int32, format : Int32, scan0 : UInt8*, bitmap : Win32cr::Graphics::GdiPlus::GpBitmap**) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipCreateBitmapFromScan0(width, height, stride, format, scan0, bitmap)
+    Win32cr::LibCBridge.call C.GdipCreateBitmapFromScan0(width, height, stride, format, scan0, bitmap), "gdiplus.dll"
     {% end %}
   end
 
   def gdipCreateBitmapFromGraphics(width : Int32, height : Int32, target : Win32cr::Graphics::GdiPlus::GpGraphics*, bitmap : Win32cr::Graphics::GdiPlus::GpBitmap**) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipCreateBitmapFromGraphics(width, height, target, bitmap)
+    Win32cr::LibCBridge.call C.GdipCreateBitmapFromGraphics(width, height, target, bitmap), "gdiplus.dll"
     {% end %}
   end
 
   def gdipCreateBitmapFromDirectDrawSurface(surface : Void*, bitmap : Win32cr::Graphics::GdiPlus::GpBitmap**) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipCreateBitmapFromDirectDrawSurface(surface, bitmap)
+    Win32cr::LibCBridge.call C.GdipCreateBitmapFromDirectDrawSurface(surface, bitmap), "gdiplus.dll"
     {% end %}
   end
 
   def gdipCreateBitmapFromGdiDib(gdiBitmapInfo : Win32cr::Graphics::Gdi::BITMAPINFO*, gdiBitmapData : Void*, bitmap : Win32cr::Graphics::GdiPlus::GpBitmap**) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipCreateBitmapFromGdiDib(gdiBitmapInfo, gdiBitmapData, bitmap)
+    Win32cr::LibCBridge.call C.GdipCreateBitmapFromGdiDib(gdiBitmapInfo, gdiBitmapData, bitmap), "gdiplus.dll"
     {% end %}
   end
 
   def gdipCreateBitmapFromHBITMAP(hbm : Win32cr::Graphics::Gdi::HBITMAP, hpal : Win32cr::Graphics::Gdi::HPALETTE, bitmap : Win32cr::Graphics::GdiPlus::GpBitmap**) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipCreateBitmapFromHBITMAP(hbm, hpal, bitmap)
+    Win32cr::LibCBridge.call C.GdipCreateBitmapFromHBITMAP(hbm, hpal, bitmap), "gdiplus.dll"
     {% end %}
   end
 
   def gdipCreateHBITMAPFromBitmap(bitmap : Win32cr::Graphics::GdiPlus::GpBitmap*, hbmReturn : Win32cr::Graphics::Gdi::HBITMAP*, background : UInt32) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipCreateHBITMAPFromBitmap(bitmap, hbmReturn, background)
+    Win32cr::LibCBridge.call C.GdipCreateHBITMAPFromBitmap(bitmap, hbmReturn, background), "gdiplus.dll"
     {% end %}
   end
 
   def gdipCreateBitmapFromHICON(hicon : Win32cr::UI::WindowsAndMessaging::HICON, bitmap : Win32cr::Graphics::GdiPlus::GpBitmap**) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipCreateBitmapFromHICON(hicon, bitmap)
+    Win32cr::LibCBridge.call C.GdipCreateBitmapFromHICON(hicon, bitmap), "gdiplus.dll"
     {% end %}
   end
 
   def gdipCreateHICONFromBitmap(bitmap : Win32cr::Graphics::GdiPlus::GpBitmap*, hbmReturn : Win32cr::UI::WindowsAndMessaging::HICON*) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipCreateHICONFromBitmap(bitmap, hbmReturn)
+    Win32cr::LibCBridge.call C.GdipCreateHICONFromBitmap(bitmap, hbmReturn), "gdiplus.dll"
     {% end %}
   end
 
   def gdipCreateBitmapFromResource(hInstance : Win32cr::Foundation::HINSTANCE, lpBitmapName : Win32cr::Foundation::PWSTR, bitmap : Win32cr::Graphics::GdiPlus::GpBitmap**) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipCreateBitmapFromResource(hInstance, lpBitmapName, bitmap)
+    Win32cr::LibCBridge.call C.GdipCreateBitmapFromResource(hInstance, lpBitmapName, bitmap), "gdiplus.dll"
     {% end %}
   end
 
   def gdipCloneBitmapArea(x : Float32, y : Float32, width : Float32, height : Float32, format : Int32, srcBitmap : Win32cr::Graphics::GdiPlus::GpBitmap*, dstBitmap : Win32cr::Graphics::GdiPlus::GpBitmap**) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipCloneBitmapArea(x, y, width, height, format, srcBitmap, dstBitmap)
+    Win32cr::LibCBridge.call C.GdipCloneBitmapArea(x, y, width, height, format, srcBitmap, dstBitmap), "gdiplus.dll"
     {% end %}
   end
 
   def gdipCloneBitmapAreaI(x : Int32, y : Int32, width : Int32, height : Int32, format : Int32, srcBitmap : Win32cr::Graphics::GdiPlus::GpBitmap*, dstBitmap : Win32cr::Graphics::GdiPlus::GpBitmap**) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipCloneBitmapAreaI(x, y, width, height, format, srcBitmap, dstBitmap)
+    Win32cr::LibCBridge.call C.GdipCloneBitmapAreaI(x, y, width, height, format, srcBitmap, dstBitmap), "gdiplus.dll"
     {% end %}
   end
 
   def gdipBitmapLockBits(bitmap : Win32cr::Graphics::GdiPlus::GpBitmap*, rect : Win32cr::Graphics::GdiPlus::Rect*, flags : UInt32, format : Int32, lockedBitmapData : Win32cr::Graphics::GdiPlus::BitmapData*) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipBitmapLockBits(bitmap, rect, flags, format, lockedBitmapData)
+    Win32cr::LibCBridge.call C.GdipBitmapLockBits(bitmap, rect, flags, format, lockedBitmapData), "gdiplus.dll"
     {% end %}
   end
 
   def gdipBitmapUnlockBits(bitmap : Win32cr::Graphics::GdiPlus::GpBitmap*, lockedBitmapData : Win32cr::Graphics::GdiPlus::BitmapData*) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipBitmapUnlockBits(bitmap, lockedBitmapData)
+    Win32cr::LibCBridge.call C.GdipBitmapUnlockBits(bitmap, lockedBitmapData), "gdiplus.dll"
     {% end %}
   end
 
   def gdipBitmapGetPixel(bitmap : Win32cr::Graphics::GdiPlus::GpBitmap*, x : Int32, y : Int32, color : UInt32*) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipBitmapGetPixel(bitmap, x, y, color)
+    Win32cr::LibCBridge.call C.GdipBitmapGetPixel(bitmap, x, y, color), "gdiplus.dll"
     {% end %}
   end
 
   def gdipBitmapSetPixel(bitmap : Win32cr::Graphics::GdiPlus::GpBitmap*, x : Int32, y : Int32, color : UInt32) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipBitmapSetPixel(bitmap, x, y, color)
+    Win32cr::LibCBridge.call C.GdipBitmapSetPixel(bitmap, x, y, color), "gdiplus.dll"
     {% end %}
   end
 
   def gdipImageSetAbort(pImage : Win32cr::Graphics::GdiPlus::GpImage*, pIAbort : Void*) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipImageSetAbort(pImage, pIAbort)
+    Win32cr::LibCBridge.call C.GdipImageSetAbort(pImage, pIAbort), "gdiplus.dll"
     {% end %}
   end
 
   def gdipGraphicsSetAbort(pGraphics : Win32cr::Graphics::GdiPlus::GpGraphics*, pIAbort : Void*) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipGraphicsSetAbort(pGraphics, pIAbort)
+    Win32cr::LibCBridge.call C.GdipGraphicsSetAbort(pGraphics, pIAbort), "gdiplus.dll"
     {% end %}
   end
 
   def gdipBitmapConvertFormat(pInputBitmap : Win32cr::Graphics::GdiPlus::GpBitmap*, format : Int32, dithertype : Win32cr::Graphics::GdiPlus::DitherType, palettetype : Win32cr::Graphics::GdiPlus::PaletteType, palette : Win32cr::Graphics::GdiPlus::ColorPalette*, alphaThresholdPercent : Float32) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipBitmapConvertFormat(pInputBitmap, format, dithertype, palettetype, palette, alphaThresholdPercent)
+    Win32cr::LibCBridge.call C.GdipBitmapConvertFormat(pInputBitmap, format, dithertype, palettetype, palette, alphaThresholdPercent), "gdiplus.dll"
     {% end %}
   end
 
   def gdipInitializePalette(palette : Win32cr::Graphics::GdiPlus::ColorPalette*, palettetype : Win32cr::Graphics::GdiPlus::PaletteType, optimalColors : Int32, useTransparentColor : Win32cr::Foundation::BOOL, bitmap : Win32cr::Graphics::GdiPlus::GpBitmap*) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipInitializePalette(palette, palettetype, optimalColors, useTransparentColor, bitmap)
+    Win32cr::LibCBridge.call C.GdipInitializePalette(palette, palettetype, optimalColors, useTransparentColor, bitmap), "gdiplus.dll"
     {% end %}
   end
 
   def gdipBitmapApplyEffect(bitmap : Win32cr::Graphics::GdiPlus::GpBitmap*, effect : Win32cr::Graphics::GdiPlus::CGpEffect*, roi : Win32cr::Foundation::RECT*, useAuxData : Win32cr::Foundation::BOOL, auxData : Void**, auxDataSize : Int32*) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipBitmapApplyEffect(bitmap, effect, roi, useAuxData, auxData, auxDataSize)
+    Win32cr::LibCBridge.call C.GdipBitmapApplyEffect(bitmap, effect, roi, useAuxData, auxData, auxDataSize), "gdiplus.dll"
     {% end %}
   end
 
   def gdipBitmapCreateApplyEffect(inputBitmaps : Win32cr::Graphics::GdiPlus::GpBitmap**, numInputs : Int32, effect : Win32cr::Graphics::GdiPlus::CGpEffect*, roi : Win32cr::Foundation::RECT*, outputRect : Win32cr::Foundation::RECT*, outputBitmap : Win32cr::Graphics::GdiPlus::GpBitmap**, useAuxData : Win32cr::Foundation::BOOL, auxData : Void**, auxDataSize : Int32*) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipBitmapCreateApplyEffect(inputBitmaps, numInputs, effect, roi, outputRect, outputBitmap, useAuxData, auxData, auxDataSize)
+    Win32cr::LibCBridge.call C.GdipBitmapCreateApplyEffect(inputBitmaps, numInputs, effect, roi, outputRect, outputBitmap, useAuxData, auxData, auxDataSize), "gdiplus.dll"
     {% end %}
   end
 
   def gdipBitmapGetHistogram(bitmap : Win32cr::Graphics::GdiPlus::GpBitmap*, format : Win32cr::Graphics::GdiPlus::HistogramFormat, number_of_entries : UInt32, channel0 : UInt32*, channel1 : UInt32*, channel2 : UInt32*, channel3 : UInt32*) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipBitmapGetHistogram(bitmap, format, number_of_entries, channel0, channel1, channel2, channel3)
+    Win32cr::LibCBridge.call C.GdipBitmapGetHistogram(bitmap, format, number_of_entries, channel0, channel1, channel2, channel3), "gdiplus.dll"
     {% end %}
   end
 
   def gdipBitmapGetHistogramSize(format : Win32cr::Graphics::GdiPlus::HistogramFormat, number_of_entries : UInt32*) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipBitmapGetHistogramSize(format, number_of_entries)
+    Win32cr::LibCBridge.call C.GdipBitmapGetHistogramSize(format, number_of_entries), "gdiplus.dll"
     {% end %}
   end
 
   def gdipBitmapSetResolution(bitmap : Win32cr::Graphics::GdiPlus::GpBitmap*, xdpi : Float32, ydpi : Float32) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipBitmapSetResolution(bitmap, xdpi, ydpi)
+    Win32cr::LibCBridge.call C.GdipBitmapSetResolution(bitmap, xdpi, ydpi), "gdiplus.dll"
     {% end %}
   end
 
   def gdipCreateImageAttributes(imageattr : Win32cr::Graphics::GdiPlus::GpImageAttributes**) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipCreateImageAttributes(imageattr)
+    Win32cr::LibCBridge.call C.GdipCreateImageAttributes(imageattr), "gdiplus.dll"
     {% end %}
   end
 
   def gdipCloneImageAttributes(imageattr : Win32cr::Graphics::GdiPlus::GpImageAttributes*, cloneImageattr : Win32cr::Graphics::GdiPlus::GpImageAttributes**) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipCloneImageAttributes(imageattr, cloneImageattr)
+    Win32cr::LibCBridge.call C.GdipCloneImageAttributes(imageattr, cloneImageattr), "gdiplus.dll"
     {% end %}
   end
 
   def gdipDisposeImageAttributes(imageattr : Win32cr::Graphics::GdiPlus::GpImageAttributes*) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipDisposeImageAttributes(imageattr)
+    Win32cr::LibCBridge.call C.GdipDisposeImageAttributes(imageattr), "gdiplus.dll"
     {% end %}
   end
 
   def gdipSetImageAttributesToIdentity(imageattr : Win32cr::Graphics::GdiPlus::GpImageAttributes*, type__ : Win32cr::Graphics::GdiPlus::ColorAdjustType) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipSetImageAttributesToIdentity(imageattr, type__)
+    Win32cr::LibCBridge.call C.GdipSetImageAttributesToIdentity(imageattr, type__), "gdiplus.dll"
     {% end %}
   end
 
   def gdipResetImageAttributes(imageattr : Win32cr::Graphics::GdiPlus::GpImageAttributes*, type__ : Win32cr::Graphics::GdiPlus::ColorAdjustType) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipResetImageAttributes(imageattr, type__)
+    Win32cr::LibCBridge.call C.GdipResetImageAttributes(imageattr, type__), "gdiplus.dll"
     {% end %}
   end
 
   def gdipSetImageAttributesColorMatrix(imageattr : Win32cr::Graphics::GdiPlus::GpImageAttributes*, type__ : Win32cr::Graphics::GdiPlus::ColorAdjustType, enableFlag : Win32cr::Foundation::BOOL, colorMatrix : Win32cr::Graphics::GdiPlus::ColorMatrix*, grayMatrix : Win32cr::Graphics::GdiPlus::ColorMatrix*, flags : Win32cr::Graphics::GdiPlus::ColorMatrixFlags) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipSetImageAttributesColorMatrix(imageattr, type__, enableFlag, colorMatrix, grayMatrix, flags)
+    Win32cr::LibCBridge.call C.GdipSetImageAttributesColorMatrix(imageattr, type__, enableFlag, colorMatrix, grayMatrix, flags), "gdiplus.dll"
     {% end %}
   end
 
   def gdipSetImageAttributesThreshold(imageattr : Win32cr::Graphics::GdiPlus::GpImageAttributes*, type__ : Win32cr::Graphics::GdiPlus::ColorAdjustType, enableFlag : Win32cr::Foundation::BOOL, threshold : Float32) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipSetImageAttributesThreshold(imageattr, type__, enableFlag, threshold)
+    Win32cr::LibCBridge.call C.GdipSetImageAttributesThreshold(imageattr, type__, enableFlag, threshold), "gdiplus.dll"
     {% end %}
   end
 
   def gdipSetImageAttributesGamma(imageattr : Win32cr::Graphics::GdiPlus::GpImageAttributes*, type__ : Win32cr::Graphics::GdiPlus::ColorAdjustType, enableFlag : Win32cr::Foundation::BOOL, gamma : Float32) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipSetImageAttributesGamma(imageattr, type__, enableFlag, gamma)
+    Win32cr::LibCBridge.call C.GdipSetImageAttributesGamma(imageattr, type__, enableFlag, gamma), "gdiplus.dll"
     {% end %}
   end
 
   def gdipSetImageAttributesNoOp(imageattr : Win32cr::Graphics::GdiPlus::GpImageAttributes*, type__ : Win32cr::Graphics::GdiPlus::ColorAdjustType, enableFlag : Win32cr::Foundation::BOOL) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipSetImageAttributesNoOp(imageattr, type__, enableFlag)
+    Win32cr::LibCBridge.call C.GdipSetImageAttributesNoOp(imageattr, type__, enableFlag), "gdiplus.dll"
     {% end %}
   end
 
   def gdipSetImageAttributesColorKeys(imageattr : Win32cr::Graphics::GdiPlus::GpImageAttributes*, type__ : Win32cr::Graphics::GdiPlus::ColorAdjustType, enableFlag : Win32cr::Foundation::BOOL, colorLow : UInt32, colorHigh : UInt32) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipSetImageAttributesColorKeys(imageattr, type__, enableFlag, colorLow, colorHigh)
+    Win32cr::LibCBridge.call C.GdipSetImageAttributesColorKeys(imageattr, type__, enableFlag, colorLow, colorHigh), "gdiplus.dll"
     {% end %}
   end
 
   def gdipSetImageAttributesOutputChannel(imageattr : Win32cr::Graphics::GdiPlus::GpImageAttributes*, type__ : Win32cr::Graphics::GdiPlus::ColorAdjustType, enableFlag : Win32cr::Foundation::BOOL, channelFlags : Win32cr::Graphics::GdiPlus::ColorChannelFlags) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipSetImageAttributesOutputChannel(imageattr, type__, enableFlag, channelFlags)
+    Win32cr::LibCBridge.call C.GdipSetImageAttributesOutputChannel(imageattr, type__, enableFlag, channelFlags), "gdiplus.dll"
     {% end %}
   end
 
   def gdipSetImageAttributesOutputChannelColorProfile(imageattr : Win32cr::Graphics::GdiPlus::GpImageAttributes*, type__ : Win32cr::Graphics::GdiPlus::ColorAdjustType, enableFlag : Win32cr::Foundation::BOOL, colorProfileFilename : Win32cr::Foundation::PWSTR) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipSetImageAttributesOutputChannelColorProfile(imageattr, type__, enableFlag, colorProfileFilename)
+    Win32cr::LibCBridge.call C.GdipSetImageAttributesOutputChannelColorProfile(imageattr, type__, enableFlag, colorProfileFilename), "gdiplus.dll"
     {% end %}
   end
 
   def gdipSetImageAttributesRemapTable(imageattr : Win32cr::Graphics::GdiPlus::GpImageAttributes*, type__ : Win32cr::Graphics::GdiPlus::ColorAdjustType, enableFlag : Win32cr::Foundation::BOOL, mapSize : UInt32, map : Win32cr::Graphics::GdiPlus::ColorMap*) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipSetImageAttributesRemapTable(imageattr, type__, enableFlag, mapSize, map)
+    Win32cr::LibCBridge.call C.GdipSetImageAttributesRemapTable(imageattr, type__, enableFlag, mapSize, map), "gdiplus.dll"
     {% end %}
   end
 
   def gdipSetImageAttributesWrapMode(imageAttr : Win32cr::Graphics::GdiPlus::GpImageAttributes*, wrap : Win32cr::Graphics::GdiPlus::WrapMode, argb : UInt32, clamp : Win32cr::Foundation::BOOL) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipSetImageAttributesWrapMode(imageAttr, wrap, argb, clamp)
+    Win32cr::LibCBridge.call C.GdipSetImageAttributesWrapMode(imageAttr, wrap, argb, clamp), "gdiplus.dll"
     {% end %}
   end
 
   def gdipGetImageAttributesAdjustedPalette(imageAttr : Win32cr::Graphics::GdiPlus::GpImageAttributes*, colorPalette : Win32cr::Graphics::GdiPlus::ColorPalette*, colorAdjustType : Win32cr::Graphics::GdiPlus::ColorAdjustType) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipGetImageAttributesAdjustedPalette(imageAttr, colorPalette, colorAdjustType)
+    Win32cr::LibCBridge.call C.GdipGetImageAttributesAdjustedPalette(imageAttr, colorPalette, colorAdjustType), "gdiplus.dll"
     {% end %}
   end
 
   def gdipFlush(graphics : Win32cr::Graphics::GdiPlus::GpGraphics*, intention : Win32cr::Graphics::GdiPlus::FlushIntention) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipFlush(graphics, intention)
+    Win32cr::LibCBridge.call C.GdipFlush(graphics, intention), "gdiplus.dll"
     {% end %}
   end
 
   def gdipCreateFromHDC(hdc : Win32cr::Graphics::Gdi::HDC, graphics : Win32cr::Graphics::GdiPlus::GpGraphics**) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipCreateFromHDC(hdc, graphics)
+    Win32cr::LibCBridge.call C.GdipCreateFromHDC(hdc, graphics), "gdiplus.dll"
     {% end %}
   end
 
   def gdipCreateFromHDC2(hdc : Win32cr::Graphics::Gdi::HDC, hDevice : Win32cr::Foundation::HANDLE, graphics : Win32cr::Graphics::GdiPlus::GpGraphics**) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipCreateFromHDC2(hdc, hDevice, graphics)
+    Win32cr::LibCBridge.call C.GdipCreateFromHDC2(hdc, hDevice, graphics), "gdiplus.dll"
     {% end %}
   end
 
   def gdipCreateFromHWND(hwnd : Win32cr::Foundation::HWND, graphics : Win32cr::Graphics::GdiPlus::GpGraphics**) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipCreateFromHWND(hwnd, graphics)
+    Win32cr::LibCBridge.call C.GdipCreateFromHWND(hwnd, graphics), "gdiplus.dll"
     {% end %}
   end
 
   def gdipCreateFromHWNDICM(hwnd : Win32cr::Foundation::HWND, graphics : Win32cr::Graphics::GdiPlus::GpGraphics**) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipCreateFromHWNDICM(hwnd, graphics)
+    Win32cr::LibCBridge.call C.GdipCreateFromHWNDICM(hwnd, graphics), "gdiplus.dll"
     {% end %}
   end
 
   def gdipDeleteGraphics(graphics : Win32cr::Graphics::GdiPlus::GpGraphics*) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipDeleteGraphics(graphics)
+    Win32cr::LibCBridge.call C.GdipDeleteGraphics(graphics), "gdiplus.dll"
     {% end %}
   end
 
   def gdipGetDC(graphics : Win32cr::Graphics::GdiPlus::GpGraphics*, hdc : Win32cr::Graphics::Gdi::HDC*) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipGetDC(graphics, hdc)
+    Win32cr::LibCBridge.call C.GdipGetDC(graphics, hdc), "gdiplus.dll"
     {% end %}
   end
 
   def gdipReleaseDC(graphics : Win32cr::Graphics::GdiPlus::GpGraphics*, hdc : Win32cr::Graphics::Gdi::HDC) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipReleaseDC(graphics, hdc)
+    Win32cr::LibCBridge.call C.GdipReleaseDC(graphics, hdc), "gdiplus.dll"
     {% end %}
   end
 
   def gdipSetCompositingMode(graphics : Win32cr::Graphics::GdiPlus::GpGraphics*, compositingMode : Win32cr::Graphics::GdiPlus::CompositingMode) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipSetCompositingMode(graphics, compositingMode)
+    Win32cr::LibCBridge.call C.GdipSetCompositingMode(graphics, compositingMode), "gdiplus.dll"
     {% end %}
   end
 
   def gdipGetCompositingMode(graphics : Win32cr::Graphics::GdiPlus::GpGraphics*, compositingMode : Win32cr::Graphics::GdiPlus::CompositingMode*) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipGetCompositingMode(graphics, compositingMode)
+    Win32cr::LibCBridge.call C.GdipGetCompositingMode(graphics, compositingMode), "gdiplus.dll"
     {% end %}
   end
 
   def gdipSetRenderingOrigin(graphics : Win32cr::Graphics::GdiPlus::GpGraphics*, x : Int32, y : Int32) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipSetRenderingOrigin(graphics, x, y)
+    Win32cr::LibCBridge.call C.GdipSetRenderingOrigin(graphics, x, y), "gdiplus.dll"
     {% end %}
   end
 
   def gdipGetRenderingOrigin(graphics : Win32cr::Graphics::GdiPlus::GpGraphics*, x : Int32*, y : Int32*) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipGetRenderingOrigin(graphics, x, y)
+    Win32cr::LibCBridge.call C.GdipGetRenderingOrigin(graphics, x, y), "gdiplus.dll"
     {% end %}
   end
 
   def gdipSetCompositingQuality(graphics : Win32cr::Graphics::GdiPlus::GpGraphics*, compositingQuality : Win32cr::Graphics::GdiPlus::CompositingQuality) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipSetCompositingQuality(graphics, compositingQuality)
+    Win32cr::LibCBridge.call C.GdipSetCompositingQuality(graphics, compositingQuality), "gdiplus.dll"
     {% end %}
   end
 
   def gdipGetCompositingQuality(graphics : Win32cr::Graphics::GdiPlus::GpGraphics*, compositingQuality : Win32cr::Graphics::GdiPlus::CompositingQuality*) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipGetCompositingQuality(graphics, compositingQuality)
+    Win32cr::LibCBridge.call C.GdipGetCompositingQuality(graphics, compositingQuality), "gdiplus.dll"
     {% end %}
   end
 
   def gdipSetSmoothingMode(graphics : Win32cr::Graphics::GdiPlus::GpGraphics*, smoothingMode : Win32cr::Graphics::GdiPlus::SmoothingMode) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipSetSmoothingMode(graphics, smoothingMode)
+    Win32cr::LibCBridge.call C.GdipSetSmoothingMode(graphics, smoothingMode), "gdiplus.dll"
     {% end %}
   end
 
   def gdipGetSmoothingMode(graphics : Win32cr::Graphics::GdiPlus::GpGraphics*, smoothingMode : Win32cr::Graphics::GdiPlus::SmoothingMode*) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipGetSmoothingMode(graphics, smoothingMode)
+    Win32cr::LibCBridge.call C.GdipGetSmoothingMode(graphics, smoothingMode), "gdiplus.dll"
     {% end %}
   end
 
   def gdipSetPixelOffsetMode(graphics : Win32cr::Graphics::GdiPlus::GpGraphics*, pixelOffsetMode : Win32cr::Graphics::GdiPlus::PixelOffsetMode) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipSetPixelOffsetMode(graphics, pixelOffsetMode)
+    Win32cr::LibCBridge.call C.GdipSetPixelOffsetMode(graphics, pixelOffsetMode), "gdiplus.dll"
     {% end %}
   end
 
   def gdipGetPixelOffsetMode(graphics : Win32cr::Graphics::GdiPlus::GpGraphics*, pixelOffsetMode : Win32cr::Graphics::GdiPlus::PixelOffsetMode*) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipGetPixelOffsetMode(graphics, pixelOffsetMode)
+    Win32cr::LibCBridge.call C.GdipGetPixelOffsetMode(graphics, pixelOffsetMode), "gdiplus.dll"
     {% end %}
   end
 
   def gdipSetTextRenderingHint(graphics : Win32cr::Graphics::GdiPlus::GpGraphics*, mode : Win32cr::Graphics::GdiPlus::TextRenderingHint) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipSetTextRenderingHint(graphics, mode)
+    Win32cr::LibCBridge.call C.GdipSetTextRenderingHint(graphics, mode), "gdiplus.dll"
     {% end %}
   end
 
   def gdipGetTextRenderingHint(graphics : Win32cr::Graphics::GdiPlus::GpGraphics*, mode : Win32cr::Graphics::GdiPlus::TextRenderingHint*) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipGetTextRenderingHint(graphics, mode)
+    Win32cr::LibCBridge.call C.GdipGetTextRenderingHint(graphics, mode), "gdiplus.dll"
     {% end %}
   end
 
   def gdipSetTextContrast(graphics : Win32cr::Graphics::GdiPlus::GpGraphics*, contrast : UInt32) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipSetTextContrast(graphics, contrast)
+    Win32cr::LibCBridge.call C.GdipSetTextContrast(graphics, contrast), "gdiplus.dll"
     {% end %}
   end
 
   def gdipGetTextContrast(graphics : Win32cr::Graphics::GdiPlus::GpGraphics*, contrast : UInt32*) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipGetTextContrast(graphics, contrast)
+    Win32cr::LibCBridge.call C.GdipGetTextContrast(graphics, contrast), "gdiplus.dll"
     {% end %}
   end
 
   def gdipSetInterpolationMode(graphics : Win32cr::Graphics::GdiPlus::GpGraphics*, interpolationMode : Win32cr::Graphics::GdiPlus::InterpolationMode) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipSetInterpolationMode(graphics, interpolationMode)
+    Win32cr::LibCBridge.call C.GdipSetInterpolationMode(graphics, interpolationMode), "gdiplus.dll"
     {% end %}
   end
 
   def gdipGetInterpolationMode(graphics : Win32cr::Graphics::GdiPlus::GpGraphics*, interpolationMode : Win32cr::Graphics::GdiPlus::InterpolationMode*) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipGetInterpolationMode(graphics, interpolationMode)
+    Win32cr::LibCBridge.call C.GdipGetInterpolationMode(graphics, interpolationMode), "gdiplus.dll"
     {% end %}
   end
 
   def gdipSetWorldTransform(graphics : Win32cr::Graphics::GdiPlus::GpGraphics*, matrix : Win32cr::Graphics::GdiPlus::Matrix*) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipSetWorldTransform(graphics, matrix)
+    Win32cr::LibCBridge.call C.GdipSetWorldTransform(graphics, matrix), "gdiplus.dll"
     {% end %}
   end
 
   def gdipResetWorldTransform(graphics : Win32cr::Graphics::GdiPlus::GpGraphics*) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipResetWorldTransform(graphics)
+    Win32cr::LibCBridge.call C.GdipResetWorldTransform(graphics), "gdiplus.dll"
     {% end %}
   end
 
   def gdipMultiplyWorldTransform(graphics : Win32cr::Graphics::GdiPlus::GpGraphics*, matrix : Win32cr::Graphics::GdiPlus::Matrix*, order : Win32cr::Graphics::GdiPlus::MatrixOrder) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipMultiplyWorldTransform(graphics, matrix, order)
+    Win32cr::LibCBridge.call C.GdipMultiplyWorldTransform(graphics, matrix, order), "gdiplus.dll"
     {% end %}
   end
 
   def gdipTranslateWorldTransform(graphics : Win32cr::Graphics::GdiPlus::GpGraphics*, dx : Float32, dy : Float32, order : Win32cr::Graphics::GdiPlus::MatrixOrder) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipTranslateWorldTransform(graphics, dx, dy, order)
+    Win32cr::LibCBridge.call C.GdipTranslateWorldTransform(graphics, dx, dy, order), "gdiplus.dll"
     {% end %}
   end
 
   def gdipScaleWorldTransform(graphics : Win32cr::Graphics::GdiPlus::GpGraphics*, sx : Float32, sy : Float32, order : Win32cr::Graphics::GdiPlus::MatrixOrder) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipScaleWorldTransform(graphics, sx, sy, order)
+    Win32cr::LibCBridge.call C.GdipScaleWorldTransform(graphics, sx, sy, order), "gdiplus.dll"
     {% end %}
   end
 
   def gdipRotateWorldTransform(graphics : Win32cr::Graphics::GdiPlus::GpGraphics*, angle : Float32, order : Win32cr::Graphics::GdiPlus::MatrixOrder) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipRotateWorldTransform(graphics, angle, order)
+    Win32cr::LibCBridge.call C.GdipRotateWorldTransform(graphics, angle, order), "gdiplus.dll"
     {% end %}
   end
 
   def gdipGetWorldTransform(graphics : Win32cr::Graphics::GdiPlus::GpGraphics*, matrix : Win32cr::Graphics::GdiPlus::Matrix*) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipGetWorldTransform(graphics, matrix)
+    Win32cr::LibCBridge.call C.GdipGetWorldTransform(graphics, matrix), "gdiplus.dll"
     {% end %}
   end
 
   def gdipResetPageTransform(graphics : Win32cr::Graphics::GdiPlus::GpGraphics*) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipResetPageTransform(graphics)
+    Win32cr::LibCBridge.call C.GdipResetPageTransform(graphics), "gdiplus.dll"
     {% end %}
   end
 
   def gdipGetPageUnit(graphics : Win32cr::Graphics::GdiPlus::GpGraphics*, unit : Win32cr::Graphics::GdiPlus::Unit*) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipGetPageUnit(graphics, unit)
+    Win32cr::LibCBridge.call C.GdipGetPageUnit(graphics, unit), "gdiplus.dll"
     {% end %}
   end
 
   def gdipGetPageScale(graphics : Win32cr::Graphics::GdiPlus::GpGraphics*, scale : Float32*) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipGetPageScale(graphics, scale)
+    Win32cr::LibCBridge.call C.GdipGetPageScale(graphics, scale), "gdiplus.dll"
     {% end %}
   end
 
   def gdipSetPageUnit(graphics : Win32cr::Graphics::GdiPlus::GpGraphics*, unit : Win32cr::Graphics::GdiPlus::Unit) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipSetPageUnit(graphics, unit)
+    Win32cr::LibCBridge.call C.GdipSetPageUnit(graphics, unit), "gdiplus.dll"
     {% end %}
   end
 
   def gdipSetPageScale(graphics : Win32cr::Graphics::GdiPlus::GpGraphics*, scale : Float32) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipSetPageScale(graphics, scale)
+    Win32cr::LibCBridge.call C.GdipSetPageScale(graphics, scale), "gdiplus.dll"
     {% end %}
   end
 
   def gdipGetDpiX(graphics : Win32cr::Graphics::GdiPlus::GpGraphics*, dpi : Float32*) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipGetDpiX(graphics, dpi)
+    Win32cr::LibCBridge.call C.GdipGetDpiX(graphics, dpi), "gdiplus.dll"
     {% end %}
   end
 
   def gdipGetDpiY(graphics : Win32cr::Graphics::GdiPlus::GpGraphics*, dpi : Float32*) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipGetDpiY(graphics, dpi)
+    Win32cr::LibCBridge.call C.GdipGetDpiY(graphics, dpi), "gdiplus.dll"
     {% end %}
   end
 
   def gdipTransformPoints(graphics : Win32cr::Graphics::GdiPlus::GpGraphics*, destSpace : Win32cr::Graphics::GdiPlus::CoordinateSpace, srcSpace : Win32cr::Graphics::GdiPlus::CoordinateSpace, points : Win32cr::Graphics::GdiPlus::PointF*, count : Int32) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipTransformPoints(graphics, destSpace, srcSpace, points, count)
+    Win32cr::LibCBridge.call C.GdipTransformPoints(graphics, destSpace, srcSpace, points, count), "gdiplus.dll"
     {% end %}
   end
 
   def gdipTransformPointsI(graphics : Win32cr::Graphics::GdiPlus::GpGraphics*, destSpace : Win32cr::Graphics::GdiPlus::CoordinateSpace, srcSpace : Win32cr::Graphics::GdiPlus::CoordinateSpace, points : Win32cr::Graphics::GdiPlus::Point*, count : Int32) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipTransformPointsI(graphics, destSpace, srcSpace, points, count)
+    Win32cr::LibCBridge.call C.GdipTransformPointsI(graphics, destSpace, srcSpace, points, count), "gdiplus.dll"
     {% end %}
   end
 
   def gdipGetNearestColor(graphics : Win32cr::Graphics::GdiPlus::GpGraphics*, argb : UInt32*) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipGetNearestColor(graphics, argb)
+    Win32cr::LibCBridge.call C.GdipGetNearestColor(graphics, argb), "gdiplus.dll"
     {% end %}
   end
 
   def gdipCreateHalftonePalette : Win32cr::Graphics::Gdi::HPALETTE
     {% if !flag?(:docs) %}
-    C.GdipCreateHalftonePalette
+    Win32cr::LibCBridge.call C.GdipCreateHalftonePalette, "gdiplus.dll"
     {% end %}
   end
 
   def gdipDrawLine(graphics : Win32cr::Graphics::GdiPlus::GpGraphics*, pen : Win32cr::Graphics::GdiPlus::GpPen*, x1 : Float32, y1 : Float32, x2 : Float32, y2 : Float32) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipDrawLine(graphics, pen, x1, y1, x2, y2)
+    Win32cr::LibCBridge.call C.GdipDrawLine(graphics, pen, x1, y1, x2, y2), "gdiplus.dll"
     {% end %}
   end
 
   def gdipDrawLineI(graphics : Win32cr::Graphics::GdiPlus::GpGraphics*, pen : Win32cr::Graphics::GdiPlus::GpPen*, x1 : Int32, y1 : Int32, x2 : Int32, y2 : Int32) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipDrawLineI(graphics, pen, x1, y1, x2, y2)
+    Win32cr::LibCBridge.call C.GdipDrawLineI(graphics, pen, x1, y1, x2, y2), "gdiplus.dll"
     {% end %}
   end
 
   def gdipDrawLines(graphics : Win32cr::Graphics::GdiPlus::GpGraphics*, pen : Win32cr::Graphics::GdiPlus::GpPen*, points : Win32cr::Graphics::GdiPlus::PointF*, count : Int32) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipDrawLines(graphics, pen, points, count)
+    Win32cr::LibCBridge.call C.GdipDrawLines(graphics, pen, points, count), "gdiplus.dll"
     {% end %}
   end
 
   def gdipDrawLinesI(graphics : Win32cr::Graphics::GdiPlus::GpGraphics*, pen : Win32cr::Graphics::GdiPlus::GpPen*, points : Win32cr::Graphics::GdiPlus::Point*, count : Int32) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipDrawLinesI(graphics, pen, points, count)
+    Win32cr::LibCBridge.call C.GdipDrawLinesI(graphics, pen, points, count), "gdiplus.dll"
     {% end %}
   end
 
   def gdipDrawArc(graphics : Win32cr::Graphics::GdiPlus::GpGraphics*, pen : Win32cr::Graphics::GdiPlus::GpPen*, x : Float32, y : Float32, width : Float32, height : Float32, startAngle : Float32, sweepAngle : Float32) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipDrawArc(graphics, pen, x, y, width, height, startAngle, sweepAngle)
+    Win32cr::LibCBridge.call C.GdipDrawArc(graphics, pen, x, y, width, height, startAngle, sweepAngle), "gdiplus.dll"
     {% end %}
   end
 
   def gdipDrawArcI(graphics : Win32cr::Graphics::GdiPlus::GpGraphics*, pen : Win32cr::Graphics::GdiPlus::GpPen*, x : Int32, y : Int32, width : Int32, height : Int32, startAngle : Float32, sweepAngle : Float32) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipDrawArcI(graphics, pen, x, y, width, height, startAngle, sweepAngle)
+    Win32cr::LibCBridge.call C.GdipDrawArcI(graphics, pen, x, y, width, height, startAngle, sweepAngle), "gdiplus.dll"
     {% end %}
   end
 
   def gdipDrawBezier(graphics : Win32cr::Graphics::GdiPlus::GpGraphics*, pen : Win32cr::Graphics::GdiPlus::GpPen*, x1 : Float32, y1 : Float32, x2 : Float32, y2 : Float32, x3 : Float32, y3 : Float32, x4 : Float32, y4 : Float32) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipDrawBezier(graphics, pen, x1, y1, x2, y2, x3, y3, x4, y4)
+    Win32cr::LibCBridge.call C.GdipDrawBezier(graphics, pen, x1, y1, x2, y2, x3, y3, x4, y4), "gdiplus.dll"
     {% end %}
   end
 
   def gdipDrawBezierI(graphics : Win32cr::Graphics::GdiPlus::GpGraphics*, pen : Win32cr::Graphics::GdiPlus::GpPen*, x1 : Int32, y1 : Int32, x2 : Int32, y2 : Int32, x3 : Int32, y3 : Int32, x4 : Int32, y4 : Int32) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipDrawBezierI(graphics, pen, x1, y1, x2, y2, x3, y3, x4, y4)
+    Win32cr::LibCBridge.call C.GdipDrawBezierI(graphics, pen, x1, y1, x2, y2, x3, y3, x4, y4), "gdiplus.dll"
     {% end %}
   end
 
   def gdipDrawBeziers(graphics : Win32cr::Graphics::GdiPlus::GpGraphics*, pen : Win32cr::Graphics::GdiPlus::GpPen*, points : Win32cr::Graphics::GdiPlus::PointF*, count : Int32) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipDrawBeziers(graphics, pen, points, count)
+    Win32cr::LibCBridge.call C.GdipDrawBeziers(graphics, pen, points, count), "gdiplus.dll"
     {% end %}
   end
 
   def gdipDrawBeziersI(graphics : Win32cr::Graphics::GdiPlus::GpGraphics*, pen : Win32cr::Graphics::GdiPlus::GpPen*, points : Win32cr::Graphics::GdiPlus::Point*, count : Int32) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipDrawBeziersI(graphics, pen, points, count)
+    Win32cr::LibCBridge.call C.GdipDrawBeziersI(graphics, pen, points, count), "gdiplus.dll"
     {% end %}
   end
 
   def gdipDrawRectangle(graphics : Win32cr::Graphics::GdiPlus::GpGraphics*, pen : Win32cr::Graphics::GdiPlus::GpPen*, x : Float32, y : Float32, width : Float32, height : Float32) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipDrawRectangle(graphics, pen, x, y, width, height)
+    Win32cr::LibCBridge.call C.GdipDrawRectangle(graphics, pen, x, y, width, height), "gdiplus.dll"
     {% end %}
   end
 
   def gdipDrawRectangleI(graphics : Win32cr::Graphics::GdiPlus::GpGraphics*, pen : Win32cr::Graphics::GdiPlus::GpPen*, x : Int32, y : Int32, width : Int32, height : Int32) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipDrawRectangleI(graphics, pen, x, y, width, height)
+    Win32cr::LibCBridge.call C.GdipDrawRectangleI(graphics, pen, x, y, width, height), "gdiplus.dll"
     {% end %}
   end
 
   def gdipDrawRectangles(graphics : Win32cr::Graphics::GdiPlus::GpGraphics*, pen : Win32cr::Graphics::GdiPlus::GpPen*, rects : Win32cr::Graphics::GdiPlus::RectF*, count : Int32) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipDrawRectangles(graphics, pen, rects, count)
+    Win32cr::LibCBridge.call C.GdipDrawRectangles(graphics, pen, rects, count), "gdiplus.dll"
     {% end %}
   end
 
   def gdipDrawRectanglesI(graphics : Win32cr::Graphics::GdiPlus::GpGraphics*, pen : Win32cr::Graphics::GdiPlus::GpPen*, rects : Win32cr::Graphics::GdiPlus::Rect*, count : Int32) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipDrawRectanglesI(graphics, pen, rects, count)
+    Win32cr::LibCBridge.call C.GdipDrawRectanglesI(graphics, pen, rects, count), "gdiplus.dll"
     {% end %}
   end
 
   def gdipDrawEllipse(graphics : Win32cr::Graphics::GdiPlus::GpGraphics*, pen : Win32cr::Graphics::GdiPlus::GpPen*, x : Float32, y : Float32, width : Float32, height : Float32) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipDrawEllipse(graphics, pen, x, y, width, height)
+    Win32cr::LibCBridge.call C.GdipDrawEllipse(graphics, pen, x, y, width, height), "gdiplus.dll"
     {% end %}
   end
 
   def gdipDrawEllipseI(graphics : Win32cr::Graphics::GdiPlus::GpGraphics*, pen : Win32cr::Graphics::GdiPlus::GpPen*, x : Int32, y : Int32, width : Int32, height : Int32) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipDrawEllipseI(graphics, pen, x, y, width, height)
+    Win32cr::LibCBridge.call C.GdipDrawEllipseI(graphics, pen, x, y, width, height), "gdiplus.dll"
     {% end %}
   end
 
   def gdipDrawPie(graphics : Win32cr::Graphics::GdiPlus::GpGraphics*, pen : Win32cr::Graphics::GdiPlus::GpPen*, x : Float32, y : Float32, width : Float32, height : Float32, startAngle : Float32, sweepAngle : Float32) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipDrawPie(graphics, pen, x, y, width, height, startAngle, sweepAngle)
+    Win32cr::LibCBridge.call C.GdipDrawPie(graphics, pen, x, y, width, height, startAngle, sweepAngle), "gdiplus.dll"
     {% end %}
   end
 
   def gdipDrawPieI(graphics : Win32cr::Graphics::GdiPlus::GpGraphics*, pen : Win32cr::Graphics::GdiPlus::GpPen*, x : Int32, y : Int32, width : Int32, height : Int32, startAngle : Float32, sweepAngle : Float32) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipDrawPieI(graphics, pen, x, y, width, height, startAngle, sweepAngle)
+    Win32cr::LibCBridge.call C.GdipDrawPieI(graphics, pen, x, y, width, height, startAngle, sweepAngle), "gdiplus.dll"
     {% end %}
   end
 
   def gdipDrawPolygon(graphics : Win32cr::Graphics::GdiPlus::GpGraphics*, pen : Win32cr::Graphics::GdiPlus::GpPen*, points : Win32cr::Graphics::GdiPlus::PointF*, count : Int32) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipDrawPolygon(graphics, pen, points, count)
+    Win32cr::LibCBridge.call C.GdipDrawPolygon(graphics, pen, points, count), "gdiplus.dll"
     {% end %}
   end
 
   def gdipDrawPolygonI(graphics : Win32cr::Graphics::GdiPlus::GpGraphics*, pen : Win32cr::Graphics::GdiPlus::GpPen*, points : Win32cr::Graphics::GdiPlus::Point*, count : Int32) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipDrawPolygonI(graphics, pen, points, count)
+    Win32cr::LibCBridge.call C.GdipDrawPolygonI(graphics, pen, points, count), "gdiplus.dll"
     {% end %}
   end
 
   def gdipDrawPath(graphics : Win32cr::Graphics::GdiPlus::GpGraphics*, pen : Win32cr::Graphics::GdiPlus::GpPen*, path : Win32cr::Graphics::GdiPlus::GpPath*) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipDrawPath(graphics, pen, path)
+    Win32cr::LibCBridge.call C.GdipDrawPath(graphics, pen, path), "gdiplus.dll"
     {% end %}
   end
 
   def gdipDrawCurve(graphics : Win32cr::Graphics::GdiPlus::GpGraphics*, pen : Win32cr::Graphics::GdiPlus::GpPen*, points : Win32cr::Graphics::GdiPlus::PointF*, count : Int32) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipDrawCurve(graphics, pen, points, count)
+    Win32cr::LibCBridge.call C.GdipDrawCurve(graphics, pen, points, count), "gdiplus.dll"
     {% end %}
   end
 
   def gdipDrawCurveI(graphics : Win32cr::Graphics::GdiPlus::GpGraphics*, pen : Win32cr::Graphics::GdiPlus::GpPen*, points : Win32cr::Graphics::GdiPlus::Point*, count : Int32) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipDrawCurveI(graphics, pen, points, count)
+    Win32cr::LibCBridge.call C.GdipDrawCurveI(graphics, pen, points, count), "gdiplus.dll"
     {% end %}
   end
 
   def gdipDrawCurve2(graphics : Win32cr::Graphics::GdiPlus::GpGraphics*, pen : Win32cr::Graphics::GdiPlus::GpPen*, points : Win32cr::Graphics::GdiPlus::PointF*, count : Int32, tension : Float32) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipDrawCurve2(graphics, pen, points, count, tension)
+    Win32cr::LibCBridge.call C.GdipDrawCurve2(graphics, pen, points, count, tension), "gdiplus.dll"
     {% end %}
   end
 
   def gdipDrawCurve2I(graphics : Win32cr::Graphics::GdiPlus::GpGraphics*, pen : Win32cr::Graphics::GdiPlus::GpPen*, points : Win32cr::Graphics::GdiPlus::Point*, count : Int32, tension : Float32) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipDrawCurve2I(graphics, pen, points, count, tension)
+    Win32cr::LibCBridge.call C.GdipDrawCurve2I(graphics, pen, points, count, tension), "gdiplus.dll"
     {% end %}
   end
 
   def gdipDrawCurve3(graphics : Win32cr::Graphics::GdiPlus::GpGraphics*, pen : Win32cr::Graphics::GdiPlus::GpPen*, points : Win32cr::Graphics::GdiPlus::PointF*, count : Int32, offset : Int32, numberOfSegments : Int32, tension : Float32) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipDrawCurve3(graphics, pen, points, count, offset, numberOfSegments, tension)
+    Win32cr::LibCBridge.call C.GdipDrawCurve3(graphics, pen, points, count, offset, numberOfSegments, tension), "gdiplus.dll"
     {% end %}
   end
 
   def gdipDrawCurve3I(graphics : Win32cr::Graphics::GdiPlus::GpGraphics*, pen : Win32cr::Graphics::GdiPlus::GpPen*, points : Win32cr::Graphics::GdiPlus::Point*, count : Int32, offset : Int32, numberOfSegments : Int32, tension : Float32) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipDrawCurve3I(graphics, pen, points, count, offset, numberOfSegments, tension)
+    Win32cr::LibCBridge.call C.GdipDrawCurve3I(graphics, pen, points, count, offset, numberOfSegments, tension), "gdiplus.dll"
     {% end %}
   end
 
   def gdipDrawClosedCurve(graphics : Win32cr::Graphics::GdiPlus::GpGraphics*, pen : Win32cr::Graphics::GdiPlus::GpPen*, points : Win32cr::Graphics::GdiPlus::PointF*, count : Int32) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipDrawClosedCurve(graphics, pen, points, count)
+    Win32cr::LibCBridge.call C.GdipDrawClosedCurve(graphics, pen, points, count), "gdiplus.dll"
     {% end %}
   end
 
   def gdipDrawClosedCurveI(graphics : Win32cr::Graphics::GdiPlus::GpGraphics*, pen : Win32cr::Graphics::GdiPlus::GpPen*, points : Win32cr::Graphics::GdiPlus::Point*, count : Int32) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipDrawClosedCurveI(graphics, pen, points, count)
+    Win32cr::LibCBridge.call C.GdipDrawClosedCurveI(graphics, pen, points, count), "gdiplus.dll"
     {% end %}
   end
 
   def gdipDrawClosedCurve2(graphics : Win32cr::Graphics::GdiPlus::GpGraphics*, pen : Win32cr::Graphics::GdiPlus::GpPen*, points : Win32cr::Graphics::GdiPlus::PointF*, count : Int32, tension : Float32) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipDrawClosedCurve2(graphics, pen, points, count, tension)
+    Win32cr::LibCBridge.call C.GdipDrawClosedCurve2(graphics, pen, points, count, tension), "gdiplus.dll"
     {% end %}
   end
 
   def gdipDrawClosedCurve2I(graphics : Win32cr::Graphics::GdiPlus::GpGraphics*, pen : Win32cr::Graphics::GdiPlus::GpPen*, points : Win32cr::Graphics::GdiPlus::Point*, count : Int32, tension : Float32) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipDrawClosedCurve2I(graphics, pen, points, count, tension)
+    Win32cr::LibCBridge.call C.GdipDrawClosedCurve2I(graphics, pen, points, count, tension), "gdiplus.dll"
     {% end %}
   end
 
   def gdipGraphicsClear(graphics : Win32cr::Graphics::GdiPlus::GpGraphics*, color : UInt32) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipGraphicsClear(graphics, color)
+    Win32cr::LibCBridge.call C.GdipGraphicsClear(graphics, color), "gdiplus.dll"
     {% end %}
   end
 
   def gdipFillRectangle(graphics : Win32cr::Graphics::GdiPlus::GpGraphics*, brush : Win32cr::Graphics::GdiPlus::GpBrush*, x : Float32, y : Float32, width : Float32, height : Float32) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipFillRectangle(graphics, brush, x, y, width, height)
+    Win32cr::LibCBridge.call C.GdipFillRectangle(graphics, brush, x, y, width, height), "gdiplus.dll"
     {% end %}
   end
 
   def gdipFillRectangleI(graphics : Win32cr::Graphics::GdiPlus::GpGraphics*, brush : Win32cr::Graphics::GdiPlus::GpBrush*, x : Int32, y : Int32, width : Int32, height : Int32) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipFillRectangleI(graphics, brush, x, y, width, height)
+    Win32cr::LibCBridge.call C.GdipFillRectangleI(graphics, brush, x, y, width, height), "gdiplus.dll"
     {% end %}
   end
 
   def gdipFillRectangles(graphics : Win32cr::Graphics::GdiPlus::GpGraphics*, brush : Win32cr::Graphics::GdiPlus::GpBrush*, rects : Win32cr::Graphics::GdiPlus::RectF*, count : Int32) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipFillRectangles(graphics, brush, rects, count)
+    Win32cr::LibCBridge.call C.GdipFillRectangles(graphics, brush, rects, count), "gdiplus.dll"
     {% end %}
   end
 
   def gdipFillRectanglesI(graphics : Win32cr::Graphics::GdiPlus::GpGraphics*, brush : Win32cr::Graphics::GdiPlus::GpBrush*, rects : Win32cr::Graphics::GdiPlus::Rect*, count : Int32) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipFillRectanglesI(graphics, brush, rects, count)
+    Win32cr::LibCBridge.call C.GdipFillRectanglesI(graphics, brush, rects, count), "gdiplus.dll"
     {% end %}
   end
 
   def gdipFillPolygon(graphics : Win32cr::Graphics::GdiPlus::GpGraphics*, brush : Win32cr::Graphics::GdiPlus::GpBrush*, points : Win32cr::Graphics::GdiPlus::PointF*, count : Int32, fillMode : Win32cr::Graphics::GdiPlus::FillMode) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipFillPolygon(graphics, brush, points, count, fillMode)
+    Win32cr::LibCBridge.call C.GdipFillPolygon(graphics, brush, points, count, fillMode), "gdiplus.dll"
     {% end %}
   end
 
   def gdipFillPolygonI(graphics : Win32cr::Graphics::GdiPlus::GpGraphics*, brush : Win32cr::Graphics::GdiPlus::GpBrush*, points : Win32cr::Graphics::GdiPlus::Point*, count : Int32, fillMode : Win32cr::Graphics::GdiPlus::FillMode) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipFillPolygonI(graphics, brush, points, count, fillMode)
+    Win32cr::LibCBridge.call C.GdipFillPolygonI(graphics, brush, points, count, fillMode), "gdiplus.dll"
     {% end %}
   end
 
   def gdipFillPolygon2(graphics : Win32cr::Graphics::GdiPlus::GpGraphics*, brush : Win32cr::Graphics::GdiPlus::GpBrush*, points : Win32cr::Graphics::GdiPlus::PointF*, count : Int32) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipFillPolygon2(graphics, brush, points, count)
+    Win32cr::LibCBridge.call C.GdipFillPolygon2(graphics, brush, points, count), "gdiplus.dll"
     {% end %}
   end
 
   def gdipFillPolygon2I(graphics : Win32cr::Graphics::GdiPlus::GpGraphics*, brush : Win32cr::Graphics::GdiPlus::GpBrush*, points : Win32cr::Graphics::GdiPlus::Point*, count : Int32) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipFillPolygon2I(graphics, brush, points, count)
+    Win32cr::LibCBridge.call C.GdipFillPolygon2I(graphics, brush, points, count), "gdiplus.dll"
     {% end %}
   end
 
   def gdipFillEllipse(graphics : Win32cr::Graphics::GdiPlus::GpGraphics*, brush : Win32cr::Graphics::GdiPlus::GpBrush*, x : Float32, y : Float32, width : Float32, height : Float32) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipFillEllipse(graphics, brush, x, y, width, height)
+    Win32cr::LibCBridge.call C.GdipFillEllipse(graphics, brush, x, y, width, height), "gdiplus.dll"
     {% end %}
   end
 
   def gdipFillEllipseI(graphics : Win32cr::Graphics::GdiPlus::GpGraphics*, brush : Win32cr::Graphics::GdiPlus::GpBrush*, x : Int32, y : Int32, width : Int32, height : Int32) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipFillEllipseI(graphics, brush, x, y, width, height)
+    Win32cr::LibCBridge.call C.GdipFillEllipseI(graphics, brush, x, y, width, height), "gdiplus.dll"
     {% end %}
   end
 
   def gdipFillPie(graphics : Win32cr::Graphics::GdiPlus::GpGraphics*, brush : Win32cr::Graphics::GdiPlus::GpBrush*, x : Float32, y : Float32, width : Float32, height : Float32, startAngle : Float32, sweepAngle : Float32) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipFillPie(graphics, brush, x, y, width, height, startAngle, sweepAngle)
+    Win32cr::LibCBridge.call C.GdipFillPie(graphics, brush, x, y, width, height, startAngle, sweepAngle), "gdiplus.dll"
     {% end %}
   end
 
   def gdipFillPieI(graphics : Win32cr::Graphics::GdiPlus::GpGraphics*, brush : Win32cr::Graphics::GdiPlus::GpBrush*, x : Int32, y : Int32, width : Int32, height : Int32, startAngle : Float32, sweepAngle : Float32) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipFillPieI(graphics, brush, x, y, width, height, startAngle, sweepAngle)
+    Win32cr::LibCBridge.call C.GdipFillPieI(graphics, brush, x, y, width, height, startAngle, sweepAngle), "gdiplus.dll"
     {% end %}
   end
 
   def gdipFillPath(graphics : Win32cr::Graphics::GdiPlus::GpGraphics*, brush : Win32cr::Graphics::GdiPlus::GpBrush*, path : Win32cr::Graphics::GdiPlus::GpPath*) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipFillPath(graphics, brush, path)
+    Win32cr::LibCBridge.call C.GdipFillPath(graphics, brush, path), "gdiplus.dll"
     {% end %}
   end
 
   def gdipFillClosedCurve(graphics : Win32cr::Graphics::GdiPlus::GpGraphics*, brush : Win32cr::Graphics::GdiPlus::GpBrush*, points : Win32cr::Graphics::GdiPlus::PointF*, count : Int32) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipFillClosedCurve(graphics, brush, points, count)
+    Win32cr::LibCBridge.call C.GdipFillClosedCurve(graphics, brush, points, count), "gdiplus.dll"
     {% end %}
   end
 
   def gdipFillClosedCurveI(graphics : Win32cr::Graphics::GdiPlus::GpGraphics*, brush : Win32cr::Graphics::GdiPlus::GpBrush*, points : Win32cr::Graphics::GdiPlus::Point*, count : Int32) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipFillClosedCurveI(graphics, brush, points, count)
+    Win32cr::LibCBridge.call C.GdipFillClosedCurveI(graphics, brush, points, count), "gdiplus.dll"
     {% end %}
   end
 
   def gdipFillClosedCurve2(graphics : Win32cr::Graphics::GdiPlus::GpGraphics*, brush : Win32cr::Graphics::GdiPlus::GpBrush*, points : Win32cr::Graphics::GdiPlus::PointF*, count : Int32, tension : Float32, fillMode : Win32cr::Graphics::GdiPlus::FillMode) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipFillClosedCurve2(graphics, brush, points, count, tension, fillMode)
+    Win32cr::LibCBridge.call C.GdipFillClosedCurve2(graphics, brush, points, count, tension, fillMode), "gdiplus.dll"
     {% end %}
   end
 
   def gdipFillClosedCurve2I(graphics : Win32cr::Graphics::GdiPlus::GpGraphics*, brush : Win32cr::Graphics::GdiPlus::GpBrush*, points : Win32cr::Graphics::GdiPlus::Point*, count : Int32, tension : Float32, fillMode : Win32cr::Graphics::GdiPlus::FillMode) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipFillClosedCurve2I(graphics, brush, points, count, tension, fillMode)
+    Win32cr::LibCBridge.call C.GdipFillClosedCurve2I(graphics, brush, points, count, tension, fillMode), "gdiplus.dll"
     {% end %}
   end
 
   def gdipFillRegion(graphics : Win32cr::Graphics::GdiPlus::GpGraphics*, brush : Win32cr::Graphics::GdiPlus::GpBrush*, region : Win32cr::Graphics::GdiPlus::GpRegion*) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipFillRegion(graphics, brush, region)
+    Win32cr::LibCBridge.call C.GdipFillRegion(graphics, brush, region), "gdiplus.dll"
     {% end %}
   end
 
   def gdipDrawImageFX(graphics : Win32cr::Graphics::GdiPlus::GpGraphics*, image : Win32cr::Graphics::GdiPlus::GpImage*, source : Win32cr::Graphics::GdiPlus::RectF*, xForm : Win32cr::Graphics::GdiPlus::Matrix*, effect : Win32cr::Graphics::GdiPlus::CGpEffect*, imageAttributes : Win32cr::Graphics::GdiPlus::GpImageAttributes*, srcUnit : Win32cr::Graphics::GdiPlus::Unit) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipDrawImageFX(graphics, image, source, xForm, effect, imageAttributes, srcUnit)
+    Win32cr::LibCBridge.call C.GdipDrawImageFX(graphics, image, source, xForm, effect, imageAttributes, srcUnit), "gdiplus.dll"
     {% end %}
   end
 
   def gdipDrawImage(graphics : Win32cr::Graphics::GdiPlus::GpGraphics*, image : Win32cr::Graphics::GdiPlus::GpImage*, x : Float32, y : Float32) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipDrawImage(graphics, image, x, y)
+    Win32cr::LibCBridge.call C.GdipDrawImage(graphics, image, x, y), "gdiplus.dll"
     {% end %}
   end
 
   def gdipDrawImageI(graphics : Win32cr::Graphics::GdiPlus::GpGraphics*, image : Win32cr::Graphics::GdiPlus::GpImage*, x : Int32, y : Int32) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipDrawImageI(graphics, image, x, y)
+    Win32cr::LibCBridge.call C.GdipDrawImageI(graphics, image, x, y), "gdiplus.dll"
     {% end %}
   end
 
   def gdipDrawImageRect(graphics : Win32cr::Graphics::GdiPlus::GpGraphics*, image : Win32cr::Graphics::GdiPlus::GpImage*, x : Float32, y : Float32, width : Float32, height : Float32) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipDrawImageRect(graphics, image, x, y, width, height)
+    Win32cr::LibCBridge.call C.GdipDrawImageRect(graphics, image, x, y, width, height), "gdiplus.dll"
     {% end %}
   end
 
   def gdipDrawImageRectI(graphics : Win32cr::Graphics::GdiPlus::GpGraphics*, image : Win32cr::Graphics::GdiPlus::GpImage*, x : Int32, y : Int32, width : Int32, height : Int32) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipDrawImageRectI(graphics, image, x, y, width, height)
+    Win32cr::LibCBridge.call C.GdipDrawImageRectI(graphics, image, x, y, width, height), "gdiplus.dll"
     {% end %}
   end
 
   def gdipDrawImagePoints(graphics : Win32cr::Graphics::GdiPlus::GpGraphics*, image : Win32cr::Graphics::GdiPlus::GpImage*, dstpoints : Win32cr::Graphics::GdiPlus::PointF*, count : Int32) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipDrawImagePoints(graphics, image, dstpoints, count)
+    Win32cr::LibCBridge.call C.GdipDrawImagePoints(graphics, image, dstpoints, count), "gdiplus.dll"
     {% end %}
   end
 
   def gdipDrawImagePointsI(graphics : Win32cr::Graphics::GdiPlus::GpGraphics*, image : Win32cr::Graphics::GdiPlus::GpImage*, dstpoints : Win32cr::Graphics::GdiPlus::Point*, count : Int32) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipDrawImagePointsI(graphics, image, dstpoints, count)
+    Win32cr::LibCBridge.call C.GdipDrawImagePointsI(graphics, image, dstpoints, count), "gdiplus.dll"
     {% end %}
   end
 
   def gdipDrawImagePointRect(graphics : Win32cr::Graphics::GdiPlus::GpGraphics*, image : Win32cr::Graphics::GdiPlus::GpImage*, x : Float32, y : Float32, srcx : Float32, srcy : Float32, srcwidth : Float32, srcheight : Float32, srcUnit : Win32cr::Graphics::GdiPlus::Unit) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipDrawImagePointRect(graphics, image, x, y, srcx, srcy, srcwidth, srcheight, srcUnit)
+    Win32cr::LibCBridge.call C.GdipDrawImagePointRect(graphics, image, x, y, srcx, srcy, srcwidth, srcheight, srcUnit), "gdiplus.dll"
     {% end %}
   end
 
   def gdipDrawImagePointRectI(graphics : Win32cr::Graphics::GdiPlus::GpGraphics*, image : Win32cr::Graphics::GdiPlus::GpImage*, x : Int32, y : Int32, srcx : Int32, srcy : Int32, srcwidth : Int32, srcheight : Int32, srcUnit : Win32cr::Graphics::GdiPlus::Unit) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipDrawImagePointRectI(graphics, image, x, y, srcx, srcy, srcwidth, srcheight, srcUnit)
+    Win32cr::LibCBridge.call C.GdipDrawImagePointRectI(graphics, image, x, y, srcx, srcy, srcwidth, srcheight, srcUnit), "gdiplus.dll"
     {% end %}
   end
 
   def gdipDrawImageRectRect(graphics : Win32cr::Graphics::GdiPlus::GpGraphics*, image : Win32cr::Graphics::GdiPlus::GpImage*, dstx : Float32, dsty : Float32, dstwidth : Float32, dstheight : Float32, srcx : Float32, srcy : Float32, srcwidth : Float32, srcheight : Float32, srcUnit : Win32cr::Graphics::GdiPlus::Unit, imageAttributes : Win32cr::Graphics::GdiPlus::GpImageAttributes*, callback : LibC::IntPtrT, callbackData : Void*) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipDrawImageRectRect(graphics, image, dstx, dsty, dstwidth, dstheight, srcx, srcy, srcwidth, srcheight, srcUnit, imageAttributes, callback, callbackData)
+    Win32cr::LibCBridge.call C.GdipDrawImageRectRect(graphics, image, dstx, dsty, dstwidth, dstheight, srcx, srcy, srcwidth, srcheight, srcUnit, imageAttributes, callback, callbackData), "gdiplus.dll"
     {% end %}
   end
 
   def gdipDrawImageRectRectI(graphics : Win32cr::Graphics::GdiPlus::GpGraphics*, image : Win32cr::Graphics::GdiPlus::GpImage*, dstx : Int32, dsty : Int32, dstwidth : Int32, dstheight : Int32, srcx : Int32, srcy : Int32, srcwidth : Int32, srcheight : Int32, srcUnit : Win32cr::Graphics::GdiPlus::Unit, imageAttributes : Win32cr::Graphics::GdiPlus::GpImageAttributes*, callback : LibC::IntPtrT, callbackData : Void*) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipDrawImageRectRectI(graphics, image, dstx, dsty, dstwidth, dstheight, srcx, srcy, srcwidth, srcheight, srcUnit, imageAttributes, callback, callbackData)
+    Win32cr::LibCBridge.call C.GdipDrawImageRectRectI(graphics, image, dstx, dsty, dstwidth, dstheight, srcx, srcy, srcwidth, srcheight, srcUnit, imageAttributes, callback, callbackData), "gdiplus.dll"
     {% end %}
   end
 
   def gdipDrawImagePointsRect(graphics : Win32cr::Graphics::GdiPlus::GpGraphics*, image : Win32cr::Graphics::GdiPlus::GpImage*, points : Win32cr::Graphics::GdiPlus::PointF*, count : Int32, srcx : Float32, srcy : Float32, srcwidth : Float32, srcheight : Float32, srcUnit : Win32cr::Graphics::GdiPlus::Unit, imageAttributes : Win32cr::Graphics::GdiPlus::GpImageAttributes*, callback : LibC::IntPtrT, callbackData : Void*) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipDrawImagePointsRect(graphics, image, points, count, srcx, srcy, srcwidth, srcheight, srcUnit, imageAttributes, callback, callbackData)
+    Win32cr::LibCBridge.call C.GdipDrawImagePointsRect(graphics, image, points, count, srcx, srcy, srcwidth, srcheight, srcUnit, imageAttributes, callback, callbackData), "gdiplus.dll"
     {% end %}
   end
 
   def gdipDrawImagePointsRectI(graphics : Win32cr::Graphics::GdiPlus::GpGraphics*, image : Win32cr::Graphics::GdiPlus::GpImage*, points : Win32cr::Graphics::GdiPlus::Point*, count : Int32, srcx : Int32, srcy : Int32, srcwidth : Int32, srcheight : Int32, srcUnit : Win32cr::Graphics::GdiPlus::Unit, imageAttributes : Win32cr::Graphics::GdiPlus::GpImageAttributes*, callback : LibC::IntPtrT, callbackData : Void*) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipDrawImagePointsRectI(graphics, image, points, count, srcx, srcy, srcwidth, srcheight, srcUnit, imageAttributes, callback, callbackData)
+    Win32cr::LibCBridge.call C.GdipDrawImagePointsRectI(graphics, image, points, count, srcx, srcy, srcwidth, srcheight, srcUnit, imageAttributes, callback, callbackData), "gdiplus.dll"
     {% end %}
   end
 
   def gdipEnumerateMetafileDestPoint(graphics : Win32cr::Graphics::GdiPlus::GpGraphics*, metafile : Win32cr::Graphics::GdiPlus::GpMetafile*, destPoint : Win32cr::Graphics::GdiPlus::PointF*, callback : LibC::IntPtrT, callbackData : Void*, imageAttributes : Win32cr::Graphics::GdiPlus::GpImageAttributes*) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipEnumerateMetafileDestPoint(graphics, metafile, destPoint, callback, callbackData, imageAttributes)
+    Win32cr::LibCBridge.call C.GdipEnumerateMetafileDestPoint(graphics, metafile, destPoint, callback, callbackData, imageAttributes), "gdiplus.dll"
     {% end %}
   end
 
   def gdipEnumerateMetafileDestPointI(graphics : Win32cr::Graphics::GdiPlus::GpGraphics*, metafile : Win32cr::Graphics::GdiPlus::GpMetafile*, destPoint : Win32cr::Graphics::GdiPlus::Point*, callback : LibC::IntPtrT, callbackData : Void*, imageAttributes : Win32cr::Graphics::GdiPlus::GpImageAttributes*) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipEnumerateMetafileDestPointI(graphics, metafile, destPoint, callback, callbackData, imageAttributes)
+    Win32cr::LibCBridge.call C.GdipEnumerateMetafileDestPointI(graphics, metafile, destPoint, callback, callbackData, imageAttributes), "gdiplus.dll"
     {% end %}
   end
 
   def gdipEnumerateMetafileDestRect(graphics : Win32cr::Graphics::GdiPlus::GpGraphics*, metafile : Win32cr::Graphics::GdiPlus::GpMetafile*, destRect : Win32cr::Graphics::GdiPlus::RectF*, callback : LibC::IntPtrT, callbackData : Void*, imageAttributes : Win32cr::Graphics::GdiPlus::GpImageAttributes*) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipEnumerateMetafileDestRect(graphics, metafile, destRect, callback, callbackData, imageAttributes)
+    Win32cr::LibCBridge.call C.GdipEnumerateMetafileDestRect(graphics, metafile, destRect, callback, callbackData, imageAttributes), "gdiplus.dll"
     {% end %}
   end
 
   def gdipEnumerateMetafileDestRectI(graphics : Win32cr::Graphics::GdiPlus::GpGraphics*, metafile : Win32cr::Graphics::GdiPlus::GpMetafile*, destRect : Win32cr::Graphics::GdiPlus::Rect*, callback : LibC::IntPtrT, callbackData : Void*, imageAttributes : Win32cr::Graphics::GdiPlus::GpImageAttributes*) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipEnumerateMetafileDestRectI(graphics, metafile, destRect, callback, callbackData, imageAttributes)
+    Win32cr::LibCBridge.call C.GdipEnumerateMetafileDestRectI(graphics, metafile, destRect, callback, callbackData, imageAttributes), "gdiplus.dll"
     {% end %}
   end
 
   def gdipEnumerateMetafileDestPoints(graphics : Win32cr::Graphics::GdiPlus::GpGraphics*, metafile : Win32cr::Graphics::GdiPlus::GpMetafile*, destPoints : Win32cr::Graphics::GdiPlus::PointF*, count : Int32, callback : LibC::IntPtrT, callbackData : Void*, imageAttributes : Win32cr::Graphics::GdiPlus::GpImageAttributes*) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipEnumerateMetafileDestPoints(graphics, metafile, destPoints, count, callback, callbackData, imageAttributes)
+    Win32cr::LibCBridge.call C.GdipEnumerateMetafileDestPoints(graphics, metafile, destPoints, count, callback, callbackData, imageAttributes), "gdiplus.dll"
     {% end %}
   end
 
   def gdipEnumerateMetafileDestPointsI(graphics : Win32cr::Graphics::GdiPlus::GpGraphics*, metafile : Win32cr::Graphics::GdiPlus::GpMetafile*, destPoints : Win32cr::Graphics::GdiPlus::Point*, count : Int32, callback : LibC::IntPtrT, callbackData : Void*, imageAttributes : Win32cr::Graphics::GdiPlus::GpImageAttributes*) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipEnumerateMetafileDestPointsI(graphics, metafile, destPoints, count, callback, callbackData, imageAttributes)
+    Win32cr::LibCBridge.call C.GdipEnumerateMetafileDestPointsI(graphics, metafile, destPoints, count, callback, callbackData, imageAttributes), "gdiplus.dll"
     {% end %}
   end
 
   def gdipEnumerateMetafileSrcRectDestPoint(graphics : Win32cr::Graphics::GdiPlus::GpGraphics*, metafile : Win32cr::Graphics::GdiPlus::GpMetafile*, destPoint : Win32cr::Graphics::GdiPlus::PointF*, srcRect : Win32cr::Graphics::GdiPlus::RectF*, srcUnit : Win32cr::Graphics::GdiPlus::Unit, callback : LibC::IntPtrT, callbackData : Void*, imageAttributes : Win32cr::Graphics::GdiPlus::GpImageAttributes*) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipEnumerateMetafileSrcRectDestPoint(graphics, metafile, destPoint, srcRect, srcUnit, callback, callbackData, imageAttributes)
+    Win32cr::LibCBridge.call C.GdipEnumerateMetafileSrcRectDestPoint(graphics, metafile, destPoint, srcRect, srcUnit, callback, callbackData, imageAttributes), "gdiplus.dll"
     {% end %}
   end
 
   def gdipEnumerateMetafileSrcRectDestPointI(graphics : Win32cr::Graphics::GdiPlus::GpGraphics*, metafile : Win32cr::Graphics::GdiPlus::GpMetafile*, destPoint : Win32cr::Graphics::GdiPlus::Point*, srcRect : Win32cr::Graphics::GdiPlus::Rect*, srcUnit : Win32cr::Graphics::GdiPlus::Unit, callback : LibC::IntPtrT, callbackData : Void*, imageAttributes : Win32cr::Graphics::GdiPlus::GpImageAttributes*) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipEnumerateMetafileSrcRectDestPointI(graphics, metafile, destPoint, srcRect, srcUnit, callback, callbackData, imageAttributes)
+    Win32cr::LibCBridge.call C.GdipEnumerateMetafileSrcRectDestPointI(graphics, metafile, destPoint, srcRect, srcUnit, callback, callbackData, imageAttributes), "gdiplus.dll"
     {% end %}
   end
 
   def gdipEnumerateMetafileSrcRectDestRect(graphics : Win32cr::Graphics::GdiPlus::GpGraphics*, metafile : Win32cr::Graphics::GdiPlus::GpMetafile*, destRect : Win32cr::Graphics::GdiPlus::RectF*, srcRect : Win32cr::Graphics::GdiPlus::RectF*, srcUnit : Win32cr::Graphics::GdiPlus::Unit, callback : LibC::IntPtrT, callbackData : Void*, imageAttributes : Win32cr::Graphics::GdiPlus::GpImageAttributes*) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipEnumerateMetafileSrcRectDestRect(graphics, metafile, destRect, srcRect, srcUnit, callback, callbackData, imageAttributes)
+    Win32cr::LibCBridge.call C.GdipEnumerateMetafileSrcRectDestRect(graphics, metafile, destRect, srcRect, srcUnit, callback, callbackData, imageAttributes), "gdiplus.dll"
     {% end %}
   end
 
   def gdipEnumerateMetafileSrcRectDestRectI(graphics : Win32cr::Graphics::GdiPlus::GpGraphics*, metafile : Win32cr::Graphics::GdiPlus::GpMetafile*, destRect : Win32cr::Graphics::GdiPlus::Rect*, srcRect : Win32cr::Graphics::GdiPlus::Rect*, srcUnit : Win32cr::Graphics::GdiPlus::Unit, callback : LibC::IntPtrT, callbackData : Void*, imageAttributes : Win32cr::Graphics::GdiPlus::GpImageAttributes*) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipEnumerateMetafileSrcRectDestRectI(graphics, metafile, destRect, srcRect, srcUnit, callback, callbackData, imageAttributes)
+    Win32cr::LibCBridge.call C.GdipEnumerateMetafileSrcRectDestRectI(graphics, metafile, destRect, srcRect, srcUnit, callback, callbackData, imageAttributes), "gdiplus.dll"
     {% end %}
   end
 
   def gdipEnumerateMetafileSrcRectDestPoints(graphics : Win32cr::Graphics::GdiPlus::GpGraphics*, metafile : Win32cr::Graphics::GdiPlus::GpMetafile*, destPoints : Win32cr::Graphics::GdiPlus::PointF*, count : Int32, srcRect : Win32cr::Graphics::GdiPlus::RectF*, srcUnit : Win32cr::Graphics::GdiPlus::Unit, callback : LibC::IntPtrT, callbackData : Void*, imageAttributes : Win32cr::Graphics::GdiPlus::GpImageAttributes*) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipEnumerateMetafileSrcRectDestPoints(graphics, metafile, destPoints, count, srcRect, srcUnit, callback, callbackData, imageAttributes)
+    Win32cr::LibCBridge.call C.GdipEnumerateMetafileSrcRectDestPoints(graphics, metafile, destPoints, count, srcRect, srcUnit, callback, callbackData, imageAttributes), "gdiplus.dll"
     {% end %}
   end
 
   def gdipEnumerateMetafileSrcRectDestPointsI(graphics : Win32cr::Graphics::GdiPlus::GpGraphics*, metafile : Win32cr::Graphics::GdiPlus::GpMetafile*, destPoints : Win32cr::Graphics::GdiPlus::Point*, count : Int32, srcRect : Win32cr::Graphics::GdiPlus::Rect*, srcUnit : Win32cr::Graphics::GdiPlus::Unit, callback : LibC::IntPtrT, callbackData : Void*, imageAttributes : Win32cr::Graphics::GdiPlus::GpImageAttributes*) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipEnumerateMetafileSrcRectDestPointsI(graphics, metafile, destPoints, count, srcRect, srcUnit, callback, callbackData, imageAttributes)
+    Win32cr::LibCBridge.call C.GdipEnumerateMetafileSrcRectDestPointsI(graphics, metafile, destPoints, count, srcRect, srcUnit, callback, callbackData, imageAttributes), "gdiplus.dll"
     {% end %}
   end
 
   def gdipPlayMetafileRecord(metafile : Win32cr::Graphics::GdiPlus::GpMetafile*, recordType : Win32cr::Graphics::GdiPlus::EmfPlusRecordType, flags : UInt32, dataSize : UInt32, data : UInt8*) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipPlayMetafileRecord(metafile, recordType, flags, dataSize, data)
+    Win32cr::LibCBridge.call C.GdipPlayMetafileRecord(metafile, recordType, flags, dataSize, data), "gdiplus.dll"
     {% end %}
   end
 
   def gdipSetClipGraphics(graphics : Win32cr::Graphics::GdiPlus::GpGraphics*, srcgraphics : Win32cr::Graphics::GdiPlus::GpGraphics*, combineMode : Win32cr::Graphics::GdiPlus::CombineMode) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipSetClipGraphics(graphics, srcgraphics, combineMode)
+    Win32cr::LibCBridge.call C.GdipSetClipGraphics(graphics, srcgraphics, combineMode), "gdiplus.dll"
     {% end %}
   end
 
   def gdipSetClipRect(graphics : Win32cr::Graphics::GdiPlus::GpGraphics*, x : Float32, y : Float32, width : Float32, height : Float32, combineMode : Win32cr::Graphics::GdiPlus::CombineMode) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipSetClipRect(graphics, x, y, width, height, combineMode)
+    Win32cr::LibCBridge.call C.GdipSetClipRect(graphics, x, y, width, height, combineMode), "gdiplus.dll"
     {% end %}
   end
 
   def gdipSetClipRectI(graphics : Win32cr::Graphics::GdiPlus::GpGraphics*, x : Int32, y : Int32, width : Int32, height : Int32, combineMode : Win32cr::Graphics::GdiPlus::CombineMode) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipSetClipRectI(graphics, x, y, width, height, combineMode)
+    Win32cr::LibCBridge.call C.GdipSetClipRectI(graphics, x, y, width, height, combineMode), "gdiplus.dll"
     {% end %}
   end
 
   def gdipSetClipPath(graphics : Win32cr::Graphics::GdiPlus::GpGraphics*, path : Win32cr::Graphics::GdiPlus::GpPath*, combineMode : Win32cr::Graphics::GdiPlus::CombineMode) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipSetClipPath(graphics, path, combineMode)
+    Win32cr::LibCBridge.call C.GdipSetClipPath(graphics, path, combineMode), "gdiplus.dll"
     {% end %}
   end
 
   def gdipSetClipRegion(graphics : Win32cr::Graphics::GdiPlus::GpGraphics*, region : Win32cr::Graphics::GdiPlus::GpRegion*, combineMode : Win32cr::Graphics::GdiPlus::CombineMode) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipSetClipRegion(graphics, region, combineMode)
+    Win32cr::LibCBridge.call C.GdipSetClipRegion(graphics, region, combineMode), "gdiplus.dll"
     {% end %}
   end
 
   def gdipSetClipHrgn(graphics : Win32cr::Graphics::GdiPlus::GpGraphics*, hRgn : Win32cr::Graphics::Gdi::HRGN, combineMode : Win32cr::Graphics::GdiPlus::CombineMode) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipSetClipHrgn(graphics, hRgn, combineMode)
+    Win32cr::LibCBridge.call C.GdipSetClipHrgn(graphics, hRgn, combineMode), "gdiplus.dll"
     {% end %}
   end
 
   def gdipResetClip(graphics : Win32cr::Graphics::GdiPlus::GpGraphics*) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipResetClip(graphics)
+    Win32cr::LibCBridge.call C.GdipResetClip(graphics), "gdiplus.dll"
     {% end %}
   end
 
   def gdipTranslateClip(graphics : Win32cr::Graphics::GdiPlus::GpGraphics*, dx : Float32, dy : Float32) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipTranslateClip(graphics, dx, dy)
+    Win32cr::LibCBridge.call C.GdipTranslateClip(graphics, dx, dy), "gdiplus.dll"
     {% end %}
   end
 
   def gdipTranslateClipI(graphics : Win32cr::Graphics::GdiPlus::GpGraphics*, dx : Int32, dy : Int32) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipTranslateClipI(graphics, dx, dy)
+    Win32cr::LibCBridge.call C.GdipTranslateClipI(graphics, dx, dy), "gdiplus.dll"
     {% end %}
   end
 
   def gdipGetClip(graphics : Win32cr::Graphics::GdiPlus::GpGraphics*, region : Win32cr::Graphics::GdiPlus::GpRegion*) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipGetClip(graphics, region)
+    Win32cr::LibCBridge.call C.GdipGetClip(graphics, region), "gdiplus.dll"
     {% end %}
   end
 
   def gdipGetClipBounds(graphics : Win32cr::Graphics::GdiPlus::GpGraphics*, rect : Win32cr::Graphics::GdiPlus::RectF*) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipGetClipBounds(graphics, rect)
+    Win32cr::LibCBridge.call C.GdipGetClipBounds(graphics, rect), "gdiplus.dll"
     {% end %}
   end
 
   def gdipGetClipBoundsI(graphics : Win32cr::Graphics::GdiPlus::GpGraphics*, rect : Win32cr::Graphics::GdiPlus::Rect*) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipGetClipBoundsI(graphics, rect)
+    Win32cr::LibCBridge.call C.GdipGetClipBoundsI(graphics, rect), "gdiplus.dll"
     {% end %}
   end
 
   def gdipIsClipEmpty(graphics : Win32cr::Graphics::GdiPlus::GpGraphics*, result : Win32cr::Foundation::BOOL*) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipIsClipEmpty(graphics, result)
+    Win32cr::LibCBridge.call C.GdipIsClipEmpty(graphics, result), "gdiplus.dll"
     {% end %}
   end
 
   def gdipGetVisibleClipBounds(graphics : Win32cr::Graphics::GdiPlus::GpGraphics*, rect : Win32cr::Graphics::GdiPlus::RectF*) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipGetVisibleClipBounds(graphics, rect)
+    Win32cr::LibCBridge.call C.GdipGetVisibleClipBounds(graphics, rect), "gdiplus.dll"
     {% end %}
   end
 
   def gdipGetVisibleClipBoundsI(graphics : Win32cr::Graphics::GdiPlus::GpGraphics*, rect : Win32cr::Graphics::GdiPlus::Rect*) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipGetVisibleClipBoundsI(graphics, rect)
+    Win32cr::LibCBridge.call C.GdipGetVisibleClipBoundsI(graphics, rect), "gdiplus.dll"
     {% end %}
   end
 
   def gdipIsVisibleClipEmpty(graphics : Win32cr::Graphics::GdiPlus::GpGraphics*, result : Win32cr::Foundation::BOOL*) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipIsVisibleClipEmpty(graphics, result)
+    Win32cr::LibCBridge.call C.GdipIsVisibleClipEmpty(graphics, result), "gdiplus.dll"
     {% end %}
   end
 
   def gdipIsVisiblePoint(graphics : Win32cr::Graphics::GdiPlus::GpGraphics*, x : Float32, y : Float32, result : Win32cr::Foundation::BOOL*) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipIsVisiblePoint(graphics, x, y, result)
+    Win32cr::LibCBridge.call C.GdipIsVisiblePoint(graphics, x, y, result), "gdiplus.dll"
     {% end %}
   end
 
   def gdipIsVisiblePointI(graphics : Win32cr::Graphics::GdiPlus::GpGraphics*, x : Int32, y : Int32, result : Win32cr::Foundation::BOOL*) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipIsVisiblePointI(graphics, x, y, result)
+    Win32cr::LibCBridge.call C.GdipIsVisiblePointI(graphics, x, y, result), "gdiplus.dll"
     {% end %}
   end
 
   def gdipIsVisibleRect(graphics : Win32cr::Graphics::GdiPlus::GpGraphics*, x : Float32, y : Float32, width : Float32, height : Float32, result : Win32cr::Foundation::BOOL*) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipIsVisibleRect(graphics, x, y, width, height, result)
+    Win32cr::LibCBridge.call C.GdipIsVisibleRect(graphics, x, y, width, height, result), "gdiplus.dll"
     {% end %}
   end
 
   def gdipIsVisibleRectI(graphics : Win32cr::Graphics::GdiPlus::GpGraphics*, x : Int32, y : Int32, width : Int32, height : Int32, result : Win32cr::Foundation::BOOL*) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipIsVisibleRectI(graphics, x, y, width, height, result)
+    Win32cr::LibCBridge.call C.GdipIsVisibleRectI(graphics, x, y, width, height, result), "gdiplus.dll"
     {% end %}
   end
 
   def gdipSaveGraphics(graphics : Win32cr::Graphics::GdiPlus::GpGraphics*, state : UInt32*) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipSaveGraphics(graphics, state)
+    Win32cr::LibCBridge.call C.GdipSaveGraphics(graphics, state), "gdiplus.dll"
     {% end %}
   end
 
   def gdipRestoreGraphics(graphics : Win32cr::Graphics::GdiPlus::GpGraphics*, state : UInt32) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipRestoreGraphics(graphics, state)
+    Win32cr::LibCBridge.call C.GdipRestoreGraphics(graphics, state), "gdiplus.dll"
     {% end %}
   end
 
   def gdipBeginContainer(graphics : Win32cr::Graphics::GdiPlus::GpGraphics*, dstrect : Win32cr::Graphics::GdiPlus::RectF*, srcrect : Win32cr::Graphics::GdiPlus::RectF*, unit : Win32cr::Graphics::GdiPlus::Unit, state : UInt32*) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipBeginContainer(graphics, dstrect, srcrect, unit, state)
+    Win32cr::LibCBridge.call C.GdipBeginContainer(graphics, dstrect, srcrect, unit, state), "gdiplus.dll"
     {% end %}
   end
 
   def gdipBeginContainerI(graphics : Win32cr::Graphics::GdiPlus::GpGraphics*, dstrect : Win32cr::Graphics::GdiPlus::Rect*, srcrect : Win32cr::Graphics::GdiPlus::Rect*, unit : Win32cr::Graphics::GdiPlus::Unit, state : UInt32*) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipBeginContainerI(graphics, dstrect, srcrect, unit, state)
+    Win32cr::LibCBridge.call C.GdipBeginContainerI(graphics, dstrect, srcrect, unit, state), "gdiplus.dll"
     {% end %}
   end
 
   def gdipBeginContainer2(graphics : Win32cr::Graphics::GdiPlus::GpGraphics*, state : UInt32*) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipBeginContainer2(graphics, state)
+    Win32cr::LibCBridge.call C.GdipBeginContainer2(graphics, state), "gdiplus.dll"
     {% end %}
   end
 
   def gdipEndContainer(graphics : Win32cr::Graphics::GdiPlus::GpGraphics*, state : UInt32) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipEndContainer(graphics, state)
+    Win32cr::LibCBridge.call C.GdipEndContainer(graphics, state), "gdiplus.dll"
     {% end %}
   end
 
   def gdipGetMetafileHeaderFromWmf(hWmf : Win32cr::Graphics::Gdi::HMETAFILE, wmfPlaceableFileHeader : Win32cr::Graphics::GdiPlus::WmfPlaceableFileHeader*, header : Win32cr::Graphics::GdiPlus::MetafileHeader*) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipGetMetafileHeaderFromWmf(hWmf, wmfPlaceableFileHeader, header)
+    Win32cr::LibCBridge.call C.GdipGetMetafileHeaderFromWmf(hWmf, wmfPlaceableFileHeader, header), "gdiplus.dll"
     {% end %}
   end
 
   def gdipGetMetafileHeaderFromEmf(hEmf : Win32cr::Graphics::Gdi::HENHMETAFILE, header : Win32cr::Graphics::GdiPlus::MetafileHeader*) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipGetMetafileHeaderFromEmf(hEmf, header)
+    Win32cr::LibCBridge.call C.GdipGetMetafileHeaderFromEmf(hEmf, header), "gdiplus.dll"
     {% end %}
   end
 
   def gdipGetMetafileHeaderFromFile(filename : Win32cr::Foundation::PWSTR, header : Win32cr::Graphics::GdiPlus::MetafileHeader*) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipGetMetafileHeaderFromFile(filename, header)
+    Win32cr::LibCBridge.call C.GdipGetMetafileHeaderFromFile(filename, header), "gdiplus.dll"
     {% end %}
   end
 
   def gdipGetMetafileHeaderFromStream(stream : Void*, header : Win32cr::Graphics::GdiPlus::MetafileHeader*) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipGetMetafileHeaderFromStream(stream, header)
+    Win32cr::LibCBridge.call C.GdipGetMetafileHeaderFromStream(stream, header), "gdiplus.dll"
     {% end %}
   end
 
   def gdipGetMetafileHeaderFromMetafile(metafile : Win32cr::Graphics::GdiPlus::GpMetafile*, header : Win32cr::Graphics::GdiPlus::MetafileHeader*) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipGetMetafileHeaderFromMetafile(metafile, header)
+    Win32cr::LibCBridge.call C.GdipGetMetafileHeaderFromMetafile(metafile, header), "gdiplus.dll"
     {% end %}
   end
 
   def gdipGetHemfFromMetafile(metafile : Win32cr::Graphics::GdiPlus::GpMetafile*, hEmf : Win32cr::Graphics::Gdi::HENHMETAFILE*) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipGetHemfFromMetafile(metafile, hEmf)
+    Win32cr::LibCBridge.call C.GdipGetHemfFromMetafile(metafile, hEmf), "gdiplus.dll"
     {% end %}
   end
 
   def gdipCreateStreamOnFile(filename : Win32cr::Foundation::PWSTR, access : UInt32, stream : Void**) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipCreateStreamOnFile(filename, access, stream)
+    Win32cr::LibCBridge.call C.GdipCreateStreamOnFile(filename, access, stream), "gdiplus.dll"
     {% end %}
   end
 
   def gdipCreateMetafileFromWmf(hWmf : Win32cr::Graphics::Gdi::HMETAFILE, deleteWmf : Win32cr::Foundation::BOOL, wmfPlaceableFileHeader : Win32cr::Graphics::GdiPlus::WmfPlaceableFileHeader*, metafile : Win32cr::Graphics::GdiPlus::GpMetafile**) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipCreateMetafileFromWmf(hWmf, deleteWmf, wmfPlaceableFileHeader, metafile)
+    Win32cr::LibCBridge.call C.GdipCreateMetafileFromWmf(hWmf, deleteWmf, wmfPlaceableFileHeader, metafile), "gdiplus.dll"
     {% end %}
   end
 
   def gdipCreateMetafileFromEmf(hEmf : Win32cr::Graphics::Gdi::HENHMETAFILE, deleteEmf : Win32cr::Foundation::BOOL, metafile : Win32cr::Graphics::GdiPlus::GpMetafile**) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipCreateMetafileFromEmf(hEmf, deleteEmf, metafile)
+    Win32cr::LibCBridge.call C.GdipCreateMetafileFromEmf(hEmf, deleteEmf, metafile), "gdiplus.dll"
     {% end %}
   end
 
   def gdipCreateMetafileFromFile(file : Win32cr::Foundation::PWSTR, metafile : Win32cr::Graphics::GdiPlus::GpMetafile**) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipCreateMetafileFromFile(file, metafile)
+    Win32cr::LibCBridge.call C.GdipCreateMetafileFromFile(file, metafile), "gdiplus.dll"
     {% end %}
   end
 
   def gdipCreateMetafileFromWmfFile(file : Win32cr::Foundation::PWSTR, wmfPlaceableFileHeader : Win32cr::Graphics::GdiPlus::WmfPlaceableFileHeader*, metafile : Win32cr::Graphics::GdiPlus::GpMetafile**) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipCreateMetafileFromWmfFile(file, wmfPlaceableFileHeader, metafile)
+    Win32cr::LibCBridge.call C.GdipCreateMetafileFromWmfFile(file, wmfPlaceableFileHeader, metafile), "gdiplus.dll"
     {% end %}
   end
 
   def gdipCreateMetafileFromStream(stream : Void*, metafile : Win32cr::Graphics::GdiPlus::GpMetafile**) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipCreateMetafileFromStream(stream, metafile)
+    Win32cr::LibCBridge.call C.GdipCreateMetafileFromStream(stream, metafile), "gdiplus.dll"
     {% end %}
   end
 
   def gdipRecordMetafile(referenceHdc : Win32cr::Graphics::Gdi::HDC, type__ : Win32cr::Graphics::GdiPlus::EmfType, frameRect : Win32cr::Graphics::GdiPlus::RectF*, frameUnit : Win32cr::Graphics::GdiPlus::MetafileFrameUnit, description : Win32cr::Foundation::PWSTR, metafile : Win32cr::Graphics::GdiPlus::GpMetafile**) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipRecordMetafile(referenceHdc, type__, frameRect, frameUnit, description, metafile)
+    Win32cr::LibCBridge.call C.GdipRecordMetafile(referenceHdc, type__, frameRect, frameUnit, description, metafile), "gdiplus.dll"
     {% end %}
   end
 
   def gdipRecordMetafileI(referenceHdc : Win32cr::Graphics::Gdi::HDC, type__ : Win32cr::Graphics::GdiPlus::EmfType, frameRect : Win32cr::Graphics::GdiPlus::Rect*, frameUnit : Win32cr::Graphics::GdiPlus::MetafileFrameUnit, description : Win32cr::Foundation::PWSTR, metafile : Win32cr::Graphics::GdiPlus::GpMetafile**) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipRecordMetafileI(referenceHdc, type__, frameRect, frameUnit, description, metafile)
+    Win32cr::LibCBridge.call C.GdipRecordMetafileI(referenceHdc, type__, frameRect, frameUnit, description, metafile), "gdiplus.dll"
     {% end %}
   end
 
   def gdipRecordMetafileFileName(fileName : Win32cr::Foundation::PWSTR, referenceHdc : Win32cr::Graphics::Gdi::HDC, type__ : Win32cr::Graphics::GdiPlus::EmfType, frameRect : Win32cr::Graphics::GdiPlus::RectF*, frameUnit : Win32cr::Graphics::GdiPlus::MetafileFrameUnit, description : Win32cr::Foundation::PWSTR, metafile : Win32cr::Graphics::GdiPlus::GpMetafile**) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipRecordMetafileFileName(fileName, referenceHdc, type__, frameRect, frameUnit, description, metafile)
+    Win32cr::LibCBridge.call C.GdipRecordMetafileFileName(fileName, referenceHdc, type__, frameRect, frameUnit, description, metafile), "gdiplus.dll"
     {% end %}
   end
 
   def gdipRecordMetafileFileNameI(fileName : Win32cr::Foundation::PWSTR, referenceHdc : Win32cr::Graphics::Gdi::HDC, type__ : Win32cr::Graphics::GdiPlus::EmfType, frameRect : Win32cr::Graphics::GdiPlus::Rect*, frameUnit : Win32cr::Graphics::GdiPlus::MetafileFrameUnit, description : Win32cr::Foundation::PWSTR, metafile : Win32cr::Graphics::GdiPlus::GpMetafile**) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipRecordMetafileFileNameI(fileName, referenceHdc, type__, frameRect, frameUnit, description, metafile)
+    Win32cr::LibCBridge.call C.GdipRecordMetafileFileNameI(fileName, referenceHdc, type__, frameRect, frameUnit, description, metafile), "gdiplus.dll"
     {% end %}
   end
 
   def gdipRecordMetafileStream(stream : Void*, referenceHdc : Win32cr::Graphics::Gdi::HDC, type__ : Win32cr::Graphics::GdiPlus::EmfType, frameRect : Win32cr::Graphics::GdiPlus::RectF*, frameUnit : Win32cr::Graphics::GdiPlus::MetafileFrameUnit, description : Win32cr::Foundation::PWSTR, metafile : Win32cr::Graphics::GdiPlus::GpMetafile**) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipRecordMetafileStream(stream, referenceHdc, type__, frameRect, frameUnit, description, metafile)
+    Win32cr::LibCBridge.call C.GdipRecordMetafileStream(stream, referenceHdc, type__, frameRect, frameUnit, description, metafile), "gdiplus.dll"
     {% end %}
   end
 
   def gdipRecordMetafileStreamI(stream : Void*, referenceHdc : Win32cr::Graphics::Gdi::HDC, type__ : Win32cr::Graphics::GdiPlus::EmfType, frameRect : Win32cr::Graphics::GdiPlus::Rect*, frameUnit : Win32cr::Graphics::GdiPlus::MetafileFrameUnit, description : Win32cr::Foundation::PWSTR, metafile : Win32cr::Graphics::GdiPlus::GpMetafile**) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipRecordMetafileStreamI(stream, referenceHdc, type__, frameRect, frameUnit, description, metafile)
+    Win32cr::LibCBridge.call C.GdipRecordMetafileStreamI(stream, referenceHdc, type__, frameRect, frameUnit, description, metafile), "gdiplus.dll"
     {% end %}
   end
 
   def gdipSetMetafileDownLevelRasterizationLimit(metafile : Win32cr::Graphics::GdiPlus::GpMetafile*, metafileRasterizationLimitDpi : UInt32) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipSetMetafileDownLevelRasterizationLimit(metafile, metafileRasterizationLimitDpi)
+    Win32cr::LibCBridge.call C.GdipSetMetafileDownLevelRasterizationLimit(metafile, metafileRasterizationLimitDpi), "gdiplus.dll"
     {% end %}
   end
 
   def gdipGetMetafileDownLevelRasterizationLimit(metafile : Win32cr::Graphics::GdiPlus::GpMetafile*, metafileRasterizationLimitDpi : UInt32*) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipGetMetafileDownLevelRasterizationLimit(metafile, metafileRasterizationLimitDpi)
+    Win32cr::LibCBridge.call C.GdipGetMetafileDownLevelRasterizationLimit(metafile, metafileRasterizationLimitDpi), "gdiplus.dll"
     {% end %}
   end
 
   def gdipGetImageDecodersSize(numDecoders : UInt32*, size : UInt32*) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipGetImageDecodersSize(numDecoders, size)
+    Win32cr::LibCBridge.call C.GdipGetImageDecodersSize(numDecoders, size), "gdiplus.dll"
     {% end %}
   end
 
   def gdipGetImageDecoders(numDecoders : UInt32, size : UInt32, decoders : Win32cr::Graphics::GdiPlus::ImageCodecInfo*) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipGetImageDecoders(numDecoders, size, decoders)
+    Win32cr::LibCBridge.call C.GdipGetImageDecoders(numDecoders, size, decoders), "gdiplus.dll"
     {% end %}
   end
 
   def gdipGetImageEncodersSize(numEncoders : UInt32*, size : UInt32*) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipGetImageEncodersSize(numEncoders, size)
+    Win32cr::LibCBridge.call C.GdipGetImageEncodersSize(numEncoders, size), "gdiplus.dll"
     {% end %}
   end
 
   def gdipGetImageEncoders(numEncoders : UInt32, size : UInt32, encoders : Win32cr::Graphics::GdiPlus::ImageCodecInfo*) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipGetImageEncoders(numEncoders, size, encoders)
+    Win32cr::LibCBridge.call C.GdipGetImageEncoders(numEncoders, size, encoders), "gdiplus.dll"
     {% end %}
   end
 
   def gdipComment(graphics : Win32cr::Graphics::GdiPlus::GpGraphics*, sizeData : UInt32, data : UInt8*) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipComment(graphics, sizeData, data)
+    Win32cr::LibCBridge.call C.GdipComment(graphics, sizeData, data), "gdiplus.dll"
     {% end %}
   end
 
   def gdipCreateFontFamilyFromName(name : Win32cr::Foundation::PWSTR, fontCollection : Win32cr::Graphics::GdiPlus::GpFontCollection*, fontFamily : Win32cr::Graphics::GdiPlus::GpFontFamily**) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipCreateFontFamilyFromName(name, fontCollection, fontFamily)
+    Win32cr::LibCBridge.call C.GdipCreateFontFamilyFromName(name, fontCollection, fontFamily), "gdiplus.dll"
     {% end %}
   end
 
   def gdipDeleteFontFamily(fontFamily : Win32cr::Graphics::GdiPlus::GpFontFamily*) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipDeleteFontFamily(fontFamily)
+    Win32cr::LibCBridge.call C.GdipDeleteFontFamily(fontFamily), "gdiplus.dll"
     {% end %}
   end
 
   def gdipCloneFontFamily(fontFamily : Win32cr::Graphics::GdiPlus::GpFontFamily*, clonedFontFamily : Win32cr::Graphics::GdiPlus::GpFontFamily**) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipCloneFontFamily(fontFamily, clonedFontFamily)
+    Win32cr::LibCBridge.call C.GdipCloneFontFamily(fontFamily, clonedFontFamily), "gdiplus.dll"
     {% end %}
   end
 
   def gdipGetGenericFontFamilySansSerif(nativeFamily : Win32cr::Graphics::GdiPlus::GpFontFamily**) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipGetGenericFontFamilySansSerif(nativeFamily)
+    Win32cr::LibCBridge.call C.GdipGetGenericFontFamilySansSerif(nativeFamily), "gdiplus.dll"
     {% end %}
   end
 
   def gdipGetGenericFontFamilySerif(nativeFamily : Win32cr::Graphics::GdiPlus::GpFontFamily**) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipGetGenericFontFamilySerif(nativeFamily)
+    Win32cr::LibCBridge.call C.GdipGetGenericFontFamilySerif(nativeFamily), "gdiplus.dll"
     {% end %}
   end
 
   def gdipGetGenericFontFamilyMonospace(nativeFamily : Win32cr::Graphics::GdiPlus::GpFontFamily**) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipGetGenericFontFamilyMonospace(nativeFamily)
+    Win32cr::LibCBridge.call C.GdipGetGenericFontFamilyMonospace(nativeFamily), "gdiplus.dll"
     {% end %}
   end
 
   def gdipGetFamilyName(family : Win32cr::Graphics::GdiPlus::GpFontFamily*, name : Win32cr::Foundation::PWSTR, language : UInt16) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipGetFamilyName(family, name, language)
+    Win32cr::LibCBridge.call C.GdipGetFamilyName(family, name, language), "gdiplus.dll"
     {% end %}
   end
 
   def gdipIsStyleAvailable(family : Win32cr::Graphics::GdiPlus::GpFontFamily*, style : Int32, is_style_available : Win32cr::Foundation::BOOL*) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipIsStyleAvailable(family, style, is_style_available)
+    Win32cr::LibCBridge.call C.GdipIsStyleAvailable(family, style, is_style_available), "gdiplus.dll"
     {% end %}
   end
 
   def gdipGetEmHeight(family : Win32cr::Graphics::GdiPlus::GpFontFamily*, style : Int32, em_height : UInt16*) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipGetEmHeight(family, style, em_height)
+    Win32cr::LibCBridge.call C.GdipGetEmHeight(family, style, em_height), "gdiplus.dll"
     {% end %}
   end
 
   def gdipGetCellAscent(family : Win32cr::Graphics::GdiPlus::GpFontFamily*, style : Int32, cell_ascent : UInt16*) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipGetCellAscent(family, style, cell_ascent)
+    Win32cr::LibCBridge.call C.GdipGetCellAscent(family, style, cell_ascent), "gdiplus.dll"
     {% end %}
   end
 
   def gdipGetCellDescent(family : Win32cr::Graphics::GdiPlus::GpFontFamily*, style : Int32, cell_descent : UInt16*) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipGetCellDescent(family, style, cell_descent)
+    Win32cr::LibCBridge.call C.GdipGetCellDescent(family, style, cell_descent), "gdiplus.dll"
     {% end %}
   end
 
   def gdipGetLineSpacing(family : Win32cr::Graphics::GdiPlus::GpFontFamily*, style : Int32, line_spacing : UInt16*) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipGetLineSpacing(family, style, line_spacing)
+    Win32cr::LibCBridge.call C.GdipGetLineSpacing(family, style, line_spacing), "gdiplus.dll"
     {% end %}
   end
 
   def gdipCreateFontFromDC(hdc : Win32cr::Graphics::Gdi::HDC, font : Win32cr::Graphics::GdiPlus::GpFont**) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipCreateFontFromDC(hdc, font)
+    Win32cr::LibCBridge.call C.GdipCreateFontFromDC(hdc, font), "gdiplus.dll"
     {% end %}
   end
 
   def gdipCreateFontFromLogfontA(hdc : Win32cr::Graphics::Gdi::HDC, logfont : Win32cr::Graphics::Gdi::LOGFONTA*, font : Win32cr::Graphics::GdiPlus::GpFont**) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipCreateFontFromLogfontA(hdc, logfont, font)
+    Win32cr::LibCBridge.call C.GdipCreateFontFromLogfontA(hdc, logfont, font), "gdiplus.dll"
     {% end %}
   end
 
   def gdipCreateFontFromLogfontW(hdc : Win32cr::Graphics::Gdi::HDC, logfont : Win32cr::Graphics::Gdi::LOGFONTW*, font : Win32cr::Graphics::GdiPlus::GpFont**) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipCreateFontFromLogfontW(hdc, logfont, font)
+    Win32cr::LibCBridge.call C.GdipCreateFontFromLogfontW(hdc, logfont, font), "gdiplus.dll"
     {% end %}
   end
 
   def gdipCreateFont(fontFamily : Win32cr::Graphics::GdiPlus::GpFontFamily*, emSize : Float32, style : Int32, unit : Win32cr::Graphics::GdiPlus::Unit, font : Win32cr::Graphics::GdiPlus::GpFont**) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipCreateFont(fontFamily, emSize, style, unit, font)
+    Win32cr::LibCBridge.call C.GdipCreateFont(fontFamily, emSize, style, unit, font), "gdiplus.dll"
     {% end %}
   end
 
   def gdipCloneFont(font : Win32cr::Graphics::GdiPlus::GpFont*, cloneFont : Win32cr::Graphics::GdiPlus::GpFont**) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipCloneFont(font, cloneFont)
+    Win32cr::LibCBridge.call C.GdipCloneFont(font, cloneFont), "gdiplus.dll"
     {% end %}
   end
 
   def gdipDeleteFont(font : Win32cr::Graphics::GdiPlus::GpFont*) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipDeleteFont(font)
+    Win32cr::LibCBridge.call C.GdipDeleteFont(font), "gdiplus.dll"
     {% end %}
   end
 
   def gdipGetFamily(font : Win32cr::Graphics::GdiPlus::GpFont*, family : Win32cr::Graphics::GdiPlus::GpFontFamily**) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipGetFamily(font, family)
+    Win32cr::LibCBridge.call C.GdipGetFamily(font, family), "gdiplus.dll"
     {% end %}
   end
 
   def gdipGetFontStyle(font : Win32cr::Graphics::GdiPlus::GpFont*, style : Int32*) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipGetFontStyle(font, style)
+    Win32cr::LibCBridge.call C.GdipGetFontStyle(font, style), "gdiplus.dll"
     {% end %}
   end
 
   def gdipGetFontSize(font : Win32cr::Graphics::GdiPlus::GpFont*, size : Float32*) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipGetFontSize(font, size)
+    Win32cr::LibCBridge.call C.GdipGetFontSize(font, size), "gdiplus.dll"
     {% end %}
   end
 
   def gdipGetFontUnit(font : Win32cr::Graphics::GdiPlus::GpFont*, unit : Win32cr::Graphics::GdiPlus::Unit*) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipGetFontUnit(font, unit)
+    Win32cr::LibCBridge.call C.GdipGetFontUnit(font, unit), "gdiplus.dll"
     {% end %}
   end
 
   def gdipGetFontHeight(font : Win32cr::Graphics::GdiPlus::GpFont*, graphics : Win32cr::Graphics::GdiPlus::GpGraphics*, height : Float32*) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipGetFontHeight(font, graphics, height)
+    Win32cr::LibCBridge.call C.GdipGetFontHeight(font, graphics, height), "gdiplus.dll"
     {% end %}
   end
 
   def gdipGetFontHeightGivenDPI(font : Win32cr::Graphics::GdiPlus::GpFont*, dpi : Float32, height : Float32*) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipGetFontHeightGivenDPI(font, dpi, height)
+    Win32cr::LibCBridge.call C.GdipGetFontHeightGivenDPI(font, dpi, height), "gdiplus.dll"
     {% end %}
   end
 
   def gdipGetLogFontA(font : Win32cr::Graphics::GdiPlus::GpFont*, graphics : Win32cr::Graphics::GdiPlus::GpGraphics*, logfontA : Win32cr::Graphics::Gdi::LOGFONTA*) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipGetLogFontA(font, graphics, logfontA)
+    Win32cr::LibCBridge.call C.GdipGetLogFontA(font, graphics, logfontA), "gdiplus.dll"
     {% end %}
   end
 
   def gdipGetLogFontW(font : Win32cr::Graphics::GdiPlus::GpFont*, graphics : Win32cr::Graphics::GdiPlus::GpGraphics*, logfontW : Win32cr::Graphics::Gdi::LOGFONTW*) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipGetLogFontW(font, graphics, logfontW)
+    Win32cr::LibCBridge.call C.GdipGetLogFontW(font, graphics, logfontW), "gdiplus.dll"
     {% end %}
   end
 
   def gdipNewInstalledFontCollection(fontCollection : Win32cr::Graphics::GdiPlus::GpFontCollection**) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipNewInstalledFontCollection(fontCollection)
+    Win32cr::LibCBridge.call C.GdipNewInstalledFontCollection(fontCollection), "gdiplus.dll"
     {% end %}
   end
 
   def gdipNewPrivateFontCollection(fontCollection : Win32cr::Graphics::GdiPlus::GpFontCollection**) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipNewPrivateFontCollection(fontCollection)
+    Win32cr::LibCBridge.call C.GdipNewPrivateFontCollection(fontCollection), "gdiplus.dll"
     {% end %}
   end
 
   def gdipDeletePrivateFontCollection(fontCollection : Win32cr::Graphics::GdiPlus::GpFontCollection**) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipDeletePrivateFontCollection(fontCollection)
+    Win32cr::LibCBridge.call C.GdipDeletePrivateFontCollection(fontCollection), "gdiplus.dll"
     {% end %}
   end
 
   def gdipGetFontCollectionFamilyCount(fontCollection : Win32cr::Graphics::GdiPlus::GpFontCollection*, numFound : Int32*) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipGetFontCollectionFamilyCount(fontCollection, numFound)
+    Win32cr::LibCBridge.call C.GdipGetFontCollectionFamilyCount(fontCollection, numFound), "gdiplus.dll"
     {% end %}
   end
 
   def gdipGetFontCollectionFamilyList(fontCollection : Win32cr::Graphics::GdiPlus::GpFontCollection*, numSought : Int32, gpfamilies : Win32cr::Graphics::GdiPlus::GpFontFamily**, numFound : Int32*) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipGetFontCollectionFamilyList(fontCollection, numSought, gpfamilies, numFound)
+    Win32cr::LibCBridge.call C.GdipGetFontCollectionFamilyList(fontCollection, numSought, gpfamilies, numFound), "gdiplus.dll"
     {% end %}
   end
 
   def gdipPrivateAddFontFile(fontCollection : Win32cr::Graphics::GdiPlus::GpFontCollection*, filename : Win32cr::Foundation::PWSTR) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipPrivateAddFontFile(fontCollection, filename)
+    Win32cr::LibCBridge.call C.GdipPrivateAddFontFile(fontCollection, filename), "gdiplus.dll"
     {% end %}
   end
 
   def gdipPrivateAddMemoryFont(fontCollection : Win32cr::Graphics::GdiPlus::GpFontCollection*, memory : Void*, length : Int32) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipPrivateAddMemoryFont(fontCollection, memory, length)
+    Win32cr::LibCBridge.call C.GdipPrivateAddMemoryFont(fontCollection, memory, length), "gdiplus.dll"
     {% end %}
   end
 
   def gdipDrawString(graphics : Win32cr::Graphics::GdiPlus::GpGraphics*, string : Win32cr::Foundation::PWSTR, length : Int32, font : Win32cr::Graphics::GdiPlus::GpFont*, layoutRect : Win32cr::Graphics::GdiPlus::RectF*, stringFormat : Win32cr::Graphics::GdiPlus::GpStringFormat*, brush : Win32cr::Graphics::GdiPlus::GpBrush*) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipDrawString(graphics, string, length, font, layoutRect, stringFormat, brush)
+    Win32cr::LibCBridge.call C.GdipDrawString(graphics, string, length, font, layoutRect, stringFormat, brush), "gdiplus.dll"
     {% end %}
   end
 
   def gdipMeasureString(graphics : Win32cr::Graphics::GdiPlus::GpGraphics*, string : Win32cr::Foundation::PWSTR, length : Int32, font : Win32cr::Graphics::GdiPlus::GpFont*, layoutRect : Win32cr::Graphics::GdiPlus::RectF*, stringFormat : Win32cr::Graphics::GdiPlus::GpStringFormat*, boundingBox : Win32cr::Graphics::GdiPlus::RectF*, codepointsFitted : Int32*, linesFilled : Int32*) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipMeasureString(graphics, string, length, font, layoutRect, stringFormat, boundingBox, codepointsFitted, linesFilled)
+    Win32cr::LibCBridge.call C.GdipMeasureString(graphics, string, length, font, layoutRect, stringFormat, boundingBox, codepointsFitted, linesFilled), "gdiplus.dll"
     {% end %}
   end
 
   def gdipMeasureCharacterRanges(graphics : Win32cr::Graphics::GdiPlus::GpGraphics*, string : Win32cr::Foundation::PWSTR, length : Int32, font : Win32cr::Graphics::GdiPlus::GpFont*, layoutRect : Win32cr::Graphics::GdiPlus::RectF*, stringFormat : Win32cr::Graphics::GdiPlus::GpStringFormat*, regionCount : Int32, regions : Win32cr::Graphics::GdiPlus::GpRegion**) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipMeasureCharacterRanges(graphics, string, length, font, layoutRect, stringFormat, regionCount, regions)
+    Win32cr::LibCBridge.call C.GdipMeasureCharacterRanges(graphics, string, length, font, layoutRect, stringFormat, regionCount, regions), "gdiplus.dll"
     {% end %}
   end
 
   def gdipDrawDriverString(graphics : Win32cr::Graphics::GdiPlus::GpGraphics*, text : UInt16*, length : Int32, font : Win32cr::Graphics::GdiPlus::GpFont*, brush : Win32cr::Graphics::GdiPlus::GpBrush*, positions : Win32cr::Graphics::GdiPlus::PointF*, flags : Int32, matrix : Win32cr::Graphics::GdiPlus::Matrix*) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipDrawDriverString(graphics, text, length, font, brush, positions, flags, matrix)
+    Win32cr::LibCBridge.call C.GdipDrawDriverString(graphics, text, length, font, brush, positions, flags, matrix), "gdiplus.dll"
     {% end %}
   end
 
   def gdipMeasureDriverString(graphics : Win32cr::Graphics::GdiPlus::GpGraphics*, text : UInt16*, length : Int32, font : Win32cr::Graphics::GdiPlus::GpFont*, positions : Win32cr::Graphics::GdiPlus::PointF*, flags : Int32, matrix : Win32cr::Graphics::GdiPlus::Matrix*, boundingBox : Win32cr::Graphics::GdiPlus::RectF*) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipMeasureDriverString(graphics, text, length, font, positions, flags, matrix, boundingBox)
+    Win32cr::LibCBridge.call C.GdipMeasureDriverString(graphics, text, length, font, positions, flags, matrix, boundingBox), "gdiplus.dll"
     {% end %}
   end
 
   def gdipCreateStringFormat(formatAttributes : Int32, language : UInt16, format : Win32cr::Graphics::GdiPlus::GpStringFormat**) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipCreateStringFormat(formatAttributes, language, format)
+    Win32cr::LibCBridge.call C.GdipCreateStringFormat(formatAttributes, language, format), "gdiplus.dll"
     {% end %}
   end
 
   def gdipStringFormatGetGenericDefault(format : Win32cr::Graphics::GdiPlus::GpStringFormat**) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipStringFormatGetGenericDefault(format)
+    Win32cr::LibCBridge.call C.GdipStringFormatGetGenericDefault(format), "gdiplus.dll"
     {% end %}
   end
 
   def gdipStringFormatGetGenericTypographic(format : Win32cr::Graphics::GdiPlus::GpStringFormat**) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipStringFormatGetGenericTypographic(format)
+    Win32cr::LibCBridge.call C.GdipStringFormatGetGenericTypographic(format), "gdiplus.dll"
     {% end %}
   end
 
   def gdipDeleteStringFormat(format : Win32cr::Graphics::GdiPlus::GpStringFormat*) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipDeleteStringFormat(format)
+    Win32cr::LibCBridge.call C.GdipDeleteStringFormat(format), "gdiplus.dll"
     {% end %}
   end
 
   def gdipCloneStringFormat(format : Win32cr::Graphics::GdiPlus::GpStringFormat*, newFormat : Win32cr::Graphics::GdiPlus::GpStringFormat**) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipCloneStringFormat(format, newFormat)
+    Win32cr::LibCBridge.call C.GdipCloneStringFormat(format, newFormat), "gdiplus.dll"
     {% end %}
   end
 
   def gdipSetStringFormatFlags(format : Win32cr::Graphics::GdiPlus::GpStringFormat*, flags : Int32) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipSetStringFormatFlags(format, flags)
+    Win32cr::LibCBridge.call C.GdipSetStringFormatFlags(format, flags), "gdiplus.dll"
     {% end %}
   end
 
   def gdipGetStringFormatFlags(format : Win32cr::Graphics::GdiPlus::GpStringFormat*, flags : Int32*) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipGetStringFormatFlags(format, flags)
+    Win32cr::LibCBridge.call C.GdipGetStringFormatFlags(format, flags), "gdiplus.dll"
     {% end %}
   end
 
   def gdipSetStringFormatAlign(format : Win32cr::Graphics::GdiPlus::GpStringFormat*, align : Win32cr::Graphics::GdiPlus::StringAlignment) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipSetStringFormatAlign(format, align)
+    Win32cr::LibCBridge.call C.GdipSetStringFormatAlign(format, align), "gdiplus.dll"
     {% end %}
   end
 
   def gdipGetStringFormatAlign(format : Win32cr::Graphics::GdiPlus::GpStringFormat*, align : Win32cr::Graphics::GdiPlus::StringAlignment*) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipGetStringFormatAlign(format, align)
+    Win32cr::LibCBridge.call C.GdipGetStringFormatAlign(format, align), "gdiplus.dll"
     {% end %}
   end
 
   def gdipSetStringFormatLineAlign(format : Win32cr::Graphics::GdiPlus::GpStringFormat*, align : Win32cr::Graphics::GdiPlus::StringAlignment) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipSetStringFormatLineAlign(format, align)
+    Win32cr::LibCBridge.call C.GdipSetStringFormatLineAlign(format, align), "gdiplus.dll"
     {% end %}
   end
 
   def gdipGetStringFormatLineAlign(format : Win32cr::Graphics::GdiPlus::GpStringFormat*, align : Win32cr::Graphics::GdiPlus::StringAlignment*) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipGetStringFormatLineAlign(format, align)
+    Win32cr::LibCBridge.call C.GdipGetStringFormatLineAlign(format, align), "gdiplus.dll"
     {% end %}
   end
 
   def gdipSetStringFormatTrimming(format : Win32cr::Graphics::GdiPlus::GpStringFormat*, trimming : Win32cr::Graphics::GdiPlus::StringTrimming) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipSetStringFormatTrimming(format, trimming)
+    Win32cr::LibCBridge.call C.GdipSetStringFormatTrimming(format, trimming), "gdiplus.dll"
     {% end %}
   end
 
   def gdipGetStringFormatTrimming(format : Win32cr::Graphics::GdiPlus::GpStringFormat*, trimming : Win32cr::Graphics::GdiPlus::StringTrimming*) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipGetStringFormatTrimming(format, trimming)
+    Win32cr::LibCBridge.call C.GdipGetStringFormatTrimming(format, trimming), "gdiplus.dll"
     {% end %}
   end
 
   def gdipSetStringFormatHotkeyPrefix(format : Win32cr::Graphics::GdiPlus::GpStringFormat*, hotkeyPrefix : Int32) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipSetStringFormatHotkeyPrefix(format, hotkeyPrefix)
+    Win32cr::LibCBridge.call C.GdipSetStringFormatHotkeyPrefix(format, hotkeyPrefix), "gdiplus.dll"
     {% end %}
   end
 
   def gdipGetStringFormatHotkeyPrefix(format : Win32cr::Graphics::GdiPlus::GpStringFormat*, hotkeyPrefix : Int32*) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipGetStringFormatHotkeyPrefix(format, hotkeyPrefix)
+    Win32cr::LibCBridge.call C.GdipGetStringFormatHotkeyPrefix(format, hotkeyPrefix), "gdiplus.dll"
     {% end %}
   end
 
   def gdipSetStringFormatTabStops(format : Win32cr::Graphics::GdiPlus::GpStringFormat*, firstTabOffset : Float32, count : Int32, tabStops : Float32*) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipSetStringFormatTabStops(format, firstTabOffset, count, tabStops)
+    Win32cr::LibCBridge.call C.GdipSetStringFormatTabStops(format, firstTabOffset, count, tabStops), "gdiplus.dll"
     {% end %}
   end
 
   def gdipGetStringFormatTabStops(format : Win32cr::Graphics::GdiPlus::GpStringFormat*, count : Int32, firstTabOffset : Float32*, tabStops : Float32*) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipGetStringFormatTabStops(format, count, firstTabOffset, tabStops)
+    Win32cr::LibCBridge.call C.GdipGetStringFormatTabStops(format, count, firstTabOffset, tabStops), "gdiplus.dll"
     {% end %}
   end
 
   def gdipGetStringFormatTabStopCount(format : Win32cr::Graphics::GdiPlus::GpStringFormat*, count : Int32*) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipGetStringFormatTabStopCount(format, count)
+    Win32cr::LibCBridge.call C.GdipGetStringFormatTabStopCount(format, count), "gdiplus.dll"
     {% end %}
   end
 
   def gdipSetStringFormatDigitSubstitution(format : Win32cr::Graphics::GdiPlus::GpStringFormat*, language : UInt16, substitute : Win32cr::Graphics::GdiPlus::StringDigitSubstitute) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipSetStringFormatDigitSubstitution(format, language, substitute)
+    Win32cr::LibCBridge.call C.GdipSetStringFormatDigitSubstitution(format, language, substitute), "gdiplus.dll"
     {% end %}
   end
 
   def gdipGetStringFormatDigitSubstitution(format : Win32cr::Graphics::GdiPlus::GpStringFormat*, language : UInt16*, substitute : Win32cr::Graphics::GdiPlus::StringDigitSubstitute*) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipGetStringFormatDigitSubstitution(format, language, substitute)
+    Win32cr::LibCBridge.call C.GdipGetStringFormatDigitSubstitution(format, language, substitute), "gdiplus.dll"
     {% end %}
   end
 
   def gdipGetStringFormatMeasurableCharacterRangeCount(format : Win32cr::Graphics::GdiPlus::GpStringFormat*, count : Int32*) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipGetStringFormatMeasurableCharacterRangeCount(format, count)
+    Win32cr::LibCBridge.call C.GdipGetStringFormatMeasurableCharacterRangeCount(format, count), "gdiplus.dll"
     {% end %}
   end
 
   def gdipSetStringFormatMeasurableCharacterRanges(format : Win32cr::Graphics::GdiPlus::GpStringFormat*, rangeCount : Int32, ranges : Win32cr::Graphics::GdiPlus::CharacterRange*) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipSetStringFormatMeasurableCharacterRanges(format, rangeCount, ranges)
+    Win32cr::LibCBridge.call C.GdipSetStringFormatMeasurableCharacterRanges(format, rangeCount, ranges), "gdiplus.dll"
     {% end %}
   end
 
   def gdipCreateCachedBitmap(bitmap : Win32cr::Graphics::GdiPlus::GpBitmap*, graphics : Win32cr::Graphics::GdiPlus::GpGraphics*, cachedBitmap : Win32cr::Graphics::GdiPlus::GpCachedBitmap**) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipCreateCachedBitmap(bitmap, graphics, cachedBitmap)
+    Win32cr::LibCBridge.call C.GdipCreateCachedBitmap(bitmap, graphics, cachedBitmap), "gdiplus.dll"
     {% end %}
   end
 
   def gdipDeleteCachedBitmap(cachedBitmap : Win32cr::Graphics::GdiPlus::GpCachedBitmap*) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipDeleteCachedBitmap(cachedBitmap)
+    Win32cr::LibCBridge.call C.GdipDeleteCachedBitmap(cachedBitmap), "gdiplus.dll"
     {% end %}
   end
 
   def gdipDrawCachedBitmap(graphics : Win32cr::Graphics::GdiPlus::GpGraphics*, cachedBitmap : Win32cr::Graphics::GdiPlus::GpCachedBitmap*, x : Int32, y : Int32) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipDrawCachedBitmap(graphics, cachedBitmap, x, y)
+    Win32cr::LibCBridge.call C.GdipDrawCachedBitmap(graphics, cachedBitmap, x, y), "gdiplus.dll"
     {% end %}
   end
 
   def gdipEmfToWmfBits(hemf : Win32cr::Graphics::Gdi::HENHMETAFILE, cbData16 : UInt32, pData16 : UInt8*, iMapMode : Int32, eFlags : Int32) : UInt32
     {% if !flag?(:docs) %}
-    C.GdipEmfToWmfBits(hemf, cbData16, pData16, iMapMode, eFlags)
+    Win32cr::LibCBridge.call C.GdipEmfToWmfBits(hemf, cbData16, pData16, iMapMode, eFlags), "gdiplus.dll"
     {% end %}
   end
 
   def gdipSetImageAttributesCachedBackground(imageattr : Win32cr::Graphics::GdiPlus::GpImageAttributes*, enableFlag : Win32cr::Foundation::BOOL) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipSetImageAttributesCachedBackground(imageattr, enableFlag)
+    Win32cr::LibCBridge.call C.GdipSetImageAttributesCachedBackground(imageattr, enableFlag), "gdiplus.dll"
     {% end %}
   end
 
   def gdipTestControl(control : Win32cr::Graphics::GdiPlus::GpTestControlEnum, param1 : Void*) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipTestControl(control, param1)
+    Win32cr::LibCBridge.call C.GdipTestControl(control, param1), "gdiplus.dll"
     {% end %}
   end
 
   def gdiplusNotificationHook(token : LibC::UIntPtrT*) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdiplusNotificationHook(token)
+    Win32cr::LibCBridge.call C.GdiplusNotificationHook(token), "gdiplus.dll"
     {% end %}
   end
 
   def gdiplusNotificationUnhook(token : LibC::UIntPtrT) : Void
     {% if !flag?(:docs) %}
-    C.GdiplusNotificationUnhook(token)
+    Win32cr::LibCBridge.call C.GdiplusNotificationUnhook(token), "gdiplus.dll"
     {% end %}
   end
 
   def gdipConvertToEmfPlus(refGraphics : Win32cr::Graphics::GdiPlus::GpGraphics*, metafile : Win32cr::Graphics::GdiPlus::GpMetafile*, conversionFailureFlag : Int32*, emfType : Win32cr::Graphics::GdiPlus::EmfType, description : Win32cr::Foundation::PWSTR, out_metafile : Win32cr::Graphics::GdiPlus::GpMetafile**) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipConvertToEmfPlus(refGraphics, metafile, conversionFailureFlag, emfType, description, out_metafile)
+    Win32cr::LibCBridge.call C.GdipConvertToEmfPlus(refGraphics, metafile, conversionFailureFlag, emfType, description, out_metafile), "gdiplus.dll"
     {% end %}
   end
 
   def gdipConvertToEmfPlusToFile(refGraphics : Win32cr::Graphics::GdiPlus::GpGraphics*, metafile : Win32cr::Graphics::GdiPlus::GpMetafile*, conversionFailureFlag : Int32*, filename : Win32cr::Foundation::PWSTR, emfType : Win32cr::Graphics::GdiPlus::EmfType, description : Win32cr::Foundation::PWSTR, out_metafile : Win32cr::Graphics::GdiPlus::GpMetafile**) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipConvertToEmfPlusToFile(refGraphics, metafile, conversionFailureFlag, filename, emfType, description, out_metafile)
+    Win32cr::LibCBridge.call C.GdipConvertToEmfPlusToFile(refGraphics, metafile, conversionFailureFlag, filename, emfType, description, out_metafile), "gdiplus.dll"
     {% end %}
   end
 
   def gdipConvertToEmfPlusToStream(refGraphics : Win32cr::Graphics::GdiPlus::GpGraphics*, metafile : Win32cr::Graphics::GdiPlus::GpMetafile*, conversionFailureFlag : Int32*, stream : Void*, emfType : Win32cr::Graphics::GdiPlus::EmfType, description : Win32cr::Foundation::PWSTR, out_metafile : Win32cr::Graphics::GdiPlus::GpMetafile**) : Win32cr::Graphics::GdiPlus::Status
     {% if !flag?(:docs) %}
-    C.GdipConvertToEmfPlusToStream(refGraphics, metafile, conversionFailureFlag, stream, emfType, description, out_metafile)
+    Win32cr::LibCBridge.call C.GdipConvertToEmfPlusToStream(refGraphics, metafile, conversionFailureFlag, stream, emfType, description, out_metafile), "gdiplus.dll"
     {% end %}
   end
 

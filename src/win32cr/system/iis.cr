@@ -1,6 +1,7 @@
 require "./../foundation.cr"
 require "./com.cr"
 require "./../security/cryptography.cr"
+require "./../libc_bridge.cr"
 
 module Win32cr::System::Iis
   extend self
@@ -2663,25 +2664,25 @@ module Win32cr::System::Iis
 
   def getExtensionVersion(pVer : Win32cr::System::Iis::HSE_VERSION_INFO*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetExtensionVersion(pVer)
+    Win32cr::LibCBridge.call C.GetExtensionVersion(pVer), "rpcproxy.dll"
     {% end %}
   end
 
   def httpExtensionProc(pECB : Win32cr::System::Iis::EXTENSION_CONTROL_BLOCK*) : UInt32
     {% if !flag?(:docs) %}
-    C.HttpExtensionProc(pECB)
+    Win32cr::LibCBridge.call C.HttpExtensionProc(pECB), "rpcproxy.dll"
     {% end %}
   end
 
   def httpFilterProc(pfc : Win32cr::System::Iis::HTTP_FILTER_CONTEXT*, notification_type : UInt32, pvNotification : Void*) : UInt32
     {% if !flag?(:docs) %}
-    C.HttpFilterProc(pfc, notification_type, pvNotification)
+    Win32cr::LibCBridge.call C.HttpFilterProc(pfc, notification_type, pvNotification), "rpcproxy.dll"
     {% end %}
   end
 
   def getFilterVersion(pVer : Win32cr::System::Iis::HTTP_FILTER_VERSION*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetFilterVersion(pVer)
+    Win32cr::LibCBridge.call C.GetFilterVersion(pVer), "rpcproxy.dll"
     {% end %}
   end
 

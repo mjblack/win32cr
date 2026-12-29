@@ -1,5 +1,6 @@
 require "./../foundation.cr"
 require "./../system/com.cr"
+require "./../libc_bridge.cr"
 
 module Win32cr::Media::DxMediaObjects
   extend self
@@ -422,67 +423,67 @@ module Win32cr::Media::DxMediaObjects
 
   def dMORegister(szName : Win32cr::Foundation::PWSTR, clsidDMO : LibC::GUID*, guidCategory : LibC::GUID*, dwFlags : UInt32, cInTypes : UInt32, pInTypes : Win32cr::Media::DxMediaObjects::DMO_PARTIAL_MEDIATYPE*, cOutTypes : UInt32, pOutTypes : Win32cr::Media::DxMediaObjects::DMO_PARTIAL_MEDIATYPE*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.DMORegister(szName, clsidDMO, guidCategory, dwFlags, cInTypes, pInTypes, cOutTypes, pOutTypes)
+    Win32cr::LibCBridge.call C.DMORegister(szName, clsidDMO, guidCategory, dwFlags, cInTypes, pInTypes, cOutTypes, pOutTypes), "msdmo.dll"
     {% end %}
   end
 
   def dMOUnregister(clsidDMO : LibC::GUID*, guidCategory : LibC::GUID*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.DMOUnregister(clsidDMO, guidCategory)
+    Win32cr::LibCBridge.call C.DMOUnregister(clsidDMO, guidCategory), "msdmo.dll"
     {% end %}
   end
 
   def dMOEnum(guidCategory : LibC::GUID*, dwFlags : UInt32, cInTypes : UInt32, pInTypes : Win32cr::Media::DxMediaObjects::DMO_PARTIAL_MEDIATYPE*, cOutTypes : UInt32, pOutTypes : Win32cr::Media::DxMediaObjects::DMO_PARTIAL_MEDIATYPE*, ppEnum : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.DMOEnum(guidCategory, dwFlags, cInTypes, pInTypes, cOutTypes, pOutTypes, ppEnum)
+    Win32cr::LibCBridge.call C.DMOEnum(guidCategory, dwFlags, cInTypes, pInTypes, cOutTypes, pOutTypes, ppEnum), "msdmo.dll"
     {% end %}
   end
 
   def dMOGetTypes(clsidDMO : LibC::GUID*, ulInputTypesRequested : UInt32, pulInputTypesSupplied : UInt32*, pInputTypes : Win32cr::Media::DxMediaObjects::DMO_PARTIAL_MEDIATYPE*, ulOutputTypesRequested : UInt32, pulOutputTypesSupplied : UInt32*, pOutputTypes : Win32cr::Media::DxMediaObjects::DMO_PARTIAL_MEDIATYPE*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.DMOGetTypes(clsidDMO, ulInputTypesRequested, pulInputTypesSupplied, pInputTypes, ulOutputTypesRequested, pulOutputTypesSupplied, pOutputTypes)
+    Win32cr::LibCBridge.call C.DMOGetTypes(clsidDMO, ulInputTypesRequested, pulInputTypesSupplied, pInputTypes, ulOutputTypesRequested, pulOutputTypesSupplied, pOutputTypes), "msdmo.dll"
     {% end %}
   end
 
   def dMOGetName(clsidDMO : LibC::GUID*, szName : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.DMOGetName(clsidDMO, szName)
+    Win32cr::LibCBridge.call C.DMOGetName(clsidDMO, szName), "msdmo.dll"
     {% end %}
   end
 
   def moInitMediaType(pmt : Win32cr::Media::DxMediaObjects::DMO_MEDIA_TYPE*, cbFormat : UInt32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.MoInitMediaType(pmt, cbFormat)
+    Win32cr::LibCBridge.call C.MoInitMediaType(pmt, cbFormat), "msdmo.dll"
     {% end %}
   end
 
   def moFreeMediaType(pmt : Win32cr::Media::DxMediaObjects::DMO_MEDIA_TYPE*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.MoFreeMediaType(pmt)
+    Win32cr::LibCBridge.call C.MoFreeMediaType(pmt), "msdmo.dll"
     {% end %}
   end
 
   def moCopyMediaType(pmtDest : Win32cr::Media::DxMediaObjects::DMO_MEDIA_TYPE*, pmtSrc : Win32cr::Media::DxMediaObjects::DMO_MEDIA_TYPE*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.MoCopyMediaType(pmtDest, pmtSrc)
+    Win32cr::LibCBridge.call C.MoCopyMediaType(pmtDest, pmtSrc), "msdmo.dll"
     {% end %}
   end
 
   def moCreateMediaType(ppmt : Win32cr::Media::DxMediaObjects::DMO_MEDIA_TYPE**, cbFormat : UInt32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.MoCreateMediaType(ppmt, cbFormat)
+    Win32cr::LibCBridge.call C.MoCreateMediaType(ppmt, cbFormat), "msdmo.dll"
     {% end %}
   end
 
   def moDeleteMediaType(pmt : Win32cr::Media::DxMediaObjects::DMO_MEDIA_TYPE*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.MoDeleteMediaType(pmt)
+    Win32cr::LibCBridge.call C.MoDeleteMediaType(pmt), "msdmo.dll"
     {% end %}
   end
 
   def moDuplicateMediaType(ppmtDest : Win32cr::Media::DxMediaObjects::DMO_MEDIA_TYPE**, pmtSrc : Win32cr::Media::DxMediaObjects::DMO_MEDIA_TYPE*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.MoDuplicateMediaType(ppmtDest, pmtSrc)
+    Win32cr::LibCBridge.call C.MoDuplicateMediaType(ppmtDest, pmtSrc), "msdmo.dll"
     {% end %}
   end
 

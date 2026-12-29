@@ -2756,343 +2756,343 @@ module Win32cr::System::AddressBook
 
   def createTable(lpInterface : LibC::GUID*, lpAllocateBuffer : Win32cr::System::AddressBook::LPALLOCATEBUFFER, lpAllocateMore : Win32cr::System::AddressBook::LPALLOCATEMORE, lpFreeBuffer : Win32cr::System::AddressBook::LPFREEBUFFER, lpvReserved : Void*, ulTableType : UInt32, ulPropTagIndexColumn : UInt32, lpSPropTagArrayColumns : Win32cr::System::AddressBook::SPropTagArray*, lppTableData : Void**) : Int32
     {% if !flag?(:docs) %}
-    C.CreateTable(lpInterface, lpAllocateBuffer, lpAllocateMore, lpFreeBuffer, lpvReserved, ulTableType, ulPropTagIndexColumn, lpSPropTagArrayColumns, lppTableData)
+    Win32cr::LibCBridge.call C.CreateTable(lpInterface, lpAllocateBuffer, lpAllocateMore, lpFreeBuffer, lpvReserved, ulTableType, ulPropTagIndexColumn, lpSPropTagArrayColumns, lppTableData), "rtm.dll"
     {% end %}
   end
 
   def createIProp(lpInterface : LibC::GUID*, lpAllocateBuffer : Win32cr::System::AddressBook::LPALLOCATEBUFFER, lpAllocateMore : Win32cr::System::AddressBook::LPALLOCATEMORE, lpFreeBuffer : Win32cr::System::AddressBook::LPFREEBUFFER, lpvReserved : Void*, lppPropData : Void**) : Int32
     {% if !flag?(:docs) %}
-    C.CreateIProp(lpInterface, lpAllocateBuffer, lpAllocateMore, lpFreeBuffer, lpvReserved, lppPropData)
+    Win32cr::LibCBridge.call C.CreateIProp(lpInterface, lpAllocateBuffer, lpAllocateMore, lpFreeBuffer, lpvReserved, lppPropData), "mapi32.dll"
     {% end %}
   end
 
   def mAPIInitIdle(lpvReserved : Void*) : Int32
     {% if !flag?(:docs) %}
-    C.MAPIInitIdle(lpvReserved)
+    Win32cr::LibCBridge.call C.MAPIInitIdle(lpvReserved), "mapi32.dll"
     {% end %}
   end
 
   def mAPIDeinitIdle : Void
     {% if !flag?(:docs) %}
-    C.MAPIDeinitIdle
+    Win32cr::LibCBridge.call C.MAPIDeinitIdle, "mapi32.dll"
     {% end %}
   end
 
   def ftgRegisterIdleRoutine(lpfnIdle : Win32cr::System::AddressBook::PFNIDLE, lpvIdleParam : Void*, priIdle : Int16, csecIdle : UInt32, iroIdle : UInt16) : Void*
     {% if !flag?(:docs) %}
-    C.FtgRegisterIdleRoutine(lpfnIdle, lpvIdleParam, priIdle, csecIdle, iroIdle)
+    Win32cr::LibCBridge.call C.FtgRegisterIdleRoutine(lpfnIdle, lpvIdleParam, priIdle, csecIdle, iroIdle), "mapi32.dll"
     {% end %}
   end
 
   def deregisterIdleRoutine(ftg : Void*) : Void
     {% if !flag?(:docs) %}
-    C.DeregisterIdleRoutine(ftg)
+    Win32cr::LibCBridge.call C.DeregisterIdleRoutine(ftg), "mapi32.dll"
     {% end %}
   end
 
   def enableIdleRoutine(ftg : Void*, fEnable : Win32cr::Foundation::BOOL) : Void
     {% if !flag?(:docs) %}
-    C.EnableIdleRoutine(ftg, fEnable)
+    Win32cr::LibCBridge.call C.EnableIdleRoutine(ftg, fEnable), "mapi32.dll"
     {% end %}
   end
 
   def changeIdleRoutine(ftg : Void*, lpfnIdle : Win32cr::System::AddressBook::PFNIDLE, lpvIdleParam : Void*, priIdle : Int16, csecIdle : UInt32, iroIdle : UInt16, ircIdle : UInt16) : Void
     {% if !flag?(:docs) %}
-    C.ChangeIdleRoutine(ftg, lpfnIdle, lpvIdleParam, priIdle, csecIdle, iroIdle, ircIdle)
+    Win32cr::LibCBridge.call C.ChangeIdleRoutine(ftg, lpfnIdle, lpvIdleParam, priIdle, csecIdle, iroIdle, ircIdle), "mapi32.dll"
     {% end %}
   end
 
   def mAPIGetDefaultMalloc : Void*
     {% if !flag?(:docs) %}
-    C.MAPIGetDefaultMalloc
+    Win32cr::LibCBridge.call C.MAPIGetDefaultMalloc, "mapi32.dll"
     {% end %}
   end
 
   def openStreamOnFile(lpAllocateBuffer : Win32cr::System::AddressBook::LPALLOCATEBUFFER, lpFreeBuffer : Win32cr::System::AddressBook::LPFREEBUFFER, ulFlags : UInt32, lpszFileName : Int8*, lpszPrefix : Int8*, lppStream : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.OpenStreamOnFile(lpAllocateBuffer, lpFreeBuffer, ulFlags, lpszFileName, lpszPrefix, lppStream)
+    Win32cr::LibCBridge.call C.OpenStreamOnFile(lpAllocateBuffer, lpFreeBuffer, ulFlags, lpszFileName, lpszPrefix, lppStream), "mapi32.dll"
     {% end %}
   end
 
   def propCopyMore(lpSPropValueDest : Win32cr::System::AddressBook::SPropValue*, lpSPropValueSrc : Win32cr::System::AddressBook::SPropValue*, lpfAllocMore : Win32cr::System::AddressBook::LPALLOCATEMORE, lpvObject : Void*) : Int32
     {% if !flag?(:docs) %}
-    C.PropCopyMore(lpSPropValueDest, lpSPropValueSrc, lpfAllocMore, lpvObject)
+    Win32cr::LibCBridge.call C.PropCopyMore(lpSPropValueDest, lpSPropValueSrc, lpfAllocMore, lpvObject), "mapi32.dll"
     {% end %}
   end
 
   def ulPropSize(lpSPropValue : Win32cr::System::AddressBook::SPropValue*) : UInt32
     {% if !flag?(:docs) %}
-    C.UlPropSize(lpSPropValue)
+    Win32cr::LibCBridge.call C.UlPropSize(lpSPropValue), "mapi32.dll"
     {% end %}
   end
 
   def fEqualNames(lpName1 : Win32cr::System::AddressBook::MAPINAMEID*, lpName2 : Win32cr::System::AddressBook::MAPINAMEID*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.FEqualNames(lpName1, lpName2)
+    Win32cr::LibCBridge.call C.FEqualNames(lpName1, lpName2), "mapi32.dll"
     {% end %}
   end
 
   def fPropContainsProp(lpSPropValueDst : Win32cr::System::AddressBook::SPropValue*, lpSPropValueSrc : Win32cr::System::AddressBook::SPropValue*, ulFuzzyLevel : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.FPropContainsProp(lpSPropValueDst, lpSPropValueSrc, ulFuzzyLevel)
+    Win32cr::LibCBridge.call C.FPropContainsProp(lpSPropValueDst, lpSPropValueSrc, ulFuzzyLevel), "mapi32.dll"
     {% end %}
   end
 
   def fPropCompareProp(lpSPropValue1 : Win32cr::System::AddressBook::SPropValue*, ulRelOp : UInt32, lpSPropValue2 : Win32cr::System::AddressBook::SPropValue*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.FPropCompareProp(lpSPropValue1, ulRelOp, lpSPropValue2)
+    Win32cr::LibCBridge.call C.FPropCompareProp(lpSPropValue1, ulRelOp, lpSPropValue2), "mapi32.dll"
     {% end %}
   end
 
   def lPropCompareProp(lpSPropValueA : Win32cr::System::AddressBook::SPropValue*, lpSPropValueB : Win32cr::System::AddressBook::SPropValue*) : Int32
     {% if !flag?(:docs) %}
-    C.LPropCompareProp(lpSPropValueA, lpSPropValueB)
+    Win32cr::LibCBridge.call C.LPropCompareProp(lpSPropValueA, lpSPropValueB), "mapi32.dll"
     {% end %}
   end
 
   def hrAddColumns(lptbl : Void*, lpproptagColumnsNew : Win32cr::System::AddressBook::SPropTagArray*, lpAllocateBuffer : Win32cr::System::AddressBook::LPALLOCATEBUFFER, lpFreeBuffer : Win32cr::System::AddressBook::LPFREEBUFFER) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.HrAddColumns(lptbl, lpproptagColumnsNew, lpAllocateBuffer, lpFreeBuffer)
+    Win32cr::LibCBridge.call C.HrAddColumns(lptbl, lpproptagColumnsNew, lpAllocateBuffer, lpFreeBuffer), "mapi32.dll"
     {% end %}
   end
 
   def hrAddColumnsEx(lptbl : Void*, lpproptagColumnsNew : Win32cr::System::AddressBook::SPropTagArray*, lpAllocateBuffer : Win32cr::System::AddressBook::LPALLOCATEBUFFER, lpFreeBuffer : Win32cr::System::AddressBook::LPFREEBUFFER, lpfnFilterColumns : LibC::IntPtrT) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.HrAddColumnsEx(lptbl, lpproptagColumnsNew, lpAllocateBuffer, lpFreeBuffer, lpfnFilterColumns)
+    Win32cr::LibCBridge.call C.HrAddColumnsEx(lptbl, lpproptagColumnsNew, lpAllocateBuffer, lpFreeBuffer, lpfnFilterColumns), "mapi32.dll"
     {% end %}
   end
 
   def hrAllocAdviseSink(lpfnCallback : Win32cr::System::AddressBook::LPNOTIFCALLBACK, lpvContext : Void*, lppAdviseSink : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.HrAllocAdviseSink(lpfnCallback, lpvContext, lppAdviseSink)
+    Win32cr::LibCBridge.call C.HrAllocAdviseSink(lpfnCallback, lpvContext, lppAdviseSink), "mapi32.dll"
     {% end %}
   end
 
   def hrThisThreadAdviseSink(lpAdviseSink : Void*, lppAdviseSink : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.HrThisThreadAdviseSink(lpAdviseSink, lppAdviseSink)
+    Win32cr::LibCBridge.call C.HrThisThreadAdviseSink(lpAdviseSink, lppAdviseSink), "mapi32.dll"
     {% end %}
   end
 
   def hrDispatchNotifications(ulFlags : UInt32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.HrDispatchNotifications(ulFlags)
+    Win32cr::LibCBridge.call C.HrDispatchNotifications(ulFlags), "mapi32.dll"
     {% end %}
   end
 
   def buildDisplayTable(lpAllocateBuffer : Win32cr::System::AddressBook::LPALLOCATEBUFFER, lpAllocateMore : Win32cr::System::AddressBook::LPALLOCATEMORE, lpFreeBuffer : Win32cr::System::AddressBook::LPFREEBUFFER, lpMalloc : Void*, hInstance : Win32cr::Foundation::HINSTANCE, cPages : UInt32, lpPage : Win32cr::System::AddressBook::DTPAGE*, ulFlags : UInt32, lppTable : Void**, lppTblData : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.BuildDisplayTable(lpAllocateBuffer, lpAllocateMore, lpFreeBuffer, lpMalloc, hInstance, cPages, lpPage, ulFlags, lppTable, lppTblData)
+    Win32cr::LibCBridge.call C.BuildDisplayTable(lpAllocateBuffer, lpAllocateMore, lpFreeBuffer, lpMalloc, hInstance, cPages, lpPage, ulFlags, lppTable, lppTblData), "mapi32.dll"
     {% end %}
   end
 
   def scCountNotifications(cNotifications : Int32, lpNotifications : Win32cr::System::AddressBook::NOTIFICATION*, lpcb : UInt32*) : Int32
     {% if !flag?(:docs) %}
-    C.ScCountNotifications(cNotifications, lpNotifications, lpcb)
+    Win32cr::LibCBridge.call C.ScCountNotifications(cNotifications, lpNotifications, lpcb), "mapi32.dll"
     {% end %}
   end
 
   def scCopyNotifications(cNotification : Int32, lpNotifications : Win32cr::System::AddressBook::NOTIFICATION*, lpvDst : Void*, lpcb : UInt32*) : Int32
     {% if !flag?(:docs) %}
-    C.ScCopyNotifications(cNotification, lpNotifications, lpvDst, lpcb)
+    Win32cr::LibCBridge.call C.ScCopyNotifications(cNotification, lpNotifications, lpvDst, lpcb), "mapi32.dll"
     {% end %}
   end
 
   def scRelocNotifications(cNotification : Int32, lpNotifications : Win32cr::System::AddressBook::NOTIFICATION*, lpvBaseOld : Void*, lpvBaseNew : Void*, lpcb : UInt32*) : Int32
     {% if !flag?(:docs) %}
-    C.ScRelocNotifications(cNotification, lpNotifications, lpvBaseOld, lpvBaseNew, lpcb)
+    Win32cr::LibCBridge.call C.ScRelocNotifications(cNotification, lpNotifications, lpvBaseOld, lpvBaseNew, lpcb), "mapi32.dll"
     {% end %}
   end
 
   def scCountProps(cValues : Int32, lpPropArray : Win32cr::System::AddressBook::SPropValue*, lpcb : UInt32*) : Int32
     {% if !flag?(:docs) %}
-    C.ScCountProps(cValues, lpPropArray, lpcb)
+    Win32cr::LibCBridge.call C.ScCountProps(cValues, lpPropArray, lpcb), "mapi32.dll"
     {% end %}
   end
 
   def lpValFindProp(ulPropTag : UInt32, cValues : UInt32, lpPropArray : Win32cr::System::AddressBook::SPropValue*) : Win32cr::System::AddressBook::SPropValue*
     {% if !flag?(:docs) %}
-    C.LpValFindProp(ulPropTag, cValues, lpPropArray)
+    Win32cr::LibCBridge.call C.LpValFindProp(ulPropTag, cValues, lpPropArray), "mapi32.dll"
     {% end %}
   end
 
   def scCopyProps(cValues : Int32, lpPropArray : Win32cr::System::AddressBook::SPropValue*, lpvDst : Void*, lpcb : UInt32*) : Int32
     {% if !flag?(:docs) %}
-    C.ScCopyProps(cValues, lpPropArray, lpvDst, lpcb)
+    Win32cr::LibCBridge.call C.ScCopyProps(cValues, lpPropArray, lpvDst, lpcb), "mapi32.dll"
     {% end %}
   end
 
   def scRelocProps(cValues : Int32, lpPropArray : Win32cr::System::AddressBook::SPropValue*, lpvBaseOld : Void*, lpvBaseNew : Void*, lpcb : UInt32*) : Int32
     {% if !flag?(:docs) %}
-    C.ScRelocProps(cValues, lpPropArray, lpvBaseOld, lpvBaseNew, lpcb)
+    Win32cr::LibCBridge.call C.ScRelocProps(cValues, lpPropArray, lpvBaseOld, lpvBaseNew, lpcb), "mapi32.dll"
     {% end %}
   end
 
   def scDupPropset(cValues : Int32, lpPropArray : Win32cr::System::AddressBook::SPropValue*, lpAllocateBuffer : Win32cr::System::AddressBook::LPALLOCATEBUFFER, lppPropArray : Win32cr::System::AddressBook::SPropValue**) : Int32
     {% if !flag?(:docs) %}
-    C.ScDupPropset(cValues, lpPropArray, lpAllocateBuffer, lppPropArray)
+    Win32cr::LibCBridge.call C.ScDupPropset(cValues, lpPropArray, lpAllocateBuffer, lppPropArray), "mapi32.dll"
     {% end %}
   end
 
   def ulAddRef(lpunk : Void*) : UInt32
     {% if !flag?(:docs) %}
-    C.UlAddRef(lpunk)
+    Win32cr::LibCBridge.call C.UlAddRef(lpunk), "mapi32.dll"
     {% end %}
   end
 
   def ulRelease(lpunk : Void*) : UInt32
     {% if !flag?(:docs) %}
-    C.UlRelease(lpunk)
+    Win32cr::LibCBridge.call C.UlRelease(lpunk), "mapi32.dll"
     {% end %}
   end
 
   def hrGetOneProp(lpMapiProp : Void*, ulPropTag : UInt32, lppProp : Win32cr::System::AddressBook::SPropValue**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.HrGetOneProp(lpMapiProp, ulPropTag, lppProp)
+    Win32cr::LibCBridge.call C.HrGetOneProp(lpMapiProp, ulPropTag, lppProp), "mapi32.dll"
     {% end %}
   end
 
   def hrSetOneProp(lpMapiProp : Void*, lpProp : Win32cr::System::AddressBook::SPropValue*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.HrSetOneProp(lpMapiProp, lpProp)
+    Win32cr::LibCBridge.call C.HrSetOneProp(lpMapiProp, lpProp), "mapi32.dll"
     {% end %}
   end
 
   def fPropExists(lpMapiProp : Void*, ulPropTag : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.FPropExists(lpMapiProp, ulPropTag)
+    Win32cr::LibCBridge.call C.FPropExists(lpMapiProp, ulPropTag), "mapi32.dll"
     {% end %}
   end
 
   def ppropFindProp(lpPropArray : Win32cr::System::AddressBook::SPropValue*, cValues : UInt32, ulPropTag : UInt32) : Win32cr::System::AddressBook::SPropValue*
     {% if !flag?(:docs) %}
-    C.PpropFindProp(lpPropArray, cValues, ulPropTag)
+    Win32cr::LibCBridge.call C.PpropFindProp(lpPropArray, cValues, ulPropTag), "mapi32.dll"
     {% end %}
   end
 
   def freePadrlist(lpAdrlist : Win32cr::System::AddressBook::ADRLIST*) : Void
     {% if !flag?(:docs) %}
-    C.FreePadrlist(lpAdrlist)
+    Win32cr::LibCBridge.call C.FreePadrlist(lpAdrlist), "mapi32.dll"
     {% end %}
   end
 
   def freeProws(lpRows : Win32cr::System::AddressBook::SRowSet*) : Void
     {% if !flag?(:docs) %}
-    C.FreeProws(lpRows)
+    Win32cr::LibCBridge.call C.FreeProws(lpRows), "mapi32.dll"
     {% end %}
   end
 
   def hrQueryAllRows(lpTable : Void*, lpPropTags : Win32cr::System::AddressBook::SPropTagArray*, lpRestriction : Win32cr::System::AddressBook::SRestriction*, lpSortOrderSet : Win32cr::System::AddressBook::SSortOrderSet*, crowsMax : Int32, lppRows : Win32cr::System::AddressBook::SRowSet**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.HrQueryAllRows(lpTable, lpPropTags, lpRestriction, lpSortOrderSet, crowsMax, lppRows)
+    Win32cr::LibCBridge.call C.HrQueryAllRows(lpTable, lpPropTags, lpRestriction, lpSortOrderSet, crowsMax, lppRows), "mapi32.dll"
     {% end %}
   end
 
   def szFindCh(lpsz : Int8*, ch : UInt16) : Int8*
     {% if !flag?(:docs) %}
-    C.SzFindCh(lpsz, ch)
+    Win32cr::LibCBridge.call C.SzFindCh(lpsz, ch), "mapi32.dll"
     {% end %}
   end
 
   def szFindLastCh(lpsz : Int8*, ch : UInt16) : Int8*
     {% if !flag?(:docs) %}
-    C.SzFindLastCh(lpsz, ch)
+    Win32cr::LibCBridge.call C.SzFindLastCh(lpsz, ch), "mapi32.dll"
     {% end %}
   end
 
   def szFindSz(lpsz : Int8*, lpszKey : Int8*) : Int8*
     {% if !flag?(:docs) %}
-    C.SzFindSz(lpsz, lpszKey)
+    Win32cr::LibCBridge.call C.SzFindSz(lpsz, lpszKey), "mapi32.dll"
     {% end %}
   end
 
   def uFromSz(lpsz : Int8*) : UInt32
     {% if !flag?(:docs) %}
-    C.UFromSz(lpsz)
+    Win32cr::LibCBridge.call C.UFromSz(lpsz), "mapi32.dll"
     {% end %}
   end
 
   def scUNCFromLocalPath(lpszLocal : Win32cr::Foundation::PSTR, lpszUNC : Win32cr::Foundation::PSTR, cchUNC : UInt32) : Int32
     {% if !flag?(:docs) %}
-    C.ScUNCFromLocalPath(lpszLocal, lpszUNC, cchUNC)
+    Win32cr::LibCBridge.call C.ScUNCFromLocalPath(lpszLocal, lpszUNC, cchUNC), "mapi32.dll"
     {% end %}
   end
 
   def scLocalPathFromUNC(lpszUNC : Win32cr::Foundation::PSTR, lpszLocal : Win32cr::Foundation::PSTR, cchLocal : UInt32) : Int32
     {% if !flag?(:docs) %}
-    C.ScLocalPathFromUNC(lpszUNC, lpszLocal, cchLocal)
+    Win32cr::LibCBridge.call C.ScLocalPathFromUNC(lpszUNC, lpszLocal, cchLocal), "mapi32.dll"
     {% end %}
   end
 
   def ftAddFt(ftAddend1 : Win32cr::Foundation::FILETIME, ftAddend2 : Win32cr::Foundation::FILETIME) : Win32cr::Foundation::FILETIME
     {% if !flag?(:docs) %}
-    C.FtAddFt(ftAddend1, ftAddend2)
+    Win32cr::LibCBridge.call C.FtAddFt(ftAddend1, ftAddend2), "mapi32.dll"
     {% end %}
   end
 
   def ftMulDwDw(ftMultiplicand : UInt32, ftMultiplier : UInt32) : Win32cr::Foundation::FILETIME
     {% if !flag?(:docs) %}
-    C.FtMulDwDw(ftMultiplicand, ftMultiplier)
+    Win32cr::LibCBridge.call C.FtMulDwDw(ftMultiplicand, ftMultiplier), "mapi32.dll"
     {% end %}
   end
 
   def ftMulDw(ftMultiplier : UInt32, ftMultiplicand : Win32cr::Foundation::FILETIME) : Win32cr::Foundation::FILETIME
     {% if !flag?(:docs) %}
-    C.FtMulDw(ftMultiplier, ftMultiplicand)
+    Win32cr::LibCBridge.call C.FtMulDw(ftMultiplier, ftMultiplicand), "mapi32.dll"
     {% end %}
   end
 
   def ftSubFt(ftMinuend : Win32cr::Foundation::FILETIME, ftSubtrahend : Win32cr::Foundation::FILETIME) : Win32cr::Foundation::FILETIME
     {% if !flag?(:docs) %}
-    C.FtSubFt(ftMinuend, ftSubtrahend)
+    Win32cr::LibCBridge.call C.FtSubFt(ftMinuend, ftSubtrahend), "mapi32.dll"
     {% end %}
   end
 
   def ftNegFt(ft : Win32cr::Foundation::FILETIME) : Win32cr::Foundation::FILETIME
     {% if !flag?(:docs) %}
-    C.FtNegFt(ft)
+    Win32cr::LibCBridge.call C.FtNegFt(ft), "mapi32.dll"
     {% end %}
   end
 
   def scCreateConversationIndex(cbParent : UInt32, lpbParent : UInt8*, lpcbConvIndex : UInt32*, lppbConvIndex : UInt8**) : Int32
     {% if !flag?(:docs) %}
-    C.ScCreateConversationIndex(cbParent, lpbParent, lpcbConvIndex, lppbConvIndex)
+    Win32cr::LibCBridge.call C.ScCreateConversationIndex(cbParent, lpbParent, lpcbConvIndex, lppbConvIndex), "mapi32.dll"
     {% end %}
   end
 
   def wrapStoreEntryID(ulFlags : UInt32, lpszDLLName : Int8*, cbOrigEntry : UInt32, lpOrigEntry : Win32cr::System::AddressBook::ENTRYID*, lpcbWrappedEntry : UInt32*, lppWrappedEntry : Win32cr::System::AddressBook::ENTRYID**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WrapStoreEntryID(ulFlags, lpszDLLName, cbOrigEntry, lpOrigEntry, lpcbWrappedEntry, lppWrappedEntry)
+    Win32cr::LibCBridge.call C.WrapStoreEntryID(ulFlags, lpszDLLName, cbOrigEntry, lpOrigEntry, lpcbWrappedEntry, lppWrappedEntry), "mapi32.dll"
     {% end %}
   end
 
   def rTFSync(lpMessage : Void*, ulFlags : UInt32, lpfMessageUpdated : Win32cr::Foundation::BOOL*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.RTFSync(lpMessage, ulFlags, lpfMessageUpdated)
+    Win32cr::LibCBridge.call C.RTFSync(lpMessage, ulFlags, lpfMessageUpdated), "mapi32.dll"
     {% end %}
   end
 
   def wrapCompressedRTFStream(lpCompressedRTFStream : Void*, ulFlags : UInt32, lpUncompressedRTFStream : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WrapCompressedRTFStream(lpCompressedRTFStream, ulFlags, lpUncompressedRTFStream)
+    Win32cr::LibCBridge.call C.WrapCompressedRTFStream(lpCompressedRTFStream, ulFlags, lpUncompressedRTFStream), "mapi32.dll"
     {% end %}
   end
 
   def hrIStorageFromStream(lpUnkIn : Void*, lpInterface : LibC::GUID*, ulFlags : UInt32, lppStorageOut : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.HrIStorageFromStream(lpUnkIn, lpInterface, ulFlags, lppStorageOut)
+    Win32cr::LibCBridge.call C.HrIStorageFromStream(lpUnkIn, lpInterface, ulFlags, lppStorageOut), "mapi32.dll"
     {% end %}
   end
 
   def scInitMapiUtil(ulFlags : UInt32) : Int32
     {% if !flag?(:docs) %}
-    C.ScInitMapiUtil(ulFlags)
+    Win32cr::LibCBridge.call C.ScInitMapiUtil(ulFlags), "mapi32.dll"
     {% end %}
   end
 
   def deinitMapiUtil : Void
     {% if !flag?(:docs) %}
-    C.DeinitMapiUtil
+    Win32cr::LibCBridge.call C.DeinitMapiUtil, "mapi32.dll"
     {% end %}
   end
 

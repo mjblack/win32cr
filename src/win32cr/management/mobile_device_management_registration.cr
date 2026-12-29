@@ -1,4 +1,5 @@
 require "./../foundation.cr"
+require "./../libc_bridge.cr"
 
 module Win32cr::Management::MobileDeviceManagementRegistration
   extend self
@@ -95,109 +96,109 @@ module Win32cr::Management::MobileDeviceManagementRegistration
 
   def getDeviceRegistrationInfo(device_information_class : Win32cr::Management::MobileDeviceManagementRegistration::REGISTRATION_INFORMATION_CLASS, ppDeviceRegistrationInfo : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.GetDeviceRegistrationInfo(device_information_class, ppDeviceRegistrationInfo)
+    Win32cr::LibCBridge.call C.GetDeviceRegistrationInfo(device_information_class, ppDeviceRegistrationInfo), "mdmregistration.dll"
     {% end %}
   end
 
   def isDeviceRegisteredWithManagement(pfIsDeviceRegisteredWithManagement : Win32cr::Foundation::BOOL*, cchUPN : UInt32, pszUPN : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.IsDeviceRegisteredWithManagement(pfIsDeviceRegisteredWithManagement, cchUPN, pszUPN)
+    Win32cr::LibCBridge.call C.IsDeviceRegisteredWithManagement(pfIsDeviceRegisteredWithManagement, cchUPN, pszUPN), "mdmregistration.dll"
     {% end %}
   end
 
   def isManagementRegistrationAllowed(pfIsManagementRegistrationAllowed : Win32cr::Foundation::BOOL*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.IsManagementRegistrationAllowed(pfIsManagementRegistrationAllowed)
+    Win32cr::LibCBridge.call C.IsManagementRegistrationAllowed(pfIsManagementRegistrationAllowed), "mdmregistration.dll"
     {% end %}
   end
 
   def isMdmUxWithoutAadAllowed(isEnrollmentAllowed : Win32cr::Foundation::BOOL*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.IsMdmUxWithoutAadAllowed(isEnrollmentAllowed)
+    Win32cr::LibCBridge.call C.IsMdmUxWithoutAadAllowed(isEnrollmentAllowed), "mdmregistration.dll"
     {% end %}
   end
 
   def setManagedExternally(is_managed_externally : Win32cr::Foundation::BOOL) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.SetManagedExternally(is_managed_externally)
+    Win32cr::LibCBridge.call C.SetManagedExternally(is_managed_externally), "mdmregistration.dll"
     {% end %}
   end
 
   def discoverManagementService(pszUPN : Win32cr::Foundation::PWSTR, ppMgmtInfo : Win32cr::Management::MobileDeviceManagementRegistration::MANAGEMENT_SERVICE_INFO**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.DiscoverManagementService(pszUPN, ppMgmtInfo)
+    Win32cr::LibCBridge.call C.DiscoverManagementService(pszUPN, ppMgmtInfo), "mdmregistration.dll"
     {% end %}
   end
 
   def registerDeviceWithManagementUsingAADCredentials(user_token : Win32cr::Foundation::HANDLE) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.RegisterDeviceWithManagementUsingAADCredentials(user_token)
+    Win32cr::LibCBridge.call C.RegisterDeviceWithManagementUsingAADCredentials(user_token), "mdmregistration.dll"
     {% end %}
   end
 
   def registerDeviceWithManagementUsingAADDeviceCredentials : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.RegisterDeviceWithManagementUsingAADDeviceCredentials
+    Win32cr::LibCBridge.call C.RegisterDeviceWithManagementUsingAADDeviceCredentials, "mdmregistration.dll"
     {% end %}
   end
 
   def registerDeviceWithManagementUsingAADDeviceCredentials2(mdm_application_id : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.RegisterDeviceWithManagementUsingAADDeviceCredentials2(mdm_application_id)
+    Win32cr::LibCBridge.call C.RegisterDeviceWithManagementUsingAADDeviceCredentials2(mdm_application_id), "mdmregistration.dll"
     {% end %}
   end
 
   def registerDeviceWithManagement(pszUPN : Win32cr::Foundation::PWSTR, ppszMDMServiceUri : Win32cr::Foundation::PWSTR, ppzsAccessToken : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.RegisterDeviceWithManagement(pszUPN, ppszMDMServiceUri, ppzsAccessToken)
+    Win32cr::LibCBridge.call C.RegisterDeviceWithManagement(pszUPN, ppszMDMServiceUri, ppzsAccessToken), "mdmregistration.dll"
     {% end %}
   end
 
   def unregisterDeviceWithManagement(enrollmentID : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.UnregisterDeviceWithManagement(enrollmentID)
+    Win32cr::LibCBridge.call C.UnregisterDeviceWithManagement(enrollmentID), "mdmregistration.dll"
     {% end %}
   end
 
   def getDeviceManagementConfigInfo(providerID : Win32cr::Foundation::PWSTR, configStringBufferLength : UInt32*, configString : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.GetDeviceManagementConfigInfo(providerID, configStringBufferLength, configString)
+    Win32cr::LibCBridge.call C.GetDeviceManagementConfigInfo(providerID, configStringBufferLength, configString), "mdmregistration.dll"
     {% end %}
   end
 
   def setDeviceManagementConfigInfo(providerID : Win32cr::Foundation::PWSTR, configString : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.SetDeviceManagementConfigInfo(providerID, configString)
+    Win32cr::LibCBridge.call C.SetDeviceManagementConfigInfo(providerID, configString), "mdmregistration.dll"
     {% end %}
   end
 
   def getManagementAppHyperlink(cchHyperlink : UInt32, pszHyperlink : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.GetManagementAppHyperlink(cchHyperlink, pszHyperlink)
+    Win32cr::LibCBridge.call C.GetManagementAppHyperlink(cchHyperlink, pszHyperlink), "mdmregistration.dll"
     {% end %}
   end
 
   def discoverManagementServiceEx(pszUPN : Win32cr::Foundation::PWSTR, pszDiscoveryServiceCandidate : Win32cr::Foundation::PWSTR, ppMgmtInfo : Win32cr::Management::MobileDeviceManagementRegistration::MANAGEMENT_SERVICE_INFO**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.DiscoverManagementServiceEx(pszUPN, pszDiscoveryServiceCandidate, ppMgmtInfo)
+    Win32cr::LibCBridge.call C.DiscoverManagementServiceEx(pszUPN, pszDiscoveryServiceCandidate, ppMgmtInfo), "mdmregistration.dll"
     {% end %}
   end
 
   def registerDeviceWithLocalManagement(alreadyRegistered : Win32cr::Foundation::BOOL*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.RegisterDeviceWithLocalManagement(alreadyRegistered)
+    Win32cr::LibCBridge.call C.RegisterDeviceWithLocalManagement(alreadyRegistered), "mdmlocalmanagement.dll"
     {% end %}
   end
 
   def applyLocalManagementSyncML(syncMLRequest : Win32cr::Foundation::PWSTR, syncMLResult : Win32cr::Foundation::PWSTR*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.ApplyLocalManagementSyncML(syncMLRequest, syncMLResult)
+    Win32cr::LibCBridge.call C.ApplyLocalManagementSyncML(syncMLRequest, syncMLResult), "mdmlocalmanagement.dll"
     {% end %}
   end
 
   def unregisterDeviceWithLocalManagement : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.UnregisterDeviceWithLocalManagement
+    Win32cr::LibCBridge.call C.UnregisterDeviceWithLocalManagement, "mdmlocalmanagement.dll"
     {% end %}
   end
 

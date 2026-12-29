@@ -49,7 +49,7 @@ jobs:
           }
           Write-Host "Regenerated bindings match the committed ones."
 
-      - name: Check that the linked libraries exist
+      - name: Check the import libraries
         shell: pwsh
         run: ./scripts/check_libraries.ps1
 
@@ -63,8 +63,9 @@ jobs:
         timeout-minutes: 15
         if: ${{ failure() }}
 
-  # The bindings are the same files for every architecture, and the job above
-  # checks that they are up to date, so this one only compiles and runs them.
+  # The bindings are the same files for every architecture and both ways of
+  # calling functions, and the job above checks that they are up to date, so the
+  # other jobs only compile and run them.
   arm64:
     runs-on: windows-11-arm
 
@@ -84,6 +85,45 @@ jobs:
           crystal version
           if (-not (crystal version | Select-String '^Default target: aarch64-')) {
             throw "This Crystal does not build for ARM64"
+          }
+
+      - name: Type-check all bindings
+        shell: pwsh
+        run: ./scripts/check_bindings.ps1
+
+      - name: Run tests
+        run: crystal spec --error-trace
+
+  # Links the import libraries instead of loading functions at runtime.
+  link:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: windows-latest
+            arch: x86_64
+          - os: windows-11-arm
+            arch: aarch64
+    runs-on: ${{ matrix.os }}
+    env:
+      # Added to every crystal command, also those that the specs run.
+      CRYSTAL_OPTS: -Dwin32cr_link
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Crystal
+        uses: crystal-lang/install-crystal@v1
+        with:
+          crystal: 1.22.3
+          arch: ${{ matrix.arch }}
+
+      - name: Check that Crystal targets ${{ matrix.arch }}
+        shell: pwsh
+        run: |
+          crystal version
+          if (-not (crystal version | Select-String '^Default target: ${{ matrix.arch }}-')) {
+            throw "This Crystal does not build for ${{ matrix.arch }}"
           }
 
       - name: Type-check all bindings

@@ -1,4 +1,5 @@
 require "./../foundation.cr"
+require "./../libc_bridge.cr"
 
 module Win32cr::NetworkManagement::WebDav
   extend self
@@ -51,67 +52,67 @@ module Win32cr::NetworkManagement::WebDav
 
   def davAddConnection(connection_handle : Win32cr::Foundation::HANDLE*, remote_name : Win32cr::Foundation::PWSTR, user_name : Win32cr::Foundation::PWSTR, password : Win32cr::Foundation::PWSTR, client_cert : UInt8*, cert_size : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.DavAddConnection(connection_handle, remote_name, user_name, password, client_cert, cert_size)
+    Win32cr::LibCBridge.call C.DavAddConnection(connection_handle, remote_name, user_name, password, client_cert, cert_size), "netapi32.dll"
     {% end %}
   end
 
   def davDeleteConnection(connection_handle : Win32cr::Foundation::HANDLE) : UInt32
     {% if !flag?(:docs) %}
-    C.DavDeleteConnection(connection_handle)
+    Win32cr::LibCBridge.call C.DavDeleteConnection(connection_handle), "netapi32.dll"
     {% end %}
   end
 
   def davGetUNCFromHTTPPath(url : Win32cr::Foundation::PWSTR, unc_path : Win32cr::Foundation::PWSTR, lpSize : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.DavGetUNCFromHTTPPath(url, unc_path, lpSize)
+    Win32cr::LibCBridge.call C.DavGetUNCFromHTTPPath(url, unc_path, lpSize), "netapi32.dll"
     {% end %}
   end
 
   def davGetHTTPFromUNCPath(unc_path : Win32cr::Foundation::PWSTR, url : Win32cr::Foundation::PWSTR, lpSize : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.DavGetHTTPFromUNCPath(unc_path, url, lpSize)
+    Win32cr::LibCBridge.call C.DavGetHTTPFromUNCPath(unc_path, url, lpSize), "netapi32.dll"
     {% end %}
   end
 
   def davGetTheLockOwnerOfTheFile(file_name : Win32cr::Foundation::PWSTR, lock_owner_name : Win32cr::Foundation::PWSTR, lock_owner_name_length_in_bytes : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.DavGetTheLockOwnerOfTheFile(file_name, lock_owner_name, lock_owner_name_length_in_bytes)
+    Win32cr::LibCBridge.call C.DavGetTheLockOwnerOfTheFile(file_name, lock_owner_name, lock_owner_name_length_in_bytes), "davclnt.dll"
     {% end %}
   end
 
   def davGetExtendedError(hFile : Win32cr::Foundation::HANDLE, ext_error : UInt32*, ext_error_string : Win32cr::Foundation::PWSTR, cChSize : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.DavGetExtendedError(hFile, ext_error, ext_error_string, cChSize)
+    Win32cr::LibCBridge.call C.DavGetExtendedError(hFile, ext_error, ext_error_string, cChSize), "netapi32.dll"
     {% end %}
   end
 
   def davFlushFile(hFile : Win32cr::Foundation::HANDLE) : UInt32
     {% if !flag?(:docs) %}
-    C.DavFlushFile(hFile)
+    Win32cr::LibCBridge.call C.DavFlushFile(hFile), "netapi32.dll"
     {% end %}
   end
 
   def davInvalidateCache(url_name : Win32cr::Foundation::PWSTR) : UInt32
     {% if !flag?(:docs) %}
-    C.DavInvalidateCache(url_name)
+    Win32cr::LibCBridge.call C.DavInvalidateCache(url_name), "davclnt.dll"
     {% end %}
   end
 
   def davCancelConnectionsToServer(lpName : Win32cr::Foundation::PWSTR, fForce : Win32cr::Foundation::BOOL) : UInt32
     {% if !flag?(:docs) %}
-    C.DavCancelConnectionsToServer(lpName, fForce)
+    Win32cr::LibCBridge.call C.DavCancelConnectionsToServer(lpName, fForce), "davclnt.dll"
     {% end %}
   end
 
   def davRegisterAuthCallback(call_back : Win32cr::NetworkManagement::WebDav::PFNDAVAUTHCALLBACK, version : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.DavRegisterAuthCallback(call_back, version)
+    Win32cr::LibCBridge.call C.DavRegisterAuthCallback(call_back, version), "davclnt.dll"
     {% end %}
   end
 
   def davUnregisterAuthCallback(hCallback : UInt32) : Void
     {% if !flag?(:docs) %}
-    C.DavUnregisterAuthCallback(hCallback)
+    Win32cr::LibCBridge.call C.DavUnregisterAuthCallback(hCallback), "davclnt.dll"
     {% end %}
   end
 

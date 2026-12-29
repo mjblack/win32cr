@@ -2,6 +2,7 @@ require "./../../foundation.cr"
 require "./../com.cr"
 require "./../variant.cr"
 require "./../win_rt.cr"
+require "./../../libc_bridge.cr"
 
 module Win32cr::System::WinRT::Metadata
   extend self
@@ -2996,71 +2997,76 @@ module Win32cr::System::WinRT::Metadata
 
   def metaDataGetDispenser(rclsid : LibC::GUID*, riid : LibC::GUID*, ppv : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.MetaDataGetDispenser(rclsid, riid, ppv)
+    Win32cr::LibCBridge.call C.MetaDataGetDispenser(rclsid, riid, ppv), "rometadata.dll"
     {% end %}
   end
 
   def roGetMetaDataFile(name : Win32cr::System::WinRT::HSTRING, metaDataDispenser : Void*, metaDataFilePath : Win32cr::System::WinRT::HSTRING*, metaDataImport : Void**, typeDefToken : UInt32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.RoGetMetaDataFile(name, metaDataDispenser, metaDataFilePath, metaDataImport, typeDefToken)
+    Win32cr::LibCBridge.call C.RoGetMetaDataFile(name, metaDataDispenser, metaDataFilePath, metaDataImport, typeDefToken), "api-ms-win-ro-typeresolution-l1-1-0.dll"
     {% end %}
   end
 
   def roParseTypeName(typeName : Win32cr::System::WinRT::HSTRING, partsCount : UInt32*, typeNameParts : Win32cr::System::WinRT::HSTRING**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.RoParseTypeName(typeName, partsCount, typeNameParts)
+    Win32cr::LibCBridge.call C.RoParseTypeName(typeName, partsCount, typeNameParts), "api-ms-win-ro-typeresolution-l1-1-0.dll"
     {% end %}
   end
 
   def roResolveNamespace(name : Win32cr::System::WinRT::HSTRING, windowsMetaDataDir : Win32cr::System::WinRT::HSTRING, packageGraphDirsCount : UInt32, packageGraphDirs : Win32cr::System::WinRT::HSTRING*, metaDataFilePathsCount : UInt32*, metaDataFilePaths : Win32cr::System::WinRT::HSTRING**, subNamespacesCount : UInt32*, subNamespaces : Win32cr::System::WinRT::HSTRING**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.RoResolveNamespace(name, windowsMetaDataDir, packageGraphDirsCount, packageGraphDirs, metaDataFilePathsCount, metaDataFilePaths, subNamespacesCount, subNamespaces)
+    Win32cr::LibCBridge.call C.RoResolveNamespace(name, windowsMetaDataDir, packageGraphDirsCount, packageGraphDirs, metaDataFilePathsCount, metaDataFilePaths, subNamespacesCount, subNamespaces), "api-ms-win-ro-typeresolution-l1-1-0.dll"
     {% end %}
   end
 
+  # Loaded from `api-ms-win-ro-typeresolution-l1-1-1.dll` at runtime: there is no import library for it.
   def roIsApiContractPresent(name : Win32cr::Foundation::PWSTR, majorVersion : UInt16, minorVersion : UInt16, present : Win32cr::Foundation::BOOL*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.RoIsApiContractPresent(name, majorVersion, minorVersion, present)
+    Win32cr::LibCBridge.call C.RoIsApiContractPresent(name, majorVersion, minorVersion, present), "api-ms-win-ro-typeresolution-l1-1-1.dll", link: false
     {% end %}
   end
 
+  # Loaded from `api-ms-win-ro-typeresolution-l1-1-1.dll` at runtime: there is no import library for it.
   def roIsApiContractMajorVersionPresent(name : Win32cr::Foundation::PWSTR, majorVersion : UInt16, present : Win32cr::Foundation::BOOL*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.RoIsApiContractMajorVersionPresent(name, majorVersion, present)
+    Win32cr::LibCBridge.call C.RoIsApiContractMajorVersionPresent(name, majorVersion, present), "api-ms-win-ro-typeresolution-l1-1-1.dll", link: false
     {% end %}
   end
 
+  # Loaded from `api-ms-win-ro-typeresolution-l1-1-1.dll` at runtime: there is no import library for it.
   def roCreateNonAgilePropertySet(ppPropertySet : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.RoCreateNonAgilePropertySet(ppPropertySet)
+    Win32cr::LibCBridge.call C.RoCreateNonAgilePropertySet(ppPropertySet), "api-ms-win-ro-typeresolution-l1-1-1.dll", link: false
     {% end %}
   end
 
+  # Loaded from `api-ms-win-ro-typeresolution-l1-1-1.dll` at runtime: there is no import library for it.
   def roCreatePropertySetSerializer(ppPropertySetSerializer : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.RoCreatePropertySetSerializer(ppPropertySetSerializer)
+    Win32cr::LibCBridge.call C.RoCreatePropertySetSerializer(ppPropertySetSerializer), "api-ms-win-ro-typeresolution-l1-1-1.dll", link: false
     {% end %}
   end
 
   def roGetParameterizedTypeInstanceIID(nameElementCount : UInt32, nameElements : Win32cr::Foundation::PWSTR*, metaDataLocator : Void*, iid : LibC::GUID*, pExtra : Win32cr::System::WinRT::Metadata::ROPARAMIIDHANDLE*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.RoGetParameterizedTypeInstanceIID(nameElementCount, nameElements, metaDataLocator, iid, pExtra)
+    Win32cr::LibCBridge.call C.RoGetParameterizedTypeInstanceIID(nameElementCount, nameElements, metaDataLocator, iid, pExtra), "api-ms-win-core-winrt-roparameterizediid-l1-1-0.dll"
     {% end %}
   end
 
   def roFreeParameterizedTypeExtra(extra : Win32cr::System::WinRT::Metadata::ROPARAMIIDHANDLE) : Void
     {% if !flag?(:docs) %}
-    C.RoFreeParameterizedTypeExtra(extra)
+    Win32cr::LibCBridge.call C.RoFreeParameterizedTypeExtra(extra), "api-ms-win-core-winrt-roparameterizediid-l1-1-0.dll"
     {% end %}
   end
 
   def roParameterizedTypeExtraGetTypeSignature(extra : Win32cr::System::WinRT::Metadata::ROPARAMIIDHANDLE) : Win32cr::Foundation::PSTR
     {% if !flag?(:docs) %}
-    C.RoParameterizedTypeExtraGetTypeSignature(extra)
+    Win32cr::LibCBridge.call C.RoParameterizedTypeExtraGetTypeSignature(extra), "api-ms-win-core-winrt-roparameterizediid-l1-1-0.dll"
     {% end %}
   end
 
   @[Link("rometadata")]
+  @[Link("runtimeobject")]
   {% if !flag?(:docs) %}
   lib C
     # :nodoc:
@@ -3075,17 +3081,13 @@ module Win32cr::System::WinRT::Metadata
     # :nodoc:
     fun RoResolveNamespace(name : Win32cr::System::WinRT::HSTRING, windowsMetaDataDir : Win32cr::System::WinRT::HSTRING, packageGraphDirsCount : UInt32, packageGraphDirs : Win32cr::System::WinRT::HSTRING*, metaDataFilePathsCount : UInt32*, metaDataFilePaths : Win32cr::System::WinRT::HSTRING**, subNamespacesCount : UInt32*, subNamespaces : Win32cr::System::WinRT::HSTRING**) : Win32cr::Foundation::HRESULT
 
-    # :nodoc:
-    fun RoIsApiContractPresent(name : Win32cr::Foundation::PWSTR, majorVersion : UInt16, minorVersion : UInt16, present : Win32cr::Foundation::BOOL*) : Win32cr::Foundation::HRESULT
+    # RoIsApiContractPresent is loaded from api-ms-win-ro-typeresolution-l1-1-1.dll at runtime; there is no import library for it.
 
-    # :nodoc:
-    fun RoIsApiContractMajorVersionPresent(name : Win32cr::Foundation::PWSTR, majorVersion : UInt16, present : Win32cr::Foundation::BOOL*) : Win32cr::Foundation::HRESULT
+    # RoIsApiContractMajorVersionPresent is loaded from api-ms-win-ro-typeresolution-l1-1-1.dll at runtime; there is no import library for it.
 
-    # :nodoc:
-    fun RoCreateNonAgilePropertySet(ppPropertySet : Void**) : Win32cr::Foundation::HRESULT
+    # RoCreateNonAgilePropertySet is loaded from api-ms-win-ro-typeresolution-l1-1-1.dll at runtime; there is no import library for it.
 
-    # :nodoc:
-    fun RoCreatePropertySetSerializer(ppPropertySetSerializer : Void**) : Win32cr::Foundation::HRESULT
+    # RoCreatePropertySetSerializer is loaded from api-ms-win-ro-typeresolution-l1-1-1.dll at runtime; there is no import library for it.
 
     # :nodoc:
     fun RoGetParameterizedTypeInstanceIID(nameElementCount : UInt32, nameElements : Win32cr::Foundation::PWSTR*, metaDataLocator : Void*, iid : LibC::GUID*, pExtra : Win32cr::System::WinRT::Metadata::ROPARAMIIDHANDLE*) : Win32cr::Foundation::HRESULT

@@ -1553,7 +1553,7 @@ module Win32cr::UI::Input::GameInput
 
   def gameInputCreate(gameInput : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.GameInputCreate(gameInput)
+    Win32cr::LibCBridge.call C.GameInputCreate(gameInput), "gameinput.dll"
     {% end %}
   end
 

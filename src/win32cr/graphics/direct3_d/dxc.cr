@@ -1,5 +1,6 @@
 require "./../../foundation.cr"
 require "./../../system/com.cr"
+require "./../../libc_bridge.cr"
 
 module Win32cr::Graphics::Direct3D::Dxc
   extend self
@@ -1420,13 +1421,13 @@ module Win32cr::Graphics::Direct3D::Dxc
 
   def dxcCreateInstance(rclsid : LibC::GUID*, riid : LibC::GUID*, ppv : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.DxcCreateInstance(rclsid, riid, ppv)
+    Win32cr::LibCBridge.call C.DxcCreateInstance(rclsid, riid, ppv), "dxcompiler.dll"
     {% end %}
   end
 
   def dxcCreateInstance2(pMalloc : Void*, rclsid : LibC::GUID*, riid : LibC::GUID*, ppv : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.DxcCreateInstance2(pMalloc, rclsid, riid, ppv)
+    Win32cr::LibCBridge.call C.DxcCreateInstance2(pMalloc, rclsid, riid, ppv), "dxcompiler.dll"
     {% end %}
   end
 

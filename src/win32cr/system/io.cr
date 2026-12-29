@@ -77,7 +77,7 @@ module Win32cr::System::IO
 
   def getQueuedCompletionStatus(completion_port : Win32cr::Foundation::HANDLE, lpNumberOfBytesTransferred : UInt32*, lpCompletionKey : LibC::UIntPtrT*, lpOverlapped : Win32cr::System::IO::OVERLAPPED**, dwMilliseconds : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetQueuedCompletionStatus(completion_port, lpNumberOfBytesTransferred, lpCompletionKey, lpOverlapped, dwMilliseconds)
+    Win32cr::LibCBridge.call C.GetQueuedCompletionStatus(completion_port, lpNumberOfBytesTransferred, lpCompletionKey, lpOverlapped, dwMilliseconds), "kernel32.dll"
     {% end %}
   end
 
@@ -125,19 +125,19 @@ module Win32cr::System::IO
 
   def getOverlappedResultEx(hFile : Win32cr::Foundation::HANDLE, lpOverlapped : Win32cr::System::IO::OVERLAPPED*, lpNumberOfBytesTransferred : UInt32*, dwMilliseconds : UInt32, bAlertable : Win32cr::Foundation::BOOL) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetOverlappedResultEx(hFile, lpOverlapped, lpNumberOfBytesTransferred, dwMilliseconds, bAlertable)
+    Win32cr::LibCBridge.call C.GetOverlappedResultEx(hFile, lpOverlapped, lpNumberOfBytesTransferred, dwMilliseconds, bAlertable), "kernel32.dll"
     {% end %}
   end
 
   def cancelSynchronousIo(hThread : Win32cr::Foundation::HANDLE) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.CancelSynchronousIo(hThread)
+    Win32cr::LibCBridge.call C.CancelSynchronousIo(hThread), "kernel32.dll"
     {% end %}
   end
 
   def bindIoCompletionCallback(file_handle : Win32cr::Foundation::HANDLE, function : Win32cr::System::IO::LPOVERLAPPED_COMPLETION_ROUTINE, flags : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.BindIoCompletionCallback(file_handle, function, flags)
+    Win32cr::LibCBridge.call C.BindIoCompletionCallback(file_handle, function, flags), "kernel32.dll"
     {% end %}
   end
 

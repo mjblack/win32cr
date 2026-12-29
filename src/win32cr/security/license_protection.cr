@@ -1,4 +1,5 @@
 require "./../foundation.cr"
+require "./../libc_bridge.cr"
 
 module Win32cr::Security::LicenseProtection
   extend self
@@ -13,13 +14,13 @@ module Win32cr::Security::LicenseProtection
 
   def registerLicenseKeyWithExpiration(licenseKey : Win32cr::Foundation::PWSTR, validityInDays : UInt32, status : Win32cr::Security::LicenseProtection::LicenseProtectionStatus*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.RegisterLicenseKeyWithExpiration(licenseKey, validityInDays, status)
+    Win32cr::LibCBridge.call C.RegisterLicenseKeyWithExpiration(licenseKey, validityInDays, status), "licenseprotection.dll"
     {% end %}
   end
 
   def validateLicenseKeyProtection(licenseKey : Win32cr::Foundation::PWSTR, notValidBefore : Win32cr::Foundation::FILETIME*, notValidAfter : Win32cr::Foundation::FILETIME*, status : Win32cr::Security::LicenseProtection::LicenseProtectionStatus*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.ValidateLicenseKeyProtection(licenseKey, notValidBefore, notValidAfter, status)
+    Win32cr::LibCBridge.call C.ValidateLicenseKeyProtection(licenseKey, notValidBefore, notValidAfter, status), "licenseprotection.dll"
     {% end %}
   end
 

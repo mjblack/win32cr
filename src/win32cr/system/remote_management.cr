@@ -1,6 +1,7 @@
 require "./../foundation.cr"
 require "./com.cr"
 require "./variant.cr"
+require "./../libc_bridge.cr"
 
 module Win32cr::System::RemoteManagement
   extend self
@@ -2049,199 +2050,199 @@ module Win32cr::System::RemoteManagement
 
   def wSManInitialize(flags : UInt32, apiHandle : Win32cr::System::RemoteManagement::WSMAN_API_HANDLE*) : UInt32
     {% if !flag?(:docs) %}
-    C.WSManInitialize(flags, apiHandle)
+    Win32cr::LibCBridge.call C.WSManInitialize(flags, apiHandle), "wsmsvc.dll"
     {% end %}
   end
 
   def wSManDeinitialize(apiHandle : Win32cr::System::RemoteManagement::WSMAN_API_HANDLE, flags : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.WSManDeinitialize(apiHandle, flags)
+    Win32cr::LibCBridge.call C.WSManDeinitialize(apiHandle, flags), "wsmsvc.dll"
     {% end %}
   end
 
   def wSManGetErrorMessage(apiHandle : Win32cr::System::RemoteManagement::WSMAN_API_HANDLE, flags : UInt32, languageCode : Win32cr::Foundation::PWSTR, errorCode : UInt32, messageLength : UInt32, message : Win32cr::Foundation::PWSTR, messageLengthUsed : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.WSManGetErrorMessage(apiHandle, flags, languageCode, errorCode, messageLength, message, messageLengthUsed)
+    Win32cr::LibCBridge.call C.WSManGetErrorMessage(apiHandle, flags, languageCode, errorCode, messageLength, message, messageLengthUsed), "wsmsvc.dll"
     {% end %}
   end
 
   def wSManCreateSession(apiHandle : Win32cr::System::RemoteManagement::WSMAN_API_HANDLE, connection : Win32cr::Foundation::PWSTR, flags : UInt32, serverAuthenticationCredentials : Win32cr::System::RemoteManagement::WSMAN_AUTHENTICATION_CREDENTIALS*, proxyInfo : Win32cr::System::RemoteManagement::WSMAN_PROXY_INFO*, session : Win32cr::System::RemoteManagement::WSMAN_SESSION_HANDLE*) : UInt32
     {% if !flag?(:docs) %}
-    C.WSManCreateSession(apiHandle, connection, flags, serverAuthenticationCredentials, proxyInfo, session)
+    Win32cr::LibCBridge.call C.WSManCreateSession(apiHandle, connection, flags, serverAuthenticationCredentials, proxyInfo, session), "wsmsvc.dll"
     {% end %}
   end
 
   def wSManCloseSession(session : Win32cr::System::RemoteManagement::WSMAN_SESSION_HANDLE, flags : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.WSManCloseSession(session, flags)
+    Win32cr::LibCBridge.call C.WSManCloseSession(session, flags), "wsmsvc.dll"
     {% end %}
   end
 
   def wSManSetSessionOption(session : Win32cr::System::RemoteManagement::WSMAN_SESSION_HANDLE, option : Win32cr::System::RemoteManagement::WSManSessionOption, data : Win32cr::System::RemoteManagement::WSMAN_DATA*) : UInt32
     {% if !flag?(:docs) %}
-    C.WSManSetSessionOption(session, option, data)
+    Win32cr::LibCBridge.call C.WSManSetSessionOption(session, option, data), "wsmsvc.dll"
     {% end %}
   end
 
   def wSManGetSessionOptionAsDword(session : Win32cr::System::RemoteManagement::WSMAN_SESSION_HANDLE, option : Win32cr::System::RemoteManagement::WSManSessionOption, value : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.WSManGetSessionOptionAsDword(session, option, value)
+    Win32cr::LibCBridge.call C.WSManGetSessionOptionAsDword(session, option, value), "wsmsvc.dll"
     {% end %}
   end
 
   def wSManGetSessionOptionAsString(session : Win32cr::System::RemoteManagement::WSMAN_SESSION_HANDLE, option : Win32cr::System::RemoteManagement::WSManSessionOption, stringLength : UInt32, string : Win32cr::Foundation::PWSTR, stringLengthUsed : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.WSManGetSessionOptionAsString(session, option, stringLength, string, stringLengthUsed)
+    Win32cr::LibCBridge.call C.WSManGetSessionOptionAsString(session, option, stringLength, string, stringLengthUsed), "wsmsvc.dll"
     {% end %}
   end
 
   def wSManCloseOperation(operationHandle : Win32cr::System::RemoteManagement::WSMAN_OPERATION_HANDLE, flags : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.WSManCloseOperation(operationHandle, flags)
+    Win32cr::LibCBridge.call C.WSManCloseOperation(operationHandle, flags), "wsmsvc.dll"
     {% end %}
   end
 
   def wSManCreateShell(session : Win32cr::System::RemoteManagement::WSMAN_SESSION_HANDLE, flags : UInt32, resourceUri : Win32cr::Foundation::PWSTR, startupInfo : Win32cr::System::RemoteManagement::WSMAN_SHELL_STARTUP_INFO_V11*, options : Win32cr::System::RemoteManagement::WSMAN_OPTION_SET*, createXml : Win32cr::System::RemoteManagement::WSMAN_DATA*, async : Win32cr::System::RemoteManagement::WSMAN_SHELL_ASYNC*, shell : Win32cr::System::RemoteManagement::WSMAN_SHELL_HANDLE*) : Void
     {% if !flag?(:docs) %}
-    C.WSManCreateShell(session, flags, resourceUri, startupInfo, options, createXml, async, shell)
+    Win32cr::LibCBridge.call C.WSManCreateShell(session, flags, resourceUri, startupInfo, options, createXml, async, shell), "wsmsvc.dll"
     {% end %}
   end
 
   def wSManRunShellCommand(shell : Win32cr::System::RemoteManagement::WSMAN_SHELL_HANDLE, flags : UInt32, commandLine : Win32cr::Foundation::PWSTR, args : Win32cr::System::RemoteManagement::WSMAN_COMMAND_ARG_SET*, options : Win32cr::System::RemoteManagement::WSMAN_OPTION_SET*, async : Win32cr::System::RemoteManagement::WSMAN_SHELL_ASYNC*, command : Win32cr::System::RemoteManagement::WSMAN_COMMAND_HANDLE*) : Void
     {% if !flag?(:docs) %}
-    C.WSManRunShellCommand(shell, flags, commandLine, args, options, async, command)
+    Win32cr::LibCBridge.call C.WSManRunShellCommand(shell, flags, commandLine, args, options, async, command), "wsmsvc.dll"
     {% end %}
   end
 
   def wSManSignalShell(shell : Win32cr::System::RemoteManagement::WSMAN_SHELL_HANDLE, command : Win32cr::System::RemoteManagement::WSMAN_COMMAND_HANDLE, flags : UInt32, code : Win32cr::Foundation::PWSTR, async : Win32cr::System::RemoteManagement::WSMAN_SHELL_ASYNC*, signalOperation : Win32cr::System::RemoteManagement::WSMAN_OPERATION_HANDLE*) : Void
     {% if !flag?(:docs) %}
-    C.WSManSignalShell(shell, command, flags, code, async, signalOperation)
+    Win32cr::LibCBridge.call C.WSManSignalShell(shell, command, flags, code, async, signalOperation), "wsmsvc.dll"
     {% end %}
   end
 
   def wSManReceiveShellOutput(shell : Win32cr::System::RemoteManagement::WSMAN_SHELL_HANDLE, command : Win32cr::System::RemoteManagement::WSMAN_COMMAND_HANDLE, flags : UInt32, desiredStreamSet : Win32cr::System::RemoteManagement::WSMAN_STREAM_ID_SET*, async : Win32cr::System::RemoteManagement::WSMAN_SHELL_ASYNC*, receiveOperation : Win32cr::System::RemoteManagement::WSMAN_OPERATION_HANDLE*) : Void
     {% if !flag?(:docs) %}
-    C.WSManReceiveShellOutput(shell, command, flags, desiredStreamSet, async, receiveOperation)
+    Win32cr::LibCBridge.call C.WSManReceiveShellOutput(shell, command, flags, desiredStreamSet, async, receiveOperation), "wsmsvc.dll"
     {% end %}
   end
 
   def wSManSendShellInput(shell : Win32cr::System::RemoteManagement::WSMAN_SHELL_HANDLE, command : Win32cr::System::RemoteManagement::WSMAN_COMMAND_HANDLE, flags : UInt32, streamId : Win32cr::Foundation::PWSTR, streamData : Win32cr::System::RemoteManagement::WSMAN_DATA*, endOfStream : Win32cr::Foundation::BOOL, async : Win32cr::System::RemoteManagement::WSMAN_SHELL_ASYNC*, sendOperation : Win32cr::System::RemoteManagement::WSMAN_OPERATION_HANDLE*) : Void
     {% if !flag?(:docs) %}
-    C.WSManSendShellInput(shell, command, flags, streamId, streamData, endOfStream, async, sendOperation)
+    Win32cr::LibCBridge.call C.WSManSendShellInput(shell, command, flags, streamId, streamData, endOfStream, async, sendOperation), "wsmsvc.dll"
     {% end %}
   end
 
   def wSManCloseCommand(commandHandle : Win32cr::System::RemoteManagement::WSMAN_COMMAND_HANDLE, flags : UInt32, async : Win32cr::System::RemoteManagement::WSMAN_SHELL_ASYNC*) : Void
     {% if !flag?(:docs) %}
-    C.WSManCloseCommand(commandHandle, flags, async)
+    Win32cr::LibCBridge.call C.WSManCloseCommand(commandHandle, flags, async), "wsmsvc.dll"
     {% end %}
   end
 
   def wSManCloseShell(shellHandle : Win32cr::System::RemoteManagement::WSMAN_SHELL_HANDLE, flags : UInt32, async : Win32cr::System::RemoteManagement::WSMAN_SHELL_ASYNC*) : Void
     {% if !flag?(:docs) %}
-    C.WSManCloseShell(shellHandle, flags, async)
+    Win32cr::LibCBridge.call C.WSManCloseShell(shellHandle, flags, async), "wsmsvc.dll"
     {% end %}
   end
 
   def wSManCreateShellEx(session : Win32cr::System::RemoteManagement::WSMAN_SESSION_HANDLE, flags : UInt32, resourceUri : Win32cr::Foundation::PWSTR, shellId : Win32cr::Foundation::PWSTR, startupInfo : Win32cr::System::RemoteManagement::WSMAN_SHELL_STARTUP_INFO_V11*, options : Win32cr::System::RemoteManagement::WSMAN_OPTION_SET*, createXml : Win32cr::System::RemoteManagement::WSMAN_DATA*, async : Win32cr::System::RemoteManagement::WSMAN_SHELL_ASYNC*, shell : Win32cr::System::RemoteManagement::WSMAN_SHELL_HANDLE*) : Void
     {% if !flag?(:docs) %}
-    C.WSManCreateShellEx(session, flags, resourceUri, shellId, startupInfo, options, createXml, async, shell)
+    Win32cr::LibCBridge.call C.WSManCreateShellEx(session, flags, resourceUri, shellId, startupInfo, options, createXml, async, shell), "wsmsvc.dll"
     {% end %}
   end
 
   def wSManRunShellCommandEx(shell : Win32cr::System::RemoteManagement::WSMAN_SHELL_HANDLE, flags : UInt32, commandId : Win32cr::Foundation::PWSTR, commandLine : Win32cr::Foundation::PWSTR, args : Win32cr::System::RemoteManagement::WSMAN_COMMAND_ARG_SET*, options : Win32cr::System::RemoteManagement::WSMAN_OPTION_SET*, async : Win32cr::System::RemoteManagement::WSMAN_SHELL_ASYNC*, command : Win32cr::System::RemoteManagement::WSMAN_COMMAND_HANDLE*) : Void
     {% if !flag?(:docs) %}
-    C.WSManRunShellCommandEx(shell, flags, commandId, commandLine, args, options, async, command)
+    Win32cr::LibCBridge.call C.WSManRunShellCommandEx(shell, flags, commandId, commandLine, args, options, async, command), "wsmsvc.dll"
     {% end %}
   end
 
   def wSManDisconnectShell(shell : Win32cr::System::RemoteManagement::WSMAN_SHELL_HANDLE, flags : UInt32, disconnectInfo : Win32cr::System::RemoteManagement::WSMAN_SHELL_DISCONNECT_INFO*, async : Win32cr::System::RemoteManagement::WSMAN_SHELL_ASYNC*) : Void
     {% if !flag?(:docs) %}
-    C.WSManDisconnectShell(shell, flags, disconnectInfo, async)
+    Win32cr::LibCBridge.call C.WSManDisconnectShell(shell, flags, disconnectInfo, async), "wsmsvc.dll"
     {% end %}
   end
 
   def wSManReconnectShell(shell : Win32cr::System::RemoteManagement::WSMAN_SHELL_HANDLE, flags : UInt32, async : Win32cr::System::RemoteManagement::WSMAN_SHELL_ASYNC*) : Void
     {% if !flag?(:docs) %}
-    C.WSManReconnectShell(shell, flags, async)
+    Win32cr::LibCBridge.call C.WSManReconnectShell(shell, flags, async), "wsmsvc.dll"
     {% end %}
   end
 
   def wSManReconnectShellCommand(commandHandle : Win32cr::System::RemoteManagement::WSMAN_COMMAND_HANDLE, flags : UInt32, async : Win32cr::System::RemoteManagement::WSMAN_SHELL_ASYNC*) : Void
     {% if !flag?(:docs) %}
-    C.WSManReconnectShellCommand(commandHandle, flags, async)
+    Win32cr::LibCBridge.call C.WSManReconnectShellCommand(commandHandle, flags, async), "wsmsvc.dll"
     {% end %}
   end
 
   def wSManConnectShell(session : Win32cr::System::RemoteManagement::WSMAN_SESSION_HANDLE, flags : UInt32, resourceUri : Win32cr::Foundation::PWSTR, shellID : Win32cr::Foundation::PWSTR, options : Win32cr::System::RemoteManagement::WSMAN_OPTION_SET*, connectXml : Win32cr::System::RemoteManagement::WSMAN_DATA*, async : Win32cr::System::RemoteManagement::WSMAN_SHELL_ASYNC*, shell : Win32cr::System::RemoteManagement::WSMAN_SHELL_HANDLE*) : Void
     {% if !flag?(:docs) %}
-    C.WSManConnectShell(session, flags, resourceUri, shellID, options, connectXml, async, shell)
+    Win32cr::LibCBridge.call C.WSManConnectShell(session, flags, resourceUri, shellID, options, connectXml, async, shell), "wsmsvc.dll"
     {% end %}
   end
 
   def wSManConnectShellCommand(shell : Win32cr::System::RemoteManagement::WSMAN_SHELL_HANDLE, flags : UInt32, commandID : Win32cr::Foundation::PWSTR, options : Win32cr::System::RemoteManagement::WSMAN_OPTION_SET*, connectXml : Win32cr::System::RemoteManagement::WSMAN_DATA*, async : Win32cr::System::RemoteManagement::WSMAN_SHELL_ASYNC*, command : Win32cr::System::RemoteManagement::WSMAN_COMMAND_HANDLE*) : Void
     {% if !flag?(:docs) %}
-    C.WSManConnectShellCommand(shell, flags, commandID, options, connectXml, async, command)
+    Win32cr::LibCBridge.call C.WSManConnectShellCommand(shell, flags, commandID, options, connectXml, async, command), "wsmsvc.dll"
     {% end %}
   end
 
   def wSManPluginReportContext(requestDetails : Win32cr::System::RemoteManagement::WSMAN_PLUGIN_REQUEST*, flags : UInt32, context : Void*) : UInt32
     {% if !flag?(:docs) %}
-    C.WSManPluginReportContext(requestDetails, flags, context)
+    Win32cr::LibCBridge.call C.WSManPluginReportContext(requestDetails, flags, context), "wsmsvc.dll"
     {% end %}
   end
 
   def wSManPluginReceiveResult(requestDetails : Win32cr::System::RemoteManagement::WSMAN_PLUGIN_REQUEST*, flags : UInt32, stream : Win32cr::Foundation::PWSTR, streamResult : Win32cr::System::RemoteManagement::WSMAN_DATA*, commandState : Win32cr::Foundation::PWSTR, exitCode : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.WSManPluginReceiveResult(requestDetails, flags, stream, streamResult, commandState, exitCode)
+    Win32cr::LibCBridge.call C.WSManPluginReceiveResult(requestDetails, flags, stream, streamResult, commandState, exitCode), "wsmsvc.dll"
     {% end %}
   end
 
   def wSManPluginOperationComplete(requestDetails : Win32cr::System::RemoteManagement::WSMAN_PLUGIN_REQUEST*, flags : UInt32, errorCode : UInt32, extendedInformation : Win32cr::Foundation::PWSTR) : UInt32
     {% if !flag?(:docs) %}
-    C.WSManPluginOperationComplete(requestDetails, flags, errorCode, extendedInformation)
+    Win32cr::LibCBridge.call C.WSManPluginOperationComplete(requestDetails, flags, errorCode, extendedInformation), "wsmsvc.dll"
     {% end %}
   end
 
   def wSManPluginGetOperationParameters(requestDetails : Win32cr::System::RemoteManagement::WSMAN_PLUGIN_REQUEST*, flags : UInt32, data : Win32cr::System::RemoteManagement::WSMAN_DATA*) : UInt32
     {% if !flag?(:docs) %}
-    C.WSManPluginGetOperationParameters(requestDetails, flags, data)
+    Win32cr::LibCBridge.call C.WSManPluginGetOperationParameters(requestDetails, flags, data), "wsmsvc.dll"
     {% end %}
   end
 
   def wSManPluginGetConfiguration(pluginContext : Void*, flags : UInt32, data : Win32cr::System::RemoteManagement::WSMAN_DATA*) : UInt32
     {% if !flag?(:docs) %}
-    C.WSManPluginGetConfiguration(pluginContext, flags, data)
+    Win32cr::LibCBridge.call C.WSManPluginGetConfiguration(pluginContext, flags, data), "wsmsvc.dll"
     {% end %}
   end
 
   def wSManPluginReportCompletion(pluginContext : Void*, flags : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.WSManPluginReportCompletion(pluginContext, flags)
+    Win32cr::LibCBridge.call C.WSManPluginReportCompletion(pluginContext, flags), "wsmsvc.dll"
     {% end %}
   end
 
   def wSManPluginFreeRequestDetails(requestDetails : Win32cr::System::RemoteManagement::WSMAN_PLUGIN_REQUEST*) : UInt32
     {% if !flag?(:docs) %}
-    C.WSManPluginFreeRequestDetails(requestDetails)
+    Win32cr::LibCBridge.call C.WSManPluginFreeRequestDetails(requestDetails), "wsmsvc.dll"
     {% end %}
   end
 
   def wSManPluginAuthzUserComplete(senderDetails : Win32cr::System::RemoteManagement::WSMAN_SENDER_DETAILS*, flags : UInt32, userAuthorizationContext : Void*, impersonationToken : Win32cr::Foundation::HANDLE, userIsAdministrator : Win32cr::Foundation::BOOL, errorCode : UInt32, extendedErrorInformation : Win32cr::Foundation::PWSTR) : UInt32
     {% if !flag?(:docs) %}
-    C.WSManPluginAuthzUserComplete(senderDetails, flags, userAuthorizationContext, impersonationToken, userIsAdministrator, errorCode, extendedErrorInformation)
+    Win32cr::LibCBridge.call C.WSManPluginAuthzUserComplete(senderDetails, flags, userAuthorizationContext, impersonationToken, userIsAdministrator, errorCode, extendedErrorInformation), "wsmsvc.dll"
     {% end %}
   end
 
   def wSManPluginAuthzOperationComplete(senderDetails : Win32cr::System::RemoteManagement::WSMAN_SENDER_DETAILS*, flags : UInt32, userAuthorizationContext : Void*, errorCode : UInt32, extendedErrorInformation : Win32cr::Foundation::PWSTR) : UInt32
     {% if !flag?(:docs) %}
-    C.WSManPluginAuthzOperationComplete(senderDetails, flags, userAuthorizationContext, errorCode, extendedErrorInformation)
+    Win32cr::LibCBridge.call C.WSManPluginAuthzOperationComplete(senderDetails, flags, userAuthorizationContext, errorCode, extendedErrorInformation), "wsmsvc.dll"
     {% end %}
   end
 
   def wSManPluginAuthzQueryQuotaComplete(senderDetails : Win32cr::System::RemoteManagement::WSMAN_SENDER_DETAILS*, flags : UInt32, quota : Win32cr::System::RemoteManagement::WSMAN_AUTHZ_QUOTA*, errorCode : UInt32, extendedErrorInformation : Win32cr::Foundation::PWSTR) : UInt32
     {% if !flag?(:docs) %}
-    C.WSManPluginAuthzQueryQuotaComplete(senderDetails, flags, quota, errorCode, extendedErrorInformation)
+    Win32cr::LibCBridge.call C.WSManPluginAuthzQueryQuotaComplete(senderDetails, flags, quota, errorCode, extendedErrorInformation), "wsmsvc.dll"
     {% end %}
   end
 

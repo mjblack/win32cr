@@ -2,6 +2,7 @@ require "./../foundation.cr"
 require "./../system/com.cr"
 require "./../graphics/gdi.cr"
 require "./../system/variant.cr"
+require "./../libc_bridge.cr"
 
 module Win32cr::Media::WindowsMediaFormat
   extend self
@@ -7920,67 +7921,67 @@ module Win32cr::Media::WindowsMediaFormat
 
   def wMIsContentProtected(pwszFileName : Win32cr::Foundation::PWSTR, pfIsProtected : Win32cr::Foundation::BOOL*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WMIsContentProtected(pwszFileName, pfIsProtected)
+    Win32cr::LibCBridge.call C.WMIsContentProtected(pwszFileName, pfIsProtected), "wmvcore.dll"
     {% end %}
   end
 
   def wMCreateWriter(pUnkCert : Void*, ppWriter : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WMCreateWriter(pUnkCert, ppWriter)
+    Win32cr::LibCBridge.call C.WMCreateWriter(pUnkCert, ppWriter), "wmvcore.dll"
     {% end %}
   end
 
   def wMCreateReader(pUnkCert : Void*, dwRights : UInt32, ppReader : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WMCreateReader(pUnkCert, dwRights, ppReader)
+    Win32cr::LibCBridge.call C.WMCreateReader(pUnkCert, dwRights, ppReader), "wmvcore.dll"
     {% end %}
   end
 
   def wMCreateSyncReader(pUnkCert : Void*, dwRights : UInt32, ppSyncReader : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WMCreateSyncReader(pUnkCert, dwRights, ppSyncReader)
+    Win32cr::LibCBridge.call C.WMCreateSyncReader(pUnkCert, dwRights, ppSyncReader), "wmvcore.dll"
     {% end %}
   end
 
   def wMCreateEditor(ppEditor : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WMCreateEditor(ppEditor)
+    Win32cr::LibCBridge.call C.WMCreateEditor(ppEditor), "wmvcore.dll"
     {% end %}
   end
 
   def wMCreateIndexer(ppIndexer : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WMCreateIndexer(ppIndexer)
+    Win32cr::LibCBridge.call C.WMCreateIndexer(ppIndexer), "wmvcore.dll"
     {% end %}
   end
 
   def wMCreateBackupRestorer(pCallback : Void*, ppBackup : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WMCreateBackupRestorer(pCallback, ppBackup)
+    Win32cr::LibCBridge.call C.WMCreateBackupRestorer(pCallback, ppBackup), "wmvcore.dll"
     {% end %}
   end
 
   def wMCreateProfileManager(ppProfileManager : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WMCreateProfileManager(ppProfileManager)
+    Win32cr::LibCBridge.call C.WMCreateProfileManager(ppProfileManager), "wmvcore.dll"
     {% end %}
   end
 
   def wMCreateWriterFileSink(ppSink : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WMCreateWriterFileSink(ppSink)
+    Win32cr::LibCBridge.call C.WMCreateWriterFileSink(ppSink), "wmvcore.dll"
     {% end %}
   end
 
   def wMCreateWriterNetworkSink(ppSink : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WMCreateWriterNetworkSink(ppSink)
+    Win32cr::LibCBridge.call C.WMCreateWriterNetworkSink(ppSink), "wmvcore.dll"
     {% end %}
   end
 
   def wMCreateWriterPushSink(ppSink : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WMCreateWriterPushSink(ppSink)
+    Win32cr::LibCBridge.call C.WMCreateWriterPushSink(ppSink), "wmvcore.dll"
     {% end %}
   end
 

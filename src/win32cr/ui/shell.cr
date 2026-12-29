@@ -32325,33 +32325,34 @@ module Win32cr::UI::Shell
 
   end
 
+  # Loaded from `shell32.dll` at runtime: there is no import library for it.
   def fileIconInit(fRestoreCache : Win32cr::Foundation::BOOL) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.FileIconInit(fRestoreCache)
+    Win32cr::LibCBridge.call C.FileIconInit(fRestoreCache), "shell32.dll", "#660", link: false
     {% end %}
   end
 
   def loadUserProfileA(hToken : Win32cr::Foundation::HANDLE, lpProfileInfo : Win32cr::UI::Shell::PROFILEINFOA*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.LoadUserProfileA(hToken, lpProfileInfo)
+    Win32cr::LibCBridge.call C.LoadUserProfileA(hToken, lpProfileInfo), "userenv.dll"
     {% end %}
   end
 
   def loadUserProfileW(hToken : Win32cr::Foundation::HANDLE, lpProfileInfo : Win32cr::UI::Shell::PROFILEINFOW*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.LoadUserProfileW(hToken, lpProfileInfo)
+    Win32cr::LibCBridge.call C.LoadUserProfileW(hToken, lpProfileInfo), "userenv.dll"
     {% end %}
   end
 
   def unloadUserProfile(hToken : Win32cr::Foundation::HANDLE, hProfile : Win32cr::Foundation::HANDLE) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.UnloadUserProfile(hToken, hProfile)
+    Win32cr::LibCBridge.call C.UnloadUserProfile(hToken, hProfile), "userenv.dll"
     {% end %}
   end
 
   def getProfilesDirectoryA(lpProfileDir : Win32cr::Foundation::PSTR, lpcchSize : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetProfilesDirectoryA(lpProfileDir, lpcchSize)
+    Win32cr::LibCBridge.call C.GetProfilesDirectoryA(lpProfileDir, lpcchSize), "userenv.dll"
     {% end %}
   end
 
@@ -32364,613 +32365,613 @@ module Win32cr::UI::Shell
 
   def getProfileType(dwFlags : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetProfileType(dwFlags)
+    Win32cr::LibCBridge.call C.GetProfileType(dwFlags), "userenv.dll"
     {% end %}
   end
 
   def deleteProfileA(lpSidString : Win32cr::Foundation::PSTR, lpProfilePath : Win32cr::Foundation::PSTR, lpComputerName : Win32cr::Foundation::PSTR) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.DeleteProfileA(lpSidString, lpProfilePath, lpComputerName)
+    Win32cr::LibCBridge.call C.DeleteProfileA(lpSidString, lpProfilePath, lpComputerName), "userenv.dll"
     {% end %}
   end
 
   def deleteProfileW(lpSidString : Win32cr::Foundation::PWSTR, lpProfilePath : Win32cr::Foundation::PWSTR, lpComputerName : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.DeleteProfileW(lpSidString, lpProfilePath, lpComputerName)
+    Win32cr::LibCBridge.call C.DeleteProfileW(lpSidString, lpProfilePath, lpComputerName), "userenv.dll"
     {% end %}
   end
 
   def createProfile(pszUserSid : Win32cr::Foundation::PWSTR, pszUserName : Win32cr::Foundation::PWSTR, pszProfilePath : Win32cr::Foundation::PWSTR, cchProfilePath : UInt32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.CreateProfile(pszUserSid, pszUserName, pszProfilePath, cchProfilePath)
+    Win32cr::LibCBridge.call C.CreateProfile(pszUserSid, pszUserName, pszProfilePath, cchProfilePath), "userenv.dll"
     {% end %}
   end
 
   def getDefaultUserProfileDirectoryA(lpProfileDir : Win32cr::Foundation::PSTR, lpcchSize : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetDefaultUserProfileDirectoryA(lpProfileDir, lpcchSize)
+    Win32cr::LibCBridge.call C.GetDefaultUserProfileDirectoryA(lpProfileDir, lpcchSize), "userenv.dll"
     {% end %}
   end
 
   def getDefaultUserProfileDirectoryW(lpProfileDir : Win32cr::Foundation::PWSTR, lpcchSize : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetDefaultUserProfileDirectoryW(lpProfileDir, lpcchSize)
+    Win32cr::LibCBridge.call C.GetDefaultUserProfileDirectoryW(lpProfileDir, lpcchSize), "userenv.dll"
     {% end %}
   end
 
   def getAllUsersProfileDirectoryA(lpProfileDir : Win32cr::Foundation::PSTR, lpcchSize : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetAllUsersProfileDirectoryA(lpProfileDir, lpcchSize)
+    Win32cr::LibCBridge.call C.GetAllUsersProfileDirectoryA(lpProfileDir, lpcchSize), "userenv.dll"
     {% end %}
   end
 
   def getAllUsersProfileDirectoryW(lpProfileDir : Win32cr::Foundation::PWSTR, lpcchSize : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetAllUsersProfileDirectoryW(lpProfileDir, lpcchSize)
+    Win32cr::LibCBridge.call C.GetAllUsersProfileDirectoryW(lpProfileDir, lpcchSize), "userenv.dll"
     {% end %}
   end
 
   def getUserProfileDirectoryA(hToken : Win32cr::Foundation::HANDLE, lpProfileDir : Win32cr::Foundation::PSTR, lpcchSize : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetUserProfileDirectoryA(hToken, lpProfileDir, lpcchSize)
+    Win32cr::LibCBridge.call C.GetUserProfileDirectoryA(hToken, lpProfileDir, lpcchSize), "userenv.dll"
     {% end %}
   end
 
   def getUserProfileDirectoryW(hToken : Win32cr::Foundation::HANDLE, lpProfileDir : Win32cr::Foundation::PWSTR, lpcchSize : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetUserProfileDirectoryW(hToken, lpProfileDir, lpcchSize)
+    Win32cr::LibCBridge.call C.GetUserProfileDirectoryW(hToken, lpProfileDir, lpcchSize), "userenv.dll"
     {% end %}
   end
 
   def initPropVariantFromStrRet(pstrret : Win32cr::UI::Shell::Common::STRRET*, pidl : Win32cr::UI::Shell::Common::ITEMIDLIST*, ppropvar : Win32cr::System::Com::StructuredStorage::PROPVARIANT*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.InitPropVariantFromStrRet(pstrret, pidl, ppropvar)
+    Win32cr::LibCBridge.call C.InitPropVariantFromStrRet(pstrret, pidl, ppropvar), "propsys.dll"
     {% end %}
   end
 
   def propVariantToStrRet(propvar : Win32cr::System::Com::StructuredStorage::PROPVARIANT*, pstrret : Win32cr::UI::Shell::Common::STRRET*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.PropVariantToStrRet(propvar, pstrret)
+    Win32cr::LibCBridge.call C.PropVariantToStrRet(propvar, pstrret), "propsys.dll"
     {% end %}
   end
 
   def initVariantFromStrRet(pstrret : Win32cr::UI::Shell::Common::STRRET*, pidl : Win32cr::UI::Shell::Common::ITEMIDLIST*, pvar : Win32cr::System::Variant::VARIANT*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.InitVariantFromStrRet(pstrret, pidl, pvar)
+    Win32cr::LibCBridge.call C.InitVariantFromStrRet(pstrret, pidl, pvar), "propsys.dll"
     {% end %}
   end
 
   def variantToStrRet(varIn : Win32cr::System::Variant::VARIANT*, pstrret : Win32cr::UI::Shell::Common::STRRET*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.VariantToStrRet(varIn, pstrret)
+    Win32cr::LibCBridge.call C.VariantToStrRet(varIn, pstrret), "propsys.dll"
     {% end %}
   end
 
   def setWindowSubclass(hWnd : Win32cr::Foundation::HWND, pfnSubclass : Win32cr::UI::Shell::SUBCLASSPROC, uIdSubclass : LibC::UIntPtrT, dwRefData : LibC::UIntPtrT) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetWindowSubclass(hWnd, pfnSubclass, uIdSubclass, dwRefData)
+    Win32cr::LibCBridge.call C.SetWindowSubclass(hWnd, pfnSubclass, uIdSubclass, dwRefData), "comctl32.dll"
     {% end %}
   end
 
   def getWindowSubclass(hWnd : Win32cr::Foundation::HWND, pfnSubclass : Win32cr::UI::Shell::SUBCLASSPROC, uIdSubclass : LibC::UIntPtrT, pdwRefData : LibC::UIntPtrT*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetWindowSubclass(hWnd, pfnSubclass, uIdSubclass, pdwRefData)
+    Win32cr::LibCBridge.call C.GetWindowSubclass(hWnd, pfnSubclass, uIdSubclass, pdwRefData), "comctl32.dll"
     {% end %}
   end
 
   def removeWindowSubclass(hWnd : Win32cr::Foundation::HWND, pfnSubclass : Win32cr::UI::Shell::SUBCLASSPROC, uIdSubclass : LibC::UIntPtrT) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.RemoveWindowSubclass(hWnd, pfnSubclass, uIdSubclass)
+    Win32cr::LibCBridge.call C.RemoveWindowSubclass(hWnd, pfnSubclass, uIdSubclass), "comctl32.dll"
     {% end %}
   end
 
   def defSubclassProc(hWnd : Win32cr::Foundation::HWND, uMsg : UInt32, wParam : Win32cr::Foundation::WPARAM, lParam : Win32cr::Foundation::LPARAM) : Win32cr::Foundation::LRESULT
     {% if !flag?(:docs) %}
-    C.DefSubclassProc(hWnd, uMsg, wParam, lParam)
+    Win32cr::LibCBridge.call C.DefSubclassProc(hWnd, uMsg, wParam, lParam), "comctl32.dll"
     {% end %}
   end
 
   def setWindowContextHelpId(param0 : Win32cr::Foundation::HWND, param1 : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetWindowContextHelpId(param0, param1)
+    Win32cr::LibCBridge.call C.SetWindowContextHelpId(param0, param1), "user32.dll"
     {% end %}
   end
 
   def getWindowContextHelpId(param0 : Win32cr::Foundation::HWND) : UInt32
     {% if !flag?(:docs) %}
-    C.GetWindowContextHelpId(param0)
+    Win32cr::LibCBridge.call C.GetWindowContextHelpId(param0), "user32.dll"
     {% end %}
   end
 
   def setMenuContextHelpId(param0 : Win32cr::UI::WindowsAndMessaging::HMENU, param1 : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetMenuContextHelpId(param0, param1)
+    Win32cr::LibCBridge.call C.SetMenuContextHelpId(param0, param1), "user32.dll"
     {% end %}
   end
 
   def getMenuContextHelpId(param0 : Win32cr::UI::WindowsAndMessaging::HMENU) : UInt32
     {% if !flag?(:docs) %}
-    C.GetMenuContextHelpId(param0)
+    Win32cr::LibCBridge.call C.GetMenuContextHelpId(param0), "user32.dll"
     {% end %}
   end
 
   def winHelpA(hWndMain : Win32cr::Foundation::HWND, lpszHelp : Win32cr::Foundation::PSTR, uCommand : UInt32, dwData : LibC::UIntPtrT) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.WinHelpA(hWndMain, lpszHelp, uCommand, dwData)
+    Win32cr::LibCBridge.call C.WinHelpA(hWndMain, lpszHelp, uCommand, dwData), "user32.dll"
     {% end %}
   end
 
   def winHelpW(hWndMain : Win32cr::Foundation::HWND, lpszHelp : Win32cr::Foundation::PWSTR, uCommand : UInt32, dwData : LibC::UIntPtrT) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.WinHelpW(hWndMain, lpszHelp, uCommand, dwData)
+    Win32cr::LibCBridge.call C.WinHelpW(hWndMain, lpszHelp, uCommand, dwData), "user32.dll"
     {% end %}
   end
 
   def sHSimpleIDListFromPath(pszPath : Win32cr::Foundation::PWSTR) : Win32cr::UI::Shell::Common::ITEMIDLIST*
     {% if !flag?(:docs) %}
-    C.SHSimpleIDListFromPath(pszPath)
+    Win32cr::LibCBridge.call C.SHSimpleIDListFromPath(pszPath), "shell32.dll"
     {% end %}
   end
 
   def sHCreateItemFromIDList(pidl : Win32cr::UI::Shell::Common::ITEMIDLIST*, riid : LibC::GUID*, ppv : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.SHCreateItemFromIDList(pidl, riid, ppv)
+    Win32cr::LibCBridge.call C.SHCreateItemFromIDList(pidl, riid, ppv), "shell32.dll"
     {% end %}
   end
 
   def sHCreateItemFromParsingName(pszPath : Win32cr::Foundation::PWSTR, pbc : Void*, riid : LibC::GUID*, ppv : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.SHCreateItemFromParsingName(pszPath, pbc, riid, ppv)
+    Win32cr::LibCBridge.call C.SHCreateItemFromParsingName(pszPath, pbc, riid, ppv), "shell32.dll"
     {% end %}
   end
 
   def sHCreateItemWithParent(pidlParent : Win32cr::UI::Shell::Common::ITEMIDLIST*, psfParent : Void*, pidl : Win32cr::UI::Shell::Common::ITEMIDLIST*, riid : LibC::GUID*, ppvItem : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.SHCreateItemWithParent(pidlParent, psfParent, pidl, riid, ppvItem)
+    Win32cr::LibCBridge.call C.SHCreateItemWithParent(pidlParent, psfParent, pidl, riid, ppvItem), "shell32.dll"
     {% end %}
   end
 
   def sHCreateItemFromRelativeName(psiParent : Void*, pszName : Win32cr::Foundation::PWSTR, pbc : Void*, riid : LibC::GUID*, ppv : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.SHCreateItemFromRelativeName(psiParent, pszName, pbc, riid, ppv)
+    Win32cr::LibCBridge.call C.SHCreateItemFromRelativeName(psiParent, pszName, pbc, riid, ppv), "shell32.dll"
     {% end %}
   end
 
   def sHCreateItemInKnownFolder(kfid : LibC::GUID*, dwKFFlags : Win32cr::UI::Shell::KNOWN_FOLDER_FLAG, pszItem : Win32cr::Foundation::PWSTR, riid : LibC::GUID*, ppv : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.SHCreateItemInKnownFolder(kfid, dwKFFlags, pszItem, riid, ppv)
+    Win32cr::LibCBridge.call C.SHCreateItemInKnownFolder(kfid, dwKFFlags, pszItem, riid, ppv), "shell32.dll"
     {% end %}
   end
 
   def sHGetIDListFromObject(punk : Void*, ppidl : Win32cr::UI::Shell::Common::ITEMIDLIST**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.SHGetIDListFromObject(punk, ppidl)
+    Win32cr::LibCBridge.call C.SHGetIDListFromObject(punk, ppidl), "shell32.dll"
     {% end %}
   end
 
   def sHGetItemFromObject(punk : Void*, riid : LibC::GUID*, ppv : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.SHGetItemFromObject(punk, riid, ppv)
+    Win32cr::LibCBridge.call C.SHGetItemFromObject(punk, riid, ppv), "shell32.dll"
     {% end %}
   end
 
   def sHGetNameFromIDList(pidl : Win32cr::UI::Shell::Common::ITEMIDLIST*, sigdnName : Win32cr::UI::Shell::SIGDN, ppszName : Win32cr::Foundation::PWSTR*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.SHGetNameFromIDList(pidl, sigdnName, ppszName)
+    Win32cr::LibCBridge.call C.SHGetNameFromIDList(pidl, sigdnName, ppszName), "shell32.dll"
     {% end %}
   end
 
   def sHGetItemFromDataObject(pdtobj : Void*, dwFlags : Win32cr::UI::Shell::DATAOBJ_GET_ITEM_FLAGS, riid : LibC::GUID*, ppv : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.SHGetItemFromDataObject(pdtobj, dwFlags, riid, ppv)
+    Win32cr::LibCBridge.call C.SHGetItemFromDataObject(pdtobj, dwFlags, riid, ppv), "shell32.dll"
     {% end %}
   end
 
   def sHCreateShellItemArray(pidlParent : Win32cr::UI::Shell::Common::ITEMIDLIST*, psf : Void*, cidl : UInt32, ppidl : Win32cr::UI::Shell::Common::ITEMIDLIST**, ppsiItemArray : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.SHCreateShellItemArray(pidlParent, psf, cidl, ppidl, ppsiItemArray)
+    Win32cr::LibCBridge.call C.SHCreateShellItemArray(pidlParent, psf, cidl, ppidl, ppsiItemArray), "shell32.dll"
     {% end %}
   end
 
   def sHCreateShellItemArrayFromDataObject(pdo : Void*, riid : LibC::GUID*, ppv : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.SHCreateShellItemArrayFromDataObject(pdo, riid, ppv)
+    Win32cr::LibCBridge.call C.SHCreateShellItemArrayFromDataObject(pdo, riid, ppv), "shell32.dll"
     {% end %}
   end
 
   def sHCreateShellItemArrayFromIDLists(cidl : UInt32, rgpidl : Win32cr::UI::Shell::Common::ITEMIDLIST**, ppsiItemArray : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.SHCreateShellItemArrayFromIDLists(cidl, rgpidl, ppsiItemArray)
+    Win32cr::LibCBridge.call C.SHCreateShellItemArrayFromIDLists(cidl, rgpidl, ppsiItemArray), "shell32.dll"
     {% end %}
   end
 
   def sHCreateShellItemArrayFromShellItem(psi : Void*, riid : LibC::GUID*, ppv : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.SHCreateShellItemArrayFromShellItem(psi, riid, ppv)
+    Win32cr::LibCBridge.call C.SHCreateShellItemArrayFromShellItem(psi, riid, ppv), "shell32.dll"
     {% end %}
   end
 
   def sHCreateAssociationRegistration(riid : LibC::GUID*, ppv : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.SHCreateAssociationRegistration(riid, ppv)
+    Win32cr::LibCBridge.call C.SHCreateAssociationRegistration(riid, ppv), "shell32.dll"
     {% end %}
   end
 
   def sHCreateDefaultExtractIcon(riid : LibC::GUID*, ppv : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.SHCreateDefaultExtractIcon(riid, ppv)
+    Win32cr::LibCBridge.call C.SHCreateDefaultExtractIcon(riid, ppv), "shell32.dll"
     {% end %}
   end
 
   def setCurrentProcessExplicitAppUserModelID(app_id : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.SetCurrentProcessExplicitAppUserModelID(app_id)
+    Win32cr::LibCBridge.call C.SetCurrentProcessExplicitAppUserModelID(app_id), "shell32.dll"
     {% end %}
   end
 
   def getCurrentProcessExplicitAppUserModelID(app_id : Win32cr::Foundation::PWSTR*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.GetCurrentProcessExplicitAppUserModelID(app_id)
+    Win32cr::LibCBridge.call C.GetCurrentProcessExplicitAppUserModelID(app_id), "shell32.dll"
     {% end %}
   end
 
   def sHGetTemporaryPropertyForItem(psi : Void*, propkey : Win32cr::Foundation::PROPERTYKEY*, ppropvar : Win32cr::System::Com::StructuredStorage::PROPVARIANT*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.SHGetTemporaryPropertyForItem(psi, propkey, ppropvar)
+    Win32cr::LibCBridge.call C.SHGetTemporaryPropertyForItem(psi, propkey, ppropvar), "shell32.dll"
     {% end %}
   end
 
   def sHSetTemporaryPropertyForItem(psi : Void*, propkey : Win32cr::Foundation::PROPERTYKEY*, propvar : Win32cr::System::Com::StructuredStorage::PROPVARIANT*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.SHSetTemporaryPropertyForItem(psi, propkey, propvar)
+    Win32cr::LibCBridge.call C.SHSetTemporaryPropertyForItem(psi, propkey, propvar), "shell32.dll"
     {% end %}
   end
 
   def sHShowManageLibraryUI(psiLibrary : Void*, hwndOwner : Win32cr::Foundation::HWND, pszTitle : Win32cr::Foundation::PWSTR, pszInstruction : Win32cr::Foundation::PWSTR, lmdOptions : Win32cr::UI::Shell::LIBRARYMANAGEDIALOGOPTIONS) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.SHShowManageLibraryUI(psiLibrary, hwndOwner, pszTitle, pszInstruction, lmdOptions)
+    Win32cr::LibCBridge.call C.SHShowManageLibraryUI(psiLibrary, hwndOwner, pszTitle, pszInstruction, lmdOptions), "shell32.dll"
     {% end %}
   end
 
   def sHResolveLibrary(psiLibrary : Void*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.SHResolveLibrary(psiLibrary)
+    Win32cr::LibCBridge.call C.SHResolveLibrary(psiLibrary), "shell32.dll"
     {% end %}
   end
 
   def sHAssocEnumHandlers(pszExtra : Win32cr::Foundation::PWSTR, afFilter : Win32cr::UI::Shell::ASSOC_FILTER, ppEnumHandler : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.SHAssocEnumHandlers(pszExtra, afFilter, ppEnumHandler)
+    Win32cr::LibCBridge.call C.SHAssocEnumHandlers(pszExtra, afFilter, ppEnumHandler), "shell32.dll"
     {% end %}
   end
 
   def sHAssocEnumHandlersForProtocolByApplication(protocol : Win32cr::Foundation::PWSTR, riid : LibC::GUID*, enumHandlers : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.SHAssocEnumHandlersForProtocolByApplication(protocol, riid, enumHandlers)
+    Win32cr::LibCBridge.call C.SHAssocEnumHandlersForProtocolByApplication(protocol, riid, enumHandlers), "shell32.dll"
     {% end %}
   end
 
   def hMONITORUserSize(param0 : UInt32*, param1 : UInt32, param2 : Win32cr::Graphics::Gdi::HMONITOR*) : UInt32
     {% if !flag?(:docs) %}
-    C.HMONITOR_UserSize(param0, param1, param2)
+    Win32cr::LibCBridge.call C.HMONITOR_UserSize(param0, param1, param2), "ole32.dll"
     {% end %}
   end
 
   def hMONITORUserMarshal(param0 : UInt32*, param1 : UInt8*, param2 : Win32cr::Graphics::Gdi::HMONITOR*) : UInt8*
     {% if !flag?(:docs) %}
-    C.HMONITOR_UserMarshal(param0, param1, param2)
+    Win32cr::LibCBridge.call C.HMONITOR_UserMarshal(param0, param1, param2), "ole32.dll"
     {% end %}
   end
 
   def hMONITORUserUnmarshal(param0 : UInt32*, param1 : UInt8*, param2 : Win32cr::Graphics::Gdi::HMONITOR*) : UInt8*
     {% if !flag?(:docs) %}
-    C.HMONITOR_UserUnmarshal(param0, param1, param2)
+    Win32cr::LibCBridge.call C.HMONITOR_UserUnmarshal(param0, param1, param2), "ole32.dll"
     {% end %}
   end
 
   def hMONITORUserFree(param0 : UInt32*, param1 : Win32cr::Graphics::Gdi::HMONITOR*) : Void
     {% if !flag?(:docs) %}
-    C.HMONITOR_UserFree(param0, param1)
+    Win32cr::LibCBridge.call C.HMONITOR_UserFree(param0, param1), "ole32.dll"
     {% end %}
   end
 
   def hMONITORUserSize64(param0 : UInt32*, param1 : UInt32, param2 : Win32cr::Graphics::Gdi::HMONITOR*) : UInt32
     {% if !flag?(:docs) %}
-    C.HMONITOR_UserSize64(param0, param1, param2)
+    Win32cr::LibCBridge.call C.HMONITOR_UserSize64(param0, param1, param2), "ole32.dll"
     {% end %}
   end
 
   def hMONITORUserMarshal64(param0 : UInt32*, param1 : UInt8*, param2 : Win32cr::Graphics::Gdi::HMONITOR*) : UInt8*
     {% if !flag?(:docs) %}
-    C.HMONITOR_UserMarshal64(param0, param1, param2)
+    Win32cr::LibCBridge.call C.HMONITOR_UserMarshal64(param0, param1, param2), "ole32.dll"
     {% end %}
   end
 
   def hMONITORUserUnmarshal64(param0 : UInt32*, param1 : UInt8*, param2 : Win32cr::Graphics::Gdi::HMONITOR*) : UInt8*
     {% if !flag?(:docs) %}
-    C.HMONITOR_UserUnmarshal64(param0, param1, param2)
+    Win32cr::LibCBridge.call C.HMONITOR_UserUnmarshal64(param0, param1, param2), "ole32.dll"
     {% end %}
   end
 
   def hMONITORUserFree64(param0 : UInt32*, param1 : Win32cr::Graphics::Gdi::HMONITOR*) : Void
     {% if !flag?(:docs) %}
-    C.HMONITOR_UserFree64(param0, param1)
+    Win32cr::LibCBridge.call C.HMONITOR_UserFree64(param0, param1), "ole32.dll"
     {% end %}
   end
 
   def sHCreateDefaultPropertiesOp(psi : Void*, ppFileOp : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.SHCreateDefaultPropertiesOp(psi, ppFileOp)
+    Win32cr::LibCBridge.call C.SHCreateDefaultPropertiesOp(psi, ppFileOp), "shell32.dll"
     {% end %}
   end
 
   def sHSetDefaultProperties(hwnd : Win32cr::Foundation::HWND, psi : Void*, dwFileOpFlags : UInt32, pfops : Void*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.SHSetDefaultProperties(hwnd, psi, dwFileOpFlags, pfops)
+    Win32cr::LibCBridge.call C.SHSetDefaultProperties(hwnd, psi, dwFileOpFlags, pfops), "shell32.dll"
     {% end %}
   end
 
   def sHGetMalloc(ppMalloc : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.SHGetMalloc(ppMalloc)
+    Win32cr::LibCBridge.call C.SHGetMalloc(ppMalloc), "shell32.dll"
     {% end %}
   end
 
   def sHAlloc(cb : LibC::UIntPtrT) : Void*
     {% if !flag?(:docs) %}
-    C.SHAlloc(cb)
+    Win32cr::LibCBridge.call C.SHAlloc(cb), "shell32.dll"
     {% end %}
   end
 
   def sHFree(pv : Void*) : Void
     {% if !flag?(:docs) %}
-    C.SHFree(pv)
+    Win32cr::LibCBridge.call C.SHFree(pv), "shell32.dll"
     {% end %}
   end
 
   def sHGetIconOverlayIndexA(pszIconPath : Win32cr::Foundation::PSTR, iIconIndex : Int32) : Int32
     {% if !flag?(:docs) %}
-    C.SHGetIconOverlayIndexA(pszIconPath, iIconIndex)
+    Win32cr::LibCBridge.call C.SHGetIconOverlayIndexA(pszIconPath, iIconIndex), "shell32.dll"
     {% end %}
   end
 
   def sHGetIconOverlayIndexW(pszIconPath : Win32cr::Foundation::PWSTR, iIconIndex : Int32) : Int32
     {% if !flag?(:docs) %}
-    C.SHGetIconOverlayIndexW(pszIconPath, iIconIndex)
+    Win32cr::LibCBridge.call C.SHGetIconOverlayIndexW(pszIconPath, iIconIndex), "shell32.dll"
     {% end %}
   end
 
   def iLClone(pidl : Win32cr::UI::Shell::Common::ITEMIDLIST*) : Win32cr::UI::Shell::Common::ITEMIDLIST*
     {% if !flag?(:docs) %}
-    C.ILClone(pidl)
+    Win32cr::LibCBridge.call C.ILClone(pidl), "shell32.dll"
     {% end %}
   end
 
   def iLCloneFirst(pidl : Win32cr::UI::Shell::Common::ITEMIDLIST*) : Win32cr::UI::Shell::Common::ITEMIDLIST*
     {% if !flag?(:docs) %}
-    C.ILCloneFirst(pidl)
+    Win32cr::LibCBridge.call C.ILCloneFirst(pidl), "shell32.dll"
     {% end %}
   end
 
   def iLCombine(pidl1 : Win32cr::UI::Shell::Common::ITEMIDLIST*, pidl2 : Win32cr::UI::Shell::Common::ITEMIDLIST*) : Win32cr::UI::Shell::Common::ITEMIDLIST*
     {% if !flag?(:docs) %}
-    C.ILCombine(pidl1, pidl2)
+    Win32cr::LibCBridge.call C.ILCombine(pidl1, pidl2), "shell32.dll"
     {% end %}
   end
 
   def iLFree(pidl : Win32cr::UI::Shell::Common::ITEMIDLIST*) : Void
     {% if !flag?(:docs) %}
-    C.ILFree(pidl)
+    Win32cr::LibCBridge.call C.ILFree(pidl), "shell32.dll"
     {% end %}
   end
 
   def iLGetNext(pidl : Win32cr::UI::Shell::Common::ITEMIDLIST*) : Win32cr::UI::Shell::Common::ITEMIDLIST*
     {% if !flag?(:docs) %}
-    C.ILGetNext(pidl)
+    Win32cr::LibCBridge.call C.ILGetNext(pidl), "shell32.dll"
     {% end %}
   end
 
   def iLGetSize(pidl : Win32cr::UI::Shell::Common::ITEMIDLIST*) : UInt32
     {% if !flag?(:docs) %}
-    C.ILGetSize(pidl)
+    Win32cr::LibCBridge.call C.ILGetSize(pidl), "shell32.dll"
     {% end %}
   end
 
   def iLFindChild(pidlParent : Win32cr::UI::Shell::Common::ITEMIDLIST*, pidlChild : Win32cr::UI::Shell::Common::ITEMIDLIST*) : Win32cr::UI::Shell::Common::ITEMIDLIST*
     {% if !flag?(:docs) %}
-    C.ILFindChild(pidlParent, pidlChild)
+    Win32cr::LibCBridge.call C.ILFindChild(pidlParent, pidlChild), "shell32.dll"
     {% end %}
   end
 
   def iLFindLastID(pidl : Win32cr::UI::Shell::Common::ITEMIDLIST*) : Win32cr::UI::Shell::Common::ITEMIDLIST*
     {% if !flag?(:docs) %}
-    C.ILFindLastID(pidl)
+    Win32cr::LibCBridge.call C.ILFindLastID(pidl), "shell32.dll"
     {% end %}
   end
 
   def iLRemoveLastID(pidl : Win32cr::UI::Shell::Common::ITEMIDLIST*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.ILRemoveLastID(pidl)
+    Win32cr::LibCBridge.call C.ILRemoveLastID(pidl), "shell32.dll"
     {% end %}
   end
 
   def iLIsEqual(pidl1 : Win32cr::UI::Shell::Common::ITEMIDLIST*, pidl2 : Win32cr::UI::Shell::Common::ITEMIDLIST*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.ILIsEqual(pidl1, pidl2)
+    Win32cr::LibCBridge.call C.ILIsEqual(pidl1, pidl2), "shell32.dll"
     {% end %}
   end
 
   def iLIsParent(pidl1 : Win32cr::UI::Shell::Common::ITEMIDLIST*, pidl2 : Win32cr::UI::Shell::Common::ITEMIDLIST*, fImmediate : Win32cr::Foundation::BOOL) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.ILIsParent(pidl1, pidl2, fImmediate)
+    Win32cr::LibCBridge.call C.ILIsParent(pidl1, pidl2, fImmediate), "shell32.dll"
     {% end %}
   end
 
   def iLSaveToStream(pstm : Void*, pidl : Win32cr::UI::Shell::Common::ITEMIDLIST*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.ILSaveToStream(pstm, pidl)
+    Win32cr::LibCBridge.call C.ILSaveToStream(pstm, pidl), "shell32.dll"
     {% end %}
   end
 
   def iLLoadFromStreamEx(pstm : Void*, pidl : Win32cr::UI::Shell::Common::ITEMIDLIST**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.ILLoadFromStreamEx(pstm, pidl)
+    Win32cr::LibCBridge.call C.ILLoadFromStreamEx(pstm, pidl), "shell32.dll"
     {% end %}
   end
 
   def iLCreateFromPathA(pszPath : Win32cr::Foundation::PSTR) : Win32cr::UI::Shell::Common::ITEMIDLIST*
     {% if !flag?(:docs) %}
-    C.ILCreateFromPathA(pszPath)
+    Win32cr::LibCBridge.call C.ILCreateFromPathA(pszPath), "shell32.dll"
     {% end %}
   end
 
   def iLCreateFromPathW(pszPath : Win32cr::Foundation::PWSTR) : Win32cr::UI::Shell::Common::ITEMIDLIST*
     {% if !flag?(:docs) %}
-    C.ILCreateFromPathW(pszPath)
+    Win32cr::LibCBridge.call C.ILCreateFromPathW(pszPath), "shell32.dll"
     {% end %}
   end
 
   def sHILCreateFromPath(pszPath : Win32cr::Foundation::PWSTR, ppidl : Win32cr::UI::Shell::Common::ITEMIDLIST**, rgfInOut : UInt32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.SHILCreateFromPath(pszPath, ppidl, rgfInOut)
+    Win32cr::LibCBridge.call C.SHILCreateFromPath(pszPath, ppidl, rgfInOut), "shell32.dll"
     {% end %}
   end
 
   def iLAppendID(pidl : Win32cr::UI::Shell::Common::ITEMIDLIST*, pmkid : Win32cr::UI::Shell::Common::SHITEMID*, fAppend : Win32cr::Foundation::BOOL) : Win32cr::UI::Shell::Common::ITEMIDLIST*
     {% if !flag?(:docs) %}
-    C.ILAppendID(pidl, pmkid, fAppend)
+    Win32cr::LibCBridge.call C.ILAppendID(pidl, pmkid, fAppend), "shell32.dll"
     {% end %}
   end
 
   def sHGetPathFromIDListEx(pidl : Win32cr::UI::Shell::Common::ITEMIDLIST*, pszPath : Win32cr::Foundation::PWSTR, cchPath : UInt32, uOpts : Win32cr::UI::Shell::GPFIDL_FLAGS) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SHGetPathFromIDListEx(pidl, pszPath, cchPath, uOpts)
+    Win32cr::LibCBridge.call C.SHGetPathFromIDListEx(pidl, pszPath, cchPath, uOpts), "shell32.dll"
     {% end %}
   end
 
   def sHGetPathFromIDListA(pidl : Win32cr::UI::Shell::Common::ITEMIDLIST*, pszPath : Win32cr::Foundation::PSTR) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SHGetPathFromIDListA(pidl, pszPath)
+    Win32cr::LibCBridge.call C.SHGetPathFromIDListA(pidl, pszPath), "shell32.dll"
     {% end %}
   end
 
   def sHGetPathFromIDListW(pidl : Win32cr::UI::Shell::Common::ITEMIDLIST*, pszPath : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SHGetPathFromIDListW(pidl, pszPath)
+    Win32cr::LibCBridge.call C.SHGetPathFromIDListW(pidl, pszPath), "shell32.dll"
     {% end %}
   end
 
   def sHCreateDirectory(hwnd : Win32cr::Foundation::HWND, pszPath : Win32cr::Foundation::PWSTR) : Int32
     {% if !flag?(:docs) %}
-    C.SHCreateDirectory(hwnd, pszPath)
+    Win32cr::LibCBridge.call C.SHCreateDirectory(hwnd, pszPath), "shell32.dll"
     {% end %}
   end
 
   def sHCreateDirectoryExA(hwnd : Win32cr::Foundation::HWND, pszPath : Win32cr::Foundation::PSTR, psa : Win32cr::Security::SECURITY_ATTRIBUTES*) : Int32
     {% if !flag?(:docs) %}
-    C.SHCreateDirectoryExA(hwnd, pszPath, psa)
+    Win32cr::LibCBridge.call C.SHCreateDirectoryExA(hwnd, pszPath, psa), "shell32.dll"
     {% end %}
   end
 
   def sHCreateDirectoryExW(hwnd : Win32cr::Foundation::HWND, pszPath : Win32cr::Foundation::PWSTR, psa : Win32cr::Security::SECURITY_ATTRIBUTES*) : Int32
     {% if !flag?(:docs) %}
-    C.SHCreateDirectoryExW(hwnd, pszPath, psa)
+    Win32cr::LibCBridge.call C.SHCreateDirectoryExW(hwnd, pszPath, psa), "shell32.dll"
     {% end %}
   end
 
   def sHOpenFolderAndSelectItems(pidlFolder : Win32cr::UI::Shell::Common::ITEMIDLIST*, cidl : UInt32, apidl : Win32cr::UI::Shell::Common::ITEMIDLIST**, dwFlags : UInt32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.SHOpenFolderAndSelectItems(pidlFolder, cidl, apidl, dwFlags)
+    Win32cr::LibCBridge.call C.SHOpenFolderAndSelectItems(pidlFolder, cidl, apidl, dwFlags), "shell32.dll"
     {% end %}
   end
 
   def sHCreateShellItem(pidlParent : Win32cr::UI::Shell::Common::ITEMIDLIST*, psfParent : Void*, pidl : Win32cr::UI::Shell::Common::ITEMIDLIST*, ppsi : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.SHCreateShellItem(pidlParent, psfParent, pidl, ppsi)
+    Win32cr::LibCBridge.call C.SHCreateShellItem(pidlParent, psfParent, pidl, ppsi), "shell32.dll"
     {% end %}
   end
 
   def sHGetSpecialFolderLocation(hwnd : Win32cr::Foundation::HWND, csidl : Int32, ppidl : Win32cr::UI::Shell::Common::ITEMIDLIST**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.SHGetSpecialFolderLocation(hwnd, csidl, ppidl)
+    Win32cr::LibCBridge.call C.SHGetSpecialFolderLocation(hwnd, csidl, ppidl), "shell32.dll"
     {% end %}
   end
 
   def sHCloneSpecialIDList(hwnd : Win32cr::Foundation::HWND, csidl : Int32, fCreate : Win32cr::Foundation::BOOL) : Win32cr::UI::Shell::Common::ITEMIDLIST*
     {% if !flag?(:docs) %}
-    C.SHCloneSpecialIDList(hwnd, csidl, fCreate)
+    Win32cr::LibCBridge.call C.SHCloneSpecialIDList(hwnd, csidl, fCreate), "shell32.dll"
     {% end %}
   end
 
   def sHGetSpecialFolderPathA(hwnd : Win32cr::Foundation::HWND, pszPath : Win32cr::Foundation::PSTR, csidl : Int32, fCreate : Win32cr::Foundation::BOOL) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SHGetSpecialFolderPathA(hwnd, pszPath, csidl, fCreate)
+    Win32cr::LibCBridge.call C.SHGetSpecialFolderPathA(hwnd, pszPath, csidl, fCreate), "shell32.dll"
     {% end %}
   end
 
   def sHGetSpecialFolderPathW(hwnd : Win32cr::Foundation::HWND, pszPath : Win32cr::Foundation::PWSTR, csidl : Int32, fCreate : Win32cr::Foundation::BOOL) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SHGetSpecialFolderPathW(hwnd, pszPath, csidl, fCreate)
+    Win32cr::LibCBridge.call C.SHGetSpecialFolderPathW(hwnd, pszPath, csidl, fCreate), "shell32.dll"
     {% end %}
   end
 
   def sHFlushSFCache : Void
     {% if !flag?(:docs) %}
-    C.SHFlushSFCache
+    Win32cr::LibCBridge.call C.SHFlushSFCache, "shell32.dll"
     {% end %}
   end
 
   def sHGetFolderPathA(hwnd : Win32cr::Foundation::HWND, csidl : Int32, hToken : Win32cr::Foundation::HANDLE, dwFlags : UInt32, pszPath : Win32cr::Foundation::PSTR) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.SHGetFolderPathA(hwnd, csidl, hToken, dwFlags, pszPath)
+    Win32cr::LibCBridge.call C.SHGetFolderPathA(hwnd, csidl, hToken, dwFlags, pszPath), "shell32.dll"
     {% end %}
   end
 
   def sHGetFolderPathW(hwnd : Win32cr::Foundation::HWND, csidl : Int32, hToken : Win32cr::Foundation::HANDLE, dwFlags : UInt32, pszPath : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.SHGetFolderPathW(hwnd, csidl, hToken, dwFlags, pszPath)
+    Win32cr::LibCBridge.call C.SHGetFolderPathW(hwnd, csidl, hToken, dwFlags, pszPath), "shell32.dll"
     {% end %}
   end
 
   def sHGetFolderLocation(hwnd : Win32cr::Foundation::HWND, csidl : Int32, hToken : Win32cr::Foundation::HANDLE, dwFlags : UInt32, ppidl : Win32cr::UI::Shell::Common::ITEMIDLIST**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.SHGetFolderLocation(hwnd, csidl, hToken, dwFlags, ppidl)
+    Win32cr::LibCBridge.call C.SHGetFolderLocation(hwnd, csidl, hToken, dwFlags, ppidl), "shell32.dll"
     {% end %}
   end
 
   def sHSetFolderPathA(csidl : Int32, hToken : Win32cr::Foundation::HANDLE, dwFlags : UInt32, pszPath : Win32cr::Foundation::PSTR) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.SHSetFolderPathA(csidl, hToken, dwFlags, pszPath)
+    Win32cr::LibCBridge.call C.SHSetFolderPathA(csidl, hToken, dwFlags, pszPath), "shell32.dll"
     {% end %}
   end
 
   def sHSetFolderPathW(csidl : Int32, hToken : Win32cr::Foundation::HANDLE, dwFlags : UInt32, pszPath : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.SHSetFolderPathW(csidl, hToken, dwFlags, pszPath)
+    Win32cr::LibCBridge.call C.SHSetFolderPathW(csidl, hToken, dwFlags, pszPath), "shell32.dll"
     {% end %}
   end
 
   def sHGetFolderPathAndSubDirA(hwnd : Win32cr::Foundation::HWND, csidl : Int32, hToken : Win32cr::Foundation::HANDLE, dwFlags : UInt32, pszSubDir : Win32cr::Foundation::PSTR, pszPath : Win32cr::Foundation::PSTR) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.SHGetFolderPathAndSubDirA(hwnd, csidl, hToken, dwFlags, pszSubDir, pszPath)
+    Win32cr::LibCBridge.call C.SHGetFolderPathAndSubDirA(hwnd, csidl, hToken, dwFlags, pszSubDir, pszPath), "shell32.dll"
     {% end %}
   end
 
   def sHGetFolderPathAndSubDirW(hwnd : Win32cr::Foundation::HWND, csidl : Int32, hToken : Win32cr::Foundation::HANDLE, dwFlags : UInt32, pszSubDir : Win32cr::Foundation::PWSTR, pszPath : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.SHGetFolderPathAndSubDirW(hwnd, csidl, hToken, dwFlags, pszSubDir, pszPath)
+    Win32cr::LibCBridge.call C.SHGetFolderPathAndSubDirW(hwnd, csidl, hToken, dwFlags, pszSubDir, pszPath), "shell32.dll"
     {% end %}
   end
 
   def sHGetKnownFolderIDList(rfid : LibC::GUID*, dwFlags : UInt32, hToken : Win32cr::Foundation::HANDLE, ppidl : Win32cr::UI::Shell::Common::ITEMIDLIST**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.SHGetKnownFolderIDList(rfid, dwFlags, hToken, ppidl)
+    Win32cr::LibCBridge.call C.SHGetKnownFolderIDList(rfid, dwFlags, hToken, ppidl), "shell32.dll"
     {% end %}
   end
 
   def sHSetKnownFolderPath(rfid : LibC::GUID*, dwFlags : UInt32, hToken : Win32cr::Foundation::HANDLE, pszPath : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.SHSetKnownFolderPath(rfid, dwFlags, hToken, pszPath)
+    Win32cr::LibCBridge.call C.SHSetKnownFolderPath(rfid, dwFlags, hToken, pszPath), "shell32.dll"
     {% end %}
   end
 
@@ -32983,3521 +32984,3524 @@ module Win32cr::UI::Shell
 
   def sHGetKnownFolderItem(rfid : LibC::GUID*, flags : Win32cr::UI::Shell::KNOWN_FOLDER_FLAG, hToken : Win32cr::Foundation::HANDLE, riid : LibC::GUID*, ppv : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.SHGetKnownFolderItem(rfid, flags, hToken, riid, ppv)
+    Win32cr::LibCBridge.call C.SHGetKnownFolderItem(rfid, flags, hToken, riid, ppv), "shell32.dll"
     {% end %}
   end
 
   def sHGetSetFolderCustomSettings(pfcs : Win32cr::UI::Shell::SHFOLDERCUSTOMSETTINGS*, pszPath : Win32cr::Foundation::PWSTR, dwReadWrite : UInt32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.SHGetSetFolderCustomSettings(pfcs, pszPath, dwReadWrite)
+    Win32cr::LibCBridge.call C.SHGetSetFolderCustomSettings(pfcs, pszPath, dwReadWrite), "shell32.dll"
     {% end %}
   end
 
   def sHBrowseForFolderA(lpbi : Win32cr::UI::Shell::BROWSEINFOA*) : Win32cr::UI::Shell::Common::ITEMIDLIST*
     {% if !flag?(:docs) %}
-    C.SHBrowseForFolderA(lpbi)
+    Win32cr::LibCBridge.call C.SHBrowseForFolderA(lpbi), "shell32.dll"
     {% end %}
   end
 
   def sHBrowseForFolderW(lpbi : Win32cr::UI::Shell::BROWSEINFOW*) : Win32cr::UI::Shell::Common::ITEMIDLIST*
     {% if !flag?(:docs) %}
-    C.SHBrowseForFolderW(lpbi)
+    Win32cr::LibCBridge.call C.SHBrowseForFolderW(lpbi), "shell32.dll"
     {% end %}
   end
 
   def sHLoadInProc(rclsid : LibC::GUID*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.SHLoadInProc(rclsid)
+    Win32cr::LibCBridge.call C.SHLoadInProc(rclsid), "shell32.dll"
     {% end %}
   end
 
   def sHGetDesktopFolder(ppshf : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.SHGetDesktopFolder(ppshf)
+    Win32cr::LibCBridge.call C.SHGetDesktopFolder(ppshf), "shell32.dll"
     {% end %}
   end
 
   def sHChangeNotify(wEventId : Win32cr::UI::Shell::SHCNE_ID, uFlags : Win32cr::UI::Shell::SHCNF_FLAGS, dwItem1 : Void*, dwItem2 : Void*) : Void
     {% if !flag?(:docs) %}
-    C.SHChangeNotify(wEventId, uFlags, dwItem1, dwItem2)
+    Win32cr::LibCBridge.call C.SHChangeNotify(wEventId, uFlags, dwItem1, dwItem2), "shell32.dll"
     {% end %}
   end
 
   def sHAddToRecentDocs(uFlags : UInt32, pv : Void*) : Void
     {% if !flag?(:docs) %}
-    C.SHAddToRecentDocs(uFlags, pv)
+    Win32cr::LibCBridge.call C.SHAddToRecentDocs(uFlags, pv), "shell32.dll"
     {% end %}
   end
 
   def sHHandleUpdateImage(pidlExtra : Win32cr::UI::Shell::Common::ITEMIDLIST*) : Int32
     {% if !flag?(:docs) %}
-    C.SHHandleUpdateImage(pidlExtra)
+    Win32cr::LibCBridge.call C.SHHandleUpdateImage(pidlExtra), "shell32.dll"
     {% end %}
   end
 
   def sHUpdateImageA(pszHashItem : Win32cr::Foundation::PSTR, iIndex : Int32, uFlags : UInt32, iImageIndex : Int32) : Void
     {% if !flag?(:docs) %}
-    C.SHUpdateImageA(pszHashItem, iIndex, uFlags, iImageIndex)
+    Win32cr::LibCBridge.call C.SHUpdateImageA(pszHashItem, iIndex, uFlags, iImageIndex), "shell32.dll"
     {% end %}
   end
 
   def sHUpdateImageW(pszHashItem : Win32cr::Foundation::PWSTR, iIndex : Int32, uFlags : UInt32, iImageIndex : Int32) : Void
     {% if !flag?(:docs) %}
-    C.SHUpdateImageW(pszHashItem, iIndex, uFlags, iImageIndex)
+    Win32cr::LibCBridge.call C.SHUpdateImageW(pszHashItem, iIndex, uFlags, iImageIndex), "shell32.dll"
     {% end %}
   end
 
   def sHChangeNotifyRegister(hwnd : Win32cr::Foundation::HWND, fSources : Win32cr::UI::Shell::SHCNRF_SOURCE, fEvents : Int32, wMsg : UInt32, cEntries : Int32, pshcne : Win32cr::UI::Shell::SHChangeNotifyEntry*) : UInt32
     {% if !flag?(:docs) %}
-    C.SHChangeNotifyRegister(hwnd, fSources, fEvents, wMsg, cEntries, pshcne)
+    Win32cr::LibCBridge.call C.SHChangeNotifyRegister(hwnd, fSources, fEvents, wMsg, cEntries, pshcne), "shell32.dll"
     {% end %}
   end
 
   def sHChangeNotifyDeregister(ulID : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SHChangeNotifyDeregister(ulID)
+    Win32cr::LibCBridge.call C.SHChangeNotifyDeregister(ulID), "shell32.dll"
     {% end %}
   end
 
   def sHChangeNotificationLock(hChange : Win32cr::Foundation::HANDLE, dwProcId : UInt32, pppidl : Win32cr::UI::Shell::Common::ITEMIDLIST***, plEvent : Int32*) : Win32cr::Foundation::HANDLE
     {% if !flag?(:docs) %}
-    C.SHChangeNotification_Lock(hChange, dwProcId, pppidl, plEvent)
+    Win32cr::LibCBridge.call C.SHChangeNotification_Lock(hChange, dwProcId, pppidl, plEvent), "shell32.dll"
     {% end %}
   end
 
   def sHChangeNotificationUnlock(hLock : Win32cr::Foundation::HANDLE) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SHChangeNotification_Unlock(hLock)
+    Win32cr::LibCBridge.call C.SHChangeNotification_Unlock(hLock), "shell32.dll"
     {% end %}
   end
 
   def sHGetRealIDL(psf : Void*, pidlSimple : Win32cr::UI::Shell::Common::ITEMIDLIST*, ppidlReal : Win32cr::UI::Shell::Common::ITEMIDLIST**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.SHGetRealIDL(psf, pidlSimple, ppidlReal)
+    Win32cr::LibCBridge.call C.SHGetRealIDL(psf, pidlSimple, ppidlReal), "shell32.dll"
     {% end %}
   end
 
   def sHGetInstanceExplorer(ppunk : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.SHGetInstanceExplorer(ppunk)
+    Win32cr::LibCBridge.call C.SHGetInstanceExplorer(ppunk), "shell32.dll"
     {% end %}
   end
 
   def sHGetDataFromIDListA(psf : Void*, pidl : Win32cr::UI::Shell::Common::ITEMIDLIST*, nFormat : Win32cr::UI::Shell::SHGDFIL_FORMAT, pv : Void*, cb : Int32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.SHGetDataFromIDListA(psf, pidl, nFormat, pv, cb)
+    Win32cr::LibCBridge.call C.SHGetDataFromIDListA(psf, pidl, nFormat, pv, cb), "shell32.dll"
     {% end %}
   end
 
   def sHGetDataFromIDListW(psf : Void*, pidl : Win32cr::UI::Shell::Common::ITEMIDLIST*, nFormat : Win32cr::UI::Shell::SHGDFIL_FORMAT, pv : Void*, cb : Int32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.SHGetDataFromIDListW(psf, pidl, nFormat, pv, cb)
+    Win32cr::LibCBridge.call C.SHGetDataFromIDListW(psf, pidl, nFormat, pv, cb), "shell32.dll"
     {% end %}
   end
 
   def restartDialog(hwnd : Win32cr::Foundation::HWND, pszPrompt : Win32cr::Foundation::PWSTR, dwReturn : UInt32) : Int32
     {% if !flag?(:docs) %}
-    C.RestartDialog(hwnd, pszPrompt, dwReturn)
+    Win32cr::LibCBridge.call C.RestartDialog(hwnd, pszPrompt, dwReturn), "shell32.dll"
     {% end %}
   end
 
   def restartDialogEx(hwnd : Win32cr::Foundation::HWND, pszPrompt : Win32cr::Foundation::PWSTR, dwReturn : UInt32, dwReasonCode : UInt32) : Int32
     {% if !flag?(:docs) %}
-    C.RestartDialogEx(hwnd, pszPrompt, dwReturn, dwReasonCode)
+    Win32cr::LibCBridge.call C.RestartDialogEx(hwnd, pszPrompt, dwReturn, dwReasonCode), "shell32.dll"
     {% end %}
   end
 
   def sHCoCreateInstance(pszCLSID : Win32cr::Foundation::PWSTR, pclsid : LibC::GUID*, pUnkOuter : Void*, riid : LibC::GUID*, ppv : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.SHCoCreateInstance(pszCLSID, pclsid, pUnkOuter, riid, ppv)
+    Win32cr::LibCBridge.call C.SHCoCreateInstance(pszCLSID, pclsid, pUnkOuter, riid, ppv), "shell32.dll"
     {% end %}
   end
 
   def sHCreateDataObject(pidlFolder : Win32cr::UI::Shell::Common::ITEMIDLIST*, cidl : UInt32, apidl : Win32cr::UI::Shell::Common::ITEMIDLIST**, pdtInner : Void*, riid : LibC::GUID*, ppv : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.SHCreateDataObject(pidlFolder, cidl, apidl, pdtInner, riid, ppv)
+    Win32cr::LibCBridge.call C.SHCreateDataObject(pidlFolder, cidl, apidl, pdtInner, riid, ppv), "shell32.dll"
     {% end %}
   end
 
   def cIDLDataCreateFromIDArray(pidlFolder : Win32cr::UI::Shell::Common::ITEMIDLIST*, cidl : UInt32, apidl : Win32cr::UI::Shell::Common::ITEMIDLIST**, ppdtobj : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.CIDLData_CreateFromIDArray(pidlFolder, cidl, apidl, ppdtobj)
+    Win32cr::LibCBridge.call C.CIDLData_CreateFromIDArray(pidlFolder, cidl, apidl, ppdtobj), "shell32.dll"
     {% end %}
   end
 
   def sHCreateStdEnumFmtEtc(cfmt : UInt32, afmt : Win32cr::System::Com::FORMATETC*, ppenumFormatEtc : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.SHCreateStdEnumFmtEtc(cfmt, afmt, ppenumFormatEtc)
+    Win32cr::LibCBridge.call C.SHCreateStdEnumFmtEtc(cfmt, afmt, ppenumFormatEtc), "shell32.dll"
     {% end %}
   end
 
   def sHDoDragDrop(hwnd : Win32cr::Foundation::HWND, pdata : Void*, pdsrc : Void*, dwEffect : Win32cr::System::Ole::DROPEFFECT, pdwEffect : Win32cr::System::Ole::DROPEFFECT*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.SHDoDragDrop(hwnd, pdata, pdsrc, dwEffect, pdwEffect)
+    Win32cr::LibCBridge.call C.SHDoDragDrop(hwnd, pdata, pdsrc, dwEffect, pdwEffect), "shell32.dll"
     {% end %}
   end
 
   def dADSetDragImage(him : Win32cr::UI::Controls::HIMAGELIST, pptOffset : Win32cr::Foundation::POINT*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.DAD_SetDragImage(him, pptOffset)
+    Win32cr::LibCBridge.call C.DAD_SetDragImage(him, pptOffset), "shell32.dll"
     {% end %}
   end
 
   def dADDragEnterEx(hwndTarget : Win32cr::Foundation::HWND, ptStart : Win32cr::Foundation::POINT) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.DAD_DragEnterEx(hwndTarget, ptStart)
+    Win32cr::LibCBridge.call C.DAD_DragEnterEx(hwndTarget, ptStart), "shell32.dll"
     {% end %}
   end
 
   def dADDragEnterEx2(hwndTarget : Win32cr::Foundation::HWND, ptStart : Win32cr::Foundation::POINT, pdtObject : Void*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.DAD_DragEnterEx2(hwndTarget, ptStart, pdtObject)
+    Win32cr::LibCBridge.call C.DAD_DragEnterEx2(hwndTarget, ptStart, pdtObject), "shell32.dll"
     {% end %}
   end
 
   def dADShowDragImage(fShow : Win32cr::Foundation::BOOL) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.DAD_ShowDragImage(fShow)
+    Win32cr::LibCBridge.call C.DAD_ShowDragImage(fShow), "shell32.dll"
     {% end %}
   end
 
   def dADDragMove(pt : Win32cr::Foundation::POINT) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.DAD_DragMove(pt)
+    Win32cr::LibCBridge.call C.DAD_DragMove(pt), "shell32.dll"
     {% end %}
   end
 
   def dADDragLeave : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.DAD_DragLeave
+    Win32cr::LibCBridge.call C.DAD_DragLeave, "shell32.dll"
     {% end %}
   end
 
   def dADAutoScroll(hwnd : Win32cr::Foundation::HWND, pad : Win32cr::UI::Shell::AUTO_SCROLL_DATA*, pptNow : Win32cr::Foundation::POINT*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.DAD_AutoScroll(hwnd, pad, pptNow)
+    Win32cr::LibCBridge.call C.DAD_AutoScroll(hwnd, pad, pptNow), "shell32.dll"
     {% end %}
   end
 
   def readCabinetState(pcs : Win32cr::UI::Shell::CABINETSTATE*, cLength : Int32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.ReadCabinetState(pcs, cLength)
+    Win32cr::LibCBridge.call C.ReadCabinetState(pcs, cLength), "shell32.dll"
     {% end %}
   end
 
   def writeCabinetState(pcs : Win32cr::UI::Shell::CABINETSTATE*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.WriteCabinetState(pcs)
+    Win32cr::LibCBridge.call C.WriteCabinetState(pcs), "shell32.dll"
     {% end %}
   end
 
   def pathMakeUniqueName(pszUniqueName : Win32cr::Foundation::PWSTR, cchMax : UInt32, pszTemplate : Win32cr::Foundation::PWSTR, pszLongPlate : Win32cr::Foundation::PWSTR, pszDir : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.PathMakeUniqueName(pszUniqueName, cchMax, pszTemplate, pszLongPlate, pszDir)
+    Win32cr::LibCBridge.call C.PathMakeUniqueName(pszUniqueName, cchMax, pszTemplate, pszLongPlate, pszDir), "shell32.dll"
     {% end %}
   end
 
   def pathIsExe(pszPath : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.PathIsExe(pszPath)
+    Win32cr::LibCBridge.call C.PathIsExe(pszPath), "shell32.dll"
     {% end %}
   end
 
   def pathCleanupSpec(pszDir : Win32cr::Foundation::PWSTR, pszSpec : Win32cr::Foundation::PWSTR) : Int32
     {% if !flag?(:docs) %}
-    C.PathCleanupSpec(pszDir, pszSpec)
+    Win32cr::LibCBridge.call C.PathCleanupSpec(pszDir, pszSpec), "shell32.dll"
     {% end %}
   end
 
   def pathResolve(pszPath : Win32cr::Foundation::PWSTR, dirs : UInt16**, fFlags : Win32cr::UI::Shell::PRF_FLAGS) : Int32
     {% if !flag?(:docs) %}
-    C.PathResolve(pszPath, dirs, fFlags)
+    Win32cr::LibCBridge.call C.PathResolve(pszPath, dirs, fFlags), "shell32.dll"
     {% end %}
   end
 
   def getFileNameFromBrowse(hwnd : Win32cr::Foundation::HWND, pszFilePath : Win32cr::Foundation::PWSTR, cchFilePath : UInt32, pszWorkingDir : Win32cr::Foundation::PWSTR, pszDefExt : Win32cr::Foundation::PWSTR, pszFilters : Win32cr::Foundation::PWSTR, pszTitle : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetFileNameFromBrowse(hwnd, pszFilePath, cchFilePath, pszWorkingDir, pszDefExt, pszFilters, pszTitle)
+    Win32cr::LibCBridge.call C.GetFileNameFromBrowse(hwnd, pszFilePath, cchFilePath, pszWorkingDir, pszDefExt, pszFilters, pszTitle), "shell32.dll"
     {% end %}
   end
 
   def driveType(iDrive : Int32) : Int32
     {% if !flag?(:docs) %}
-    C.DriveType(iDrive)
+    Win32cr::LibCBridge.call C.DriveType(iDrive), "shell32.dll"
     {% end %}
   end
 
   def realDriveType(iDrive : Int32, fOKToHitNet : Win32cr::Foundation::BOOL) : Int32
     {% if !flag?(:docs) %}
-    C.RealDriveType(iDrive, fOKToHitNet)
+    Win32cr::LibCBridge.call C.RealDriveType(iDrive, fOKToHitNet), "shell32.dll"
     {% end %}
   end
 
   def isNetDrive(iDrive : Int32) : Int32
     {% if !flag?(:docs) %}
-    C.IsNetDrive(iDrive)
+    Win32cr::LibCBridge.call C.IsNetDrive(iDrive), "shell32.dll"
     {% end %}
   end
 
   def shellMergeMenus(hmDst : Win32cr::UI::WindowsAndMessaging::HMENU, hmSrc : Win32cr::UI::WindowsAndMessaging::HMENU, uInsert : UInt32, uIDAdjust : UInt32, uIDAdjustMax : UInt32, uFlags : Win32cr::UI::Shell::MM_FLAGS) : UInt32
     {% if !flag?(:docs) %}
-    C.Shell_MergeMenus(hmDst, hmSrc, uInsert, uIDAdjust, uIDAdjustMax, uFlags)
+    Win32cr::LibCBridge.call C.Shell_MergeMenus(hmDst, hmSrc, uInsert, uIDAdjust, uIDAdjustMax, uFlags), "shell32.dll"
     {% end %}
   end
 
   def sHObjectProperties(hwnd : Win32cr::Foundation::HWND, shopObjectType : Win32cr::UI::Shell::SHOP_TYPE, pszObjectName : Win32cr::Foundation::PWSTR, pszPropertyPage : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SHObjectProperties(hwnd, shopObjectType, pszObjectName, pszPropertyPage)
+    Win32cr::LibCBridge.call C.SHObjectProperties(hwnd, shopObjectType, pszObjectName, pszPropertyPage), "shell32.dll"
     {% end %}
   end
 
   def sHFormatDrive(hwnd : Win32cr::Foundation::HWND, drive : UInt32, fmtID : Win32cr::UI::Shell::SHFMT_ID, options : Win32cr::UI::Shell::SHFMT_OPT) : UInt32
     {% if !flag?(:docs) %}
-    C.SHFormatDrive(hwnd, drive, fmtID, options)
+    Win32cr::LibCBridge.call C.SHFormatDrive(hwnd, drive, fmtID, options), "shell32.dll"
     {% end %}
   end
 
   def sHDestroyPropSheetExtArray(hpsxa : Win32cr::UI::Shell::HPSXA) : Void
     {% if !flag?(:docs) %}
-    C.SHDestroyPropSheetExtArray(hpsxa)
+    Win32cr::LibCBridge.call C.SHDestroyPropSheetExtArray(hpsxa), "shell32.dll"
     {% end %}
   end
 
   def sHAddFromPropSheetExtArray(hpsxa : Win32cr::UI::Shell::HPSXA, lpfnAddPage : Win32cr::UI::Controls::LPFNSVADDPROPSHEETPAGE, lParam : Win32cr::Foundation::LPARAM) : UInt32
     {% if !flag?(:docs) %}
-    C.SHAddFromPropSheetExtArray(hpsxa, lpfnAddPage, lParam)
+    Win32cr::LibCBridge.call C.SHAddFromPropSheetExtArray(hpsxa, lpfnAddPage, lParam), "shell32.dll"
     {% end %}
   end
 
   def sHReplaceFromPropSheetExtArray(hpsxa : Win32cr::UI::Shell::HPSXA, uPageID : UInt32, lpfnReplaceWith : Win32cr::UI::Controls::LPFNSVADDPROPSHEETPAGE, lParam : Win32cr::Foundation::LPARAM) : UInt32
     {% if !flag?(:docs) %}
-    C.SHReplaceFromPropSheetExtArray(hpsxa, uPageID, lpfnReplaceWith, lParam)
+    Win32cr::LibCBridge.call C.SHReplaceFromPropSheetExtArray(hpsxa, uPageID, lpfnReplaceWith, lParam), "shell32.dll"
     {% end %}
   end
 
   def openRegStream(hkey : Win32cr::System::Registry::HKEY, pszSubkey : Win32cr::Foundation::PWSTR, pszValue : Win32cr::Foundation::PWSTR, grfMode : UInt32) : Void*
     {% if !flag?(:docs) %}
-    C.OpenRegStream(hkey, pszSubkey, pszValue, grfMode)
+    Win32cr::LibCBridge.call C.OpenRegStream(hkey, pszSubkey, pszValue, grfMode), "shell32.dll"
     {% end %}
   end
 
   def sHFindFiles(pidlFolder : Win32cr::UI::Shell::Common::ITEMIDLIST*, pidlSaveFile : Win32cr::UI::Shell::Common::ITEMIDLIST*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SHFindFiles(pidlFolder, pidlSaveFile)
+    Win32cr::LibCBridge.call C.SHFindFiles(pidlFolder, pidlSaveFile), "shell32.dll"
     {% end %}
   end
 
   def pathGetShortPath(pszLongPath : Win32cr::Foundation::PWSTR) : Void
     {% if !flag?(:docs) %}
-    C.PathGetShortPath(pszLongPath)
+    Win32cr::LibCBridge.call C.PathGetShortPath(pszLongPath), "shell32.dll"
     {% end %}
   end
 
   def pathYetAnotherMakeUniqueName(pszUniqueName : Win32cr::Foundation::PWSTR, pszPath : Win32cr::Foundation::PWSTR, pszShort : Win32cr::Foundation::PWSTR, pszFileSpec : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.PathYetAnotherMakeUniqueName(pszUniqueName, pszPath, pszShort, pszFileSpec)
+    Win32cr::LibCBridge.call C.PathYetAnotherMakeUniqueName(pszUniqueName, pszPath, pszShort, pszFileSpec), "shell32.dll"
     {% end %}
   end
 
   def win32DeleteFile(pszPath : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.Win32DeleteFile(pszPath)
+    Win32cr::LibCBridge.call C.Win32DeleteFile(pszPath), "shell32.dll"
     {% end %}
   end
 
   def sHRestricted(rest : Win32cr::UI::Shell::RESTRICTIONS) : UInt32
     {% if !flag?(:docs) %}
-    C.SHRestricted(rest)
+    Win32cr::LibCBridge.call C.SHRestricted(rest), "shell32.dll"
     {% end %}
   end
 
   def signalFileOpen(pidl : Win32cr::UI::Shell::Common::ITEMIDLIST*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SignalFileOpen(pidl)
+    Win32cr::LibCBridge.call C.SignalFileOpen(pidl), "shell32.dll"
     {% end %}
   end
 
   def assocGetDetailsOfPropKey(psf : Void*, pidl : Win32cr::UI::Shell::Common::ITEMIDLIST*, pkey : Win32cr::Foundation::PROPERTYKEY*, pv : Win32cr::System::Variant::VARIANT*, pfFoundPropKey : Win32cr::Foundation::BOOL*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.AssocGetDetailsOfPropKey(psf, pidl, pkey, pv, pfFoundPropKey)
+    Win32cr::LibCBridge.call C.AssocGetDetailsOfPropKey(psf, pidl, pkey, pv, pfFoundPropKey), "shell32.dll"
     {% end %}
   end
 
   def sHStartNetConnectionDialogW(hwnd : Win32cr::Foundation::HWND, pszRemoteName : Win32cr::Foundation::PWSTR, dwType : UInt32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.SHStartNetConnectionDialogW(hwnd, pszRemoteName, dwType)
+    Win32cr::LibCBridge.call C.SHStartNetConnectionDialogW(hwnd, pszRemoteName, dwType), "shell32.dll"
     {% end %}
   end
 
   def sHDefExtractIconA(pszIconFile : Win32cr::Foundation::PSTR, iIndex : Int32, uFlags : UInt32, phiconLarge : Win32cr::UI::WindowsAndMessaging::HICON*, phiconSmall : Win32cr::UI::WindowsAndMessaging::HICON*, nIconSize : UInt32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.SHDefExtractIconA(pszIconFile, iIndex, uFlags, phiconLarge, phiconSmall, nIconSize)
+    Win32cr::LibCBridge.call C.SHDefExtractIconA(pszIconFile, iIndex, uFlags, phiconLarge, phiconSmall, nIconSize), "shell32.dll"
     {% end %}
   end
 
   def sHDefExtractIconW(pszIconFile : Win32cr::Foundation::PWSTR, iIndex : Int32, uFlags : UInt32, phiconLarge : Win32cr::UI::WindowsAndMessaging::HICON*, phiconSmall : Win32cr::UI::WindowsAndMessaging::HICON*, nIconSize : UInt32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.SHDefExtractIconW(pszIconFile, iIndex, uFlags, phiconLarge, phiconSmall, nIconSize)
+    Win32cr::LibCBridge.call C.SHDefExtractIconW(pszIconFile, iIndex, uFlags, phiconLarge, phiconSmall, nIconSize), "shell32.dll"
     {% end %}
   end
 
   def sHOpenWithDialog(hwndParent : Win32cr::Foundation::HWND, poainfo : Win32cr::UI::Shell::OPENASINFO*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.SHOpenWithDialog(hwndParent, poainfo)
+    Win32cr::LibCBridge.call C.SHOpenWithDialog(hwndParent, poainfo), "shell32.dll"
     {% end %}
   end
 
   def shellGetImageLists(phiml : Win32cr::UI::Controls::HIMAGELIST*, phimlSmall : Win32cr::UI::Controls::HIMAGELIST*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.Shell_GetImageLists(phiml, phimlSmall)
+    Win32cr::LibCBridge.call C.Shell_GetImageLists(phiml, phimlSmall), "shell32.dll"
     {% end %}
   end
 
   def shellGetCachedImageIndex(pwszIconPath : Win32cr::Foundation::PWSTR, iIconIndex : Int32, uIconFlags : UInt32) : Int32
     {% if !flag?(:docs) %}
-    C.Shell_GetCachedImageIndex(pwszIconPath, iIconIndex, uIconFlags)
+    Win32cr::LibCBridge.call C.Shell_GetCachedImageIndex(pwszIconPath, iIconIndex, uIconFlags), "shell32.dll"
     {% end %}
   end
 
   def shellGetCachedImageIndexA(pszIconPath : Win32cr::Foundation::PSTR, iIconIndex : Int32, uIconFlags : UInt32) : Int32
     {% if !flag?(:docs) %}
-    C.Shell_GetCachedImageIndexA(pszIconPath, iIconIndex, uIconFlags)
+    Win32cr::LibCBridge.call C.Shell_GetCachedImageIndexA(pszIconPath, iIconIndex, uIconFlags), "shell32.dll"
     {% end %}
   end
 
   def shellGetCachedImageIndexW(pszIconPath : Win32cr::Foundation::PWSTR, iIconIndex : Int32, uIconFlags : UInt32) : Int32
     {% if !flag?(:docs) %}
-    C.Shell_GetCachedImageIndexW(pszIconPath, iIconIndex, uIconFlags)
+    Win32cr::LibCBridge.call C.Shell_GetCachedImageIndexW(pszIconPath, iIconIndex, uIconFlags), "shell32.dll"
     {% end %}
   end
 
   def sHValidateUNC(hwndOwner : Win32cr::Foundation::HWND, pszFile : Win32cr::Foundation::PWSTR, fConnect : Win32cr::UI::Shell::VALIDATEUNC_OPTION) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SHValidateUNC(hwndOwner, pszFile, fConnect)
+    Win32cr::LibCBridge.call C.SHValidateUNC(hwndOwner, pszFile, fConnect), "shell32.dll"
     {% end %}
   end
 
   def sHSetInstanceExplorer(punk : Void*) : Void
     {% if !flag?(:docs) %}
-    C.SHSetInstanceExplorer(punk)
+    Win32cr::LibCBridge.call C.SHSetInstanceExplorer(punk), "shell32.dll"
     {% end %}
   end
 
   def isUserAnAdmin : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.IsUserAnAdmin
+    Win32cr::LibCBridge.call C.IsUserAnAdmin, "shell32.dll"
     {% end %}
   end
 
   def sHShellFolderViewMessage(hwndMain : Win32cr::Foundation::HWND, uMsg : UInt32, lParam : Win32cr::Foundation::LPARAM) : Win32cr::Foundation::LRESULT
     {% if !flag?(:docs) %}
-    C.SHShellFolderView_Message(hwndMain, uMsg, lParam)
+    Win32cr::LibCBridge.call C.SHShellFolderView_Message(hwndMain, uMsg, lParam), "shell32.dll"
     {% end %}
   end
 
   def sHCreateShellFolderView(pcsfv : Win32cr::UI::Shell::SFV_CREATE*, ppsv : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.SHCreateShellFolderView(pcsfv, ppsv)
+    Win32cr::LibCBridge.call C.SHCreateShellFolderView(pcsfv, ppsv), "shell32.dll"
     {% end %}
   end
 
   def cDefFolderMenuCreate2(pidlFolder : Win32cr::UI::Shell::Common::ITEMIDLIST*, hwnd : Win32cr::Foundation::HWND, cidl : UInt32, apidl : Win32cr::UI::Shell::Common::ITEMIDLIST**, psf : Void*, pfn : Win32cr::UI::Shell::LPFNDFMCALLBACK, nKeys : UInt32, ahkeys : Win32cr::System::Registry::HKEY*, ppcm : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.CDefFolderMenu_Create2(pidlFolder, hwnd, cidl, apidl, psf, pfn, nKeys, ahkeys, ppcm)
+    Win32cr::LibCBridge.call C.CDefFolderMenu_Create2(pidlFolder, hwnd, cidl, apidl, psf, pfn, nKeys, ahkeys, ppcm), "shell32.dll"
     {% end %}
   end
 
   def sHCreateDefaultContextMenu(pdcm : Win32cr::UI::Shell::DEFCONTEXTMENU*, riid : LibC::GUID*, ppv : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.SHCreateDefaultContextMenu(pdcm, riid, ppv)
+    Win32cr::LibCBridge.call C.SHCreateDefaultContextMenu(pdcm, riid, ppv), "shell32.dll"
     {% end %}
   end
 
   def sHFindInitMenuPopup(hmenu : Win32cr::UI::WindowsAndMessaging::HMENU, hwndOwner : Win32cr::Foundation::HWND, idCmdFirst : UInt32, idCmdLast : UInt32) : Void*
     {% if !flag?(:docs) %}
-    C.SHFind_InitMenuPopup(hmenu, hwndOwner, idCmdFirst, idCmdLast)
+    Win32cr::LibCBridge.call C.SHFind_InitMenuPopup(hmenu, hwndOwner, idCmdFirst, idCmdLast), "shell32.dll"
     {% end %}
   end
 
   def sHCreateShellFolderViewEx(pcsfv : Win32cr::UI::Shell::CSFV*, ppsv : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.SHCreateShellFolderViewEx(pcsfv, ppsv)
+    Win32cr::LibCBridge.call C.SHCreateShellFolderViewEx(pcsfv, ppsv), "shell32.dll"
     {% end %}
   end
 
   def sHGetSetSettings(lpss : Win32cr::UI::Shell::SHELLSTATEA*, dwMask : Win32cr::UI::Shell::SSF_MASK, bSet : Win32cr::Foundation::BOOL) : Void
     {% if !flag?(:docs) %}
-    C.SHGetSetSettings(lpss, dwMask, bSet)
+    Win32cr::LibCBridge.call C.SHGetSetSettings(lpss, dwMask, bSet), "shell32.dll"
     {% end %}
   end
 
   def sHGetSettings(psfs : Win32cr::UI::Shell::SHELLFLAGSTATE*, dwMask : UInt32) : Void
     {% if !flag?(:docs) %}
-    C.SHGetSettings(psfs, dwMask)
+    Win32cr::LibCBridge.call C.SHGetSettings(psfs, dwMask), "shell32.dll"
     {% end %}
   end
 
   def sHBindToParent(pidl : Win32cr::UI::Shell::Common::ITEMIDLIST*, riid : LibC::GUID*, ppv : Void**, ppidlLast : Win32cr::UI::Shell::Common::ITEMIDLIST**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.SHBindToParent(pidl, riid, ppv, ppidlLast)
+    Win32cr::LibCBridge.call C.SHBindToParent(pidl, riid, ppv, ppidlLast), "shell32.dll"
     {% end %}
   end
 
   def sHBindToFolderIDListParent(psfRoot : Void*, pidl : Win32cr::UI::Shell::Common::ITEMIDLIST*, riid : LibC::GUID*, ppv : Void**, ppidlLast : Win32cr::UI::Shell::Common::ITEMIDLIST**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.SHBindToFolderIDListParent(psfRoot, pidl, riid, ppv, ppidlLast)
+    Win32cr::LibCBridge.call C.SHBindToFolderIDListParent(psfRoot, pidl, riid, ppv, ppidlLast), "shell32.dll"
     {% end %}
   end
 
   def sHBindToFolderIDListParentEx(psfRoot : Void*, pidl : Win32cr::UI::Shell::Common::ITEMIDLIST*, ppbc : Void*, riid : LibC::GUID*, ppv : Void**, ppidlLast : Win32cr::UI::Shell::Common::ITEMIDLIST**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.SHBindToFolderIDListParentEx(psfRoot, pidl, ppbc, riid, ppv, ppidlLast)
+    Win32cr::LibCBridge.call C.SHBindToFolderIDListParentEx(psfRoot, pidl, ppbc, riid, ppv, ppidlLast), "shell32.dll"
     {% end %}
   end
 
   def sHBindToObject(psf : Void*, pidl : Win32cr::UI::Shell::Common::ITEMIDLIST*, pbc : Void*, riid : LibC::GUID*, ppv : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.SHBindToObject(psf, pidl, pbc, riid, ppv)
+    Win32cr::LibCBridge.call C.SHBindToObject(psf, pidl, pbc, riid, ppv), "shell32.dll"
     {% end %}
   end
 
   def sHParseDisplayName(pszName : Win32cr::Foundation::PWSTR, pbc : Void*, ppidl : Win32cr::UI::Shell::Common::ITEMIDLIST**, sfgaoIn : UInt32, psfgaoOut : UInt32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.SHParseDisplayName(pszName, pbc, ppidl, sfgaoIn, psfgaoOut)
+    Win32cr::LibCBridge.call C.SHParseDisplayName(pszName, pbc, ppidl, sfgaoIn, psfgaoOut), "shell32.dll"
     {% end %}
   end
 
   def sHPathPrepareForWriteA(hwnd : Win32cr::Foundation::HWND, punkEnableModless : Void*, pszPath : Win32cr::Foundation::PSTR, dwFlags : UInt32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.SHPathPrepareForWriteA(hwnd, punkEnableModless, pszPath, dwFlags)
+    Win32cr::LibCBridge.call C.SHPathPrepareForWriteA(hwnd, punkEnableModless, pszPath, dwFlags), "shell32.dll"
     {% end %}
   end
 
   def sHPathPrepareForWriteW(hwnd : Win32cr::Foundation::HWND, punkEnableModless : Void*, pszPath : Win32cr::Foundation::PWSTR, dwFlags : UInt32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.SHPathPrepareForWriteW(hwnd, punkEnableModless, pszPath, dwFlags)
+    Win32cr::LibCBridge.call C.SHPathPrepareForWriteW(hwnd, punkEnableModless, pszPath, dwFlags), "shell32.dll"
     {% end %}
   end
 
   def sHCreateFileExtractIconW(pszFile : Win32cr::Foundation::PWSTR, dwFileAttributes : UInt32, riid : LibC::GUID*, ppv : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.SHCreateFileExtractIconW(pszFile, dwFileAttributes, riid, ppv)
+    Win32cr::LibCBridge.call C.SHCreateFileExtractIconW(pszFile, dwFileAttributes, riid, ppv), "shell32.dll"
     {% end %}
   end
 
   def sHLimitInputEdit(hwndEdit : Win32cr::Foundation::HWND, psf : Void*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.SHLimitInputEdit(hwndEdit, psf)
+    Win32cr::LibCBridge.call C.SHLimitInputEdit(hwndEdit, psf), "shell32.dll"
     {% end %}
   end
 
   def sHGetAttributesFromDataObject(pdo : Void*, dwAttributeMask : UInt32, pdwAttributes : UInt32*, pcItems : UInt32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.SHGetAttributesFromDataObject(pdo, dwAttributeMask, pdwAttributes, pcItems)
+    Win32cr::LibCBridge.call C.SHGetAttributesFromDataObject(pdo, dwAttributeMask, pdwAttributes, pcItems), "shell32.dll"
     {% end %}
   end
 
   def sHMapPIDLToSystemImageListIndex(pshf : Void*, pidl : Win32cr::UI::Shell::Common::ITEMIDLIST*, piIndexSel : Int32*) : Int32
     {% if !flag?(:docs) %}
-    C.SHMapPIDLToSystemImageListIndex(pshf, pidl, piIndexSel)
+    Win32cr::LibCBridge.call C.SHMapPIDLToSystemImageListIndex(pshf, pidl, piIndexSel), "shell32.dll"
     {% end %}
   end
 
   def sHCLSIDFromString(psz : Win32cr::Foundation::PWSTR, pclsid : LibC::GUID*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.SHCLSIDFromString(psz, pclsid)
+    Win32cr::LibCBridge.call C.SHCLSIDFromString(psz, pclsid), "shell32.dll"
     {% end %}
   end
 
   def pickIconDlg(hwnd : Win32cr::Foundation::HWND, pszIconPath : Win32cr::Foundation::PWSTR, cchIconPath : UInt32, piIconIndex : Int32*) : Int32
     {% if !flag?(:docs) %}
-    C.PickIconDlg(hwnd, pszIconPath, cchIconPath, piIconIndex)
+    Win32cr::LibCBridge.call C.PickIconDlg(hwnd, pszIconPath, cchIconPath, piIconIndex), "shell32.dll"
     {% end %}
   end
 
   def stgMakeUniqueName(pstgParent : Void*, pszFileSpec : Win32cr::Foundation::PWSTR, grfMode : UInt32, riid : LibC::GUID*, ppv : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.StgMakeUniqueName(pstgParent, pszFileSpec, grfMode, riid, ppv)
+    Win32cr::LibCBridge.call C.StgMakeUniqueName(pstgParent, pszFileSpec, grfMode, riid, ppv), "shell32.dll"
     {% end %}
   end
 
   def sHChangeNotifyRegisterThread(status : Win32cr::UI::Shell::SCNRT_STATUS) : Void
     {% if !flag?(:docs) %}
-    C.SHChangeNotifyRegisterThread(status)
+    Win32cr::LibCBridge.call C.SHChangeNotifyRegisterThread(status), "shell32.dll"
     {% end %}
   end
 
   def pathQualify(psz : Win32cr::Foundation::PWSTR) : Void
     {% if !flag?(:docs) %}
-    C.PathQualify(psz)
+    Win32cr::LibCBridge.call C.PathQualify(psz), "shell32.dll"
     {% end %}
   end
 
   def pathIsSlowA(pszFile : Win32cr::Foundation::PSTR, dwAttr : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.PathIsSlowA(pszFile, dwAttr)
+    Win32cr::LibCBridge.call C.PathIsSlowA(pszFile, dwAttr), "shell32.dll"
     {% end %}
   end
 
   def pathIsSlowW(pszFile : Win32cr::Foundation::PWSTR, dwAttr : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.PathIsSlowW(pszFile, dwAttr)
+    Win32cr::LibCBridge.call C.PathIsSlowW(pszFile, dwAttr), "shell32.dll"
     {% end %}
   end
 
   def sHCreatePropSheetExtArray(hKey : Win32cr::System::Registry::HKEY, pszSubKey : Win32cr::Foundation::PWSTR, max_iface : UInt32) : Win32cr::UI::Shell::HPSXA
     {% if !flag?(:docs) %}
-    C.SHCreatePropSheetExtArray(hKey, pszSubKey, max_iface)
+    Win32cr::LibCBridge.call C.SHCreatePropSheetExtArray(hKey, pszSubKey, max_iface), "shell32.dll"
     {% end %}
   end
 
   def sHOpenPropSheetW(pszCaption : Win32cr::Foundation::PWSTR, ahkeys : Win32cr::System::Registry::HKEY*, ckeys : UInt32, pclsidDefault : LibC::GUID*, pdtobj : Void*, psb : Void*, pStartPage : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SHOpenPropSheetW(pszCaption, ahkeys, ckeys, pclsidDefault, pdtobj, psb, pStartPage)
+    Win32cr::LibCBridge.call C.SHOpenPropSheetW(pszCaption, ahkeys, ckeys, pclsidDefault, pdtobj, psb, pStartPage), "shell32.dll"
     {% end %}
   end
 
   def softwareUpdateMessageBox(hWnd : Win32cr::Foundation::HWND, pszDistUnit : Win32cr::Foundation::PWSTR, dwFlags : UInt32, psdi : Win32cr::System::Com::Urlmon::SOFTDISTINFO*) : UInt32
     {% if !flag?(:docs) %}
-    C.SoftwareUpdateMessageBox(hWnd, pszDistUnit, dwFlags, psdi)
+    Win32cr::LibCBridge.call C.SoftwareUpdateMessageBox(hWnd, pszDistUnit, dwFlags, psdi), "shdocvw.dll"
     {% end %}
   end
 
   def sHMultiFileProperties(pdtobj : Void*, dwFlags : UInt32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.SHMultiFileProperties(pdtobj, dwFlags)
+    Win32cr::LibCBridge.call C.SHMultiFileProperties(pdtobj, dwFlags), "shell32.dll"
     {% end %}
   end
 
   def sHCreateQueryCancelAutoPlayMoniker(ppmoniker : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.SHCreateQueryCancelAutoPlayMoniker(ppmoniker)
+    Win32cr::LibCBridge.call C.SHCreateQueryCancelAutoPlayMoniker(ppmoniker), "shell32.dll"
     {% end %}
   end
 
   def importPrivacySettings(pszFilename : Win32cr::Foundation::PWSTR, pfParsePrivacyPreferences : Win32cr::Foundation::BOOL*, pfParsePerSiteRules : Win32cr::Foundation::BOOL*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.ImportPrivacySettings(pszFilename, pfParsePrivacyPreferences, pfParsePerSiteRules)
+    Win32cr::LibCBridge.call C.ImportPrivacySettings(pszFilename, pfParsePrivacyPreferences, pfParsePerSiteRules), "shdocvw.dll"
     {% end %}
   end
 
   def getScaleFactorForDevice(deviceType : Win32cr::UI::Shell::DISPLAY_DEVICE_TYPE) : Win32cr::UI::Shell::Common::DEVICE_SCALE_FACTOR
     {% if !flag?(:docs) %}
-    C.GetScaleFactorForDevice(deviceType)
+    Win32cr::LibCBridge.call C.GetScaleFactorForDevice(deviceType), "api-ms-win-shcore-scaling-l1-1-0.dll"
     {% end %}
   end
 
   def registerScaleChangeNotifications(displayDevice : Win32cr::UI::Shell::DISPLAY_DEVICE_TYPE, hwndNotify : Win32cr::Foundation::HWND, uMsgNotify : UInt32, pdwCookie : UInt32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.RegisterScaleChangeNotifications(displayDevice, hwndNotify, uMsgNotify, pdwCookie)
+    Win32cr::LibCBridge.call C.RegisterScaleChangeNotifications(displayDevice, hwndNotify, uMsgNotify, pdwCookie), "api-ms-win-shcore-scaling-l1-1-0.dll"
     {% end %}
   end
 
   def revokeScaleChangeNotifications(displayDevice : Win32cr::UI::Shell::DISPLAY_DEVICE_TYPE, dwCookie : UInt32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.RevokeScaleChangeNotifications(displayDevice, dwCookie)
+    Win32cr::LibCBridge.call C.RevokeScaleChangeNotifications(displayDevice, dwCookie), "api-ms-win-shcore-scaling-l1-1-0.dll"
     {% end %}
   end
 
   def getScaleFactorForMonitor(hMon : Win32cr::Graphics::Gdi::HMONITOR, pScale : Win32cr::UI::Shell::Common::DEVICE_SCALE_FACTOR*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.GetScaleFactorForMonitor(hMon, pScale)
+    Win32cr::LibCBridge.call C.GetScaleFactorForMonitor(hMon, pScale), "api-ms-win-shcore-scaling-l1-1-1.dll"
     {% end %}
   end
 
   def registerScaleChangeEvent(hEvent : Win32cr::Foundation::HANDLE, pdwCookie : LibC::UIntPtrT*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.RegisterScaleChangeEvent(hEvent, pdwCookie)
+    Win32cr::LibCBridge.call C.RegisterScaleChangeEvent(hEvent, pdwCookie), "api-ms-win-shcore-scaling-l1-1-1.dll"
     {% end %}
   end
 
   def unregisterScaleChangeEvent(dwCookie : LibC::UIntPtrT) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.UnregisterScaleChangeEvent(dwCookie)
+    Win32cr::LibCBridge.call C.UnregisterScaleChangeEvent(dwCookie), "api-ms-win-shcore-scaling-l1-1-1.dll"
     {% end %}
   end
 
   def getDpiForShellUIComponent(param0 : Win32cr::UI::Shell::SHELL_UI_COMPONENT) : UInt32
     {% if !flag?(:docs) %}
-    C.GetDpiForShellUIComponent(param0)
+    Win32cr::LibCBridge.call C.GetDpiForShellUIComponent(param0), "api-ms-win-shcore-scaling-l1-1-2.dll"
     {% end %}
   end
 
   def commandLineToArgvW(lpCmdLine : Win32cr::Foundation::PWSTR, pNumArgs : Int32*) : Win32cr::Foundation::PWSTR*
     {% if !flag?(:docs) %}
-    C.CommandLineToArgvW(lpCmdLine, pNumArgs)
+    Win32cr::LibCBridge.call C.CommandLineToArgvW(lpCmdLine, pNumArgs), "shell32.dll"
     {% end %}
   end
 
   def dragQueryFileA(hDrop : Win32cr::UI::Shell::HDROP, iFile : UInt32, lpszFile : Win32cr::Foundation::PSTR, cch : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.DragQueryFileA(hDrop, iFile, lpszFile, cch)
+    Win32cr::LibCBridge.call C.DragQueryFileA(hDrop, iFile, lpszFile, cch), "shell32.dll"
     {% end %}
   end
 
   def dragQueryFileW(hDrop : Win32cr::UI::Shell::HDROP, iFile : UInt32, lpszFile : Win32cr::Foundation::PWSTR, cch : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.DragQueryFileW(hDrop, iFile, lpszFile, cch)
+    Win32cr::LibCBridge.call C.DragQueryFileW(hDrop, iFile, lpszFile, cch), "shell32.dll"
     {% end %}
   end
 
   def dragQueryPoint(hDrop : Win32cr::UI::Shell::HDROP, ppt : Win32cr::Foundation::POINT*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.DragQueryPoint(hDrop, ppt)
+    Win32cr::LibCBridge.call C.DragQueryPoint(hDrop, ppt), "shell32.dll"
     {% end %}
   end
 
   def dragFinish(hDrop : Win32cr::UI::Shell::HDROP) : Void
     {% if !flag?(:docs) %}
-    C.DragFinish(hDrop)
+    Win32cr::LibCBridge.call C.DragFinish(hDrop), "shell32.dll"
     {% end %}
   end
 
   def dragAcceptFiles(hWnd : Win32cr::Foundation::HWND, fAccept : Win32cr::Foundation::BOOL) : Void
     {% if !flag?(:docs) %}
-    C.DragAcceptFiles(hWnd, fAccept)
+    Win32cr::LibCBridge.call C.DragAcceptFiles(hWnd, fAccept), "shell32.dll"
     {% end %}
   end
 
   def shellExecuteA(hwnd : Win32cr::Foundation::HWND, lpOperation : Win32cr::Foundation::PSTR, lpFile : Win32cr::Foundation::PSTR, lpParameters : Win32cr::Foundation::PSTR, lpDirectory : Win32cr::Foundation::PSTR, nShowCmd : Win32cr::UI::WindowsAndMessaging::SHOW_WINDOW_CMD) : Win32cr::Foundation::HINSTANCE
     {% if !flag?(:docs) %}
-    C.ShellExecuteA(hwnd, lpOperation, lpFile, lpParameters, lpDirectory, nShowCmd)
+    Win32cr::LibCBridge.call C.ShellExecuteA(hwnd, lpOperation, lpFile, lpParameters, lpDirectory, nShowCmd), "shell32.dll"
     {% end %}
   end
 
   def shellExecuteW(hwnd : Win32cr::Foundation::HWND, lpOperation : Win32cr::Foundation::PWSTR, lpFile : Win32cr::Foundation::PWSTR, lpParameters : Win32cr::Foundation::PWSTR, lpDirectory : Win32cr::Foundation::PWSTR, nShowCmd : Win32cr::UI::WindowsAndMessaging::SHOW_WINDOW_CMD) : Win32cr::Foundation::HINSTANCE
     {% if !flag?(:docs) %}
-    C.ShellExecuteW(hwnd, lpOperation, lpFile, lpParameters, lpDirectory, nShowCmd)
+    Win32cr::LibCBridge.call C.ShellExecuteW(hwnd, lpOperation, lpFile, lpParameters, lpDirectory, nShowCmd), "shell32.dll"
     {% end %}
   end
 
   def findExecutableA(lpFile : Win32cr::Foundation::PSTR, lpDirectory : Win32cr::Foundation::PSTR, lpResult : Win32cr::Foundation::PSTR) : Win32cr::Foundation::HINSTANCE
     {% if !flag?(:docs) %}
-    C.FindExecutableA(lpFile, lpDirectory, lpResult)
+    Win32cr::LibCBridge.call C.FindExecutableA(lpFile, lpDirectory, lpResult), "shell32.dll"
     {% end %}
   end
 
   def findExecutableW(lpFile : Win32cr::Foundation::PWSTR, lpDirectory : Win32cr::Foundation::PWSTR, lpResult : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::HINSTANCE
     {% if !flag?(:docs) %}
-    C.FindExecutableW(lpFile, lpDirectory, lpResult)
+    Win32cr::LibCBridge.call C.FindExecutableW(lpFile, lpDirectory, lpResult), "shell32.dll"
     {% end %}
   end
 
   def shellAboutA(hWnd : Win32cr::Foundation::HWND, szApp : Win32cr::Foundation::PSTR, szOtherStuff : Win32cr::Foundation::PSTR, hIcon : Win32cr::UI::WindowsAndMessaging::HICON) : Int32
     {% if !flag?(:docs) %}
-    C.ShellAboutA(hWnd, szApp, szOtherStuff, hIcon)
+    Win32cr::LibCBridge.call C.ShellAboutA(hWnd, szApp, szOtherStuff, hIcon), "shell32.dll"
     {% end %}
   end
 
   def shellAboutW(hWnd : Win32cr::Foundation::HWND, szApp : Win32cr::Foundation::PWSTR, szOtherStuff : Win32cr::Foundation::PWSTR, hIcon : Win32cr::UI::WindowsAndMessaging::HICON) : Int32
     {% if !flag?(:docs) %}
-    C.ShellAboutW(hWnd, szApp, szOtherStuff, hIcon)
+    Win32cr::LibCBridge.call C.ShellAboutW(hWnd, szApp, szOtherStuff, hIcon), "shell32.dll"
     {% end %}
   end
 
   def duplicateIcon(hInst : Win32cr::Foundation::HINSTANCE, hIcon : Win32cr::UI::WindowsAndMessaging::HICON) : Win32cr::UI::WindowsAndMessaging::HICON
     {% if !flag?(:docs) %}
-    C.DuplicateIcon(hInst, hIcon)
+    Win32cr::LibCBridge.call C.DuplicateIcon(hInst, hIcon), "shell32.dll"
     {% end %}
   end
 
   def extractAssociatedIconA(hInst : Win32cr::Foundation::HINSTANCE, pszIconPath : Win32cr::Foundation::PSTR, piIcon : UInt16*) : Win32cr::UI::WindowsAndMessaging::HICON
     {% if !flag?(:docs) %}
-    C.ExtractAssociatedIconA(hInst, pszIconPath, piIcon)
+    Win32cr::LibCBridge.call C.ExtractAssociatedIconA(hInst, pszIconPath, piIcon), "shell32.dll"
     {% end %}
   end
 
   def extractAssociatedIconW(hInst : Win32cr::Foundation::HINSTANCE, pszIconPath : Win32cr::Foundation::PWSTR, piIcon : UInt16*) : Win32cr::UI::WindowsAndMessaging::HICON
     {% if !flag?(:docs) %}
-    C.ExtractAssociatedIconW(hInst, pszIconPath, piIcon)
+    Win32cr::LibCBridge.call C.ExtractAssociatedIconW(hInst, pszIconPath, piIcon), "shell32.dll"
     {% end %}
   end
 
   def extractAssociatedIconExA(hInst : Win32cr::Foundation::HINSTANCE, pszIconPath : Win32cr::Foundation::PSTR, piIconIndex : UInt16*, piIconId : UInt16*) : Win32cr::UI::WindowsAndMessaging::HICON
     {% if !flag?(:docs) %}
-    C.ExtractAssociatedIconExA(hInst, pszIconPath, piIconIndex, piIconId)
+    Win32cr::LibCBridge.call C.ExtractAssociatedIconExA(hInst, pszIconPath, piIconIndex, piIconId), "shell32.dll"
     {% end %}
   end
 
   def extractAssociatedIconExW(hInst : Win32cr::Foundation::HINSTANCE, pszIconPath : Win32cr::Foundation::PWSTR, piIconIndex : UInt16*, piIconId : UInt16*) : Win32cr::UI::WindowsAndMessaging::HICON
     {% if !flag?(:docs) %}
-    C.ExtractAssociatedIconExW(hInst, pszIconPath, piIconIndex, piIconId)
+    Win32cr::LibCBridge.call C.ExtractAssociatedIconExW(hInst, pszIconPath, piIconIndex, piIconId), "shell32.dll"
     {% end %}
   end
 
   def extractIconA(hInst : Win32cr::Foundation::HINSTANCE, pszExeFileName : Win32cr::Foundation::PSTR, nIconIndex : UInt32) : Win32cr::UI::WindowsAndMessaging::HICON
     {% if !flag?(:docs) %}
-    C.ExtractIconA(hInst, pszExeFileName, nIconIndex)
+    Win32cr::LibCBridge.call C.ExtractIconA(hInst, pszExeFileName, nIconIndex), "shell32.dll"
     {% end %}
   end
 
   def extractIconW(hInst : Win32cr::Foundation::HINSTANCE, pszExeFileName : Win32cr::Foundation::PWSTR, nIconIndex : UInt32) : Win32cr::UI::WindowsAndMessaging::HICON
     {% if !flag?(:docs) %}
-    C.ExtractIconW(hInst, pszExeFileName, nIconIndex)
+    Win32cr::LibCBridge.call C.ExtractIconW(hInst, pszExeFileName, nIconIndex), "shell32.dll"
     {% end %}
   end
 
   def sHAppBarMessage(dwMessage : UInt32, pData : Win32cr::UI::Shell::APPBARDATA*) : LibC::UIntPtrT
     {% if !flag?(:docs) %}
-    C.SHAppBarMessage(dwMessage, pData)
+    Win32cr::LibCBridge.call C.SHAppBarMessage(dwMessage, pData), "shell32.dll"
     {% end %}
   end
 
   def doEnvironmentSubstA(pszSrc : Win32cr::Foundation::PSTR, cchSrc : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.DoEnvironmentSubstA(pszSrc, cchSrc)
+    Win32cr::LibCBridge.call C.DoEnvironmentSubstA(pszSrc, cchSrc), "shell32.dll"
     {% end %}
   end
 
   def doEnvironmentSubstW(pszSrc : Win32cr::Foundation::PWSTR, cchSrc : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.DoEnvironmentSubstW(pszSrc, cchSrc)
+    Win32cr::LibCBridge.call C.DoEnvironmentSubstW(pszSrc, cchSrc), "shell32.dll"
     {% end %}
   end
 
   def extractIconExA(lpszFile : Win32cr::Foundation::PSTR, nIconIndex : Int32, phiconLarge : Win32cr::UI::WindowsAndMessaging::HICON*, phiconSmall : Win32cr::UI::WindowsAndMessaging::HICON*, nIcons : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.ExtractIconExA(lpszFile, nIconIndex, phiconLarge, phiconSmall, nIcons)
+    Win32cr::LibCBridge.call C.ExtractIconExA(lpszFile, nIconIndex, phiconLarge, phiconSmall, nIcons), "shell32.dll"
     {% end %}
   end
 
   def extractIconExW(lpszFile : Win32cr::Foundation::PWSTR, nIconIndex : Int32, phiconLarge : Win32cr::UI::WindowsAndMessaging::HICON*, phiconSmall : Win32cr::UI::WindowsAndMessaging::HICON*, nIcons : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.ExtractIconExW(lpszFile, nIconIndex, phiconLarge, phiconSmall, nIcons)
+    Win32cr::LibCBridge.call C.ExtractIconExW(lpszFile, nIconIndex, phiconLarge, phiconSmall, nIcons), "shell32.dll"
     {% end %}
   end
 
   def sHFileOperationA(lpFileOp : Win32cr::UI::Shell::SHFILEOPSTRUCTA*) : Int32
     {% if !flag?(:docs) %}
-    C.SHFileOperationA(lpFileOp)
+    Win32cr::LibCBridge.call C.SHFileOperationA(lpFileOp), "shell32.dll"
     {% end %}
   end
 
   def sHFileOperationW(lpFileOp : Win32cr::UI::Shell::SHFILEOPSTRUCTW*) : Int32
     {% if !flag?(:docs) %}
-    C.SHFileOperationW(lpFileOp)
+    Win32cr::LibCBridge.call C.SHFileOperationW(lpFileOp), "shell32.dll"
     {% end %}
   end
 
   def sHFreeNameMappings(hNameMappings : Win32cr::Foundation::HANDLE) : Void
     {% if !flag?(:docs) %}
-    C.SHFreeNameMappings(hNameMappings)
+    Win32cr::LibCBridge.call C.SHFreeNameMappings(hNameMappings), "shell32.dll"
     {% end %}
   end
 
   def shellExecuteExA(pExecInfo : Win32cr::UI::Shell::SHELLEXECUTEINFOA*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.ShellExecuteExA(pExecInfo)
+    Win32cr::LibCBridge.call C.ShellExecuteExA(pExecInfo), "shell32.dll"
     {% end %}
   end
 
   def shellExecuteExW(pExecInfo : Win32cr::UI::Shell::SHELLEXECUTEINFOW*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.ShellExecuteExW(pExecInfo)
+    Win32cr::LibCBridge.call C.ShellExecuteExW(pExecInfo), "shell32.dll"
     {% end %}
   end
 
   def sHCreateProcessAsUserW(pscpi : Win32cr::UI::Shell::SHCREATEPROCESSINFOW*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SHCreateProcessAsUserW(pscpi)
+    Win32cr::LibCBridge.call C.SHCreateProcessAsUserW(pscpi), "shell32.dll"
     {% end %}
   end
 
   def sHEvaluateSystemCommandTemplate(pszCmdTemplate : Win32cr::Foundation::PWSTR, ppszApplication : Win32cr::Foundation::PWSTR*, ppszCommandLine : Win32cr::Foundation::PWSTR*, ppszParameters : Win32cr::Foundation::PWSTR*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.SHEvaluateSystemCommandTemplate(pszCmdTemplate, ppszApplication, ppszCommandLine, ppszParameters)
+    Win32cr::LibCBridge.call C.SHEvaluateSystemCommandTemplate(pszCmdTemplate, ppszApplication, ppszCommandLine, ppszParameters), "shell32.dll"
     {% end %}
   end
 
   def assocCreateForClasses(rgClasses : Win32cr::UI::Shell::ASSOCIATIONELEMENT*, cClasses : UInt32, riid : LibC::GUID*, ppv : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.AssocCreateForClasses(rgClasses, cClasses, riid, ppv)
+    Win32cr::LibCBridge.call C.AssocCreateForClasses(rgClasses, cClasses, riid, ppv), "shell32.dll"
     {% end %}
   end
 
   def sHQueryRecycleBinA(pszRootPath : Win32cr::Foundation::PSTR, pSHQueryRBInfo : Win32cr::UI::Shell::SHQUERYRBINFO*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.SHQueryRecycleBinA(pszRootPath, pSHQueryRBInfo)
+    Win32cr::LibCBridge.call C.SHQueryRecycleBinA(pszRootPath, pSHQueryRBInfo), "shell32.dll"
     {% end %}
   end
 
   def sHQueryRecycleBinW(pszRootPath : Win32cr::Foundation::PWSTR, pSHQueryRBInfo : Win32cr::UI::Shell::SHQUERYRBINFO*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.SHQueryRecycleBinW(pszRootPath, pSHQueryRBInfo)
+    Win32cr::LibCBridge.call C.SHQueryRecycleBinW(pszRootPath, pSHQueryRBInfo), "shell32.dll"
     {% end %}
   end
 
   def sHEmptyRecycleBinA(hwnd : Win32cr::Foundation::HWND, pszRootPath : Win32cr::Foundation::PSTR, dwFlags : UInt32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.SHEmptyRecycleBinA(hwnd, pszRootPath, dwFlags)
+    Win32cr::LibCBridge.call C.SHEmptyRecycleBinA(hwnd, pszRootPath, dwFlags), "shell32.dll"
     {% end %}
   end
 
   def sHEmptyRecycleBinW(hwnd : Win32cr::Foundation::HWND, pszRootPath : Win32cr::Foundation::PWSTR, dwFlags : UInt32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.SHEmptyRecycleBinW(hwnd, pszRootPath, dwFlags)
+    Win32cr::LibCBridge.call C.SHEmptyRecycleBinW(hwnd, pszRootPath, dwFlags), "shell32.dll"
     {% end %}
   end
 
   def sHQueryUserNotificationState(pquns : Win32cr::UI::Shell::QUERY_USER_NOTIFICATION_STATE*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.SHQueryUserNotificationState(pquns)
+    Win32cr::LibCBridge.call C.SHQueryUserNotificationState(pquns), "shell32.dll"
     {% end %}
   end
 
   def shellNotifyIconA(dwMessage : Win32cr::UI::Shell::NOTIFY_ICON_MESSAGE, lpData : Win32cr::UI::Shell::NOTIFYICONDATAA*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.Shell_NotifyIconA(dwMessage, lpData)
+    Win32cr::LibCBridge.call C.Shell_NotifyIconA(dwMessage, lpData), "shell32.dll"
     {% end %}
   end
 
   def shellNotifyIconW(dwMessage : Win32cr::UI::Shell::NOTIFY_ICON_MESSAGE, lpData : Win32cr::UI::Shell::NOTIFYICONDATAW*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.Shell_NotifyIconW(dwMessage, lpData)
+    Win32cr::LibCBridge.call C.Shell_NotifyIconW(dwMessage, lpData), "shell32.dll"
     {% end %}
   end
 
   def shellNotifyIconGetRect(identifier : Win32cr::UI::Shell::NOTIFYICONIDENTIFIER*, iconLocation : Win32cr::Foundation::RECT*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.Shell_NotifyIconGetRect(identifier, iconLocation)
+    Win32cr::LibCBridge.call C.Shell_NotifyIconGetRect(identifier, iconLocation), "shell32.dll"
     {% end %}
   end
 
   def sHGetFileInfoA(pszPath : Win32cr::Foundation::PSTR, dwFileAttributes : Win32cr::Storage::FileSystem::FILE_FLAGS_AND_ATTRIBUTES, psfi : Win32cr::UI::Shell::SHFILEINFOA*, cbFileInfo : UInt32, uFlags : Win32cr::UI::Shell::SHGFI_FLAGS) : LibC::UIntPtrT
     {% if !flag?(:docs) %}
-    C.SHGetFileInfoA(pszPath, dwFileAttributes, psfi, cbFileInfo, uFlags)
+    Win32cr::LibCBridge.call C.SHGetFileInfoA(pszPath, dwFileAttributes, psfi, cbFileInfo, uFlags), "shell32.dll"
     {% end %}
   end
 
   def sHGetFileInfoW(pszPath : Win32cr::Foundation::PWSTR, dwFileAttributes : Win32cr::Storage::FileSystem::FILE_FLAGS_AND_ATTRIBUTES, psfi : Win32cr::UI::Shell::SHFILEINFOW*, cbFileInfo : UInt32, uFlags : Win32cr::UI::Shell::SHGFI_FLAGS) : LibC::UIntPtrT
     {% if !flag?(:docs) %}
-    C.SHGetFileInfoW(pszPath, dwFileAttributes, psfi, cbFileInfo, uFlags)
+    Win32cr::LibCBridge.call C.SHGetFileInfoW(pszPath, dwFileAttributes, psfi, cbFileInfo, uFlags), "shell32.dll"
     {% end %}
   end
 
   def sHGetStockIconInfo(siid : Win32cr::UI::Shell::SHSTOCKICONID, uFlags : Win32cr::UI::Shell::SHGSI_FLAGS, psii : Win32cr::UI::Shell::SHSTOCKICONINFO*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.SHGetStockIconInfo(siid, uFlags, psii)
+    Win32cr::LibCBridge.call C.SHGetStockIconInfo(siid, uFlags, psii), "shell32.dll"
     {% end %}
   end
 
   def sHGetDiskFreeSpaceExA(pszDirectoryName : Win32cr::Foundation::PSTR, pulFreeBytesAvailableToCaller : UInt64*, pulTotalNumberOfBytes : UInt64*, pulTotalNumberOfFreeBytes : UInt64*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SHGetDiskFreeSpaceExA(pszDirectoryName, pulFreeBytesAvailableToCaller, pulTotalNumberOfBytes, pulTotalNumberOfFreeBytes)
+    Win32cr::LibCBridge.call C.SHGetDiskFreeSpaceExA(pszDirectoryName, pulFreeBytesAvailableToCaller, pulTotalNumberOfBytes, pulTotalNumberOfFreeBytes), "shell32.dll"
     {% end %}
   end
 
   def sHGetDiskFreeSpaceExW(pszDirectoryName : Win32cr::Foundation::PWSTR, pulFreeBytesAvailableToCaller : UInt64*, pulTotalNumberOfBytes : UInt64*, pulTotalNumberOfFreeBytes : UInt64*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SHGetDiskFreeSpaceExW(pszDirectoryName, pulFreeBytesAvailableToCaller, pulTotalNumberOfBytes, pulTotalNumberOfFreeBytes)
+    Win32cr::LibCBridge.call C.SHGetDiskFreeSpaceExW(pszDirectoryName, pulFreeBytesAvailableToCaller, pulTotalNumberOfBytes, pulTotalNumberOfFreeBytes), "shell32.dll"
     {% end %}
   end
 
   def sHGetNewLinkInfoA(pszLinkTo : Win32cr::Foundation::PSTR, pszDir : Win32cr::Foundation::PSTR, pszName : Win32cr::Foundation::PSTR, pfMustCopy : Win32cr::Foundation::BOOL*, uFlags : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SHGetNewLinkInfoA(pszLinkTo, pszDir, pszName, pfMustCopy, uFlags)
+    Win32cr::LibCBridge.call C.SHGetNewLinkInfoA(pszLinkTo, pszDir, pszName, pfMustCopy, uFlags), "shell32.dll"
     {% end %}
   end
 
   def sHGetNewLinkInfoW(pszLinkTo : Win32cr::Foundation::PWSTR, pszDir : Win32cr::Foundation::PWSTR, pszName : Win32cr::Foundation::PWSTR, pfMustCopy : Win32cr::Foundation::BOOL*, uFlags : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SHGetNewLinkInfoW(pszLinkTo, pszDir, pszName, pfMustCopy, uFlags)
+    Win32cr::LibCBridge.call C.SHGetNewLinkInfoW(pszLinkTo, pszDir, pszName, pfMustCopy, uFlags), "shell32.dll"
     {% end %}
   end
 
   def sHInvokePrinterCommandA(hwnd : Win32cr::Foundation::HWND, uAction : UInt32, lpBuf1 : Win32cr::Foundation::PSTR, lpBuf2 : Win32cr::Foundation::PSTR, fModal : Win32cr::Foundation::BOOL) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SHInvokePrinterCommandA(hwnd, uAction, lpBuf1, lpBuf2, fModal)
+    Win32cr::LibCBridge.call C.SHInvokePrinterCommandA(hwnd, uAction, lpBuf1, lpBuf2, fModal), "shell32.dll"
     {% end %}
   end
 
   def sHInvokePrinterCommandW(hwnd : Win32cr::Foundation::HWND, uAction : UInt32, lpBuf1 : Win32cr::Foundation::PWSTR, lpBuf2 : Win32cr::Foundation::PWSTR, fModal : Win32cr::Foundation::BOOL) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SHInvokePrinterCommandW(hwnd, uAction, lpBuf1, lpBuf2, fModal)
+    Win32cr::LibCBridge.call C.SHInvokePrinterCommandW(hwnd, uAction, lpBuf1, lpBuf2, fModal), "shell32.dll"
     {% end %}
   end
 
   def sHLoadNonloadedIconOverlayIdentifiers : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.SHLoadNonloadedIconOverlayIdentifiers
+    Win32cr::LibCBridge.call C.SHLoadNonloadedIconOverlayIdentifiers, "shell32.dll"
     {% end %}
   end
 
   def sHIsFileAvailableOffline(pwszPath : Win32cr::Foundation::PWSTR, pdwStatus : UInt32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.SHIsFileAvailableOffline(pwszPath, pdwStatus)
+    Win32cr::LibCBridge.call C.SHIsFileAvailableOffline(pwszPath, pdwStatus), "shell32.dll"
     {% end %}
   end
 
   def sHSetLocalizedName(pszPath : Win32cr::Foundation::PWSTR, pszResModule : Win32cr::Foundation::PWSTR, idsRes : Int32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.SHSetLocalizedName(pszPath, pszResModule, idsRes)
+    Win32cr::LibCBridge.call C.SHSetLocalizedName(pszPath, pszResModule, idsRes), "shell32.dll"
     {% end %}
   end
 
   def sHRemoveLocalizedName(pszPath : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.SHRemoveLocalizedName(pszPath)
+    Win32cr::LibCBridge.call C.SHRemoveLocalizedName(pszPath), "shell32.dll"
     {% end %}
   end
 
   def sHGetLocalizedName(pszPath : Win32cr::Foundation::PWSTR, pszResModule : Win32cr::Foundation::PWSTR, cch : UInt32, pidsRes : Int32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.SHGetLocalizedName(pszPath, pszResModule, cch, pidsRes)
+    Win32cr::LibCBridge.call C.SHGetLocalizedName(pszPath, pszResModule, cch, pidsRes), "shell32.dll"
     {% end %}
   end
 
   def shellMessageBoxA(hAppInst : Win32cr::Foundation::HINSTANCE, hWnd : Win32cr::Foundation::HWND, lpcText : Win32cr::Foundation::PSTR, lpcTitle : Win32cr::Foundation::PSTR, fuStyle : Win32cr::UI::WindowsAndMessaging::MESSAGEBOX_STYLE) : Int32
     {% if !flag?(:docs) %}
-    C.ShellMessageBoxA(hAppInst, hWnd, lpcText, lpcTitle, fuStyle)
+    Win32cr::LibCBridge.call C.ShellMessageBoxA(hAppInst, hWnd, lpcText, lpcTitle, fuStyle), "shlwapi.dll"
     {% end %}
   end
 
   def shellMessageBoxW(hAppInst : Win32cr::Foundation::HINSTANCE, hWnd : Win32cr::Foundation::HWND, lpcText : Win32cr::Foundation::PWSTR, lpcTitle : Win32cr::Foundation::PWSTR, fuStyle : Win32cr::UI::WindowsAndMessaging::MESSAGEBOX_STYLE) : Int32
     {% if !flag?(:docs) %}
-    C.ShellMessageBoxW(hAppInst, hWnd, lpcText, lpcTitle, fuStyle)
+    Win32cr::LibCBridge.call C.ShellMessageBoxW(hAppInst, hWnd, lpcText, lpcTitle, fuStyle), "shlwapi.dll"
     {% end %}
   end
 
   def isLFNDriveA(pszPath : Win32cr::Foundation::PSTR) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.IsLFNDriveA(pszPath)
+    Win32cr::LibCBridge.call C.IsLFNDriveA(pszPath), "shell32.dll"
     {% end %}
   end
 
   def isLFNDriveW(pszPath : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.IsLFNDriveW(pszPath)
+    Win32cr::LibCBridge.call C.IsLFNDriveW(pszPath), "shell32.dll"
     {% end %}
   end
 
   def sHEnumerateUnreadMailAccountsW(hKeyUser : Win32cr::System::Registry::HKEY, dwIndex : UInt32, pszMailAddress : Win32cr::Foundation::PWSTR, cchMailAddress : Int32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.SHEnumerateUnreadMailAccountsW(hKeyUser, dwIndex, pszMailAddress, cchMailAddress)
+    Win32cr::LibCBridge.call C.SHEnumerateUnreadMailAccountsW(hKeyUser, dwIndex, pszMailAddress, cchMailAddress), "shell32.dll"
     {% end %}
   end
 
   def sHGetUnreadMailCountW(hKeyUser : Win32cr::System::Registry::HKEY, pszMailAddress : Win32cr::Foundation::PWSTR, pdwCount : UInt32*, pFileTime : Win32cr::Foundation::FILETIME*, pszShellExecuteCommand : Win32cr::Foundation::PWSTR, cchShellExecuteCommand : Int32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.SHGetUnreadMailCountW(hKeyUser, pszMailAddress, pdwCount, pFileTime, pszShellExecuteCommand, cchShellExecuteCommand)
+    Win32cr::LibCBridge.call C.SHGetUnreadMailCountW(hKeyUser, pszMailAddress, pdwCount, pFileTime, pszShellExecuteCommand, cchShellExecuteCommand), "shell32.dll"
     {% end %}
   end
 
   def sHSetUnreadMailCountW(pszMailAddress : Win32cr::Foundation::PWSTR, dwCount : UInt32, pszShellExecuteCommand : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.SHSetUnreadMailCountW(pszMailAddress, dwCount, pszShellExecuteCommand)
+    Win32cr::LibCBridge.call C.SHSetUnreadMailCountW(pszMailAddress, dwCount, pszShellExecuteCommand), "shell32.dll"
     {% end %}
   end
 
   def sHTestTokenMembership(hToken : Win32cr::Foundation::HANDLE, ulRID : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SHTestTokenMembership(hToken, ulRID)
+    Win32cr::LibCBridge.call C.SHTestTokenMembership(hToken, ulRID), "shell32.dll"
     {% end %}
   end
 
   def sHGetImageList(iImageList : Int32, riid : LibC::GUID*, ppvObj : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.SHGetImageList(iImageList, riid, ppvObj)
+    Win32cr::LibCBridge.call C.SHGetImageList(iImageList, riid, ppvObj), "shell32.dll"
     {% end %}
   end
 
   def initNetworkAddressControl : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.InitNetworkAddressControl
+    Win32cr::LibCBridge.call C.InitNetworkAddressControl, "shell32.dll"
     {% end %}
   end
 
   def sHGetDriveMedia(pszDrive : Win32cr::Foundation::PWSTR, pdwMediaContent : UInt32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.SHGetDriveMedia(pszDrive, pdwMediaContent)
+    Win32cr::LibCBridge.call C.SHGetDriveMedia(pszDrive, pdwMediaContent), "shell32.dll"
     {% end %}
   end
 
   def strChrA(pszStart : Win32cr::Foundation::PSTR, wMatch : UInt16) : Win32cr::Foundation::PSTR
     {% if !flag?(:docs) %}
-    C.StrChrA(pszStart, wMatch)
+    Win32cr::LibCBridge.call C.StrChrA(pszStart, wMatch), "shlwapi.dll"
     {% end %}
   end
 
   def strChrW(pszStart : Win32cr::Foundation::PWSTR, wMatch : UInt16) : Win32cr::Foundation::PWSTR
     {% if !flag?(:docs) %}
-    C.StrChrW(pszStart, wMatch)
+    Win32cr::LibCBridge.call C.StrChrW(pszStart, wMatch), "shlwapi.dll"
     {% end %}
   end
 
   def strChrIA(pszStart : Win32cr::Foundation::PSTR, wMatch : UInt16) : Win32cr::Foundation::PSTR
     {% if !flag?(:docs) %}
-    C.StrChrIA(pszStart, wMatch)
+    Win32cr::LibCBridge.call C.StrChrIA(pszStart, wMatch), "shlwapi.dll"
     {% end %}
   end
 
   def strChrIW(pszStart : Win32cr::Foundation::PWSTR, wMatch : UInt16) : Win32cr::Foundation::PWSTR
     {% if !flag?(:docs) %}
-    C.StrChrIW(pszStart, wMatch)
+    Win32cr::LibCBridge.call C.StrChrIW(pszStart, wMatch), "shlwapi.dll"
     {% end %}
   end
 
   def strChrNW(pszStart : Win32cr::Foundation::PWSTR, wMatch : UInt16, cchMax : UInt32) : Win32cr::Foundation::PWSTR
     {% if !flag?(:docs) %}
-    C.StrChrNW(pszStart, wMatch, cchMax)
+    Win32cr::LibCBridge.call C.StrChrNW(pszStart, wMatch, cchMax), "shlwapi.dll"
     {% end %}
   end
 
   def strChrNIW(pszStart : Win32cr::Foundation::PWSTR, wMatch : UInt16, cchMax : UInt32) : Win32cr::Foundation::PWSTR
     {% if !flag?(:docs) %}
-    C.StrChrNIW(pszStart, wMatch, cchMax)
+    Win32cr::LibCBridge.call C.StrChrNIW(pszStart, wMatch, cchMax), "shlwapi.dll"
     {% end %}
   end
 
   def strCmpNA(psz1 : Win32cr::Foundation::PSTR, psz2 : Win32cr::Foundation::PSTR, nChar : Int32) : Int32
     {% if !flag?(:docs) %}
-    C.StrCmpNA(psz1, psz2, nChar)
+    Win32cr::LibCBridge.call C.StrCmpNA(psz1, psz2, nChar), "shlwapi.dll"
     {% end %}
   end
 
   def strCmpNW(psz1 : Win32cr::Foundation::PWSTR, psz2 : Win32cr::Foundation::PWSTR, nChar : Int32) : Int32
     {% if !flag?(:docs) %}
-    C.StrCmpNW(psz1, psz2, nChar)
+    Win32cr::LibCBridge.call C.StrCmpNW(psz1, psz2, nChar), "shlwapi.dll"
     {% end %}
   end
 
   def strCmpNIA(psz1 : Win32cr::Foundation::PSTR, psz2 : Win32cr::Foundation::PSTR, nChar : Int32) : Int32
     {% if !flag?(:docs) %}
-    C.StrCmpNIA(psz1, psz2, nChar)
+    Win32cr::LibCBridge.call C.StrCmpNIA(psz1, psz2, nChar), "shlwapi.dll"
     {% end %}
   end
 
   def strCmpNIW(psz1 : Win32cr::Foundation::PWSTR, psz2 : Win32cr::Foundation::PWSTR, nChar : Int32) : Int32
     {% if !flag?(:docs) %}
-    C.StrCmpNIW(psz1, psz2, nChar)
+    Win32cr::LibCBridge.call C.StrCmpNIW(psz1, psz2, nChar), "shlwapi.dll"
     {% end %}
   end
 
   def strCSpnA(pszStr : Win32cr::Foundation::PSTR, pszSet : Win32cr::Foundation::PSTR) : Int32
     {% if !flag?(:docs) %}
-    C.StrCSpnA(pszStr, pszSet)
+    Win32cr::LibCBridge.call C.StrCSpnA(pszStr, pszSet), "shlwapi.dll"
     {% end %}
   end
 
   def strCSpnW(pszStr : Win32cr::Foundation::PWSTR, pszSet : Win32cr::Foundation::PWSTR) : Int32
     {% if !flag?(:docs) %}
-    C.StrCSpnW(pszStr, pszSet)
+    Win32cr::LibCBridge.call C.StrCSpnW(pszStr, pszSet), "shlwapi.dll"
     {% end %}
   end
 
   def strCSpnIA(pszStr : Win32cr::Foundation::PSTR, pszSet : Win32cr::Foundation::PSTR) : Int32
     {% if !flag?(:docs) %}
-    C.StrCSpnIA(pszStr, pszSet)
+    Win32cr::LibCBridge.call C.StrCSpnIA(pszStr, pszSet), "shlwapi.dll"
     {% end %}
   end
 
   def strCSpnIW(pszStr : Win32cr::Foundation::PWSTR, pszSet : Win32cr::Foundation::PWSTR) : Int32
     {% if !flag?(:docs) %}
-    C.StrCSpnIW(pszStr, pszSet)
+    Win32cr::LibCBridge.call C.StrCSpnIW(pszStr, pszSet), "shlwapi.dll"
     {% end %}
   end
 
   def strDupA(pszSrch : Win32cr::Foundation::PSTR) : Win32cr::Foundation::PSTR
     {% if !flag?(:docs) %}
-    C.StrDupA(pszSrch)
+    Win32cr::LibCBridge.call C.StrDupA(pszSrch), "shlwapi.dll"
     {% end %}
   end
 
   def strDupW(pszSrch : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::PWSTR
     {% if !flag?(:docs) %}
-    C.StrDupW(pszSrch)
+    Win32cr::LibCBridge.call C.StrDupW(pszSrch), "shlwapi.dll"
     {% end %}
   end
 
   def strFormatByteSizeEx(ull : UInt64, flags : Win32cr::UI::Shell::SFBS_FLAGS, pszBuf : Win32cr::Foundation::PWSTR, cchBuf : UInt32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.StrFormatByteSizeEx(ull, flags, pszBuf, cchBuf)
+    Win32cr::LibCBridge.call C.StrFormatByteSizeEx(ull, flags, pszBuf, cchBuf), "shlwapi.dll"
     {% end %}
   end
 
   def strFormatByteSizeA(dw : UInt32, pszBuf : Win32cr::Foundation::PSTR, cchBuf : UInt32) : Win32cr::Foundation::PSTR
     {% if !flag?(:docs) %}
-    C.StrFormatByteSizeA(dw, pszBuf, cchBuf)
+    Win32cr::LibCBridge.call C.StrFormatByteSizeA(dw, pszBuf, cchBuf), "shlwapi.dll"
     {% end %}
   end
 
   def strFormatByteSize64A(qdw : Int64, pszBuf : Win32cr::Foundation::PSTR, cchBuf : UInt32) : Win32cr::Foundation::PSTR
     {% if !flag?(:docs) %}
-    C.StrFormatByteSize64A(qdw, pszBuf, cchBuf)
+    Win32cr::LibCBridge.call C.StrFormatByteSize64A(qdw, pszBuf, cchBuf), "shlwapi.dll"
     {% end %}
   end
 
   def strFormatByteSizeW(qdw : Int64, pszBuf : Win32cr::Foundation::PWSTR, cchBuf : UInt32) : Win32cr::Foundation::PWSTR
     {% if !flag?(:docs) %}
-    C.StrFormatByteSizeW(qdw, pszBuf, cchBuf)
+    Win32cr::LibCBridge.call C.StrFormatByteSizeW(qdw, pszBuf, cchBuf), "shlwapi.dll"
     {% end %}
   end
 
   def strFormatKBSizeW(qdw : Int64, pszBuf : Win32cr::Foundation::PWSTR, cchBuf : UInt32) : Win32cr::Foundation::PWSTR
     {% if !flag?(:docs) %}
-    C.StrFormatKBSizeW(qdw, pszBuf, cchBuf)
+    Win32cr::LibCBridge.call C.StrFormatKBSizeW(qdw, pszBuf, cchBuf), "shlwapi.dll"
     {% end %}
   end
 
   def strFormatKBSizeA(qdw : Int64, pszBuf : Win32cr::Foundation::PSTR, cchBuf : UInt32) : Win32cr::Foundation::PSTR
     {% if !flag?(:docs) %}
-    C.StrFormatKBSizeA(qdw, pszBuf, cchBuf)
+    Win32cr::LibCBridge.call C.StrFormatKBSizeA(qdw, pszBuf, cchBuf), "shlwapi.dll"
     {% end %}
   end
 
   def strFromTimeIntervalA(pszOut : Win32cr::Foundation::PSTR, cchMax : UInt32, dwTimeMS : UInt32, digits : Int32) : Int32
     {% if !flag?(:docs) %}
-    C.StrFromTimeIntervalA(pszOut, cchMax, dwTimeMS, digits)
+    Win32cr::LibCBridge.call C.StrFromTimeIntervalA(pszOut, cchMax, dwTimeMS, digits), "shlwapi.dll"
     {% end %}
   end
 
   def strFromTimeIntervalW(pszOut : Win32cr::Foundation::PWSTR, cchMax : UInt32, dwTimeMS : UInt32, digits : Int32) : Int32
     {% if !flag?(:docs) %}
-    C.StrFromTimeIntervalW(pszOut, cchMax, dwTimeMS, digits)
+    Win32cr::LibCBridge.call C.StrFromTimeIntervalW(pszOut, cchMax, dwTimeMS, digits), "shlwapi.dll"
     {% end %}
   end
 
   def strIsIntlEqualA(fCaseSens : Win32cr::Foundation::BOOL, pszString1 : Win32cr::Foundation::PSTR, pszString2 : Win32cr::Foundation::PSTR, nChar : Int32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.StrIsIntlEqualA(fCaseSens, pszString1, pszString2, nChar)
+    Win32cr::LibCBridge.call C.StrIsIntlEqualA(fCaseSens, pszString1, pszString2, nChar), "shlwapi.dll"
     {% end %}
   end
 
   def strIsIntlEqualW(fCaseSens : Win32cr::Foundation::BOOL, pszString1 : Win32cr::Foundation::PWSTR, pszString2 : Win32cr::Foundation::PWSTR, nChar : Int32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.StrIsIntlEqualW(fCaseSens, pszString1, pszString2, nChar)
+    Win32cr::LibCBridge.call C.StrIsIntlEqualW(fCaseSens, pszString1, pszString2, nChar), "shlwapi.dll"
     {% end %}
   end
 
   def strNCatA(psz1 : Win32cr::Foundation::PSTR, psz2 : Win32cr::Foundation::PSTR, cchMax : Int32) : Win32cr::Foundation::PSTR
     {% if !flag?(:docs) %}
-    C.StrNCatA(psz1, psz2, cchMax)
+    Win32cr::LibCBridge.call C.StrNCatA(psz1, psz2, cchMax), "shlwapi.dll"
     {% end %}
   end
 
   def strNCatW(psz1 : Win32cr::Foundation::PWSTR, psz2 : Win32cr::Foundation::PWSTR, cchMax : Int32) : Win32cr::Foundation::PWSTR
     {% if !flag?(:docs) %}
-    C.StrNCatW(psz1, psz2, cchMax)
+    Win32cr::LibCBridge.call C.StrNCatW(psz1, psz2, cchMax), "shlwapi.dll"
     {% end %}
   end
 
   def strPBrkA(psz : Win32cr::Foundation::PSTR, pszSet : Win32cr::Foundation::PSTR) : Win32cr::Foundation::PSTR
     {% if !flag?(:docs) %}
-    C.StrPBrkA(psz, pszSet)
+    Win32cr::LibCBridge.call C.StrPBrkA(psz, pszSet), "shlwapi.dll"
     {% end %}
   end
 
   def strPBrkW(psz : Win32cr::Foundation::PWSTR, pszSet : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::PWSTR
     {% if !flag?(:docs) %}
-    C.StrPBrkW(psz, pszSet)
+    Win32cr::LibCBridge.call C.StrPBrkW(psz, pszSet), "shlwapi.dll"
     {% end %}
   end
 
   def strRChrA(pszStart : Win32cr::Foundation::PSTR, pszEnd : Win32cr::Foundation::PSTR, wMatch : UInt16) : Win32cr::Foundation::PSTR
     {% if !flag?(:docs) %}
-    C.StrRChrA(pszStart, pszEnd, wMatch)
+    Win32cr::LibCBridge.call C.StrRChrA(pszStart, pszEnd, wMatch), "shlwapi.dll"
     {% end %}
   end
 
   def strRChrW(pszStart : Win32cr::Foundation::PWSTR, pszEnd : Win32cr::Foundation::PWSTR, wMatch : UInt16) : Win32cr::Foundation::PWSTR
     {% if !flag?(:docs) %}
-    C.StrRChrW(pszStart, pszEnd, wMatch)
+    Win32cr::LibCBridge.call C.StrRChrW(pszStart, pszEnd, wMatch), "shlwapi.dll"
     {% end %}
   end
 
   def strRChrIA(pszStart : Win32cr::Foundation::PSTR, pszEnd : Win32cr::Foundation::PSTR, wMatch : UInt16) : Win32cr::Foundation::PSTR
     {% if !flag?(:docs) %}
-    C.StrRChrIA(pszStart, pszEnd, wMatch)
+    Win32cr::LibCBridge.call C.StrRChrIA(pszStart, pszEnd, wMatch), "shlwapi.dll"
     {% end %}
   end
 
   def strRChrIW(pszStart : Win32cr::Foundation::PWSTR, pszEnd : Win32cr::Foundation::PWSTR, wMatch : UInt16) : Win32cr::Foundation::PWSTR
     {% if !flag?(:docs) %}
-    C.StrRChrIW(pszStart, pszEnd, wMatch)
+    Win32cr::LibCBridge.call C.StrRChrIW(pszStart, pszEnd, wMatch), "shlwapi.dll"
     {% end %}
   end
 
   def strRStrIA(pszSource : Win32cr::Foundation::PSTR, pszLast : Win32cr::Foundation::PSTR, pszSrch : Win32cr::Foundation::PSTR) : Win32cr::Foundation::PSTR
     {% if !flag?(:docs) %}
-    C.StrRStrIA(pszSource, pszLast, pszSrch)
+    Win32cr::LibCBridge.call C.StrRStrIA(pszSource, pszLast, pszSrch), "shlwapi.dll"
     {% end %}
   end
 
   def strRStrIW(pszSource : Win32cr::Foundation::PWSTR, pszLast : Win32cr::Foundation::PWSTR, pszSrch : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::PWSTR
     {% if !flag?(:docs) %}
-    C.StrRStrIW(pszSource, pszLast, pszSrch)
+    Win32cr::LibCBridge.call C.StrRStrIW(pszSource, pszLast, pszSrch), "shlwapi.dll"
     {% end %}
   end
 
   def strSpnA(psz : Win32cr::Foundation::PSTR, pszSet : Win32cr::Foundation::PSTR) : Int32
     {% if !flag?(:docs) %}
-    C.StrSpnA(psz, pszSet)
+    Win32cr::LibCBridge.call C.StrSpnA(psz, pszSet), "shlwapi.dll"
     {% end %}
   end
 
   def strSpnW(psz : Win32cr::Foundation::PWSTR, pszSet : Win32cr::Foundation::PWSTR) : Int32
     {% if !flag?(:docs) %}
-    C.StrSpnW(psz, pszSet)
+    Win32cr::LibCBridge.call C.StrSpnW(psz, pszSet), "shlwapi.dll"
     {% end %}
   end
 
   def strStrA(pszFirst : Win32cr::Foundation::PSTR, pszSrch : Win32cr::Foundation::PSTR) : Win32cr::Foundation::PSTR
     {% if !flag?(:docs) %}
-    C.StrStrA(pszFirst, pszSrch)
+    Win32cr::LibCBridge.call C.StrStrA(pszFirst, pszSrch), "shlwapi.dll"
     {% end %}
   end
 
   def strStrW(pszFirst : Win32cr::Foundation::PWSTR, pszSrch : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::PWSTR
     {% if !flag?(:docs) %}
-    C.StrStrW(pszFirst, pszSrch)
+    Win32cr::LibCBridge.call C.StrStrW(pszFirst, pszSrch), "shlwapi.dll"
     {% end %}
   end
 
   def strStrIA(pszFirst : Win32cr::Foundation::PSTR, pszSrch : Win32cr::Foundation::PSTR) : Win32cr::Foundation::PSTR
     {% if !flag?(:docs) %}
-    C.StrStrIA(pszFirst, pszSrch)
+    Win32cr::LibCBridge.call C.StrStrIA(pszFirst, pszSrch), "shlwapi.dll"
     {% end %}
   end
 
   def strStrIW(pszFirst : Win32cr::Foundation::PWSTR, pszSrch : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::PWSTR
     {% if !flag?(:docs) %}
-    C.StrStrIW(pszFirst, pszSrch)
+    Win32cr::LibCBridge.call C.StrStrIW(pszFirst, pszSrch), "shlwapi.dll"
     {% end %}
   end
 
   def strStrNW(pszFirst : Win32cr::Foundation::PWSTR, pszSrch : Win32cr::Foundation::PWSTR, cchMax : UInt32) : Win32cr::Foundation::PWSTR
     {% if !flag?(:docs) %}
-    C.StrStrNW(pszFirst, pszSrch, cchMax)
+    Win32cr::LibCBridge.call C.StrStrNW(pszFirst, pszSrch, cchMax), "shlwapi.dll"
     {% end %}
   end
 
   def strStrNIW(pszFirst : Win32cr::Foundation::PWSTR, pszSrch : Win32cr::Foundation::PWSTR, cchMax : UInt32) : Win32cr::Foundation::PWSTR
     {% if !flag?(:docs) %}
-    C.StrStrNIW(pszFirst, pszSrch, cchMax)
+    Win32cr::LibCBridge.call C.StrStrNIW(pszFirst, pszSrch, cchMax), "shlwapi.dll"
     {% end %}
   end
 
   def strToIntA(pszSrc : Win32cr::Foundation::PSTR) : Int32
     {% if !flag?(:docs) %}
-    C.StrToIntA(pszSrc)
+    Win32cr::LibCBridge.call C.StrToIntA(pszSrc), "shlwapi.dll"
     {% end %}
   end
 
   def strToIntW(pszSrc : Win32cr::Foundation::PWSTR) : Int32
     {% if !flag?(:docs) %}
-    C.StrToIntW(pszSrc)
+    Win32cr::LibCBridge.call C.StrToIntW(pszSrc), "shlwapi.dll"
     {% end %}
   end
 
   def strToIntExA(pszString : Win32cr::Foundation::PSTR, dwFlags : Int32, piRet : Int32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.StrToIntExA(pszString, dwFlags, piRet)
+    Win32cr::LibCBridge.call C.StrToIntExA(pszString, dwFlags, piRet), "shlwapi.dll"
     {% end %}
   end
 
   def strToIntExW(pszString : Win32cr::Foundation::PWSTR, dwFlags : Int32, piRet : Int32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.StrToIntExW(pszString, dwFlags, piRet)
+    Win32cr::LibCBridge.call C.StrToIntExW(pszString, dwFlags, piRet), "shlwapi.dll"
     {% end %}
   end
 
   def strToInt64ExA(pszString : Win32cr::Foundation::PSTR, dwFlags : Int32, pllRet : Int64*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.StrToInt64ExA(pszString, dwFlags, pllRet)
+    Win32cr::LibCBridge.call C.StrToInt64ExA(pszString, dwFlags, pllRet), "shlwapi.dll"
     {% end %}
   end
 
   def strToInt64ExW(pszString : Win32cr::Foundation::PWSTR, dwFlags : Int32, pllRet : Int64*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.StrToInt64ExW(pszString, dwFlags, pllRet)
+    Win32cr::LibCBridge.call C.StrToInt64ExW(pszString, dwFlags, pllRet), "shlwapi.dll"
     {% end %}
   end
 
   def strTrimA(psz : Win32cr::Foundation::PSTR, pszTrimChars : Win32cr::Foundation::PSTR) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.StrTrimA(psz, pszTrimChars)
+    Win32cr::LibCBridge.call C.StrTrimA(psz, pszTrimChars), "shlwapi.dll"
     {% end %}
   end
 
   def strTrimW(psz : Win32cr::Foundation::PWSTR, pszTrimChars : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.StrTrimW(psz, pszTrimChars)
+    Win32cr::LibCBridge.call C.StrTrimW(psz, pszTrimChars), "shlwapi.dll"
     {% end %}
   end
 
   def strCatW(psz1 : Win32cr::Foundation::PWSTR, psz2 : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::PWSTR
     {% if !flag?(:docs) %}
-    C.StrCatW(psz1, psz2)
+    Win32cr::LibCBridge.call C.StrCatW(psz1, psz2), "shlwapi.dll"
     {% end %}
   end
 
   def strCmpW(psz1 : Win32cr::Foundation::PWSTR, psz2 : Win32cr::Foundation::PWSTR) : Int32
     {% if !flag?(:docs) %}
-    C.StrCmpW(psz1, psz2)
+    Win32cr::LibCBridge.call C.StrCmpW(psz1, psz2), "shlwapi.dll"
     {% end %}
   end
 
   def strCmpIW(psz1 : Win32cr::Foundation::PWSTR, psz2 : Win32cr::Foundation::PWSTR) : Int32
     {% if !flag?(:docs) %}
-    C.StrCmpIW(psz1, psz2)
+    Win32cr::LibCBridge.call C.StrCmpIW(psz1, psz2), "shlwapi.dll"
     {% end %}
   end
 
   def strCpyW(psz1 : Win32cr::Foundation::PWSTR, psz2 : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::PWSTR
     {% if !flag?(:docs) %}
-    C.StrCpyW(psz1, psz2)
+    Win32cr::LibCBridge.call C.StrCpyW(psz1, psz2), "shlwapi.dll"
     {% end %}
   end
 
   def strCpyNW(pszDst : Win32cr::Foundation::PWSTR, pszSrc : Win32cr::Foundation::PWSTR, cchMax : Int32) : Win32cr::Foundation::PWSTR
     {% if !flag?(:docs) %}
-    C.StrCpyNW(pszDst, pszSrc, cchMax)
+    Win32cr::LibCBridge.call C.StrCpyNW(pszDst, pszSrc, cchMax), "shlwapi.dll"
     {% end %}
   end
 
   def strCatBuffW(pszDest : Win32cr::Foundation::PWSTR, pszSrc : Win32cr::Foundation::PWSTR, cchDestBuffSize : Int32) : Win32cr::Foundation::PWSTR
     {% if !flag?(:docs) %}
-    C.StrCatBuffW(pszDest, pszSrc, cchDestBuffSize)
+    Win32cr::LibCBridge.call C.StrCatBuffW(pszDest, pszSrc, cchDestBuffSize), "shlwapi.dll"
     {% end %}
   end
 
   def strCatBuffA(pszDest : Win32cr::Foundation::PSTR, pszSrc : Win32cr::Foundation::PSTR, cchDestBuffSize : Int32) : Win32cr::Foundation::PSTR
     {% if !flag?(:docs) %}
-    C.StrCatBuffA(pszDest, pszSrc, cchDestBuffSize)
+    Win32cr::LibCBridge.call C.StrCatBuffA(pszDest, pszSrc, cchDestBuffSize), "shlwapi.dll"
     {% end %}
   end
 
   def chrCmpIA(w1 : UInt16, w2 : UInt16) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.ChrCmpIA(w1, w2)
+    Win32cr::LibCBridge.call C.ChrCmpIA(w1, w2), "shlwapi.dll"
     {% end %}
   end
 
   def chrCmpIW(w1 : UInt16, w2 : UInt16) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.ChrCmpIW(w1, w2)
+    Win32cr::LibCBridge.call C.ChrCmpIW(w1, w2), "shlwapi.dll"
     {% end %}
   end
 
   def wvnsprintfA(pszDest : Win32cr::Foundation::PSTR, cchDest : Int32, pszFmt : Win32cr::Foundation::PSTR, arglist : Int8*) : Int32
     {% if !flag?(:docs) %}
-    C.wvnsprintfA(pszDest, cchDest, pszFmt, arglist)
+    Win32cr::LibCBridge.call C.wvnsprintfA(pszDest, cchDest, pszFmt, arglist), "shlwapi.dll"
     {% end %}
   end
 
   def wvnsprintfW(pszDest : Win32cr::Foundation::PWSTR, cchDest : Int32, pszFmt : Win32cr::Foundation::PWSTR, arglist : Int8*) : Int32
     {% if !flag?(:docs) %}
-    C.wvnsprintfW(pszDest, cchDest, pszFmt, arglist)
+    Win32cr::LibCBridge.call C.wvnsprintfW(pszDest, cchDest, pszFmt, arglist), "shlwapi.dll"
     {% end %}
   end
 
   def wnsprintfA(pszDest : Win32cr::Foundation::PSTR, cchDest : Int32, pszFmt : Win32cr::Foundation::PSTR) : Int32
     {% if !flag?(:docs) %}
-    C.wnsprintfA(pszDest, cchDest, pszFmt)
+    Win32cr::LibCBridge.call C.wnsprintfA(pszDest, cchDest, pszFmt), "shlwapi.dll"
     {% end %}
   end
 
   def wnsprintfW(pszDest : Win32cr::Foundation::PWSTR, cchDest : Int32, pszFmt : Win32cr::Foundation::PWSTR) : Int32
     {% if !flag?(:docs) %}
-    C.wnsprintfW(pszDest, cchDest, pszFmt)
+    Win32cr::LibCBridge.call C.wnsprintfW(pszDest, cchDest, pszFmt), "shlwapi.dll"
     {% end %}
   end
 
   def strRetToStrA(pstr : Win32cr::UI::Shell::Common::STRRET*, pidl : Win32cr::UI::Shell::Common::ITEMIDLIST*, ppsz : Win32cr::Foundation::PSTR*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.StrRetToStrA(pstr, pidl, ppsz)
+    Win32cr::LibCBridge.call C.StrRetToStrA(pstr, pidl, ppsz), "shlwapi.dll"
     {% end %}
   end
 
   def strRetToStrW(pstr : Win32cr::UI::Shell::Common::STRRET*, pidl : Win32cr::UI::Shell::Common::ITEMIDLIST*, ppsz : Win32cr::Foundation::PWSTR*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.StrRetToStrW(pstr, pidl, ppsz)
+    Win32cr::LibCBridge.call C.StrRetToStrW(pstr, pidl, ppsz), "shlwapi.dll"
     {% end %}
   end
 
   def strRetToBufA(pstr : Win32cr::UI::Shell::Common::STRRET*, pidl : Win32cr::UI::Shell::Common::ITEMIDLIST*, pszBuf : Win32cr::Foundation::PSTR, cchBuf : UInt32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.StrRetToBufA(pstr, pidl, pszBuf, cchBuf)
+    Win32cr::LibCBridge.call C.StrRetToBufA(pstr, pidl, pszBuf, cchBuf), "shlwapi.dll"
     {% end %}
   end
 
   def strRetToBufW(pstr : Win32cr::UI::Shell::Common::STRRET*, pidl : Win32cr::UI::Shell::Common::ITEMIDLIST*, pszBuf : Win32cr::Foundation::PWSTR, cchBuf : UInt32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.StrRetToBufW(pstr, pidl, pszBuf, cchBuf)
+    Win32cr::LibCBridge.call C.StrRetToBufW(pstr, pidl, pszBuf, cchBuf), "shlwapi.dll"
     {% end %}
   end
 
   def sHStrDupA(psz : Win32cr::Foundation::PSTR, ppwsz : Win32cr::Foundation::PWSTR*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.SHStrDupA(psz, ppwsz)
+    Win32cr::LibCBridge.call C.SHStrDupA(psz, ppwsz), "shlwapi.dll"
     {% end %}
   end
 
   def sHStrDupW(psz : Win32cr::Foundation::PWSTR, ppwsz : Win32cr::Foundation::PWSTR*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.SHStrDupW(psz, ppwsz)
+    Win32cr::LibCBridge.call C.SHStrDupW(psz, ppwsz), "shlwapi.dll"
     {% end %}
   end
 
   def strCmpLogicalW(psz1 : Win32cr::Foundation::PWSTR, psz2 : Win32cr::Foundation::PWSTR) : Int32
     {% if !flag?(:docs) %}
-    C.StrCmpLogicalW(psz1, psz2)
+    Win32cr::LibCBridge.call C.StrCmpLogicalW(psz1, psz2), "shlwapi.dll"
     {% end %}
   end
 
   def strCatChainW(pszDst : Win32cr::Foundation::PWSTR, cchDst : UInt32, ichAt : UInt32, pszSrc : Win32cr::Foundation::PWSTR) : UInt32
     {% if !flag?(:docs) %}
-    C.StrCatChainW(pszDst, cchDst, ichAt, pszSrc)
+    Win32cr::LibCBridge.call C.StrCatChainW(pszDst, cchDst, ichAt, pszSrc), "shlwapi.dll"
     {% end %}
   end
 
   def strRetToBSTR(pstr : Win32cr::UI::Shell::Common::STRRET*, pidl : Win32cr::UI::Shell::Common::ITEMIDLIST*, pbstr : Win32cr::Foundation::BSTR*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.StrRetToBSTR(pstr, pidl, pbstr)
+    Win32cr::LibCBridge.call C.StrRetToBSTR(pstr, pidl, pbstr), "shlwapi.dll"
     {% end %}
   end
 
   def sHLoadIndirectString(pszSource : Win32cr::Foundation::PWSTR, pszOutBuf : Win32cr::Foundation::PWSTR, cchOutBuf : UInt32, ppvReserved : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.SHLoadIndirectString(pszSource, pszOutBuf, cchOutBuf, ppvReserved)
+    Win32cr::LibCBridge.call C.SHLoadIndirectString(pszSource, pszOutBuf, cchOutBuf, ppvReserved), "shlwapi.dll"
     {% end %}
   end
 
   def isCharSpaceA(wch : Win32cr::Foundation::CHAR) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.IsCharSpaceA(wch)
+    Win32cr::LibCBridge.call C.IsCharSpaceA(wch), "shlwapi.dll"
     {% end %}
   end
 
   def isCharSpaceW(wch : UInt16) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.IsCharSpaceW(wch)
+    Win32cr::LibCBridge.call C.IsCharSpaceW(wch), "shlwapi.dll"
     {% end %}
   end
 
   def strCmpCA(pszStr1 : Win32cr::Foundation::PSTR, pszStr2 : Win32cr::Foundation::PSTR) : Int32
     {% if !flag?(:docs) %}
-    C.StrCmpCA(pszStr1, pszStr2)
+    Win32cr::LibCBridge.call C.StrCmpCA(pszStr1, pszStr2), "shlwapi.dll"
     {% end %}
   end
 
   def strCmpCW(pszStr1 : Win32cr::Foundation::PWSTR, pszStr2 : Win32cr::Foundation::PWSTR) : Int32
     {% if !flag?(:docs) %}
-    C.StrCmpCW(pszStr1, pszStr2)
+    Win32cr::LibCBridge.call C.StrCmpCW(pszStr1, pszStr2), "shlwapi.dll"
     {% end %}
   end
 
   def strCmpICA(pszStr1 : Win32cr::Foundation::PSTR, pszStr2 : Win32cr::Foundation::PSTR) : Int32
     {% if !flag?(:docs) %}
-    C.StrCmpICA(pszStr1, pszStr2)
+    Win32cr::LibCBridge.call C.StrCmpICA(pszStr1, pszStr2), "shlwapi.dll"
     {% end %}
   end
 
   def strCmpICW(pszStr1 : Win32cr::Foundation::PWSTR, pszStr2 : Win32cr::Foundation::PWSTR) : Int32
     {% if !flag?(:docs) %}
-    C.StrCmpICW(pszStr1, pszStr2)
+    Win32cr::LibCBridge.call C.StrCmpICW(pszStr1, pszStr2), "shlwapi.dll"
     {% end %}
   end
 
   def strCmpNCA(pszStr1 : Win32cr::Foundation::PSTR, pszStr2 : Win32cr::Foundation::PSTR, nChar : Int32) : Int32
     {% if !flag?(:docs) %}
-    C.StrCmpNCA(pszStr1, pszStr2, nChar)
+    Win32cr::LibCBridge.call C.StrCmpNCA(pszStr1, pszStr2, nChar), "shlwapi.dll"
     {% end %}
   end
 
   def strCmpNCW(pszStr1 : Win32cr::Foundation::PWSTR, pszStr2 : Win32cr::Foundation::PWSTR, nChar : Int32) : Int32
     {% if !flag?(:docs) %}
-    C.StrCmpNCW(pszStr1, pszStr2, nChar)
+    Win32cr::LibCBridge.call C.StrCmpNCW(pszStr1, pszStr2, nChar), "shlwapi.dll"
     {% end %}
   end
 
   def strCmpNICA(pszStr1 : Win32cr::Foundation::PSTR, pszStr2 : Win32cr::Foundation::PSTR, nChar : Int32) : Int32
     {% if !flag?(:docs) %}
-    C.StrCmpNICA(pszStr1, pszStr2, nChar)
+    Win32cr::LibCBridge.call C.StrCmpNICA(pszStr1, pszStr2, nChar), "shlwapi.dll"
     {% end %}
   end
 
   def strCmpNICW(pszStr1 : Win32cr::Foundation::PWSTR, pszStr2 : Win32cr::Foundation::PWSTR, nChar : Int32) : Int32
     {% if !flag?(:docs) %}
-    C.StrCmpNICW(pszStr1, pszStr2, nChar)
+    Win32cr::LibCBridge.call C.StrCmpNICW(pszStr1, pszStr2, nChar), "shlwapi.dll"
     {% end %}
   end
 
   def intlStrEqWorkerA(fCaseSens : Win32cr::Foundation::BOOL, lpString1 : Win32cr::Foundation::PSTR, lpString2 : Win32cr::Foundation::PSTR, nChar : Int32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.IntlStrEqWorkerA(fCaseSens, lpString1, lpString2, nChar)
+    Win32cr::LibCBridge.call C.IntlStrEqWorkerA(fCaseSens, lpString1, lpString2, nChar), "shlwapi.dll"
     {% end %}
   end
 
   def intlStrEqWorkerW(fCaseSens : Win32cr::Foundation::BOOL, lpString1 : Win32cr::Foundation::PWSTR, lpString2 : Win32cr::Foundation::PWSTR, nChar : Int32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.IntlStrEqWorkerW(fCaseSens, lpString1, lpString2, nChar)
+    Win32cr::LibCBridge.call C.IntlStrEqWorkerW(fCaseSens, lpString1, lpString2, nChar), "shlwapi.dll"
     {% end %}
   end
 
   def pathAddBackslashA(pszPath : Win32cr::Foundation::PSTR) : Win32cr::Foundation::PSTR
     {% if !flag?(:docs) %}
-    C.PathAddBackslashA(pszPath)
+    Win32cr::LibCBridge.call C.PathAddBackslashA(pszPath), "shlwapi.dll"
     {% end %}
   end
 
   def pathAddBackslashW(pszPath : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::PWSTR
     {% if !flag?(:docs) %}
-    C.PathAddBackslashW(pszPath)
+    Win32cr::LibCBridge.call C.PathAddBackslashW(pszPath), "shlwapi.dll"
     {% end %}
   end
 
   def pathAddExtensionA(pszPath : Win32cr::Foundation::PSTR, pszExt : Win32cr::Foundation::PSTR) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.PathAddExtensionA(pszPath, pszExt)
+    Win32cr::LibCBridge.call C.PathAddExtensionA(pszPath, pszExt), "shlwapi.dll"
     {% end %}
   end
 
   def pathAddExtensionW(pszPath : Win32cr::Foundation::PWSTR, pszExt : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.PathAddExtensionW(pszPath, pszExt)
+    Win32cr::LibCBridge.call C.PathAddExtensionW(pszPath, pszExt), "shlwapi.dll"
     {% end %}
   end
 
   def pathAppendA(pszPath : Win32cr::Foundation::PSTR, pszMore : Win32cr::Foundation::PSTR) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.PathAppendA(pszPath, pszMore)
+    Win32cr::LibCBridge.call C.PathAppendA(pszPath, pszMore), "shlwapi.dll"
     {% end %}
   end
 
   def pathAppendW(pszPath : Win32cr::Foundation::PWSTR, pszMore : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.PathAppendW(pszPath, pszMore)
+    Win32cr::LibCBridge.call C.PathAppendW(pszPath, pszMore), "shlwapi.dll"
     {% end %}
   end
 
   def pathBuildRootA(pszRoot : Win32cr::Foundation::PSTR, iDrive : Int32) : Win32cr::Foundation::PSTR
     {% if !flag?(:docs) %}
-    C.PathBuildRootA(pszRoot, iDrive)
+    Win32cr::LibCBridge.call C.PathBuildRootA(pszRoot, iDrive), "shlwapi.dll"
     {% end %}
   end
 
   def pathBuildRootW(pszRoot : Win32cr::Foundation::PWSTR, iDrive : Int32) : Win32cr::Foundation::PWSTR
     {% if !flag?(:docs) %}
-    C.PathBuildRootW(pszRoot, iDrive)
+    Win32cr::LibCBridge.call C.PathBuildRootW(pszRoot, iDrive), "shlwapi.dll"
     {% end %}
   end
 
   def pathCanonicalizeA(pszBuf : Win32cr::Foundation::PSTR, pszPath : Win32cr::Foundation::PSTR) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.PathCanonicalizeA(pszBuf, pszPath)
+    Win32cr::LibCBridge.call C.PathCanonicalizeA(pszBuf, pszPath), "shlwapi.dll"
     {% end %}
   end
 
   def pathCanonicalizeW(pszBuf : Win32cr::Foundation::PWSTR, pszPath : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.PathCanonicalizeW(pszBuf, pszPath)
+    Win32cr::LibCBridge.call C.PathCanonicalizeW(pszBuf, pszPath), "shlwapi.dll"
     {% end %}
   end
 
   def pathCombineA(pszDest : Win32cr::Foundation::PSTR, pszDir : Win32cr::Foundation::PSTR, pszFile : Win32cr::Foundation::PSTR) : Win32cr::Foundation::PSTR
     {% if !flag?(:docs) %}
-    C.PathCombineA(pszDest, pszDir, pszFile)
+    Win32cr::LibCBridge.call C.PathCombineA(pszDest, pszDir, pszFile), "shlwapi.dll"
     {% end %}
   end
 
   def pathCombineW(pszDest : Win32cr::Foundation::PWSTR, pszDir : Win32cr::Foundation::PWSTR, pszFile : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::PWSTR
     {% if !flag?(:docs) %}
-    C.PathCombineW(pszDest, pszDir, pszFile)
+    Win32cr::LibCBridge.call C.PathCombineW(pszDest, pszDir, pszFile), "shlwapi.dll"
     {% end %}
   end
 
   def pathCompactPathA(hDC : Win32cr::Graphics::Gdi::HDC, pszPath : Win32cr::Foundation::PSTR, dx : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.PathCompactPathA(hDC, pszPath, dx)
+    Win32cr::LibCBridge.call C.PathCompactPathA(hDC, pszPath, dx), "shlwapi.dll"
     {% end %}
   end
 
   def pathCompactPathW(hDC : Win32cr::Graphics::Gdi::HDC, pszPath : Win32cr::Foundation::PWSTR, dx : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.PathCompactPathW(hDC, pszPath, dx)
+    Win32cr::LibCBridge.call C.PathCompactPathW(hDC, pszPath, dx), "shlwapi.dll"
     {% end %}
   end
 
   def pathCompactPathExA(pszOut : Win32cr::Foundation::PSTR, pszSrc : Win32cr::Foundation::PSTR, cchMax : UInt32, dwFlags : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.PathCompactPathExA(pszOut, pszSrc, cchMax, dwFlags)
+    Win32cr::LibCBridge.call C.PathCompactPathExA(pszOut, pszSrc, cchMax, dwFlags), "shlwapi.dll"
     {% end %}
   end
 
   def pathCompactPathExW(pszOut : Win32cr::Foundation::PWSTR, pszSrc : Win32cr::Foundation::PWSTR, cchMax : UInt32, dwFlags : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.PathCompactPathExW(pszOut, pszSrc, cchMax, dwFlags)
+    Win32cr::LibCBridge.call C.PathCompactPathExW(pszOut, pszSrc, cchMax, dwFlags), "shlwapi.dll"
     {% end %}
   end
 
   def pathCommonPrefixA(pszFile1 : Win32cr::Foundation::PSTR, pszFile2 : Win32cr::Foundation::PSTR, achPath : Win32cr::Foundation::PSTR) : Int32
     {% if !flag?(:docs) %}
-    C.PathCommonPrefixA(pszFile1, pszFile2, achPath)
+    Win32cr::LibCBridge.call C.PathCommonPrefixA(pszFile1, pszFile2, achPath), "shlwapi.dll"
     {% end %}
   end
 
   def pathCommonPrefixW(pszFile1 : Win32cr::Foundation::PWSTR, pszFile2 : Win32cr::Foundation::PWSTR, achPath : Win32cr::Foundation::PWSTR) : Int32
     {% if !flag?(:docs) %}
-    C.PathCommonPrefixW(pszFile1, pszFile2, achPath)
+    Win32cr::LibCBridge.call C.PathCommonPrefixW(pszFile1, pszFile2, achPath), "shlwapi.dll"
     {% end %}
   end
 
   def pathFileExistsA(pszPath : Win32cr::Foundation::PSTR) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.PathFileExistsA(pszPath)
+    Win32cr::LibCBridge.call C.PathFileExistsA(pszPath), "shlwapi.dll"
     {% end %}
   end
 
   def pathFileExistsW(pszPath : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.PathFileExistsW(pszPath)
+    Win32cr::LibCBridge.call C.PathFileExistsW(pszPath), "shlwapi.dll"
     {% end %}
   end
 
   def pathFindExtensionA(pszPath : Win32cr::Foundation::PSTR) : Win32cr::Foundation::PSTR
     {% if !flag?(:docs) %}
-    C.PathFindExtensionA(pszPath)
+    Win32cr::LibCBridge.call C.PathFindExtensionA(pszPath), "shlwapi.dll"
     {% end %}
   end
 
   def pathFindExtensionW(pszPath : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::PWSTR
     {% if !flag?(:docs) %}
-    C.PathFindExtensionW(pszPath)
+    Win32cr::LibCBridge.call C.PathFindExtensionW(pszPath), "shlwapi.dll"
     {% end %}
   end
 
   def pathFindFileNameA(pszPath : Win32cr::Foundation::PSTR) : Win32cr::Foundation::PSTR
     {% if !flag?(:docs) %}
-    C.PathFindFileNameA(pszPath)
+    Win32cr::LibCBridge.call C.PathFindFileNameA(pszPath), "shlwapi.dll"
     {% end %}
   end
 
   def pathFindFileNameW(pszPath : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::PWSTR
     {% if !flag?(:docs) %}
-    C.PathFindFileNameW(pszPath)
+    Win32cr::LibCBridge.call C.PathFindFileNameW(pszPath), "shlwapi.dll"
     {% end %}
   end
 
   def pathFindNextComponentA(pszPath : Win32cr::Foundation::PSTR) : Win32cr::Foundation::PSTR
     {% if !flag?(:docs) %}
-    C.PathFindNextComponentA(pszPath)
+    Win32cr::LibCBridge.call C.PathFindNextComponentA(pszPath), "shlwapi.dll"
     {% end %}
   end
 
   def pathFindNextComponentW(pszPath : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::PWSTR
     {% if !flag?(:docs) %}
-    C.PathFindNextComponentW(pszPath)
+    Win32cr::LibCBridge.call C.PathFindNextComponentW(pszPath), "shlwapi.dll"
     {% end %}
   end
 
   def pathFindOnPathA(pszPath : Win32cr::Foundation::PSTR, ppszOtherDirs : Int8**) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.PathFindOnPathA(pszPath, ppszOtherDirs)
+    Win32cr::LibCBridge.call C.PathFindOnPathA(pszPath, ppszOtherDirs), "shlwapi.dll"
     {% end %}
   end
 
   def pathFindOnPathW(pszPath : Win32cr::Foundation::PWSTR, ppszOtherDirs : UInt16**) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.PathFindOnPathW(pszPath, ppszOtherDirs)
+    Win32cr::LibCBridge.call C.PathFindOnPathW(pszPath, ppszOtherDirs), "shlwapi.dll"
     {% end %}
   end
 
   def pathFindSuffixArrayA(pszPath : Win32cr::Foundation::PSTR, apszSuffix : Win32cr::Foundation::PSTR*, iArraySize : Int32) : Win32cr::Foundation::PSTR
     {% if !flag?(:docs) %}
-    C.PathFindSuffixArrayA(pszPath, apszSuffix, iArraySize)
+    Win32cr::LibCBridge.call C.PathFindSuffixArrayA(pszPath, apszSuffix, iArraySize), "shlwapi.dll"
     {% end %}
   end
 
   def pathFindSuffixArrayW(pszPath : Win32cr::Foundation::PWSTR, apszSuffix : Win32cr::Foundation::PWSTR*, iArraySize : Int32) : Win32cr::Foundation::PWSTR
     {% if !flag?(:docs) %}
-    C.PathFindSuffixArrayW(pszPath, apszSuffix, iArraySize)
+    Win32cr::LibCBridge.call C.PathFindSuffixArrayW(pszPath, apszSuffix, iArraySize), "shlwapi.dll"
     {% end %}
   end
 
   def pathGetArgsA(pszPath : Win32cr::Foundation::PSTR) : Win32cr::Foundation::PSTR
     {% if !flag?(:docs) %}
-    C.PathGetArgsA(pszPath)
+    Win32cr::LibCBridge.call C.PathGetArgsA(pszPath), "shlwapi.dll"
     {% end %}
   end
 
   def pathGetArgsW(pszPath : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::PWSTR
     {% if !flag?(:docs) %}
-    C.PathGetArgsW(pszPath)
+    Win32cr::LibCBridge.call C.PathGetArgsW(pszPath), "shlwapi.dll"
     {% end %}
   end
 
   def pathIsLFNFileSpecA(pszName : Win32cr::Foundation::PSTR) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.PathIsLFNFileSpecA(pszName)
+    Win32cr::LibCBridge.call C.PathIsLFNFileSpecA(pszName), "shlwapi.dll"
     {% end %}
   end
 
   def pathIsLFNFileSpecW(pszName : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.PathIsLFNFileSpecW(pszName)
+    Win32cr::LibCBridge.call C.PathIsLFNFileSpecW(pszName), "shlwapi.dll"
     {% end %}
   end
 
   def pathGetCharTypeA(ch : UInt8) : UInt32
     {% if !flag?(:docs) %}
-    C.PathGetCharTypeA(ch)
+    Win32cr::LibCBridge.call C.PathGetCharTypeA(ch), "shlwapi.dll"
     {% end %}
   end
 
   def pathGetCharTypeW(ch : UInt16) : UInt32
     {% if !flag?(:docs) %}
-    C.PathGetCharTypeW(ch)
+    Win32cr::LibCBridge.call C.PathGetCharTypeW(ch), "shlwapi.dll"
     {% end %}
   end
 
   def pathGetDriveNumberA(pszPath : Win32cr::Foundation::PSTR) : Int32
     {% if !flag?(:docs) %}
-    C.PathGetDriveNumberA(pszPath)
+    Win32cr::LibCBridge.call C.PathGetDriveNumberA(pszPath), "shlwapi.dll"
     {% end %}
   end
 
   def pathGetDriveNumberW(pszPath : Win32cr::Foundation::PWSTR) : Int32
     {% if !flag?(:docs) %}
-    C.PathGetDriveNumberW(pszPath)
+    Win32cr::LibCBridge.call C.PathGetDriveNumberW(pszPath), "shlwapi.dll"
     {% end %}
   end
 
   def pathIsDirectoryA(pszPath : Win32cr::Foundation::PSTR) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.PathIsDirectoryA(pszPath)
+    Win32cr::LibCBridge.call C.PathIsDirectoryA(pszPath), "shlwapi.dll"
     {% end %}
   end
 
   def pathIsDirectoryW(pszPath : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.PathIsDirectoryW(pszPath)
+    Win32cr::LibCBridge.call C.PathIsDirectoryW(pszPath), "shlwapi.dll"
     {% end %}
   end
 
   def pathIsDirectoryEmptyA(pszPath : Win32cr::Foundation::PSTR) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.PathIsDirectoryEmptyA(pszPath)
+    Win32cr::LibCBridge.call C.PathIsDirectoryEmptyA(pszPath), "shlwapi.dll"
     {% end %}
   end
 
   def pathIsDirectoryEmptyW(pszPath : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.PathIsDirectoryEmptyW(pszPath)
+    Win32cr::LibCBridge.call C.PathIsDirectoryEmptyW(pszPath), "shlwapi.dll"
     {% end %}
   end
 
   def pathIsFileSpecA(pszPath : Win32cr::Foundation::PSTR) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.PathIsFileSpecA(pszPath)
+    Win32cr::LibCBridge.call C.PathIsFileSpecA(pszPath), "shlwapi.dll"
     {% end %}
   end
 
   def pathIsFileSpecW(pszPath : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.PathIsFileSpecW(pszPath)
+    Win32cr::LibCBridge.call C.PathIsFileSpecW(pszPath), "shlwapi.dll"
     {% end %}
   end
 
   def pathIsPrefixA(pszPrefix : Win32cr::Foundation::PSTR, pszPath : Win32cr::Foundation::PSTR) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.PathIsPrefixA(pszPrefix, pszPath)
+    Win32cr::LibCBridge.call C.PathIsPrefixA(pszPrefix, pszPath), "shlwapi.dll"
     {% end %}
   end
 
   def pathIsPrefixW(pszPrefix : Win32cr::Foundation::PWSTR, pszPath : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.PathIsPrefixW(pszPrefix, pszPath)
+    Win32cr::LibCBridge.call C.PathIsPrefixW(pszPrefix, pszPath), "shlwapi.dll"
     {% end %}
   end
 
   def pathIsRelativeA(pszPath : Win32cr::Foundation::PSTR) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.PathIsRelativeA(pszPath)
+    Win32cr::LibCBridge.call C.PathIsRelativeA(pszPath), "shlwapi.dll"
     {% end %}
   end
 
   def pathIsRelativeW(pszPath : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.PathIsRelativeW(pszPath)
+    Win32cr::LibCBridge.call C.PathIsRelativeW(pszPath), "shlwapi.dll"
     {% end %}
   end
 
   def pathIsRootA(pszPath : Win32cr::Foundation::PSTR) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.PathIsRootA(pszPath)
+    Win32cr::LibCBridge.call C.PathIsRootA(pszPath), "shlwapi.dll"
     {% end %}
   end
 
   def pathIsRootW(pszPath : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.PathIsRootW(pszPath)
+    Win32cr::LibCBridge.call C.PathIsRootW(pszPath), "shlwapi.dll"
     {% end %}
   end
 
   def pathIsSameRootA(pszPath1 : Win32cr::Foundation::PSTR, pszPath2 : Win32cr::Foundation::PSTR) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.PathIsSameRootA(pszPath1, pszPath2)
+    Win32cr::LibCBridge.call C.PathIsSameRootA(pszPath1, pszPath2), "shlwapi.dll"
     {% end %}
   end
 
   def pathIsSameRootW(pszPath1 : Win32cr::Foundation::PWSTR, pszPath2 : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.PathIsSameRootW(pszPath1, pszPath2)
+    Win32cr::LibCBridge.call C.PathIsSameRootW(pszPath1, pszPath2), "shlwapi.dll"
     {% end %}
   end
 
   def pathIsUNCA(pszPath : Win32cr::Foundation::PSTR) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.PathIsUNCA(pszPath)
+    Win32cr::LibCBridge.call C.PathIsUNCA(pszPath), "shlwapi.dll"
     {% end %}
   end
 
   def pathIsUNCW(pszPath : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.PathIsUNCW(pszPath)
+    Win32cr::LibCBridge.call C.PathIsUNCW(pszPath), "shlwapi.dll"
     {% end %}
   end
 
   def pathIsNetworkPathA(pszPath : Win32cr::Foundation::PSTR) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.PathIsNetworkPathA(pszPath)
+    Win32cr::LibCBridge.call C.PathIsNetworkPathA(pszPath), "shlwapi.dll"
     {% end %}
   end
 
   def pathIsNetworkPathW(pszPath : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.PathIsNetworkPathW(pszPath)
+    Win32cr::LibCBridge.call C.PathIsNetworkPathW(pszPath), "shlwapi.dll"
     {% end %}
   end
 
   def pathIsUNCServerA(pszPath : Win32cr::Foundation::PSTR) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.PathIsUNCServerA(pszPath)
+    Win32cr::LibCBridge.call C.PathIsUNCServerA(pszPath), "shlwapi.dll"
     {% end %}
   end
 
   def pathIsUNCServerW(pszPath : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.PathIsUNCServerW(pszPath)
+    Win32cr::LibCBridge.call C.PathIsUNCServerW(pszPath), "shlwapi.dll"
     {% end %}
   end
 
   def pathIsUNCServerShareA(pszPath : Win32cr::Foundation::PSTR) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.PathIsUNCServerShareA(pszPath)
+    Win32cr::LibCBridge.call C.PathIsUNCServerShareA(pszPath), "shlwapi.dll"
     {% end %}
   end
 
   def pathIsUNCServerShareW(pszPath : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.PathIsUNCServerShareW(pszPath)
+    Win32cr::LibCBridge.call C.PathIsUNCServerShareW(pszPath), "shlwapi.dll"
     {% end %}
   end
 
   def pathIsContentTypeA(pszPath : Win32cr::Foundation::PSTR, pszContentType : Win32cr::Foundation::PSTR) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.PathIsContentTypeA(pszPath, pszContentType)
+    Win32cr::LibCBridge.call C.PathIsContentTypeA(pszPath, pszContentType), "shlwapi.dll"
     {% end %}
   end
 
   def pathIsContentTypeW(pszPath : Win32cr::Foundation::PWSTR, pszContentType : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.PathIsContentTypeW(pszPath, pszContentType)
+    Win32cr::LibCBridge.call C.PathIsContentTypeW(pszPath, pszContentType), "shlwapi.dll"
     {% end %}
   end
 
   def pathIsURLA(pszPath : Win32cr::Foundation::PSTR) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.PathIsURLA(pszPath)
+    Win32cr::LibCBridge.call C.PathIsURLA(pszPath), "shlwapi.dll"
     {% end %}
   end
 
   def pathIsURLW(pszPath : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.PathIsURLW(pszPath)
+    Win32cr::LibCBridge.call C.PathIsURLW(pszPath), "shlwapi.dll"
     {% end %}
   end
 
   def pathMakePrettyA(pszPath : Win32cr::Foundation::PSTR) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.PathMakePrettyA(pszPath)
+    Win32cr::LibCBridge.call C.PathMakePrettyA(pszPath), "shlwapi.dll"
     {% end %}
   end
 
   def pathMakePrettyW(pszPath : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.PathMakePrettyW(pszPath)
+    Win32cr::LibCBridge.call C.PathMakePrettyW(pszPath), "shlwapi.dll"
     {% end %}
   end
 
   def pathMatchSpecA(pszFile : Win32cr::Foundation::PSTR, pszSpec : Win32cr::Foundation::PSTR) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.PathMatchSpecA(pszFile, pszSpec)
+    Win32cr::LibCBridge.call C.PathMatchSpecA(pszFile, pszSpec), "shlwapi.dll"
     {% end %}
   end
 
   def pathMatchSpecW(pszFile : Win32cr::Foundation::PWSTR, pszSpec : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.PathMatchSpecW(pszFile, pszSpec)
+    Win32cr::LibCBridge.call C.PathMatchSpecW(pszFile, pszSpec), "shlwapi.dll"
     {% end %}
   end
 
   def pathMatchSpecExA(pszFile : Win32cr::Foundation::PSTR, pszSpec : Win32cr::Foundation::PSTR, dwFlags : UInt32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.PathMatchSpecExA(pszFile, pszSpec, dwFlags)
+    Win32cr::LibCBridge.call C.PathMatchSpecExA(pszFile, pszSpec, dwFlags), "shlwapi.dll"
     {% end %}
   end
 
   def pathMatchSpecExW(pszFile : Win32cr::Foundation::PWSTR, pszSpec : Win32cr::Foundation::PWSTR, dwFlags : UInt32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.PathMatchSpecExW(pszFile, pszSpec, dwFlags)
+    Win32cr::LibCBridge.call C.PathMatchSpecExW(pszFile, pszSpec, dwFlags), "shlwapi.dll"
     {% end %}
   end
 
   def pathParseIconLocationA(pszIconFile : Win32cr::Foundation::PSTR) : Int32
     {% if !flag?(:docs) %}
-    C.PathParseIconLocationA(pszIconFile)
+    Win32cr::LibCBridge.call C.PathParseIconLocationA(pszIconFile), "shlwapi.dll"
     {% end %}
   end
 
   def pathParseIconLocationW(pszIconFile : Win32cr::Foundation::PWSTR) : Int32
     {% if !flag?(:docs) %}
-    C.PathParseIconLocationW(pszIconFile)
+    Win32cr::LibCBridge.call C.PathParseIconLocationW(pszIconFile), "shlwapi.dll"
     {% end %}
   end
 
   def pathQuoteSpacesA(lpsz : Win32cr::Foundation::PSTR) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.PathQuoteSpacesA(lpsz)
+    Win32cr::LibCBridge.call C.PathQuoteSpacesA(lpsz), "shlwapi.dll"
     {% end %}
   end
 
   def pathQuoteSpacesW(lpsz : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.PathQuoteSpacesW(lpsz)
+    Win32cr::LibCBridge.call C.PathQuoteSpacesW(lpsz), "shlwapi.dll"
     {% end %}
   end
 
   def pathRelativePathToA(pszPath : Win32cr::Foundation::PSTR, pszFrom : Win32cr::Foundation::PSTR, dwAttrFrom : UInt32, pszTo : Win32cr::Foundation::PSTR, dwAttrTo : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.PathRelativePathToA(pszPath, pszFrom, dwAttrFrom, pszTo, dwAttrTo)
+    Win32cr::LibCBridge.call C.PathRelativePathToA(pszPath, pszFrom, dwAttrFrom, pszTo, dwAttrTo), "shlwapi.dll"
     {% end %}
   end
 
   def pathRelativePathToW(pszPath : Win32cr::Foundation::PWSTR, pszFrom : Win32cr::Foundation::PWSTR, dwAttrFrom : UInt32, pszTo : Win32cr::Foundation::PWSTR, dwAttrTo : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.PathRelativePathToW(pszPath, pszFrom, dwAttrFrom, pszTo, dwAttrTo)
+    Win32cr::LibCBridge.call C.PathRelativePathToW(pszPath, pszFrom, dwAttrFrom, pszTo, dwAttrTo), "shlwapi.dll"
     {% end %}
   end
 
   def pathRemoveArgsA(pszPath : Win32cr::Foundation::PSTR) : Void
     {% if !flag?(:docs) %}
-    C.PathRemoveArgsA(pszPath)
+    Win32cr::LibCBridge.call C.PathRemoveArgsA(pszPath), "shlwapi.dll"
     {% end %}
   end
 
   def pathRemoveArgsW(pszPath : Win32cr::Foundation::PWSTR) : Void
     {% if !flag?(:docs) %}
-    C.PathRemoveArgsW(pszPath)
+    Win32cr::LibCBridge.call C.PathRemoveArgsW(pszPath), "shlwapi.dll"
     {% end %}
   end
 
   def pathRemoveBackslashA(pszPath : Win32cr::Foundation::PSTR) : Win32cr::Foundation::PSTR
     {% if !flag?(:docs) %}
-    C.PathRemoveBackslashA(pszPath)
+    Win32cr::LibCBridge.call C.PathRemoveBackslashA(pszPath), "shlwapi.dll"
     {% end %}
   end
 
   def pathRemoveBackslashW(pszPath : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::PWSTR
     {% if !flag?(:docs) %}
-    C.PathRemoveBackslashW(pszPath)
+    Win32cr::LibCBridge.call C.PathRemoveBackslashW(pszPath), "shlwapi.dll"
     {% end %}
   end
 
   def pathRemoveBlanksA(pszPath : Win32cr::Foundation::PSTR) : Void
     {% if !flag?(:docs) %}
-    C.PathRemoveBlanksA(pszPath)
+    Win32cr::LibCBridge.call C.PathRemoveBlanksA(pszPath), "shlwapi.dll"
     {% end %}
   end
 
   def pathRemoveBlanksW(pszPath : Win32cr::Foundation::PWSTR) : Void
     {% if !flag?(:docs) %}
-    C.PathRemoveBlanksW(pszPath)
+    Win32cr::LibCBridge.call C.PathRemoveBlanksW(pszPath), "shlwapi.dll"
     {% end %}
   end
 
   def pathRemoveExtensionA(pszPath : Win32cr::Foundation::PSTR) : Void
     {% if !flag?(:docs) %}
-    C.PathRemoveExtensionA(pszPath)
+    Win32cr::LibCBridge.call C.PathRemoveExtensionA(pszPath), "shlwapi.dll"
     {% end %}
   end
 
   def pathRemoveExtensionW(pszPath : Win32cr::Foundation::PWSTR) : Void
     {% if !flag?(:docs) %}
-    C.PathRemoveExtensionW(pszPath)
+    Win32cr::LibCBridge.call C.PathRemoveExtensionW(pszPath), "shlwapi.dll"
     {% end %}
   end
 
   def pathRemoveFileSpecA(pszPath : Win32cr::Foundation::PSTR) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.PathRemoveFileSpecA(pszPath)
+    Win32cr::LibCBridge.call C.PathRemoveFileSpecA(pszPath), "shlwapi.dll"
     {% end %}
   end
 
   def pathRemoveFileSpecW(pszPath : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.PathRemoveFileSpecW(pszPath)
+    Win32cr::LibCBridge.call C.PathRemoveFileSpecW(pszPath), "shlwapi.dll"
     {% end %}
   end
 
   def pathRenameExtensionA(pszPath : Win32cr::Foundation::PSTR, pszExt : Win32cr::Foundation::PSTR) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.PathRenameExtensionA(pszPath, pszExt)
+    Win32cr::LibCBridge.call C.PathRenameExtensionA(pszPath, pszExt), "shlwapi.dll"
     {% end %}
   end
 
   def pathRenameExtensionW(pszPath : Win32cr::Foundation::PWSTR, pszExt : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.PathRenameExtensionW(pszPath, pszExt)
+    Win32cr::LibCBridge.call C.PathRenameExtensionW(pszPath, pszExt), "shlwapi.dll"
     {% end %}
   end
 
   def pathSearchAndQualifyA(pszPath : Win32cr::Foundation::PSTR, pszBuf : Win32cr::Foundation::PSTR, cchBuf : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.PathSearchAndQualifyA(pszPath, pszBuf, cchBuf)
+    Win32cr::LibCBridge.call C.PathSearchAndQualifyA(pszPath, pszBuf, cchBuf), "shlwapi.dll"
     {% end %}
   end
 
   def pathSearchAndQualifyW(pszPath : Win32cr::Foundation::PWSTR, pszBuf : Win32cr::Foundation::PWSTR, cchBuf : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.PathSearchAndQualifyW(pszPath, pszBuf, cchBuf)
+    Win32cr::LibCBridge.call C.PathSearchAndQualifyW(pszPath, pszBuf, cchBuf), "shlwapi.dll"
     {% end %}
   end
 
   def pathSetDlgItemPathA(hDlg : Win32cr::Foundation::HWND, id : Int32, pszPath : Win32cr::Foundation::PSTR) : Void
     {% if !flag?(:docs) %}
-    C.PathSetDlgItemPathA(hDlg, id, pszPath)
+    Win32cr::LibCBridge.call C.PathSetDlgItemPathA(hDlg, id, pszPath), "shlwapi.dll"
     {% end %}
   end
 
   def pathSetDlgItemPathW(hDlg : Win32cr::Foundation::HWND, id : Int32, pszPath : Win32cr::Foundation::PWSTR) : Void
     {% if !flag?(:docs) %}
-    C.PathSetDlgItemPathW(hDlg, id, pszPath)
+    Win32cr::LibCBridge.call C.PathSetDlgItemPathW(hDlg, id, pszPath), "shlwapi.dll"
     {% end %}
   end
 
   def pathSkipRootA(pszPath : Win32cr::Foundation::PSTR) : Win32cr::Foundation::PSTR
     {% if !flag?(:docs) %}
-    C.PathSkipRootA(pszPath)
+    Win32cr::LibCBridge.call C.PathSkipRootA(pszPath), "shlwapi.dll"
     {% end %}
   end
 
   def pathSkipRootW(pszPath : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::PWSTR
     {% if !flag?(:docs) %}
-    C.PathSkipRootW(pszPath)
+    Win32cr::LibCBridge.call C.PathSkipRootW(pszPath), "shlwapi.dll"
     {% end %}
   end
 
   def pathStripPathA(pszPath : Win32cr::Foundation::PSTR) : Void
     {% if !flag?(:docs) %}
-    C.PathStripPathA(pszPath)
+    Win32cr::LibCBridge.call C.PathStripPathA(pszPath), "shlwapi.dll"
     {% end %}
   end
 
   def pathStripPathW(pszPath : Win32cr::Foundation::PWSTR) : Void
     {% if !flag?(:docs) %}
-    C.PathStripPathW(pszPath)
+    Win32cr::LibCBridge.call C.PathStripPathW(pszPath), "shlwapi.dll"
     {% end %}
   end
 
   def pathStripToRootA(pszPath : Win32cr::Foundation::PSTR) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.PathStripToRootA(pszPath)
+    Win32cr::LibCBridge.call C.PathStripToRootA(pszPath), "shlwapi.dll"
     {% end %}
   end
 
   def pathStripToRootW(pszPath : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.PathStripToRootW(pszPath)
+    Win32cr::LibCBridge.call C.PathStripToRootW(pszPath), "shlwapi.dll"
     {% end %}
   end
 
   def pathUnquoteSpacesA(lpsz : Win32cr::Foundation::PSTR) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.PathUnquoteSpacesA(lpsz)
+    Win32cr::LibCBridge.call C.PathUnquoteSpacesA(lpsz), "shlwapi.dll"
     {% end %}
   end
 
   def pathUnquoteSpacesW(lpsz : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.PathUnquoteSpacesW(lpsz)
+    Win32cr::LibCBridge.call C.PathUnquoteSpacesW(lpsz), "shlwapi.dll"
     {% end %}
   end
 
   def pathMakeSystemFolderA(pszPath : Win32cr::Foundation::PSTR) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.PathMakeSystemFolderA(pszPath)
+    Win32cr::LibCBridge.call C.PathMakeSystemFolderA(pszPath), "shlwapi.dll"
     {% end %}
   end
 
   def pathMakeSystemFolderW(pszPath : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.PathMakeSystemFolderW(pszPath)
+    Win32cr::LibCBridge.call C.PathMakeSystemFolderW(pszPath), "shlwapi.dll"
     {% end %}
   end
 
   def pathUnmakeSystemFolderA(pszPath : Win32cr::Foundation::PSTR) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.PathUnmakeSystemFolderA(pszPath)
+    Win32cr::LibCBridge.call C.PathUnmakeSystemFolderA(pszPath), "shlwapi.dll"
     {% end %}
   end
 
   def pathUnmakeSystemFolderW(pszPath : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.PathUnmakeSystemFolderW(pszPath)
+    Win32cr::LibCBridge.call C.PathUnmakeSystemFolderW(pszPath), "shlwapi.dll"
     {% end %}
   end
 
   def pathIsSystemFolderA(pszPath : Win32cr::Foundation::PSTR, dwAttrb : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.PathIsSystemFolderA(pszPath, dwAttrb)
+    Win32cr::LibCBridge.call C.PathIsSystemFolderA(pszPath, dwAttrb), "shlwapi.dll"
     {% end %}
   end
 
   def pathIsSystemFolderW(pszPath : Win32cr::Foundation::PWSTR, dwAttrb : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.PathIsSystemFolderW(pszPath, dwAttrb)
+    Win32cr::LibCBridge.call C.PathIsSystemFolderW(pszPath, dwAttrb), "shlwapi.dll"
     {% end %}
   end
 
   def pathUndecorateA(pszPath : Win32cr::Foundation::PSTR) : Void
     {% if !flag?(:docs) %}
-    C.PathUndecorateA(pszPath)
+    Win32cr::LibCBridge.call C.PathUndecorateA(pszPath), "shlwapi.dll"
     {% end %}
   end
 
   def pathUndecorateW(pszPath : Win32cr::Foundation::PWSTR) : Void
     {% if !flag?(:docs) %}
-    C.PathUndecorateW(pszPath)
+    Win32cr::LibCBridge.call C.PathUndecorateW(pszPath), "shlwapi.dll"
     {% end %}
   end
 
   def pathUnExpandEnvStringsA(pszPath : Win32cr::Foundation::PSTR, pszBuf : Win32cr::Foundation::PSTR, cchBuf : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.PathUnExpandEnvStringsA(pszPath, pszBuf, cchBuf)
+    Win32cr::LibCBridge.call C.PathUnExpandEnvStringsA(pszPath, pszBuf, cchBuf), "shlwapi.dll"
     {% end %}
   end
 
   def pathUnExpandEnvStringsW(pszPath : Win32cr::Foundation::PWSTR, pszBuf : Win32cr::Foundation::PWSTR, cchBuf : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.PathUnExpandEnvStringsW(pszPath, pszBuf, cchBuf)
+    Win32cr::LibCBridge.call C.PathUnExpandEnvStringsW(pszPath, pszBuf, cchBuf), "shlwapi.dll"
     {% end %}
   end
 
   def urlCompareA(psz1 : Win32cr::Foundation::PSTR, psz2 : Win32cr::Foundation::PSTR, fIgnoreSlash : Win32cr::Foundation::BOOL) : Int32
     {% if !flag?(:docs) %}
-    C.UrlCompareA(psz1, psz2, fIgnoreSlash)
+    Win32cr::LibCBridge.call C.UrlCompareA(psz1, psz2, fIgnoreSlash), "shlwapi.dll"
     {% end %}
   end
 
   def urlCompareW(psz1 : Win32cr::Foundation::PWSTR, psz2 : Win32cr::Foundation::PWSTR, fIgnoreSlash : Win32cr::Foundation::BOOL) : Int32
     {% if !flag?(:docs) %}
-    C.UrlCompareW(psz1, psz2, fIgnoreSlash)
+    Win32cr::LibCBridge.call C.UrlCompareW(psz1, psz2, fIgnoreSlash), "shlwapi.dll"
     {% end %}
   end
 
   def urlCombineA(pszBase : Win32cr::Foundation::PSTR, pszRelative : Win32cr::Foundation::PSTR, pszCombined : Win32cr::Foundation::PSTR, pcchCombined : UInt32*, dwFlags : UInt32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.UrlCombineA(pszBase, pszRelative, pszCombined, pcchCombined, dwFlags)
+    Win32cr::LibCBridge.call C.UrlCombineA(pszBase, pszRelative, pszCombined, pcchCombined, dwFlags), "shlwapi.dll"
     {% end %}
   end
 
   def urlCombineW(pszBase : Win32cr::Foundation::PWSTR, pszRelative : Win32cr::Foundation::PWSTR, pszCombined : Win32cr::Foundation::PWSTR, pcchCombined : UInt32*, dwFlags : UInt32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.UrlCombineW(pszBase, pszRelative, pszCombined, pcchCombined, dwFlags)
+    Win32cr::LibCBridge.call C.UrlCombineW(pszBase, pszRelative, pszCombined, pcchCombined, dwFlags), "shlwapi.dll"
     {% end %}
   end
 
   def urlCanonicalizeA(pszUrl : Win32cr::Foundation::PSTR, pszCanonicalized : Win32cr::Foundation::PSTR, pcchCanonicalized : UInt32*, dwFlags : UInt32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.UrlCanonicalizeA(pszUrl, pszCanonicalized, pcchCanonicalized, dwFlags)
+    Win32cr::LibCBridge.call C.UrlCanonicalizeA(pszUrl, pszCanonicalized, pcchCanonicalized, dwFlags), "shlwapi.dll"
     {% end %}
   end
 
   def urlCanonicalizeW(pszUrl : Win32cr::Foundation::PWSTR, pszCanonicalized : Win32cr::Foundation::PWSTR, pcchCanonicalized : UInt32*, dwFlags : UInt32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.UrlCanonicalizeW(pszUrl, pszCanonicalized, pcchCanonicalized, dwFlags)
+    Win32cr::LibCBridge.call C.UrlCanonicalizeW(pszUrl, pszCanonicalized, pcchCanonicalized, dwFlags), "shlwapi.dll"
     {% end %}
   end
 
   def urlIsOpaqueA(pszURL : Win32cr::Foundation::PSTR) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.UrlIsOpaqueA(pszURL)
+    Win32cr::LibCBridge.call C.UrlIsOpaqueA(pszURL), "shlwapi.dll"
     {% end %}
   end
 
   def urlIsOpaqueW(pszURL : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.UrlIsOpaqueW(pszURL)
+    Win32cr::LibCBridge.call C.UrlIsOpaqueW(pszURL), "shlwapi.dll"
     {% end %}
   end
 
   def urlIsNoHistoryA(pszURL : Win32cr::Foundation::PSTR) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.UrlIsNoHistoryA(pszURL)
+    Win32cr::LibCBridge.call C.UrlIsNoHistoryA(pszURL), "shlwapi.dll"
     {% end %}
   end
 
   def urlIsNoHistoryW(pszURL : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.UrlIsNoHistoryW(pszURL)
+    Win32cr::LibCBridge.call C.UrlIsNoHistoryW(pszURL), "shlwapi.dll"
     {% end %}
   end
 
   def urlIsA(pszUrl : Win32cr::Foundation::PSTR, url_is : Win32cr::UI::Shell::URLIS) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.UrlIsA(pszUrl, url_is)
+    Win32cr::LibCBridge.call C.UrlIsA(pszUrl, url_is), "shlwapi.dll"
     {% end %}
   end
 
   def urlIsW(pszUrl : Win32cr::Foundation::PWSTR, url_is : Win32cr::UI::Shell::URLIS) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.UrlIsW(pszUrl, url_is)
+    Win32cr::LibCBridge.call C.UrlIsW(pszUrl, url_is), "shlwapi.dll"
     {% end %}
   end
 
   def urlGetLocationA(pszURL : Win32cr::Foundation::PSTR) : Win32cr::Foundation::PSTR
     {% if !flag?(:docs) %}
-    C.UrlGetLocationA(pszURL)
+    Win32cr::LibCBridge.call C.UrlGetLocationA(pszURL), "shlwapi.dll"
     {% end %}
   end
 
   def urlGetLocationW(pszURL : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::PWSTR
     {% if !flag?(:docs) %}
-    C.UrlGetLocationW(pszURL)
+    Win32cr::LibCBridge.call C.UrlGetLocationW(pszURL), "shlwapi.dll"
     {% end %}
   end
 
   def urlUnescapeA(pszUrl : Win32cr::Foundation::PSTR, pszUnescaped : Win32cr::Foundation::PSTR, pcchUnescaped : UInt32*, dwFlags : UInt32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.UrlUnescapeA(pszUrl, pszUnescaped, pcchUnescaped, dwFlags)
+    Win32cr::LibCBridge.call C.UrlUnescapeA(pszUrl, pszUnescaped, pcchUnescaped, dwFlags), "shlwapi.dll"
     {% end %}
   end
 
   def urlUnescapeW(pszUrl : Win32cr::Foundation::PWSTR, pszUnescaped : Win32cr::Foundation::PWSTR, pcchUnescaped : UInt32*, dwFlags : UInt32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.UrlUnescapeW(pszUrl, pszUnescaped, pcchUnescaped, dwFlags)
+    Win32cr::LibCBridge.call C.UrlUnescapeW(pszUrl, pszUnescaped, pcchUnescaped, dwFlags), "shlwapi.dll"
     {% end %}
   end
 
   def urlEscapeA(pszUrl : Win32cr::Foundation::PSTR, pszEscaped : Win32cr::Foundation::PSTR, pcchEscaped : UInt32*, dwFlags : UInt32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.UrlEscapeA(pszUrl, pszEscaped, pcchEscaped, dwFlags)
+    Win32cr::LibCBridge.call C.UrlEscapeA(pszUrl, pszEscaped, pcchEscaped, dwFlags), "shlwapi.dll"
     {% end %}
   end
 
   def urlEscapeW(pszUrl : Win32cr::Foundation::PWSTR, pszEscaped : Win32cr::Foundation::PWSTR, pcchEscaped : UInt32*, dwFlags : UInt32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.UrlEscapeW(pszUrl, pszEscaped, pcchEscaped, dwFlags)
+    Win32cr::LibCBridge.call C.UrlEscapeW(pszUrl, pszEscaped, pcchEscaped, dwFlags), "shlwapi.dll"
     {% end %}
   end
 
   def urlCreateFromPathA(pszPath : Win32cr::Foundation::PSTR, pszUrl : Win32cr::Foundation::PSTR, pcchUrl : UInt32*, dwFlags : UInt32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.UrlCreateFromPathA(pszPath, pszUrl, pcchUrl, dwFlags)
+    Win32cr::LibCBridge.call C.UrlCreateFromPathA(pszPath, pszUrl, pcchUrl, dwFlags), "shlwapi.dll"
     {% end %}
   end
 
   def urlCreateFromPathW(pszPath : Win32cr::Foundation::PWSTR, pszUrl : Win32cr::Foundation::PWSTR, pcchUrl : UInt32*, dwFlags : UInt32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.UrlCreateFromPathW(pszPath, pszUrl, pcchUrl, dwFlags)
+    Win32cr::LibCBridge.call C.UrlCreateFromPathW(pszPath, pszUrl, pcchUrl, dwFlags), "shlwapi.dll"
     {% end %}
   end
 
   def pathCreateFromUrlA(pszUrl : Win32cr::Foundation::PSTR, pszPath : Win32cr::Foundation::PSTR, pcchPath : UInt32*, dwFlags : UInt32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.PathCreateFromUrlA(pszUrl, pszPath, pcchPath, dwFlags)
+    Win32cr::LibCBridge.call C.PathCreateFromUrlA(pszUrl, pszPath, pcchPath, dwFlags), "shlwapi.dll"
     {% end %}
   end
 
   def pathCreateFromUrlW(pszUrl : Win32cr::Foundation::PWSTR, pszPath : Win32cr::Foundation::PWSTR, pcchPath : UInt32*, dwFlags : UInt32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.PathCreateFromUrlW(pszUrl, pszPath, pcchPath, dwFlags)
+    Win32cr::LibCBridge.call C.PathCreateFromUrlW(pszUrl, pszPath, pcchPath, dwFlags), "shlwapi.dll"
     {% end %}
   end
 
   def pathCreateFromUrlAlloc(pszIn : Win32cr::Foundation::PWSTR, ppszOut : Win32cr::Foundation::PWSTR*, dwFlags : UInt32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.PathCreateFromUrlAlloc(pszIn, ppszOut, dwFlags)
+    Win32cr::LibCBridge.call C.PathCreateFromUrlAlloc(pszIn, ppszOut, dwFlags), "shlwapi.dll"
     {% end %}
   end
 
   def urlHashA(pszUrl : Win32cr::Foundation::PSTR, pbHash : UInt8*, cbHash : UInt32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.UrlHashA(pszUrl, pbHash, cbHash)
+    Win32cr::LibCBridge.call C.UrlHashA(pszUrl, pbHash, cbHash), "shlwapi.dll"
     {% end %}
   end
 
   def urlHashW(pszUrl : Win32cr::Foundation::PWSTR, pbHash : UInt8*, cbHash : UInt32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.UrlHashW(pszUrl, pbHash, cbHash)
+    Win32cr::LibCBridge.call C.UrlHashW(pszUrl, pbHash, cbHash), "shlwapi.dll"
     {% end %}
   end
 
   def urlGetPartW(pszIn : Win32cr::Foundation::PWSTR, pszOut : Win32cr::Foundation::PWSTR, pcchOut : UInt32*, dwPart : UInt32, dwFlags : UInt32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.UrlGetPartW(pszIn, pszOut, pcchOut, dwPart, dwFlags)
+    Win32cr::LibCBridge.call C.UrlGetPartW(pszIn, pszOut, pcchOut, dwPart, dwFlags), "shlwapi.dll"
     {% end %}
   end
 
   def urlGetPartA(pszIn : Win32cr::Foundation::PSTR, pszOut : Win32cr::Foundation::PSTR, pcchOut : UInt32*, dwPart : UInt32, dwFlags : UInt32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.UrlGetPartA(pszIn, pszOut, pcchOut, dwPart, dwFlags)
+    Win32cr::LibCBridge.call C.UrlGetPartA(pszIn, pszOut, pcchOut, dwPart, dwFlags), "shlwapi.dll"
     {% end %}
   end
 
   def urlApplySchemeA(pszIn : Win32cr::Foundation::PSTR, pszOut : Win32cr::Foundation::PSTR, pcchOut : UInt32*, dwFlags : UInt32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.UrlApplySchemeA(pszIn, pszOut, pcchOut, dwFlags)
+    Win32cr::LibCBridge.call C.UrlApplySchemeA(pszIn, pszOut, pcchOut, dwFlags), "shlwapi.dll"
     {% end %}
   end
 
   def urlApplySchemeW(pszIn : Win32cr::Foundation::PWSTR, pszOut : Win32cr::Foundation::PWSTR, pcchOut : UInt32*, dwFlags : UInt32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.UrlApplySchemeW(pszIn, pszOut, pcchOut, dwFlags)
+    Win32cr::LibCBridge.call C.UrlApplySchemeW(pszIn, pszOut, pcchOut, dwFlags), "shlwapi.dll"
     {% end %}
   end
 
   def hashData(pbData : UInt8*, cbData : UInt32, pbHash : UInt8*, cbHash : UInt32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.HashData(pbData, cbData, pbHash, cbHash)
+    Win32cr::LibCBridge.call C.HashData(pbData, cbData, pbHash, cbHash), "shlwapi.dll"
     {% end %}
   end
 
   def urlFixupW(pcszUrl : Win32cr::Foundation::PWSTR, pszTranslatedUrl : Win32cr::Foundation::PWSTR, cchMax : UInt32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.UrlFixupW(pcszUrl, pszTranslatedUrl, cchMax)
+    Win32cr::LibCBridge.call C.UrlFixupW(pcszUrl, pszTranslatedUrl, cchMax), "shlwapi.dll"
     {% end %}
   end
 
   def parseURLA(pcszURL : Win32cr::Foundation::PSTR, ppu : Win32cr::UI::Shell::PARSEDURLA*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.ParseURLA(pcszURL, ppu)
+    Win32cr::LibCBridge.call C.ParseURLA(pcszURL, ppu), "shlwapi.dll"
     {% end %}
   end
 
   def parseURLW(pcszURL : Win32cr::Foundation::PWSTR, ppu : Win32cr::UI::Shell::PARSEDURLW*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.ParseURLW(pcszURL, ppu)
+    Win32cr::LibCBridge.call C.ParseURLW(pcszURL, ppu), "shlwapi.dll"
     {% end %}
   end
 
   def sHDeleteEmptyKeyA(hkey : Win32cr::System::Registry::HKEY, pszSubKey : Win32cr::Foundation::PSTR) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.SHDeleteEmptyKeyA(hkey, pszSubKey)
+    Win32cr::LibCBridge.call C.SHDeleteEmptyKeyA(hkey, pszSubKey), "shlwapi.dll"
     {% end %}
   end
 
   def sHDeleteEmptyKeyW(hkey : Win32cr::System::Registry::HKEY, pszSubKey : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.SHDeleteEmptyKeyW(hkey, pszSubKey)
+    Win32cr::LibCBridge.call C.SHDeleteEmptyKeyW(hkey, pszSubKey), "shlwapi.dll"
     {% end %}
   end
 
   def sHDeleteKeyA(hkey : Win32cr::System::Registry::HKEY, pszSubKey : Win32cr::Foundation::PSTR) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.SHDeleteKeyA(hkey, pszSubKey)
+    Win32cr::LibCBridge.call C.SHDeleteKeyA(hkey, pszSubKey), "shlwapi.dll"
     {% end %}
   end
 
   def sHDeleteKeyW(hkey : Win32cr::System::Registry::HKEY, pszSubKey : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.SHDeleteKeyW(hkey, pszSubKey)
+    Win32cr::LibCBridge.call C.SHDeleteKeyW(hkey, pszSubKey), "shlwapi.dll"
     {% end %}
   end
 
   def sHRegDuplicateHKey(hkey : Win32cr::System::Registry::HKEY) : Win32cr::System::Registry::HKEY
     {% if !flag?(:docs) %}
-    C.SHRegDuplicateHKey(hkey)
+    Win32cr::LibCBridge.call C.SHRegDuplicateHKey(hkey), "shlwapi.dll"
     {% end %}
   end
 
   def sHDeleteValueA(hkey : Win32cr::System::Registry::HKEY, pszSubKey : Win32cr::Foundation::PSTR, pszValue : Win32cr::Foundation::PSTR) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.SHDeleteValueA(hkey, pszSubKey, pszValue)
+    Win32cr::LibCBridge.call C.SHDeleteValueA(hkey, pszSubKey, pszValue), "shlwapi.dll"
     {% end %}
   end
 
   def sHDeleteValueW(hkey : Win32cr::System::Registry::HKEY, pszSubKey : Win32cr::Foundation::PWSTR, pszValue : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.SHDeleteValueW(hkey, pszSubKey, pszValue)
+    Win32cr::LibCBridge.call C.SHDeleteValueW(hkey, pszSubKey, pszValue), "shlwapi.dll"
     {% end %}
   end
 
   def sHGetValueA(hkey : Win32cr::System::Registry::HKEY, pszSubKey : Win32cr::Foundation::PSTR, pszValue : Win32cr::Foundation::PSTR, pdwType : UInt32*, pvData : Void*, pcbData : UInt32*) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.SHGetValueA(hkey, pszSubKey, pszValue, pdwType, pvData, pcbData)
+    Win32cr::LibCBridge.call C.SHGetValueA(hkey, pszSubKey, pszValue, pdwType, pvData, pcbData), "shlwapi.dll"
     {% end %}
   end
 
   def sHGetValueW(hkey : Win32cr::System::Registry::HKEY, pszSubKey : Win32cr::Foundation::PWSTR, pszValue : Win32cr::Foundation::PWSTR, pdwType : UInt32*, pvData : Void*, pcbData : UInt32*) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.SHGetValueW(hkey, pszSubKey, pszValue, pdwType, pvData, pcbData)
+    Win32cr::LibCBridge.call C.SHGetValueW(hkey, pszSubKey, pszValue, pdwType, pvData, pcbData), "shlwapi.dll"
     {% end %}
   end
 
   def sHSetValueA(hkey : Win32cr::System::Registry::HKEY, pszSubKey : Win32cr::Foundation::PSTR, pszValue : Win32cr::Foundation::PSTR, dwType : UInt32, pvData : Void*, cbData : UInt32) : Int32
     {% if !flag?(:docs) %}
-    C.SHSetValueA(hkey, pszSubKey, pszValue, dwType, pvData, cbData)
+    Win32cr::LibCBridge.call C.SHSetValueA(hkey, pszSubKey, pszValue, dwType, pvData, cbData), "shlwapi.dll"
     {% end %}
   end
 
   def sHSetValueW(hkey : Win32cr::System::Registry::HKEY, pszSubKey : Win32cr::Foundation::PWSTR, pszValue : Win32cr::Foundation::PWSTR, dwType : UInt32, pvData : Void*, cbData : UInt32) : Int32
     {% if !flag?(:docs) %}
-    C.SHSetValueW(hkey, pszSubKey, pszValue, dwType, pvData, cbData)
+    Win32cr::LibCBridge.call C.SHSetValueW(hkey, pszSubKey, pszValue, dwType, pvData, cbData), "shlwapi.dll"
     {% end %}
   end
 
   def sHRegGetValueA(hkey : Win32cr::System::Registry::HKEY, pszSubKey : Win32cr::Foundation::PSTR, pszValue : Win32cr::Foundation::PSTR, srrfFlags : Int32, pdwType : UInt32*, pvData : Void*, pcbData : UInt32*) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.SHRegGetValueA(hkey, pszSubKey, pszValue, srrfFlags, pdwType, pvData, pcbData)
+    Win32cr::LibCBridge.call C.SHRegGetValueA(hkey, pszSubKey, pszValue, srrfFlags, pdwType, pvData, pcbData), "shlwapi.dll"
     {% end %}
   end
 
   def sHRegGetValueW(hkey : Win32cr::System::Registry::HKEY, pszSubKey : Win32cr::Foundation::PWSTR, pszValue : Win32cr::Foundation::PWSTR, srrfFlags : Int32, pdwType : UInt32*, pvData : Void*, pcbData : UInt32*) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.SHRegGetValueW(hkey, pszSubKey, pszValue, srrfFlags, pdwType, pvData, pcbData)
+    Win32cr::LibCBridge.call C.SHRegGetValueW(hkey, pszSubKey, pszValue, srrfFlags, pdwType, pvData, pcbData), "shlwapi.dll"
     {% end %}
   end
 
+  # Loaded from `shlwapi.dll` at runtime: there is no import library for it.
   def sHRegGetValueFromHKCUHKLM(pwszKey : Win32cr::Foundation::PWSTR, pwszValue : Win32cr::Foundation::PWSTR, srrfFlags : Int32, pdwType : UInt32*, pvData : Void*, pcbData : UInt32*) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.SHRegGetValueFromHKCUHKLM(pwszKey, pwszValue, srrfFlags, pdwType, pvData, pcbData)
+    Win32cr::LibCBridge.call C.SHRegGetValueFromHKCUHKLM(pwszKey, pwszValue, srrfFlags, pdwType, pvData, pcbData), "shlwapi.dll", link: false
     {% end %}
   end
 
   def sHQueryValueExA(hkey : Win32cr::System::Registry::HKEY, pszValue : Win32cr::Foundation::PSTR, pdwReserved : UInt32*, pdwType : UInt32*, pvData : Void*, pcbData : UInt32*) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.SHQueryValueExA(hkey, pszValue, pdwReserved, pdwType, pvData, pcbData)
+    Win32cr::LibCBridge.call C.SHQueryValueExA(hkey, pszValue, pdwReserved, pdwType, pvData, pcbData), "shlwapi.dll"
     {% end %}
   end
 
   def sHQueryValueExW(hkey : Win32cr::System::Registry::HKEY, pszValue : Win32cr::Foundation::PWSTR, pdwReserved : UInt32*, pdwType : UInt32*, pvData : Void*, pcbData : UInt32*) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.SHQueryValueExW(hkey, pszValue, pdwReserved, pdwType, pvData, pcbData)
+    Win32cr::LibCBridge.call C.SHQueryValueExW(hkey, pszValue, pdwReserved, pdwType, pvData, pcbData), "shlwapi.dll"
     {% end %}
   end
 
   def sHEnumKeyExA(hkey : Win32cr::System::Registry::HKEY, dwIndex : UInt32, pszName : Win32cr::Foundation::PSTR, pcchName : UInt32*) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.SHEnumKeyExA(hkey, dwIndex, pszName, pcchName)
+    Win32cr::LibCBridge.call C.SHEnumKeyExA(hkey, dwIndex, pszName, pcchName), "shlwapi.dll"
     {% end %}
   end
 
   def sHEnumKeyExW(hkey : Win32cr::System::Registry::HKEY, dwIndex : UInt32, pszName : Win32cr::Foundation::PWSTR, pcchName : UInt32*) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.SHEnumKeyExW(hkey, dwIndex, pszName, pcchName)
+    Win32cr::LibCBridge.call C.SHEnumKeyExW(hkey, dwIndex, pszName, pcchName), "shlwapi.dll"
     {% end %}
   end
 
   def sHEnumValueA(hkey : Win32cr::System::Registry::HKEY, dwIndex : UInt32, pszValueName : Win32cr::Foundation::PSTR, pcchValueName : UInt32*, pdwType : UInt32*, pvData : Void*, pcbData : UInt32*) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.SHEnumValueA(hkey, dwIndex, pszValueName, pcchValueName, pdwType, pvData, pcbData)
+    Win32cr::LibCBridge.call C.SHEnumValueA(hkey, dwIndex, pszValueName, pcchValueName, pdwType, pvData, pcbData), "shlwapi.dll"
     {% end %}
   end
 
   def sHEnumValueW(hkey : Win32cr::System::Registry::HKEY, dwIndex : UInt32, pszValueName : Win32cr::Foundation::PWSTR, pcchValueName : UInt32*, pdwType : UInt32*, pvData : Void*, pcbData : UInt32*) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.SHEnumValueW(hkey, dwIndex, pszValueName, pcchValueName, pdwType, pvData, pcbData)
+    Win32cr::LibCBridge.call C.SHEnumValueW(hkey, dwIndex, pszValueName, pcchValueName, pdwType, pvData, pcbData), "shlwapi.dll"
     {% end %}
   end
 
   def sHQueryInfoKeyA(hkey : Win32cr::System::Registry::HKEY, pcSubKeys : UInt32*, pcchMaxSubKeyLen : UInt32*, pcValues : UInt32*, pcchMaxValueNameLen : UInt32*) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.SHQueryInfoKeyA(hkey, pcSubKeys, pcchMaxSubKeyLen, pcValues, pcchMaxValueNameLen)
+    Win32cr::LibCBridge.call C.SHQueryInfoKeyA(hkey, pcSubKeys, pcchMaxSubKeyLen, pcValues, pcchMaxValueNameLen), "shlwapi.dll"
     {% end %}
   end
 
   def sHQueryInfoKeyW(hkey : Win32cr::System::Registry::HKEY, pcSubKeys : UInt32*, pcchMaxSubKeyLen : UInt32*, pcValues : UInt32*, pcchMaxValueNameLen : UInt32*) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.SHQueryInfoKeyW(hkey, pcSubKeys, pcchMaxSubKeyLen, pcValues, pcchMaxValueNameLen)
+    Win32cr::LibCBridge.call C.SHQueryInfoKeyW(hkey, pcSubKeys, pcchMaxSubKeyLen, pcValues, pcchMaxValueNameLen), "shlwapi.dll"
     {% end %}
   end
 
   def sHCopyKeyA(hkeySrc : Win32cr::System::Registry::HKEY, pszSrcSubKey : Win32cr::Foundation::PSTR, hkeyDest : Win32cr::System::Registry::HKEY, fReserved : UInt32) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.SHCopyKeyA(hkeySrc, pszSrcSubKey, hkeyDest, fReserved)
+    Win32cr::LibCBridge.call C.SHCopyKeyA(hkeySrc, pszSrcSubKey, hkeyDest, fReserved), "shlwapi.dll"
     {% end %}
   end
 
   def sHCopyKeyW(hkeySrc : Win32cr::System::Registry::HKEY, pszSrcSubKey : Win32cr::Foundation::PWSTR, hkeyDest : Win32cr::System::Registry::HKEY, fReserved : UInt32) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.SHCopyKeyW(hkeySrc, pszSrcSubKey, hkeyDest, fReserved)
+    Win32cr::LibCBridge.call C.SHCopyKeyW(hkeySrc, pszSrcSubKey, hkeyDest, fReserved), "shlwapi.dll"
     {% end %}
   end
 
   def sHRegGetPathA(hKey : Win32cr::System::Registry::HKEY, pcszSubKey : Win32cr::Foundation::PSTR, pcszValue : Win32cr::Foundation::PSTR, pszPath : Win32cr::Foundation::PSTR, dwFlags : UInt32) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.SHRegGetPathA(hKey, pcszSubKey, pcszValue, pszPath, dwFlags)
+    Win32cr::LibCBridge.call C.SHRegGetPathA(hKey, pcszSubKey, pcszValue, pszPath, dwFlags), "shlwapi.dll"
     {% end %}
   end
 
   def sHRegGetPathW(hKey : Win32cr::System::Registry::HKEY, pcszSubKey : Win32cr::Foundation::PWSTR, pcszValue : Win32cr::Foundation::PWSTR, pszPath : Win32cr::Foundation::PWSTR, dwFlags : UInt32) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.SHRegGetPathW(hKey, pcszSubKey, pcszValue, pszPath, dwFlags)
+    Win32cr::LibCBridge.call C.SHRegGetPathW(hKey, pcszSubKey, pcszValue, pszPath, dwFlags), "shlwapi.dll"
     {% end %}
   end
 
   def sHRegSetPathA(hKey : Win32cr::System::Registry::HKEY, pcszSubKey : Win32cr::Foundation::PSTR, pcszValue : Win32cr::Foundation::PSTR, pcszPath : Win32cr::Foundation::PSTR, dwFlags : UInt32) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.SHRegSetPathA(hKey, pcszSubKey, pcszValue, pcszPath, dwFlags)
+    Win32cr::LibCBridge.call C.SHRegSetPathA(hKey, pcszSubKey, pcszValue, pcszPath, dwFlags), "shlwapi.dll"
     {% end %}
   end
 
   def sHRegSetPathW(hKey : Win32cr::System::Registry::HKEY, pcszSubKey : Win32cr::Foundation::PWSTR, pcszValue : Win32cr::Foundation::PWSTR, pcszPath : Win32cr::Foundation::PWSTR, dwFlags : UInt32) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.SHRegSetPathW(hKey, pcszSubKey, pcszValue, pcszPath, dwFlags)
+    Win32cr::LibCBridge.call C.SHRegSetPathW(hKey, pcszSubKey, pcszValue, pcszPath, dwFlags), "shlwapi.dll"
     {% end %}
   end
 
   def sHRegCreateUSKeyA(pszPath : Win32cr::Foundation::PSTR, samDesired : UInt32, hRelativeUSKey : LibC::IntPtrT, phNewUSKey : LibC::IntPtrT*, dwFlags : UInt32) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.SHRegCreateUSKeyA(pszPath, samDesired, hRelativeUSKey, phNewUSKey, dwFlags)
+    Win32cr::LibCBridge.call C.SHRegCreateUSKeyA(pszPath, samDesired, hRelativeUSKey, phNewUSKey, dwFlags), "shlwapi.dll"
     {% end %}
   end
 
   def sHRegCreateUSKeyW(pwzPath : Win32cr::Foundation::PWSTR, samDesired : UInt32, hRelativeUSKey : LibC::IntPtrT, phNewUSKey : LibC::IntPtrT*, dwFlags : UInt32) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.SHRegCreateUSKeyW(pwzPath, samDesired, hRelativeUSKey, phNewUSKey, dwFlags)
+    Win32cr::LibCBridge.call C.SHRegCreateUSKeyW(pwzPath, samDesired, hRelativeUSKey, phNewUSKey, dwFlags), "shlwapi.dll"
     {% end %}
   end
 
   def sHRegOpenUSKeyA(pszPath : Win32cr::Foundation::PSTR, samDesired : UInt32, hRelativeUSKey : LibC::IntPtrT, phNewUSKey : LibC::IntPtrT*, fIgnoreHKCU : Win32cr::Foundation::BOOL) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.SHRegOpenUSKeyA(pszPath, samDesired, hRelativeUSKey, phNewUSKey, fIgnoreHKCU)
+    Win32cr::LibCBridge.call C.SHRegOpenUSKeyA(pszPath, samDesired, hRelativeUSKey, phNewUSKey, fIgnoreHKCU), "shlwapi.dll"
     {% end %}
   end
 
   def sHRegOpenUSKeyW(pwzPath : Win32cr::Foundation::PWSTR, samDesired : UInt32, hRelativeUSKey : LibC::IntPtrT, phNewUSKey : LibC::IntPtrT*, fIgnoreHKCU : Win32cr::Foundation::BOOL) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.SHRegOpenUSKeyW(pwzPath, samDesired, hRelativeUSKey, phNewUSKey, fIgnoreHKCU)
+    Win32cr::LibCBridge.call C.SHRegOpenUSKeyW(pwzPath, samDesired, hRelativeUSKey, phNewUSKey, fIgnoreHKCU), "shlwapi.dll"
     {% end %}
   end
 
   def sHRegQueryUSValueA(hUSKey : LibC::IntPtrT, pszValue : Win32cr::Foundation::PSTR, pdwType : UInt32*, pvData : Void*, pcbData : UInt32*, fIgnoreHKCU : Win32cr::Foundation::BOOL, pvDefaultData : Void*, dwDefaultDataSize : UInt32) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.SHRegQueryUSValueA(hUSKey, pszValue, pdwType, pvData, pcbData, fIgnoreHKCU, pvDefaultData, dwDefaultDataSize)
+    Win32cr::LibCBridge.call C.SHRegQueryUSValueA(hUSKey, pszValue, pdwType, pvData, pcbData, fIgnoreHKCU, pvDefaultData, dwDefaultDataSize), "shlwapi.dll"
     {% end %}
   end
 
   def sHRegQueryUSValueW(hUSKey : LibC::IntPtrT, pszValue : Win32cr::Foundation::PWSTR, pdwType : UInt32*, pvData : Void*, pcbData : UInt32*, fIgnoreHKCU : Win32cr::Foundation::BOOL, pvDefaultData : Void*, dwDefaultDataSize : UInt32) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.SHRegQueryUSValueW(hUSKey, pszValue, pdwType, pvData, pcbData, fIgnoreHKCU, pvDefaultData, dwDefaultDataSize)
+    Win32cr::LibCBridge.call C.SHRegQueryUSValueW(hUSKey, pszValue, pdwType, pvData, pcbData, fIgnoreHKCU, pvDefaultData, dwDefaultDataSize), "shlwapi.dll"
     {% end %}
   end
 
   def sHRegWriteUSValueA(hUSKey : LibC::IntPtrT, pszValue : Win32cr::Foundation::PSTR, dwType : UInt32, pvData : Void*, cbData : UInt32, dwFlags : UInt32) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.SHRegWriteUSValueA(hUSKey, pszValue, dwType, pvData, cbData, dwFlags)
+    Win32cr::LibCBridge.call C.SHRegWriteUSValueA(hUSKey, pszValue, dwType, pvData, cbData, dwFlags), "shlwapi.dll"
     {% end %}
   end
 
   def sHRegWriteUSValueW(hUSKey : LibC::IntPtrT, pwzValue : Win32cr::Foundation::PWSTR, dwType : UInt32, pvData : Void*, cbData : UInt32, dwFlags : UInt32) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.SHRegWriteUSValueW(hUSKey, pwzValue, dwType, pvData, cbData, dwFlags)
+    Win32cr::LibCBridge.call C.SHRegWriteUSValueW(hUSKey, pwzValue, dwType, pvData, cbData, dwFlags), "shlwapi.dll"
     {% end %}
   end
 
   def sHRegDeleteUSValueA(hUSKey : LibC::IntPtrT, pszValue : Win32cr::Foundation::PSTR, delRegFlags : Win32cr::UI::Shell::SHREGDEL_FLAGS) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.SHRegDeleteUSValueA(hUSKey, pszValue, delRegFlags)
+    Win32cr::LibCBridge.call C.SHRegDeleteUSValueA(hUSKey, pszValue, delRegFlags), "shlwapi.dll"
     {% end %}
   end
 
   def sHRegDeleteUSValueW(hUSKey : LibC::IntPtrT, pwzValue : Win32cr::Foundation::PWSTR, delRegFlags : Win32cr::UI::Shell::SHREGDEL_FLAGS) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.SHRegDeleteUSValueW(hUSKey, pwzValue, delRegFlags)
+    Win32cr::LibCBridge.call C.SHRegDeleteUSValueW(hUSKey, pwzValue, delRegFlags), "shlwapi.dll"
     {% end %}
   end
 
   def sHRegDeleteEmptyUSKeyW(hUSKey : LibC::IntPtrT, pwzSubKey : Win32cr::Foundation::PWSTR, delRegFlags : Win32cr::UI::Shell::SHREGDEL_FLAGS) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.SHRegDeleteEmptyUSKeyW(hUSKey, pwzSubKey, delRegFlags)
+    Win32cr::LibCBridge.call C.SHRegDeleteEmptyUSKeyW(hUSKey, pwzSubKey, delRegFlags), "shlwapi.dll"
     {% end %}
   end
 
   def sHRegDeleteEmptyUSKeyA(hUSKey : LibC::IntPtrT, pszSubKey : Win32cr::Foundation::PSTR, delRegFlags : Win32cr::UI::Shell::SHREGDEL_FLAGS) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.SHRegDeleteEmptyUSKeyA(hUSKey, pszSubKey, delRegFlags)
+    Win32cr::LibCBridge.call C.SHRegDeleteEmptyUSKeyA(hUSKey, pszSubKey, delRegFlags), "shlwapi.dll"
     {% end %}
   end
 
   def sHRegEnumUSKeyA(hUSKey : LibC::IntPtrT, dwIndex : UInt32, pszName : Win32cr::Foundation::PSTR, pcchName : UInt32*, enumRegFlags : Win32cr::UI::Shell::SHREGENUM_FLAGS) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.SHRegEnumUSKeyA(hUSKey, dwIndex, pszName, pcchName, enumRegFlags)
+    Win32cr::LibCBridge.call C.SHRegEnumUSKeyA(hUSKey, dwIndex, pszName, pcchName, enumRegFlags), "shlwapi.dll"
     {% end %}
   end
 
   def sHRegEnumUSKeyW(hUSKey : LibC::IntPtrT, dwIndex : UInt32, pwzName : Win32cr::Foundation::PWSTR, pcchName : UInt32*, enumRegFlags : Win32cr::UI::Shell::SHREGENUM_FLAGS) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.SHRegEnumUSKeyW(hUSKey, dwIndex, pwzName, pcchName, enumRegFlags)
+    Win32cr::LibCBridge.call C.SHRegEnumUSKeyW(hUSKey, dwIndex, pwzName, pcchName, enumRegFlags), "shlwapi.dll"
     {% end %}
   end
 
   def sHRegEnumUSValueA(hUSkey : LibC::IntPtrT, dwIndex : UInt32, pszValueName : Win32cr::Foundation::PSTR, pcchValueName : UInt32*, pdwType : UInt32*, pvData : Void*, pcbData : UInt32*, enumRegFlags : Win32cr::UI::Shell::SHREGENUM_FLAGS) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.SHRegEnumUSValueA(hUSkey, dwIndex, pszValueName, pcchValueName, pdwType, pvData, pcbData, enumRegFlags)
+    Win32cr::LibCBridge.call C.SHRegEnumUSValueA(hUSkey, dwIndex, pszValueName, pcchValueName, pdwType, pvData, pcbData, enumRegFlags), "shlwapi.dll"
     {% end %}
   end
 
   def sHRegEnumUSValueW(hUSkey : LibC::IntPtrT, dwIndex : UInt32, pszValueName : Win32cr::Foundation::PWSTR, pcchValueName : UInt32*, pdwType : UInt32*, pvData : Void*, pcbData : UInt32*, enumRegFlags : Win32cr::UI::Shell::SHREGENUM_FLAGS) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.SHRegEnumUSValueW(hUSkey, dwIndex, pszValueName, pcchValueName, pdwType, pvData, pcbData, enumRegFlags)
+    Win32cr::LibCBridge.call C.SHRegEnumUSValueW(hUSkey, dwIndex, pszValueName, pcchValueName, pdwType, pvData, pcbData, enumRegFlags), "shlwapi.dll"
     {% end %}
   end
 
   def sHRegQueryInfoUSKeyA(hUSKey : LibC::IntPtrT, pcSubKeys : UInt32*, pcchMaxSubKeyLen : UInt32*, pcValues : UInt32*, pcchMaxValueNameLen : UInt32*, enumRegFlags : Win32cr::UI::Shell::SHREGENUM_FLAGS) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.SHRegQueryInfoUSKeyA(hUSKey, pcSubKeys, pcchMaxSubKeyLen, pcValues, pcchMaxValueNameLen, enumRegFlags)
+    Win32cr::LibCBridge.call C.SHRegQueryInfoUSKeyA(hUSKey, pcSubKeys, pcchMaxSubKeyLen, pcValues, pcchMaxValueNameLen, enumRegFlags), "shlwapi.dll"
     {% end %}
   end
 
   def sHRegQueryInfoUSKeyW(hUSKey : LibC::IntPtrT, pcSubKeys : UInt32*, pcchMaxSubKeyLen : UInt32*, pcValues : UInt32*, pcchMaxValueNameLen : UInt32*, enumRegFlags : Win32cr::UI::Shell::SHREGENUM_FLAGS) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.SHRegQueryInfoUSKeyW(hUSKey, pcSubKeys, pcchMaxSubKeyLen, pcValues, pcchMaxValueNameLen, enumRegFlags)
+    Win32cr::LibCBridge.call C.SHRegQueryInfoUSKeyW(hUSKey, pcSubKeys, pcchMaxSubKeyLen, pcValues, pcchMaxValueNameLen, enumRegFlags), "shlwapi.dll"
     {% end %}
   end
 
   def sHRegCloseUSKey(hUSKey : LibC::IntPtrT) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.SHRegCloseUSKey(hUSKey)
+    Win32cr::LibCBridge.call C.SHRegCloseUSKey(hUSKey), "shlwapi.dll"
     {% end %}
   end
 
   def sHRegGetUSValueA(pszSubKey : Win32cr::Foundation::PSTR, pszValue : Win32cr::Foundation::PSTR, pdwType : UInt32*, pvData : Void*, pcbData : UInt32*, fIgnoreHKCU : Win32cr::Foundation::BOOL, pvDefaultData : Void*, dwDefaultDataSize : UInt32) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.SHRegGetUSValueA(pszSubKey, pszValue, pdwType, pvData, pcbData, fIgnoreHKCU, pvDefaultData, dwDefaultDataSize)
+    Win32cr::LibCBridge.call C.SHRegGetUSValueA(pszSubKey, pszValue, pdwType, pvData, pcbData, fIgnoreHKCU, pvDefaultData, dwDefaultDataSize), "shlwapi.dll"
     {% end %}
   end
 
   def sHRegGetUSValueW(pszSubKey : Win32cr::Foundation::PWSTR, pszValue : Win32cr::Foundation::PWSTR, pdwType : UInt32*, pvData : Void*, pcbData : UInt32*, fIgnoreHKCU : Win32cr::Foundation::BOOL, pvDefaultData : Void*, dwDefaultDataSize : UInt32) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.SHRegGetUSValueW(pszSubKey, pszValue, pdwType, pvData, pcbData, fIgnoreHKCU, pvDefaultData, dwDefaultDataSize)
+    Win32cr::LibCBridge.call C.SHRegGetUSValueW(pszSubKey, pszValue, pdwType, pvData, pcbData, fIgnoreHKCU, pvDefaultData, dwDefaultDataSize), "shlwapi.dll"
     {% end %}
   end
 
   def sHRegSetUSValueA(pszSubKey : Win32cr::Foundation::PSTR, pszValue : Win32cr::Foundation::PSTR, dwType : UInt32, pvData : Void*, cbData : UInt32, dwFlags : UInt32) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.SHRegSetUSValueA(pszSubKey, pszValue, dwType, pvData, cbData, dwFlags)
+    Win32cr::LibCBridge.call C.SHRegSetUSValueA(pszSubKey, pszValue, dwType, pvData, cbData, dwFlags), "shlwapi.dll"
     {% end %}
   end
 
   def sHRegSetUSValueW(pwzSubKey : Win32cr::Foundation::PWSTR, pwzValue : Win32cr::Foundation::PWSTR, dwType : UInt32, pvData : Void*, cbData : UInt32, dwFlags : UInt32) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.SHRegSetUSValueW(pwzSubKey, pwzValue, dwType, pvData, cbData, dwFlags)
+    Win32cr::LibCBridge.call C.SHRegSetUSValueW(pwzSubKey, pwzValue, dwType, pvData, cbData, dwFlags), "shlwapi.dll"
     {% end %}
   end
 
   def sHRegGetIntW(hk : Win32cr::System::Registry::HKEY, pwzKey : Win32cr::Foundation::PWSTR, iDefault : Int32) : Int32
     {% if !flag?(:docs) %}
-    C.SHRegGetIntW(hk, pwzKey, iDefault)
+    Win32cr::LibCBridge.call C.SHRegGetIntW(hk, pwzKey, iDefault), "shlwapi.dll"
     {% end %}
   end
 
   def sHRegGetBoolUSValueA(pszSubKey : Win32cr::Foundation::PSTR, pszValue : Win32cr::Foundation::PSTR, fIgnoreHKCU : Win32cr::Foundation::BOOL, fDefault : Win32cr::Foundation::BOOL) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SHRegGetBoolUSValueA(pszSubKey, pszValue, fIgnoreHKCU, fDefault)
+    Win32cr::LibCBridge.call C.SHRegGetBoolUSValueA(pszSubKey, pszValue, fIgnoreHKCU, fDefault), "shlwapi.dll"
     {% end %}
   end
 
   def sHRegGetBoolUSValueW(pszSubKey : Win32cr::Foundation::PWSTR, pszValue : Win32cr::Foundation::PWSTR, fIgnoreHKCU : Win32cr::Foundation::BOOL, fDefault : Win32cr::Foundation::BOOL) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SHRegGetBoolUSValueW(pszSubKey, pszValue, fIgnoreHKCU, fDefault)
+    Win32cr::LibCBridge.call C.SHRegGetBoolUSValueW(pszSubKey, pszValue, fIgnoreHKCU, fDefault), "shlwapi.dll"
     {% end %}
   end
 
   def assocCreate(clsid : LibC::GUID, riid : LibC::GUID*, ppv : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.AssocCreate(clsid, riid, ppv)
+    Win32cr::LibCBridge.call C.AssocCreate(clsid, riid, ppv), "shlwapi.dll"
     {% end %}
   end
 
   def assocQueryStringA(flags : Win32cr::UI::Shell::ASSOCF, str : Win32cr::UI::Shell::ASSOCSTR, pszAssoc : Win32cr::Foundation::PSTR, pszExtra : Win32cr::Foundation::PSTR, pszOut : Win32cr::Foundation::PSTR, pcchOut : UInt32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.AssocQueryStringA(flags, str, pszAssoc, pszExtra, pszOut, pcchOut)
+    Win32cr::LibCBridge.call C.AssocQueryStringA(flags, str, pszAssoc, pszExtra, pszOut, pcchOut), "shlwapi.dll"
     {% end %}
   end
 
   def assocQueryStringW(flags : Win32cr::UI::Shell::ASSOCF, str : Win32cr::UI::Shell::ASSOCSTR, pszAssoc : Win32cr::Foundation::PWSTR, pszExtra : Win32cr::Foundation::PWSTR, pszOut : Win32cr::Foundation::PWSTR, pcchOut : UInt32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.AssocQueryStringW(flags, str, pszAssoc, pszExtra, pszOut, pcchOut)
+    Win32cr::LibCBridge.call C.AssocQueryStringW(flags, str, pszAssoc, pszExtra, pszOut, pcchOut), "shlwapi.dll"
     {% end %}
   end
 
   def assocQueryStringByKeyA(flags : Win32cr::UI::Shell::ASSOCF, str : Win32cr::UI::Shell::ASSOCSTR, hkAssoc : Win32cr::System::Registry::HKEY, pszExtra : Win32cr::Foundation::PSTR, pszOut : Win32cr::Foundation::PSTR, pcchOut : UInt32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.AssocQueryStringByKeyA(flags, str, hkAssoc, pszExtra, pszOut, pcchOut)
+    Win32cr::LibCBridge.call C.AssocQueryStringByKeyA(flags, str, hkAssoc, pszExtra, pszOut, pcchOut), "shlwapi.dll"
     {% end %}
   end
 
   def assocQueryStringByKeyW(flags : Win32cr::UI::Shell::ASSOCF, str : Win32cr::UI::Shell::ASSOCSTR, hkAssoc : Win32cr::System::Registry::HKEY, pszExtra : Win32cr::Foundation::PWSTR, pszOut : Win32cr::Foundation::PWSTR, pcchOut : UInt32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.AssocQueryStringByKeyW(flags, str, hkAssoc, pszExtra, pszOut, pcchOut)
+    Win32cr::LibCBridge.call C.AssocQueryStringByKeyW(flags, str, hkAssoc, pszExtra, pszOut, pcchOut), "shlwapi.dll"
     {% end %}
   end
 
   def assocQueryKeyA(flags : Win32cr::UI::Shell::ASSOCF, key : Win32cr::UI::Shell::ASSOCKEY, pszAssoc : Win32cr::Foundation::PSTR, pszExtra : Win32cr::Foundation::PSTR, phkeyOut : Win32cr::System::Registry::HKEY*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.AssocQueryKeyA(flags, key, pszAssoc, pszExtra, phkeyOut)
+    Win32cr::LibCBridge.call C.AssocQueryKeyA(flags, key, pszAssoc, pszExtra, phkeyOut), "shlwapi.dll"
     {% end %}
   end
 
   def assocQueryKeyW(flags : Win32cr::UI::Shell::ASSOCF, key : Win32cr::UI::Shell::ASSOCKEY, pszAssoc : Win32cr::Foundation::PWSTR, pszExtra : Win32cr::Foundation::PWSTR, phkeyOut : Win32cr::System::Registry::HKEY*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.AssocQueryKeyW(flags, key, pszAssoc, pszExtra, phkeyOut)
+    Win32cr::LibCBridge.call C.AssocQueryKeyW(flags, key, pszAssoc, pszExtra, phkeyOut), "shlwapi.dll"
     {% end %}
   end
 
   def assocIsDangerous(pszAssoc : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.AssocIsDangerous(pszAssoc)
+    Win32cr::LibCBridge.call C.AssocIsDangerous(pszAssoc), "shlwapi.dll"
     {% end %}
   end
 
   def assocGetPerceivedType(pszExt : Win32cr::Foundation::PWSTR, ptype : Win32cr::UI::Shell::Common::PERCEIVED*, pflag : UInt32*, ppszType : Win32cr::Foundation::PWSTR*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.AssocGetPerceivedType(pszExt, ptype, pflag, ppszType)
+    Win32cr::LibCBridge.call C.AssocGetPerceivedType(pszExt, ptype, pflag, ppszType), "shlwapi.dll"
     {% end %}
   end
 
   def sHOpenRegStreamA(hkey : Win32cr::System::Registry::HKEY, pszSubkey : Win32cr::Foundation::PSTR, pszValue : Win32cr::Foundation::PSTR, grfMode : UInt32) : Void*
     {% if !flag?(:docs) %}
-    C.SHOpenRegStreamA(hkey, pszSubkey, pszValue, grfMode)
+    Win32cr::LibCBridge.call C.SHOpenRegStreamA(hkey, pszSubkey, pszValue, grfMode), "shlwapi.dll"
     {% end %}
   end
 
   def sHOpenRegStreamW(hkey : Win32cr::System::Registry::HKEY, pszSubkey : Win32cr::Foundation::PWSTR, pszValue : Win32cr::Foundation::PWSTR, grfMode : UInt32) : Void*
     {% if !flag?(:docs) %}
-    C.SHOpenRegStreamW(hkey, pszSubkey, pszValue, grfMode)
+    Win32cr::LibCBridge.call C.SHOpenRegStreamW(hkey, pszSubkey, pszValue, grfMode), "shlwapi.dll"
     {% end %}
   end
 
   def sHOpenRegStream2A(hkey : Win32cr::System::Registry::HKEY, pszSubkey : Win32cr::Foundation::PSTR, pszValue : Win32cr::Foundation::PSTR, grfMode : UInt32) : Void*
     {% if !flag?(:docs) %}
-    C.SHOpenRegStream2A(hkey, pszSubkey, pszValue, grfMode)
+    Win32cr::LibCBridge.call C.SHOpenRegStream2A(hkey, pszSubkey, pszValue, grfMode), "shlwapi.dll"
     {% end %}
   end
 
   def sHOpenRegStream2W(hkey : Win32cr::System::Registry::HKEY, pszSubkey : Win32cr::Foundation::PWSTR, pszValue : Win32cr::Foundation::PWSTR, grfMode : UInt32) : Void*
     {% if !flag?(:docs) %}
-    C.SHOpenRegStream2W(hkey, pszSubkey, pszValue, grfMode)
+    Win32cr::LibCBridge.call C.SHOpenRegStream2W(hkey, pszSubkey, pszValue, grfMode), "shlwapi.dll"
     {% end %}
   end
 
   def sHCreateStreamOnFileA(pszFile : Win32cr::Foundation::PSTR, grfMode : UInt32, ppstm : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.SHCreateStreamOnFileA(pszFile, grfMode, ppstm)
+    Win32cr::LibCBridge.call C.SHCreateStreamOnFileA(pszFile, grfMode, ppstm), "shlwapi.dll"
     {% end %}
   end
 
   def sHCreateStreamOnFileW(pszFile : Win32cr::Foundation::PWSTR, grfMode : UInt32, ppstm : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.SHCreateStreamOnFileW(pszFile, grfMode, ppstm)
+    Win32cr::LibCBridge.call C.SHCreateStreamOnFileW(pszFile, grfMode, ppstm), "shlwapi.dll"
     {% end %}
   end
 
   def sHCreateStreamOnFileEx(pszFile : Win32cr::Foundation::PWSTR, grfMode : UInt32, dwAttributes : UInt32, fCreate : Win32cr::Foundation::BOOL, pstmTemplate : Void*, ppstm : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.SHCreateStreamOnFileEx(pszFile, grfMode, dwAttributes, fCreate, pstmTemplate, ppstm)
+    Win32cr::LibCBridge.call C.SHCreateStreamOnFileEx(pszFile, grfMode, dwAttributes, fCreate, pstmTemplate, ppstm), "shlwapi.dll"
     {% end %}
   end
 
   def sHCreateMemStream(pInit : UInt8*, cbInit : UInt32) : Void*
     {% if !flag?(:docs) %}
-    C.SHCreateMemStream(pInit, cbInit)
+    Win32cr::LibCBridge.call C.SHCreateMemStream(pInit, cbInit), "shlwapi.dll"
     {% end %}
   end
 
   def getAcceptLanguagesA(pszLanguages : Win32cr::Foundation::PSTR, pcchLanguages : UInt32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.GetAcceptLanguagesA(pszLanguages, pcchLanguages)
+    Win32cr::LibCBridge.call C.GetAcceptLanguagesA(pszLanguages, pcchLanguages), "shlwapi.dll"
     {% end %}
   end
 
   def getAcceptLanguagesW(pszLanguages : Win32cr::Foundation::PWSTR, pcchLanguages : UInt32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.GetAcceptLanguagesW(pszLanguages, pcchLanguages)
+    Win32cr::LibCBridge.call C.GetAcceptLanguagesW(pszLanguages, pcchLanguages), "shlwapi.dll"
     {% end %}
   end
 
   def iUnknownSet(ppunk : Void**, punk : Void*) : Void
     {% if !flag?(:docs) %}
-    C.IUnknown_Set(ppunk, punk)
+    Win32cr::LibCBridge.call C.IUnknown_Set(ppunk, punk), "shlwapi.dll"
     {% end %}
   end
 
   def iUnknownAtomicRelease(ppunk : Void**) : Void
     {% if !flag?(:docs) %}
-    C.IUnknown_AtomicRelease(ppunk)
+    Win32cr::LibCBridge.call C.IUnknown_AtomicRelease(ppunk), "shlwapi.dll"
     {% end %}
   end
 
   def iUnknownGetWindow(punk : Void*, phwnd : Win32cr::Foundation::HWND*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.IUnknown_GetWindow(punk, phwnd)
+    Win32cr::LibCBridge.call C.IUnknown_GetWindow(punk, phwnd), "shlwapi.dll"
     {% end %}
   end
 
   def iUnknownSetSite(punk : Void*, punkSite : Void*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.IUnknown_SetSite(punk, punkSite)
+    Win32cr::LibCBridge.call C.IUnknown_SetSite(punk, punkSite), "shlwapi.dll"
     {% end %}
   end
 
   def iUnknownGetSite(punk : Void*, riid : LibC::GUID*, ppv : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.IUnknown_GetSite(punk, riid, ppv)
+    Win32cr::LibCBridge.call C.IUnknown_GetSite(punk, riid, ppv), "shlwapi.dll"
     {% end %}
   end
 
   def iUnknownQueryService(punk : Void*, guidService : LibC::GUID*, riid : LibC::GUID*, ppvOut : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.IUnknown_QueryService(punk, guidService, riid, ppvOut)
+    Win32cr::LibCBridge.call C.IUnknown_QueryService(punk, guidService, riid, ppvOut), "shlwapi.dll"
     {% end %}
   end
 
   def iStreamRead(pstm : Void*, pv : Void*, cb : UInt32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.IStream_Read(pstm, pv, cb)
+    Win32cr::LibCBridge.call C.IStream_Read(pstm, pv, cb), "shlwapi.dll"
     {% end %}
   end
 
   def iStreamWrite(pstm : Void*, pv : Void*, cb : UInt32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.IStream_Write(pstm, pv, cb)
+    Win32cr::LibCBridge.call C.IStream_Write(pstm, pv, cb), "shlwapi.dll"
     {% end %}
   end
 
   def iStreamReset(pstm : Void*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.IStream_Reset(pstm)
+    Win32cr::LibCBridge.call C.IStream_Reset(pstm), "shlwapi.dll"
     {% end %}
   end
 
   def iStreamSize(pstm : Void*, pui : UInt64*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.IStream_Size(pstm, pui)
+    Win32cr::LibCBridge.call C.IStream_Size(pstm, pui), "shlwapi.dll"
     {% end %}
   end
 
   def connectToConnectionPoint(punk : Void*, riidEvent : LibC::GUID*, fConnect : Win32cr::Foundation::BOOL, punkTarget : Void*, pdwCookie : UInt32*, ppcpOut : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.ConnectToConnectionPoint(punk, riidEvent, fConnect, punkTarget, pdwCookie, ppcpOut)
+    Win32cr::LibCBridge.call C.ConnectToConnectionPoint(punk, riidEvent, fConnect, punkTarget, pdwCookie, ppcpOut), "shlwapi.dll"
     {% end %}
   end
 
   def iStreamReadPidl(pstm : Void*, ppidlOut : Win32cr::UI::Shell::Common::ITEMIDLIST**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.IStream_ReadPidl(pstm, ppidlOut)
+    Win32cr::LibCBridge.call C.IStream_ReadPidl(pstm, ppidlOut), "shlwapi.dll"
     {% end %}
   end
 
   def iStreamWritePidl(pstm : Void*, pidlWrite : Win32cr::UI::Shell::Common::ITEMIDLIST*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.IStream_WritePidl(pstm, pidlWrite)
+    Win32cr::LibCBridge.call C.IStream_WritePidl(pstm, pidlWrite), "shlwapi.dll"
     {% end %}
   end
 
   def iStreamReadStr(pstm : Void*, ppsz : Win32cr::Foundation::PWSTR*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.IStream_ReadStr(pstm, ppsz)
+    Win32cr::LibCBridge.call C.IStream_ReadStr(pstm, ppsz), "shlwapi.dll"
     {% end %}
   end
 
   def iStreamWriteStr(pstm : Void*, psz : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.IStream_WriteStr(pstm, psz)
+    Win32cr::LibCBridge.call C.IStream_WriteStr(pstm, psz), "shlwapi.dll"
     {% end %}
   end
 
   def iStreamCopy(pstmFrom : Void*, pstmTo : Void*, cb : UInt32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.IStream_Copy(pstmFrom, pstmTo, cb)
+    Win32cr::LibCBridge.call C.IStream_Copy(pstmFrom, pstmTo, cb), "shlwapi.dll"
     {% end %}
   end
 
   def sHGetViewStatePropertyBag(pidl : Win32cr::UI::Shell::Common::ITEMIDLIST*, pszBagName : Win32cr::Foundation::PWSTR, dwFlags : UInt32, riid : LibC::GUID*, ppv : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.SHGetViewStatePropertyBag(pidl, pszBagName, dwFlags, riid, ppv)
+    Win32cr::LibCBridge.call C.SHGetViewStatePropertyBag(pidl, pszBagName, dwFlags, riid, ppv), "shlwapi.dll"
     {% end %}
   end
 
   def sHFormatDateTimeA(pft : Win32cr::Foundation::FILETIME*, pdwFlags : UInt32*, pszBuf : Win32cr::Foundation::PSTR, cchBuf : UInt32) : Int32
     {% if !flag?(:docs) %}
-    C.SHFormatDateTimeA(pft, pdwFlags, pszBuf, cchBuf)
+    Win32cr::LibCBridge.call C.SHFormatDateTimeA(pft, pdwFlags, pszBuf, cchBuf), "shlwapi.dll"
     {% end %}
   end
 
   def sHFormatDateTimeW(pft : Win32cr::Foundation::FILETIME*, pdwFlags : UInt32*, pszBuf : Win32cr::Foundation::PWSTR, cchBuf : UInt32) : Int32
     {% if !flag?(:docs) %}
-    C.SHFormatDateTimeW(pft, pdwFlags, pszBuf, cchBuf)
+    Win32cr::LibCBridge.call C.SHFormatDateTimeW(pft, pdwFlags, pszBuf, cchBuf), "shlwapi.dll"
     {% end %}
   end
 
   def sHAnsiToUnicode(pszSrc : Win32cr::Foundation::PSTR, pwszDst : Win32cr::Foundation::PWSTR, cwchBuf : Int32) : Int32
     {% if !flag?(:docs) %}
-    C.SHAnsiToUnicode(pszSrc, pwszDst, cwchBuf)
+    Win32cr::LibCBridge.call C.SHAnsiToUnicode(pszSrc, pwszDst, cwchBuf), "shlwapi.dll"
     {% end %}
   end
 
   def sHAnsiToAnsi(pszSrc : Win32cr::Foundation::PSTR, pszDst : Win32cr::Foundation::PSTR, cchBuf : Int32) : Int32
     {% if !flag?(:docs) %}
-    C.SHAnsiToAnsi(pszSrc, pszDst, cchBuf)
+    Win32cr::LibCBridge.call C.SHAnsiToAnsi(pszSrc, pszDst, cchBuf), "shlwapi.dll"
     {% end %}
   end
 
   def sHUnicodeToAnsi(pwszSrc : Win32cr::Foundation::PWSTR, pszDst : Win32cr::Foundation::PSTR, cchBuf : Int32) : Int32
     {% if !flag?(:docs) %}
-    C.SHUnicodeToAnsi(pwszSrc, pszDst, cchBuf)
+    Win32cr::LibCBridge.call C.SHUnicodeToAnsi(pwszSrc, pszDst, cchBuf), "shlwapi.dll"
     {% end %}
   end
 
   def sHUnicodeToUnicode(pwzSrc : Win32cr::Foundation::PWSTR, pwzDst : Win32cr::Foundation::PWSTR, cwchBuf : Int32) : Int32
     {% if !flag?(:docs) %}
-    C.SHUnicodeToUnicode(pwzSrc, pwzDst, cwchBuf)
+    Win32cr::LibCBridge.call C.SHUnicodeToUnicode(pwzSrc, pwzDst, cwchBuf), "shlwapi.dll"
     {% end %}
   end
 
   def sHMessageBoxCheckA(hwnd : Win32cr::Foundation::HWND, pszText : Win32cr::Foundation::PSTR, pszCaption : Win32cr::Foundation::PSTR, uType : UInt32, iDefault : Int32, pszRegVal : Win32cr::Foundation::PSTR) : Int32
     {% if !flag?(:docs) %}
-    C.SHMessageBoxCheckA(hwnd, pszText, pszCaption, uType, iDefault, pszRegVal)
+    Win32cr::LibCBridge.call C.SHMessageBoxCheckA(hwnd, pszText, pszCaption, uType, iDefault, pszRegVal), "shlwapi.dll"
     {% end %}
   end
 
   def sHMessageBoxCheckW(hwnd : Win32cr::Foundation::HWND, pszText : Win32cr::Foundation::PWSTR, pszCaption : Win32cr::Foundation::PWSTR, uType : UInt32, iDefault : Int32, pszRegVal : Win32cr::Foundation::PWSTR) : Int32
     {% if !flag?(:docs) %}
-    C.SHMessageBoxCheckW(hwnd, pszText, pszCaption, uType, iDefault, pszRegVal)
+    Win32cr::LibCBridge.call C.SHMessageBoxCheckW(hwnd, pszText, pszCaption, uType, iDefault, pszRegVal), "shlwapi.dll"
     {% end %}
   end
 
   def sHSendMessageBroadcastA(uMsg : UInt32, wParam : Win32cr::Foundation::WPARAM, lParam : Win32cr::Foundation::LPARAM) : Win32cr::Foundation::LRESULT
     {% if !flag?(:docs) %}
-    C.SHSendMessageBroadcastA(uMsg, wParam, lParam)
+    Win32cr::LibCBridge.call C.SHSendMessageBroadcastA(uMsg, wParam, lParam), "shlwapi.dll"
     {% end %}
   end
 
   def sHSendMessageBroadcastW(uMsg : UInt32, wParam : Win32cr::Foundation::WPARAM, lParam : Win32cr::Foundation::LPARAM) : Win32cr::Foundation::LRESULT
     {% if !flag?(:docs) %}
-    C.SHSendMessageBroadcastW(uMsg, wParam, lParam)
+    Win32cr::LibCBridge.call C.SHSendMessageBroadcastW(uMsg, wParam, lParam), "shlwapi.dll"
     {% end %}
   end
 
   def sHStripMneumonicA(pszMenu : Win32cr::Foundation::PSTR) : Win32cr::Foundation::CHAR
     {% if !flag?(:docs) %}
-    C.SHStripMneumonicA(pszMenu)
+    Win32cr::LibCBridge.call C.SHStripMneumonicA(pszMenu), "shlwapi.dll"
     {% end %}
   end
 
   def sHStripMneumonicW(pszMenu : Win32cr::Foundation::PWSTR) : UInt16
     {% if !flag?(:docs) %}
-    C.SHStripMneumonicW(pszMenu)
+    Win32cr::LibCBridge.call C.SHStripMneumonicW(pszMenu), "shlwapi.dll"
     {% end %}
   end
 
   def isOS(dwOS : Win32cr::UI::Shell::OS) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.IsOS(dwOS)
+    Win32cr::LibCBridge.call C.IsOS(dwOS), "shlwapi.dll"
     {% end %}
   end
 
   def sHGlobalCounterGetValue(id : Win32cr::UI::Shell::SHGLOBALCOUNTER) : Int32
     {% if !flag?(:docs) %}
-    C.SHGlobalCounterGetValue(id)
+    Win32cr::LibCBridge.call C.SHGlobalCounterGetValue(id), "shlwapi.dll", "#632"
     {% end %}
   end
 
   def sHGlobalCounterIncrement(id : Win32cr::UI::Shell::SHGLOBALCOUNTER) : Int32
     {% if !flag?(:docs) %}
-    C.SHGlobalCounterIncrement(id)
+    Win32cr::LibCBridge.call C.SHGlobalCounterIncrement(id), "shlwapi.dll", "#633"
     {% end %}
   end
 
   def sHGlobalCounterDecrement(id : Win32cr::UI::Shell::SHGLOBALCOUNTER) : Int32
     {% if !flag?(:docs) %}
-    C.SHGlobalCounterDecrement(id)
+    Win32cr::LibCBridge.call C.SHGlobalCounterDecrement(id), "shlwapi.dll", "#634"
     {% end %}
   end
 
   def sHAllocShared(pvData : Void*, dwSize : UInt32, dwProcessId : UInt32) : Win32cr::Foundation::HANDLE
     {% if !flag?(:docs) %}
-    C.SHAllocShared(pvData, dwSize, dwProcessId)
+    Win32cr::LibCBridge.call C.SHAllocShared(pvData, dwSize, dwProcessId), "shlwapi.dll"
     {% end %}
   end
 
   def sHFreeShared(hData : Win32cr::Foundation::HANDLE, dwProcessId : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SHFreeShared(hData, dwProcessId)
+    Win32cr::LibCBridge.call C.SHFreeShared(hData, dwProcessId), "shlwapi.dll"
     {% end %}
   end
 
   def sHLockShared(hData : Win32cr::Foundation::HANDLE, dwProcessId : UInt32) : Void*
     {% if !flag?(:docs) %}
-    C.SHLockShared(hData, dwProcessId)
+    Win32cr::LibCBridge.call C.SHLockShared(hData, dwProcessId), "shlwapi.dll"
     {% end %}
   end
 
   def sHUnlockShared(pvData : Void*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SHUnlockShared(pvData)
+    Win32cr::LibCBridge.call C.SHUnlockShared(pvData), "shlwapi.dll"
     {% end %}
   end
 
   def whichPlatform : UInt32
     {% if !flag?(:docs) %}
-    C.WhichPlatform
+    Win32cr::LibCBridge.call C.WhichPlatform, "shlwapi.dll"
     {% end %}
   end
 
   def qISearch(that : Void*, pqit : Win32cr::UI::Shell::QITAB*, riid : LibC::GUID*, ppv : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.QISearch(that, pqit, riid, ppv)
+    Win32cr::LibCBridge.call C.QISearch(that, pqit, riid, ppv), "shlwapi.dll"
     {% end %}
   end
 
   def sHIsLowMemoryMachine(dwType : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SHIsLowMemoryMachine(dwType)
+    Win32cr::LibCBridge.call C.SHIsLowMemoryMachine(dwType), "shlwapi.dll"
     {% end %}
   end
 
   def getMenuPosFromID(hmenu : Win32cr::UI::WindowsAndMessaging::HMENU, id : UInt32) : Int32
     {% if !flag?(:docs) %}
-    C.GetMenuPosFromID(hmenu, id)
+    Win32cr::LibCBridge.call C.GetMenuPosFromID(hmenu, id), "shlwapi.dll"
     {% end %}
   end
 
   def sHGetInverseCMAP(pbMap : UInt8*, cbMap : UInt32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.SHGetInverseCMAP(pbMap, cbMap)
+    Win32cr::LibCBridge.call C.SHGetInverseCMAP(pbMap, cbMap), "shlwapi.dll"
     {% end %}
   end
 
   def sHAutoComplete(hwndEdit : Win32cr::Foundation::HWND, dwFlags : Win32cr::UI::Shell::SHELL_AUTOCOMPLETE_FLAGS) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.SHAutoComplete(hwndEdit, dwFlags)
+    Win32cr::LibCBridge.call C.SHAutoComplete(hwndEdit, dwFlags), "shlwapi.dll"
     {% end %}
   end
 
   def sHCreateThreadRef(pcRef : Int32*, ppunk : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.SHCreateThreadRef(pcRef, ppunk)
+    Win32cr::LibCBridge.call C.SHCreateThreadRef(pcRef, ppunk), "shlwapi.dll"
     {% end %}
   end
 
   def sHSetThreadRef(punk : Void*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.SHSetThreadRef(punk)
+    Win32cr::LibCBridge.call C.SHSetThreadRef(punk), "shlwapi.dll"
     {% end %}
   end
 
   def sHGetThreadRef(ppunk : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.SHGetThreadRef(ppunk)
+    Win32cr::LibCBridge.call C.SHGetThreadRef(ppunk), "shlwapi.dll"
     {% end %}
   end
 
   def sHSkipJunction(pbc : Void*, pclsid : LibC::GUID*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SHSkipJunction(pbc, pclsid)
+    Win32cr::LibCBridge.call C.SHSkipJunction(pbc, pclsid), "shlwapi.dll"
     {% end %}
   end
 
   def sHCreateThread(pfnThreadProc : Win32cr::System::Threading::LPTHREAD_START_ROUTINE, pData : Void*, flags : UInt32, pfnCallback : Win32cr::System::Threading::LPTHREAD_START_ROUTINE) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SHCreateThread(pfnThreadProc, pData, flags, pfnCallback)
+    Win32cr::LibCBridge.call C.SHCreateThread(pfnThreadProc, pData, flags, pfnCallback), "shlwapi.dll"
     {% end %}
   end
 
   def sHCreateThreadWithHandle(pfnThreadProc : Win32cr::System::Threading::LPTHREAD_START_ROUTINE, pData : Void*, flags : UInt32, pfnCallback : Win32cr::System::Threading::LPTHREAD_START_ROUTINE, pHandle : Win32cr::Foundation::HANDLE*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SHCreateThreadWithHandle(pfnThreadProc, pData, flags, pfnCallback, pHandle)
+    Win32cr::LibCBridge.call C.SHCreateThreadWithHandle(pfnThreadProc, pData, flags, pfnCallback, pHandle), "shlwapi.dll"
     {% end %}
   end
 
   def sHReleaseThreadRef : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.SHReleaseThreadRef
+    Win32cr::LibCBridge.call C.SHReleaseThreadRef, "shlwapi.dll"
     {% end %}
   end
 
   def sHCreateShellPalette(hdc : Win32cr::Graphics::Gdi::HDC) : Win32cr::Graphics::Gdi::HPALETTE
     {% if !flag?(:docs) %}
-    C.SHCreateShellPalette(hdc)
+    Win32cr::LibCBridge.call C.SHCreateShellPalette(hdc), "shlwapi.dll"
     {% end %}
   end
 
   def colorRGBToHLS(clrRGB : Win32cr::Foundation::COLORREF, pwHue : UInt16*, pwLuminance : UInt16*, pwSaturation : UInt16*) : Void
     {% if !flag?(:docs) %}
-    C.ColorRGBToHLS(clrRGB, pwHue, pwLuminance, pwSaturation)
+    Win32cr::LibCBridge.call C.ColorRGBToHLS(clrRGB, pwHue, pwLuminance, pwSaturation), "shlwapi.dll"
     {% end %}
   end
 
   def colorHLSToRGB(wHue : UInt16, wLuminance : UInt16, wSaturation : UInt16) : Win32cr::Foundation::COLORREF
     {% if !flag?(:docs) %}
-    C.ColorHLSToRGB(wHue, wLuminance, wSaturation)
+    Win32cr::LibCBridge.call C.ColorHLSToRGB(wHue, wLuminance, wSaturation), "shlwapi.dll"
     {% end %}
   end
 
   def colorAdjustLuma(clrRGB : Win32cr::Foundation::COLORREF, n : Int32, fScale : Win32cr::Foundation::BOOL) : Win32cr::Foundation::COLORREF
     {% if !flag?(:docs) %}
-    C.ColorAdjustLuma(clrRGB, n, fScale)
+    Win32cr::LibCBridge.call C.ColorAdjustLuma(clrRGB, n, fScale), "shlwapi.dll"
     {% end %}
   end
 
   def isInternetESCEnabled : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.IsInternetESCEnabled
+    Win32cr::LibCBridge.call C.IsInternetESCEnabled, "shlwapi.dll"
     {% end %}
   end
 
   def hlinkCreateFromMoniker(pimkTrgt : Void*, pwzLocation : Win32cr::Foundation::PWSTR, pwzFriendlyName : Win32cr::Foundation::PWSTR, pihlsite : Void*, dwSiteData : UInt32, piunkOuter : Void*, riid : LibC::GUID*, ppvObj : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.HlinkCreateFromMoniker(pimkTrgt, pwzLocation, pwzFriendlyName, pihlsite, dwSiteData, piunkOuter, riid, ppvObj)
+    Win32cr::LibCBridge.call C.HlinkCreateFromMoniker(pimkTrgt, pwzLocation, pwzFriendlyName, pihlsite, dwSiteData, piunkOuter, riid, ppvObj), "hlink.dll"
     {% end %}
   end
 
   def hlinkCreateFromString(pwzTarget : Win32cr::Foundation::PWSTR, pwzLocation : Win32cr::Foundation::PWSTR, pwzFriendlyName : Win32cr::Foundation::PWSTR, pihlsite : Void*, dwSiteData : UInt32, piunkOuter : Void*, riid : LibC::GUID*, ppvObj : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.HlinkCreateFromString(pwzTarget, pwzLocation, pwzFriendlyName, pihlsite, dwSiteData, piunkOuter, riid, ppvObj)
+    Win32cr::LibCBridge.call C.HlinkCreateFromString(pwzTarget, pwzLocation, pwzFriendlyName, pihlsite, dwSiteData, piunkOuter, riid, ppvObj), "hlink.dll"
     {% end %}
   end
 
   def hlinkCreateFromData(piDataObj : Void*, pihlsite : Void*, dwSiteData : UInt32, piunkOuter : Void*, riid : LibC::GUID*, ppvObj : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.HlinkCreateFromData(piDataObj, pihlsite, dwSiteData, piunkOuter, riid, ppvObj)
+    Win32cr::LibCBridge.call C.HlinkCreateFromData(piDataObj, pihlsite, dwSiteData, piunkOuter, riid, ppvObj), "hlink.dll"
     {% end %}
   end
 
   def hlinkQueryCreateFromData(piDataObj : Void*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.HlinkQueryCreateFromData(piDataObj)
+    Win32cr::LibCBridge.call C.HlinkQueryCreateFromData(piDataObj), "hlink.dll"
     {% end %}
   end
 
   def hlinkClone(pihl : Void*, riid : LibC::GUID*, pihlsiteForClone : Void*, dwSiteData : UInt32, ppvObj : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.HlinkClone(pihl, riid, pihlsiteForClone, dwSiteData, ppvObj)
+    Win32cr::LibCBridge.call C.HlinkClone(pihl, riid, pihlsiteForClone, dwSiteData, ppvObj), "hlink.dll"
     {% end %}
   end
 
   def hlinkCreateBrowseContext(piunkOuter : Void*, riid : LibC::GUID*, ppvObj : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.HlinkCreateBrowseContext(piunkOuter, riid, ppvObj)
+    Win32cr::LibCBridge.call C.HlinkCreateBrowseContext(piunkOuter, riid, ppvObj), "hlink.dll"
     {% end %}
   end
 
   def hlinkNavigateToStringReference(pwzTarget : Win32cr::Foundation::PWSTR, pwzLocation : Win32cr::Foundation::PWSTR, pihlsite : Void*, dwSiteData : UInt32, pihlframe : Void*, grfHLNF : UInt32, pibc : Void*, pibsc : Void*, pihlbc : Void*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.HlinkNavigateToStringReference(pwzTarget, pwzLocation, pihlsite, dwSiteData, pihlframe, grfHLNF, pibc, pibsc, pihlbc)
+    Win32cr::LibCBridge.call C.HlinkNavigateToStringReference(pwzTarget, pwzLocation, pihlsite, dwSiteData, pihlframe, grfHLNF, pibc, pibsc, pihlbc), "hlink.dll"
     {% end %}
   end
 
   def hlinkNavigate(pihl : Void*, pihlframe : Void*, grfHLNF : UInt32, pbc : Void*, pibsc : Void*, pihlbc : Void*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.HlinkNavigate(pihl, pihlframe, grfHLNF, pbc, pibsc, pihlbc)
+    Win32cr::LibCBridge.call C.HlinkNavigate(pihl, pihlframe, grfHLNF, pbc, pibsc, pihlbc), "hlink.dll"
     {% end %}
   end
 
   def hlinkOnNavigate(pihlframe : Void*, pihlbc : Void*, grfHLNF : UInt32, pimkTarget : Void*, pwzLocation : Win32cr::Foundation::PWSTR, pwzFriendlyName : Win32cr::Foundation::PWSTR, puHLID : UInt32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.HlinkOnNavigate(pihlframe, pihlbc, grfHLNF, pimkTarget, pwzLocation, pwzFriendlyName, puHLID)
+    Win32cr::LibCBridge.call C.HlinkOnNavigate(pihlframe, pihlbc, grfHLNF, pimkTarget, pwzLocation, pwzFriendlyName, puHLID), "hlink.dll"
     {% end %}
   end
 
   def hlinkUpdateStackItem(pihlframe : Void*, pihlbc : Void*, uHLID : UInt32, pimkTrgt : Void*, pwzLocation : Win32cr::Foundation::PWSTR, pwzFriendlyName : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.HlinkUpdateStackItem(pihlframe, pihlbc, uHLID, pimkTrgt, pwzLocation, pwzFriendlyName)
+    Win32cr::LibCBridge.call C.HlinkUpdateStackItem(pihlframe, pihlbc, uHLID, pimkTrgt, pwzLocation, pwzFriendlyName), "hlink.dll"
     {% end %}
   end
 
   def hlinkOnRenameDocument(dwReserved : UInt32, pihlbc : Void*, pimkOld : Void*, pimkNew : Void*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.HlinkOnRenameDocument(dwReserved, pihlbc, pimkOld, pimkNew)
+    Win32cr::LibCBridge.call C.HlinkOnRenameDocument(dwReserved, pihlbc, pimkOld, pimkNew), "hlink.dll"
     {% end %}
   end
 
   def hlinkResolveMonikerForData(pimkReference : Void*, reserved : UInt32, pibc : Void*, cFmtetc : UInt32, rgFmtetc : Win32cr::System::Com::FORMATETC*, pibsc : Void*, pimkBase : Void*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.HlinkResolveMonikerForData(pimkReference, reserved, pibc, cFmtetc, rgFmtetc, pibsc, pimkBase)
+    Win32cr::LibCBridge.call C.HlinkResolveMonikerForData(pimkReference, reserved, pibc, cFmtetc, rgFmtetc, pibsc, pimkBase), "hlink.dll"
     {% end %}
   end
 
   def hlinkResolveStringForData(pwzReference : Win32cr::Foundation::PWSTR, reserved : UInt32, pibc : Void*, cFmtetc : UInt32, rgFmtetc : Win32cr::System::Com::FORMATETC*, pibsc : Void*, pimkBase : Void*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.HlinkResolveStringForData(pwzReference, reserved, pibc, cFmtetc, rgFmtetc, pibsc, pimkBase)
+    Win32cr::LibCBridge.call C.HlinkResolveStringForData(pwzReference, reserved, pibc, cFmtetc, rgFmtetc, pibsc, pimkBase), "hlink.dll"
     {% end %}
   end
 
   def hlinkParseDisplayName(pibc : Void*, pwzDisplayName : Win32cr::Foundation::PWSTR, fNoForceAbs : Win32cr::Foundation::BOOL, pcchEaten : UInt32*, ppimk : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.HlinkParseDisplayName(pibc, pwzDisplayName, fNoForceAbs, pcchEaten, ppimk)
+    Win32cr::LibCBridge.call C.HlinkParseDisplayName(pibc, pwzDisplayName, fNoForceAbs, pcchEaten, ppimk), "hlink.dll"
     {% end %}
   end
 
   def hlinkCreateExtensionServices(pwzAdditionalHeaders : Win32cr::Foundation::PWSTR, phwnd : Win32cr::Foundation::HWND, pszUsername : Win32cr::Foundation::PWSTR, pszPassword : Win32cr::Foundation::PWSTR, piunkOuter : Void*, riid : LibC::GUID*, ppvObj : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.HlinkCreateExtensionServices(pwzAdditionalHeaders, phwnd, pszUsername, pszPassword, piunkOuter, riid, ppvObj)
+    Win32cr::LibCBridge.call C.HlinkCreateExtensionServices(pwzAdditionalHeaders, phwnd, pszUsername, pszPassword, piunkOuter, riid, ppvObj), "hlink.dll"
     {% end %}
   end
 
   def hlinkPreprocessMoniker(pibc : Void*, pimkIn : Void*, ppimkOut : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.HlinkPreprocessMoniker(pibc, pimkIn, ppimkOut)
+    Win32cr::LibCBridge.call C.HlinkPreprocessMoniker(pibc, pimkIn, ppimkOut), "hlink.dll"
     {% end %}
   end
 
   def oleSaveToStreamEx(piunk : Void*, pistm : Void*, fClearDirty : Win32cr::Foundation::BOOL) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.OleSaveToStreamEx(piunk, pistm, fClearDirty)
+    Win32cr::LibCBridge.call C.OleSaveToStreamEx(piunk, pistm, fClearDirty), "hlink.dll"
     {% end %}
   end
 
   def hlinkSetSpecialReference(uReference : UInt32, pwzReference : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.HlinkSetSpecialReference(uReference, pwzReference)
+    Win32cr::LibCBridge.call C.HlinkSetSpecialReference(uReference, pwzReference), "hlink.dll"
     {% end %}
   end
 
   def hlinkGetSpecialReference(uReference : UInt32, ppwzReference : Win32cr::Foundation::PWSTR*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.HlinkGetSpecialReference(uReference, ppwzReference)
+    Win32cr::LibCBridge.call C.HlinkGetSpecialReference(uReference, ppwzReference), "hlink.dll"
     {% end %}
   end
 
   def hlinkCreateShortcut(grfHLSHORTCUTF : UInt32, pihl : Void*, pwzDir : Win32cr::Foundation::PWSTR, pwzFileName : Win32cr::Foundation::PWSTR, ppwzShortcutFile : Win32cr::Foundation::PWSTR*, dwReserved : UInt32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.HlinkCreateShortcut(grfHLSHORTCUTF, pihl, pwzDir, pwzFileName, ppwzShortcutFile, dwReserved)
+    Win32cr::LibCBridge.call C.HlinkCreateShortcut(grfHLSHORTCUTF, pihl, pwzDir, pwzFileName, ppwzShortcutFile, dwReserved), "hlink.dll"
     {% end %}
   end
 
   def hlinkCreateShortcutFromMoniker(grfHLSHORTCUTF : UInt32, pimkTarget : Void*, pwzLocation : Win32cr::Foundation::PWSTR, pwzDir : Win32cr::Foundation::PWSTR, pwzFileName : Win32cr::Foundation::PWSTR, ppwzShortcutFile : Win32cr::Foundation::PWSTR*, dwReserved : UInt32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.HlinkCreateShortcutFromMoniker(grfHLSHORTCUTF, pimkTarget, pwzLocation, pwzDir, pwzFileName, ppwzShortcutFile, dwReserved)
+    Win32cr::LibCBridge.call C.HlinkCreateShortcutFromMoniker(grfHLSHORTCUTF, pimkTarget, pwzLocation, pwzDir, pwzFileName, ppwzShortcutFile, dwReserved), "hlink.dll"
     {% end %}
   end
 
   def hlinkCreateShortcutFromString(grfHLSHORTCUTF : UInt32, pwzTarget : Win32cr::Foundation::PWSTR, pwzLocation : Win32cr::Foundation::PWSTR, pwzDir : Win32cr::Foundation::PWSTR, pwzFileName : Win32cr::Foundation::PWSTR, ppwzShortcutFile : Win32cr::Foundation::PWSTR*, dwReserved : UInt32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.HlinkCreateShortcutFromString(grfHLSHORTCUTF, pwzTarget, pwzLocation, pwzDir, pwzFileName, ppwzShortcutFile, dwReserved)
+    Win32cr::LibCBridge.call C.HlinkCreateShortcutFromString(grfHLSHORTCUTF, pwzTarget, pwzLocation, pwzDir, pwzFileName, ppwzShortcutFile, dwReserved), "hlink.dll"
     {% end %}
   end
 
   def hlinkResolveShortcut(pwzShortcutFileName : Win32cr::Foundation::PWSTR, pihlsite : Void*, dwSiteData : UInt32, piunkOuter : Void*, riid : LibC::GUID*, ppvObj : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.HlinkResolveShortcut(pwzShortcutFileName, pihlsite, dwSiteData, piunkOuter, riid, ppvObj)
+    Win32cr::LibCBridge.call C.HlinkResolveShortcut(pwzShortcutFileName, pihlsite, dwSiteData, piunkOuter, riid, ppvObj), "hlink.dll"
     {% end %}
   end
 
   def hlinkResolveShortcutToMoniker(pwzShortcutFileName : Win32cr::Foundation::PWSTR, ppimkTarget : Void**, ppwzLocation : Win32cr::Foundation::PWSTR*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.HlinkResolveShortcutToMoniker(pwzShortcutFileName, ppimkTarget, ppwzLocation)
+    Win32cr::LibCBridge.call C.HlinkResolveShortcutToMoniker(pwzShortcutFileName, ppimkTarget, ppwzLocation), "hlink.dll"
     {% end %}
   end
 
   def hlinkResolveShortcutToString(pwzShortcutFileName : Win32cr::Foundation::PWSTR, ppwzTarget : Win32cr::Foundation::PWSTR*, ppwzLocation : Win32cr::Foundation::PWSTR*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.HlinkResolveShortcutToString(pwzShortcutFileName, ppwzTarget, ppwzLocation)
+    Win32cr::LibCBridge.call C.HlinkResolveShortcutToString(pwzShortcutFileName, ppwzTarget, ppwzLocation), "hlink.dll"
     {% end %}
   end
 
   def hlinkIsShortcut(pwzFileName : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.HlinkIsShortcut(pwzFileName)
+    Win32cr::LibCBridge.call C.HlinkIsShortcut(pwzFileName), "hlink.dll"
     {% end %}
   end
 
   def hlinkGetValueFromParams(pwzParams : Win32cr::Foundation::PWSTR, pwzName : Win32cr::Foundation::PWSTR, ppwzValue : Win32cr::Foundation::PWSTR*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.HlinkGetValueFromParams(pwzParams, pwzName, ppwzValue)
+    Win32cr::LibCBridge.call C.HlinkGetValueFromParams(pwzParams, pwzName, ppwzValue), "hlink.dll"
     {% end %}
   end
 
   def hlinkTranslateURL(pwzURL : Win32cr::Foundation::PWSTR, grfFlags : UInt32, ppwzTranslatedURL : Win32cr::Foundation::PWSTR*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.HlinkTranslateURL(pwzURL, grfFlags, ppwzTranslatedURL)
+    Win32cr::LibCBridge.call C.HlinkTranslateURL(pwzURL, grfFlags, ppwzTranslatedURL), "hlink.dll"
     {% end %}
   end
 
   def pathIsUNCEx(pszPath : Win32cr::Foundation::PWSTR, ppszServer : Win32cr::Foundation::PWSTR*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.PathIsUNCEx(pszPath, ppszServer)
+    Win32cr::LibCBridge.call C.PathIsUNCEx(pszPath, ppszServer), "api-ms-win-core-path-l1-1-0.dll"
     {% end %}
   end
 
   def pathCchIsRoot(pszPath : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.PathCchIsRoot(pszPath)
+    Win32cr::LibCBridge.call C.PathCchIsRoot(pszPath), "api-ms-win-core-path-l1-1-0.dll"
     {% end %}
   end
 
   def pathCchAddBackslashEx(pszPath : Win32cr::Foundation::PWSTR, cchPath : LibC::UIntPtrT, ppszEnd : Win32cr::Foundation::PWSTR*, pcchRemaining : LibC::UIntPtrT*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.PathCchAddBackslashEx(pszPath, cchPath, ppszEnd, pcchRemaining)
+    Win32cr::LibCBridge.call C.PathCchAddBackslashEx(pszPath, cchPath, ppszEnd, pcchRemaining), "api-ms-win-core-path-l1-1-0.dll"
     {% end %}
   end
 
   def pathCchAddBackslash(pszPath : Win32cr::Foundation::PWSTR, cchPath : LibC::UIntPtrT) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.PathCchAddBackslash(pszPath, cchPath)
+    Win32cr::LibCBridge.call C.PathCchAddBackslash(pszPath, cchPath), "api-ms-win-core-path-l1-1-0.dll"
     {% end %}
   end
 
   def pathCchRemoveBackslashEx(pszPath : Win32cr::Foundation::PWSTR, cchPath : LibC::UIntPtrT, ppszEnd : Win32cr::Foundation::PWSTR*, pcchRemaining : LibC::UIntPtrT*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.PathCchRemoveBackslashEx(pszPath, cchPath, ppszEnd, pcchRemaining)
+    Win32cr::LibCBridge.call C.PathCchRemoveBackslashEx(pszPath, cchPath, ppszEnd, pcchRemaining), "api-ms-win-core-path-l1-1-0.dll"
     {% end %}
   end
 
   def pathCchRemoveBackslash(pszPath : Win32cr::Foundation::PWSTR, cchPath : LibC::UIntPtrT) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.PathCchRemoveBackslash(pszPath, cchPath)
+    Win32cr::LibCBridge.call C.PathCchRemoveBackslash(pszPath, cchPath), "api-ms-win-core-path-l1-1-0.dll"
     {% end %}
   end
 
   def pathCchSkipRoot(pszPath : Win32cr::Foundation::PWSTR, ppszRootEnd : Win32cr::Foundation::PWSTR*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.PathCchSkipRoot(pszPath, ppszRootEnd)
+    Win32cr::LibCBridge.call C.PathCchSkipRoot(pszPath, ppszRootEnd), "api-ms-win-core-path-l1-1-0.dll"
     {% end %}
   end
 
   def pathCchStripToRoot(pszPath : Win32cr::Foundation::PWSTR, cchPath : LibC::UIntPtrT) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.PathCchStripToRoot(pszPath, cchPath)
+    Win32cr::LibCBridge.call C.PathCchStripToRoot(pszPath, cchPath), "api-ms-win-core-path-l1-1-0.dll"
     {% end %}
   end
 
   def pathCchRemoveFileSpec(pszPath : Win32cr::Foundation::PWSTR, cchPath : LibC::UIntPtrT) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.PathCchRemoveFileSpec(pszPath, cchPath)
+    Win32cr::LibCBridge.call C.PathCchRemoveFileSpec(pszPath, cchPath), "api-ms-win-core-path-l1-1-0.dll"
     {% end %}
   end
 
   def pathCchFindExtension(pszPath : Win32cr::Foundation::PWSTR, cchPath : LibC::UIntPtrT, ppszExt : Win32cr::Foundation::PWSTR*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.PathCchFindExtension(pszPath, cchPath, ppszExt)
+    Win32cr::LibCBridge.call C.PathCchFindExtension(pszPath, cchPath, ppszExt), "api-ms-win-core-path-l1-1-0.dll"
     {% end %}
   end
 
   def pathCchAddExtension(pszPath : Win32cr::Foundation::PWSTR, cchPath : LibC::UIntPtrT, pszExt : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.PathCchAddExtension(pszPath, cchPath, pszExt)
+    Win32cr::LibCBridge.call C.PathCchAddExtension(pszPath, cchPath, pszExt), "api-ms-win-core-path-l1-1-0.dll"
     {% end %}
   end
 
   def pathCchRenameExtension(pszPath : Win32cr::Foundation::PWSTR, cchPath : LibC::UIntPtrT, pszExt : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.PathCchRenameExtension(pszPath, cchPath, pszExt)
+    Win32cr::LibCBridge.call C.PathCchRenameExtension(pszPath, cchPath, pszExt), "api-ms-win-core-path-l1-1-0.dll"
     {% end %}
   end
 
   def pathCchRemoveExtension(pszPath : Win32cr::Foundation::PWSTR, cchPath : LibC::UIntPtrT) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.PathCchRemoveExtension(pszPath, cchPath)
+    Win32cr::LibCBridge.call C.PathCchRemoveExtension(pszPath, cchPath), "api-ms-win-core-path-l1-1-0.dll"
     {% end %}
   end
 
   def pathCchCanonicalizeEx(pszPathOut : Win32cr::Foundation::PWSTR, cchPathOut : LibC::UIntPtrT, pszPathIn : Win32cr::Foundation::PWSTR, dwFlags : Win32cr::UI::Shell::PATHCCH_OPTIONS) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.PathCchCanonicalizeEx(pszPathOut, cchPathOut, pszPathIn, dwFlags)
+    Win32cr::LibCBridge.call C.PathCchCanonicalizeEx(pszPathOut, cchPathOut, pszPathIn, dwFlags), "api-ms-win-core-path-l1-1-0.dll"
     {% end %}
   end
 
   def pathCchCanonicalize(pszPathOut : Win32cr::Foundation::PWSTR, cchPathOut : LibC::UIntPtrT, pszPathIn : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.PathCchCanonicalize(pszPathOut, cchPathOut, pszPathIn)
+    Win32cr::LibCBridge.call C.PathCchCanonicalize(pszPathOut, cchPathOut, pszPathIn), "api-ms-win-core-path-l1-1-0.dll"
     {% end %}
   end
 
   def pathCchCombineEx(pszPathOut : Win32cr::Foundation::PWSTR, cchPathOut : LibC::UIntPtrT, pszPathIn : Win32cr::Foundation::PWSTR, pszMore : Win32cr::Foundation::PWSTR, dwFlags : Win32cr::UI::Shell::PATHCCH_OPTIONS) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.PathCchCombineEx(pszPathOut, cchPathOut, pszPathIn, pszMore, dwFlags)
+    Win32cr::LibCBridge.call C.PathCchCombineEx(pszPathOut, cchPathOut, pszPathIn, pszMore, dwFlags), "api-ms-win-core-path-l1-1-0.dll"
     {% end %}
   end
 
   def pathCchCombine(pszPathOut : Win32cr::Foundation::PWSTR, cchPathOut : LibC::UIntPtrT, pszPathIn : Win32cr::Foundation::PWSTR, pszMore : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.PathCchCombine(pszPathOut, cchPathOut, pszPathIn, pszMore)
+    Win32cr::LibCBridge.call C.PathCchCombine(pszPathOut, cchPathOut, pszPathIn, pszMore), "api-ms-win-core-path-l1-1-0.dll"
     {% end %}
   end
 
   def pathCchAppendEx(pszPath : Win32cr::Foundation::PWSTR, cchPath : LibC::UIntPtrT, pszMore : Win32cr::Foundation::PWSTR, dwFlags : Win32cr::UI::Shell::PATHCCH_OPTIONS) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.PathCchAppendEx(pszPath, cchPath, pszMore, dwFlags)
+    Win32cr::LibCBridge.call C.PathCchAppendEx(pszPath, cchPath, pszMore, dwFlags), "api-ms-win-core-path-l1-1-0.dll"
     {% end %}
   end
 
   def pathCchAppend(pszPath : Win32cr::Foundation::PWSTR, cchPath : LibC::UIntPtrT, pszMore : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.PathCchAppend(pszPath, cchPath, pszMore)
+    Win32cr::LibCBridge.call C.PathCchAppend(pszPath, cchPath, pszMore), "api-ms-win-core-path-l1-1-0.dll"
     {% end %}
   end
 
   def pathCchStripPrefix(pszPath : Win32cr::Foundation::PWSTR, cchPath : LibC::UIntPtrT) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.PathCchStripPrefix(pszPath, cchPath)
+    Win32cr::LibCBridge.call C.PathCchStripPrefix(pszPath, cchPath), "api-ms-win-core-path-l1-1-0.dll"
     {% end %}
   end
 
   def pathAllocCombine(pszPathIn : Win32cr::Foundation::PWSTR, pszMore : Win32cr::Foundation::PWSTR, dwFlags : Win32cr::UI::Shell::PATHCCH_OPTIONS, ppszPathOut : Win32cr::Foundation::PWSTR*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.PathAllocCombine(pszPathIn, pszMore, dwFlags, ppszPathOut)
+    Win32cr::LibCBridge.call C.PathAllocCombine(pszPathIn, pszMore, dwFlags, ppszPathOut), "api-ms-win-core-path-l1-1-0.dll"
     {% end %}
   end
 
   def pathAllocCanonicalize(pszPathIn : Win32cr::Foundation::PWSTR, dwFlags : Win32cr::UI::Shell::PATHCCH_OPTIONS, ppszPathOut : Win32cr::Foundation::PWSTR*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.PathAllocCanonicalize(pszPathIn, dwFlags, ppszPathOut)
+    Win32cr::LibCBridge.call C.PathAllocCanonicalize(pszPathIn, dwFlags, ppszPathOut), "api-ms-win-core-path-l1-1-0.dll"
     {% end %}
   end
 
   def registerAppStateChangeNotification(routine : Win32cr::UI::Shell::PAPPSTATE_CHANGE_ROUTINE, context : Void*, registration : Win32cr::UI::Shell::PAPPSTATE_REGISTRATION*) : UInt32
     {% if !flag?(:docs) %}
-    C.RegisterAppStateChangeNotification(routine, context, registration)
+    Win32cr::LibCBridge.call C.RegisterAppStateChangeNotification(routine, context, registration), "api-ms-win-core-psm-appnotify-l1-1-0.dll"
     {% end %}
   end
 
   def unregisterAppStateChangeNotification(registration : Win32cr::UI::Shell::PAPPSTATE_REGISTRATION) : Void
     {% if !flag?(:docs) %}
-    C.UnregisterAppStateChangeNotification(registration)
+    Win32cr::LibCBridge.call C.UnregisterAppStateChangeNotification(registration), "api-ms-win-core-psm-appnotify-l1-1-0.dll"
     {% end %}
   end
 
   def registerAppConstrainedChangeNotification(routine : Win32cr::UI::Shell::PAPPCONSTRAIN_CHANGE_ROUTINE, context : Void*, registration : Win32cr::UI::Shell::PAPPCONSTRAIN_REGISTRATION*) : UInt32
     {% if !flag?(:docs) %}
-    C.RegisterAppConstrainedChangeNotification(routine, context, registration)
+    Win32cr::LibCBridge.call C.RegisterAppConstrainedChangeNotification(routine, context, registration), "api-ms-win-core-psm-appnotify-l1-1-1.dll"
     {% end %}
   end
 
   def unregisterAppConstrainedChangeNotification(registration : Win32cr::UI::Shell::PAPPCONSTRAIN_REGISTRATION) : Void
     {% if !flag?(:docs) %}
-    C.UnregisterAppConstrainedChangeNotification(registration)
+    Win32cr::LibCBridge.call C.UnregisterAppConstrainedChangeNotification(registration), "api-ms-win-core-psm-appnotify-l1-1-1.dll"
     {% end %}
   end
 
-  @[Link("shell32")]
   @[Link("userenv")]
   @[Link("propsys")]
   @[Link("comctl32")]
   @[Link("user32")]
+  @[Link("shell32")]
   @[Link("ole32")]
   @[Link("shdocvw")]
+  @[Link("shcore")]
   @[Link("shlwapi")]
   @[Link("hlink")]
+  @[Link("pathcch")]
+  @[Link("appnotify")]
   {% if !flag?(:docs) %}
   lib C
-    # :nodoc:
-    fun FileIconInit(fRestoreCache : Win32cr::Foundation::BOOL) : Win32cr::Foundation::BOOL
+    # #660 is loaded from shell32.dll at runtime; there is no import library for it.
 
     # :nodoc:
     fun LoadUserProfileA(hToken : Win32cr::Foundation::HANDLE, lpProfileInfo : Win32cr::UI::Shell::PROFILEINFOA*) : Win32cr::Foundation::BOOL
@@ -38070,8 +38074,7 @@ module Win32cr::UI::Shell
     # :nodoc:
     fun SHRegGetValueW(hkey : Win32cr::System::Registry::HKEY, pszSubKey : Win32cr::Foundation::PWSTR, pszValue : Win32cr::Foundation::PWSTR, srrfFlags : Int32, pdwType : UInt32*, pvData : Void*, pcbData : UInt32*) : Win32cr::Foundation::WIN32_ERROR
 
-    # :nodoc:
-    fun SHRegGetValueFromHKCUHKLM(pwszKey : Win32cr::Foundation::PWSTR, pwszValue : Win32cr::Foundation::PWSTR, srrfFlags : Int32, pdwType : UInt32*, pvData : Void*, pcbData : UInt32*) : Win32cr::Foundation::WIN32_ERROR
+    # SHRegGetValueFromHKCUHKLM is loaded from shlwapi.dll at runtime; there is no import library for it.
 
     # :nodoc:
     fun SHQueryValueExA(hkey : Win32cr::System::Registry::HKEY, pszValue : Win32cr::Foundation::PSTR, pdwReserved : UInt32*, pdwType : UInt32*, pvData : Void*, pcbData : UInt32*) : Win32cr::Foundation::WIN32_ERROR

@@ -3,6 +3,7 @@ require "./../system/com.cr"
 require "./../system/ole.cr"
 require "./../system/com/structured_storage.cr"
 require "./../system/address_book.cr"
+require "./../libc_bridge.cr"
 
 module Win32cr::Storage::Imapi
   extend self
@@ -5798,37 +5799,37 @@ module Win32cr::Storage::Imapi
 
   def openIMsgSession(lpMalloc : Void*, ulFlags : UInt32, lppMsgSess : Win32cr::Storage::Imapi::LPMSGSESS*) : Int32
     {% if !flag?(:docs) %}
-    C.OpenIMsgSession(lpMalloc, ulFlags, lppMsgSess)
+    Win32cr::LibCBridge.call C.OpenIMsgSession(lpMalloc, ulFlags, lppMsgSess), "mapi32.dll"
     {% end %}
   end
 
   def closeIMsgSession(lpMsgSess : Win32cr::Storage::Imapi::LPMSGSESS) : Void
     {% if !flag?(:docs) %}
-    C.CloseIMsgSession(lpMsgSess)
+    Win32cr::LibCBridge.call C.CloseIMsgSession(lpMsgSess), "mapi32.dll"
     {% end %}
   end
 
   def openIMsgOnIStg(lpMsgSess : Win32cr::Storage::Imapi::LPMSGSESS, lpAllocateBuffer : Win32cr::System::AddressBook::LPALLOCATEBUFFER, lpAllocateMore : Win32cr::System::AddressBook::LPALLOCATEMORE, lpFreeBuffer : Win32cr::System::AddressBook::LPFREEBUFFER, lpMalloc : Void*, lpMapiSup : Void*, lpStg : Void*, lpfMsgCallRelease : Win32cr::Storage::Imapi::MSGCALLRELEASE, ulCallerData : UInt32, ulFlags : UInt32, lppMsg : Void**) : Int32
     {% if !flag?(:docs) %}
-    C.OpenIMsgOnIStg(lpMsgSess, lpAllocateBuffer, lpAllocateMore, lpFreeBuffer, lpMalloc, lpMapiSup, lpStg, lpfMsgCallRelease, ulCallerData, ulFlags, lppMsg)
+    Win32cr::LibCBridge.call C.OpenIMsgOnIStg(lpMsgSess, lpAllocateBuffer, lpAllocateMore, lpFreeBuffer, lpMalloc, lpMapiSup, lpStg, lpfMsgCallRelease, ulCallerData, ulFlags, lppMsg), "mapi32.dll"
     {% end %}
   end
 
   def getAttribIMsgOnIStg(lpObject : Void*, lpPropTagArray : Win32cr::System::AddressBook::SPropTagArray*, lppPropAttrArray : Win32cr::Storage::Imapi::SPropAttrArray**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.GetAttribIMsgOnIStg(lpObject, lpPropTagArray, lppPropAttrArray)
+    Win32cr::LibCBridge.call C.GetAttribIMsgOnIStg(lpObject, lpPropTagArray, lppPropAttrArray), "mapi32.dll"
     {% end %}
   end
 
   def setAttribIMsgOnIStg(lpObject : Void*, lpPropTags : Win32cr::System::AddressBook::SPropTagArray*, lpPropAttrs : Win32cr::Storage::Imapi::SPropAttrArray*, lppPropProblems : Win32cr::System::AddressBook::SPropProblemArray**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.SetAttribIMsgOnIStg(lpObject, lpPropTags, lpPropAttrs, lppPropProblems)
+    Win32cr::LibCBridge.call C.SetAttribIMsgOnIStg(lpObject, lpPropTags, lpPropAttrs, lppPropProblems), "mapi32.dll"
     {% end %}
   end
 
   def mapStorageSCode(stg_s_code : Int32) : Int32
     {% if !flag?(:docs) %}
-    C.MapStorageSCode(stg_s_code)
+    Win32cr::LibCBridge.call C.MapStorageSCode(stg_s_code), "mapi32.dll"
     {% end %}
   end
 

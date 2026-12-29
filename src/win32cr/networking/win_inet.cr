@@ -6,6 +6,7 @@ require "./../security/authentication/identity.cr"
 require "./../system/win_rt.cr"
 require "./win_http.cr"
 require "./../storage/file_system.cr"
+require "./../libc_bridge.cr"
 
 module Win32cr::Networking::WinInet
   extend self
@@ -2363,1777 +2364,1777 @@ module Win32cr::Networking::WinInet
 
   def internetTimeFromSystemTimeA(pst : Win32cr::Foundation::SYSTEMTIME*, dwRFC : UInt32, lpszTime : Win32cr::Foundation::PSTR, cbTime : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.InternetTimeFromSystemTimeA(pst, dwRFC, lpszTime, cbTime)
+    Win32cr::LibCBridge.call C.InternetTimeFromSystemTimeA(pst, dwRFC, lpszTime, cbTime), "wininet.dll"
     {% end %}
   end
 
   def internetTimeFromSystemTimeW(pst : Win32cr::Foundation::SYSTEMTIME*, dwRFC : UInt32, lpszTime : Win32cr::Foundation::PWSTR, cbTime : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.InternetTimeFromSystemTimeW(pst, dwRFC, lpszTime, cbTime)
+    Win32cr::LibCBridge.call C.InternetTimeFromSystemTimeW(pst, dwRFC, lpszTime, cbTime), "wininet.dll"
     {% end %}
   end
 
   def internetTimeFromSystemTime(pst : Win32cr::Foundation::SYSTEMTIME*, dwRFC : UInt32, lpszTime : Win32cr::Foundation::PSTR, cbTime : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.InternetTimeFromSystemTime(pst, dwRFC, lpszTime, cbTime)
+    Win32cr::LibCBridge.call C.InternetTimeFromSystemTime(pst, dwRFC, lpszTime, cbTime), "wininet.dll"
     {% end %}
   end
 
   def internetTimeToSystemTimeA(lpszTime : Win32cr::Foundation::PSTR, pst : Win32cr::Foundation::SYSTEMTIME*, dwReserved : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.InternetTimeToSystemTimeA(lpszTime, pst, dwReserved)
+    Win32cr::LibCBridge.call C.InternetTimeToSystemTimeA(lpszTime, pst, dwReserved), "wininet.dll"
     {% end %}
   end
 
   def internetTimeToSystemTimeW(lpszTime : Win32cr::Foundation::PWSTR, pst : Win32cr::Foundation::SYSTEMTIME*, dwReserved : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.InternetTimeToSystemTimeW(lpszTime, pst, dwReserved)
+    Win32cr::LibCBridge.call C.InternetTimeToSystemTimeW(lpszTime, pst, dwReserved), "wininet.dll"
     {% end %}
   end
 
   def internetTimeToSystemTime(lpszTime : Win32cr::Foundation::PSTR, pst : Win32cr::Foundation::SYSTEMTIME*, dwReserved : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.InternetTimeToSystemTime(lpszTime, pst, dwReserved)
+    Win32cr::LibCBridge.call C.InternetTimeToSystemTime(lpszTime, pst, dwReserved), "wininet.dll"
     {% end %}
   end
 
   def internetCrackUrlA(lpszUrl : Win32cr::Foundation::PSTR, dwUrlLength : UInt32, dwFlags : Win32cr::Networking::WinHttp::WIN_HTTP_CREATE_URL_FLAGS, lpUrlComponents : Win32cr::Networking::WinInet::URL_COMPONENTSA*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.InternetCrackUrlA(lpszUrl, dwUrlLength, dwFlags, lpUrlComponents)
+    Win32cr::LibCBridge.call C.InternetCrackUrlA(lpszUrl, dwUrlLength, dwFlags, lpUrlComponents), "wininet.dll"
     {% end %}
   end
 
   def internetCrackUrlW(lpszUrl : Win32cr::Foundation::PWSTR, dwUrlLength : UInt32, dwFlags : Win32cr::Networking::WinHttp::WIN_HTTP_CREATE_URL_FLAGS, lpUrlComponents : Win32cr::Networking::WinInet::URL_COMPONENTSW*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.InternetCrackUrlW(lpszUrl, dwUrlLength, dwFlags, lpUrlComponents)
+    Win32cr::LibCBridge.call C.InternetCrackUrlW(lpszUrl, dwUrlLength, dwFlags, lpUrlComponents), "wininet.dll"
     {% end %}
   end
 
   def internetCreateUrlA(lpUrlComponents : Win32cr::Networking::WinInet::URL_COMPONENTSA*, dwFlags : UInt32, lpszUrl : Win32cr::Foundation::PSTR, lpdwUrlLength : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.InternetCreateUrlA(lpUrlComponents, dwFlags, lpszUrl, lpdwUrlLength)
+    Win32cr::LibCBridge.call C.InternetCreateUrlA(lpUrlComponents, dwFlags, lpszUrl, lpdwUrlLength), "wininet.dll"
     {% end %}
   end
 
   def internetCreateUrlW(lpUrlComponents : Win32cr::Networking::WinInet::URL_COMPONENTSW*, dwFlags : UInt32, lpszUrl : Win32cr::Foundation::PWSTR, lpdwUrlLength : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.InternetCreateUrlW(lpUrlComponents, dwFlags, lpszUrl, lpdwUrlLength)
+    Win32cr::LibCBridge.call C.InternetCreateUrlW(lpUrlComponents, dwFlags, lpszUrl, lpdwUrlLength), "wininet.dll"
     {% end %}
   end
 
   def internetCanonicalizeUrlA(lpszUrl : Win32cr::Foundation::PSTR, lpszBuffer : Win32cr::Foundation::PSTR, lpdwBufferLength : UInt32*, dwFlags : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.InternetCanonicalizeUrlA(lpszUrl, lpszBuffer, lpdwBufferLength, dwFlags)
+    Win32cr::LibCBridge.call C.InternetCanonicalizeUrlA(lpszUrl, lpszBuffer, lpdwBufferLength, dwFlags), "wininet.dll"
     {% end %}
   end
 
   def internetCanonicalizeUrlW(lpszUrl : Win32cr::Foundation::PWSTR, lpszBuffer : Win32cr::Foundation::PWSTR, lpdwBufferLength : UInt32*, dwFlags : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.InternetCanonicalizeUrlW(lpszUrl, lpszBuffer, lpdwBufferLength, dwFlags)
+    Win32cr::LibCBridge.call C.InternetCanonicalizeUrlW(lpszUrl, lpszBuffer, lpdwBufferLength, dwFlags), "wininet.dll"
     {% end %}
   end
 
   def internetCombineUrlA(lpszBaseUrl : Win32cr::Foundation::PSTR, lpszRelativeUrl : Win32cr::Foundation::PSTR, lpszBuffer : Win32cr::Foundation::PSTR, lpdwBufferLength : UInt32*, dwFlags : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.InternetCombineUrlA(lpszBaseUrl, lpszRelativeUrl, lpszBuffer, lpdwBufferLength, dwFlags)
+    Win32cr::LibCBridge.call C.InternetCombineUrlA(lpszBaseUrl, lpszRelativeUrl, lpszBuffer, lpdwBufferLength, dwFlags), "wininet.dll"
     {% end %}
   end
 
   def internetCombineUrlW(lpszBaseUrl : Win32cr::Foundation::PWSTR, lpszRelativeUrl : Win32cr::Foundation::PWSTR, lpszBuffer : Win32cr::Foundation::PWSTR, lpdwBufferLength : UInt32*, dwFlags : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.InternetCombineUrlW(lpszBaseUrl, lpszRelativeUrl, lpszBuffer, lpdwBufferLength, dwFlags)
+    Win32cr::LibCBridge.call C.InternetCombineUrlW(lpszBaseUrl, lpszRelativeUrl, lpszBuffer, lpdwBufferLength, dwFlags), "wininet.dll"
     {% end %}
   end
 
   def internetOpenA(lpszAgent : Win32cr::Foundation::PSTR, dwAccessType : UInt32, lpszProxy : Win32cr::Foundation::PSTR, lpszProxyBypass : Win32cr::Foundation::PSTR, dwFlags : UInt32) : Void*
     {% if !flag?(:docs) %}
-    C.InternetOpenA(lpszAgent, dwAccessType, lpszProxy, lpszProxyBypass, dwFlags)
+    Win32cr::LibCBridge.call C.InternetOpenA(lpszAgent, dwAccessType, lpszProxy, lpszProxyBypass, dwFlags), "wininet.dll"
     {% end %}
   end
 
   def internetOpenW(lpszAgent : Win32cr::Foundation::PWSTR, dwAccessType : UInt32, lpszProxy : Win32cr::Foundation::PWSTR, lpszProxyBypass : Win32cr::Foundation::PWSTR, dwFlags : UInt32) : Void*
     {% if !flag?(:docs) %}
-    C.InternetOpenW(lpszAgent, dwAccessType, lpszProxy, lpszProxyBypass, dwFlags)
+    Win32cr::LibCBridge.call C.InternetOpenW(lpszAgent, dwAccessType, lpszProxy, lpszProxyBypass, dwFlags), "wininet.dll"
     {% end %}
   end
 
   def internetCloseHandle(hInternet : Void*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.InternetCloseHandle(hInternet)
+    Win32cr::LibCBridge.call C.InternetCloseHandle(hInternet), "wininet.dll"
     {% end %}
   end
 
   def internetConnectA(hInternet : Void*, lpszServerName : Win32cr::Foundation::PSTR, nServerPort : UInt16, lpszUserName : Win32cr::Foundation::PSTR, lpszPassword : Win32cr::Foundation::PSTR, dwService : UInt32, dwFlags : UInt32, dwContext : LibC::UIntPtrT) : Void*
     {% if !flag?(:docs) %}
-    C.InternetConnectA(hInternet, lpszServerName, nServerPort, lpszUserName, lpszPassword, dwService, dwFlags, dwContext)
+    Win32cr::LibCBridge.call C.InternetConnectA(hInternet, lpszServerName, nServerPort, lpszUserName, lpszPassword, dwService, dwFlags, dwContext), "wininet.dll"
     {% end %}
   end
 
   def internetConnectW(hInternet : Void*, lpszServerName : Win32cr::Foundation::PWSTR, nServerPort : UInt16, lpszUserName : Win32cr::Foundation::PWSTR, lpszPassword : Win32cr::Foundation::PWSTR, dwService : UInt32, dwFlags : UInt32, dwContext : LibC::UIntPtrT) : Void*
     {% if !flag?(:docs) %}
-    C.InternetConnectW(hInternet, lpszServerName, nServerPort, lpszUserName, lpszPassword, dwService, dwFlags, dwContext)
+    Win32cr::LibCBridge.call C.InternetConnectW(hInternet, lpszServerName, nServerPort, lpszUserName, lpszPassword, dwService, dwFlags, dwContext), "wininet.dll"
     {% end %}
   end
 
   def internetOpenUrlA(hInternet : Void*, lpszUrl : Win32cr::Foundation::PSTR, lpszHeaders : Win32cr::Foundation::PSTR, dwHeadersLength : UInt32, dwFlags : UInt32, dwContext : LibC::UIntPtrT) : Void*
     {% if !flag?(:docs) %}
-    C.InternetOpenUrlA(hInternet, lpszUrl, lpszHeaders, dwHeadersLength, dwFlags, dwContext)
+    Win32cr::LibCBridge.call C.InternetOpenUrlA(hInternet, lpszUrl, lpszHeaders, dwHeadersLength, dwFlags, dwContext), "wininet.dll"
     {% end %}
   end
 
   def internetOpenUrlW(hInternet : Void*, lpszUrl : Win32cr::Foundation::PWSTR, lpszHeaders : Win32cr::Foundation::PWSTR, dwHeadersLength : UInt32, dwFlags : UInt32, dwContext : LibC::UIntPtrT) : Void*
     {% if !flag?(:docs) %}
-    C.InternetOpenUrlW(hInternet, lpszUrl, lpszHeaders, dwHeadersLength, dwFlags, dwContext)
+    Win32cr::LibCBridge.call C.InternetOpenUrlW(hInternet, lpszUrl, lpszHeaders, dwHeadersLength, dwFlags, dwContext), "wininet.dll"
     {% end %}
   end
 
   def internetReadFile(hFile : Void*, lpBuffer : Void*, dwNumberOfBytesToRead : UInt32, lpdwNumberOfBytesRead : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.InternetReadFile(hFile, lpBuffer, dwNumberOfBytesToRead, lpdwNumberOfBytesRead)
+    Win32cr::LibCBridge.call C.InternetReadFile(hFile, lpBuffer, dwNumberOfBytesToRead, lpdwNumberOfBytesRead), "wininet.dll"
     {% end %}
   end
 
   def internetReadFileExA(hFile : Void*, lpBuffersOut : Win32cr::Networking::WinInet::INTERNET_BUFFERSA*, dwFlags : UInt32, dwContext : LibC::UIntPtrT) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.InternetReadFileExA(hFile, lpBuffersOut, dwFlags, dwContext)
+    Win32cr::LibCBridge.call C.InternetReadFileExA(hFile, lpBuffersOut, dwFlags, dwContext), "wininet.dll"
     {% end %}
   end
 
   def internetReadFileExW(hFile : Void*, lpBuffersOut : Win32cr::Networking::WinInet::INTERNET_BUFFERSW*, dwFlags : UInt32, dwContext : LibC::UIntPtrT) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.InternetReadFileExW(hFile, lpBuffersOut, dwFlags, dwContext)
+    Win32cr::LibCBridge.call C.InternetReadFileExW(hFile, lpBuffersOut, dwFlags, dwContext), "wininet.dll"
     {% end %}
   end
 
   def internetSetFilePointer(hFile : Void*, lDistanceToMove : Int32, lpDistanceToMoveHigh : Int32*, dwMoveMethod : UInt32, dwContext : LibC::UIntPtrT) : UInt32
     {% if !flag?(:docs) %}
-    C.InternetSetFilePointer(hFile, lDistanceToMove, lpDistanceToMoveHigh, dwMoveMethod, dwContext)
+    Win32cr::LibCBridge.call C.InternetSetFilePointer(hFile, lDistanceToMove, lpDistanceToMoveHigh, dwMoveMethod, dwContext), "wininet.dll"
     {% end %}
   end
 
   def internetWriteFile(hFile : Void*, lpBuffer : Void*, dwNumberOfBytesToWrite : UInt32, lpdwNumberOfBytesWritten : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.InternetWriteFile(hFile, lpBuffer, dwNumberOfBytesToWrite, lpdwNumberOfBytesWritten)
+    Win32cr::LibCBridge.call C.InternetWriteFile(hFile, lpBuffer, dwNumberOfBytesToWrite, lpdwNumberOfBytesWritten), "wininet.dll"
     {% end %}
   end
 
   def internetQueryDataAvailable(hFile : Void*, lpdwNumberOfBytesAvailable : UInt32*, dwFlags : UInt32, dwContext : LibC::UIntPtrT) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.InternetQueryDataAvailable(hFile, lpdwNumberOfBytesAvailable, dwFlags, dwContext)
+    Win32cr::LibCBridge.call C.InternetQueryDataAvailable(hFile, lpdwNumberOfBytesAvailable, dwFlags, dwContext), "wininet.dll"
     {% end %}
   end
 
   def internetFindNextFileA(hFind : Void*, lpvFindData : Void*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.InternetFindNextFileA(hFind, lpvFindData)
+    Win32cr::LibCBridge.call C.InternetFindNextFileA(hFind, lpvFindData), "wininet.dll"
     {% end %}
   end
 
   def internetFindNextFileW(hFind : Void*, lpvFindData : Void*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.InternetFindNextFileW(hFind, lpvFindData)
+    Win32cr::LibCBridge.call C.InternetFindNextFileW(hFind, lpvFindData), "wininet.dll"
     {% end %}
   end
 
   def internetQueryOptionA(hInternet : Void*, dwOption : UInt32, lpBuffer : Void*, lpdwBufferLength : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.InternetQueryOptionA(hInternet, dwOption, lpBuffer, lpdwBufferLength)
+    Win32cr::LibCBridge.call C.InternetQueryOptionA(hInternet, dwOption, lpBuffer, lpdwBufferLength), "wininet.dll"
     {% end %}
   end
 
   def internetQueryOptionW(hInternet : Void*, dwOption : UInt32, lpBuffer : Void*, lpdwBufferLength : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.InternetQueryOptionW(hInternet, dwOption, lpBuffer, lpdwBufferLength)
+    Win32cr::LibCBridge.call C.InternetQueryOptionW(hInternet, dwOption, lpBuffer, lpdwBufferLength), "wininet.dll"
     {% end %}
   end
 
   def internetSetOptionA(hInternet : Void*, dwOption : UInt32, lpBuffer : Void*, dwBufferLength : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.InternetSetOptionA(hInternet, dwOption, lpBuffer, dwBufferLength)
+    Win32cr::LibCBridge.call C.InternetSetOptionA(hInternet, dwOption, lpBuffer, dwBufferLength), "wininet.dll"
     {% end %}
   end
 
   def internetSetOptionW(hInternet : Void*, dwOption : UInt32, lpBuffer : Void*, dwBufferLength : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.InternetSetOptionW(hInternet, dwOption, lpBuffer, dwBufferLength)
+    Win32cr::LibCBridge.call C.InternetSetOptionW(hInternet, dwOption, lpBuffer, dwBufferLength), "wininet.dll"
     {% end %}
   end
 
   def internetSetOptionExA(hInternet : Void*, dwOption : UInt32, lpBuffer : Void*, dwBufferLength : UInt32, dwFlags : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.InternetSetOptionExA(hInternet, dwOption, lpBuffer, dwBufferLength, dwFlags)
+    Win32cr::LibCBridge.call C.InternetSetOptionExA(hInternet, dwOption, lpBuffer, dwBufferLength, dwFlags), "wininet.dll"
     {% end %}
   end
 
   def internetSetOptionExW(hInternet : Void*, dwOption : UInt32, lpBuffer : Void*, dwBufferLength : UInt32, dwFlags : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.InternetSetOptionExW(hInternet, dwOption, lpBuffer, dwBufferLength, dwFlags)
+    Win32cr::LibCBridge.call C.InternetSetOptionExW(hInternet, dwOption, lpBuffer, dwBufferLength, dwFlags), "wininet.dll"
     {% end %}
   end
 
   def internetLockRequestFile(hInternet : Void*, lphLockRequestInfo : Win32cr::Foundation::HANDLE*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.InternetLockRequestFile(hInternet, lphLockRequestInfo)
+    Win32cr::LibCBridge.call C.InternetLockRequestFile(hInternet, lphLockRequestInfo), "wininet.dll"
     {% end %}
   end
 
   def internetUnlockRequestFile(hLockRequestInfo : Win32cr::Foundation::HANDLE) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.InternetUnlockRequestFile(hLockRequestInfo)
+    Win32cr::LibCBridge.call C.InternetUnlockRequestFile(hLockRequestInfo), "wininet.dll"
     {% end %}
   end
 
   def internetGetLastResponseInfoA(lpdwError : UInt32*, lpszBuffer : Win32cr::Foundation::PSTR, lpdwBufferLength : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.InternetGetLastResponseInfoA(lpdwError, lpszBuffer, lpdwBufferLength)
+    Win32cr::LibCBridge.call C.InternetGetLastResponseInfoA(lpdwError, lpszBuffer, lpdwBufferLength), "wininet.dll"
     {% end %}
   end
 
   def internetGetLastResponseInfoW(lpdwError : UInt32*, lpszBuffer : Win32cr::Foundation::PWSTR, lpdwBufferLength : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.InternetGetLastResponseInfoW(lpdwError, lpszBuffer, lpdwBufferLength)
+    Win32cr::LibCBridge.call C.InternetGetLastResponseInfoW(lpdwError, lpszBuffer, lpdwBufferLength), "wininet.dll"
     {% end %}
   end
 
   def internetSetStatusCallbackA(hInternet : Void*, lpfnInternetCallback : Win32cr::Networking::WinInet::LPINTERNET_STATUS_CALLBACK) : Win32cr::Networking::WinInet::LPINTERNET_STATUS_CALLBACK
     {% if !flag?(:docs) %}
-    C.InternetSetStatusCallbackA(hInternet, lpfnInternetCallback)
+    Win32cr::LibCBridge.call C.InternetSetStatusCallbackA(hInternet, lpfnInternetCallback), "wininet.dll"
     {% end %}
   end
 
   def internetSetStatusCallbackW(hInternet : Void*, lpfnInternetCallback : Win32cr::Networking::WinInet::LPINTERNET_STATUS_CALLBACK) : Win32cr::Networking::WinInet::LPINTERNET_STATUS_CALLBACK
     {% if !flag?(:docs) %}
-    C.InternetSetStatusCallbackW(hInternet, lpfnInternetCallback)
+    Win32cr::LibCBridge.call C.InternetSetStatusCallbackW(hInternet, lpfnInternetCallback), "wininet.dll"
     {% end %}
   end
 
   def internetSetStatusCallback(hInternet : Void*, lpfnInternetCallback : Win32cr::Networking::WinInet::LPINTERNET_STATUS_CALLBACK) : Win32cr::Networking::WinInet::LPINTERNET_STATUS_CALLBACK
     {% if !flag?(:docs) %}
-    C.InternetSetStatusCallback(hInternet, lpfnInternetCallback)
+    Win32cr::LibCBridge.call C.InternetSetStatusCallback(hInternet, lpfnInternetCallback), "wininet.dll"
     {% end %}
   end
 
   def ftpFindFirstFileA(hConnect : Void*, lpszSearchFile : Win32cr::Foundation::PSTR, lpFindFileData : Win32cr::Storage::FileSystem::WIN32_FIND_DATAA*, dwFlags : UInt32, dwContext : LibC::UIntPtrT) : Void*
     {% if !flag?(:docs) %}
-    C.FtpFindFirstFileA(hConnect, lpszSearchFile, lpFindFileData, dwFlags, dwContext)
+    Win32cr::LibCBridge.call C.FtpFindFirstFileA(hConnect, lpszSearchFile, lpFindFileData, dwFlags, dwContext), "wininet.dll"
     {% end %}
   end
 
   def ftpFindFirstFileW(hConnect : Void*, lpszSearchFile : Win32cr::Foundation::PWSTR, lpFindFileData : Win32cr::Storage::FileSystem::WIN32_FIND_DATAW*, dwFlags : UInt32, dwContext : LibC::UIntPtrT) : Void*
     {% if !flag?(:docs) %}
-    C.FtpFindFirstFileW(hConnect, lpszSearchFile, lpFindFileData, dwFlags, dwContext)
+    Win32cr::LibCBridge.call C.FtpFindFirstFileW(hConnect, lpszSearchFile, lpFindFileData, dwFlags, dwContext), "wininet.dll"
     {% end %}
   end
 
   def ftpGetFileA(hConnect : Void*, lpszRemoteFile : Win32cr::Foundation::PSTR, lpszNewFile : Win32cr::Foundation::PSTR, fFailIfExists : Win32cr::Foundation::BOOL, dwFlagsAndAttributes : UInt32, dwFlags : UInt32, dwContext : LibC::UIntPtrT) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.FtpGetFileA(hConnect, lpszRemoteFile, lpszNewFile, fFailIfExists, dwFlagsAndAttributes, dwFlags, dwContext)
+    Win32cr::LibCBridge.call C.FtpGetFileA(hConnect, lpszRemoteFile, lpszNewFile, fFailIfExists, dwFlagsAndAttributes, dwFlags, dwContext), "wininet.dll"
     {% end %}
   end
 
   def ftpGetFileW(hConnect : Void*, lpszRemoteFile : Win32cr::Foundation::PWSTR, lpszNewFile : Win32cr::Foundation::PWSTR, fFailIfExists : Win32cr::Foundation::BOOL, dwFlagsAndAttributes : UInt32, dwFlags : UInt32, dwContext : LibC::UIntPtrT) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.FtpGetFileW(hConnect, lpszRemoteFile, lpszNewFile, fFailIfExists, dwFlagsAndAttributes, dwFlags, dwContext)
+    Win32cr::LibCBridge.call C.FtpGetFileW(hConnect, lpszRemoteFile, lpszNewFile, fFailIfExists, dwFlagsAndAttributes, dwFlags, dwContext), "wininet.dll"
     {% end %}
   end
 
   def ftpPutFileA(hConnect : Void*, lpszLocalFile : Win32cr::Foundation::PSTR, lpszNewRemoteFile : Win32cr::Foundation::PSTR, dwFlags : Win32cr::Networking::WinInet::FTP_FLAGS, dwContext : LibC::UIntPtrT) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.FtpPutFileA(hConnect, lpszLocalFile, lpszNewRemoteFile, dwFlags, dwContext)
+    Win32cr::LibCBridge.call C.FtpPutFileA(hConnect, lpszLocalFile, lpszNewRemoteFile, dwFlags, dwContext), "wininet.dll"
     {% end %}
   end
 
   def ftpPutFileW(hConnect : Void*, lpszLocalFile : Win32cr::Foundation::PWSTR, lpszNewRemoteFile : Win32cr::Foundation::PWSTR, dwFlags : Win32cr::Networking::WinInet::FTP_FLAGS, dwContext : LibC::UIntPtrT) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.FtpPutFileW(hConnect, lpszLocalFile, lpszNewRemoteFile, dwFlags, dwContext)
+    Win32cr::LibCBridge.call C.FtpPutFileW(hConnect, lpszLocalFile, lpszNewRemoteFile, dwFlags, dwContext), "wininet.dll"
     {% end %}
   end
 
   def ftpGetFileEx(hFtpSession : Void*, lpszRemoteFile : Win32cr::Foundation::PSTR, lpszNewFile : Win32cr::Foundation::PWSTR, fFailIfExists : Win32cr::Foundation::BOOL, dwFlagsAndAttributes : UInt32, dwFlags : UInt32, dwContext : LibC::UIntPtrT) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.FtpGetFileEx(hFtpSession, lpszRemoteFile, lpszNewFile, fFailIfExists, dwFlagsAndAttributes, dwFlags, dwContext)
+    Win32cr::LibCBridge.call C.FtpGetFileEx(hFtpSession, lpszRemoteFile, lpszNewFile, fFailIfExists, dwFlagsAndAttributes, dwFlags, dwContext), "wininet.dll"
     {% end %}
   end
 
   def ftpPutFileEx(hFtpSession : Void*, lpszLocalFile : Win32cr::Foundation::PWSTR, lpszNewRemoteFile : Win32cr::Foundation::PSTR, dwFlags : UInt32, dwContext : LibC::UIntPtrT) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.FtpPutFileEx(hFtpSession, lpszLocalFile, lpszNewRemoteFile, dwFlags, dwContext)
+    Win32cr::LibCBridge.call C.FtpPutFileEx(hFtpSession, lpszLocalFile, lpszNewRemoteFile, dwFlags, dwContext), "wininet.dll"
     {% end %}
   end
 
   def ftpDeleteFileA(hConnect : Void*, lpszFileName : Win32cr::Foundation::PSTR) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.FtpDeleteFileA(hConnect, lpszFileName)
+    Win32cr::LibCBridge.call C.FtpDeleteFileA(hConnect, lpszFileName), "wininet.dll"
     {% end %}
   end
 
   def ftpDeleteFileW(hConnect : Void*, lpszFileName : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.FtpDeleteFileW(hConnect, lpszFileName)
+    Win32cr::LibCBridge.call C.FtpDeleteFileW(hConnect, lpszFileName), "wininet.dll"
     {% end %}
   end
 
   def ftpRenameFileA(hConnect : Void*, lpszExisting : Win32cr::Foundation::PSTR, lpszNew : Win32cr::Foundation::PSTR) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.FtpRenameFileA(hConnect, lpszExisting, lpszNew)
+    Win32cr::LibCBridge.call C.FtpRenameFileA(hConnect, lpszExisting, lpszNew), "wininet.dll"
     {% end %}
   end
 
   def ftpRenameFileW(hConnect : Void*, lpszExisting : Win32cr::Foundation::PWSTR, lpszNew : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.FtpRenameFileW(hConnect, lpszExisting, lpszNew)
+    Win32cr::LibCBridge.call C.FtpRenameFileW(hConnect, lpszExisting, lpszNew), "wininet.dll"
     {% end %}
   end
 
   def ftpOpenFileA(hConnect : Void*, lpszFileName : Win32cr::Foundation::PSTR, dwAccess : UInt32, dwFlags : Win32cr::Networking::WinInet::FTP_FLAGS, dwContext : LibC::UIntPtrT) : Void*
     {% if !flag?(:docs) %}
-    C.FtpOpenFileA(hConnect, lpszFileName, dwAccess, dwFlags, dwContext)
+    Win32cr::LibCBridge.call C.FtpOpenFileA(hConnect, lpszFileName, dwAccess, dwFlags, dwContext), "wininet.dll"
     {% end %}
   end
 
   def ftpOpenFileW(hConnect : Void*, lpszFileName : Win32cr::Foundation::PWSTR, dwAccess : UInt32, dwFlags : Win32cr::Networking::WinInet::FTP_FLAGS, dwContext : LibC::UIntPtrT) : Void*
     {% if !flag?(:docs) %}
-    C.FtpOpenFileW(hConnect, lpszFileName, dwAccess, dwFlags, dwContext)
+    Win32cr::LibCBridge.call C.FtpOpenFileW(hConnect, lpszFileName, dwAccess, dwFlags, dwContext), "wininet.dll"
     {% end %}
   end
 
   def ftpCreateDirectoryA(hConnect : Void*, lpszDirectory : Win32cr::Foundation::PSTR) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.FtpCreateDirectoryA(hConnect, lpszDirectory)
+    Win32cr::LibCBridge.call C.FtpCreateDirectoryA(hConnect, lpszDirectory), "wininet.dll"
     {% end %}
   end
 
   def ftpCreateDirectoryW(hConnect : Void*, lpszDirectory : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.FtpCreateDirectoryW(hConnect, lpszDirectory)
+    Win32cr::LibCBridge.call C.FtpCreateDirectoryW(hConnect, lpszDirectory), "wininet.dll"
     {% end %}
   end
 
   def ftpRemoveDirectoryA(hConnect : Void*, lpszDirectory : Win32cr::Foundation::PSTR) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.FtpRemoveDirectoryA(hConnect, lpszDirectory)
+    Win32cr::LibCBridge.call C.FtpRemoveDirectoryA(hConnect, lpszDirectory), "wininet.dll"
     {% end %}
   end
 
   def ftpRemoveDirectoryW(hConnect : Void*, lpszDirectory : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.FtpRemoveDirectoryW(hConnect, lpszDirectory)
+    Win32cr::LibCBridge.call C.FtpRemoveDirectoryW(hConnect, lpszDirectory), "wininet.dll"
     {% end %}
   end
 
   def ftpSetCurrentDirectoryA(hConnect : Void*, lpszDirectory : Win32cr::Foundation::PSTR) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.FtpSetCurrentDirectoryA(hConnect, lpszDirectory)
+    Win32cr::LibCBridge.call C.FtpSetCurrentDirectoryA(hConnect, lpszDirectory), "wininet.dll"
     {% end %}
   end
 
   def ftpSetCurrentDirectoryW(hConnect : Void*, lpszDirectory : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.FtpSetCurrentDirectoryW(hConnect, lpszDirectory)
+    Win32cr::LibCBridge.call C.FtpSetCurrentDirectoryW(hConnect, lpszDirectory), "wininet.dll"
     {% end %}
   end
 
   def ftpGetCurrentDirectoryA(hConnect : Void*, lpszCurrentDirectory : Win32cr::Foundation::PSTR, lpdwCurrentDirectory : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.FtpGetCurrentDirectoryA(hConnect, lpszCurrentDirectory, lpdwCurrentDirectory)
+    Win32cr::LibCBridge.call C.FtpGetCurrentDirectoryA(hConnect, lpszCurrentDirectory, lpdwCurrentDirectory), "wininet.dll"
     {% end %}
   end
 
   def ftpGetCurrentDirectoryW(hConnect : Void*, lpszCurrentDirectory : Win32cr::Foundation::PWSTR, lpdwCurrentDirectory : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.FtpGetCurrentDirectoryW(hConnect, lpszCurrentDirectory, lpdwCurrentDirectory)
+    Win32cr::LibCBridge.call C.FtpGetCurrentDirectoryW(hConnect, lpszCurrentDirectory, lpdwCurrentDirectory), "wininet.dll"
     {% end %}
   end
 
   def ftpCommandA(hConnect : Void*, fExpectResponse : Win32cr::Foundation::BOOL, dwFlags : Win32cr::Networking::WinInet::FTP_FLAGS, lpszCommand : Win32cr::Foundation::PSTR, dwContext : LibC::UIntPtrT, phFtpCommand : Void**) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.FtpCommandA(hConnect, fExpectResponse, dwFlags, lpszCommand, dwContext, phFtpCommand)
+    Win32cr::LibCBridge.call C.FtpCommandA(hConnect, fExpectResponse, dwFlags, lpszCommand, dwContext, phFtpCommand), "wininet.dll"
     {% end %}
   end
 
   def ftpCommandW(hConnect : Void*, fExpectResponse : Win32cr::Foundation::BOOL, dwFlags : Win32cr::Networking::WinInet::FTP_FLAGS, lpszCommand : Win32cr::Foundation::PWSTR, dwContext : LibC::UIntPtrT, phFtpCommand : Void**) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.FtpCommandW(hConnect, fExpectResponse, dwFlags, lpszCommand, dwContext, phFtpCommand)
+    Win32cr::LibCBridge.call C.FtpCommandW(hConnect, fExpectResponse, dwFlags, lpszCommand, dwContext, phFtpCommand), "wininet.dll"
     {% end %}
   end
 
   def ftpGetFileSize(hFile : Void*, lpdwFileSizeHigh : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.FtpGetFileSize(hFile, lpdwFileSizeHigh)
+    Win32cr::LibCBridge.call C.FtpGetFileSize(hFile, lpdwFileSizeHigh), "wininet.dll"
     {% end %}
   end
 
   def gopherCreateLocatorA(lpszHost : Win32cr::Foundation::PSTR, nServerPort : UInt16, lpszDisplayString : Win32cr::Foundation::PSTR, lpszSelectorString : Win32cr::Foundation::PSTR, dwGopherType : UInt32, lpszLocator : Win32cr::Foundation::PSTR, lpdwBufferLength : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GopherCreateLocatorA(lpszHost, nServerPort, lpszDisplayString, lpszSelectorString, dwGopherType, lpszLocator, lpdwBufferLength)
+    Win32cr::LibCBridge.call C.GopherCreateLocatorA(lpszHost, nServerPort, lpszDisplayString, lpszSelectorString, dwGopherType, lpszLocator, lpdwBufferLength), "wininet.dll"
     {% end %}
   end
 
   def gopherCreateLocatorW(lpszHost : Win32cr::Foundation::PWSTR, nServerPort : UInt16, lpszDisplayString : Win32cr::Foundation::PWSTR, lpszSelectorString : Win32cr::Foundation::PWSTR, dwGopherType : UInt32, lpszLocator : Win32cr::Foundation::PWSTR, lpdwBufferLength : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GopherCreateLocatorW(lpszHost, nServerPort, lpszDisplayString, lpszSelectorString, dwGopherType, lpszLocator, lpdwBufferLength)
+    Win32cr::LibCBridge.call C.GopherCreateLocatorW(lpszHost, nServerPort, lpszDisplayString, lpszSelectorString, dwGopherType, lpszLocator, lpdwBufferLength), "wininet.dll"
     {% end %}
   end
 
   def gopherGetLocatorTypeA(lpszLocator : Win32cr::Foundation::PSTR, lpdwGopherType : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GopherGetLocatorTypeA(lpszLocator, lpdwGopherType)
+    Win32cr::LibCBridge.call C.GopherGetLocatorTypeA(lpszLocator, lpdwGopherType), "wininet.dll"
     {% end %}
   end
 
   def gopherGetLocatorTypeW(lpszLocator : Win32cr::Foundation::PWSTR, lpdwGopherType : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GopherGetLocatorTypeW(lpszLocator, lpdwGopherType)
+    Win32cr::LibCBridge.call C.GopherGetLocatorTypeW(lpszLocator, lpdwGopherType), "wininet.dll"
     {% end %}
   end
 
   def gopherFindFirstFileA(hConnect : Void*, lpszLocator : Win32cr::Foundation::PSTR, lpszSearchString : Win32cr::Foundation::PSTR, lpFindData : Win32cr::Networking::WinInet::GOPHER_FIND_DATAA*, dwFlags : UInt32, dwContext : LibC::UIntPtrT) : Void*
     {% if !flag?(:docs) %}
-    C.GopherFindFirstFileA(hConnect, lpszLocator, lpszSearchString, lpFindData, dwFlags, dwContext)
+    Win32cr::LibCBridge.call C.GopherFindFirstFileA(hConnect, lpszLocator, lpszSearchString, lpFindData, dwFlags, dwContext), "wininet.dll"
     {% end %}
   end
 
   def gopherFindFirstFileW(hConnect : Void*, lpszLocator : Win32cr::Foundation::PWSTR, lpszSearchString : Win32cr::Foundation::PWSTR, lpFindData : Win32cr::Networking::WinInet::GOPHER_FIND_DATAW*, dwFlags : UInt32, dwContext : LibC::UIntPtrT) : Void*
     {% if !flag?(:docs) %}
-    C.GopherFindFirstFileW(hConnect, lpszLocator, lpszSearchString, lpFindData, dwFlags, dwContext)
+    Win32cr::LibCBridge.call C.GopherFindFirstFileW(hConnect, lpszLocator, lpszSearchString, lpFindData, dwFlags, dwContext), "wininet.dll"
     {% end %}
   end
 
   def gopherOpenFileA(hConnect : Void*, lpszLocator : Win32cr::Foundation::PSTR, lpszView : Win32cr::Foundation::PSTR, dwFlags : UInt32, dwContext : LibC::UIntPtrT) : Void*
     {% if !flag?(:docs) %}
-    C.GopherOpenFileA(hConnect, lpszLocator, lpszView, dwFlags, dwContext)
+    Win32cr::LibCBridge.call C.GopherOpenFileA(hConnect, lpszLocator, lpszView, dwFlags, dwContext), "wininet.dll"
     {% end %}
   end
 
   def gopherOpenFileW(hConnect : Void*, lpszLocator : Win32cr::Foundation::PWSTR, lpszView : Win32cr::Foundation::PWSTR, dwFlags : UInt32, dwContext : LibC::UIntPtrT) : Void*
     {% if !flag?(:docs) %}
-    C.GopherOpenFileW(hConnect, lpszLocator, lpszView, dwFlags, dwContext)
+    Win32cr::LibCBridge.call C.GopherOpenFileW(hConnect, lpszLocator, lpszView, dwFlags, dwContext), "wininet.dll"
     {% end %}
   end
 
   def gopherGetAttributeA(hConnect : Void*, lpszLocator : Win32cr::Foundation::PSTR, lpszAttributeName : Win32cr::Foundation::PSTR, lpBuffer : UInt8*, dwBufferLength : UInt32, lpdwCharactersReturned : UInt32*, lpfnEnumerator : Win32cr::Networking::WinInet::GOPHER_ATTRIBUTE_ENUMERATOR, dwContext : LibC::UIntPtrT) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GopherGetAttributeA(hConnect, lpszLocator, lpszAttributeName, lpBuffer, dwBufferLength, lpdwCharactersReturned, lpfnEnumerator, dwContext)
+    Win32cr::LibCBridge.call C.GopherGetAttributeA(hConnect, lpszLocator, lpszAttributeName, lpBuffer, dwBufferLength, lpdwCharactersReturned, lpfnEnumerator, dwContext), "wininet.dll"
     {% end %}
   end
 
   def gopherGetAttributeW(hConnect : Void*, lpszLocator : Win32cr::Foundation::PWSTR, lpszAttributeName : Win32cr::Foundation::PWSTR, lpBuffer : UInt8*, dwBufferLength : UInt32, lpdwCharactersReturned : UInt32*, lpfnEnumerator : Win32cr::Networking::WinInet::GOPHER_ATTRIBUTE_ENUMERATOR, dwContext : LibC::UIntPtrT) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GopherGetAttributeW(hConnect, lpszLocator, lpszAttributeName, lpBuffer, dwBufferLength, lpdwCharactersReturned, lpfnEnumerator, dwContext)
+    Win32cr::LibCBridge.call C.GopherGetAttributeW(hConnect, lpszLocator, lpszAttributeName, lpBuffer, dwBufferLength, lpdwCharactersReturned, lpfnEnumerator, dwContext), "wininet.dll"
     {% end %}
   end
 
   def httpOpenRequestA(hConnect : Void*, lpszVerb : Win32cr::Foundation::PSTR, lpszObjectName : Win32cr::Foundation::PSTR, lpszVersion : Win32cr::Foundation::PSTR, lpszReferrer : Win32cr::Foundation::PSTR, lplpszAcceptTypes : Win32cr::Foundation::PSTR*, dwFlags : UInt32, dwContext : LibC::UIntPtrT) : Void*
     {% if !flag?(:docs) %}
-    C.HttpOpenRequestA(hConnect, lpszVerb, lpszObjectName, lpszVersion, lpszReferrer, lplpszAcceptTypes, dwFlags, dwContext)
+    Win32cr::LibCBridge.call C.HttpOpenRequestA(hConnect, lpszVerb, lpszObjectName, lpszVersion, lpszReferrer, lplpszAcceptTypes, dwFlags, dwContext), "wininet.dll"
     {% end %}
   end
 
   def httpOpenRequestW(hConnect : Void*, lpszVerb : Win32cr::Foundation::PWSTR, lpszObjectName : Win32cr::Foundation::PWSTR, lpszVersion : Win32cr::Foundation::PWSTR, lpszReferrer : Win32cr::Foundation::PWSTR, lplpszAcceptTypes : Win32cr::Foundation::PWSTR*, dwFlags : UInt32, dwContext : LibC::UIntPtrT) : Void*
     {% if !flag?(:docs) %}
-    C.HttpOpenRequestW(hConnect, lpszVerb, lpszObjectName, lpszVersion, lpszReferrer, lplpszAcceptTypes, dwFlags, dwContext)
+    Win32cr::LibCBridge.call C.HttpOpenRequestW(hConnect, lpszVerb, lpszObjectName, lpszVersion, lpszReferrer, lplpszAcceptTypes, dwFlags, dwContext), "wininet.dll"
     {% end %}
   end
 
   def httpAddRequestHeadersA(hRequest : Void*, lpszHeaders : Win32cr::Foundation::PSTR, dwHeadersLength : UInt32, dwModifiers : Win32cr::Networking::WinInet::HTTP_ADDREQ_FLAG) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.HttpAddRequestHeadersA(hRequest, lpszHeaders, dwHeadersLength, dwModifiers)
+    Win32cr::LibCBridge.call C.HttpAddRequestHeadersA(hRequest, lpszHeaders, dwHeadersLength, dwModifiers), "wininet.dll"
     {% end %}
   end
 
   def httpAddRequestHeadersW(hRequest : Void*, lpszHeaders : Win32cr::Foundation::PWSTR, dwHeadersLength : UInt32, dwModifiers : Win32cr::Networking::WinInet::HTTP_ADDREQ_FLAG) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.HttpAddRequestHeadersW(hRequest, lpszHeaders, dwHeadersLength, dwModifiers)
+    Win32cr::LibCBridge.call C.HttpAddRequestHeadersW(hRequest, lpszHeaders, dwHeadersLength, dwModifiers), "wininet.dll"
     {% end %}
   end
 
   def httpSendRequestA(hRequest : Void*, lpszHeaders : Win32cr::Foundation::PSTR, dwHeadersLength : UInt32, lpOptional : Void*, dwOptionalLength : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.HttpSendRequestA(hRequest, lpszHeaders, dwHeadersLength, lpOptional, dwOptionalLength)
+    Win32cr::LibCBridge.call C.HttpSendRequestA(hRequest, lpszHeaders, dwHeadersLength, lpOptional, dwOptionalLength), "wininet.dll"
     {% end %}
   end
 
   def httpSendRequestW(hRequest : Void*, lpszHeaders : Win32cr::Foundation::PWSTR, dwHeadersLength : UInt32, lpOptional : Void*, dwOptionalLength : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.HttpSendRequestW(hRequest, lpszHeaders, dwHeadersLength, lpOptional, dwOptionalLength)
+    Win32cr::LibCBridge.call C.HttpSendRequestW(hRequest, lpszHeaders, dwHeadersLength, lpOptional, dwOptionalLength), "wininet.dll"
     {% end %}
   end
 
   def httpSendRequestExA(hRequest : Void*, lpBuffersIn : Win32cr::Networking::WinInet::INTERNET_BUFFERSA*, lpBuffersOut : Win32cr::Networking::WinInet::INTERNET_BUFFERSA*, dwFlags : UInt32, dwContext : LibC::UIntPtrT) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.HttpSendRequestExA(hRequest, lpBuffersIn, lpBuffersOut, dwFlags, dwContext)
+    Win32cr::LibCBridge.call C.HttpSendRequestExA(hRequest, lpBuffersIn, lpBuffersOut, dwFlags, dwContext), "wininet.dll"
     {% end %}
   end
 
   def httpSendRequestExW(hRequest : Void*, lpBuffersIn : Win32cr::Networking::WinInet::INTERNET_BUFFERSW*, lpBuffersOut : Win32cr::Networking::WinInet::INTERNET_BUFFERSW*, dwFlags : UInt32, dwContext : LibC::UIntPtrT) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.HttpSendRequestExW(hRequest, lpBuffersIn, lpBuffersOut, dwFlags, dwContext)
+    Win32cr::LibCBridge.call C.HttpSendRequestExW(hRequest, lpBuffersIn, lpBuffersOut, dwFlags, dwContext), "wininet.dll"
     {% end %}
   end
 
   def httpEndRequestA(hRequest : Void*, lpBuffersOut : Win32cr::Networking::WinInet::INTERNET_BUFFERSA*, dwFlags : UInt32, dwContext : LibC::UIntPtrT) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.HttpEndRequestA(hRequest, lpBuffersOut, dwFlags, dwContext)
+    Win32cr::LibCBridge.call C.HttpEndRequestA(hRequest, lpBuffersOut, dwFlags, dwContext), "wininet.dll"
     {% end %}
   end
 
   def httpEndRequestW(hRequest : Void*, lpBuffersOut : Win32cr::Networking::WinInet::INTERNET_BUFFERSW*, dwFlags : UInt32, dwContext : LibC::UIntPtrT) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.HttpEndRequestW(hRequest, lpBuffersOut, dwFlags, dwContext)
+    Win32cr::LibCBridge.call C.HttpEndRequestW(hRequest, lpBuffersOut, dwFlags, dwContext), "wininet.dll"
     {% end %}
   end
 
   def httpQueryInfoA(hRequest : Void*, dwInfoLevel : UInt32, lpBuffer : Void*, lpdwBufferLength : UInt32*, lpdwIndex : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.HttpQueryInfoA(hRequest, dwInfoLevel, lpBuffer, lpdwBufferLength, lpdwIndex)
+    Win32cr::LibCBridge.call C.HttpQueryInfoA(hRequest, dwInfoLevel, lpBuffer, lpdwBufferLength, lpdwIndex), "wininet.dll"
     {% end %}
   end
 
   def httpQueryInfoW(hRequest : Void*, dwInfoLevel : UInt32, lpBuffer : Void*, lpdwBufferLength : UInt32*, lpdwIndex : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.HttpQueryInfoW(hRequest, dwInfoLevel, lpBuffer, lpdwBufferLength, lpdwIndex)
+    Win32cr::LibCBridge.call C.HttpQueryInfoW(hRequest, dwInfoLevel, lpBuffer, lpdwBufferLength, lpdwIndex), "wininet.dll"
     {% end %}
   end
 
   def internetSetCookieA(lpszUrl : Win32cr::Foundation::PSTR, lpszCookieName : Win32cr::Foundation::PSTR, lpszCookieData : Win32cr::Foundation::PSTR) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.InternetSetCookieA(lpszUrl, lpszCookieName, lpszCookieData)
+    Win32cr::LibCBridge.call C.InternetSetCookieA(lpszUrl, lpszCookieName, lpszCookieData), "wininet.dll"
     {% end %}
   end
 
   def internetSetCookieW(lpszUrl : Win32cr::Foundation::PWSTR, lpszCookieName : Win32cr::Foundation::PWSTR, lpszCookieData : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.InternetSetCookieW(lpszUrl, lpszCookieName, lpszCookieData)
+    Win32cr::LibCBridge.call C.InternetSetCookieW(lpszUrl, lpszCookieName, lpszCookieData), "wininet.dll"
     {% end %}
   end
 
   def internetGetCookieA(lpszUrl : Win32cr::Foundation::PSTR, lpszCookieName : Win32cr::Foundation::PSTR, lpszCookieData : Win32cr::Foundation::PSTR, lpdwSize : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.InternetGetCookieA(lpszUrl, lpszCookieName, lpszCookieData, lpdwSize)
+    Win32cr::LibCBridge.call C.InternetGetCookieA(lpszUrl, lpszCookieName, lpszCookieData, lpdwSize), "wininet.dll"
     {% end %}
   end
 
   def internetGetCookieW(lpszUrl : Win32cr::Foundation::PWSTR, lpszCookieName : Win32cr::Foundation::PWSTR, lpszCookieData : Win32cr::Foundation::PWSTR, lpdwSize : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.InternetGetCookieW(lpszUrl, lpszCookieName, lpszCookieData, lpdwSize)
+    Win32cr::LibCBridge.call C.InternetGetCookieW(lpszUrl, lpszCookieName, lpszCookieData, lpdwSize), "wininet.dll"
     {% end %}
   end
 
   def internetSetCookieExA(lpszUrl : Win32cr::Foundation::PSTR, lpszCookieName : Win32cr::Foundation::PSTR, lpszCookieData : Win32cr::Foundation::PSTR, dwFlags : UInt32, dwReserved : LibC::UIntPtrT) : UInt32
     {% if !flag?(:docs) %}
-    C.InternetSetCookieExA(lpszUrl, lpszCookieName, lpszCookieData, dwFlags, dwReserved)
+    Win32cr::LibCBridge.call C.InternetSetCookieExA(lpszUrl, lpszCookieName, lpszCookieData, dwFlags, dwReserved), "wininet.dll"
     {% end %}
   end
 
   def internetSetCookieExW(lpszUrl : Win32cr::Foundation::PWSTR, lpszCookieName : Win32cr::Foundation::PWSTR, lpszCookieData : Win32cr::Foundation::PWSTR, dwFlags : UInt32, dwReserved : LibC::UIntPtrT) : UInt32
     {% if !flag?(:docs) %}
-    C.InternetSetCookieExW(lpszUrl, lpszCookieName, lpszCookieData, dwFlags, dwReserved)
+    Win32cr::LibCBridge.call C.InternetSetCookieExW(lpszUrl, lpszCookieName, lpszCookieData, dwFlags, dwReserved), "wininet.dll"
     {% end %}
   end
 
   def internetGetCookieExA(lpszUrl : Win32cr::Foundation::PSTR, lpszCookieName : Win32cr::Foundation::PSTR, lpszCookieData : Win32cr::Foundation::PSTR, lpdwSize : UInt32*, dwFlags : Win32cr::Networking::WinInet::INTERNET_COOKIE_FLAGS, lpReserved : Void*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.InternetGetCookieExA(lpszUrl, lpszCookieName, lpszCookieData, lpdwSize, dwFlags, lpReserved)
+    Win32cr::LibCBridge.call C.InternetGetCookieExA(lpszUrl, lpszCookieName, lpszCookieData, lpdwSize, dwFlags, lpReserved), "wininet.dll"
     {% end %}
   end
 
   def internetGetCookieExW(lpszUrl : Win32cr::Foundation::PWSTR, lpszCookieName : Win32cr::Foundation::PWSTR, lpszCookieData : Win32cr::Foundation::PWSTR, lpdwSize : UInt32*, dwFlags : Win32cr::Networking::WinInet::INTERNET_COOKIE_FLAGS, lpReserved : Void*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.InternetGetCookieExW(lpszUrl, lpszCookieName, lpszCookieData, lpdwSize, dwFlags, lpReserved)
+    Win32cr::LibCBridge.call C.InternetGetCookieExW(lpszUrl, lpszCookieName, lpszCookieData, lpdwSize, dwFlags, lpReserved), "wininet.dll"
     {% end %}
   end
 
   def internetFreeCookies(pCookies : Win32cr::Networking::WinInet::INTERNET_COOKIE2*, dwCookieCount : UInt32) : Void
     {% if !flag?(:docs) %}
-    C.InternetFreeCookies(pCookies, dwCookieCount)
+    Win32cr::LibCBridge.call C.InternetFreeCookies(pCookies, dwCookieCount), "wininet.dll"
     {% end %}
   end
 
   def internetGetCookieEx2(pcwszUrl : Win32cr::Foundation::PWSTR, pcwszCookieName : Win32cr::Foundation::PWSTR, dwFlags : UInt32, ppCookies : Win32cr::Networking::WinInet::INTERNET_COOKIE2**, pdwCookieCount : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.InternetGetCookieEx2(pcwszUrl, pcwszCookieName, dwFlags, ppCookies, pdwCookieCount)
+    Win32cr::LibCBridge.call C.InternetGetCookieEx2(pcwszUrl, pcwszCookieName, dwFlags, ppCookies, pdwCookieCount), "wininet.dll"
     {% end %}
   end
 
   def internetSetCookieEx2(pcwszUrl : Win32cr::Foundation::PWSTR, pCookie : Win32cr::Networking::WinInet::INTERNET_COOKIE2*, pcwszP3PPolicy : Win32cr::Foundation::PWSTR, dwFlags : UInt32, pdwCookieState : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.InternetSetCookieEx2(pcwszUrl, pCookie, pcwszP3PPolicy, dwFlags, pdwCookieState)
+    Win32cr::LibCBridge.call C.InternetSetCookieEx2(pcwszUrl, pCookie, pcwszP3PPolicy, dwFlags, pdwCookieState), "wininet.dll"
     {% end %}
   end
 
   def internetAttemptConnect(dwReserved : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.InternetAttemptConnect(dwReserved)
+    Win32cr::LibCBridge.call C.InternetAttemptConnect(dwReserved), "wininet.dll"
     {% end %}
   end
 
   def internetCheckConnectionA(lpszUrl : Win32cr::Foundation::PSTR, dwFlags : UInt32, dwReserved : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.InternetCheckConnectionA(lpszUrl, dwFlags, dwReserved)
+    Win32cr::LibCBridge.call C.InternetCheckConnectionA(lpszUrl, dwFlags, dwReserved), "wininet.dll"
     {% end %}
   end
 
   def internetCheckConnectionW(lpszUrl : Win32cr::Foundation::PWSTR, dwFlags : UInt32, dwReserved : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.InternetCheckConnectionW(lpszUrl, dwFlags, dwReserved)
+    Win32cr::LibCBridge.call C.InternetCheckConnectionW(lpszUrl, dwFlags, dwReserved), "wininet.dll"
     {% end %}
   end
 
   def resumeSuspendedDownload(hRequest : Void*, dwResultCode : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.ResumeSuspendedDownload(hRequest, dwResultCode)
+    Win32cr::LibCBridge.call C.ResumeSuspendedDownload(hRequest, dwResultCode), "wininet.dll"
     {% end %}
   end
 
   def internetErrorDlg(hWnd : Win32cr::Foundation::HWND, hRequest : Void*, dwError : UInt32, dwFlags : UInt32, lppvData : Void**) : UInt32
     {% if !flag?(:docs) %}
-    C.InternetErrorDlg(hWnd, hRequest, dwError, dwFlags, lppvData)
+    Win32cr::LibCBridge.call C.InternetErrorDlg(hWnd, hRequest, dwError, dwFlags, lppvData), "wininet.dll"
     {% end %}
   end
 
   def internetConfirmZoneCrossingA(hWnd : Win32cr::Foundation::HWND, szUrlPrev : Win32cr::Foundation::PSTR, szUrlNew : Win32cr::Foundation::PSTR, bPost : Win32cr::Foundation::BOOL) : UInt32
     {% if !flag?(:docs) %}
-    C.InternetConfirmZoneCrossingA(hWnd, szUrlPrev, szUrlNew, bPost)
+    Win32cr::LibCBridge.call C.InternetConfirmZoneCrossingA(hWnd, szUrlPrev, szUrlNew, bPost), "wininet.dll"
     {% end %}
   end
 
   def internetConfirmZoneCrossingW(hWnd : Win32cr::Foundation::HWND, szUrlPrev : Win32cr::Foundation::PWSTR, szUrlNew : Win32cr::Foundation::PWSTR, bPost : Win32cr::Foundation::BOOL) : UInt32
     {% if !flag?(:docs) %}
-    C.InternetConfirmZoneCrossingW(hWnd, szUrlPrev, szUrlNew, bPost)
+    Win32cr::LibCBridge.call C.InternetConfirmZoneCrossingW(hWnd, szUrlPrev, szUrlNew, bPost), "wininet.dll"
     {% end %}
   end
 
   def internetConfirmZoneCrossing(hWnd : Win32cr::Foundation::HWND, szUrlPrev : Win32cr::Foundation::PSTR, szUrlNew : Win32cr::Foundation::PSTR, bPost : Win32cr::Foundation::BOOL) : UInt32
     {% if !flag?(:docs) %}
-    C.InternetConfirmZoneCrossing(hWnd, szUrlPrev, szUrlNew, bPost)
+    Win32cr::LibCBridge.call C.InternetConfirmZoneCrossing(hWnd, szUrlPrev, szUrlNew, bPost), "wininet.dll"
     {% end %}
   end
 
   def createUrlCacheEntryA(lpszUrlName : Win32cr::Foundation::PSTR, dwExpectedFileSize : UInt32, lpszFileExtension : Win32cr::Foundation::PSTR, lpszFileName : Win32cr::Foundation::PSTR, dwReserved : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.CreateUrlCacheEntryA(lpszUrlName, dwExpectedFileSize, lpszFileExtension, lpszFileName, dwReserved)
+    Win32cr::LibCBridge.call C.CreateUrlCacheEntryA(lpszUrlName, dwExpectedFileSize, lpszFileExtension, lpszFileName, dwReserved), "wininet.dll"
     {% end %}
   end
 
   def createUrlCacheEntryW(lpszUrlName : Win32cr::Foundation::PWSTR, dwExpectedFileSize : UInt32, lpszFileExtension : Win32cr::Foundation::PWSTR, lpszFileName : Win32cr::Foundation::PWSTR, dwReserved : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.CreateUrlCacheEntryW(lpszUrlName, dwExpectedFileSize, lpszFileExtension, lpszFileName, dwReserved)
+    Win32cr::LibCBridge.call C.CreateUrlCacheEntryW(lpszUrlName, dwExpectedFileSize, lpszFileExtension, lpszFileName, dwReserved), "wininet.dll"
     {% end %}
   end
 
   def commitUrlCacheEntryA(lpszUrlName : Win32cr::Foundation::PSTR, lpszLocalFileName : Win32cr::Foundation::PSTR, expire_time : Win32cr::Foundation::FILETIME, last_modified_time : Win32cr::Foundation::FILETIME, cache_entry_type : UInt32, lpHeaderInfo : UInt8*, cchHeaderInfo : UInt32, lpszFileExtension : Win32cr::Foundation::PSTR, lpszOriginalUrl : Win32cr::Foundation::PSTR) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.CommitUrlCacheEntryA(lpszUrlName, lpszLocalFileName, expire_time, last_modified_time, cache_entry_type, lpHeaderInfo, cchHeaderInfo, lpszFileExtension, lpszOriginalUrl)
+    Win32cr::LibCBridge.call C.CommitUrlCacheEntryA(lpszUrlName, lpszLocalFileName, expire_time, last_modified_time, cache_entry_type, lpHeaderInfo, cchHeaderInfo, lpszFileExtension, lpszOriginalUrl), "wininet.dll"
     {% end %}
   end
 
   def commitUrlCacheEntryW(lpszUrlName : Win32cr::Foundation::PWSTR, lpszLocalFileName : Win32cr::Foundation::PWSTR, expire_time : Win32cr::Foundation::FILETIME, last_modified_time : Win32cr::Foundation::FILETIME, cache_entry_type : UInt32, lpszHeaderInfo : Win32cr::Foundation::PWSTR, cchHeaderInfo : UInt32, lpszFileExtension : Win32cr::Foundation::PWSTR, lpszOriginalUrl : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.CommitUrlCacheEntryW(lpszUrlName, lpszLocalFileName, expire_time, last_modified_time, cache_entry_type, lpszHeaderInfo, cchHeaderInfo, lpszFileExtension, lpszOriginalUrl)
+    Win32cr::LibCBridge.call C.CommitUrlCacheEntryW(lpszUrlName, lpszLocalFileName, expire_time, last_modified_time, cache_entry_type, lpszHeaderInfo, cchHeaderInfo, lpszFileExtension, lpszOriginalUrl), "wininet.dll"
     {% end %}
   end
 
   def retrieveUrlCacheEntryFileA(lpszUrlName : Win32cr::Foundation::PSTR, lpCacheEntryInfo : Win32cr::Networking::WinInet::INTERNET_CACHE_ENTRY_INFOA*, lpcbCacheEntryInfo : UInt32*, dwReserved : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.RetrieveUrlCacheEntryFileA(lpszUrlName, lpCacheEntryInfo, lpcbCacheEntryInfo, dwReserved)
+    Win32cr::LibCBridge.call C.RetrieveUrlCacheEntryFileA(lpszUrlName, lpCacheEntryInfo, lpcbCacheEntryInfo, dwReserved), "wininet.dll"
     {% end %}
   end
 
   def retrieveUrlCacheEntryFileW(lpszUrlName : Win32cr::Foundation::PWSTR, lpCacheEntryInfo : Win32cr::Networking::WinInet::INTERNET_CACHE_ENTRY_INFOW*, lpcbCacheEntryInfo : UInt32*, dwReserved : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.RetrieveUrlCacheEntryFileW(lpszUrlName, lpCacheEntryInfo, lpcbCacheEntryInfo, dwReserved)
+    Win32cr::LibCBridge.call C.RetrieveUrlCacheEntryFileW(lpszUrlName, lpCacheEntryInfo, lpcbCacheEntryInfo, dwReserved), "wininet.dll"
     {% end %}
   end
 
   def unlockUrlCacheEntryFileA(lpszUrlName : Win32cr::Foundation::PSTR, dwReserved : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.UnlockUrlCacheEntryFileA(lpszUrlName, dwReserved)
+    Win32cr::LibCBridge.call C.UnlockUrlCacheEntryFileA(lpszUrlName, dwReserved), "wininet.dll"
     {% end %}
   end
 
   def unlockUrlCacheEntryFileW(lpszUrlName : Win32cr::Foundation::PWSTR, dwReserved : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.UnlockUrlCacheEntryFileW(lpszUrlName, dwReserved)
+    Win32cr::LibCBridge.call C.UnlockUrlCacheEntryFileW(lpszUrlName, dwReserved), "wininet.dll"
     {% end %}
   end
 
   def unlockUrlCacheEntryFile(lpszUrlName : Win32cr::Foundation::PSTR, dwReserved : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.UnlockUrlCacheEntryFile(lpszUrlName, dwReserved)
+    Win32cr::LibCBridge.call C.UnlockUrlCacheEntryFile(lpszUrlName, dwReserved), "wininet.dll"
     {% end %}
   end
 
   def retrieveUrlCacheEntryStreamA(lpszUrlName : Win32cr::Foundation::PSTR, lpCacheEntryInfo : Win32cr::Networking::WinInet::INTERNET_CACHE_ENTRY_INFOA*, lpcbCacheEntryInfo : UInt32*, fRandomRead : Win32cr::Foundation::BOOL, dwReserved : UInt32) : Win32cr::Foundation::HANDLE
     {% if !flag?(:docs) %}
-    C.RetrieveUrlCacheEntryStreamA(lpszUrlName, lpCacheEntryInfo, lpcbCacheEntryInfo, fRandomRead, dwReserved)
+    Win32cr::LibCBridge.call C.RetrieveUrlCacheEntryStreamA(lpszUrlName, lpCacheEntryInfo, lpcbCacheEntryInfo, fRandomRead, dwReserved), "wininet.dll"
     {% end %}
   end
 
   def retrieveUrlCacheEntryStreamW(lpszUrlName : Win32cr::Foundation::PWSTR, lpCacheEntryInfo : Win32cr::Networking::WinInet::INTERNET_CACHE_ENTRY_INFOW*, lpcbCacheEntryInfo : UInt32*, fRandomRead : Win32cr::Foundation::BOOL, dwReserved : UInt32) : Win32cr::Foundation::HANDLE
     {% if !flag?(:docs) %}
-    C.RetrieveUrlCacheEntryStreamW(lpszUrlName, lpCacheEntryInfo, lpcbCacheEntryInfo, fRandomRead, dwReserved)
+    Win32cr::LibCBridge.call C.RetrieveUrlCacheEntryStreamW(lpszUrlName, lpCacheEntryInfo, lpcbCacheEntryInfo, fRandomRead, dwReserved), "wininet.dll"
     {% end %}
   end
 
   def readUrlCacheEntryStream(hUrlCacheStream : Win32cr::Foundation::HANDLE, dwLocation : UInt32, lpBuffer : Void*, lpdwLen : UInt32*, reserved : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.ReadUrlCacheEntryStream(hUrlCacheStream, dwLocation, lpBuffer, lpdwLen, reserved)
+    Win32cr::LibCBridge.call C.ReadUrlCacheEntryStream(hUrlCacheStream, dwLocation, lpBuffer, lpdwLen, reserved), "wininet.dll"
     {% end %}
   end
 
   def readUrlCacheEntryStreamEx(hUrlCacheStream : Win32cr::Foundation::HANDLE, qwLocation : UInt64, lpBuffer : Void*, lpdwLen : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.ReadUrlCacheEntryStreamEx(hUrlCacheStream, qwLocation, lpBuffer, lpdwLen)
+    Win32cr::LibCBridge.call C.ReadUrlCacheEntryStreamEx(hUrlCacheStream, qwLocation, lpBuffer, lpdwLen), "wininet.dll"
     {% end %}
   end
 
   def unlockUrlCacheEntryStream(hUrlCacheStream : Win32cr::Foundation::HANDLE, reserved : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.UnlockUrlCacheEntryStream(hUrlCacheStream, reserved)
+    Win32cr::LibCBridge.call C.UnlockUrlCacheEntryStream(hUrlCacheStream, reserved), "wininet.dll"
     {% end %}
   end
 
   def getUrlCacheEntryInfoA(lpszUrlName : Win32cr::Foundation::PSTR, lpCacheEntryInfo : Win32cr::Networking::WinInet::INTERNET_CACHE_ENTRY_INFOA*, lpcbCacheEntryInfo : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetUrlCacheEntryInfoA(lpszUrlName, lpCacheEntryInfo, lpcbCacheEntryInfo)
+    Win32cr::LibCBridge.call C.GetUrlCacheEntryInfoA(lpszUrlName, lpCacheEntryInfo, lpcbCacheEntryInfo), "wininet.dll"
     {% end %}
   end
 
   def getUrlCacheEntryInfoW(lpszUrlName : Win32cr::Foundation::PWSTR, lpCacheEntryInfo : Win32cr::Networking::WinInet::INTERNET_CACHE_ENTRY_INFOW*, lpcbCacheEntryInfo : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetUrlCacheEntryInfoW(lpszUrlName, lpCacheEntryInfo, lpcbCacheEntryInfo)
+    Win32cr::LibCBridge.call C.GetUrlCacheEntryInfoW(lpszUrlName, lpCacheEntryInfo, lpcbCacheEntryInfo), "wininet.dll"
     {% end %}
   end
 
   def findFirstUrlCacheGroup(dwFlags : UInt32, dwFilter : UInt32, lpSearchCondition : Void*, dwSearchCondition : UInt32, lpGroupId : Int64*, lpReserved : Void*) : Win32cr::Foundation::HANDLE
     {% if !flag?(:docs) %}
-    C.FindFirstUrlCacheGroup(dwFlags, dwFilter, lpSearchCondition, dwSearchCondition, lpGroupId, lpReserved)
+    Win32cr::LibCBridge.call C.FindFirstUrlCacheGroup(dwFlags, dwFilter, lpSearchCondition, dwSearchCondition, lpGroupId, lpReserved), "wininet.dll"
     {% end %}
   end
 
   def findNextUrlCacheGroup(hFind : Win32cr::Foundation::HANDLE, lpGroupId : Int64*, lpReserved : Void*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.FindNextUrlCacheGroup(hFind, lpGroupId, lpReserved)
+    Win32cr::LibCBridge.call C.FindNextUrlCacheGroup(hFind, lpGroupId, lpReserved), "wininet.dll"
     {% end %}
   end
 
   def getUrlCacheGroupAttributeA(gid : Int64, dwFlags : UInt32, dwAttributes : UInt32, lpGroupInfo : Win32cr::Networking::WinInet::INTERNET_CACHE_GROUP_INFOA*, lpcbGroupInfo : UInt32*, lpReserved : Void*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetUrlCacheGroupAttributeA(gid, dwFlags, dwAttributes, lpGroupInfo, lpcbGroupInfo, lpReserved)
+    Win32cr::LibCBridge.call C.GetUrlCacheGroupAttributeA(gid, dwFlags, dwAttributes, lpGroupInfo, lpcbGroupInfo, lpReserved), "wininet.dll"
     {% end %}
   end
 
   def getUrlCacheGroupAttributeW(gid : Int64, dwFlags : UInt32, dwAttributes : UInt32, lpGroupInfo : Win32cr::Networking::WinInet::INTERNET_CACHE_GROUP_INFOW*, lpcbGroupInfo : UInt32*, lpReserved : Void*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetUrlCacheGroupAttributeW(gid, dwFlags, dwAttributes, lpGroupInfo, lpcbGroupInfo, lpReserved)
+    Win32cr::LibCBridge.call C.GetUrlCacheGroupAttributeW(gid, dwFlags, dwAttributes, lpGroupInfo, lpcbGroupInfo, lpReserved), "wininet.dll"
     {% end %}
   end
 
   def setUrlCacheGroupAttributeA(gid : Int64, dwFlags : UInt32, dwAttributes : UInt32, lpGroupInfo : Win32cr::Networking::WinInet::INTERNET_CACHE_GROUP_INFOA*, lpReserved : Void*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetUrlCacheGroupAttributeA(gid, dwFlags, dwAttributes, lpGroupInfo, lpReserved)
+    Win32cr::LibCBridge.call C.SetUrlCacheGroupAttributeA(gid, dwFlags, dwAttributes, lpGroupInfo, lpReserved), "wininet.dll"
     {% end %}
   end
 
   def setUrlCacheGroupAttributeW(gid : Int64, dwFlags : UInt32, dwAttributes : UInt32, lpGroupInfo : Win32cr::Networking::WinInet::INTERNET_CACHE_GROUP_INFOW*, lpReserved : Void*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetUrlCacheGroupAttributeW(gid, dwFlags, dwAttributes, lpGroupInfo, lpReserved)
+    Win32cr::LibCBridge.call C.SetUrlCacheGroupAttributeW(gid, dwFlags, dwAttributes, lpGroupInfo, lpReserved), "wininet.dll"
     {% end %}
   end
 
   def getUrlCacheEntryInfoExA(lpszUrl : Win32cr::Foundation::PSTR, lpCacheEntryInfo : Win32cr::Networking::WinInet::INTERNET_CACHE_ENTRY_INFOA*, lpcbCacheEntryInfo : UInt32*, lpszRedirectUrl : Win32cr::Foundation::PSTR, lpcbRedirectUrl : UInt32*, lpReserved : Void*, dwFlags : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetUrlCacheEntryInfoExA(lpszUrl, lpCacheEntryInfo, lpcbCacheEntryInfo, lpszRedirectUrl, lpcbRedirectUrl, lpReserved, dwFlags)
+    Win32cr::LibCBridge.call C.GetUrlCacheEntryInfoExA(lpszUrl, lpCacheEntryInfo, lpcbCacheEntryInfo, lpszRedirectUrl, lpcbRedirectUrl, lpReserved, dwFlags), "wininet.dll"
     {% end %}
   end
 
   def getUrlCacheEntryInfoExW(lpszUrl : Win32cr::Foundation::PWSTR, lpCacheEntryInfo : Win32cr::Networking::WinInet::INTERNET_CACHE_ENTRY_INFOW*, lpcbCacheEntryInfo : UInt32*, lpszRedirectUrl : Win32cr::Foundation::PWSTR, lpcbRedirectUrl : UInt32*, lpReserved : Void*, dwFlags : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetUrlCacheEntryInfoExW(lpszUrl, lpCacheEntryInfo, lpcbCacheEntryInfo, lpszRedirectUrl, lpcbRedirectUrl, lpReserved, dwFlags)
+    Win32cr::LibCBridge.call C.GetUrlCacheEntryInfoExW(lpszUrl, lpCacheEntryInfo, lpcbCacheEntryInfo, lpszRedirectUrl, lpcbRedirectUrl, lpReserved, dwFlags), "wininet.dll"
     {% end %}
   end
 
   def setUrlCacheEntryInfoA(lpszUrlName : Win32cr::Foundation::PSTR, lpCacheEntryInfo : Win32cr::Networking::WinInet::INTERNET_CACHE_ENTRY_INFOA*, dwFieldControl : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetUrlCacheEntryInfoA(lpszUrlName, lpCacheEntryInfo, dwFieldControl)
+    Win32cr::LibCBridge.call C.SetUrlCacheEntryInfoA(lpszUrlName, lpCacheEntryInfo, dwFieldControl), "wininet.dll"
     {% end %}
   end
 
   def setUrlCacheEntryInfoW(lpszUrlName : Win32cr::Foundation::PWSTR, lpCacheEntryInfo : Win32cr::Networking::WinInet::INTERNET_CACHE_ENTRY_INFOW*, dwFieldControl : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetUrlCacheEntryInfoW(lpszUrlName, lpCacheEntryInfo, dwFieldControl)
+    Win32cr::LibCBridge.call C.SetUrlCacheEntryInfoW(lpszUrlName, lpCacheEntryInfo, dwFieldControl), "wininet.dll"
     {% end %}
   end
 
   def createUrlCacheGroup(dwFlags : UInt32, lpReserved : Void*) : Int64
     {% if !flag?(:docs) %}
-    C.CreateUrlCacheGroup(dwFlags, lpReserved)
+    Win32cr::LibCBridge.call C.CreateUrlCacheGroup(dwFlags, lpReserved), "wininet.dll"
     {% end %}
   end
 
   def deleteUrlCacheGroup(group_id : Int64, dwFlags : UInt32, lpReserved : Void*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.DeleteUrlCacheGroup(group_id, dwFlags, lpReserved)
+    Win32cr::LibCBridge.call C.DeleteUrlCacheGroup(group_id, dwFlags, lpReserved), "wininet.dll"
     {% end %}
   end
 
   def setUrlCacheEntryGroupA(lpszUrlName : Win32cr::Foundation::PSTR, dwFlags : UInt32, group_id : Int64, pbGroupAttributes : UInt8*, cbGroupAttributes : UInt32, lpReserved : Void*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetUrlCacheEntryGroupA(lpszUrlName, dwFlags, group_id, pbGroupAttributes, cbGroupAttributes, lpReserved)
+    Win32cr::LibCBridge.call C.SetUrlCacheEntryGroupA(lpszUrlName, dwFlags, group_id, pbGroupAttributes, cbGroupAttributes, lpReserved), "wininet.dll"
     {% end %}
   end
 
   def setUrlCacheEntryGroupW(lpszUrlName : Win32cr::Foundation::PWSTR, dwFlags : UInt32, group_id : Int64, pbGroupAttributes : UInt8*, cbGroupAttributes : UInt32, lpReserved : Void*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetUrlCacheEntryGroupW(lpszUrlName, dwFlags, group_id, pbGroupAttributes, cbGroupAttributes, lpReserved)
+    Win32cr::LibCBridge.call C.SetUrlCacheEntryGroupW(lpszUrlName, dwFlags, group_id, pbGroupAttributes, cbGroupAttributes, lpReserved), "wininet.dll"
     {% end %}
   end
 
   def setUrlCacheEntryGroup(lpszUrlName : Win32cr::Foundation::PSTR, dwFlags : UInt32, group_id : Int64, pbGroupAttributes : UInt8*, cbGroupAttributes : UInt32, lpReserved : Void*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetUrlCacheEntryGroup(lpszUrlName, dwFlags, group_id, pbGroupAttributes, cbGroupAttributes, lpReserved)
+    Win32cr::LibCBridge.call C.SetUrlCacheEntryGroup(lpszUrlName, dwFlags, group_id, pbGroupAttributes, cbGroupAttributes, lpReserved), "wininet.dll"
     {% end %}
   end
 
   def findFirstUrlCacheEntryExA(lpszUrlSearchPattern : Win32cr::Foundation::PSTR, dwFlags : UInt32, dwFilter : UInt32, group_id : Int64, lpFirstCacheEntryInfo : Win32cr::Networking::WinInet::INTERNET_CACHE_ENTRY_INFOA*, lpcbCacheEntryInfo : UInt32*, lpGroupAttributes : Void*, lpcbGroupAttributes : UInt32*, lpReserved : Void*) : Win32cr::Foundation::HANDLE
     {% if !flag?(:docs) %}
-    C.FindFirstUrlCacheEntryExA(lpszUrlSearchPattern, dwFlags, dwFilter, group_id, lpFirstCacheEntryInfo, lpcbCacheEntryInfo, lpGroupAttributes, lpcbGroupAttributes, lpReserved)
+    Win32cr::LibCBridge.call C.FindFirstUrlCacheEntryExA(lpszUrlSearchPattern, dwFlags, dwFilter, group_id, lpFirstCacheEntryInfo, lpcbCacheEntryInfo, lpGroupAttributes, lpcbGroupAttributes, lpReserved), "wininet.dll"
     {% end %}
   end
 
   def findFirstUrlCacheEntryExW(lpszUrlSearchPattern : Win32cr::Foundation::PWSTR, dwFlags : UInt32, dwFilter : UInt32, group_id : Int64, lpFirstCacheEntryInfo : Win32cr::Networking::WinInet::INTERNET_CACHE_ENTRY_INFOW*, lpcbCacheEntryInfo : UInt32*, lpGroupAttributes : Void*, lpcbGroupAttributes : UInt32*, lpReserved : Void*) : Win32cr::Foundation::HANDLE
     {% if !flag?(:docs) %}
-    C.FindFirstUrlCacheEntryExW(lpszUrlSearchPattern, dwFlags, dwFilter, group_id, lpFirstCacheEntryInfo, lpcbCacheEntryInfo, lpGroupAttributes, lpcbGroupAttributes, lpReserved)
+    Win32cr::LibCBridge.call C.FindFirstUrlCacheEntryExW(lpszUrlSearchPattern, dwFlags, dwFilter, group_id, lpFirstCacheEntryInfo, lpcbCacheEntryInfo, lpGroupAttributes, lpcbGroupAttributes, lpReserved), "wininet.dll"
     {% end %}
   end
 
   def findNextUrlCacheEntryExA(hEnumHandle : Win32cr::Foundation::HANDLE, lpNextCacheEntryInfo : Win32cr::Networking::WinInet::INTERNET_CACHE_ENTRY_INFOA*, lpcbCacheEntryInfo : UInt32*, lpGroupAttributes : Void*, lpcbGroupAttributes : UInt32*, lpReserved : Void*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.FindNextUrlCacheEntryExA(hEnumHandle, lpNextCacheEntryInfo, lpcbCacheEntryInfo, lpGroupAttributes, lpcbGroupAttributes, lpReserved)
+    Win32cr::LibCBridge.call C.FindNextUrlCacheEntryExA(hEnumHandle, lpNextCacheEntryInfo, lpcbCacheEntryInfo, lpGroupAttributes, lpcbGroupAttributes, lpReserved), "wininet.dll"
     {% end %}
   end
 
   def findNextUrlCacheEntryExW(hEnumHandle : Win32cr::Foundation::HANDLE, lpNextCacheEntryInfo : Win32cr::Networking::WinInet::INTERNET_CACHE_ENTRY_INFOW*, lpcbCacheEntryInfo : UInt32*, lpGroupAttributes : Void*, lpcbGroupAttributes : UInt32*, lpReserved : Void*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.FindNextUrlCacheEntryExW(hEnumHandle, lpNextCacheEntryInfo, lpcbCacheEntryInfo, lpGroupAttributes, lpcbGroupAttributes, lpReserved)
+    Win32cr::LibCBridge.call C.FindNextUrlCacheEntryExW(hEnumHandle, lpNextCacheEntryInfo, lpcbCacheEntryInfo, lpGroupAttributes, lpcbGroupAttributes, lpReserved), "wininet.dll"
     {% end %}
   end
 
   def findFirstUrlCacheEntryA(lpszUrlSearchPattern : Win32cr::Foundation::PSTR, lpFirstCacheEntryInfo : Win32cr::Networking::WinInet::INTERNET_CACHE_ENTRY_INFOA*, lpcbCacheEntryInfo : UInt32*) : Win32cr::Foundation::HANDLE
     {% if !flag?(:docs) %}
-    C.FindFirstUrlCacheEntryA(lpszUrlSearchPattern, lpFirstCacheEntryInfo, lpcbCacheEntryInfo)
+    Win32cr::LibCBridge.call C.FindFirstUrlCacheEntryA(lpszUrlSearchPattern, lpFirstCacheEntryInfo, lpcbCacheEntryInfo), "wininet.dll"
     {% end %}
   end
 
   def findFirstUrlCacheEntryW(lpszUrlSearchPattern : Win32cr::Foundation::PWSTR, lpFirstCacheEntryInfo : Win32cr::Networking::WinInet::INTERNET_CACHE_ENTRY_INFOW*, lpcbCacheEntryInfo : UInt32*) : Win32cr::Foundation::HANDLE
     {% if !flag?(:docs) %}
-    C.FindFirstUrlCacheEntryW(lpszUrlSearchPattern, lpFirstCacheEntryInfo, lpcbCacheEntryInfo)
+    Win32cr::LibCBridge.call C.FindFirstUrlCacheEntryW(lpszUrlSearchPattern, lpFirstCacheEntryInfo, lpcbCacheEntryInfo), "wininet.dll"
     {% end %}
   end
 
   def findNextUrlCacheEntryA(hEnumHandle : Win32cr::Foundation::HANDLE, lpNextCacheEntryInfo : Win32cr::Networking::WinInet::INTERNET_CACHE_ENTRY_INFOA*, lpcbCacheEntryInfo : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.FindNextUrlCacheEntryA(hEnumHandle, lpNextCacheEntryInfo, lpcbCacheEntryInfo)
+    Win32cr::LibCBridge.call C.FindNextUrlCacheEntryA(hEnumHandle, lpNextCacheEntryInfo, lpcbCacheEntryInfo), "wininet.dll"
     {% end %}
   end
 
   def findNextUrlCacheEntryW(hEnumHandle : Win32cr::Foundation::HANDLE, lpNextCacheEntryInfo : Win32cr::Networking::WinInet::INTERNET_CACHE_ENTRY_INFOW*, lpcbCacheEntryInfo : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.FindNextUrlCacheEntryW(hEnumHandle, lpNextCacheEntryInfo, lpcbCacheEntryInfo)
+    Win32cr::LibCBridge.call C.FindNextUrlCacheEntryW(hEnumHandle, lpNextCacheEntryInfo, lpcbCacheEntryInfo), "wininet.dll"
     {% end %}
   end
 
   def findCloseUrlCache(hEnumHandle : Win32cr::Foundation::HANDLE) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.FindCloseUrlCache(hEnumHandle)
+    Win32cr::LibCBridge.call C.FindCloseUrlCache(hEnumHandle), "wininet.dll"
     {% end %}
   end
 
   def deleteUrlCacheEntryA(lpszUrlName : Win32cr::Foundation::PSTR) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.DeleteUrlCacheEntryA(lpszUrlName)
+    Win32cr::LibCBridge.call C.DeleteUrlCacheEntryA(lpszUrlName), "wininet.dll"
     {% end %}
   end
 
   def deleteUrlCacheEntryW(lpszUrlName : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.DeleteUrlCacheEntryW(lpszUrlName)
+    Win32cr::LibCBridge.call C.DeleteUrlCacheEntryW(lpszUrlName), "wininet.dll"
     {% end %}
   end
 
   def deleteUrlCacheEntry(lpszUrlName : Win32cr::Foundation::PSTR) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.DeleteUrlCacheEntry(lpszUrlName)
+    Win32cr::LibCBridge.call C.DeleteUrlCacheEntry(lpszUrlName), "wininet.dll"
     {% end %}
   end
 
   def internetDialA(hwndParent : Win32cr::Foundation::HWND, lpszConnectoid : Win32cr::Foundation::PSTR, dwFlags : UInt32, lpdwConnection : LibC::UIntPtrT*, dwReserved : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.InternetDialA(hwndParent, lpszConnectoid, dwFlags, lpdwConnection, dwReserved)
+    Win32cr::LibCBridge.call C.InternetDialA(hwndParent, lpszConnectoid, dwFlags, lpdwConnection, dwReserved), "wininet.dll"
     {% end %}
   end
 
   def internetDialW(hwndParent : Win32cr::Foundation::HWND, lpszConnectoid : Win32cr::Foundation::PWSTR, dwFlags : UInt32, lpdwConnection : LibC::UIntPtrT*, dwReserved : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.InternetDialW(hwndParent, lpszConnectoid, dwFlags, lpdwConnection, dwReserved)
+    Win32cr::LibCBridge.call C.InternetDialW(hwndParent, lpszConnectoid, dwFlags, lpdwConnection, dwReserved), "wininet.dll"
     {% end %}
   end
 
   def internetDial(hwndParent : Win32cr::Foundation::HWND, lpszConnectoid : Win32cr::Foundation::PSTR, dwFlags : UInt32, lpdwConnection : UInt32*, dwReserved : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.InternetDial(hwndParent, lpszConnectoid, dwFlags, lpdwConnection, dwReserved)
+    Win32cr::LibCBridge.call C.InternetDial(hwndParent, lpszConnectoid, dwFlags, lpdwConnection, dwReserved), "wininet.dll"
     {% end %}
   end
 
   def internetHangUp(dwConnection : LibC::UIntPtrT, dwReserved : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.InternetHangUp(dwConnection, dwReserved)
+    Win32cr::LibCBridge.call C.InternetHangUp(dwConnection, dwReserved), "wininet.dll"
     {% end %}
   end
 
   def internetGoOnlineA(lpszURL : Win32cr::Foundation::PSTR, hwndParent : Win32cr::Foundation::HWND, dwFlags : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.InternetGoOnlineA(lpszURL, hwndParent, dwFlags)
+    Win32cr::LibCBridge.call C.InternetGoOnlineA(lpszURL, hwndParent, dwFlags), "wininet.dll"
     {% end %}
   end
 
   def internetGoOnlineW(lpszURL : Win32cr::Foundation::PWSTR, hwndParent : Win32cr::Foundation::HWND, dwFlags : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.InternetGoOnlineW(lpszURL, hwndParent, dwFlags)
+    Win32cr::LibCBridge.call C.InternetGoOnlineW(lpszURL, hwndParent, dwFlags), "wininet.dll"
     {% end %}
   end
 
   def internetGoOnline(lpszURL : Win32cr::Foundation::PSTR, hwndParent : Win32cr::Foundation::HWND, dwFlags : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.InternetGoOnline(lpszURL, hwndParent, dwFlags)
+    Win32cr::LibCBridge.call C.InternetGoOnline(lpszURL, hwndParent, dwFlags), "wininet.dll"
     {% end %}
   end
 
   def internetAutodial(dwFlags : Win32cr::Networking::WinInet::INTERNET_AUTODIAL, hwndParent : Win32cr::Foundation::HWND) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.InternetAutodial(dwFlags, hwndParent)
+    Win32cr::LibCBridge.call C.InternetAutodial(dwFlags, hwndParent), "wininet.dll"
     {% end %}
   end
 
   def internetAutodialHangup(dwReserved : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.InternetAutodialHangup(dwReserved)
+    Win32cr::LibCBridge.call C.InternetAutodialHangup(dwReserved), "wininet.dll"
     {% end %}
   end
 
   def internetGetConnectedState(lpdwFlags : Win32cr::Networking::WinInet::INTERNET_CONNECTION*, dwReserved : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.InternetGetConnectedState(lpdwFlags, dwReserved)
+    Win32cr::LibCBridge.call C.InternetGetConnectedState(lpdwFlags, dwReserved), "wininet.dll"
     {% end %}
   end
 
   def internetGetConnectedStateExA(lpdwFlags : Win32cr::Networking::WinInet::INTERNET_CONNECTION*, lpszConnectionName : Win32cr::Foundation::PSTR, cchNameLen : UInt32, dwReserved : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.InternetGetConnectedStateExA(lpdwFlags, lpszConnectionName, cchNameLen, dwReserved)
+    Win32cr::LibCBridge.call C.InternetGetConnectedStateExA(lpdwFlags, lpszConnectionName, cchNameLen, dwReserved), "wininet.dll"
     {% end %}
   end
 
   def internetGetConnectedStateExW(lpdwFlags : Win32cr::Networking::WinInet::INTERNET_CONNECTION*, lpszConnectionName : Win32cr::Foundation::PWSTR, cchNameLen : UInt32, dwReserved : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.InternetGetConnectedStateExW(lpdwFlags, lpszConnectionName, cchNameLen, dwReserved)
+    Win32cr::LibCBridge.call C.InternetGetConnectedStateExW(lpdwFlags, lpszConnectionName, cchNameLen, dwReserved), "wininet.dll"
     {% end %}
   end
 
   def deleteWpadCacheForNetworks(param0 : Win32cr::Networking::WinInet::WPAD_CACHE_DELETE) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.DeleteWpadCacheForNetworks(param0)
+    Win32cr::LibCBridge.call C.DeleteWpadCacheForNetworks(param0), "wininet.dll"
     {% end %}
   end
 
   def internetInitializeAutoProxyDll(dwReserved : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.InternetInitializeAutoProxyDll(dwReserved)
+    Win32cr::LibCBridge.call C.InternetInitializeAutoProxyDll(dwReserved), "wininet.dll"
     {% end %}
   end
 
   def detectAutoProxyUrl(pszAutoProxyUrl : Win32cr::Foundation::PSTR, cchAutoProxyUrl : UInt32, dwDetectFlags : Win32cr::Networking::WinInet::PROXY_AUTO_DETECT_TYPE) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.DetectAutoProxyUrl(pszAutoProxyUrl, cchAutoProxyUrl, dwDetectFlags)
+    Win32cr::LibCBridge.call C.DetectAutoProxyUrl(pszAutoProxyUrl, cchAutoProxyUrl, dwDetectFlags), "wininet.dll"
     {% end %}
   end
 
   def createMD5SSOHash(pszChallengeInfo : Win32cr::Foundation::PWSTR, pwszRealm : Win32cr::Foundation::PWSTR, pwszTarget : Win32cr::Foundation::PWSTR, pbHexHash : UInt8*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.CreateMD5SSOHash(pszChallengeInfo, pwszRealm, pwszTarget, pbHexHash)
+    Win32cr::LibCBridge.call C.CreateMD5SSOHash(pszChallengeInfo, pwszRealm, pwszTarget, pbHexHash), "wininet.dll"
     {% end %}
   end
 
   def internetGetConnectedStateEx(lpdwFlags : Win32cr::Networking::WinInet::INTERNET_CONNECTION*, lpszConnectionName : Win32cr::Foundation::PSTR, dwNameLen : UInt32, dwReserved : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.InternetGetConnectedStateEx(lpdwFlags, lpszConnectionName, dwNameLen, dwReserved)
+    Win32cr::LibCBridge.call C.InternetGetConnectedStateEx(lpdwFlags, lpszConnectionName, dwNameLen, dwReserved), "wininet.dll"
     {% end %}
   end
 
   def internetSetDialStateA(lpszConnectoid : Win32cr::Foundation::PSTR, dwState : UInt32, dwReserved : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.InternetSetDialStateA(lpszConnectoid, dwState, dwReserved)
+    Win32cr::LibCBridge.call C.InternetSetDialStateA(lpszConnectoid, dwState, dwReserved), "wininet.dll"
     {% end %}
   end
 
   def internetSetDialStateW(lpszConnectoid : Win32cr::Foundation::PWSTR, dwState : UInt32, dwReserved : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.InternetSetDialStateW(lpszConnectoid, dwState, dwReserved)
+    Win32cr::LibCBridge.call C.InternetSetDialStateW(lpszConnectoid, dwState, dwReserved), "wininet.dll"
     {% end %}
   end
 
   def internetSetDialState(lpszConnectoid : Win32cr::Foundation::PSTR, dwState : UInt32, dwReserved : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.InternetSetDialState(lpszConnectoid, dwState, dwReserved)
+    Win32cr::LibCBridge.call C.InternetSetDialState(lpszConnectoid, dwState, dwReserved), "wininet.dll"
     {% end %}
   end
 
   def internetSetPerSiteCookieDecisionA(pchHostName : Win32cr::Foundation::PSTR, dwDecision : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.InternetSetPerSiteCookieDecisionA(pchHostName, dwDecision)
+    Win32cr::LibCBridge.call C.InternetSetPerSiteCookieDecisionA(pchHostName, dwDecision), "wininet.dll"
     {% end %}
   end
 
   def internetSetPerSiteCookieDecisionW(pchHostName : Win32cr::Foundation::PWSTR, dwDecision : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.InternetSetPerSiteCookieDecisionW(pchHostName, dwDecision)
+    Win32cr::LibCBridge.call C.InternetSetPerSiteCookieDecisionW(pchHostName, dwDecision), "wininet.dll"
     {% end %}
   end
 
   def internetGetPerSiteCookieDecisionA(pchHostName : Win32cr::Foundation::PSTR, pResult : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.InternetGetPerSiteCookieDecisionA(pchHostName, pResult)
+    Win32cr::LibCBridge.call C.InternetGetPerSiteCookieDecisionA(pchHostName, pResult), "wininet.dll"
     {% end %}
   end
 
   def internetGetPerSiteCookieDecisionW(pchHostName : Win32cr::Foundation::PWSTR, pResult : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.InternetGetPerSiteCookieDecisionW(pchHostName, pResult)
+    Win32cr::LibCBridge.call C.InternetGetPerSiteCookieDecisionW(pchHostName, pResult), "wininet.dll"
     {% end %}
   end
 
   def internetClearAllPerSiteCookieDecisions : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.InternetClearAllPerSiteCookieDecisions
+    Win32cr::LibCBridge.call C.InternetClearAllPerSiteCookieDecisions, "wininet.dll"
     {% end %}
   end
 
   def internetEnumPerSiteCookieDecisionA(pszSiteName : Win32cr::Foundation::PSTR, pcSiteNameSize : UInt32*, pdwDecision : UInt32*, dwIndex : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.InternetEnumPerSiteCookieDecisionA(pszSiteName, pcSiteNameSize, pdwDecision, dwIndex)
+    Win32cr::LibCBridge.call C.InternetEnumPerSiteCookieDecisionA(pszSiteName, pcSiteNameSize, pdwDecision, dwIndex), "wininet.dll"
     {% end %}
   end
 
   def internetEnumPerSiteCookieDecisionW(pszSiteName : Win32cr::Foundation::PWSTR, pcSiteNameSize : UInt32*, pdwDecision : UInt32*, dwIndex : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.InternetEnumPerSiteCookieDecisionW(pszSiteName, pcSiteNameSize, pdwDecision, dwIndex)
+    Win32cr::LibCBridge.call C.InternetEnumPerSiteCookieDecisionW(pszSiteName, pcSiteNameSize, pdwDecision, dwIndex), "wininet.dll"
     {% end %}
   end
 
   def privacySetZonePreferenceW(dwZone : UInt32, dwType : UInt32, dwTemplate : UInt32, pszPreference : Win32cr::Foundation::PWSTR) : UInt32
     {% if !flag?(:docs) %}
-    C.PrivacySetZonePreferenceW(dwZone, dwType, dwTemplate, pszPreference)
+    Win32cr::LibCBridge.call C.PrivacySetZonePreferenceW(dwZone, dwType, dwTemplate, pszPreference), "wininet.dll"
     {% end %}
   end
 
   def privacyGetZonePreferenceW(dwZone : UInt32, dwType : UInt32, pdwTemplate : UInt32*, pszBuffer : Win32cr::Foundation::PWSTR, pdwBufferLength : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.PrivacyGetZonePreferenceW(dwZone, dwType, pdwTemplate, pszBuffer, pdwBufferLength)
+    Win32cr::LibCBridge.call C.PrivacyGetZonePreferenceW(dwZone, dwType, pdwTemplate, pszBuffer, pdwBufferLength), "wininet.dll"
     {% end %}
   end
 
   def httpIsHostHstsEnabled(pcwszUrl : Win32cr::Foundation::PWSTR, pfIsHsts : Win32cr::Foundation::BOOL*) : UInt32
     {% if !flag?(:docs) %}
-    C.HttpIsHostHstsEnabled(pcwszUrl, pfIsHsts)
+    Win32cr::LibCBridge.call C.HttpIsHostHstsEnabled(pcwszUrl, pfIsHsts), "wininet.dll"
     {% end %}
   end
 
   def internetAlgIdToStringA(ai : Win32cr::Security::Cryptography::ALG_ID, lpstr : Win32cr::Foundation::PSTR, lpdwstrLength : UInt32*, dwReserved : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.InternetAlgIdToStringA(ai, lpstr, lpdwstrLength, dwReserved)
+    Win32cr::LibCBridge.call C.InternetAlgIdToStringA(ai, lpstr, lpdwstrLength, dwReserved), "wininet.dll"
     {% end %}
   end
 
   def internetAlgIdToStringW(ai : Win32cr::Security::Cryptography::ALG_ID, lpstr : Win32cr::Foundation::PWSTR, lpdwstrLength : UInt32*, dwReserved : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.InternetAlgIdToStringW(ai, lpstr, lpdwstrLength, dwReserved)
+    Win32cr::LibCBridge.call C.InternetAlgIdToStringW(ai, lpstr, lpdwstrLength, dwReserved), "wininet.dll"
     {% end %}
   end
 
   def internetSecurityProtocolToStringA(dwProtocol : UInt32, lpstr : Win32cr::Foundation::PSTR, lpdwstrLength : UInt32*, dwReserved : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.InternetSecurityProtocolToStringA(dwProtocol, lpstr, lpdwstrLength, dwReserved)
+    Win32cr::LibCBridge.call C.InternetSecurityProtocolToStringA(dwProtocol, lpstr, lpdwstrLength, dwReserved), "wininet.dll"
     {% end %}
   end
 
   def internetSecurityProtocolToStringW(dwProtocol : UInt32, lpstr : Win32cr::Foundation::PWSTR, lpdwstrLength : UInt32*, dwReserved : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.InternetSecurityProtocolToStringW(dwProtocol, lpstr, lpdwstrLength, dwReserved)
+    Win32cr::LibCBridge.call C.InternetSecurityProtocolToStringW(dwProtocol, lpstr, lpdwstrLength, dwReserved), "wininet.dll"
     {% end %}
   end
 
   def internetGetSecurityInfoByURLA(lpszURL : Win32cr::Foundation::PSTR, ppCertChain : Win32cr::Security::Cryptography::CERT_CHAIN_CONTEXT**, pdwSecureFlags : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.InternetGetSecurityInfoByURLA(lpszURL, ppCertChain, pdwSecureFlags)
+    Win32cr::LibCBridge.call C.InternetGetSecurityInfoByURLA(lpszURL, ppCertChain, pdwSecureFlags), "wininet.dll"
     {% end %}
   end
 
   def internetGetSecurityInfoByURLW(lpszURL : Win32cr::Foundation::PWSTR, ppCertChain : Win32cr::Security::Cryptography::CERT_CHAIN_CONTEXT**, pdwSecureFlags : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.InternetGetSecurityInfoByURLW(lpszURL, ppCertChain, pdwSecureFlags)
+    Win32cr::LibCBridge.call C.InternetGetSecurityInfoByURLW(lpszURL, ppCertChain, pdwSecureFlags), "wininet.dll"
     {% end %}
   end
 
   def internetGetSecurityInfoByURL(lpszURL : Win32cr::Foundation::PSTR, ppCertChain : Win32cr::Security::Cryptography::CERT_CHAIN_CONTEXT**, pdwSecureFlags : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.InternetGetSecurityInfoByURL(lpszURL, ppCertChain, pdwSecureFlags)
+    Win32cr::LibCBridge.call C.InternetGetSecurityInfoByURL(lpszURL, ppCertChain, pdwSecureFlags), "wininet.dll"
     {% end %}
   end
 
   def showSecurityInfo(hWndParent : Win32cr::Foundation::HWND, pSecurityInfo : Win32cr::Networking::WinInet::INTERNET_SECURITY_INFO*) : UInt32
     {% if !flag?(:docs) %}
-    C.ShowSecurityInfo(hWndParent, pSecurityInfo)
+    Win32cr::LibCBridge.call C.ShowSecurityInfo(hWndParent, pSecurityInfo), "wininet.dll"
     {% end %}
   end
 
   def showX509EncodedCertificate(hWndParent : Win32cr::Foundation::HWND, lpCert : UInt8*, cbCert : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.ShowX509EncodedCertificate(hWndParent, lpCert, cbCert)
+    Win32cr::LibCBridge.call C.ShowX509EncodedCertificate(hWndParent, lpCert, cbCert), "wininet.dll"
     {% end %}
   end
 
   def showClientAuthCerts(hWndParent : Win32cr::Foundation::HWND) : UInt32
     {% if !flag?(:docs) %}
-    C.ShowClientAuthCerts(hWndParent)
+    Win32cr::LibCBridge.call C.ShowClientAuthCerts(hWndParent), "wininet.dll"
     {% end %}
   end
 
   def parseX509EncodedCertificateForListBoxEntry(lpCert : UInt8*, cbCert : UInt32, lpszListBoxEntry : Win32cr::Foundation::PSTR, lpdwListBoxEntry : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.ParseX509EncodedCertificateForListBoxEntry(lpCert, cbCert, lpszListBoxEntry, lpdwListBoxEntry)
+    Win32cr::LibCBridge.call C.ParseX509EncodedCertificateForListBoxEntry(lpCert, cbCert, lpszListBoxEntry, lpdwListBoxEntry), "wininet.dll"
     {% end %}
   end
 
   def internetShowSecurityInfoByURLA(lpszURL : Win32cr::Foundation::PSTR, hwndParent : Win32cr::Foundation::HWND) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.InternetShowSecurityInfoByURLA(lpszURL, hwndParent)
+    Win32cr::LibCBridge.call C.InternetShowSecurityInfoByURLA(lpszURL, hwndParent), "wininet.dll"
     {% end %}
   end
 
   def internetShowSecurityInfoByURLW(lpszURL : Win32cr::Foundation::PWSTR, hwndParent : Win32cr::Foundation::HWND) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.InternetShowSecurityInfoByURLW(lpszURL, hwndParent)
+    Win32cr::LibCBridge.call C.InternetShowSecurityInfoByURLW(lpszURL, hwndParent), "wininet.dll"
     {% end %}
   end
 
   def internetShowSecurityInfoByURL(lpszURL : Win32cr::Foundation::PSTR, hwndParent : Win32cr::Foundation::HWND) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.InternetShowSecurityInfoByURL(lpszURL, hwndParent)
+    Win32cr::LibCBridge.call C.InternetShowSecurityInfoByURL(lpszURL, hwndParent), "wininet.dll"
     {% end %}
   end
 
   def internetFortezzaCommand(dwCommand : UInt32, hwnd : Win32cr::Foundation::HWND, dwReserved : LibC::UIntPtrT) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.InternetFortezzaCommand(dwCommand, hwnd, dwReserved)
+    Win32cr::LibCBridge.call C.InternetFortezzaCommand(dwCommand, hwnd, dwReserved), "wininet.dll"
     {% end %}
   end
 
   def internetQueryFortezzaStatus(pdwStatus : UInt32*, dwReserved : LibC::UIntPtrT) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.InternetQueryFortezzaStatus(pdwStatus, dwReserved)
+    Win32cr::LibCBridge.call C.InternetQueryFortezzaStatus(pdwStatus, dwReserved), "wininet.dll"
     {% end %}
   end
 
   def internetWriteFileExA(hFile : Void*, lpBuffersIn : Win32cr::Networking::WinInet::INTERNET_BUFFERSA*, dwFlags : UInt32, dwContext : LibC::UIntPtrT) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.InternetWriteFileExA(hFile, lpBuffersIn, dwFlags, dwContext)
+    Win32cr::LibCBridge.call C.InternetWriteFileExA(hFile, lpBuffersIn, dwFlags, dwContext), "wininet.dll"
     {% end %}
   end
 
   def internetWriteFileExW(hFile : Void*, lpBuffersIn : Win32cr::Networking::WinInet::INTERNET_BUFFERSW*, dwFlags : UInt32, dwContext : LibC::UIntPtrT) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.InternetWriteFileExW(hFile, lpBuffersIn, dwFlags, dwContext)
+    Win32cr::LibCBridge.call C.InternetWriteFileExW(hFile, lpBuffersIn, dwFlags, dwContext), "wininet.dll"
     {% end %}
   end
 
   def findP3PPolicySymbol(pszSymbol : Win32cr::Foundation::PSTR) : Int32
     {% if !flag?(:docs) %}
-    C.FindP3PPolicySymbol(pszSymbol)
+    Win32cr::LibCBridge.call C.FindP3PPolicySymbol(pszSymbol), "wininet.dll", "#118"
     {% end %}
   end
 
   def httpGetServerCredentials(pwszUrl : Win32cr::Foundation::PWSTR, ppwszUserName : Win32cr::Foundation::PWSTR*, ppwszPassword : Win32cr::Foundation::PWSTR*) : UInt32
     {% if !flag?(:docs) %}
-    C.HttpGetServerCredentials(pwszUrl, ppwszUserName, ppwszPassword)
+    Win32cr::LibCBridge.call C.HttpGetServerCredentials(pwszUrl, ppwszUserName, ppwszPassword), "wininet.dll"
     {% end %}
   end
 
   def httpPushEnable(hRequest : Void*, pTransportSetting : Win32cr::Networking::WinInet::HTTP_PUSH_TRANSPORT_SETTING*, phWait : Win32cr::Networking::WinInet::HTTP_PUSH_WAIT_HANDLE*) : UInt32
     {% if !flag?(:docs) %}
-    C.HttpPushEnable(hRequest, pTransportSetting, phWait)
+    Win32cr::LibCBridge.call C.HttpPushEnable(hRequest, pTransportSetting, phWait), "wininet.dll"
     {% end %}
   end
 
   def httpPushWait(hWait : Win32cr::Networking::WinInet::HTTP_PUSH_WAIT_HANDLE, eType : Win32cr::Networking::WinInet::HTTP_PUSH_WAIT_TYPE, pNotificationStatus : Win32cr::Networking::WinInet::HTTP_PUSH_NOTIFICATION_STATUS*) : UInt32
     {% if !flag?(:docs) %}
-    C.HttpPushWait(hWait, eType, pNotificationStatus)
+    Win32cr::LibCBridge.call C.HttpPushWait(hWait, eType, pNotificationStatus), "wininet.dll"
     {% end %}
   end
 
   def httpPushClose(hWait : Win32cr::Networking::WinInet::HTTP_PUSH_WAIT_HANDLE) : Void
     {% if !flag?(:docs) %}
-    C.HttpPushClose(hWait)
+    Win32cr::LibCBridge.call C.HttpPushClose(hWait), "wininet.dll"
     {% end %}
   end
 
   def httpCheckDavComplianceA(lpszUrl : Win32cr::Foundation::PSTR, lpszComplianceToken : Win32cr::Foundation::PSTR, lpfFound : Win32cr::Foundation::BOOL*, hWnd : Win32cr::Foundation::HWND, lpvReserved : Void*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.HttpCheckDavComplianceA(lpszUrl, lpszComplianceToken, lpfFound, hWnd, lpvReserved)
+    Win32cr::LibCBridge.call C.HttpCheckDavComplianceA(lpszUrl, lpszComplianceToken, lpfFound, hWnd, lpvReserved), "wininet.dll", "#104"
     {% end %}
   end
 
   def httpCheckDavComplianceW(lpszUrl : Win32cr::Foundation::PWSTR, lpszComplianceToken : Win32cr::Foundation::PWSTR, lpfFound : Win32cr::Foundation::BOOL*, hWnd : Win32cr::Foundation::HWND, lpvReserved : Void*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.HttpCheckDavComplianceW(lpszUrl, lpszComplianceToken, lpfFound, hWnd, lpvReserved)
+    Win32cr::LibCBridge.call C.HttpCheckDavComplianceW(lpszUrl, lpszComplianceToken, lpfFound, hWnd, lpvReserved), "wininet.dll", "#105"
     {% end %}
   end
 
   def isUrlCacheEntryExpiredA(lpszUrlName : Win32cr::Foundation::PSTR, dwFlags : UInt32, pftLastModified : Win32cr::Foundation::FILETIME*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.IsUrlCacheEntryExpiredA(lpszUrlName, dwFlags, pftLastModified)
+    Win32cr::LibCBridge.call C.IsUrlCacheEntryExpiredA(lpszUrlName, dwFlags, pftLastModified), "wininet.dll"
     {% end %}
   end
 
   def isUrlCacheEntryExpiredW(lpszUrlName : Win32cr::Foundation::PWSTR, dwFlags : UInt32, pftLastModified : Win32cr::Foundation::FILETIME*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.IsUrlCacheEntryExpiredW(lpszUrlName, dwFlags, pftLastModified)
+    Win32cr::LibCBridge.call C.IsUrlCacheEntryExpiredW(lpszUrlName, dwFlags, pftLastModified), "wininet.dll"
     {% end %}
   end
 
   def createUrlCacheEntryExW(lpszUrlName : Win32cr::Foundation::PWSTR, dwExpectedFileSize : UInt32, lpszFileExtension : Win32cr::Foundation::PWSTR, lpszFileName : Win32cr::Foundation::PWSTR, dwReserved : UInt32, fPreserveIncomingFileName : Win32cr::Foundation::BOOL) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.CreateUrlCacheEntryExW(lpszUrlName, dwExpectedFileSize, lpszFileExtension, lpszFileName, dwReserved, fPreserveIncomingFileName)
+    Win32cr::LibCBridge.call C.CreateUrlCacheEntryExW(lpszUrlName, dwExpectedFileSize, lpszFileExtension, lpszFileName, dwReserved, fPreserveIncomingFileName), "wininet.dll"
     {% end %}
   end
 
   def getUrlCacheEntryBinaryBlob(pwszUrlName : Win32cr::Foundation::PWSTR, dwType : UInt32*, pftExpireTime : Win32cr::Foundation::FILETIME*, pftAccessTime : Win32cr::Foundation::FILETIME*, pftModifiedTime : Win32cr::Foundation::FILETIME*, ppbBlob : UInt8**, pcbBlob : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.GetUrlCacheEntryBinaryBlob(pwszUrlName, dwType, pftExpireTime, pftAccessTime, pftModifiedTime, ppbBlob, pcbBlob)
+    Win32cr::LibCBridge.call C.GetUrlCacheEntryBinaryBlob(pwszUrlName, dwType, pftExpireTime, pftAccessTime, pftModifiedTime, ppbBlob, pcbBlob), "wininet.dll"
     {% end %}
   end
 
   def commitUrlCacheEntryBinaryBlob(pwszUrlName : Win32cr::Foundation::PWSTR, dwType : UInt32, ftExpireTime : Win32cr::Foundation::FILETIME, ftModifiedTime : Win32cr::Foundation::FILETIME, pbBlob : UInt8*, cbBlob : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.CommitUrlCacheEntryBinaryBlob(pwszUrlName, dwType, ftExpireTime, ftModifiedTime, pbBlob, cbBlob)
+    Win32cr::LibCBridge.call C.CommitUrlCacheEntryBinaryBlob(pwszUrlName, dwType, ftExpireTime, ftModifiedTime, pbBlob, cbBlob), "wininet.dll"
     {% end %}
   end
 
   def createUrlCacheContainerA(name : Win32cr::Foundation::PSTR, lpCachePrefix : Win32cr::Foundation::PSTR, lpszCachePath : Win32cr::Foundation::PSTR, kb_cache_limit : UInt32, dwContainerType : UInt32, dwOptions : UInt32, pvBuffer : Void*, cbBuffer : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.CreateUrlCacheContainerA(name, lpCachePrefix, lpszCachePath, kb_cache_limit, dwContainerType, dwOptions, pvBuffer, cbBuffer)
+    Win32cr::LibCBridge.call C.CreateUrlCacheContainerA(name, lpCachePrefix, lpszCachePath, kb_cache_limit, dwContainerType, dwOptions, pvBuffer, cbBuffer), "wininet.dll"
     {% end %}
   end
 
   def createUrlCacheContainerW(name : Win32cr::Foundation::PWSTR, lpCachePrefix : Win32cr::Foundation::PWSTR, lpszCachePath : Win32cr::Foundation::PWSTR, kb_cache_limit : UInt32, dwContainerType : UInt32, dwOptions : UInt32, pvBuffer : Void*, cbBuffer : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.CreateUrlCacheContainerW(name, lpCachePrefix, lpszCachePath, kb_cache_limit, dwContainerType, dwOptions, pvBuffer, cbBuffer)
+    Win32cr::LibCBridge.call C.CreateUrlCacheContainerW(name, lpCachePrefix, lpszCachePath, kb_cache_limit, dwContainerType, dwOptions, pvBuffer, cbBuffer), "wininet.dll"
     {% end %}
   end
 
   def deleteUrlCacheContainerA(name : Win32cr::Foundation::PSTR, dwOptions : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.DeleteUrlCacheContainerA(name, dwOptions)
+    Win32cr::LibCBridge.call C.DeleteUrlCacheContainerA(name, dwOptions), "wininet.dll"
     {% end %}
   end
 
   def deleteUrlCacheContainerW(name : Win32cr::Foundation::PWSTR, dwOptions : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.DeleteUrlCacheContainerW(name, dwOptions)
+    Win32cr::LibCBridge.call C.DeleteUrlCacheContainerW(name, dwOptions), "wininet.dll"
     {% end %}
   end
 
   def findFirstUrlCacheContainerA(pdwModified : UInt32*, lpContainerInfo : Win32cr::Networking::WinInet::INTERNET_CACHE_CONTAINER_INFOA*, lpcbContainerInfo : UInt32*, dwOptions : UInt32) : Win32cr::Foundation::HANDLE
     {% if !flag?(:docs) %}
-    C.FindFirstUrlCacheContainerA(pdwModified, lpContainerInfo, lpcbContainerInfo, dwOptions)
+    Win32cr::LibCBridge.call C.FindFirstUrlCacheContainerA(pdwModified, lpContainerInfo, lpcbContainerInfo, dwOptions), "wininet.dll"
     {% end %}
   end
 
   def findFirstUrlCacheContainerW(pdwModified : UInt32*, lpContainerInfo : Win32cr::Networking::WinInet::INTERNET_CACHE_CONTAINER_INFOW*, lpcbContainerInfo : UInt32*, dwOptions : UInt32) : Win32cr::Foundation::HANDLE
     {% if !flag?(:docs) %}
-    C.FindFirstUrlCacheContainerW(pdwModified, lpContainerInfo, lpcbContainerInfo, dwOptions)
+    Win32cr::LibCBridge.call C.FindFirstUrlCacheContainerW(pdwModified, lpContainerInfo, lpcbContainerInfo, dwOptions), "wininet.dll"
     {% end %}
   end
 
   def findNextUrlCacheContainerA(hEnumHandle : Win32cr::Foundation::HANDLE, lpContainerInfo : Win32cr::Networking::WinInet::INTERNET_CACHE_CONTAINER_INFOA*, lpcbContainerInfo : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.FindNextUrlCacheContainerA(hEnumHandle, lpContainerInfo, lpcbContainerInfo)
+    Win32cr::LibCBridge.call C.FindNextUrlCacheContainerA(hEnumHandle, lpContainerInfo, lpcbContainerInfo), "wininet.dll"
     {% end %}
   end
 
   def findNextUrlCacheContainerW(hEnumHandle : Win32cr::Foundation::HANDLE, lpContainerInfo : Win32cr::Networking::WinInet::INTERNET_CACHE_CONTAINER_INFOW*, lpcbContainerInfo : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.FindNextUrlCacheContainerW(hEnumHandle, lpContainerInfo, lpcbContainerInfo)
+    Win32cr::LibCBridge.call C.FindNextUrlCacheContainerW(hEnumHandle, lpContainerInfo, lpcbContainerInfo), "wininet.dll"
     {% end %}
   end
 
   def freeUrlCacheSpaceA(lpszCachePath : Win32cr::Foundation::PSTR, dwSize : UInt32, dwFilter : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.FreeUrlCacheSpaceA(lpszCachePath, dwSize, dwFilter)
+    Win32cr::LibCBridge.call C.FreeUrlCacheSpaceA(lpszCachePath, dwSize, dwFilter), "wininet.dll"
     {% end %}
   end
 
   def freeUrlCacheSpaceW(lpszCachePath : Win32cr::Foundation::PWSTR, dwSize : UInt32, dwFilter : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.FreeUrlCacheSpaceW(lpszCachePath, dwSize, dwFilter)
+    Win32cr::LibCBridge.call C.FreeUrlCacheSpaceW(lpszCachePath, dwSize, dwFilter), "wininet.dll"
     {% end %}
   end
 
   def urlCacheFreeGlobalSpace(ullTargetSize : UInt64, dwFilter : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.UrlCacheFreeGlobalSpace(ullTargetSize, dwFilter)
+    Win32cr::LibCBridge.call C.UrlCacheFreeGlobalSpace(ullTargetSize, dwFilter), "wininet.dll"
     {% end %}
   end
 
   def urlCacheGetGlobalCacheSize(dwFilter : UInt32, pullSize : UInt64*, pullLimit : UInt64*) : UInt32
     {% if !flag?(:docs) %}
-    C.UrlCacheGetGlobalCacheSize(dwFilter, pullSize, pullLimit)
+    Win32cr::LibCBridge.call C.UrlCacheGetGlobalCacheSize(dwFilter, pullSize, pullLimit), "wininet.dll"
     {% end %}
   end
 
   def getUrlCacheConfigInfoA(lpCacheConfigInfo : Win32cr::Networking::WinInet::INTERNET_CACHE_CONFIG_INFOA*, lpcbCacheConfigInfo : UInt32*, dwFieldControl : Win32cr::Networking::WinInet::CACHE_CONFIG) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetUrlCacheConfigInfoA(lpCacheConfigInfo, lpcbCacheConfigInfo, dwFieldControl)
+    Win32cr::LibCBridge.call C.GetUrlCacheConfigInfoA(lpCacheConfigInfo, lpcbCacheConfigInfo, dwFieldControl), "wininet.dll"
     {% end %}
   end
 
   def getUrlCacheConfigInfoW(lpCacheConfigInfo : Win32cr::Networking::WinInet::INTERNET_CACHE_CONFIG_INFOW*, lpcbCacheConfigInfo : UInt32*, dwFieldControl : Win32cr::Networking::WinInet::CACHE_CONFIG) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetUrlCacheConfigInfoW(lpCacheConfigInfo, lpcbCacheConfigInfo, dwFieldControl)
+    Win32cr::LibCBridge.call C.GetUrlCacheConfigInfoW(lpCacheConfigInfo, lpcbCacheConfigInfo, dwFieldControl), "wininet.dll"
     {% end %}
   end
 
   def setUrlCacheConfigInfoA(lpCacheConfigInfo : Win32cr::Networking::WinInet::INTERNET_CACHE_CONFIG_INFOA*, dwFieldControl : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetUrlCacheConfigInfoA(lpCacheConfigInfo, dwFieldControl)
+    Win32cr::LibCBridge.call C.SetUrlCacheConfigInfoA(lpCacheConfigInfo, dwFieldControl), "wininet.dll"
     {% end %}
   end
 
   def setUrlCacheConfigInfoW(lpCacheConfigInfo : Win32cr::Networking::WinInet::INTERNET_CACHE_CONFIG_INFOW*, dwFieldControl : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetUrlCacheConfigInfoW(lpCacheConfigInfo, dwFieldControl)
+    Win32cr::LibCBridge.call C.SetUrlCacheConfigInfoW(lpCacheConfigInfo, dwFieldControl), "wininet.dll"
     {% end %}
   end
 
   def runOnceUrlCache(hwnd : Win32cr::Foundation::HWND, hinst : Win32cr::Foundation::HINSTANCE, lpszCmd : Win32cr::Foundation::PSTR, nCmdShow : Int32) : UInt32
     {% if !flag?(:docs) %}
-    C.RunOnceUrlCache(hwnd, hinst, lpszCmd, nCmdShow)
+    Win32cr::LibCBridge.call C.RunOnceUrlCache(hwnd, hinst, lpszCmd, nCmdShow), "wininet.dll"
     {% end %}
   end
 
   def deleteIE3Cache(hwnd : Win32cr::Foundation::HWND, hinst : Win32cr::Foundation::HINSTANCE, lpszCmd : Win32cr::Foundation::PSTR, nCmdShow : Int32) : UInt32
     {% if !flag?(:docs) %}
-    C.DeleteIE3Cache(hwnd, hinst, lpszCmd, nCmdShow)
+    Win32cr::LibCBridge.call C.DeleteIE3Cache(hwnd, hinst, lpszCmd, nCmdShow), "wininet.dll"
     {% end %}
   end
 
   def updateUrlCacheContentPath(szNewPath : Win32cr::Foundation::PSTR) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.UpdateUrlCacheContentPath(szNewPath)
+    Win32cr::LibCBridge.call C.UpdateUrlCacheContentPath(szNewPath), "wininet.dll"
     {% end %}
   end
 
   def registerUrlCacheNotification(hWnd : Win32cr::Foundation::HWND, uMsg : UInt32, gid : Int64, dwOpsFilter : UInt32, dwReserved : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.RegisterUrlCacheNotification(hWnd, uMsg, gid, dwOpsFilter, dwReserved)
+    Win32cr::LibCBridge.call C.RegisterUrlCacheNotification(hWnd, uMsg, gid, dwOpsFilter, dwReserved), "wininet.dll"
     {% end %}
   end
 
   def getUrlCacheHeaderData(nIdx : UInt32, lpdwData : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetUrlCacheHeaderData(nIdx, lpdwData)
+    Win32cr::LibCBridge.call C.GetUrlCacheHeaderData(nIdx, lpdwData), "wininet.dll"
     {% end %}
   end
 
   def setUrlCacheHeaderData(nIdx : UInt32, dwData : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetUrlCacheHeaderData(nIdx, dwData)
+    Win32cr::LibCBridge.call C.SetUrlCacheHeaderData(nIdx, dwData), "wininet.dll"
     {% end %}
   end
 
   def incrementUrlCacheHeaderData(nIdx : UInt32, lpdwData : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.IncrementUrlCacheHeaderData(nIdx, lpdwData)
+    Win32cr::LibCBridge.call C.IncrementUrlCacheHeaderData(nIdx, lpdwData), "wininet.dll"
     {% end %}
   end
 
   def loadUrlCacheContent : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.LoadUrlCacheContent
+    Win32cr::LibCBridge.call C.LoadUrlCacheContent, "wininet.dll"
     {% end %}
   end
 
   def appCacheLookup(pwszUrl : Win32cr::Foundation::PWSTR, dwFlags : UInt32, phAppCache : Void**) : UInt32
     {% if !flag?(:docs) %}
-    C.AppCacheLookup(pwszUrl, dwFlags, phAppCache)
+    Win32cr::LibCBridge.call C.AppCacheLookup(pwszUrl, dwFlags, phAppCache), "wininet.dll"
     {% end %}
   end
 
   def appCacheCheckManifest(pwszMasterUrl : Win32cr::Foundation::PWSTR, pwszManifestUrl : Win32cr::Foundation::PWSTR, pbManifestData : UInt8*, dwManifestDataSize : UInt32, pbManifestResponseHeaders : UInt8*, dwManifestResponseHeadersSize : UInt32, peState : Win32cr::Networking::WinInet::APP_CACHE_STATE*, phNewAppCache : Void**) : UInt32
     {% if !flag?(:docs) %}
-    C.AppCacheCheckManifest(pwszMasterUrl, pwszManifestUrl, pbManifestData, dwManifestDataSize, pbManifestResponseHeaders, dwManifestResponseHeadersSize, peState, phNewAppCache)
+    Win32cr::LibCBridge.call C.AppCacheCheckManifest(pwszMasterUrl, pwszManifestUrl, pbManifestData, dwManifestDataSize, pbManifestResponseHeaders, dwManifestResponseHeadersSize, peState, phNewAppCache), "wininet.dll"
     {% end %}
   end
 
   def appCacheGetDownloadList(hAppCache : Void*, pDownloadList : Win32cr::Networking::WinInet::APP_CACHE_DOWNLOAD_LIST*) : UInt32
     {% if !flag?(:docs) %}
-    C.AppCacheGetDownloadList(hAppCache, pDownloadList)
+    Win32cr::LibCBridge.call C.AppCacheGetDownloadList(hAppCache, pDownloadList), "wininet.dll"
     {% end %}
   end
 
   def appCacheFreeDownloadList(pDownloadList : Win32cr::Networking::WinInet::APP_CACHE_DOWNLOAD_LIST*) : Void
     {% if !flag?(:docs) %}
-    C.AppCacheFreeDownloadList(pDownloadList)
+    Win32cr::LibCBridge.call C.AppCacheFreeDownloadList(pDownloadList), "wininet.dll"
     {% end %}
   end
 
   def appCacheFinalize(hAppCache : Void*, pbManifestData : UInt8*, dwManifestDataSize : UInt32, peState : Win32cr::Networking::WinInet::APP_CACHE_FINALIZE_STATE*) : UInt32
     {% if !flag?(:docs) %}
-    C.AppCacheFinalize(hAppCache, pbManifestData, dwManifestDataSize, peState)
+    Win32cr::LibCBridge.call C.AppCacheFinalize(hAppCache, pbManifestData, dwManifestDataSize, peState), "wininet.dll"
     {% end %}
   end
 
   def appCacheGetFallbackUrl(hAppCache : Void*, pwszUrl : Win32cr::Foundation::PWSTR, ppwszFallbackUrl : Win32cr::Foundation::PWSTR*) : UInt32
     {% if !flag?(:docs) %}
-    C.AppCacheGetFallbackUrl(hAppCache, pwszUrl, ppwszFallbackUrl)
+    Win32cr::LibCBridge.call C.AppCacheGetFallbackUrl(hAppCache, pwszUrl, ppwszFallbackUrl), "wininet.dll"
     {% end %}
   end
 
   def appCacheGetManifestUrl(hAppCache : Void*, ppwszManifestUrl : Win32cr::Foundation::PWSTR*) : UInt32
     {% if !flag?(:docs) %}
-    C.AppCacheGetManifestUrl(hAppCache, ppwszManifestUrl)
+    Win32cr::LibCBridge.call C.AppCacheGetManifestUrl(hAppCache, ppwszManifestUrl), "wininet.dll"
     {% end %}
   end
 
   def appCacheDuplicateHandle(hAppCache : Void*, phDuplicatedAppCache : Void**) : UInt32
     {% if !flag?(:docs) %}
-    C.AppCacheDuplicateHandle(hAppCache, phDuplicatedAppCache)
+    Win32cr::LibCBridge.call C.AppCacheDuplicateHandle(hAppCache, phDuplicatedAppCache), "wininet.dll"
     {% end %}
   end
 
   def appCacheCloseHandle(hAppCache : Void*) : Void
     {% if !flag?(:docs) %}
-    C.AppCacheCloseHandle(hAppCache)
+    Win32cr::LibCBridge.call C.AppCacheCloseHandle(hAppCache), "wininet.dll"
     {% end %}
   end
 
   def appCacheFreeGroupList(pAppCacheGroupList : Win32cr::Networking::WinInet::APP_CACHE_GROUP_LIST*) : Void
     {% if !flag?(:docs) %}
-    C.AppCacheFreeGroupList(pAppCacheGroupList)
+    Win32cr::LibCBridge.call C.AppCacheFreeGroupList(pAppCacheGroupList), "wininet.dll"
     {% end %}
   end
 
   def appCacheGetGroupList(pAppCacheGroupList : Win32cr::Networking::WinInet::APP_CACHE_GROUP_LIST*) : UInt32
     {% if !flag?(:docs) %}
-    C.AppCacheGetGroupList(pAppCacheGroupList)
+    Win32cr::LibCBridge.call C.AppCacheGetGroupList(pAppCacheGroupList), "wininet.dll"
     {% end %}
   end
 
   def appCacheGetInfo(hAppCache : Void*, pAppCacheInfo : Win32cr::Networking::WinInet::APP_CACHE_GROUP_INFO*) : UInt32
     {% if !flag?(:docs) %}
-    C.AppCacheGetInfo(hAppCache, pAppCacheInfo)
+    Win32cr::LibCBridge.call C.AppCacheGetInfo(hAppCache, pAppCacheInfo), "wininet.dll"
     {% end %}
   end
 
   def appCacheDeleteGroup(pwszManifestUrl : Win32cr::Foundation::PWSTR) : UInt32
     {% if !flag?(:docs) %}
-    C.AppCacheDeleteGroup(pwszManifestUrl)
+    Win32cr::LibCBridge.call C.AppCacheDeleteGroup(pwszManifestUrl), "wininet.dll"
     {% end %}
   end
 
   def appCacheFreeSpace(ftCutOff : Win32cr::Foundation::FILETIME) : UInt32
     {% if !flag?(:docs) %}
-    C.AppCacheFreeSpace(ftCutOff)
+    Win32cr::LibCBridge.call C.AppCacheFreeSpace(ftCutOff), "wininet.dll"
     {% end %}
   end
 
   def appCacheGetIEGroupList(pAppCacheGroupList : Win32cr::Networking::WinInet::APP_CACHE_GROUP_LIST*) : UInt32
     {% if !flag?(:docs) %}
-    C.AppCacheGetIEGroupList(pAppCacheGroupList)
+    Win32cr::LibCBridge.call C.AppCacheGetIEGroupList(pAppCacheGroupList), "wininet.dll"
     {% end %}
   end
 
   def appCacheDeleteIEGroup(pwszManifestUrl : Win32cr::Foundation::PWSTR) : UInt32
     {% if !flag?(:docs) %}
-    C.AppCacheDeleteIEGroup(pwszManifestUrl)
+    Win32cr::LibCBridge.call C.AppCacheDeleteIEGroup(pwszManifestUrl), "wininet.dll"
     {% end %}
   end
 
   def appCacheFreeIESpace(ftCutOff : Win32cr::Foundation::FILETIME) : UInt32
     {% if !flag?(:docs) %}
-    C.AppCacheFreeIESpace(ftCutOff)
+    Win32cr::LibCBridge.call C.AppCacheFreeIESpace(ftCutOff), "wininet.dll"
     {% end %}
   end
 
   def appCacheCreateAndCommitFile(hAppCache : Void*, pwszSourceFilePath : Win32cr::Foundation::PWSTR, pwszUrl : Win32cr::Foundation::PWSTR, pbResponseHeaders : UInt8*, dwResponseHeadersSize : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.AppCacheCreateAndCommitFile(hAppCache, pwszSourceFilePath, pwszUrl, pbResponseHeaders, dwResponseHeadersSize)
+    Win32cr::LibCBridge.call C.AppCacheCreateAndCommitFile(hAppCache, pwszSourceFilePath, pwszUrl, pbResponseHeaders, dwResponseHeadersSize), "wininet.dll"
     {% end %}
   end
 
   def httpOpenDependencyHandle(hRequestHandle : Void*, fBackground : Win32cr::Foundation::BOOL, phDependencyHandle : Void**) : UInt32
     {% if !flag?(:docs) %}
-    C.HttpOpenDependencyHandle(hRequestHandle, fBackground, phDependencyHandle)
+    Win32cr::LibCBridge.call C.HttpOpenDependencyHandle(hRequestHandle, fBackground, phDependencyHandle), "wininet.dll"
     {% end %}
   end
 
   def httpCloseDependencyHandle(hDependencyHandle : Void*) : Void
     {% if !flag?(:docs) %}
-    C.HttpCloseDependencyHandle(hDependencyHandle)
+    Win32cr::LibCBridge.call C.HttpCloseDependencyHandle(hDependencyHandle), "wininet.dll"
     {% end %}
   end
 
   def httpDuplicateDependencyHandle(hDependencyHandle : Void*, phDuplicatedDependencyHandle : Void**) : UInt32
     {% if !flag?(:docs) %}
-    C.HttpDuplicateDependencyHandle(hDependencyHandle, phDuplicatedDependencyHandle)
+    Win32cr::LibCBridge.call C.HttpDuplicateDependencyHandle(hDependencyHandle, phDuplicatedDependencyHandle), "wininet.dll"
     {% end %}
   end
 
   def httpIndicatePageLoadComplete(hDependencyHandle : Void*) : UInt32
     {% if !flag?(:docs) %}
-    C.HttpIndicatePageLoadComplete(hDependencyHandle)
+    Win32cr::LibCBridge.call C.HttpIndicatePageLoadComplete(hDependencyHandle), "wininet.dll"
     {% end %}
   end
 
   def urlCacheFreeEntryInfo(pCacheEntryInfo : Win32cr::Networking::WinInet::URLCACHE_ENTRY_INFO*) : Void
     {% if !flag?(:docs) %}
-    C.UrlCacheFreeEntryInfo(pCacheEntryInfo)
+    Win32cr::LibCBridge.call C.UrlCacheFreeEntryInfo(pCacheEntryInfo), "wininet.dll"
     {% end %}
   end
 
   def urlCacheGetEntryInfo(hAppCache : Void*, pcwszUrl : Win32cr::Foundation::PWSTR, pCacheEntryInfo : Win32cr::Networking::WinInet::URLCACHE_ENTRY_INFO*) : UInt32
     {% if !flag?(:docs) %}
-    C.UrlCacheGetEntryInfo(hAppCache, pcwszUrl, pCacheEntryInfo)
+    Win32cr::LibCBridge.call C.UrlCacheGetEntryInfo(hAppCache, pcwszUrl, pCacheEntryInfo), "wininet.dll"
     {% end %}
   end
 
   def urlCacheCloseEntryHandle(hEntryFile : Void*) : Void
     {% if !flag?(:docs) %}
-    C.UrlCacheCloseEntryHandle(hEntryFile)
+    Win32cr::LibCBridge.call C.UrlCacheCloseEntryHandle(hEntryFile), "wininet.dll"
     {% end %}
   end
 
   def urlCacheRetrieveEntryFile(hAppCache : Void*, pcwszUrl : Win32cr::Foundation::PWSTR, pCacheEntryInfo : Win32cr::Networking::WinInet::URLCACHE_ENTRY_INFO*, phEntryFile : Void**) : UInt32
     {% if !flag?(:docs) %}
-    C.UrlCacheRetrieveEntryFile(hAppCache, pcwszUrl, pCacheEntryInfo, phEntryFile)
+    Win32cr::LibCBridge.call C.UrlCacheRetrieveEntryFile(hAppCache, pcwszUrl, pCacheEntryInfo, phEntryFile), "wininet.dll"
     {% end %}
   end
 
   def urlCacheReadEntryStream(hUrlCacheStream : Void*, ullLocation : UInt64, pBuffer : Void*, dwBufferLen : UInt32, pdwBufferLen : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.UrlCacheReadEntryStream(hUrlCacheStream, ullLocation, pBuffer, dwBufferLen, pdwBufferLen)
+    Win32cr::LibCBridge.call C.UrlCacheReadEntryStream(hUrlCacheStream, ullLocation, pBuffer, dwBufferLen, pdwBufferLen), "wininet.dll"
     {% end %}
   end
 
   def urlCacheRetrieveEntryStream(hAppCache : Void*, pcwszUrl : Win32cr::Foundation::PWSTR, fRandomRead : Win32cr::Foundation::BOOL, pCacheEntryInfo : Win32cr::Networking::WinInet::URLCACHE_ENTRY_INFO*, phEntryStream : Void**) : UInt32
     {% if !flag?(:docs) %}
-    C.UrlCacheRetrieveEntryStream(hAppCache, pcwszUrl, fRandomRead, pCacheEntryInfo, phEntryStream)
+    Win32cr::LibCBridge.call C.UrlCacheRetrieveEntryStream(hAppCache, pcwszUrl, fRandomRead, pCacheEntryInfo, phEntryStream), "wininet.dll"
     {% end %}
   end
 
   def urlCacheUpdateEntryExtraData(hAppCache : Void*, pcwszUrl : Win32cr::Foundation::PWSTR, pbExtraData : UInt8*, cbExtraData : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.UrlCacheUpdateEntryExtraData(hAppCache, pcwszUrl, pbExtraData, cbExtraData)
+    Win32cr::LibCBridge.call C.UrlCacheUpdateEntryExtraData(hAppCache, pcwszUrl, pbExtraData, cbExtraData), "wininet.dll"
     {% end %}
   end
 
   def urlCacheCreateContainer(pwszName : Win32cr::Foundation::PWSTR, pwszPrefix : Win32cr::Foundation::PWSTR, pwszDirectory : Win32cr::Foundation::PWSTR, ullLimit : UInt64, dwOptions : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.UrlCacheCreateContainer(pwszName, pwszPrefix, pwszDirectory, ullLimit, dwOptions)
+    Win32cr::LibCBridge.call C.UrlCacheCreateContainer(pwszName, pwszPrefix, pwszDirectory, ullLimit, dwOptions), "wininet.dll"
     {% end %}
   end
 
   def urlCacheCheckEntriesExist(rgpwszUrls : Win32cr::Foundation::PWSTR*, cEntries : UInt32, rgfExist : Win32cr::Foundation::BOOL*) : UInt32
     {% if !flag?(:docs) %}
-    C.UrlCacheCheckEntriesExist(rgpwszUrls, cEntries, rgfExist)
+    Win32cr::LibCBridge.call C.UrlCacheCheckEntriesExist(rgpwszUrls, cEntries, rgfExist), "wininet.dll"
     {% end %}
   end
 
   def urlCacheGetContentPaths(pppwszDirectories : Win32cr::Foundation::PWSTR**, pcDirectories : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.UrlCacheGetContentPaths(pppwszDirectories, pcDirectories)
+    Win32cr::LibCBridge.call C.UrlCacheGetContentPaths(pppwszDirectories, pcDirectories), "wininet.dll"
     {% end %}
   end
 
   def urlCacheGetGlobalLimit(limitType : Win32cr::Networking::WinInet::URL_CACHE_LIMIT_TYPE, pullLimit : UInt64*) : UInt32
     {% if !flag?(:docs) %}
-    C.UrlCacheGetGlobalLimit(limitType, pullLimit)
+    Win32cr::LibCBridge.call C.UrlCacheGetGlobalLimit(limitType, pullLimit), "wininet.dll"
     {% end %}
   end
 
   def urlCacheSetGlobalLimit(limitType : Win32cr::Networking::WinInet::URL_CACHE_LIMIT_TYPE, ullLimit : UInt64) : UInt32
     {% if !flag?(:docs) %}
-    C.UrlCacheSetGlobalLimit(limitType, ullLimit)
+    Win32cr::LibCBridge.call C.UrlCacheSetGlobalLimit(limitType, ullLimit), "wininet.dll"
     {% end %}
   end
 
   def urlCacheReloadSettings : UInt32
     {% if !flag?(:docs) %}
-    C.UrlCacheReloadSettings
+    Win32cr::LibCBridge.call C.UrlCacheReloadSettings, "wininet.dll"
     {% end %}
   end
 
   def urlCacheContainerSetEntryMaximumAge(pwszPrefix : Win32cr::Foundation::PWSTR, dwEntryMaxAge : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.UrlCacheContainerSetEntryMaximumAge(pwszPrefix, dwEntryMaxAge)
+    Win32cr::LibCBridge.call C.UrlCacheContainerSetEntryMaximumAge(pwszPrefix, dwEntryMaxAge), "wininet.dll"
     {% end %}
   end
 
   def urlCacheFindFirstEntry(pwszPrefix : Win32cr::Foundation::PWSTR, dwFlags : UInt32, dwFilter : UInt32, group_id : Int64, pCacheEntryInfo : Win32cr::Networking::WinInet::URLCACHE_ENTRY_INFO*, phFind : Win32cr::Foundation::HANDLE*) : UInt32
     {% if !flag?(:docs) %}
-    C.UrlCacheFindFirstEntry(pwszPrefix, dwFlags, dwFilter, group_id, pCacheEntryInfo, phFind)
+    Win32cr::LibCBridge.call C.UrlCacheFindFirstEntry(pwszPrefix, dwFlags, dwFilter, group_id, pCacheEntryInfo, phFind), "wininet.dll"
     {% end %}
   end
 
   def urlCacheFindNextEntry(hFind : Win32cr::Foundation::HANDLE, pCacheEntryInfo : Win32cr::Networking::WinInet::URLCACHE_ENTRY_INFO*) : UInt32
     {% if !flag?(:docs) %}
-    C.UrlCacheFindNextEntry(hFind, pCacheEntryInfo)
+    Win32cr::LibCBridge.call C.UrlCacheFindNextEntry(hFind, pCacheEntryInfo), "wininet.dll"
     {% end %}
   end
 
   def urlCacheServer : UInt32
     {% if !flag?(:docs) %}
-    C.UrlCacheServer
+    Win32cr::LibCBridge.call C.UrlCacheServer, "wininet.dll"
     {% end %}
   end
 
   def readGuidsForConnectedNetworks(pcNetworks : UInt32*, pppwszNetworkGuids : Win32cr::Foundation::PWSTR**, pppbstrNetworkNames : Win32cr::Foundation::BSTR**, pppwszGWMacs : Win32cr::Foundation::PWSTR**, pcGatewayMacs : UInt32*, pdwFlags : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.ReadGuidsForConnectedNetworks(pcNetworks, pppwszNetworkGuids, pppbstrNetworkNames, pppwszGWMacs, pcGatewayMacs, pdwFlags)
+    Win32cr::LibCBridge.call C.ReadGuidsForConnectedNetworks(pcNetworks, pppwszNetworkGuids, pppbstrNetworkNames, pppwszGWMacs, pcGatewayMacs, pdwFlags), "wininet.dll", "#401"
     {% end %}
   end
 
   def isHostInProxyBypassList(tScheme : Win32cr::Networking::WinInet::INTERNET_SCHEME, lpszHost : Win32cr::Foundation::PSTR, cchHost : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.IsHostInProxyBypassList(tScheme, lpszHost, cchHost)
+    Win32cr::LibCBridge.call C.IsHostInProxyBypassList(tScheme, lpszHost, cchHost), "wininet.dll"
     {% end %}
   end
 
   def internetFreeProxyInfoList(pProxyInfoList : Win32cr::Networking::WinInet::WININET_PROXY_INFO_LIST*) : Void
     {% if !flag?(:docs) %}
-    C.InternetFreeProxyInfoList(pProxyInfoList)
+    Win32cr::LibCBridge.call C.InternetFreeProxyInfoList(pProxyInfoList), "wininet.dll"
     {% end %}
   end
 
   def internetGetProxyForUrl(hInternet : Void*, pcwszUrl : Win32cr::Foundation::PWSTR, pProxyInfoList : Win32cr::Networking::WinInet::WININET_PROXY_INFO_LIST*) : UInt32
     {% if !flag?(:docs) %}
-    C.InternetGetProxyForUrl(hInternet, pcwszUrl, pProxyInfoList)
+    Win32cr::LibCBridge.call C.InternetGetProxyForUrl(hInternet, pcwszUrl, pProxyInfoList), "wininet.dll"
     {% end %}
   end
 
   def doConnectoidsExist : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.DoConnectoidsExist
+    Win32cr::LibCBridge.call C.DoConnectoidsExist, "wininet.dll", "#101"
     {% end %}
   end
 
   def getDiskInfoA(pszPath : Win32cr::Foundation::PSTR, pdwClusterSize : UInt32*, pdlAvail : UInt64*, pdlTotal : UInt64*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetDiskInfoA(pszPath, pdwClusterSize, pdlAvail, pdlTotal)
+    Win32cr::LibCBridge.call C.GetDiskInfoA(pszPath, pdwClusterSize, pdlAvail, pdlTotal), "wininet.dll", "#102"
     {% end %}
   end
 
   def performOperationOverUrlCacheA(pszUrlSearchPattern : Win32cr::Foundation::PSTR, dwFlags : UInt32, dwFilter : UInt32, group_id : Int64, pReserved1 : Void*, pdwReserved2 : UInt32*, pReserved3 : Void*, op : Win32cr::Networking::WinInet::CACHE_OPERATOR, pOperatorData : Void*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.PerformOperationOverUrlCacheA(pszUrlSearchPattern, dwFlags, dwFilter, group_id, pReserved1, pdwReserved2, pReserved3, op, pOperatorData)
+    Win32cr::LibCBridge.call C.PerformOperationOverUrlCacheA(pszUrlSearchPattern, dwFlags, dwFilter, group_id, pReserved1, pdwReserved2, pReserved3, op, pOperatorData), "wininet.dll", "#103"
     {% end %}
   end
 
   def isProfilesEnabled : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.IsProfilesEnabled
+    Win32cr::LibCBridge.call C.IsProfilesEnabled, "wininet.dll", "#112"
     {% end %}
   end
 
   def internalInternetGetCookie(lpszUrl : Win32cr::Foundation::PSTR, lpszCookieData : Win32cr::Foundation::PSTR, lpdwDataSize : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.InternalInternetGetCookie(lpszUrl, lpszCookieData, lpdwDataSize)
+    Win32cr::LibCBridge.call C.InternalInternetGetCookie(lpszUrl, lpszCookieData, lpdwDataSize), "wininet.dll", "#346"
     {% end %}
   end
 
   def importCookieFileA(szFilename : Win32cr::Foundation::PSTR) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.ImportCookieFileA(szFilename)
+    Win32cr::LibCBridge.call C.ImportCookieFileA(szFilename), "wininet.dll", "#108"
     {% end %}
   end
 
   def importCookieFileW(szFilename : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.ImportCookieFileW(szFilename)
+    Win32cr::LibCBridge.call C.ImportCookieFileW(szFilename), "wininet.dll", "#110"
     {% end %}
   end
 
   def exportCookieFileA(szFilename : Win32cr::Foundation::PSTR, fAppend : Win32cr::Foundation::BOOL) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.ExportCookieFileA(szFilename, fAppend)
+    Win32cr::LibCBridge.call C.ExportCookieFileA(szFilename, fAppend), "wininet.dll", "#109"
     {% end %}
   end
 
   def exportCookieFileW(szFilename : Win32cr::Foundation::PWSTR, fAppend : Win32cr::Foundation::BOOL) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.ExportCookieFileW(szFilename, fAppend)
+    Win32cr::LibCBridge.call C.ExportCookieFileW(szFilename, fAppend), "wininet.dll", "#111"
     {% end %}
   end
 
   def isDomainLegalCookieDomainA(pchDomain : Win32cr::Foundation::PSTR, pchFullDomain : Win32cr::Foundation::PSTR) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.IsDomainLegalCookieDomainA(pchDomain, pchFullDomain)
+    Win32cr::LibCBridge.call C.IsDomainLegalCookieDomainA(pchDomain, pchFullDomain), "wininet.dll", "#116"
     {% end %}
   end
 
   def isDomainLegalCookieDomainW(pchDomain : Win32cr::Foundation::PWSTR, pchFullDomain : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.IsDomainLegalCookieDomainW(pchDomain, pchFullDomain)
+    Win32cr::LibCBridge.call C.IsDomainLegalCookieDomainW(pchDomain, pchFullDomain), "wininet.dll", "#117"
     {% end %}
   end
 
   def httpWebSocketCompleteUpgrade(hRequest : Void*, dwContext : LibC::UIntPtrT) : Void*
     {% if !flag?(:docs) %}
-    C.HttpWebSocketCompleteUpgrade(hRequest, dwContext)
+    Win32cr::LibCBridge.call C.HttpWebSocketCompleteUpgrade(hRequest, dwContext), "wininet.dll"
     {% end %}
   end
 
   def httpWebSocketSend(hWebSocket : Void*, buffer_type : Win32cr::Networking::WinInet::HTTP_WEB_SOCKET_BUFFER_TYPE, pvBuffer : Void*, dwBufferLength : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.HttpWebSocketSend(hWebSocket, buffer_type, pvBuffer, dwBufferLength)
+    Win32cr::LibCBridge.call C.HttpWebSocketSend(hWebSocket, buffer_type, pvBuffer, dwBufferLength), "wininet.dll"
     {% end %}
   end
 
   def httpWebSocketReceive(hWebSocket : Void*, pvBuffer : Void*, dwBufferLength : UInt32, pdwBytesRead : UInt32*, pBufferType : Win32cr::Networking::WinInet::HTTP_WEB_SOCKET_BUFFER_TYPE*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.HttpWebSocketReceive(hWebSocket, pvBuffer, dwBufferLength, pdwBytesRead, pBufferType)
+    Win32cr::LibCBridge.call C.HttpWebSocketReceive(hWebSocket, pvBuffer, dwBufferLength, pdwBytesRead, pBufferType), "wininet.dll"
     {% end %}
   end
 
   def httpWebSocketClose(hWebSocket : Void*, usStatus : UInt16, pvReason : Void*, dwReasonLength : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.HttpWebSocketClose(hWebSocket, usStatus, pvReason, dwReasonLength)
+    Win32cr::LibCBridge.call C.HttpWebSocketClose(hWebSocket, usStatus, pvReason, dwReasonLength), "wininet.dll"
     {% end %}
   end
 
   def httpWebSocketShutdown(hWebSocket : Void*, usStatus : UInt16, pvReason : Void*, dwReasonLength : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.HttpWebSocketShutdown(hWebSocket, usStatus, pvReason, dwReasonLength)
+    Win32cr::LibCBridge.call C.HttpWebSocketShutdown(hWebSocket, usStatus, pvReason, dwReasonLength), "wininet.dll"
     {% end %}
   end
 
   def httpWebSocketQueryCloseStatus(hWebSocket : Void*, pusStatus : UInt16*, pvReason : Void*, dwReasonLength : UInt32, pdwReasonLengthConsumed : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.HttpWebSocketQueryCloseStatus(hWebSocket, pusStatus, pvReason, dwReasonLength, pdwReasonLengthConsumed)
+    Win32cr::LibCBridge.call C.HttpWebSocketQueryCloseStatus(hWebSocket, pusStatus, pvReason, dwReasonLength, pdwReasonLengthConsumed), "wininet.dll"
     {% end %}
   end
 
   def internetConvertUrlFromWireToWideChar(pcszUrl : Win32cr::Foundation::PSTR, cchUrl : UInt32, pcwszBaseUrl : Win32cr::Foundation::PWSTR, dwCodePageHost : UInt32, dwCodePagePath : UInt32, fEncodePathExtra : Win32cr::Foundation::BOOL, dwCodePageExtra : UInt32, ppwszConvertedUrl : Win32cr::Foundation::PWSTR*) : UInt32
     {% if !flag?(:docs) %}
-    C.InternetConvertUrlFromWireToWideChar(pcszUrl, cchUrl, pcwszBaseUrl, dwCodePageHost, dwCodePagePath, fEncodePathExtra, dwCodePageExtra, ppwszConvertedUrl)
+    Win32cr::LibCBridge.call C.InternetConvertUrlFromWireToWideChar(pcszUrl, cchUrl, pcwszBaseUrl, dwCodePageHost, dwCodePagePath, fEncodePathExtra, dwCodePageExtra, ppwszConvertedUrl), "wininet.dll"
     {% end %}
   end
 

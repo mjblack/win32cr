@@ -9517,949 +9517,949 @@ module Win32cr::Networking::ActiveDirectory
 
   def aDsGetObject(lpszPathName : Win32cr::Foundation::PWSTR, riid : LibC::GUID*, ppObject : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.ADsGetObject(lpszPathName, riid, ppObject)
+    Win32cr::LibCBridge.call C.ADsGetObject(lpszPathName, riid, ppObject), "activeds.dll"
     {% end %}
   end
 
   def aDsBuildEnumerator(pADsContainer : Void*, ppEnumVariant : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.ADsBuildEnumerator(pADsContainer, ppEnumVariant)
+    Win32cr::LibCBridge.call C.ADsBuildEnumerator(pADsContainer, ppEnumVariant), "activeds.dll"
     {% end %}
   end
 
   def aDsFreeEnumerator(pEnumVariant : Void*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.ADsFreeEnumerator(pEnumVariant)
+    Win32cr::LibCBridge.call C.ADsFreeEnumerator(pEnumVariant), "activeds.dll"
     {% end %}
   end
 
   def aDsEnumerateNext(pEnumVariant : Void*, cElements : UInt32, pvar : Win32cr::System::Variant::VARIANT*, pcElementsFetched : UInt32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.ADsEnumerateNext(pEnumVariant, cElements, pvar, pcElementsFetched)
+    Win32cr::LibCBridge.call C.ADsEnumerateNext(pEnumVariant, cElements, pvar, pcElementsFetched), "activeds.dll"
     {% end %}
   end
 
   def aDsBuildVarArrayStr(lppPathNames : Win32cr::Foundation::PWSTR*, dwPathNames : UInt32, pVar : Win32cr::System::Variant::VARIANT*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.ADsBuildVarArrayStr(lppPathNames, dwPathNames, pVar)
+    Win32cr::LibCBridge.call C.ADsBuildVarArrayStr(lppPathNames, dwPathNames, pVar), "activeds.dll"
     {% end %}
   end
 
   def aDsBuildVarArrayInt(lpdwObjectTypes : UInt32*, dwObjectTypes : UInt32, pVar : Win32cr::System::Variant::VARIANT*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.ADsBuildVarArrayInt(lpdwObjectTypes, dwObjectTypes, pVar)
+    Win32cr::LibCBridge.call C.ADsBuildVarArrayInt(lpdwObjectTypes, dwObjectTypes, pVar), "activeds.dll"
     {% end %}
   end
 
   def aDsOpenObject(lpszPathName : Win32cr::Foundation::PWSTR, lpszUserName : Win32cr::Foundation::PWSTR, lpszPassword : Win32cr::Foundation::PWSTR, dwReserved : Win32cr::Networking::ActiveDirectory::ADS_AUTHENTICATION_ENUM, riid : LibC::GUID*, ppObject : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.ADsOpenObject(lpszPathName, lpszUserName, lpszPassword, dwReserved, riid, ppObject)
+    Win32cr::LibCBridge.call C.ADsOpenObject(lpszPathName, lpszUserName, lpszPassword, dwReserved, riid, ppObject), "activeds.dll"
     {% end %}
   end
 
   def aDsGetLastError(lpError : UInt32*, lpErrorBuf : Win32cr::Foundation::PWSTR, dwErrorBufLen : UInt32, lpNameBuf : Win32cr::Foundation::PWSTR, dwNameBufLen : UInt32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.ADsGetLastError(lpError, lpErrorBuf, dwErrorBufLen, lpNameBuf, dwNameBufLen)
+    Win32cr::LibCBridge.call C.ADsGetLastError(lpError, lpErrorBuf, dwErrorBufLen, lpNameBuf, dwNameBufLen), "activeds.dll"
     {% end %}
   end
 
   def aDsSetLastError(dwErr : UInt32, pszError : Win32cr::Foundation::PWSTR, pszProvider : Win32cr::Foundation::PWSTR) : Void
     {% if !flag?(:docs) %}
-    C.ADsSetLastError(dwErr, pszError, pszProvider)
+    Win32cr::LibCBridge.call C.ADsSetLastError(dwErr, pszError, pszProvider), "activeds.dll"
     {% end %}
   end
 
   def allocADsMem(cb : UInt32) : Void*
     {% if !flag?(:docs) %}
-    C.AllocADsMem(cb)
+    Win32cr::LibCBridge.call C.AllocADsMem(cb), "activeds.dll"
     {% end %}
   end
 
   def freeADsMem(pMem : Void*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.FreeADsMem(pMem)
+    Win32cr::LibCBridge.call C.FreeADsMem(pMem), "activeds.dll"
     {% end %}
   end
 
   def reallocADsMem(pOldMem : Void*, cbOld : UInt32, cbNew : UInt32) : Void*
     {% if !flag?(:docs) %}
-    C.ReallocADsMem(pOldMem, cbOld, cbNew)
+    Win32cr::LibCBridge.call C.ReallocADsMem(pOldMem, cbOld, cbNew), "activeds.dll"
     {% end %}
   end
 
   def allocADsStr(pStr : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::PWSTR
     {% if !flag?(:docs) %}
-    C.AllocADsStr(pStr)
+    Win32cr::LibCBridge.call C.AllocADsStr(pStr), "activeds.dll"
     {% end %}
   end
 
   def freeADsStr(pStr : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.FreeADsStr(pStr)
+    Win32cr::LibCBridge.call C.FreeADsStr(pStr), "activeds.dll"
     {% end %}
   end
 
   def reallocADsStr(ppStr : Win32cr::Foundation::PWSTR*, pStr : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.ReallocADsStr(ppStr, pStr)
+    Win32cr::LibCBridge.call C.ReallocADsStr(ppStr, pStr), "activeds.dll"
     {% end %}
   end
 
   def aDsEncodeBinaryData(pbSrcData : UInt8*, dwSrcLen : UInt32, ppszDestData : Win32cr::Foundation::PWSTR*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.ADsEncodeBinaryData(pbSrcData, dwSrcLen, ppszDestData)
+    Win32cr::LibCBridge.call C.ADsEncodeBinaryData(pbSrcData, dwSrcLen, ppszDestData), "activeds.dll"
     {% end %}
   end
 
   def aDsDecodeBinaryData(szSrcData : Win32cr::Foundation::PWSTR, ppbDestData : UInt8**, pdwDestLen : UInt32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.ADsDecodeBinaryData(szSrcData, ppbDestData, pdwDestLen)
+    Win32cr::LibCBridge.call C.ADsDecodeBinaryData(szSrcData, ppbDestData, pdwDestLen), "activeds.dll"
     {% end %}
   end
 
   def propVariantToAdsType(pVariant : Win32cr::System::Variant::VARIANT*, dwNumVariant : UInt32, ppAdsValues : Win32cr::Networking::ActiveDirectory::ADSVALUE**, pdwNumValues : UInt32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.PropVariantToAdsType(pVariant, dwNumVariant, ppAdsValues, pdwNumValues)
+    Win32cr::LibCBridge.call C.PropVariantToAdsType(pVariant, dwNumVariant, ppAdsValues, pdwNumValues), "activeds.dll"
     {% end %}
   end
 
   def adsTypeToPropVariant(pAdsValues : Win32cr::Networking::ActiveDirectory::ADSVALUE*, dwNumValues : UInt32, pVariant : Win32cr::System::Variant::VARIANT*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.AdsTypeToPropVariant(pAdsValues, dwNumValues, pVariant)
+    Win32cr::LibCBridge.call C.AdsTypeToPropVariant(pAdsValues, dwNumValues, pVariant), "activeds.dll"
     {% end %}
   end
 
   def adsFreeAdsValues(pAdsValues : Win32cr::Networking::ActiveDirectory::ADSVALUE*, dwNumValues : UInt32) : Void
     {% if !flag?(:docs) %}
-    C.AdsFreeAdsValues(pAdsValues, dwNumValues)
+    Win32cr::LibCBridge.call C.AdsFreeAdsValues(pAdsValues, dwNumValues), "activeds.dll"
     {% end %}
   end
 
   def binarySDToSecurityDescriptor(pSecurityDescriptor : Win32cr::Security::PSECURITY_DESCRIPTOR, pVarsec : Win32cr::System::Variant::VARIANT*, pszServerName : Win32cr::Foundation::PWSTR, userName : Win32cr::Foundation::PWSTR, passWord : Win32cr::Foundation::PWSTR, dwFlags : UInt32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.BinarySDToSecurityDescriptor(pSecurityDescriptor, pVarsec, pszServerName, userName, passWord, dwFlags)
+    Win32cr::LibCBridge.call C.BinarySDToSecurityDescriptor(pSecurityDescriptor, pVarsec, pszServerName, userName, passWord, dwFlags), "activeds.dll"
     {% end %}
   end
 
   def securityDescriptorToBinarySD(vVarSecDes : Win32cr::System::Variant::VARIANT, ppSecurityDescriptor : Win32cr::Security::PSECURITY_DESCRIPTOR*, pdwSDLength : UInt32*, pszServerName : Win32cr::Foundation::PWSTR, userName : Win32cr::Foundation::PWSTR, passWord : Win32cr::Foundation::PWSTR, dwFlags : UInt32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.SecurityDescriptorToBinarySD(vVarSecDes, ppSecurityDescriptor, pdwSDLength, pszServerName, userName, passWord, dwFlags)
+    Win32cr::LibCBridge.call C.SecurityDescriptorToBinarySD(vVarSecDes, ppSecurityDescriptor, pdwSDLength, pszServerName, userName, passWord, dwFlags), "activeds.dll"
     {% end %}
   end
 
   def dsBrowseForContainerW(pInfo : Win32cr::Networking::ActiveDirectory::DSBROWSEINFOW*) : Int32
     {% if !flag?(:docs) %}
-    C.DsBrowseForContainerW(pInfo)
+    Win32cr::LibCBridge.call C.DsBrowseForContainerW(pInfo), "dsuiext.dll"
     {% end %}
   end
 
   def dsBrowseForContainerA(pInfo : Win32cr::Networking::ActiveDirectory::DSBROWSEINFOA*) : Int32
     {% if !flag?(:docs) %}
-    C.DsBrowseForContainerA(pInfo)
+    Win32cr::LibCBridge.call C.DsBrowseForContainerA(pInfo), "dsuiext.dll"
     {% end %}
   end
 
   def dsGetIcon(dwFlags : UInt32, pszObjectClass : Win32cr::Foundation::PWSTR, cxImage : Int32, cyImage : Int32) : Win32cr::UI::WindowsAndMessaging::HICON
     {% if !flag?(:docs) %}
-    C.DsGetIcon(dwFlags, pszObjectClass, cxImage, cyImage)
+    Win32cr::LibCBridge.call C.DsGetIcon(dwFlags, pszObjectClass, cxImage, cyImage), "dsuiext.dll"
     {% end %}
   end
 
   def dsGetFriendlyClassName(pszObjectClass : Win32cr::Foundation::PWSTR, pszBuffer : Win32cr::Foundation::PWSTR, cchBuffer : UInt32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.DsGetFriendlyClassName(pszObjectClass, pszBuffer, cchBuffer)
+    Win32cr::LibCBridge.call C.DsGetFriendlyClassName(pszObjectClass, pszBuffer, cchBuffer), "dsuiext.dll"
     {% end %}
   end
 
   def aDsPropCreateNotifyObj(pAppThdDataObj : Void*, pwzADsObjName : Win32cr::Foundation::PWSTR, phNotifyObj : Win32cr::Foundation::HWND*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.ADsPropCreateNotifyObj(pAppThdDataObj, pwzADsObjName, phNotifyObj)
+    Win32cr::LibCBridge.call C.ADsPropCreateNotifyObj(pAppThdDataObj, pwzADsObjName, phNotifyObj), "dsprop.dll"
     {% end %}
   end
 
   def aDsPropGetInitInfo(hNotifyObj : Win32cr::Foundation::HWND, pInitParams : Win32cr::Networking::ActiveDirectory::ADSPROPINITPARAMS*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.ADsPropGetInitInfo(hNotifyObj, pInitParams)
+    Win32cr::LibCBridge.call C.ADsPropGetInitInfo(hNotifyObj, pInitParams), "dsprop.dll"
     {% end %}
   end
 
   def aDsPropSetHwndWithTitle(hNotifyObj : Win32cr::Foundation::HWND, hPage : Win32cr::Foundation::HWND, ptzTitle : Int8*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.ADsPropSetHwndWithTitle(hNotifyObj, hPage, ptzTitle)
+    Win32cr::LibCBridge.call C.ADsPropSetHwndWithTitle(hNotifyObj, hPage, ptzTitle), "dsprop.dll"
     {% end %}
   end
 
   def aDsPropSetHwnd(hNotifyObj : Win32cr::Foundation::HWND, hPage : Win32cr::Foundation::HWND) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.ADsPropSetHwnd(hNotifyObj, hPage)
+    Win32cr::LibCBridge.call C.ADsPropSetHwnd(hNotifyObj, hPage), "dsprop.dll"
     {% end %}
   end
 
   def aDsPropCheckIfWritable(pwzAttr : Win32cr::Foundation::PWSTR, pWritableAttrs : Win32cr::Networking::ActiveDirectory::ADS_ATTR_INFO*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.ADsPropCheckIfWritable(pwzAttr, pWritableAttrs)
+    Win32cr::LibCBridge.call C.ADsPropCheckIfWritable(pwzAttr, pWritableAttrs), "dsprop.dll"
     {% end %}
   end
 
   def aDsPropSendErrorMessage(hNotifyObj : Win32cr::Foundation::HWND, pError : Win32cr::Networking::ActiveDirectory::ADSPROPERROR*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.ADsPropSendErrorMessage(hNotifyObj, pError)
+    Win32cr::LibCBridge.call C.ADsPropSendErrorMessage(hNotifyObj, pError), "dsprop.dll"
     {% end %}
   end
 
   def aDsPropShowErrorDialog(hNotifyObj : Win32cr::Foundation::HWND, hPage : Win32cr::Foundation::HWND) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.ADsPropShowErrorDialog(hNotifyObj, hPage)
+    Win32cr::LibCBridge.call C.ADsPropShowErrorDialog(hNotifyObj, hPage), "dsprop.dll"
     {% end %}
   end
 
   def dsMakeSpnW(service_class : Win32cr::Foundation::PWSTR, service_name : Win32cr::Foundation::PWSTR, instance_name : Win32cr::Foundation::PWSTR, instance_port : UInt16, referrer : Win32cr::Foundation::PWSTR, pcSpnLength : UInt32*, pszSpn : Win32cr::Foundation::PWSTR) : UInt32
     {% if !flag?(:docs) %}
-    C.DsMakeSpnW(service_class, service_name, instance_name, instance_port, referrer, pcSpnLength, pszSpn)
+    Win32cr::LibCBridge.call C.DsMakeSpnW(service_class, service_name, instance_name, instance_port, referrer, pcSpnLength, pszSpn), "dsparse.dll"
     {% end %}
   end
 
   def dsMakeSpnA(service_class : Win32cr::Foundation::PSTR, service_name : Win32cr::Foundation::PSTR, instance_name : Win32cr::Foundation::PSTR, instance_port : UInt16, referrer : Win32cr::Foundation::PSTR, pcSpnLength : UInt32*, pszSpn : Win32cr::Foundation::PSTR) : UInt32
     {% if !flag?(:docs) %}
-    C.DsMakeSpnA(service_class, service_name, instance_name, instance_port, referrer, pcSpnLength, pszSpn)
+    Win32cr::LibCBridge.call C.DsMakeSpnA(service_class, service_name, instance_name, instance_port, referrer, pcSpnLength, pszSpn), "dsparse.dll"
     {% end %}
   end
 
   def dsCrackSpnA(pszSpn : Win32cr::Foundation::PSTR, pcServiceClass : UInt32*, service_class : Win32cr::Foundation::PSTR, pcServiceName : UInt32*, service_name : Win32cr::Foundation::PSTR, pcInstanceName : UInt32*, instance_name : Win32cr::Foundation::PSTR, pInstancePort : UInt16*) : UInt32
     {% if !flag?(:docs) %}
-    C.DsCrackSpnA(pszSpn, pcServiceClass, service_class, pcServiceName, service_name, pcInstanceName, instance_name, pInstancePort)
+    Win32cr::LibCBridge.call C.DsCrackSpnA(pszSpn, pcServiceClass, service_class, pcServiceName, service_name, pcInstanceName, instance_name, pInstancePort), "dsparse.dll"
     {% end %}
   end
 
   def dsCrackSpnW(pszSpn : Win32cr::Foundation::PWSTR, pcServiceClass : UInt32*, service_class : Win32cr::Foundation::PWSTR, pcServiceName : UInt32*, service_name : Win32cr::Foundation::PWSTR, pcInstanceName : UInt32*, instance_name : Win32cr::Foundation::PWSTR, pInstancePort : UInt16*) : UInt32
     {% if !flag?(:docs) %}
-    C.DsCrackSpnW(pszSpn, pcServiceClass, service_class, pcServiceName, service_name, pcInstanceName, instance_name, pInstancePort)
+    Win32cr::LibCBridge.call C.DsCrackSpnW(pszSpn, pcServiceClass, service_class, pcServiceName, service_name, pcInstanceName, instance_name, pInstancePort), "dsparse.dll"
     {% end %}
   end
 
   def dsQuoteRdnValueW(cUnquotedRdnValueLength : UInt32, psUnquotedRdnValue : Win32cr::Foundation::PWSTR, pcQuotedRdnValueLength : UInt32*, psQuotedRdnValue : Win32cr::Foundation::PWSTR) : UInt32
     {% if !flag?(:docs) %}
-    C.DsQuoteRdnValueW(cUnquotedRdnValueLength, psUnquotedRdnValue, pcQuotedRdnValueLength, psQuotedRdnValue)
+    Win32cr::LibCBridge.call C.DsQuoteRdnValueW(cUnquotedRdnValueLength, psUnquotedRdnValue, pcQuotedRdnValueLength, psQuotedRdnValue), "dsparse.dll"
     {% end %}
   end
 
   def dsQuoteRdnValueA(cUnquotedRdnValueLength : UInt32, psUnquotedRdnValue : Win32cr::Foundation::PSTR, pcQuotedRdnValueLength : UInt32*, psQuotedRdnValue : Win32cr::Foundation::PSTR) : UInt32
     {% if !flag?(:docs) %}
-    C.DsQuoteRdnValueA(cUnquotedRdnValueLength, psUnquotedRdnValue, pcQuotedRdnValueLength, psQuotedRdnValue)
+    Win32cr::LibCBridge.call C.DsQuoteRdnValueA(cUnquotedRdnValueLength, psUnquotedRdnValue, pcQuotedRdnValueLength, psQuotedRdnValue), "dsparse.dll"
     {% end %}
   end
 
   def dsUnquoteRdnValueW(cQuotedRdnValueLength : UInt32, psQuotedRdnValue : Win32cr::Foundation::PWSTR, pcUnquotedRdnValueLength : UInt32*, psUnquotedRdnValue : Win32cr::Foundation::PWSTR) : UInt32
     {% if !flag?(:docs) %}
-    C.DsUnquoteRdnValueW(cQuotedRdnValueLength, psQuotedRdnValue, pcUnquotedRdnValueLength, psUnquotedRdnValue)
+    Win32cr::LibCBridge.call C.DsUnquoteRdnValueW(cQuotedRdnValueLength, psQuotedRdnValue, pcUnquotedRdnValueLength, psUnquotedRdnValue), "dsparse.dll"
     {% end %}
   end
 
   def dsUnquoteRdnValueA(cQuotedRdnValueLength : UInt32, psQuotedRdnValue : Win32cr::Foundation::PSTR, pcUnquotedRdnValueLength : UInt32*, psUnquotedRdnValue : Win32cr::Foundation::PSTR) : UInt32
     {% if !flag?(:docs) %}
-    C.DsUnquoteRdnValueA(cQuotedRdnValueLength, psQuotedRdnValue, pcUnquotedRdnValueLength, psUnquotedRdnValue)
+    Win32cr::LibCBridge.call C.DsUnquoteRdnValueA(cQuotedRdnValueLength, psQuotedRdnValue, pcUnquotedRdnValueLength, psUnquotedRdnValue), "dsparse.dll"
     {% end %}
   end
 
   def dsGetRdnW(ppDN : Win32cr::Foundation::PWSTR*, pcDN : UInt32*, ppKey : Win32cr::Foundation::PWSTR*, pcKey : UInt32*, ppVal : Win32cr::Foundation::PWSTR*, pcVal : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.DsGetRdnW(ppDN, pcDN, ppKey, pcKey, ppVal, pcVal)
+    Win32cr::LibCBridge.call C.DsGetRdnW(ppDN, pcDN, ppKey, pcKey, ppVal, pcVal), "dsparse.dll"
     {% end %}
   end
 
   def dsCrackUnquotedMangledRdnW(pszRDN : Win32cr::Foundation::PWSTR, cchRDN : UInt32, pGuid : LibC::GUID*, peDsMangleFor : Win32cr::Networking::ActiveDirectory::DS_MANGLE_FOR*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.DsCrackUnquotedMangledRdnW(pszRDN, cchRDN, pGuid, peDsMangleFor)
+    Win32cr::LibCBridge.call C.DsCrackUnquotedMangledRdnW(pszRDN, cchRDN, pGuid, peDsMangleFor), "dsparse.dll"
     {% end %}
   end
 
   def dsCrackUnquotedMangledRdnA(pszRDN : Win32cr::Foundation::PSTR, cchRDN : UInt32, pGuid : LibC::GUID*, peDsMangleFor : Win32cr::Networking::ActiveDirectory::DS_MANGLE_FOR*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.DsCrackUnquotedMangledRdnA(pszRDN, cchRDN, pGuid, peDsMangleFor)
+    Win32cr::LibCBridge.call C.DsCrackUnquotedMangledRdnA(pszRDN, cchRDN, pGuid, peDsMangleFor), "dsparse.dll"
     {% end %}
   end
 
   def dsIsMangledRdnValueW(pszRdn : Win32cr::Foundation::PWSTR, cRdn : UInt32, eDsMangleForDesired : Win32cr::Networking::ActiveDirectory::DS_MANGLE_FOR) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.DsIsMangledRdnValueW(pszRdn, cRdn, eDsMangleForDesired)
+    Win32cr::LibCBridge.call C.DsIsMangledRdnValueW(pszRdn, cRdn, eDsMangleForDesired), "dsparse.dll"
     {% end %}
   end
 
   def dsIsMangledRdnValueA(pszRdn : Win32cr::Foundation::PSTR, cRdn : UInt32, eDsMangleForDesired : Win32cr::Networking::ActiveDirectory::DS_MANGLE_FOR) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.DsIsMangledRdnValueA(pszRdn, cRdn, eDsMangleForDesired)
+    Win32cr::LibCBridge.call C.DsIsMangledRdnValueA(pszRdn, cRdn, eDsMangleForDesired), "dsparse.dll"
     {% end %}
   end
 
   def dsIsMangledDnA(pszDn : Win32cr::Foundation::PSTR, eDsMangleFor : Win32cr::Networking::ActiveDirectory::DS_MANGLE_FOR) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.DsIsMangledDnA(pszDn, eDsMangleFor)
+    Win32cr::LibCBridge.call C.DsIsMangledDnA(pszDn, eDsMangleFor), "dsparse.dll"
     {% end %}
   end
 
   def dsIsMangledDnW(pszDn : Win32cr::Foundation::PWSTR, eDsMangleFor : Win32cr::Networking::ActiveDirectory::DS_MANGLE_FOR) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.DsIsMangledDnW(pszDn, eDsMangleFor)
+    Win32cr::LibCBridge.call C.DsIsMangledDnW(pszDn, eDsMangleFor), "dsparse.dll"
     {% end %}
   end
 
   def dsCrackSpn2A(pszSpn : Win32cr::Foundation::PSTR, cSpn : UInt32, pcServiceClass : UInt32*, service_class : Win32cr::Foundation::PSTR, pcServiceName : UInt32*, service_name : Win32cr::Foundation::PSTR, pcInstanceName : UInt32*, instance_name : Win32cr::Foundation::PSTR, pInstancePort : UInt16*) : UInt32
     {% if !flag?(:docs) %}
-    C.DsCrackSpn2A(pszSpn, cSpn, pcServiceClass, service_class, pcServiceName, service_name, pcInstanceName, instance_name, pInstancePort)
+    Win32cr::LibCBridge.call C.DsCrackSpn2A(pszSpn, cSpn, pcServiceClass, service_class, pcServiceName, service_name, pcInstanceName, instance_name, pInstancePort), "dsparse.dll"
     {% end %}
   end
 
   def dsCrackSpn2W(pszSpn : Win32cr::Foundation::PWSTR, cSpn : UInt32, pcServiceClass : UInt32*, service_class : Win32cr::Foundation::PWSTR, pcServiceName : UInt32*, service_name : Win32cr::Foundation::PWSTR, pcInstanceName : UInt32*, instance_name : Win32cr::Foundation::PWSTR, pInstancePort : UInt16*) : UInt32
     {% if !flag?(:docs) %}
-    C.DsCrackSpn2W(pszSpn, cSpn, pcServiceClass, service_class, pcServiceName, service_name, pcInstanceName, instance_name, pInstancePort)
+    Win32cr::LibCBridge.call C.DsCrackSpn2W(pszSpn, cSpn, pcServiceClass, service_class, pcServiceName, service_name, pcInstanceName, instance_name, pInstancePort), "dsparse.dll"
     {% end %}
   end
 
   def dsCrackSpn3W(pszSpn : Win32cr::Foundation::PWSTR, cSpn : UInt32, pcHostName : UInt32*, host_name : Win32cr::Foundation::PWSTR, pcInstanceName : UInt32*, instance_name : Win32cr::Foundation::PWSTR, pPortNumber : UInt16*, pcDomainName : UInt32*, domain_name : Win32cr::Foundation::PWSTR, pcRealmName : UInt32*, realm_name : Win32cr::Foundation::PWSTR) : UInt32
     {% if !flag?(:docs) %}
-    C.DsCrackSpn3W(pszSpn, cSpn, pcHostName, host_name, pcInstanceName, instance_name, pPortNumber, pcDomainName, domain_name, pcRealmName, realm_name)
+    Win32cr::LibCBridge.call C.DsCrackSpn3W(pszSpn, cSpn, pcHostName, host_name, pcInstanceName, instance_name, pPortNumber, pcDomainName, domain_name, pcRealmName, realm_name), "dsparse.dll"
     {% end %}
   end
 
   def dsCrackSpn4W(pszSpn : Win32cr::Foundation::PWSTR, cSpn : UInt32, pcHostName : UInt32*, host_name : Win32cr::Foundation::PWSTR, pcInstanceName : UInt32*, instance_name : Win32cr::Foundation::PWSTR, pcPortName : UInt32*, port_name : Win32cr::Foundation::PWSTR, pcDomainName : UInt32*, domain_name : Win32cr::Foundation::PWSTR, pcRealmName : UInt32*, realm_name : Win32cr::Foundation::PWSTR) : UInt32
     {% if !flag?(:docs) %}
-    C.DsCrackSpn4W(pszSpn, cSpn, pcHostName, host_name, pcInstanceName, instance_name, pcPortName, port_name, pcDomainName, domain_name, pcRealmName, realm_name)
+    Win32cr::LibCBridge.call C.DsCrackSpn4W(pszSpn, cSpn, pcHostName, host_name, pcInstanceName, instance_name, pcPortName, port_name, pcDomainName, domain_name, pcRealmName, realm_name), "dsparse.dll"
     {% end %}
   end
 
   def dsBindW(domain_controller_name : Win32cr::Foundation::PWSTR, dns_domain_name : Win32cr::Foundation::PWSTR, phDS : Win32cr::Foundation::HANDLE*) : UInt32
     {% if !flag?(:docs) %}
-    C.DsBindW(domain_controller_name, dns_domain_name, phDS)
+    Win32cr::LibCBridge.call C.DsBindW(domain_controller_name, dns_domain_name, phDS), "ntdsapi.dll"
     {% end %}
   end
 
   def dsBindA(domain_controller_name : Win32cr::Foundation::PSTR, dns_domain_name : Win32cr::Foundation::PSTR, phDS : Win32cr::Foundation::HANDLE*) : UInt32
     {% if !flag?(:docs) %}
-    C.DsBindA(domain_controller_name, dns_domain_name, phDS)
+    Win32cr::LibCBridge.call C.DsBindA(domain_controller_name, dns_domain_name, phDS), "ntdsapi.dll"
     {% end %}
   end
 
   def dsBindWithCredW(domain_controller_name : Win32cr::Foundation::PWSTR, dns_domain_name : Win32cr::Foundation::PWSTR, auth_identity : Void*, phDS : Win32cr::Foundation::HANDLE*) : UInt32
     {% if !flag?(:docs) %}
-    C.DsBindWithCredW(domain_controller_name, dns_domain_name, auth_identity, phDS)
+    Win32cr::LibCBridge.call C.DsBindWithCredW(domain_controller_name, dns_domain_name, auth_identity, phDS), "ntdsapi.dll"
     {% end %}
   end
 
   def dsBindWithCredA(domain_controller_name : Win32cr::Foundation::PSTR, dns_domain_name : Win32cr::Foundation::PSTR, auth_identity : Void*, phDS : Win32cr::Foundation::HANDLE*) : UInt32
     {% if !flag?(:docs) %}
-    C.DsBindWithCredA(domain_controller_name, dns_domain_name, auth_identity, phDS)
+    Win32cr::LibCBridge.call C.DsBindWithCredA(domain_controller_name, dns_domain_name, auth_identity, phDS), "ntdsapi.dll"
     {% end %}
   end
 
   def dsBindWithSpnW(domain_controller_name : Win32cr::Foundation::PWSTR, dns_domain_name : Win32cr::Foundation::PWSTR, auth_identity : Void*, service_principal_name : Win32cr::Foundation::PWSTR, phDS : Win32cr::Foundation::HANDLE*) : UInt32
     {% if !flag?(:docs) %}
-    C.DsBindWithSpnW(domain_controller_name, dns_domain_name, auth_identity, service_principal_name, phDS)
+    Win32cr::LibCBridge.call C.DsBindWithSpnW(domain_controller_name, dns_domain_name, auth_identity, service_principal_name, phDS), "ntdsapi.dll"
     {% end %}
   end
 
   def dsBindWithSpnA(domain_controller_name : Win32cr::Foundation::PSTR, dns_domain_name : Win32cr::Foundation::PSTR, auth_identity : Void*, service_principal_name : Win32cr::Foundation::PSTR, phDS : Win32cr::Foundation::HANDLE*) : UInt32
     {% if !flag?(:docs) %}
-    C.DsBindWithSpnA(domain_controller_name, dns_domain_name, auth_identity, service_principal_name, phDS)
+    Win32cr::LibCBridge.call C.DsBindWithSpnA(domain_controller_name, dns_domain_name, auth_identity, service_principal_name, phDS), "ntdsapi.dll"
     {% end %}
   end
 
   def dsBindWithSpnExW(domain_controller_name : Win32cr::Foundation::PWSTR, dns_domain_name : Win32cr::Foundation::PWSTR, auth_identity : Void*, service_principal_name : Win32cr::Foundation::PWSTR, bind_flags : UInt32, phDS : Win32cr::Foundation::HANDLE*) : UInt32
     {% if !flag?(:docs) %}
-    C.DsBindWithSpnExW(domain_controller_name, dns_domain_name, auth_identity, service_principal_name, bind_flags, phDS)
+    Win32cr::LibCBridge.call C.DsBindWithSpnExW(domain_controller_name, dns_domain_name, auth_identity, service_principal_name, bind_flags, phDS), "ntdsapi.dll"
     {% end %}
   end
 
   def dsBindWithSpnExA(domain_controller_name : Win32cr::Foundation::PSTR, dns_domain_name : Win32cr::Foundation::PSTR, auth_identity : Void*, service_principal_name : Win32cr::Foundation::PSTR, bind_flags : UInt32, phDS : Win32cr::Foundation::HANDLE*) : UInt32
     {% if !flag?(:docs) %}
-    C.DsBindWithSpnExA(domain_controller_name, dns_domain_name, auth_identity, service_principal_name, bind_flags, phDS)
+    Win32cr::LibCBridge.call C.DsBindWithSpnExA(domain_controller_name, dns_domain_name, auth_identity, service_principal_name, bind_flags, phDS), "ntdsapi.dll"
     {% end %}
   end
 
   def dsBindByInstanceW(server_name : Win32cr::Foundation::PWSTR, annotation__ : Win32cr::Foundation::PWSTR, instance_guid : LibC::GUID*, dns_domain_name : Win32cr::Foundation::PWSTR, auth_identity : Void*, service_principal_name : Win32cr::Foundation::PWSTR, bind_flags : UInt32, phDS : Win32cr::Foundation::HANDLE*) : UInt32
     {% if !flag?(:docs) %}
-    C.DsBindByInstanceW(server_name, annotation__, instance_guid, dns_domain_name, auth_identity, service_principal_name, bind_flags, phDS)
+    Win32cr::LibCBridge.call C.DsBindByInstanceW(server_name, annotation__, instance_guid, dns_domain_name, auth_identity, service_principal_name, bind_flags, phDS), "ntdsapi.dll"
     {% end %}
   end
 
   def dsBindByInstanceA(server_name : Win32cr::Foundation::PSTR, annotation__ : Win32cr::Foundation::PSTR, instance_guid : LibC::GUID*, dns_domain_name : Win32cr::Foundation::PSTR, auth_identity : Void*, service_principal_name : Win32cr::Foundation::PSTR, bind_flags : UInt32, phDS : Win32cr::Foundation::HANDLE*) : UInt32
     {% if !flag?(:docs) %}
-    C.DsBindByInstanceA(server_name, annotation__, instance_guid, dns_domain_name, auth_identity, service_principal_name, bind_flags, phDS)
+    Win32cr::LibCBridge.call C.DsBindByInstanceA(server_name, annotation__, instance_guid, dns_domain_name, auth_identity, service_principal_name, bind_flags, phDS), "ntdsapi.dll"
     {% end %}
   end
 
   def dsBindToISTGW(site_name : Win32cr::Foundation::PWSTR, phDS : Win32cr::Foundation::HANDLE*) : UInt32
     {% if !flag?(:docs) %}
-    C.DsBindToISTGW(site_name, phDS)
+    Win32cr::LibCBridge.call C.DsBindToISTGW(site_name, phDS), "ntdsapi.dll"
     {% end %}
   end
 
   def dsBindToISTGA(site_name : Win32cr::Foundation::PSTR, phDS : Win32cr::Foundation::HANDLE*) : UInt32
     {% if !flag?(:docs) %}
-    C.DsBindToISTGA(site_name, phDS)
+    Win32cr::LibCBridge.call C.DsBindToISTGA(site_name, phDS), "ntdsapi.dll"
     {% end %}
   end
 
   def dsBindingSetTimeout(hDS : Win32cr::Foundation::HANDLE, cTimeoutSecs : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.DsBindingSetTimeout(hDS, cTimeoutSecs)
+    Win32cr::LibCBridge.call C.DsBindingSetTimeout(hDS, cTimeoutSecs), "ntdsapi.dll"
     {% end %}
   end
 
   def dsUnBindW(phDS : Win32cr::Foundation::HANDLE*) : UInt32
     {% if !flag?(:docs) %}
-    C.DsUnBindW(phDS)
+    Win32cr::LibCBridge.call C.DsUnBindW(phDS), "ntdsapi.dll"
     {% end %}
   end
 
   def dsUnBindA(phDS : Win32cr::Foundation::HANDLE*) : UInt32
     {% if !flag?(:docs) %}
-    C.DsUnBindA(phDS)
+    Win32cr::LibCBridge.call C.DsUnBindA(phDS), "ntdsapi.dll"
     {% end %}
   end
 
   def dsMakePasswordCredentialsW(user : Win32cr::Foundation::PWSTR, domain : Win32cr::Foundation::PWSTR, password : Win32cr::Foundation::PWSTR, pAuthIdentity : Void**) : UInt32
     {% if !flag?(:docs) %}
-    C.DsMakePasswordCredentialsW(user, domain, password, pAuthIdentity)
+    Win32cr::LibCBridge.call C.DsMakePasswordCredentialsW(user, domain, password, pAuthIdentity), "ntdsapi.dll"
     {% end %}
   end
 
   def dsMakePasswordCredentialsA(user : Win32cr::Foundation::PSTR, domain : Win32cr::Foundation::PSTR, password : Win32cr::Foundation::PSTR, pAuthIdentity : Void**) : UInt32
     {% if !flag?(:docs) %}
-    C.DsMakePasswordCredentialsA(user, domain, password, pAuthIdentity)
+    Win32cr::LibCBridge.call C.DsMakePasswordCredentialsA(user, domain, password, pAuthIdentity), "ntdsapi.dll"
     {% end %}
   end
 
   def dsFreePasswordCredentials(auth_identity : Void*) : Void
     {% if !flag?(:docs) %}
-    C.DsFreePasswordCredentials(auth_identity)
+    Win32cr::LibCBridge.call C.DsFreePasswordCredentials(auth_identity), "ntdsapi.dll"
     {% end %}
   end
 
   def dsCrackNamesW(hDS : Win32cr::Foundation::HANDLE, flags : Win32cr::Networking::ActiveDirectory::DS_NAME_FLAGS, formatOffered : Win32cr::Networking::ActiveDirectory::DS_NAME_FORMAT, formatDesired : Win32cr::Networking::ActiveDirectory::DS_NAME_FORMAT, cNames : UInt32, rpNames : Win32cr::Foundation::PWSTR*, ppResult : Win32cr::Networking::ActiveDirectory::DS_NAME_RESULTW**) : UInt32
     {% if !flag?(:docs) %}
-    C.DsCrackNamesW(hDS, flags, formatOffered, formatDesired, cNames, rpNames, ppResult)
+    Win32cr::LibCBridge.call C.DsCrackNamesW(hDS, flags, formatOffered, formatDesired, cNames, rpNames, ppResult), "ntdsapi.dll"
     {% end %}
   end
 
   def dsCrackNamesA(hDS : Win32cr::Foundation::HANDLE, flags : Win32cr::Networking::ActiveDirectory::DS_NAME_FLAGS, formatOffered : Win32cr::Networking::ActiveDirectory::DS_NAME_FORMAT, formatDesired : Win32cr::Networking::ActiveDirectory::DS_NAME_FORMAT, cNames : UInt32, rpNames : Win32cr::Foundation::PSTR*, ppResult : Win32cr::Networking::ActiveDirectory::DS_NAME_RESULTA**) : UInt32
     {% if !flag?(:docs) %}
-    C.DsCrackNamesA(hDS, flags, formatOffered, formatDesired, cNames, rpNames, ppResult)
+    Win32cr::LibCBridge.call C.DsCrackNamesA(hDS, flags, formatOffered, formatDesired, cNames, rpNames, ppResult), "ntdsapi.dll"
     {% end %}
   end
 
   def dsFreeNameResultW(pResult : Win32cr::Networking::ActiveDirectory::DS_NAME_RESULTW*) : Void
     {% if !flag?(:docs) %}
-    C.DsFreeNameResultW(pResult)
+    Win32cr::LibCBridge.call C.DsFreeNameResultW(pResult), "ntdsapi.dll"
     {% end %}
   end
 
   def dsFreeNameResultA(pResult : Win32cr::Networking::ActiveDirectory::DS_NAME_RESULTA*) : Void
     {% if !flag?(:docs) %}
-    C.DsFreeNameResultA(pResult)
+    Win32cr::LibCBridge.call C.DsFreeNameResultA(pResult), "ntdsapi.dll"
     {% end %}
   end
 
   def dsGetSpnA(service_type : Win32cr::Networking::ActiveDirectory::DS_SPN_NAME_TYPE, service_class : Win32cr::Foundation::PSTR, service_name : Win32cr::Foundation::PSTR, instance_port : UInt16, cInstanceNames : UInt16, pInstanceNames : Win32cr::Foundation::PSTR*, pInstancePorts : UInt16*, pcSpn : UInt32*, prpszSpn : Win32cr::Foundation::PSTR**) : UInt32
     {% if !flag?(:docs) %}
-    C.DsGetSpnA(service_type, service_class, service_name, instance_port, cInstanceNames, pInstanceNames, pInstancePorts, pcSpn, prpszSpn)
+    Win32cr::LibCBridge.call C.DsGetSpnA(service_type, service_class, service_name, instance_port, cInstanceNames, pInstanceNames, pInstancePorts, pcSpn, prpszSpn), "ntdsapi.dll"
     {% end %}
   end
 
   def dsGetSpnW(service_type : Win32cr::Networking::ActiveDirectory::DS_SPN_NAME_TYPE, service_class : Win32cr::Foundation::PWSTR, service_name : Win32cr::Foundation::PWSTR, instance_port : UInt16, cInstanceNames : UInt16, pInstanceNames : Win32cr::Foundation::PWSTR*, pInstancePorts : UInt16*, pcSpn : UInt32*, prpszSpn : Win32cr::Foundation::PWSTR**) : UInt32
     {% if !flag?(:docs) %}
-    C.DsGetSpnW(service_type, service_class, service_name, instance_port, cInstanceNames, pInstanceNames, pInstancePorts, pcSpn, prpszSpn)
+    Win32cr::LibCBridge.call C.DsGetSpnW(service_type, service_class, service_name, instance_port, cInstanceNames, pInstanceNames, pInstancePorts, pcSpn, prpszSpn), "ntdsapi.dll"
     {% end %}
   end
 
   def dsFreeSpnArrayA(cSpn : UInt32, rpszSpn : Win32cr::Foundation::PSTR*) : Void
     {% if !flag?(:docs) %}
-    C.DsFreeSpnArrayA(cSpn, rpszSpn)
+    Win32cr::LibCBridge.call C.DsFreeSpnArrayA(cSpn, rpszSpn), "ntdsapi.dll"
     {% end %}
   end
 
   def dsFreeSpnArrayW(cSpn : UInt32, rpszSpn : Win32cr::Foundation::PWSTR*) : Void
     {% if !flag?(:docs) %}
-    C.DsFreeSpnArrayW(cSpn, rpszSpn)
+    Win32cr::LibCBridge.call C.DsFreeSpnArrayW(cSpn, rpszSpn), "ntdsapi.dll"
     {% end %}
   end
 
   def dsWriteAccountSpnA(hDS : Win32cr::Foundation::HANDLE, operation : Win32cr::Networking::ActiveDirectory::DS_SPN_WRITE_OP, pszAccount : Win32cr::Foundation::PSTR, cSpn : UInt32, rpszSpn : Win32cr::Foundation::PSTR*) : UInt32
     {% if !flag?(:docs) %}
-    C.DsWriteAccountSpnA(hDS, operation, pszAccount, cSpn, rpszSpn)
+    Win32cr::LibCBridge.call C.DsWriteAccountSpnA(hDS, operation, pszAccount, cSpn, rpszSpn), "ntdsapi.dll"
     {% end %}
   end
 
   def dsWriteAccountSpnW(hDS : Win32cr::Foundation::HANDLE, operation : Win32cr::Networking::ActiveDirectory::DS_SPN_WRITE_OP, pszAccount : Win32cr::Foundation::PWSTR, cSpn : UInt32, rpszSpn : Win32cr::Foundation::PWSTR*) : UInt32
     {% if !flag?(:docs) %}
-    C.DsWriteAccountSpnW(hDS, operation, pszAccount, cSpn, rpszSpn)
+    Win32cr::LibCBridge.call C.DsWriteAccountSpnW(hDS, operation, pszAccount, cSpn, rpszSpn), "ntdsapi.dll"
     {% end %}
   end
 
   def dsClientMakeSpnForTargetServerW(service_class : Win32cr::Foundation::PWSTR, service_name : Win32cr::Foundation::PWSTR, pcSpnLength : UInt32*, pszSpn : Win32cr::Foundation::PWSTR) : UInt32
     {% if !flag?(:docs) %}
-    C.DsClientMakeSpnForTargetServerW(service_class, service_name, pcSpnLength, pszSpn)
+    Win32cr::LibCBridge.call C.DsClientMakeSpnForTargetServerW(service_class, service_name, pcSpnLength, pszSpn), "ntdsapi.dll"
     {% end %}
   end
 
   def dsClientMakeSpnForTargetServerA(service_class : Win32cr::Foundation::PSTR, service_name : Win32cr::Foundation::PSTR, pcSpnLength : UInt32*, pszSpn : Win32cr::Foundation::PSTR) : UInt32
     {% if !flag?(:docs) %}
-    C.DsClientMakeSpnForTargetServerA(service_class, service_name, pcSpnLength, pszSpn)
+    Win32cr::LibCBridge.call C.DsClientMakeSpnForTargetServerA(service_class, service_name, pcSpnLength, pszSpn), "ntdsapi.dll"
     {% end %}
   end
 
   def dsServerRegisterSpnA(operation : Win32cr::Networking::ActiveDirectory::DS_SPN_WRITE_OP, service_class : Win32cr::Foundation::PSTR, user_object_dn : Win32cr::Foundation::PSTR) : UInt32
     {% if !flag?(:docs) %}
-    C.DsServerRegisterSpnA(operation, service_class, user_object_dn)
+    Win32cr::LibCBridge.call C.DsServerRegisterSpnA(operation, service_class, user_object_dn), "ntdsapi.dll"
     {% end %}
   end
 
   def dsServerRegisterSpnW(operation : Win32cr::Networking::ActiveDirectory::DS_SPN_WRITE_OP, service_class : Win32cr::Foundation::PWSTR, user_object_dn : Win32cr::Foundation::PWSTR) : UInt32
     {% if !flag?(:docs) %}
-    C.DsServerRegisterSpnW(operation, service_class, user_object_dn)
+    Win32cr::LibCBridge.call C.DsServerRegisterSpnW(operation, service_class, user_object_dn), "ntdsapi.dll"
     {% end %}
   end
 
   def dsReplicaSyncA(hDS : Win32cr::Foundation::HANDLE, name_context : Win32cr::Foundation::PSTR, pUuidDsaSrc : LibC::GUID*, options : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.DsReplicaSyncA(hDS, name_context, pUuidDsaSrc, options)
+    Win32cr::LibCBridge.call C.DsReplicaSyncA(hDS, name_context, pUuidDsaSrc, options), "ntdsapi.dll"
     {% end %}
   end
 
   def dsReplicaSyncW(hDS : Win32cr::Foundation::HANDLE, name_context : Win32cr::Foundation::PWSTR, pUuidDsaSrc : LibC::GUID*, options : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.DsReplicaSyncW(hDS, name_context, pUuidDsaSrc, options)
+    Win32cr::LibCBridge.call C.DsReplicaSyncW(hDS, name_context, pUuidDsaSrc, options), "ntdsapi.dll"
     {% end %}
   end
 
   def dsReplicaAddA(hDS : Win32cr::Foundation::HANDLE, name_context : Win32cr::Foundation::PSTR, source_dsa_dn : Win32cr::Foundation::PSTR, transport_dn : Win32cr::Foundation::PSTR, source_dsa_address : Win32cr::Foundation::PSTR, pSchedule : Win32cr::Networking::ActiveDirectory::SCHEDULE*, options : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.DsReplicaAddA(hDS, name_context, source_dsa_dn, transport_dn, source_dsa_address, pSchedule, options)
+    Win32cr::LibCBridge.call C.DsReplicaAddA(hDS, name_context, source_dsa_dn, transport_dn, source_dsa_address, pSchedule, options), "ntdsapi.dll"
     {% end %}
   end
 
   def dsReplicaAddW(hDS : Win32cr::Foundation::HANDLE, name_context : Win32cr::Foundation::PWSTR, source_dsa_dn : Win32cr::Foundation::PWSTR, transport_dn : Win32cr::Foundation::PWSTR, source_dsa_address : Win32cr::Foundation::PWSTR, pSchedule : Win32cr::Networking::ActiveDirectory::SCHEDULE*, options : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.DsReplicaAddW(hDS, name_context, source_dsa_dn, transport_dn, source_dsa_address, pSchedule, options)
+    Win32cr::LibCBridge.call C.DsReplicaAddW(hDS, name_context, source_dsa_dn, transport_dn, source_dsa_address, pSchedule, options), "ntdsapi.dll"
     {% end %}
   end
 
   def dsReplicaDelA(hDS : Win32cr::Foundation::HANDLE, name_context : Win32cr::Foundation::PSTR, dsa_src : Win32cr::Foundation::PSTR, options : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.DsReplicaDelA(hDS, name_context, dsa_src, options)
+    Win32cr::LibCBridge.call C.DsReplicaDelA(hDS, name_context, dsa_src, options), "ntdsapi.dll"
     {% end %}
   end
 
   def dsReplicaDelW(hDS : Win32cr::Foundation::HANDLE, name_context : Win32cr::Foundation::PWSTR, dsa_src : Win32cr::Foundation::PWSTR, options : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.DsReplicaDelW(hDS, name_context, dsa_src, options)
+    Win32cr::LibCBridge.call C.DsReplicaDelW(hDS, name_context, dsa_src, options), "ntdsapi.dll"
     {% end %}
   end
 
   def dsReplicaModifyA(hDS : Win32cr::Foundation::HANDLE, name_context : Win32cr::Foundation::PSTR, pUuidSourceDsa : LibC::GUID*, transport_dn : Win32cr::Foundation::PSTR, source_dsa_address : Win32cr::Foundation::PSTR, pSchedule : Win32cr::Networking::ActiveDirectory::SCHEDULE*, replica_flags : UInt32, modify_fields : UInt32, options : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.DsReplicaModifyA(hDS, name_context, pUuidSourceDsa, transport_dn, source_dsa_address, pSchedule, replica_flags, modify_fields, options)
+    Win32cr::LibCBridge.call C.DsReplicaModifyA(hDS, name_context, pUuidSourceDsa, transport_dn, source_dsa_address, pSchedule, replica_flags, modify_fields, options), "ntdsapi.dll"
     {% end %}
   end
 
   def dsReplicaModifyW(hDS : Win32cr::Foundation::HANDLE, name_context : Win32cr::Foundation::PWSTR, pUuidSourceDsa : LibC::GUID*, transport_dn : Win32cr::Foundation::PWSTR, source_dsa_address : Win32cr::Foundation::PWSTR, pSchedule : Win32cr::Networking::ActiveDirectory::SCHEDULE*, replica_flags : UInt32, modify_fields : UInt32, options : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.DsReplicaModifyW(hDS, name_context, pUuidSourceDsa, transport_dn, source_dsa_address, pSchedule, replica_flags, modify_fields, options)
+    Win32cr::LibCBridge.call C.DsReplicaModifyW(hDS, name_context, pUuidSourceDsa, transport_dn, source_dsa_address, pSchedule, replica_flags, modify_fields, options), "ntdsapi.dll"
     {% end %}
   end
 
   def dsReplicaUpdateRefsA(hDS : Win32cr::Foundation::HANDLE, name_context : Win32cr::Foundation::PSTR, dsa_dest : Win32cr::Foundation::PSTR, pUuidDsaDest : LibC::GUID*, options : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.DsReplicaUpdateRefsA(hDS, name_context, dsa_dest, pUuidDsaDest, options)
+    Win32cr::LibCBridge.call C.DsReplicaUpdateRefsA(hDS, name_context, dsa_dest, pUuidDsaDest, options), "ntdsapi.dll"
     {% end %}
   end
 
   def dsReplicaUpdateRefsW(hDS : Win32cr::Foundation::HANDLE, name_context : Win32cr::Foundation::PWSTR, dsa_dest : Win32cr::Foundation::PWSTR, pUuidDsaDest : LibC::GUID*, options : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.DsReplicaUpdateRefsW(hDS, name_context, dsa_dest, pUuidDsaDest, options)
+    Win32cr::LibCBridge.call C.DsReplicaUpdateRefsW(hDS, name_context, dsa_dest, pUuidDsaDest, options), "ntdsapi.dll"
     {% end %}
   end
 
   def dsReplicaSyncAllA(hDS : Win32cr::Foundation::HANDLE, pszNameContext : Win32cr::Foundation::PSTR, ulFlags : UInt32, pFnCallBack : LibC::IntPtrT, pCallbackData : Void*, pErrors : Win32cr::Networking::ActiveDirectory::DS_REPSYNCALL_ERRINFOA***) : UInt32
     {% if !flag?(:docs) %}
-    C.DsReplicaSyncAllA(hDS, pszNameContext, ulFlags, pFnCallBack, pCallbackData, pErrors)
+    Win32cr::LibCBridge.call C.DsReplicaSyncAllA(hDS, pszNameContext, ulFlags, pFnCallBack, pCallbackData, pErrors), "ntdsapi.dll"
     {% end %}
   end
 
   def dsReplicaSyncAllW(hDS : Win32cr::Foundation::HANDLE, pszNameContext : Win32cr::Foundation::PWSTR, ulFlags : UInt32, pFnCallBack : LibC::IntPtrT, pCallbackData : Void*, pErrors : Win32cr::Networking::ActiveDirectory::DS_REPSYNCALL_ERRINFOW***) : UInt32
     {% if !flag?(:docs) %}
-    C.DsReplicaSyncAllW(hDS, pszNameContext, ulFlags, pFnCallBack, pCallbackData, pErrors)
+    Win32cr::LibCBridge.call C.DsReplicaSyncAllW(hDS, pszNameContext, ulFlags, pFnCallBack, pCallbackData, pErrors), "ntdsapi.dll"
     {% end %}
   end
 
   def dsRemoveDsServerW(hDs : Win32cr::Foundation::HANDLE, server_dn : Win32cr::Foundation::PWSTR, domain_dn : Win32cr::Foundation::PWSTR, fLastDcInDomain : Win32cr::Foundation::BOOL*, fCommit : Win32cr::Foundation::BOOL) : UInt32
     {% if !flag?(:docs) %}
-    C.DsRemoveDsServerW(hDs, server_dn, domain_dn, fLastDcInDomain, fCommit)
+    Win32cr::LibCBridge.call C.DsRemoveDsServerW(hDs, server_dn, domain_dn, fLastDcInDomain, fCommit), "ntdsapi.dll"
     {% end %}
   end
 
   def dsRemoveDsServerA(hDs : Win32cr::Foundation::HANDLE, server_dn : Win32cr::Foundation::PSTR, domain_dn : Win32cr::Foundation::PSTR, fLastDcInDomain : Win32cr::Foundation::BOOL*, fCommit : Win32cr::Foundation::BOOL) : UInt32
     {% if !flag?(:docs) %}
-    C.DsRemoveDsServerA(hDs, server_dn, domain_dn, fLastDcInDomain, fCommit)
+    Win32cr::LibCBridge.call C.DsRemoveDsServerA(hDs, server_dn, domain_dn, fLastDcInDomain, fCommit), "ntdsapi.dll"
     {% end %}
   end
 
   def dsRemoveDsDomainW(hDs : Win32cr::Foundation::HANDLE, domain_dn : Win32cr::Foundation::PWSTR) : UInt32
     {% if !flag?(:docs) %}
-    C.DsRemoveDsDomainW(hDs, domain_dn)
+    Win32cr::LibCBridge.call C.DsRemoveDsDomainW(hDs, domain_dn), "ntdsapi.dll"
     {% end %}
   end
 
   def dsRemoveDsDomainA(hDs : Win32cr::Foundation::HANDLE, domain_dn : Win32cr::Foundation::PSTR) : UInt32
     {% if !flag?(:docs) %}
-    C.DsRemoveDsDomainA(hDs, domain_dn)
+    Win32cr::LibCBridge.call C.DsRemoveDsDomainA(hDs, domain_dn), "ntdsapi.dll"
     {% end %}
   end
 
   def dsListSitesA(hDs : Win32cr::Foundation::HANDLE, ppSites : Win32cr::Networking::ActiveDirectory::DS_NAME_RESULTA**) : UInt32
     {% if !flag?(:docs) %}
-    C.DsListSitesA(hDs, ppSites)
+    Win32cr::LibCBridge.call C.DsListSitesA(hDs, ppSites), "ntdsapi.dll"
     {% end %}
   end
 
   def dsListSitesW(hDs : Win32cr::Foundation::HANDLE, ppSites : Win32cr::Networking::ActiveDirectory::DS_NAME_RESULTW**) : UInt32
     {% if !flag?(:docs) %}
-    C.DsListSitesW(hDs, ppSites)
+    Win32cr::LibCBridge.call C.DsListSitesW(hDs, ppSites), "ntdsapi.dll"
     {% end %}
   end
 
   def dsListServersInSiteA(hDs : Win32cr::Foundation::HANDLE, site : Win32cr::Foundation::PSTR, ppServers : Win32cr::Networking::ActiveDirectory::DS_NAME_RESULTA**) : UInt32
     {% if !flag?(:docs) %}
-    C.DsListServersInSiteA(hDs, site, ppServers)
+    Win32cr::LibCBridge.call C.DsListServersInSiteA(hDs, site, ppServers), "ntdsapi.dll"
     {% end %}
   end
 
   def dsListServersInSiteW(hDs : Win32cr::Foundation::HANDLE, site : Win32cr::Foundation::PWSTR, ppServers : Win32cr::Networking::ActiveDirectory::DS_NAME_RESULTW**) : UInt32
     {% if !flag?(:docs) %}
-    C.DsListServersInSiteW(hDs, site, ppServers)
+    Win32cr::LibCBridge.call C.DsListServersInSiteW(hDs, site, ppServers), "ntdsapi.dll"
     {% end %}
   end
 
   def dsListDomainsInSiteA(hDs : Win32cr::Foundation::HANDLE, site : Win32cr::Foundation::PSTR, ppDomains : Win32cr::Networking::ActiveDirectory::DS_NAME_RESULTA**) : UInt32
     {% if !flag?(:docs) %}
-    C.DsListDomainsInSiteA(hDs, site, ppDomains)
+    Win32cr::LibCBridge.call C.DsListDomainsInSiteA(hDs, site, ppDomains), "ntdsapi.dll"
     {% end %}
   end
 
   def dsListDomainsInSiteW(hDs : Win32cr::Foundation::HANDLE, site : Win32cr::Foundation::PWSTR, ppDomains : Win32cr::Networking::ActiveDirectory::DS_NAME_RESULTW**) : UInt32
     {% if !flag?(:docs) %}
-    C.DsListDomainsInSiteW(hDs, site, ppDomains)
+    Win32cr::LibCBridge.call C.DsListDomainsInSiteW(hDs, site, ppDomains), "ntdsapi.dll"
     {% end %}
   end
 
   def dsListServersForDomainInSiteA(hDs : Win32cr::Foundation::HANDLE, domain : Win32cr::Foundation::PSTR, site : Win32cr::Foundation::PSTR, ppServers : Win32cr::Networking::ActiveDirectory::DS_NAME_RESULTA**) : UInt32
     {% if !flag?(:docs) %}
-    C.DsListServersForDomainInSiteA(hDs, domain, site, ppServers)
+    Win32cr::LibCBridge.call C.DsListServersForDomainInSiteA(hDs, domain, site, ppServers), "ntdsapi.dll"
     {% end %}
   end
 
   def dsListServersForDomainInSiteW(hDs : Win32cr::Foundation::HANDLE, domain : Win32cr::Foundation::PWSTR, site : Win32cr::Foundation::PWSTR, ppServers : Win32cr::Networking::ActiveDirectory::DS_NAME_RESULTW**) : UInt32
     {% if !flag?(:docs) %}
-    C.DsListServersForDomainInSiteW(hDs, domain, site, ppServers)
+    Win32cr::LibCBridge.call C.DsListServersForDomainInSiteW(hDs, domain, site, ppServers), "ntdsapi.dll"
     {% end %}
   end
 
   def dsListInfoForServerA(hDs : Win32cr::Foundation::HANDLE, server : Win32cr::Foundation::PSTR, ppInfo : Win32cr::Networking::ActiveDirectory::DS_NAME_RESULTA**) : UInt32
     {% if !flag?(:docs) %}
-    C.DsListInfoForServerA(hDs, server, ppInfo)
+    Win32cr::LibCBridge.call C.DsListInfoForServerA(hDs, server, ppInfo), "ntdsapi.dll"
     {% end %}
   end
 
   def dsListInfoForServerW(hDs : Win32cr::Foundation::HANDLE, server : Win32cr::Foundation::PWSTR, ppInfo : Win32cr::Networking::ActiveDirectory::DS_NAME_RESULTW**) : UInt32
     {% if !flag?(:docs) %}
-    C.DsListInfoForServerW(hDs, server, ppInfo)
+    Win32cr::LibCBridge.call C.DsListInfoForServerW(hDs, server, ppInfo), "ntdsapi.dll"
     {% end %}
   end
 
   def dsListRolesA(hDs : Win32cr::Foundation::HANDLE, ppRoles : Win32cr::Networking::ActiveDirectory::DS_NAME_RESULTA**) : UInt32
     {% if !flag?(:docs) %}
-    C.DsListRolesA(hDs, ppRoles)
+    Win32cr::LibCBridge.call C.DsListRolesA(hDs, ppRoles), "ntdsapi.dll"
     {% end %}
   end
 
   def dsListRolesW(hDs : Win32cr::Foundation::HANDLE, ppRoles : Win32cr::Networking::ActiveDirectory::DS_NAME_RESULTW**) : UInt32
     {% if !flag?(:docs) %}
-    C.DsListRolesW(hDs, ppRoles)
+    Win32cr::LibCBridge.call C.DsListRolesW(hDs, ppRoles), "ntdsapi.dll"
     {% end %}
   end
 
   def dsQuerySitesByCostW(hDS : Win32cr::Foundation::HANDLE, pwszFromSite : Win32cr::Foundation::PWSTR, rgwszToSites : Win32cr::Foundation::PWSTR*, cToSites : UInt32, dwFlags : UInt32, prgSiteInfo : Win32cr::Networking::ActiveDirectory::DS_SITE_COST_INFO**) : UInt32
     {% if !flag?(:docs) %}
-    C.DsQuerySitesByCostW(hDS, pwszFromSite, rgwszToSites, cToSites, dwFlags, prgSiteInfo)
+    Win32cr::LibCBridge.call C.DsQuerySitesByCostW(hDS, pwszFromSite, rgwszToSites, cToSites, dwFlags, prgSiteInfo), "ntdsapi.dll"
     {% end %}
   end
 
   def dsQuerySitesByCostA(hDS : Win32cr::Foundation::HANDLE, pszFromSite : Win32cr::Foundation::PSTR, rgszToSites : Win32cr::Foundation::PSTR*, cToSites : UInt32, dwFlags : UInt32, prgSiteInfo : Win32cr::Networking::ActiveDirectory::DS_SITE_COST_INFO**) : UInt32
     {% if !flag?(:docs) %}
-    C.DsQuerySitesByCostA(hDS, pszFromSite, rgszToSites, cToSites, dwFlags, prgSiteInfo)
+    Win32cr::LibCBridge.call C.DsQuerySitesByCostA(hDS, pszFromSite, rgszToSites, cToSites, dwFlags, prgSiteInfo), "ntdsapi.dll"
     {% end %}
   end
 
   def dsQuerySitesFree(rgSiteInfo : Win32cr::Networking::ActiveDirectory::DS_SITE_COST_INFO*) : Void
     {% if !flag?(:docs) %}
-    C.DsQuerySitesFree(rgSiteInfo)
+    Win32cr::LibCBridge.call C.DsQuerySitesFree(rgSiteInfo), "ntdsapi.dll"
     {% end %}
   end
 
   def dsMapSchemaGuidsA(hDs : Win32cr::Foundation::HANDLE, cGuids : UInt32, rGuids : LibC::GUID*, ppGuidMap : Win32cr::Networking::ActiveDirectory::DS_SCHEMA_GUID_MAPA**) : UInt32
     {% if !flag?(:docs) %}
-    C.DsMapSchemaGuidsA(hDs, cGuids, rGuids, ppGuidMap)
+    Win32cr::LibCBridge.call C.DsMapSchemaGuidsA(hDs, cGuids, rGuids, ppGuidMap), "ntdsapi.dll"
     {% end %}
   end
 
   def dsFreeSchemaGuidMapA(pGuidMap : Win32cr::Networking::ActiveDirectory::DS_SCHEMA_GUID_MAPA*) : Void
     {% if !flag?(:docs) %}
-    C.DsFreeSchemaGuidMapA(pGuidMap)
+    Win32cr::LibCBridge.call C.DsFreeSchemaGuidMapA(pGuidMap), "ntdsapi.dll"
     {% end %}
   end
 
   def dsMapSchemaGuidsW(hDs : Win32cr::Foundation::HANDLE, cGuids : UInt32, rGuids : LibC::GUID*, ppGuidMap : Win32cr::Networking::ActiveDirectory::DS_SCHEMA_GUID_MAPW**) : UInt32
     {% if !flag?(:docs) %}
-    C.DsMapSchemaGuidsW(hDs, cGuids, rGuids, ppGuidMap)
+    Win32cr::LibCBridge.call C.DsMapSchemaGuidsW(hDs, cGuids, rGuids, ppGuidMap), "ntdsapi.dll"
     {% end %}
   end
 
   def dsFreeSchemaGuidMapW(pGuidMap : Win32cr::Networking::ActiveDirectory::DS_SCHEMA_GUID_MAPW*) : Void
     {% if !flag?(:docs) %}
-    C.DsFreeSchemaGuidMapW(pGuidMap)
+    Win32cr::LibCBridge.call C.DsFreeSchemaGuidMapW(pGuidMap), "ntdsapi.dll"
     {% end %}
   end
 
   def dsGetDomainControllerInfoA(hDs : Win32cr::Foundation::HANDLE, domain_name : Win32cr::Foundation::PSTR, info_level : UInt32, pcOut : UInt32*, ppInfo : Void**) : UInt32
     {% if !flag?(:docs) %}
-    C.DsGetDomainControllerInfoA(hDs, domain_name, info_level, pcOut, ppInfo)
+    Win32cr::LibCBridge.call C.DsGetDomainControllerInfoA(hDs, domain_name, info_level, pcOut, ppInfo), "ntdsapi.dll"
     {% end %}
   end
 
   def dsGetDomainControllerInfoW(hDs : Win32cr::Foundation::HANDLE, domain_name : Win32cr::Foundation::PWSTR, info_level : UInt32, pcOut : UInt32*, ppInfo : Void**) : UInt32
     {% if !flag?(:docs) %}
-    C.DsGetDomainControllerInfoW(hDs, domain_name, info_level, pcOut, ppInfo)
+    Win32cr::LibCBridge.call C.DsGetDomainControllerInfoW(hDs, domain_name, info_level, pcOut, ppInfo), "ntdsapi.dll"
     {% end %}
   end
 
   def dsFreeDomainControllerInfoA(info_level : UInt32, cInfo : UInt32, pInfo : Void*) : Void
     {% if !flag?(:docs) %}
-    C.DsFreeDomainControllerInfoA(info_level, cInfo, pInfo)
+    Win32cr::LibCBridge.call C.DsFreeDomainControllerInfoA(info_level, cInfo, pInfo), "ntdsapi.dll"
     {% end %}
   end
 
   def dsFreeDomainControllerInfoW(info_level : UInt32, cInfo : UInt32, pInfo : Void*) : Void
     {% if !flag?(:docs) %}
-    C.DsFreeDomainControllerInfoW(info_level, cInfo, pInfo)
+    Win32cr::LibCBridge.call C.DsFreeDomainControllerInfoW(info_level, cInfo, pInfo), "ntdsapi.dll"
     {% end %}
   end
 
   def dsReplicaConsistencyCheck(hDS : Win32cr::Foundation::HANDLE, task_id : Win32cr::Networking::ActiveDirectory::DS_KCC_TASKID, dwFlags : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.DsReplicaConsistencyCheck(hDS, task_id, dwFlags)
+    Win32cr::LibCBridge.call C.DsReplicaConsistencyCheck(hDS, task_id, dwFlags), "ntdsapi.dll"
     {% end %}
   end
 
   def dsReplicaVerifyObjectsW(hDS : Win32cr::Foundation::HANDLE, name_context : Win32cr::Foundation::PWSTR, pUuidDsaSrc : LibC::GUID*, ulOptions : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.DsReplicaVerifyObjectsW(hDS, name_context, pUuidDsaSrc, ulOptions)
+    Win32cr::LibCBridge.call C.DsReplicaVerifyObjectsW(hDS, name_context, pUuidDsaSrc, ulOptions), "ntdsapi.dll"
     {% end %}
   end
 
   def dsReplicaVerifyObjectsA(hDS : Win32cr::Foundation::HANDLE, name_context : Win32cr::Foundation::PSTR, pUuidDsaSrc : LibC::GUID*, ulOptions : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.DsReplicaVerifyObjectsA(hDS, name_context, pUuidDsaSrc, ulOptions)
+    Win32cr::LibCBridge.call C.DsReplicaVerifyObjectsA(hDS, name_context, pUuidDsaSrc, ulOptions), "ntdsapi.dll"
     {% end %}
   end
 
   def dsReplicaGetInfoW(hDS : Win32cr::Foundation::HANDLE, info_type : Win32cr::Networking::ActiveDirectory::DS_REPL_INFO_TYPE, pszObject : Win32cr::Foundation::PWSTR, puuidForSourceDsaObjGuid : LibC::GUID*, ppInfo : Void**) : UInt32
     {% if !flag?(:docs) %}
-    C.DsReplicaGetInfoW(hDS, info_type, pszObject, puuidForSourceDsaObjGuid, ppInfo)
+    Win32cr::LibCBridge.call C.DsReplicaGetInfoW(hDS, info_type, pszObject, puuidForSourceDsaObjGuid, ppInfo), "ntdsapi.dll"
     {% end %}
   end
 
   def dsReplicaGetInfo2W(hDS : Win32cr::Foundation::HANDLE, info_type : Win32cr::Networking::ActiveDirectory::DS_REPL_INFO_TYPE, pszObject : Win32cr::Foundation::PWSTR, puuidForSourceDsaObjGuid : LibC::GUID*, pszAttributeName : Win32cr::Foundation::PWSTR, pszValue : Win32cr::Foundation::PWSTR, dwFlags : UInt32, dwEnumerationContext : UInt32, ppInfo : Void**) : UInt32
     {% if !flag?(:docs) %}
-    C.DsReplicaGetInfo2W(hDS, info_type, pszObject, puuidForSourceDsaObjGuid, pszAttributeName, pszValue, dwFlags, dwEnumerationContext, ppInfo)
+    Win32cr::LibCBridge.call C.DsReplicaGetInfo2W(hDS, info_type, pszObject, puuidForSourceDsaObjGuid, pszAttributeName, pszValue, dwFlags, dwEnumerationContext, ppInfo), "ntdsapi.dll"
     {% end %}
   end
 
   def dsReplicaFreeInfo(info_type : Win32cr::Networking::ActiveDirectory::DS_REPL_INFO_TYPE, pInfo : Void*) : Void
     {% if !flag?(:docs) %}
-    C.DsReplicaFreeInfo(info_type, pInfo)
+    Win32cr::LibCBridge.call C.DsReplicaFreeInfo(info_type, pInfo), "ntdsapi.dll"
     {% end %}
   end
 
   def dsAddSidHistoryW(hDS : Win32cr::Foundation::HANDLE, flags : UInt32, src_domain : Win32cr::Foundation::PWSTR, src_principal : Win32cr::Foundation::PWSTR, src_domain_controller : Win32cr::Foundation::PWSTR, src_domain_creds : Void*, dst_domain : Win32cr::Foundation::PWSTR, dst_principal : Win32cr::Foundation::PWSTR) : UInt32
     {% if !flag?(:docs) %}
-    C.DsAddSidHistoryW(hDS, flags, src_domain, src_principal, src_domain_controller, src_domain_creds, dst_domain, dst_principal)
+    Win32cr::LibCBridge.call C.DsAddSidHistoryW(hDS, flags, src_domain, src_principal, src_domain_controller, src_domain_creds, dst_domain, dst_principal), "ntdsapi.dll"
     {% end %}
   end
 
   def dsAddSidHistoryA(hDS : Win32cr::Foundation::HANDLE, flags : UInt32, src_domain : Win32cr::Foundation::PSTR, src_principal : Win32cr::Foundation::PSTR, src_domain_controller : Win32cr::Foundation::PSTR, src_domain_creds : Void*, dst_domain : Win32cr::Foundation::PSTR, dst_principal : Win32cr::Foundation::PSTR) : UInt32
     {% if !flag?(:docs) %}
-    C.DsAddSidHistoryA(hDS, flags, src_domain, src_principal, src_domain_controller, src_domain_creds, dst_domain, dst_principal)
+    Win32cr::LibCBridge.call C.DsAddSidHistoryA(hDS, flags, src_domain, src_principal, src_domain_controller, src_domain_creds, dst_domain, dst_principal), "ntdsapi.dll"
     {% end %}
   end
 
   def dsInheritSecurityIdentityW(hDS : Win32cr::Foundation::HANDLE, flags : UInt32, src_principal : Win32cr::Foundation::PWSTR, dst_principal : Win32cr::Foundation::PWSTR) : UInt32
     {% if !flag?(:docs) %}
-    C.DsInheritSecurityIdentityW(hDS, flags, src_principal, dst_principal)
+    Win32cr::LibCBridge.call C.DsInheritSecurityIdentityW(hDS, flags, src_principal, dst_principal), "ntdsapi.dll"
     {% end %}
   end
 
   def dsInheritSecurityIdentityA(hDS : Win32cr::Foundation::HANDLE, flags : UInt32, src_principal : Win32cr::Foundation::PSTR, dst_principal : Win32cr::Foundation::PSTR) : UInt32
     {% if !flag?(:docs) %}
-    C.DsInheritSecurityIdentityA(hDS, flags, src_principal, dst_principal)
+    Win32cr::LibCBridge.call C.DsInheritSecurityIdentityA(hDS, flags, src_principal, dst_principal), "ntdsapi.dll"
     {% end %}
   end
 
   def dsRoleGetPrimaryDomainInformation(lpServer : Win32cr::Foundation::PWSTR, info_level : Win32cr::Networking::ActiveDirectory::DSROLE_PRIMARY_DOMAIN_INFO_LEVEL, buffer : UInt8**) : UInt32
     {% if !flag?(:docs) %}
-    C.DsRoleGetPrimaryDomainInformation(lpServer, info_level, buffer)
+    Win32cr::LibCBridge.call C.DsRoleGetPrimaryDomainInformation(lpServer, info_level, buffer), "netapi32.dll"
     {% end %}
   end
 
   def dsRoleFreeMemory(buffer : Void*) : Void
     {% if !flag?(:docs) %}
-    C.DsRoleFreeMemory(buffer)
+    Win32cr::LibCBridge.call C.DsRoleFreeMemory(buffer), "netapi32.dll"
     {% end %}
   end
 
   def dsGetDcNameA(computer_name : Win32cr::Foundation::PSTR, domain_name : Win32cr::Foundation::PSTR, domain_guid : LibC::GUID*, site_name : Win32cr::Foundation::PSTR, flags : UInt32, domain_controller_info : Win32cr::Networking::ActiveDirectory::DOMAIN_CONTROLLER_INFOA**) : UInt32
     {% if !flag?(:docs) %}
-    C.DsGetDcNameA(computer_name, domain_name, domain_guid, site_name, flags, domain_controller_info)
+    Win32cr::LibCBridge.call C.DsGetDcNameA(computer_name, domain_name, domain_guid, site_name, flags, domain_controller_info), "netapi32.dll"
     {% end %}
   end
 
   def dsGetDcNameW(computer_name : Win32cr::Foundation::PWSTR, domain_name : Win32cr::Foundation::PWSTR, domain_guid : LibC::GUID*, site_name : Win32cr::Foundation::PWSTR, flags : UInt32, domain_controller_info : Win32cr::Networking::ActiveDirectory::DOMAIN_CONTROLLER_INFOW**) : UInt32
     {% if !flag?(:docs) %}
-    C.DsGetDcNameW(computer_name, domain_name, domain_guid, site_name, flags, domain_controller_info)
+    Win32cr::LibCBridge.call C.DsGetDcNameW(computer_name, domain_name, domain_guid, site_name, flags, domain_controller_info), "netapi32.dll"
     {% end %}
   end
 
   def dsGetSiteNameA(computer_name : Win32cr::Foundation::PSTR, site_name : Win32cr::Foundation::PSTR*) : UInt32
     {% if !flag?(:docs) %}
-    C.DsGetSiteNameA(computer_name, site_name)
+    Win32cr::LibCBridge.call C.DsGetSiteNameA(computer_name, site_name), "netapi32.dll"
     {% end %}
   end
 
   def dsGetSiteNameW(computer_name : Win32cr::Foundation::PWSTR, site_name : Win32cr::Foundation::PWSTR*) : UInt32
     {% if !flag?(:docs) %}
-    C.DsGetSiteNameW(computer_name, site_name)
+    Win32cr::LibCBridge.call C.DsGetSiteNameW(computer_name, site_name), "netapi32.dll"
     {% end %}
   end
 
   def dsValidateSubnetNameW(subnet_name : Win32cr::Foundation::PWSTR) : UInt32
     {% if !flag?(:docs) %}
-    C.DsValidateSubnetNameW(subnet_name)
+    Win32cr::LibCBridge.call C.DsValidateSubnetNameW(subnet_name), "netapi32.dll"
     {% end %}
   end
 
   def dsValidateSubnetNameA(subnet_name : Win32cr::Foundation::PSTR) : UInt32
     {% if !flag?(:docs) %}
-    C.DsValidateSubnetNameA(subnet_name)
+    Win32cr::LibCBridge.call C.DsValidateSubnetNameA(subnet_name), "netapi32.dll"
     {% end %}
   end
 
   def dsAddressToSiteNamesW(computer_name : Win32cr::Foundation::PWSTR, entry_count : UInt32, socket_addresses : Win32cr::Networking::WinSock::SOCKET_ADDRESS*, site_names : Win32cr::Foundation::PWSTR**) : UInt32
     {% if !flag?(:docs) %}
-    C.DsAddressToSiteNamesW(computer_name, entry_count, socket_addresses, site_names)
+    Win32cr::LibCBridge.call C.DsAddressToSiteNamesW(computer_name, entry_count, socket_addresses, site_names), "netapi32.dll"
     {% end %}
   end
 
   def dsAddressToSiteNamesA(computer_name : Win32cr::Foundation::PSTR, entry_count : UInt32, socket_addresses : Win32cr::Networking::WinSock::SOCKET_ADDRESS*, site_names : Win32cr::Foundation::PSTR**) : UInt32
     {% if !flag?(:docs) %}
-    C.DsAddressToSiteNamesA(computer_name, entry_count, socket_addresses, site_names)
+    Win32cr::LibCBridge.call C.DsAddressToSiteNamesA(computer_name, entry_count, socket_addresses, site_names), "netapi32.dll"
     {% end %}
   end
 
   def dsAddressToSiteNamesExW(computer_name : Win32cr::Foundation::PWSTR, entry_count : UInt32, socket_addresses : Win32cr::Networking::WinSock::SOCKET_ADDRESS*, site_names : Win32cr::Foundation::PWSTR**, subnet_names : Win32cr::Foundation::PWSTR**) : UInt32
     {% if !flag?(:docs) %}
-    C.DsAddressToSiteNamesExW(computer_name, entry_count, socket_addresses, site_names, subnet_names)
+    Win32cr::LibCBridge.call C.DsAddressToSiteNamesExW(computer_name, entry_count, socket_addresses, site_names, subnet_names), "netapi32.dll"
     {% end %}
   end
 
   def dsAddressToSiteNamesExA(computer_name : Win32cr::Foundation::PSTR, entry_count : UInt32, socket_addresses : Win32cr::Networking::WinSock::SOCKET_ADDRESS*, site_names : Win32cr::Foundation::PSTR**, subnet_names : Win32cr::Foundation::PSTR**) : UInt32
     {% if !flag?(:docs) %}
-    C.DsAddressToSiteNamesExA(computer_name, entry_count, socket_addresses, site_names, subnet_names)
+    Win32cr::LibCBridge.call C.DsAddressToSiteNamesExA(computer_name, entry_count, socket_addresses, site_names, subnet_names), "netapi32.dll"
     {% end %}
   end
 
   def dsEnumerateDomainTrustsW(server_name : Win32cr::Foundation::PWSTR, flags : UInt32, domains : Win32cr::Networking::ActiveDirectory::DS_DOMAIN_TRUSTSW**, domain_count : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.DsEnumerateDomainTrustsW(server_name, flags, domains, domain_count)
+    Win32cr::LibCBridge.call C.DsEnumerateDomainTrustsW(server_name, flags, domains, domain_count), "netapi32.dll"
     {% end %}
   end
 
   def dsEnumerateDomainTrustsA(server_name : Win32cr::Foundation::PSTR, flags : UInt32, domains : Win32cr::Networking::ActiveDirectory::DS_DOMAIN_TRUSTSA**, domain_count : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.DsEnumerateDomainTrustsA(server_name, flags, domains, domain_count)
+    Win32cr::LibCBridge.call C.DsEnumerateDomainTrustsA(server_name, flags, domains, domain_count), "netapi32.dll"
     {% end %}
   end
 
   def dsGetForestTrustInformationW(server_name : Win32cr::Foundation::PWSTR, trusted_domain_name : Win32cr::Foundation::PWSTR, flags : UInt32, forest_trust_info : Win32cr::Security::Authentication::Identity::LSA_FOREST_TRUST_INFORMATION**) : UInt32
     {% if !flag?(:docs) %}
-    C.DsGetForestTrustInformationW(server_name, trusted_domain_name, flags, forest_trust_info)
+    Win32cr::LibCBridge.call C.DsGetForestTrustInformationW(server_name, trusted_domain_name, flags, forest_trust_info), "netapi32.dll"
     {% end %}
   end
 
   def dsMergeForestTrustInformationW(domain_name : Win32cr::Foundation::PWSTR, new_forest_trust_info : Win32cr::Security::Authentication::Identity::LSA_FOREST_TRUST_INFORMATION*, old_forest_trust_info : Win32cr::Security::Authentication::Identity::LSA_FOREST_TRUST_INFORMATION*, merged_forest_trust_info : Win32cr::Security::Authentication::Identity::LSA_FOREST_TRUST_INFORMATION**) : UInt32
     {% if !flag?(:docs) %}
-    C.DsMergeForestTrustInformationW(domain_name, new_forest_trust_info, old_forest_trust_info, merged_forest_trust_info)
+    Win32cr::LibCBridge.call C.DsMergeForestTrustInformationW(domain_name, new_forest_trust_info, old_forest_trust_info, merged_forest_trust_info), "netapi32.dll"
     {% end %}
   end
 
   def dsGetDcSiteCoverageW(server_name : Win32cr::Foundation::PWSTR, entry_count : UInt32*, site_names : Win32cr::Foundation::PWSTR**) : UInt32
     {% if !flag?(:docs) %}
-    C.DsGetDcSiteCoverageW(server_name, entry_count, site_names)
+    Win32cr::LibCBridge.call C.DsGetDcSiteCoverageW(server_name, entry_count, site_names), "netapi32.dll"
     {% end %}
   end
 
   def dsGetDcSiteCoverageA(server_name : Win32cr::Foundation::PSTR, entry_count : UInt32*, site_names : Win32cr::Foundation::PSTR**) : UInt32
     {% if !flag?(:docs) %}
-    C.DsGetDcSiteCoverageA(server_name, entry_count, site_names)
+    Win32cr::LibCBridge.call C.DsGetDcSiteCoverageA(server_name, entry_count, site_names), "netapi32.dll"
     {% end %}
   end
 
   def dsDeregisterDnsHostRecordsW(server_name : Win32cr::Foundation::PWSTR, dns_domain_name : Win32cr::Foundation::PWSTR, domain_guid : LibC::GUID*, dsa_guid : LibC::GUID*, dns_host_name : Win32cr::Foundation::PWSTR) : UInt32
     {% if !flag?(:docs) %}
-    C.DsDeregisterDnsHostRecordsW(server_name, dns_domain_name, domain_guid, dsa_guid, dns_host_name)
+    Win32cr::LibCBridge.call C.DsDeregisterDnsHostRecordsW(server_name, dns_domain_name, domain_guid, dsa_guid, dns_host_name), "netapi32.dll"
     {% end %}
   end
 
   def dsDeregisterDnsHostRecordsA(server_name : Win32cr::Foundation::PSTR, dns_domain_name : Win32cr::Foundation::PSTR, domain_guid : LibC::GUID*, dsa_guid : LibC::GUID*, dns_host_name : Win32cr::Foundation::PSTR) : UInt32
     {% if !flag?(:docs) %}
-    C.DsDeregisterDnsHostRecordsA(server_name, dns_domain_name, domain_guid, dsa_guid, dns_host_name)
+    Win32cr::LibCBridge.call C.DsDeregisterDnsHostRecordsA(server_name, dns_domain_name, domain_guid, dsa_guid, dns_host_name), "netapi32.dll"
     {% end %}
   end
 
   def dsGetDcOpenW(dns_name : Win32cr::Foundation::PWSTR, option_flags : UInt32, site_name : Win32cr::Foundation::PWSTR, domain_guid : LibC::GUID*, dns_forest_name : Win32cr::Foundation::PWSTR, dc_flags : UInt32, ret_get_dc_context : Win32cr::Foundation::HANDLE*) : UInt32
     {% if !flag?(:docs) %}
-    C.DsGetDcOpenW(dns_name, option_flags, site_name, domain_guid, dns_forest_name, dc_flags, ret_get_dc_context)
+    Win32cr::LibCBridge.call C.DsGetDcOpenW(dns_name, option_flags, site_name, domain_guid, dns_forest_name, dc_flags, ret_get_dc_context), "netapi32.dll"
     {% end %}
   end
 
   def dsGetDcOpenA(dns_name : Win32cr::Foundation::PSTR, option_flags : UInt32, site_name : Win32cr::Foundation::PSTR, domain_guid : LibC::GUID*, dns_forest_name : Win32cr::Foundation::PSTR, dc_flags : UInt32, ret_get_dc_context : Win32cr::Foundation::HANDLE*) : UInt32
     {% if !flag?(:docs) %}
-    C.DsGetDcOpenA(dns_name, option_flags, site_name, domain_guid, dns_forest_name, dc_flags, ret_get_dc_context)
+    Win32cr::LibCBridge.call C.DsGetDcOpenA(dns_name, option_flags, site_name, domain_guid, dns_forest_name, dc_flags, ret_get_dc_context), "netapi32.dll"
     {% end %}
   end
 
   def dsGetDcNextW(get_dc_context_handle : Win32cr::Foundation::HANDLE, sock_address_count : UInt32*, sock_addresses : Win32cr::Networking::WinSock::SOCKET_ADDRESS**, dns_host_name : Win32cr::Foundation::PWSTR*) : UInt32
     {% if !flag?(:docs) %}
-    C.DsGetDcNextW(get_dc_context_handle, sock_address_count, sock_addresses, dns_host_name)
+    Win32cr::LibCBridge.call C.DsGetDcNextW(get_dc_context_handle, sock_address_count, sock_addresses, dns_host_name), "netapi32.dll"
     {% end %}
   end
 
   def dsGetDcNextA(get_dc_context_handle : Win32cr::Foundation::HANDLE, sock_address_count : UInt32*, sock_addresses : Win32cr::Networking::WinSock::SOCKET_ADDRESS**, dns_host_name : Win32cr::Foundation::PSTR*) : UInt32
     {% if !flag?(:docs) %}
-    C.DsGetDcNextA(get_dc_context_handle, sock_address_count, sock_addresses, dns_host_name)
+    Win32cr::LibCBridge.call C.DsGetDcNextA(get_dc_context_handle, sock_address_count, sock_addresses, dns_host_name), "netapi32.dll"
     {% end %}
   end
 
   def dsGetDcCloseW(get_dc_context_handle : Win32cr::Foundation::HANDLE) : Void
     {% if !flag?(:docs) %}
-    C.DsGetDcCloseW(get_dc_context_handle)
+    Win32cr::LibCBridge.call C.DsGetDcCloseW(get_dc_context_handle), "netapi32.dll"
     {% end %}
   end
 

@@ -3,6 +3,7 @@ require "./../system/com.cr"
 require "./direct2_d/common.cr"
 require "./gdi.cr"
 require "./../globalization.cr"
+require "./../libc_bridge.cr"
 
 module Win32cr::Graphics::DirectWrite
   extend self
@@ -11021,7 +11022,7 @@ module Win32cr::Graphics::DirectWrite
 
   def dWriteCreateFactory(factoryType : Win32cr::Graphics::DirectWrite::DWRITE_FACTORY_TYPE, iid : LibC::GUID*, factory : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.DWriteCreateFactory(factoryType, iid, factory)
+    Win32cr::LibCBridge.call C.DWriteCreateFactory(factoryType, iid, factory), "dwrite.dll"
     {% end %}
   end
 

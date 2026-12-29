@@ -1,6 +1,7 @@
 require "./media/multimedia.cr"
 require "./system/com.cr"
 require "./foundation.cr"
+require "./libc_bridge.cr"
 
 module Win32cr::Media
   extend self
@@ -323,43 +324,43 @@ module Win32cr::Media
 
   def timeGetSystemTime(pmmt : Win32cr::Media::MMTIME*, cbmmt : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.timeGetSystemTime(pmmt, cbmmt)
+    Win32cr::LibCBridge.call C.timeGetSystemTime(pmmt, cbmmt), "winmm.dll"
     {% end %}
   end
 
   def timeGetTime : UInt32
     {% if !flag?(:docs) %}
-    C.timeGetTime
+    Win32cr::LibCBridge.call C.timeGetTime, "winmm.dll"
     {% end %}
   end
 
   def timeGetDevCaps(ptc : Win32cr::Media::TIMECAPS*, cbtc : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.timeGetDevCaps(ptc, cbtc)
+    Win32cr::LibCBridge.call C.timeGetDevCaps(ptc, cbtc), "winmm.dll"
     {% end %}
   end
 
   def timeBeginPeriod(uPeriod : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.timeBeginPeriod(uPeriod)
+    Win32cr::LibCBridge.call C.timeBeginPeriod(uPeriod), "winmm.dll"
     {% end %}
   end
 
   def timeEndPeriod(uPeriod : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.timeEndPeriod(uPeriod)
+    Win32cr::LibCBridge.call C.timeEndPeriod(uPeriod), "winmm.dll"
     {% end %}
   end
 
   def timeSetEvent(uDelay : UInt32, uResolution : UInt32, fptc : Win32cr::Media::LPTIMECALLBACK, dwUser : LibC::UIntPtrT, fuEvent : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.timeSetEvent(uDelay, uResolution, fptc, dwUser, fuEvent)
+    Win32cr::LibCBridge.call C.timeSetEvent(uDelay, uResolution, fptc, dwUser, fuEvent), "winmm.dll"
     {% end %}
   end
 
   def timeKillEvent(uTimerID : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.timeKillEvent(uTimerID)
+    Win32cr::LibCBridge.call C.timeKillEvent(uTimerID), "winmm.dll"
     {% end %}
   end
 

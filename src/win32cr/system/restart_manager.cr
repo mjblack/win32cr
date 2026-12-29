@@ -1,4 +1,5 @@
 require "./../foundation.cr"
+require "./../libc_bridge.cr"
 
 module Win32cr::System::RestartManager
   extend self
@@ -98,67 +99,67 @@ module Win32cr::System::RestartManager
 
   def rmStartSession(pSessionHandle : UInt32*, dwSessionFlags : UInt32, strSessionKey : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.RmStartSession(pSessionHandle, dwSessionFlags, strSessionKey)
+    Win32cr::LibCBridge.call C.RmStartSession(pSessionHandle, dwSessionFlags, strSessionKey), "rstrtmgr.dll"
     {% end %}
   end
 
   def rmJoinSession(pSessionHandle : UInt32*, strSessionKey : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.RmJoinSession(pSessionHandle, strSessionKey)
+    Win32cr::LibCBridge.call C.RmJoinSession(pSessionHandle, strSessionKey), "rstrtmgr.dll"
     {% end %}
   end
 
   def rmEndSession(dwSessionHandle : UInt32) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.RmEndSession(dwSessionHandle)
+    Win32cr::LibCBridge.call C.RmEndSession(dwSessionHandle), "rstrtmgr.dll"
     {% end %}
   end
 
   def rmRegisterResources(dwSessionHandle : UInt32, nFiles : UInt32, rgsFileNames : Win32cr::Foundation::PWSTR*, nApplications : UInt32, rgApplications : Win32cr::System::RestartManager::RM_UNIQUE_PROCESS*, nServices : UInt32, rgsServiceNames : Win32cr::Foundation::PWSTR*) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.RmRegisterResources(dwSessionHandle, nFiles, rgsFileNames, nApplications, rgApplications, nServices, rgsServiceNames)
+    Win32cr::LibCBridge.call C.RmRegisterResources(dwSessionHandle, nFiles, rgsFileNames, nApplications, rgApplications, nServices, rgsServiceNames), "rstrtmgr.dll"
     {% end %}
   end
 
   def rmGetList(dwSessionHandle : UInt32, pnProcInfoNeeded : UInt32*, pnProcInfo : UInt32*, rgAffectedApps : Win32cr::System::RestartManager::RM_PROCESS_INFO*, lpdwRebootReasons : UInt32*) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.RmGetList(dwSessionHandle, pnProcInfoNeeded, pnProcInfo, rgAffectedApps, lpdwRebootReasons)
+    Win32cr::LibCBridge.call C.RmGetList(dwSessionHandle, pnProcInfoNeeded, pnProcInfo, rgAffectedApps, lpdwRebootReasons), "rstrtmgr.dll"
     {% end %}
   end
 
   def rmShutdown(dwSessionHandle : UInt32, lActionFlags : UInt32, fnStatus : Win32cr::System::RestartManager::RM_WRITE_STATUS_CALLBACK) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.RmShutdown(dwSessionHandle, lActionFlags, fnStatus)
+    Win32cr::LibCBridge.call C.RmShutdown(dwSessionHandle, lActionFlags, fnStatus), "rstrtmgr.dll"
     {% end %}
   end
 
   def rmRestart(dwSessionHandle : UInt32, dwRestartFlags : UInt32, fnStatus : Win32cr::System::RestartManager::RM_WRITE_STATUS_CALLBACK) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.RmRestart(dwSessionHandle, dwRestartFlags, fnStatus)
+    Win32cr::LibCBridge.call C.RmRestart(dwSessionHandle, dwRestartFlags, fnStatus), "rstrtmgr.dll"
     {% end %}
   end
 
   def rmCancelCurrentTask(dwSessionHandle : UInt32) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.RmCancelCurrentTask(dwSessionHandle)
+    Win32cr::LibCBridge.call C.RmCancelCurrentTask(dwSessionHandle), "rstrtmgr.dll"
     {% end %}
   end
 
   def rmAddFilter(dwSessionHandle : UInt32, strModuleName : Win32cr::Foundation::PWSTR, pProcess : Win32cr::System::RestartManager::RM_UNIQUE_PROCESS*, strServiceShortName : Win32cr::Foundation::PWSTR, filter_action : Win32cr::System::RestartManager::RM_FILTER_ACTION) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.RmAddFilter(dwSessionHandle, strModuleName, pProcess, strServiceShortName, filter_action)
+    Win32cr::LibCBridge.call C.RmAddFilter(dwSessionHandle, strModuleName, pProcess, strServiceShortName, filter_action), "rstrtmgr.dll"
     {% end %}
   end
 
   def rmRemoveFilter(dwSessionHandle : UInt32, strModuleName : Win32cr::Foundation::PWSTR, pProcess : Win32cr::System::RestartManager::RM_UNIQUE_PROCESS*, strServiceShortName : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.RmRemoveFilter(dwSessionHandle, strModuleName, pProcess, strServiceShortName)
+    Win32cr::LibCBridge.call C.RmRemoveFilter(dwSessionHandle, strModuleName, pProcess, strServiceShortName), "rstrtmgr.dll"
     {% end %}
   end
 
   def rmGetFilterList(dwSessionHandle : UInt32, pbFilterBuf : UInt8*, cbFilterBuf : UInt32, cbFilterBufNeeded : UInt32*) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.RmGetFilterList(dwSessionHandle, pbFilterBuf, cbFilterBuf, cbFilterBufNeeded)
+    Win32cr::LibCBridge.call C.RmGetFilterList(dwSessionHandle, pbFilterBuf, cbFilterBuf, cbFilterBufNeeded), "rstrtmgr.dll"
     {% end %}
   end
 

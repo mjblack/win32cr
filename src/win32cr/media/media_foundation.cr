@@ -10,6 +10,7 @@ require "./audio.cr"
 require "./../ui/shell/properties_system.cr"
 require "./../system/win_rt.cr"
 require "./../devices/properties.cr"
+require "./../libc_bridge.cr"
 
 module Win32cr::Media::MediaFoundation
   extend self
@@ -31855,1460 +31856,1460 @@ module Win32cr::Media::MediaFoundation
 
   def dXVAHDCreateDevice(pD3DDevice : Void*, pContentDesc : Win32cr::Media::MediaFoundation::DXVAHD_CONTENT_DESC*, usage : Win32cr::Media::MediaFoundation::DXVAHD_DEVICE_USAGE, pPlugin : Win32cr::Media::MediaFoundation::PDXVAHDSW_Plugin, ppDevice : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.DXVAHD_CreateDevice(pD3DDevice, pContentDesc, usage, pPlugin, ppDevice)
+    Win32cr::LibCBridge.call C.DXVAHD_CreateDevice(pD3DDevice, pContentDesc, usage, pPlugin, ppDevice), "dxva2.dll"
     {% end %}
   end
 
   def dXVA2CreateDirect3DDeviceManager9(pResetToken : UInt32*, ppDeviceManager : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.DXVA2CreateDirect3DDeviceManager9(pResetToken, ppDeviceManager)
+    Win32cr::LibCBridge.call C.DXVA2CreateDirect3DDeviceManager9(pResetToken, ppDeviceManager), "dxva2.dll"
     {% end %}
   end
 
   def dXVA2CreateVideoService(pDD : Void*, riid : LibC::GUID*, ppService : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.DXVA2CreateVideoService(pDD, riid, ppService)
+    Win32cr::LibCBridge.call C.DXVA2CreateVideoService(pDD, riid, ppService), "dxva2.dll"
     {% end %}
   end
 
   def oPMGetVideoOutputsFromHMONITOR(hMonitor : Win32cr::Graphics::Gdi::HMONITOR, vos : Win32cr::Media::MediaFoundation::OPM_VIDEO_OUTPUT_SEMANTICS, pulNumVideoOutputs : UInt32*, pppOPMVideoOutputArray : Void***) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.OPMGetVideoOutputsFromHMONITOR(hMonitor, vos, pulNumVideoOutputs, pppOPMVideoOutputArray)
+    Win32cr::LibCBridge.call C.OPMGetVideoOutputsFromHMONITOR(hMonitor, vos, pulNumVideoOutputs, pppOPMVideoOutputArray), "dxva2.dll"
     {% end %}
   end
 
   def oPMGetVideoOutputForTarget(pAdapterLuid : Win32cr::Foundation::LUID*, vid_pn_target : UInt32, vos : Win32cr::Media::MediaFoundation::OPM_VIDEO_OUTPUT_SEMANTICS, ppOPMVideoOutput : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.OPMGetVideoOutputForTarget(pAdapterLuid, vid_pn_target, vos, ppOPMVideoOutput)
+    Win32cr::LibCBridge.call C.OPMGetVideoOutputForTarget(pAdapterLuid, vid_pn_target, vos, ppOPMVideoOutput), "dxva2.dll"
     {% end %}
   end
 
   def oPMGetVideoOutputsFromIDirect3DDevice9Object(pDirect3DDevice9 : Void*, vos : Win32cr::Media::MediaFoundation::OPM_VIDEO_OUTPUT_SEMANTICS, pulNumVideoOutputs : UInt32*, pppOPMVideoOutputArray : Void***) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.OPMGetVideoOutputsFromIDirect3DDevice9Object(pDirect3DDevice9, vos, pulNumVideoOutputs, pppOPMVideoOutputArray)
+    Win32cr::LibCBridge.call C.OPMGetVideoOutputsFromIDirect3DDevice9Object(pDirect3DDevice9, vos, pulNumVideoOutputs, pppOPMVideoOutputArray), "dxva2.dll"
     {% end %}
   end
 
   def mFSerializeAttributesToStream(pAttr : Void*, dwOptions : UInt32, pStm : Void*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.MFSerializeAttributesToStream(pAttr, dwOptions, pStm)
+    Win32cr::LibCBridge.call C.MFSerializeAttributesToStream(pAttr, dwOptions, pStm), "mfplat.dll"
     {% end %}
   end
 
   def mFDeserializeAttributesFromStream(pAttr : Void*, dwOptions : UInt32, pStm : Void*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.MFDeserializeAttributesFromStream(pAttr, dwOptions, pStm)
+    Win32cr::LibCBridge.call C.MFDeserializeAttributesFromStream(pAttr, dwOptions, pStm), "mfplat.dll"
     {% end %}
   end
 
   def mFCreateTransformActivate(ppActivate : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.MFCreateTransformActivate(ppActivate)
+    Win32cr::LibCBridge.call C.MFCreateTransformActivate(ppActivate), "mfplat.dll"
     {% end %}
   end
 
   def mFCreateMediaSession(pConfiguration : Void*, ppMediaSession : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.MFCreateMediaSession(pConfiguration, ppMediaSession)
+    Win32cr::LibCBridge.call C.MFCreateMediaSession(pConfiguration, ppMediaSession), "mf.dll"
     {% end %}
   end
 
   def mFCreatePMPMediaSession(dwCreationFlags : UInt32, pConfiguration : Void*, ppMediaSession : Void**, ppEnablerActivate : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.MFCreatePMPMediaSession(dwCreationFlags, pConfiguration, ppMediaSession, ppEnablerActivate)
+    Win32cr::LibCBridge.call C.MFCreatePMPMediaSession(dwCreationFlags, pConfiguration, ppMediaSession, ppEnablerActivate), "mf.dll"
     {% end %}
   end
 
   def mFCreateSourceResolver(ppISourceResolver : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.MFCreateSourceResolver(ppISourceResolver)
+    Win32cr::LibCBridge.call C.MFCreateSourceResolver(ppISourceResolver), "mfplat.dll"
     {% end %}
   end
 
   def createPropertyStore(ppStore : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.CreatePropertyStore(ppStore)
+    Win32cr::LibCBridge.call C.CreatePropertyStore(ppStore), "mfplat.dll"
     {% end %}
   end
 
   def mFGetSupportedSchemes(pPropVarSchemeArray : Win32cr::System::Com::StructuredStorage::PROPVARIANT*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.MFGetSupportedSchemes(pPropVarSchemeArray)
+    Win32cr::LibCBridge.call C.MFGetSupportedSchemes(pPropVarSchemeArray), "mfplat.dll"
     {% end %}
   end
 
   def mFGetSupportedMimeTypes(pPropVarMimeTypeArray : Win32cr::System::Com::StructuredStorage::PROPVARIANT*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.MFGetSupportedMimeTypes(pPropVarMimeTypeArray)
+    Win32cr::LibCBridge.call C.MFGetSupportedMimeTypes(pPropVarMimeTypeArray), "mfplat.dll"
     {% end %}
   end
 
   def mFCreateTopology(ppTopo : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.MFCreateTopology(ppTopo)
+    Win32cr::LibCBridge.call C.MFCreateTopology(ppTopo), "mf.dll"
     {% end %}
   end
 
   def mFCreateTopologyNode(node_type : Win32cr::Media::MediaFoundation::MF_TOPOLOGY_TYPE, ppNode : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.MFCreateTopologyNode(node_type, ppNode)
+    Win32cr::LibCBridge.call C.MFCreateTopologyNode(node_type, ppNode), "mf.dll"
     {% end %}
   end
 
   def mFGetTopoNodeCurrentType(pNode : Void*, dwStreamIndex : UInt32, fOutput : Win32cr::Foundation::BOOL, ppType : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.MFGetTopoNodeCurrentType(pNode, dwStreamIndex, fOutput, ppType)
+    Win32cr::LibCBridge.call C.MFGetTopoNodeCurrentType(pNode, dwStreamIndex, fOutput, ppType), "mf.dll"
     {% end %}
   end
 
   def mFGetService(punkObject : Void*, guidService : LibC::GUID*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.MFGetService(punkObject, guidService, riid, ppvObject)
+    Win32cr::LibCBridge.call C.MFGetService(punkObject, guidService, riid, ppvObject), "mf.dll"
     {% end %}
   end
 
   def mFGetSystemTime : Int64
     {% if !flag?(:docs) %}
-    C.MFGetSystemTime
+    Win32cr::LibCBridge.call C.MFGetSystemTime, "mfplat.dll"
     {% end %}
   end
 
   def mFCreatePresentationClock(ppPresentationClock : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.MFCreatePresentationClock(ppPresentationClock)
+    Win32cr::LibCBridge.call C.MFCreatePresentationClock(ppPresentationClock), "mf.dll"
     {% end %}
   end
 
   def mFCreateSystemTimeSource(ppSystemTimeSource : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.MFCreateSystemTimeSource(ppSystemTimeSource)
+    Win32cr::LibCBridge.call C.MFCreateSystemTimeSource(ppSystemTimeSource), "mfplat.dll"
     {% end %}
   end
 
   def mFCreatePresentationDescriptor(cStreamDescriptors : UInt32, apStreamDescriptors : Void**, ppPresentationDescriptor : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.MFCreatePresentationDescriptor(cStreamDescriptors, apStreamDescriptors, ppPresentationDescriptor)
+    Win32cr::LibCBridge.call C.MFCreatePresentationDescriptor(cStreamDescriptors, apStreamDescriptors, ppPresentationDescriptor), "mfplat.dll"
     {% end %}
   end
 
   def mFRequireProtectedEnvironment(pPresentationDescriptor : Void*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.MFRequireProtectedEnvironment(pPresentationDescriptor)
+    Win32cr::LibCBridge.call C.MFRequireProtectedEnvironment(pPresentationDescriptor), "mf.dll"
     {% end %}
   end
 
   def mFSerializePresentationDescriptor(pPD : Void*, pcbData : UInt32*, ppbData : UInt8**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.MFSerializePresentationDescriptor(pPD, pcbData, ppbData)
+    Win32cr::LibCBridge.call C.MFSerializePresentationDescriptor(pPD, pcbData, ppbData), "mfplat.dll"
     {% end %}
   end
 
   def mFDeserializePresentationDescriptor(cbData : UInt32, pbData : UInt8*, ppPD : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.MFDeserializePresentationDescriptor(cbData, pbData, ppPD)
+    Win32cr::LibCBridge.call C.MFDeserializePresentationDescriptor(cbData, pbData, ppPD), "mfplat.dll"
     {% end %}
   end
 
   def mFCreateStreamDescriptor(dwStreamIdentifier : UInt32, cMediaTypes : UInt32, apMediaTypes : Void**, ppDescriptor : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.MFCreateStreamDescriptor(dwStreamIdentifier, cMediaTypes, apMediaTypes, ppDescriptor)
+    Win32cr::LibCBridge.call C.MFCreateStreamDescriptor(dwStreamIdentifier, cMediaTypes, apMediaTypes, ppDescriptor), "mfplat.dll"
     {% end %}
   end
 
   def mFCreateSimpleTypeHandler(ppHandler : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.MFCreateSimpleTypeHandler(ppHandler)
+    Win32cr::LibCBridge.call C.MFCreateSimpleTypeHandler(ppHandler), "mf.dll"
     {% end %}
   end
 
   def mFShutdownObject(pUnk : Void*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.MFShutdownObject(pUnk)
+    Win32cr::LibCBridge.call C.MFShutdownObject(pUnk), "mf.dll"
     {% end %}
   end
 
   def mFCreateAudioRenderer(pAudioAttributes : Void*, ppSink : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.MFCreateAudioRenderer(pAudioAttributes, ppSink)
+    Win32cr::LibCBridge.call C.MFCreateAudioRenderer(pAudioAttributes, ppSink), "mf.dll"
     {% end %}
   end
 
   def mFCreateAudioRendererActivate(ppActivate : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.MFCreateAudioRendererActivate(ppActivate)
+    Win32cr::LibCBridge.call C.MFCreateAudioRendererActivate(ppActivate), "mf.dll"
     {% end %}
   end
 
   def mFCreateVideoRendererActivate(hwndVideo : Win32cr::Foundation::HWND, ppActivate : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.MFCreateVideoRendererActivate(hwndVideo, ppActivate)
+    Win32cr::LibCBridge.call C.MFCreateVideoRendererActivate(hwndVideo, ppActivate), "mf.dll"
     {% end %}
   end
 
   def mFCreateMPEG4MediaSink(pIByteStream : Void*, pVideoMediaType : Void*, pAudioMediaType : Void*, ppIMediaSink : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.MFCreateMPEG4MediaSink(pIByteStream, pVideoMediaType, pAudioMediaType, ppIMediaSink)
+    Win32cr::LibCBridge.call C.MFCreateMPEG4MediaSink(pIByteStream, pVideoMediaType, pAudioMediaType, ppIMediaSink), "mf.dll"
     {% end %}
   end
 
   def mFCreate3GPMediaSink(pIByteStream : Void*, pVideoMediaType : Void*, pAudioMediaType : Void*, ppIMediaSink : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.MFCreate3GPMediaSink(pIByteStream, pVideoMediaType, pAudioMediaType, ppIMediaSink)
+    Win32cr::LibCBridge.call C.MFCreate3GPMediaSink(pIByteStream, pVideoMediaType, pAudioMediaType, ppIMediaSink), "mf.dll"
     {% end %}
   end
 
   def mFCreateMP3MediaSink(pTargetByteStream : Void*, ppMediaSink : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.MFCreateMP3MediaSink(pTargetByteStream, ppMediaSink)
+    Win32cr::LibCBridge.call C.MFCreateMP3MediaSink(pTargetByteStream, ppMediaSink), "mf.dll"
     {% end %}
   end
 
   def mFCreateAC3MediaSink(pTargetByteStream : Void*, pAudioMediaType : Void*, ppMediaSink : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.MFCreateAC3MediaSink(pTargetByteStream, pAudioMediaType, ppMediaSink)
+    Win32cr::LibCBridge.call C.MFCreateAC3MediaSink(pTargetByteStream, pAudioMediaType, ppMediaSink), "mf.dll"
     {% end %}
   end
 
   def mFCreateADTSMediaSink(pTargetByteStream : Void*, pAudioMediaType : Void*, ppMediaSink : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.MFCreateADTSMediaSink(pTargetByteStream, pAudioMediaType, ppMediaSink)
+    Win32cr::LibCBridge.call C.MFCreateADTSMediaSink(pTargetByteStream, pAudioMediaType, ppMediaSink), "mf.dll"
     {% end %}
   end
 
   def mFCreateMuxSink(guidOutputSubType : LibC::GUID, pOutputAttributes : Void*, pOutputByteStream : Void*, ppMuxSink : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.MFCreateMuxSink(guidOutputSubType, pOutputAttributes, pOutputByteStream, ppMuxSink)
+    Win32cr::LibCBridge.call C.MFCreateMuxSink(guidOutputSubType, pOutputAttributes, pOutputByteStream, ppMuxSink), "mf.dll"
     {% end %}
   end
 
   def mFCreateFMPEG4MediaSink(pIByteStream : Void*, pVideoMediaType : Void*, pAudioMediaType : Void*, ppIMediaSink : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.MFCreateFMPEG4MediaSink(pIByteStream, pVideoMediaType, pAudioMediaType, ppIMediaSink)
+    Win32cr::LibCBridge.call C.MFCreateFMPEG4MediaSink(pIByteStream, pVideoMediaType, pAudioMediaType, ppIMediaSink), "mf.dll"
     {% end %}
   end
 
   def mFCreateAVIMediaSink(pIByteStream : Void*, pVideoMediaType : Void*, pAudioMediaType : Void*, ppIMediaSink : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.MFCreateAVIMediaSink(pIByteStream, pVideoMediaType, pAudioMediaType, ppIMediaSink)
+    Win32cr::LibCBridge.call C.MFCreateAVIMediaSink(pIByteStream, pVideoMediaType, pAudioMediaType, ppIMediaSink), "mfsrcsnk.dll"
     {% end %}
   end
 
   def mFCreateWAVEMediaSink(pTargetByteStream : Void*, pAudioMediaType : Void*, ppMediaSink : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.MFCreateWAVEMediaSink(pTargetByteStream, pAudioMediaType, ppMediaSink)
+    Win32cr::LibCBridge.call C.MFCreateWAVEMediaSink(pTargetByteStream, pAudioMediaType, ppMediaSink), "mfsrcsnk.dll"
     {% end %}
   end
 
   def mFCreateTopoLoader(ppObj : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.MFCreateTopoLoader(ppObj)
+    Win32cr::LibCBridge.call C.MFCreateTopoLoader(ppObj), "mf.dll"
     {% end %}
   end
 
   def mFCreateSampleGrabberSinkActivate(pIMFMediaType : Void*, pIMFSampleGrabberSinkCallback : Void*, ppIActivate : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.MFCreateSampleGrabberSinkActivate(pIMFMediaType, pIMFSampleGrabberSinkCallback, ppIActivate)
+    Win32cr::LibCBridge.call C.MFCreateSampleGrabberSinkActivate(pIMFMediaType, pIMFSampleGrabberSinkCallback, ppIActivate), "mf.dll"
     {% end %}
   end
 
   def mFCreateStandardQualityManager(ppQualityManager : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.MFCreateStandardQualityManager(ppQualityManager)
+    Win32cr::LibCBridge.call C.MFCreateStandardQualityManager(ppQualityManager), "mf.dll"
     {% end %}
   end
 
   def mFCreateSequencerSource(pReserved : Void*, ppSequencerSource : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.MFCreateSequencerSource(pReserved, ppSequencerSource)
+    Win32cr::LibCBridge.call C.MFCreateSequencerSource(pReserved, ppSequencerSource), "mf.dll"
     {% end %}
   end
 
   def mFCreateSequencerSegmentOffset(dwId : UInt32, hnsOffset : Int64, pvarSegmentOffset : Win32cr::System::Com::StructuredStorage::PROPVARIANT*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.MFCreateSequencerSegmentOffset(dwId, hnsOffset, pvarSegmentOffset)
+    Win32cr::LibCBridge.call C.MFCreateSequencerSegmentOffset(dwId, hnsOffset, pvarSegmentOffset), "mf.dll"
     {% end %}
   end
 
   def mFCreateAggregateSource(pSourceCollection : Void*, ppAggSource : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.MFCreateAggregateSource(pSourceCollection, ppAggSource)
+    Win32cr::LibCBridge.call C.MFCreateAggregateSource(pSourceCollection, ppAggSource), "mf.dll"
     {% end %}
   end
 
   def mFCreateCredentialCache(ppCache : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.MFCreateCredentialCache(ppCache)
+    Win32cr::LibCBridge.call C.MFCreateCredentialCache(ppCache), "mf.dll"
     {% end %}
   end
 
   def mFCreateProxyLocator(pszProtocol : Win32cr::Foundation::PWSTR, pProxyConfig : Void*, ppProxyLocator : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.MFCreateProxyLocator(pszProtocol, pProxyConfig, ppProxyLocator)
+    Win32cr::LibCBridge.call C.MFCreateProxyLocator(pszProtocol, pProxyConfig, ppProxyLocator), "mf.dll"
     {% end %}
   end
 
   def mFCreateNetSchemePlugin(riid : LibC::GUID*, ppvHandler : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.MFCreateNetSchemePlugin(riid, ppvHandler)
+    Win32cr::LibCBridge.call C.MFCreateNetSchemePlugin(riid, ppvHandler), "mf.dll"
     {% end %}
   end
 
   def mFCreatePMPServer(dwCreationFlags : UInt32, ppPMPServer : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.MFCreatePMPServer(dwCreationFlags, ppPMPServer)
+    Win32cr::LibCBridge.call C.MFCreatePMPServer(dwCreationFlags, ppPMPServer), "mf.dll"
     {% end %}
   end
 
   def mFCreateRemoteDesktopPlugin(ppPlugin : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.MFCreateRemoteDesktopPlugin(ppPlugin)
+    Win32cr::LibCBridge.call C.MFCreateRemoteDesktopPlugin(ppPlugin), "mf.dll"
     {% end %}
   end
 
   def createNamedPropertyStore(ppStore : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.CreateNamedPropertyStore(ppStore)
+    Win32cr::LibCBridge.call C.CreateNamedPropertyStore(ppStore), "mf.dll"
     {% end %}
   end
 
   def mFCreateSampleCopierMFT(ppCopierMFT : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.MFCreateSampleCopierMFT(ppCopierMFT)
+    Win32cr::LibCBridge.call C.MFCreateSampleCopierMFT(ppCopierMFT), "mf.dll"
     {% end %}
   end
 
   def mFCreateTranscodeProfile(ppTranscodeProfile : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.MFCreateTranscodeProfile(ppTranscodeProfile)
+    Win32cr::LibCBridge.call C.MFCreateTranscodeProfile(ppTranscodeProfile), "mf.dll"
     {% end %}
   end
 
   def mFCreateTranscodeTopology(pSrc : Void*, pwszOutputFilePath : Win32cr::Foundation::PWSTR, pProfile : Void*, ppTranscodeTopo : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.MFCreateTranscodeTopology(pSrc, pwszOutputFilePath, pProfile, ppTranscodeTopo)
+    Win32cr::LibCBridge.call C.MFCreateTranscodeTopology(pSrc, pwszOutputFilePath, pProfile, ppTranscodeTopo), "mf.dll"
     {% end %}
   end
 
   def mFCreateTranscodeTopologyFromByteStream(pSrc : Void*, pOutputStream : Void*, pProfile : Void*, ppTranscodeTopo : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.MFCreateTranscodeTopologyFromByteStream(pSrc, pOutputStream, pProfile, ppTranscodeTopo)
+    Win32cr::LibCBridge.call C.MFCreateTranscodeTopologyFromByteStream(pSrc, pOutputStream, pProfile, ppTranscodeTopo), "mf.dll"
     {% end %}
   end
 
   def mFTranscodeGetAudioOutputAvailableTypes(guidSubType : LibC::GUID*, dwMFTFlags : UInt32, pCodecConfig : Void*, ppAvailableTypes : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.MFTranscodeGetAudioOutputAvailableTypes(guidSubType, dwMFTFlags, pCodecConfig, ppAvailableTypes)
+    Win32cr::LibCBridge.call C.MFTranscodeGetAudioOutputAvailableTypes(guidSubType, dwMFTFlags, pCodecConfig, ppAvailableTypes), "mf.dll"
     {% end %}
   end
 
   def mFCreateTranscodeSinkActivate(ppActivate : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.MFCreateTranscodeSinkActivate(ppActivate)
+    Win32cr::LibCBridge.call C.MFCreateTranscodeSinkActivate(ppActivate), "mf.dll"
     {% end %}
   end
 
   def mFCreateTrackedSample(ppMFSample : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.MFCreateTrackedSample(ppMFSample)
+    Win32cr::LibCBridge.call C.MFCreateTrackedSample(ppMFSample), "mfplat.dll"
     {% end %}
   end
 
   def mFCreateMFByteStreamOnStream(pStream : Void*, ppByteStream : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.MFCreateMFByteStreamOnStream(pStream, ppByteStream)
+    Win32cr::LibCBridge.call C.MFCreateMFByteStreamOnStream(pStream, ppByteStream), "mfplat.dll"
     {% end %}
   end
 
   def mFCreateStreamOnMFByteStream(pByteStream : Void*, ppStream : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.MFCreateStreamOnMFByteStream(pByteStream, ppStream)
+    Win32cr::LibCBridge.call C.MFCreateStreamOnMFByteStream(pByteStream, ppStream), "mfplat.dll"
     {% end %}
   end
 
   def mFCreateMFByteStreamOnStreamEx(punkStream : Void*, ppByteStream : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.MFCreateMFByteStreamOnStreamEx(punkStream, ppByteStream)
+    Win32cr::LibCBridge.call C.MFCreateMFByteStreamOnStreamEx(punkStream, ppByteStream), "mfplat.dll"
     {% end %}
   end
 
   def mFCreateStreamOnMFByteStreamEx(pByteStream : Void*, riid : LibC::GUID*, ppv : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.MFCreateStreamOnMFByteStreamEx(pByteStream, riid, ppv)
+    Win32cr::LibCBridge.call C.MFCreateStreamOnMFByteStreamEx(pByteStream, riid, ppv), "mfplat.dll"
     {% end %}
   end
 
   def mFCreateMediaTypeFromProperties(punkStream : Void*, ppMediaType : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.MFCreateMediaTypeFromProperties(punkStream, ppMediaType)
+    Win32cr::LibCBridge.call C.MFCreateMediaTypeFromProperties(punkStream, ppMediaType), "mfplat.dll"
     {% end %}
   end
 
   def mFCreatePropertiesFromMediaType(pMediaType : Void*, riid : LibC::GUID*, ppv : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.MFCreatePropertiesFromMediaType(pMediaType, riid, ppv)
+    Win32cr::LibCBridge.call C.MFCreatePropertiesFromMediaType(pMediaType, riid, ppv), "mfplat.dll"
     {% end %}
   end
 
   def mFEnumDeviceSources(pAttributes : Void*, pppSourceActivate : Void***, pcSourceActivate : UInt32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.MFEnumDeviceSources(pAttributes, pppSourceActivate, pcSourceActivate)
+    Win32cr::LibCBridge.call C.MFEnumDeviceSources(pAttributes, pppSourceActivate, pcSourceActivate), "mf.dll"
     {% end %}
   end
 
   def mFCreateDeviceSource(pAttributes : Void*, ppSource : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.MFCreateDeviceSource(pAttributes, ppSource)
+    Win32cr::LibCBridge.call C.MFCreateDeviceSource(pAttributes, ppSource), "mf.dll"
     {% end %}
   end
 
   def mFCreateDeviceSourceActivate(pAttributes : Void*, ppActivate : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.MFCreateDeviceSourceActivate(pAttributes, ppActivate)
+    Win32cr::LibCBridge.call C.MFCreateDeviceSourceActivate(pAttributes, ppActivate), "mf.dll"
     {% end %}
   end
 
   def mFCreateProtectedEnvironmentAccess(ppAccess : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.MFCreateProtectedEnvironmentAccess(ppAccess)
+    Win32cr::LibCBridge.call C.MFCreateProtectedEnvironmentAccess(ppAccess), "mf.dll"
     {% end %}
   end
 
   def mFLoadSignedLibrary(pszName : Win32cr::Foundation::PWSTR, ppLib : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.MFLoadSignedLibrary(pszName, ppLib)
+    Win32cr::LibCBridge.call C.MFLoadSignedLibrary(pszName, ppLib), "mf.dll"
     {% end %}
   end
 
   def mFGetSystemId(ppId : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.MFGetSystemId(ppId)
+    Win32cr::LibCBridge.call C.MFGetSystemId(ppId), "mf.dll"
     {% end %}
   end
 
   def mFGetLocalId(verifier : UInt8*, size : UInt32, id : Win32cr::Foundation::PWSTR*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.MFGetLocalId(verifier, size, id)
+    Win32cr::LibCBridge.call C.MFGetLocalId(verifier, size, id), "mf.dll"
     {% end %}
   end
 
   def mFCreateContentProtectionDevice(protection_system_id : LibC::GUID*, content_protection_device : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.MFCreateContentProtectionDevice(protection_system_id, content_protection_device)
+    Win32cr::LibCBridge.call C.MFCreateContentProtectionDevice(protection_system_id, content_protection_device), "mfplat.dll"
     {% end %}
   end
 
   def mFIsContentProtectionDeviceSupported(protection_system_id : LibC::GUID*, isSupported : Win32cr::Foundation::BOOL*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.MFIsContentProtectionDeviceSupported(protection_system_id, isSupported)
+    Win32cr::LibCBridge.call C.MFIsContentProtectionDeviceSupported(protection_system_id, isSupported), "mfplat.dll"
     {% end %}
   end
 
   def mFCreateContentDecryptorContext(guidMediaProtectionSystemId : LibC::GUID*, pD3DManager : Void*, pContentProtectionDevice : Void*, ppContentDecryptorContext : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.MFCreateContentDecryptorContext(guidMediaProtectionSystemId, pD3DManager, pContentProtectionDevice, ppContentDecryptorContext)
+    Win32cr::LibCBridge.call C.MFCreateContentDecryptorContext(guidMediaProtectionSystemId, pD3DManager, pContentProtectionDevice, ppContentDecryptorContext), "mfplat.dll"
     {% end %}
   end
 
   def mFCreateSensorGroup(sensor_group_symbolic_link : Win32cr::Foundation::PWSTR, ppSensorGroup : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.MFCreateSensorGroup(sensor_group_symbolic_link, ppSensorGroup)
+    Win32cr::LibCBridge.call C.MFCreateSensorGroup(sensor_group_symbolic_link, ppSensorGroup), "mfsensorgroup.dll"
     {% end %}
   end
 
   def mFCreateSensorStream(stream_id : UInt32, pAttributes : Void*, pMediaTypeCollection : Void*, ppStream : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.MFCreateSensorStream(stream_id, pAttributes, pMediaTypeCollection, ppStream)
+    Win32cr::LibCBridge.call C.MFCreateSensorStream(stream_id, pAttributes, pMediaTypeCollection, ppStream), "mfsensorgroup.dll"
     {% end %}
   end
 
   def mFCreateSensorProfile(profile_type : LibC::GUID*, profile_index : UInt32, constraints : Win32cr::Foundation::PWSTR, ppProfile : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.MFCreateSensorProfile(profile_type, profile_index, constraints, ppProfile)
+    Win32cr::LibCBridge.call C.MFCreateSensorProfile(profile_type, profile_index, constraints, ppProfile), "mfsensorgroup.dll"
     {% end %}
   end
 
   def mFCreateSensorProfileCollection(ppSensorProfile : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.MFCreateSensorProfileCollection(ppSensorProfile)
+    Win32cr::LibCBridge.call C.MFCreateSensorProfileCollection(ppSensorProfile), "mfsensorgroup.dll"
     {% end %}
   end
 
   def mFCreateSensorActivityMonitor(pCallback : Void*, ppActivityMonitor : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.MFCreateSensorActivityMonitor(pCallback, ppActivityMonitor)
+    Win32cr::LibCBridge.call C.MFCreateSensorActivityMonitor(pCallback, ppActivityMonitor), "mfsensorgroup.dll"
     {% end %}
   end
 
   def mFCreateExtendedCameraIntrinsics(ppExtendedCameraIntrinsics : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.MFCreateExtendedCameraIntrinsics(ppExtendedCameraIntrinsics)
+    Win32cr::LibCBridge.call C.MFCreateExtendedCameraIntrinsics(ppExtendedCameraIntrinsics), "mfcore.dll"
     {% end %}
   end
 
   def mFCreateExtendedCameraIntrinsicModel(distortionModelType : Win32cr::Media::MediaFoundation::MFCameraIntrinsic_DistortionModelType, ppExtendedCameraIntrinsicModel : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.MFCreateExtendedCameraIntrinsicModel(distortionModelType, ppExtendedCameraIntrinsicModel)
+    Win32cr::LibCBridge.call C.MFCreateExtendedCameraIntrinsicModel(distortionModelType, ppExtendedCameraIntrinsicModel), "mfcore.dll"
     {% end %}
   end
 
   def mFCreateRelativePanelWatcher(videoDeviceId : Win32cr::Foundation::PWSTR, displayMonitorDeviceId : Win32cr::Foundation::PWSTR, ppRelativePanelWatcher : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.MFCreateRelativePanelWatcher(videoDeviceId, displayMonitorDeviceId, ppRelativePanelWatcher)
+    Win32cr::LibCBridge.call C.MFCreateRelativePanelWatcher(videoDeviceId, displayMonitorDeviceId, ppRelativePanelWatcher), "mfsensorgroup.dll"
     {% end %}
   end
 
   def mFCreateCameraOcclusionStateMonitor(symbolicLink : Win32cr::Foundation::PWSTR, callback : Void*, occlusionStateMonitor : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.MFCreateCameraOcclusionStateMonitor(symbolicLink, callback, occlusionStateMonitor)
+    Win32cr::LibCBridge.call C.MFCreateCameraOcclusionStateMonitor(symbolicLink, callback, occlusionStateMonitor), "mfsensorgroup.dll"
     {% end %}
   end
 
   def mFCreateCameraControlMonitor(symbolicLink : Win32cr::Foundation::PWSTR, callback : Void*, ppCameraControlMonitor : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.MFCreateCameraControlMonitor(symbolicLink, callback, ppCameraControlMonitor)
+    Win32cr::LibCBridge.call C.MFCreateCameraControlMonitor(symbolicLink, callback, ppCameraControlMonitor), "mfsensorgroup.dll"
     {% end %}
   end
 
   def mFCreateASFContentInfo(ppIContentInfo : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.MFCreateASFContentInfo(ppIContentInfo)
+    Win32cr::LibCBridge.call C.MFCreateASFContentInfo(ppIContentInfo), "mf.dll"
     {% end %}
   end
 
   def mFCreateASFIndexer(ppIIndexer : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.MFCreateASFIndexer(ppIIndexer)
+    Win32cr::LibCBridge.call C.MFCreateASFIndexer(ppIIndexer), "mf.dll"
     {% end %}
   end
 
   def mFCreateASFIndexerByteStream(pIContentByteStream : Void*, cbIndexStartOffset : UInt64, pIIndexByteStream : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.MFCreateASFIndexerByteStream(pIContentByteStream, cbIndexStartOffset, pIIndexByteStream)
+    Win32cr::LibCBridge.call C.MFCreateASFIndexerByteStream(pIContentByteStream, cbIndexStartOffset, pIIndexByteStream), "mf.dll"
     {% end %}
   end
 
   def mFCreateASFSplitter(ppISplitter : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.MFCreateASFSplitter(ppISplitter)
+    Win32cr::LibCBridge.call C.MFCreateASFSplitter(ppISplitter), "mf.dll"
     {% end %}
   end
 
   def mFCreateASFProfile(ppIProfile : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.MFCreateASFProfile(ppIProfile)
+    Win32cr::LibCBridge.call C.MFCreateASFProfile(ppIProfile), "mf.dll"
     {% end %}
   end
 
   def mFCreateASFProfileFromPresentationDescriptor(pIPD : Void*, ppIProfile : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.MFCreateASFProfileFromPresentationDescriptor(pIPD, ppIProfile)
+    Win32cr::LibCBridge.call C.MFCreateASFProfileFromPresentationDescriptor(pIPD, ppIProfile), "mf.dll"
     {% end %}
   end
 
   def mFCreatePresentationDescriptorFromASFProfile(pIProfile : Void*, ppIPD : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.MFCreatePresentationDescriptorFromASFProfile(pIProfile, ppIPD)
+    Win32cr::LibCBridge.call C.MFCreatePresentationDescriptorFromASFProfile(pIProfile, ppIPD), "mf.dll"
     {% end %}
   end
 
   def mFCreateASFMultiplexer(ppIMultiplexer : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.MFCreateASFMultiplexer(ppIMultiplexer)
+    Win32cr::LibCBridge.call C.MFCreateASFMultiplexer(ppIMultiplexer), "mf.dll"
     {% end %}
   end
 
   def mFCreateASFStreamSelector(pIASFProfile : Void*, ppSelector : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.MFCreateASFStreamSelector(pIASFProfile, ppSelector)
+    Win32cr::LibCBridge.call C.MFCreateASFStreamSelector(pIASFProfile, ppSelector), "mf.dll"
     {% end %}
   end
 
   def mFCreateASFMediaSink(pIByteStream : Void*, ppIMediaSink : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.MFCreateASFMediaSink(pIByteStream, ppIMediaSink)
+    Win32cr::LibCBridge.call C.MFCreateASFMediaSink(pIByteStream, ppIMediaSink), "mf.dll"
     {% end %}
   end
 
   def mFCreateASFMediaSinkActivate(pwszFileName : Win32cr::Foundation::PWSTR, pContentInfo : Void*, ppIActivate : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.MFCreateASFMediaSinkActivate(pwszFileName, pContentInfo, ppIActivate)
+    Win32cr::LibCBridge.call C.MFCreateASFMediaSinkActivate(pwszFileName, pContentInfo, ppIActivate), "mf.dll"
     {% end %}
   end
 
   def mFCreateWMVEncoderActivate(pMediaType : Void*, pEncodingConfigurationProperties : Void*, ppActivate : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.MFCreateWMVEncoderActivate(pMediaType, pEncodingConfigurationProperties, ppActivate)
+    Win32cr::LibCBridge.call C.MFCreateWMVEncoderActivate(pMediaType, pEncodingConfigurationProperties, ppActivate), "mf.dll"
     {% end %}
   end
 
   def mFCreateWMAEncoderActivate(pMediaType : Void*, pEncodingConfigurationProperties : Void*, ppActivate : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.MFCreateWMAEncoderActivate(pMediaType, pEncodingConfigurationProperties, ppActivate)
+    Win32cr::LibCBridge.call C.MFCreateWMAEncoderActivate(pMediaType, pEncodingConfigurationProperties, ppActivate), "mf.dll"
     {% end %}
   end
 
   def mFCreateASFStreamingMediaSink(pIByteStream : Void*, ppIMediaSink : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.MFCreateASFStreamingMediaSink(pIByteStream, ppIMediaSink)
+    Win32cr::LibCBridge.call C.MFCreateASFStreamingMediaSink(pIByteStream, ppIMediaSink), "mf.dll"
     {% end %}
   end
 
   def mFCreateASFStreamingMediaSinkActivate(pByteStreamActivate : Void*, pContentInfo : Void*, ppIActivate : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.MFCreateASFStreamingMediaSinkActivate(pByteStreamActivate, pContentInfo, ppIActivate)
+    Win32cr::LibCBridge.call C.MFCreateASFStreamingMediaSinkActivate(pByteStreamActivate, pContentInfo, ppIActivate), "mf.dll"
     {% end %}
   end
 
   def mFCreateD3D12SynchronizationObject(pDevice : Void*, riid : LibC::GUID*, ppvSyncObject : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.MFCreateD3D12SynchronizationObject(pDevice, riid, ppvSyncObject)
+    Win32cr::LibCBridge.call C.MFCreateD3D12SynchronizationObject(pDevice, riid, ppvSyncObject), "mfplat.dll"
     {% end %}
   end
 
   def mFStartup(version : UInt32, dwFlags : UInt32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.MFStartup(version, dwFlags)
+    Win32cr::LibCBridge.call C.MFStartup(version, dwFlags), "mfplat.dll"
     {% end %}
   end
 
   def mFShutdown : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.MFShutdown
+    Win32cr::LibCBridge.call C.MFShutdown, "mfplat.dll"
     {% end %}
   end
 
   def mFLockPlatform : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.MFLockPlatform
+    Win32cr::LibCBridge.call C.MFLockPlatform, "mfplat.dll"
     {% end %}
   end
 
   def mFUnlockPlatform : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.MFUnlockPlatform
+    Win32cr::LibCBridge.call C.MFUnlockPlatform, "mfplat.dll"
     {% end %}
   end
 
   def mFPutWorkItem(dwQueue : UInt32, pCallback : Void*, pState : Void*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.MFPutWorkItem(dwQueue, pCallback, pState)
+    Win32cr::LibCBridge.call C.MFPutWorkItem(dwQueue, pCallback, pState), "mfplat.dll"
     {% end %}
   end
 
   def mFPutWorkItem2(dwQueue : UInt32, priority : Int32, pCallback : Void*, pState : Void*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.MFPutWorkItem2(dwQueue, priority, pCallback, pState)
+    Win32cr::LibCBridge.call C.MFPutWorkItem2(dwQueue, priority, pCallback, pState), "mfplat.dll"
     {% end %}
   end
 
   def mFPutWorkItemEx(dwQueue : UInt32, pResult : Void*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.MFPutWorkItemEx(dwQueue, pResult)
+    Win32cr::LibCBridge.call C.MFPutWorkItemEx(dwQueue, pResult), "mfplat.dll"
     {% end %}
   end
 
   def mFPutWorkItemEx2(dwQueue : UInt32, priority : Int32, pResult : Void*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.MFPutWorkItemEx2(dwQueue, priority, pResult)
+    Win32cr::LibCBridge.call C.MFPutWorkItemEx2(dwQueue, priority, pResult), "mfplat.dll"
     {% end %}
   end
 
   def mFPutWaitingWorkItem(hEvent : Win32cr::Foundation::HANDLE, priority : Int32, pResult : Void*, pKey : UInt64*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.MFPutWaitingWorkItem(hEvent, priority, pResult, pKey)
+    Win32cr::LibCBridge.call C.MFPutWaitingWorkItem(hEvent, priority, pResult, pKey), "mfplat.dll"
     {% end %}
   end
 
   def mFAllocateSerialWorkQueue(dwWorkQueue : UInt32, pdwWorkQueue : UInt32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.MFAllocateSerialWorkQueue(dwWorkQueue, pdwWorkQueue)
+    Win32cr::LibCBridge.call C.MFAllocateSerialWorkQueue(dwWorkQueue, pdwWorkQueue), "mfplat.dll"
     {% end %}
   end
 
   def mFScheduleWorkItemEx(pResult : Void*, timeout : Int64, pKey : UInt64*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.MFScheduleWorkItemEx(pResult, timeout, pKey)
+    Win32cr::LibCBridge.call C.MFScheduleWorkItemEx(pResult, timeout, pKey), "mfplat.dll"
     {% end %}
   end
 
   def mFScheduleWorkItem(pCallback : Void*, pState : Void*, timeout : Int64, pKey : UInt64*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.MFScheduleWorkItem(pCallback, pState, timeout, pKey)
+    Win32cr::LibCBridge.call C.MFScheduleWorkItem(pCallback, pState, timeout, pKey), "mfplat.dll"
     {% end %}
   end
 
   def mFCancelWorkItem(key : UInt64) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.MFCancelWorkItem(key)
+    Win32cr::LibCBridge.call C.MFCancelWorkItem(key), "mfplat.dll"
     {% end %}
   end
 
   def mFGetTimerPeriodicity(periodicity : UInt32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.MFGetTimerPeriodicity(periodicity)
+    Win32cr::LibCBridge.call C.MFGetTimerPeriodicity(periodicity), "mfplat.dll"
     {% end %}
   end
 
   def mFAddPeriodicCallback(callback : Win32cr::Media::MediaFoundation::MFPERIODICCALLBACK, pContext : Void*, pdwKey : UInt32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.MFAddPeriodicCallback(callback, pContext, pdwKey)
+    Win32cr::LibCBridge.call C.MFAddPeriodicCallback(callback, pContext, pdwKey), "mfplat.dll"
     {% end %}
   end
 
   def mFRemovePeriodicCallback(dwKey : UInt32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.MFRemovePeriodicCallback(dwKey)
+    Win32cr::LibCBridge.call C.MFRemovePeriodicCallback(dwKey), "mfplat.dll"
     {% end %}
   end
 
   def mFAllocateWorkQueueEx(work_queue_type : Win32cr::Media::MediaFoundation::MFASYNC_WORKQUEUE_TYPE, pdwWorkQueue : UInt32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.MFAllocateWorkQueueEx(work_queue_type, pdwWorkQueue)
+    Win32cr::LibCBridge.call C.MFAllocateWorkQueueEx(work_queue_type, pdwWorkQueue), "mfplat.dll"
     {% end %}
   end
 
   def mFAllocateWorkQueue(pdwWorkQueue : UInt32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.MFAllocateWorkQueue(pdwWorkQueue)
+    Win32cr::LibCBridge.call C.MFAllocateWorkQueue(pdwWorkQueue), "mfplat.dll"
     {% end %}
   end
 
   def mFLockWorkQueue(dwWorkQueue : UInt32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.MFLockWorkQueue(dwWorkQueue)
+    Win32cr::LibCBridge.call C.MFLockWorkQueue(dwWorkQueue), "mfplat.dll"
     {% end %}
   end
 
   def mFUnlockWorkQueue(dwWorkQueue : UInt32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.MFUnlockWorkQueue(dwWorkQueue)
+    Win32cr::LibCBridge.call C.MFUnlockWorkQueue(dwWorkQueue), "mfplat.dll"
     {% end %}
   end
 
   def mFBeginRegisterWorkQueueWithMMCSS(dwWorkQueueId : UInt32, wszClass : Win32cr::Foundation::PWSTR, dwTaskId : UInt32, pDoneCallback : Void*, pDoneState : Void*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.MFBeginRegisterWorkQueueWithMMCSS(dwWorkQueueId, wszClass, dwTaskId, pDoneCallback, pDoneState)
+    Win32cr::LibCBridge.call C.MFBeginRegisterWorkQueueWithMMCSS(dwWorkQueueId, wszClass, dwTaskId, pDoneCallback, pDoneState), "mfplat.dll"
     {% end %}
   end
 
   def mFBeginRegisterWorkQueueWithMMCSSEx(dwWorkQueueId : UInt32, wszClass : Win32cr::Foundation::PWSTR, dwTaskId : UInt32, lPriority : Int32, pDoneCallback : Void*, pDoneState : Void*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.MFBeginRegisterWorkQueueWithMMCSSEx(dwWorkQueueId, wszClass, dwTaskId, lPriority, pDoneCallback, pDoneState)
+    Win32cr::LibCBridge.call C.MFBeginRegisterWorkQueueWithMMCSSEx(dwWorkQueueId, wszClass, dwTaskId, lPriority, pDoneCallback, pDoneState), "mfplat.dll"
     {% end %}
   end
 
   def mFEndRegisterWorkQueueWithMMCSS(pResult : Void*, pdwTaskId : UInt32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.MFEndRegisterWorkQueueWithMMCSS(pResult, pdwTaskId)
+    Win32cr::LibCBridge.call C.MFEndRegisterWorkQueueWithMMCSS(pResult, pdwTaskId), "mfplat.dll"
     {% end %}
   end
 
   def mFBeginUnregisterWorkQueueWithMMCSS(dwWorkQueueId : UInt32, pDoneCallback : Void*, pDoneState : Void*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.MFBeginUnregisterWorkQueueWithMMCSS(dwWorkQueueId, pDoneCallback, pDoneState)
+    Win32cr::LibCBridge.call C.MFBeginUnregisterWorkQueueWithMMCSS(dwWorkQueueId, pDoneCallback, pDoneState), "mfplat.dll"
     {% end %}
   end
 
   def mFEndUnregisterWorkQueueWithMMCSS(pResult : Void*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.MFEndUnregisterWorkQueueWithMMCSS(pResult)
+    Win32cr::LibCBridge.call C.MFEndUnregisterWorkQueueWithMMCSS(pResult), "mfplat.dll"
     {% end %}
   end
 
   def mFGetWorkQueueMMCSSClass(dwWorkQueueId : UInt32, pwszClass : Win32cr::Foundation::PWSTR, pcchClass : UInt32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.MFGetWorkQueueMMCSSClass(dwWorkQueueId, pwszClass, pcchClass)
+    Win32cr::LibCBridge.call C.MFGetWorkQueueMMCSSClass(dwWorkQueueId, pwszClass, pcchClass), "mfplat.dll"
     {% end %}
   end
 
   def mFGetWorkQueueMMCSSTaskId(dwWorkQueueId : UInt32, pdwTaskId : UInt32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.MFGetWorkQueueMMCSSTaskId(dwWorkQueueId, pdwTaskId)
+    Win32cr::LibCBridge.call C.MFGetWorkQueueMMCSSTaskId(dwWorkQueueId, pdwTaskId), "mfplat.dll"
     {% end %}
   end
 
   def mFRegisterPlatformWithMMCSS(wszClass : Win32cr::Foundation::PWSTR, pdwTaskId : UInt32*, lPriority : Int32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.MFRegisterPlatformWithMMCSS(wszClass, pdwTaskId, lPriority)
+    Win32cr::LibCBridge.call C.MFRegisterPlatformWithMMCSS(wszClass, pdwTaskId, lPriority), "mfplat.dll"
     {% end %}
   end
 
   def mFUnregisterPlatformFromMMCSS : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.MFUnregisterPlatformFromMMCSS
+    Win32cr::LibCBridge.call C.MFUnregisterPlatformFromMMCSS, "mfplat.dll"
     {% end %}
   end
 
   def mFLockSharedWorkQueue(wszClass : Win32cr::Foundation::PWSTR, base_priority : Int32, pdwTaskId : UInt32*, pID : UInt32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.MFLockSharedWorkQueue(wszClass, base_priority, pdwTaskId, pID)
+    Win32cr::LibCBridge.call C.MFLockSharedWorkQueue(wszClass, base_priority, pdwTaskId, pID), "mfplat.dll"
     {% end %}
   end
 
   def mFGetWorkQueueMMCSSPriority(dwWorkQueueId : UInt32, lPriority : Int32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.MFGetWorkQueueMMCSSPriority(dwWorkQueueId, lPriority)
+    Win32cr::LibCBridge.call C.MFGetWorkQueueMMCSSPriority(dwWorkQueueId, lPriority), "mfplat.dll"
     {% end %}
   end
 
   def mFCreateAsyncResult(punkObject : Void*, pCallback : Void*, punkState : Void*, ppAsyncResult : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.MFCreateAsyncResult(punkObject, pCallback, punkState, ppAsyncResult)
+    Win32cr::LibCBridge.call C.MFCreateAsyncResult(punkObject, pCallback, punkState, ppAsyncResult), "mfplat.dll"
     {% end %}
   end
 
   def mFInvokeCallback(pAsyncResult : Void*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.MFInvokeCallback(pAsyncResult)
+    Win32cr::LibCBridge.call C.MFInvokeCallback(pAsyncResult), "mfplat.dll"
     {% end %}
   end
 
   def mFCreateFile(access_mode : Win32cr::Media::MediaFoundation::MF_FILE_ACCESSMODE, open_mode : Win32cr::Media::MediaFoundation::MF_FILE_OPENMODE, fFlags : Win32cr::Media::MediaFoundation::MF_FILE_FLAGS, pwszFileURL : Win32cr::Foundation::PWSTR, ppIByteStream : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.MFCreateFile(access_mode, open_mode, fFlags, pwszFileURL, ppIByteStream)
+    Win32cr::LibCBridge.call C.MFCreateFile(access_mode, open_mode, fFlags, pwszFileURL, ppIByteStream), "mfplat.dll"
     {% end %}
   end
 
   def mFCreateTempFile(access_mode : Win32cr::Media::MediaFoundation::MF_FILE_ACCESSMODE, open_mode : Win32cr::Media::MediaFoundation::MF_FILE_OPENMODE, fFlags : Win32cr::Media::MediaFoundation::MF_FILE_FLAGS, ppIByteStream : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.MFCreateTempFile(access_mode, open_mode, fFlags, ppIByteStream)
+    Win32cr::LibCBridge.call C.MFCreateTempFile(access_mode, open_mode, fFlags, ppIByteStream), "mfplat.dll"
     {% end %}
   end
 
   def mFBeginCreateFile(access_mode : Win32cr::Media::MediaFoundation::MF_FILE_ACCESSMODE, open_mode : Win32cr::Media::MediaFoundation::MF_FILE_OPENMODE, fFlags : Win32cr::Media::MediaFoundation::MF_FILE_FLAGS, pwszFilePath : Win32cr::Foundation::PWSTR, pCallback : Void*, pState : Void*, ppCancelCookie : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.MFBeginCreateFile(access_mode, open_mode, fFlags, pwszFilePath, pCallback, pState, ppCancelCookie)
+    Win32cr::LibCBridge.call C.MFBeginCreateFile(access_mode, open_mode, fFlags, pwszFilePath, pCallback, pState, ppCancelCookie), "mfplat.dll"
     {% end %}
   end
 
   def mFEndCreateFile(pResult : Void*, ppFile : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.MFEndCreateFile(pResult, ppFile)
+    Win32cr::LibCBridge.call C.MFEndCreateFile(pResult, ppFile), "mfplat.dll"
     {% end %}
   end
 
   def mFCancelCreateFile(pCancelCookie : Void*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.MFCancelCreateFile(pCancelCookie)
+    Win32cr::LibCBridge.call C.MFCancelCreateFile(pCancelCookie), "mfplat.dll"
     {% end %}
   end
 
   def mFCreateMemoryBuffer(cbMaxLength : UInt32, ppBuffer : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.MFCreateMemoryBuffer(cbMaxLength, ppBuffer)
+    Win32cr::LibCBridge.call C.MFCreateMemoryBuffer(cbMaxLength, ppBuffer), "mfplat.dll"
     {% end %}
   end
 
   def mFCreateMediaBufferWrapper(pBuffer : Void*, cbOffset : UInt32, dwLength : UInt32, ppBuffer : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.MFCreateMediaBufferWrapper(pBuffer, cbOffset, dwLength, ppBuffer)
+    Win32cr::LibCBridge.call C.MFCreateMediaBufferWrapper(pBuffer, cbOffset, dwLength, ppBuffer), "mfplat.dll"
     {% end %}
   end
 
   def mFCreateLegacyMediaBufferOnMFMediaBuffer(pSample : Void*, pMFMediaBuffer : Void*, cbOffset : UInt32, ppMediaBuffer : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.MFCreateLegacyMediaBufferOnMFMediaBuffer(pSample, pMFMediaBuffer, cbOffset, ppMediaBuffer)
+    Win32cr::LibCBridge.call C.MFCreateLegacyMediaBufferOnMFMediaBuffer(pSample, pMFMediaBuffer, cbOffset, ppMediaBuffer), "mfplat.dll"
     {% end %}
   end
 
   def mFMapDX9FormatToDXGIFormat(dx9 : UInt32) : Win32cr::Graphics::Dxgi::Common::DXGI_FORMAT
     {% if !flag?(:docs) %}
-    C.MFMapDX9FormatToDXGIFormat(dx9)
+    Win32cr::LibCBridge.call C.MFMapDX9FormatToDXGIFormat(dx9), "mfplat.dll"
     {% end %}
   end
 
   def mFMapDXGIFormatToDX9Format(dx11 : Win32cr::Graphics::Dxgi::Common::DXGI_FORMAT) : UInt32
     {% if !flag?(:docs) %}
-    C.MFMapDXGIFormatToDX9Format(dx11)
+    Win32cr::LibCBridge.call C.MFMapDXGIFormatToDX9Format(dx11), "mfplat.dll"
     {% end %}
   end
 
   def mFLockDXGIDeviceManager(pResetToken : UInt32*, ppManager : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.MFLockDXGIDeviceManager(pResetToken, ppManager)
+    Win32cr::LibCBridge.call C.MFLockDXGIDeviceManager(pResetToken, ppManager), "mfplat.dll"
     {% end %}
   end
 
   def mFUnlockDXGIDeviceManager : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.MFUnlockDXGIDeviceManager
+    Win32cr::LibCBridge.call C.MFUnlockDXGIDeviceManager, "mfplat.dll"
     {% end %}
   end
 
   def mFCreateDXSurfaceBuffer(riid : LibC::GUID*, punkSurface : Void*, fBottomUpWhenLinear : Win32cr::Foundation::BOOL, ppBuffer : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.MFCreateDXSurfaceBuffer(riid, punkSurface, fBottomUpWhenLinear, ppBuffer)
+    Win32cr::LibCBridge.call C.MFCreateDXSurfaceBuffer(riid, punkSurface, fBottomUpWhenLinear, ppBuffer), "mfplat.dll"
     {% end %}
   end
 
   def mFCreateWICBitmapBuffer(riid : LibC::GUID*, punkSurface : Void*, ppBuffer : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.MFCreateWICBitmapBuffer(riid, punkSurface, ppBuffer)
+    Win32cr::LibCBridge.call C.MFCreateWICBitmapBuffer(riid, punkSurface, ppBuffer), "mfplat.dll"
     {% end %}
   end
 
   def mFCreateDXGISurfaceBuffer(riid : LibC::GUID*, punkSurface : Void*, uSubresourceIndex : UInt32, fBottomUpWhenLinear : Win32cr::Foundation::BOOL, ppBuffer : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.MFCreateDXGISurfaceBuffer(riid, punkSurface, uSubresourceIndex, fBottomUpWhenLinear, ppBuffer)
+    Win32cr::LibCBridge.call C.MFCreateDXGISurfaceBuffer(riid, punkSurface, uSubresourceIndex, fBottomUpWhenLinear, ppBuffer), "mfplat.dll"
     {% end %}
   end
 
   def mFCreateDXGICrossAdapterBuffer(riid : LibC::GUID*, punkDevice : Void*, pMediaType : Void*, uSubresource : UInt32, ppBuffer : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.MFCreateDXGICrossAdapterBuffer(riid, punkDevice, pMediaType, uSubresource, ppBuffer)
+    Win32cr::LibCBridge.call C.MFCreateDXGICrossAdapterBuffer(riid, punkDevice, pMediaType, uSubresource, ppBuffer), "mfplat.dll"
     {% end %}
   end
 
   def mFCreateVideoSampleAllocatorEx(riid : LibC::GUID*, ppSampleAllocator : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.MFCreateVideoSampleAllocatorEx(riid, ppSampleAllocator)
+    Win32cr::LibCBridge.call C.MFCreateVideoSampleAllocatorEx(riid, ppSampleAllocator), "mfplat.dll"
     {% end %}
   end
 
   def mFCreateDXGIDeviceManager(resetToken : UInt32*, ppDeviceManager : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.MFCreateDXGIDeviceManager(resetToken, ppDeviceManager)
+    Win32cr::LibCBridge.call C.MFCreateDXGIDeviceManager(resetToken, ppDeviceManager), "mfplat.dll"
     {% end %}
   end
 
   def mFGetDXGIDeviceManageMode(pDeviceManager : Void*, mode : Win32cr::Media::MediaFoundation::MF_DXGI_DEVICE_MANAGER_MODE*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.MFGetDXGIDeviceManageMode(pDeviceManager, mode)
+    Win32cr::LibCBridge.call C.MFGetDXGIDeviceManageMode(pDeviceManager, mode), "mfplat.dll"
     {% end %}
   end
 
   def mFCreateAlignedMemoryBuffer(cbMaxLength : UInt32, cbAligment : UInt32, ppBuffer : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.MFCreateAlignedMemoryBuffer(cbMaxLength, cbAligment, ppBuffer)
+    Win32cr::LibCBridge.call C.MFCreateAlignedMemoryBuffer(cbMaxLength, cbAligment, ppBuffer), "mfplat.dll"
     {% end %}
   end
 
   def mFCreateMediaEvent(met : UInt32, guidExtendedType : LibC::GUID*, hrStatus : Win32cr::Foundation::HRESULT, pvValue : Win32cr::System::Com::StructuredStorage::PROPVARIANT*, ppEvent : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.MFCreateMediaEvent(met, guidExtendedType, hrStatus, pvValue, ppEvent)
+    Win32cr::LibCBridge.call C.MFCreateMediaEvent(met, guidExtendedType, hrStatus, pvValue, ppEvent), "mfplat.dll"
     {% end %}
   end
 
   def mFCreateEventQueue(ppMediaEventQueue : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.MFCreateEventQueue(ppMediaEventQueue)
+    Win32cr::LibCBridge.call C.MFCreateEventQueue(ppMediaEventQueue), "mfplat.dll"
     {% end %}
   end
 
   def mFCreateSample(ppIMFSample : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.MFCreateSample(ppIMFSample)
+    Win32cr::LibCBridge.call C.MFCreateSample(ppIMFSample), "mfplat.dll"
     {% end %}
   end
 
   def mFCreateAttributes(ppMFAttributes : Void**, cInitialSize : UInt32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.MFCreateAttributes(ppMFAttributes, cInitialSize)
+    Win32cr::LibCBridge.call C.MFCreateAttributes(ppMFAttributes, cInitialSize), "mfplat.dll"
     {% end %}
   end
 
   def mFInitAttributesFromBlob(pAttributes : Void*, pBuf : UInt8*, cbBufSize : UInt32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.MFInitAttributesFromBlob(pAttributes, pBuf, cbBufSize)
+    Win32cr::LibCBridge.call C.MFInitAttributesFromBlob(pAttributes, pBuf, cbBufSize), "mfplat.dll"
     {% end %}
   end
 
   def mFGetAttributesAsBlobSize(pAttributes : Void*, pcbBufSize : UInt32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.MFGetAttributesAsBlobSize(pAttributes, pcbBufSize)
+    Win32cr::LibCBridge.call C.MFGetAttributesAsBlobSize(pAttributes, pcbBufSize), "mfplat.dll"
     {% end %}
   end
 
   def mFGetAttributesAsBlob(pAttributes : Void*, pBuf : UInt8*, cbBufSize : UInt32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.MFGetAttributesAsBlob(pAttributes, pBuf, cbBufSize)
+    Win32cr::LibCBridge.call C.MFGetAttributesAsBlob(pAttributes, pBuf, cbBufSize), "mfplat.dll"
     {% end %}
   end
 
   def mFTRegister(clsidMFT : LibC::GUID, guidCategory : LibC::GUID, pszName : Win32cr::Foundation::PWSTR, flags : UInt32, cInputTypes : UInt32, pInputTypes : Win32cr::Media::MediaFoundation::MFT_REGISTER_TYPE_INFO*, cOutputTypes : UInt32, pOutputTypes : Win32cr::Media::MediaFoundation::MFT_REGISTER_TYPE_INFO*, pAttributes : Void*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.MFTRegister(clsidMFT, guidCategory, pszName, flags, cInputTypes, pInputTypes, cOutputTypes, pOutputTypes, pAttributes)
+    Win32cr::LibCBridge.call C.MFTRegister(clsidMFT, guidCategory, pszName, flags, cInputTypes, pInputTypes, cOutputTypes, pOutputTypes, pAttributes), "mfplat.dll"
     {% end %}
   end
 
   def mFTUnregister(clsidMFT : LibC::GUID) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.MFTUnregister(clsidMFT)
+    Win32cr::LibCBridge.call C.MFTUnregister(clsidMFT), "mfplat.dll"
     {% end %}
   end
 
   def mFTRegisterLocal(pClassFactory : Void*, guidCategory : LibC::GUID*, pszName : Win32cr::Foundation::PWSTR, flags : UInt32, cInputTypes : UInt32, pInputTypes : Win32cr::Media::MediaFoundation::MFT_REGISTER_TYPE_INFO*, cOutputTypes : UInt32, pOutputTypes : Win32cr::Media::MediaFoundation::MFT_REGISTER_TYPE_INFO*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.MFTRegisterLocal(pClassFactory, guidCategory, pszName, flags, cInputTypes, pInputTypes, cOutputTypes, pOutputTypes)
+    Win32cr::LibCBridge.call C.MFTRegisterLocal(pClassFactory, guidCategory, pszName, flags, cInputTypes, pInputTypes, cOutputTypes, pOutputTypes), "mfplat.dll"
     {% end %}
   end
 
   def mFTUnregisterLocal(pClassFactory : Void*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.MFTUnregisterLocal(pClassFactory)
+    Win32cr::LibCBridge.call C.MFTUnregisterLocal(pClassFactory), "mfplat.dll"
     {% end %}
   end
 
   def mFTRegisterLocalByCLSID(clisdMFT : LibC::GUID*, guidCategory : LibC::GUID*, pszName : Win32cr::Foundation::PWSTR, flags : UInt32, cInputTypes : UInt32, pInputTypes : Win32cr::Media::MediaFoundation::MFT_REGISTER_TYPE_INFO*, cOutputTypes : UInt32, pOutputTypes : Win32cr::Media::MediaFoundation::MFT_REGISTER_TYPE_INFO*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.MFTRegisterLocalByCLSID(clisdMFT, guidCategory, pszName, flags, cInputTypes, pInputTypes, cOutputTypes, pOutputTypes)
+    Win32cr::LibCBridge.call C.MFTRegisterLocalByCLSID(clisdMFT, guidCategory, pszName, flags, cInputTypes, pInputTypes, cOutputTypes, pOutputTypes), "mfplat.dll"
     {% end %}
   end
 
   def mFTUnregisterLocalByCLSID(clsidMFT : LibC::GUID) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.MFTUnregisterLocalByCLSID(clsidMFT)
+    Win32cr::LibCBridge.call C.MFTUnregisterLocalByCLSID(clsidMFT), "mfplat.dll"
     {% end %}
   end
 
   def mFTEnum(guidCategory : LibC::GUID, flags : UInt32, pInputType : Win32cr::Media::MediaFoundation::MFT_REGISTER_TYPE_INFO*, pOutputType : Win32cr::Media::MediaFoundation::MFT_REGISTER_TYPE_INFO*, pAttributes : Void*, ppclsidMFT : LibC::GUID**, pcMFTs : UInt32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.MFTEnum(guidCategory, flags, pInputType, pOutputType, pAttributes, ppclsidMFT, pcMFTs)
+    Win32cr::LibCBridge.call C.MFTEnum(guidCategory, flags, pInputType, pOutputType, pAttributes, ppclsidMFT, pcMFTs), "mfplat.dll"
     {% end %}
   end
 
   def mFTEnumEx(guidCategory : LibC::GUID, flags : Win32cr::Media::MediaFoundation::MFT_ENUM_FLAG, pInputType : Win32cr::Media::MediaFoundation::MFT_REGISTER_TYPE_INFO*, pOutputType : Win32cr::Media::MediaFoundation::MFT_REGISTER_TYPE_INFO*, pppMFTActivate : Void***, pnumMFTActivate : UInt32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.MFTEnumEx(guidCategory, flags, pInputType, pOutputType, pppMFTActivate, pnumMFTActivate)
+    Win32cr::LibCBridge.call C.MFTEnumEx(guidCategory, flags, pInputType, pOutputType, pppMFTActivate, pnumMFTActivate), "mfplat.dll"
     {% end %}
   end
 
   def mFTEnum2(guidCategory : LibC::GUID, flags : Win32cr::Media::MediaFoundation::MFT_ENUM_FLAG, pInputType : Win32cr::Media::MediaFoundation::MFT_REGISTER_TYPE_INFO*, pOutputType : Win32cr::Media::MediaFoundation::MFT_REGISTER_TYPE_INFO*, pAttributes : Void*, pppMFTActivate : Void***, pnumMFTActivate : UInt32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.MFTEnum2(guidCategory, flags, pInputType, pOutputType, pAttributes, pppMFTActivate, pnumMFTActivate)
+    Win32cr::LibCBridge.call C.MFTEnum2(guidCategory, flags, pInputType, pOutputType, pAttributes, pppMFTActivate, pnumMFTActivate), "mfplat.dll"
     {% end %}
   end
 
   def mFTGetInfo(clsidMFT : LibC::GUID, pszName : Win32cr::Foundation::PWSTR*, ppInputTypes : Win32cr::Media::MediaFoundation::MFT_REGISTER_TYPE_INFO**, pcInputTypes : UInt32*, ppOutputTypes : Win32cr::Media::MediaFoundation::MFT_REGISTER_TYPE_INFO**, pcOutputTypes : UInt32*, ppAttributes : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.MFTGetInfo(clsidMFT, pszName, ppInputTypes, pcInputTypes, ppOutputTypes, pcOutputTypes, ppAttributes)
+    Win32cr::LibCBridge.call C.MFTGetInfo(clsidMFT, pszName, ppInputTypes, pcInputTypes, ppOutputTypes, pcOutputTypes, ppAttributes), "mfplat.dll"
     {% end %}
   end
 
   def mFGetPluginControl(ppPluginControl : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.MFGetPluginControl(ppPluginControl)
+    Win32cr::LibCBridge.call C.MFGetPluginControl(ppPluginControl), "mfplat.dll"
     {% end %}
   end
 
   def mFGetMFTMerit(pMFT : Void*, cbVerifier : UInt32, verifier : UInt8*, merit : UInt32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.MFGetMFTMerit(pMFT, cbVerifier, verifier, merit)
+    Win32cr::LibCBridge.call C.MFGetMFTMerit(pMFT, cbVerifier, verifier, merit), "mfplat.dll"
     {% end %}
   end
 
   def mFRegisterLocalSchemeHandler(szScheme : Win32cr::Foundation::PWSTR, pActivate : Void*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.MFRegisterLocalSchemeHandler(szScheme, pActivate)
+    Win32cr::LibCBridge.call C.MFRegisterLocalSchemeHandler(szScheme, pActivate), "mfplat.dll"
     {% end %}
   end
 
   def mFRegisterLocalByteStreamHandler(szFileExtension : Win32cr::Foundation::PWSTR, szMimeType : Win32cr::Foundation::PWSTR, pActivate : Void*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.MFRegisterLocalByteStreamHandler(szFileExtension, szMimeType, pActivate)
+    Win32cr::LibCBridge.call C.MFRegisterLocalByteStreamHandler(szFileExtension, szMimeType, pActivate), "mfplat.dll"
     {% end %}
   end
 
   def mFCreateMFByteStreamWrapper(pStream : Void*, ppStreamWrapper : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.MFCreateMFByteStreamWrapper(pStream, ppStreamWrapper)
+    Win32cr::LibCBridge.call C.MFCreateMFByteStreamWrapper(pStream, ppStreamWrapper), "mfplat.dll"
     {% end %}
   end
 
   def mFCreateMediaExtensionActivate(szActivatableClassId : Win32cr::Foundation::PWSTR, pConfiguration : Void*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.MFCreateMediaExtensionActivate(szActivatableClassId, pConfiguration, riid, ppvObject)
+    Win32cr::LibCBridge.call C.MFCreateMediaExtensionActivate(szActivatableClassId, pConfiguration, riid, ppvObject), "mfplat.dll"
     {% end %}
   end
 
   def mFCreateMuxStreamAttributes(pAttributesToMux : Void*, ppMuxAttribs : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.MFCreateMuxStreamAttributes(pAttributesToMux, ppMuxAttribs)
+    Win32cr::LibCBridge.call C.MFCreateMuxStreamAttributes(pAttributesToMux, ppMuxAttribs), "mfplat.dll"
     {% end %}
   end
 
   def mFCreateMuxStreamMediaType(pMediaTypesToMux : Void*, ppMuxMediaType : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.MFCreateMuxStreamMediaType(pMediaTypesToMux, ppMuxMediaType)
+    Win32cr::LibCBridge.call C.MFCreateMuxStreamMediaType(pMediaTypesToMux, ppMuxMediaType), "mfplat.dll"
     {% end %}
   end
 
   def mFCreateMuxStreamSample(pSamplesToMux : Void*, ppMuxSample : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.MFCreateMuxStreamSample(pSamplesToMux, ppMuxSample)
+    Win32cr::LibCBridge.call C.MFCreateMuxStreamSample(pSamplesToMux, ppMuxSample), "mfplat.dll"
     {% end %}
   end
 
   def mFValidateMediaTypeSize(format_type : LibC::GUID, pBlock : UInt8*, cbSize : UInt32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.MFValidateMediaTypeSize(format_type, pBlock, cbSize)
+    Win32cr::LibCBridge.call C.MFValidateMediaTypeSize(format_type, pBlock, cbSize), "mfplat.dll"
     {% end %}
   end
 
   def mFCreateMediaType(ppMFType : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.MFCreateMediaType(ppMFType)
+    Win32cr::LibCBridge.call C.MFCreateMediaType(ppMFType), "mfplat.dll"
     {% end %}
   end
 
   def mFCreateMFVideoFormatFromMFMediaType(pMFType : Void*, ppMFVF : Win32cr::Media::MediaFoundation::MFVIDEOFORMAT**, pcbSize : UInt32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.MFCreateMFVideoFormatFromMFMediaType(pMFType, ppMFVF, pcbSize)
+    Win32cr::LibCBridge.call C.MFCreateMFVideoFormatFromMFMediaType(pMFType, ppMFVF, pcbSize), "mfplat.dll"
     {% end %}
   end
 
   def mFCreateWaveFormatExFromMFMediaType(pMFType : Void*, ppWF : Win32cr::Media::Audio::WAVEFORMATEX**, pcbSize : UInt32*, flags : UInt32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.MFCreateWaveFormatExFromMFMediaType(pMFType, ppWF, pcbSize, flags)
+    Win32cr::LibCBridge.call C.MFCreateWaveFormatExFromMFMediaType(pMFType, ppWF, pcbSize, flags), "mfplat.dll"
     {% end %}
   end
 
   def mFInitMediaTypeFromVideoInfoHeader(pMFType : Void*, pVIH : Win32cr::Media::MediaFoundation::VIDEOINFOHEADER*, cbBufSize : UInt32, pSubtype : LibC::GUID*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.MFInitMediaTypeFromVideoInfoHeader(pMFType, pVIH, cbBufSize, pSubtype)
+    Win32cr::LibCBridge.call C.MFInitMediaTypeFromVideoInfoHeader(pMFType, pVIH, cbBufSize, pSubtype), "mfplat.dll"
     {% end %}
   end
 
   def mFInitMediaTypeFromVideoInfoHeader2(pMFType : Void*, pVIH2 : Win32cr::Media::MediaFoundation::VIDEOINFOHEADER2*, cbBufSize : UInt32, pSubtype : LibC::GUID*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.MFInitMediaTypeFromVideoInfoHeader2(pMFType, pVIH2, cbBufSize, pSubtype)
+    Win32cr::LibCBridge.call C.MFInitMediaTypeFromVideoInfoHeader2(pMFType, pVIH2, cbBufSize, pSubtype), "mfplat.dll"
     {% end %}
   end
 
   def mFInitMediaTypeFromMPEG1VideoInfo(pMFType : Void*, pMP1VI : Win32cr::Media::MediaFoundation::MPEG1VIDEOINFO*, cbBufSize : UInt32, pSubtype : LibC::GUID*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.MFInitMediaTypeFromMPEG1VideoInfo(pMFType, pMP1VI, cbBufSize, pSubtype)
+    Win32cr::LibCBridge.call C.MFInitMediaTypeFromMPEG1VideoInfo(pMFType, pMP1VI, cbBufSize, pSubtype), "mfplat.dll"
     {% end %}
   end
 
   def mFInitMediaTypeFromMPEG2VideoInfo(pMFType : Void*, pMP2VI : Win32cr::Media::MediaFoundation::MPEG2VIDEOINFO*, cbBufSize : UInt32, pSubtype : LibC::GUID*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.MFInitMediaTypeFromMPEG2VideoInfo(pMFType, pMP2VI, cbBufSize, pSubtype)
+    Win32cr::LibCBridge.call C.MFInitMediaTypeFromMPEG2VideoInfo(pMFType, pMP2VI, cbBufSize, pSubtype), "mfplat.dll"
     {% end %}
   end
 
   def mFCalculateBitmapImageSize(pBMIH : Win32cr::Graphics::Gdi::BITMAPINFOHEADER*, cbBufSize : UInt32, pcbImageSize : UInt32*, pbKnown : Win32cr::Foundation::BOOL*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.MFCalculateBitmapImageSize(pBMIH, cbBufSize, pcbImageSize, pbKnown)
+    Win32cr::LibCBridge.call C.MFCalculateBitmapImageSize(pBMIH, cbBufSize, pcbImageSize, pbKnown), "mfplat.dll"
     {% end %}
   end
 
   def mFCalculateImageSize(guidSubtype : LibC::GUID*, unWidth : UInt32, unHeight : UInt32, pcbImageSize : UInt32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.MFCalculateImageSize(guidSubtype, unWidth, unHeight, pcbImageSize)
+    Win32cr::LibCBridge.call C.MFCalculateImageSize(guidSubtype, unWidth, unHeight, pcbImageSize), "mfplat.dll"
     {% end %}
   end
 
   def mFFrameRateToAverageTimePerFrame(unNumerator : UInt32, unDenominator : UInt32, punAverageTimePerFrame : UInt64*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.MFFrameRateToAverageTimePerFrame(unNumerator, unDenominator, punAverageTimePerFrame)
+    Win32cr::LibCBridge.call C.MFFrameRateToAverageTimePerFrame(unNumerator, unDenominator, punAverageTimePerFrame), "mfplat.dll"
     {% end %}
   end
 
   def mFAverageTimePerFrameToFrameRate(unAverageTimePerFrame : UInt64, punNumerator : UInt32*, punDenominator : UInt32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.MFAverageTimePerFrameToFrameRate(unAverageTimePerFrame, punNumerator, punDenominator)
+    Win32cr::LibCBridge.call C.MFAverageTimePerFrameToFrameRate(unAverageTimePerFrame, punNumerator, punDenominator), "mfplat.dll"
     {% end %}
   end
 
   def mFInitMediaTypeFromWaveFormatEx(pMFType : Void*, pWaveFormat : Win32cr::Media::Audio::WAVEFORMATEX*, cbBufSize : UInt32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.MFInitMediaTypeFromWaveFormatEx(pMFType, pWaveFormat, cbBufSize)
+    Win32cr::LibCBridge.call C.MFInitMediaTypeFromWaveFormatEx(pMFType, pWaveFormat, cbBufSize), "mfplat.dll"
     {% end %}
   end
 
   def mFInitMediaTypeFromMFVideoFormat(pMFType : Void*, pMFVF : Win32cr::Media::MediaFoundation::MFVIDEOFORMAT*, cbBufSize : UInt32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.MFInitMediaTypeFromMFVideoFormat(pMFType, pMFVF, cbBufSize)
+    Win32cr::LibCBridge.call C.MFInitMediaTypeFromMFVideoFormat(pMFType, pMFVF, cbBufSize), "mfplat.dll"
     {% end %}
   end
 
   def mFInitMediaTypeFromAMMediaType(pMFType : Void*, pAMType : Win32cr::Media::MediaFoundation::AM_MEDIA_TYPE*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.MFInitMediaTypeFromAMMediaType(pMFType, pAMType)
+    Win32cr::LibCBridge.call C.MFInitMediaTypeFromAMMediaType(pMFType, pAMType), "mfplat.dll"
     {% end %}
   end
 
   def mFInitAMMediaTypeFromMFMediaType(pMFType : Void*, guidFormatBlockType : LibC::GUID, pAMType : Win32cr::Media::MediaFoundation::AM_MEDIA_TYPE*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.MFInitAMMediaTypeFromMFMediaType(pMFType, guidFormatBlockType, pAMType)
+    Win32cr::LibCBridge.call C.MFInitAMMediaTypeFromMFMediaType(pMFType, guidFormatBlockType, pAMType), "mfplat.dll"
     {% end %}
   end
 
   def mFCreateAMMediaTypeFromMFMediaType(pMFType : Void*, guidFormatBlockType : LibC::GUID, ppAMType : Win32cr::Media::MediaFoundation::AM_MEDIA_TYPE**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.MFCreateAMMediaTypeFromMFMediaType(pMFType, guidFormatBlockType, ppAMType)
+    Win32cr::LibCBridge.call C.MFCreateAMMediaTypeFromMFMediaType(pMFType, guidFormatBlockType, ppAMType), "mfplat.dll"
     {% end %}
   end
 
   def mFCompareFullToPartialMediaType(pMFTypeFull : Void*, pMFTypePartial : Void*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.MFCompareFullToPartialMediaType(pMFTypeFull, pMFTypePartial)
+    Win32cr::LibCBridge.call C.MFCompareFullToPartialMediaType(pMFTypeFull, pMFTypePartial), "mfplat.dll"
     {% end %}
   end
 
   def mFWrapMediaType(pOrig : Void*, major_type : LibC::GUID*, sub_type : LibC::GUID*, ppWrap : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.MFWrapMediaType(pOrig, major_type, sub_type, ppWrap)
+    Win32cr::LibCBridge.call C.MFWrapMediaType(pOrig, major_type, sub_type, ppWrap), "mfplat.dll"
     {% end %}
   end
 
   def mFUnwrapMediaType(pWrap : Void*, ppOrig : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.MFUnwrapMediaType(pWrap, ppOrig)
+    Win32cr::LibCBridge.call C.MFUnwrapMediaType(pWrap, ppOrig), "mfplat.dll"
     {% end %}
   end
 
   def mFGetStrideForBitmapInfoHeader(format : UInt32, dwWidth : UInt32, pStride : Int32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.MFGetStrideForBitmapInfoHeader(format, dwWidth, pStride)
+    Win32cr::LibCBridge.call C.MFGetStrideForBitmapInfoHeader(format, dwWidth, pStride), "mfplat.dll"
     {% end %}
   end
 
   def mFCreateVideoMediaType(pVideoFormat : Win32cr::Media::MediaFoundation::MFVIDEOFORMAT*, ppIVideoMediaType : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.MFCreateVideoMediaType(pVideoFormat, ppIVideoMediaType)
+    Win32cr::LibCBridge.call C.MFCreateVideoMediaType(pVideoFormat, ppIVideoMediaType), "mfplat.dll"
     {% end %}
   end
 
   def mFCreateVideoMediaTypeFromSubtype(pAMSubtype : LibC::GUID*, ppIVideoMediaType : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.MFCreateVideoMediaTypeFromSubtype(pAMSubtype, ppIVideoMediaType)
+    Win32cr::LibCBridge.call C.MFCreateVideoMediaTypeFromSubtype(pAMSubtype, ppIVideoMediaType), "mfplat.dll"
     {% end %}
   end
 
   def mFIsFormatYUV(format : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.MFIsFormatYUV(format)
+    Win32cr::LibCBridge.call C.MFIsFormatYUV(format), "evr.dll"
     {% end %}
   end
 
   def mFCreateVideoMediaTypeFromBitMapInfoHeader(pbmihBitMapInfoHeader : Win32cr::Graphics::Gdi::BITMAPINFOHEADER*, dwPixelAspectRatioX : UInt32, dwPixelAspectRatioY : UInt32, interlace_mode : Win32cr::Media::MediaFoundation::MFVideoInterlaceMode, video_flags : UInt64, qwFramesPerSecondNumerator : UInt64, qwFramesPerSecondDenominator : UInt64, dwMaxBitRate : UInt32, ppIVideoMediaType : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.MFCreateVideoMediaTypeFromBitMapInfoHeader(pbmihBitMapInfoHeader, dwPixelAspectRatioX, dwPixelAspectRatioY, interlace_mode, video_flags, qwFramesPerSecondNumerator, qwFramesPerSecondDenominator, dwMaxBitRate, ppIVideoMediaType)
+    Win32cr::LibCBridge.call C.MFCreateVideoMediaTypeFromBitMapInfoHeader(pbmihBitMapInfoHeader, dwPixelAspectRatioX, dwPixelAspectRatioY, interlace_mode, video_flags, qwFramesPerSecondNumerator, qwFramesPerSecondDenominator, dwMaxBitRate, ppIVideoMediaType), "mfplat.dll"
     {% end %}
   end
 
   def mFGetPlaneSize(format : UInt32, dwWidth : UInt32, dwHeight : UInt32, pdwPlaneSize : UInt32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.MFGetPlaneSize(format, dwWidth, dwHeight, pdwPlaneSize)
+    Win32cr::LibCBridge.call C.MFGetPlaneSize(format, dwWidth, dwHeight, pdwPlaneSize), "evr.dll"
     {% end %}
   end
 
   def mFCreateVideoMediaTypeFromBitMapInfoHeaderEx(pbmihBitMapInfoHeader : Win32cr::Graphics::Gdi::BITMAPINFOHEADER*, cbBitMapInfoHeader : UInt32, dwPixelAspectRatioX : UInt32, dwPixelAspectRatioY : UInt32, interlace_mode : Win32cr::Media::MediaFoundation::MFVideoInterlaceMode, video_flags : UInt64, dwFramesPerSecondNumerator : UInt32, dwFramesPerSecondDenominator : UInt32, dwMaxBitRate : UInt32, ppIVideoMediaType : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.MFCreateVideoMediaTypeFromBitMapInfoHeaderEx(pbmihBitMapInfoHeader, cbBitMapInfoHeader, dwPixelAspectRatioX, dwPixelAspectRatioY, interlace_mode, video_flags, dwFramesPerSecondNumerator, dwFramesPerSecondDenominator, dwMaxBitRate, ppIVideoMediaType)
+    Win32cr::LibCBridge.call C.MFCreateVideoMediaTypeFromBitMapInfoHeaderEx(pbmihBitMapInfoHeader, cbBitMapInfoHeader, dwPixelAspectRatioX, dwPixelAspectRatioY, interlace_mode, video_flags, dwFramesPerSecondNumerator, dwFramesPerSecondDenominator, dwMaxBitRate, ppIVideoMediaType), "mfplat.dll"
     {% end %}
   end
 
   def mFCreateMediaTypeFromRepresentation(guidRepresentation : LibC::GUID, pvRepresentation : Void*, ppIMediaType : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.MFCreateMediaTypeFromRepresentation(guidRepresentation, pvRepresentation, ppIMediaType)
+    Win32cr::LibCBridge.call C.MFCreateMediaTypeFromRepresentation(guidRepresentation, pvRepresentation, ppIMediaType), "mfplat.dll"
     {% end %}
   end
 
   def mFCreateAudioMediaType(pAudioFormat : Win32cr::Media::Audio::WAVEFORMATEX*, ppIAudioMediaType : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.MFCreateAudioMediaType(pAudioFormat, ppIAudioMediaType)
+    Win32cr::LibCBridge.call C.MFCreateAudioMediaType(pAudioFormat, ppIAudioMediaType), "mfplat.dll"
     {% end %}
   end
 
   def mFGetUncompressedVideoFormat(pVideoFormat : Win32cr::Media::MediaFoundation::MFVIDEOFORMAT*) : UInt32
     {% if !flag?(:docs) %}
-    C.MFGetUncompressedVideoFormat(pVideoFormat)
+    Win32cr::LibCBridge.call C.MFGetUncompressedVideoFormat(pVideoFormat), "mfplat.dll"
     {% end %}
   end
 
   def mFInitVideoFormat(pVideoFormat : Win32cr::Media::MediaFoundation::MFVIDEOFORMAT*, type__ : Win32cr::Media::MediaFoundation::MFStandardVideoFormat) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.MFInitVideoFormat(pVideoFormat, type__)
+    Win32cr::LibCBridge.call C.MFInitVideoFormat(pVideoFormat, type__), "mfplat.dll"
     {% end %}
   end
 
   def mFInitVideoFormatRGB(pVideoFormat : Win32cr::Media::MediaFoundation::MFVIDEOFORMAT*, dwWidth : UInt32, dwHeight : UInt32, d3_dfmt : UInt32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.MFInitVideoFormat_RGB(pVideoFormat, dwWidth, dwHeight, d3_dfmt)
+    Win32cr::LibCBridge.call C.MFInitVideoFormat_RGB(pVideoFormat, dwWidth, dwHeight, d3_dfmt), "mfplat.dll"
     {% end %}
   end
 
   def mFConvertColorInfoToDXVA(pdwToDXVA : UInt32*, pFromFormat : Win32cr::Media::MediaFoundation::MFVIDEOFORMAT*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.MFConvertColorInfoToDXVA(pdwToDXVA, pFromFormat)
+    Win32cr::LibCBridge.call C.MFConvertColorInfoToDXVA(pdwToDXVA, pFromFormat), "mfplat.dll"
     {% end %}
   end
 
   def mFConvertColorInfoFromDXVA(pToFormat : Win32cr::Media::MediaFoundation::MFVIDEOFORMAT*, dwFromDXVA : UInt32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.MFConvertColorInfoFromDXVA(pToFormat, dwFromDXVA)
+    Win32cr::LibCBridge.call C.MFConvertColorInfoFromDXVA(pToFormat, dwFromDXVA), "mfplat.dll"
     {% end %}
   end
 
   def mFCopyImage(pDest : UInt8*, lDestStride : Int32, pSrc : UInt8*, lSrcStride : Int32, dwWidthInBytes : UInt32, dwLines : UInt32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.MFCopyImage(pDest, lDestStride, pSrc, lSrcStride, dwWidthInBytes, dwLines)
+    Win32cr::LibCBridge.call C.MFCopyImage(pDest, lDestStride, pSrc, lSrcStride, dwWidthInBytes, dwLines), "mfplat.dll"
     {% end %}
   end
 
   def mFConvertFromFP16Array(pDest : Float32*, pSrc : UInt16*, dwCount : UInt32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.MFConvertFromFP16Array(pDest, pSrc, dwCount)
+    Win32cr::LibCBridge.call C.MFConvertFromFP16Array(pDest, pSrc, dwCount), "mfplat.dll"
     {% end %}
   end
 
   def mFConvertToFP16Array(pDest : UInt16*, pSrc : Float32*, dwCount : UInt32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.MFConvertToFP16Array(pDest, pSrc, dwCount)
+    Win32cr::LibCBridge.call C.MFConvertToFP16Array(pDest, pSrc, dwCount), "mfplat.dll"
     {% end %}
   end
 
   def mFCreate2DMediaBuffer(dwWidth : UInt32, dwHeight : UInt32, dwFourCC : UInt32, fBottomUp : Win32cr::Foundation::BOOL, ppBuffer : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.MFCreate2DMediaBuffer(dwWidth, dwHeight, dwFourCC, fBottomUp, ppBuffer)
+    Win32cr::LibCBridge.call C.MFCreate2DMediaBuffer(dwWidth, dwHeight, dwFourCC, fBottomUp, ppBuffer), "mfplat.dll"
     {% end %}
   end
 
   def mFCreateMediaBufferFromMediaType(pMediaType : Void*, llDuration : Int64, dwMinLength : UInt32, dwMinAlignment : UInt32, ppBuffer : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.MFCreateMediaBufferFromMediaType(pMediaType, llDuration, dwMinLength, dwMinAlignment, ppBuffer)
+    Win32cr::LibCBridge.call C.MFCreateMediaBufferFromMediaType(pMediaType, llDuration, dwMinLength, dwMinAlignment, ppBuffer), "mfplat.dll"
     {% end %}
   end
 
   def mFCreateCollection(ppIMFCollection : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.MFCreateCollection(ppIMFCollection)
+    Win32cr::LibCBridge.call C.MFCreateCollection(ppIMFCollection), "mfplat.dll"
     {% end %}
   end
 
   def mFHeapAlloc(nSize : LibC::UIntPtrT, dwFlags : UInt32, pszFile : Win32cr::Foundation::PSTR, line : Int32, eat : Win32cr::Media::MediaFoundation::EAllocationType) : Void*
     {% if !flag?(:docs) %}
-    C.MFHeapAlloc(nSize, dwFlags, pszFile, line, eat)
+    Win32cr::LibCBridge.call C.MFHeapAlloc(nSize, dwFlags, pszFile, line, eat), "mfplat.dll"
     {% end %}
   end
 
   def mFHeapFree(pv : Void*) : Void
     {% if !flag?(:docs) %}
-    C.MFHeapFree(pv)
+    Win32cr::LibCBridge.call C.MFHeapFree(pv), "mfplat.dll"
     {% end %}
   end
 
   def mFllMulDiv(a : Int64, b : Int64, c : Int64, d : Int64) : Int64
     {% if !flag?(:docs) %}
-    C.MFllMulDiv(a, b, c, d)
+    Win32cr::LibCBridge.call C.MFllMulDiv(a, b, c, d), "mfplat.dll"
     {% end %}
   end
 
   def mFGetContentProtectionSystemCLSID(guidProtectionSystemID : LibC::GUID*, pclsid : LibC::GUID*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.MFGetContentProtectionSystemCLSID(guidProtectionSystemID, pclsid)
+    Win32cr::LibCBridge.call C.MFGetContentProtectionSystemCLSID(guidProtectionSystemID, pclsid), "mfplat.dll"
     {% end %}
   end
 
   def mFCombineSamples(pSample : Void*, pSampleToAdd : Void*, dwMaxMergedDurationInMS : UInt32, pMerged : Win32cr::Foundation::BOOL*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.MFCombineSamples(pSample, pSampleToAdd, dwMaxMergedDurationInMS, pMerged)
+    Win32cr::LibCBridge.call C.MFCombineSamples(pSample, pSampleToAdd, dwMaxMergedDurationInMS, pMerged), "mfplat.dll"
     {% end %}
   end
 
   def mFSplitSample(pSample : Void*, pOutputSamples : Void**, dwOutputSampleMaxCount : UInt32, pdwOutputSampleCount : UInt32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.MFSplitSample(pSample, pOutputSamples, dwOutputSampleMaxCount, pdwOutputSampleCount)
+    Win32cr::LibCBridge.call C.MFSplitSample(pSample, pOutputSamples, dwOutputSampleMaxCount, pdwOutputSampleCount), "mfplat.dll"
     {% end %}
   end
 
   def mFCreateSourceReaderFromURL(pwszURL : Win32cr::Foundation::PWSTR, pAttributes : Void*, ppSourceReader : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.MFCreateSourceReaderFromURL(pwszURL, pAttributes, ppSourceReader)
+    Win32cr::LibCBridge.call C.MFCreateSourceReaderFromURL(pwszURL, pAttributes, ppSourceReader), "mfreadwrite.dll"
     {% end %}
   end
 
   def mFCreateSourceReaderFromByteStream(pByteStream : Void*, pAttributes : Void*, ppSourceReader : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.MFCreateSourceReaderFromByteStream(pByteStream, pAttributes, ppSourceReader)
+    Win32cr::LibCBridge.call C.MFCreateSourceReaderFromByteStream(pByteStream, pAttributes, ppSourceReader), "mfreadwrite.dll"
     {% end %}
   end
 
   def mFCreateSourceReaderFromMediaSource(pMediaSource : Void*, pAttributes : Void*, ppSourceReader : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.MFCreateSourceReaderFromMediaSource(pMediaSource, pAttributes, ppSourceReader)
+    Win32cr::LibCBridge.call C.MFCreateSourceReaderFromMediaSource(pMediaSource, pAttributes, ppSourceReader), "mfreadwrite.dll"
     {% end %}
   end
 
   def mFCreateSinkWriterFromURL(pwszOutputURL : Win32cr::Foundation::PWSTR, pByteStream : Void*, pAttributes : Void*, ppSinkWriter : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.MFCreateSinkWriterFromURL(pwszOutputURL, pByteStream, pAttributes, ppSinkWriter)
+    Win32cr::LibCBridge.call C.MFCreateSinkWriterFromURL(pwszOutputURL, pByteStream, pAttributes, ppSinkWriter), "mfreadwrite.dll"
     {% end %}
   end
 
   def mFCreateSinkWriterFromMediaSink(pMediaSink : Void*, pAttributes : Void*, ppSinkWriter : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.MFCreateSinkWriterFromMediaSink(pMediaSink, pAttributes, ppSinkWriter)
+    Win32cr::LibCBridge.call C.MFCreateSinkWriterFromMediaSink(pMediaSink, pAttributes, ppSinkWriter), "mfreadwrite.dll"
     {% end %}
   end
 
   def mFCreateVideoPresenter(pOwner : Void*, riidDevice : LibC::GUID*, riid : LibC::GUID*, ppVideoPresenter : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.MFCreateVideoPresenter(pOwner, riidDevice, riid, ppVideoPresenter)
+    Win32cr::LibCBridge.call C.MFCreateVideoPresenter(pOwner, riidDevice, riid, ppVideoPresenter), "evr.dll"
     {% end %}
   end
 
   def mFCreateVideoMixer(pOwner : Void*, riidDevice : LibC::GUID*, riid : LibC::GUID*, ppv : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.MFCreateVideoMixer(pOwner, riidDevice, riid, ppv)
+    Win32cr::LibCBridge.call C.MFCreateVideoMixer(pOwner, riidDevice, riid, ppv), "evr.dll"
     {% end %}
   end
 
   def mFCreateVideoMixerAndPresenter(pMixerOwner : Void*, pPresenterOwner : Void*, riidMixer : LibC::GUID*, ppvVideoMixer : Void**, riidPresenter : LibC::GUID*, ppvVideoPresenter : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.MFCreateVideoMixerAndPresenter(pMixerOwner, pPresenterOwner, riidMixer, ppvVideoMixer, riidPresenter, ppvVideoPresenter)
+    Win32cr::LibCBridge.call C.MFCreateVideoMixerAndPresenter(pMixerOwner, pPresenterOwner, riidMixer, ppvVideoMixer, riidPresenter, ppvVideoPresenter), "evr.dll"
     {% end %}
   end
 
   def mFCreateVideoRenderer(riidRenderer : LibC::GUID*, ppVideoRenderer : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.MFCreateVideoRenderer(riidRenderer, ppVideoRenderer)
+    Win32cr::LibCBridge.call C.MFCreateVideoRenderer(riidRenderer, ppVideoRenderer), "mf.dll"
     {% end %}
   end
 
   def mFCreateVideoSampleFromSurface(pUnkSurface : Void*, ppSample : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.MFCreateVideoSampleFromSurface(pUnkSurface, ppSample)
+    Win32cr::LibCBridge.call C.MFCreateVideoSampleFromSurface(pUnkSurface, ppSample), "evr.dll"
     {% end %}
   end
 
   def mFCreateVideoSampleAllocator(riid : LibC::GUID*, ppSampleAllocator : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.MFCreateVideoSampleAllocator(riid, ppSampleAllocator)
+    Win32cr::LibCBridge.call C.MFCreateVideoSampleAllocator(riid, ppSampleAllocator), "evr.dll"
     {% end %}
   end
 
   def mFPCreateMediaPlayer(pwszURL : Win32cr::Foundation::PWSTR, fStartPlayback : Win32cr::Foundation::BOOL, creationOptions : Win32cr::Media::MediaFoundation::MFP_CREATION_OPTIONS, pCallback : Void*, hWnd : Win32cr::Foundation::HWND, ppMediaPlayer : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.MFPCreateMediaPlayer(pwszURL, fStartPlayback, creationOptions, pCallback, hWnd, ppMediaPlayer)
+    Win32cr::LibCBridge.call C.MFPCreateMediaPlayer(pwszURL, fStartPlayback, creationOptions, pCallback, hWnd, ppMediaPlayer), "mfplay.dll"
     {% end %}
   end
 
   def mFCreateEncryptedMediaExtensionsStoreActivate(pmpHost : Void*, objectStream : Void*, classId : Win32cr::Foundation::PWSTR, activate : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.MFCreateEncryptedMediaExtensionsStoreActivate(pmpHost, objectStream, classId, activate)
+    Win32cr::LibCBridge.call C.MFCreateEncryptedMediaExtensionsStoreActivate(pmpHost, objectStream, classId, activate), "mf.dll"
     {% end %}
   end
 
   def mFCreateVirtualCamera(type__ : Win32cr::Media::MediaFoundation::MFVirtualCameraType, lifetime : Win32cr::Media::MediaFoundation::MFVirtualCameraLifetime, access : Win32cr::Media::MediaFoundation::MFVirtualCameraAccess, friendlyName : Win32cr::Foundation::PWSTR, sourceId : Win32cr::Foundation::PWSTR, categories : LibC::GUID*, categoryCount : UInt32, virtualCamera : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.MFCreateVirtualCamera(type__, lifetime, access, friendlyName, sourceId, categories, categoryCount, virtualCamera)
+    Win32cr::LibCBridge.call C.MFCreateVirtualCamera(type__, lifetime, access, friendlyName, sourceId, categories, categoryCount, virtualCamera), "mfsensorgroup.dll"
     {% end %}
   end
 
   def mFIsVirtualCameraTypeSupported(type__ : Win32cr::Media::MediaFoundation::MFVirtualCameraType, supported : Win32cr::Foundation::BOOL*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.MFIsVirtualCameraTypeSupported(type__, supported)
+    Win32cr::LibCBridge.call C.MFIsVirtualCameraTypeSupported(type__, supported), "mfsensorgroup.dll"
     {% end %}
   end
 
 {% if flag?(:x86_64) %}
   def oPMXboxEnableHDCP(hdcp_type : Win32cr::Media::MediaFoundation::OPM_HDCP_TYPE) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.OPMXboxEnableHDCP(hdcp_type)
+    Win32cr::LibCBridge.call C.OPMXboxEnableHDCP(hdcp_type), "opmxbox.dll"
     {% end %}
   end
 {% end %}
@@ -33316,7 +33317,7 @@ module Win32cr::Media::MediaFoundation
 {% if flag?(:x86_64) %}
   def oPMXboxGetHDCPStatus(pHDCPStatus : Win32cr::Media::MediaFoundation::OPM_HDCP_STATUS*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.OPMXboxGetHDCPStatus(pHDCPStatus)
+    Win32cr::LibCBridge.call C.OPMXboxGetHDCPStatus(pHDCPStatus), "opmxbox.dll"
     {% end %}
   end
 {% end %}
@@ -33324,7 +33325,7 @@ module Win32cr::Media::MediaFoundation
 {% if flag?(:x86_64) %}
   def oPMXboxGetHDCPStatusAndType(pHDCPStatus : Win32cr::Media::MediaFoundation::OPM_HDCP_STATUS*, pHDCPType : Win32cr::Media::MediaFoundation::OPM_HDCP_TYPE*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.OPMXboxGetHDCPStatusAndType(pHDCPStatus, pHDCPType)
+    Win32cr::LibCBridge.call C.OPMXboxGetHDCPStatusAndType(pHDCPStatus, pHDCPType), "opmxbox.dll"
     {% end %}
   end
 {% end %}

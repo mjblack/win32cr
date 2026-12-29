@@ -5601,7 +5601,7 @@ module Win32cr::Networking::WinSock
 {% if flag?(:x86_64) || flag?(:aarch64) %}
   def wSCEnumProtocols32(lpiProtocols : Int32*, lpProtocolBuffer : Win32cr::Networking::WinSock::WSAPROTOCOL_INFOW*, lpdwBufferLength : UInt32*, lpErrno : Int32*) : Int32
     {% if !flag?(:docs) %}
-    C.WSCEnumProtocols32(lpiProtocols, lpProtocolBuffer, lpdwBufferLength, lpErrno)
+    Win32cr::LibCBridge.call C.WSCEnumProtocols32(lpiProtocols, lpProtocolBuffer, lpdwBufferLength, lpErrno), "ws2_32.dll"
     {% end %}
   end
 {% end %}
@@ -5609,7 +5609,7 @@ module Win32cr::Networking::WinSock
 {% if flag?(:x86_64) || flag?(:aarch64) %}
   def wSCDeinstallProvider32(lpProviderId : LibC::GUID*, lpErrno : Int32*) : Int32
     {% if !flag?(:docs) %}
-    C.WSCDeinstallProvider32(lpProviderId, lpErrno)
+    Win32cr::LibCBridge.call C.WSCDeinstallProvider32(lpProviderId, lpErrno), "ws2_32.dll"
     {% end %}
   end
 {% end %}
@@ -5617,7 +5617,7 @@ module Win32cr::Networking::WinSock
 {% if flag?(:x86_64) || flag?(:aarch64) %}
   def wSCInstallProvider6432(lpProviderId : LibC::GUID*, lpszProviderDllPath : Win32cr::Foundation::PWSTR, lpProtocolInfoList : Win32cr::Networking::WinSock::WSAPROTOCOL_INFOW*, dwNumberOfEntries : UInt32, lpErrno : Int32*) : Int32
     {% if !flag?(:docs) %}
-    C.WSCInstallProvider64_32(lpProviderId, lpszProviderDllPath, lpProtocolInfoList, dwNumberOfEntries, lpErrno)
+    Win32cr::LibCBridge.call C.WSCInstallProvider64_32(lpProviderId, lpszProviderDllPath, lpProtocolInfoList, dwNumberOfEntries, lpErrno), "ws2_32.dll"
     {% end %}
   end
 {% end %}
@@ -5625,7 +5625,7 @@ module Win32cr::Networking::WinSock
 {% if flag?(:x86_64) || flag?(:aarch64) %}
   def wSCGetProviderPath32(lpProviderId : LibC::GUID*, lpszProviderDllPath : Win32cr::Foundation::PWSTR, lpProviderDllPathLen : Int32*, lpErrno : Int32*) : Int32
     {% if !flag?(:docs) %}
-    C.WSCGetProviderPath32(lpProviderId, lpszProviderDllPath, lpProviderDllPathLen, lpErrno)
+    Win32cr::LibCBridge.call C.WSCGetProviderPath32(lpProviderId, lpszProviderDllPath, lpProviderDllPathLen, lpErrno), "ws2_32.dll"
     {% end %}
   end
 {% end %}
@@ -5633,7 +5633,7 @@ module Win32cr::Networking::WinSock
 {% if flag?(:x86_64) || flag?(:aarch64) %}
   def wSCUpdateProvider32(lpProviderId : LibC::GUID*, lpszProviderDllPath : Win32cr::Foundation::PWSTR, lpProtocolInfoList : Win32cr::Networking::WinSock::WSAPROTOCOL_INFOW*, dwNumberOfEntries : UInt32, lpErrno : Int32*) : Int32
     {% if !flag?(:docs) %}
-    C.WSCUpdateProvider32(lpProviderId, lpszProviderDllPath, lpProtocolInfoList, dwNumberOfEntries, lpErrno)
+    Win32cr::LibCBridge.call C.WSCUpdateProvider32(lpProviderId, lpszProviderDllPath, lpProtocolInfoList, dwNumberOfEntries, lpErrno), "ws2_32.dll"
     {% end %}
   end
 {% end %}
@@ -5641,7 +5641,7 @@ module Win32cr::Networking::WinSock
 {% if flag?(:x86_64) || flag?(:aarch64) %}
   def wSCSetProviderInfo32(lpProviderId : LibC::GUID*, info_type : Win32cr::Networking::WinSock::WSC_PROVIDER_INFO_TYPE, info : UInt8*, info_size : LibC::UIntPtrT, flags : UInt32, lpErrno : Int32*) : Int32
     {% if !flag?(:docs) %}
-    C.WSCSetProviderInfo32(lpProviderId, info_type, info, info_size, flags, lpErrno)
+    Win32cr::LibCBridge.call C.WSCSetProviderInfo32(lpProviderId, info_type, info, info_size, flags, lpErrno), "ws2_32.dll"
     {% end %}
   end
 {% end %}
@@ -5649,7 +5649,7 @@ module Win32cr::Networking::WinSock
 {% if flag?(:x86_64) || flag?(:aarch64) %}
   def wSCGetProviderInfo32(lpProviderId : LibC::GUID*, info_type : Win32cr::Networking::WinSock::WSC_PROVIDER_INFO_TYPE, info : UInt8*, info_size : LibC::UIntPtrT*, flags : UInt32, lpErrno : Int32*) : Int32
     {% if !flag?(:docs) %}
-    C.WSCGetProviderInfo32(lpProviderId, info_type, info, info_size, flags, lpErrno)
+    Win32cr::LibCBridge.call C.WSCGetProviderInfo32(lpProviderId, info_type, info, info_size, flags, lpErrno), "ws2_32.dll"
     {% end %}
   end
 {% end %}
@@ -5657,7 +5657,7 @@ module Win32cr::Networking::WinSock
 {% if flag?(:x86_64) || flag?(:aarch64) %}
   def wSCEnumNameSpaceProviders32(lpdwBufferLength : UInt32*, lpnspBuffer : Win32cr::Networking::WinSock::WSANAMESPACE_INFOW*) : Int32
     {% if !flag?(:docs) %}
-    C.WSCEnumNameSpaceProviders32(lpdwBufferLength, lpnspBuffer)
+    Win32cr::LibCBridge.call C.WSCEnumNameSpaceProviders32(lpdwBufferLength, lpnspBuffer), "ws2_32.dll"
     {% end %}
   end
 {% end %}
@@ -5665,7 +5665,7 @@ module Win32cr::Networking::WinSock
 {% if flag?(:x86_64) || flag?(:aarch64) %}
   def wSCEnumNameSpaceProvidersEx32(lpdwBufferLength : UInt32*, lpnspBuffer : Win32cr::Networking::WinSock::WSANAMESPACE_INFOEXW*) : Int32
     {% if !flag?(:docs) %}
-    C.WSCEnumNameSpaceProvidersEx32(lpdwBufferLength, lpnspBuffer)
+    Win32cr::LibCBridge.call C.WSCEnumNameSpaceProvidersEx32(lpdwBufferLength, lpnspBuffer), "ws2_32.dll"
     {% end %}
   end
 {% end %}
@@ -5673,7 +5673,7 @@ module Win32cr::Networking::WinSock
 {% if flag?(:x86_64) || flag?(:aarch64) %}
   def wSCInstallNameSpace32(lpszIdentifier : Win32cr::Foundation::PWSTR, lpszPathName : Win32cr::Foundation::PWSTR, dwNameSpace : UInt32, dwVersion : UInt32, lpProviderId : LibC::GUID*) : Int32
     {% if !flag?(:docs) %}
-    C.WSCInstallNameSpace32(lpszIdentifier, lpszPathName, dwNameSpace, dwVersion, lpProviderId)
+    Win32cr::LibCBridge.call C.WSCInstallNameSpace32(lpszIdentifier, lpszPathName, dwNameSpace, dwVersion, lpProviderId), "ws2_32.dll"
     {% end %}
   end
 {% end %}
@@ -5681,7 +5681,7 @@ module Win32cr::Networking::WinSock
 {% if flag?(:x86_64) || flag?(:aarch64) %}
   def wSCInstallNameSpaceEx32(lpszIdentifier : Win32cr::Foundation::PWSTR, lpszPathName : Win32cr::Foundation::PWSTR, dwNameSpace : UInt32, dwVersion : UInt32, lpProviderId : LibC::GUID*, lpProviderSpecific : Win32cr::System::Com::BLOB*) : Int32
     {% if !flag?(:docs) %}
-    C.WSCInstallNameSpaceEx32(lpszIdentifier, lpszPathName, dwNameSpace, dwVersion, lpProviderId, lpProviderSpecific)
+    Win32cr::LibCBridge.call C.WSCInstallNameSpaceEx32(lpszIdentifier, lpszPathName, dwNameSpace, dwVersion, lpProviderId, lpProviderSpecific), "ws2_32.dll"
     {% end %}
   end
 {% end %}
@@ -5689,7 +5689,7 @@ module Win32cr::Networking::WinSock
 {% if flag?(:x86_64) || flag?(:aarch64) %}
   def wSCUnInstallNameSpace32(lpProviderId : LibC::GUID*) : Int32
     {% if !flag?(:docs) %}
-    C.WSCUnInstallNameSpace32(lpProviderId)
+    Win32cr::LibCBridge.call C.WSCUnInstallNameSpace32(lpProviderId), "ws2_32.dll"
     {% end %}
   end
 {% end %}
@@ -5697,7 +5697,7 @@ module Win32cr::Networking::WinSock
 {% if flag?(:x86_64) || flag?(:aarch64) %}
   def wSCEnableNSProvider32(lpProviderId : LibC::GUID*, fEnable : Win32cr::Foundation::BOOL) : Int32
     {% if !flag?(:docs) %}
-    C.WSCEnableNSProvider32(lpProviderId, fEnable)
+    Win32cr::LibCBridge.call C.WSCEnableNSProvider32(lpProviderId, fEnable), "ws2_32.dll"
     {% end %}
   end
 {% end %}
@@ -5705,7 +5705,7 @@ module Win32cr::Networking::WinSock
 {% if flag?(:x86_64) || flag?(:aarch64) %}
   def wSCInstallProviderAndChains6432(lpProviderId : LibC::GUID*, lpszProviderDllPath : Win32cr::Foundation::PWSTR, lpszProviderDllPath32 : Win32cr::Foundation::PWSTR, lpszLspName : Win32cr::Foundation::PWSTR, dwServiceFlags : UInt32, lpProtocolInfoList : Win32cr::Networking::WinSock::WSAPROTOCOL_INFOW*, dwNumberOfEntries : UInt32, lpdwCatalogEntryId : UInt32*, lpErrno : Int32*) : Int32
     {% if !flag?(:docs) %}
-    C.WSCInstallProviderAndChains64_32(lpProviderId, lpszProviderDllPath, lpszProviderDllPath32, lpszLspName, dwServiceFlags, lpProtocolInfoList, dwNumberOfEntries, lpdwCatalogEntryId, lpErrno)
+    Win32cr::LibCBridge.call C.WSCInstallProviderAndChains64_32(lpProviderId, lpszProviderDllPath, lpszProviderDllPath32, lpszLspName, dwServiceFlags, lpProtocolInfoList, dwNumberOfEntries, lpdwCatalogEntryId, lpErrno), "ws2_32.dll"
     {% end %}
   end
 {% end %}
@@ -5713,7 +5713,7 @@ module Win32cr::Networking::WinSock
 {% if flag?(:x86_64) || flag?(:aarch64) %}
   def wSCWriteProviderOrder32(lpwdCatalogEntryId : UInt32*, dwNumberOfEntries : UInt32) : Int32
     {% if !flag?(:docs) %}
-    C.WSCWriteProviderOrder32(lpwdCatalogEntryId, dwNumberOfEntries)
+    Win32cr::LibCBridge.call C.WSCWriteProviderOrder32(lpwdCatalogEntryId, dwNumberOfEntries), "ws2_32.dll"
     {% end %}
   end
 {% end %}
@@ -5721,14 +5721,14 @@ module Win32cr::Networking::WinSock
 {% if flag?(:x86_64) || flag?(:aarch64) %}
   def wSCWriteNameSpaceOrder32(lpProviderId : LibC::GUID*, dwNumberOfEntries : UInt32) : Int32
     {% if !flag?(:docs) %}
-    C.WSCWriteNameSpaceOrder32(lpProviderId, dwNumberOfEntries)
+    Win32cr::LibCBridge.call C.WSCWriteNameSpaceOrder32(lpProviderId, dwNumberOfEntries), "ws2_32.dll"
     {% end %}
   end
 {% end %}
 
   def _WSAFDIsSet(fd : Win32cr::Networking::WinSock::SOCKET, param1 : Win32cr::Networking::WinSock::FD_SET*) : Int32
     {% if !flag?(:docs) %}
-    C.__WSAFDIsSet(fd, param1)
+    Win32cr::LibCBridge.call C.__WSAFDIsSet(fd, param1), "ws2_32.dll"
     {% end %}
   end
 
@@ -5790,7 +5790,7 @@ module Win32cr::Networking::WinSock
 
   def htonl(hostlong : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.htonl(hostlong)
+    Win32cr::LibCBridge.call C.htonl(hostlong), "ws2_32.dll"
     {% end %}
   end
 
@@ -5803,13 +5803,13 @@ module Win32cr::Networking::WinSock
 
   def inetAddr(cp : Win32cr::Foundation::PSTR) : UInt32
     {% if !flag?(:docs) %}
-    C.inet_addr(cp)
+    Win32cr::LibCBridge.call C.inet_addr(cp), "ws2_32.dll"
     {% end %}
   end
 
   def inetNtoa(in__ : Win32cr::Networking::WinSock::IN_ADDR) : Win32cr::Foundation::PSTR
     {% if !flag?(:docs) %}
-    C.inet_ntoa(in__)
+    Win32cr::LibCBridge.call C.inet_ntoa(in__), "ws2_32.dll"
     {% end %}
   end
 
@@ -5822,7 +5822,7 @@ module Win32cr::Networking::WinSock
 
   def ntohl(netlong : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.ntohl(netlong)
+    Win32cr::LibCBridge.call C.ntohl(netlong), "ws2_32.dll"
     {% end %}
   end
 
@@ -5849,7 +5849,7 @@ module Win32cr::Networking::WinSock
 
   def select(nfds : Int32, readfds : Win32cr::Networking::WinSock::FD_SET*, writefds : Win32cr::Networking::WinSock::FD_SET*, exceptfds : Win32cr::Networking::WinSock::FD_SET*, timeout : Win32cr::Networking::WinSock::TIMEVAL*) : Int32
     {% if !flag?(:docs) %}
-    C.select(nfds, readfds, writefds, exceptfds, timeout)
+    Win32cr::LibCBridge.call C.select(nfds, readfds, writefds, exceptfds, timeout), "ws2_32.dll"
     {% end %}
   end
 
@@ -5862,7 +5862,7 @@ module Win32cr::Networking::WinSock
 
   def sendto(s : Win32cr::Networking::WinSock::SOCKET, buf : Win32cr::Foundation::PSTR, len : Int32, flags : Int32, to : Win32cr::Networking::WinSock::SOCKADDR*, tolen : Int32) : Int32
     {% if !flag?(:docs) %}
-    C.sendto(s, buf, len, flags, to, tolen)
+    Win32cr::LibCBridge.call C.sendto(s, buf, len, flags, to, tolen), "ws2_32.dll"
     {% end %}
   end
 
@@ -5889,49 +5889,49 @@ module Win32cr::Networking::WinSock
 
   def gethostbyaddr(addr : Win32cr::Foundation::PSTR, len : Int32, type__ : Int32) : Win32cr::Networking::WinSock::HOSTENT*
     {% if !flag?(:docs) %}
-    C.gethostbyaddr(addr, len, type__)
+    Win32cr::LibCBridge.call C.gethostbyaddr(addr, len, type__), "ws2_32.dll"
     {% end %}
   end
 
   def gethostbyname(name : Win32cr::Foundation::PSTR) : Win32cr::Networking::WinSock::HOSTENT*
     {% if !flag?(:docs) %}
-    C.gethostbyname(name)
+    Win32cr::LibCBridge.call C.gethostbyname(name), "ws2_32.dll"
     {% end %}
   end
 
   def gethostname(name : Win32cr::Foundation::PSTR, namelen : Int32) : Int32
     {% if !flag?(:docs) %}
-    C.gethostname(name, namelen)
+    Win32cr::LibCBridge.call C.gethostname(name, namelen), "ws2_32.dll"
     {% end %}
   end
 
   def getHostNameW(name : Win32cr::Foundation::PWSTR, namelen : Int32) : Int32
     {% if !flag?(:docs) %}
-    C.GetHostNameW(name, namelen)
+    Win32cr::LibCBridge.call C.GetHostNameW(name, namelen), "ws2_32.dll"
     {% end %}
   end
 
   def getservbyport(port : Int32, proto : Win32cr::Foundation::PSTR) : Win32cr::Networking::WinSock::SERVENT*
     {% if !flag?(:docs) %}
-    C.getservbyport(port, proto)
+    Win32cr::LibCBridge.call C.getservbyport(port, proto), "ws2_32.dll"
     {% end %}
   end
 
   def getservbyname(name : Win32cr::Foundation::PSTR, proto : Win32cr::Foundation::PSTR) : Win32cr::Networking::WinSock::SERVENT*
     {% if !flag?(:docs) %}
-    C.getservbyname(name, proto)
+    Win32cr::LibCBridge.call C.getservbyname(name, proto), "ws2_32.dll"
     {% end %}
   end
 
   def getprotobynumber(number : Int32) : Win32cr::Networking::WinSock::PROTOENT*
     {% if !flag?(:docs) %}
-    C.getprotobynumber(number)
+    Win32cr::LibCBridge.call C.getprotobynumber(number), "ws2_32.dll"
     {% end %}
   end
 
   def getprotobyname(name : Win32cr::Foundation::PSTR) : Win32cr::Networking::WinSock::PROTOENT*
     {% if !flag?(:docs) %}
-    C.getprotobyname(name)
+    Win32cr::LibCBridge.call C.getprotobyname(name), "ws2_32.dll"
     {% end %}
   end
 
@@ -5965,73 +5965,73 @@ module Win32cr::Networking::WinSock
 
   def wSAIsBlocking : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.WSAIsBlocking
+    Win32cr::LibCBridge.call C.WSAIsBlocking, "ws2_32.dll"
     {% end %}
   end
 
   def wSAUnhookBlockingHook : Int32
     {% if !flag?(:docs) %}
-    C.WSAUnhookBlockingHook
+    Win32cr::LibCBridge.call C.WSAUnhookBlockingHook, "ws2_32.dll"
     {% end %}
   end
 
   def wSASetBlockingHook(lpBlockFunc : Win32cr::Foundation::FARPROC) : Win32cr::Foundation::FARPROC
     {% if !flag?(:docs) %}
-    C.WSASetBlockingHook(lpBlockFunc)
+    Win32cr::LibCBridge.call C.WSASetBlockingHook(lpBlockFunc), "ws2_32.dll"
     {% end %}
   end
 
   def wSACancelBlockingCall : Int32
     {% if !flag?(:docs) %}
-    C.WSACancelBlockingCall
+    Win32cr::LibCBridge.call C.WSACancelBlockingCall, "ws2_32.dll"
     {% end %}
   end
 
   def wSAAsyncGetServByName(hWnd : Win32cr::Foundation::HWND, wMsg : UInt32, name : Win32cr::Foundation::PSTR, proto : Win32cr::Foundation::PSTR, buf : Win32cr::Foundation::PSTR, buflen : Int32) : Win32cr::Foundation::HANDLE
     {% if !flag?(:docs) %}
-    C.WSAAsyncGetServByName(hWnd, wMsg, name, proto, buf, buflen)
+    Win32cr::LibCBridge.call C.WSAAsyncGetServByName(hWnd, wMsg, name, proto, buf, buflen), "ws2_32.dll"
     {% end %}
   end
 
   def wSAAsyncGetServByPort(hWnd : Win32cr::Foundation::HWND, wMsg : UInt32, port : Int32, proto : Win32cr::Foundation::PSTR, buf : Win32cr::Foundation::PSTR, buflen : Int32) : Win32cr::Foundation::HANDLE
     {% if !flag?(:docs) %}
-    C.WSAAsyncGetServByPort(hWnd, wMsg, port, proto, buf, buflen)
+    Win32cr::LibCBridge.call C.WSAAsyncGetServByPort(hWnd, wMsg, port, proto, buf, buflen), "ws2_32.dll"
     {% end %}
   end
 
   def wSAAsyncGetProtoByName(hWnd : Win32cr::Foundation::HWND, wMsg : UInt32, name : Win32cr::Foundation::PSTR, buf : Win32cr::Foundation::PSTR, buflen : Int32) : Win32cr::Foundation::HANDLE
     {% if !flag?(:docs) %}
-    C.WSAAsyncGetProtoByName(hWnd, wMsg, name, buf, buflen)
+    Win32cr::LibCBridge.call C.WSAAsyncGetProtoByName(hWnd, wMsg, name, buf, buflen), "ws2_32.dll"
     {% end %}
   end
 
   def wSAAsyncGetProtoByNumber(hWnd : Win32cr::Foundation::HWND, wMsg : UInt32, number : Int32, buf : Win32cr::Foundation::PSTR, buflen : Int32) : Win32cr::Foundation::HANDLE
     {% if !flag?(:docs) %}
-    C.WSAAsyncGetProtoByNumber(hWnd, wMsg, number, buf, buflen)
+    Win32cr::LibCBridge.call C.WSAAsyncGetProtoByNumber(hWnd, wMsg, number, buf, buflen), "ws2_32.dll"
     {% end %}
   end
 
   def wSAAsyncGetHostByName(hWnd : Win32cr::Foundation::HWND, wMsg : UInt32, name : Win32cr::Foundation::PSTR, buf : Win32cr::Foundation::PSTR, buflen : Int32) : Win32cr::Foundation::HANDLE
     {% if !flag?(:docs) %}
-    C.WSAAsyncGetHostByName(hWnd, wMsg, name, buf, buflen)
+    Win32cr::LibCBridge.call C.WSAAsyncGetHostByName(hWnd, wMsg, name, buf, buflen), "ws2_32.dll"
     {% end %}
   end
 
   def wSAAsyncGetHostByAddr(hWnd : Win32cr::Foundation::HWND, wMsg : UInt32, addr : Win32cr::Foundation::PSTR, len : Int32, type__ : Int32, buf : Win32cr::Foundation::PSTR, buflen : Int32) : Win32cr::Foundation::HANDLE
     {% if !flag?(:docs) %}
-    C.WSAAsyncGetHostByAddr(hWnd, wMsg, addr, len, type__, buf, buflen)
+    Win32cr::LibCBridge.call C.WSAAsyncGetHostByAddr(hWnd, wMsg, addr, len, type__, buf, buflen), "ws2_32.dll"
     {% end %}
   end
 
   def wSACancelAsyncRequest(hAsyncTaskHandle : Win32cr::Foundation::HANDLE) : Int32
     {% if !flag?(:docs) %}
-    C.WSACancelAsyncRequest(hAsyncTaskHandle)
+    Win32cr::LibCBridge.call C.WSACancelAsyncRequest(hAsyncTaskHandle), "ws2_32.dll"
     {% end %}
   end
 
   def wSAAsyncSelect(s : Win32cr::Networking::WinSock::SOCKET, hWnd : Win32cr::Foundation::HWND, wMsg : UInt32, lEvent : Int32) : Int32
     {% if !flag?(:docs) %}
-    C.WSAAsyncSelect(s, hWnd, wMsg, lEvent)
+    Win32cr::LibCBridge.call C.WSAAsyncSelect(s, hWnd, wMsg, lEvent), "ws2_32.dll"
     {% end %}
   end
 
@@ -6044,7 +6044,7 @@ module Win32cr::Networking::WinSock
 
   def wSACloseEvent(hEvent : Win32cr::Networking::WinSock::WSAEVENT) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.WSACloseEvent(hEvent)
+    Win32cr::LibCBridge.call C.WSACloseEvent(hEvent), "ws2_32.dll"
     {% end %}
   end
 
@@ -6057,19 +6057,19 @@ module Win32cr::Networking::WinSock
 
   def wSAConnectByNameW(s : Win32cr::Networking::WinSock::SOCKET, nodename : Win32cr::Foundation::PWSTR, servicename : Win32cr::Foundation::PWSTR, local_address_length : UInt32*, local_address : Win32cr::Networking::WinSock::SOCKADDR*, remote_address_length : UInt32*, remote_address : Win32cr::Networking::WinSock::SOCKADDR*, timeout : Win32cr::Networking::WinSock::TIMEVAL*, reserved : Win32cr::System::IO::OVERLAPPED*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.WSAConnectByNameW(s, nodename, servicename, local_address_length, local_address, remote_address_length, remote_address, timeout, reserved)
+    Win32cr::LibCBridge.call C.WSAConnectByNameW(s, nodename, servicename, local_address_length, local_address, remote_address_length, remote_address, timeout, reserved), "ws2_32.dll"
     {% end %}
   end
 
   def wSAConnectByNameA(s : Win32cr::Networking::WinSock::SOCKET, nodename : Win32cr::Foundation::PSTR, servicename : Win32cr::Foundation::PSTR, local_address_length : UInt32*, local_address : Win32cr::Networking::WinSock::SOCKADDR*, remote_address_length : UInt32*, remote_address : Win32cr::Networking::WinSock::SOCKADDR*, timeout : Win32cr::Networking::WinSock::TIMEVAL*, reserved : Win32cr::System::IO::OVERLAPPED*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.WSAConnectByNameA(s, nodename, servicename, local_address_length, local_address, remote_address_length, remote_address, timeout, reserved)
+    Win32cr::LibCBridge.call C.WSAConnectByNameA(s, nodename, servicename, local_address_length, local_address, remote_address_length, remote_address, timeout, reserved), "ws2_32.dll"
     {% end %}
   end
 
   def wSAConnectByList(s : Win32cr::Networking::WinSock::SOCKET, socket_address : Win32cr::Networking::WinSock::SOCKET_ADDRESS_LIST*, local_address_length : UInt32*, local_address : Win32cr::Networking::WinSock::SOCKADDR*, remote_address_length : UInt32*, remote_address : Win32cr::Networking::WinSock::SOCKADDR*, timeout : Win32cr::Networking::WinSock::TIMEVAL*, reserved : Win32cr::System::IO::OVERLAPPED*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.WSAConnectByList(s, socket_address, local_address_length, local_address, remote_address_length, remote_address, timeout, reserved)
+    Win32cr::LibCBridge.call C.WSAConnectByList(s, socket_address, local_address_length, local_address, remote_address_length, remote_address, timeout, reserved), "ws2_32.dll"
     {% end %}
   end
 
@@ -6082,31 +6082,31 @@ module Win32cr::Networking::WinSock
 
   def wSADuplicateSocketA(s : Win32cr::Networking::WinSock::SOCKET, dwProcessId : UInt32, lpProtocolInfo : Win32cr::Networking::WinSock::WSAPROTOCOL_INFOA*) : Int32
     {% if !flag?(:docs) %}
-    C.WSADuplicateSocketA(s, dwProcessId, lpProtocolInfo)
+    Win32cr::LibCBridge.call C.WSADuplicateSocketA(s, dwProcessId, lpProtocolInfo), "ws2_32.dll"
     {% end %}
   end
 
   def wSADuplicateSocketW(s : Win32cr::Networking::WinSock::SOCKET, dwProcessId : UInt32, lpProtocolInfo : Win32cr::Networking::WinSock::WSAPROTOCOL_INFOW*) : Int32
     {% if !flag?(:docs) %}
-    C.WSADuplicateSocketW(s, dwProcessId, lpProtocolInfo)
+    Win32cr::LibCBridge.call C.WSADuplicateSocketW(s, dwProcessId, lpProtocolInfo), "ws2_32.dll"
     {% end %}
   end
 
   def wSAEnumNetworkEvents(s : Win32cr::Networking::WinSock::SOCKET, hEventObject : Win32cr::Networking::WinSock::WSAEVENT, lpNetworkEvents : Win32cr::Networking::WinSock::WSANETWORKEVENTS*) : Int32
     {% if !flag?(:docs) %}
-    C.WSAEnumNetworkEvents(s, hEventObject, lpNetworkEvents)
+    Win32cr::LibCBridge.call C.WSAEnumNetworkEvents(s, hEventObject, lpNetworkEvents), "ws2_32.dll"
     {% end %}
   end
 
   def wSAEnumProtocolsA(lpiProtocols : Int32*, lpProtocolBuffer : Win32cr::Networking::WinSock::WSAPROTOCOL_INFOA*, lpdwBufferLength : UInt32*) : Int32
     {% if !flag?(:docs) %}
-    C.WSAEnumProtocolsA(lpiProtocols, lpProtocolBuffer, lpdwBufferLength)
+    Win32cr::LibCBridge.call C.WSAEnumProtocolsA(lpiProtocols, lpProtocolBuffer, lpdwBufferLength), "ws2_32.dll"
     {% end %}
   end
 
   def wSAEnumProtocolsW(lpiProtocols : Int32*, lpProtocolBuffer : Win32cr::Networking::WinSock::WSAPROTOCOL_INFOW*, lpdwBufferLength : UInt32*) : Int32
     {% if !flag?(:docs) %}
-    C.WSAEnumProtocolsW(lpiProtocols, lpProtocolBuffer, lpdwBufferLength)
+    Win32cr::LibCBridge.call C.WSAEnumProtocolsW(lpiProtocols, lpProtocolBuffer, lpdwBufferLength), "ws2_32.dll"
     {% end %}
   end
 
@@ -6126,19 +6126,19 @@ module Win32cr::Networking::WinSock
 
   def wSAGetQOSByName(s : Win32cr::Networking::WinSock::SOCKET, lpQOSName : Win32cr::Networking::WinSock::WSABUF*, lpQOS : Win32cr::Networking::WinSock::QOS*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.WSAGetQOSByName(s, lpQOSName, lpQOS)
+    Win32cr::LibCBridge.call C.WSAGetQOSByName(s, lpQOSName, lpQOS), "ws2_32.dll"
     {% end %}
   end
 
   def wSAHtonl(s : Win32cr::Networking::WinSock::SOCKET, hostlong : UInt32, lpnetlong : UInt32*) : Int32
     {% if !flag?(:docs) %}
-    C.WSAHtonl(s, hostlong, lpnetlong)
+    Win32cr::LibCBridge.call C.WSAHtonl(s, hostlong, lpnetlong), "ws2_32.dll"
     {% end %}
   end
 
   def wSAHtons(s : Win32cr::Networking::WinSock::SOCKET, hostshort : UInt16, lpnetshort : UInt16*) : Int32
     {% if !flag?(:docs) %}
-    C.WSAHtons(s, hostshort, lpnetshort)
+    Win32cr::LibCBridge.call C.WSAHtons(s, hostshort, lpnetshort), "ws2_32.dll"
     {% end %}
   end
 
@@ -6151,19 +6151,19 @@ module Win32cr::Networking::WinSock
 
   def wSAJoinLeaf(s : Win32cr::Networking::WinSock::SOCKET, name : Win32cr::Networking::WinSock::SOCKADDR*, namelen : Int32, lpCallerData : Win32cr::Networking::WinSock::WSABUF*, lpCalleeData : Win32cr::Networking::WinSock::WSABUF*, lpSQOS : Win32cr::Networking::WinSock::QOS*, lpGQOS : Win32cr::Networking::WinSock::QOS*, dwFlags : UInt32) : Win32cr::Networking::WinSock::SOCKET
     {% if !flag?(:docs) %}
-    C.WSAJoinLeaf(s, name, namelen, lpCallerData, lpCalleeData, lpSQOS, lpGQOS, dwFlags)
+    Win32cr::LibCBridge.call C.WSAJoinLeaf(s, name, namelen, lpCallerData, lpCalleeData, lpSQOS, lpGQOS, dwFlags), "ws2_32.dll"
     {% end %}
   end
 
   def wSANtohl(s : Win32cr::Networking::WinSock::SOCKET, netlong : UInt32, lphostlong : UInt32*) : Int32
     {% if !flag?(:docs) %}
-    C.WSANtohl(s, netlong, lphostlong)
+    Win32cr::LibCBridge.call C.WSANtohl(s, netlong, lphostlong), "ws2_32.dll"
     {% end %}
   end
 
   def wSANtohs(s : Win32cr::Networking::WinSock::SOCKET, netshort : UInt16, lphostshort : UInt16*) : Int32
     {% if !flag?(:docs) %}
-    C.WSANtohs(s, netshort, lphostshort)
+    Win32cr::LibCBridge.call C.WSANtohs(s, netshort, lphostshort), "ws2_32.dll"
     {% end %}
   end
 
@@ -6176,7 +6176,7 @@ module Win32cr::Networking::WinSock
 
   def wSARecvDisconnect(s : Win32cr::Networking::WinSock::SOCKET, lpInboundDisconnectData : Win32cr::Networking::WinSock::WSABUF*) : Int32
     {% if !flag?(:docs) %}
-    C.WSARecvDisconnect(s, lpInboundDisconnectData)
+    Win32cr::LibCBridge.call C.WSARecvDisconnect(s, lpInboundDisconnectData), "ws2_32.dll"
     {% end %}
   end
 
@@ -6203,13 +6203,13 @@ module Win32cr::Networking::WinSock
 
   def wSASendMsg(handle : Win32cr::Networking::WinSock::SOCKET, lpMsg : Win32cr::Networking::WinSock::WSAMSG*, dwFlags : UInt32, lpNumberOfBytesSent : UInt32*, lpOverlapped : Win32cr::System::IO::OVERLAPPED*, lpCompletionRoutine : Win32cr::Networking::WinSock::LPWSAOVERLAPPED_COMPLETION_ROUTINE) : Int32
     {% if !flag?(:docs) %}
-    C.WSASendMsg(handle, lpMsg, dwFlags, lpNumberOfBytesSent, lpOverlapped, lpCompletionRoutine)
+    Win32cr::LibCBridge.call C.WSASendMsg(handle, lpMsg, dwFlags, lpNumberOfBytesSent, lpOverlapped, lpCompletionRoutine), "ws2_32.dll"
     {% end %}
   end
 
   def wSASendDisconnect(s : Win32cr::Networking::WinSock::SOCKET, lpOutboundDisconnectData : Win32cr::Networking::WinSock::WSABUF*) : Int32
     {% if !flag?(:docs) %}
-    C.WSASendDisconnect(s, lpOutboundDisconnectData)
+    Win32cr::LibCBridge.call C.WSASendDisconnect(s, lpOutboundDisconnectData), "ws2_32.dll"
     {% end %}
   end
 
@@ -6222,13 +6222,13 @@ module Win32cr::Networking::WinSock
 
   def wSASetEvent(hEvent : Win32cr::Networking::WinSock::WSAEVENT) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.WSASetEvent(hEvent)
+    Win32cr::LibCBridge.call C.WSASetEvent(hEvent), "ws2_32.dll"
     {% end %}
   end
 
   def wSASocketA(af : Int32, type__ : Int32, protocol : Int32, lpProtocolInfo : Win32cr::Networking::WinSock::WSAPROTOCOL_INFOA*, g : UInt32, dwFlags : UInt32) : Win32cr::Networking::WinSock::SOCKET
     {% if !flag?(:docs) %}
-    C.WSASocketA(af, type__, protocol, lpProtocolInfo, g, dwFlags)
+    Win32cr::LibCBridge.call C.WSASocketA(af, type__, protocol, lpProtocolInfo, g, dwFlags), "ws2_32.dll"
     {% end %}
   end
 
@@ -6248,475 +6248,475 @@ module Win32cr::Networking::WinSock
 
   def wSAAddressToStringA(lpsaAddress : Win32cr::Networking::WinSock::SOCKADDR*, dwAddressLength : UInt32, lpProtocolInfo : Win32cr::Networking::WinSock::WSAPROTOCOL_INFOA*, lpszAddressString : Win32cr::Foundation::PSTR, lpdwAddressStringLength : UInt32*) : Int32
     {% if !flag?(:docs) %}
-    C.WSAAddressToStringA(lpsaAddress, dwAddressLength, lpProtocolInfo, lpszAddressString, lpdwAddressStringLength)
+    Win32cr::LibCBridge.call C.WSAAddressToStringA(lpsaAddress, dwAddressLength, lpProtocolInfo, lpszAddressString, lpdwAddressStringLength), "ws2_32.dll"
     {% end %}
   end
 
   def wSAAddressToStringW(lpsaAddress : Win32cr::Networking::WinSock::SOCKADDR*, dwAddressLength : UInt32, lpProtocolInfo : Win32cr::Networking::WinSock::WSAPROTOCOL_INFOW*, lpszAddressString : Win32cr::Foundation::PWSTR, lpdwAddressStringLength : UInt32*) : Int32
     {% if !flag?(:docs) %}
-    C.WSAAddressToStringW(lpsaAddress, dwAddressLength, lpProtocolInfo, lpszAddressString, lpdwAddressStringLength)
+    Win32cr::LibCBridge.call C.WSAAddressToStringW(lpsaAddress, dwAddressLength, lpProtocolInfo, lpszAddressString, lpdwAddressStringLength), "ws2_32.dll"
     {% end %}
   end
 
   def wSAStringToAddressA(address_string : Win32cr::Foundation::PSTR, address_family : Int32, lpProtocolInfo : Win32cr::Networking::WinSock::WSAPROTOCOL_INFOA*, lpAddress : Win32cr::Networking::WinSock::SOCKADDR*, lpAddressLength : Int32*) : Int32
     {% if !flag?(:docs) %}
-    C.WSAStringToAddressA(address_string, address_family, lpProtocolInfo, lpAddress, lpAddressLength)
+    Win32cr::LibCBridge.call C.WSAStringToAddressA(address_string, address_family, lpProtocolInfo, lpAddress, lpAddressLength), "ws2_32.dll"
     {% end %}
   end
 
   def wSAStringToAddressW(address_string : Win32cr::Foundation::PWSTR, address_family : Int32, lpProtocolInfo : Win32cr::Networking::WinSock::WSAPROTOCOL_INFOW*, lpAddress : Win32cr::Networking::WinSock::SOCKADDR*, lpAddressLength : Int32*) : Int32
     {% if !flag?(:docs) %}
-    C.WSAStringToAddressW(address_string, address_family, lpProtocolInfo, lpAddress, lpAddressLength)
+    Win32cr::LibCBridge.call C.WSAStringToAddressW(address_string, address_family, lpProtocolInfo, lpAddress, lpAddressLength), "ws2_32.dll"
     {% end %}
   end
 
   def wSALookupServiceBeginA(lpqsRestrictions : Win32cr::Networking::WinSock::WSAQUERYSETA*, dwControlFlags : UInt32, lphLookup : Win32cr::Foundation::HANDLE*) : Int32
     {% if !flag?(:docs) %}
-    C.WSALookupServiceBeginA(lpqsRestrictions, dwControlFlags, lphLookup)
+    Win32cr::LibCBridge.call C.WSALookupServiceBeginA(lpqsRestrictions, dwControlFlags, lphLookup), "ws2_32.dll"
     {% end %}
   end
 
   def wSALookupServiceBeginW(lpqsRestrictions : Win32cr::Networking::WinSock::WSAQUERYSETW*, dwControlFlags : UInt32, lphLookup : Win32cr::Foundation::HANDLE*) : Int32
     {% if !flag?(:docs) %}
-    C.WSALookupServiceBeginW(lpqsRestrictions, dwControlFlags, lphLookup)
+    Win32cr::LibCBridge.call C.WSALookupServiceBeginW(lpqsRestrictions, dwControlFlags, lphLookup), "ws2_32.dll"
     {% end %}
   end
 
   def wSALookupServiceNextA(hLookup : Win32cr::Foundation::HANDLE, dwControlFlags : UInt32, lpdwBufferLength : UInt32*, lpqsResults : Win32cr::Networking::WinSock::WSAQUERYSETA*) : Int32
     {% if !flag?(:docs) %}
-    C.WSALookupServiceNextA(hLookup, dwControlFlags, lpdwBufferLength, lpqsResults)
+    Win32cr::LibCBridge.call C.WSALookupServiceNextA(hLookup, dwControlFlags, lpdwBufferLength, lpqsResults), "ws2_32.dll"
     {% end %}
   end
 
   def wSALookupServiceNextW(hLookup : Win32cr::Foundation::HANDLE, dwControlFlags : UInt32, lpdwBufferLength : UInt32*, lpqsResults : Win32cr::Networking::WinSock::WSAQUERYSETW*) : Int32
     {% if !flag?(:docs) %}
-    C.WSALookupServiceNextW(hLookup, dwControlFlags, lpdwBufferLength, lpqsResults)
+    Win32cr::LibCBridge.call C.WSALookupServiceNextW(hLookup, dwControlFlags, lpdwBufferLength, lpqsResults), "ws2_32.dll"
     {% end %}
   end
 
   def wSANSPIoctl(hLookup : Win32cr::Foundation::HANDLE, dwControlCode : UInt32, lpvInBuffer : Void*, cbInBuffer : UInt32, lpvOutBuffer : Void*, cbOutBuffer : UInt32, lpcbBytesReturned : UInt32*, lpCompletion : Win32cr::Networking::WinSock::WSACOMPLETION*) : Int32
     {% if !flag?(:docs) %}
-    C.WSANSPIoctl(hLookup, dwControlCode, lpvInBuffer, cbInBuffer, lpvOutBuffer, cbOutBuffer, lpcbBytesReturned, lpCompletion)
+    Win32cr::LibCBridge.call C.WSANSPIoctl(hLookup, dwControlCode, lpvInBuffer, cbInBuffer, lpvOutBuffer, cbOutBuffer, lpcbBytesReturned, lpCompletion), "ws2_32.dll"
     {% end %}
   end
 
   def wSALookupServiceEnd(hLookup : Win32cr::Foundation::HANDLE) : Int32
     {% if !flag?(:docs) %}
-    C.WSALookupServiceEnd(hLookup)
+    Win32cr::LibCBridge.call C.WSALookupServiceEnd(hLookup), "ws2_32.dll"
     {% end %}
   end
 
   def wSAInstallServiceClassA(lpServiceClassInfo : Win32cr::Networking::WinSock::WSASERVICECLASSINFOA*) : Int32
     {% if !flag?(:docs) %}
-    C.WSAInstallServiceClassA(lpServiceClassInfo)
+    Win32cr::LibCBridge.call C.WSAInstallServiceClassA(lpServiceClassInfo), "ws2_32.dll"
     {% end %}
   end
 
   def wSAInstallServiceClassW(lpServiceClassInfo : Win32cr::Networking::WinSock::WSASERVICECLASSINFOW*) : Int32
     {% if !flag?(:docs) %}
-    C.WSAInstallServiceClassW(lpServiceClassInfo)
+    Win32cr::LibCBridge.call C.WSAInstallServiceClassW(lpServiceClassInfo), "ws2_32.dll"
     {% end %}
   end
 
   def wSARemoveServiceClass(lpServiceClassId : LibC::GUID*) : Int32
     {% if !flag?(:docs) %}
-    C.WSARemoveServiceClass(lpServiceClassId)
+    Win32cr::LibCBridge.call C.WSARemoveServiceClass(lpServiceClassId), "ws2_32.dll"
     {% end %}
   end
 
   def wSAGetServiceClassInfoA(lpProviderId : LibC::GUID*, lpServiceClassId : LibC::GUID*, lpdwBufSize : UInt32*, lpServiceClassInfo : Win32cr::Networking::WinSock::WSASERVICECLASSINFOA*) : Int32
     {% if !flag?(:docs) %}
-    C.WSAGetServiceClassInfoA(lpProviderId, lpServiceClassId, lpdwBufSize, lpServiceClassInfo)
+    Win32cr::LibCBridge.call C.WSAGetServiceClassInfoA(lpProviderId, lpServiceClassId, lpdwBufSize, lpServiceClassInfo), "ws2_32.dll"
     {% end %}
   end
 
   def wSAGetServiceClassInfoW(lpProviderId : LibC::GUID*, lpServiceClassId : LibC::GUID*, lpdwBufSize : UInt32*, lpServiceClassInfo : Win32cr::Networking::WinSock::WSASERVICECLASSINFOW*) : Int32
     {% if !flag?(:docs) %}
-    C.WSAGetServiceClassInfoW(lpProviderId, lpServiceClassId, lpdwBufSize, lpServiceClassInfo)
+    Win32cr::LibCBridge.call C.WSAGetServiceClassInfoW(lpProviderId, lpServiceClassId, lpdwBufSize, lpServiceClassInfo), "ws2_32.dll"
     {% end %}
   end
 
   def wSAEnumNameSpaceProvidersA(lpdwBufferLength : UInt32*, lpnspBuffer : Win32cr::Networking::WinSock::WSANAMESPACE_INFOA*) : Int32
     {% if !flag?(:docs) %}
-    C.WSAEnumNameSpaceProvidersA(lpdwBufferLength, lpnspBuffer)
+    Win32cr::LibCBridge.call C.WSAEnumNameSpaceProvidersA(lpdwBufferLength, lpnspBuffer), "ws2_32.dll"
     {% end %}
   end
 
   def wSAEnumNameSpaceProvidersW(lpdwBufferLength : UInt32*, lpnspBuffer : Win32cr::Networking::WinSock::WSANAMESPACE_INFOW*) : Int32
     {% if !flag?(:docs) %}
-    C.WSAEnumNameSpaceProvidersW(lpdwBufferLength, lpnspBuffer)
+    Win32cr::LibCBridge.call C.WSAEnumNameSpaceProvidersW(lpdwBufferLength, lpnspBuffer), "ws2_32.dll"
     {% end %}
   end
 
   def wSAEnumNameSpaceProvidersExA(lpdwBufferLength : UInt32*, lpnspBuffer : Win32cr::Networking::WinSock::WSANAMESPACE_INFOEXA*) : Int32
     {% if !flag?(:docs) %}
-    C.WSAEnumNameSpaceProvidersExA(lpdwBufferLength, lpnspBuffer)
+    Win32cr::LibCBridge.call C.WSAEnumNameSpaceProvidersExA(lpdwBufferLength, lpnspBuffer), "ws2_32.dll"
     {% end %}
   end
 
   def wSAEnumNameSpaceProvidersExW(lpdwBufferLength : UInt32*, lpnspBuffer : Win32cr::Networking::WinSock::WSANAMESPACE_INFOEXW*) : Int32
     {% if !flag?(:docs) %}
-    C.WSAEnumNameSpaceProvidersExW(lpdwBufferLength, lpnspBuffer)
+    Win32cr::LibCBridge.call C.WSAEnumNameSpaceProvidersExW(lpdwBufferLength, lpnspBuffer), "ws2_32.dll"
     {% end %}
   end
 
   def wSAGetServiceClassNameByClassIdA(lpServiceClassId : LibC::GUID*, lpszServiceClassName : Win32cr::Foundation::PSTR, lpdwBufferLength : UInt32*) : Int32
     {% if !flag?(:docs) %}
-    C.WSAGetServiceClassNameByClassIdA(lpServiceClassId, lpszServiceClassName, lpdwBufferLength)
+    Win32cr::LibCBridge.call C.WSAGetServiceClassNameByClassIdA(lpServiceClassId, lpszServiceClassName, lpdwBufferLength), "ws2_32.dll"
     {% end %}
   end
 
   def wSAGetServiceClassNameByClassIdW(lpServiceClassId : LibC::GUID*, lpszServiceClassName : Win32cr::Foundation::PWSTR, lpdwBufferLength : UInt32*) : Int32
     {% if !flag?(:docs) %}
-    C.WSAGetServiceClassNameByClassIdW(lpServiceClassId, lpszServiceClassName, lpdwBufferLength)
+    Win32cr::LibCBridge.call C.WSAGetServiceClassNameByClassIdW(lpServiceClassId, lpszServiceClassName, lpdwBufferLength), "ws2_32.dll"
     {% end %}
   end
 
   def wSASetServiceA(lpqsRegInfo : Win32cr::Networking::WinSock::WSAQUERYSETA*, essoperation : Win32cr::Networking::WinSock::WSAESETSERVICEOP, dwControlFlags : UInt32) : Int32
     {% if !flag?(:docs) %}
-    C.WSASetServiceA(lpqsRegInfo, essoperation, dwControlFlags)
+    Win32cr::LibCBridge.call C.WSASetServiceA(lpqsRegInfo, essoperation, dwControlFlags), "ws2_32.dll"
     {% end %}
   end
 
   def wSASetServiceW(lpqsRegInfo : Win32cr::Networking::WinSock::WSAQUERYSETW*, essoperation : Win32cr::Networking::WinSock::WSAESETSERVICEOP, dwControlFlags : UInt32) : Int32
     {% if !flag?(:docs) %}
-    C.WSASetServiceW(lpqsRegInfo, essoperation, dwControlFlags)
+    Win32cr::LibCBridge.call C.WSASetServiceW(lpqsRegInfo, essoperation, dwControlFlags), "ws2_32.dll"
     {% end %}
   end
 
   def wSAProviderConfigChange(lpNotificationHandle : Win32cr::Foundation::HANDLE*, lpOverlapped : Win32cr::System::IO::OVERLAPPED*, lpCompletionRoutine : Win32cr::Networking::WinSock::LPWSAOVERLAPPED_COMPLETION_ROUTINE) : Int32
     {% if !flag?(:docs) %}
-    C.WSAProviderConfigChange(lpNotificationHandle, lpOverlapped, lpCompletionRoutine)
+    Win32cr::LibCBridge.call C.WSAProviderConfigChange(lpNotificationHandle, lpOverlapped, lpCompletionRoutine), "ws2_32.dll"
     {% end %}
   end
 
   def wSAPoll(fdArray : Win32cr::Networking::WinSock::WSAPOLLFD*, fds : UInt32, timeout : Int32) : Int32
     {% if !flag?(:docs) %}
-    C.WSAPoll(fdArray, fds, timeout)
+    Win32cr::LibCBridge.call C.WSAPoll(fdArray, fds, timeout), "ws2_32.dll"
     {% end %}
   end
 
   def processSocketNotifications(completionPort : Win32cr::Foundation::HANDLE, registrationCount : UInt32, registrationInfos : Win32cr::Networking::WinSock::SOCK_NOTIFY_REGISTRATION*, timeoutMs : UInt32, completionCount : UInt32, completionPortEntries : Win32cr::System::IO::OVERLAPPED_ENTRY*, receivedEntryCount : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.ProcessSocketNotifications(completionPort, registrationCount, registrationInfos, timeoutMs, completionCount, completionPortEntries, receivedEntryCount)
+    Win32cr::LibCBridge.call C.ProcessSocketNotifications(completionPort, registrationCount, registrationInfos, timeoutMs, completionCount, completionPortEntries, receivedEntryCount), "ws2_32.dll"
     {% end %}
   end
 
   def rtlIpv4AddressToStringA(addr : Win32cr::Networking::WinSock::IN_ADDR*, s : Win32cr::Foundation::PSTR) : Win32cr::Foundation::PSTR
     {% if !flag?(:docs) %}
-    C.RtlIpv4AddressToStringA(addr, s)
+    Win32cr::LibCBridge.call C.RtlIpv4AddressToStringA(addr, s), "ntdll.dll"
     {% end %}
   end
 
   def rtlIpv4AddressToStringExA(address : Win32cr::Networking::WinSock::IN_ADDR*, port : UInt16, address_string : Win32cr::Foundation::PSTR, address_string_length : UInt32*) : Int32
     {% if !flag?(:docs) %}
-    C.RtlIpv4AddressToStringExA(address, port, address_string, address_string_length)
+    Win32cr::LibCBridge.call C.RtlIpv4AddressToStringExA(address, port, address_string, address_string_length), "ntdll.dll"
     {% end %}
   end
 
   def rtlIpv4AddressToStringW(addr : Win32cr::Networking::WinSock::IN_ADDR*, s : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::PWSTR
     {% if !flag?(:docs) %}
-    C.RtlIpv4AddressToStringW(addr, s)
+    Win32cr::LibCBridge.call C.RtlIpv4AddressToStringW(addr, s), "ntdll.dll"
     {% end %}
   end
 
   def rtlIpv4AddressToStringExW(address : Win32cr::Networking::WinSock::IN_ADDR*, port : UInt16, address_string : Win32cr::Foundation::PWSTR, address_string_length : UInt32*) : Int32
     {% if !flag?(:docs) %}
-    C.RtlIpv4AddressToStringExW(address, port, address_string, address_string_length)
+    Win32cr::LibCBridge.call C.RtlIpv4AddressToStringExW(address, port, address_string, address_string_length), "ntdll.dll"
     {% end %}
   end
 
   def rtlIpv4StringToAddressA(s : Win32cr::Foundation::PSTR, strict : Win32cr::Foundation::BOOLEAN, terminator : Win32cr::Foundation::PSTR*, addr : Win32cr::Networking::WinSock::IN_ADDR*) : Int32
     {% if !flag?(:docs) %}
-    C.RtlIpv4StringToAddressA(s, strict, terminator, addr)
+    Win32cr::LibCBridge.call C.RtlIpv4StringToAddressA(s, strict, terminator, addr), "ntdll.dll"
     {% end %}
   end
 
   def rtlIpv4StringToAddressExA(address_string : Win32cr::Foundation::PSTR, strict : Win32cr::Foundation::BOOLEAN, address : Win32cr::Networking::WinSock::IN_ADDR*, port : UInt16*) : Int32
     {% if !flag?(:docs) %}
-    C.RtlIpv4StringToAddressExA(address_string, strict, address, port)
+    Win32cr::LibCBridge.call C.RtlIpv4StringToAddressExA(address_string, strict, address, port), "ntdll.dll"
     {% end %}
   end
 
   def rtlIpv4StringToAddressW(s : Win32cr::Foundation::PWSTR, strict : Win32cr::Foundation::BOOLEAN, terminator : Win32cr::Foundation::PWSTR*, addr : Win32cr::Networking::WinSock::IN_ADDR*) : Int32
     {% if !flag?(:docs) %}
-    C.RtlIpv4StringToAddressW(s, strict, terminator, addr)
+    Win32cr::LibCBridge.call C.RtlIpv4StringToAddressW(s, strict, terminator, addr), "ntdll.dll"
     {% end %}
   end
 
   def rtlIpv4StringToAddressExW(address_string : Win32cr::Foundation::PWSTR, strict : Win32cr::Foundation::BOOLEAN, address : Win32cr::Networking::WinSock::IN_ADDR*, port : UInt16*) : Int32
     {% if !flag?(:docs) %}
-    C.RtlIpv4StringToAddressExW(address_string, strict, address, port)
+    Win32cr::LibCBridge.call C.RtlIpv4StringToAddressExW(address_string, strict, address, port), "ntdll.dll"
     {% end %}
   end
 
   def rtlIpv6AddressToStringA(addr : Win32cr::Networking::WinSock::IN6_ADDR*, s : Win32cr::Foundation::PSTR) : Win32cr::Foundation::PSTR
     {% if !flag?(:docs) %}
-    C.RtlIpv6AddressToStringA(addr, s)
+    Win32cr::LibCBridge.call C.RtlIpv6AddressToStringA(addr, s), "ntdll.dll"
     {% end %}
   end
 
   def rtlIpv6AddressToStringExA(address : Win32cr::Networking::WinSock::IN6_ADDR*, scope_id : UInt32, port : UInt16, address_string : Win32cr::Foundation::PSTR, address_string_length : UInt32*) : Int32
     {% if !flag?(:docs) %}
-    C.RtlIpv6AddressToStringExA(address, scope_id, port, address_string, address_string_length)
+    Win32cr::LibCBridge.call C.RtlIpv6AddressToStringExA(address, scope_id, port, address_string, address_string_length), "ntdll.dll"
     {% end %}
   end
 
   def rtlIpv6AddressToStringW(addr : Win32cr::Networking::WinSock::IN6_ADDR*, s : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::PWSTR
     {% if !flag?(:docs) %}
-    C.RtlIpv6AddressToStringW(addr, s)
+    Win32cr::LibCBridge.call C.RtlIpv6AddressToStringW(addr, s), "ntdll.dll"
     {% end %}
   end
 
   def rtlIpv6AddressToStringExW(address : Win32cr::Networking::WinSock::IN6_ADDR*, scope_id : UInt32, port : UInt16, address_string : Win32cr::Foundation::PWSTR, address_string_length : UInt32*) : Int32
     {% if !flag?(:docs) %}
-    C.RtlIpv6AddressToStringExW(address, scope_id, port, address_string, address_string_length)
+    Win32cr::LibCBridge.call C.RtlIpv6AddressToStringExW(address, scope_id, port, address_string, address_string_length), "ntdll.dll"
     {% end %}
   end
 
   def rtlIpv6StringToAddressA(s : Win32cr::Foundation::PSTR, terminator : Win32cr::Foundation::PSTR*, addr : Win32cr::Networking::WinSock::IN6_ADDR*) : Int32
     {% if !flag?(:docs) %}
-    C.RtlIpv6StringToAddressA(s, terminator, addr)
+    Win32cr::LibCBridge.call C.RtlIpv6StringToAddressA(s, terminator, addr), "ntdll.dll"
     {% end %}
   end
 
   def rtlIpv6StringToAddressExA(address_string : Win32cr::Foundation::PSTR, address : Win32cr::Networking::WinSock::IN6_ADDR*, scope_id : UInt32*, port : UInt16*) : Int32
     {% if !flag?(:docs) %}
-    C.RtlIpv6StringToAddressExA(address_string, address, scope_id, port)
+    Win32cr::LibCBridge.call C.RtlIpv6StringToAddressExA(address_string, address, scope_id, port), "ntdll.dll"
     {% end %}
   end
 
   def rtlIpv6StringToAddressW(s : Win32cr::Foundation::PWSTR, terminator : Win32cr::Foundation::PWSTR*, addr : Win32cr::Networking::WinSock::IN6_ADDR*) : Int32
     {% if !flag?(:docs) %}
-    C.RtlIpv6StringToAddressW(s, terminator, addr)
+    Win32cr::LibCBridge.call C.RtlIpv6StringToAddressW(s, terminator, addr), "ntdll.dll"
     {% end %}
   end
 
   def rtlIpv6StringToAddressExW(address_string : Win32cr::Foundation::PWSTR, address : Win32cr::Networking::WinSock::IN6_ADDR*, scope_id : UInt32*, port : UInt16*) : Int32
     {% if !flag?(:docs) %}
-    C.RtlIpv6StringToAddressExW(address_string, address, scope_id, port)
+    Win32cr::LibCBridge.call C.RtlIpv6StringToAddressExW(address_string, address, scope_id, port), "ntdll.dll"
     {% end %}
   end
 
   def rtlEthernetAddressToStringA(addr : Win32cr::Networking::WinSock::DL_EUI48*, s : Win32cr::Foundation::PSTR) : Win32cr::Foundation::PSTR
     {% if !flag?(:docs) %}
-    C.RtlEthernetAddressToStringA(addr, s)
+    Win32cr::LibCBridge.call C.RtlEthernetAddressToStringA(addr, s), "ntdll.dll"
     {% end %}
   end
 
   def rtlEthernetAddressToStringW(addr : Win32cr::Networking::WinSock::DL_EUI48*, s : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::PWSTR
     {% if !flag?(:docs) %}
-    C.RtlEthernetAddressToStringW(addr, s)
+    Win32cr::LibCBridge.call C.RtlEthernetAddressToStringW(addr, s), "ntdll.dll"
     {% end %}
   end
 
   def rtlEthernetStringToAddressA(s : Win32cr::Foundation::PSTR, terminator : Win32cr::Foundation::PSTR*, addr : Win32cr::Networking::WinSock::DL_EUI48*) : Int32
     {% if !flag?(:docs) %}
-    C.RtlEthernetStringToAddressA(s, terminator, addr)
+    Win32cr::LibCBridge.call C.RtlEthernetStringToAddressA(s, terminator, addr), "ntdll.dll"
     {% end %}
   end
 
   def rtlEthernetStringToAddressW(s : Win32cr::Foundation::PWSTR, terminator : Win32cr::Foundation::PWSTR*, addr : Win32cr::Networking::WinSock::DL_EUI48*) : Int32
     {% if !flag?(:docs) %}
-    C.RtlEthernetStringToAddressW(s, terminator, addr)
+    Win32cr::LibCBridge.call C.RtlEthernetStringToAddressW(s, terminator, addr), "ntdll.dll"
     {% end %}
   end
 
   def wSARecvEx(s : Win32cr::Networking::WinSock::SOCKET, buf : Win32cr::Foundation::PSTR, len : Int32, flags : Int32*) : Int32
     {% if !flag?(:docs) %}
-    C.WSARecvEx(s, buf, len, flags)
+    Win32cr::LibCBridge.call C.WSARecvEx(s, buf, len, flags), "mswsock.dll"
     {% end %}
   end
 
   def transmitFile(hSocket : Win32cr::Networking::WinSock::SOCKET, hFile : Win32cr::Foundation::HANDLE, nNumberOfBytesToWrite : UInt32, nNumberOfBytesPerSend : UInt32, lpOverlapped : Win32cr::System::IO::OVERLAPPED*, lpTransmitBuffers : Win32cr::Networking::WinSock::TRANSMIT_FILE_BUFFERS*, dwReserved : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.TransmitFile(hSocket, hFile, nNumberOfBytesToWrite, nNumberOfBytesPerSend, lpOverlapped, lpTransmitBuffers, dwReserved)
+    Win32cr::LibCBridge.call C.TransmitFile(hSocket, hFile, nNumberOfBytesToWrite, nNumberOfBytesPerSend, lpOverlapped, lpTransmitBuffers, dwReserved), "mswsock.dll"
     {% end %}
   end
 
   def acceptEx(sListenSocket : Win32cr::Networking::WinSock::SOCKET, sAcceptSocket : Win32cr::Networking::WinSock::SOCKET, lpOutputBuffer : Void*, dwReceiveDataLength : UInt32, dwLocalAddressLength : UInt32, dwRemoteAddressLength : UInt32, lpdwBytesReceived : UInt32*, lpOverlapped : Win32cr::System::IO::OVERLAPPED*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.AcceptEx(sListenSocket, sAcceptSocket, lpOutputBuffer, dwReceiveDataLength, dwLocalAddressLength, dwRemoteAddressLength, lpdwBytesReceived, lpOverlapped)
+    Win32cr::LibCBridge.call C.AcceptEx(sListenSocket, sAcceptSocket, lpOutputBuffer, dwReceiveDataLength, dwLocalAddressLength, dwRemoteAddressLength, lpdwBytesReceived, lpOverlapped), "mswsock.dll"
     {% end %}
   end
 
   def getAcceptExSockaddrs(lpOutputBuffer : Void*, dwReceiveDataLength : UInt32, dwLocalAddressLength : UInt32, dwRemoteAddressLength : UInt32, local_sockaddr : Win32cr::Networking::WinSock::SOCKADDR**, local_sockaddr_length : Int32*, remote_sockaddr : Win32cr::Networking::WinSock::SOCKADDR**, remote_sockaddr_length : Int32*) : Void
     {% if !flag?(:docs) %}
-    C.GetAcceptExSockaddrs(lpOutputBuffer, dwReceiveDataLength, dwLocalAddressLength, dwRemoteAddressLength, local_sockaddr, local_sockaddr_length, remote_sockaddr, remote_sockaddr_length)
+    Win32cr::LibCBridge.call C.GetAcceptExSockaddrs(lpOutputBuffer, dwReceiveDataLength, dwLocalAddressLength, dwRemoteAddressLength, local_sockaddr, local_sockaddr_length, remote_sockaddr, remote_sockaddr_length), "mswsock.dll"
     {% end %}
   end
 
   def wSCEnumProtocols(lpiProtocols : Int32*, lpProtocolBuffer : Win32cr::Networking::WinSock::WSAPROTOCOL_INFOW*, lpdwBufferLength : UInt32*, lpErrno : Int32*) : Int32
     {% if !flag?(:docs) %}
-    C.WSCEnumProtocols(lpiProtocols, lpProtocolBuffer, lpdwBufferLength, lpErrno)
+    Win32cr::LibCBridge.call C.WSCEnumProtocols(lpiProtocols, lpProtocolBuffer, lpdwBufferLength, lpErrno), "ws2_32.dll"
     {% end %}
   end
 
   def wSCDeinstallProvider(lpProviderId : LibC::GUID*, lpErrno : Int32*) : Int32
     {% if !flag?(:docs) %}
-    C.WSCDeinstallProvider(lpProviderId, lpErrno)
+    Win32cr::LibCBridge.call C.WSCDeinstallProvider(lpProviderId, lpErrno), "ws2_32.dll"
     {% end %}
   end
 
   def wSCInstallProvider(lpProviderId : LibC::GUID*, lpszProviderDllPath : Win32cr::Foundation::PWSTR, lpProtocolInfoList : Win32cr::Networking::WinSock::WSAPROTOCOL_INFOW*, dwNumberOfEntries : UInt32, lpErrno : Int32*) : Int32
     {% if !flag?(:docs) %}
-    C.WSCInstallProvider(lpProviderId, lpszProviderDllPath, lpProtocolInfoList, dwNumberOfEntries, lpErrno)
+    Win32cr::LibCBridge.call C.WSCInstallProvider(lpProviderId, lpszProviderDllPath, lpProtocolInfoList, dwNumberOfEntries, lpErrno), "ws2_32.dll"
     {% end %}
   end
 
   def wSCGetProviderPath(lpProviderId : LibC::GUID*, lpszProviderDllPath : Win32cr::Foundation::PWSTR, lpProviderDllPathLen : Int32*, lpErrno : Int32*) : Int32
     {% if !flag?(:docs) %}
-    C.WSCGetProviderPath(lpProviderId, lpszProviderDllPath, lpProviderDllPathLen, lpErrno)
+    Win32cr::LibCBridge.call C.WSCGetProviderPath(lpProviderId, lpszProviderDllPath, lpProviderDllPathLen, lpErrno), "ws2_32.dll"
     {% end %}
   end
 
   def wSCUpdateProvider(lpProviderId : LibC::GUID*, lpszProviderDllPath : Win32cr::Foundation::PWSTR, lpProtocolInfoList : Win32cr::Networking::WinSock::WSAPROTOCOL_INFOW*, dwNumberOfEntries : UInt32, lpErrno : Int32*) : Int32
     {% if !flag?(:docs) %}
-    C.WSCUpdateProvider(lpProviderId, lpszProviderDllPath, lpProtocolInfoList, dwNumberOfEntries, lpErrno)
+    Win32cr::LibCBridge.call C.WSCUpdateProvider(lpProviderId, lpszProviderDllPath, lpProtocolInfoList, dwNumberOfEntries, lpErrno), "ws2_32.dll"
     {% end %}
   end
 
   def wSCSetProviderInfo(lpProviderId : LibC::GUID*, info_type : Win32cr::Networking::WinSock::WSC_PROVIDER_INFO_TYPE, info : UInt8*, info_size : LibC::UIntPtrT, flags : UInt32, lpErrno : Int32*) : Int32
     {% if !flag?(:docs) %}
-    C.WSCSetProviderInfo(lpProviderId, info_type, info, info_size, flags, lpErrno)
+    Win32cr::LibCBridge.call C.WSCSetProviderInfo(lpProviderId, info_type, info, info_size, flags, lpErrno), "ws2_32.dll"
     {% end %}
   end
 
   def wSCGetProviderInfo(lpProviderId : LibC::GUID*, info_type : Win32cr::Networking::WinSock::WSC_PROVIDER_INFO_TYPE, info : UInt8*, info_size : LibC::UIntPtrT*, flags : UInt32, lpErrno : Int32*) : Int32
     {% if !flag?(:docs) %}
-    C.WSCGetProviderInfo(lpProviderId, info_type, info, info_size, flags, lpErrno)
+    Win32cr::LibCBridge.call C.WSCGetProviderInfo(lpProviderId, info_type, info, info_size, flags, lpErrno), "ws2_32.dll"
     {% end %}
   end
 
   def wSCSetApplicationCategory(path : Win32cr::Foundation::PWSTR, path_length : UInt32, extra : Win32cr::Foundation::PWSTR, extra_length : UInt32, permitted_lsp_categories : UInt32, pPrevPermLspCat : UInt32*, lpErrno : Int32*) : Int32
     {% if !flag?(:docs) %}
-    C.WSCSetApplicationCategory(path, path_length, extra, extra_length, permitted_lsp_categories, pPrevPermLspCat, lpErrno)
+    Win32cr::LibCBridge.call C.WSCSetApplicationCategory(path, path_length, extra, extra_length, permitted_lsp_categories, pPrevPermLspCat, lpErrno), "ws2_32.dll"
     {% end %}
   end
 
   def wSCGetApplicationCategory(path : Win32cr::Foundation::PWSTR, path_length : UInt32, extra : Win32cr::Foundation::PWSTR, extra_length : UInt32, pPermittedLspCategories : UInt32*, lpErrno : Int32*) : Int32
     {% if !flag?(:docs) %}
-    C.WSCGetApplicationCategory(path, path_length, extra, extra_length, pPermittedLspCategories, lpErrno)
+    Win32cr::LibCBridge.call C.WSCGetApplicationCategory(path, path_length, extra, extra_length, pPermittedLspCategories, lpErrno), "ws2_32.dll"
     {% end %}
   end
 
   def wPUCompleteOverlappedRequest(s : Win32cr::Networking::WinSock::SOCKET, lpOverlapped : Win32cr::System::IO::OVERLAPPED*, dwError : UInt32, cbTransferred : UInt32, lpErrno : Int32*) : Int32
     {% if !flag?(:docs) %}
-    C.WPUCompleteOverlappedRequest(s, lpOverlapped, dwError, cbTransferred, lpErrno)
+    Win32cr::LibCBridge.call C.WPUCompleteOverlappedRequest(s, lpOverlapped, dwError, cbTransferred, lpErrno), "ws2_32.dll"
     {% end %}
   end
 
   def wSCInstallNameSpace(lpszIdentifier : Win32cr::Foundation::PWSTR, lpszPathName : Win32cr::Foundation::PWSTR, dwNameSpace : UInt32, dwVersion : UInt32, lpProviderId : LibC::GUID*) : Int32
     {% if !flag?(:docs) %}
-    C.WSCInstallNameSpace(lpszIdentifier, lpszPathName, dwNameSpace, dwVersion, lpProviderId)
+    Win32cr::LibCBridge.call C.WSCInstallNameSpace(lpszIdentifier, lpszPathName, dwNameSpace, dwVersion, lpProviderId), "ws2_32.dll"
     {% end %}
   end
 
   def wSCUnInstallNameSpace(lpProviderId : LibC::GUID*) : Int32
     {% if !flag?(:docs) %}
-    C.WSCUnInstallNameSpace(lpProviderId)
+    Win32cr::LibCBridge.call C.WSCUnInstallNameSpace(lpProviderId), "ws2_32.dll"
     {% end %}
   end
 
   def wSCInstallNameSpaceEx(lpszIdentifier : Win32cr::Foundation::PWSTR, lpszPathName : Win32cr::Foundation::PWSTR, dwNameSpace : UInt32, dwVersion : UInt32, lpProviderId : LibC::GUID*, lpProviderSpecific : Win32cr::System::Com::BLOB*) : Int32
     {% if !flag?(:docs) %}
-    C.WSCInstallNameSpaceEx(lpszIdentifier, lpszPathName, dwNameSpace, dwVersion, lpProviderId, lpProviderSpecific)
+    Win32cr::LibCBridge.call C.WSCInstallNameSpaceEx(lpszIdentifier, lpszPathName, dwNameSpace, dwVersion, lpProviderId, lpProviderSpecific), "ws2_32.dll"
     {% end %}
   end
 
   def wSCEnableNSProvider(lpProviderId : LibC::GUID*, fEnable : Win32cr::Foundation::BOOL) : Int32
     {% if !flag?(:docs) %}
-    C.WSCEnableNSProvider(lpProviderId, fEnable)
+    Win32cr::LibCBridge.call C.WSCEnableNSProvider(lpProviderId, fEnable), "ws2_32.dll"
     {% end %}
   end
 
   def wSAAdvertiseProvider(puuidProviderId : LibC::GUID*, pNSPv2Routine : Win32cr::Networking::WinSock::NSPV2_ROUTINE*) : Int32
     {% if !flag?(:docs) %}
-    C.WSAAdvertiseProvider(puuidProviderId, pNSPv2Routine)
+    Win32cr::LibCBridge.call C.WSAAdvertiseProvider(puuidProviderId, pNSPv2Routine), "ws2_32.dll"
     {% end %}
   end
 
   def wSAUnadvertiseProvider(puuidProviderId : LibC::GUID*) : Int32
     {% if !flag?(:docs) %}
-    C.WSAUnadvertiseProvider(puuidProviderId)
+    Win32cr::LibCBridge.call C.WSAUnadvertiseProvider(puuidProviderId), "ws2_32.dll"
     {% end %}
   end
 
   def wSAProviderCompleteAsyncCall(hAsyncCall : Win32cr::Foundation::HANDLE, iRetCode : Int32) : Int32
     {% if !flag?(:docs) %}
-    C.WSAProviderCompleteAsyncCall(hAsyncCall, iRetCode)
+    Win32cr::LibCBridge.call C.WSAProviderCompleteAsyncCall(hAsyncCall, iRetCode), "ws2_32.dll"
     {% end %}
   end
 
   def enumProtocolsA(lpiProtocols : Int32*, lpProtocolBuffer : Void*, lpdwBufferLength : UInt32*) : Int32
     {% if !flag?(:docs) %}
-    C.EnumProtocolsA(lpiProtocols, lpProtocolBuffer, lpdwBufferLength)
+    Win32cr::LibCBridge.call C.EnumProtocolsA(lpiProtocols, lpProtocolBuffer, lpdwBufferLength), "mswsock.dll"
     {% end %}
   end
 
   def enumProtocolsW(lpiProtocols : Int32*, lpProtocolBuffer : Void*, lpdwBufferLength : UInt32*) : Int32
     {% if !flag?(:docs) %}
-    C.EnumProtocolsW(lpiProtocols, lpProtocolBuffer, lpdwBufferLength)
+    Win32cr::LibCBridge.call C.EnumProtocolsW(lpiProtocols, lpProtocolBuffer, lpdwBufferLength), "mswsock.dll"
     {% end %}
   end
 
   def getAddressByNameA(dwNameSpace : UInt32, lpServiceType : LibC::GUID*, lpServiceName : Win32cr::Foundation::PSTR, lpiProtocols : Int32*, dwResolution : UInt32, lpServiceAsyncInfo : Win32cr::Networking::WinSock::SERVICE_ASYNC_INFO*, lpCsaddrBuffer : Void*, lpdwBufferLength : UInt32*, lpAliasBuffer : Win32cr::Foundation::PSTR, lpdwAliasBufferLength : UInt32*) : Int32
     {% if !flag?(:docs) %}
-    C.GetAddressByNameA(dwNameSpace, lpServiceType, lpServiceName, lpiProtocols, dwResolution, lpServiceAsyncInfo, lpCsaddrBuffer, lpdwBufferLength, lpAliasBuffer, lpdwAliasBufferLength)
+    Win32cr::LibCBridge.call C.GetAddressByNameA(dwNameSpace, lpServiceType, lpServiceName, lpiProtocols, dwResolution, lpServiceAsyncInfo, lpCsaddrBuffer, lpdwBufferLength, lpAliasBuffer, lpdwAliasBufferLength), "mswsock.dll"
     {% end %}
   end
 
   def getAddressByNameW(dwNameSpace : UInt32, lpServiceType : LibC::GUID*, lpServiceName : Win32cr::Foundation::PWSTR, lpiProtocols : Int32*, dwResolution : UInt32, lpServiceAsyncInfo : Win32cr::Networking::WinSock::SERVICE_ASYNC_INFO*, lpCsaddrBuffer : Void*, lpdwBufferLength : UInt32*, lpAliasBuffer : Win32cr::Foundation::PWSTR, lpdwAliasBufferLength : UInt32*) : Int32
     {% if !flag?(:docs) %}
-    C.GetAddressByNameW(dwNameSpace, lpServiceType, lpServiceName, lpiProtocols, dwResolution, lpServiceAsyncInfo, lpCsaddrBuffer, lpdwBufferLength, lpAliasBuffer, lpdwAliasBufferLength)
+    Win32cr::LibCBridge.call C.GetAddressByNameW(dwNameSpace, lpServiceType, lpServiceName, lpiProtocols, dwResolution, lpServiceAsyncInfo, lpCsaddrBuffer, lpdwBufferLength, lpAliasBuffer, lpdwAliasBufferLength), "mswsock.dll"
     {% end %}
   end
 
   def getTypeByNameA(lpServiceName : Win32cr::Foundation::PSTR, lpServiceType : LibC::GUID*) : Int32
     {% if !flag?(:docs) %}
-    C.GetTypeByNameA(lpServiceName, lpServiceType)
+    Win32cr::LibCBridge.call C.GetTypeByNameA(lpServiceName, lpServiceType), "mswsock.dll"
     {% end %}
   end
 
   def getTypeByNameW(lpServiceName : Win32cr::Foundation::PWSTR, lpServiceType : LibC::GUID*) : Int32
     {% if !flag?(:docs) %}
-    C.GetTypeByNameW(lpServiceName, lpServiceType)
+    Win32cr::LibCBridge.call C.GetTypeByNameW(lpServiceName, lpServiceType), "mswsock.dll"
     {% end %}
   end
 
   def getNameByTypeA(lpServiceType : LibC::GUID*, lpServiceName : Win32cr::Foundation::PSTR, dwNameLength : UInt32) : Int32
     {% if !flag?(:docs) %}
-    C.GetNameByTypeA(lpServiceType, lpServiceName, dwNameLength)
+    Win32cr::LibCBridge.call C.GetNameByTypeA(lpServiceType, lpServiceName, dwNameLength), "mswsock.dll"
     {% end %}
   end
 
   def getNameByTypeW(lpServiceType : LibC::GUID*, lpServiceName : Win32cr::Foundation::PWSTR, dwNameLength : UInt32) : Int32
     {% if !flag?(:docs) %}
-    C.GetNameByTypeW(lpServiceType, lpServiceName, dwNameLength)
+    Win32cr::LibCBridge.call C.GetNameByTypeW(lpServiceType, lpServiceName, dwNameLength), "mswsock.dll"
     {% end %}
   end
 
   def setServiceA(dwNameSpace : UInt32, dwOperation : Win32cr::Networking::WinSock::SET_SERVICE_OPERATION, dwFlags : UInt32, lpServiceInfo : Win32cr::Networking::WinSock::SERVICE_INFOA*, lpServiceAsyncInfo : Win32cr::Networking::WinSock::SERVICE_ASYNC_INFO*, lpdwStatusFlags : UInt32*) : Int32
     {% if !flag?(:docs) %}
-    C.SetServiceA(dwNameSpace, dwOperation, dwFlags, lpServiceInfo, lpServiceAsyncInfo, lpdwStatusFlags)
+    Win32cr::LibCBridge.call C.SetServiceA(dwNameSpace, dwOperation, dwFlags, lpServiceInfo, lpServiceAsyncInfo, lpdwStatusFlags), "mswsock.dll"
     {% end %}
   end
 
   def setServiceW(dwNameSpace : UInt32, dwOperation : Win32cr::Networking::WinSock::SET_SERVICE_OPERATION, dwFlags : UInt32, lpServiceInfo : Win32cr::Networking::WinSock::SERVICE_INFOW*, lpServiceAsyncInfo : Win32cr::Networking::WinSock::SERVICE_ASYNC_INFO*, lpdwStatusFlags : UInt32*) : Int32
     {% if !flag?(:docs) %}
-    C.SetServiceW(dwNameSpace, dwOperation, dwFlags, lpServiceInfo, lpServiceAsyncInfo, lpdwStatusFlags)
+    Win32cr::LibCBridge.call C.SetServiceW(dwNameSpace, dwOperation, dwFlags, lpServiceInfo, lpServiceAsyncInfo, lpdwStatusFlags), "mswsock.dll"
     {% end %}
   end
 
   def getServiceA(dwNameSpace : UInt32, lpGuid : LibC::GUID*, lpServiceName : Win32cr::Foundation::PSTR, dwProperties : UInt32, lpBuffer : Void*, lpdwBufferSize : UInt32*, lpServiceAsyncInfo : Win32cr::Networking::WinSock::SERVICE_ASYNC_INFO*) : Int32
     {% if !flag?(:docs) %}
-    C.GetServiceA(dwNameSpace, lpGuid, lpServiceName, dwProperties, lpBuffer, lpdwBufferSize, lpServiceAsyncInfo)
+    Win32cr::LibCBridge.call C.GetServiceA(dwNameSpace, lpGuid, lpServiceName, dwProperties, lpBuffer, lpdwBufferSize, lpServiceAsyncInfo), "mswsock.dll"
     {% end %}
   end
 
   def getServiceW(dwNameSpace : UInt32, lpGuid : LibC::GUID*, lpServiceName : Win32cr::Foundation::PWSTR, dwProperties : UInt32, lpBuffer : Void*, lpdwBufferSize : UInt32*, lpServiceAsyncInfo : Win32cr::Networking::WinSock::SERVICE_ASYNC_INFO*) : Int32
     {% if !flag?(:docs) %}
-    C.GetServiceW(dwNameSpace, lpGuid, lpServiceName, dwProperties, lpBuffer, lpdwBufferSize, lpServiceAsyncInfo)
+    Win32cr::LibCBridge.call C.GetServiceW(dwNameSpace, lpGuid, lpServiceName, dwProperties, lpBuffer, lpdwBufferSize, lpServiceAsyncInfo), "mswsock.dll"
     {% end %}
   end
 
@@ -6729,13 +6729,13 @@ module Win32cr::Networking::WinSock
 
   def getAddrInfoW(pNodeName : Win32cr::Foundation::PWSTR, pServiceName : Win32cr::Foundation::PWSTR, pHints : Win32cr::Networking::WinSock::ADDRINFOW*, ppResult : Win32cr::Networking::WinSock::ADDRINFOW**) : Int32
     {% if !flag?(:docs) %}
-    C.GetAddrInfoW(pNodeName, pServiceName, pHints, ppResult)
+    Win32cr::LibCBridge.call C.GetAddrInfoW(pNodeName, pServiceName, pHints, ppResult), "ws2_32.dll"
     {% end %}
   end
 
   def getAddrInfoExA(pName : Win32cr::Foundation::PSTR, pServiceName : Win32cr::Foundation::PSTR, dwNameSpace : UInt32, lpNspId : LibC::GUID*, hints : Win32cr::Networking::WinSock::ADDRINFOEXA*, ppResult : Win32cr::Networking::WinSock::ADDRINFOEXA**, timeout : Win32cr::Networking::WinSock::TIMEVAL*, lpOverlapped : Win32cr::System::IO::OVERLAPPED*, lpCompletionRoutine : Win32cr::Networking::WinSock::LPLOOKUPSERVICE_COMPLETION_ROUTINE, lpNameHandle : Win32cr::Foundation::HANDLE*) : Int32
     {% if !flag?(:docs) %}
-    C.GetAddrInfoExA(pName, pServiceName, dwNameSpace, lpNspId, hints, ppResult, timeout, lpOverlapped, lpCompletionRoutine, lpNameHandle)
+    Win32cr::LibCBridge.call C.GetAddrInfoExA(pName, pServiceName, dwNameSpace, lpNspId, hints, ppResult, timeout, lpOverlapped, lpCompletionRoutine, lpNameHandle), "ws2_32.dll"
     {% end %}
   end
 
@@ -6762,13 +6762,13 @@ module Win32cr::Networking::WinSock
 
   def setAddrInfoExA(pName : Win32cr::Foundation::PSTR, pServiceName : Win32cr::Foundation::PSTR, pAddresses : Win32cr::Networking::WinSock::SOCKET_ADDRESS*, dwAddressCount : UInt32, lpBlob : Win32cr::System::Com::BLOB*, dwFlags : UInt32, dwNameSpace : UInt32, lpNspId : LibC::GUID*, timeout : Win32cr::Networking::WinSock::TIMEVAL*, lpOverlapped : Win32cr::System::IO::OVERLAPPED*, lpCompletionRoutine : Win32cr::Networking::WinSock::LPLOOKUPSERVICE_COMPLETION_ROUTINE, lpNameHandle : Win32cr::Foundation::HANDLE*) : Int32
     {% if !flag?(:docs) %}
-    C.SetAddrInfoExA(pName, pServiceName, pAddresses, dwAddressCount, lpBlob, dwFlags, dwNameSpace, lpNspId, timeout, lpOverlapped, lpCompletionRoutine, lpNameHandle)
+    Win32cr::LibCBridge.call C.SetAddrInfoExA(pName, pServiceName, pAddresses, dwAddressCount, lpBlob, dwFlags, dwNameSpace, lpNspId, timeout, lpOverlapped, lpCompletionRoutine, lpNameHandle), "ws2_32.dll"
     {% end %}
   end
 
   def setAddrInfoExW(pName : Win32cr::Foundation::PWSTR, pServiceName : Win32cr::Foundation::PWSTR, pAddresses : Win32cr::Networking::WinSock::SOCKET_ADDRESS*, dwAddressCount : UInt32, lpBlob : Win32cr::System::Com::BLOB*, dwFlags : UInt32, dwNameSpace : UInt32, lpNspId : LibC::GUID*, timeout : Win32cr::Networking::WinSock::TIMEVAL*, lpOverlapped : Win32cr::System::IO::OVERLAPPED*, lpCompletionRoutine : Win32cr::Networking::WinSock::LPLOOKUPSERVICE_COMPLETION_ROUTINE, lpNameHandle : Win32cr::Foundation::HANDLE*) : Int32
     {% if !flag?(:docs) %}
-    C.SetAddrInfoExW(pName, pServiceName, pAddresses, dwAddressCount, lpBlob, dwFlags, dwNameSpace, lpNspId, timeout, lpOverlapped, lpCompletionRoutine, lpNameHandle)
+    Win32cr::LibCBridge.call C.SetAddrInfoExW(pName, pServiceName, pAddresses, dwAddressCount, lpBlob, dwFlags, dwNameSpace, lpNspId, timeout, lpOverlapped, lpCompletionRoutine, lpNameHandle), "ws2_32.dll"
     {% end %}
   end
 
@@ -6781,13 +6781,13 @@ module Win32cr::Networking::WinSock
 
   def freeAddrInfoW(pAddrInfo : Win32cr::Networking::WinSock::ADDRINFOW*) : Void
     {% if !flag?(:docs) %}
-    C.FreeAddrInfoW(pAddrInfo)
+    Win32cr::LibCBridge.call C.FreeAddrInfoW(pAddrInfo), "ws2_32.dll"
     {% end %}
   end
 
   def freeAddrInfoEx(pAddrInfoEx : Win32cr::Networking::WinSock::ADDRINFOEXA*) : Void
     {% if !flag?(:docs) %}
-    C.FreeAddrInfoEx(pAddrInfoEx)
+    Win32cr::LibCBridge.call C.FreeAddrInfoEx(pAddrInfoEx), "ws2_32.dll"
     {% end %}
   end
 
@@ -6800,13 +6800,13 @@ module Win32cr::Networking::WinSock
 
   def getnameinfo(pSockaddr : Win32cr::Networking::WinSock::SOCKADDR*, sockaddr_length : Win32cr::Networking::WinSock::Socklen_t, pNodeBuffer : Win32cr::Foundation::PSTR, node_buffer_size : UInt32, pServiceBuffer : Win32cr::Foundation::PSTR, service_buffer_size : UInt32, flags : Int32) : Int32
     {% if !flag?(:docs) %}
-    C.getnameinfo(pSockaddr, sockaddr_length, pNodeBuffer, node_buffer_size, pServiceBuffer, service_buffer_size, flags)
+    Win32cr::LibCBridge.call C.getnameinfo(pSockaddr, sockaddr_length, pNodeBuffer, node_buffer_size, pServiceBuffer, service_buffer_size, flags), "ws2_32.dll"
     {% end %}
   end
 
   def getNameInfoW(pSockaddr : Win32cr::Networking::WinSock::SOCKADDR*, sockaddr_length : Win32cr::Networking::WinSock::Socklen_t, pNodeBuffer : Win32cr::Foundation::PWSTR, node_buffer_size : UInt32, pServiceBuffer : Win32cr::Foundation::PWSTR, service_buffer_size : UInt32, flags : Int32) : Int32
     {% if !flag?(:docs) %}
-    C.GetNameInfoW(pSockaddr, sockaddr_length, pNodeBuffer, node_buffer_size, pServiceBuffer, service_buffer_size, flags)
+    Win32cr::LibCBridge.call C.GetNameInfoW(pSockaddr, sockaddr_length, pNodeBuffer, node_buffer_size, pServiceBuffer, service_buffer_size, flags), "ws2_32.dll"
     {% end %}
   end
 
@@ -6819,7 +6819,7 @@ module Win32cr::Networking::WinSock
 
   def inetPtonW(family : Int32, pszAddrString : Win32cr::Foundation::PWSTR, pAddrBuf : Void*) : Int32
     {% if !flag?(:docs) %}
-    C.InetPtonW(family, pszAddrString, pAddrBuf)
+    Win32cr::LibCBridge.call C.InetPtonW(family, pszAddrString, pAddrBuf), "ws2_32.dll"
     {% end %}
   end
 
@@ -6832,61 +6832,61 @@ module Win32cr::Networking::WinSock
 
   def inetNtopW(family : Int32, pAddr : Void*, pStringBuf : Win32cr::Foundation::PWSTR, string_buf_size : LibC::UIntPtrT) : Win32cr::Foundation::PWSTR
     {% if !flag?(:docs) %}
-    C.InetNtopW(family, pAddr, pStringBuf, string_buf_size)
+    Win32cr::LibCBridge.call C.InetNtopW(family, pAddr, pStringBuf, string_buf_size), "ws2_32.dll"
     {% end %}
   end
 
   def wSASetSocketSecurity(socket : Win32cr::Networking::WinSock::SOCKET, security_settings : Win32cr::Networking::WinSock::SOCKET_SECURITY_SETTINGS*, security_settings_len : UInt32, overlapped : Win32cr::System::IO::OVERLAPPED*, completion_routine : Win32cr::Networking::WinSock::LPWSAOVERLAPPED_COMPLETION_ROUTINE) : Int32
     {% if !flag?(:docs) %}
-    C.WSASetSocketSecurity(socket, security_settings, security_settings_len, overlapped, completion_routine)
+    Win32cr::LibCBridge.call C.WSASetSocketSecurity(socket, security_settings, security_settings_len, overlapped, completion_routine), "fwpuclnt.dll"
     {% end %}
   end
 
   def wSAQuerySocketSecurity(socket : Win32cr::Networking::WinSock::SOCKET, security_query_template : Win32cr::Networking::WinSock::SOCKET_SECURITY_QUERY_TEMPLATE*, security_query_template_len : UInt32, security_query_info : Win32cr::Networking::WinSock::SOCKET_SECURITY_QUERY_INFO*, security_query_info_len : UInt32*, overlapped : Win32cr::System::IO::OVERLAPPED*, completion_routine : Win32cr::Networking::WinSock::LPWSAOVERLAPPED_COMPLETION_ROUTINE) : Int32
     {% if !flag?(:docs) %}
-    C.WSAQuerySocketSecurity(socket, security_query_template, security_query_template_len, security_query_info, security_query_info_len, overlapped, completion_routine)
+    Win32cr::LibCBridge.call C.WSAQuerySocketSecurity(socket, security_query_template, security_query_template_len, security_query_info, security_query_info_len, overlapped, completion_routine), "fwpuclnt.dll"
     {% end %}
   end
 
   def wSASetSocketPeerTargetName(socket : Win32cr::Networking::WinSock::SOCKET, peer_target_name : Win32cr::Networking::WinSock::SOCKET_PEER_TARGET_NAME*, peer_target_name_len : UInt32, overlapped : Win32cr::System::IO::OVERLAPPED*, completion_routine : Win32cr::Networking::WinSock::LPWSAOVERLAPPED_COMPLETION_ROUTINE) : Int32
     {% if !flag?(:docs) %}
-    C.WSASetSocketPeerTargetName(socket, peer_target_name, peer_target_name_len, overlapped, completion_routine)
+    Win32cr::LibCBridge.call C.WSASetSocketPeerTargetName(socket, peer_target_name, peer_target_name_len, overlapped, completion_routine), "fwpuclnt.dll"
     {% end %}
   end
 
   def wSADeleteSocketPeerTargetName(socket : Win32cr::Networking::WinSock::SOCKET, peer_addr : Win32cr::Networking::WinSock::SOCKADDR*, peer_addr_len : UInt32, overlapped : Win32cr::System::IO::OVERLAPPED*, completion_routine : Win32cr::Networking::WinSock::LPWSAOVERLAPPED_COMPLETION_ROUTINE) : Int32
     {% if !flag?(:docs) %}
-    C.WSADeleteSocketPeerTargetName(socket, peer_addr, peer_addr_len, overlapped, completion_routine)
+    Win32cr::LibCBridge.call C.WSADeleteSocketPeerTargetName(socket, peer_addr, peer_addr_len, overlapped, completion_routine), "fwpuclnt.dll"
     {% end %}
   end
 
   def wSAImpersonateSocketPeer(socket : Win32cr::Networking::WinSock::SOCKET, peer_addr : Win32cr::Networking::WinSock::SOCKADDR*, peer_addr_len : UInt32) : Int32
     {% if !flag?(:docs) %}
-    C.WSAImpersonateSocketPeer(socket, peer_addr, peer_addr_len)
+    Win32cr::LibCBridge.call C.WSAImpersonateSocketPeer(socket, peer_addr, peer_addr_len), "fwpuclnt.dll"
     {% end %}
   end
 
   def wSARevertImpersonation : Int32
     {% if !flag?(:docs) %}
-    C.WSARevertImpersonation
+    Win32cr::LibCBridge.call C.WSARevertImpersonation, "fwpuclnt.dll"
     {% end %}
   end
 
   def setSocketMediaStreamingMode(value : Win32cr::Foundation::BOOL) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.SetSocketMediaStreamingMode(value)
+    Win32cr::LibCBridge.call C.SetSocketMediaStreamingMode(value), "windows.networking.dll"
     {% end %}
   end
 
   def wSCWriteProviderOrder(lpwdCatalogEntryId : UInt32*, dwNumberOfEntries : UInt32) : Int32
     {% if !flag?(:docs) %}
-    C.WSCWriteProviderOrder(lpwdCatalogEntryId, dwNumberOfEntries)
+    Win32cr::LibCBridge.call C.WSCWriteProviderOrder(lpwdCatalogEntryId, dwNumberOfEntries), "ws2_32.dll"
     {% end %}
   end
 
   def wSCWriteNameSpaceOrder(lpProviderId : LibC::GUID*, dwNumberOfEntries : UInt32) : Int32
     {% if !flag?(:docs) %}
-    C.WSCWriteNameSpaceOrder(lpProviderId, dwNumberOfEntries)
+    Win32cr::LibCBridge.call C.WSCWriteNameSpaceOrder(lpProviderId, dwNumberOfEntries), "ws2_32.dll"
     {% end %}
   end
 

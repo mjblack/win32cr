@@ -3,6 +3,7 @@ require "./../../security.cr"
 require "./../../system/com.cr"
 require "./../../system/variant.cr"
 require "./../properties.cr"
+require "./../../libc_bridge.cr"
 
 module Win32cr::Devices::Enumeration::Pnp
   extend self
@@ -1257,59 +1258,59 @@ module Win32cr::Devices::Enumeration::Pnp
 
   def swDeviceCreate(pszEnumeratorName : Win32cr::Foundation::PWSTR, pszParentDeviceInstance : Win32cr::Foundation::PWSTR, pCreateInfo : Win32cr::Devices::Enumeration::Pnp::SW_DEVICE_CREATE_INFO*, cPropertyCount : UInt32, pProperties : Win32cr::Devices::Properties::DEVPROPERTY*, pCallback : Win32cr::Devices::Enumeration::Pnp::SW_DEVICE_CREATE_CALLBACK, pContext : Void*, phSwDevice : Win32cr::Devices::Enumeration::Pnp::HSWDEVICE*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.SwDeviceCreate(pszEnumeratorName, pszParentDeviceInstance, pCreateInfo, cPropertyCount, pProperties, pCallback, pContext, phSwDevice)
+    Win32cr::LibCBridge.call C.SwDeviceCreate(pszEnumeratorName, pszParentDeviceInstance, pCreateInfo, cPropertyCount, pProperties, pCallback, pContext, phSwDevice), "cfgmgr32.dll"
     {% end %}
   end
 
   def swDeviceClose(hSwDevice : Win32cr::Devices::Enumeration::Pnp::HSWDEVICE) : Void
     {% if !flag?(:docs) %}
-    C.SwDeviceClose(hSwDevice)
+    Win32cr::LibCBridge.call C.SwDeviceClose(hSwDevice), "cfgmgr32.dll"
     {% end %}
   end
 
   def swDeviceSetLifetime(hSwDevice : Win32cr::Devices::Enumeration::Pnp::HSWDEVICE, lifetime : Win32cr::Devices::Enumeration::Pnp::SW_DEVICE_LIFETIME) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.SwDeviceSetLifetime(hSwDevice, lifetime)
+    Win32cr::LibCBridge.call C.SwDeviceSetLifetime(hSwDevice, lifetime), "cfgmgr32.dll"
     {% end %}
   end
 
   def swDeviceGetLifetime(hSwDevice : Win32cr::Devices::Enumeration::Pnp::HSWDEVICE, pLifetime : Win32cr::Devices::Enumeration::Pnp::SW_DEVICE_LIFETIME*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.SwDeviceGetLifetime(hSwDevice, pLifetime)
+    Win32cr::LibCBridge.call C.SwDeviceGetLifetime(hSwDevice, pLifetime), "cfgmgr32.dll"
     {% end %}
   end
 
   def swDevicePropertySet(hSwDevice : Win32cr::Devices::Enumeration::Pnp::HSWDEVICE, cPropertyCount : UInt32, pProperties : Win32cr::Devices::Properties::DEVPROPERTY*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.SwDevicePropertySet(hSwDevice, cPropertyCount, pProperties)
+    Win32cr::LibCBridge.call C.SwDevicePropertySet(hSwDevice, cPropertyCount, pProperties), "cfgmgr32.dll"
     {% end %}
   end
 
   def swDeviceInterfaceRegister(hSwDevice : Win32cr::Devices::Enumeration::Pnp::HSWDEVICE, pInterfaceClassGuid : LibC::GUID*, pszReferenceString : Win32cr::Foundation::PWSTR, cPropertyCount : UInt32, pProperties : Win32cr::Devices::Properties::DEVPROPERTY*, fEnabled : Win32cr::Foundation::BOOL, ppszDeviceInterfaceId : Win32cr::Foundation::PWSTR*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.SwDeviceInterfaceRegister(hSwDevice, pInterfaceClassGuid, pszReferenceString, cPropertyCount, pProperties, fEnabled, ppszDeviceInterfaceId)
+    Win32cr::LibCBridge.call C.SwDeviceInterfaceRegister(hSwDevice, pInterfaceClassGuid, pszReferenceString, cPropertyCount, pProperties, fEnabled, ppszDeviceInterfaceId), "cfgmgr32.dll"
     {% end %}
   end
 
   def swMemFree(pMem : Void*) : Void
     {% if !flag?(:docs) %}
-    C.SwMemFree(pMem)
+    Win32cr::LibCBridge.call C.SwMemFree(pMem), "cfgmgr32.dll"
     {% end %}
   end
 
   def swDeviceInterfaceSetState(hSwDevice : Win32cr::Devices::Enumeration::Pnp::HSWDEVICE, pszDeviceInterfaceId : Win32cr::Foundation::PWSTR, fEnabled : Win32cr::Foundation::BOOL) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.SwDeviceInterfaceSetState(hSwDevice, pszDeviceInterfaceId, fEnabled)
+    Win32cr::LibCBridge.call C.SwDeviceInterfaceSetState(hSwDevice, pszDeviceInterfaceId, fEnabled), "cfgmgr32.dll"
     {% end %}
   end
 
   def swDeviceInterfacePropertySet(hSwDevice : Win32cr::Devices::Enumeration::Pnp::HSWDEVICE, pszDeviceInterfaceId : Win32cr::Foundation::PWSTR, cPropertyCount : UInt32, pProperties : Win32cr::Devices::Properties::DEVPROPERTY*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.SwDeviceInterfacePropertySet(hSwDevice, pszDeviceInterfaceId, cPropertyCount, pProperties)
+    Win32cr::LibCBridge.call C.SwDeviceInterfacePropertySet(hSwDevice, pszDeviceInterfaceId, cPropertyCount, pProperties), "cfgmgr32.dll"
     {% end %}
   end
 
-  @[Link("cfgmgr32")]
+  @[Link("swdevice")]
   {% if !flag?(:docs) %}
   lib C
     # :nodoc:

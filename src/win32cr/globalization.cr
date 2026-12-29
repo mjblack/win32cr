@@ -5871,97 +5871,97 @@ module Win32cr::Globalization
 
   def getTextCharset(hdc : Win32cr::Graphics::Gdi::HDC) : Int32
     {% if !flag?(:docs) %}
-    C.GetTextCharset(hdc)
+    Win32cr::LibCBridge.call C.GetTextCharset(hdc), "gdi32.dll"
     {% end %}
   end
 
   def getTextCharsetInfo(hdc : Win32cr::Graphics::Gdi::HDC, lpSig : Win32cr::Globalization::FONTSIGNATURE*, dwFlags : UInt32) : Int32
     {% if !flag?(:docs) %}
-    C.GetTextCharsetInfo(hdc, lpSig, dwFlags)
+    Win32cr::LibCBridge.call C.GetTextCharsetInfo(hdc, lpSig, dwFlags), "gdi32.dll"
     {% end %}
   end
 
   def translateCharsetInfo(lpSrc : UInt32*, lpCs : Win32cr::Globalization::CHARSETINFO*, dwFlags : Win32cr::Globalization::TRANSLATE_CHARSET_INFO_FLAGS) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.TranslateCharsetInfo(lpSrc, lpCs, dwFlags)
+    Win32cr::LibCBridge.call C.TranslateCharsetInfo(lpSrc, lpCs, dwFlags), "gdi32.dll"
     {% end %}
   end
 
   def getDateFormatA(locale : UInt32, dwFlags : UInt32, lpDate : Win32cr::Foundation::SYSTEMTIME*, lpFormat : Win32cr::Foundation::PSTR, lpDateStr : Win32cr::Foundation::PSTR, cchDate : Int32) : Int32
     {% if !flag?(:docs) %}
-    C.GetDateFormatA(locale, dwFlags, lpDate, lpFormat, lpDateStr, cchDate)
+    Win32cr::LibCBridge.call C.GetDateFormatA(locale, dwFlags, lpDate, lpFormat, lpDateStr, cchDate), "kernel32.dll"
     {% end %}
   end
 
   def getDateFormatW(locale : UInt32, dwFlags : UInt32, lpDate : Win32cr::Foundation::SYSTEMTIME*, lpFormat : Win32cr::Foundation::PWSTR, lpDateStr : Win32cr::Foundation::PWSTR, cchDate : Int32) : Int32
     {% if !flag?(:docs) %}
-    C.GetDateFormatW(locale, dwFlags, lpDate, lpFormat, lpDateStr, cchDate)
+    Win32cr::LibCBridge.call C.GetDateFormatW(locale, dwFlags, lpDate, lpFormat, lpDateStr, cchDate), "kernel32.dll"
     {% end %}
   end
 
   def getTimeFormatA(locale : UInt32, dwFlags : UInt32, lpTime : Win32cr::Foundation::SYSTEMTIME*, lpFormat : Win32cr::Foundation::PSTR, lpTimeStr : Win32cr::Foundation::PSTR, cchTime : Int32) : Int32
     {% if !flag?(:docs) %}
-    C.GetTimeFormatA(locale, dwFlags, lpTime, lpFormat, lpTimeStr, cchTime)
+    Win32cr::LibCBridge.call C.GetTimeFormatA(locale, dwFlags, lpTime, lpFormat, lpTimeStr, cchTime), "kernel32.dll"
     {% end %}
   end
 
   def getTimeFormatW(locale : UInt32, dwFlags : UInt32, lpTime : Win32cr::Foundation::SYSTEMTIME*, lpFormat : Win32cr::Foundation::PWSTR, lpTimeStr : Win32cr::Foundation::PWSTR, cchTime : Int32) : Int32
     {% if !flag?(:docs) %}
-    C.GetTimeFormatW(locale, dwFlags, lpTime, lpFormat, lpTimeStr, cchTime)
+    Win32cr::LibCBridge.call C.GetTimeFormatW(locale, dwFlags, lpTime, lpFormat, lpTimeStr, cchTime), "kernel32.dll"
     {% end %}
   end
 
   def getTimeFormatEx(lpLocaleName : Win32cr::Foundation::PWSTR, dwFlags : Win32cr::Globalization::TIME_FORMAT_FLAGS, lpTime : Win32cr::Foundation::SYSTEMTIME*, lpFormat : Win32cr::Foundation::PWSTR, lpTimeStr : Win32cr::Foundation::PWSTR, cchTime : Int32) : Int32
     {% if !flag?(:docs) %}
-    C.GetTimeFormatEx(lpLocaleName, dwFlags, lpTime, lpFormat, lpTimeStr, cchTime)
+    Win32cr::LibCBridge.call C.GetTimeFormatEx(lpLocaleName, dwFlags, lpTime, lpFormat, lpTimeStr, cchTime), "kernel32.dll"
     {% end %}
   end
 
   def getDateFormatEx(lpLocaleName : Win32cr::Foundation::PWSTR, dwFlags : Win32cr::Globalization::ENUM_DATE_FORMATS_FLAGS, lpDate : Win32cr::Foundation::SYSTEMTIME*, lpFormat : Win32cr::Foundation::PWSTR, lpDateStr : Win32cr::Foundation::PWSTR, cchDate : Int32, lpCalendar : Win32cr::Foundation::PWSTR) : Int32
     {% if !flag?(:docs) %}
-    C.GetDateFormatEx(lpLocaleName, dwFlags, lpDate, lpFormat, lpDateStr, cchDate, lpCalendar)
+    Win32cr::LibCBridge.call C.GetDateFormatEx(lpLocaleName, dwFlags, lpDate, lpFormat, lpDateStr, cchDate, lpCalendar), "kernel32.dll"
     {% end %}
   end
 
   def getDurationFormatEx(lpLocaleName : Win32cr::Foundation::PWSTR, dwFlags : UInt32, lpDuration : Win32cr::Foundation::SYSTEMTIME*, ullDuration : UInt64, lpFormat : Win32cr::Foundation::PWSTR, lpDurationStr : Win32cr::Foundation::PWSTR, cchDuration : Int32) : Int32
     {% if !flag?(:docs) %}
-    C.GetDurationFormatEx(lpLocaleName, dwFlags, lpDuration, ullDuration, lpFormat, lpDurationStr, cchDuration)
+    Win32cr::LibCBridge.call C.GetDurationFormatEx(lpLocaleName, dwFlags, lpDuration, ullDuration, lpFormat, lpDurationStr, cchDuration), "kernel32.dll"
     {% end %}
   end
 
   def compareStringEx(lpLocaleName : Win32cr::Foundation::PWSTR, dwCmpFlags : Win32cr::Globalization::COMPARE_STRING_FLAGS, lpString1 : Win32cr::Foundation::PWSTR, cchCount1 : Int32, lpString2 : Win32cr::Foundation::PWSTR, cchCount2 : Int32, lpVersionInformation : Win32cr::Globalization::NLSVERSIONINFO*, lpReserved : Void*, lParam : Win32cr::Foundation::LPARAM) : Win32cr::Globalization::COMPARESTRING_RESULT
     {% if !flag?(:docs) %}
-    C.CompareStringEx(lpLocaleName, dwCmpFlags, lpString1, cchCount1, lpString2, cchCount2, lpVersionInformation, lpReserved, lParam)
+    Win32cr::LibCBridge.call C.CompareStringEx(lpLocaleName, dwCmpFlags, lpString1, cchCount1, lpString2, cchCount2, lpVersionInformation, lpReserved, lParam), "kernel32.dll"
     {% end %}
   end
 
   def compareStringOrdinal(lpString1 : Win32cr::Foundation::PWSTR, cchCount1 : Int32, lpString2 : Win32cr::Foundation::PWSTR, cchCount2 : Int32, bIgnoreCase : Win32cr::Foundation::BOOL) : Win32cr::Globalization::COMPARESTRING_RESULT
     {% if !flag?(:docs) %}
-    C.CompareStringOrdinal(lpString1, cchCount1, lpString2, cchCount2, bIgnoreCase)
+    Win32cr::LibCBridge.call C.CompareStringOrdinal(lpString1, cchCount1, lpString2, cchCount2, bIgnoreCase), "kernel32.dll"
     {% end %}
   end
 
   def compareStringW(locale : UInt32, dwCmpFlags : UInt32, lpString1 : Win32cr::Foundation::PWSTR, cchCount1 : Int32, lpString2 : Win32cr::Foundation::PWSTR, cchCount2 : Int32) : Win32cr::Globalization::COMPARESTRING_RESULT
     {% if !flag?(:docs) %}
-    C.CompareStringW(locale, dwCmpFlags, lpString1, cchCount1, lpString2, cchCount2)
+    Win32cr::LibCBridge.call C.CompareStringW(locale, dwCmpFlags, lpString1, cchCount1, lpString2, cchCount2), "kernel32.dll"
     {% end %}
   end
 
   def foldStringW(dwMapFlags : Win32cr::Globalization::FOLD_STRING_MAP_FLAGS, lpSrcStr : Win32cr::Foundation::PWSTR, cchSrc : Int32, lpDestStr : Win32cr::Foundation::PWSTR, cchDest : Int32) : Int32
     {% if !flag?(:docs) %}
-    C.FoldStringW(dwMapFlags, lpSrcStr, cchSrc, lpDestStr, cchDest)
+    Win32cr::LibCBridge.call C.FoldStringW(dwMapFlags, lpSrcStr, cchSrc, lpDestStr, cchDest), "kernel32.dll"
     {% end %}
   end
 
   def getStringTypeExW(locale : UInt32, dwInfoType : UInt32, lpSrcStr : Win32cr::Foundation::PWSTR, cchSrc : Int32, lpCharType : UInt16*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetStringTypeExW(locale, dwInfoType, lpSrcStr, cchSrc, lpCharType)
+    Win32cr::LibCBridge.call C.GetStringTypeExW(locale, dwInfoType, lpSrcStr, cchSrc, lpCharType), "kernel32.dll"
     {% end %}
   end
 
   def getStringTypeW(dwInfoType : UInt32, lpSrcStr : Win32cr::Foundation::PWSTR, cchSrc : Int32, lpCharType : UInt16*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetStringTypeW(dwInfoType, lpSrcStr, cchSrc, lpCharType)
+    Win32cr::LibCBridge.call C.GetStringTypeW(dwInfoType, lpSrcStr, cchSrc, lpCharType), "kernel32.dll"
     {% end %}
   end
 
@@ -5988,7375 +5988,7384 @@ module Win32cr::Globalization
 
   def getACP : UInt32
     {% if !flag?(:docs) %}
-    C.GetACP
+    Win32cr::LibCBridge.call C.GetACP, "kernel32.dll"
     {% end %}
   end
 
   def getOEMCP : UInt32
     {% if !flag?(:docs) %}
-    C.GetOEMCP
+    Win32cr::LibCBridge.call C.GetOEMCP, "kernel32.dll"
     {% end %}
   end
 
   def getCPInfo(code_page : UInt32, lpCPInfo : Win32cr::Globalization::CPINFO*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetCPInfo(code_page, lpCPInfo)
+    Win32cr::LibCBridge.call C.GetCPInfo(code_page, lpCPInfo), "kernel32.dll"
     {% end %}
   end
 
   def getCPInfoExA(code_page : UInt32, dwFlags : UInt32, lpCPInfoEx : Win32cr::Globalization::CPINFOEXA*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetCPInfoExA(code_page, dwFlags, lpCPInfoEx)
+    Win32cr::LibCBridge.call C.GetCPInfoExA(code_page, dwFlags, lpCPInfoEx), "kernel32.dll"
     {% end %}
   end
 
   def getCPInfoExW(code_page : UInt32, dwFlags : UInt32, lpCPInfoEx : Win32cr::Globalization::CPINFOEXW*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetCPInfoExW(code_page, dwFlags, lpCPInfoEx)
+    Win32cr::LibCBridge.call C.GetCPInfoExW(code_page, dwFlags, lpCPInfoEx), "kernel32.dll"
     {% end %}
   end
 
   def compareStringA(locale : UInt32, dwCmpFlags : UInt32, lpString1 : Int8*, cchCount1 : Int32, lpString2 : Int8*, cchCount2 : Int32) : Win32cr::Globalization::COMPARESTRING_RESULT
     {% if !flag?(:docs) %}
-    C.CompareStringA(locale, dwCmpFlags, lpString1, cchCount1, lpString2, cchCount2)
+    Win32cr::LibCBridge.call C.CompareStringA(locale, dwCmpFlags, lpString1, cchCount1, lpString2, cchCount2), "kernel32.dll"
     {% end %}
   end
 
   def findNLSString(locale : UInt32, dwFindNLSStringFlags : UInt32, lpStringSource : Win32cr::Foundation::PWSTR, cchSource : Int32, lpStringValue : Win32cr::Foundation::PWSTR, cchValue : Int32, pcchFound : Int32*) : Int32
     {% if !flag?(:docs) %}
-    C.FindNLSString(locale, dwFindNLSStringFlags, lpStringSource, cchSource, lpStringValue, cchValue, pcchFound)
+    Win32cr::LibCBridge.call C.FindNLSString(locale, dwFindNLSStringFlags, lpStringSource, cchSource, lpStringValue, cchValue, pcchFound), "kernel32.dll"
     {% end %}
   end
 
   def lCMapStringW(locale : UInt32, dwMapFlags : UInt32, lpSrcStr : Win32cr::Foundation::PWSTR, cchSrc : Int32, lpDestStr : Win32cr::Foundation::PWSTR, cchDest : Int32) : Int32
     {% if !flag?(:docs) %}
-    C.LCMapStringW(locale, dwMapFlags, lpSrcStr, cchSrc, lpDestStr, cchDest)
+    Win32cr::LibCBridge.call C.LCMapStringW(locale, dwMapFlags, lpSrcStr, cchSrc, lpDestStr, cchDest), "kernel32.dll"
     {% end %}
   end
 
   def lCMapStringA(locale : UInt32, dwMapFlags : UInt32, lpSrcStr : Win32cr::Foundation::PSTR, cchSrc : Int32, lpDestStr : Win32cr::Foundation::PSTR, cchDest : Int32) : Int32
     {% if !flag?(:docs) %}
-    C.LCMapStringA(locale, dwMapFlags, lpSrcStr, cchSrc, lpDestStr, cchDest)
+    Win32cr::LibCBridge.call C.LCMapStringA(locale, dwMapFlags, lpSrcStr, cchSrc, lpDestStr, cchDest), "kernel32.dll"
     {% end %}
   end
 
   def getLocaleInfoW(locale : UInt32, lc_type : UInt32, lpLCData : Win32cr::Foundation::PWSTR, cchData : Int32) : Int32
     {% if !flag?(:docs) %}
-    C.GetLocaleInfoW(locale, lc_type, lpLCData, cchData)
+    Win32cr::LibCBridge.call C.GetLocaleInfoW(locale, lc_type, lpLCData, cchData), "kernel32.dll"
     {% end %}
   end
 
   def getLocaleInfoA(locale : UInt32, lc_type : UInt32, lpLCData : Win32cr::Foundation::PSTR, cchData : Int32) : Int32
     {% if !flag?(:docs) %}
-    C.GetLocaleInfoA(locale, lc_type, lpLCData, cchData)
+    Win32cr::LibCBridge.call C.GetLocaleInfoA(locale, lc_type, lpLCData, cchData), "kernel32.dll"
     {% end %}
   end
 
   def setLocaleInfoA(locale : UInt32, lc_type : UInt32, lpLCData : Win32cr::Foundation::PSTR) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetLocaleInfoA(locale, lc_type, lpLCData)
+    Win32cr::LibCBridge.call C.SetLocaleInfoA(locale, lc_type, lpLCData), "kernel32.dll"
     {% end %}
   end
 
   def setLocaleInfoW(locale : UInt32, lc_type : UInt32, lpLCData : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetLocaleInfoW(locale, lc_type, lpLCData)
+    Win32cr::LibCBridge.call C.SetLocaleInfoW(locale, lc_type, lpLCData), "kernel32.dll"
     {% end %}
   end
 
   def getCalendarInfoA(locale : UInt32, calendar : UInt32, cal_type : UInt32, lpCalData : Win32cr::Foundation::PSTR, cchData : Int32, lpValue : UInt32*) : Int32
     {% if !flag?(:docs) %}
-    C.GetCalendarInfoA(locale, calendar, cal_type, lpCalData, cchData, lpValue)
+    Win32cr::LibCBridge.call C.GetCalendarInfoA(locale, calendar, cal_type, lpCalData, cchData, lpValue), "kernel32.dll"
     {% end %}
   end
 
   def getCalendarInfoW(locale : UInt32, calendar : UInt32, cal_type : UInt32, lpCalData : Win32cr::Foundation::PWSTR, cchData : Int32, lpValue : UInt32*) : Int32
     {% if !flag?(:docs) %}
-    C.GetCalendarInfoW(locale, calendar, cal_type, lpCalData, cchData, lpValue)
+    Win32cr::LibCBridge.call C.GetCalendarInfoW(locale, calendar, cal_type, lpCalData, cchData, lpValue), "kernel32.dll"
     {% end %}
   end
 
   def setCalendarInfoA(locale : UInt32, calendar : UInt32, cal_type : UInt32, lpCalData : Win32cr::Foundation::PSTR) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetCalendarInfoA(locale, calendar, cal_type, lpCalData)
+    Win32cr::LibCBridge.call C.SetCalendarInfoA(locale, calendar, cal_type, lpCalData), "kernel32.dll"
     {% end %}
   end
 
   def setCalendarInfoW(locale : UInt32, calendar : UInt32, cal_type : UInt32, lpCalData : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetCalendarInfoW(locale, calendar, cal_type, lpCalData)
+    Win32cr::LibCBridge.call C.SetCalendarInfoW(locale, calendar, cal_type, lpCalData), "kernel32.dll"
     {% end %}
   end
 
   def isDBCSLeadByte(test_char : UInt8) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.IsDBCSLeadByte(test_char)
+    Win32cr::LibCBridge.call C.IsDBCSLeadByte(test_char), "kernel32.dll"
     {% end %}
   end
 
   def isDBCSLeadByteEx(code_page : UInt32, test_char : UInt8) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.IsDBCSLeadByteEx(code_page, test_char)
+    Win32cr::LibCBridge.call C.IsDBCSLeadByteEx(code_page, test_char), "kernel32.dll"
     {% end %}
   end
 
   def localeNameToLCID(lpName : Win32cr::Foundation::PWSTR, dwFlags : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.LocaleNameToLCID(lpName, dwFlags)
+    Win32cr::LibCBridge.call C.LocaleNameToLCID(lpName, dwFlags), "kernel32.dll"
     {% end %}
   end
 
   def lCIDToLocaleName(locale : UInt32, lpName : Win32cr::Foundation::PWSTR, cchName : Int32, dwFlags : UInt32) : Int32
     {% if !flag?(:docs) %}
-    C.LCIDToLocaleName(locale, lpName, cchName, dwFlags)
+    Win32cr::LibCBridge.call C.LCIDToLocaleName(locale, lpName, cchName, dwFlags), "kernel32.dll"
     {% end %}
   end
 
   def getDurationFormat(locale : UInt32, dwFlags : UInt32, lpDuration : Win32cr::Foundation::SYSTEMTIME*, ullDuration : UInt64, lpFormat : Win32cr::Foundation::PWSTR, lpDurationStr : Win32cr::Foundation::PWSTR, cchDuration : Int32) : Int32
     {% if !flag?(:docs) %}
-    C.GetDurationFormat(locale, dwFlags, lpDuration, ullDuration, lpFormat, lpDurationStr, cchDuration)
+    Win32cr::LibCBridge.call C.GetDurationFormat(locale, dwFlags, lpDuration, ullDuration, lpFormat, lpDurationStr, cchDuration), "kernel32.dll"
     {% end %}
   end
 
   def getNumberFormatA(locale : UInt32, dwFlags : UInt32, lpValue : Win32cr::Foundation::PSTR, lpFormat : Win32cr::Globalization::NUMBERFMTA*, lpNumberStr : Win32cr::Foundation::PSTR, cchNumber : Int32) : Int32
     {% if !flag?(:docs) %}
-    C.GetNumberFormatA(locale, dwFlags, lpValue, lpFormat, lpNumberStr, cchNumber)
+    Win32cr::LibCBridge.call C.GetNumberFormatA(locale, dwFlags, lpValue, lpFormat, lpNumberStr, cchNumber), "kernel32.dll"
     {% end %}
   end
 
   def getNumberFormatW(locale : UInt32, dwFlags : UInt32, lpValue : Win32cr::Foundation::PWSTR, lpFormat : Win32cr::Globalization::NUMBERFMTW*, lpNumberStr : Win32cr::Foundation::PWSTR, cchNumber : Int32) : Int32
     {% if !flag?(:docs) %}
-    C.GetNumberFormatW(locale, dwFlags, lpValue, lpFormat, lpNumberStr, cchNumber)
+    Win32cr::LibCBridge.call C.GetNumberFormatW(locale, dwFlags, lpValue, lpFormat, lpNumberStr, cchNumber), "kernel32.dll"
     {% end %}
   end
 
   def getCurrencyFormatA(locale : UInt32, dwFlags : UInt32, lpValue : Win32cr::Foundation::PSTR, lpFormat : Win32cr::Globalization::CURRENCYFMTA*, lpCurrencyStr : Win32cr::Foundation::PSTR, cchCurrency : Int32) : Int32
     {% if !flag?(:docs) %}
-    C.GetCurrencyFormatA(locale, dwFlags, lpValue, lpFormat, lpCurrencyStr, cchCurrency)
+    Win32cr::LibCBridge.call C.GetCurrencyFormatA(locale, dwFlags, lpValue, lpFormat, lpCurrencyStr, cchCurrency), "kernel32.dll"
     {% end %}
   end
 
   def getCurrencyFormatW(locale : UInt32, dwFlags : UInt32, lpValue : Win32cr::Foundation::PWSTR, lpFormat : Win32cr::Globalization::CURRENCYFMTW*, lpCurrencyStr : Win32cr::Foundation::PWSTR, cchCurrency : Int32) : Int32
     {% if !flag?(:docs) %}
-    C.GetCurrencyFormatW(locale, dwFlags, lpValue, lpFormat, lpCurrencyStr, cchCurrency)
+    Win32cr::LibCBridge.call C.GetCurrencyFormatW(locale, dwFlags, lpValue, lpFormat, lpCurrencyStr, cchCurrency), "kernel32.dll"
     {% end %}
   end
 
   def enumCalendarInfoA(lpCalInfoEnumProc : Win32cr::Globalization::CALINFO_ENUMPROCA, locale : UInt32, calendar : UInt32, cal_type : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.EnumCalendarInfoA(lpCalInfoEnumProc, locale, calendar, cal_type)
+    Win32cr::LibCBridge.call C.EnumCalendarInfoA(lpCalInfoEnumProc, locale, calendar, cal_type), "kernel32.dll"
     {% end %}
   end
 
   def enumCalendarInfoW(lpCalInfoEnumProc : Win32cr::Globalization::CALINFO_ENUMPROCW, locale : UInt32, calendar : UInt32, cal_type : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.EnumCalendarInfoW(lpCalInfoEnumProc, locale, calendar, cal_type)
+    Win32cr::LibCBridge.call C.EnumCalendarInfoW(lpCalInfoEnumProc, locale, calendar, cal_type), "kernel32.dll"
     {% end %}
   end
 
   def enumCalendarInfoExA(lpCalInfoEnumProcEx : Win32cr::Globalization::CALINFO_ENUMPROCEXA, locale : UInt32, calendar : UInt32, cal_type : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.EnumCalendarInfoExA(lpCalInfoEnumProcEx, locale, calendar, cal_type)
+    Win32cr::LibCBridge.call C.EnumCalendarInfoExA(lpCalInfoEnumProcEx, locale, calendar, cal_type), "kernel32.dll"
     {% end %}
   end
 
   def enumCalendarInfoExW(lpCalInfoEnumProcEx : Win32cr::Globalization::CALINFO_ENUMPROCEXW, locale : UInt32, calendar : UInt32, cal_type : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.EnumCalendarInfoExW(lpCalInfoEnumProcEx, locale, calendar, cal_type)
+    Win32cr::LibCBridge.call C.EnumCalendarInfoExW(lpCalInfoEnumProcEx, locale, calendar, cal_type), "kernel32.dll"
     {% end %}
   end
 
   def enumTimeFormatsA(lpTimeFmtEnumProc : Win32cr::Globalization::TIMEFMT_ENUMPROCA, locale : UInt32, dwFlags : Win32cr::Globalization::TIME_FORMAT_FLAGS) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.EnumTimeFormatsA(lpTimeFmtEnumProc, locale, dwFlags)
+    Win32cr::LibCBridge.call C.EnumTimeFormatsA(lpTimeFmtEnumProc, locale, dwFlags), "kernel32.dll"
     {% end %}
   end
 
   def enumTimeFormatsW(lpTimeFmtEnumProc : Win32cr::Globalization::TIMEFMT_ENUMPROCW, locale : UInt32, dwFlags : Win32cr::Globalization::TIME_FORMAT_FLAGS) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.EnumTimeFormatsW(lpTimeFmtEnumProc, locale, dwFlags)
+    Win32cr::LibCBridge.call C.EnumTimeFormatsW(lpTimeFmtEnumProc, locale, dwFlags), "kernel32.dll"
     {% end %}
   end
 
   def enumDateFormatsA(lpDateFmtEnumProc : Win32cr::Globalization::DATEFMT_ENUMPROCA, locale : UInt32, dwFlags : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.EnumDateFormatsA(lpDateFmtEnumProc, locale, dwFlags)
+    Win32cr::LibCBridge.call C.EnumDateFormatsA(lpDateFmtEnumProc, locale, dwFlags), "kernel32.dll"
     {% end %}
   end
 
   def enumDateFormatsW(lpDateFmtEnumProc : Win32cr::Globalization::DATEFMT_ENUMPROCW, locale : UInt32, dwFlags : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.EnumDateFormatsW(lpDateFmtEnumProc, locale, dwFlags)
+    Win32cr::LibCBridge.call C.EnumDateFormatsW(lpDateFmtEnumProc, locale, dwFlags), "kernel32.dll"
     {% end %}
   end
 
   def enumDateFormatsExA(lpDateFmtEnumProcEx : Win32cr::Globalization::DATEFMT_ENUMPROCEXA, locale : UInt32, dwFlags : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.EnumDateFormatsExA(lpDateFmtEnumProcEx, locale, dwFlags)
+    Win32cr::LibCBridge.call C.EnumDateFormatsExA(lpDateFmtEnumProcEx, locale, dwFlags), "kernel32.dll"
     {% end %}
   end
 
   def enumDateFormatsExW(lpDateFmtEnumProcEx : Win32cr::Globalization::DATEFMT_ENUMPROCEXW, locale : UInt32, dwFlags : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.EnumDateFormatsExW(lpDateFmtEnumProcEx, locale, dwFlags)
+    Win32cr::LibCBridge.call C.EnumDateFormatsExW(lpDateFmtEnumProcEx, locale, dwFlags), "kernel32.dll"
     {% end %}
   end
 
   def isValidLanguageGroup(language_group : UInt32, dwFlags : Win32cr::Globalization::ENUM_SYSTEM_LANGUAGE_GROUPS_FLAGS) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.IsValidLanguageGroup(language_group, dwFlags)
+    Win32cr::LibCBridge.call C.IsValidLanguageGroup(language_group, dwFlags), "kernel32.dll"
     {% end %}
   end
 
   def getNLSVersion(function : UInt32, locale : UInt32, lpVersionInformation : Win32cr::Globalization::NLSVERSIONINFO*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetNLSVersion(function, locale, lpVersionInformation)
+    Win32cr::LibCBridge.call C.GetNLSVersion(function, locale, lpVersionInformation), "kernel32.dll"
     {% end %}
   end
 
   def isValidLocale(locale : UInt32, dwFlags : Win32cr::Globalization::IS_VALID_LOCALE_FLAGS) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.IsValidLocale(locale, dwFlags)
+    Win32cr::LibCBridge.call C.IsValidLocale(locale, dwFlags), "kernel32.dll"
     {% end %}
   end
 
   def getGeoInfoA(location : Int32, geo_type : Win32cr::Globalization::SYSGEOTYPE, lpGeoData : Win32cr::Foundation::PSTR, cchData : Int32, lang_id : UInt16) : Int32
     {% if !flag?(:docs) %}
-    C.GetGeoInfoA(location, geo_type, lpGeoData, cchData, lang_id)
+    Win32cr::LibCBridge.call C.GetGeoInfoA(location, geo_type, lpGeoData, cchData, lang_id), "kernel32.dll"
     {% end %}
   end
 
   def getGeoInfoW(location : Int32, geo_type : Win32cr::Globalization::SYSGEOTYPE, lpGeoData : Win32cr::Foundation::PWSTR, cchData : Int32, lang_id : UInt16) : Int32
     {% if !flag?(:docs) %}
-    C.GetGeoInfoW(location, geo_type, lpGeoData, cchData, lang_id)
+    Win32cr::LibCBridge.call C.GetGeoInfoW(location, geo_type, lpGeoData, cchData, lang_id), "kernel32.dll"
     {% end %}
   end
 
   def getGeoInfoEx(location : Win32cr::Foundation::PWSTR, geoType : Win32cr::Globalization::SYSGEOTYPE, geoData : Win32cr::Foundation::PWSTR, geoDataCount : Int32) : Int32
     {% if !flag?(:docs) %}
-    C.GetGeoInfoEx(location, geoType, geoData, geoDataCount)
+    Win32cr::LibCBridge.call C.GetGeoInfoEx(location, geoType, geoData, geoDataCount), "kernel32.dll"
     {% end %}
   end
 
   def enumSystemGeoID(geo_class : UInt32, parent_geo_id : Int32, lpGeoEnumProc : Win32cr::Globalization::GEO_ENUMPROC) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.EnumSystemGeoID(geo_class, parent_geo_id, lpGeoEnumProc)
+    Win32cr::LibCBridge.call C.EnumSystemGeoID(geo_class, parent_geo_id, lpGeoEnumProc), "kernel32.dll"
     {% end %}
   end
 
   def enumSystemGeoNames(geoClass : UInt32, geoEnumProc : Win32cr::Globalization::GEO_ENUMNAMEPROC, data : Win32cr::Foundation::LPARAM) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.EnumSystemGeoNames(geoClass, geoEnumProc, data)
+    Win32cr::LibCBridge.call C.EnumSystemGeoNames(geoClass, geoEnumProc, data), "kernel32.dll"
     {% end %}
   end
 
   def getUserGeoID(geo_class : Win32cr::Globalization::SYSGEOCLASS) : Int32
     {% if !flag?(:docs) %}
-    C.GetUserGeoID(geo_class)
+    Win32cr::LibCBridge.call C.GetUserGeoID(geo_class), "kernel32.dll"
     {% end %}
   end
 
   def getUserDefaultGeoName(geoName : Win32cr::Foundation::PWSTR, geoNameCount : Int32) : Int32
     {% if !flag?(:docs) %}
-    C.GetUserDefaultGeoName(geoName, geoNameCount)
+    Win32cr::LibCBridge.call C.GetUserDefaultGeoName(geoName, geoNameCount), "kernel32.dll"
     {% end %}
   end
 
   def setUserGeoID(geo_id : Int32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetUserGeoID(geo_id)
+    Win32cr::LibCBridge.call C.SetUserGeoID(geo_id), "kernel32.dll"
     {% end %}
   end
 
   def setUserGeoName(geoName : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetUserGeoName(geoName)
+    Win32cr::LibCBridge.call C.SetUserGeoName(geoName), "kernel32.dll"
     {% end %}
   end
 
   def convertDefaultLocale(locale : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.ConvertDefaultLocale(locale)
+    Win32cr::LibCBridge.call C.ConvertDefaultLocale(locale), "kernel32.dll"
     {% end %}
   end
 
   def getSystemDefaultUILanguage : UInt16
     {% if !flag?(:docs) %}
-    C.GetSystemDefaultUILanguage
+    Win32cr::LibCBridge.call C.GetSystemDefaultUILanguage, "kernel32.dll"
     {% end %}
   end
 
   def getThreadLocale : UInt32
     {% if !flag?(:docs) %}
-    C.GetThreadLocale
+    Win32cr::LibCBridge.call C.GetThreadLocale, "kernel32.dll"
     {% end %}
   end
 
   def setThreadLocale(locale : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetThreadLocale(locale)
+    Win32cr::LibCBridge.call C.SetThreadLocale(locale), "kernel32.dll"
     {% end %}
   end
 
   def getUserDefaultUILanguage : UInt16
     {% if !flag?(:docs) %}
-    C.GetUserDefaultUILanguage
+    Win32cr::LibCBridge.call C.GetUserDefaultUILanguage, "kernel32.dll"
     {% end %}
   end
 
   def getUserDefaultLangID : UInt16
     {% if !flag?(:docs) %}
-    C.GetUserDefaultLangID
+    Win32cr::LibCBridge.call C.GetUserDefaultLangID, "kernel32.dll"
     {% end %}
   end
 
   def getSystemDefaultLangID : UInt16
     {% if !flag?(:docs) %}
-    C.GetSystemDefaultLangID
+    Win32cr::LibCBridge.call C.GetSystemDefaultLangID, "kernel32.dll"
     {% end %}
   end
 
   def getSystemDefaultLCID : UInt32
     {% if !flag?(:docs) %}
-    C.GetSystemDefaultLCID
+    Win32cr::LibCBridge.call C.GetSystemDefaultLCID, "kernel32.dll"
     {% end %}
   end
 
   def getUserDefaultLCID : UInt32
     {% if !flag?(:docs) %}
-    C.GetUserDefaultLCID
+    Win32cr::LibCBridge.call C.GetUserDefaultLCID, "kernel32.dll"
     {% end %}
   end
 
   def setThreadUILanguage(lang_id : UInt16) : UInt16
     {% if !flag?(:docs) %}
-    C.SetThreadUILanguage(lang_id)
+    Win32cr::LibCBridge.call C.SetThreadUILanguage(lang_id), "kernel32.dll"
     {% end %}
   end
 
   def getThreadUILanguage : UInt16
     {% if !flag?(:docs) %}
-    C.GetThreadUILanguage
+    Win32cr::LibCBridge.call C.GetThreadUILanguage, "kernel32.dll"
     {% end %}
   end
 
   def getProcessPreferredUILanguages(dwFlags : UInt32, pulNumLanguages : UInt32*, pwszLanguagesBuffer : Win32cr::Foundation::PWSTR, pcchLanguagesBuffer : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetProcessPreferredUILanguages(dwFlags, pulNumLanguages, pwszLanguagesBuffer, pcchLanguagesBuffer)
+    Win32cr::LibCBridge.call C.GetProcessPreferredUILanguages(dwFlags, pulNumLanguages, pwszLanguagesBuffer, pcchLanguagesBuffer), "kernel32.dll"
     {% end %}
   end
 
   def setProcessPreferredUILanguages(dwFlags : UInt32, pwszLanguagesBuffer : Win32cr::Foundation::PWSTR, pulNumLanguages : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetProcessPreferredUILanguages(dwFlags, pwszLanguagesBuffer, pulNumLanguages)
+    Win32cr::LibCBridge.call C.SetProcessPreferredUILanguages(dwFlags, pwszLanguagesBuffer, pulNumLanguages), "kernel32.dll"
     {% end %}
   end
 
   def getUserPreferredUILanguages(dwFlags : UInt32, pulNumLanguages : UInt32*, pwszLanguagesBuffer : Win32cr::Foundation::PWSTR, pcchLanguagesBuffer : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetUserPreferredUILanguages(dwFlags, pulNumLanguages, pwszLanguagesBuffer, pcchLanguagesBuffer)
+    Win32cr::LibCBridge.call C.GetUserPreferredUILanguages(dwFlags, pulNumLanguages, pwszLanguagesBuffer, pcchLanguagesBuffer), "kernel32.dll"
     {% end %}
   end
 
   def getSystemPreferredUILanguages(dwFlags : UInt32, pulNumLanguages : UInt32*, pwszLanguagesBuffer : Win32cr::Foundation::PWSTR, pcchLanguagesBuffer : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetSystemPreferredUILanguages(dwFlags, pulNumLanguages, pwszLanguagesBuffer, pcchLanguagesBuffer)
+    Win32cr::LibCBridge.call C.GetSystemPreferredUILanguages(dwFlags, pulNumLanguages, pwszLanguagesBuffer, pcchLanguagesBuffer), "kernel32.dll"
     {% end %}
   end
 
   def getThreadPreferredUILanguages(dwFlags : UInt32, pulNumLanguages : UInt32*, pwszLanguagesBuffer : Win32cr::Foundation::PWSTR, pcchLanguagesBuffer : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetThreadPreferredUILanguages(dwFlags, pulNumLanguages, pwszLanguagesBuffer, pcchLanguagesBuffer)
+    Win32cr::LibCBridge.call C.GetThreadPreferredUILanguages(dwFlags, pulNumLanguages, pwszLanguagesBuffer, pcchLanguagesBuffer), "kernel32.dll"
     {% end %}
   end
 
   def setThreadPreferredUILanguages(dwFlags : UInt32, pwszLanguagesBuffer : Win32cr::Foundation::PWSTR, pulNumLanguages : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetThreadPreferredUILanguages(dwFlags, pwszLanguagesBuffer, pulNumLanguages)
+    Win32cr::LibCBridge.call C.SetThreadPreferredUILanguages(dwFlags, pwszLanguagesBuffer, pulNumLanguages), "kernel32.dll"
     {% end %}
   end
 
   def getFileMUIInfo(dwFlags : UInt32, pcwszFilePath : Win32cr::Foundation::PWSTR, pFileMUIInfo : Win32cr::Globalization::FILEMUIINFO*, pcbFileMUIInfo : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetFileMUIInfo(dwFlags, pcwszFilePath, pFileMUIInfo, pcbFileMUIInfo)
+    Win32cr::LibCBridge.call C.GetFileMUIInfo(dwFlags, pcwszFilePath, pFileMUIInfo, pcbFileMUIInfo), "kernel32.dll"
     {% end %}
   end
 
   def getFileMUIPath(dwFlags : UInt32, pcwszFilePath : Win32cr::Foundation::PWSTR, pwszLanguage : Win32cr::Foundation::PWSTR, pcchLanguage : UInt32*, pwszFileMUIPath : Win32cr::Foundation::PWSTR, pcchFileMUIPath : UInt32*, pululEnumerator : UInt64*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetFileMUIPath(dwFlags, pcwszFilePath, pwszLanguage, pcchLanguage, pwszFileMUIPath, pcchFileMUIPath, pululEnumerator)
+    Win32cr::LibCBridge.call C.GetFileMUIPath(dwFlags, pcwszFilePath, pwszLanguage, pcchLanguage, pwszFileMUIPath, pcchFileMUIPath, pululEnumerator), "kernel32.dll"
     {% end %}
   end
 
   def getUILanguageInfo(dwFlags : UInt32, pwmszLanguage : Win32cr::Foundation::PWSTR, pwszFallbackLanguages : Win32cr::Foundation::PWSTR, pcchFallbackLanguages : UInt32*, pAttributes : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetUILanguageInfo(dwFlags, pwmszLanguage, pwszFallbackLanguages, pcchFallbackLanguages, pAttributes)
+    Win32cr::LibCBridge.call C.GetUILanguageInfo(dwFlags, pwmszLanguage, pwszFallbackLanguages, pcchFallbackLanguages, pAttributes), "kernel32.dll"
     {% end %}
   end
 
+  # Loaded from `api-ms-win-core-localization-l1-2-4.dll` at runtime: there is no import library for it.
   def setThreadPreferredUILanguages2(flags : UInt32, languages : Win32cr::Foundation::PWSTR, numLanguagesSet : UInt32*, snapshot : Win32cr::Globalization::HSAVEDUILANGUAGES*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetThreadPreferredUILanguages2(flags, languages, numLanguagesSet, snapshot)
+    Win32cr::LibCBridge.call C.SetThreadPreferredUILanguages2(flags, languages, numLanguagesSet, snapshot), "api-ms-win-core-localization-l1-2-4.dll", link: false
     {% end %}
   end
 
+  # Loaded from `api-ms-win-core-localization-l1-2-4.dll` at runtime: there is no import library for it.
   def restoreThreadPreferredUILanguages(snapshot : Win32cr::Globalization::HSAVEDUILANGUAGES) : Void
     {% if !flag?(:docs) %}
-    C.RestoreThreadPreferredUILanguages(snapshot)
+    Win32cr::LibCBridge.call C.RestoreThreadPreferredUILanguages(snapshot), "api-ms-win-core-localization-l1-2-4.dll", link: false
     {% end %}
   end
 
   def notifyUILanguageChange(dwFlags : UInt32, pcwstrNewLanguage : Win32cr::Foundation::PWSTR, pcwstrPreviousLanguage : Win32cr::Foundation::PWSTR, dwReserved : UInt32, pdwStatusRtrn : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.NotifyUILanguageChange(dwFlags, pcwstrNewLanguage, pcwstrPreviousLanguage, dwReserved, pdwStatusRtrn)
+    Win32cr::LibCBridge.call C.NotifyUILanguageChange(dwFlags, pcwstrNewLanguage, pcwstrPreviousLanguage, dwReserved, pdwStatusRtrn), "kernel32.dll"
     {% end %}
   end
 
   def getStringTypeExA(locale : UInt32, dwInfoType : UInt32, lpSrcStr : Win32cr::Foundation::PSTR, cchSrc : Int32, lpCharType : UInt16*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetStringTypeExA(locale, dwInfoType, lpSrcStr, cchSrc, lpCharType)
+    Win32cr::LibCBridge.call C.GetStringTypeExA(locale, dwInfoType, lpSrcStr, cchSrc, lpCharType), "kernel32.dll"
     {% end %}
   end
 
   def getStringTypeA(locale : UInt32, dwInfoType : UInt32, lpSrcStr : Win32cr::Foundation::PSTR, cchSrc : Int32, lpCharType : UInt16*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetStringTypeA(locale, dwInfoType, lpSrcStr, cchSrc, lpCharType)
+    Win32cr::LibCBridge.call C.GetStringTypeA(locale, dwInfoType, lpSrcStr, cchSrc, lpCharType), "kernel32.dll"
     {% end %}
   end
 
   def foldStringA(dwMapFlags : Win32cr::Globalization::FOLD_STRING_MAP_FLAGS, lpSrcStr : Win32cr::Foundation::PSTR, cchSrc : Int32, lpDestStr : Win32cr::Foundation::PSTR, cchDest : Int32) : Int32
     {% if !flag?(:docs) %}
-    C.FoldStringA(dwMapFlags, lpSrcStr, cchSrc, lpDestStr, cchDest)
+    Win32cr::LibCBridge.call C.FoldStringA(dwMapFlags, lpSrcStr, cchSrc, lpDestStr, cchDest), "kernel32.dll"
     {% end %}
   end
 
   def enumSystemLocalesA(lpLocaleEnumProc : Win32cr::Globalization::LOCALE_ENUMPROCA, dwFlags : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.EnumSystemLocalesA(lpLocaleEnumProc, dwFlags)
+    Win32cr::LibCBridge.call C.EnumSystemLocalesA(lpLocaleEnumProc, dwFlags), "kernel32.dll"
     {% end %}
   end
 
   def enumSystemLocalesW(lpLocaleEnumProc : Win32cr::Globalization::LOCALE_ENUMPROCW, dwFlags : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.EnumSystemLocalesW(lpLocaleEnumProc, dwFlags)
+    Win32cr::LibCBridge.call C.EnumSystemLocalesW(lpLocaleEnumProc, dwFlags), "kernel32.dll"
     {% end %}
   end
 
   def enumSystemLanguageGroupsA(lpLanguageGroupEnumProc : Win32cr::Globalization::LANGUAGEGROUP_ENUMPROCA, dwFlags : Win32cr::Globalization::ENUM_SYSTEM_LANGUAGE_GROUPS_FLAGS, lParam : LibC::IntPtrT) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.EnumSystemLanguageGroupsA(lpLanguageGroupEnumProc, dwFlags, lParam)
+    Win32cr::LibCBridge.call C.EnumSystemLanguageGroupsA(lpLanguageGroupEnumProc, dwFlags, lParam), "kernel32.dll"
     {% end %}
   end
 
   def enumSystemLanguageGroupsW(lpLanguageGroupEnumProc : Win32cr::Globalization::LANGUAGEGROUP_ENUMPROCW, dwFlags : Win32cr::Globalization::ENUM_SYSTEM_LANGUAGE_GROUPS_FLAGS, lParam : LibC::IntPtrT) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.EnumSystemLanguageGroupsW(lpLanguageGroupEnumProc, dwFlags, lParam)
+    Win32cr::LibCBridge.call C.EnumSystemLanguageGroupsW(lpLanguageGroupEnumProc, dwFlags, lParam), "kernel32.dll"
     {% end %}
   end
 
   def enumLanguageGroupLocalesA(lpLangGroupLocaleEnumProc : Win32cr::Globalization::LANGGROUPLOCALE_ENUMPROCA, language_group : UInt32, dwFlags : UInt32, lParam : LibC::IntPtrT) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.EnumLanguageGroupLocalesA(lpLangGroupLocaleEnumProc, language_group, dwFlags, lParam)
+    Win32cr::LibCBridge.call C.EnumLanguageGroupLocalesA(lpLangGroupLocaleEnumProc, language_group, dwFlags, lParam), "kernel32.dll"
     {% end %}
   end
 
   def enumLanguageGroupLocalesW(lpLangGroupLocaleEnumProc : Win32cr::Globalization::LANGGROUPLOCALE_ENUMPROCW, language_group : UInt32, dwFlags : UInt32, lParam : LibC::IntPtrT) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.EnumLanguageGroupLocalesW(lpLangGroupLocaleEnumProc, language_group, dwFlags, lParam)
+    Win32cr::LibCBridge.call C.EnumLanguageGroupLocalesW(lpLangGroupLocaleEnumProc, language_group, dwFlags, lParam), "kernel32.dll"
     {% end %}
   end
 
   def enumUILanguagesA(lpUILanguageEnumProc : Win32cr::Globalization::UILANGUAGE_ENUMPROCA, dwFlags : UInt32, lParam : LibC::IntPtrT) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.EnumUILanguagesA(lpUILanguageEnumProc, dwFlags, lParam)
+    Win32cr::LibCBridge.call C.EnumUILanguagesA(lpUILanguageEnumProc, dwFlags, lParam), "kernel32.dll"
     {% end %}
   end
 
   def enumUILanguagesW(lpUILanguageEnumProc : Win32cr::Globalization::UILANGUAGE_ENUMPROCW, dwFlags : UInt32, lParam : LibC::IntPtrT) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.EnumUILanguagesW(lpUILanguageEnumProc, dwFlags, lParam)
+    Win32cr::LibCBridge.call C.EnumUILanguagesW(lpUILanguageEnumProc, dwFlags, lParam), "kernel32.dll"
     {% end %}
   end
 
   def enumSystemCodePagesA(lpCodePageEnumProc : Win32cr::Globalization::CODEPAGE_ENUMPROCA, dwFlags : Win32cr::Globalization::ENUM_SYSTEM_CODE_PAGES_FLAGS) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.EnumSystemCodePagesA(lpCodePageEnumProc, dwFlags)
+    Win32cr::LibCBridge.call C.EnumSystemCodePagesA(lpCodePageEnumProc, dwFlags), "kernel32.dll"
     {% end %}
   end
 
   def enumSystemCodePagesW(lpCodePageEnumProc : Win32cr::Globalization::CODEPAGE_ENUMPROCW, dwFlags : Win32cr::Globalization::ENUM_SYSTEM_CODE_PAGES_FLAGS) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.EnumSystemCodePagesW(lpCodePageEnumProc, dwFlags)
+    Win32cr::LibCBridge.call C.EnumSystemCodePagesW(lpCodePageEnumProc, dwFlags), "kernel32.dll"
     {% end %}
   end
 
   def idnToAscii(dwFlags : UInt32, lpUnicodeCharStr : Win32cr::Foundation::PWSTR, cchUnicodeChar : Int32, lpASCIICharStr : Win32cr::Foundation::PWSTR, cchASCIIChar : Int32) : Int32
     {% if !flag?(:docs) %}
-    C.IdnToAscii(dwFlags, lpUnicodeCharStr, cchUnicodeChar, lpASCIICharStr, cchASCIIChar)
+    Win32cr::LibCBridge.call C.IdnToAscii(dwFlags, lpUnicodeCharStr, cchUnicodeChar, lpASCIICharStr, cchASCIIChar), "normaliz.dll"
     {% end %}
   end
 
   def idnToUnicode(dwFlags : UInt32, lpASCIICharStr : Win32cr::Foundation::PWSTR, cchASCIIChar : Int32, lpUnicodeCharStr : Win32cr::Foundation::PWSTR, cchUnicodeChar : Int32) : Int32
     {% if !flag?(:docs) %}
-    C.IdnToUnicode(dwFlags, lpASCIICharStr, cchASCIIChar, lpUnicodeCharStr, cchUnicodeChar)
+    Win32cr::LibCBridge.call C.IdnToUnicode(dwFlags, lpASCIICharStr, cchASCIIChar, lpUnicodeCharStr, cchUnicodeChar), "normaliz.dll"
     {% end %}
   end
 
   def idnToNameprepUnicode(dwFlags : UInt32, lpUnicodeCharStr : Win32cr::Foundation::PWSTR, cchUnicodeChar : Int32, lpNameprepCharStr : Win32cr::Foundation::PWSTR, cchNameprepChar : Int32) : Int32
     {% if !flag?(:docs) %}
-    C.IdnToNameprepUnicode(dwFlags, lpUnicodeCharStr, cchUnicodeChar, lpNameprepCharStr, cchNameprepChar)
+    Win32cr::LibCBridge.call C.IdnToNameprepUnicode(dwFlags, lpUnicodeCharStr, cchUnicodeChar, lpNameprepCharStr, cchNameprepChar), "kernel32.dll"
     {% end %}
   end
 
   def normalizeString(norm_form : Win32cr::Globalization::NORM_FORM, lpSrcString : Win32cr::Foundation::PWSTR, cwSrcLength : Int32, lpDstString : Win32cr::Foundation::PWSTR, cwDstLength : Int32) : Int32
     {% if !flag?(:docs) %}
-    C.NormalizeString(norm_form, lpSrcString, cwSrcLength, lpDstString, cwDstLength)
+    Win32cr::LibCBridge.call C.NormalizeString(norm_form, lpSrcString, cwSrcLength, lpDstString, cwDstLength), "kernel32.dll"
     {% end %}
   end
 
   def isNormalizedString(norm_form : Win32cr::Globalization::NORM_FORM, lpString : Win32cr::Foundation::PWSTR, cwLength : Int32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.IsNormalizedString(norm_form, lpString, cwLength)
+    Win32cr::LibCBridge.call C.IsNormalizedString(norm_form, lpString, cwLength), "kernel32.dll"
     {% end %}
   end
 
   def verifyScripts(dwFlags : UInt32, lpLocaleScripts : Win32cr::Foundation::PWSTR, cchLocaleScripts : Int32, lpTestScripts : Win32cr::Foundation::PWSTR, cchTestScripts : Int32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.VerifyScripts(dwFlags, lpLocaleScripts, cchLocaleScripts, lpTestScripts, cchTestScripts)
+    Win32cr::LibCBridge.call C.VerifyScripts(dwFlags, lpLocaleScripts, cchLocaleScripts, lpTestScripts, cchTestScripts), "kernel32.dll"
     {% end %}
   end
 
   def getStringScripts(dwFlags : UInt32, lpString : Win32cr::Foundation::PWSTR, cchString : Int32, lpScripts : Win32cr::Foundation::PWSTR, cchScripts : Int32) : Int32
     {% if !flag?(:docs) %}
-    C.GetStringScripts(dwFlags, lpString, cchString, lpScripts, cchScripts)
+    Win32cr::LibCBridge.call C.GetStringScripts(dwFlags, lpString, cchString, lpScripts, cchScripts), "kernel32.dll"
     {% end %}
   end
 
   def getLocaleInfoEx(lpLocaleName : Win32cr::Foundation::PWSTR, lc_type : UInt32, lpLCData : Win32cr::Foundation::PWSTR, cchData : Int32) : Int32
     {% if !flag?(:docs) %}
-    C.GetLocaleInfoEx(lpLocaleName, lc_type, lpLCData, cchData)
+    Win32cr::LibCBridge.call C.GetLocaleInfoEx(lpLocaleName, lc_type, lpLCData, cchData), "kernel32.dll"
     {% end %}
   end
 
   def getCalendarInfoEx(lpLocaleName : Win32cr::Foundation::PWSTR, calendar : UInt32, lpReserved : Win32cr::Foundation::PWSTR, cal_type : UInt32, lpCalData : Win32cr::Foundation::PWSTR, cchData : Int32, lpValue : UInt32*) : Int32
     {% if !flag?(:docs) %}
-    C.GetCalendarInfoEx(lpLocaleName, calendar, lpReserved, cal_type, lpCalData, cchData, lpValue)
+    Win32cr::LibCBridge.call C.GetCalendarInfoEx(lpLocaleName, calendar, lpReserved, cal_type, lpCalData, cchData, lpValue), "kernel32.dll"
     {% end %}
   end
 
   def getNumberFormatEx(lpLocaleName : Win32cr::Foundation::PWSTR, dwFlags : UInt32, lpValue : Win32cr::Foundation::PWSTR, lpFormat : Win32cr::Globalization::NUMBERFMTW*, lpNumberStr : Win32cr::Foundation::PWSTR, cchNumber : Int32) : Int32
     {% if !flag?(:docs) %}
-    C.GetNumberFormatEx(lpLocaleName, dwFlags, lpValue, lpFormat, lpNumberStr, cchNumber)
+    Win32cr::LibCBridge.call C.GetNumberFormatEx(lpLocaleName, dwFlags, lpValue, lpFormat, lpNumberStr, cchNumber), "kernel32.dll"
     {% end %}
   end
 
   def getCurrencyFormatEx(lpLocaleName : Win32cr::Foundation::PWSTR, dwFlags : UInt32, lpValue : Win32cr::Foundation::PWSTR, lpFormat : Win32cr::Globalization::CURRENCYFMTW*, lpCurrencyStr : Win32cr::Foundation::PWSTR, cchCurrency : Int32) : Int32
     {% if !flag?(:docs) %}
-    C.GetCurrencyFormatEx(lpLocaleName, dwFlags, lpValue, lpFormat, lpCurrencyStr, cchCurrency)
+    Win32cr::LibCBridge.call C.GetCurrencyFormatEx(lpLocaleName, dwFlags, lpValue, lpFormat, lpCurrencyStr, cchCurrency), "kernel32.dll"
     {% end %}
   end
 
   def getUserDefaultLocaleName(lpLocaleName : Win32cr::Foundation::PWSTR, cchLocaleName : Int32) : Int32
     {% if !flag?(:docs) %}
-    C.GetUserDefaultLocaleName(lpLocaleName, cchLocaleName)
+    Win32cr::LibCBridge.call C.GetUserDefaultLocaleName(lpLocaleName, cchLocaleName), "kernel32.dll"
     {% end %}
   end
 
   def getSystemDefaultLocaleName(lpLocaleName : Win32cr::Foundation::PWSTR, cchLocaleName : Int32) : Int32
     {% if !flag?(:docs) %}
-    C.GetSystemDefaultLocaleName(lpLocaleName, cchLocaleName)
+    Win32cr::LibCBridge.call C.GetSystemDefaultLocaleName(lpLocaleName, cchLocaleName), "kernel32.dll"
     {% end %}
   end
 
   def isNLSDefinedString(function : UInt32, dwFlags : UInt32, lpVersionInformation : Win32cr::Globalization::NLSVERSIONINFO*, lpString : Win32cr::Foundation::PWSTR, cchStr : Int32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.IsNLSDefinedString(function, dwFlags, lpVersionInformation, lpString, cchStr)
+    Win32cr::LibCBridge.call C.IsNLSDefinedString(function, dwFlags, lpVersionInformation, lpString, cchStr), "kernel32.dll"
     {% end %}
   end
 
   def getNLSVersionEx(function : UInt32, lpLocaleName : Win32cr::Foundation::PWSTR, lpVersionInformation : Win32cr::Globalization::NLSVERSIONINFOEX*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetNLSVersionEx(function, lpLocaleName, lpVersionInformation)
+    Win32cr::LibCBridge.call C.GetNLSVersionEx(function, lpLocaleName, lpVersionInformation), "kernel32.dll"
     {% end %}
   end
 
   def isValidNLSVersion(function : UInt32, lpLocaleName : Win32cr::Foundation::PWSTR, lpVersionInformation : Win32cr::Globalization::NLSVERSIONINFOEX*) : UInt32
     {% if !flag?(:docs) %}
-    C.IsValidNLSVersion(function, lpLocaleName, lpVersionInformation)
+    Win32cr::LibCBridge.call C.IsValidNLSVersion(function, lpLocaleName, lpVersionInformation), "kernel32.dll"
     {% end %}
   end
 
   def findNLSStringEx(lpLocaleName : Win32cr::Foundation::PWSTR, dwFindNLSStringFlags : UInt32, lpStringSource : Win32cr::Foundation::PWSTR, cchSource : Int32, lpStringValue : Win32cr::Foundation::PWSTR, cchValue : Int32, pcchFound : Int32*, lpVersionInformation : Win32cr::Globalization::NLSVERSIONINFO*, lpReserved : Void*, sortHandle : Win32cr::Foundation::LPARAM) : Int32
     {% if !flag?(:docs) %}
-    C.FindNLSStringEx(lpLocaleName, dwFindNLSStringFlags, lpStringSource, cchSource, lpStringValue, cchValue, pcchFound, lpVersionInformation, lpReserved, sortHandle)
+    Win32cr::LibCBridge.call C.FindNLSStringEx(lpLocaleName, dwFindNLSStringFlags, lpStringSource, cchSource, lpStringValue, cchValue, pcchFound, lpVersionInformation, lpReserved, sortHandle), "kernel32.dll"
     {% end %}
   end
 
   def lCMapStringEx(lpLocaleName : Win32cr::Foundation::PWSTR, dwMapFlags : UInt32, lpSrcStr : Win32cr::Foundation::PWSTR, cchSrc : Int32, lpDestStr : Win32cr::Foundation::PWSTR, cchDest : Int32, lpVersionInformation : Win32cr::Globalization::NLSVERSIONINFO*, lpReserved : Void*, sortHandle : Win32cr::Foundation::LPARAM) : Int32
     {% if !flag?(:docs) %}
-    C.LCMapStringEx(lpLocaleName, dwMapFlags, lpSrcStr, cchSrc, lpDestStr, cchDest, lpVersionInformation, lpReserved, sortHandle)
+    Win32cr::LibCBridge.call C.LCMapStringEx(lpLocaleName, dwMapFlags, lpSrcStr, cchSrc, lpDestStr, cchDest, lpVersionInformation, lpReserved, sortHandle), "kernel32.dll"
     {% end %}
   end
 
   def isValidLocaleName(lpLocaleName : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.IsValidLocaleName(lpLocaleName)
+    Win32cr::LibCBridge.call C.IsValidLocaleName(lpLocaleName), "kernel32.dll"
     {% end %}
   end
 
   def enumCalendarInfoExEx(pCalInfoEnumProcExEx : Win32cr::Globalization::CALINFO_ENUMPROCEXEX, lpLocaleName : Win32cr::Foundation::PWSTR, calendar : UInt32, lpReserved : Win32cr::Foundation::PWSTR, cal_type : UInt32, lParam : Win32cr::Foundation::LPARAM) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.EnumCalendarInfoExEx(pCalInfoEnumProcExEx, lpLocaleName, calendar, lpReserved, cal_type, lParam)
+    Win32cr::LibCBridge.call C.EnumCalendarInfoExEx(pCalInfoEnumProcExEx, lpLocaleName, calendar, lpReserved, cal_type, lParam), "kernel32.dll"
     {% end %}
   end
 
   def enumDateFormatsExEx(lpDateFmtEnumProcExEx : Win32cr::Globalization::DATEFMT_ENUMPROCEXEX, lpLocaleName : Win32cr::Foundation::PWSTR, dwFlags : Win32cr::Globalization::ENUM_DATE_FORMATS_FLAGS, lParam : Win32cr::Foundation::LPARAM) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.EnumDateFormatsExEx(lpDateFmtEnumProcExEx, lpLocaleName, dwFlags, lParam)
+    Win32cr::LibCBridge.call C.EnumDateFormatsExEx(lpDateFmtEnumProcExEx, lpLocaleName, dwFlags, lParam), "kernel32.dll"
     {% end %}
   end
 
   def enumTimeFormatsEx(lpTimeFmtEnumProcEx : Win32cr::Globalization::TIMEFMT_ENUMPROCEX, lpLocaleName : Win32cr::Foundation::PWSTR, dwFlags : UInt32, lParam : Win32cr::Foundation::LPARAM) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.EnumTimeFormatsEx(lpTimeFmtEnumProcEx, lpLocaleName, dwFlags, lParam)
+    Win32cr::LibCBridge.call C.EnumTimeFormatsEx(lpTimeFmtEnumProcEx, lpLocaleName, dwFlags, lParam), "kernel32.dll"
     {% end %}
   end
 
   def enumSystemLocalesEx(lpLocaleEnumProcEx : Win32cr::Globalization::LOCALE_ENUMPROCEX, dwFlags : UInt32, lParam : Win32cr::Foundation::LPARAM, lpReserved : Void*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.EnumSystemLocalesEx(lpLocaleEnumProcEx, dwFlags, lParam, lpReserved)
+    Win32cr::LibCBridge.call C.EnumSystemLocalesEx(lpLocaleEnumProcEx, dwFlags, lParam, lpReserved), "kernel32.dll"
     {% end %}
   end
 
   def resolveLocaleName(lpNameToResolve : Win32cr::Foundation::PWSTR, lpLocaleName : Win32cr::Foundation::PWSTR, cchLocaleName : Int32) : Int32
     {% if !flag?(:docs) %}
-    C.ResolveLocaleName(lpNameToResolve, lpLocaleName, cchLocaleName)
+    Win32cr::LibCBridge.call C.ResolveLocaleName(lpNameToResolve, lpLocaleName, cchLocaleName), "kernel32.dll"
     {% end %}
   end
 
   def mappingGetServices(pOptions : Win32cr::Globalization::MAPPING_ENUM_OPTIONS*, prgServices : Win32cr::Globalization::MAPPING_SERVICE_INFO**, pdwServicesCount : UInt32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.MappingGetServices(pOptions, prgServices, pdwServicesCount)
+    Win32cr::LibCBridge.call C.MappingGetServices(pOptions, prgServices, pdwServicesCount), "elscore.dll"
     {% end %}
   end
 
   def mappingFreeServices(pServiceInfo : Win32cr::Globalization::MAPPING_SERVICE_INFO*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.MappingFreeServices(pServiceInfo)
+    Win32cr::LibCBridge.call C.MappingFreeServices(pServiceInfo), "elscore.dll"
     {% end %}
   end
 
   def mappingRecognizeText(pServiceInfo : Win32cr::Globalization::MAPPING_SERVICE_INFO*, pszText : Win32cr::Foundation::PWSTR, dwLength : UInt32, dwIndex : UInt32, pOptions : Win32cr::Globalization::MAPPING_OPTIONS*, pbag : Win32cr::Globalization::MAPPING_PROPERTY_BAG*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.MappingRecognizeText(pServiceInfo, pszText, dwLength, dwIndex, pOptions, pbag)
+    Win32cr::LibCBridge.call C.MappingRecognizeText(pServiceInfo, pszText, dwLength, dwIndex, pOptions, pbag), "elscore.dll"
     {% end %}
   end
 
   def mappingDoAction(pBag : Win32cr::Globalization::MAPPING_PROPERTY_BAG*, dwRangeIndex : UInt32, pszActionId : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.MappingDoAction(pBag, dwRangeIndex, pszActionId)
+    Win32cr::LibCBridge.call C.MappingDoAction(pBag, dwRangeIndex, pszActionId), "elscore.dll"
     {% end %}
   end
 
   def mappingFreePropertyBag(pBag : Win32cr::Globalization::MAPPING_PROPERTY_BAG*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.MappingFreePropertyBag(pBag)
+    Win32cr::LibCBridge.call C.MappingFreePropertyBag(pBag), "elscore.dll"
     {% end %}
   end
 
   def scriptFreeCache(psc : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.ScriptFreeCache(psc)
+    Win32cr::LibCBridge.call C.ScriptFreeCache(psc), "usp10.dll"
     {% end %}
   end
 
   def scriptItemize(pwcInChars : Win32cr::Foundation::PWSTR, cInChars : Int32, cMaxItems : Int32, psControl : Win32cr::Globalization::SCRIPT_CONTROL*, psState : Win32cr::Globalization::SCRIPT_STATE*, pItems : Win32cr::Globalization::SCRIPT_ITEM*, pcItems : Int32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.ScriptItemize(pwcInChars, cInChars, cMaxItems, psControl, psState, pItems, pcItems)
+    Win32cr::LibCBridge.call C.ScriptItemize(pwcInChars, cInChars, cMaxItems, psControl, psState, pItems, pcItems), "usp10.dll"
     {% end %}
   end
 
   def scriptLayout(cRuns : Int32, pbLevel : UInt8*, piVisualToLogical : Int32*, piLogicalToVisual : Int32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.ScriptLayout(cRuns, pbLevel, piVisualToLogical, piLogicalToVisual)
+    Win32cr::LibCBridge.call C.ScriptLayout(cRuns, pbLevel, piVisualToLogical, piLogicalToVisual), "usp10.dll"
     {% end %}
   end
 
   def scriptShape(hdc : Win32cr::Graphics::Gdi::HDC, psc : Void**, pwcChars : Win32cr::Foundation::PWSTR, cChars : Int32, cMaxGlyphs : Int32, psa : Win32cr::Globalization::SCRIPT_ANALYSIS*, pwOutGlyphs : UInt16*, pwLogClust : UInt16*, psva : Win32cr::Globalization::SCRIPT_VISATTR*, pcGlyphs : Int32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.ScriptShape(hdc, psc, pwcChars, cChars, cMaxGlyphs, psa, pwOutGlyphs, pwLogClust, psva, pcGlyphs)
+    Win32cr::LibCBridge.call C.ScriptShape(hdc, psc, pwcChars, cChars, cMaxGlyphs, psa, pwOutGlyphs, pwLogClust, psva, pcGlyphs), "usp10.dll"
     {% end %}
   end
 
   def scriptPlace(hdc : Win32cr::Graphics::Gdi::HDC, psc : Void**, pwGlyphs : UInt16*, cGlyphs : Int32, psva : Win32cr::Globalization::SCRIPT_VISATTR*, psa : Win32cr::Globalization::SCRIPT_ANALYSIS*, piAdvance : Int32*, pGoffset : Win32cr::Globalization::GOFFSET*, pABC : Win32cr::Graphics::Gdi::ABC*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.ScriptPlace(hdc, psc, pwGlyphs, cGlyphs, psva, psa, piAdvance, pGoffset, pABC)
+    Win32cr::LibCBridge.call C.ScriptPlace(hdc, psc, pwGlyphs, cGlyphs, psva, psa, piAdvance, pGoffset, pABC), "usp10.dll"
     {% end %}
   end
 
   def scriptTextOut(hdc : Win32cr::Graphics::Gdi::HDC, psc : Void**, x : Int32, y : Int32, fuOptions : UInt32, lprc : Win32cr::Foundation::RECT*, psa : Win32cr::Globalization::SCRIPT_ANALYSIS*, pwcReserved : Win32cr::Foundation::PWSTR, iReserved : Int32, pwGlyphs : UInt16*, cGlyphs : Int32, piAdvance : Int32*, piJustify : Int32*, pGoffset : Win32cr::Globalization::GOFFSET*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.ScriptTextOut(hdc, psc, x, y, fuOptions, lprc, psa, pwcReserved, iReserved, pwGlyphs, cGlyphs, piAdvance, piJustify, pGoffset)
+    Win32cr::LibCBridge.call C.ScriptTextOut(hdc, psc, x, y, fuOptions, lprc, psa, pwcReserved, iReserved, pwGlyphs, cGlyphs, piAdvance, piJustify, pGoffset), "usp10.dll"
     {% end %}
   end
 
   def scriptJustify(psva : Win32cr::Globalization::SCRIPT_VISATTR*, piAdvance : Int32*, cGlyphs : Int32, iDx : Int32, iMinKashida : Int32, piJustify : Int32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.ScriptJustify(psva, piAdvance, cGlyphs, iDx, iMinKashida, piJustify)
+    Win32cr::LibCBridge.call C.ScriptJustify(psva, piAdvance, cGlyphs, iDx, iMinKashida, piJustify), "usp10.dll"
     {% end %}
   end
 
   def scriptBreak(pwcChars : Win32cr::Foundation::PWSTR, cChars : Int32, psa : Win32cr::Globalization::SCRIPT_ANALYSIS*, psla : Win32cr::Globalization::SCRIPT_LOGATTR*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.ScriptBreak(pwcChars, cChars, psa, psla)
+    Win32cr::LibCBridge.call C.ScriptBreak(pwcChars, cChars, psa, psla), "usp10.dll"
     {% end %}
   end
 
   def scriptCPtoX(iCP : Int32, fTrailing : Win32cr::Foundation::BOOL, cChars : Int32, cGlyphs : Int32, pwLogClust : UInt16*, psva : Win32cr::Globalization::SCRIPT_VISATTR*, piAdvance : Int32*, psa : Win32cr::Globalization::SCRIPT_ANALYSIS*, piX : Int32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.ScriptCPtoX(iCP, fTrailing, cChars, cGlyphs, pwLogClust, psva, piAdvance, psa, piX)
+    Win32cr::LibCBridge.call C.ScriptCPtoX(iCP, fTrailing, cChars, cGlyphs, pwLogClust, psva, piAdvance, psa, piX), "usp10.dll"
     {% end %}
   end
 
   def scriptXtoCP(iX : Int32, cChars : Int32, cGlyphs : Int32, pwLogClust : UInt16*, psva : Win32cr::Globalization::SCRIPT_VISATTR*, piAdvance : Int32*, psa : Win32cr::Globalization::SCRIPT_ANALYSIS*, piCP : Int32*, piTrailing : Int32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.ScriptXtoCP(iX, cChars, cGlyphs, pwLogClust, psva, piAdvance, psa, piCP, piTrailing)
+    Win32cr::LibCBridge.call C.ScriptXtoCP(iX, cChars, cGlyphs, pwLogClust, psva, piAdvance, psa, piCP, piTrailing), "usp10.dll"
     {% end %}
   end
 
   def scriptGetLogicalWidths(psa : Win32cr::Globalization::SCRIPT_ANALYSIS*, cChars : Int32, cGlyphs : Int32, piGlyphWidth : Int32*, pwLogClust : UInt16*, psva : Win32cr::Globalization::SCRIPT_VISATTR*, piDx : Int32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.ScriptGetLogicalWidths(psa, cChars, cGlyphs, piGlyphWidth, pwLogClust, psva, piDx)
+    Win32cr::LibCBridge.call C.ScriptGetLogicalWidths(psa, cChars, cGlyphs, piGlyphWidth, pwLogClust, psva, piDx), "usp10.dll"
     {% end %}
   end
 
   def scriptApplyLogicalWidth(piDx : Int32*, cChars : Int32, cGlyphs : Int32, pwLogClust : UInt16*, psva : Win32cr::Globalization::SCRIPT_VISATTR*, piAdvance : Int32*, psa : Win32cr::Globalization::SCRIPT_ANALYSIS*, pABC : Win32cr::Graphics::Gdi::ABC*, piJustify : Int32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.ScriptApplyLogicalWidth(piDx, cChars, cGlyphs, pwLogClust, psva, piAdvance, psa, pABC, piJustify)
+    Win32cr::LibCBridge.call C.ScriptApplyLogicalWidth(piDx, cChars, cGlyphs, pwLogClust, psva, piAdvance, psa, pABC, piJustify), "usp10.dll"
     {% end %}
   end
 
   def scriptGetCMap(hdc : Win32cr::Graphics::Gdi::HDC, psc : Void**, pwcInChars : Win32cr::Foundation::PWSTR, cChars : Int32, dwFlags : UInt32, pwOutGlyphs : UInt16*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.ScriptGetCMap(hdc, psc, pwcInChars, cChars, dwFlags, pwOutGlyphs)
+    Win32cr::LibCBridge.call C.ScriptGetCMap(hdc, psc, pwcInChars, cChars, dwFlags, pwOutGlyphs), "usp10.dll"
     {% end %}
   end
 
   def scriptGetGlyphABCWidth(hdc : Win32cr::Graphics::Gdi::HDC, psc : Void**, wGlyph : UInt16, pABC : Win32cr::Graphics::Gdi::ABC*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.ScriptGetGlyphABCWidth(hdc, psc, wGlyph, pABC)
+    Win32cr::LibCBridge.call C.ScriptGetGlyphABCWidth(hdc, psc, wGlyph, pABC), "usp10.dll"
     {% end %}
   end
 
   def scriptGetProperties(ppSp : Win32cr::Globalization::SCRIPT_PROPERTIES***, piNumScripts : Int32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.ScriptGetProperties(ppSp, piNumScripts)
+    Win32cr::LibCBridge.call C.ScriptGetProperties(ppSp, piNumScripts), "usp10.dll"
     {% end %}
   end
 
   def scriptGetFontProperties(hdc : Win32cr::Graphics::Gdi::HDC, psc : Void**, sfp : Win32cr::Globalization::SCRIPT_FONTPROPERTIES*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.ScriptGetFontProperties(hdc, psc, sfp)
+    Win32cr::LibCBridge.call C.ScriptGetFontProperties(hdc, psc, sfp), "usp10.dll"
     {% end %}
   end
 
   def scriptCacheGetHeight(hdc : Win32cr::Graphics::Gdi::HDC, psc : Void**, tmHeight : Int32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.ScriptCacheGetHeight(hdc, psc, tmHeight)
+    Win32cr::LibCBridge.call C.ScriptCacheGetHeight(hdc, psc, tmHeight), "usp10.dll"
     {% end %}
   end
 
   def scriptStringAnalyse(hdc : Win32cr::Graphics::Gdi::HDC, pString : Void*, cString : Int32, cGlyphs : Int32, iCharset : Int32, dwFlags : UInt32, iReqWidth : Int32, psControl : Win32cr::Globalization::SCRIPT_CONTROL*, psState : Win32cr::Globalization::SCRIPT_STATE*, piDx : Int32*, pTabdef : Win32cr::Globalization::SCRIPT_TABDEF*, pbInClass : UInt8*, pssa : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.ScriptStringAnalyse(hdc, pString, cString, cGlyphs, iCharset, dwFlags, iReqWidth, psControl, psState, piDx, pTabdef, pbInClass, pssa)
+    Win32cr::LibCBridge.call C.ScriptStringAnalyse(hdc, pString, cString, cGlyphs, iCharset, dwFlags, iReqWidth, psControl, psState, piDx, pTabdef, pbInClass, pssa), "usp10.dll"
     {% end %}
   end
 
   def scriptStringFree(pssa : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.ScriptStringFree(pssa)
+    Win32cr::LibCBridge.call C.ScriptStringFree(pssa), "usp10.dll"
     {% end %}
   end
 
   def scriptStringPSize(ssa : Void*) : Win32cr::Foundation::SIZE*
     {% if !flag?(:docs) %}
-    C.ScriptString_pSize(ssa)
+    Win32cr::LibCBridge.call C.ScriptString_pSize(ssa), "usp10.dll"
     {% end %}
   end
 
   def scriptStringPcOutChars(ssa : Void*) : Int32*
     {% if !flag?(:docs) %}
-    C.ScriptString_pcOutChars(ssa)
+    Win32cr::LibCBridge.call C.ScriptString_pcOutChars(ssa), "usp10.dll"
     {% end %}
   end
 
   def scriptStringPLogAttr(ssa : Void*) : Win32cr::Globalization::SCRIPT_LOGATTR*
     {% if !flag?(:docs) %}
-    C.ScriptString_pLogAttr(ssa)
+    Win32cr::LibCBridge.call C.ScriptString_pLogAttr(ssa), "usp10.dll"
     {% end %}
   end
 
   def scriptStringGetOrder(ssa : Void*, puOrder : UInt32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.ScriptStringGetOrder(ssa, puOrder)
+    Win32cr::LibCBridge.call C.ScriptStringGetOrder(ssa, puOrder), "usp10.dll"
     {% end %}
   end
 
   def scriptStringCPtoX(ssa : Void*, icp : Int32, fTrailing : Win32cr::Foundation::BOOL, pX : Int32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.ScriptStringCPtoX(ssa, icp, fTrailing, pX)
+    Win32cr::LibCBridge.call C.ScriptStringCPtoX(ssa, icp, fTrailing, pX), "usp10.dll"
     {% end %}
   end
 
   def scriptStringXtoCP(ssa : Void*, iX : Int32, piCh : Int32*, piTrailing : Int32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.ScriptStringXtoCP(ssa, iX, piCh, piTrailing)
+    Win32cr::LibCBridge.call C.ScriptStringXtoCP(ssa, iX, piCh, piTrailing), "usp10.dll"
     {% end %}
   end
 
   def scriptStringGetLogicalWidths(ssa : Void*, piDx : Int32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.ScriptStringGetLogicalWidths(ssa, piDx)
+    Win32cr::LibCBridge.call C.ScriptStringGetLogicalWidths(ssa, piDx), "usp10.dll"
     {% end %}
   end
 
   def scriptStringValidate(ssa : Void*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.ScriptStringValidate(ssa)
+    Win32cr::LibCBridge.call C.ScriptStringValidate(ssa), "usp10.dll"
     {% end %}
   end
 
   def scriptStringOut(ssa : Void*, iX : Int32, iY : Int32, uOptions : Win32cr::Graphics::Gdi::ETO_OPTIONS, prc : Win32cr::Foundation::RECT*, iMinSel : Int32, iMaxSel : Int32, fDisabled : Win32cr::Foundation::BOOL) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.ScriptStringOut(ssa, iX, iY, uOptions, prc, iMinSel, iMaxSel, fDisabled)
+    Win32cr::LibCBridge.call C.ScriptStringOut(ssa, iX, iY, uOptions, prc, iMinSel, iMaxSel, fDisabled), "usp10.dll"
     {% end %}
   end
 
   def scriptIsComplex(pwcInChars : Win32cr::Foundation::PWSTR, cInChars : Int32, dwFlags : Win32cr::Globalization::SCRIPT_IS_COMPLEX_FLAGS) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.ScriptIsComplex(pwcInChars, cInChars, dwFlags)
+    Win32cr::LibCBridge.call C.ScriptIsComplex(pwcInChars, cInChars, dwFlags), "usp10.dll"
     {% end %}
   end
 
   def scriptRecordDigitSubstitution(locale : UInt32, psds : Win32cr::Globalization::SCRIPT_DIGITSUBSTITUTE*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.ScriptRecordDigitSubstitution(locale, psds)
+    Win32cr::LibCBridge.call C.ScriptRecordDigitSubstitution(locale, psds), "usp10.dll"
     {% end %}
   end
 
   def scriptApplyDigitSubstitution(psds : Win32cr::Globalization::SCRIPT_DIGITSUBSTITUTE*, psc : Win32cr::Globalization::SCRIPT_CONTROL*, pss : Win32cr::Globalization::SCRIPT_STATE*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.ScriptApplyDigitSubstitution(psds, psc, pss)
+    Win32cr::LibCBridge.call C.ScriptApplyDigitSubstitution(psds, psc, pss), "usp10.dll"
     {% end %}
   end
 
   def scriptShapeOpenType(hdc : Win32cr::Graphics::Gdi::HDC, psc : Void**, psa : Win32cr::Globalization::SCRIPT_ANALYSIS*, tagScript : UInt32, tagLangSys : UInt32, rcRangeChars : Int32*, rpRangeProperties : Win32cr::Globalization::TEXTRANGE_PROPERTIES**, cRanges : Int32, pwcChars : Win32cr::Foundation::PWSTR, cChars : Int32, cMaxGlyphs : Int32, pwLogClust : UInt16*, pCharProps : Win32cr::Globalization::SCRIPT_CHARPROP*, pwOutGlyphs : UInt16*, pOutGlyphProps : Win32cr::Globalization::SCRIPT_GLYPHPROP*, pcGlyphs : Int32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.ScriptShapeOpenType(hdc, psc, psa, tagScript, tagLangSys, rcRangeChars, rpRangeProperties, cRanges, pwcChars, cChars, cMaxGlyphs, pwLogClust, pCharProps, pwOutGlyphs, pOutGlyphProps, pcGlyphs)
+    Win32cr::LibCBridge.call C.ScriptShapeOpenType(hdc, psc, psa, tagScript, tagLangSys, rcRangeChars, rpRangeProperties, cRanges, pwcChars, cChars, cMaxGlyphs, pwLogClust, pCharProps, pwOutGlyphs, pOutGlyphProps, pcGlyphs), "usp10.dll"
     {% end %}
   end
 
   def scriptPlaceOpenType(hdc : Win32cr::Graphics::Gdi::HDC, psc : Void**, psa : Win32cr::Globalization::SCRIPT_ANALYSIS*, tagScript : UInt32, tagLangSys : UInt32, rcRangeChars : Int32*, rpRangeProperties : Win32cr::Globalization::TEXTRANGE_PROPERTIES**, cRanges : Int32, pwcChars : Win32cr::Foundation::PWSTR, pwLogClust : UInt16*, pCharProps : Win32cr::Globalization::SCRIPT_CHARPROP*, cChars : Int32, pwGlyphs : UInt16*, pGlyphProps : Win32cr::Globalization::SCRIPT_GLYPHPROP*, cGlyphs : Int32, piAdvance : Int32*, pGoffset : Win32cr::Globalization::GOFFSET*, pABC : Win32cr::Graphics::Gdi::ABC*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.ScriptPlaceOpenType(hdc, psc, psa, tagScript, tagLangSys, rcRangeChars, rpRangeProperties, cRanges, pwcChars, pwLogClust, pCharProps, cChars, pwGlyphs, pGlyphProps, cGlyphs, piAdvance, pGoffset, pABC)
+    Win32cr::LibCBridge.call C.ScriptPlaceOpenType(hdc, psc, psa, tagScript, tagLangSys, rcRangeChars, rpRangeProperties, cRanges, pwcChars, pwLogClust, pCharProps, cChars, pwGlyphs, pGlyphProps, cGlyphs, piAdvance, pGoffset, pABC), "usp10.dll"
     {% end %}
   end
 
   def scriptItemizeOpenType(pwcInChars : Win32cr::Foundation::PWSTR, cInChars : Int32, cMaxItems : Int32, psControl : Win32cr::Globalization::SCRIPT_CONTROL*, psState : Win32cr::Globalization::SCRIPT_STATE*, pItems : Win32cr::Globalization::SCRIPT_ITEM*, pScriptTags : UInt32*, pcItems : Int32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.ScriptItemizeOpenType(pwcInChars, cInChars, cMaxItems, psControl, psState, pItems, pScriptTags, pcItems)
+    Win32cr::LibCBridge.call C.ScriptItemizeOpenType(pwcInChars, cInChars, cMaxItems, psControl, psState, pItems, pScriptTags, pcItems), "usp10.dll"
     {% end %}
   end
 
   def scriptGetFontScriptTags(hdc : Win32cr::Graphics::Gdi::HDC, psc : Void**, psa : Win32cr::Globalization::SCRIPT_ANALYSIS*, cMaxTags : Int32, pScriptTags : UInt32*, pcTags : Int32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.ScriptGetFontScriptTags(hdc, psc, psa, cMaxTags, pScriptTags, pcTags)
+    Win32cr::LibCBridge.call C.ScriptGetFontScriptTags(hdc, psc, psa, cMaxTags, pScriptTags, pcTags), "usp10.dll"
     {% end %}
   end
 
   def scriptGetFontLanguageTags(hdc : Win32cr::Graphics::Gdi::HDC, psc : Void**, psa : Win32cr::Globalization::SCRIPT_ANALYSIS*, tagScript : UInt32, cMaxTags : Int32, pLangsysTags : UInt32*, pcTags : Int32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.ScriptGetFontLanguageTags(hdc, psc, psa, tagScript, cMaxTags, pLangsysTags, pcTags)
+    Win32cr::LibCBridge.call C.ScriptGetFontLanguageTags(hdc, psc, psa, tagScript, cMaxTags, pLangsysTags, pcTags), "usp10.dll"
     {% end %}
   end
 
   def scriptGetFontFeatureTags(hdc : Win32cr::Graphics::Gdi::HDC, psc : Void**, psa : Win32cr::Globalization::SCRIPT_ANALYSIS*, tagScript : UInt32, tagLangSys : UInt32, cMaxTags : Int32, pFeatureTags : UInt32*, pcTags : Int32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.ScriptGetFontFeatureTags(hdc, psc, psa, tagScript, tagLangSys, cMaxTags, pFeatureTags, pcTags)
+    Win32cr::LibCBridge.call C.ScriptGetFontFeatureTags(hdc, psc, psa, tagScript, tagLangSys, cMaxTags, pFeatureTags, pcTags), "usp10.dll"
     {% end %}
   end
 
   def scriptGetFontAlternateGlyphs(hdc : Win32cr::Graphics::Gdi::HDC, psc : Void**, psa : Win32cr::Globalization::SCRIPT_ANALYSIS*, tagScript : UInt32, tagLangSys : UInt32, tagFeature : UInt32, wGlyphId : UInt16, cMaxAlternates : Int32, pAlternateGlyphs : UInt16*, pcAlternates : Int32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.ScriptGetFontAlternateGlyphs(hdc, psc, psa, tagScript, tagLangSys, tagFeature, wGlyphId, cMaxAlternates, pAlternateGlyphs, pcAlternates)
+    Win32cr::LibCBridge.call C.ScriptGetFontAlternateGlyphs(hdc, psc, psa, tagScript, tagLangSys, tagFeature, wGlyphId, cMaxAlternates, pAlternateGlyphs, pcAlternates), "usp10.dll"
     {% end %}
   end
 
   def scriptSubstituteSingleGlyph(hdc : Win32cr::Graphics::Gdi::HDC, psc : Void**, psa : Win32cr::Globalization::SCRIPT_ANALYSIS*, tagScript : UInt32, tagLangSys : UInt32, tagFeature : UInt32, lParameter : Int32, wGlyphId : UInt16, pwOutGlyphId : UInt16*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.ScriptSubstituteSingleGlyph(hdc, psc, psa, tagScript, tagLangSys, tagFeature, lParameter, wGlyphId, pwOutGlyphId)
+    Win32cr::LibCBridge.call C.ScriptSubstituteSingleGlyph(hdc, psc, psa, tagScript, tagLangSys, tagFeature, lParameter, wGlyphId, pwOutGlyphId), "usp10.dll"
     {% end %}
   end
 
   def scriptPositionSingleGlyph(hdc : Win32cr::Graphics::Gdi::HDC, psc : Void**, psa : Win32cr::Globalization::SCRIPT_ANALYSIS*, tagScript : UInt32, tagLangSys : UInt32, tagFeature : UInt32, lParameter : Int32, wGlyphId : UInt16, iAdvance : Int32, g_offset : Win32cr::Globalization::GOFFSET, piOutAdvance : Int32*, pOutGoffset : Win32cr::Globalization::GOFFSET*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.ScriptPositionSingleGlyph(hdc, psc, psa, tagScript, tagLangSys, tagFeature, lParameter, wGlyphId, iAdvance, g_offset, piOutAdvance, pOutGoffset)
+    Win32cr::LibCBridge.call C.ScriptPositionSingleGlyph(hdc, psc, psa, tagScript, tagLangSys, tagFeature, lParameter, wGlyphId, iAdvance, g_offset, piOutAdvance, pOutGoffset), "usp10.dll"
     {% end %}
   end
 
   def utf8NextCharSafeBody(s : UInt8*, pi : Int32*, length : Int32, c : Int32, strict : Int8) : Int32
     {% if !flag?(:docs) %}
-    C.utf8_nextCharSafeBody(s, pi, length, c, strict)
+    Win32cr::LibCBridge.call C.utf8_nextCharSafeBody(s, pi, length, c, strict), "icuuc.dll"
     {% end %}
   end
 
   def utf8AppendCharSafeBody(s : UInt8*, i : Int32, length : Int32, c : Int32, pIsError : Int8*) : Int32
     {% if !flag?(:docs) %}
-    C.utf8_appendCharSafeBody(s, i, length, c, pIsError)
+    Win32cr::LibCBridge.call C.utf8_appendCharSafeBody(s, i, length, c, pIsError), "icuuc.dll"
     {% end %}
   end
 
   def utf8PrevCharSafeBody(s : UInt8*, start : Int32, pi : Int32*, c : Int32, strict : Int8) : Int32
     {% if !flag?(:docs) %}
-    C.utf8_prevCharSafeBody(s, start, pi, c, strict)
+    Win32cr::LibCBridge.call C.utf8_prevCharSafeBody(s, start, pi, c, strict), "icuuc.dll"
     {% end %}
   end
 
   def utf8Back1SafeBody(s : UInt8*, start : Int32, i : Int32) : Int32
     {% if !flag?(:docs) %}
-    C.utf8_back1SafeBody(s, start, i)
+    Win32cr::LibCBridge.call C.utf8_back1SafeBody(s, start, i), "icuuc.dll"
     {% end %}
   end
 
   def uVersionFromString(versionArray : UInt8*, versionString : Win32cr::Foundation::PSTR) : Void
     {% if !flag?(:docs) %}
-    C.u_versionFromString(versionArray, versionString)
+    Win32cr::LibCBridge.call C.u_versionFromString(versionArray, versionString), "icuuc.dll"
     {% end %}
   end
 
   def uVersionFromUString(versionArray : UInt8*, versionString : UInt16*) : Void
     {% if !flag?(:docs) %}
-    C.u_versionFromUString(versionArray, versionString)
+    Win32cr::LibCBridge.call C.u_versionFromUString(versionArray, versionString), "icuuc.dll"
     {% end %}
   end
 
   def uVersionToString(versionArray : UInt8*, versionString : Win32cr::Foundation::PSTR) : Void
     {% if !flag?(:docs) %}
-    C.u_versionToString(versionArray, versionString)
+    Win32cr::LibCBridge.call C.u_versionToString(versionArray, versionString), "icuuc.dll"
     {% end %}
   end
 
   def uGetVersion(versionArray : UInt8*) : Void
     {% if !flag?(:docs) %}
-    C.u_getVersion(versionArray)
+    Win32cr::LibCBridge.call C.u_getVersion(versionArray), "icuuc.dll"
     {% end %}
   end
 
   def uErrorName(code : Win32cr::Globalization::UErrorCode) : Win32cr::Foundation::PSTR
     {% if !flag?(:docs) %}
-    C.u_errorName(code)
+    Win32cr::LibCBridge.call C.u_errorName(code), "icuuc.dll"
     {% end %}
   end
 
   def utraceSetLevel(traceLevel : Int32) : Void
     {% if !flag?(:docs) %}
-    C.utrace_setLevel(traceLevel)
+    Win32cr::LibCBridge.call C.utrace_setLevel(traceLevel), "icuuc.dll"
     {% end %}
   end
 
   def utraceGetLevel : Int32
     {% if !flag?(:docs) %}
-    C.utrace_getLevel
+    Win32cr::LibCBridge.call C.utrace_getLevel, "icuuc.dll"
     {% end %}
   end
 
   def utraceSetFunctions(context : Void*, e : Win32cr::Globalization::UTraceEntry, x : Win32cr::Globalization::UTraceExit, d : Win32cr::Globalization::UTraceData) : Void
     {% if !flag?(:docs) %}
-    C.utrace_setFunctions(context, e, x, d)
+    Win32cr::LibCBridge.call C.utrace_setFunctions(context, e, x, d), "icuuc.dll"
     {% end %}
   end
 
   def utraceGetFunctions(context : Void**, e : Win32cr::Globalization::UTraceEntry*, x : Win32cr::Globalization::UTraceExit*, d : Win32cr::Globalization::UTraceData*) : Void
     {% if !flag?(:docs) %}
-    C.utrace_getFunctions(context, e, x, d)
+    Win32cr::LibCBridge.call C.utrace_getFunctions(context, e, x, d), "icuuc.dll"
     {% end %}
   end
 
   def utraceVformat(outBuf : Win32cr::Foundation::PSTR, capacity : Int32, indent : Int32, fmt : Win32cr::Foundation::PSTR, args : Int8*) : Int32
     {% if !flag?(:docs) %}
-    C.utrace_vformat(outBuf, capacity, indent, fmt, args)
+    Win32cr::LibCBridge.call C.utrace_vformat(outBuf, capacity, indent, fmt, args), "icuuc.dll"
     {% end %}
   end
 
   def utraceFormat(outBuf : Win32cr::Foundation::PSTR, capacity : Int32, indent : Int32, fmt : Win32cr::Foundation::PSTR) : Int32
     {% if !flag?(:docs) %}
-    C.utrace_format(outBuf, capacity, indent, fmt)
+    Win32cr::LibCBridge.call C.utrace_format(outBuf, capacity, indent, fmt), "icuuc.dll"
     {% end %}
   end
 
   def utraceFunctionName(fnNumber : Int32) : Win32cr::Foundation::PSTR
     {% if !flag?(:docs) %}
-    C.utrace_functionName(fnNumber)
+    Win32cr::LibCBridge.call C.utrace_functionName(fnNumber), "icuuc.dll"
     {% end %}
   end
 
   def uShapeArabic(source : UInt16*, sourceLength : Int32, dest : UInt16*, destSize : Int32, options : UInt32, pErrorCode : Win32cr::Globalization::UErrorCode*) : Int32
     {% if !flag?(:docs) %}
-    C.u_shapeArabic(source, sourceLength, dest, destSize, options, pErrorCode)
+    Win32cr::LibCBridge.call C.u_shapeArabic(source, sourceLength, dest, destSize, options, pErrorCode), "icuuc.dll"
     {% end %}
   end
 
   def uscriptGetCode(nameOrAbbrOrLocale : Win32cr::Foundation::PSTR, fillIn : Win32cr::Globalization::UScriptCode*, capacity : Int32, err : Win32cr::Globalization::UErrorCode*) : Int32
     {% if !flag?(:docs) %}
-    C.uscript_getCode(nameOrAbbrOrLocale, fillIn, capacity, err)
+    Win32cr::LibCBridge.call C.uscript_getCode(nameOrAbbrOrLocale, fillIn, capacity, err), "icuuc.dll"
     {% end %}
   end
 
   def uscriptGetName(scriptCode : Win32cr::Globalization::UScriptCode) : Win32cr::Foundation::PSTR
     {% if !flag?(:docs) %}
-    C.uscript_getName(scriptCode)
+    Win32cr::LibCBridge.call C.uscript_getName(scriptCode), "icuuc.dll"
     {% end %}
   end
 
   def uscriptGetShortName(scriptCode : Win32cr::Globalization::UScriptCode) : Win32cr::Foundation::PSTR
     {% if !flag?(:docs) %}
-    C.uscript_getShortName(scriptCode)
+    Win32cr::LibCBridge.call C.uscript_getShortName(scriptCode), "icuuc.dll"
     {% end %}
   end
 
   def uscriptGetScript(codepoint : Int32, err : Win32cr::Globalization::UErrorCode*) : Win32cr::Globalization::UScriptCode
     {% if !flag?(:docs) %}
-    C.uscript_getScript(codepoint, err)
+    Win32cr::LibCBridge.call C.uscript_getScript(codepoint, err), "icuuc.dll"
     {% end %}
   end
 
   def uscriptHasScript(c : Int32, sc : Win32cr::Globalization::UScriptCode) : Int8
     {% if !flag?(:docs) %}
-    C.uscript_hasScript(c, sc)
+    Win32cr::LibCBridge.call C.uscript_hasScript(c, sc), "icuuc.dll"
     {% end %}
   end
 
   def uscriptGetScriptExtensions(c : Int32, scripts : Win32cr::Globalization::UScriptCode*, capacity : Int32, errorCode : Win32cr::Globalization::UErrorCode*) : Int32
     {% if !flag?(:docs) %}
-    C.uscript_getScriptExtensions(c, scripts, capacity, errorCode)
+    Win32cr::LibCBridge.call C.uscript_getScriptExtensions(c, scripts, capacity, errorCode), "icuuc.dll"
     {% end %}
   end
 
   def uscriptGetSampleString(script : Win32cr::Globalization::UScriptCode, dest : UInt16*, capacity : Int32, pErrorCode : Win32cr::Globalization::UErrorCode*) : Int32
     {% if !flag?(:docs) %}
-    C.uscript_getSampleString(script, dest, capacity, pErrorCode)
+    Win32cr::LibCBridge.call C.uscript_getSampleString(script, dest, capacity, pErrorCode), "icuuc.dll"
     {% end %}
   end
 
   def uscriptGetUsage(script : Win32cr::Globalization::UScriptCode) : Win32cr::Globalization::UScriptUsage
     {% if !flag?(:docs) %}
-    C.uscript_getUsage(script)
+    Win32cr::LibCBridge.call C.uscript_getUsage(script), "icuuc.dll"
     {% end %}
   end
 
   def uscriptIsRightToLeft(script : Win32cr::Globalization::UScriptCode) : Int8
     {% if !flag?(:docs) %}
-    C.uscript_isRightToLeft(script)
+    Win32cr::LibCBridge.call C.uscript_isRightToLeft(script), "icuuc.dll"
     {% end %}
   end
 
   def uscriptBreaksBetweenLetters(script : Win32cr::Globalization::UScriptCode) : Int8
     {% if !flag?(:docs) %}
-    C.uscript_breaksBetweenLetters(script)
+    Win32cr::LibCBridge.call C.uscript_breaksBetweenLetters(script), "icuuc.dll"
     {% end %}
   end
 
   def uscriptIsCased(script : Win32cr::Globalization::UScriptCode) : Int8
     {% if !flag?(:docs) %}
-    C.uscript_isCased(script)
+    Win32cr::LibCBridge.call C.uscript_isCased(script), "icuuc.dll"
     {% end %}
   end
 
   def uiterCurrent32(iter : Win32cr::Globalization::UCharIterator*) : Int32
     {% if !flag?(:docs) %}
-    C.uiter_current32(iter)
+    Win32cr::LibCBridge.call C.uiter_current32(iter), "icuuc.dll"
     {% end %}
   end
 
   def uiterNext32(iter : Win32cr::Globalization::UCharIterator*) : Int32
     {% if !flag?(:docs) %}
-    C.uiter_next32(iter)
+    Win32cr::LibCBridge.call C.uiter_next32(iter), "icuuc.dll"
     {% end %}
   end
 
   def uiterPrevious32(iter : Win32cr::Globalization::UCharIterator*) : Int32
     {% if !flag?(:docs) %}
-    C.uiter_previous32(iter)
+    Win32cr::LibCBridge.call C.uiter_previous32(iter), "icuuc.dll"
     {% end %}
   end
 
   def uiterGetState(iter : Win32cr::Globalization::UCharIterator*) : UInt32
     {% if !flag?(:docs) %}
-    C.uiter_getState(iter)
+    Win32cr::LibCBridge.call C.uiter_getState(iter), "icuuc.dll"
     {% end %}
   end
 
   def uiterSetState(iter : Win32cr::Globalization::UCharIterator*, state : UInt32, pErrorCode : Win32cr::Globalization::UErrorCode*) : Void
     {% if !flag?(:docs) %}
-    C.uiter_setState(iter, state, pErrorCode)
+    Win32cr::LibCBridge.call C.uiter_setState(iter, state, pErrorCode), "icuuc.dll"
     {% end %}
   end
 
   def uiterSetString(iter : Win32cr::Globalization::UCharIterator*, s : UInt16*, length : Int32) : Void
     {% if !flag?(:docs) %}
-    C.uiter_setString(iter, s, length)
+    Win32cr::LibCBridge.call C.uiter_setString(iter, s, length), "icuuc.dll"
     {% end %}
   end
 
   def uiterSetUTF16BE(iter : Win32cr::Globalization::UCharIterator*, s : Win32cr::Foundation::PSTR, length : Int32) : Void
     {% if !flag?(:docs) %}
-    C.uiter_setUTF16BE(iter, s, length)
+    Win32cr::LibCBridge.call C.uiter_setUTF16BE(iter, s, length), "icuuc.dll"
     {% end %}
   end
 
   def uiterSetUTF8(iter : Win32cr::Globalization::UCharIterator*, s : Win32cr::Foundation::PSTR, length : Int32) : Void
     {% if !flag?(:docs) %}
-    C.uiter_setUTF8(iter, s, length)
+    Win32cr::LibCBridge.call C.uiter_setUTF8(iter, s, length), "icuuc.dll"
     {% end %}
   end
 
   def uenumClose(en : Win32cr::Globalization::UEnumeration*) : Void
     {% if !flag?(:docs) %}
-    C.uenum_close(en)
+    Win32cr::LibCBridge.call C.uenum_close(en), "icuuc.dll"
     {% end %}
   end
 
   def uenumCount(en : Win32cr::Globalization::UEnumeration*, status : Win32cr::Globalization::UErrorCode*) : Int32
     {% if !flag?(:docs) %}
-    C.uenum_count(en, status)
+    Win32cr::LibCBridge.call C.uenum_count(en, status), "icuuc.dll"
     {% end %}
   end
 
   def uenumUnext(en : Win32cr::Globalization::UEnumeration*, resultLength : Int32*, status : Win32cr::Globalization::UErrorCode*) : UInt16*
     {% if !flag?(:docs) %}
-    C.uenum_unext(en, resultLength, status)
+    Win32cr::LibCBridge.call C.uenum_unext(en, resultLength, status), "icuuc.dll"
     {% end %}
   end
 
   def uenumNext(en : Win32cr::Globalization::UEnumeration*, resultLength : Int32*, status : Win32cr::Globalization::UErrorCode*) : Win32cr::Foundation::PSTR
     {% if !flag?(:docs) %}
-    C.uenum_next(en, resultLength, status)
+    Win32cr::LibCBridge.call C.uenum_next(en, resultLength, status), "icuuc.dll"
     {% end %}
   end
 
   def uenumReset(en : Win32cr::Globalization::UEnumeration*, status : Win32cr::Globalization::UErrorCode*) : Void
     {% if !flag?(:docs) %}
-    C.uenum_reset(en, status)
+    Win32cr::LibCBridge.call C.uenum_reset(en, status), "icuuc.dll"
     {% end %}
   end
 
   def uenumOpenUCharStringsEnumeration(strings : UInt16**, count : Int32, ec : Win32cr::Globalization::UErrorCode*) : Win32cr::Globalization::UEnumeration*
     {% if !flag?(:docs) %}
-    C.uenum_openUCharStringsEnumeration(strings, count, ec)
+    Win32cr::LibCBridge.call C.uenum_openUCharStringsEnumeration(strings, count, ec), "icuuc.dll"
     {% end %}
   end
 
   def uenumOpenCharStringsEnumeration(strings : Int8**, count : Int32, ec : Win32cr::Globalization::UErrorCode*) : Win32cr::Globalization::UEnumeration*
     {% if !flag?(:docs) %}
-    C.uenum_openCharStringsEnumeration(strings, count, ec)
+    Win32cr::LibCBridge.call C.uenum_openCharStringsEnumeration(strings, count, ec), "icuuc.dll"
     {% end %}
   end
 
   def ulocGetDefault : Win32cr::Foundation::PSTR
     {% if !flag?(:docs) %}
-    C.uloc_getDefault
+    Win32cr::LibCBridge.call C.uloc_getDefault, "icuuc.dll"
     {% end %}
   end
 
   def ulocSetDefault(localeID : Win32cr::Foundation::PSTR, status : Win32cr::Globalization::UErrorCode*) : Void
     {% if !flag?(:docs) %}
-    C.uloc_setDefault(localeID, status)
+    Win32cr::LibCBridge.call C.uloc_setDefault(localeID, status), "icuuc.dll"
     {% end %}
   end
 
   def ulocGetLanguage(localeID : Win32cr::Foundation::PSTR, language : Win32cr::Foundation::PSTR, languageCapacity : Int32, err : Win32cr::Globalization::UErrorCode*) : Int32
     {% if !flag?(:docs) %}
-    C.uloc_getLanguage(localeID, language, languageCapacity, err)
+    Win32cr::LibCBridge.call C.uloc_getLanguage(localeID, language, languageCapacity, err), "icuuc.dll"
     {% end %}
   end
 
   def ulocGetScript(localeID : Win32cr::Foundation::PSTR, script : Win32cr::Foundation::PSTR, scriptCapacity : Int32, err : Win32cr::Globalization::UErrorCode*) : Int32
     {% if !flag?(:docs) %}
-    C.uloc_getScript(localeID, script, scriptCapacity, err)
+    Win32cr::LibCBridge.call C.uloc_getScript(localeID, script, scriptCapacity, err), "icuuc.dll"
     {% end %}
   end
 
   def ulocGetCountry(localeID : Win32cr::Foundation::PSTR, country : Win32cr::Foundation::PSTR, countryCapacity : Int32, err : Win32cr::Globalization::UErrorCode*) : Int32
     {% if !flag?(:docs) %}
-    C.uloc_getCountry(localeID, country, countryCapacity, err)
+    Win32cr::LibCBridge.call C.uloc_getCountry(localeID, country, countryCapacity, err), "icuuc.dll"
     {% end %}
   end
 
   def ulocGetVariant(localeID : Win32cr::Foundation::PSTR, variant : Win32cr::Foundation::PSTR, variantCapacity : Int32, err : Win32cr::Globalization::UErrorCode*) : Int32
     {% if !flag?(:docs) %}
-    C.uloc_getVariant(localeID, variant, variantCapacity, err)
+    Win32cr::LibCBridge.call C.uloc_getVariant(localeID, variant, variantCapacity, err), "icuuc.dll"
     {% end %}
   end
 
   def ulocGetName(localeID : Win32cr::Foundation::PSTR, name : Win32cr::Foundation::PSTR, nameCapacity : Int32, err : Win32cr::Globalization::UErrorCode*) : Int32
     {% if !flag?(:docs) %}
-    C.uloc_getName(localeID, name, nameCapacity, err)
+    Win32cr::LibCBridge.call C.uloc_getName(localeID, name, nameCapacity, err), "icuuc.dll"
     {% end %}
   end
 
   def ulocCanonicalize(localeID : Win32cr::Foundation::PSTR, name : Win32cr::Foundation::PSTR, nameCapacity : Int32, err : Win32cr::Globalization::UErrorCode*) : Int32
     {% if !flag?(:docs) %}
-    C.uloc_canonicalize(localeID, name, nameCapacity, err)
+    Win32cr::LibCBridge.call C.uloc_canonicalize(localeID, name, nameCapacity, err), "icuuc.dll"
     {% end %}
   end
 
   def ulocGetISO3Language(localeID : Win32cr::Foundation::PSTR) : Win32cr::Foundation::PSTR
     {% if !flag?(:docs) %}
-    C.uloc_getISO3Language(localeID)
+    Win32cr::LibCBridge.call C.uloc_getISO3Language(localeID), "icuuc.dll"
     {% end %}
   end
 
   def ulocGetISO3Country(localeID : Win32cr::Foundation::PSTR) : Win32cr::Foundation::PSTR
     {% if !flag?(:docs) %}
-    C.uloc_getISO3Country(localeID)
+    Win32cr::LibCBridge.call C.uloc_getISO3Country(localeID), "icuuc.dll"
     {% end %}
   end
 
   def ulocGetLCID(localeID : Win32cr::Foundation::PSTR) : UInt32
     {% if !flag?(:docs) %}
-    C.uloc_getLCID(localeID)
+    Win32cr::LibCBridge.call C.uloc_getLCID(localeID), "icuuc.dll"
     {% end %}
   end
 
   def ulocGetDisplayLanguage(locale : Win32cr::Foundation::PSTR, displayLocale : Win32cr::Foundation::PSTR, language : UInt16*, languageCapacity : Int32, status : Win32cr::Globalization::UErrorCode*) : Int32
     {% if !flag?(:docs) %}
-    C.uloc_getDisplayLanguage(locale, displayLocale, language, languageCapacity, status)
+    Win32cr::LibCBridge.call C.uloc_getDisplayLanguage(locale, displayLocale, language, languageCapacity, status), "icuuc.dll"
     {% end %}
   end
 
   def ulocGetDisplayScript(locale : Win32cr::Foundation::PSTR, displayLocale : Win32cr::Foundation::PSTR, script : UInt16*, scriptCapacity : Int32, status : Win32cr::Globalization::UErrorCode*) : Int32
     {% if !flag?(:docs) %}
-    C.uloc_getDisplayScript(locale, displayLocale, script, scriptCapacity, status)
+    Win32cr::LibCBridge.call C.uloc_getDisplayScript(locale, displayLocale, script, scriptCapacity, status), "icuuc.dll"
     {% end %}
   end
 
   def ulocGetDisplayCountry(locale : Win32cr::Foundation::PSTR, displayLocale : Win32cr::Foundation::PSTR, country : UInt16*, countryCapacity : Int32, status : Win32cr::Globalization::UErrorCode*) : Int32
     {% if !flag?(:docs) %}
-    C.uloc_getDisplayCountry(locale, displayLocale, country, countryCapacity, status)
+    Win32cr::LibCBridge.call C.uloc_getDisplayCountry(locale, displayLocale, country, countryCapacity, status), "icuuc.dll"
     {% end %}
   end
 
   def ulocGetDisplayVariant(locale : Win32cr::Foundation::PSTR, displayLocale : Win32cr::Foundation::PSTR, variant : UInt16*, variantCapacity : Int32, status : Win32cr::Globalization::UErrorCode*) : Int32
     {% if !flag?(:docs) %}
-    C.uloc_getDisplayVariant(locale, displayLocale, variant, variantCapacity, status)
+    Win32cr::LibCBridge.call C.uloc_getDisplayVariant(locale, displayLocale, variant, variantCapacity, status), "icuuc.dll"
     {% end %}
   end
 
   def ulocGetDisplayKeyword(keyword : Win32cr::Foundation::PSTR, displayLocale : Win32cr::Foundation::PSTR, dest : UInt16*, destCapacity : Int32, status : Win32cr::Globalization::UErrorCode*) : Int32
     {% if !flag?(:docs) %}
-    C.uloc_getDisplayKeyword(keyword, displayLocale, dest, destCapacity, status)
+    Win32cr::LibCBridge.call C.uloc_getDisplayKeyword(keyword, displayLocale, dest, destCapacity, status), "icuuc.dll"
     {% end %}
   end
 
   def ulocGetDisplayKeywordValue(locale : Win32cr::Foundation::PSTR, keyword : Win32cr::Foundation::PSTR, displayLocale : Win32cr::Foundation::PSTR, dest : UInt16*, destCapacity : Int32, status : Win32cr::Globalization::UErrorCode*) : Int32
     {% if !flag?(:docs) %}
-    C.uloc_getDisplayKeywordValue(locale, keyword, displayLocale, dest, destCapacity, status)
+    Win32cr::LibCBridge.call C.uloc_getDisplayKeywordValue(locale, keyword, displayLocale, dest, destCapacity, status), "icuuc.dll"
     {% end %}
   end
 
   def ulocGetDisplayName(localeID : Win32cr::Foundation::PSTR, inLocaleID : Win32cr::Foundation::PSTR, result : UInt16*, maxResultSize : Int32, err : Win32cr::Globalization::UErrorCode*) : Int32
     {% if !flag?(:docs) %}
-    C.uloc_getDisplayName(localeID, inLocaleID, result, maxResultSize, err)
+    Win32cr::LibCBridge.call C.uloc_getDisplayName(localeID, inLocaleID, result, maxResultSize, err), "icuuc.dll"
     {% end %}
   end
 
   def ulocGetAvailable(n : Int32) : Win32cr::Foundation::PSTR
     {% if !flag?(:docs) %}
-    C.uloc_getAvailable(n)
+    Win32cr::LibCBridge.call C.uloc_getAvailable(n), "icuuc.dll"
     {% end %}
   end
 
   def ulocCountAvailable : Int32
     {% if !flag?(:docs) %}
-    C.uloc_countAvailable
+    Win32cr::LibCBridge.call C.uloc_countAvailable, "icuuc.dll"
     {% end %}
   end
 
   def ulocOpenAvailableByType(type__ : Win32cr::Globalization::ULocAvailableType, status : Win32cr::Globalization::UErrorCode*) : Win32cr::Globalization::UEnumeration*
     {% if !flag?(:docs) %}
-    C.uloc_openAvailableByType(type__, status)
+    Win32cr::LibCBridge.call C.uloc_openAvailableByType(type__, status), "icu.dll"
     {% end %}
   end
 
   def ulocGetISOLanguages : Int8**
     {% if !flag?(:docs) %}
-    C.uloc_getISOLanguages
+    Win32cr::LibCBridge.call C.uloc_getISOLanguages, "icuuc.dll"
     {% end %}
   end
 
   def ulocGetISOCountries : Int8**
     {% if !flag?(:docs) %}
-    C.uloc_getISOCountries
+    Win32cr::LibCBridge.call C.uloc_getISOCountries, "icuuc.dll"
     {% end %}
   end
 
   def ulocGetParent(localeID : Win32cr::Foundation::PSTR, parent : Win32cr::Foundation::PSTR, parentCapacity : Int32, err : Win32cr::Globalization::UErrorCode*) : Int32
     {% if !flag?(:docs) %}
-    C.uloc_getParent(localeID, parent, parentCapacity, err)
+    Win32cr::LibCBridge.call C.uloc_getParent(localeID, parent, parentCapacity, err), "icuuc.dll"
     {% end %}
   end
 
   def ulocGetBaseName(localeID : Win32cr::Foundation::PSTR, name : Win32cr::Foundation::PSTR, nameCapacity : Int32, err : Win32cr::Globalization::UErrorCode*) : Int32
     {% if !flag?(:docs) %}
-    C.uloc_getBaseName(localeID, name, nameCapacity, err)
+    Win32cr::LibCBridge.call C.uloc_getBaseName(localeID, name, nameCapacity, err), "icuuc.dll"
     {% end %}
   end
 
   def ulocOpenKeywords(localeID : Win32cr::Foundation::PSTR, status : Win32cr::Globalization::UErrorCode*) : Win32cr::Globalization::UEnumeration*
     {% if !flag?(:docs) %}
-    C.uloc_openKeywords(localeID, status)
+    Win32cr::LibCBridge.call C.uloc_openKeywords(localeID, status), "icuuc.dll"
     {% end %}
   end
 
   def ulocGetKeywordValue(localeID : Win32cr::Foundation::PSTR, keywordName : Win32cr::Foundation::PSTR, buffer : Win32cr::Foundation::PSTR, bufferCapacity : Int32, status : Win32cr::Globalization::UErrorCode*) : Int32
     {% if !flag?(:docs) %}
-    C.uloc_getKeywordValue(localeID, keywordName, buffer, bufferCapacity, status)
+    Win32cr::LibCBridge.call C.uloc_getKeywordValue(localeID, keywordName, buffer, bufferCapacity, status), "icuuc.dll"
     {% end %}
   end
 
   def ulocSetKeywordValue(keywordName : Win32cr::Foundation::PSTR, keywordValue : Win32cr::Foundation::PSTR, buffer : Win32cr::Foundation::PSTR, bufferCapacity : Int32, status : Win32cr::Globalization::UErrorCode*) : Int32
     {% if !flag?(:docs) %}
-    C.uloc_setKeywordValue(keywordName, keywordValue, buffer, bufferCapacity, status)
+    Win32cr::LibCBridge.call C.uloc_setKeywordValue(keywordName, keywordValue, buffer, bufferCapacity, status), "icuuc.dll"
     {% end %}
   end
 
   def ulocIsRightToLeft(locale : Win32cr::Foundation::PSTR) : Int8
     {% if !flag?(:docs) %}
-    C.uloc_isRightToLeft(locale)
+    Win32cr::LibCBridge.call C.uloc_isRightToLeft(locale), "icuuc.dll"
     {% end %}
   end
 
   def ulocGetCharacterOrientation(localeId : Win32cr::Foundation::PSTR, status : Win32cr::Globalization::UErrorCode*) : Win32cr::Globalization::ULayoutType
     {% if !flag?(:docs) %}
-    C.uloc_getCharacterOrientation(localeId, status)
+    Win32cr::LibCBridge.call C.uloc_getCharacterOrientation(localeId, status), "icuuc.dll"
     {% end %}
   end
 
   def ulocGetLineOrientation(localeId : Win32cr::Foundation::PSTR, status : Win32cr::Globalization::UErrorCode*) : Win32cr::Globalization::ULayoutType
     {% if !flag?(:docs) %}
-    C.uloc_getLineOrientation(localeId, status)
+    Win32cr::LibCBridge.call C.uloc_getLineOrientation(localeId, status), "icuuc.dll"
     {% end %}
   end
 
   def ulocAcceptLanguageFromHTTP(result : Win32cr::Foundation::PSTR, resultAvailable : Int32, outResult : Win32cr::Globalization::UAcceptResult*, httpAcceptLanguage : Win32cr::Foundation::PSTR, availableLocales : Win32cr::Globalization::UEnumeration*, status : Win32cr::Globalization::UErrorCode*) : Int32
     {% if !flag?(:docs) %}
-    C.uloc_acceptLanguageFromHTTP(result, resultAvailable, outResult, httpAcceptLanguage, availableLocales, status)
+    Win32cr::LibCBridge.call C.uloc_acceptLanguageFromHTTP(result, resultAvailable, outResult, httpAcceptLanguage, availableLocales, status), "icuuc.dll"
     {% end %}
   end
 
   def ulocAcceptLanguage(result : Win32cr::Foundation::PSTR, resultAvailable : Int32, outResult : Win32cr::Globalization::UAcceptResult*, acceptList : Int8**, acceptListCount : Int32, availableLocales : Win32cr::Globalization::UEnumeration*, status : Win32cr::Globalization::UErrorCode*) : Int32
     {% if !flag?(:docs) %}
-    C.uloc_acceptLanguage(result, resultAvailable, outResult, acceptList, acceptListCount, availableLocales, status)
+    Win32cr::LibCBridge.call C.uloc_acceptLanguage(result, resultAvailable, outResult, acceptList, acceptListCount, availableLocales, status), "icuuc.dll"
     {% end %}
   end
 
   def ulocGetLocaleForLCID(hostID : UInt32, locale : Win32cr::Foundation::PSTR, localeCapacity : Int32, status : Win32cr::Globalization::UErrorCode*) : Int32
     {% if !flag?(:docs) %}
-    C.uloc_getLocaleForLCID(hostID, locale, localeCapacity, status)
+    Win32cr::LibCBridge.call C.uloc_getLocaleForLCID(hostID, locale, localeCapacity, status), "icuuc.dll"
     {% end %}
   end
 
   def ulocAddLikelySubtags(localeID : Win32cr::Foundation::PSTR, maximizedLocaleID : Win32cr::Foundation::PSTR, maximizedLocaleIDCapacity : Int32, err : Win32cr::Globalization::UErrorCode*) : Int32
     {% if !flag?(:docs) %}
-    C.uloc_addLikelySubtags(localeID, maximizedLocaleID, maximizedLocaleIDCapacity, err)
+    Win32cr::LibCBridge.call C.uloc_addLikelySubtags(localeID, maximizedLocaleID, maximizedLocaleIDCapacity, err), "icuuc.dll"
     {% end %}
   end
 
   def ulocMinimizeSubtags(localeID : Win32cr::Foundation::PSTR, minimizedLocaleID : Win32cr::Foundation::PSTR, minimizedLocaleIDCapacity : Int32, err : Win32cr::Globalization::UErrorCode*) : Int32
     {% if !flag?(:docs) %}
-    C.uloc_minimizeSubtags(localeID, minimizedLocaleID, minimizedLocaleIDCapacity, err)
+    Win32cr::LibCBridge.call C.uloc_minimizeSubtags(localeID, minimizedLocaleID, minimizedLocaleIDCapacity, err), "icuuc.dll"
     {% end %}
   end
 
   def ulocForLanguageTag(langtag : Win32cr::Foundation::PSTR, localeID : Win32cr::Foundation::PSTR, localeIDCapacity : Int32, parsedLength : Int32*, err : Win32cr::Globalization::UErrorCode*) : Int32
     {% if !flag?(:docs) %}
-    C.uloc_forLanguageTag(langtag, localeID, localeIDCapacity, parsedLength, err)
+    Win32cr::LibCBridge.call C.uloc_forLanguageTag(langtag, localeID, localeIDCapacity, parsedLength, err), "icuuc.dll"
     {% end %}
   end
 
   def ulocToLanguageTag(localeID : Win32cr::Foundation::PSTR, langtag : Win32cr::Foundation::PSTR, langtagCapacity : Int32, strict : Int8, err : Win32cr::Globalization::UErrorCode*) : Int32
     {% if !flag?(:docs) %}
-    C.uloc_toLanguageTag(localeID, langtag, langtagCapacity, strict, err)
+    Win32cr::LibCBridge.call C.uloc_toLanguageTag(localeID, langtag, langtagCapacity, strict, err), "icuuc.dll"
     {% end %}
   end
 
   def ulocToUnicodeLocaleKey(keyword : Win32cr::Foundation::PSTR) : Win32cr::Foundation::PSTR
     {% if !flag?(:docs) %}
-    C.uloc_toUnicodeLocaleKey(keyword)
+    Win32cr::LibCBridge.call C.uloc_toUnicodeLocaleKey(keyword), "icuuc.dll"
     {% end %}
   end
 
   def ulocToUnicodeLocaleType(keyword : Win32cr::Foundation::PSTR, value : Win32cr::Foundation::PSTR) : Win32cr::Foundation::PSTR
     {% if !flag?(:docs) %}
-    C.uloc_toUnicodeLocaleType(keyword, value)
+    Win32cr::LibCBridge.call C.uloc_toUnicodeLocaleType(keyword, value), "icuuc.dll"
     {% end %}
   end
 
   def ulocToLegacyKey(keyword : Win32cr::Foundation::PSTR) : Win32cr::Foundation::PSTR
     {% if !flag?(:docs) %}
-    C.uloc_toLegacyKey(keyword)
+    Win32cr::LibCBridge.call C.uloc_toLegacyKey(keyword), "icuuc.dll"
     {% end %}
   end
 
   def ulocToLegacyType(keyword : Win32cr::Foundation::PSTR, value : Win32cr::Foundation::PSTR) : Win32cr::Foundation::PSTR
     {% if !flag?(:docs) %}
-    C.uloc_toLegacyType(keyword, value)
+    Win32cr::LibCBridge.call C.uloc_toLegacyType(keyword, value), "icuuc.dll"
     {% end %}
   end
 
   def uresOpen(packageName : Win32cr::Foundation::PSTR, locale : Win32cr::Foundation::PSTR, status : Win32cr::Globalization::UErrorCode*) : Win32cr::Globalization::UResourceBundle*
     {% if !flag?(:docs) %}
-    C.ures_open(packageName, locale, status)
+    Win32cr::LibCBridge.call C.ures_open(packageName, locale, status), "icuuc.dll"
     {% end %}
   end
 
   def uresOpenDirect(packageName : Win32cr::Foundation::PSTR, locale : Win32cr::Foundation::PSTR, status : Win32cr::Globalization::UErrorCode*) : Win32cr::Globalization::UResourceBundle*
     {% if !flag?(:docs) %}
-    C.ures_openDirect(packageName, locale, status)
+    Win32cr::LibCBridge.call C.ures_openDirect(packageName, locale, status), "icuuc.dll"
     {% end %}
   end
 
   def uresOpenU(packageName : UInt16*, locale : Win32cr::Foundation::PSTR, status : Win32cr::Globalization::UErrorCode*) : Win32cr::Globalization::UResourceBundle*
     {% if !flag?(:docs) %}
-    C.ures_openU(packageName, locale, status)
+    Win32cr::LibCBridge.call C.ures_openU(packageName, locale, status), "icuuc.dll"
     {% end %}
   end
 
   def uresClose(resourceBundle : Win32cr::Globalization::UResourceBundle*) : Void
     {% if !flag?(:docs) %}
-    C.ures_close(resourceBundle)
+    Win32cr::LibCBridge.call C.ures_close(resourceBundle), "icuuc.dll"
     {% end %}
   end
 
   def uresGetVersion(resB : Win32cr::Globalization::UResourceBundle*, versionInfo : UInt8*) : Void
     {% if !flag?(:docs) %}
-    C.ures_getVersion(resB, versionInfo)
+    Win32cr::LibCBridge.call C.ures_getVersion(resB, versionInfo), "icuuc.dll"
     {% end %}
   end
 
   def uresGetLocaleByType(resourceBundle : Win32cr::Globalization::UResourceBundle*, type__ : Win32cr::Globalization::ULocDataLocaleType, status : Win32cr::Globalization::UErrorCode*) : Win32cr::Foundation::PSTR
     {% if !flag?(:docs) %}
-    C.ures_getLocaleByType(resourceBundle, type__, status)
+    Win32cr::LibCBridge.call C.ures_getLocaleByType(resourceBundle, type__, status), "icuuc.dll"
     {% end %}
   end
 
   def uresGetString(resourceBundle : Win32cr::Globalization::UResourceBundle*, len : Int32*, status : Win32cr::Globalization::UErrorCode*) : UInt16*
     {% if !flag?(:docs) %}
-    C.ures_getString(resourceBundle, len, status)
+    Win32cr::LibCBridge.call C.ures_getString(resourceBundle, len, status), "icuuc.dll"
     {% end %}
   end
 
   def uresGetUTF8String(resB : Win32cr::Globalization::UResourceBundle*, dest : Win32cr::Foundation::PSTR, length : Int32*, forceCopy : Int8, status : Win32cr::Globalization::UErrorCode*) : Win32cr::Foundation::PSTR
     {% if !flag?(:docs) %}
-    C.ures_getUTF8String(resB, dest, length, forceCopy, status)
+    Win32cr::LibCBridge.call C.ures_getUTF8String(resB, dest, length, forceCopy, status), "icuuc.dll"
     {% end %}
   end
 
   def uresGetBinary(resourceBundle : Win32cr::Globalization::UResourceBundle*, len : Int32*, status : Win32cr::Globalization::UErrorCode*) : UInt8*
     {% if !flag?(:docs) %}
-    C.ures_getBinary(resourceBundle, len, status)
+    Win32cr::LibCBridge.call C.ures_getBinary(resourceBundle, len, status), "icuuc.dll"
     {% end %}
   end
 
   def uresGetIntVector(resourceBundle : Win32cr::Globalization::UResourceBundle*, len : Int32*, status : Win32cr::Globalization::UErrorCode*) : Int32*
     {% if !flag?(:docs) %}
-    C.ures_getIntVector(resourceBundle, len, status)
+    Win32cr::LibCBridge.call C.ures_getIntVector(resourceBundle, len, status), "icuuc.dll"
     {% end %}
   end
 
   def uresGetUInt(resourceBundle : Win32cr::Globalization::UResourceBundle*, status : Win32cr::Globalization::UErrorCode*) : UInt32
     {% if !flag?(:docs) %}
-    C.ures_getUInt(resourceBundle, status)
+    Win32cr::LibCBridge.call C.ures_getUInt(resourceBundle, status), "icuuc.dll"
     {% end %}
   end
 
   def uresGetInt(resourceBundle : Win32cr::Globalization::UResourceBundle*, status : Win32cr::Globalization::UErrorCode*) : Int32
     {% if !flag?(:docs) %}
-    C.ures_getInt(resourceBundle, status)
+    Win32cr::LibCBridge.call C.ures_getInt(resourceBundle, status), "icuuc.dll"
     {% end %}
   end
 
   def uresGetSize(resourceBundle : Win32cr::Globalization::UResourceBundle*) : Int32
     {% if !flag?(:docs) %}
-    C.ures_getSize(resourceBundle)
+    Win32cr::LibCBridge.call C.ures_getSize(resourceBundle), "icuuc.dll"
     {% end %}
   end
 
   def uresGetType(resourceBundle : Win32cr::Globalization::UResourceBundle*) : Win32cr::Globalization::UResType
     {% if !flag?(:docs) %}
-    C.ures_getType(resourceBundle)
+    Win32cr::LibCBridge.call C.ures_getType(resourceBundle), "icuuc.dll"
     {% end %}
   end
 
   def uresGetKey(resourceBundle : Win32cr::Globalization::UResourceBundle*) : Win32cr::Foundation::PSTR
     {% if !flag?(:docs) %}
-    C.ures_getKey(resourceBundle)
+    Win32cr::LibCBridge.call C.ures_getKey(resourceBundle), "icuuc.dll"
     {% end %}
   end
 
   def uresResetIterator(resourceBundle : Win32cr::Globalization::UResourceBundle*) : Void
     {% if !flag?(:docs) %}
-    C.ures_resetIterator(resourceBundle)
+    Win32cr::LibCBridge.call C.ures_resetIterator(resourceBundle), "icuuc.dll"
     {% end %}
   end
 
   def uresHasNext(resourceBundle : Win32cr::Globalization::UResourceBundle*) : Int8
     {% if !flag?(:docs) %}
-    C.ures_hasNext(resourceBundle)
+    Win32cr::LibCBridge.call C.ures_hasNext(resourceBundle), "icuuc.dll"
     {% end %}
   end
 
   def uresGetNextResource(resourceBundle : Win32cr::Globalization::UResourceBundle*, fillIn : Win32cr::Globalization::UResourceBundle*, status : Win32cr::Globalization::UErrorCode*) : Win32cr::Globalization::UResourceBundle*
     {% if !flag?(:docs) %}
-    C.ures_getNextResource(resourceBundle, fillIn, status)
+    Win32cr::LibCBridge.call C.ures_getNextResource(resourceBundle, fillIn, status), "icuuc.dll"
     {% end %}
   end
 
   def uresGetNextString(resourceBundle : Win32cr::Globalization::UResourceBundle*, len : Int32*, key : Int8**, status : Win32cr::Globalization::UErrorCode*) : UInt16*
     {% if !flag?(:docs) %}
-    C.ures_getNextString(resourceBundle, len, key, status)
+    Win32cr::LibCBridge.call C.ures_getNextString(resourceBundle, len, key, status), "icuuc.dll"
     {% end %}
   end
 
   def uresGetByIndex(resourceBundle : Win32cr::Globalization::UResourceBundle*, indexR : Int32, fillIn : Win32cr::Globalization::UResourceBundle*, status : Win32cr::Globalization::UErrorCode*) : Win32cr::Globalization::UResourceBundle*
     {% if !flag?(:docs) %}
-    C.ures_getByIndex(resourceBundle, indexR, fillIn, status)
+    Win32cr::LibCBridge.call C.ures_getByIndex(resourceBundle, indexR, fillIn, status), "icuuc.dll"
     {% end %}
   end
 
   def uresGetStringByIndex(resourceBundle : Win32cr::Globalization::UResourceBundle*, indexS : Int32, len : Int32*, status : Win32cr::Globalization::UErrorCode*) : UInt16*
     {% if !flag?(:docs) %}
-    C.ures_getStringByIndex(resourceBundle, indexS, len, status)
+    Win32cr::LibCBridge.call C.ures_getStringByIndex(resourceBundle, indexS, len, status), "icuuc.dll"
     {% end %}
   end
 
   def uresGetUTF8StringByIndex(resB : Win32cr::Globalization::UResourceBundle*, stringIndex : Int32, dest : Win32cr::Foundation::PSTR, pLength : Int32*, forceCopy : Int8, status : Win32cr::Globalization::UErrorCode*) : Win32cr::Foundation::PSTR
     {% if !flag?(:docs) %}
-    C.ures_getUTF8StringByIndex(resB, stringIndex, dest, pLength, forceCopy, status)
+    Win32cr::LibCBridge.call C.ures_getUTF8StringByIndex(resB, stringIndex, dest, pLength, forceCopy, status), "icuuc.dll"
     {% end %}
   end
 
   def uresGetByKey(resourceBundle : Win32cr::Globalization::UResourceBundle*, key : Win32cr::Foundation::PSTR, fillIn : Win32cr::Globalization::UResourceBundle*, status : Win32cr::Globalization::UErrorCode*) : Win32cr::Globalization::UResourceBundle*
     {% if !flag?(:docs) %}
-    C.ures_getByKey(resourceBundle, key, fillIn, status)
+    Win32cr::LibCBridge.call C.ures_getByKey(resourceBundle, key, fillIn, status), "icuuc.dll"
     {% end %}
   end
 
   def uresGetStringByKey(resB : Win32cr::Globalization::UResourceBundle*, key : Win32cr::Foundation::PSTR, len : Int32*, status : Win32cr::Globalization::UErrorCode*) : UInt16*
     {% if !flag?(:docs) %}
-    C.ures_getStringByKey(resB, key, len, status)
+    Win32cr::LibCBridge.call C.ures_getStringByKey(resB, key, len, status), "icuuc.dll"
     {% end %}
   end
 
   def uresGetUTF8StringByKey(resB : Win32cr::Globalization::UResourceBundle*, key : Win32cr::Foundation::PSTR, dest : Win32cr::Foundation::PSTR, pLength : Int32*, forceCopy : Int8, status : Win32cr::Globalization::UErrorCode*) : Win32cr::Foundation::PSTR
     {% if !flag?(:docs) %}
-    C.ures_getUTF8StringByKey(resB, key, dest, pLength, forceCopy, status)
+    Win32cr::LibCBridge.call C.ures_getUTF8StringByKey(resB, key, dest, pLength, forceCopy, status), "icuuc.dll"
     {% end %}
   end
 
   def uresOpenAvailableLocales(packageName : Win32cr::Foundation::PSTR, status : Win32cr::Globalization::UErrorCode*) : Win32cr::Globalization::UEnumeration*
     {% if !flag?(:docs) %}
-    C.ures_openAvailableLocales(packageName, status)
+    Win32cr::LibCBridge.call C.ures_openAvailableLocales(packageName, status), "icuuc.dll"
     {% end %}
   end
 
   def uldnOpen(locale : Win32cr::Foundation::PSTR, dialectHandling : Win32cr::Globalization::UDialectHandling, pErrorCode : Win32cr::Globalization::UErrorCode*) : Win32cr::Globalization::ULocaleDisplayNames*
     {% if !flag?(:docs) %}
-    C.uldn_open(locale, dialectHandling, pErrorCode)
+    Win32cr::LibCBridge.call C.uldn_open(locale, dialectHandling, pErrorCode), "icuuc.dll"
     {% end %}
   end
 
   def uldnClose(ldn : Win32cr::Globalization::ULocaleDisplayNames*) : Void
     {% if !flag?(:docs) %}
-    C.uldn_close(ldn)
+    Win32cr::LibCBridge.call C.uldn_close(ldn), "icuuc.dll"
     {% end %}
   end
 
   def uldnGetLocale(ldn : Win32cr::Globalization::ULocaleDisplayNames*) : Win32cr::Foundation::PSTR
     {% if !flag?(:docs) %}
-    C.uldn_getLocale(ldn)
+    Win32cr::LibCBridge.call C.uldn_getLocale(ldn), "icuuc.dll"
     {% end %}
   end
 
   def uldnGetDialectHandling(ldn : Win32cr::Globalization::ULocaleDisplayNames*) : Win32cr::Globalization::UDialectHandling
     {% if !flag?(:docs) %}
-    C.uldn_getDialectHandling(ldn)
+    Win32cr::LibCBridge.call C.uldn_getDialectHandling(ldn), "icuuc.dll"
     {% end %}
   end
 
   def uldnLocaleDisplayName(ldn : Win32cr::Globalization::ULocaleDisplayNames*, locale : Win32cr::Foundation::PSTR, result : UInt16*, maxResultSize : Int32, pErrorCode : Win32cr::Globalization::UErrorCode*) : Int32
     {% if !flag?(:docs) %}
-    C.uldn_localeDisplayName(ldn, locale, result, maxResultSize, pErrorCode)
+    Win32cr::LibCBridge.call C.uldn_localeDisplayName(ldn, locale, result, maxResultSize, pErrorCode), "icuuc.dll"
     {% end %}
   end
 
   def uldnLanguageDisplayName(ldn : Win32cr::Globalization::ULocaleDisplayNames*, lang : Win32cr::Foundation::PSTR, result : UInt16*, maxResultSize : Int32, pErrorCode : Win32cr::Globalization::UErrorCode*) : Int32
     {% if !flag?(:docs) %}
-    C.uldn_languageDisplayName(ldn, lang, result, maxResultSize, pErrorCode)
+    Win32cr::LibCBridge.call C.uldn_languageDisplayName(ldn, lang, result, maxResultSize, pErrorCode), "icuuc.dll"
     {% end %}
   end
 
   def uldnScriptDisplayName(ldn : Win32cr::Globalization::ULocaleDisplayNames*, script : Win32cr::Foundation::PSTR, result : UInt16*, maxResultSize : Int32, pErrorCode : Win32cr::Globalization::UErrorCode*) : Int32
     {% if !flag?(:docs) %}
-    C.uldn_scriptDisplayName(ldn, script, result, maxResultSize, pErrorCode)
+    Win32cr::LibCBridge.call C.uldn_scriptDisplayName(ldn, script, result, maxResultSize, pErrorCode), "icuuc.dll"
     {% end %}
   end
 
   def uldnScriptCodeDisplayName(ldn : Win32cr::Globalization::ULocaleDisplayNames*, scriptCode : Win32cr::Globalization::UScriptCode, result : UInt16*, maxResultSize : Int32, pErrorCode : Win32cr::Globalization::UErrorCode*) : Int32
     {% if !flag?(:docs) %}
-    C.uldn_scriptCodeDisplayName(ldn, scriptCode, result, maxResultSize, pErrorCode)
+    Win32cr::LibCBridge.call C.uldn_scriptCodeDisplayName(ldn, scriptCode, result, maxResultSize, pErrorCode), "icuuc.dll"
     {% end %}
   end
 
   def uldnRegionDisplayName(ldn : Win32cr::Globalization::ULocaleDisplayNames*, region : Win32cr::Foundation::PSTR, result : UInt16*, maxResultSize : Int32, pErrorCode : Win32cr::Globalization::UErrorCode*) : Int32
     {% if !flag?(:docs) %}
-    C.uldn_regionDisplayName(ldn, region, result, maxResultSize, pErrorCode)
+    Win32cr::LibCBridge.call C.uldn_regionDisplayName(ldn, region, result, maxResultSize, pErrorCode), "icuuc.dll"
     {% end %}
   end
 
   def uldnVariantDisplayName(ldn : Win32cr::Globalization::ULocaleDisplayNames*, variant : Win32cr::Foundation::PSTR, result : UInt16*, maxResultSize : Int32, pErrorCode : Win32cr::Globalization::UErrorCode*) : Int32
     {% if !flag?(:docs) %}
-    C.uldn_variantDisplayName(ldn, variant, result, maxResultSize, pErrorCode)
+    Win32cr::LibCBridge.call C.uldn_variantDisplayName(ldn, variant, result, maxResultSize, pErrorCode), "icuuc.dll"
     {% end %}
   end
 
   def uldnKeyDisplayName(ldn : Win32cr::Globalization::ULocaleDisplayNames*, key : Win32cr::Foundation::PSTR, result : UInt16*, maxResultSize : Int32, pErrorCode : Win32cr::Globalization::UErrorCode*) : Int32
     {% if !flag?(:docs) %}
-    C.uldn_keyDisplayName(ldn, key, result, maxResultSize, pErrorCode)
+    Win32cr::LibCBridge.call C.uldn_keyDisplayName(ldn, key, result, maxResultSize, pErrorCode), "icuuc.dll"
     {% end %}
   end
 
   def uldnKeyValueDisplayName(ldn : Win32cr::Globalization::ULocaleDisplayNames*, key : Win32cr::Foundation::PSTR, value : Win32cr::Foundation::PSTR, result : UInt16*, maxResultSize : Int32, pErrorCode : Win32cr::Globalization::UErrorCode*) : Int32
     {% if !flag?(:docs) %}
-    C.uldn_keyValueDisplayName(ldn, key, value, result, maxResultSize, pErrorCode)
+    Win32cr::LibCBridge.call C.uldn_keyValueDisplayName(ldn, key, value, result, maxResultSize, pErrorCode), "icuuc.dll"
     {% end %}
   end
 
   def uldnOpenForContext(locale : Win32cr::Foundation::PSTR, contexts : Win32cr::Globalization::UDisplayContext*, length : Int32, pErrorCode : Win32cr::Globalization::UErrorCode*) : Win32cr::Globalization::ULocaleDisplayNames*
     {% if !flag?(:docs) %}
-    C.uldn_openForContext(locale, contexts, length, pErrorCode)
+    Win32cr::LibCBridge.call C.uldn_openForContext(locale, contexts, length, pErrorCode), "icuuc.dll"
     {% end %}
   end
 
   def uldnGetContext(ldn : Win32cr::Globalization::ULocaleDisplayNames*, type__ : Win32cr::Globalization::UDisplayContextType, pErrorCode : Win32cr::Globalization::UErrorCode*) : Win32cr::Globalization::UDisplayContext
     {% if !flag?(:docs) %}
-    C.uldn_getContext(ldn, type__, pErrorCode)
+    Win32cr::LibCBridge.call C.uldn_getContext(ldn, type__, pErrorCode), "icuuc.dll"
     {% end %}
   end
 
   def ucurrForLocale(locale : Win32cr::Foundation::PSTR, buff : UInt16*, buffCapacity : Int32, ec : Win32cr::Globalization::UErrorCode*) : Int32
     {% if !flag?(:docs) %}
-    C.ucurr_forLocale(locale, buff, buffCapacity, ec)
+    Win32cr::LibCBridge.call C.ucurr_forLocale(locale, buff, buffCapacity, ec), "icuuc.dll"
     {% end %}
   end
 
   def ucurrRegister(isoCode : UInt16*, locale : Win32cr::Foundation::PSTR, status : Win32cr::Globalization::UErrorCode*) : Void*
     {% if !flag?(:docs) %}
-    C.ucurr_register(isoCode, locale, status)
+    Win32cr::LibCBridge.call C.ucurr_register(isoCode, locale, status), "icuuc.dll"
     {% end %}
   end
 
   def ucurrUnregister(key : Void*, status : Win32cr::Globalization::UErrorCode*) : Int8
     {% if !flag?(:docs) %}
-    C.ucurr_unregister(key, status)
+    Win32cr::LibCBridge.call C.ucurr_unregister(key, status), "icuuc.dll"
     {% end %}
   end
 
   def ucurrGetName(currency : UInt16*, locale : Win32cr::Foundation::PSTR, nameStyle : Win32cr::Globalization::UCurrNameStyle, isChoiceFormat : Int8*, len : Int32*, ec : Win32cr::Globalization::UErrorCode*) : UInt16*
     {% if !flag?(:docs) %}
-    C.ucurr_getName(currency, locale, nameStyle, isChoiceFormat, len, ec)
+    Win32cr::LibCBridge.call C.ucurr_getName(currency, locale, nameStyle, isChoiceFormat, len, ec), "icuuc.dll"
     {% end %}
   end
 
   def ucurrGetPluralName(currency : UInt16*, locale : Win32cr::Foundation::PSTR, isChoiceFormat : Int8*, pluralCount : Win32cr::Foundation::PSTR, len : Int32*, ec : Win32cr::Globalization::UErrorCode*) : UInt16*
     {% if !flag?(:docs) %}
-    C.ucurr_getPluralName(currency, locale, isChoiceFormat, pluralCount, len, ec)
+    Win32cr::LibCBridge.call C.ucurr_getPluralName(currency, locale, isChoiceFormat, pluralCount, len, ec), "icuuc.dll"
     {% end %}
   end
 
   def ucurrGetDefaultFractionDigits(currency : UInt16*, ec : Win32cr::Globalization::UErrorCode*) : Int32
     {% if !flag?(:docs) %}
-    C.ucurr_getDefaultFractionDigits(currency, ec)
+    Win32cr::LibCBridge.call C.ucurr_getDefaultFractionDigits(currency, ec), "icuuc.dll"
     {% end %}
   end
 
   def ucurrGetDefaultFractionDigitsForUsage(currency : UInt16*, usage : Win32cr::Globalization::UCurrencyUsage, ec : Win32cr::Globalization::UErrorCode*) : Int32
     {% if !flag?(:docs) %}
-    C.ucurr_getDefaultFractionDigitsForUsage(currency, usage, ec)
+    Win32cr::LibCBridge.call C.ucurr_getDefaultFractionDigitsForUsage(currency, usage, ec), "icuuc.dll"
     {% end %}
   end
 
   def ucurrGetRoundingIncrement(currency : UInt16*, ec : Win32cr::Globalization::UErrorCode*) : Float64
     {% if !flag?(:docs) %}
-    C.ucurr_getRoundingIncrement(currency, ec)
+    Win32cr::LibCBridge.call C.ucurr_getRoundingIncrement(currency, ec), "icuuc.dll"
     {% end %}
   end
 
   def ucurrGetRoundingIncrementForUsage(currency : UInt16*, usage : Win32cr::Globalization::UCurrencyUsage, ec : Win32cr::Globalization::UErrorCode*) : Float64
     {% if !flag?(:docs) %}
-    C.ucurr_getRoundingIncrementForUsage(currency, usage, ec)
+    Win32cr::LibCBridge.call C.ucurr_getRoundingIncrementForUsage(currency, usage, ec), "icuuc.dll"
     {% end %}
   end
 
   def ucurrOpenISOCurrencies(currType : UInt32, pErrorCode : Win32cr::Globalization::UErrorCode*) : Win32cr::Globalization::UEnumeration*
     {% if !flag?(:docs) %}
-    C.ucurr_openISOCurrencies(currType, pErrorCode)
+    Win32cr::LibCBridge.call C.ucurr_openISOCurrencies(currType, pErrorCode), "icuuc.dll"
     {% end %}
   end
 
   def ucurrIsAvailable(isoCode : UInt16*, from : Float64, to : Float64, errorCode : Win32cr::Globalization::UErrorCode*) : Int8
     {% if !flag?(:docs) %}
-    C.ucurr_isAvailable(isoCode, from, to, errorCode)
+    Win32cr::LibCBridge.call C.ucurr_isAvailable(isoCode, from, to, errorCode), "icuuc.dll"
     {% end %}
   end
 
   def ucurrCountCurrencies(locale : Win32cr::Foundation::PSTR, date : Float64, ec : Win32cr::Globalization::UErrorCode*) : Int32
     {% if !flag?(:docs) %}
-    C.ucurr_countCurrencies(locale, date, ec)
+    Win32cr::LibCBridge.call C.ucurr_countCurrencies(locale, date, ec), "icuuc.dll"
     {% end %}
   end
 
   def ucurrForLocaleAndDate(locale : Win32cr::Foundation::PSTR, date : Float64, index : Int32, buff : UInt16*, buffCapacity : Int32, ec : Win32cr::Globalization::UErrorCode*) : Int32
     {% if !flag?(:docs) %}
-    C.ucurr_forLocaleAndDate(locale, date, index, buff, buffCapacity, ec)
+    Win32cr::LibCBridge.call C.ucurr_forLocaleAndDate(locale, date, index, buff, buffCapacity, ec), "icuuc.dll"
     {% end %}
   end
 
   def ucurrGetKeywordValuesForLocale(key : Win32cr::Foundation::PSTR, locale : Win32cr::Foundation::PSTR, commonlyUsed : Int8, status : Win32cr::Globalization::UErrorCode*) : Win32cr::Globalization::UEnumeration*
     {% if !flag?(:docs) %}
-    C.ucurr_getKeywordValuesForLocale(key, locale, commonlyUsed, status)
+    Win32cr::LibCBridge.call C.ucurr_getKeywordValuesForLocale(key, locale, commonlyUsed, status), "icuuc.dll"
     {% end %}
   end
 
   def ucurrGetNumericCode(currency : UInt16*) : Int32
     {% if !flag?(:docs) %}
-    C.ucurr_getNumericCode(currency)
+    Win32cr::LibCBridge.call C.ucurr_getNumericCode(currency), "icuuc.dll"
     {% end %}
   end
 
   def ucpmapGet(map : Win32cr::Globalization::UCPMap*, c : Int32) : UInt32
     {% if !flag?(:docs) %}
-    C.ucpmap_get(map, c)
+    Win32cr::LibCBridge.call C.ucpmap_get(map, c), "icu.dll"
     {% end %}
   end
 
   def ucpmapGetRange(map : Win32cr::Globalization::UCPMap*, start : Int32, option : Win32cr::Globalization::UCPMapRangeOption, surrogateValue : UInt32, filter : Win32cr::Globalization::UCPMapValueFilter, context : Void*, pValue : UInt32*) : Int32
     {% if !flag?(:docs) %}
-    C.ucpmap_getRange(map, start, option, surrogateValue, filter, context, pValue)
+    Win32cr::LibCBridge.call C.ucpmap_getRange(map, start, option, surrogateValue, filter, context, pValue), "icu.dll"
     {% end %}
   end
 
   def ucptrieOpenFromBinary(type__ : Win32cr::Globalization::UCPTrieType, valueWidth : Win32cr::Globalization::UCPTrieValueWidth, data : Void*, length : Int32, pActualLength : Int32*, pErrorCode : Win32cr::Globalization::UErrorCode*) : Win32cr::Globalization::UCPTrie*
     {% if !flag?(:docs) %}
-    C.ucptrie_openFromBinary(type__, valueWidth, data, length, pActualLength, pErrorCode)
+    Win32cr::LibCBridge.call C.ucptrie_openFromBinary(type__, valueWidth, data, length, pActualLength, pErrorCode), "icu.dll"
     {% end %}
   end
 
   def ucptrieClose(trie : Win32cr::Globalization::UCPTrie*) : Void
     {% if !flag?(:docs) %}
-    C.ucptrie_close(trie)
+    Win32cr::LibCBridge.call C.ucptrie_close(trie), "icu.dll"
     {% end %}
   end
 
   def ucptrieGetType(trie : Win32cr::Globalization::UCPTrie*) : Win32cr::Globalization::UCPTrieType
     {% if !flag?(:docs) %}
-    C.ucptrie_getType(trie)
+    Win32cr::LibCBridge.call C.ucptrie_getType(trie), "icu.dll"
     {% end %}
   end
 
   def ucptrieGetValueWidth(trie : Win32cr::Globalization::UCPTrie*) : Win32cr::Globalization::UCPTrieValueWidth
     {% if !flag?(:docs) %}
-    C.ucptrie_getValueWidth(trie)
+    Win32cr::LibCBridge.call C.ucptrie_getValueWidth(trie), "icu.dll"
     {% end %}
   end
 
   def ucptrieGet(trie : Win32cr::Globalization::UCPTrie*, c : Int32) : UInt32
     {% if !flag?(:docs) %}
-    C.ucptrie_get(trie, c)
+    Win32cr::LibCBridge.call C.ucptrie_get(trie, c), "icu.dll"
     {% end %}
   end
 
   def ucptrieGetRange(trie : Win32cr::Globalization::UCPTrie*, start : Int32, option : Win32cr::Globalization::UCPMapRangeOption, surrogateValue : UInt32, filter : Win32cr::Globalization::UCPMapValueFilter, context : Void*, pValue : UInt32*) : Int32
     {% if !flag?(:docs) %}
-    C.ucptrie_getRange(trie, start, option, surrogateValue, filter, context, pValue)
+    Win32cr::LibCBridge.call C.ucptrie_getRange(trie, start, option, surrogateValue, filter, context, pValue), "icu.dll"
     {% end %}
   end
 
   def ucptrieToBinary(trie : Win32cr::Globalization::UCPTrie*, data : Void*, capacity : Int32, pErrorCode : Win32cr::Globalization::UErrorCode*) : Int32
     {% if !flag?(:docs) %}
-    C.ucptrie_toBinary(trie, data, capacity, pErrorCode)
+    Win32cr::LibCBridge.call C.ucptrie_toBinary(trie, data, capacity, pErrorCode), "icu.dll"
     {% end %}
   end
 
   def ucptrieInternalSmallIndex(trie : Win32cr::Globalization::UCPTrie*, c : Int32) : Int32
     {% if !flag?(:docs) %}
-    C.ucptrie_internalSmallIndex(trie, c)
+    Win32cr::LibCBridge.call C.ucptrie_internalSmallIndex(trie, c), "icu.dll"
     {% end %}
   end
 
   def ucptrieInternalSmallU8Index(trie : Win32cr::Globalization::UCPTrie*, lt1 : Int32, t2 : UInt8, t3 : UInt8) : Int32
     {% if !flag?(:docs) %}
-    C.ucptrie_internalSmallU8Index(trie, lt1, t2, t3)
+    Win32cr::LibCBridge.call C.ucptrie_internalSmallU8Index(trie, lt1, t2, t3), "icu.dll"
     {% end %}
   end
 
   def ucptrieInternalU8PrevIndex(trie : Win32cr::Globalization::UCPTrie*, c : Int32, start : UInt8*, src : UInt8*) : Int32
     {% if !flag?(:docs) %}
-    C.ucptrie_internalU8PrevIndex(trie, c, start, src)
+    Win32cr::LibCBridge.call C.ucptrie_internalU8PrevIndex(trie, c, start, src), "icu.dll"
     {% end %}
   end
 
   def umutablecptrieOpen(initialValue : UInt32, errorValue : UInt32, pErrorCode : Win32cr::Globalization::UErrorCode*) : Win32cr::Globalization::UMutableCPTrie*
     {% if !flag?(:docs) %}
-    C.umutablecptrie_open(initialValue, errorValue, pErrorCode)
+    Win32cr::LibCBridge.call C.umutablecptrie_open(initialValue, errorValue, pErrorCode), "icu.dll"
     {% end %}
   end
 
   def umutablecptrieClone(other : Win32cr::Globalization::UMutableCPTrie*, pErrorCode : Win32cr::Globalization::UErrorCode*) : Win32cr::Globalization::UMutableCPTrie*
     {% if !flag?(:docs) %}
-    C.umutablecptrie_clone(other, pErrorCode)
+    Win32cr::LibCBridge.call C.umutablecptrie_clone(other, pErrorCode), "icu.dll"
     {% end %}
   end
 
   def umutablecptrieClose(trie : Win32cr::Globalization::UMutableCPTrie*) : Void
     {% if !flag?(:docs) %}
-    C.umutablecptrie_close(trie)
+    Win32cr::LibCBridge.call C.umutablecptrie_close(trie), "icu.dll"
     {% end %}
   end
 
   def umutablecptrieFromUCPMap(map : Win32cr::Globalization::UCPMap*, pErrorCode : Win32cr::Globalization::UErrorCode*) : Win32cr::Globalization::UMutableCPTrie*
     {% if !flag?(:docs) %}
-    C.umutablecptrie_fromUCPMap(map, pErrorCode)
+    Win32cr::LibCBridge.call C.umutablecptrie_fromUCPMap(map, pErrorCode), "icu.dll"
     {% end %}
   end
 
   def umutablecptrieFromUCPTrie(trie : Win32cr::Globalization::UCPTrie*, pErrorCode : Win32cr::Globalization::UErrorCode*) : Win32cr::Globalization::UMutableCPTrie*
     {% if !flag?(:docs) %}
-    C.umutablecptrie_fromUCPTrie(trie, pErrorCode)
+    Win32cr::LibCBridge.call C.umutablecptrie_fromUCPTrie(trie, pErrorCode), "icu.dll"
     {% end %}
   end
 
   def umutablecptrieGet(trie : Win32cr::Globalization::UMutableCPTrie*, c : Int32) : UInt32
     {% if !flag?(:docs) %}
-    C.umutablecptrie_get(trie, c)
+    Win32cr::LibCBridge.call C.umutablecptrie_get(trie, c), "icu.dll"
     {% end %}
   end
 
   def umutablecptrieGetRange(trie : Win32cr::Globalization::UMutableCPTrie*, start : Int32, option : Win32cr::Globalization::UCPMapRangeOption, surrogateValue : UInt32, filter : Win32cr::Globalization::UCPMapValueFilter, context : Void*, pValue : UInt32*) : Int32
     {% if !flag?(:docs) %}
-    C.umutablecptrie_getRange(trie, start, option, surrogateValue, filter, context, pValue)
+    Win32cr::LibCBridge.call C.umutablecptrie_getRange(trie, start, option, surrogateValue, filter, context, pValue), "icu.dll"
     {% end %}
   end
 
   def umutablecptrieSet(trie : Win32cr::Globalization::UMutableCPTrie*, c : Int32, value : UInt32, pErrorCode : Win32cr::Globalization::UErrorCode*) : Void
     {% if !flag?(:docs) %}
-    C.umutablecptrie_set(trie, c, value, pErrorCode)
+    Win32cr::LibCBridge.call C.umutablecptrie_set(trie, c, value, pErrorCode), "icu.dll"
     {% end %}
   end
 
   def umutablecptrieSetRange(trie : Win32cr::Globalization::UMutableCPTrie*, start : Int32, end__ : Int32, value : UInt32, pErrorCode : Win32cr::Globalization::UErrorCode*) : Void
     {% if !flag?(:docs) %}
-    C.umutablecptrie_setRange(trie, start, end__, value, pErrorCode)
+    Win32cr::LibCBridge.call C.umutablecptrie_setRange(trie, start, end__, value, pErrorCode), "icu.dll"
     {% end %}
   end
 
   def umutablecptrieBuildImmutable(trie : Win32cr::Globalization::UMutableCPTrie*, type__ : Win32cr::Globalization::UCPTrieType, valueWidth : Win32cr::Globalization::UCPTrieValueWidth, pErrorCode : Win32cr::Globalization::UErrorCode*) : Win32cr::Globalization::UCPTrie*
     {% if !flag?(:docs) %}
-    C.umutablecptrie_buildImmutable(trie, type__, valueWidth, pErrorCode)
+    Win32cr::LibCBridge.call C.umutablecptrie_buildImmutable(trie, type__, valueWidth, pErrorCode), "icu.dll"
     {% end %}
   end
 
   def uCNVFROMUCALLBACKSTOP(context : Void*, fromUArgs : Win32cr::Globalization::UConverterFromUnicodeArgs*, codeUnits : UInt16*, length : Int32, codePoint : Int32, reason : Win32cr::Globalization::UConverterCallbackReason, err : Win32cr::Globalization::UErrorCode*) : Void
     {% if !flag?(:docs) %}
-    C.UCNV_FROM_U_CALLBACK_STOP(context, fromUArgs, codeUnits, length, codePoint, reason, err)
+    Win32cr::LibCBridge.call C.UCNV_FROM_U_CALLBACK_STOP(context, fromUArgs, codeUnits, length, codePoint, reason, err), "icuuc.dll"
     {% end %}
   end
 
   def uCNVTOUCALLBACKSTOP(context : Void*, toUArgs : Win32cr::Globalization::UConverterToUnicodeArgs*, codeUnits : Win32cr::Foundation::PSTR, length : Int32, reason : Win32cr::Globalization::UConverterCallbackReason, err : Win32cr::Globalization::UErrorCode*) : Void
     {% if !flag?(:docs) %}
-    C.UCNV_TO_U_CALLBACK_STOP(context, toUArgs, codeUnits, length, reason, err)
+    Win32cr::LibCBridge.call C.UCNV_TO_U_CALLBACK_STOP(context, toUArgs, codeUnits, length, reason, err), "icuuc.dll"
     {% end %}
   end
 
   def uCNVFROMUCALLBACKSKIP(context : Void*, fromUArgs : Win32cr::Globalization::UConverterFromUnicodeArgs*, codeUnits : UInt16*, length : Int32, codePoint : Int32, reason : Win32cr::Globalization::UConverterCallbackReason, err : Win32cr::Globalization::UErrorCode*) : Void
     {% if !flag?(:docs) %}
-    C.UCNV_FROM_U_CALLBACK_SKIP(context, fromUArgs, codeUnits, length, codePoint, reason, err)
+    Win32cr::LibCBridge.call C.UCNV_FROM_U_CALLBACK_SKIP(context, fromUArgs, codeUnits, length, codePoint, reason, err), "icuuc.dll"
     {% end %}
   end
 
   def uCNVFROMUCALLBACKSUBSTITUTE(context : Void*, fromUArgs : Win32cr::Globalization::UConverterFromUnicodeArgs*, codeUnits : UInt16*, length : Int32, codePoint : Int32, reason : Win32cr::Globalization::UConverterCallbackReason, err : Win32cr::Globalization::UErrorCode*) : Void
     {% if !flag?(:docs) %}
-    C.UCNV_FROM_U_CALLBACK_SUBSTITUTE(context, fromUArgs, codeUnits, length, codePoint, reason, err)
+    Win32cr::LibCBridge.call C.UCNV_FROM_U_CALLBACK_SUBSTITUTE(context, fromUArgs, codeUnits, length, codePoint, reason, err), "icuuc.dll"
     {% end %}
   end
 
   def uCNVFROMUCALLBACKESCAPE(context : Void*, fromUArgs : Win32cr::Globalization::UConverterFromUnicodeArgs*, codeUnits : UInt16*, length : Int32, codePoint : Int32, reason : Win32cr::Globalization::UConverterCallbackReason, err : Win32cr::Globalization::UErrorCode*) : Void
     {% if !flag?(:docs) %}
-    C.UCNV_FROM_U_CALLBACK_ESCAPE(context, fromUArgs, codeUnits, length, codePoint, reason, err)
+    Win32cr::LibCBridge.call C.UCNV_FROM_U_CALLBACK_ESCAPE(context, fromUArgs, codeUnits, length, codePoint, reason, err), "icuuc.dll"
     {% end %}
   end
 
   def uCNVTOUCALLBACKSKIP(context : Void*, toUArgs : Win32cr::Globalization::UConverterToUnicodeArgs*, codeUnits : Win32cr::Foundation::PSTR, length : Int32, reason : Win32cr::Globalization::UConverterCallbackReason, err : Win32cr::Globalization::UErrorCode*) : Void
     {% if !flag?(:docs) %}
-    C.UCNV_TO_U_CALLBACK_SKIP(context, toUArgs, codeUnits, length, reason, err)
+    Win32cr::LibCBridge.call C.UCNV_TO_U_CALLBACK_SKIP(context, toUArgs, codeUnits, length, reason, err), "icuuc.dll"
     {% end %}
   end
 
   def uCNVTOUCALLBACKSUBSTITUTE(context : Void*, toUArgs : Win32cr::Globalization::UConverterToUnicodeArgs*, codeUnits : Win32cr::Foundation::PSTR, length : Int32, reason : Win32cr::Globalization::UConverterCallbackReason, err : Win32cr::Globalization::UErrorCode*) : Void
     {% if !flag?(:docs) %}
-    C.UCNV_TO_U_CALLBACK_SUBSTITUTE(context, toUArgs, codeUnits, length, reason, err)
+    Win32cr::LibCBridge.call C.UCNV_TO_U_CALLBACK_SUBSTITUTE(context, toUArgs, codeUnits, length, reason, err), "icuuc.dll"
     {% end %}
   end
 
   def uCNVTOUCALLBACKESCAPE(context : Void*, toUArgs : Win32cr::Globalization::UConverterToUnicodeArgs*, codeUnits : Win32cr::Foundation::PSTR, length : Int32, reason : Win32cr::Globalization::UConverterCallbackReason, err : Win32cr::Globalization::UErrorCode*) : Void
     {% if !flag?(:docs) %}
-    C.UCNV_TO_U_CALLBACK_ESCAPE(context, toUArgs, codeUnits, length, reason, err)
+    Win32cr::LibCBridge.call C.UCNV_TO_U_CALLBACK_ESCAPE(context, toUArgs, codeUnits, length, reason, err), "icuuc.dll"
     {% end %}
   end
 
   def ucnvCompareNames(name1 : Win32cr::Foundation::PSTR, name2 : Win32cr::Foundation::PSTR) : Int32
     {% if !flag?(:docs) %}
-    C.ucnv_compareNames(name1, name2)
+    Win32cr::LibCBridge.call C.ucnv_compareNames(name1, name2), "icuuc.dll"
     {% end %}
   end
 
   def ucnvOpen(converterName : Win32cr::Foundation::PSTR, err : Win32cr::Globalization::UErrorCode*) : Win32cr::Globalization::UConverter*
     {% if !flag?(:docs) %}
-    C.ucnv_open(converterName, err)
+    Win32cr::LibCBridge.call C.ucnv_open(converterName, err), "icuuc.dll"
     {% end %}
   end
 
   def ucnvOpenU(name : UInt16*, err : Win32cr::Globalization::UErrorCode*) : Win32cr::Globalization::UConverter*
     {% if !flag?(:docs) %}
-    C.ucnv_openU(name, err)
+    Win32cr::LibCBridge.call C.ucnv_openU(name, err), "icuuc.dll"
     {% end %}
   end
 
   def ucnvOpenCCSID(codepage : Int32, platform : Win32cr::Globalization::UConverterPlatform, err : Win32cr::Globalization::UErrorCode*) : Win32cr::Globalization::UConverter*
     {% if !flag?(:docs) %}
-    C.ucnv_openCCSID(codepage, platform, err)
+    Win32cr::LibCBridge.call C.ucnv_openCCSID(codepage, platform, err), "icuuc.dll"
     {% end %}
   end
 
   def ucnvOpenPackage(packageName : Win32cr::Foundation::PSTR, converterName : Win32cr::Foundation::PSTR, err : Win32cr::Globalization::UErrorCode*) : Win32cr::Globalization::UConverter*
     {% if !flag?(:docs) %}
-    C.ucnv_openPackage(packageName, converterName, err)
+    Win32cr::LibCBridge.call C.ucnv_openPackage(packageName, converterName, err), "icuuc.dll"
     {% end %}
   end
 
   def ucnvSafeClone(cnv : Win32cr::Globalization::UConverter*, stackBuffer : Void*, pBufferSize : Int32*, status : Win32cr::Globalization::UErrorCode*) : Win32cr::Globalization::UConverter*
     {% if !flag?(:docs) %}
-    C.ucnv_safeClone(cnv, stackBuffer, pBufferSize, status)
+    Win32cr::LibCBridge.call C.ucnv_safeClone(cnv, stackBuffer, pBufferSize, status), "icuuc.dll"
     {% end %}
   end
 
   def ucnvClone(cnv : Win32cr::Globalization::UConverter*, status : Win32cr::Globalization::UErrorCode*) : Win32cr::Globalization::UConverter*
     {% if !flag?(:docs) %}
-    C.ucnv_clone(cnv, status)
+    Win32cr::LibCBridge.call C.ucnv_clone(cnv, status), "icu.dll"
     {% end %}
   end
 
   def ucnvClose(converter : Win32cr::Globalization::UConverter*) : Void
     {% if !flag?(:docs) %}
-    C.ucnv_close(converter)
+    Win32cr::LibCBridge.call C.ucnv_close(converter), "icuuc.dll"
     {% end %}
   end
 
   def ucnvGetSubstChars(converter : Win32cr::Globalization::UConverter*, subChars : Win32cr::Foundation::PSTR, len : Int8*, err : Win32cr::Globalization::UErrorCode*) : Void
     {% if !flag?(:docs) %}
-    C.ucnv_getSubstChars(converter, subChars, len, err)
+    Win32cr::LibCBridge.call C.ucnv_getSubstChars(converter, subChars, len, err), "icuuc.dll"
     {% end %}
   end
 
   def ucnvSetSubstChars(converter : Win32cr::Globalization::UConverter*, subChars : Win32cr::Foundation::PSTR, len : Int8, err : Win32cr::Globalization::UErrorCode*) : Void
     {% if !flag?(:docs) %}
-    C.ucnv_setSubstChars(converter, subChars, len, err)
+    Win32cr::LibCBridge.call C.ucnv_setSubstChars(converter, subChars, len, err), "icuuc.dll"
     {% end %}
   end
 
   def ucnvSetSubstString(cnv : Win32cr::Globalization::UConverter*, s : UInt16*, length : Int32, err : Win32cr::Globalization::UErrorCode*) : Void
     {% if !flag?(:docs) %}
-    C.ucnv_setSubstString(cnv, s, length, err)
+    Win32cr::LibCBridge.call C.ucnv_setSubstString(cnv, s, length, err), "icuuc.dll"
     {% end %}
   end
 
   def ucnvGetInvalidChars(converter : Win32cr::Globalization::UConverter*, errBytes : Win32cr::Foundation::PSTR, len : Int8*, err : Win32cr::Globalization::UErrorCode*) : Void
     {% if !flag?(:docs) %}
-    C.ucnv_getInvalidChars(converter, errBytes, len, err)
+    Win32cr::LibCBridge.call C.ucnv_getInvalidChars(converter, errBytes, len, err), "icuuc.dll"
     {% end %}
   end
 
   def ucnvGetInvalidUChars(converter : Win32cr::Globalization::UConverter*, errUChars : UInt16*, len : Int8*, err : Win32cr::Globalization::UErrorCode*) : Void
     {% if !flag?(:docs) %}
-    C.ucnv_getInvalidUChars(converter, errUChars, len, err)
+    Win32cr::LibCBridge.call C.ucnv_getInvalidUChars(converter, errUChars, len, err), "icuuc.dll"
     {% end %}
   end
 
   def ucnvReset(converter : Win32cr::Globalization::UConverter*) : Void
     {% if !flag?(:docs) %}
-    C.ucnv_reset(converter)
+    Win32cr::LibCBridge.call C.ucnv_reset(converter), "icuuc.dll"
     {% end %}
   end
 
   def ucnvResetToUnicode(converter : Win32cr::Globalization::UConverter*) : Void
     {% if !flag?(:docs) %}
-    C.ucnv_resetToUnicode(converter)
+    Win32cr::LibCBridge.call C.ucnv_resetToUnicode(converter), "icuuc.dll"
     {% end %}
   end
 
   def ucnvResetFromUnicode(converter : Win32cr::Globalization::UConverter*) : Void
     {% if !flag?(:docs) %}
-    C.ucnv_resetFromUnicode(converter)
+    Win32cr::LibCBridge.call C.ucnv_resetFromUnicode(converter), "icuuc.dll"
     {% end %}
   end
 
   def ucnvGetMaxCharSize(converter : Win32cr::Globalization::UConverter*) : Int8
     {% if !flag?(:docs) %}
-    C.ucnv_getMaxCharSize(converter)
+    Win32cr::LibCBridge.call C.ucnv_getMaxCharSize(converter), "icuuc.dll"
     {% end %}
   end
 
   def ucnvGetMinCharSize(converter : Win32cr::Globalization::UConverter*) : Int8
     {% if !flag?(:docs) %}
-    C.ucnv_getMinCharSize(converter)
+    Win32cr::LibCBridge.call C.ucnv_getMinCharSize(converter), "icuuc.dll"
     {% end %}
   end
 
   def ucnvGetDisplayName(converter : Win32cr::Globalization::UConverter*, displayLocale : Win32cr::Foundation::PSTR, displayName : UInt16*, displayNameCapacity : Int32, err : Win32cr::Globalization::UErrorCode*) : Int32
     {% if !flag?(:docs) %}
-    C.ucnv_getDisplayName(converter, displayLocale, displayName, displayNameCapacity, err)
+    Win32cr::LibCBridge.call C.ucnv_getDisplayName(converter, displayLocale, displayName, displayNameCapacity, err), "icuuc.dll"
     {% end %}
   end
 
   def ucnvGetName(converter : Win32cr::Globalization::UConverter*, err : Win32cr::Globalization::UErrorCode*) : Win32cr::Foundation::PSTR
     {% if !flag?(:docs) %}
-    C.ucnv_getName(converter, err)
+    Win32cr::LibCBridge.call C.ucnv_getName(converter, err), "icuuc.dll"
     {% end %}
   end
 
   def ucnvGetCCSID(converter : Win32cr::Globalization::UConverter*, err : Win32cr::Globalization::UErrorCode*) : Int32
     {% if !flag?(:docs) %}
-    C.ucnv_getCCSID(converter, err)
+    Win32cr::LibCBridge.call C.ucnv_getCCSID(converter, err), "icuuc.dll"
     {% end %}
   end
 
   def ucnvGetPlatform(converter : Win32cr::Globalization::UConverter*, err : Win32cr::Globalization::UErrorCode*) : Win32cr::Globalization::UConverterPlatform
     {% if !flag?(:docs) %}
-    C.ucnv_getPlatform(converter, err)
+    Win32cr::LibCBridge.call C.ucnv_getPlatform(converter, err), "icuuc.dll"
     {% end %}
   end
 
   def ucnvGetType(converter : Win32cr::Globalization::UConverter*) : Win32cr::Globalization::UConverterType
     {% if !flag?(:docs) %}
-    C.ucnv_getType(converter)
+    Win32cr::LibCBridge.call C.ucnv_getType(converter), "icuuc.dll"
     {% end %}
   end
 
   def ucnvGetStarters(converter : Win32cr::Globalization::UConverter*, starters : Int8*, err : Win32cr::Globalization::UErrorCode*) : Void
     {% if !flag?(:docs) %}
-    C.ucnv_getStarters(converter, starters, err)
+    Win32cr::LibCBridge.call C.ucnv_getStarters(converter, starters, err), "icuuc.dll"
     {% end %}
   end
 
   def ucnvGetUnicodeSet(cnv : Win32cr::Globalization::UConverter*, setFillIn : Win32cr::Globalization::USet*, whichSet : Win32cr::Globalization::UConverterUnicodeSet, pErrorCode : Win32cr::Globalization::UErrorCode*) : Void
     {% if !flag?(:docs) %}
-    C.ucnv_getUnicodeSet(cnv, setFillIn, whichSet, pErrorCode)
+    Win32cr::LibCBridge.call C.ucnv_getUnicodeSet(cnv, setFillIn, whichSet, pErrorCode), "icuuc.dll"
     {% end %}
   end
 
   def ucnvGetToUCallBack(converter : Win32cr::Globalization::UConverter*, action : Win32cr::Globalization::UConverterToUCallback*, context : Void**) : Void
     {% if !flag?(:docs) %}
-    C.ucnv_getToUCallBack(converter, action, context)
+    Win32cr::LibCBridge.call C.ucnv_getToUCallBack(converter, action, context), "icuuc.dll"
     {% end %}
   end
 
   def ucnvGetFromUCallBack(converter : Win32cr::Globalization::UConverter*, action : Win32cr::Globalization::UConverterFromUCallback*, context : Void**) : Void
     {% if !flag?(:docs) %}
-    C.ucnv_getFromUCallBack(converter, action, context)
+    Win32cr::LibCBridge.call C.ucnv_getFromUCallBack(converter, action, context), "icuuc.dll"
     {% end %}
   end
 
   def ucnvSetToUCallBack(converter : Win32cr::Globalization::UConverter*, newAction : Win32cr::Globalization::UConverterToUCallback, newContext : Void*, oldAction : Win32cr::Globalization::UConverterToUCallback*, oldContext : Void**, err : Win32cr::Globalization::UErrorCode*) : Void
     {% if !flag?(:docs) %}
-    C.ucnv_setToUCallBack(converter, newAction, newContext, oldAction, oldContext, err)
+    Win32cr::LibCBridge.call C.ucnv_setToUCallBack(converter, newAction, newContext, oldAction, oldContext, err), "icuuc.dll"
     {% end %}
   end
 
   def ucnvSetFromUCallBack(converter : Win32cr::Globalization::UConverter*, newAction : Win32cr::Globalization::UConverterFromUCallback, newContext : Void*, oldAction : Win32cr::Globalization::UConverterFromUCallback*, oldContext : Void**, err : Win32cr::Globalization::UErrorCode*) : Void
     {% if !flag?(:docs) %}
-    C.ucnv_setFromUCallBack(converter, newAction, newContext, oldAction, oldContext, err)
+    Win32cr::LibCBridge.call C.ucnv_setFromUCallBack(converter, newAction, newContext, oldAction, oldContext, err), "icuuc.dll"
     {% end %}
   end
 
   def ucnvFromUnicode(converter : Win32cr::Globalization::UConverter*, target : Int8**, targetLimit : Win32cr::Foundation::PSTR, source : UInt16**, sourceLimit : UInt16*, offsets : Int32*, flush : Int8, err : Win32cr::Globalization::UErrorCode*) : Void
     {% if !flag?(:docs) %}
-    C.ucnv_fromUnicode(converter, target, targetLimit, source, sourceLimit, offsets, flush, err)
+    Win32cr::LibCBridge.call C.ucnv_fromUnicode(converter, target, targetLimit, source, sourceLimit, offsets, flush, err), "icuuc.dll"
     {% end %}
   end
 
   def ucnvToUnicode(converter : Win32cr::Globalization::UConverter*, target : UInt16**, targetLimit : UInt16*, source : Int8**, sourceLimit : Win32cr::Foundation::PSTR, offsets : Int32*, flush : Int8, err : Win32cr::Globalization::UErrorCode*) : Void
     {% if !flag?(:docs) %}
-    C.ucnv_toUnicode(converter, target, targetLimit, source, sourceLimit, offsets, flush, err)
+    Win32cr::LibCBridge.call C.ucnv_toUnicode(converter, target, targetLimit, source, sourceLimit, offsets, flush, err), "icuuc.dll"
     {% end %}
   end
 
   def ucnvFromUChars(cnv : Win32cr::Globalization::UConverter*, dest : Win32cr::Foundation::PSTR, destCapacity : Int32, src : UInt16*, srcLength : Int32, pErrorCode : Win32cr::Globalization::UErrorCode*) : Int32
     {% if !flag?(:docs) %}
-    C.ucnv_fromUChars(cnv, dest, destCapacity, src, srcLength, pErrorCode)
+    Win32cr::LibCBridge.call C.ucnv_fromUChars(cnv, dest, destCapacity, src, srcLength, pErrorCode), "icuuc.dll"
     {% end %}
   end
 
   def ucnvToUChars(cnv : Win32cr::Globalization::UConverter*, dest : UInt16*, destCapacity : Int32, src : Win32cr::Foundation::PSTR, srcLength : Int32, pErrorCode : Win32cr::Globalization::UErrorCode*) : Int32
     {% if !flag?(:docs) %}
-    C.ucnv_toUChars(cnv, dest, destCapacity, src, srcLength, pErrorCode)
+    Win32cr::LibCBridge.call C.ucnv_toUChars(cnv, dest, destCapacity, src, srcLength, pErrorCode), "icuuc.dll"
     {% end %}
   end
 
   def ucnvGetNextUChar(converter : Win32cr::Globalization::UConverter*, source : Int8**, sourceLimit : Win32cr::Foundation::PSTR, err : Win32cr::Globalization::UErrorCode*) : Int32
     {% if !flag?(:docs) %}
-    C.ucnv_getNextUChar(converter, source, sourceLimit, err)
+    Win32cr::LibCBridge.call C.ucnv_getNextUChar(converter, source, sourceLimit, err), "icuuc.dll"
     {% end %}
   end
 
   def ucnvConvertEx(targetCnv : Win32cr::Globalization::UConverter*, sourceCnv : Win32cr::Globalization::UConverter*, target : Int8**, targetLimit : Win32cr::Foundation::PSTR, source : Int8**, sourceLimit : Win32cr::Foundation::PSTR, pivotStart : UInt16*, pivotSource : UInt16**, pivotTarget : UInt16**, pivotLimit : UInt16*, reset : Int8, flush : Int8, pErrorCode : Win32cr::Globalization::UErrorCode*) : Void
     {% if !flag?(:docs) %}
-    C.ucnv_convertEx(targetCnv, sourceCnv, target, targetLimit, source, sourceLimit, pivotStart, pivotSource, pivotTarget, pivotLimit, reset, flush, pErrorCode)
+    Win32cr::LibCBridge.call C.ucnv_convertEx(targetCnv, sourceCnv, target, targetLimit, source, sourceLimit, pivotStart, pivotSource, pivotTarget, pivotLimit, reset, flush, pErrorCode), "icuuc.dll"
     {% end %}
   end
 
   def ucnvConvert(toConverterName : Win32cr::Foundation::PSTR, fromConverterName : Win32cr::Foundation::PSTR, target : Win32cr::Foundation::PSTR, targetCapacity : Int32, source : Win32cr::Foundation::PSTR, sourceLength : Int32, pErrorCode : Win32cr::Globalization::UErrorCode*) : Int32
     {% if !flag?(:docs) %}
-    C.ucnv_convert(toConverterName, fromConverterName, target, targetCapacity, source, sourceLength, pErrorCode)
+    Win32cr::LibCBridge.call C.ucnv_convert(toConverterName, fromConverterName, target, targetCapacity, source, sourceLength, pErrorCode), "icuuc.dll"
     {% end %}
   end
 
   def ucnvToAlgorithmic(algorithmicType : Win32cr::Globalization::UConverterType, cnv : Win32cr::Globalization::UConverter*, target : Win32cr::Foundation::PSTR, targetCapacity : Int32, source : Win32cr::Foundation::PSTR, sourceLength : Int32, pErrorCode : Win32cr::Globalization::UErrorCode*) : Int32
     {% if !flag?(:docs) %}
-    C.ucnv_toAlgorithmic(algorithmicType, cnv, target, targetCapacity, source, sourceLength, pErrorCode)
+    Win32cr::LibCBridge.call C.ucnv_toAlgorithmic(algorithmicType, cnv, target, targetCapacity, source, sourceLength, pErrorCode), "icuuc.dll"
     {% end %}
   end
 
   def ucnvFromAlgorithmic(cnv : Win32cr::Globalization::UConverter*, algorithmicType : Win32cr::Globalization::UConverterType, target : Win32cr::Foundation::PSTR, targetCapacity : Int32, source : Win32cr::Foundation::PSTR, sourceLength : Int32, pErrorCode : Win32cr::Globalization::UErrorCode*) : Int32
     {% if !flag?(:docs) %}
-    C.ucnv_fromAlgorithmic(cnv, algorithmicType, target, targetCapacity, source, sourceLength, pErrorCode)
+    Win32cr::LibCBridge.call C.ucnv_fromAlgorithmic(cnv, algorithmicType, target, targetCapacity, source, sourceLength, pErrorCode), "icuuc.dll"
     {% end %}
   end
 
   def ucnvFlushCache : Int32
     {% if !flag?(:docs) %}
-    C.ucnv_flushCache
+    Win32cr::LibCBridge.call C.ucnv_flushCache, "icuuc.dll"
     {% end %}
   end
 
   def ucnvCountAvailable : Int32
     {% if !flag?(:docs) %}
-    C.ucnv_countAvailable
+    Win32cr::LibCBridge.call C.ucnv_countAvailable, "icuuc.dll"
     {% end %}
   end
 
   def ucnvGetAvailableName(n : Int32) : Win32cr::Foundation::PSTR
     {% if !flag?(:docs) %}
-    C.ucnv_getAvailableName(n)
+    Win32cr::LibCBridge.call C.ucnv_getAvailableName(n), "icuuc.dll"
     {% end %}
   end
 
   def ucnvOpenAllNames(pErrorCode : Win32cr::Globalization::UErrorCode*) : Win32cr::Globalization::UEnumeration*
     {% if !flag?(:docs) %}
-    C.ucnv_openAllNames(pErrorCode)
+    Win32cr::LibCBridge.call C.ucnv_openAllNames(pErrorCode), "icuuc.dll"
     {% end %}
   end
 
   def ucnvCountAliases(alias__ : Win32cr::Foundation::PSTR, pErrorCode : Win32cr::Globalization::UErrorCode*) : UInt16
     {% if !flag?(:docs) %}
-    C.ucnv_countAliases(alias__, pErrorCode)
+    Win32cr::LibCBridge.call C.ucnv_countAliases(alias__, pErrorCode), "icuuc.dll"
     {% end %}
   end
 
   def ucnvGetAlias(alias__ : Win32cr::Foundation::PSTR, n : UInt16, pErrorCode : Win32cr::Globalization::UErrorCode*) : Win32cr::Foundation::PSTR
     {% if !flag?(:docs) %}
-    C.ucnv_getAlias(alias__, n, pErrorCode)
+    Win32cr::LibCBridge.call C.ucnv_getAlias(alias__, n, pErrorCode), "icuuc.dll"
     {% end %}
   end
 
   def ucnvGetAliases(alias__ : Win32cr::Foundation::PSTR, aliases : Int8**, pErrorCode : Win32cr::Globalization::UErrorCode*) : Void
     {% if !flag?(:docs) %}
-    C.ucnv_getAliases(alias__, aliases, pErrorCode)
+    Win32cr::LibCBridge.call C.ucnv_getAliases(alias__, aliases, pErrorCode), "icuuc.dll"
     {% end %}
   end
 
   def ucnvOpenStandardNames(convName : Win32cr::Foundation::PSTR, standard : Win32cr::Foundation::PSTR, pErrorCode : Win32cr::Globalization::UErrorCode*) : Win32cr::Globalization::UEnumeration*
     {% if !flag?(:docs) %}
-    C.ucnv_openStandardNames(convName, standard, pErrorCode)
+    Win32cr::LibCBridge.call C.ucnv_openStandardNames(convName, standard, pErrorCode), "icuuc.dll"
     {% end %}
   end
 
   def ucnvCountStandards : UInt16
     {% if !flag?(:docs) %}
-    C.ucnv_countStandards
+    Win32cr::LibCBridge.call C.ucnv_countStandards, "icuuc.dll"
     {% end %}
   end
 
   def ucnvGetStandard(n : UInt16, pErrorCode : Win32cr::Globalization::UErrorCode*) : Win32cr::Foundation::PSTR
     {% if !flag?(:docs) %}
-    C.ucnv_getStandard(n, pErrorCode)
+    Win32cr::LibCBridge.call C.ucnv_getStandard(n, pErrorCode), "icuuc.dll"
     {% end %}
   end
 
   def ucnvGetStandardName(name : Win32cr::Foundation::PSTR, standard : Win32cr::Foundation::PSTR, pErrorCode : Win32cr::Globalization::UErrorCode*) : Win32cr::Foundation::PSTR
     {% if !flag?(:docs) %}
-    C.ucnv_getStandardName(name, standard, pErrorCode)
+    Win32cr::LibCBridge.call C.ucnv_getStandardName(name, standard, pErrorCode), "icuuc.dll"
     {% end %}
   end
 
   def ucnvGetCanonicalName(alias__ : Win32cr::Foundation::PSTR, standard : Win32cr::Foundation::PSTR, pErrorCode : Win32cr::Globalization::UErrorCode*) : Win32cr::Foundation::PSTR
     {% if !flag?(:docs) %}
-    C.ucnv_getCanonicalName(alias__, standard, pErrorCode)
+    Win32cr::LibCBridge.call C.ucnv_getCanonicalName(alias__, standard, pErrorCode), "icuuc.dll"
     {% end %}
   end
 
   def ucnvGetDefaultName : Win32cr::Foundation::PSTR
     {% if !flag?(:docs) %}
-    C.ucnv_getDefaultName
+    Win32cr::LibCBridge.call C.ucnv_getDefaultName, "icuuc.dll"
     {% end %}
   end
 
   def ucnvSetDefaultName(name : Win32cr::Foundation::PSTR) : Void
     {% if !flag?(:docs) %}
-    C.ucnv_setDefaultName(name)
+    Win32cr::LibCBridge.call C.ucnv_setDefaultName(name), "icuuc.dll"
     {% end %}
   end
 
   def ucnvFixFileSeparator(cnv : Win32cr::Globalization::UConverter*, source : UInt16*, sourceLen : Int32) : Void
     {% if !flag?(:docs) %}
-    C.ucnv_fixFileSeparator(cnv, source, sourceLen)
+    Win32cr::LibCBridge.call C.ucnv_fixFileSeparator(cnv, source, sourceLen), "icuuc.dll"
     {% end %}
   end
 
   def ucnvIsAmbiguous(cnv : Win32cr::Globalization::UConverter*) : Int8
     {% if !flag?(:docs) %}
-    C.ucnv_isAmbiguous(cnv)
+    Win32cr::LibCBridge.call C.ucnv_isAmbiguous(cnv), "icuuc.dll"
     {% end %}
   end
 
   def ucnvSetFallback(cnv : Win32cr::Globalization::UConverter*, usesFallback : Int8) : Void
     {% if !flag?(:docs) %}
-    C.ucnv_setFallback(cnv, usesFallback)
+    Win32cr::LibCBridge.call C.ucnv_setFallback(cnv, usesFallback), "icuuc.dll"
     {% end %}
   end
 
   def ucnvUsesFallback(cnv : Win32cr::Globalization::UConverter*) : Int8
     {% if !flag?(:docs) %}
-    C.ucnv_usesFallback(cnv)
+    Win32cr::LibCBridge.call C.ucnv_usesFallback(cnv), "icuuc.dll"
     {% end %}
   end
 
   def ucnvDetectUnicodeSignature(source : Win32cr::Foundation::PSTR, sourceLength : Int32, signatureLength : Int32*, pErrorCode : Win32cr::Globalization::UErrorCode*) : Win32cr::Foundation::PSTR
     {% if !flag?(:docs) %}
-    C.ucnv_detectUnicodeSignature(source, sourceLength, signatureLength, pErrorCode)
+    Win32cr::LibCBridge.call C.ucnv_detectUnicodeSignature(source, sourceLength, signatureLength, pErrorCode), "icuuc.dll"
     {% end %}
   end
 
   def ucnvFromUCountPending(cnv : Win32cr::Globalization::UConverter*, status : Win32cr::Globalization::UErrorCode*) : Int32
     {% if !flag?(:docs) %}
-    C.ucnv_fromUCountPending(cnv, status)
+    Win32cr::LibCBridge.call C.ucnv_fromUCountPending(cnv, status), "icuuc.dll"
     {% end %}
   end
 
   def ucnvToUCountPending(cnv : Win32cr::Globalization::UConverter*, status : Win32cr::Globalization::UErrorCode*) : Int32
     {% if !flag?(:docs) %}
-    C.ucnv_toUCountPending(cnv, status)
+    Win32cr::LibCBridge.call C.ucnv_toUCountPending(cnv, status), "icuuc.dll"
     {% end %}
   end
 
   def ucnvIsFixedWidth(cnv : Win32cr::Globalization::UConverter*, status : Win32cr::Globalization::UErrorCode*) : Int8
     {% if !flag?(:docs) %}
-    C.ucnv_isFixedWidth(cnv, status)
+    Win32cr::LibCBridge.call C.ucnv_isFixedWidth(cnv, status), "icuuc.dll"
     {% end %}
   end
 
   def ucnvCbFromUWriteBytes(args : Win32cr::Globalization::UConverterFromUnicodeArgs*, source : Win32cr::Foundation::PSTR, length : Int32, offsetIndex : Int32, err : Win32cr::Globalization::UErrorCode*) : Void
     {% if !flag?(:docs) %}
-    C.ucnv_cbFromUWriteBytes(args, source, length, offsetIndex, err)
+    Win32cr::LibCBridge.call C.ucnv_cbFromUWriteBytes(args, source, length, offsetIndex, err), "icuuc.dll"
     {% end %}
   end
 
   def ucnvCbFromUWriteSub(args : Win32cr::Globalization::UConverterFromUnicodeArgs*, offsetIndex : Int32, err : Win32cr::Globalization::UErrorCode*) : Void
     {% if !flag?(:docs) %}
-    C.ucnv_cbFromUWriteSub(args, offsetIndex, err)
+    Win32cr::LibCBridge.call C.ucnv_cbFromUWriteSub(args, offsetIndex, err), "icuuc.dll"
     {% end %}
   end
 
   def ucnvCbFromUWriteUChars(args : Win32cr::Globalization::UConverterFromUnicodeArgs*, source : UInt16**, sourceLimit : UInt16*, offsetIndex : Int32, err : Win32cr::Globalization::UErrorCode*) : Void
     {% if !flag?(:docs) %}
-    C.ucnv_cbFromUWriteUChars(args, source, sourceLimit, offsetIndex, err)
+    Win32cr::LibCBridge.call C.ucnv_cbFromUWriteUChars(args, source, sourceLimit, offsetIndex, err), "icuuc.dll"
     {% end %}
   end
 
   def ucnvCbToUWriteUChars(args : Win32cr::Globalization::UConverterToUnicodeArgs*, source : UInt16*, length : Int32, offsetIndex : Int32, err : Win32cr::Globalization::UErrorCode*) : Void
     {% if !flag?(:docs) %}
-    C.ucnv_cbToUWriteUChars(args, source, length, offsetIndex, err)
+    Win32cr::LibCBridge.call C.ucnv_cbToUWriteUChars(args, source, length, offsetIndex, err), "icuuc.dll"
     {% end %}
   end
 
   def ucnvCbToUWriteSub(args : Win32cr::Globalization::UConverterToUnicodeArgs*, offsetIndex : Int32, err : Win32cr::Globalization::UErrorCode*) : Void
     {% if !flag?(:docs) %}
-    C.ucnv_cbToUWriteSub(args, offsetIndex, err)
+    Win32cr::LibCBridge.call C.ucnv_cbToUWriteSub(args, offsetIndex, err), "icuuc.dll"
     {% end %}
   end
 
   def uInit(status : Win32cr::Globalization::UErrorCode*) : Void
     {% if !flag?(:docs) %}
-    C.u_init(status)
+    Win32cr::LibCBridge.call C.u_init(status), "icuuc.dll"
     {% end %}
   end
 
   def uCleanup : Void
     {% if !flag?(:docs) %}
-    C.u_cleanup
+    Win32cr::LibCBridge.call C.u_cleanup, "icuuc.dll"
     {% end %}
   end
 
   def uSetMemoryFunctions(context : Void*, a : Win32cr::Globalization::UMemAllocFn, r : Win32cr::Globalization::UMemReallocFn, f : Win32cr::Globalization::UMemFreeFn, status : Win32cr::Globalization::UErrorCode*) : Void
     {% if !flag?(:docs) %}
-    C.u_setMemoryFunctions(context, a, r, f, status)
+    Win32cr::LibCBridge.call C.u_setMemoryFunctions(context, a, r, f, status), "icuuc.dll"
     {% end %}
   end
 
   def uCatopen(name : Win32cr::Foundation::PSTR, locale : Win32cr::Foundation::PSTR, ec : Win32cr::Globalization::UErrorCode*) : Win32cr::Globalization::UResourceBundle*
     {% if !flag?(:docs) %}
-    C.u_catopen(name, locale, ec)
+    Win32cr::LibCBridge.call C.u_catopen(name, locale, ec), "icuuc.dll"
     {% end %}
   end
 
   def uCatclose(catd : Win32cr::Globalization::UResourceBundle*) : Void
     {% if !flag?(:docs) %}
-    C.u_catclose(catd)
+    Win32cr::LibCBridge.call C.u_catclose(catd), "icuuc.dll"
     {% end %}
   end
 
   def uCatgets(catd : Win32cr::Globalization::UResourceBundle*, set_num : Int32, msg_num : Int32, s : UInt16*, len : Int32*, ec : Win32cr::Globalization::UErrorCode*) : UInt16*
     {% if !flag?(:docs) %}
-    C.u_catgets(catd, set_num, msg_num, s, len, ec)
+    Win32cr::LibCBridge.call C.u_catgets(catd, set_num, msg_num, s, len, ec), "icuuc.dll"
     {% end %}
   end
 
   def uHasBinaryProperty(c : Int32, which : Win32cr::Globalization::UProperty) : Int8
     {% if !flag?(:docs) %}
-    C.u_hasBinaryProperty(c, which)
+    Win32cr::LibCBridge.call C.u_hasBinaryProperty(c, which), "icuuc.dll"
     {% end %}
   end
 
   def uStringHasBinaryProperty(s : UInt16*, length : Int32, which : Win32cr::Globalization::UProperty) : Int8
     {% if !flag?(:docs) %}
-    C.u_stringHasBinaryProperty(s, length, which)
+    Win32cr::LibCBridge.call C.u_stringHasBinaryProperty(s, length, which), "icu.dll"
     {% end %}
   end
 
   def uGetBinaryPropertySet(property : Win32cr::Globalization::UProperty, pErrorCode : Win32cr::Globalization::UErrorCode*) : Win32cr::Globalization::USet*
     {% if !flag?(:docs) %}
-    C.u_getBinaryPropertySet(property, pErrorCode)
+    Win32cr::LibCBridge.call C.u_getBinaryPropertySet(property, pErrorCode), "icu.dll"
     {% end %}
   end
 
   def uIsUAlphabetic(c : Int32) : Int8
     {% if !flag?(:docs) %}
-    C.u_isUAlphabetic(c)
+    Win32cr::LibCBridge.call C.u_isUAlphabetic(c), "icuuc.dll"
     {% end %}
   end
 
   def uIsULowercase(c : Int32) : Int8
     {% if !flag?(:docs) %}
-    C.u_isULowercase(c)
+    Win32cr::LibCBridge.call C.u_isULowercase(c), "icuuc.dll"
     {% end %}
   end
 
   def uIsUUppercase(c : Int32) : Int8
     {% if !flag?(:docs) %}
-    C.u_isUUppercase(c)
+    Win32cr::LibCBridge.call C.u_isUUppercase(c), "icuuc.dll"
     {% end %}
   end
 
   def uIsUWhiteSpace(c : Int32) : Int8
     {% if !flag?(:docs) %}
-    C.u_isUWhiteSpace(c)
+    Win32cr::LibCBridge.call C.u_isUWhiteSpace(c), "icuuc.dll"
     {% end %}
   end
 
   def uGetIntPropertyValue(c : Int32, which : Win32cr::Globalization::UProperty) : Int32
     {% if !flag?(:docs) %}
-    C.u_getIntPropertyValue(c, which)
+    Win32cr::LibCBridge.call C.u_getIntPropertyValue(c, which), "icuuc.dll"
     {% end %}
   end
 
   def uGetIntPropertyMinValue(which : Win32cr::Globalization::UProperty) : Int32
     {% if !flag?(:docs) %}
-    C.u_getIntPropertyMinValue(which)
+    Win32cr::LibCBridge.call C.u_getIntPropertyMinValue(which), "icuuc.dll"
     {% end %}
   end
 
   def uGetIntPropertyMaxValue(which : Win32cr::Globalization::UProperty) : Int32
     {% if !flag?(:docs) %}
-    C.u_getIntPropertyMaxValue(which)
+    Win32cr::LibCBridge.call C.u_getIntPropertyMaxValue(which), "icuuc.dll"
     {% end %}
   end
 
   def uGetIntPropertyMap(property : Win32cr::Globalization::UProperty, pErrorCode : Win32cr::Globalization::UErrorCode*) : Win32cr::Globalization::UCPMap*
     {% if !flag?(:docs) %}
-    C.u_getIntPropertyMap(property, pErrorCode)
+    Win32cr::LibCBridge.call C.u_getIntPropertyMap(property, pErrorCode), "icu.dll"
     {% end %}
   end
 
   def uGetNumericValue(c : Int32) : Float64
     {% if !flag?(:docs) %}
-    C.u_getNumericValue(c)
+    Win32cr::LibCBridge.call C.u_getNumericValue(c), "icuuc.dll"
     {% end %}
   end
 
   def uIslower(c : Int32) : Int8
     {% if !flag?(:docs) %}
-    C.u_islower(c)
+    Win32cr::LibCBridge.call C.u_islower(c), "icuuc.dll"
     {% end %}
   end
 
   def uIsupper(c : Int32) : Int8
     {% if !flag?(:docs) %}
-    C.u_isupper(c)
+    Win32cr::LibCBridge.call C.u_isupper(c), "icuuc.dll"
     {% end %}
   end
 
   def uIstitle(c : Int32) : Int8
     {% if !flag?(:docs) %}
-    C.u_istitle(c)
+    Win32cr::LibCBridge.call C.u_istitle(c), "icuuc.dll"
     {% end %}
   end
 
   def uIsdigit(c : Int32) : Int8
     {% if !flag?(:docs) %}
-    C.u_isdigit(c)
+    Win32cr::LibCBridge.call C.u_isdigit(c), "icuuc.dll"
     {% end %}
   end
 
   def uIsalpha(c : Int32) : Int8
     {% if !flag?(:docs) %}
-    C.u_isalpha(c)
+    Win32cr::LibCBridge.call C.u_isalpha(c), "icuuc.dll"
     {% end %}
   end
 
   def uIsalnum(c : Int32) : Int8
     {% if !flag?(:docs) %}
-    C.u_isalnum(c)
+    Win32cr::LibCBridge.call C.u_isalnum(c), "icuuc.dll"
     {% end %}
   end
 
   def uIsxdigit(c : Int32) : Int8
     {% if !flag?(:docs) %}
-    C.u_isxdigit(c)
+    Win32cr::LibCBridge.call C.u_isxdigit(c), "icuuc.dll"
     {% end %}
   end
 
   def uIspunct(c : Int32) : Int8
     {% if !flag?(:docs) %}
-    C.u_ispunct(c)
+    Win32cr::LibCBridge.call C.u_ispunct(c), "icuuc.dll"
     {% end %}
   end
 
   def uIsgraph(c : Int32) : Int8
     {% if !flag?(:docs) %}
-    C.u_isgraph(c)
+    Win32cr::LibCBridge.call C.u_isgraph(c), "icuuc.dll"
     {% end %}
   end
 
   def uIsblank(c : Int32) : Int8
     {% if !flag?(:docs) %}
-    C.u_isblank(c)
+    Win32cr::LibCBridge.call C.u_isblank(c), "icuuc.dll"
     {% end %}
   end
 
   def uIsdefined(c : Int32) : Int8
     {% if !flag?(:docs) %}
-    C.u_isdefined(c)
+    Win32cr::LibCBridge.call C.u_isdefined(c), "icuuc.dll"
     {% end %}
   end
 
   def uIsspace(c : Int32) : Int8
     {% if !flag?(:docs) %}
-    C.u_isspace(c)
+    Win32cr::LibCBridge.call C.u_isspace(c), "icuuc.dll"
     {% end %}
   end
 
   def uIsJavaSpaceChar(c : Int32) : Int8
     {% if !flag?(:docs) %}
-    C.u_isJavaSpaceChar(c)
+    Win32cr::LibCBridge.call C.u_isJavaSpaceChar(c), "icuuc.dll"
     {% end %}
   end
 
   def uIsWhitespace(c : Int32) : Int8
     {% if !flag?(:docs) %}
-    C.u_isWhitespace(c)
+    Win32cr::LibCBridge.call C.u_isWhitespace(c), "icuuc.dll"
     {% end %}
   end
 
   def uIscntrl(c : Int32) : Int8
     {% if !flag?(:docs) %}
-    C.u_iscntrl(c)
+    Win32cr::LibCBridge.call C.u_iscntrl(c), "icuuc.dll"
     {% end %}
   end
 
   def uIsISOControl(c : Int32) : Int8
     {% if !flag?(:docs) %}
-    C.u_isISOControl(c)
+    Win32cr::LibCBridge.call C.u_isISOControl(c), "icuuc.dll"
     {% end %}
   end
 
   def uIsprint(c : Int32) : Int8
     {% if !flag?(:docs) %}
-    C.u_isprint(c)
+    Win32cr::LibCBridge.call C.u_isprint(c), "icuuc.dll"
     {% end %}
   end
 
   def uIsbase(c : Int32) : Int8
     {% if !flag?(:docs) %}
-    C.u_isbase(c)
+    Win32cr::LibCBridge.call C.u_isbase(c), "icuuc.dll"
     {% end %}
   end
 
   def uCharDirection(c : Int32) : Win32cr::Globalization::UCharDirection
     {% if !flag?(:docs) %}
-    C.u_charDirection(c)
+    Win32cr::LibCBridge.call C.u_charDirection(c), "icuuc.dll"
     {% end %}
   end
 
   def uIsMirrored(c : Int32) : Int8
     {% if !flag?(:docs) %}
-    C.u_isMirrored(c)
+    Win32cr::LibCBridge.call C.u_isMirrored(c), "icuuc.dll"
     {% end %}
   end
 
   def uCharMirror(c : Int32) : Int32
     {% if !flag?(:docs) %}
-    C.u_charMirror(c)
+    Win32cr::LibCBridge.call C.u_charMirror(c), "icuuc.dll"
     {% end %}
   end
 
   def uGetBidiPairedBracket(c : Int32) : Int32
     {% if !flag?(:docs) %}
-    C.u_getBidiPairedBracket(c)
+    Win32cr::LibCBridge.call C.u_getBidiPairedBracket(c), "icuuc.dll"
     {% end %}
   end
 
   def uCharType(c : Int32) : Int8
     {% if !flag?(:docs) %}
-    C.u_charType(c)
+    Win32cr::LibCBridge.call C.u_charType(c), "icuuc.dll"
     {% end %}
   end
 
   def uEnumCharTypes(enumRange : Win32cr::Globalization::UCharEnumTypeRange, context : Void*) : Void
     {% if !flag?(:docs) %}
-    C.u_enumCharTypes(enumRange, context)
+    Win32cr::LibCBridge.call C.u_enumCharTypes(enumRange, context), "icuuc.dll"
     {% end %}
   end
 
   def uGetCombiningClass(c : Int32) : UInt8
     {% if !flag?(:docs) %}
-    C.u_getCombiningClass(c)
+    Win32cr::LibCBridge.call C.u_getCombiningClass(c), "icuuc.dll"
     {% end %}
   end
 
   def uCharDigitValue(c : Int32) : Int32
     {% if !flag?(:docs) %}
-    C.u_charDigitValue(c)
+    Win32cr::LibCBridge.call C.u_charDigitValue(c), "icuuc.dll"
     {% end %}
   end
 
   def ublockGetCode(c : Int32) : Win32cr::Globalization::UBlockCode
     {% if !flag?(:docs) %}
-    C.ublock_getCode(c)
+    Win32cr::LibCBridge.call C.ublock_getCode(c), "icuuc.dll"
     {% end %}
   end
 
   def uCharName(code : Int32, nameChoice : Win32cr::Globalization::UCharNameChoice, buffer : Win32cr::Foundation::PSTR, bufferLength : Int32, pErrorCode : Win32cr::Globalization::UErrorCode*) : Int32
     {% if !flag?(:docs) %}
-    C.u_charName(code, nameChoice, buffer, bufferLength, pErrorCode)
+    Win32cr::LibCBridge.call C.u_charName(code, nameChoice, buffer, bufferLength, pErrorCode), "icuuc.dll"
     {% end %}
   end
 
   def uCharFromName(nameChoice : Win32cr::Globalization::UCharNameChoice, name : Win32cr::Foundation::PSTR, pErrorCode : Win32cr::Globalization::UErrorCode*) : Int32
     {% if !flag?(:docs) %}
-    C.u_charFromName(nameChoice, name, pErrorCode)
+    Win32cr::LibCBridge.call C.u_charFromName(nameChoice, name, pErrorCode), "icuuc.dll"
     {% end %}
   end
 
   def uEnumCharNames(start : Int32, limit : Int32, fn : Win32cr::Globalization::UEnumCharNamesFn, context : Void*, nameChoice : Win32cr::Globalization::UCharNameChoice, pErrorCode : Win32cr::Globalization::UErrorCode*) : Void
     {% if !flag?(:docs) %}
-    C.u_enumCharNames(start, limit, fn, context, nameChoice, pErrorCode)
+    Win32cr::LibCBridge.call C.u_enumCharNames(start, limit, fn, context, nameChoice, pErrorCode), "icuuc.dll"
     {% end %}
   end
 
   def uGetPropertyName(property : Win32cr::Globalization::UProperty, nameChoice : Win32cr::Globalization::UPropertyNameChoice) : Win32cr::Foundation::PSTR
     {% if !flag?(:docs) %}
-    C.u_getPropertyName(property, nameChoice)
+    Win32cr::LibCBridge.call C.u_getPropertyName(property, nameChoice), "icuuc.dll"
     {% end %}
   end
 
   def uGetPropertyEnum(alias__ : Win32cr::Foundation::PSTR) : Win32cr::Globalization::UProperty
     {% if !flag?(:docs) %}
-    C.u_getPropertyEnum(alias__)
+    Win32cr::LibCBridge.call C.u_getPropertyEnum(alias__), "icuuc.dll"
     {% end %}
   end
 
   def uGetPropertyValueName(property : Win32cr::Globalization::UProperty, value : Int32, nameChoice : Win32cr::Globalization::UPropertyNameChoice) : Win32cr::Foundation::PSTR
     {% if !flag?(:docs) %}
-    C.u_getPropertyValueName(property, value, nameChoice)
+    Win32cr::LibCBridge.call C.u_getPropertyValueName(property, value, nameChoice), "icuuc.dll"
     {% end %}
   end
 
   def uGetPropertyValueEnum(property : Win32cr::Globalization::UProperty, alias__ : Win32cr::Foundation::PSTR) : Int32
     {% if !flag?(:docs) %}
-    C.u_getPropertyValueEnum(property, alias__)
+    Win32cr::LibCBridge.call C.u_getPropertyValueEnum(property, alias__), "icuuc.dll"
     {% end %}
   end
 
   def uIsIDStart(c : Int32) : Int8
     {% if !flag?(:docs) %}
-    C.u_isIDStart(c)
+    Win32cr::LibCBridge.call C.u_isIDStart(c), "icuuc.dll"
     {% end %}
   end
 
   def uIsIDPart(c : Int32) : Int8
     {% if !flag?(:docs) %}
-    C.u_isIDPart(c)
+    Win32cr::LibCBridge.call C.u_isIDPart(c), "icuuc.dll"
     {% end %}
   end
 
   def uIsIDIgnorable(c : Int32) : Int8
     {% if !flag?(:docs) %}
-    C.u_isIDIgnorable(c)
+    Win32cr::LibCBridge.call C.u_isIDIgnorable(c), "icuuc.dll"
     {% end %}
   end
 
   def uIsJavaIDStart(c : Int32) : Int8
     {% if !flag?(:docs) %}
-    C.u_isJavaIDStart(c)
+    Win32cr::LibCBridge.call C.u_isJavaIDStart(c), "icuuc.dll"
     {% end %}
   end
 
   def uIsJavaIDPart(c : Int32) : Int8
     {% if !flag?(:docs) %}
-    C.u_isJavaIDPart(c)
+    Win32cr::LibCBridge.call C.u_isJavaIDPart(c), "icuuc.dll"
     {% end %}
   end
 
   def uTolower(c : Int32) : Int32
     {% if !flag?(:docs) %}
-    C.u_tolower(c)
+    Win32cr::LibCBridge.call C.u_tolower(c), "icuuc.dll"
     {% end %}
   end
 
   def uToupper(c : Int32) : Int32
     {% if !flag?(:docs) %}
-    C.u_toupper(c)
+    Win32cr::LibCBridge.call C.u_toupper(c), "icuuc.dll"
     {% end %}
   end
 
   def uTotitle(c : Int32) : Int32
     {% if !flag?(:docs) %}
-    C.u_totitle(c)
+    Win32cr::LibCBridge.call C.u_totitle(c), "icuuc.dll"
     {% end %}
   end
 
   def uFoldCase(c : Int32, options : UInt32) : Int32
     {% if !flag?(:docs) %}
-    C.u_foldCase(c, options)
+    Win32cr::LibCBridge.call C.u_foldCase(c, options), "icuuc.dll"
     {% end %}
   end
 
   def uDigit(ch : Int32, radix : Int8) : Int32
     {% if !flag?(:docs) %}
-    C.u_digit(ch, radix)
+    Win32cr::LibCBridge.call C.u_digit(ch, radix), "icuuc.dll"
     {% end %}
   end
 
   def uForDigit(digit : Int32, radix : Int8) : Int32
     {% if !flag?(:docs) %}
-    C.u_forDigit(digit, radix)
+    Win32cr::LibCBridge.call C.u_forDigit(digit, radix), "icuuc.dll"
     {% end %}
   end
 
   def uCharAge(c : Int32, versionArray : UInt8*) : Void
     {% if !flag?(:docs) %}
-    C.u_charAge(c, versionArray)
+    Win32cr::LibCBridge.call C.u_charAge(c, versionArray), "icuuc.dll"
     {% end %}
   end
 
   def uGetUnicodeVersion(versionArray : UInt8*) : Void
     {% if !flag?(:docs) %}
-    C.u_getUnicodeVersion(versionArray)
+    Win32cr::LibCBridge.call C.u_getUnicodeVersion(versionArray), "icuuc.dll"
     {% end %}
   end
 
   def uGetFCNFKCClosure(c : Int32, dest : UInt16*, destCapacity : Int32, pErrorCode : Win32cr::Globalization::UErrorCode*) : Int32
     {% if !flag?(:docs) %}
-    C.u_getFC_NFKC_Closure(c, dest, destCapacity, pErrorCode)
+    Win32cr::LibCBridge.call C.u_getFC_NFKC_Closure(c, dest, destCapacity, pErrorCode), "icuuc.dll"
     {% end %}
   end
 
   def ubidiOpen : Win32cr::Globalization::UBiDi*
     {% if !flag?(:docs) %}
-    C.ubidi_open
+    Win32cr::LibCBridge.call C.ubidi_open, "icuuc.dll"
     {% end %}
   end
 
   def ubidiOpenSized(maxLength : Int32, maxRunCount : Int32, pErrorCode : Win32cr::Globalization::UErrorCode*) : Win32cr::Globalization::UBiDi*
     {% if !flag?(:docs) %}
-    C.ubidi_openSized(maxLength, maxRunCount, pErrorCode)
+    Win32cr::LibCBridge.call C.ubidi_openSized(maxLength, maxRunCount, pErrorCode), "icuuc.dll"
     {% end %}
   end
 
   def ubidiClose(pBiDi : Win32cr::Globalization::UBiDi*) : Void
     {% if !flag?(:docs) %}
-    C.ubidi_close(pBiDi)
+    Win32cr::LibCBridge.call C.ubidi_close(pBiDi), "icuuc.dll"
     {% end %}
   end
 
   def ubidiSetInverse(pBiDi : Win32cr::Globalization::UBiDi*, isInverse : Int8) : Void
     {% if !flag?(:docs) %}
-    C.ubidi_setInverse(pBiDi, isInverse)
+    Win32cr::LibCBridge.call C.ubidi_setInverse(pBiDi, isInverse), "icuuc.dll"
     {% end %}
   end
 
   def ubidiIsInverse(pBiDi : Win32cr::Globalization::UBiDi*) : Int8
     {% if !flag?(:docs) %}
-    C.ubidi_isInverse(pBiDi)
+    Win32cr::LibCBridge.call C.ubidi_isInverse(pBiDi), "icuuc.dll"
     {% end %}
   end
 
   def ubidiOrderParagraphsLTR(pBiDi : Win32cr::Globalization::UBiDi*, orderParagraphsLTR : Int8) : Void
     {% if !flag?(:docs) %}
-    C.ubidi_orderParagraphsLTR(pBiDi, orderParagraphsLTR)
+    Win32cr::LibCBridge.call C.ubidi_orderParagraphsLTR(pBiDi, orderParagraphsLTR), "icuuc.dll"
     {% end %}
   end
 
   def ubidiIsOrderParagraphsLTR(pBiDi : Win32cr::Globalization::UBiDi*) : Int8
     {% if !flag?(:docs) %}
-    C.ubidi_isOrderParagraphsLTR(pBiDi)
+    Win32cr::LibCBridge.call C.ubidi_isOrderParagraphsLTR(pBiDi), "icuuc.dll"
     {% end %}
   end
 
   def ubidiSetReorderingMode(pBiDi : Win32cr::Globalization::UBiDi*, reorderingMode : Win32cr::Globalization::UBiDiReorderingMode) : Void
     {% if !flag?(:docs) %}
-    C.ubidi_setReorderingMode(pBiDi, reorderingMode)
+    Win32cr::LibCBridge.call C.ubidi_setReorderingMode(pBiDi, reorderingMode), "icuuc.dll"
     {% end %}
   end
 
   def ubidiGetReorderingMode(pBiDi : Win32cr::Globalization::UBiDi*) : Win32cr::Globalization::UBiDiReorderingMode
     {% if !flag?(:docs) %}
-    C.ubidi_getReorderingMode(pBiDi)
+    Win32cr::LibCBridge.call C.ubidi_getReorderingMode(pBiDi), "icuuc.dll"
     {% end %}
   end
 
   def ubidiSetReorderingOptions(pBiDi : Win32cr::Globalization::UBiDi*, reorderingOptions : UInt32) : Void
     {% if !flag?(:docs) %}
-    C.ubidi_setReorderingOptions(pBiDi, reorderingOptions)
+    Win32cr::LibCBridge.call C.ubidi_setReorderingOptions(pBiDi, reorderingOptions), "icuuc.dll"
     {% end %}
   end
 
   def ubidiGetReorderingOptions(pBiDi : Win32cr::Globalization::UBiDi*) : UInt32
     {% if !flag?(:docs) %}
-    C.ubidi_getReorderingOptions(pBiDi)
+    Win32cr::LibCBridge.call C.ubidi_getReorderingOptions(pBiDi), "icuuc.dll"
     {% end %}
   end
 
   def ubidiSetContext(pBiDi : Win32cr::Globalization::UBiDi*, prologue : UInt16*, proLength : Int32, epilogue : UInt16*, epiLength : Int32, pErrorCode : Win32cr::Globalization::UErrorCode*) : Void
     {% if !flag?(:docs) %}
-    C.ubidi_setContext(pBiDi, prologue, proLength, epilogue, epiLength, pErrorCode)
+    Win32cr::LibCBridge.call C.ubidi_setContext(pBiDi, prologue, proLength, epilogue, epiLength, pErrorCode), "icuuc.dll"
     {% end %}
   end
 
   def ubidiSetPara(pBiDi : Win32cr::Globalization::UBiDi*, text : UInt16*, length : Int32, paraLevel : UInt8, embeddingLevels : UInt8*, pErrorCode : Win32cr::Globalization::UErrorCode*) : Void
     {% if !flag?(:docs) %}
-    C.ubidi_setPara(pBiDi, text, length, paraLevel, embeddingLevels, pErrorCode)
+    Win32cr::LibCBridge.call C.ubidi_setPara(pBiDi, text, length, paraLevel, embeddingLevels, pErrorCode), "icuuc.dll"
     {% end %}
   end
 
   def ubidiSetLine(pParaBiDi : Win32cr::Globalization::UBiDi*, start : Int32, limit : Int32, pLineBiDi : Win32cr::Globalization::UBiDi*, pErrorCode : Win32cr::Globalization::UErrorCode*) : Void
     {% if !flag?(:docs) %}
-    C.ubidi_setLine(pParaBiDi, start, limit, pLineBiDi, pErrorCode)
+    Win32cr::LibCBridge.call C.ubidi_setLine(pParaBiDi, start, limit, pLineBiDi, pErrorCode), "icuuc.dll"
     {% end %}
   end
 
   def ubidiGetDirection(pBiDi : Win32cr::Globalization::UBiDi*) : Win32cr::Globalization::UBiDiDirection
     {% if !flag?(:docs) %}
-    C.ubidi_getDirection(pBiDi)
+    Win32cr::LibCBridge.call C.ubidi_getDirection(pBiDi), "icuuc.dll"
     {% end %}
   end
 
   def ubidiGetBaseDirection(text : UInt16*, length : Int32) : Win32cr::Globalization::UBiDiDirection
     {% if !flag?(:docs) %}
-    C.ubidi_getBaseDirection(text, length)
+    Win32cr::LibCBridge.call C.ubidi_getBaseDirection(text, length), "icuuc.dll"
     {% end %}
   end
 
   def ubidiGetText(pBiDi : Win32cr::Globalization::UBiDi*) : UInt16*
     {% if !flag?(:docs) %}
-    C.ubidi_getText(pBiDi)
+    Win32cr::LibCBridge.call C.ubidi_getText(pBiDi), "icuuc.dll"
     {% end %}
   end
 
   def ubidiGetLength(pBiDi : Win32cr::Globalization::UBiDi*) : Int32
     {% if !flag?(:docs) %}
-    C.ubidi_getLength(pBiDi)
+    Win32cr::LibCBridge.call C.ubidi_getLength(pBiDi), "icuuc.dll"
     {% end %}
   end
 
   def ubidiGetParaLevel(pBiDi : Win32cr::Globalization::UBiDi*) : UInt8
     {% if !flag?(:docs) %}
-    C.ubidi_getParaLevel(pBiDi)
+    Win32cr::LibCBridge.call C.ubidi_getParaLevel(pBiDi), "icuuc.dll"
     {% end %}
   end
 
   def ubidiCountParagraphs(pBiDi : Win32cr::Globalization::UBiDi*) : Int32
     {% if !flag?(:docs) %}
-    C.ubidi_countParagraphs(pBiDi)
+    Win32cr::LibCBridge.call C.ubidi_countParagraphs(pBiDi), "icuuc.dll"
     {% end %}
   end
 
   def ubidiGetParagraph(pBiDi : Win32cr::Globalization::UBiDi*, charIndex : Int32, pParaStart : Int32*, pParaLimit : Int32*, pParaLevel : UInt8*, pErrorCode : Win32cr::Globalization::UErrorCode*) : Int32
     {% if !flag?(:docs) %}
-    C.ubidi_getParagraph(pBiDi, charIndex, pParaStart, pParaLimit, pParaLevel, pErrorCode)
+    Win32cr::LibCBridge.call C.ubidi_getParagraph(pBiDi, charIndex, pParaStart, pParaLimit, pParaLevel, pErrorCode), "icuuc.dll"
     {% end %}
   end
 
   def ubidiGetParagraphByIndex(pBiDi : Win32cr::Globalization::UBiDi*, paraIndex : Int32, pParaStart : Int32*, pParaLimit : Int32*, pParaLevel : UInt8*, pErrorCode : Win32cr::Globalization::UErrorCode*) : Void
     {% if !flag?(:docs) %}
-    C.ubidi_getParagraphByIndex(pBiDi, paraIndex, pParaStart, pParaLimit, pParaLevel, pErrorCode)
+    Win32cr::LibCBridge.call C.ubidi_getParagraphByIndex(pBiDi, paraIndex, pParaStart, pParaLimit, pParaLevel, pErrorCode), "icuuc.dll"
     {% end %}
   end
 
   def ubidiGetLevelAt(pBiDi : Win32cr::Globalization::UBiDi*, charIndex : Int32) : UInt8
     {% if !flag?(:docs) %}
-    C.ubidi_getLevelAt(pBiDi, charIndex)
+    Win32cr::LibCBridge.call C.ubidi_getLevelAt(pBiDi, charIndex), "icuuc.dll"
     {% end %}
   end
 
   def ubidiGetLevels(pBiDi : Win32cr::Globalization::UBiDi*, pErrorCode : Win32cr::Globalization::UErrorCode*) : UInt8*
     {% if !flag?(:docs) %}
-    C.ubidi_getLevels(pBiDi, pErrorCode)
+    Win32cr::LibCBridge.call C.ubidi_getLevels(pBiDi, pErrorCode), "icuuc.dll"
     {% end %}
   end
 
   def ubidiGetLogicalRun(pBiDi : Win32cr::Globalization::UBiDi*, logicalPosition : Int32, pLogicalLimit : Int32*, pLevel : UInt8*) : Void
     {% if !flag?(:docs) %}
-    C.ubidi_getLogicalRun(pBiDi, logicalPosition, pLogicalLimit, pLevel)
+    Win32cr::LibCBridge.call C.ubidi_getLogicalRun(pBiDi, logicalPosition, pLogicalLimit, pLevel), "icuuc.dll"
     {% end %}
   end
 
   def ubidiCountRuns(pBiDi : Win32cr::Globalization::UBiDi*, pErrorCode : Win32cr::Globalization::UErrorCode*) : Int32
     {% if !flag?(:docs) %}
-    C.ubidi_countRuns(pBiDi, pErrorCode)
+    Win32cr::LibCBridge.call C.ubidi_countRuns(pBiDi, pErrorCode), "icuuc.dll"
     {% end %}
   end
 
   def ubidiGetVisualRun(pBiDi : Win32cr::Globalization::UBiDi*, runIndex : Int32, pLogicalStart : Int32*, pLength : Int32*) : Win32cr::Globalization::UBiDiDirection
     {% if !flag?(:docs) %}
-    C.ubidi_getVisualRun(pBiDi, runIndex, pLogicalStart, pLength)
+    Win32cr::LibCBridge.call C.ubidi_getVisualRun(pBiDi, runIndex, pLogicalStart, pLength), "icuuc.dll"
     {% end %}
   end
 
   def ubidiGetVisualIndex(pBiDi : Win32cr::Globalization::UBiDi*, logicalIndex : Int32, pErrorCode : Win32cr::Globalization::UErrorCode*) : Int32
     {% if !flag?(:docs) %}
-    C.ubidi_getVisualIndex(pBiDi, logicalIndex, pErrorCode)
+    Win32cr::LibCBridge.call C.ubidi_getVisualIndex(pBiDi, logicalIndex, pErrorCode), "icuuc.dll"
     {% end %}
   end
 
   def ubidiGetLogicalIndex(pBiDi : Win32cr::Globalization::UBiDi*, visualIndex : Int32, pErrorCode : Win32cr::Globalization::UErrorCode*) : Int32
     {% if !flag?(:docs) %}
-    C.ubidi_getLogicalIndex(pBiDi, visualIndex, pErrorCode)
+    Win32cr::LibCBridge.call C.ubidi_getLogicalIndex(pBiDi, visualIndex, pErrorCode), "icuuc.dll"
     {% end %}
   end
 
   def ubidiGetLogicalMap(pBiDi : Win32cr::Globalization::UBiDi*, indexMap : Int32*, pErrorCode : Win32cr::Globalization::UErrorCode*) : Void
     {% if !flag?(:docs) %}
-    C.ubidi_getLogicalMap(pBiDi, indexMap, pErrorCode)
+    Win32cr::LibCBridge.call C.ubidi_getLogicalMap(pBiDi, indexMap, pErrorCode), "icuuc.dll"
     {% end %}
   end
 
   def ubidiGetVisualMap(pBiDi : Win32cr::Globalization::UBiDi*, indexMap : Int32*, pErrorCode : Win32cr::Globalization::UErrorCode*) : Void
     {% if !flag?(:docs) %}
-    C.ubidi_getVisualMap(pBiDi, indexMap, pErrorCode)
+    Win32cr::LibCBridge.call C.ubidi_getVisualMap(pBiDi, indexMap, pErrorCode), "icuuc.dll"
     {% end %}
   end
 
   def ubidiReorderLogical(levels : UInt8*, length : Int32, indexMap : Int32*) : Void
     {% if !flag?(:docs) %}
-    C.ubidi_reorderLogical(levels, length, indexMap)
+    Win32cr::LibCBridge.call C.ubidi_reorderLogical(levels, length, indexMap), "icuuc.dll"
     {% end %}
   end
 
   def ubidiReorderVisual(levels : UInt8*, length : Int32, indexMap : Int32*) : Void
     {% if !flag?(:docs) %}
-    C.ubidi_reorderVisual(levels, length, indexMap)
+    Win32cr::LibCBridge.call C.ubidi_reorderVisual(levels, length, indexMap), "icuuc.dll"
     {% end %}
   end
 
   def ubidiInvertMap(srcMap : Int32*, destMap : Int32*, length : Int32) : Void
     {% if !flag?(:docs) %}
-    C.ubidi_invertMap(srcMap, destMap, length)
+    Win32cr::LibCBridge.call C.ubidi_invertMap(srcMap, destMap, length), "icuuc.dll"
     {% end %}
   end
 
   def ubidiGetProcessedLength(pBiDi : Win32cr::Globalization::UBiDi*) : Int32
     {% if !flag?(:docs) %}
-    C.ubidi_getProcessedLength(pBiDi)
+    Win32cr::LibCBridge.call C.ubidi_getProcessedLength(pBiDi), "icuuc.dll"
     {% end %}
   end
 
   def ubidiGetResultLength(pBiDi : Win32cr::Globalization::UBiDi*) : Int32
     {% if !flag?(:docs) %}
-    C.ubidi_getResultLength(pBiDi)
+    Win32cr::LibCBridge.call C.ubidi_getResultLength(pBiDi), "icuuc.dll"
     {% end %}
   end
 
   def ubidiGetCustomizedClass(pBiDi : Win32cr::Globalization::UBiDi*, c : Int32) : Win32cr::Globalization::UCharDirection
     {% if !flag?(:docs) %}
-    C.ubidi_getCustomizedClass(pBiDi, c)
+    Win32cr::LibCBridge.call C.ubidi_getCustomizedClass(pBiDi, c), "icuuc.dll"
     {% end %}
   end
 
   def ubidiSetClassCallback(pBiDi : Win32cr::Globalization::UBiDi*, newFn : Win32cr::Globalization::UBiDiClassCallback, newContext : Void*, oldFn : Win32cr::Globalization::UBiDiClassCallback*, oldContext : Void**, pErrorCode : Win32cr::Globalization::UErrorCode*) : Void
     {% if !flag?(:docs) %}
-    C.ubidi_setClassCallback(pBiDi, newFn, newContext, oldFn, oldContext, pErrorCode)
+    Win32cr::LibCBridge.call C.ubidi_setClassCallback(pBiDi, newFn, newContext, oldFn, oldContext, pErrorCode), "icuuc.dll"
     {% end %}
   end
 
   def ubidiGetClassCallback(pBiDi : Win32cr::Globalization::UBiDi*, fn : Win32cr::Globalization::UBiDiClassCallback*, context : Void**) : Void
     {% if !flag?(:docs) %}
-    C.ubidi_getClassCallback(pBiDi, fn, context)
+    Win32cr::LibCBridge.call C.ubidi_getClassCallback(pBiDi, fn, context), "icuuc.dll"
     {% end %}
   end
 
   def ubidiWriteReordered(pBiDi : Win32cr::Globalization::UBiDi*, dest : UInt16*, destSize : Int32, options : UInt16, pErrorCode : Win32cr::Globalization::UErrorCode*) : Int32
     {% if !flag?(:docs) %}
-    C.ubidi_writeReordered(pBiDi, dest, destSize, options, pErrorCode)
+    Win32cr::LibCBridge.call C.ubidi_writeReordered(pBiDi, dest, destSize, options, pErrorCode), "icuuc.dll"
     {% end %}
   end
 
   def ubidiWriteReverse(src : UInt16*, srcLength : Int32, dest : UInt16*, destSize : Int32, options : UInt16, pErrorCode : Win32cr::Globalization::UErrorCode*) : Int32
     {% if !flag?(:docs) %}
-    C.ubidi_writeReverse(src, srcLength, dest, destSize, options, pErrorCode)
+    Win32cr::LibCBridge.call C.ubidi_writeReverse(src, srcLength, dest, destSize, options, pErrorCode), "icuuc.dll"
     {% end %}
   end
 
   def ubiditransformTransform(pBiDiTransform : Win32cr::Globalization::UBiDiTransform*, src : UInt16*, srcLength : Int32, dest : UInt16*, destSize : Int32, inParaLevel : UInt8, inOrder : Win32cr::Globalization::UBiDiOrder, outParaLevel : UInt8, outOrder : Win32cr::Globalization::UBiDiOrder, doMirroring : Win32cr::Globalization::UBiDiMirroring, shapingOptions : UInt32, pErrorCode : Win32cr::Globalization::UErrorCode*) : UInt32
     {% if !flag?(:docs) %}
-    C.ubiditransform_transform(pBiDiTransform, src, srcLength, dest, destSize, inParaLevel, inOrder, outParaLevel, outOrder, doMirroring, shapingOptions, pErrorCode)
+    Win32cr::LibCBridge.call C.ubiditransform_transform(pBiDiTransform, src, srcLength, dest, destSize, inParaLevel, inOrder, outParaLevel, outOrder, doMirroring, shapingOptions, pErrorCode), "icuuc.dll"
     {% end %}
   end
 
   def ubiditransformOpen(pErrorCode : Win32cr::Globalization::UErrorCode*) : Win32cr::Globalization::UBiDiTransform*
     {% if !flag?(:docs) %}
-    C.ubiditransform_open(pErrorCode)
+    Win32cr::LibCBridge.call C.ubiditransform_open(pErrorCode), "icuuc.dll"
     {% end %}
   end
 
   def ubiditransformClose(pBidiTransform : Win32cr::Globalization::UBiDiTransform*) : Void
     {% if !flag?(:docs) %}
-    C.ubiditransform_close(pBidiTransform)
+    Win32cr::LibCBridge.call C.ubiditransform_close(pBidiTransform), "icuuc.dll"
     {% end %}
   end
 
   def utextClose(ut : Win32cr::Globalization::UText*) : Win32cr::Globalization::UText*
     {% if !flag?(:docs) %}
-    C.utext_close(ut)
+    Win32cr::LibCBridge.call C.utext_close(ut), "icuuc.dll"
     {% end %}
   end
 
   def utextOpenUTF8(ut : Win32cr::Globalization::UText*, s : Win32cr::Foundation::PSTR, length : Int64, status : Win32cr::Globalization::UErrorCode*) : Win32cr::Globalization::UText*
     {% if !flag?(:docs) %}
-    C.utext_openUTF8(ut, s, length, status)
+    Win32cr::LibCBridge.call C.utext_openUTF8(ut, s, length, status), "icuuc.dll"
     {% end %}
   end
 
   def utextOpenUChars(ut : Win32cr::Globalization::UText*, s : UInt16*, length : Int64, status : Win32cr::Globalization::UErrorCode*) : Win32cr::Globalization::UText*
     {% if !flag?(:docs) %}
-    C.utext_openUChars(ut, s, length, status)
+    Win32cr::LibCBridge.call C.utext_openUChars(ut, s, length, status), "icuuc.dll"
     {% end %}
   end
 
   def utextClone(dest : Win32cr::Globalization::UText*, src : Win32cr::Globalization::UText*, deep : Int8, readOnly : Int8, status : Win32cr::Globalization::UErrorCode*) : Win32cr::Globalization::UText*
     {% if !flag?(:docs) %}
-    C.utext_clone(dest, src, deep, readOnly, status)
+    Win32cr::LibCBridge.call C.utext_clone(dest, src, deep, readOnly, status), "icuuc.dll"
     {% end %}
   end
 
   def utextEquals(a : Win32cr::Globalization::UText*, b : Win32cr::Globalization::UText*) : Int8
     {% if !flag?(:docs) %}
-    C.utext_equals(a, b)
+    Win32cr::LibCBridge.call C.utext_equals(a, b), "icuuc.dll"
     {% end %}
   end
 
   def utextNativeLength(ut : Win32cr::Globalization::UText*) : Int64
     {% if !flag?(:docs) %}
-    C.utext_nativeLength(ut)
+    Win32cr::LibCBridge.call C.utext_nativeLength(ut), "icuuc.dll"
     {% end %}
   end
 
   def utextIsLengthExpensive(ut : Win32cr::Globalization::UText*) : Int8
     {% if !flag?(:docs) %}
-    C.utext_isLengthExpensive(ut)
+    Win32cr::LibCBridge.call C.utext_isLengthExpensive(ut), "icuuc.dll"
     {% end %}
   end
 
   def utextChar32At(ut : Win32cr::Globalization::UText*, nativeIndex : Int64) : Int32
     {% if !flag?(:docs) %}
-    C.utext_char32At(ut, nativeIndex)
+    Win32cr::LibCBridge.call C.utext_char32At(ut, nativeIndex), "icuuc.dll"
     {% end %}
   end
 
   def utextCurrent32(ut : Win32cr::Globalization::UText*) : Int32
     {% if !flag?(:docs) %}
-    C.utext_current32(ut)
+    Win32cr::LibCBridge.call C.utext_current32(ut), "icuuc.dll"
     {% end %}
   end
 
   def utextNext32(ut : Win32cr::Globalization::UText*) : Int32
     {% if !flag?(:docs) %}
-    C.utext_next32(ut)
+    Win32cr::LibCBridge.call C.utext_next32(ut), "icuuc.dll"
     {% end %}
   end
 
   def utextPrevious32(ut : Win32cr::Globalization::UText*) : Int32
     {% if !flag?(:docs) %}
-    C.utext_previous32(ut)
+    Win32cr::LibCBridge.call C.utext_previous32(ut), "icuuc.dll"
     {% end %}
   end
 
   def utextNext32From(ut : Win32cr::Globalization::UText*, nativeIndex : Int64) : Int32
     {% if !flag?(:docs) %}
-    C.utext_next32From(ut, nativeIndex)
+    Win32cr::LibCBridge.call C.utext_next32From(ut, nativeIndex), "icuuc.dll"
     {% end %}
   end
 
   def utextPrevious32From(ut : Win32cr::Globalization::UText*, nativeIndex : Int64) : Int32
     {% if !flag?(:docs) %}
-    C.utext_previous32From(ut, nativeIndex)
+    Win32cr::LibCBridge.call C.utext_previous32From(ut, nativeIndex), "icuuc.dll"
     {% end %}
   end
 
   def utextGetNativeIndex(ut : Win32cr::Globalization::UText*) : Int64
     {% if !flag?(:docs) %}
-    C.utext_getNativeIndex(ut)
+    Win32cr::LibCBridge.call C.utext_getNativeIndex(ut), "icuuc.dll"
     {% end %}
   end
 
   def utextSetNativeIndex(ut : Win32cr::Globalization::UText*, nativeIndex : Int64) : Void
     {% if !flag?(:docs) %}
-    C.utext_setNativeIndex(ut, nativeIndex)
+    Win32cr::LibCBridge.call C.utext_setNativeIndex(ut, nativeIndex), "icuuc.dll"
     {% end %}
   end
 
   def utextMoveIndex32(ut : Win32cr::Globalization::UText*, delta : Int32) : Int8
     {% if !flag?(:docs) %}
-    C.utext_moveIndex32(ut, delta)
+    Win32cr::LibCBridge.call C.utext_moveIndex32(ut, delta), "icuuc.dll"
     {% end %}
   end
 
   def utextGetPreviousNativeIndex(ut : Win32cr::Globalization::UText*) : Int64
     {% if !flag?(:docs) %}
-    C.utext_getPreviousNativeIndex(ut)
+    Win32cr::LibCBridge.call C.utext_getPreviousNativeIndex(ut), "icuuc.dll"
     {% end %}
   end
 
   def utextExtract(ut : Win32cr::Globalization::UText*, nativeStart : Int64, nativeLimit : Int64, dest : UInt16*, destCapacity : Int32, status : Win32cr::Globalization::UErrorCode*) : Int32
     {% if !flag?(:docs) %}
-    C.utext_extract(ut, nativeStart, nativeLimit, dest, destCapacity, status)
+    Win32cr::LibCBridge.call C.utext_extract(ut, nativeStart, nativeLimit, dest, destCapacity, status), "icuuc.dll"
     {% end %}
   end
 
   def utextIsWritable(ut : Win32cr::Globalization::UText*) : Int8
     {% if !flag?(:docs) %}
-    C.utext_isWritable(ut)
+    Win32cr::LibCBridge.call C.utext_isWritable(ut), "icuuc.dll"
     {% end %}
   end
 
   def utextHasMetaData(ut : Win32cr::Globalization::UText*) : Int8
     {% if !flag?(:docs) %}
-    C.utext_hasMetaData(ut)
+    Win32cr::LibCBridge.call C.utext_hasMetaData(ut), "icuuc.dll"
     {% end %}
   end
 
   def utextReplace(ut : Win32cr::Globalization::UText*, nativeStart : Int64, nativeLimit : Int64, replacementText : UInt16*, replacementLength : Int32, status : Win32cr::Globalization::UErrorCode*) : Int32
     {% if !flag?(:docs) %}
-    C.utext_replace(ut, nativeStart, nativeLimit, replacementText, replacementLength, status)
+    Win32cr::LibCBridge.call C.utext_replace(ut, nativeStart, nativeLimit, replacementText, replacementLength, status), "icuuc.dll"
     {% end %}
   end
 
   def utextCopy(ut : Win32cr::Globalization::UText*, nativeStart : Int64, nativeLimit : Int64, destIndex : Int64, move : Int8, status : Win32cr::Globalization::UErrorCode*) : Void
     {% if !flag?(:docs) %}
-    C.utext_copy(ut, nativeStart, nativeLimit, destIndex, move, status)
+    Win32cr::LibCBridge.call C.utext_copy(ut, nativeStart, nativeLimit, destIndex, move, status), "icuuc.dll"
     {% end %}
   end
 
   def utextFreeze(ut : Win32cr::Globalization::UText*) : Void
     {% if !flag?(:docs) %}
-    C.utext_freeze(ut)
+    Win32cr::LibCBridge.call C.utext_freeze(ut), "icuuc.dll"
     {% end %}
   end
 
   def utextSetup(ut : Win32cr::Globalization::UText*, extraSpace : Int32, status : Win32cr::Globalization::UErrorCode*) : Win32cr::Globalization::UText*
     {% if !flag?(:docs) %}
-    C.utext_setup(ut, extraSpace, status)
+    Win32cr::LibCBridge.call C.utext_setup(ut, extraSpace, status), "icuuc.dll"
     {% end %}
   end
 
   def usetOpenEmpty : Win32cr::Globalization::USet*
     {% if !flag?(:docs) %}
-    C.uset_openEmpty
+    Win32cr::LibCBridge.call C.uset_openEmpty, "icuuc.dll"
     {% end %}
   end
 
   def usetOpen(start : Int32, end__ : Int32) : Win32cr::Globalization::USet*
     {% if !flag?(:docs) %}
-    C.uset_open(start, end__)
+    Win32cr::LibCBridge.call C.uset_open(start, end__), "icuuc.dll"
     {% end %}
   end
 
   def usetOpenPattern(pattern : UInt16*, patternLength : Int32, ec : Win32cr::Globalization::UErrorCode*) : Win32cr::Globalization::USet*
     {% if !flag?(:docs) %}
-    C.uset_openPattern(pattern, patternLength, ec)
+    Win32cr::LibCBridge.call C.uset_openPattern(pattern, patternLength, ec), "icuuc.dll"
     {% end %}
   end
 
   def usetOpenPatternOptions(pattern : UInt16*, patternLength : Int32, options : UInt32, ec : Win32cr::Globalization::UErrorCode*) : Win32cr::Globalization::USet*
     {% if !flag?(:docs) %}
-    C.uset_openPatternOptions(pattern, patternLength, options, ec)
+    Win32cr::LibCBridge.call C.uset_openPatternOptions(pattern, patternLength, options, ec), "icuuc.dll"
     {% end %}
   end
 
   def usetClose(set : Win32cr::Globalization::USet*) : Void
     {% if !flag?(:docs) %}
-    C.uset_close(set)
+    Win32cr::LibCBridge.call C.uset_close(set), "icuuc.dll"
     {% end %}
   end
 
   def usetClone(set : Win32cr::Globalization::USet*) : Win32cr::Globalization::USet*
     {% if !flag?(:docs) %}
-    C.uset_clone(set)
+    Win32cr::LibCBridge.call C.uset_clone(set), "icuuc.dll"
     {% end %}
   end
 
   def usetIsFrozen(set : Win32cr::Globalization::USet*) : Int8
     {% if !flag?(:docs) %}
-    C.uset_isFrozen(set)
+    Win32cr::LibCBridge.call C.uset_isFrozen(set), "icuuc.dll"
     {% end %}
   end
 
   def usetFreeze(set : Win32cr::Globalization::USet*) : Void
     {% if !flag?(:docs) %}
-    C.uset_freeze(set)
+    Win32cr::LibCBridge.call C.uset_freeze(set), "icuuc.dll"
     {% end %}
   end
 
   def usetCloneAsThawed(set : Win32cr::Globalization::USet*) : Win32cr::Globalization::USet*
     {% if !flag?(:docs) %}
-    C.uset_cloneAsThawed(set)
+    Win32cr::LibCBridge.call C.uset_cloneAsThawed(set), "icuuc.dll"
     {% end %}
   end
 
   def usetSet(set : Win32cr::Globalization::USet*, start : Int32, end__ : Int32) : Void
     {% if !flag?(:docs) %}
-    C.uset_set(set, start, end__)
+    Win32cr::LibCBridge.call C.uset_set(set, start, end__), "icuuc.dll"
     {% end %}
   end
 
   def usetApplyPattern(set : Win32cr::Globalization::USet*, pattern : UInt16*, patternLength : Int32, options : UInt32, status : Win32cr::Globalization::UErrorCode*) : Int32
     {% if !flag?(:docs) %}
-    C.uset_applyPattern(set, pattern, patternLength, options, status)
+    Win32cr::LibCBridge.call C.uset_applyPattern(set, pattern, patternLength, options, status), "icuuc.dll"
     {% end %}
   end
 
   def usetApplyIntPropertyValue(set : Win32cr::Globalization::USet*, prop : Win32cr::Globalization::UProperty, value : Int32, ec : Win32cr::Globalization::UErrorCode*) : Void
     {% if !flag?(:docs) %}
-    C.uset_applyIntPropertyValue(set, prop, value, ec)
+    Win32cr::LibCBridge.call C.uset_applyIntPropertyValue(set, prop, value, ec), "icuuc.dll"
     {% end %}
   end
 
   def usetApplyPropertyAlias(set : Win32cr::Globalization::USet*, prop : UInt16*, propLength : Int32, value : UInt16*, valueLength : Int32, ec : Win32cr::Globalization::UErrorCode*) : Void
     {% if !flag?(:docs) %}
-    C.uset_applyPropertyAlias(set, prop, propLength, value, valueLength, ec)
+    Win32cr::LibCBridge.call C.uset_applyPropertyAlias(set, prop, propLength, value, valueLength, ec), "icuuc.dll"
     {% end %}
   end
 
   def usetResemblesPattern(pattern : UInt16*, patternLength : Int32, pos : Int32) : Int8
     {% if !flag?(:docs) %}
-    C.uset_resemblesPattern(pattern, patternLength, pos)
+    Win32cr::LibCBridge.call C.uset_resemblesPattern(pattern, patternLength, pos), "icuuc.dll"
     {% end %}
   end
 
   def usetToPattern(set : Win32cr::Globalization::USet*, result : UInt16*, resultCapacity : Int32, escapeUnprintable : Int8, ec : Win32cr::Globalization::UErrorCode*) : Int32
     {% if !flag?(:docs) %}
-    C.uset_toPattern(set, result, resultCapacity, escapeUnprintable, ec)
+    Win32cr::LibCBridge.call C.uset_toPattern(set, result, resultCapacity, escapeUnprintable, ec), "icuuc.dll"
     {% end %}
   end
 
   def usetAdd(set : Win32cr::Globalization::USet*, c : Int32) : Void
     {% if !flag?(:docs) %}
-    C.uset_add(set, c)
+    Win32cr::LibCBridge.call C.uset_add(set, c), "icuuc.dll"
     {% end %}
   end
 
   def usetAddAll(set : Win32cr::Globalization::USet*, additionalSet : Win32cr::Globalization::USet*) : Void
     {% if !flag?(:docs) %}
-    C.uset_addAll(set, additionalSet)
+    Win32cr::LibCBridge.call C.uset_addAll(set, additionalSet), "icuuc.dll"
     {% end %}
   end
 
   def usetAddRange(set : Win32cr::Globalization::USet*, start : Int32, end__ : Int32) : Void
     {% if !flag?(:docs) %}
-    C.uset_addRange(set, start, end__)
+    Win32cr::LibCBridge.call C.uset_addRange(set, start, end__), "icuuc.dll"
     {% end %}
   end
 
   def usetAddString(set : Win32cr::Globalization::USet*, str : UInt16*, strLen : Int32) : Void
     {% if !flag?(:docs) %}
-    C.uset_addString(set, str, strLen)
+    Win32cr::LibCBridge.call C.uset_addString(set, str, strLen), "icuuc.dll"
     {% end %}
   end
 
   def usetAddAllCodePoints(set : Win32cr::Globalization::USet*, str : UInt16*, strLen : Int32) : Void
     {% if !flag?(:docs) %}
-    C.uset_addAllCodePoints(set, str, strLen)
+    Win32cr::LibCBridge.call C.uset_addAllCodePoints(set, str, strLen), "icuuc.dll"
     {% end %}
   end
 
   def usetRemove(set : Win32cr::Globalization::USet*, c : Int32) : Void
     {% if !flag?(:docs) %}
-    C.uset_remove(set, c)
+    Win32cr::LibCBridge.call C.uset_remove(set, c), "icuuc.dll"
     {% end %}
   end
 
   def usetRemoveRange(set : Win32cr::Globalization::USet*, start : Int32, end__ : Int32) : Void
     {% if !flag?(:docs) %}
-    C.uset_removeRange(set, start, end__)
+    Win32cr::LibCBridge.call C.uset_removeRange(set, start, end__), "icuuc.dll"
     {% end %}
   end
 
   def usetRemoveString(set : Win32cr::Globalization::USet*, str : UInt16*, strLen : Int32) : Void
     {% if !flag?(:docs) %}
-    C.uset_removeString(set, str, strLen)
+    Win32cr::LibCBridge.call C.uset_removeString(set, str, strLen), "icuuc.dll"
     {% end %}
   end
 
   def usetRemoveAllCodePoints(set : Win32cr::Globalization::USet*, str : UInt16*, length : Int32) : Void
     {% if !flag?(:docs) %}
-    C.uset_removeAllCodePoints(set, str, length)
+    Win32cr::LibCBridge.call C.uset_removeAllCodePoints(set, str, length), "icu.dll"
     {% end %}
   end
 
   def usetRemoveAll(set : Win32cr::Globalization::USet*, removeSet : Win32cr::Globalization::USet*) : Void
     {% if !flag?(:docs) %}
-    C.uset_removeAll(set, removeSet)
+    Win32cr::LibCBridge.call C.uset_removeAll(set, removeSet), "icuuc.dll"
     {% end %}
   end
 
   def usetRetain(set : Win32cr::Globalization::USet*, start : Int32, end__ : Int32) : Void
     {% if !flag?(:docs) %}
-    C.uset_retain(set, start, end__)
+    Win32cr::LibCBridge.call C.uset_retain(set, start, end__), "icuuc.dll"
     {% end %}
   end
 
   def usetRetainString(set : Win32cr::Globalization::USet*, str : UInt16*, length : Int32) : Void
     {% if !flag?(:docs) %}
-    C.uset_retainString(set, str, length)
+    Win32cr::LibCBridge.call C.uset_retainString(set, str, length), "icu.dll"
     {% end %}
   end
 
   def usetRetainAllCodePoints(set : Win32cr::Globalization::USet*, str : UInt16*, length : Int32) : Void
     {% if !flag?(:docs) %}
-    C.uset_retainAllCodePoints(set, str, length)
+    Win32cr::LibCBridge.call C.uset_retainAllCodePoints(set, str, length), "icu.dll"
     {% end %}
   end
 
   def usetRetainAll(set : Win32cr::Globalization::USet*, retain : Win32cr::Globalization::USet*) : Void
     {% if !flag?(:docs) %}
-    C.uset_retainAll(set, retain)
+    Win32cr::LibCBridge.call C.uset_retainAll(set, retain), "icuuc.dll"
     {% end %}
   end
 
   def usetCompact(set : Win32cr::Globalization::USet*) : Void
     {% if !flag?(:docs) %}
-    C.uset_compact(set)
+    Win32cr::LibCBridge.call C.uset_compact(set), "icuuc.dll"
     {% end %}
   end
 
   def usetComplement(set : Win32cr::Globalization::USet*) : Void
     {% if !flag?(:docs) %}
-    C.uset_complement(set)
+    Win32cr::LibCBridge.call C.uset_complement(set), "icuuc.dll"
     {% end %}
   end
 
   def usetComplementRange(set : Win32cr::Globalization::USet*, start : Int32, end__ : Int32) : Void
     {% if !flag?(:docs) %}
-    C.uset_complementRange(set, start, end__)
+    Win32cr::LibCBridge.call C.uset_complementRange(set, start, end__), "icu.dll"
     {% end %}
   end
 
   def usetComplementString(set : Win32cr::Globalization::USet*, str : UInt16*, length : Int32) : Void
     {% if !flag?(:docs) %}
-    C.uset_complementString(set, str, length)
+    Win32cr::LibCBridge.call C.uset_complementString(set, str, length), "icu.dll"
     {% end %}
   end
 
   def usetComplementAllCodePoints(set : Win32cr::Globalization::USet*, str : UInt16*, length : Int32) : Void
     {% if !flag?(:docs) %}
-    C.uset_complementAllCodePoints(set, str, length)
+    Win32cr::LibCBridge.call C.uset_complementAllCodePoints(set, str, length), "icu.dll"
     {% end %}
   end
 
   def usetComplementAll(set : Win32cr::Globalization::USet*, complement : Win32cr::Globalization::USet*) : Void
     {% if !flag?(:docs) %}
-    C.uset_complementAll(set, complement)
+    Win32cr::LibCBridge.call C.uset_complementAll(set, complement), "icuuc.dll"
     {% end %}
   end
 
   def usetClear(set : Win32cr::Globalization::USet*) : Void
     {% if !flag?(:docs) %}
-    C.uset_clear(set)
+    Win32cr::LibCBridge.call C.uset_clear(set), "icuuc.dll"
     {% end %}
   end
 
   def usetCloseOver(set : Win32cr::Globalization::USet*, attributes : Int32) : Void
     {% if !flag?(:docs) %}
-    C.uset_closeOver(set, attributes)
+    Win32cr::LibCBridge.call C.uset_closeOver(set, attributes), "icuuc.dll"
     {% end %}
   end
 
   def usetRemoveAllStrings(set : Win32cr::Globalization::USet*) : Void
     {% if !flag?(:docs) %}
-    C.uset_removeAllStrings(set)
+    Win32cr::LibCBridge.call C.uset_removeAllStrings(set), "icuuc.dll"
     {% end %}
   end
 
   def usetIsEmpty(set : Win32cr::Globalization::USet*) : Int8
     {% if !flag?(:docs) %}
-    C.uset_isEmpty(set)
+    Win32cr::LibCBridge.call C.uset_isEmpty(set), "icuuc.dll"
     {% end %}
   end
 
   def usetHasStrings(set : Win32cr::Globalization::USet*) : Int8
     {% if !flag?(:docs) %}
-    C.uset_hasStrings(set)
+    Win32cr::LibCBridge.call C.uset_hasStrings(set), "icu.dll"
     {% end %}
   end
 
   def usetContains(set : Win32cr::Globalization::USet*, c : Int32) : Int8
     {% if !flag?(:docs) %}
-    C.uset_contains(set, c)
+    Win32cr::LibCBridge.call C.uset_contains(set, c), "icuuc.dll"
     {% end %}
   end
 
   def usetContainsRange(set : Win32cr::Globalization::USet*, start : Int32, end__ : Int32) : Int8
     {% if !flag?(:docs) %}
-    C.uset_containsRange(set, start, end__)
+    Win32cr::LibCBridge.call C.uset_containsRange(set, start, end__), "icuuc.dll"
     {% end %}
   end
 
   def usetContainsString(set : Win32cr::Globalization::USet*, str : UInt16*, strLen : Int32) : Int8
     {% if !flag?(:docs) %}
-    C.uset_containsString(set, str, strLen)
+    Win32cr::LibCBridge.call C.uset_containsString(set, str, strLen), "icuuc.dll"
     {% end %}
   end
 
   def usetIndexOf(set : Win32cr::Globalization::USet*, c : Int32) : Int32
     {% if !flag?(:docs) %}
-    C.uset_indexOf(set, c)
+    Win32cr::LibCBridge.call C.uset_indexOf(set, c), "icuuc.dll"
     {% end %}
   end
 
   def usetCharAt(set : Win32cr::Globalization::USet*, charIndex : Int32) : Int32
     {% if !flag?(:docs) %}
-    C.uset_charAt(set, charIndex)
+    Win32cr::LibCBridge.call C.uset_charAt(set, charIndex), "icuuc.dll"
     {% end %}
   end
 
   def usetSize(set : Win32cr::Globalization::USet*) : Int32
     {% if !flag?(:docs) %}
-    C.uset_size(set)
+    Win32cr::LibCBridge.call C.uset_size(set), "icuuc.dll"
     {% end %}
   end
 
   def usetGetRangeCount(set : Win32cr::Globalization::USet*) : Int32
     {% if !flag?(:docs) %}
-    C.uset_getRangeCount(set)
+    Win32cr::LibCBridge.call C.uset_getRangeCount(set), "icu.dll"
     {% end %}
   end
 
   def usetGetItemCount(set : Win32cr::Globalization::USet*) : Int32
     {% if !flag?(:docs) %}
-    C.uset_getItemCount(set)
+    Win32cr::LibCBridge.call C.uset_getItemCount(set), "icuuc.dll"
     {% end %}
   end
 
   def usetGetItem(set : Win32cr::Globalization::USet*, itemIndex : Int32, start : Int32*, end__ : Int32*, str : UInt16*, strCapacity : Int32, ec : Win32cr::Globalization::UErrorCode*) : Int32
     {% if !flag?(:docs) %}
-    C.uset_getItem(set, itemIndex, start, end__, str, strCapacity, ec)
+    Win32cr::LibCBridge.call C.uset_getItem(set, itemIndex, start, end__, str, strCapacity, ec), "icuuc.dll"
     {% end %}
   end
 
   def usetContainsAll(set1 : Win32cr::Globalization::USet*, set2 : Win32cr::Globalization::USet*) : Int8
     {% if !flag?(:docs) %}
-    C.uset_containsAll(set1, set2)
+    Win32cr::LibCBridge.call C.uset_containsAll(set1, set2), "icuuc.dll"
     {% end %}
   end
 
   def usetContainsAllCodePoints(set : Win32cr::Globalization::USet*, str : UInt16*, strLen : Int32) : Int8
     {% if !flag?(:docs) %}
-    C.uset_containsAllCodePoints(set, str, strLen)
+    Win32cr::LibCBridge.call C.uset_containsAllCodePoints(set, str, strLen), "icuuc.dll"
     {% end %}
   end
 
   def usetContainsNone(set1 : Win32cr::Globalization::USet*, set2 : Win32cr::Globalization::USet*) : Int8
     {% if !flag?(:docs) %}
-    C.uset_containsNone(set1, set2)
+    Win32cr::LibCBridge.call C.uset_containsNone(set1, set2), "icuuc.dll"
     {% end %}
   end
 
   def usetContainsSome(set1 : Win32cr::Globalization::USet*, set2 : Win32cr::Globalization::USet*) : Int8
     {% if !flag?(:docs) %}
-    C.uset_containsSome(set1, set2)
+    Win32cr::LibCBridge.call C.uset_containsSome(set1, set2), "icuuc.dll"
     {% end %}
   end
 
   def usetSpan(set : Win32cr::Globalization::USet*, s : UInt16*, length : Int32, spanCondition : Win32cr::Globalization::USetSpanCondition) : Int32
     {% if !flag?(:docs) %}
-    C.uset_span(set, s, length, spanCondition)
+    Win32cr::LibCBridge.call C.uset_span(set, s, length, spanCondition), "icuuc.dll"
     {% end %}
   end
 
   def usetSpanBack(set : Win32cr::Globalization::USet*, s : UInt16*, length : Int32, spanCondition : Win32cr::Globalization::USetSpanCondition) : Int32
     {% if !flag?(:docs) %}
-    C.uset_spanBack(set, s, length, spanCondition)
+    Win32cr::LibCBridge.call C.uset_spanBack(set, s, length, spanCondition), "icuuc.dll"
     {% end %}
   end
 
   def usetSpanUTF8(set : Win32cr::Globalization::USet*, s : Win32cr::Foundation::PSTR, length : Int32, spanCondition : Win32cr::Globalization::USetSpanCondition) : Int32
     {% if !flag?(:docs) %}
-    C.uset_spanUTF8(set, s, length, spanCondition)
+    Win32cr::LibCBridge.call C.uset_spanUTF8(set, s, length, spanCondition), "icuuc.dll"
     {% end %}
   end
 
   def usetSpanBackUTF8(set : Win32cr::Globalization::USet*, s : Win32cr::Foundation::PSTR, length : Int32, spanCondition : Win32cr::Globalization::USetSpanCondition) : Int32
     {% if !flag?(:docs) %}
-    C.uset_spanBackUTF8(set, s, length, spanCondition)
+    Win32cr::LibCBridge.call C.uset_spanBackUTF8(set, s, length, spanCondition), "icuuc.dll"
     {% end %}
   end
 
   def usetEquals(set1 : Win32cr::Globalization::USet*, set2 : Win32cr::Globalization::USet*) : Int8
     {% if !flag?(:docs) %}
-    C.uset_equals(set1, set2)
+    Win32cr::LibCBridge.call C.uset_equals(set1, set2), "icuuc.dll"
     {% end %}
   end
 
   def usetSerialize(set : Win32cr::Globalization::USet*, dest : UInt16*, destCapacity : Int32, pErrorCode : Win32cr::Globalization::UErrorCode*) : Int32
     {% if !flag?(:docs) %}
-    C.uset_serialize(set, dest, destCapacity, pErrorCode)
+    Win32cr::LibCBridge.call C.uset_serialize(set, dest, destCapacity, pErrorCode), "icuuc.dll"
     {% end %}
   end
 
   def usetGetSerializedSet(fillSet : Win32cr::Globalization::USerializedSet*, src : UInt16*, srcLength : Int32) : Int8
     {% if !flag?(:docs) %}
-    C.uset_getSerializedSet(fillSet, src, srcLength)
+    Win32cr::LibCBridge.call C.uset_getSerializedSet(fillSet, src, srcLength), "icuuc.dll"
     {% end %}
   end
 
   def usetSetSerializedToOne(fillSet : Win32cr::Globalization::USerializedSet*, c : Int32) : Void
     {% if !flag?(:docs) %}
-    C.uset_setSerializedToOne(fillSet, c)
+    Win32cr::LibCBridge.call C.uset_setSerializedToOne(fillSet, c), "icuuc.dll"
     {% end %}
   end
 
   def usetSerializedContains(set : Win32cr::Globalization::USerializedSet*, c : Int32) : Int8
     {% if !flag?(:docs) %}
-    C.uset_serializedContains(set, c)
+    Win32cr::LibCBridge.call C.uset_serializedContains(set, c), "icuuc.dll"
     {% end %}
   end
 
   def usetGetSerializedRangeCount(set : Win32cr::Globalization::USerializedSet*) : Int32
     {% if !flag?(:docs) %}
-    C.uset_getSerializedRangeCount(set)
+    Win32cr::LibCBridge.call C.uset_getSerializedRangeCount(set), "icuuc.dll"
     {% end %}
   end
 
   def usetGetSerializedRange(set : Win32cr::Globalization::USerializedSet*, rangeIndex : Int32, pStart : Int32*, pEnd : Int32*) : Int8
     {% if !flag?(:docs) %}
-    C.uset_getSerializedRange(set, rangeIndex, pStart, pEnd)
+    Win32cr::LibCBridge.call C.uset_getSerializedRange(set, rangeIndex, pStart, pEnd), "icuuc.dll"
     {% end %}
   end
 
   def unorm2GetNFCInstance(pErrorCode : Win32cr::Globalization::UErrorCode*) : Win32cr::Globalization::UNormalizer2*
     {% if !flag?(:docs) %}
-    C.unorm2_getNFCInstance(pErrorCode)
+    Win32cr::LibCBridge.call C.unorm2_getNFCInstance(pErrorCode), "icuuc.dll"
     {% end %}
   end
 
   def unorm2GetNFDInstance(pErrorCode : Win32cr::Globalization::UErrorCode*) : Win32cr::Globalization::UNormalizer2*
     {% if !flag?(:docs) %}
-    C.unorm2_getNFDInstance(pErrorCode)
+    Win32cr::LibCBridge.call C.unorm2_getNFDInstance(pErrorCode), "icuuc.dll"
     {% end %}
   end
 
   def unorm2GetNFKCInstance(pErrorCode : Win32cr::Globalization::UErrorCode*) : Win32cr::Globalization::UNormalizer2*
     {% if !flag?(:docs) %}
-    C.unorm2_getNFKCInstance(pErrorCode)
+    Win32cr::LibCBridge.call C.unorm2_getNFKCInstance(pErrorCode), "icuuc.dll"
     {% end %}
   end
 
   def unorm2GetNFKDInstance(pErrorCode : Win32cr::Globalization::UErrorCode*) : Win32cr::Globalization::UNormalizer2*
     {% if !flag?(:docs) %}
-    C.unorm2_getNFKDInstance(pErrorCode)
+    Win32cr::LibCBridge.call C.unorm2_getNFKDInstance(pErrorCode), "icuuc.dll"
     {% end %}
   end
 
   def unorm2GetNFKCCasefoldInstance(pErrorCode : Win32cr::Globalization::UErrorCode*) : Win32cr::Globalization::UNormalizer2*
     {% if !flag?(:docs) %}
-    C.unorm2_getNFKCCasefoldInstance(pErrorCode)
+    Win32cr::LibCBridge.call C.unorm2_getNFKCCasefoldInstance(pErrorCode), "icuuc.dll"
     {% end %}
   end
 
   def unorm2GetInstance(packageName : Win32cr::Foundation::PSTR, name : Win32cr::Foundation::PSTR, mode : Win32cr::Globalization::UNormalization2Mode, pErrorCode : Win32cr::Globalization::UErrorCode*) : Win32cr::Globalization::UNormalizer2*
     {% if !flag?(:docs) %}
-    C.unorm2_getInstance(packageName, name, mode, pErrorCode)
+    Win32cr::LibCBridge.call C.unorm2_getInstance(packageName, name, mode, pErrorCode), "icuuc.dll"
     {% end %}
   end
 
   def unorm2OpenFiltered(norm2 : Win32cr::Globalization::UNormalizer2*, filterSet : Win32cr::Globalization::USet*, pErrorCode : Win32cr::Globalization::UErrorCode*) : Win32cr::Globalization::UNormalizer2*
     {% if !flag?(:docs) %}
-    C.unorm2_openFiltered(norm2, filterSet, pErrorCode)
+    Win32cr::LibCBridge.call C.unorm2_openFiltered(norm2, filterSet, pErrorCode), "icuuc.dll"
     {% end %}
   end
 
   def unorm2Close(norm2 : Win32cr::Globalization::UNormalizer2*) : Void
     {% if !flag?(:docs) %}
-    C.unorm2_close(norm2)
+    Win32cr::LibCBridge.call C.unorm2_close(norm2), "icuuc.dll"
     {% end %}
   end
 
   def unorm2Normalize(norm2 : Win32cr::Globalization::UNormalizer2*, src : UInt16*, length : Int32, dest : UInt16*, capacity : Int32, pErrorCode : Win32cr::Globalization::UErrorCode*) : Int32
     {% if !flag?(:docs) %}
-    C.unorm2_normalize(norm2, src, length, dest, capacity, pErrorCode)
+    Win32cr::LibCBridge.call C.unorm2_normalize(norm2, src, length, dest, capacity, pErrorCode), "icuuc.dll"
     {% end %}
   end
 
   def unorm2NormalizeSecondAndAppend(norm2 : Win32cr::Globalization::UNormalizer2*, first : UInt16*, firstLength : Int32, firstCapacity : Int32, second : UInt16*, secondLength : Int32, pErrorCode : Win32cr::Globalization::UErrorCode*) : Int32
     {% if !flag?(:docs) %}
-    C.unorm2_normalizeSecondAndAppend(norm2, first, firstLength, firstCapacity, second, secondLength, pErrorCode)
+    Win32cr::LibCBridge.call C.unorm2_normalizeSecondAndAppend(norm2, first, firstLength, firstCapacity, second, secondLength, pErrorCode), "icuuc.dll"
     {% end %}
   end
 
   def unorm2Append(norm2 : Win32cr::Globalization::UNormalizer2*, first : UInt16*, firstLength : Int32, firstCapacity : Int32, second : UInt16*, secondLength : Int32, pErrorCode : Win32cr::Globalization::UErrorCode*) : Int32
     {% if !flag?(:docs) %}
-    C.unorm2_append(norm2, first, firstLength, firstCapacity, second, secondLength, pErrorCode)
+    Win32cr::LibCBridge.call C.unorm2_append(norm2, first, firstLength, firstCapacity, second, secondLength, pErrorCode), "icuuc.dll"
     {% end %}
   end
 
   def unorm2GetDecomposition(norm2 : Win32cr::Globalization::UNormalizer2*, c : Int32, decomposition : UInt16*, capacity : Int32, pErrorCode : Win32cr::Globalization::UErrorCode*) : Int32
     {% if !flag?(:docs) %}
-    C.unorm2_getDecomposition(norm2, c, decomposition, capacity, pErrorCode)
+    Win32cr::LibCBridge.call C.unorm2_getDecomposition(norm2, c, decomposition, capacity, pErrorCode), "icuuc.dll"
     {% end %}
   end
 
   def unorm2GetRawDecomposition(norm2 : Win32cr::Globalization::UNormalizer2*, c : Int32, decomposition : UInt16*, capacity : Int32, pErrorCode : Win32cr::Globalization::UErrorCode*) : Int32
     {% if !flag?(:docs) %}
-    C.unorm2_getRawDecomposition(norm2, c, decomposition, capacity, pErrorCode)
+    Win32cr::LibCBridge.call C.unorm2_getRawDecomposition(norm2, c, decomposition, capacity, pErrorCode), "icuuc.dll"
     {% end %}
   end
 
   def unorm2ComposePair(norm2 : Win32cr::Globalization::UNormalizer2*, a : Int32, b : Int32) : Int32
     {% if !flag?(:docs) %}
-    C.unorm2_composePair(norm2, a, b)
+    Win32cr::LibCBridge.call C.unorm2_composePair(norm2, a, b), "icuuc.dll"
     {% end %}
   end
 
   def unorm2GetCombiningClass(norm2 : Win32cr::Globalization::UNormalizer2*, c : Int32) : UInt8
     {% if !flag?(:docs) %}
-    C.unorm2_getCombiningClass(norm2, c)
+    Win32cr::LibCBridge.call C.unorm2_getCombiningClass(norm2, c), "icuuc.dll"
     {% end %}
   end
 
   def unorm2IsNormalized(norm2 : Win32cr::Globalization::UNormalizer2*, s : UInt16*, length : Int32, pErrorCode : Win32cr::Globalization::UErrorCode*) : Int8
     {% if !flag?(:docs) %}
-    C.unorm2_isNormalized(norm2, s, length, pErrorCode)
+    Win32cr::LibCBridge.call C.unorm2_isNormalized(norm2, s, length, pErrorCode), "icuuc.dll"
     {% end %}
   end
 
   def unorm2QuickCheck(norm2 : Win32cr::Globalization::UNormalizer2*, s : UInt16*, length : Int32, pErrorCode : Win32cr::Globalization::UErrorCode*) : Win32cr::Globalization::UNormalizationCheckResult
     {% if !flag?(:docs) %}
-    C.unorm2_quickCheck(norm2, s, length, pErrorCode)
+    Win32cr::LibCBridge.call C.unorm2_quickCheck(norm2, s, length, pErrorCode), "icuuc.dll"
     {% end %}
   end
 
   def unorm2SpanQuickCheckYes(norm2 : Win32cr::Globalization::UNormalizer2*, s : UInt16*, length : Int32, pErrorCode : Win32cr::Globalization::UErrorCode*) : Int32
     {% if !flag?(:docs) %}
-    C.unorm2_spanQuickCheckYes(norm2, s, length, pErrorCode)
+    Win32cr::LibCBridge.call C.unorm2_spanQuickCheckYes(norm2, s, length, pErrorCode), "icuuc.dll"
     {% end %}
   end
 
   def unorm2HasBoundaryBefore(norm2 : Win32cr::Globalization::UNormalizer2*, c : Int32) : Int8
     {% if !flag?(:docs) %}
-    C.unorm2_hasBoundaryBefore(norm2, c)
+    Win32cr::LibCBridge.call C.unorm2_hasBoundaryBefore(norm2, c), "icuuc.dll"
     {% end %}
   end
 
   def unorm2HasBoundaryAfter(norm2 : Win32cr::Globalization::UNormalizer2*, c : Int32) : Int8
     {% if !flag?(:docs) %}
-    C.unorm2_hasBoundaryAfter(norm2, c)
+    Win32cr::LibCBridge.call C.unorm2_hasBoundaryAfter(norm2, c), "icuuc.dll"
     {% end %}
   end
 
   def unorm2IsInert(norm2 : Win32cr::Globalization::UNormalizer2*, c : Int32) : Int8
     {% if !flag?(:docs) %}
-    C.unorm2_isInert(norm2, c)
+    Win32cr::LibCBridge.call C.unorm2_isInert(norm2, c), "icuuc.dll"
     {% end %}
   end
 
   def unormCompare(s1 : UInt16*, length1 : Int32, s2 : UInt16*, length2 : Int32, options : UInt32, pErrorCode : Win32cr::Globalization::UErrorCode*) : Int32
     {% if !flag?(:docs) %}
-    C.unorm_compare(s1, length1, s2, length2, options, pErrorCode)
+    Win32cr::LibCBridge.call C.unorm_compare(s1, length1, s2, length2, options, pErrorCode), "icuuc.dll"
     {% end %}
   end
 
   def ucnvselOpen(converterList : Int8**, converterListSize : Int32, excludedCodePoints : Win32cr::Globalization::USet*, whichSet : Win32cr::Globalization::UConverterUnicodeSet, status : Win32cr::Globalization::UErrorCode*) : Win32cr::Globalization::UConverterSelector*
     {% if !flag?(:docs) %}
-    C.ucnvsel_open(converterList, converterListSize, excludedCodePoints, whichSet, status)
+    Win32cr::LibCBridge.call C.ucnvsel_open(converterList, converterListSize, excludedCodePoints, whichSet, status), "icuuc.dll"
     {% end %}
   end
 
   def ucnvselClose(sel : Win32cr::Globalization::UConverterSelector*) : Void
     {% if !flag?(:docs) %}
-    C.ucnvsel_close(sel)
+    Win32cr::LibCBridge.call C.ucnvsel_close(sel), "icuuc.dll"
     {% end %}
   end
 
   def ucnvselOpenFromSerialized(buffer : Void*, length : Int32, status : Win32cr::Globalization::UErrorCode*) : Win32cr::Globalization::UConverterSelector*
     {% if !flag?(:docs) %}
-    C.ucnvsel_openFromSerialized(buffer, length, status)
+    Win32cr::LibCBridge.call C.ucnvsel_openFromSerialized(buffer, length, status), "icuuc.dll"
     {% end %}
   end
 
   def ucnvselSerialize(sel : Win32cr::Globalization::UConverterSelector*, buffer : Void*, bufferCapacity : Int32, status : Win32cr::Globalization::UErrorCode*) : Int32
     {% if !flag?(:docs) %}
-    C.ucnvsel_serialize(sel, buffer, bufferCapacity, status)
+    Win32cr::LibCBridge.call C.ucnvsel_serialize(sel, buffer, bufferCapacity, status), "icuuc.dll"
     {% end %}
   end
 
   def ucnvselSelectForString(sel : Win32cr::Globalization::UConverterSelector*, s : UInt16*, length : Int32, status : Win32cr::Globalization::UErrorCode*) : Win32cr::Globalization::UEnumeration*
     {% if !flag?(:docs) %}
-    C.ucnvsel_selectForString(sel, s, length, status)
+    Win32cr::LibCBridge.call C.ucnvsel_selectForString(sel, s, length, status), "icuuc.dll"
     {% end %}
   end
 
   def ucnvselSelectForUTF8(sel : Win32cr::Globalization::UConverterSelector*, s : Win32cr::Foundation::PSTR, length : Int32, status : Win32cr::Globalization::UErrorCode*) : Win32cr::Globalization::UEnumeration*
     {% if !flag?(:docs) %}
-    C.ucnvsel_selectForUTF8(sel, s, length, status)
+    Win32cr::LibCBridge.call C.ucnvsel_selectForUTF8(sel, s, length, status), "icuuc.dll"
     {% end %}
   end
 
   def uCharsToUChars(cs : Win32cr::Foundation::PSTR, us : UInt16*, length : Int32) : Void
     {% if !flag?(:docs) %}
-    C.u_charsToUChars(cs, us, length)
+    Win32cr::LibCBridge.call C.u_charsToUChars(cs, us, length), "icuuc.dll"
     {% end %}
   end
 
   def uUCharsToChars(us : UInt16*, cs : Win32cr::Foundation::PSTR, length : Int32) : Void
     {% if !flag?(:docs) %}
-    C.u_UCharsToChars(us, cs, length)
+    Win32cr::LibCBridge.call C.u_UCharsToChars(us, cs, length), "icuuc.dll"
     {% end %}
   end
 
   def uStrlen(s : UInt16*) : Int32
     {% if !flag?(:docs) %}
-    C.u_strlen(s)
+    Win32cr::LibCBridge.call C.u_strlen(s), "icuuc.dll"
     {% end %}
   end
 
   def uCountChar32(s : UInt16*, length : Int32) : Int32
     {% if !flag?(:docs) %}
-    C.u_countChar32(s, length)
+    Win32cr::LibCBridge.call C.u_countChar32(s, length), "icuuc.dll"
     {% end %}
   end
 
   def uStrHasMoreChar32Than(s : UInt16*, length : Int32, number : Int32) : Int8
     {% if !flag?(:docs) %}
-    C.u_strHasMoreChar32Than(s, length, number)
+    Win32cr::LibCBridge.call C.u_strHasMoreChar32Than(s, length, number), "icuuc.dll"
     {% end %}
   end
 
   def uStrcat(dst : UInt16*, src : UInt16*) : UInt16*
     {% if !flag?(:docs) %}
-    C.u_strcat(dst, src)
+    Win32cr::LibCBridge.call C.u_strcat(dst, src), "icuuc.dll"
     {% end %}
   end
 
   def uStrncat(dst : UInt16*, src : UInt16*, n : Int32) : UInt16*
     {% if !flag?(:docs) %}
-    C.u_strncat(dst, src, n)
+    Win32cr::LibCBridge.call C.u_strncat(dst, src, n), "icuuc.dll"
     {% end %}
   end
 
   def uStrstr(s : UInt16*, substring : UInt16*) : UInt16*
     {% if !flag?(:docs) %}
-    C.u_strstr(s, substring)
+    Win32cr::LibCBridge.call C.u_strstr(s, substring), "icuuc.dll"
     {% end %}
   end
 
   def uStrFindFirst(s : UInt16*, length : Int32, substring : UInt16*, subLength : Int32) : UInt16*
     {% if !flag?(:docs) %}
-    C.u_strFindFirst(s, length, substring, subLength)
+    Win32cr::LibCBridge.call C.u_strFindFirst(s, length, substring, subLength), "icuuc.dll"
     {% end %}
   end
 
   def uStrchr(s : UInt16*, c : UInt16) : UInt16*
     {% if !flag?(:docs) %}
-    C.u_strchr(s, c)
+    Win32cr::LibCBridge.call C.u_strchr(s, c), "icuuc.dll"
     {% end %}
   end
 
   def uStrchr32(s : UInt16*, c : Int32) : UInt16*
     {% if !flag?(:docs) %}
-    C.u_strchr32(s, c)
+    Win32cr::LibCBridge.call C.u_strchr32(s, c), "icuuc.dll"
     {% end %}
   end
 
   def uStrrstr(s : UInt16*, substring : UInt16*) : UInt16*
     {% if !flag?(:docs) %}
-    C.u_strrstr(s, substring)
+    Win32cr::LibCBridge.call C.u_strrstr(s, substring), "icuuc.dll"
     {% end %}
   end
 
   def uStrFindLast(s : UInt16*, length : Int32, substring : UInt16*, subLength : Int32) : UInt16*
     {% if !flag?(:docs) %}
-    C.u_strFindLast(s, length, substring, subLength)
+    Win32cr::LibCBridge.call C.u_strFindLast(s, length, substring, subLength), "icuuc.dll"
     {% end %}
   end
 
   def uStrrchr(s : UInt16*, c : UInt16) : UInt16*
     {% if !flag?(:docs) %}
-    C.u_strrchr(s, c)
+    Win32cr::LibCBridge.call C.u_strrchr(s, c), "icuuc.dll"
     {% end %}
   end
 
   def uStrrchr32(s : UInt16*, c : Int32) : UInt16*
     {% if !flag?(:docs) %}
-    C.u_strrchr32(s, c)
+    Win32cr::LibCBridge.call C.u_strrchr32(s, c), "icuuc.dll"
     {% end %}
   end
 
   def uStrpbrk(string : UInt16*, matchSet : UInt16*) : UInt16*
     {% if !flag?(:docs) %}
-    C.u_strpbrk(string, matchSet)
+    Win32cr::LibCBridge.call C.u_strpbrk(string, matchSet), "icuuc.dll"
     {% end %}
   end
 
   def uStrcspn(string : UInt16*, matchSet : UInt16*) : Int32
     {% if !flag?(:docs) %}
-    C.u_strcspn(string, matchSet)
+    Win32cr::LibCBridge.call C.u_strcspn(string, matchSet), "icuuc.dll"
     {% end %}
   end
 
   def uStrspn(string : UInt16*, matchSet : UInt16*) : Int32
     {% if !flag?(:docs) %}
-    C.u_strspn(string, matchSet)
+    Win32cr::LibCBridge.call C.u_strspn(string, matchSet), "icuuc.dll"
     {% end %}
   end
 
   def uStrtokR(src : UInt16*, delim : UInt16*, saveState : UInt16**) : UInt16*
     {% if !flag?(:docs) %}
-    C.u_strtok_r(src, delim, saveState)
+    Win32cr::LibCBridge.call C.u_strtok_r(src, delim, saveState), "icuuc.dll"
     {% end %}
   end
 
   def uStrcmp(s1 : UInt16*, s2 : UInt16*) : Int32
     {% if !flag?(:docs) %}
-    C.u_strcmp(s1, s2)
+    Win32cr::LibCBridge.call C.u_strcmp(s1, s2), "icuuc.dll"
     {% end %}
   end
 
   def uStrcmpCodePointOrder(s1 : UInt16*, s2 : UInt16*) : Int32
     {% if !flag?(:docs) %}
-    C.u_strcmpCodePointOrder(s1, s2)
+    Win32cr::LibCBridge.call C.u_strcmpCodePointOrder(s1, s2), "icuuc.dll"
     {% end %}
   end
 
   def uStrCompare(s1 : UInt16*, length1 : Int32, s2 : UInt16*, length2 : Int32, codePointOrder : Int8) : Int32
     {% if !flag?(:docs) %}
-    C.u_strCompare(s1, length1, s2, length2, codePointOrder)
+    Win32cr::LibCBridge.call C.u_strCompare(s1, length1, s2, length2, codePointOrder), "icuuc.dll"
     {% end %}
   end
 
   def uStrCompareIter(iter1 : Win32cr::Globalization::UCharIterator*, iter2 : Win32cr::Globalization::UCharIterator*, codePointOrder : Int8) : Int32
     {% if !flag?(:docs) %}
-    C.u_strCompareIter(iter1, iter2, codePointOrder)
+    Win32cr::LibCBridge.call C.u_strCompareIter(iter1, iter2, codePointOrder), "icuuc.dll"
     {% end %}
   end
 
   def uStrCaseCompare(s1 : UInt16*, length1 : Int32, s2 : UInt16*, length2 : Int32, options : UInt32, pErrorCode : Win32cr::Globalization::UErrorCode*) : Int32
     {% if !flag?(:docs) %}
-    C.u_strCaseCompare(s1, length1, s2, length2, options, pErrorCode)
+    Win32cr::LibCBridge.call C.u_strCaseCompare(s1, length1, s2, length2, options, pErrorCode), "icuuc.dll"
     {% end %}
   end
 
   def uStrncmp(ucs1 : UInt16*, ucs2 : UInt16*, n : Int32) : Int32
     {% if !flag?(:docs) %}
-    C.u_strncmp(ucs1, ucs2, n)
+    Win32cr::LibCBridge.call C.u_strncmp(ucs1, ucs2, n), "icuuc.dll"
     {% end %}
   end
 
   def uStrncmpCodePointOrder(s1 : UInt16*, s2 : UInt16*, n : Int32) : Int32
     {% if !flag?(:docs) %}
-    C.u_strncmpCodePointOrder(s1, s2, n)
+    Win32cr::LibCBridge.call C.u_strncmpCodePointOrder(s1, s2, n), "icuuc.dll"
     {% end %}
   end
 
   def uStrcasecmp(s1 : UInt16*, s2 : UInt16*, options : UInt32) : Int32
     {% if !flag?(:docs) %}
-    C.u_strcasecmp(s1, s2, options)
+    Win32cr::LibCBridge.call C.u_strcasecmp(s1, s2, options), "icuuc.dll"
     {% end %}
   end
 
   def uStrncasecmp(s1 : UInt16*, s2 : UInt16*, n : Int32, options : UInt32) : Int32
     {% if !flag?(:docs) %}
-    C.u_strncasecmp(s1, s2, n, options)
+    Win32cr::LibCBridge.call C.u_strncasecmp(s1, s2, n, options), "icuuc.dll"
     {% end %}
   end
 
   def uMemcasecmp(s1 : UInt16*, s2 : UInt16*, length : Int32, options : UInt32) : Int32
     {% if !flag?(:docs) %}
-    C.u_memcasecmp(s1, s2, length, options)
+    Win32cr::LibCBridge.call C.u_memcasecmp(s1, s2, length, options), "icuuc.dll"
     {% end %}
   end
 
   def uStrcpy(dst : UInt16*, src : UInt16*) : UInt16*
     {% if !flag?(:docs) %}
-    C.u_strcpy(dst, src)
+    Win32cr::LibCBridge.call C.u_strcpy(dst, src), "icuuc.dll"
     {% end %}
   end
 
   def uStrncpy(dst : UInt16*, src : UInt16*, n : Int32) : UInt16*
     {% if !flag?(:docs) %}
-    C.u_strncpy(dst, src, n)
+    Win32cr::LibCBridge.call C.u_strncpy(dst, src, n), "icuuc.dll"
     {% end %}
   end
 
   def uUastrcpy(dst : UInt16*, src : Win32cr::Foundation::PSTR) : UInt16*
     {% if !flag?(:docs) %}
-    C.u_uastrcpy(dst, src)
+    Win32cr::LibCBridge.call C.u_uastrcpy(dst, src), "icuuc.dll"
     {% end %}
   end
 
   def uUastrncpy(dst : UInt16*, src : Win32cr::Foundation::PSTR, n : Int32) : UInt16*
     {% if !flag?(:docs) %}
-    C.u_uastrncpy(dst, src, n)
+    Win32cr::LibCBridge.call C.u_uastrncpy(dst, src, n), "icuuc.dll"
     {% end %}
   end
 
   def uAustrcpy(dst : Win32cr::Foundation::PSTR, src : UInt16*) : Win32cr::Foundation::PSTR
     {% if !flag?(:docs) %}
-    C.u_austrcpy(dst, src)
+    Win32cr::LibCBridge.call C.u_austrcpy(dst, src), "icuuc.dll"
     {% end %}
   end
 
   def uAustrncpy(dst : Win32cr::Foundation::PSTR, src : UInt16*, n : Int32) : Win32cr::Foundation::PSTR
     {% if !flag?(:docs) %}
-    C.u_austrncpy(dst, src, n)
+    Win32cr::LibCBridge.call C.u_austrncpy(dst, src, n), "icuuc.dll"
     {% end %}
   end
 
   def uMemcpy(dest : UInt16*, src : UInt16*, count : Int32) : UInt16*
     {% if !flag?(:docs) %}
-    C.u_memcpy(dest, src, count)
+    Win32cr::LibCBridge.call C.u_memcpy(dest, src, count), "icuuc.dll"
     {% end %}
   end
 
   def uMemmove(dest : UInt16*, src : UInt16*, count : Int32) : UInt16*
     {% if !flag?(:docs) %}
-    C.u_memmove(dest, src, count)
+    Win32cr::LibCBridge.call C.u_memmove(dest, src, count), "icuuc.dll"
     {% end %}
   end
 
   def uMemset(dest : UInt16*, c : UInt16, count : Int32) : UInt16*
     {% if !flag?(:docs) %}
-    C.u_memset(dest, c, count)
+    Win32cr::LibCBridge.call C.u_memset(dest, c, count), "icuuc.dll"
     {% end %}
   end
 
   def uMemcmp(buf1 : UInt16*, buf2 : UInt16*, count : Int32) : Int32
     {% if !flag?(:docs) %}
-    C.u_memcmp(buf1, buf2, count)
+    Win32cr::LibCBridge.call C.u_memcmp(buf1, buf2, count), "icuuc.dll"
     {% end %}
   end
 
   def uMemcmpCodePointOrder(s1 : UInt16*, s2 : UInt16*, count : Int32) : Int32
     {% if !flag?(:docs) %}
-    C.u_memcmpCodePointOrder(s1, s2, count)
+    Win32cr::LibCBridge.call C.u_memcmpCodePointOrder(s1, s2, count), "icuuc.dll"
     {% end %}
   end
 
   def uMemchr(s : UInt16*, c : UInt16, count : Int32) : UInt16*
     {% if !flag?(:docs) %}
-    C.u_memchr(s, c, count)
+    Win32cr::LibCBridge.call C.u_memchr(s, c, count), "icuuc.dll"
     {% end %}
   end
 
   def uMemchr32(s : UInt16*, c : Int32, count : Int32) : UInt16*
     {% if !flag?(:docs) %}
-    C.u_memchr32(s, c, count)
+    Win32cr::LibCBridge.call C.u_memchr32(s, c, count), "icuuc.dll"
     {% end %}
   end
 
   def uMemrchr(s : UInt16*, c : UInt16, count : Int32) : UInt16*
     {% if !flag?(:docs) %}
-    C.u_memrchr(s, c, count)
+    Win32cr::LibCBridge.call C.u_memrchr(s, c, count), "icuuc.dll"
     {% end %}
   end
 
   def uMemrchr32(s : UInt16*, c : Int32, count : Int32) : UInt16*
     {% if !flag?(:docs) %}
-    C.u_memrchr32(s, c, count)
+    Win32cr::LibCBridge.call C.u_memrchr32(s, c, count), "icuuc.dll"
     {% end %}
   end
 
   def uUnescape(src : Win32cr::Foundation::PSTR, dest : UInt16*, destCapacity : Int32) : Int32
     {% if !flag?(:docs) %}
-    C.u_unescape(src, dest, destCapacity)
+    Win32cr::LibCBridge.call C.u_unescape(src, dest, destCapacity), "icuuc.dll"
     {% end %}
   end
 
   def uUnescapeAt(charAt : Win32cr::Globalization::UNESCAPE_CHAR_AT, offset : Int32*, length : Int32, context : Void*) : Int32
     {% if !flag?(:docs) %}
-    C.u_unescapeAt(charAt, offset, length, context)
+    Win32cr::LibCBridge.call C.u_unescapeAt(charAt, offset, length, context), "icuuc.dll"
     {% end %}
   end
 
   def uStrToUpper(dest : UInt16*, destCapacity : Int32, src : UInt16*, srcLength : Int32, locale : Win32cr::Foundation::PSTR, pErrorCode : Win32cr::Globalization::UErrorCode*) : Int32
     {% if !flag?(:docs) %}
-    C.u_strToUpper(dest, destCapacity, src, srcLength, locale, pErrorCode)
+    Win32cr::LibCBridge.call C.u_strToUpper(dest, destCapacity, src, srcLength, locale, pErrorCode), "icuuc.dll"
     {% end %}
   end
 
   def uStrToLower(dest : UInt16*, destCapacity : Int32, src : UInt16*, srcLength : Int32, locale : Win32cr::Foundation::PSTR, pErrorCode : Win32cr::Globalization::UErrorCode*) : Int32
     {% if !flag?(:docs) %}
-    C.u_strToLower(dest, destCapacity, src, srcLength, locale, pErrorCode)
+    Win32cr::LibCBridge.call C.u_strToLower(dest, destCapacity, src, srcLength, locale, pErrorCode), "icuuc.dll"
     {% end %}
   end
 
   def uStrToTitle(dest : UInt16*, destCapacity : Int32, src : UInt16*, srcLength : Int32, titleIter : Win32cr::Globalization::UBreakIterator*, locale : Win32cr::Foundation::PSTR, pErrorCode : Win32cr::Globalization::UErrorCode*) : Int32
     {% if !flag?(:docs) %}
-    C.u_strToTitle(dest, destCapacity, src, srcLength, titleIter, locale, pErrorCode)
+    Win32cr::LibCBridge.call C.u_strToTitle(dest, destCapacity, src, srcLength, titleIter, locale, pErrorCode), "icuuc.dll"
     {% end %}
   end
 
   def uStrFoldCase(dest : UInt16*, destCapacity : Int32, src : UInt16*, srcLength : Int32, options : UInt32, pErrorCode : Win32cr::Globalization::UErrorCode*) : Int32
     {% if !flag?(:docs) %}
-    C.u_strFoldCase(dest, destCapacity, src, srcLength, options, pErrorCode)
+    Win32cr::LibCBridge.call C.u_strFoldCase(dest, destCapacity, src, srcLength, options, pErrorCode), "icuuc.dll"
     {% end %}
   end
 
   def uStrToWCS(dest : Win32cr::Foundation::PWSTR, destCapacity : Int32, pDestLength : Int32*, src : UInt16*, srcLength : Int32, pErrorCode : Win32cr::Globalization::UErrorCode*) : Win32cr::Foundation::PWSTR
     {% if !flag?(:docs) %}
-    C.u_strToWCS(dest, destCapacity, pDestLength, src, srcLength, pErrorCode)
+    Win32cr::LibCBridge.call C.u_strToWCS(dest, destCapacity, pDestLength, src, srcLength, pErrorCode), "icuuc.dll"
     {% end %}
   end
 
   def uStrFromWCS(dest : UInt16*, destCapacity : Int32, pDestLength : Int32*, src : Win32cr::Foundation::PWSTR, srcLength : Int32, pErrorCode : Win32cr::Globalization::UErrorCode*) : UInt16*
     {% if !flag?(:docs) %}
-    C.u_strFromWCS(dest, destCapacity, pDestLength, src, srcLength, pErrorCode)
+    Win32cr::LibCBridge.call C.u_strFromWCS(dest, destCapacity, pDestLength, src, srcLength, pErrorCode), "icuuc.dll"
     {% end %}
   end
 
   def uStrToUTF8(dest : Win32cr::Foundation::PSTR, destCapacity : Int32, pDestLength : Int32*, src : UInt16*, srcLength : Int32, pErrorCode : Win32cr::Globalization::UErrorCode*) : Win32cr::Foundation::PSTR
     {% if !flag?(:docs) %}
-    C.u_strToUTF8(dest, destCapacity, pDestLength, src, srcLength, pErrorCode)
+    Win32cr::LibCBridge.call C.u_strToUTF8(dest, destCapacity, pDestLength, src, srcLength, pErrorCode), "icuuc.dll"
     {% end %}
   end
 
   def uStrFromUTF8(dest : UInt16*, destCapacity : Int32, pDestLength : Int32*, src : Win32cr::Foundation::PSTR, srcLength : Int32, pErrorCode : Win32cr::Globalization::UErrorCode*) : UInt16*
     {% if !flag?(:docs) %}
-    C.u_strFromUTF8(dest, destCapacity, pDestLength, src, srcLength, pErrorCode)
+    Win32cr::LibCBridge.call C.u_strFromUTF8(dest, destCapacity, pDestLength, src, srcLength, pErrorCode), "icuuc.dll"
     {% end %}
   end
 
   def uStrToUTF8WithSub(dest : Win32cr::Foundation::PSTR, destCapacity : Int32, pDestLength : Int32*, src : UInt16*, srcLength : Int32, subchar : Int32, pNumSubstitutions : Int32*, pErrorCode : Win32cr::Globalization::UErrorCode*) : Win32cr::Foundation::PSTR
     {% if !flag?(:docs) %}
-    C.u_strToUTF8WithSub(dest, destCapacity, pDestLength, src, srcLength, subchar, pNumSubstitutions, pErrorCode)
+    Win32cr::LibCBridge.call C.u_strToUTF8WithSub(dest, destCapacity, pDestLength, src, srcLength, subchar, pNumSubstitutions, pErrorCode), "icuuc.dll"
     {% end %}
   end
 
   def uStrFromUTF8WithSub(dest : UInt16*, destCapacity : Int32, pDestLength : Int32*, src : Win32cr::Foundation::PSTR, srcLength : Int32, subchar : Int32, pNumSubstitutions : Int32*, pErrorCode : Win32cr::Globalization::UErrorCode*) : UInt16*
     {% if !flag?(:docs) %}
-    C.u_strFromUTF8WithSub(dest, destCapacity, pDestLength, src, srcLength, subchar, pNumSubstitutions, pErrorCode)
+    Win32cr::LibCBridge.call C.u_strFromUTF8WithSub(dest, destCapacity, pDestLength, src, srcLength, subchar, pNumSubstitutions, pErrorCode), "icuuc.dll"
     {% end %}
   end
 
   def uStrFromUTF8Lenient(dest : UInt16*, destCapacity : Int32, pDestLength : Int32*, src : Win32cr::Foundation::PSTR, srcLength : Int32, pErrorCode : Win32cr::Globalization::UErrorCode*) : UInt16*
     {% if !flag?(:docs) %}
-    C.u_strFromUTF8Lenient(dest, destCapacity, pDestLength, src, srcLength, pErrorCode)
+    Win32cr::LibCBridge.call C.u_strFromUTF8Lenient(dest, destCapacity, pDestLength, src, srcLength, pErrorCode), "icuuc.dll"
     {% end %}
   end
 
   def uStrToUTF32(dest : Int32*, destCapacity : Int32, pDestLength : Int32*, src : UInt16*, srcLength : Int32, pErrorCode : Win32cr::Globalization::UErrorCode*) : Int32*
     {% if !flag?(:docs) %}
-    C.u_strToUTF32(dest, destCapacity, pDestLength, src, srcLength, pErrorCode)
+    Win32cr::LibCBridge.call C.u_strToUTF32(dest, destCapacity, pDestLength, src, srcLength, pErrorCode), "icuuc.dll"
     {% end %}
   end
 
   def uStrFromUTF32(dest : UInt16*, destCapacity : Int32, pDestLength : Int32*, src : Int32*, srcLength : Int32, pErrorCode : Win32cr::Globalization::UErrorCode*) : UInt16*
     {% if !flag?(:docs) %}
-    C.u_strFromUTF32(dest, destCapacity, pDestLength, src, srcLength, pErrorCode)
+    Win32cr::LibCBridge.call C.u_strFromUTF32(dest, destCapacity, pDestLength, src, srcLength, pErrorCode), "icuuc.dll"
     {% end %}
   end
 
   def uStrToUTF32WithSub(dest : Int32*, destCapacity : Int32, pDestLength : Int32*, src : UInt16*, srcLength : Int32, subchar : Int32, pNumSubstitutions : Int32*, pErrorCode : Win32cr::Globalization::UErrorCode*) : Int32*
     {% if !flag?(:docs) %}
-    C.u_strToUTF32WithSub(dest, destCapacity, pDestLength, src, srcLength, subchar, pNumSubstitutions, pErrorCode)
+    Win32cr::LibCBridge.call C.u_strToUTF32WithSub(dest, destCapacity, pDestLength, src, srcLength, subchar, pNumSubstitutions, pErrorCode), "icuuc.dll"
     {% end %}
   end
 
   def uStrFromUTF32WithSub(dest : UInt16*, destCapacity : Int32, pDestLength : Int32*, src : Int32*, srcLength : Int32, subchar : Int32, pNumSubstitutions : Int32*, pErrorCode : Win32cr::Globalization::UErrorCode*) : UInt16*
     {% if !flag?(:docs) %}
-    C.u_strFromUTF32WithSub(dest, destCapacity, pDestLength, src, srcLength, subchar, pNumSubstitutions, pErrorCode)
+    Win32cr::LibCBridge.call C.u_strFromUTF32WithSub(dest, destCapacity, pDestLength, src, srcLength, subchar, pNumSubstitutions, pErrorCode), "icuuc.dll"
     {% end %}
   end
 
   def uStrToJavaModifiedUTF8(dest : Win32cr::Foundation::PSTR, destCapacity : Int32, pDestLength : Int32*, src : UInt16*, srcLength : Int32, pErrorCode : Win32cr::Globalization::UErrorCode*) : Win32cr::Foundation::PSTR
     {% if !flag?(:docs) %}
-    C.u_strToJavaModifiedUTF8(dest, destCapacity, pDestLength, src, srcLength, pErrorCode)
+    Win32cr::LibCBridge.call C.u_strToJavaModifiedUTF8(dest, destCapacity, pDestLength, src, srcLength, pErrorCode), "icuuc.dll"
     {% end %}
   end
 
   def uStrFromJavaModifiedUTF8WithSub(dest : UInt16*, destCapacity : Int32, pDestLength : Int32*, src : Win32cr::Foundation::PSTR, srcLength : Int32, subchar : Int32, pNumSubstitutions : Int32*, pErrorCode : Win32cr::Globalization::UErrorCode*) : UInt16*
     {% if !flag?(:docs) %}
-    C.u_strFromJavaModifiedUTF8WithSub(dest, destCapacity, pDestLength, src, srcLength, subchar, pNumSubstitutions, pErrorCode)
+    Win32cr::LibCBridge.call C.u_strFromJavaModifiedUTF8WithSub(dest, destCapacity, pDestLength, src, srcLength, subchar, pNumSubstitutions, pErrorCode), "icuuc.dll"
     {% end %}
   end
 
   def ucasemapOpen(locale : Win32cr::Foundation::PSTR, options : UInt32, pErrorCode : Win32cr::Globalization::UErrorCode*) : Win32cr::Globalization::UCaseMap*
     {% if !flag?(:docs) %}
-    C.ucasemap_open(locale, options, pErrorCode)
+    Win32cr::LibCBridge.call C.ucasemap_open(locale, options, pErrorCode), "icuuc.dll"
     {% end %}
   end
 
   def ucasemapClose(csm : Win32cr::Globalization::UCaseMap*) : Void
     {% if !flag?(:docs) %}
-    C.ucasemap_close(csm)
+    Win32cr::LibCBridge.call C.ucasemap_close(csm), "icuuc.dll"
     {% end %}
   end
 
   def ucasemapGetLocale(csm : Win32cr::Globalization::UCaseMap*) : Win32cr::Foundation::PSTR
     {% if !flag?(:docs) %}
-    C.ucasemap_getLocale(csm)
+    Win32cr::LibCBridge.call C.ucasemap_getLocale(csm), "icuuc.dll"
     {% end %}
   end
 
   def ucasemapGetOptions(csm : Win32cr::Globalization::UCaseMap*) : UInt32
     {% if !flag?(:docs) %}
-    C.ucasemap_getOptions(csm)
+    Win32cr::LibCBridge.call C.ucasemap_getOptions(csm), "icuuc.dll"
     {% end %}
   end
 
   def ucasemapSetLocale(csm : Win32cr::Globalization::UCaseMap*, locale : Win32cr::Foundation::PSTR, pErrorCode : Win32cr::Globalization::UErrorCode*) : Void
     {% if !flag?(:docs) %}
-    C.ucasemap_setLocale(csm, locale, pErrorCode)
+    Win32cr::LibCBridge.call C.ucasemap_setLocale(csm, locale, pErrorCode), "icuuc.dll"
     {% end %}
   end
 
   def ucasemapSetOptions(csm : Win32cr::Globalization::UCaseMap*, options : UInt32, pErrorCode : Win32cr::Globalization::UErrorCode*) : Void
     {% if !flag?(:docs) %}
-    C.ucasemap_setOptions(csm, options, pErrorCode)
+    Win32cr::LibCBridge.call C.ucasemap_setOptions(csm, options, pErrorCode), "icuuc.dll"
     {% end %}
   end
 
   def ucasemapGetBreakIterator(csm : Win32cr::Globalization::UCaseMap*) : Win32cr::Globalization::UBreakIterator*
     {% if !flag?(:docs) %}
-    C.ucasemap_getBreakIterator(csm)
+    Win32cr::LibCBridge.call C.ucasemap_getBreakIterator(csm), "icuuc.dll"
     {% end %}
   end
 
   def ucasemapSetBreakIterator(csm : Win32cr::Globalization::UCaseMap*, iterToAdopt : Win32cr::Globalization::UBreakIterator*, pErrorCode : Win32cr::Globalization::UErrorCode*) : Void
     {% if !flag?(:docs) %}
-    C.ucasemap_setBreakIterator(csm, iterToAdopt, pErrorCode)
+    Win32cr::LibCBridge.call C.ucasemap_setBreakIterator(csm, iterToAdopt, pErrorCode), "icuuc.dll"
     {% end %}
   end
 
   def ucasemapToTitle(csm : Win32cr::Globalization::UCaseMap*, dest : UInt16*, destCapacity : Int32, src : UInt16*, srcLength : Int32, pErrorCode : Win32cr::Globalization::UErrorCode*) : Int32
     {% if !flag?(:docs) %}
-    C.ucasemap_toTitle(csm, dest, destCapacity, src, srcLength, pErrorCode)
+    Win32cr::LibCBridge.call C.ucasemap_toTitle(csm, dest, destCapacity, src, srcLength, pErrorCode), "icuuc.dll"
     {% end %}
   end
 
   def ucasemapUtf8ToLower(csm : Win32cr::Globalization::UCaseMap*, dest : Win32cr::Foundation::PSTR, destCapacity : Int32, src : Win32cr::Foundation::PSTR, srcLength : Int32, pErrorCode : Win32cr::Globalization::UErrorCode*) : Int32
     {% if !flag?(:docs) %}
-    C.ucasemap_utf8ToLower(csm, dest, destCapacity, src, srcLength, pErrorCode)
+    Win32cr::LibCBridge.call C.ucasemap_utf8ToLower(csm, dest, destCapacity, src, srcLength, pErrorCode), "icuuc.dll"
     {% end %}
   end
 
   def ucasemapUtf8ToUpper(csm : Win32cr::Globalization::UCaseMap*, dest : Win32cr::Foundation::PSTR, destCapacity : Int32, src : Win32cr::Foundation::PSTR, srcLength : Int32, pErrorCode : Win32cr::Globalization::UErrorCode*) : Int32
     {% if !flag?(:docs) %}
-    C.ucasemap_utf8ToUpper(csm, dest, destCapacity, src, srcLength, pErrorCode)
+    Win32cr::LibCBridge.call C.ucasemap_utf8ToUpper(csm, dest, destCapacity, src, srcLength, pErrorCode), "icuuc.dll"
     {% end %}
   end
 
   def ucasemapUtf8ToTitle(csm : Win32cr::Globalization::UCaseMap*, dest : Win32cr::Foundation::PSTR, destCapacity : Int32, src : Win32cr::Foundation::PSTR, srcLength : Int32, pErrorCode : Win32cr::Globalization::UErrorCode*) : Int32
     {% if !flag?(:docs) %}
-    C.ucasemap_utf8ToTitle(csm, dest, destCapacity, src, srcLength, pErrorCode)
+    Win32cr::LibCBridge.call C.ucasemap_utf8ToTitle(csm, dest, destCapacity, src, srcLength, pErrorCode), "icuuc.dll"
     {% end %}
   end
 
   def ucasemapUtf8FoldCase(csm : Win32cr::Globalization::UCaseMap*, dest : Win32cr::Foundation::PSTR, destCapacity : Int32, src : Win32cr::Foundation::PSTR, srcLength : Int32, pErrorCode : Win32cr::Globalization::UErrorCode*) : Int32
     {% if !flag?(:docs) %}
-    C.ucasemap_utf8FoldCase(csm, dest, destCapacity, src, srcLength, pErrorCode)
+    Win32cr::LibCBridge.call C.ucasemap_utf8FoldCase(csm, dest, destCapacity, src, srcLength, pErrorCode), "icuuc.dll"
     {% end %}
   end
 
   def usprepOpen(path : Win32cr::Foundation::PSTR, fileName : Win32cr::Foundation::PSTR, status : Win32cr::Globalization::UErrorCode*) : Win32cr::Globalization::UStringPrepProfile*
     {% if !flag?(:docs) %}
-    C.usprep_open(path, fileName, status)
+    Win32cr::LibCBridge.call C.usprep_open(path, fileName, status), "icuuc.dll"
     {% end %}
   end
 
   def usprepOpenByType(type__ : Win32cr::Globalization::UStringPrepProfileType, status : Win32cr::Globalization::UErrorCode*) : Win32cr::Globalization::UStringPrepProfile*
     {% if !flag?(:docs) %}
-    C.usprep_openByType(type__, status)
+    Win32cr::LibCBridge.call C.usprep_openByType(type__, status), "icuuc.dll"
     {% end %}
   end
 
   def usprepClose(profile : Win32cr::Globalization::UStringPrepProfile*) : Void
     {% if !flag?(:docs) %}
-    C.usprep_close(profile)
+    Win32cr::LibCBridge.call C.usprep_close(profile), "icuuc.dll"
     {% end %}
   end
 
   def usprepPrepare(prep : Win32cr::Globalization::UStringPrepProfile*, src : UInt16*, srcLength : Int32, dest : UInt16*, destCapacity : Int32, options : Int32, parseError : Win32cr::Globalization::UParseError*, status : Win32cr::Globalization::UErrorCode*) : Int32
     {% if !flag?(:docs) %}
-    C.usprep_prepare(prep, src, srcLength, dest, destCapacity, options, parseError, status)
+    Win32cr::LibCBridge.call C.usprep_prepare(prep, src, srcLength, dest, destCapacity, options, parseError, status), "icuuc.dll"
     {% end %}
   end
 
   def uidnaOpenUTS46(options : UInt32, pErrorCode : Win32cr::Globalization::UErrorCode*) : Win32cr::Globalization::UIDNA*
     {% if !flag?(:docs) %}
-    C.uidna_openUTS46(options, pErrorCode)
+    Win32cr::LibCBridge.call C.uidna_openUTS46(options, pErrorCode), "icuuc.dll"
     {% end %}
   end
 
   def uidnaClose(idna : Win32cr::Globalization::UIDNA*) : Void
     {% if !flag?(:docs) %}
-    C.uidna_close(idna)
+    Win32cr::LibCBridge.call C.uidna_close(idna), "icuuc.dll"
     {% end %}
   end
 
   def uidnaLabelToASCII(idna : Win32cr::Globalization::UIDNA*, label : UInt16*, length : Int32, dest : UInt16*, capacity : Int32, pInfo : Win32cr::Globalization::UIDNAInfo*, pErrorCode : Win32cr::Globalization::UErrorCode*) : Int32
     {% if !flag?(:docs) %}
-    C.uidna_labelToASCII(idna, label, length, dest, capacity, pInfo, pErrorCode)
+    Win32cr::LibCBridge.call C.uidna_labelToASCII(idna, label, length, dest, capacity, pInfo, pErrorCode), "icuuc.dll"
     {% end %}
   end
 
   def uidnaLabelToUnicode(idna : Win32cr::Globalization::UIDNA*, label : UInt16*, length : Int32, dest : UInt16*, capacity : Int32, pInfo : Win32cr::Globalization::UIDNAInfo*, pErrorCode : Win32cr::Globalization::UErrorCode*) : Int32
     {% if !flag?(:docs) %}
-    C.uidna_labelToUnicode(idna, label, length, dest, capacity, pInfo, pErrorCode)
+    Win32cr::LibCBridge.call C.uidna_labelToUnicode(idna, label, length, dest, capacity, pInfo, pErrorCode), "icuuc.dll"
     {% end %}
   end
 
   def uidnaNameToASCII(idna : Win32cr::Globalization::UIDNA*, name : UInt16*, length : Int32, dest : UInt16*, capacity : Int32, pInfo : Win32cr::Globalization::UIDNAInfo*, pErrorCode : Win32cr::Globalization::UErrorCode*) : Int32
     {% if !flag?(:docs) %}
-    C.uidna_nameToASCII(idna, name, length, dest, capacity, pInfo, pErrorCode)
+    Win32cr::LibCBridge.call C.uidna_nameToASCII(idna, name, length, dest, capacity, pInfo, pErrorCode), "icuuc.dll"
     {% end %}
   end
 
   def uidnaNameToUnicode(idna : Win32cr::Globalization::UIDNA*, name : UInt16*, length : Int32, dest : UInt16*, capacity : Int32, pInfo : Win32cr::Globalization::UIDNAInfo*, pErrorCode : Win32cr::Globalization::UErrorCode*) : Int32
     {% if !flag?(:docs) %}
-    C.uidna_nameToUnicode(idna, name, length, dest, capacity, pInfo, pErrorCode)
+    Win32cr::LibCBridge.call C.uidna_nameToUnicode(idna, name, length, dest, capacity, pInfo, pErrorCode), "icuuc.dll"
     {% end %}
   end
 
   def uidnaLabelToASCIIUTF8(idna : Win32cr::Globalization::UIDNA*, label : Win32cr::Foundation::PSTR, length : Int32, dest : Win32cr::Foundation::PSTR, capacity : Int32, pInfo : Win32cr::Globalization::UIDNAInfo*, pErrorCode : Win32cr::Globalization::UErrorCode*) : Int32
     {% if !flag?(:docs) %}
-    C.uidna_labelToASCII_UTF8(idna, label, length, dest, capacity, pInfo, pErrorCode)
+    Win32cr::LibCBridge.call C.uidna_labelToASCII_UTF8(idna, label, length, dest, capacity, pInfo, pErrorCode), "icuuc.dll"
     {% end %}
   end
 
   def uidnaLabelToUnicodeUTF8(idna : Win32cr::Globalization::UIDNA*, label : Win32cr::Foundation::PSTR, length : Int32, dest : Win32cr::Foundation::PSTR, capacity : Int32, pInfo : Win32cr::Globalization::UIDNAInfo*, pErrorCode : Win32cr::Globalization::UErrorCode*) : Int32
     {% if !flag?(:docs) %}
-    C.uidna_labelToUnicodeUTF8(idna, label, length, dest, capacity, pInfo, pErrorCode)
+    Win32cr::LibCBridge.call C.uidna_labelToUnicodeUTF8(idna, label, length, dest, capacity, pInfo, pErrorCode), "icuuc.dll"
     {% end %}
   end
 
   def uidnaNameToASCIIUTF8(idna : Win32cr::Globalization::UIDNA*, name : Win32cr::Foundation::PSTR, length : Int32, dest : Win32cr::Foundation::PSTR, capacity : Int32, pInfo : Win32cr::Globalization::UIDNAInfo*, pErrorCode : Win32cr::Globalization::UErrorCode*) : Int32
     {% if !flag?(:docs) %}
-    C.uidna_nameToASCII_UTF8(idna, name, length, dest, capacity, pInfo, pErrorCode)
+    Win32cr::LibCBridge.call C.uidna_nameToASCII_UTF8(idna, name, length, dest, capacity, pInfo, pErrorCode), "icuuc.dll"
     {% end %}
   end
 
   def uidnaNameToUnicodeUTF8(idna : Win32cr::Globalization::UIDNA*, name : Win32cr::Foundation::PSTR, length : Int32, dest : Win32cr::Foundation::PSTR, capacity : Int32, pInfo : Win32cr::Globalization::UIDNAInfo*, pErrorCode : Win32cr::Globalization::UErrorCode*) : Int32
     {% if !flag?(:docs) %}
-    C.uidna_nameToUnicodeUTF8(idna, name, length, dest, capacity, pInfo, pErrorCode)
+    Win32cr::LibCBridge.call C.uidna_nameToUnicodeUTF8(idna, name, length, dest, capacity, pInfo, pErrorCode), "icuuc.dll"
     {% end %}
   end
 
   def ubrkOpen(type__ : Win32cr::Globalization::UBreakIteratorType, locale : Win32cr::Foundation::PSTR, text : UInt16*, textLength : Int32, status : Win32cr::Globalization::UErrorCode*) : Win32cr::Globalization::UBreakIterator*
     {% if !flag?(:docs) %}
-    C.ubrk_open(type__, locale, text, textLength, status)
+    Win32cr::LibCBridge.call C.ubrk_open(type__, locale, text, textLength, status), "icuuc.dll"
     {% end %}
   end
 
   def ubrkOpenRules(rules : UInt16*, rulesLength : Int32, text : UInt16*, textLength : Int32, parseErr : Win32cr::Globalization::UParseError*, status : Win32cr::Globalization::UErrorCode*) : Win32cr::Globalization::UBreakIterator*
     {% if !flag?(:docs) %}
-    C.ubrk_openRules(rules, rulesLength, text, textLength, parseErr, status)
+    Win32cr::LibCBridge.call C.ubrk_openRules(rules, rulesLength, text, textLength, parseErr, status), "icuuc.dll"
     {% end %}
   end
 
   def ubrkOpenBinaryRules(binaryRules : UInt8*, rulesLength : Int32, text : UInt16*, textLength : Int32, status : Win32cr::Globalization::UErrorCode*) : Win32cr::Globalization::UBreakIterator*
     {% if !flag?(:docs) %}
-    C.ubrk_openBinaryRules(binaryRules, rulesLength, text, textLength, status)
+    Win32cr::LibCBridge.call C.ubrk_openBinaryRules(binaryRules, rulesLength, text, textLength, status), "icuuc.dll"
     {% end %}
   end
 
   def ubrkSafeClone(bi : Win32cr::Globalization::UBreakIterator*, stackBuffer : Void*, pBufferSize : Int32*, status : Win32cr::Globalization::UErrorCode*) : Win32cr::Globalization::UBreakIterator*
     {% if !flag?(:docs) %}
-    C.ubrk_safeClone(bi, stackBuffer, pBufferSize, status)
+    Win32cr::LibCBridge.call C.ubrk_safeClone(bi, stackBuffer, pBufferSize, status), "icuuc.dll"
     {% end %}
   end
 
   def ubrkClone(bi : Win32cr::Globalization::UBreakIterator*, status : Win32cr::Globalization::UErrorCode*) : Win32cr::Globalization::UBreakIterator*
     {% if !flag?(:docs) %}
-    C.ubrk_clone(bi, status)
+    Win32cr::LibCBridge.call C.ubrk_clone(bi, status), "icu.dll"
     {% end %}
   end
 
   def ubrkClose(bi : Win32cr::Globalization::UBreakIterator*) : Void
     {% if !flag?(:docs) %}
-    C.ubrk_close(bi)
+    Win32cr::LibCBridge.call C.ubrk_close(bi), "icuuc.dll"
     {% end %}
   end
 
   def ubrkSetText(bi : Win32cr::Globalization::UBreakIterator*, text : UInt16*, textLength : Int32, status : Win32cr::Globalization::UErrorCode*) : Void
     {% if !flag?(:docs) %}
-    C.ubrk_setText(bi, text, textLength, status)
+    Win32cr::LibCBridge.call C.ubrk_setText(bi, text, textLength, status), "icuuc.dll"
     {% end %}
   end
 
   def ubrkSetUText(bi : Win32cr::Globalization::UBreakIterator*, text : Win32cr::Globalization::UText*, status : Win32cr::Globalization::UErrorCode*) : Void
     {% if !flag?(:docs) %}
-    C.ubrk_setUText(bi, text, status)
+    Win32cr::LibCBridge.call C.ubrk_setUText(bi, text, status), "icuuc.dll"
     {% end %}
   end
 
   def ubrkCurrent(bi : Win32cr::Globalization::UBreakIterator*) : Int32
     {% if !flag?(:docs) %}
-    C.ubrk_current(bi)
+    Win32cr::LibCBridge.call C.ubrk_current(bi), "icuuc.dll"
     {% end %}
   end
 
   def ubrkNext(bi : Win32cr::Globalization::UBreakIterator*) : Int32
     {% if !flag?(:docs) %}
-    C.ubrk_next(bi)
+    Win32cr::LibCBridge.call C.ubrk_next(bi), "icuuc.dll"
     {% end %}
   end
 
   def ubrkPrevious(bi : Win32cr::Globalization::UBreakIterator*) : Int32
     {% if !flag?(:docs) %}
-    C.ubrk_previous(bi)
+    Win32cr::LibCBridge.call C.ubrk_previous(bi), "icuuc.dll"
     {% end %}
   end
 
   def ubrkFirst(bi : Win32cr::Globalization::UBreakIterator*) : Int32
     {% if !flag?(:docs) %}
-    C.ubrk_first(bi)
+    Win32cr::LibCBridge.call C.ubrk_first(bi), "icuuc.dll"
     {% end %}
   end
 
   def ubrkLast(bi : Win32cr::Globalization::UBreakIterator*) : Int32
     {% if !flag?(:docs) %}
-    C.ubrk_last(bi)
+    Win32cr::LibCBridge.call C.ubrk_last(bi), "icuuc.dll"
     {% end %}
   end
 
   def ubrkPreceding(bi : Win32cr::Globalization::UBreakIterator*, offset : Int32) : Int32
     {% if !flag?(:docs) %}
-    C.ubrk_preceding(bi, offset)
+    Win32cr::LibCBridge.call C.ubrk_preceding(bi, offset), "icuuc.dll"
     {% end %}
   end
 
   def ubrkFollowing(bi : Win32cr::Globalization::UBreakIterator*, offset : Int32) : Int32
     {% if !flag?(:docs) %}
-    C.ubrk_following(bi, offset)
+    Win32cr::LibCBridge.call C.ubrk_following(bi, offset), "icuuc.dll"
     {% end %}
   end
 
   def ubrkGetAvailable(index : Int32) : Win32cr::Foundation::PSTR
     {% if !flag?(:docs) %}
-    C.ubrk_getAvailable(index)
+    Win32cr::LibCBridge.call C.ubrk_getAvailable(index), "icuuc.dll"
     {% end %}
   end
 
   def ubrkCountAvailable : Int32
     {% if !flag?(:docs) %}
-    C.ubrk_countAvailable
+    Win32cr::LibCBridge.call C.ubrk_countAvailable, "icuuc.dll"
     {% end %}
   end
 
   def ubrkIsBoundary(bi : Win32cr::Globalization::UBreakIterator*, offset : Int32) : Int8
     {% if !flag?(:docs) %}
-    C.ubrk_isBoundary(bi, offset)
+    Win32cr::LibCBridge.call C.ubrk_isBoundary(bi, offset), "icuuc.dll"
     {% end %}
   end
 
   def ubrkGetRuleStatus(bi : Win32cr::Globalization::UBreakIterator*) : Int32
     {% if !flag?(:docs) %}
-    C.ubrk_getRuleStatus(bi)
+    Win32cr::LibCBridge.call C.ubrk_getRuleStatus(bi), "icuuc.dll"
     {% end %}
   end
 
   def ubrkGetRuleStatusVec(bi : Win32cr::Globalization::UBreakIterator*, fillInVec : Int32*, capacity : Int32, status : Win32cr::Globalization::UErrorCode*) : Int32
     {% if !flag?(:docs) %}
-    C.ubrk_getRuleStatusVec(bi, fillInVec, capacity, status)
+    Win32cr::LibCBridge.call C.ubrk_getRuleStatusVec(bi, fillInVec, capacity, status), "icuuc.dll"
     {% end %}
   end
 
   def ubrkGetLocaleByType(bi : Win32cr::Globalization::UBreakIterator*, type__ : Win32cr::Globalization::ULocDataLocaleType, status : Win32cr::Globalization::UErrorCode*) : Win32cr::Foundation::PSTR
     {% if !flag?(:docs) %}
-    C.ubrk_getLocaleByType(bi, type__, status)
+    Win32cr::LibCBridge.call C.ubrk_getLocaleByType(bi, type__, status), "icuuc.dll"
     {% end %}
   end
 
   def ubrkRefreshUText(bi : Win32cr::Globalization::UBreakIterator*, text : Win32cr::Globalization::UText*, status : Win32cr::Globalization::UErrorCode*) : Void
     {% if !flag?(:docs) %}
-    C.ubrk_refreshUText(bi, text, status)
+    Win32cr::LibCBridge.call C.ubrk_refreshUText(bi, text, status), "icuuc.dll"
     {% end %}
   end
 
   def ubrkGetBinaryRules(bi : Win32cr::Globalization::UBreakIterator*, binaryRules : UInt8*, rulesCapacity : Int32, status : Win32cr::Globalization::UErrorCode*) : Int32
     {% if !flag?(:docs) %}
-    C.ubrk_getBinaryRules(bi, binaryRules, rulesCapacity, status)
+    Win32cr::LibCBridge.call C.ubrk_getBinaryRules(bi, binaryRules, rulesCapacity, status), "icuuc.dll"
     {% end %}
   end
 
   def uGetDataVersion(dataVersionFillin : UInt8*, status : Win32cr::Globalization::UErrorCode*) : Void
     {% if !flag?(:docs) %}
-    C.u_getDataVersion(dataVersionFillin, status)
+    Win32cr::LibCBridge.call C.u_getDataVersion(dataVersionFillin, status), "icuuc.dll"
     {% end %}
   end
 
   def ucalOpenTimeZoneIDEnumeration(zoneType : Win32cr::Globalization::USystemTimeZoneType, region : Win32cr::Foundation::PSTR, rawOffset : Int32*, ec : Win32cr::Globalization::UErrorCode*) : Win32cr::Globalization::UEnumeration*
     {% if !flag?(:docs) %}
-    C.ucal_openTimeZoneIDEnumeration(zoneType, region, rawOffset, ec)
+    Win32cr::LibCBridge.call C.ucal_openTimeZoneIDEnumeration(zoneType, region, rawOffset, ec), "icuin.dll"
     {% end %}
   end
 
   def ucalOpenTimeZones(ec : Win32cr::Globalization::UErrorCode*) : Win32cr::Globalization::UEnumeration*
     {% if !flag?(:docs) %}
-    C.ucal_openTimeZones(ec)
+    Win32cr::LibCBridge.call C.ucal_openTimeZones(ec), "icuin.dll"
     {% end %}
   end
 
   def ucalOpenCountryTimeZones(country : Win32cr::Foundation::PSTR, ec : Win32cr::Globalization::UErrorCode*) : Win32cr::Globalization::UEnumeration*
     {% if !flag?(:docs) %}
-    C.ucal_openCountryTimeZones(country, ec)
+    Win32cr::LibCBridge.call C.ucal_openCountryTimeZones(country, ec), "icuin.dll"
     {% end %}
   end
 
   def ucalGetDefaultTimeZone(result : UInt16*, resultCapacity : Int32, ec : Win32cr::Globalization::UErrorCode*) : Int32
     {% if !flag?(:docs) %}
-    C.ucal_getDefaultTimeZone(result, resultCapacity, ec)
+    Win32cr::LibCBridge.call C.ucal_getDefaultTimeZone(result, resultCapacity, ec), "icuin.dll"
     {% end %}
   end
 
   def ucalSetDefaultTimeZone(zoneID : UInt16*, ec : Win32cr::Globalization::UErrorCode*) : Void
     {% if !flag?(:docs) %}
-    C.ucal_setDefaultTimeZone(zoneID, ec)
+    Win32cr::LibCBridge.call C.ucal_setDefaultTimeZone(zoneID, ec), "icuin.dll"
     {% end %}
   end
 
   def ucalGetHostTimeZone(result : UInt16*, resultCapacity : Int32, ec : Win32cr::Globalization::UErrorCode*) : Int32
     {% if !flag?(:docs) %}
-    C.ucal_getHostTimeZone(result, resultCapacity, ec)
+    Win32cr::LibCBridge.call C.ucal_getHostTimeZone(result, resultCapacity, ec), "icu.dll"
     {% end %}
   end
 
   def ucalGetDSTSavings(zoneID : UInt16*, ec : Win32cr::Globalization::UErrorCode*) : Int32
     {% if !flag?(:docs) %}
-    C.ucal_getDSTSavings(zoneID, ec)
+    Win32cr::LibCBridge.call C.ucal_getDSTSavings(zoneID, ec), "icuin.dll"
     {% end %}
   end
 
   def ucalGetNow : Float64
     {% if !flag?(:docs) %}
-    C.ucal_getNow
+    Win32cr::LibCBridge.call C.ucal_getNow, "icuin.dll"
     {% end %}
   end
 
   def ucalOpen(zoneID : UInt16*, len : Int32, locale : Win32cr::Foundation::PSTR, type__ : Win32cr::Globalization::UCalendarType, status : Win32cr::Globalization::UErrorCode*) : Void**
     {% if !flag?(:docs) %}
-    C.ucal_open(zoneID, len, locale, type__, status)
+    Win32cr::LibCBridge.call C.ucal_open(zoneID, len, locale, type__, status), "icuin.dll"
     {% end %}
   end
 
   def ucalClose(cal : Void**) : Void
     {% if !flag?(:docs) %}
-    C.ucal_close(cal)
+    Win32cr::LibCBridge.call C.ucal_close(cal), "icuin.dll"
     {% end %}
   end
 
   def ucalClone(cal : Void**, status : Win32cr::Globalization::UErrorCode*) : Void**
     {% if !flag?(:docs) %}
-    C.ucal_clone(cal, status)
+    Win32cr::LibCBridge.call C.ucal_clone(cal, status), "icuin.dll"
     {% end %}
   end
 
   def ucalSetTimeZone(cal : Void**, zoneID : UInt16*, len : Int32, status : Win32cr::Globalization::UErrorCode*) : Void
     {% if !flag?(:docs) %}
-    C.ucal_setTimeZone(cal, zoneID, len, status)
+    Win32cr::LibCBridge.call C.ucal_setTimeZone(cal, zoneID, len, status), "icuin.dll"
     {% end %}
   end
 
   def ucalGetTimeZoneID(cal : Void**, result : UInt16*, resultLength : Int32, status : Win32cr::Globalization::UErrorCode*) : Int32
     {% if !flag?(:docs) %}
-    C.ucal_getTimeZoneID(cal, result, resultLength, status)
+    Win32cr::LibCBridge.call C.ucal_getTimeZoneID(cal, result, resultLength, status), "icuin.dll"
     {% end %}
   end
 
   def ucalGetTimeZoneDisplayName(cal : Void**, type__ : Win32cr::Globalization::UCalendarDisplayNameType, locale : Win32cr::Foundation::PSTR, result : UInt16*, resultLength : Int32, status : Win32cr::Globalization::UErrorCode*) : Int32
     {% if !flag?(:docs) %}
-    C.ucal_getTimeZoneDisplayName(cal, type__, locale, result, resultLength, status)
+    Win32cr::LibCBridge.call C.ucal_getTimeZoneDisplayName(cal, type__, locale, result, resultLength, status), "icuin.dll"
     {% end %}
   end
 
   def ucalInDaylightTime(cal : Void**, status : Win32cr::Globalization::UErrorCode*) : Int8
     {% if !flag?(:docs) %}
-    C.ucal_inDaylightTime(cal, status)
+    Win32cr::LibCBridge.call C.ucal_inDaylightTime(cal, status), "icuin.dll"
     {% end %}
   end
 
   def ucalSetGregorianChange(cal : Void**, date : Float64, pErrorCode : Win32cr::Globalization::UErrorCode*) : Void
     {% if !flag?(:docs) %}
-    C.ucal_setGregorianChange(cal, date, pErrorCode)
+    Win32cr::LibCBridge.call C.ucal_setGregorianChange(cal, date, pErrorCode), "icuin.dll"
     {% end %}
   end
 
   def ucalGetGregorianChange(cal : Void**, pErrorCode : Win32cr::Globalization::UErrorCode*) : Float64
     {% if !flag?(:docs) %}
-    C.ucal_getGregorianChange(cal, pErrorCode)
+    Win32cr::LibCBridge.call C.ucal_getGregorianChange(cal, pErrorCode), "icuin.dll"
     {% end %}
   end
 
   def ucalGetAttribute(cal : Void**, attr : Win32cr::Globalization::UCalendarAttribute) : Int32
     {% if !flag?(:docs) %}
-    C.ucal_getAttribute(cal, attr)
+    Win32cr::LibCBridge.call C.ucal_getAttribute(cal, attr), "icuin.dll"
     {% end %}
   end
 
   def ucalSetAttribute(cal : Void**, attr : Win32cr::Globalization::UCalendarAttribute, newValue : Int32) : Void
     {% if !flag?(:docs) %}
-    C.ucal_setAttribute(cal, attr, newValue)
+    Win32cr::LibCBridge.call C.ucal_setAttribute(cal, attr, newValue), "icuin.dll"
     {% end %}
   end
 
   def ucalGetAvailable(localeIndex : Int32) : Win32cr::Foundation::PSTR
     {% if !flag?(:docs) %}
-    C.ucal_getAvailable(localeIndex)
+    Win32cr::LibCBridge.call C.ucal_getAvailable(localeIndex), "icuin.dll"
     {% end %}
   end
 
   def ucalCountAvailable : Int32
     {% if !flag?(:docs) %}
-    C.ucal_countAvailable
+    Win32cr::LibCBridge.call C.ucal_countAvailable, "icuin.dll"
     {% end %}
   end
 
   def ucalGetMillis(cal : Void**, status : Win32cr::Globalization::UErrorCode*) : Float64
     {% if !flag?(:docs) %}
-    C.ucal_getMillis(cal, status)
+    Win32cr::LibCBridge.call C.ucal_getMillis(cal, status), "icuin.dll"
     {% end %}
   end
 
   def ucalSetMillis(cal : Void**, dateTime : Float64, status : Win32cr::Globalization::UErrorCode*) : Void
     {% if !flag?(:docs) %}
-    C.ucal_setMillis(cal, dateTime, status)
+    Win32cr::LibCBridge.call C.ucal_setMillis(cal, dateTime, status), "icuin.dll"
     {% end %}
   end
 
   def ucalSetDate(cal : Void**, year : Int32, month : Int32, date : Int32, status : Win32cr::Globalization::UErrorCode*) : Void
     {% if !flag?(:docs) %}
-    C.ucal_setDate(cal, year, month, date, status)
+    Win32cr::LibCBridge.call C.ucal_setDate(cal, year, month, date, status), "icuin.dll"
     {% end %}
   end
 
   def ucalSetDateTime(cal : Void**, year : Int32, month : Int32, date : Int32, hour : Int32, minute : Int32, second : Int32, status : Win32cr::Globalization::UErrorCode*) : Void
     {% if !flag?(:docs) %}
-    C.ucal_setDateTime(cal, year, month, date, hour, minute, second, status)
+    Win32cr::LibCBridge.call C.ucal_setDateTime(cal, year, month, date, hour, minute, second, status), "icuin.dll"
     {% end %}
   end
 
   def ucalEquivalentTo(cal1 : Void**, cal2 : Void**) : Int8
     {% if !flag?(:docs) %}
-    C.ucal_equivalentTo(cal1, cal2)
+    Win32cr::LibCBridge.call C.ucal_equivalentTo(cal1, cal2), "icuin.dll"
     {% end %}
   end
 
   def ucalAdd(cal : Void**, field : Win32cr::Globalization::UCalendarDateFields, amount : Int32, status : Win32cr::Globalization::UErrorCode*) : Void
     {% if !flag?(:docs) %}
-    C.ucal_add(cal, field, amount, status)
+    Win32cr::LibCBridge.call C.ucal_add(cal, field, amount, status), "icuin.dll"
     {% end %}
   end
 
   def ucalRoll(cal : Void**, field : Win32cr::Globalization::UCalendarDateFields, amount : Int32, status : Win32cr::Globalization::UErrorCode*) : Void
     {% if !flag?(:docs) %}
-    C.ucal_roll(cal, field, amount, status)
+    Win32cr::LibCBridge.call C.ucal_roll(cal, field, amount, status), "icuin.dll"
     {% end %}
   end
 
   def ucalGet(cal : Void**, field : Win32cr::Globalization::UCalendarDateFields, status : Win32cr::Globalization::UErrorCode*) : Int32
     {% if !flag?(:docs) %}
-    C.ucal_get(cal, field, status)
+    Win32cr::LibCBridge.call C.ucal_get(cal, field, status), "icuin.dll"
     {% end %}
   end
 
   def ucalSet(cal : Void**, field : Win32cr::Globalization::UCalendarDateFields, value : Int32) : Void
     {% if !flag?(:docs) %}
-    C.ucal_set(cal, field, value)
+    Win32cr::LibCBridge.call C.ucal_set(cal, field, value), "icuin.dll"
     {% end %}
   end
 
   def ucalIsSet(cal : Void**, field : Win32cr::Globalization::UCalendarDateFields) : Int8
     {% if !flag?(:docs) %}
-    C.ucal_isSet(cal, field)
+    Win32cr::LibCBridge.call C.ucal_isSet(cal, field), "icuin.dll"
     {% end %}
   end
 
   def ucalClearField(cal : Void**, field : Win32cr::Globalization::UCalendarDateFields) : Void
     {% if !flag?(:docs) %}
-    C.ucal_clearField(cal, field)
+    Win32cr::LibCBridge.call C.ucal_clearField(cal, field), "icuin.dll"
     {% end %}
   end
 
   def ucalClear(calendar : Void**) : Void
     {% if !flag?(:docs) %}
-    C.ucal_clear(calendar)
+    Win32cr::LibCBridge.call C.ucal_clear(calendar), "icuin.dll"
     {% end %}
   end
 
   def ucalGetLimit(cal : Void**, field : Win32cr::Globalization::UCalendarDateFields, type__ : Win32cr::Globalization::UCalendarLimitType, status : Win32cr::Globalization::UErrorCode*) : Int32
     {% if !flag?(:docs) %}
-    C.ucal_getLimit(cal, field, type__, status)
+    Win32cr::LibCBridge.call C.ucal_getLimit(cal, field, type__, status), "icuin.dll"
     {% end %}
   end
 
   def ucalGetLocaleByType(cal : Void**, type__ : Win32cr::Globalization::ULocDataLocaleType, status : Win32cr::Globalization::UErrorCode*) : Win32cr::Foundation::PSTR
     {% if !flag?(:docs) %}
-    C.ucal_getLocaleByType(cal, type__, status)
+    Win32cr::LibCBridge.call C.ucal_getLocaleByType(cal, type__, status), "icuin.dll"
     {% end %}
   end
 
   def ucalGetTZDataVersion(status : Win32cr::Globalization::UErrorCode*) : Win32cr::Foundation::PSTR
     {% if !flag?(:docs) %}
-    C.ucal_getTZDataVersion(status)
+    Win32cr::LibCBridge.call C.ucal_getTZDataVersion(status), "icuin.dll"
     {% end %}
   end
 
   def ucalGetCanonicalTimeZoneID(id : UInt16*, len : Int32, result : UInt16*, resultCapacity : Int32, isSystemID : Int8*, status : Win32cr::Globalization::UErrorCode*) : Int32
     {% if !flag?(:docs) %}
-    C.ucal_getCanonicalTimeZoneID(id, len, result, resultCapacity, isSystemID, status)
+    Win32cr::LibCBridge.call C.ucal_getCanonicalTimeZoneID(id, len, result, resultCapacity, isSystemID, status), "icuin.dll"
     {% end %}
   end
 
   def ucalGetType(cal : Void**, status : Win32cr::Globalization::UErrorCode*) : Win32cr::Foundation::PSTR
     {% if !flag?(:docs) %}
-    C.ucal_getType(cal, status)
+    Win32cr::LibCBridge.call C.ucal_getType(cal, status), "icuin.dll"
     {% end %}
   end
 
   def ucalGetKeywordValuesForLocale(key : Win32cr::Foundation::PSTR, locale : Win32cr::Foundation::PSTR, commonlyUsed : Int8, status : Win32cr::Globalization::UErrorCode*) : Win32cr::Globalization::UEnumeration*
     {% if !flag?(:docs) %}
-    C.ucal_getKeywordValuesForLocale(key, locale, commonlyUsed, status)
+    Win32cr::LibCBridge.call C.ucal_getKeywordValuesForLocale(key, locale, commonlyUsed, status), "icuin.dll"
     {% end %}
   end
 
   def ucalGetDayOfWeekType(cal : Void**, dayOfWeek : Win32cr::Globalization::UCalendarDaysOfWeek, status : Win32cr::Globalization::UErrorCode*) : Win32cr::Globalization::UCalendarWeekdayType
     {% if !flag?(:docs) %}
-    C.ucal_getDayOfWeekType(cal, dayOfWeek, status)
+    Win32cr::LibCBridge.call C.ucal_getDayOfWeekType(cal, dayOfWeek, status), "icuin.dll"
     {% end %}
   end
 
   def ucalGetWeekendTransition(cal : Void**, dayOfWeek : Win32cr::Globalization::UCalendarDaysOfWeek, status : Win32cr::Globalization::UErrorCode*) : Int32
     {% if !flag?(:docs) %}
-    C.ucal_getWeekendTransition(cal, dayOfWeek, status)
+    Win32cr::LibCBridge.call C.ucal_getWeekendTransition(cal, dayOfWeek, status), "icuin.dll"
     {% end %}
   end
 
   def ucalIsWeekend(cal : Void**, date : Float64, status : Win32cr::Globalization::UErrorCode*) : Int8
     {% if !flag?(:docs) %}
-    C.ucal_isWeekend(cal, date, status)
+    Win32cr::LibCBridge.call C.ucal_isWeekend(cal, date, status), "icuin.dll"
     {% end %}
   end
 
   def ucalGetFieldDifference(cal : Void**, target : Float64, field : Win32cr::Globalization::UCalendarDateFields, status : Win32cr::Globalization::UErrorCode*) : Int32
     {% if !flag?(:docs) %}
-    C.ucal_getFieldDifference(cal, target, field, status)
+    Win32cr::LibCBridge.call C.ucal_getFieldDifference(cal, target, field, status), "icuin.dll"
     {% end %}
   end
 
   def ucalGetTimeZoneTransitionDate(cal : Void**, type__ : Win32cr::Globalization::UTimeZoneTransitionType, transition : Float64*, status : Win32cr::Globalization::UErrorCode*) : Int8
     {% if !flag?(:docs) %}
-    C.ucal_getTimeZoneTransitionDate(cal, type__, transition, status)
+    Win32cr::LibCBridge.call C.ucal_getTimeZoneTransitionDate(cal, type__, transition, status), "icuin.dll"
     {% end %}
   end
 
   def ucalGetWindowsTimeZoneID(id : UInt16*, len : Int32, winid : UInt16*, winidCapacity : Int32, status : Win32cr::Globalization::UErrorCode*) : Int32
     {% if !flag?(:docs) %}
-    C.ucal_getWindowsTimeZoneID(id, len, winid, winidCapacity, status)
+    Win32cr::LibCBridge.call C.ucal_getWindowsTimeZoneID(id, len, winid, winidCapacity, status), "icuin.dll"
     {% end %}
   end
 
   def ucalGetTimeZoneIDForWindowsID(winid : UInt16*, len : Int32, region : Win32cr::Foundation::PSTR, id : UInt16*, idCapacity : Int32, status : Win32cr::Globalization::UErrorCode*) : Int32
     {% if !flag?(:docs) %}
-    C.ucal_getTimeZoneIDForWindowsID(winid, len, region, id, idCapacity, status)
+    Win32cr::LibCBridge.call C.ucal_getTimeZoneIDForWindowsID(winid, len, region, id, idCapacity, status), "icuin.dll"
     {% end %}
   end
 
   def ucalGetTimeZoneOffsetFromLocal(cal : Void**, nonExistingTimeOpt : Win32cr::Globalization::UTimeZoneLocalOption, duplicatedTimeOpt : Win32cr::Globalization::UTimeZoneLocalOption, rawOffset : Int32*, dstOffset : Int32*, status : Win32cr::Globalization::UErrorCode*) : Void
     {% if !flag?(:docs) %}
-    C.ucal_getTimeZoneOffsetFromLocal(cal, nonExistingTimeOpt, duplicatedTimeOpt, rawOffset, dstOffset, status)
+    Win32cr::LibCBridge.call C.ucal_getTimeZoneOffsetFromLocal(cal, nonExistingTimeOpt, duplicatedTimeOpt, rawOffset, dstOffset, status), "icu.dll"
     {% end %}
   end
 
   def ucolOpen(loc : Win32cr::Foundation::PSTR, status : Win32cr::Globalization::UErrorCode*) : Win32cr::Globalization::UCollator*
     {% if !flag?(:docs) %}
-    C.ucol_open(loc, status)
+    Win32cr::LibCBridge.call C.ucol_open(loc, status), "icuin.dll"
     {% end %}
   end
 
   def ucolOpenRules(rules : UInt16*, rulesLength : Int32, normalizationMode : Win32cr::Globalization::UColAttributeValue, strength : Win32cr::Globalization::UColAttributeValue, parseError : Win32cr::Globalization::UParseError*, status : Win32cr::Globalization::UErrorCode*) : Win32cr::Globalization::UCollator*
     {% if !flag?(:docs) %}
-    C.ucol_openRules(rules, rulesLength, normalizationMode, strength, parseError, status)
+    Win32cr::LibCBridge.call C.ucol_openRules(rules, rulesLength, normalizationMode, strength, parseError, status), "icuin.dll"
     {% end %}
   end
 
   def ucolGetContractionsAndExpansions(coll : Win32cr::Globalization::UCollator*, contractions : Win32cr::Globalization::USet*, expansions : Win32cr::Globalization::USet*, addPrefixes : Int8, status : Win32cr::Globalization::UErrorCode*) : Void
     {% if !flag?(:docs) %}
-    C.ucol_getContractionsAndExpansions(coll, contractions, expansions, addPrefixes, status)
+    Win32cr::LibCBridge.call C.ucol_getContractionsAndExpansions(coll, contractions, expansions, addPrefixes, status), "icuin.dll"
     {% end %}
   end
 
   def ucolClose(coll : Win32cr::Globalization::UCollator*) : Void
     {% if !flag?(:docs) %}
-    C.ucol_close(coll)
+    Win32cr::LibCBridge.call C.ucol_close(coll), "icuin.dll"
     {% end %}
   end
 
   def ucolStrcoll(coll : Win32cr::Globalization::UCollator*, source : UInt16*, sourceLength : Int32, target : UInt16*, targetLength : Int32) : Win32cr::Globalization::UCollationResult
     {% if !flag?(:docs) %}
-    C.ucol_strcoll(coll, source, sourceLength, target, targetLength)
+    Win32cr::LibCBridge.call C.ucol_strcoll(coll, source, sourceLength, target, targetLength), "icuin.dll"
     {% end %}
   end
 
   def ucolStrcollUTF8(coll : Win32cr::Globalization::UCollator*, source : Win32cr::Foundation::PSTR, sourceLength : Int32, target : Win32cr::Foundation::PSTR, targetLength : Int32, status : Win32cr::Globalization::UErrorCode*) : Win32cr::Globalization::UCollationResult
     {% if !flag?(:docs) %}
-    C.ucol_strcollUTF8(coll, source, sourceLength, target, targetLength, status)
+    Win32cr::LibCBridge.call C.ucol_strcollUTF8(coll, source, sourceLength, target, targetLength, status), "icuin.dll"
     {% end %}
   end
 
   def ucolGreater(coll : Win32cr::Globalization::UCollator*, source : UInt16*, sourceLength : Int32, target : UInt16*, targetLength : Int32) : Int8
     {% if !flag?(:docs) %}
-    C.ucol_greater(coll, source, sourceLength, target, targetLength)
+    Win32cr::LibCBridge.call C.ucol_greater(coll, source, sourceLength, target, targetLength), "icuin.dll"
     {% end %}
   end
 
   def ucolGreaterOrEqual(coll : Win32cr::Globalization::UCollator*, source : UInt16*, sourceLength : Int32, target : UInt16*, targetLength : Int32) : Int8
     {% if !flag?(:docs) %}
-    C.ucol_greaterOrEqual(coll, source, sourceLength, target, targetLength)
+    Win32cr::LibCBridge.call C.ucol_greaterOrEqual(coll, source, sourceLength, target, targetLength), "icuin.dll"
     {% end %}
   end
 
   def ucolEqual(coll : Win32cr::Globalization::UCollator*, source : UInt16*, sourceLength : Int32, target : UInt16*, targetLength : Int32) : Int8
     {% if !flag?(:docs) %}
-    C.ucol_equal(coll, source, sourceLength, target, targetLength)
+    Win32cr::LibCBridge.call C.ucol_equal(coll, source, sourceLength, target, targetLength), "icuin.dll"
     {% end %}
   end
 
   def ucolStrcollIter(coll : Win32cr::Globalization::UCollator*, sIter : Win32cr::Globalization::UCharIterator*, tIter : Win32cr::Globalization::UCharIterator*, status : Win32cr::Globalization::UErrorCode*) : Win32cr::Globalization::UCollationResult
     {% if !flag?(:docs) %}
-    C.ucol_strcollIter(coll, sIter, tIter, status)
+    Win32cr::LibCBridge.call C.ucol_strcollIter(coll, sIter, tIter, status), "icuin.dll"
     {% end %}
   end
 
   def ucolGetStrength(coll : Win32cr::Globalization::UCollator*) : Win32cr::Globalization::UColAttributeValue
     {% if !flag?(:docs) %}
-    C.ucol_getStrength(coll)
+    Win32cr::LibCBridge.call C.ucol_getStrength(coll), "icuin.dll"
     {% end %}
   end
 
   def ucolSetStrength(coll : Win32cr::Globalization::UCollator*, strength : Win32cr::Globalization::UColAttributeValue) : Void
     {% if !flag?(:docs) %}
-    C.ucol_setStrength(coll, strength)
+    Win32cr::LibCBridge.call C.ucol_setStrength(coll, strength), "icuin.dll"
     {% end %}
   end
 
   def ucolGetReorderCodes(coll : Win32cr::Globalization::UCollator*, dest : Int32*, destCapacity : Int32, pErrorCode : Win32cr::Globalization::UErrorCode*) : Int32
     {% if !flag?(:docs) %}
-    C.ucol_getReorderCodes(coll, dest, destCapacity, pErrorCode)
+    Win32cr::LibCBridge.call C.ucol_getReorderCodes(coll, dest, destCapacity, pErrorCode), "icuin.dll"
     {% end %}
   end
 
   def ucolSetReorderCodes(coll : Win32cr::Globalization::UCollator*, reorderCodes : Int32*, reorderCodesLength : Int32, pErrorCode : Win32cr::Globalization::UErrorCode*) : Void
     {% if !flag?(:docs) %}
-    C.ucol_setReorderCodes(coll, reorderCodes, reorderCodesLength, pErrorCode)
+    Win32cr::LibCBridge.call C.ucol_setReorderCodes(coll, reorderCodes, reorderCodesLength, pErrorCode), "icuin.dll"
     {% end %}
   end
 
   def ucolGetEquivalentReorderCodes(reorderCode : Int32, dest : Int32*, destCapacity : Int32, pErrorCode : Win32cr::Globalization::UErrorCode*) : Int32
     {% if !flag?(:docs) %}
-    C.ucol_getEquivalentReorderCodes(reorderCode, dest, destCapacity, pErrorCode)
+    Win32cr::LibCBridge.call C.ucol_getEquivalentReorderCodes(reorderCode, dest, destCapacity, pErrorCode), "icuin.dll"
     {% end %}
   end
 
   def ucolGetDisplayName(objLoc : Win32cr::Foundation::PSTR, dispLoc : Win32cr::Foundation::PSTR, result : UInt16*, resultLength : Int32, status : Win32cr::Globalization::UErrorCode*) : Int32
     {% if !flag?(:docs) %}
-    C.ucol_getDisplayName(objLoc, dispLoc, result, resultLength, status)
+    Win32cr::LibCBridge.call C.ucol_getDisplayName(objLoc, dispLoc, result, resultLength, status), "icuin.dll"
     {% end %}
   end
 
   def ucolGetAvailable(localeIndex : Int32) : Win32cr::Foundation::PSTR
     {% if !flag?(:docs) %}
-    C.ucol_getAvailable(localeIndex)
+    Win32cr::LibCBridge.call C.ucol_getAvailable(localeIndex), "icuin.dll"
     {% end %}
   end
 
   def ucolCountAvailable : Int32
     {% if !flag?(:docs) %}
-    C.ucol_countAvailable
+    Win32cr::LibCBridge.call C.ucol_countAvailable, "icuin.dll"
     {% end %}
   end
 
   def ucolOpenAvailableLocales(status : Win32cr::Globalization::UErrorCode*) : Win32cr::Globalization::UEnumeration*
     {% if !flag?(:docs) %}
-    C.ucol_openAvailableLocales(status)
+    Win32cr::LibCBridge.call C.ucol_openAvailableLocales(status), "icuin.dll"
     {% end %}
   end
 
   def ucolGetKeywords(status : Win32cr::Globalization::UErrorCode*) : Win32cr::Globalization::UEnumeration*
     {% if !flag?(:docs) %}
-    C.ucol_getKeywords(status)
+    Win32cr::LibCBridge.call C.ucol_getKeywords(status), "icuin.dll"
     {% end %}
   end
 
   def ucolGetKeywordValues(keyword : Win32cr::Foundation::PSTR, status : Win32cr::Globalization::UErrorCode*) : Win32cr::Globalization::UEnumeration*
     {% if !flag?(:docs) %}
-    C.ucol_getKeywordValues(keyword, status)
+    Win32cr::LibCBridge.call C.ucol_getKeywordValues(keyword, status), "icuin.dll"
     {% end %}
   end
 
   def ucolGetKeywordValuesForLocale(key : Win32cr::Foundation::PSTR, locale : Win32cr::Foundation::PSTR, commonlyUsed : Int8, status : Win32cr::Globalization::UErrorCode*) : Win32cr::Globalization::UEnumeration*
     {% if !flag?(:docs) %}
-    C.ucol_getKeywordValuesForLocale(key, locale, commonlyUsed, status)
+    Win32cr::LibCBridge.call C.ucol_getKeywordValuesForLocale(key, locale, commonlyUsed, status), "icuin.dll"
     {% end %}
   end
 
   def ucolGetFunctionalEquivalent(result : Win32cr::Foundation::PSTR, resultCapacity : Int32, keyword : Win32cr::Foundation::PSTR, locale : Win32cr::Foundation::PSTR, isAvailable : Int8*, status : Win32cr::Globalization::UErrorCode*) : Int32
     {% if !flag?(:docs) %}
-    C.ucol_getFunctionalEquivalent(result, resultCapacity, keyword, locale, isAvailable, status)
+    Win32cr::LibCBridge.call C.ucol_getFunctionalEquivalent(result, resultCapacity, keyword, locale, isAvailable, status), "icuin.dll"
     {% end %}
   end
 
   def ucolGetRules(coll : Win32cr::Globalization::UCollator*, length : Int32*) : UInt16*
     {% if !flag?(:docs) %}
-    C.ucol_getRules(coll, length)
+    Win32cr::LibCBridge.call C.ucol_getRules(coll, length), "icuin.dll"
     {% end %}
   end
 
   def ucolGetSortKey(coll : Win32cr::Globalization::UCollator*, source : UInt16*, sourceLength : Int32, result : UInt8*, resultLength : Int32) : Int32
     {% if !flag?(:docs) %}
-    C.ucol_getSortKey(coll, source, sourceLength, result, resultLength)
+    Win32cr::LibCBridge.call C.ucol_getSortKey(coll, source, sourceLength, result, resultLength), "icuin.dll"
     {% end %}
   end
 
   def ucolNextSortKeyPart(coll : Win32cr::Globalization::UCollator*, iter : Win32cr::Globalization::UCharIterator*, state : UInt32*, dest : UInt8*, count : Int32, status : Win32cr::Globalization::UErrorCode*) : Int32
     {% if !flag?(:docs) %}
-    C.ucol_nextSortKeyPart(coll, iter, state, dest, count, status)
+    Win32cr::LibCBridge.call C.ucol_nextSortKeyPart(coll, iter, state, dest, count, status), "icuin.dll"
     {% end %}
   end
 
   def ucolGetBound(source : UInt8*, sourceLength : Int32, boundType : Win32cr::Globalization::UColBoundMode, noOfLevels : UInt32, result : UInt8*, resultLength : Int32, status : Win32cr::Globalization::UErrorCode*) : Int32
     {% if !flag?(:docs) %}
-    C.ucol_getBound(source, sourceLength, boundType, noOfLevels, result, resultLength, status)
+    Win32cr::LibCBridge.call C.ucol_getBound(source, sourceLength, boundType, noOfLevels, result, resultLength, status), "icuin.dll"
     {% end %}
   end
 
   def ucolGetVersion(coll : Win32cr::Globalization::UCollator*, info : UInt8*) : Void
     {% if !flag?(:docs) %}
-    C.ucol_getVersion(coll, info)
+    Win32cr::LibCBridge.call C.ucol_getVersion(coll, info), "icuin.dll"
     {% end %}
   end
 
   def ucolGetUCAVersion(coll : Win32cr::Globalization::UCollator*, info : UInt8*) : Void
     {% if !flag?(:docs) %}
-    C.ucol_getUCAVersion(coll, info)
+    Win32cr::LibCBridge.call C.ucol_getUCAVersion(coll, info), "icuin.dll"
     {% end %}
   end
 
   def ucolMergeSortkeys(src1 : UInt8*, src1Length : Int32, src2 : UInt8*, src2Length : Int32, dest : UInt8*, destCapacity : Int32) : Int32
     {% if !flag?(:docs) %}
-    C.ucol_mergeSortkeys(src1, src1Length, src2, src2Length, dest, destCapacity)
+    Win32cr::LibCBridge.call C.ucol_mergeSortkeys(src1, src1Length, src2, src2Length, dest, destCapacity), "icuin.dll"
     {% end %}
   end
 
   def ucolSetAttribute(coll : Win32cr::Globalization::UCollator*, attr : Win32cr::Globalization::UColAttribute, value : Win32cr::Globalization::UColAttributeValue, status : Win32cr::Globalization::UErrorCode*) : Void
     {% if !flag?(:docs) %}
-    C.ucol_setAttribute(coll, attr, value, status)
+    Win32cr::LibCBridge.call C.ucol_setAttribute(coll, attr, value, status), "icuin.dll"
     {% end %}
   end
 
   def ucolGetAttribute(coll : Win32cr::Globalization::UCollator*, attr : Win32cr::Globalization::UColAttribute, status : Win32cr::Globalization::UErrorCode*) : Win32cr::Globalization::UColAttributeValue
     {% if !flag?(:docs) %}
-    C.ucol_getAttribute(coll, attr, status)
+    Win32cr::LibCBridge.call C.ucol_getAttribute(coll, attr, status), "icuin.dll"
     {% end %}
   end
 
   def ucolSetMaxVariable(coll : Win32cr::Globalization::UCollator*, group : Win32cr::Globalization::UColReorderCode, pErrorCode : Win32cr::Globalization::UErrorCode*) : Void
     {% if !flag?(:docs) %}
-    C.ucol_setMaxVariable(coll, group, pErrorCode)
+    Win32cr::LibCBridge.call C.ucol_setMaxVariable(coll, group, pErrorCode), "icuin.dll"
     {% end %}
   end
 
   def ucolGetMaxVariable(coll : Win32cr::Globalization::UCollator*) : Win32cr::Globalization::UColReorderCode
     {% if !flag?(:docs) %}
-    C.ucol_getMaxVariable(coll)
+    Win32cr::LibCBridge.call C.ucol_getMaxVariable(coll), "icuin.dll"
     {% end %}
   end
 
   def ucolGetVariableTop(coll : Win32cr::Globalization::UCollator*, status : Win32cr::Globalization::UErrorCode*) : UInt32
     {% if !flag?(:docs) %}
-    C.ucol_getVariableTop(coll, status)
+    Win32cr::LibCBridge.call C.ucol_getVariableTop(coll, status), "icuin.dll"
     {% end %}
   end
 
   def ucolSafeClone(coll : Win32cr::Globalization::UCollator*, stackBuffer : Void*, pBufferSize : Int32*, status : Win32cr::Globalization::UErrorCode*) : Win32cr::Globalization::UCollator*
     {% if !flag?(:docs) %}
-    C.ucol_safeClone(coll, stackBuffer, pBufferSize, status)
+    Win32cr::LibCBridge.call C.ucol_safeClone(coll, stackBuffer, pBufferSize, status), "icuin.dll"
     {% end %}
   end
 
   def ucolClone(coll : Win32cr::Globalization::UCollator*, status : Win32cr::Globalization::UErrorCode*) : Win32cr::Globalization::UCollator*
     {% if !flag?(:docs) %}
-    C.ucol_clone(coll, status)
+    Win32cr::LibCBridge.call C.ucol_clone(coll, status), "icu.dll"
     {% end %}
   end
 
   def ucolGetRulesEx(coll : Win32cr::Globalization::UCollator*, delta : Win32cr::Globalization::UColRuleOption, buffer : UInt16*, bufferLen : Int32) : Int32
     {% if !flag?(:docs) %}
-    C.ucol_getRulesEx(coll, delta, buffer, bufferLen)
+    Win32cr::LibCBridge.call C.ucol_getRulesEx(coll, delta, buffer, bufferLen), "icuin.dll"
     {% end %}
   end
 
   def ucolGetLocaleByType(coll : Win32cr::Globalization::UCollator*, type__ : Win32cr::Globalization::ULocDataLocaleType, status : Win32cr::Globalization::UErrorCode*) : Win32cr::Foundation::PSTR
     {% if !flag?(:docs) %}
-    C.ucol_getLocaleByType(coll, type__, status)
+    Win32cr::LibCBridge.call C.ucol_getLocaleByType(coll, type__, status), "icuin.dll"
     {% end %}
   end
 
   def ucolGetTailoredSet(coll : Win32cr::Globalization::UCollator*, status : Win32cr::Globalization::UErrorCode*) : Win32cr::Globalization::USet*
     {% if !flag?(:docs) %}
-    C.ucol_getTailoredSet(coll, status)
+    Win32cr::LibCBridge.call C.ucol_getTailoredSet(coll, status), "icuin.dll"
     {% end %}
   end
 
   def ucolCloneBinary(coll : Win32cr::Globalization::UCollator*, buffer : UInt8*, capacity : Int32, status : Win32cr::Globalization::UErrorCode*) : Int32
     {% if !flag?(:docs) %}
-    C.ucol_cloneBinary(coll, buffer, capacity, status)
+    Win32cr::LibCBridge.call C.ucol_cloneBinary(coll, buffer, capacity, status), "icuin.dll"
     {% end %}
   end
 
   def ucolOpenBinary(bin : UInt8*, length : Int32, base : Win32cr::Globalization::UCollator*, status : Win32cr::Globalization::UErrorCode*) : Win32cr::Globalization::UCollator*
     {% if !flag?(:docs) %}
-    C.ucol_openBinary(bin, length, base, status)
+    Win32cr::LibCBridge.call C.ucol_openBinary(bin, length, base, status), "icuin.dll"
     {% end %}
   end
 
   def ucolOpenElements(coll : Win32cr::Globalization::UCollator*, text : UInt16*, textLength : Int32, status : Win32cr::Globalization::UErrorCode*) : Win32cr::Globalization::UCollationElements*
     {% if !flag?(:docs) %}
-    C.ucol_openElements(coll, text, textLength, status)
+    Win32cr::LibCBridge.call C.ucol_openElements(coll, text, textLength, status), "icuin.dll"
     {% end %}
   end
 
   def ucolKeyHashCode(key : UInt8*, length : Int32) : Int32
     {% if !flag?(:docs) %}
-    C.ucol_keyHashCode(key, length)
+    Win32cr::LibCBridge.call C.ucol_keyHashCode(key, length), "icuin.dll"
     {% end %}
   end
 
   def ucolCloseElements(elems : Win32cr::Globalization::UCollationElements*) : Void
     {% if !flag?(:docs) %}
-    C.ucol_closeElements(elems)
+    Win32cr::LibCBridge.call C.ucol_closeElements(elems), "icuin.dll"
     {% end %}
   end
 
   def ucolReset(elems : Win32cr::Globalization::UCollationElements*) : Void
     {% if !flag?(:docs) %}
-    C.ucol_reset(elems)
+    Win32cr::LibCBridge.call C.ucol_reset(elems), "icuin.dll"
     {% end %}
   end
 
   def ucolNext(elems : Win32cr::Globalization::UCollationElements*, status : Win32cr::Globalization::UErrorCode*) : Int32
     {% if !flag?(:docs) %}
-    C.ucol_next(elems, status)
+    Win32cr::LibCBridge.call C.ucol_next(elems, status), "icuin.dll"
     {% end %}
   end
 
   def ucolPrevious(elems : Win32cr::Globalization::UCollationElements*, status : Win32cr::Globalization::UErrorCode*) : Int32
     {% if !flag?(:docs) %}
-    C.ucol_previous(elems, status)
+    Win32cr::LibCBridge.call C.ucol_previous(elems, status), "icuin.dll"
     {% end %}
   end
 
   def ucolGetMaxExpansion(elems : Win32cr::Globalization::UCollationElements*, order : Int32) : Int32
     {% if !flag?(:docs) %}
-    C.ucol_getMaxExpansion(elems, order)
+    Win32cr::LibCBridge.call C.ucol_getMaxExpansion(elems, order), "icuin.dll"
     {% end %}
   end
 
   def ucolSetText(elems : Win32cr::Globalization::UCollationElements*, text : UInt16*, textLength : Int32, status : Win32cr::Globalization::UErrorCode*) : Void
     {% if !flag?(:docs) %}
-    C.ucol_setText(elems, text, textLength, status)
+    Win32cr::LibCBridge.call C.ucol_setText(elems, text, textLength, status), "icuin.dll"
     {% end %}
   end
 
   def ucolGetOffset(elems : Win32cr::Globalization::UCollationElements*) : Int32
     {% if !flag?(:docs) %}
-    C.ucol_getOffset(elems)
+    Win32cr::LibCBridge.call C.ucol_getOffset(elems), "icuin.dll"
     {% end %}
   end
 
   def ucolSetOffset(elems : Win32cr::Globalization::UCollationElements*, offset : Int32, status : Win32cr::Globalization::UErrorCode*) : Void
     {% if !flag?(:docs) %}
-    C.ucol_setOffset(elems, offset, status)
+    Win32cr::LibCBridge.call C.ucol_setOffset(elems, offset, status), "icuin.dll"
     {% end %}
   end
 
   def ucolPrimaryOrder(order : Int32) : Int32
     {% if !flag?(:docs) %}
-    C.ucol_primaryOrder(order)
+    Win32cr::LibCBridge.call C.ucol_primaryOrder(order), "icuin.dll"
     {% end %}
   end
 
   def ucolSecondaryOrder(order : Int32) : Int32
     {% if !flag?(:docs) %}
-    C.ucol_secondaryOrder(order)
+    Win32cr::LibCBridge.call C.ucol_secondaryOrder(order), "icuin.dll"
     {% end %}
   end
 
   def ucolTertiaryOrder(order : Int32) : Int32
     {% if !flag?(:docs) %}
-    C.ucol_tertiaryOrder(order)
+    Win32cr::LibCBridge.call C.ucol_tertiaryOrder(order), "icuin.dll"
     {% end %}
   end
 
   def ucsdetOpen(status : Win32cr::Globalization::UErrorCode*) : Win32cr::Globalization::UCharsetDetector*
     {% if !flag?(:docs) %}
-    C.ucsdet_open(status)
+    Win32cr::LibCBridge.call C.ucsdet_open(status), "icuin.dll"
     {% end %}
   end
 
   def ucsdetClose(ucsd : Win32cr::Globalization::UCharsetDetector*) : Void
     {% if !flag?(:docs) %}
-    C.ucsdet_close(ucsd)
+    Win32cr::LibCBridge.call C.ucsdet_close(ucsd), "icuin.dll"
     {% end %}
   end
 
   def ucsdetSetText(ucsd : Win32cr::Globalization::UCharsetDetector*, textIn : Win32cr::Foundation::PSTR, len : Int32, status : Win32cr::Globalization::UErrorCode*) : Void
     {% if !flag?(:docs) %}
-    C.ucsdet_setText(ucsd, textIn, len, status)
+    Win32cr::LibCBridge.call C.ucsdet_setText(ucsd, textIn, len, status), "icuin.dll"
     {% end %}
   end
 
   def ucsdetSetDeclaredEncoding(ucsd : Win32cr::Globalization::UCharsetDetector*, encoding : Win32cr::Foundation::PSTR, length : Int32, status : Win32cr::Globalization::UErrorCode*) : Void
     {% if !flag?(:docs) %}
-    C.ucsdet_setDeclaredEncoding(ucsd, encoding, length, status)
+    Win32cr::LibCBridge.call C.ucsdet_setDeclaredEncoding(ucsd, encoding, length, status), "icuin.dll"
     {% end %}
   end
 
   def ucsdetDetect(ucsd : Win32cr::Globalization::UCharsetDetector*, status : Win32cr::Globalization::UErrorCode*) : Win32cr::Globalization::UCharsetMatch*
     {% if !flag?(:docs) %}
-    C.ucsdet_detect(ucsd, status)
+    Win32cr::LibCBridge.call C.ucsdet_detect(ucsd, status), "icuin.dll"
     {% end %}
   end
 
   def ucsdetDetectAll(ucsd : Win32cr::Globalization::UCharsetDetector*, matchesFound : Int32*, status : Win32cr::Globalization::UErrorCode*) : Win32cr::Globalization::UCharsetMatch**
     {% if !flag?(:docs) %}
-    C.ucsdet_detectAll(ucsd, matchesFound, status)
+    Win32cr::LibCBridge.call C.ucsdet_detectAll(ucsd, matchesFound, status), "icuin.dll"
     {% end %}
   end
 
   def ucsdetGetName(ucsm : Win32cr::Globalization::UCharsetMatch*, status : Win32cr::Globalization::UErrorCode*) : Win32cr::Foundation::PSTR
     {% if !flag?(:docs) %}
-    C.ucsdet_getName(ucsm, status)
+    Win32cr::LibCBridge.call C.ucsdet_getName(ucsm, status), "icuin.dll"
     {% end %}
   end
 
   def ucsdetGetConfidence(ucsm : Win32cr::Globalization::UCharsetMatch*, status : Win32cr::Globalization::UErrorCode*) : Int32
     {% if !flag?(:docs) %}
-    C.ucsdet_getConfidence(ucsm, status)
+    Win32cr::LibCBridge.call C.ucsdet_getConfidence(ucsm, status), "icuin.dll"
     {% end %}
   end
 
   def ucsdetGetLanguage(ucsm : Win32cr::Globalization::UCharsetMatch*, status : Win32cr::Globalization::UErrorCode*) : Win32cr::Foundation::PSTR
     {% if !flag?(:docs) %}
-    C.ucsdet_getLanguage(ucsm, status)
+    Win32cr::LibCBridge.call C.ucsdet_getLanguage(ucsm, status), "icuin.dll"
     {% end %}
   end
 
   def ucsdetGetUChars(ucsm : Win32cr::Globalization::UCharsetMatch*, buf : UInt16*, cap : Int32, status : Win32cr::Globalization::UErrorCode*) : Int32
     {% if !flag?(:docs) %}
-    C.ucsdet_getUChars(ucsm, buf, cap, status)
+    Win32cr::LibCBridge.call C.ucsdet_getUChars(ucsm, buf, cap, status), "icuin.dll"
     {% end %}
   end
 
   def ucsdetGetAllDetectableCharsets(ucsd : Win32cr::Globalization::UCharsetDetector*, status : Win32cr::Globalization::UErrorCode*) : Win32cr::Globalization::UEnumeration*
     {% if !flag?(:docs) %}
-    C.ucsdet_getAllDetectableCharsets(ucsd, status)
+    Win32cr::LibCBridge.call C.ucsdet_getAllDetectableCharsets(ucsd, status), "icuin.dll"
     {% end %}
   end
 
   def ucsdetIsInputFilterEnabled(ucsd : Win32cr::Globalization::UCharsetDetector*) : Int8
     {% if !flag?(:docs) %}
-    C.ucsdet_isInputFilterEnabled(ucsd)
+    Win32cr::LibCBridge.call C.ucsdet_isInputFilterEnabled(ucsd), "icuin.dll"
     {% end %}
   end
 
   def ucsdetEnableInputFilter(ucsd : Win32cr::Globalization::UCharsetDetector*, filter : Int8) : Int8
     {% if !flag?(:docs) %}
-    C.ucsdet_enableInputFilter(ucsd, filter)
+    Win32cr::LibCBridge.call C.ucsdet_enableInputFilter(ucsd, filter), "icuin.dll"
     {% end %}
   end
 
   def ufieldpositerOpen(status : Win32cr::Globalization::UErrorCode*) : Win32cr::Globalization::UFieldPositionIterator*
     {% if !flag?(:docs) %}
-    C.ufieldpositer_open(status)
+    Win32cr::LibCBridge.call C.ufieldpositer_open(status), "icuin.dll"
     {% end %}
   end
 
   def ufieldpositerClose(fpositer : Win32cr::Globalization::UFieldPositionIterator*) : Void
     {% if !flag?(:docs) %}
-    C.ufieldpositer_close(fpositer)
+    Win32cr::LibCBridge.call C.ufieldpositer_close(fpositer), "icuin.dll"
     {% end %}
   end
 
   def ufieldpositerNext(fpositer : Win32cr::Globalization::UFieldPositionIterator*, beginIndex : Int32*, endIndex : Int32*) : Int32
     {% if !flag?(:docs) %}
-    C.ufieldpositer_next(fpositer, beginIndex, endIndex)
+    Win32cr::LibCBridge.call C.ufieldpositer_next(fpositer, beginIndex, endIndex), "icuin.dll"
     {% end %}
   end
 
   def ufmtOpen(status : Win32cr::Globalization::UErrorCode*) : Void**
     {% if !flag?(:docs) %}
-    C.ufmt_open(status)
+    Win32cr::LibCBridge.call C.ufmt_open(status), "icuin.dll"
     {% end %}
   end
 
   def ufmtClose(fmt : Void**) : Void
     {% if !flag?(:docs) %}
-    C.ufmt_close(fmt)
+    Win32cr::LibCBridge.call C.ufmt_close(fmt), "icuin.dll"
     {% end %}
   end
 
   def ufmtGetType(fmt : Void**, status : Win32cr::Globalization::UErrorCode*) : Win32cr::Globalization::UFormattableType
     {% if !flag?(:docs) %}
-    C.ufmt_getType(fmt, status)
+    Win32cr::LibCBridge.call C.ufmt_getType(fmt, status), "icuin.dll"
     {% end %}
   end
 
   def ufmtIsNumeric(fmt : Void**) : Int8
     {% if !flag?(:docs) %}
-    C.ufmt_isNumeric(fmt)
+    Win32cr::LibCBridge.call C.ufmt_isNumeric(fmt), "icuin.dll"
     {% end %}
   end
 
   def ufmtGetDate(fmt : Void**, status : Win32cr::Globalization::UErrorCode*) : Float64
     {% if !flag?(:docs) %}
-    C.ufmt_getDate(fmt, status)
+    Win32cr::LibCBridge.call C.ufmt_getDate(fmt, status), "icuin.dll"
     {% end %}
   end
 
   def ufmtGetDouble(fmt : Void**, status : Win32cr::Globalization::UErrorCode*) : Float64
     {% if !flag?(:docs) %}
-    C.ufmt_getDouble(fmt, status)
+    Win32cr::LibCBridge.call C.ufmt_getDouble(fmt, status), "icuin.dll"
     {% end %}
   end
 
   def ufmtGetLong(fmt : Void**, status : Win32cr::Globalization::UErrorCode*) : Int32
     {% if !flag?(:docs) %}
-    C.ufmt_getLong(fmt, status)
+    Win32cr::LibCBridge.call C.ufmt_getLong(fmt, status), "icuin.dll"
     {% end %}
   end
 
   def ufmtGetInt64(fmt : Void**, status : Win32cr::Globalization::UErrorCode*) : Int64
     {% if !flag?(:docs) %}
-    C.ufmt_getInt64(fmt, status)
+    Win32cr::LibCBridge.call C.ufmt_getInt64(fmt, status), "icuin.dll"
     {% end %}
   end
 
   def ufmtGetObject(fmt : Void**, status : Win32cr::Globalization::UErrorCode*) : Void*
     {% if !flag?(:docs) %}
-    C.ufmt_getObject(fmt, status)
+    Win32cr::LibCBridge.call C.ufmt_getObject(fmt, status), "icuin.dll"
     {% end %}
   end
 
   def ufmtGetUChars(fmt : Void**, len : Int32*, status : Win32cr::Globalization::UErrorCode*) : UInt16*
     {% if !flag?(:docs) %}
-    C.ufmt_getUChars(fmt, len, status)
+    Win32cr::LibCBridge.call C.ufmt_getUChars(fmt, len, status), "icuin.dll"
     {% end %}
   end
 
   def ufmtGetArrayLength(fmt : Void**, status : Win32cr::Globalization::UErrorCode*) : Int32
     {% if !flag?(:docs) %}
-    C.ufmt_getArrayLength(fmt, status)
+    Win32cr::LibCBridge.call C.ufmt_getArrayLength(fmt, status), "icuin.dll"
     {% end %}
   end
 
   def ufmtGetArrayItemByIndex(fmt : Void**, n : Int32, status : Win32cr::Globalization::UErrorCode*) : Void**
     {% if !flag?(:docs) %}
-    C.ufmt_getArrayItemByIndex(fmt, n, status)
+    Win32cr::LibCBridge.call C.ufmt_getArrayItemByIndex(fmt, n, status), "icuin.dll"
     {% end %}
   end
 
   def ufmtGetDecNumChars(fmt : Void**, len : Int32*, status : Win32cr::Globalization::UErrorCode*) : Win32cr::Foundation::PSTR
     {% if !flag?(:docs) %}
-    C.ufmt_getDecNumChars(fmt, len, status)
+    Win32cr::LibCBridge.call C.ufmt_getDecNumChars(fmt, len, status), "icuin.dll"
     {% end %}
   end
 
   def ucfposOpen(ec : Win32cr::Globalization::UErrorCode*) : Win32cr::Globalization::UConstrainedFieldPosition*
     {% if !flag?(:docs) %}
-    C.ucfpos_open(ec)
+    Win32cr::LibCBridge.call C.ucfpos_open(ec), "icu.dll"
     {% end %}
   end
 
   def ucfposReset(ucfpos : Win32cr::Globalization::UConstrainedFieldPosition*, ec : Win32cr::Globalization::UErrorCode*) : Void
     {% if !flag?(:docs) %}
-    C.ucfpos_reset(ucfpos, ec)
+    Win32cr::LibCBridge.call C.ucfpos_reset(ucfpos, ec), "icu.dll"
     {% end %}
   end
 
   def ucfposClose(ucfpos : Win32cr::Globalization::UConstrainedFieldPosition*) : Void
     {% if !flag?(:docs) %}
-    C.ucfpos_close(ucfpos)
+    Win32cr::LibCBridge.call C.ucfpos_close(ucfpos), "icu.dll"
     {% end %}
   end
 
   def ucfposConstrainCategory(ucfpos : Win32cr::Globalization::UConstrainedFieldPosition*, category : Int32, ec : Win32cr::Globalization::UErrorCode*) : Void
     {% if !flag?(:docs) %}
-    C.ucfpos_constrainCategory(ucfpos, category, ec)
+    Win32cr::LibCBridge.call C.ucfpos_constrainCategory(ucfpos, category, ec), "icu.dll"
     {% end %}
   end
 
   def ucfposConstrainField(ucfpos : Win32cr::Globalization::UConstrainedFieldPosition*, category : Int32, field : Int32, ec : Win32cr::Globalization::UErrorCode*) : Void
     {% if !flag?(:docs) %}
-    C.ucfpos_constrainField(ucfpos, category, field, ec)
+    Win32cr::LibCBridge.call C.ucfpos_constrainField(ucfpos, category, field, ec), "icu.dll"
     {% end %}
   end
 
   def ucfposGetCategory(ucfpos : Win32cr::Globalization::UConstrainedFieldPosition*, ec : Win32cr::Globalization::UErrorCode*) : Int32
     {% if !flag?(:docs) %}
-    C.ucfpos_getCategory(ucfpos, ec)
+    Win32cr::LibCBridge.call C.ucfpos_getCategory(ucfpos, ec), "icu.dll"
     {% end %}
   end
 
   def ucfposGetField(ucfpos : Win32cr::Globalization::UConstrainedFieldPosition*, ec : Win32cr::Globalization::UErrorCode*) : Int32
     {% if !flag?(:docs) %}
-    C.ucfpos_getField(ucfpos, ec)
+    Win32cr::LibCBridge.call C.ucfpos_getField(ucfpos, ec), "icu.dll"
     {% end %}
   end
 
   def ucfposGetIndexes(ucfpos : Win32cr::Globalization::UConstrainedFieldPosition*, pStart : Int32*, pLimit : Int32*, ec : Win32cr::Globalization::UErrorCode*) : Void
     {% if !flag?(:docs) %}
-    C.ucfpos_getIndexes(ucfpos, pStart, pLimit, ec)
+    Win32cr::LibCBridge.call C.ucfpos_getIndexes(ucfpos, pStart, pLimit, ec), "icu.dll"
     {% end %}
   end
 
   def ucfposGetInt64IterationContext(ucfpos : Win32cr::Globalization::UConstrainedFieldPosition*, ec : Win32cr::Globalization::UErrorCode*) : Int64
     {% if !flag?(:docs) %}
-    C.ucfpos_getInt64IterationContext(ucfpos, ec)
+    Win32cr::LibCBridge.call C.ucfpos_getInt64IterationContext(ucfpos, ec), "icu.dll"
     {% end %}
   end
 
   def ucfposSetInt64IterationContext(ucfpos : Win32cr::Globalization::UConstrainedFieldPosition*, context : Int64, ec : Win32cr::Globalization::UErrorCode*) : Void
     {% if !flag?(:docs) %}
-    C.ucfpos_setInt64IterationContext(ucfpos, context, ec)
+    Win32cr::LibCBridge.call C.ucfpos_setInt64IterationContext(ucfpos, context, ec), "icu.dll"
     {% end %}
   end
 
   def ucfposMatchesField(ucfpos : Win32cr::Globalization::UConstrainedFieldPosition*, category : Int32, field : Int32, ec : Win32cr::Globalization::UErrorCode*) : Int8
     {% if !flag?(:docs) %}
-    C.ucfpos_matchesField(ucfpos, category, field, ec)
+    Win32cr::LibCBridge.call C.ucfpos_matchesField(ucfpos, category, field, ec), "icu.dll"
     {% end %}
   end
 
   def ucfposSetState(ucfpos : Win32cr::Globalization::UConstrainedFieldPosition*, category : Int32, field : Int32, start : Int32, limit : Int32, ec : Win32cr::Globalization::UErrorCode*) : Void
     {% if !flag?(:docs) %}
-    C.ucfpos_setState(ucfpos, category, field, start, limit, ec)
+    Win32cr::LibCBridge.call C.ucfpos_setState(ucfpos, category, field, start, limit, ec), "icu.dll"
     {% end %}
   end
 
   def ufmtvalGetString(ufmtval : Win32cr::Globalization::UFormattedValue*, pLength : Int32*, ec : Win32cr::Globalization::UErrorCode*) : UInt16*
     {% if !flag?(:docs) %}
-    C.ufmtval_getString(ufmtval, pLength, ec)
+    Win32cr::LibCBridge.call C.ufmtval_getString(ufmtval, pLength, ec), "icu.dll"
     {% end %}
   end
 
   def ufmtvalNextPosition(ufmtval : Win32cr::Globalization::UFormattedValue*, ucfpos : Win32cr::Globalization::UConstrainedFieldPosition*, ec : Win32cr::Globalization::UErrorCode*) : Int8
     {% if !flag?(:docs) %}
-    C.ufmtval_nextPosition(ufmtval, ucfpos, ec)
+    Win32cr::LibCBridge.call C.ufmtval_nextPosition(ufmtval, ucfpos, ec), "icu.dll"
     {% end %}
   end
 
   def udtitvfmtOpen(locale : Win32cr::Foundation::PSTR, skeleton : UInt16*, skeletonLength : Int32, tzID : UInt16*, tzIDLength : Int32, status : Win32cr::Globalization::UErrorCode*) : Win32cr::Globalization::UDateIntervalFormat*
     {% if !flag?(:docs) %}
-    C.udtitvfmt_open(locale, skeleton, skeletonLength, tzID, tzIDLength, status)
+    Win32cr::LibCBridge.call C.udtitvfmt_open(locale, skeleton, skeletonLength, tzID, tzIDLength, status), "icuin.dll"
     {% end %}
   end
 
   def udtitvfmtClose(formatter : Win32cr::Globalization::UDateIntervalFormat*) : Void
     {% if !flag?(:docs) %}
-    C.udtitvfmt_close(formatter)
+    Win32cr::LibCBridge.call C.udtitvfmt_close(formatter), "icuin.dll"
     {% end %}
   end
 
   def udtitvfmtOpenResult(ec : Win32cr::Globalization::UErrorCode*) : Win32cr::Globalization::UFormattedDateInterval*
     {% if !flag?(:docs) %}
-    C.udtitvfmt_openResult(ec)
+    Win32cr::LibCBridge.call C.udtitvfmt_openResult(ec), "icu.dll"
     {% end %}
   end
 
   def udtitvfmtResultAsValue(uresult : Win32cr::Globalization::UFormattedDateInterval*, ec : Win32cr::Globalization::UErrorCode*) : Win32cr::Globalization::UFormattedValue*
     {% if !flag?(:docs) %}
-    C.udtitvfmt_resultAsValue(uresult, ec)
+    Win32cr::LibCBridge.call C.udtitvfmt_resultAsValue(uresult, ec), "icu.dll"
     {% end %}
   end
 
   def udtitvfmtCloseResult(uresult : Win32cr::Globalization::UFormattedDateInterval*) : Void
     {% if !flag?(:docs) %}
-    C.udtitvfmt_closeResult(uresult)
+    Win32cr::LibCBridge.call C.udtitvfmt_closeResult(uresult), "icu.dll"
     {% end %}
   end
 
   def udtitvfmtFormat(formatter : Win32cr::Globalization::UDateIntervalFormat*, fromDate : Float64, toDate : Float64, result : UInt16*, resultCapacity : Int32, position : Win32cr::Globalization::UFieldPosition*, status : Win32cr::Globalization::UErrorCode*) : Int32
     {% if !flag?(:docs) %}
-    C.udtitvfmt_format(formatter, fromDate, toDate, result, resultCapacity, position, status)
+    Win32cr::LibCBridge.call C.udtitvfmt_format(formatter, fromDate, toDate, result, resultCapacity, position, status), "icuin.dll"
     {% end %}
   end
 
   def udtitvfmtFormatToResult(formatter : Win32cr::Globalization::UDateIntervalFormat*, fromDate : Float64, toDate : Float64, result : Win32cr::Globalization::UFormattedDateInterval*, status : Win32cr::Globalization::UErrorCode*) : Void
     {% if !flag?(:docs) %}
-    C.udtitvfmt_formatToResult(formatter, fromDate, toDate, result, status)
+    Win32cr::LibCBridge.call C.udtitvfmt_formatToResult(formatter, fromDate, toDate, result, status), "icu.dll"
     {% end %}
   end
 
   def udtitvfmtSetContext(formatter : Win32cr::Globalization::UDateIntervalFormat*, value : Win32cr::Globalization::UDisplayContext, status : Win32cr::Globalization::UErrorCode*) : Void
     {% if !flag?(:docs) %}
-    C.udtitvfmt_setContext(formatter, value, status)
+    Win32cr::LibCBridge.call C.udtitvfmt_setContext(formatter, value, status), "icu.dll"
     {% end %}
   end
 
   def udtitvfmtGetContext(formatter : Win32cr::Globalization::UDateIntervalFormat*, type__ : Win32cr::Globalization::UDisplayContextType, status : Win32cr::Globalization::UErrorCode*) : Win32cr::Globalization::UDisplayContext
     {% if !flag?(:docs) %}
-    C.udtitvfmt_getContext(formatter, type__, status)
+    Win32cr::LibCBridge.call C.udtitvfmt_getContext(formatter, type__, status), "icu.dll"
     {% end %}
   end
 
   def ugenderGetInstance(locale : Win32cr::Foundation::PSTR, status : Win32cr::Globalization::UErrorCode*) : Win32cr::Globalization::UGenderInfo*
     {% if !flag?(:docs) %}
-    C.ugender_getInstance(locale, status)
+    Win32cr::LibCBridge.call C.ugender_getInstance(locale, status), "icuin.dll"
     {% end %}
   end
 
   def ugenderGetListGender(genderInfo : Win32cr::Globalization::UGenderInfo*, genders : Win32cr::Globalization::UGender*, size : Int32, status : Win32cr::Globalization::UErrorCode*) : Win32cr::Globalization::UGender
     {% if !flag?(:docs) %}
-    C.ugender_getListGender(genderInfo, genders, size, status)
+    Win32cr::LibCBridge.call C.ugender_getListGender(genderInfo, genders, size, status), "icuin.dll"
     {% end %}
   end
 
   def ulistfmtOpen(locale : Win32cr::Foundation::PSTR, status : Win32cr::Globalization::UErrorCode*) : Win32cr::Globalization::UListFormatter*
     {% if !flag?(:docs) %}
-    C.ulistfmt_open(locale, status)
+    Win32cr::LibCBridge.call C.ulistfmt_open(locale, status), "icuuc.dll"
     {% end %}
   end
 
   def ulistfmtOpenForType(locale : Win32cr::Foundation::PSTR, type__ : Win32cr::Globalization::UListFormatterType, width : Win32cr::Globalization::UListFormatterWidth, status : Win32cr::Globalization::UErrorCode*) : Win32cr::Globalization::UListFormatter*
     {% if !flag?(:docs) %}
-    C.ulistfmt_openForType(locale, type__, width, status)
+    Win32cr::LibCBridge.call C.ulistfmt_openForType(locale, type__, width, status), "icu.dll"
     {% end %}
   end
 
   def ulistfmtClose(listfmt : Win32cr::Globalization::UListFormatter*) : Void
     {% if !flag?(:docs) %}
-    C.ulistfmt_close(listfmt)
+    Win32cr::LibCBridge.call C.ulistfmt_close(listfmt), "icuuc.dll"
     {% end %}
   end
 
   def ulistfmtOpenResult(ec : Win32cr::Globalization::UErrorCode*) : Win32cr::Globalization::UFormattedList*
     {% if !flag?(:docs) %}
-    C.ulistfmt_openResult(ec)
+    Win32cr::LibCBridge.call C.ulistfmt_openResult(ec), "icu.dll"
     {% end %}
   end
 
   def ulistfmtResultAsValue(uresult : Win32cr::Globalization::UFormattedList*, ec : Win32cr::Globalization::UErrorCode*) : Win32cr::Globalization::UFormattedValue*
     {% if !flag?(:docs) %}
-    C.ulistfmt_resultAsValue(uresult, ec)
+    Win32cr::LibCBridge.call C.ulistfmt_resultAsValue(uresult, ec), "icu.dll"
     {% end %}
   end
 
   def ulistfmtCloseResult(uresult : Win32cr::Globalization::UFormattedList*) : Void
     {% if !flag?(:docs) %}
-    C.ulistfmt_closeResult(uresult)
+    Win32cr::LibCBridge.call C.ulistfmt_closeResult(uresult), "icu.dll"
     {% end %}
   end
 
   def ulistfmtFormat(listfmt : Win32cr::Globalization::UListFormatter*, strings : UInt16**, stringLengths : Int32*, stringCount : Int32, result : UInt16*, resultCapacity : Int32, status : Win32cr::Globalization::UErrorCode*) : Int32
     {% if !flag?(:docs) %}
-    C.ulistfmt_format(listfmt, strings, stringLengths, stringCount, result, resultCapacity, status)
+    Win32cr::LibCBridge.call C.ulistfmt_format(listfmt, strings, stringLengths, stringCount, result, resultCapacity, status), "icuuc.dll"
     {% end %}
   end
 
   def ulistfmtFormatStringsToResult(listfmt : Win32cr::Globalization::UListFormatter*, strings : UInt16**, stringLengths : Int32*, stringCount : Int32, uresult : Win32cr::Globalization::UFormattedList*, status : Win32cr::Globalization::UErrorCode*) : Void
     {% if !flag?(:docs) %}
-    C.ulistfmt_formatStringsToResult(listfmt, strings, stringLengths, stringCount, uresult, status)
+    Win32cr::LibCBridge.call C.ulistfmt_formatStringsToResult(listfmt, strings, stringLengths, stringCount, uresult, status), "icu.dll"
     {% end %}
   end
 
   def ulocdataOpen(localeID : Win32cr::Foundation::PSTR, status : Win32cr::Globalization::UErrorCode*) : Win32cr::Globalization::ULocaleData*
     {% if !flag?(:docs) %}
-    C.ulocdata_open(localeID, status)
+    Win32cr::LibCBridge.call C.ulocdata_open(localeID, status), "icuin.dll"
     {% end %}
   end
 
   def ulocdataClose(uld : Win32cr::Globalization::ULocaleData*) : Void
     {% if !flag?(:docs) %}
-    C.ulocdata_close(uld)
+    Win32cr::LibCBridge.call C.ulocdata_close(uld), "icuin.dll"
     {% end %}
   end
 
   def ulocdataSetNoSubstitute(uld : Win32cr::Globalization::ULocaleData*, setting : Int8) : Void
     {% if !flag?(:docs) %}
-    C.ulocdata_setNoSubstitute(uld, setting)
+    Win32cr::LibCBridge.call C.ulocdata_setNoSubstitute(uld, setting), "icuin.dll"
     {% end %}
   end
 
   def ulocdataGetNoSubstitute(uld : Win32cr::Globalization::ULocaleData*) : Int8
     {% if !flag?(:docs) %}
-    C.ulocdata_getNoSubstitute(uld)
+    Win32cr::LibCBridge.call C.ulocdata_getNoSubstitute(uld), "icuin.dll"
     {% end %}
   end
 
   def ulocdataGetExemplarSet(uld : Win32cr::Globalization::ULocaleData*, fillIn : Win32cr::Globalization::USet*, options : UInt32, extype : Win32cr::Globalization::ULocaleDataExemplarSetType, status : Win32cr::Globalization::UErrorCode*) : Win32cr::Globalization::USet*
     {% if !flag?(:docs) %}
-    C.ulocdata_getExemplarSet(uld, fillIn, options, extype, status)
+    Win32cr::LibCBridge.call C.ulocdata_getExemplarSet(uld, fillIn, options, extype, status), "icuin.dll"
     {% end %}
   end
 
   def ulocdataGetDelimiter(uld : Win32cr::Globalization::ULocaleData*, type__ : Win32cr::Globalization::ULocaleDataDelimiterType, result : UInt16*, resultLength : Int32, status : Win32cr::Globalization::UErrorCode*) : Int32
     {% if !flag?(:docs) %}
-    C.ulocdata_getDelimiter(uld, type__, result, resultLength, status)
+    Win32cr::LibCBridge.call C.ulocdata_getDelimiter(uld, type__, result, resultLength, status), "icuin.dll"
     {% end %}
   end
 
   def ulocdataGetMeasurementSystem(localeID : Win32cr::Foundation::PSTR, status : Win32cr::Globalization::UErrorCode*) : Win32cr::Globalization::UMeasurementSystem
     {% if !flag?(:docs) %}
-    C.ulocdata_getMeasurementSystem(localeID, status)
+    Win32cr::LibCBridge.call C.ulocdata_getMeasurementSystem(localeID, status), "icuin.dll"
     {% end %}
   end
 
   def ulocdataGetPaperSize(localeID : Win32cr::Foundation::PSTR, height : Int32*, width : Int32*, status : Win32cr::Globalization::UErrorCode*) : Void
     {% if !flag?(:docs) %}
-    C.ulocdata_getPaperSize(localeID, height, width, status)
+    Win32cr::LibCBridge.call C.ulocdata_getPaperSize(localeID, height, width, status), "icuin.dll"
     {% end %}
   end
 
   def ulocdataGetCLDRVersion(versionArray : UInt8*, status : Win32cr::Globalization::UErrorCode*) : Void
     {% if !flag?(:docs) %}
-    C.ulocdata_getCLDRVersion(versionArray, status)
+    Win32cr::LibCBridge.call C.ulocdata_getCLDRVersion(versionArray, status), "icuin.dll"
     {% end %}
   end
 
   def ulocdataGetLocaleDisplayPattern(uld : Win32cr::Globalization::ULocaleData*, pattern : UInt16*, patternCapacity : Int32, status : Win32cr::Globalization::UErrorCode*) : Int32
     {% if !flag?(:docs) %}
-    C.ulocdata_getLocaleDisplayPattern(uld, pattern, patternCapacity, status)
+    Win32cr::LibCBridge.call C.ulocdata_getLocaleDisplayPattern(uld, pattern, patternCapacity, status), "icuin.dll"
     {% end %}
   end
 
   def ulocdataGetLocaleSeparator(uld : Win32cr::Globalization::ULocaleData*, separator : UInt16*, separatorCapacity : Int32, status : Win32cr::Globalization::UErrorCode*) : Int32
     {% if !flag?(:docs) %}
-    C.ulocdata_getLocaleSeparator(uld, separator, separatorCapacity, status)
+    Win32cr::LibCBridge.call C.ulocdata_getLocaleSeparator(uld, separator, separatorCapacity, status), "icuin.dll"
     {% end %}
   end
 
   def uFormatMessage(locale : Win32cr::Foundation::PSTR, pattern : UInt16*, patternLength : Int32, result : UInt16*, resultLength : Int32, status : Win32cr::Globalization::UErrorCode*) : Int32
     {% if !flag?(:docs) %}
-    C.u_formatMessage(locale, pattern, patternLength, result, resultLength, status)
+    Win32cr::LibCBridge.call C.u_formatMessage(locale, pattern, patternLength, result, resultLength, status), "icuin.dll"
     {% end %}
   end
 
   def uVformatMessage(locale : Win32cr::Foundation::PSTR, pattern : UInt16*, patternLength : Int32, result : UInt16*, resultLength : Int32, ap : Int8*, status : Win32cr::Globalization::UErrorCode*) : Int32
     {% if !flag?(:docs) %}
-    C.u_vformatMessage(locale, pattern, patternLength, result, resultLength, ap, status)
+    Win32cr::LibCBridge.call C.u_vformatMessage(locale, pattern, patternLength, result, resultLength, ap, status), "icuin.dll"
     {% end %}
   end
 
   def uParseMessage(locale : Win32cr::Foundation::PSTR, pattern : UInt16*, patternLength : Int32, source : UInt16*, sourceLength : Int32, status : Win32cr::Globalization::UErrorCode*) : Void
     {% if !flag?(:docs) %}
-    C.u_parseMessage(locale, pattern, patternLength, source, sourceLength, status)
+    Win32cr::LibCBridge.call C.u_parseMessage(locale, pattern, patternLength, source, sourceLength, status), "icuin.dll"
     {% end %}
   end
 
   def uVparseMessage(locale : Win32cr::Foundation::PSTR, pattern : UInt16*, patternLength : Int32, source : UInt16*, sourceLength : Int32, ap : Int8*, status : Win32cr::Globalization::UErrorCode*) : Void
     {% if !flag?(:docs) %}
-    C.u_vparseMessage(locale, pattern, patternLength, source, sourceLength, ap, status)
+    Win32cr::LibCBridge.call C.u_vparseMessage(locale, pattern, patternLength, source, sourceLength, ap, status), "icuin.dll"
     {% end %}
   end
 
   def uFormatMessageWithError(locale : Win32cr::Foundation::PSTR, pattern : UInt16*, patternLength : Int32, result : UInt16*, resultLength : Int32, parseError : Win32cr::Globalization::UParseError*, status : Win32cr::Globalization::UErrorCode*) : Int32
     {% if !flag?(:docs) %}
-    C.u_formatMessageWithError(locale, pattern, patternLength, result, resultLength, parseError, status)
+    Win32cr::LibCBridge.call C.u_formatMessageWithError(locale, pattern, patternLength, result, resultLength, parseError, status), "icuin.dll"
     {% end %}
   end
 
   def uVformatMessageWithError(locale : Win32cr::Foundation::PSTR, pattern : UInt16*, patternLength : Int32, result : UInt16*, resultLength : Int32, parseError : Win32cr::Globalization::UParseError*, ap : Int8*, status : Win32cr::Globalization::UErrorCode*) : Int32
     {% if !flag?(:docs) %}
-    C.u_vformatMessageWithError(locale, pattern, patternLength, result, resultLength, parseError, ap, status)
+    Win32cr::LibCBridge.call C.u_vformatMessageWithError(locale, pattern, patternLength, result, resultLength, parseError, ap, status), "icuin.dll"
     {% end %}
   end
 
   def uParseMessageWithError(locale : Win32cr::Foundation::PSTR, pattern : UInt16*, patternLength : Int32, source : UInt16*, sourceLength : Int32, parseError : Win32cr::Globalization::UParseError*, status : Win32cr::Globalization::UErrorCode*) : Void
     {% if !flag?(:docs) %}
-    C.u_parseMessageWithError(locale, pattern, patternLength, source, sourceLength, parseError, status)
+    Win32cr::LibCBridge.call C.u_parseMessageWithError(locale, pattern, patternLength, source, sourceLength, parseError, status), "icuin.dll"
     {% end %}
   end
 
   def uVparseMessageWithError(locale : Win32cr::Foundation::PSTR, pattern : UInt16*, patternLength : Int32, source : UInt16*, sourceLength : Int32, ap : Int8*, parseError : Win32cr::Globalization::UParseError*, status : Win32cr::Globalization::UErrorCode*) : Void
     {% if !flag?(:docs) %}
-    C.u_vparseMessageWithError(locale, pattern, patternLength, source, sourceLength, ap, parseError, status)
+    Win32cr::LibCBridge.call C.u_vparseMessageWithError(locale, pattern, patternLength, source, sourceLength, ap, parseError, status), "icuin.dll"
     {% end %}
   end
 
   def umsgOpen(pattern : UInt16*, patternLength : Int32, locale : Win32cr::Foundation::PSTR, parseError : Win32cr::Globalization::UParseError*, status : Win32cr::Globalization::UErrorCode*) : Void**
     {% if !flag?(:docs) %}
-    C.umsg_open(pattern, patternLength, locale, parseError, status)
+    Win32cr::LibCBridge.call C.umsg_open(pattern, patternLength, locale, parseError, status), "icuin.dll"
     {% end %}
   end
 
   def umsgClose(format : Void**) : Void
     {% if !flag?(:docs) %}
-    C.umsg_close(format)
+    Win32cr::LibCBridge.call C.umsg_close(format), "icuin.dll"
     {% end %}
   end
 
   def umsgClone(fmt : Void**, status : Win32cr::Globalization::UErrorCode*) : Void*
     {% if !flag?(:docs) %}
-    C.umsg_clone(fmt, status)
+    Win32cr::LibCBridge.call C.umsg_clone(fmt, status), "icuin.dll"
     {% end %}
   end
 
   def umsgSetLocale(fmt : Void**, locale : Win32cr::Foundation::PSTR) : Void
     {% if !flag?(:docs) %}
-    C.umsg_setLocale(fmt, locale)
+    Win32cr::LibCBridge.call C.umsg_setLocale(fmt, locale), "icuin.dll"
     {% end %}
   end
 
   def umsgGetLocale(fmt : Void**) : Win32cr::Foundation::PSTR
     {% if !flag?(:docs) %}
-    C.umsg_getLocale(fmt)
+    Win32cr::LibCBridge.call C.umsg_getLocale(fmt), "icuin.dll"
     {% end %}
   end
 
   def umsgApplyPattern(fmt : Void**, pattern : UInt16*, patternLength : Int32, parseError : Win32cr::Globalization::UParseError*, status : Win32cr::Globalization::UErrorCode*) : Void
     {% if !flag?(:docs) %}
-    C.umsg_applyPattern(fmt, pattern, patternLength, parseError, status)
+    Win32cr::LibCBridge.call C.umsg_applyPattern(fmt, pattern, patternLength, parseError, status), "icuin.dll"
     {% end %}
   end
 
   def umsgToPattern(fmt : Void**, result : UInt16*, resultLength : Int32, status : Win32cr::Globalization::UErrorCode*) : Int32
     {% if !flag?(:docs) %}
-    C.umsg_toPattern(fmt, result, resultLength, status)
+    Win32cr::LibCBridge.call C.umsg_toPattern(fmt, result, resultLength, status), "icuin.dll"
     {% end %}
   end
 
   def umsgFormat(fmt : Void**, result : UInt16*, resultLength : Int32, status : Win32cr::Globalization::UErrorCode*) : Int32
     {% if !flag?(:docs) %}
-    C.umsg_format(fmt, result, resultLength, status)
+    Win32cr::LibCBridge.call C.umsg_format(fmt, result, resultLength, status), "icuin.dll"
     {% end %}
   end
 
   def umsgVformat(fmt : Void**, result : UInt16*, resultLength : Int32, ap : Int8*, status : Win32cr::Globalization::UErrorCode*) : Int32
     {% if !flag?(:docs) %}
-    C.umsg_vformat(fmt, result, resultLength, ap, status)
+    Win32cr::LibCBridge.call C.umsg_vformat(fmt, result, resultLength, ap, status), "icuin.dll"
     {% end %}
   end
 
   def umsgParse(fmt : Void**, source : UInt16*, sourceLength : Int32, count : Int32*, status : Win32cr::Globalization::UErrorCode*) : Void
     {% if !flag?(:docs) %}
-    C.umsg_parse(fmt, source, sourceLength, count, status)
+    Win32cr::LibCBridge.call C.umsg_parse(fmt, source, sourceLength, count, status), "icuin.dll"
     {% end %}
   end
 
   def umsgVparse(fmt : Void**, source : UInt16*, sourceLength : Int32, count : Int32*, ap : Int8*, status : Win32cr::Globalization::UErrorCode*) : Void
     {% if !flag?(:docs) %}
-    C.umsg_vparse(fmt, source, sourceLength, count, ap, status)
+    Win32cr::LibCBridge.call C.umsg_vparse(fmt, source, sourceLength, count, ap, status), "icuin.dll"
     {% end %}
   end
 
   def umsgAutoQuoteApostrophe(pattern : UInt16*, patternLength : Int32, dest : UInt16*, destCapacity : Int32, ec : Win32cr::Globalization::UErrorCode*) : Int32
     {% if !flag?(:docs) %}
-    C.umsg_autoQuoteApostrophe(pattern, patternLength, dest, destCapacity, ec)
+    Win32cr::LibCBridge.call C.umsg_autoQuoteApostrophe(pattern, patternLength, dest, destCapacity, ec), "icuin.dll"
     {% end %}
   end
 
   def unumOpen(style : Win32cr::Globalization::UNumberFormatStyle, pattern : UInt16*, patternLength : Int32, locale : Win32cr::Foundation::PSTR, parseErr : Win32cr::Globalization::UParseError*, status : Win32cr::Globalization::UErrorCode*) : Void**
     {% if !flag?(:docs) %}
-    C.unum_open(style, pattern, patternLength, locale, parseErr, status)
+    Win32cr::LibCBridge.call C.unum_open(style, pattern, patternLength, locale, parseErr, status), "icuin.dll"
     {% end %}
   end
 
   def unumClose(fmt : Void**) : Void
     {% if !flag?(:docs) %}
-    C.unum_close(fmt)
+    Win32cr::LibCBridge.call C.unum_close(fmt), "icuin.dll"
     {% end %}
   end
 
   def unumClone(fmt : Void**, status : Win32cr::Globalization::UErrorCode*) : Void**
     {% if !flag?(:docs) %}
-    C.unum_clone(fmt, status)
+    Win32cr::LibCBridge.call C.unum_clone(fmt, status), "icuin.dll"
     {% end %}
   end
 
   def unumFormat(fmt : Void**, number : Int32, result : UInt16*, resultLength : Int32, pos : Win32cr::Globalization::UFieldPosition*, status : Win32cr::Globalization::UErrorCode*) : Int32
     {% if !flag?(:docs) %}
-    C.unum_format(fmt, number, result, resultLength, pos, status)
+    Win32cr::LibCBridge.call C.unum_format(fmt, number, result, resultLength, pos, status), "icuin.dll"
     {% end %}
   end
 
   def unumFormatInt64(fmt : Void**, number : Int64, result : UInt16*, resultLength : Int32, pos : Win32cr::Globalization::UFieldPosition*, status : Win32cr::Globalization::UErrorCode*) : Int32
     {% if !flag?(:docs) %}
-    C.unum_formatInt64(fmt, number, result, resultLength, pos, status)
+    Win32cr::LibCBridge.call C.unum_formatInt64(fmt, number, result, resultLength, pos, status), "icuin.dll"
     {% end %}
   end
 
   def unumFormatDouble(fmt : Void**, number : Float64, result : UInt16*, resultLength : Int32, pos : Win32cr::Globalization::UFieldPosition*, status : Win32cr::Globalization::UErrorCode*) : Int32
     {% if !flag?(:docs) %}
-    C.unum_formatDouble(fmt, number, result, resultLength, pos, status)
+    Win32cr::LibCBridge.call C.unum_formatDouble(fmt, number, result, resultLength, pos, status), "icuin.dll"
     {% end %}
   end
 
   def unumFormatDoubleForFields(format : Void**, number : Float64, result : UInt16*, resultLength : Int32, fpositer : Win32cr::Globalization::UFieldPositionIterator*, status : Win32cr::Globalization::UErrorCode*) : Int32
     {% if !flag?(:docs) %}
-    C.unum_formatDoubleForFields(format, number, result, resultLength, fpositer, status)
+    Win32cr::LibCBridge.call C.unum_formatDoubleForFields(format, number, result, resultLength, fpositer, status), "icuin.dll"
     {% end %}
   end
 
   def unumFormatDecimal(fmt : Void**, number : Win32cr::Foundation::PSTR, length : Int32, result : UInt16*, resultLength : Int32, pos : Win32cr::Globalization::UFieldPosition*, status : Win32cr::Globalization::UErrorCode*) : Int32
     {% if !flag?(:docs) %}
-    C.unum_formatDecimal(fmt, number, length, result, resultLength, pos, status)
+    Win32cr::LibCBridge.call C.unum_formatDecimal(fmt, number, length, result, resultLength, pos, status), "icuin.dll"
     {% end %}
   end
 
   def unumFormatDoubleCurrency(fmt : Void**, number : Float64, currency : UInt16*, result : UInt16*, resultLength : Int32, pos : Win32cr::Globalization::UFieldPosition*, status : Win32cr::Globalization::UErrorCode*) : Int32
     {% if !flag?(:docs) %}
-    C.unum_formatDoubleCurrency(fmt, number, currency, result, resultLength, pos, status)
+    Win32cr::LibCBridge.call C.unum_formatDoubleCurrency(fmt, number, currency, result, resultLength, pos, status), "icuin.dll"
     {% end %}
   end
 
   def unumFormatUFormattable(fmt : Void**, number : Void**, result : UInt16*, resultLength : Int32, pos : Win32cr::Globalization::UFieldPosition*, status : Win32cr::Globalization::UErrorCode*) : Int32
     {% if !flag?(:docs) %}
-    C.unum_formatUFormattable(fmt, number, result, resultLength, pos, status)
+    Win32cr::LibCBridge.call C.unum_formatUFormattable(fmt, number, result, resultLength, pos, status), "icuin.dll"
     {% end %}
   end
 
   def unumParse(fmt : Void**, text : UInt16*, textLength : Int32, parsePos : Int32*, status : Win32cr::Globalization::UErrorCode*) : Int32
     {% if !flag?(:docs) %}
-    C.unum_parse(fmt, text, textLength, parsePos, status)
+    Win32cr::LibCBridge.call C.unum_parse(fmt, text, textLength, parsePos, status), "icuin.dll"
     {% end %}
   end
 
   def unumParseInt64(fmt : Void**, text : UInt16*, textLength : Int32, parsePos : Int32*, status : Win32cr::Globalization::UErrorCode*) : Int64
     {% if !flag?(:docs) %}
-    C.unum_parseInt64(fmt, text, textLength, parsePos, status)
+    Win32cr::LibCBridge.call C.unum_parseInt64(fmt, text, textLength, parsePos, status), "icuin.dll"
     {% end %}
   end
 
   def unumParseDouble(fmt : Void**, text : UInt16*, textLength : Int32, parsePos : Int32*, status : Win32cr::Globalization::UErrorCode*) : Float64
     {% if !flag?(:docs) %}
-    C.unum_parseDouble(fmt, text, textLength, parsePos, status)
+    Win32cr::LibCBridge.call C.unum_parseDouble(fmt, text, textLength, parsePos, status), "icuin.dll"
     {% end %}
   end
 
   def unumParseDecimal(fmt : Void**, text : UInt16*, textLength : Int32, parsePos : Int32*, outBuf : Win32cr::Foundation::PSTR, outBufLength : Int32, status : Win32cr::Globalization::UErrorCode*) : Int32
     {% if !flag?(:docs) %}
-    C.unum_parseDecimal(fmt, text, textLength, parsePos, outBuf, outBufLength, status)
+    Win32cr::LibCBridge.call C.unum_parseDecimal(fmt, text, textLength, parsePos, outBuf, outBufLength, status), "icuin.dll"
     {% end %}
   end
 
   def unumParseDoubleCurrency(fmt : Void**, text : UInt16*, textLength : Int32, parsePos : Int32*, currency : UInt16*, status : Win32cr::Globalization::UErrorCode*) : Float64
     {% if !flag?(:docs) %}
-    C.unum_parseDoubleCurrency(fmt, text, textLength, parsePos, currency, status)
+    Win32cr::LibCBridge.call C.unum_parseDoubleCurrency(fmt, text, textLength, parsePos, currency, status), "icuin.dll"
     {% end %}
   end
 
   def unumParseToUFormattable(fmt : Void**, result : Void**, text : UInt16*, textLength : Int32, parsePos : Int32*, status : Win32cr::Globalization::UErrorCode*) : Void**
     {% if !flag?(:docs) %}
-    C.unum_parseToUFormattable(fmt, result, text, textLength, parsePos, status)
+    Win32cr::LibCBridge.call C.unum_parseToUFormattable(fmt, result, text, textLength, parsePos, status), "icuin.dll"
     {% end %}
   end
 
   def unumApplyPattern(format : Void**, localized : Int8, pattern : UInt16*, patternLength : Int32, parseError : Win32cr::Globalization::UParseError*, status : Win32cr::Globalization::UErrorCode*) : Void
     {% if !flag?(:docs) %}
-    C.unum_applyPattern(format, localized, pattern, patternLength, parseError, status)
+    Win32cr::LibCBridge.call C.unum_applyPattern(format, localized, pattern, patternLength, parseError, status), "icuin.dll"
     {% end %}
   end
 
   def unumGetAvailable(localeIndex : Int32) : Win32cr::Foundation::PSTR
     {% if !flag?(:docs) %}
-    C.unum_getAvailable(localeIndex)
+    Win32cr::LibCBridge.call C.unum_getAvailable(localeIndex), "icuin.dll"
     {% end %}
   end
 
   def unumCountAvailable : Int32
     {% if !flag?(:docs) %}
-    C.unum_countAvailable
+    Win32cr::LibCBridge.call C.unum_countAvailable, "icuin.dll"
     {% end %}
   end
 
   def unumGetAttribute(fmt : Void**, attr : Win32cr::Globalization::UNumberFormatAttribute) : Int32
     {% if !flag?(:docs) %}
-    C.unum_getAttribute(fmt, attr)
+    Win32cr::LibCBridge.call C.unum_getAttribute(fmt, attr), "icuin.dll"
     {% end %}
   end
 
   def unumSetAttribute(fmt : Void**, attr : Win32cr::Globalization::UNumberFormatAttribute, newValue : Int32) : Void
     {% if !flag?(:docs) %}
-    C.unum_setAttribute(fmt, attr, newValue)
+    Win32cr::LibCBridge.call C.unum_setAttribute(fmt, attr, newValue), "icuin.dll"
     {% end %}
   end
 
   def unumGetDoubleAttribute(fmt : Void**, attr : Win32cr::Globalization::UNumberFormatAttribute) : Float64
     {% if !flag?(:docs) %}
-    C.unum_getDoubleAttribute(fmt, attr)
+    Win32cr::LibCBridge.call C.unum_getDoubleAttribute(fmt, attr), "icuin.dll"
     {% end %}
   end
 
   def unumSetDoubleAttribute(fmt : Void**, attr : Win32cr::Globalization::UNumberFormatAttribute, newValue : Float64) : Void
     {% if !flag?(:docs) %}
-    C.unum_setDoubleAttribute(fmt, attr, newValue)
+    Win32cr::LibCBridge.call C.unum_setDoubleAttribute(fmt, attr, newValue), "icuin.dll"
     {% end %}
   end
 
   def unumGetTextAttribute(fmt : Void**, tag : Win32cr::Globalization::UNumberFormatTextAttribute, result : UInt16*, resultLength : Int32, status : Win32cr::Globalization::UErrorCode*) : Int32
     {% if !flag?(:docs) %}
-    C.unum_getTextAttribute(fmt, tag, result, resultLength, status)
+    Win32cr::LibCBridge.call C.unum_getTextAttribute(fmt, tag, result, resultLength, status), "icuin.dll"
     {% end %}
   end
 
   def unumSetTextAttribute(fmt : Void**, tag : Win32cr::Globalization::UNumberFormatTextAttribute, newValue : UInt16*, newValueLength : Int32, status : Win32cr::Globalization::UErrorCode*) : Void
     {% if !flag?(:docs) %}
-    C.unum_setTextAttribute(fmt, tag, newValue, newValueLength, status)
+    Win32cr::LibCBridge.call C.unum_setTextAttribute(fmt, tag, newValue, newValueLength, status), "icuin.dll"
     {% end %}
   end
 
   def unumToPattern(fmt : Void**, isPatternLocalized : Int8, result : UInt16*, resultLength : Int32, status : Win32cr::Globalization::UErrorCode*) : Int32
     {% if !flag?(:docs) %}
-    C.unum_toPattern(fmt, isPatternLocalized, result, resultLength, status)
+    Win32cr::LibCBridge.call C.unum_toPattern(fmt, isPatternLocalized, result, resultLength, status), "icuin.dll"
     {% end %}
   end
 
   def unumGetSymbol(fmt : Void**, symbol : Win32cr::Globalization::UNumberFormatSymbol, buffer : UInt16*, size : Int32, status : Win32cr::Globalization::UErrorCode*) : Int32
     {% if !flag?(:docs) %}
-    C.unum_getSymbol(fmt, symbol, buffer, size, status)
+    Win32cr::LibCBridge.call C.unum_getSymbol(fmt, symbol, buffer, size, status), "icuin.dll"
     {% end %}
   end
 
   def unumSetSymbol(fmt : Void**, symbol : Win32cr::Globalization::UNumberFormatSymbol, value : UInt16*, length : Int32, status : Win32cr::Globalization::UErrorCode*) : Void
     {% if !flag?(:docs) %}
-    C.unum_setSymbol(fmt, symbol, value, length, status)
+    Win32cr::LibCBridge.call C.unum_setSymbol(fmt, symbol, value, length, status), "icuin.dll"
     {% end %}
   end
 
   def unumGetLocaleByType(fmt : Void**, type__ : Win32cr::Globalization::ULocDataLocaleType, status : Win32cr::Globalization::UErrorCode*) : Win32cr::Foundation::PSTR
     {% if !flag?(:docs) %}
-    C.unum_getLocaleByType(fmt, type__, status)
+    Win32cr::LibCBridge.call C.unum_getLocaleByType(fmt, type__, status), "icuin.dll"
     {% end %}
   end
 
   def unumSetContext(fmt : Void**, value : Win32cr::Globalization::UDisplayContext, status : Win32cr::Globalization::UErrorCode*) : Void
     {% if !flag?(:docs) %}
-    C.unum_setContext(fmt, value, status)
+    Win32cr::LibCBridge.call C.unum_setContext(fmt, value, status), "icuin.dll"
     {% end %}
   end
 
   def unumGetContext(fmt : Void**, type__ : Win32cr::Globalization::UDisplayContextType, status : Win32cr::Globalization::UErrorCode*) : Win32cr::Globalization::UDisplayContext
     {% if !flag?(:docs) %}
-    C.unum_getContext(fmt, type__, status)
+    Win32cr::LibCBridge.call C.unum_getContext(fmt, type__, status), "icuin.dll"
     {% end %}
   end
 
   def udatToCalendarDateField(field : Win32cr::Globalization::UDateFormatField) : Win32cr::Globalization::UCalendarDateFields
     {% if !flag?(:docs) %}
-    C.udat_toCalendarDateField(field)
+    Win32cr::LibCBridge.call C.udat_toCalendarDateField(field), "icuin.dll"
     {% end %}
   end
 
   def udatOpen(timeStyle : Win32cr::Globalization::UDateFormatStyle, dateStyle : Win32cr::Globalization::UDateFormatStyle, locale : Win32cr::Foundation::PSTR, tzID : UInt16*, tzIDLength : Int32, pattern : UInt16*, patternLength : Int32, status : Win32cr::Globalization::UErrorCode*) : Void**
     {% if !flag?(:docs) %}
-    C.udat_open(timeStyle, dateStyle, locale, tzID, tzIDLength, pattern, patternLength, status)
+    Win32cr::LibCBridge.call C.udat_open(timeStyle, dateStyle, locale, tzID, tzIDLength, pattern, patternLength, status), "icuin.dll"
     {% end %}
   end
 
   def udatClose(format : Void**) : Void
     {% if !flag?(:docs) %}
-    C.udat_close(format)
+    Win32cr::LibCBridge.call C.udat_close(format), "icuin.dll"
     {% end %}
   end
 
   def udatGetBooleanAttribute(fmt : Void**, attr : Win32cr::Globalization::UDateFormatBooleanAttribute, status : Win32cr::Globalization::UErrorCode*) : Int8
     {% if !flag?(:docs) %}
-    C.udat_getBooleanAttribute(fmt, attr, status)
+    Win32cr::LibCBridge.call C.udat_getBooleanAttribute(fmt, attr, status), "icuin.dll"
     {% end %}
   end
 
   def udatSetBooleanAttribute(fmt : Void**, attr : Win32cr::Globalization::UDateFormatBooleanAttribute, newValue : Int8, status : Win32cr::Globalization::UErrorCode*) : Void
     {% if !flag?(:docs) %}
-    C.udat_setBooleanAttribute(fmt, attr, newValue, status)
+    Win32cr::LibCBridge.call C.udat_setBooleanAttribute(fmt, attr, newValue, status), "icuin.dll"
     {% end %}
   end
 
   def udatClone(fmt : Void**, status : Win32cr::Globalization::UErrorCode*) : Void**
     {% if !flag?(:docs) %}
-    C.udat_clone(fmt, status)
+    Win32cr::LibCBridge.call C.udat_clone(fmt, status), "icuin.dll"
     {% end %}
   end
 
   def udatFormat(format : Void**, dateToFormat : Float64, result : UInt16*, resultLength : Int32, position : Win32cr::Globalization::UFieldPosition*, status : Win32cr::Globalization::UErrorCode*) : Int32
     {% if !flag?(:docs) %}
-    C.udat_format(format, dateToFormat, result, resultLength, position, status)
+    Win32cr::LibCBridge.call C.udat_format(format, dateToFormat, result, resultLength, position, status), "icuin.dll"
     {% end %}
   end
 
   def udatFormatCalendar(format : Void**, calendar : Void**, result : UInt16*, capacity : Int32, position : Win32cr::Globalization::UFieldPosition*, status : Win32cr::Globalization::UErrorCode*) : Int32
     {% if !flag?(:docs) %}
-    C.udat_formatCalendar(format, calendar, result, capacity, position, status)
+    Win32cr::LibCBridge.call C.udat_formatCalendar(format, calendar, result, capacity, position, status), "icuin.dll"
     {% end %}
   end
 
   def udatFormatForFields(format : Void**, dateToFormat : Float64, result : UInt16*, resultLength : Int32, fpositer : Win32cr::Globalization::UFieldPositionIterator*, status : Win32cr::Globalization::UErrorCode*) : Int32
     {% if !flag?(:docs) %}
-    C.udat_formatForFields(format, dateToFormat, result, resultLength, fpositer, status)
+    Win32cr::LibCBridge.call C.udat_formatForFields(format, dateToFormat, result, resultLength, fpositer, status), "icuin.dll"
     {% end %}
   end
 
   def udatFormatCalendarForFields(format : Void**, calendar : Void**, result : UInt16*, capacity : Int32, fpositer : Win32cr::Globalization::UFieldPositionIterator*, status : Win32cr::Globalization::UErrorCode*) : Int32
     {% if !flag?(:docs) %}
-    C.udat_formatCalendarForFields(format, calendar, result, capacity, fpositer, status)
+    Win32cr::LibCBridge.call C.udat_formatCalendarForFields(format, calendar, result, capacity, fpositer, status), "icuin.dll"
     {% end %}
   end
 
   def udatParse(format : Void**, text : UInt16*, textLength : Int32, parsePos : Int32*, status : Win32cr::Globalization::UErrorCode*) : Float64
     {% if !flag?(:docs) %}
-    C.udat_parse(format, text, textLength, parsePos, status)
+    Win32cr::LibCBridge.call C.udat_parse(format, text, textLength, parsePos, status), "icuin.dll"
     {% end %}
   end
 
   def udatParseCalendar(format : Void**, calendar : Void**, text : UInt16*, textLength : Int32, parsePos : Int32*, status : Win32cr::Globalization::UErrorCode*) : Void
     {% if !flag?(:docs) %}
-    C.udat_parseCalendar(format, calendar, text, textLength, parsePos, status)
+    Win32cr::LibCBridge.call C.udat_parseCalendar(format, calendar, text, textLength, parsePos, status), "icuin.dll"
     {% end %}
   end
 
   def udatIsLenient(fmt : Void**) : Int8
     {% if !flag?(:docs) %}
-    C.udat_isLenient(fmt)
+    Win32cr::LibCBridge.call C.udat_isLenient(fmt), "icuin.dll"
     {% end %}
   end
 
   def udatSetLenient(fmt : Void**, isLenient : Int8) : Void
     {% if !flag?(:docs) %}
-    C.udat_setLenient(fmt, isLenient)
+    Win32cr::LibCBridge.call C.udat_setLenient(fmt, isLenient), "icuin.dll"
     {% end %}
   end
 
   def udatGetCalendar(fmt : Void**) : Void**
     {% if !flag?(:docs) %}
-    C.udat_getCalendar(fmt)
+    Win32cr::LibCBridge.call C.udat_getCalendar(fmt), "icuin.dll"
     {% end %}
   end
 
   def udatSetCalendar(fmt : Void**, calendarToSet : Void**) : Void
     {% if !flag?(:docs) %}
-    C.udat_setCalendar(fmt, calendarToSet)
+    Win32cr::LibCBridge.call C.udat_setCalendar(fmt, calendarToSet), "icuin.dll"
     {% end %}
   end
 
   def udatGetNumberFormat(fmt : Void**) : Void**
     {% if !flag?(:docs) %}
-    C.udat_getNumberFormat(fmt)
+    Win32cr::LibCBridge.call C.udat_getNumberFormat(fmt), "icuin.dll"
     {% end %}
   end
 
   def udatGetNumberFormatForField(fmt : Void**, field : UInt16) : Void**
     {% if !flag?(:docs) %}
-    C.udat_getNumberFormatForField(fmt, field)
+    Win32cr::LibCBridge.call C.udat_getNumberFormatForField(fmt, field), "icuin.dll"
     {% end %}
   end
 
   def udatAdoptNumberFormatForFields(fmt : Void**, fields : UInt16*, numberFormatToSet : Void**, status : Win32cr::Globalization::UErrorCode*) : Void
     {% if !flag?(:docs) %}
-    C.udat_adoptNumberFormatForFields(fmt, fields, numberFormatToSet, status)
+    Win32cr::LibCBridge.call C.udat_adoptNumberFormatForFields(fmt, fields, numberFormatToSet, status), "icuin.dll"
     {% end %}
   end
 
   def udatSetNumberFormat(fmt : Void**, numberFormatToSet : Void**) : Void
     {% if !flag?(:docs) %}
-    C.udat_setNumberFormat(fmt, numberFormatToSet)
+    Win32cr::LibCBridge.call C.udat_setNumberFormat(fmt, numberFormatToSet), "icuin.dll"
     {% end %}
   end
 
   def udatAdoptNumberFormat(fmt : Void**, numberFormatToAdopt : Void**) : Void
     {% if !flag?(:docs) %}
-    C.udat_adoptNumberFormat(fmt, numberFormatToAdopt)
+    Win32cr::LibCBridge.call C.udat_adoptNumberFormat(fmt, numberFormatToAdopt), "icuin.dll"
     {% end %}
   end
 
   def udatGetAvailable(localeIndex : Int32) : Win32cr::Foundation::PSTR
     {% if !flag?(:docs) %}
-    C.udat_getAvailable(localeIndex)
+    Win32cr::LibCBridge.call C.udat_getAvailable(localeIndex), "icuin.dll"
     {% end %}
   end
 
   def udatCountAvailable : Int32
     {% if !flag?(:docs) %}
-    C.udat_countAvailable
+    Win32cr::LibCBridge.call C.udat_countAvailable, "icuin.dll"
     {% end %}
   end
 
   def udatGet2DigitYearStart(fmt : Void**, status : Win32cr::Globalization::UErrorCode*) : Float64
     {% if !flag?(:docs) %}
-    C.udat_get2DigitYearStart(fmt, status)
+    Win32cr::LibCBridge.call C.udat_get2DigitYearStart(fmt, status), "icuin.dll"
     {% end %}
   end
 
   def udatSet2DigitYearStart(fmt : Void**, d : Float64, status : Win32cr::Globalization::UErrorCode*) : Void
     {% if !flag?(:docs) %}
-    C.udat_set2DigitYearStart(fmt, d, status)
+    Win32cr::LibCBridge.call C.udat_set2DigitYearStart(fmt, d, status), "icuin.dll"
     {% end %}
   end
 
   def udatToPattern(fmt : Void**, localized : Int8, result : UInt16*, resultLength : Int32, status : Win32cr::Globalization::UErrorCode*) : Int32
     {% if !flag?(:docs) %}
-    C.udat_toPattern(fmt, localized, result, resultLength, status)
+    Win32cr::LibCBridge.call C.udat_toPattern(fmt, localized, result, resultLength, status), "icuin.dll"
     {% end %}
   end
 
   def udatApplyPattern(format : Void**, localized : Int8, pattern : UInt16*, patternLength : Int32) : Void
     {% if !flag?(:docs) %}
-    C.udat_applyPattern(format, localized, pattern, patternLength)
+    Win32cr::LibCBridge.call C.udat_applyPattern(format, localized, pattern, patternLength), "icuin.dll"
     {% end %}
   end
 
   def udatGetSymbols(fmt : Void**, type__ : Win32cr::Globalization::UDateFormatSymbolType, symbolIndex : Int32, result : UInt16*, resultLength : Int32, status : Win32cr::Globalization::UErrorCode*) : Int32
     {% if !flag?(:docs) %}
-    C.udat_getSymbols(fmt, type__, symbolIndex, result, resultLength, status)
+    Win32cr::LibCBridge.call C.udat_getSymbols(fmt, type__, symbolIndex, result, resultLength, status), "icuin.dll"
     {% end %}
   end
 
   def udatCountSymbols(fmt : Void**, type__ : Win32cr::Globalization::UDateFormatSymbolType) : Int32
     {% if !flag?(:docs) %}
-    C.udat_countSymbols(fmt, type__)
+    Win32cr::LibCBridge.call C.udat_countSymbols(fmt, type__), "icuin.dll"
     {% end %}
   end
 
   def udatSetSymbols(format : Void**, type__ : Win32cr::Globalization::UDateFormatSymbolType, symbolIndex : Int32, value : UInt16*, valueLength : Int32, status : Win32cr::Globalization::UErrorCode*) : Void
     {% if !flag?(:docs) %}
-    C.udat_setSymbols(format, type__, symbolIndex, value, valueLength, status)
+    Win32cr::LibCBridge.call C.udat_setSymbols(format, type__, symbolIndex, value, valueLength, status), "icuin.dll"
     {% end %}
   end
 
   def udatGetLocaleByType(fmt : Void**, type__ : Win32cr::Globalization::ULocDataLocaleType, status : Win32cr::Globalization::UErrorCode*) : Win32cr::Foundation::PSTR
     {% if !flag?(:docs) %}
-    C.udat_getLocaleByType(fmt, type__, status)
+    Win32cr::LibCBridge.call C.udat_getLocaleByType(fmt, type__, status), "icuin.dll"
     {% end %}
   end
 
   def udatSetContext(fmt : Void**, value : Win32cr::Globalization::UDisplayContext, status : Win32cr::Globalization::UErrorCode*) : Void
     {% if !flag?(:docs) %}
-    C.udat_setContext(fmt, value, status)
+    Win32cr::LibCBridge.call C.udat_setContext(fmt, value, status), "icuin.dll"
     {% end %}
   end
 
   def udatGetContext(fmt : Void**, type__ : Win32cr::Globalization::UDisplayContextType, status : Win32cr::Globalization::UErrorCode*) : Win32cr::Globalization::UDisplayContext
     {% if !flag?(:docs) %}
-    C.udat_getContext(fmt, type__, status)
+    Win32cr::LibCBridge.call C.udat_getContext(fmt, type__, status), "icuin.dll"
     {% end %}
   end
 
   def udatpgOpen(locale : Win32cr::Foundation::PSTR, pErrorCode : Win32cr::Globalization::UErrorCode*) : Void**
     {% if !flag?(:docs) %}
-    C.udatpg_open(locale, pErrorCode)
+    Win32cr::LibCBridge.call C.udatpg_open(locale, pErrorCode), "icuin.dll"
     {% end %}
   end
 
   def udatpgOpenEmpty(pErrorCode : Win32cr::Globalization::UErrorCode*) : Void**
     {% if !flag?(:docs) %}
-    C.udatpg_openEmpty(pErrorCode)
+    Win32cr::LibCBridge.call C.udatpg_openEmpty(pErrorCode), "icuin.dll"
     {% end %}
   end
 
   def udatpgClose(dtpg : Void**) : Void
     {% if !flag?(:docs) %}
-    C.udatpg_close(dtpg)
+    Win32cr::LibCBridge.call C.udatpg_close(dtpg), "icuin.dll"
     {% end %}
   end
 
   def udatpgClone(dtpg : Void**, pErrorCode : Win32cr::Globalization::UErrorCode*) : Void**
     {% if !flag?(:docs) %}
-    C.udatpg_clone(dtpg, pErrorCode)
+    Win32cr::LibCBridge.call C.udatpg_clone(dtpg, pErrorCode), "icuin.dll"
     {% end %}
   end
 
   def udatpgGetBestPattern(dtpg : Void**, skeleton : UInt16*, length : Int32, bestPattern : UInt16*, capacity : Int32, pErrorCode : Win32cr::Globalization::UErrorCode*) : Int32
     {% if !flag?(:docs) %}
-    C.udatpg_getBestPattern(dtpg, skeleton, length, bestPattern, capacity, pErrorCode)
+    Win32cr::LibCBridge.call C.udatpg_getBestPattern(dtpg, skeleton, length, bestPattern, capacity, pErrorCode), "icuin.dll"
     {% end %}
   end
 
   def udatpgGetBestPatternWithOptions(dtpg : Void**, skeleton : UInt16*, length : Int32, options : Win32cr::Globalization::UDateTimePatternMatchOptions, bestPattern : UInt16*, capacity : Int32, pErrorCode : Win32cr::Globalization::UErrorCode*) : Int32
     {% if !flag?(:docs) %}
-    C.udatpg_getBestPatternWithOptions(dtpg, skeleton, length, options, bestPattern, capacity, pErrorCode)
+    Win32cr::LibCBridge.call C.udatpg_getBestPatternWithOptions(dtpg, skeleton, length, options, bestPattern, capacity, pErrorCode), "icuin.dll"
     {% end %}
   end
 
   def udatpgGetSkeleton(unusedDtpg : Void**, pattern : UInt16*, length : Int32, skeleton : UInt16*, capacity : Int32, pErrorCode : Win32cr::Globalization::UErrorCode*) : Int32
     {% if !flag?(:docs) %}
-    C.udatpg_getSkeleton(unusedDtpg, pattern, length, skeleton, capacity, pErrorCode)
+    Win32cr::LibCBridge.call C.udatpg_getSkeleton(unusedDtpg, pattern, length, skeleton, capacity, pErrorCode), "icuin.dll"
     {% end %}
   end
 
   def udatpgGetBaseSkeleton(unusedDtpg : Void**, pattern : UInt16*, length : Int32, baseSkeleton : UInt16*, capacity : Int32, pErrorCode : Win32cr::Globalization::UErrorCode*) : Int32
     {% if !flag?(:docs) %}
-    C.udatpg_getBaseSkeleton(unusedDtpg, pattern, length, baseSkeleton, capacity, pErrorCode)
+    Win32cr::LibCBridge.call C.udatpg_getBaseSkeleton(unusedDtpg, pattern, length, baseSkeleton, capacity, pErrorCode), "icuin.dll"
     {% end %}
   end
 
   def udatpgAddPattern(dtpg : Void**, pattern : UInt16*, patternLength : Int32, override : Int8, conflictingPattern : UInt16*, capacity : Int32, pLength : Int32*, pErrorCode : Win32cr::Globalization::UErrorCode*) : Win32cr::Globalization::UDateTimePatternConflict
     {% if !flag?(:docs) %}
-    C.udatpg_addPattern(dtpg, pattern, patternLength, override, conflictingPattern, capacity, pLength, pErrorCode)
+    Win32cr::LibCBridge.call C.udatpg_addPattern(dtpg, pattern, patternLength, override, conflictingPattern, capacity, pLength, pErrorCode), "icuin.dll"
     {% end %}
   end
 
   def udatpgSetAppendItemFormat(dtpg : Void**, field : Win32cr::Globalization::UDateTimePatternField, value : UInt16*, length : Int32) : Void
     {% if !flag?(:docs) %}
-    C.udatpg_setAppendItemFormat(dtpg, field, value, length)
+    Win32cr::LibCBridge.call C.udatpg_setAppendItemFormat(dtpg, field, value, length), "icuin.dll"
     {% end %}
   end
 
   def udatpgGetAppendItemFormat(dtpg : Void**, field : Win32cr::Globalization::UDateTimePatternField, pLength : Int32*) : UInt16*
     {% if !flag?(:docs) %}
-    C.udatpg_getAppendItemFormat(dtpg, field, pLength)
+    Win32cr::LibCBridge.call C.udatpg_getAppendItemFormat(dtpg, field, pLength), "icuin.dll"
     {% end %}
   end
 
   def udatpgSetAppendItemName(dtpg : Void**, field : Win32cr::Globalization::UDateTimePatternField, value : UInt16*, length : Int32) : Void
     {% if !flag?(:docs) %}
-    C.udatpg_setAppendItemName(dtpg, field, value, length)
+    Win32cr::LibCBridge.call C.udatpg_setAppendItemName(dtpg, field, value, length), "icuin.dll"
     {% end %}
   end
 
   def udatpgGetAppendItemName(dtpg : Void**, field : Win32cr::Globalization::UDateTimePatternField, pLength : Int32*) : UInt16*
     {% if !flag?(:docs) %}
-    C.udatpg_getAppendItemName(dtpg, field, pLength)
+    Win32cr::LibCBridge.call C.udatpg_getAppendItemName(dtpg, field, pLength), "icuin.dll"
     {% end %}
   end
 
   def udatpgGetFieldDisplayName(dtpg : Void**, field : Win32cr::Globalization::UDateTimePatternField, width : Win32cr::Globalization::UDateTimePGDisplayWidth, fieldName : UInt16*, capacity : Int32, pErrorCode : Win32cr::Globalization::UErrorCode*) : Int32
     {% if !flag?(:docs) %}
-    C.udatpg_getFieldDisplayName(dtpg, field, width, fieldName, capacity, pErrorCode)
+    Win32cr::LibCBridge.call C.udatpg_getFieldDisplayName(dtpg, field, width, fieldName, capacity, pErrorCode), "icu.dll"
     {% end %}
   end
 
   def udatpgSetDateTimeFormat(dtpg : Void**, dtFormat : UInt16*, length : Int32) : Void
     {% if !flag?(:docs) %}
-    C.udatpg_setDateTimeFormat(dtpg, dtFormat, length)
+    Win32cr::LibCBridge.call C.udatpg_setDateTimeFormat(dtpg, dtFormat, length), "icuin.dll"
     {% end %}
   end
 
   def udatpgGetDateTimeFormat(dtpg : Void**, pLength : Int32*) : UInt16*
     {% if !flag?(:docs) %}
-    C.udatpg_getDateTimeFormat(dtpg, pLength)
+    Win32cr::LibCBridge.call C.udatpg_getDateTimeFormat(dtpg, pLength), "icuin.dll"
     {% end %}
   end
 
   def udatpgSetDecimal(dtpg : Void**, decimal : UInt16*, length : Int32) : Void
     {% if !flag?(:docs) %}
-    C.udatpg_setDecimal(dtpg, decimal, length)
+    Win32cr::LibCBridge.call C.udatpg_setDecimal(dtpg, decimal, length), "icuin.dll"
     {% end %}
   end
 
   def udatpgGetDecimal(dtpg : Void**, pLength : Int32*) : UInt16*
     {% if !flag?(:docs) %}
-    C.udatpg_getDecimal(dtpg, pLength)
+    Win32cr::LibCBridge.call C.udatpg_getDecimal(dtpg, pLength), "icuin.dll"
     {% end %}
   end
 
   def udatpgReplaceFieldTypes(dtpg : Void**, pattern : UInt16*, patternLength : Int32, skeleton : UInt16*, skeletonLength : Int32, dest : UInt16*, destCapacity : Int32, pErrorCode : Win32cr::Globalization::UErrorCode*) : Int32
     {% if !flag?(:docs) %}
-    C.udatpg_replaceFieldTypes(dtpg, pattern, patternLength, skeleton, skeletonLength, dest, destCapacity, pErrorCode)
+    Win32cr::LibCBridge.call C.udatpg_replaceFieldTypes(dtpg, pattern, patternLength, skeleton, skeletonLength, dest, destCapacity, pErrorCode), "icuin.dll"
     {% end %}
   end
 
   def udatpgReplaceFieldTypesWithOptions(dtpg : Void**, pattern : UInt16*, patternLength : Int32, skeleton : UInt16*, skeletonLength : Int32, options : Win32cr::Globalization::UDateTimePatternMatchOptions, dest : UInt16*, destCapacity : Int32, pErrorCode : Win32cr::Globalization::UErrorCode*) : Int32
     {% if !flag?(:docs) %}
-    C.udatpg_replaceFieldTypesWithOptions(dtpg, pattern, patternLength, skeleton, skeletonLength, options, dest, destCapacity, pErrorCode)
+    Win32cr::LibCBridge.call C.udatpg_replaceFieldTypesWithOptions(dtpg, pattern, patternLength, skeleton, skeletonLength, options, dest, destCapacity, pErrorCode), "icuin.dll"
     {% end %}
   end
 
   def udatpgOpenSkeletons(dtpg : Void**, pErrorCode : Win32cr::Globalization::UErrorCode*) : Win32cr::Globalization::UEnumeration*
     {% if !flag?(:docs) %}
-    C.udatpg_openSkeletons(dtpg, pErrorCode)
+    Win32cr::LibCBridge.call C.udatpg_openSkeletons(dtpg, pErrorCode), "icuin.dll"
     {% end %}
   end
 
   def udatpgOpenBaseSkeletons(dtpg : Void**, pErrorCode : Win32cr::Globalization::UErrorCode*) : Win32cr::Globalization::UEnumeration*
     {% if !flag?(:docs) %}
-    C.udatpg_openBaseSkeletons(dtpg, pErrorCode)
+    Win32cr::LibCBridge.call C.udatpg_openBaseSkeletons(dtpg, pErrorCode), "icuin.dll"
     {% end %}
   end
 
   def udatpgGetPatternForSkeleton(dtpg : Void**, skeleton : UInt16*, skeletonLength : Int32, pLength : Int32*) : UInt16*
     {% if !flag?(:docs) %}
-    C.udatpg_getPatternForSkeleton(dtpg, skeleton, skeletonLength, pLength)
+    Win32cr::LibCBridge.call C.udatpg_getPatternForSkeleton(dtpg, skeleton, skeletonLength, pLength), "icuin.dll"
     {% end %}
   end
 
   def udatpgGetDefaultHourCycle(dtpg : Void**, pErrorCode : Win32cr::Globalization::UErrorCode*) : Win32cr::Globalization::UDateFormatHourCycle
     {% if !flag?(:docs) %}
-    C.udatpg_getDefaultHourCycle(dtpg, pErrorCode)
+    Win32cr::LibCBridge.call C.udatpg_getDefaultHourCycle(dtpg, pErrorCode), "icu.dll"
     {% end %}
   end
 
   def unumfOpenForSkeletonAndLocale(skeleton : UInt16*, skeletonLen : Int32, locale : Win32cr::Foundation::PSTR, ec : Win32cr::Globalization::UErrorCode*) : Win32cr::Globalization::UNumberFormatter*
     {% if !flag?(:docs) %}
-    C.unumf_openForSkeletonAndLocale(skeleton, skeletonLen, locale, ec)
+    Win32cr::LibCBridge.call C.unumf_openForSkeletonAndLocale(skeleton, skeletonLen, locale, ec), "icu.dll"
     {% end %}
   end
 
   def unumfOpenForSkeletonAndLocaleWithError(skeleton : UInt16*, skeletonLen : Int32, locale : Win32cr::Foundation::PSTR, perror : Win32cr::Globalization::UParseError*, ec : Win32cr::Globalization::UErrorCode*) : Win32cr::Globalization::UNumberFormatter*
     {% if !flag?(:docs) %}
-    C.unumf_openForSkeletonAndLocaleWithError(skeleton, skeletonLen, locale, perror, ec)
+    Win32cr::LibCBridge.call C.unumf_openForSkeletonAndLocaleWithError(skeleton, skeletonLen, locale, perror, ec), "icu.dll"
     {% end %}
   end
 
   def unumfOpenResult(ec : Win32cr::Globalization::UErrorCode*) : Win32cr::Globalization::UFormattedNumber*
     {% if !flag?(:docs) %}
-    C.unumf_openResult(ec)
+    Win32cr::LibCBridge.call C.unumf_openResult(ec), "icu.dll"
     {% end %}
   end
 
   def unumfFormatInt(uformatter : Win32cr::Globalization::UNumberFormatter*, value : Int64, uresult : Win32cr::Globalization::UFormattedNumber*, ec : Win32cr::Globalization::UErrorCode*) : Void
     {% if !flag?(:docs) %}
-    C.unumf_formatInt(uformatter, value, uresult, ec)
+    Win32cr::LibCBridge.call C.unumf_formatInt(uformatter, value, uresult, ec), "icu.dll"
     {% end %}
   end
 
   def unumfFormatDouble(uformatter : Win32cr::Globalization::UNumberFormatter*, value : Float64, uresult : Win32cr::Globalization::UFormattedNumber*, ec : Win32cr::Globalization::UErrorCode*) : Void
     {% if !flag?(:docs) %}
-    C.unumf_formatDouble(uformatter, value, uresult, ec)
+    Win32cr::LibCBridge.call C.unumf_formatDouble(uformatter, value, uresult, ec), "icu.dll"
     {% end %}
   end
 
   def unumfFormatDecimal(uformatter : Win32cr::Globalization::UNumberFormatter*, value : Win32cr::Foundation::PSTR, valueLen : Int32, uresult : Win32cr::Globalization::UFormattedNumber*, ec : Win32cr::Globalization::UErrorCode*) : Void
     {% if !flag?(:docs) %}
-    C.unumf_formatDecimal(uformatter, value, valueLen, uresult, ec)
+    Win32cr::LibCBridge.call C.unumf_formatDecimal(uformatter, value, valueLen, uresult, ec), "icu.dll"
     {% end %}
   end
 
   def unumfResultAsValue(uresult : Win32cr::Globalization::UFormattedNumber*, ec : Win32cr::Globalization::UErrorCode*) : Win32cr::Globalization::UFormattedValue*
     {% if !flag?(:docs) %}
-    C.unumf_resultAsValue(uresult, ec)
+    Win32cr::LibCBridge.call C.unumf_resultAsValue(uresult, ec), "icu.dll"
     {% end %}
   end
 
   def unumfResultToString(uresult : Win32cr::Globalization::UFormattedNumber*, buffer : UInt16*, bufferCapacity : Int32, ec : Win32cr::Globalization::UErrorCode*) : Int32
     {% if !flag?(:docs) %}
-    C.unumf_resultToString(uresult, buffer, bufferCapacity, ec)
+    Win32cr::LibCBridge.call C.unumf_resultToString(uresult, buffer, bufferCapacity, ec), "icu.dll"
     {% end %}
   end
 
   def unumfResultNextFieldPosition(uresult : Win32cr::Globalization::UFormattedNumber*, ufpos : Win32cr::Globalization::UFieldPosition*, ec : Win32cr::Globalization::UErrorCode*) : Int8
     {% if !flag?(:docs) %}
-    C.unumf_resultNextFieldPosition(uresult, ufpos, ec)
+    Win32cr::LibCBridge.call C.unumf_resultNextFieldPosition(uresult, ufpos, ec), "icu.dll"
     {% end %}
   end
 
   def unumfResultGetAllFieldPositions(uresult : Win32cr::Globalization::UFormattedNumber*, ufpositer : Win32cr::Globalization::UFieldPositionIterator*, ec : Win32cr::Globalization::UErrorCode*) : Void
     {% if !flag?(:docs) %}
-    C.unumf_resultGetAllFieldPositions(uresult, ufpositer, ec)
+    Win32cr::LibCBridge.call C.unumf_resultGetAllFieldPositions(uresult, ufpositer, ec), "icu.dll"
     {% end %}
   end
 
   def unumfResultToDecimalNumber(uresult : Win32cr::Globalization::UFormattedNumber*, dest : Win32cr::Foundation::PSTR, destCapacity : Int32, ec : Win32cr::Globalization::UErrorCode*) : Int32
     {% if !flag?(:docs) %}
-    C.unumf_resultToDecimalNumber(uresult, dest, destCapacity, ec)
+    Win32cr::LibCBridge.call C.unumf_resultToDecimalNumber(uresult, dest, destCapacity, ec), "icu.dll"
     {% end %}
   end
 
   def unumfClose(uformatter : Win32cr::Globalization::UNumberFormatter*) : Void
     {% if !flag?(:docs) %}
-    C.unumf_close(uformatter)
+    Win32cr::LibCBridge.call C.unumf_close(uformatter), "icu.dll"
     {% end %}
   end
 
   def unumfCloseResult(uresult : Win32cr::Globalization::UFormattedNumber*) : Void
     {% if !flag?(:docs) %}
-    C.unumf_closeResult(uresult)
+    Win32cr::LibCBridge.call C.unumf_closeResult(uresult), "icu.dll"
     {% end %}
   end
 
   def unumrfOpenForSkeletonWithCollapseAndIdentityFallback(skeleton : UInt16*, skeletonLen : Int32, collapse : Win32cr::Globalization::UNumberRangeCollapse, identityFallback : Win32cr::Globalization::UNumberRangeIdentityFallback, locale : Win32cr::Foundation::PSTR, perror : Win32cr::Globalization::UParseError*, ec : Win32cr::Globalization::UErrorCode*) : Win32cr::Globalization::UNumberRangeFormatter*
     {% if !flag?(:docs) %}
-    C.unumrf_openForSkeletonWithCollapseAndIdentityFallback(skeleton, skeletonLen, collapse, identityFallback, locale, perror, ec)
+    Win32cr::LibCBridge.call C.unumrf_openForSkeletonWithCollapseAndIdentityFallback(skeleton, skeletonLen, collapse, identityFallback, locale, perror, ec), "icu.dll"
     {% end %}
   end
 
   def unumrfOpenResult(ec : Win32cr::Globalization::UErrorCode*) : Win32cr::Globalization::UFormattedNumberRange*
     {% if !flag?(:docs) %}
-    C.unumrf_openResult(ec)
+    Win32cr::LibCBridge.call C.unumrf_openResult(ec), "icu.dll"
     {% end %}
   end
 
   def unumrfFormatDoubleRange(uformatter : Win32cr::Globalization::UNumberRangeFormatter*, first : Float64, second : Float64, uresult : Win32cr::Globalization::UFormattedNumberRange*, ec : Win32cr::Globalization::UErrorCode*) : Void
     {% if !flag?(:docs) %}
-    C.unumrf_formatDoubleRange(uformatter, first, second, uresult, ec)
+    Win32cr::LibCBridge.call C.unumrf_formatDoubleRange(uformatter, first, second, uresult, ec), "icu.dll"
     {% end %}
   end
 
   def unumrfFormatDecimalRange(uformatter : Win32cr::Globalization::UNumberRangeFormatter*, first : Win32cr::Foundation::PSTR, firstLen : Int32, second : Win32cr::Foundation::PSTR, secondLen : Int32, uresult : Win32cr::Globalization::UFormattedNumberRange*, ec : Win32cr::Globalization::UErrorCode*) : Void
     {% if !flag?(:docs) %}
-    C.unumrf_formatDecimalRange(uformatter, first, firstLen, second, secondLen, uresult, ec)
+    Win32cr::LibCBridge.call C.unumrf_formatDecimalRange(uformatter, first, firstLen, second, secondLen, uresult, ec), "icu.dll"
     {% end %}
   end
 
   def unumrfResultAsValue(uresult : Win32cr::Globalization::UFormattedNumberRange*, ec : Win32cr::Globalization::UErrorCode*) : Win32cr::Globalization::UFormattedValue*
     {% if !flag?(:docs) %}
-    C.unumrf_resultAsValue(uresult, ec)
+    Win32cr::LibCBridge.call C.unumrf_resultAsValue(uresult, ec), "icu.dll"
     {% end %}
   end
 
   def unumrfResultGetIdentityResult(uresult : Win32cr::Globalization::UFormattedNumberRange*, ec : Win32cr::Globalization::UErrorCode*) : Win32cr::Globalization::UNumberRangeIdentityResult
     {% if !flag?(:docs) %}
-    C.unumrf_resultGetIdentityResult(uresult, ec)
+    Win32cr::LibCBridge.call C.unumrf_resultGetIdentityResult(uresult, ec), "icu.dll"
     {% end %}
   end
 
   def unumrfResultGetFirstDecimalNumber(uresult : Win32cr::Globalization::UFormattedNumberRange*, dest : Win32cr::Foundation::PSTR, destCapacity : Int32, ec : Win32cr::Globalization::UErrorCode*) : Int32
     {% if !flag?(:docs) %}
-    C.unumrf_resultGetFirstDecimalNumber(uresult, dest, destCapacity, ec)
+    Win32cr::LibCBridge.call C.unumrf_resultGetFirstDecimalNumber(uresult, dest, destCapacity, ec), "icu.dll"
     {% end %}
   end
 
   def unumrfResultGetSecondDecimalNumber(uresult : Win32cr::Globalization::UFormattedNumberRange*, dest : Win32cr::Foundation::PSTR, destCapacity : Int32, ec : Win32cr::Globalization::UErrorCode*) : Int32
     {% if !flag?(:docs) %}
-    C.unumrf_resultGetSecondDecimalNumber(uresult, dest, destCapacity, ec)
+    Win32cr::LibCBridge.call C.unumrf_resultGetSecondDecimalNumber(uresult, dest, destCapacity, ec), "icu.dll"
     {% end %}
   end
 
   def unumrfClose(uformatter : Win32cr::Globalization::UNumberRangeFormatter*) : Void
     {% if !flag?(:docs) %}
-    C.unumrf_close(uformatter)
+    Win32cr::LibCBridge.call C.unumrf_close(uformatter), "icu.dll"
     {% end %}
   end
 
   def unumrfCloseResult(uresult : Win32cr::Globalization::UFormattedNumberRange*) : Void
     {% if !flag?(:docs) %}
-    C.unumrf_closeResult(uresult)
+    Win32cr::LibCBridge.call C.unumrf_closeResult(uresult), "icu.dll"
     {% end %}
   end
 
   def unumsysOpen(locale : Win32cr::Foundation::PSTR, status : Win32cr::Globalization::UErrorCode*) : Win32cr::Globalization::UNumberingSystem*
     {% if !flag?(:docs) %}
-    C.unumsys_open(locale, status)
+    Win32cr::LibCBridge.call C.unumsys_open(locale, status), "icuin.dll"
     {% end %}
   end
 
   def unumsysOpenByName(name : Win32cr::Foundation::PSTR, status : Win32cr::Globalization::UErrorCode*) : Win32cr::Globalization::UNumberingSystem*
     {% if !flag?(:docs) %}
-    C.unumsys_openByName(name, status)
+    Win32cr::LibCBridge.call C.unumsys_openByName(name, status), "icuin.dll"
     {% end %}
   end
 
   def unumsysClose(unumsys : Win32cr::Globalization::UNumberingSystem*) : Void
     {% if !flag?(:docs) %}
-    C.unumsys_close(unumsys)
+    Win32cr::LibCBridge.call C.unumsys_close(unumsys), "icuin.dll"
     {% end %}
   end
 
   def unumsysOpenAvailableNames(status : Win32cr::Globalization::UErrorCode*) : Win32cr::Globalization::UEnumeration*
     {% if !flag?(:docs) %}
-    C.unumsys_openAvailableNames(status)
+    Win32cr::LibCBridge.call C.unumsys_openAvailableNames(status), "icuin.dll"
     {% end %}
   end
 
   def unumsysGetName(unumsys : Win32cr::Globalization::UNumberingSystem*) : Win32cr::Foundation::PSTR
     {% if !flag?(:docs) %}
-    C.unumsys_getName(unumsys)
+    Win32cr::LibCBridge.call C.unumsys_getName(unumsys), "icuin.dll"
     {% end %}
   end
 
   def unumsysIsAlgorithmic(unumsys : Win32cr::Globalization::UNumberingSystem*) : Int8
     {% if !flag?(:docs) %}
-    C.unumsys_isAlgorithmic(unumsys)
+    Win32cr::LibCBridge.call C.unumsys_isAlgorithmic(unumsys), "icuin.dll"
     {% end %}
   end
 
   def unumsysGetRadix(unumsys : Win32cr::Globalization::UNumberingSystem*) : Int32
     {% if !flag?(:docs) %}
-    C.unumsys_getRadix(unumsys)
+    Win32cr::LibCBridge.call C.unumsys_getRadix(unumsys), "icuin.dll"
     {% end %}
   end
 
   def unumsysGetDescription(unumsys : Win32cr::Globalization::UNumberingSystem*, result : UInt16*, resultLength : Int32, status : Win32cr::Globalization::UErrorCode*) : Int32
     {% if !flag?(:docs) %}
-    C.unumsys_getDescription(unumsys, result, resultLength, status)
+    Win32cr::LibCBridge.call C.unumsys_getDescription(unumsys, result, resultLength, status), "icuin.dll"
     {% end %}
   end
 
   def uplrulesOpen(locale : Win32cr::Foundation::PSTR, status : Win32cr::Globalization::UErrorCode*) : Win32cr::Globalization::UPluralRules*
     {% if !flag?(:docs) %}
-    C.uplrules_open(locale, status)
+    Win32cr::LibCBridge.call C.uplrules_open(locale, status), "icuin.dll"
     {% end %}
   end
 
   def uplrulesOpenForType(locale : Win32cr::Foundation::PSTR, type__ : Win32cr::Globalization::UPluralType, status : Win32cr::Globalization::UErrorCode*) : Win32cr::Globalization::UPluralRules*
     {% if !flag?(:docs) %}
-    C.uplrules_openForType(locale, type__, status)
+    Win32cr::LibCBridge.call C.uplrules_openForType(locale, type__, status), "icuin.dll"
     {% end %}
   end
 
   def uplrulesClose(uplrules : Win32cr::Globalization::UPluralRules*) : Void
     {% if !flag?(:docs) %}
-    C.uplrules_close(uplrules)
+    Win32cr::LibCBridge.call C.uplrules_close(uplrules), "icuin.dll"
     {% end %}
   end
 
   def uplrulesSelect(uplrules : Win32cr::Globalization::UPluralRules*, number : Float64, keyword : UInt16*, capacity : Int32, status : Win32cr::Globalization::UErrorCode*) : Int32
     {% if !flag?(:docs) %}
-    C.uplrules_select(uplrules, number, keyword, capacity, status)
+    Win32cr::LibCBridge.call C.uplrules_select(uplrules, number, keyword, capacity, status), "icuin.dll"
     {% end %}
   end
 
   def uplrulesSelectFormatted(uplrules : Win32cr::Globalization::UPluralRules*, number : Win32cr::Globalization::UFormattedNumber*, keyword : UInt16*, capacity : Int32, status : Win32cr::Globalization::UErrorCode*) : Int32
     {% if !flag?(:docs) %}
-    C.uplrules_selectFormatted(uplrules, number, keyword, capacity, status)
+    Win32cr::LibCBridge.call C.uplrules_selectFormatted(uplrules, number, keyword, capacity, status), "icu.dll"
     {% end %}
   end
 
   def uplrulesGetKeywords(uplrules : Win32cr::Globalization::UPluralRules*, status : Win32cr::Globalization::UErrorCode*) : Win32cr::Globalization::UEnumeration*
     {% if !flag?(:docs) %}
-    C.uplrules_getKeywords(uplrules, status)
+    Win32cr::LibCBridge.call C.uplrules_getKeywords(uplrules, status), "icuin.dll"
     {% end %}
   end
 
   def uregexOpen(pattern : UInt16*, patternLength : Int32, flags : UInt32, pe : Win32cr::Globalization::UParseError*, status : Win32cr::Globalization::UErrorCode*) : Win32cr::Globalization::URegularExpression*
     {% if !flag?(:docs) %}
-    C.uregex_open(pattern, patternLength, flags, pe, status)
+    Win32cr::LibCBridge.call C.uregex_open(pattern, patternLength, flags, pe, status), "icuin.dll"
     {% end %}
   end
 
   def uregexOpenUText(pattern : Win32cr::Globalization::UText*, flags : UInt32, pe : Win32cr::Globalization::UParseError*, status : Win32cr::Globalization::UErrorCode*) : Win32cr::Globalization::URegularExpression*
     {% if !flag?(:docs) %}
-    C.uregex_openUText(pattern, flags, pe, status)
+    Win32cr::LibCBridge.call C.uregex_openUText(pattern, flags, pe, status), "icuin.dll"
     {% end %}
   end
 
   def uregexOpenC(pattern : Win32cr::Foundation::PSTR, flags : UInt32, pe : Win32cr::Globalization::UParseError*, status : Win32cr::Globalization::UErrorCode*) : Win32cr::Globalization::URegularExpression*
     {% if !flag?(:docs) %}
-    C.uregex_openC(pattern, flags, pe, status)
+    Win32cr::LibCBridge.call C.uregex_openC(pattern, flags, pe, status), "icuin.dll"
     {% end %}
   end
 
   def uregexClose(regexp : Win32cr::Globalization::URegularExpression*) : Void
     {% if !flag?(:docs) %}
-    C.uregex_close(regexp)
+    Win32cr::LibCBridge.call C.uregex_close(regexp), "icuin.dll"
     {% end %}
   end
 
   def uregexClone(regexp : Win32cr::Globalization::URegularExpression*, status : Win32cr::Globalization::UErrorCode*) : Win32cr::Globalization::URegularExpression*
     {% if !flag?(:docs) %}
-    C.uregex_clone(regexp, status)
+    Win32cr::LibCBridge.call C.uregex_clone(regexp, status), "icuin.dll"
     {% end %}
   end
 
   def uregexPattern(regexp : Win32cr::Globalization::URegularExpression*, patLength : Int32*, status : Win32cr::Globalization::UErrorCode*) : UInt16*
     {% if !flag?(:docs) %}
-    C.uregex_pattern(regexp, patLength, status)
+    Win32cr::LibCBridge.call C.uregex_pattern(regexp, patLength, status), "icuin.dll"
     {% end %}
   end
 
   def uregexPatternUText(regexp : Win32cr::Globalization::URegularExpression*, status : Win32cr::Globalization::UErrorCode*) : Win32cr::Globalization::UText*
     {% if !flag?(:docs) %}
-    C.uregex_patternUText(regexp, status)
+    Win32cr::LibCBridge.call C.uregex_patternUText(regexp, status), "icuin.dll"
     {% end %}
   end
 
   def uregexFlags(regexp : Win32cr::Globalization::URegularExpression*, status : Win32cr::Globalization::UErrorCode*) : Int32
     {% if !flag?(:docs) %}
-    C.uregex_flags(regexp, status)
+    Win32cr::LibCBridge.call C.uregex_flags(regexp, status), "icuin.dll"
     {% end %}
   end
 
   def uregexSetText(regexp : Win32cr::Globalization::URegularExpression*, text : UInt16*, textLength : Int32, status : Win32cr::Globalization::UErrorCode*) : Void
     {% if !flag?(:docs) %}
-    C.uregex_setText(regexp, text, textLength, status)
+    Win32cr::LibCBridge.call C.uregex_setText(regexp, text, textLength, status), "icuin.dll"
     {% end %}
   end
 
   def uregexSetUText(regexp : Win32cr::Globalization::URegularExpression*, text : Win32cr::Globalization::UText*, status : Win32cr::Globalization::UErrorCode*) : Void
     {% if !flag?(:docs) %}
-    C.uregex_setUText(regexp, text, status)
+    Win32cr::LibCBridge.call C.uregex_setUText(regexp, text, status), "icuin.dll"
     {% end %}
   end
 
   def uregexGetText(regexp : Win32cr::Globalization::URegularExpression*, textLength : Int32*, status : Win32cr::Globalization::UErrorCode*) : UInt16*
     {% if !flag?(:docs) %}
-    C.uregex_getText(regexp, textLength, status)
+    Win32cr::LibCBridge.call C.uregex_getText(regexp, textLength, status), "icuin.dll"
     {% end %}
   end
 
   def uregexGetUText(regexp : Win32cr::Globalization::URegularExpression*, dest : Win32cr::Globalization::UText*, status : Win32cr::Globalization::UErrorCode*) : Win32cr::Globalization::UText*
     {% if !flag?(:docs) %}
-    C.uregex_getUText(regexp, dest, status)
+    Win32cr::LibCBridge.call C.uregex_getUText(regexp, dest, status), "icuin.dll"
     {% end %}
   end
 
   def uregexRefreshUText(regexp : Win32cr::Globalization::URegularExpression*, text : Win32cr::Globalization::UText*, status : Win32cr::Globalization::UErrorCode*) : Void
     {% if !flag?(:docs) %}
-    C.uregex_refreshUText(regexp, text, status)
+    Win32cr::LibCBridge.call C.uregex_refreshUText(regexp, text, status), "icuin.dll"
     {% end %}
   end
 
   def uregexMatches(regexp : Win32cr::Globalization::URegularExpression*, startIndex : Int32, status : Win32cr::Globalization::UErrorCode*) : Int8
     {% if !flag?(:docs) %}
-    C.uregex_matches(regexp, startIndex, status)
+    Win32cr::LibCBridge.call C.uregex_matches(regexp, startIndex, status), "icuin.dll"
     {% end %}
   end
 
   def uregexMatches64(regexp : Win32cr::Globalization::URegularExpression*, startIndex : Int64, status : Win32cr::Globalization::UErrorCode*) : Int8
     {% if !flag?(:docs) %}
-    C.uregex_matches64(regexp, startIndex, status)
+    Win32cr::LibCBridge.call C.uregex_matches64(regexp, startIndex, status), "icuin.dll"
     {% end %}
   end
 
   def uregexLookingAt(regexp : Win32cr::Globalization::URegularExpression*, startIndex : Int32, status : Win32cr::Globalization::UErrorCode*) : Int8
     {% if !flag?(:docs) %}
-    C.uregex_lookingAt(regexp, startIndex, status)
+    Win32cr::LibCBridge.call C.uregex_lookingAt(regexp, startIndex, status), "icuin.dll"
     {% end %}
   end
 
   def uregexLookingAt64(regexp : Win32cr::Globalization::URegularExpression*, startIndex : Int64, status : Win32cr::Globalization::UErrorCode*) : Int8
     {% if !flag?(:docs) %}
-    C.uregex_lookingAt64(regexp, startIndex, status)
+    Win32cr::LibCBridge.call C.uregex_lookingAt64(regexp, startIndex, status), "icuin.dll"
     {% end %}
   end
 
   def uregexFind(regexp : Win32cr::Globalization::URegularExpression*, startIndex : Int32, status : Win32cr::Globalization::UErrorCode*) : Int8
     {% if !flag?(:docs) %}
-    C.uregex_find(regexp, startIndex, status)
+    Win32cr::LibCBridge.call C.uregex_find(regexp, startIndex, status), "icuin.dll"
     {% end %}
   end
 
   def uregexFind64(regexp : Win32cr::Globalization::URegularExpression*, startIndex : Int64, status : Win32cr::Globalization::UErrorCode*) : Int8
     {% if !flag?(:docs) %}
-    C.uregex_find64(regexp, startIndex, status)
+    Win32cr::LibCBridge.call C.uregex_find64(regexp, startIndex, status), "icuin.dll"
     {% end %}
   end
 
   def uregexFindNext(regexp : Win32cr::Globalization::URegularExpression*, status : Win32cr::Globalization::UErrorCode*) : Int8
     {% if !flag?(:docs) %}
-    C.uregex_findNext(regexp, status)
+    Win32cr::LibCBridge.call C.uregex_findNext(regexp, status), "icuin.dll"
     {% end %}
   end
 
   def uregexGroupCount(regexp : Win32cr::Globalization::URegularExpression*, status : Win32cr::Globalization::UErrorCode*) : Int32
     {% if !flag?(:docs) %}
-    C.uregex_groupCount(regexp, status)
+    Win32cr::LibCBridge.call C.uregex_groupCount(regexp, status), "icuin.dll"
     {% end %}
   end
 
   def uregexGroupNumberFromName(regexp : Win32cr::Globalization::URegularExpression*, groupName : UInt16*, nameLength : Int32, status : Win32cr::Globalization::UErrorCode*) : Int32
     {% if !flag?(:docs) %}
-    C.uregex_groupNumberFromName(regexp, groupName, nameLength, status)
+    Win32cr::LibCBridge.call C.uregex_groupNumberFromName(regexp, groupName, nameLength, status), "icuin.dll"
     {% end %}
   end
 
   def uregexGroupNumberFromCName(regexp : Win32cr::Globalization::URegularExpression*, groupName : Win32cr::Foundation::PSTR, nameLength : Int32, status : Win32cr::Globalization::UErrorCode*) : Int32
     {% if !flag?(:docs) %}
-    C.uregex_groupNumberFromCName(regexp, groupName, nameLength, status)
+    Win32cr::LibCBridge.call C.uregex_groupNumberFromCName(regexp, groupName, nameLength, status), "icuin.dll"
     {% end %}
   end
 
   def uregexGroup(regexp : Win32cr::Globalization::URegularExpression*, groupNum : Int32, dest : UInt16*, destCapacity : Int32, status : Win32cr::Globalization::UErrorCode*) : Int32
     {% if !flag?(:docs) %}
-    C.uregex_group(regexp, groupNum, dest, destCapacity, status)
+    Win32cr::LibCBridge.call C.uregex_group(regexp, groupNum, dest, destCapacity, status), "icuin.dll"
     {% end %}
   end
 
   def uregexGroupUText(regexp : Win32cr::Globalization::URegularExpression*, groupNum : Int32, dest : Win32cr::Globalization::UText*, groupLength : Int64*, status : Win32cr::Globalization::UErrorCode*) : Win32cr::Globalization::UText*
     {% if !flag?(:docs) %}
-    C.uregex_groupUText(regexp, groupNum, dest, groupLength, status)
+    Win32cr::LibCBridge.call C.uregex_groupUText(regexp, groupNum, dest, groupLength, status), "icuin.dll"
     {% end %}
   end
 
   def uregexStart(regexp : Win32cr::Globalization::URegularExpression*, groupNum : Int32, status : Win32cr::Globalization::UErrorCode*) : Int32
     {% if !flag?(:docs) %}
-    C.uregex_start(regexp, groupNum, status)
+    Win32cr::LibCBridge.call C.uregex_start(regexp, groupNum, status), "icuin.dll"
     {% end %}
   end
 
   def uregexStart64(regexp : Win32cr::Globalization::URegularExpression*, groupNum : Int32, status : Win32cr::Globalization::UErrorCode*) : Int64
     {% if !flag?(:docs) %}
-    C.uregex_start64(regexp, groupNum, status)
+    Win32cr::LibCBridge.call C.uregex_start64(regexp, groupNum, status), "icuin.dll"
     {% end %}
   end
 
   def uregexEnd(regexp : Win32cr::Globalization::URegularExpression*, groupNum : Int32, status : Win32cr::Globalization::UErrorCode*) : Int32
     {% if !flag?(:docs) %}
-    C.uregex_end(regexp, groupNum, status)
+    Win32cr::LibCBridge.call C.uregex_end(regexp, groupNum, status), "icuin.dll"
     {% end %}
   end
 
   def uregexEnd64(regexp : Win32cr::Globalization::URegularExpression*, groupNum : Int32, status : Win32cr::Globalization::UErrorCode*) : Int64
     {% if !flag?(:docs) %}
-    C.uregex_end64(regexp, groupNum, status)
+    Win32cr::LibCBridge.call C.uregex_end64(regexp, groupNum, status), "icuin.dll"
     {% end %}
   end
 
   def uregexReset(regexp : Win32cr::Globalization::URegularExpression*, index : Int32, status : Win32cr::Globalization::UErrorCode*) : Void
     {% if !flag?(:docs) %}
-    C.uregex_reset(regexp, index, status)
+    Win32cr::LibCBridge.call C.uregex_reset(regexp, index, status), "icuin.dll"
     {% end %}
   end
 
   def uregexReset64(regexp : Win32cr::Globalization::URegularExpression*, index : Int64, status : Win32cr::Globalization::UErrorCode*) : Void
     {% if !flag?(:docs) %}
-    C.uregex_reset64(regexp, index, status)
+    Win32cr::LibCBridge.call C.uregex_reset64(regexp, index, status), "icuin.dll"
     {% end %}
   end
 
   def uregexSetRegion(regexp : Win32cr::Globalization::URegularExpression*, regionStart : Int32, regionLimit : Int32, status : Win32cr::Globalization::UErrorCode*) : Void
     {% if !flag?(:docs) %}
-    C.uregex_setRegion(regexp, regionStart, regionLimit, status)
+    Win32cr::LibCBridge.call C.uregex_setRegion(regexp, regionStart, regionLimit, status), "icuin.dll"
     {% end %}
   end
 
   def uregexSetRegion64(regexp : Win32cr::Globalization::URegularExpression*, regionStart : Int64, regionLimit : Int64, status : Win32cr::Globalization::UErrorCode*) : Void
     {% if !flag?(:docs) %}
-    C.uregex_setRegion64(regexp, regionStart, regionLimit, status)
+    Win32cr::LibCBridge.call C.uregex_setRegion64(regexp, regionStart, regionLimit, status), "icuin.dll"
     {% end %}
   end
 
   def uregexSetRegionAndStart(regexp : Win32cr::Globalization::URegularExpression*, regionStart : Int64, regionLimit : Int64, startIndex : Int64, status : Win32cr::Globalization::UErrorCode*) : Void
     {% if !flag?(:docs) %}
-    C.uregex_setRegionAndStart(regexp, regionStart, regionLimit, startIndex, status)
+    Win32cr::LibCBridge.call C.uregex_setRegionAndStart(regexp, regionStart, regionLimit, startIndex, status), "icuin.dll"
     {% end %}
   end
 
   def uregexRegionStart(regexp : Win32cr::Globalization::URegularExpression*, status : Win32cr::Globalization::UErrorCode*) : Int32
     {% if !flag?(:docs) %}
-    C.uregex_regionStart(regexp, status)
+    Win32cr::LibCBridge.call C.uregex_regionStart(regexp, status), "icuin.dll"
     {% end %}
   end
 
   def uregexRegionStart64(regexp : Win32cr::Globalization::URegularExpression*, status : Win32cr::Globalization::UErrorCode*) : Int64
     {% if !flag?(:docs) %}
-    C.uregex_regionStart64(regexp, status)
+    Win32cr::LibCBridge.call C.uregex_regionStart64(regexp, status), "icuin.dll"
     {% end %}
   end
 
   def uregexRegionEnd(regexp : Win32cr::Globalization::URegularExpression*, status : Win32cr::Globalization::UErrorCode*) : Int32
     {% if !flag?(:docs) %}
-    C.uregex_regionEnd(regexp, status)
+    Win32cr::LibCBridge.call C.uregex_regionEnd(regexp, status), "icuin.dll"
     {% end %}
   end
 
   def uregexRegionEnd64(regexp : Win32cr::Globalization::URegularExpression*, status : Win32cr::Globalization::UErrorCode*) : Int64
     {% if !flag?(:docs) %}
-    C.uregex_regionEnd64(regexp, status)
+    Win32cr::LibCBridge.call C.uregex_regionEnd64(regexp, status), "icuin.dll"
     {% end %}
   end
 
   def uregexHasTransparentBounds(regexp : Win32cr::Globalization::URegularExpression*, status : Win32cr::Globalization::UErrorCode*) : Int8
     {% if !flag?(:docs) %}
-    C.uregex_hasTransparentBounds(regexp, status)
+    Win32cr::LibCBridge.call C.uregex_hasTransparentBounds(regexp, status), "icuin.dll"
     {% end %}
   end
 
   def uregexUseTransparentBounds(regexp : Win32cr::Globalization::URegularExpression*, b : Int8, status : Win32cr::Globalization::UErrorCode*) : Void
     {% if !flag?(:docs) %}
-    C.uregex_useTransparentBounds(regexp, b, status)
+    Win32cr::LibCBridge.call C.uregex_useTransparentBounds(regexp, b, status), "icuin.dll"
     {% end %}
   end
 
   def uregexHasAnchoringBounds(regexp : Win32cr::Globalization::URegularExpression*, status : Win32cr::Globalization::UErrorCode*) : Int8
     {% if !flag?(:docs) %}
-    C.uregex_hasAnchoringBounds(regexp, status)
+    Win32cr::LibCBridge.call C.uregex_hasAnchoringBounds(regexp, status), "icuin.dll"
     {% end %}
   end
 
   def uregexUseAnchoringBounds(regexp : Win32cr::Globalization::URegularExpression*, b : Int8, status : Win32cr::Globalization::UErrorCode*) : Void
     {% if !flag?(:docs) %}
-    C.uregex_useAnchoringBounds(regexp, b, status)
+    Win32cr::LibCBridge.call C.uregex_useAnchoringBounds(regexp, b, status), "icuin.dll"
     {% end %}
   end
 
   def uregexHitEnd(regexp : Win32cr::Globalization::URegularExpression*, status : Win32cr::Globalization::UErrorCode*) : Int8
     {% if !flag?(:docs) %}
-    C.uregex_hitEnd(regexp, status)
+    Win32cr::LibCBridge.call C.uregex_hitEnd(regexp, status), "icuin.dll"
     {% end %}
   end
 
   def uregexRequireEnd(regexp : Win32cr::Globalization::URegularExpression*, status : Win32cr::Globalization::UErrorCode*) : Int8
     {% if !flag?(:docs) %}
-    C.uregex_requireEnd(regexp, status)
+    Win32cr::LibCBridge.call C.uregex_requireEnd(regexp, status), "icuin.dll"
     {% end %}
   end
 
   def uregexReplaceAll(regexp : Win32cr::Globalization::URegularExpression*, replacementText : UInt16*, replacementLength : Int32, destBuf : UInt16*, destCapacity : Int32, status : Win32cr::Globalization::UErrorCode*) : Int32
     {% if !flag?(:docs) %}
-    C.uregex_replaceAll(regexp, replacementText, replacementLength, destBuf, destCapacity, status)
+    Win32cr::LibCBridge.call C.uregex_replaceAll(regexp, replacementText, replacementLength, destBuf, destCapacity, status), "icuin.dll"
     {% end %}
   end
 
   def uregexReplaceAllUText(regexp : Win32cr::Globalization::URegularExpression*, replacement : Win32cr::Globalization::UText*, dest : Win32cr::Globalization::UText*, status : Win32cr::Globalization::UErrorCode*) : Win32cr::Globalization::UText*
     {% if !flag?(:docs) %}
-    C.uregex_replaceAllUText(regexp, replacement, dest, status)
+    Win32cr::LibCBridge.call C.uregex_replaceAllUText(regexp, replacement, dest, status), "icuin.dll"
     {% end %}
   end
 
   def uregexReplaceFirst(regexp : Win32cr::Globalization::URegularExpression*, replacementText : UInt16*, replacementLength : Int32, destBuf : UInt16*, destCapacity : Int32, status : Win32cr::Globalization::UErrorCode*) : Int32
     {% if !flag?(:docs) %}
-    C.uregex_replaceFirst(regexp, replacementText, replacementLength, destBuf, destCapacity, status)
+    Win32cr::LibCBridge.call C.uregex_replaceFirst(regexp, replacementText, replacementLength, destBuf, destCapacity, status), "icuin.dll"
     {% end %}
   end
 
   def uregexReplaceFirstUText(regexp : Win32cr::Globalization::URegularExpression*, replacement : Win32cr::Globalization::UText*, dest : Win32cr::Globalization::UText*, status : Win32cr::Globalization::UErrorCode*) : Win32cr::Globalization::UText*
     {% if !flag?(:docs) %}
-    C.uregex_replaceFirstUText(regexp, replacement, dest, status)
+    Win32cr::LibCBridge.call C.uregex_replaceFirstUText(regexp, replacement, dest, status), "icuin.dll"
     {% end %}
   end
 
   def uregexAppendReplacement(regexp : Win32cr::Globalization::URegularExpression*, replacementText : UInt16*, replacementLength : Int32, destBuf : UInt16**, destCapacity : Int32*, status : Win32cr::Globalization::UErrorCode*) : Int32
     {% if !flag?(:docs) %}
-    C.uregex_appendReplacement(regexp, replacementText, replacementLength, destBuf, destCapacity, status)
+    Win32cr::LibCBridge.call C.uregex_appendReplacement(regexp, replacementText, replacementLength, destBuf, destCapacity, status), "icuin.dll"
     {% end %}
   end
 
   def uregexAppendReplacementUText(regexp : Win32cr::Globalization::URegularExpression*, replacementText : Win32cr::Globalization::UText*, dest : Win32cr::Globalization::UText*, status : Win32cr::Globalization::UErrorCode*) : Void
     {% if !flag?(:docs) %}
-    C.uregex_appendReplacementUText(regexp, replacementText, dest, status)
+    Win32cr::LibCBridge.call C.uregex_appendReplacementUText(regexp, replacementText, dest, status), "icuin.dll"
     {% end %}
   end
 
   def uregexAppendTail(regexp : Win32cr::Globalization::URegularExpression*, destBuf : UInt16**, destCapacity : Int32*, status : Win32cr::Globalization::UErrorCode*) : Int32
     {% if !flag?(:docs) %}
-    C.uregex_appendTail(regexp, destBuf, destCapacity, status)
+    Win32cr::LibCBridge.call C.uregex_appendTail(regexp, destBuf, destCapacity, status), "icuin.dll"
     {% end %}
   end
 
   def uregexAppendTailUText(regexp : Win32cr::Globalization::URegularExpression*, dest : Win32cr::Globalization::UText*, status : Win32cr::Globalization::UErrorCode*) : Win32cr::Globalization::UText*
     {% if !flag?(:docs) %}
-    C.uregex_appendTailUText(regexp, dest, status)
+    Win32cr::LibCBridge.call C.uregex_appendTailUText(regexp, dest, status), "icuin.dll"
     {% end %}
   end
 
   def uregexSplit(regexp : Win32cr::Globalization::URegularExpression*, destBuf : UInt16*, destCapacity : Int32, requiredCapacity : Int32*, destFields : UInt16**, destFieldsCapacity : Int32, status : Win32cr::Globalization::UErrorCode*) : Int32
     {% if !flag?(:docs) %}
-    C.uregex_split(regexp, destBuf, destCapacity, requiredCapacity, destFields, destFieldsCapacity, status)
+    Win32cr::LibCBridge.call C.uregex_split(regexp, destBuf, destCapacity, requiredCapacity, destFields, destFieldsCapacity, status), "icuin.dll"
     {% end %}
   end
 
   def uregexSplitUText(regexp : Win32cr::Globalization::URegularExpression*, destFields : Win32cr::Globalization::UText**, destFieldsCapacity : Int32, status : Win32cr::Globalization::UErrorCode*) : Int32
     {% if !flag?(:docs) %}
-    C.uregex_splitUText(regexp, destFields, destFieldsCapacity, status)
+    Win32cr::LibCBridge.call C.uregex_splitUText(regexp, destFields, destFieldsCapacity, status), "icuin.dll"
     {% end %}
   end
 
   def uregexSetTimeLimit(regexp : Win32cr::Globalization::URegularExpression*, limit : Int32, status : Win32cr::Globalization::UErrorCode*) : Void
     {% if !flag?(:docs) %}
-    C.uregex_setTimeLimit(regexp, limit, status)
+    Win32cr::LibCBridge.call C.uregex_setTimeLimit(regexp, limit, status), "icuin.dll"
     {% end %}
   end
 
   def uregexGetTimeLimit(regexp : Win32cr::Globalization::URegularExpression*, status : Win32cr::Globalization::UErrorCode*) : Int32
     {% if !flag?(:docs) %}
-    C.uregex_getTimeLimit(regexp, status)
+    Win32cr::LibCBridge.call C.uregex_getTimeLimit(regexp, status), "icuin.dll"
     {% end %}
   end
 
   def uregexSetStackLimit(regexp : Win32cr::Globalization::URegularExpression*, limit : Int32, status : Win32cr::Globalization::UErrorCode*) : Void
     {% if !flag?(:docs) %}
-    C.uregex_setStackLimit(regexp, limit, status)
+    Win32cr::LibCBridge.call C.uregex_setStackLimit(regexp, limit, status), "icuin.dll"
     {% end %}
   end
 
   def uregexGetStackLimit(regexp : Win32cr::Globalization::URegularExpression*, status : Win32cr::Globalization::UErrorCode*) : Int32
     {% if !flag?(:docs) %}
-    C.uregex_getStackLimit(regexp, status)
+    Win32cr::LibCBridge.call C.uregex_getStackLimit(regexp, status), "icuin.dll"
     {% end %}
   end
 
   def uregexSetMatchCallback(regexp : Win32cr::Globalization::URegularExpression*, callback : Win32cr::Globalization::URegexMatchCallback, context : Void*, status : Win32cr::Globalization::UErrorCode*) : Void
     {% if !flag?(:docs) %}
-    C.uregex_setMatchCallback(regexp, callback, context, status)
+    Win32cr::LibCBridge.call C.uregex_setMatchCallback(regexp, callback, context, status), "icuin.dll"
     {% end %}
   end
 
   def uregexGetMatchCallback(regexp : Win32cr::Globalization::URegularExpression*, callback : Win32cr::Globalization::URegexMatchCallback*, context : Void**, status : Win32cr::Globalization::UErrorCode*) : Void
     {% if !flag?(:docs) %}
-    C.uregex_getMatchCallback(regexp, callback, context, status)
+    Win32cr::LibCBridge.call C.uregex_getMatchCallback(regexp, callback, context, status), "icuin.dll"
     {% end %}
   end
 
   def uregexSetFindProgressCallback(regexp : Win32cr::Globalization::URegularExpression*, callback : Win32cr::Globalization::URegexFindProgressCallback, context : Void*, status : Win32cr::Globalization::UErrorCode*) : Void
     {% if !flag?(:docs) %}
-    C.uregex_setFindProgressCallback(regexp, callback, context, status)
+    Win32cr::LibCBridge.call C.uregex_setFindProgressCallback(regexp, callback, context, status), "icuin.dll"
     {% end %}
   end
 
   def uregexGetFindProgressCallback(regexp : Win32cr::Globalization::URegularExpression*, callback : Win32cr::Globalization::URegexFindProgressCallback*, context : Void**, status : Win32cr::Globalization::UErrorCode*) : Void
     {% if !flag?(:docs) %}
-    C.uregex_getFindProgressCallback(regexp, callback, context, status)
+    Win32cr::LibCBridge.call C.uregex_getFindProgressCallback(regexp, callback, context, status), "icuin.dll"
     {% end %}
   end
 
   def uregionGetRegionFromCode(regionCode : Win32cr::Foundation::PSTR, status : Win32cr::Globalization::UErrorCode*) : Win32cr::Globalization::URegion*
     {% if !flag?(:docs) %}
-    C.uregion_getRegionFromCode(regionCode, status)
+    Win32cr::LibCBridge.call C.uregion_getRegionFromCode(regionCode, status), "icuin.dll"
     {% end %}
   end
 
   def uregionGetRegionFromNumericCode(code : Int32, status : Win32cr::Globalization::UErrorCode*) : Win32cr::Globalization::URegion*
     {% if !flag?(:docs) %}
-    C.uregion_getRegionFromNumericCode(code, status)
+    Win32cr::LibCBridge.call C.uregion_getRegionFromNumericCode(code, status), "icuin.dll"
     {% end %}
   end
 
   def uregionGetAvailable(type__ : Win32cr::Globalization::URegionType, status : Win32cr::Globalization::UErrorCode*) : Win32cr::Globalization::UEnumeration*
     {% if !flag?(:docs) %}
-    C.uregion_getAvailable(type__, status)
+    Win32cr::LibCBridge.call C.uregion_getAvailable(type__, status), "icuin.dll"
     {% end %}
   end
 
   def uregionAreEqual(uregion : Win32cr::Globalization::URegion*, otherRegion : Win32cr::Globalization::URegion*) : Int8
     {% if !flag?(:docs) %}
-    C.uregion_areEqual(uregion, otherRegion)
+    Win32cr::LibCBridge.call C.uregion_areEqual(uregion, otherRegion), "icuin.dll"
     {% end %}
   end
 
   def uregionGetContainingRegion(uregion : Win32cr::Globalization::URegion*) : Win32cr::Globalization::URegion*
     {% if !flag?(:docs) %}
-    C.uregion_getContainingRegion(uregion)
+    Win32cr::LibCBridge.call C.uregion_getContainingRegion(uregion), "icuin.dll"
     {% end %}
   end
 
   def uregionGetContainingRegionOfType(uregion : Win32cr::Globalization::URegion*, type__ : Win32cr::Globalization::URegionType) : Win32cr::Globalization::URegion*
     {% if !flag?(:docs) %}
-    C.uregion_getContainingRegionOfType(uregion, type__)
+    Win32cr::LibCBridge.call C.uregion_getContainingRegionOfType(uregion, type__), "icuin.dll"
     {% end %}
   end
 
   def uregionGetContainedRegions(uregion : Win32cr::Globalization::URegion*, status : Win32cr::Globalization::UErrorCode*) : Win32cr::Globalization::UEnumeration*
     {% if !flag?(:docs) %}
-    C.uregion_getContainedRegions(uregion, status)
+    Win32cr::LibCBridge.call C.uregion_getContainedRegions(uregion, status), "icuin.dll"
     {% end %}
   end
 
   def uregionGetContainedRegionsOfType(uregion : Win32cr::Globalization::URegion*, type__ : Win32cr::Globalization::URegionType, status : Win32cr::Globalization::UErrorCode*) : Win32cr::Globalization::UEnumeration*
     {% if !flag?(:docs) %}
-    C.uregion_getContainedRegionsOfType(uregion, type__, status)
+    Win32cr::LibCBridge.call C.uregion_getContainedRegionsOfType(uregion, type__, status), "icuin.dll"
     {% end %}
   end
 
   def uregionContains(uregion : Win32cr::Globalization::URegion*, otherRegion : Win32cr::Globalization::URegion*) : Int8
     {% if !flag?(:docs) %}
-    C.uregion_contains(uregion, otherRegion)
+    Win32cr::LibCBridge.call C.uregion_contains(uregion, otherRegion), "icuin.dll"
     {% end %}
   end
 
   def uregionGetPreferredValues(uregion : Win32cr::Globalization::URegion*, status : Win32cr::Globalization::UErrorCode*) : Win32cr::Globalization::UEnumeration*
     {% if !flag?(:docs) %}
-    C.uregion_getPreferredValues(uregion, status)
+    Win32cr::LibCBridge.call C.uregion_getPreferredValues(uregion, status), "icuin.dll"
     {% end %}
   end
 
   def uregionGetRegionCode(uregion : Win32cr::Globalization::URegion*) : Win32cr::Foundation::PSTR
     {% if !flag?(:docs) %}
-    C.uregion_getRegionCode(uregion)
+    Win32cr::LibCBridge.call C.uregion_getRegionCode(uregion), "icuin.dll"
     {% end %}
   end
 
   def uregionGetNumericCode(uregion : Win32cr::Globalization::URegion*) : Int32
     {% if !flag?(:docs) %}
-    C.uregion_getNumericCode(uregion)
+    Win32cr::LibCBridge.call C.uregion_getNumericCode(uregion), "icuin.dll"
     {% end %}
   end
 
   def uregionGetType(uregion : Win32cr::Globalization::URegion*) : Win32cr::Globalization::URegionType
     {% if !flag?(:docs) %}
-    C.uregion_getType(uregion)
+    Win32cr::LibCBridge.call C.uregion_getType(uregion), "icuin.dll"
     {% end %}
   end
 
   def ureldatefmtOpen(locale : Win32cr::Foundation::PSTR, nfToAdopt : Void**, width : Win32cr::Globalization::UDateRelativeDateTimeFormatterStyle, capitalizationContext : Win32cr::Globalization::UDisplayContext, status : Win32cr::Globalization::UErrorCode*) : Win32cr::Globalization::URelativeDateTimeFormatter*
     {% if !flag?(:docs) %}
-    C.ureldatefmt_open(locale, nfToAdopt, width, capitalizationContext, status)
+    Win32cr::LibCBridge.call C.ureldatefmt_open(locale, nfToAdopt, width, capitalizationContext, status), "icuin.dll"
     {% end %}
   end
 
   def ureldatefmtClose(reldatefmt : Win32cr::Globalization::URelativeDateTimeFormatter*) : Void
     {% if !flag?(:docs) %}
-    C.ureldatefmt_close(reldatefmt)
+    Win32cr::LibCBridge.call C.ureldatefmt_close(reldatefmt), "icuin.dll"
     {% end %}
   end
 
   def ureldatefmtOpenResult(ec : Win32cr::Globalization::UErrorCode*) : Win32cr::Globalization::UFormattedRelativeDateTime*
     {% if !flag?(:docs) %}
-    C.ureldatefmt_openResult(ec)
+    Win32cr::LibCBridge.call C.ureldatefmt_openResult(ec), "icu.dll"
     {% end %}
   end
 
   def ureldatefmtResultAsValue(ufrdt : Win32cr::Globalization::UFormattedRelativeDateTime*, ec : Win32cr::Globalization::UErrorCode*) : Win32cr::Globalization::UFormattedValue*
     {% if !flag?(:docs) %}
-    C.ureldatefmt_resultAsValue(ufrdt, ec)
+    Win32cr::LibCBridge.call C.ureldatefmt_resultAsValue(ufrdt, ec), "icu.dll"
     {% end %}
   end
 
   def ureldatefmtCloseResult(ufrdt : Win32cr::Globalization::UFormattedRelativeDateTime*) : Void
     {% if !flag?(:docs) %}
-    C.ureldatefmt_closeResult(ufrdt)
+    Win32cr::LibCBridge.call C.ureldatefmt_closeResult(ufrdt), "icu.dll"
     {% end %}
   end
 
   def ureldatefmtFormatNumeric(reldatefmt : Win32cr::Globalization::URelativeDateTimeFormatter*, offset : Float64, unit : Win32cr::Globalization::URelativeDateTimeUnit, result : UInt16*, resultCapacity : Int32, status : Win32cr::Globalization::UErrorCode*) : Int32
     {% if !flag?(:docs) %}
-    C.ureldatefmt_formatNumeric(reldatefmt, offset, unit, result, resultCapacity, status)
+    Win32cr::LibCBridge.call C.ureldatefmt_formatNumeric(reldatefmt, offset, unit, result, resultCapacity, status), "icuin.dll"
     {% end %}
   end
 
   def ureldatefmtFormatNumericToResult(reldatefmt : Win32cr::Globalization::URelativeDateTimeFormatter*, offset : Float64, unit : Win32cr::Globalization::URelativeDateTimeUnit, result : Win32cr::Globalization::UFormattedRelativeDateTime*, status : Win32cr::Globalization::UErrorCode*) : Void
     {% if !flag?(:docs) %}
-    C.ureldatefmt_formatNumericToResult(reldatefmt, offset, unit, result, status)
+    Win32cr::LibCBridge.call C.ureldatefmt_formatNumericToResult(reldatefmt, offset, unit, result, status), "icu.dll"
     {% end %}
   end
 
   def ureldatefmtFormat(reldatefmt : Win32cr::Globalization::URelativeDateTimeFormatter*, offset : Float64, unit : Win32cr::Globalization::URelativeDateTimeUnit, result : UInt16*, resultCapacity : Int32, status : Win32cr::Globalization::UErrorCode*) : Int32
     {% if !flag?(:docs) %}
-    C.ureldatefmt_format(reldatefmt, offset, unit, result, resultCapacity, status)
+    Win32cr::LibCBridge.call C.ureldatefmt_format(reldatefmt, offset, unit, result, resultCapacity, status), "icuin.dll"
     {% end %}
   end
 
   def ureldatefmtFormatToResult(reldatefmt : Win32cr::Globalization::URelativeDateTimeFormatter*, offset : Float64, unit : Win32cr::Globalization::URelativeDateTimeUnit, result : Win32cr::Globalization::UFormattedRelativeDateTime*, status : Win32cr::Globalization::UErrorCode*) : Void
     {% if !flag?(:docs) %}
-    C.ureldatefmt_formatToResult(reldatefmt, offset, unit, result, status)
+    Win32cr::LibCBridge.call C.ureldatefmt_formatToResult(reldatefmt, offset, unit, result, status), "icu.dll"
     {% end %}
   end
 
   def ureldatefmtCombineDateAndTime(reldatefmt : Win32cr::Globalization::URelativeDateTimeFormatter*, relativeDateString : UInt16*, relativeDateStringLen : Int32, timeString : UInt16*, timeStringLen : Int32, result : UInt16*, resultCapacity : Int32, status : Win32cr::Globalization::UErrorCode*) : Int32
     {% if !flag?(:docs) %}
-    C.ureldatefmt_combineDateAndTime(reldatefmt, relativeDateString, relativeDateStringLen, timeString, timeStringLen, result, resultCapacity, status)
+    Win32cr::LibCBridge.call C.ureldatefmt_combineDateAndTime(reldatefmt, relativeDateString, relativeDateStringLen, timeString, timeStringLen, result, resultCapacity, status), "icuin.dll"
     {% end %}
   end
 
   def usearchOpen(pattern : UInt16*, patternlength : Int32, text : UInt16*, textlength : Int32, locale : Win32cr::Foundation::PSTR, breakiter : Win32cr::Globalization::UBreakIterator*, status : Win32cr::Globalization::UErrorCode*) : Win32cr::Globalization::UStringSearch*
     {% if !flag?(:docs) %}
-    C.usearch_open(pattern, patternlength, text, textlength, locale, breakiter, status)
+    Win32cr::LibCBridge.call C.usearch_open(pattern, patternlength, text, textlength, locale, breakiter, status), "icuin.dll"
     {% end %}
   end
 
   def usearchOpenFromCollator(pattern : UInt16*, patternlength : Int32, text : UInt16*, textlength : Int32, collator : Win32cr::Globalization::UCollator*, breakiter : Win32cr::Globalization::UBreakIterator*, status : Win32cr::Globalization::UErrorCode*) : Win32cr::Globalization::UStringSearch*
     {% if !flag?(:docs) %}
-    C.usearch_openFromCollator(pattern, patternlength, text, textlength, collator, breakiter, status)
+    Win32cr::LibCBridge.call C.usearch_openFromCollator(pattern, patternlength, text, textlength, collator, breakiter, status), "icuin.dll"
     {% end %}
   end
 
   def usearchClose(searchiter : Win32cr::Globalization::UStringSearch*) : Void
     {% if !flag?(:docs) %}
-    C.usearch_close(searchiter)
+    Win32cr::LibCBridge.call C.usearch_close(searchiter), "icuin.dll"
     {% end %}
   end
 
   def usearchSetOffset(strsrch : Win32cr::Globalization::UStringSearch*, position : Int32, status : Win32cr::Globalization::UErrorCode*) : Void
     {% if !flag?(:docs) %}
-    C.usearch_setOffset(strsrch, position, status)
+    Win32cr::LibCBridge.call C.usearch_setOffset(strsrch, position, status), "icuin.dll"
     {% end %}
   end
 
   def usearchGetOffset(strsrch : Win32cr::Globalization::UStringSearch*) : Int32
     {% if !flag?(:docs) %}
-    C.usearch_getOffset(strsrch)
+    Win32cr::LibCBridge.call C.usearch_getOffset(strsrch), "icuin.dll"
     {% end %}
   end
 
   def usearchSetAttribute(strsrch : Win32cr::Globalization::UStringSearch*, attribute : Win32cr::Globalization::USearchAttribute, value : Win32cr::Globalization::USearchAttributeValue, status : Win32cr::Globalization::UErrorCode*) : Void
     {% if !flag?(:docs) %}
-    C.usearch_setAttribute(strsrch, attribute, value, status)
+    Win32cr::LibCBridge.call C.usearch_setAttribute(strsrch, attribute, value, status), "icuin.dll"
     {% end %}
   end
 
   def usearchGetAttribute(strsrch : Win32cr::Globalization::UStringSearch*, attribute : Win32cr::Globalization::USearchAttribute) : Win32cr::Globalization::USearchAttributeValue
     {% if !flag?(:docs) %}
-    C.usearch_getAttribute(strsrch, attribute)
+    Win32cr::LibCBridge.call C.usearch_getAttribute(strsrch, attribute), "icuin.dll"
     {% end %}
   end
 
   def usearchGetMatchedStart(strsrch : Win32cr::Globalization::UStringSearch*) : Int32
     {% if !flag?(:docs) %}
-    C.usearch_getMatchedStart(strsrch)
+    Win32cr::LibCBridge.call C.usearch_getMatchedStart(strsrch), "icuin.dll"
     {% end %}
   end
 
   def usearchGetMatchedLength(strsrch : Win32cr::Globalization::UStringSearch*) : Int32
     {% if !flag?(:docs) %}
-    C.usearch_getMatchedLength(strsrch)
+    Win32cr::LibCBridge.call C.usearch_getMatchedLength(strsrch), "icuin.dll"
     {% end %}
   end
 
   def usearchGetMatchedText(strsrch : Win32cr::Globalization::UStringSearch*, result : UInt16*, resultCapacity : Int32, status : Win32cr::Globalization::UErrorCode*) : Int32
     {% if !flag?(:docs) %}
-    C.usearch_getMatchedText(strsrch, result, resultCapacity, status)
+    Win32cr::LibCBridge.call C.usearch_getMatchedText(strsrch, result, resultCapacity, status), "icuin.dll"
     {% end %}
   end
 
   def usearchSetBreakIterator(strsrch : Win32cr::Globalization::UStringSearch*, breakiter : Win32cr::Globalization::UBreakIterator*, status : Win32cr::Globalization::UErrorCode*) : Void
     {% if !flag?(:docs) %}
-    C.usearch_setBreakIterator(strsrch, breakiter, status)
+    Win32cr::LibCBridge.call C.usearch_setBreakIterator(strsrch, breakiter, status), "icuin.dll"
     {% end %}
   end
 
   def usearchGetBreakIterator(strsrch : Win32cr::Globalization::UStringSearch*) : Win32cr::Globalization::UBreakIterator*
     {% if !flag?(:docs) %}
-    C.usearch_getBreakIterator(strsrch)
+    Win32cr::LibCBridge.call C.usearch_getBreakIterator(strsrch), "icuin.dll"
     {% end %}
   end
 
   def usearchSetText(strsrch : Win32cr::Globalization::UStringSearch*, text : UInt16*, textlength : Int32, status : Win32cr::Globalization::UErrorCode*) : Void
     {% if !flag?(:docs) %}
-    C.usearch_setText(strsrch, text, textlength, status)
+    Win32cr::LibCBridge.call C.usearch_setText(strsrch, text, textlength, status), "icuin.dll"
     {% end %}
   end
 
   def usearchGetText(strsrch : Win32cr::Globalization::UStringSearch*, length : Int32*) : UInt16*
     {% if !flag?(:docs) %}
-    C.usearch_getText(strsrch, length)
+    Win32cr::LibCBridge.call C.usearch_getText(strsrch, length), "icuin.dll"
     {% end %}
   end
 
   def usearchGetCollator(strsrch : Win32cr::Globalization::UStringSearch*) : Win32cr::Globalization::UCollator*
     {% if !flag?(:docs) %}
-    C.usearch_getCollator(strsrch)
+    Win32cr::LibCBridge.call C.usearch_getCollator(strsrch), "icuin.dll"
     {% end %}
   end
 
   def usearchSetCollator(strsrch : Win32cr::Globalization::UStringSearch*, collator : Win32cr::Globalization::UCollator*, status : Win32cr::Globalization::UErrorCode*) : Void
     {% if !flag?(:docs) %}
-    C.usearch_setCollator(strsrch, collator, status)
+    Win32cr::LibCBridge.call C.usearch_setCollator(strsrch, collator, status), "icuin.dll"
     {% end %}
   end
 
   def usearchSetPattern(strsrch : Win32cr::Globalization::UStringSearch*, pattern : UInt16*, patternlength : Int32, status : Win32cr::Globalization::UErrorCode*) : Void
     {% if !flag?(:docs) %}
-    C.usearch_setPattern(strsrch, pattern, patternlength, status)
+    Win32cr::LibCBridge.call C.usearch_setPattern(strsrch, pattern, patternlength, status), "icuin.dll"
     {% end %}
   end
 
   def usearchGetPattern(strsrch : Win32cr::Globalization::UStringSearch*, length : Int32*) : UInt16*
     {% if !flag?(:docs) %}
-    C.usearch_getPattern(strsrch, length)
+    Win32cr::LibCBridge.call C.usearch_getPattern(strsrch, length), "icuin.dll"
     {% end %}
   end
 
   def usearchFirst(strsrch : Win32cr::Globalization::UStringSearch*, status : Win32cr::Globalization::UErrorCode*) : Int32
     {% if !flag?(:docs) %}
-    C.usearch_first(strsrch, status)
+    Win32cr::LibCBridge.call C.usearch_first(strsrch, status), "icuin.dll"
     {% end %}
   end
 
   def usearchFollowing(strsrch : Win32cr::Globalization::UStringSearch*, position : Int32, status : Win32cr::Globalization::UErrorCode*) : Int32
     {% if !flag?(:docs) %}
-    C.usearch_following(strsrch, position, status)
+    Win32cr::LibCBridge.call C.usearch_following(strsrch, position, status), "icuin.dll"
     {% end %}
   end
 
   def usearchLast(strsrch : Win32cr::Globalization::UStringSearch*, status : Win32cr::Globalization::UErrorCode*) : Int32
     {% if !flag?(:docs) %}
-    C.usearch_last(strsrch, status)
+    Win32cr::LibCBridge.call C.usearch_last(strsrch, status), "icuin.dll"
     {% end %}
   end
 
   def usearchPreceding(strsrch : Win32cr::Globalization::UStringSearch*, position : Int32, status : Win32cr::Globalization::UErrorCode*) : Int32
     {% if !flag?(:docs) %}
-    C.usearch_preceding(strsrch, position, status)
+    Win32cr::LibCBridge.call C.usearch_preceding(strsrch, position, status), "icuin.dll"
     {% end %}
   end
 
   def usearchNext(strsrch : Win32cr::Globalization::UStringSearch*, status : Win32cr::Globalization::UErrorCode*) : Int32
     {% if !flag?(:docs) %}
-    C.usearch_next(strsrch, status)
+    Win32cr::LibCBridge.call C.usearch_next(strsrch, status), "icuin.dll"
     {% end %}
   end
 
   def usearchPrevious(strsrch : Win32cr::Globalization::UStringSearch*, status : Win32cr::Globalization::UErrorCode*) : Int32
     {% if !flag?(:docs) %}
-    C.usearch_previous(strsrch, status)
+    Win32cr::LibCBridge.call C.usearch_previous(strsrch, status), "icuin.dll"
     {% end %}
   end
 
   def usearchReset(strsrch : Win32cr::Globalization::UStringSearch*) : Void
     {% if !flag?(:docs) %}
-    C.usearch_reset(strsrch)
+    Win32cr::LibCBridge.call C.usearch_reset(strsrch), "icuin.dll"
     {% end %}
   end
 
   def uspoofOpen(status : Win32cr::Globalization::UErrorCode*) : Win32cr::Globalization::USpoofChecker*
     {% if !flag?(:docs) %}
-    C.uspoof_open(status)
+    Win32cr::LibCBridge.call C.uspoof_open(status), "icuin.dll"
     {% end %}
   end
 
   def uspoofOpenFromSerialized(data : Void*, length : Int32, pActualLength : Int32*, pErrorCode : Win32cr::Globalization::UErrorCode*) : Win32cr::Globalization::USpoofChecker*
     {% if !flag?(:docs) %}
-    C.uspoof_openFromSerialized(data, length, pActualLength, pErrorCode)
+    Win32cr::LibCBridge.call C.uspoof_openFromSerialized(data, length, pActualLength, pErrorCode), "icuin.dll"
     {% end %}
   end
 
   def uspoofOpenFromSource(confusables : Win32cr::Foundation::PSTR, confusablesLen : Int32, confusablesWholeScript : Win32cr::Foundation::PSTR, confusablesWholeScriptLen : Int32, errType : Int32*, pe : Win32cr::Globalization::UParseError*, status : Win32cr::Globalization::UErrorCode*) : Win32cr::Globalization::USpoofChecker*
     {% if !flag?(:docs) %}
-    C.uspoof_openFromSource(confusables, confusablesLen, confusablesWholeScript, confusablesWholeScriptLen, errType, pe, status)
+    Win32cr::LibCBridge.call C.uspoof_openFromSource(confusables, confusablesLen, confusablesWholeScript, confusablesWholeScriptLen, errType, pe, status), "icuin.dll"
     {% end %}
   end
 
   def uspoofClose(sc : Win32cr::Globalization::USpoofChecker*) : Void
     {% if !flag?(:docs) %}
-    C.uspoof_close(sc)
+    Win32cr::LibCBridge.call C.uspoof_close(sc), "icuin.dll"
     {% end %}
   end
 
   def uspoofClone(sc : Win32cr::Globalization::USpoofChecker*, status : Win32cr::Globalization::UErrorCode*) : Win32cr::Globalization::USpoofChecker*
     {% if !flag?(:docs) %}
-    C.uspoof_clone(sc, status)
+    Win32cr::LibCBridge.call C.uspoof_clone(sc, status), "icuin.dll"
     {% end %}
   end
 
   def uspoofSetChecks(sc : Win32cr::Globalization::USpoofChecker*, checks : Int32, status : Win32cr::Globalization::UErrorCode*) : Void
     {% if !flag?(:docs) %}
-    C.uspoof_setChecks(sc, checks, status)
+    Win32cr::LibCBridge.call C.uspoof_setChecks(sc, checks, status), "icuin.dll"
     {% end %}
   end
 
   def uspoofGetChecks(sc : Win32cr::Globalization::USpoofChecker*, status : Win32cr::Globalization::UErrorCode*) : Int32
     {% if !flag?(:docs) %}
-    C.uspoof_getChecks(sc, status)
+    Win32cr::LibCBridge.call C.uspoof_getChecks(sc, status), "icuin.dll"
     {% end %}
   end
 
   def uspoofSetRestrictionLevel(sc : Win32cr::Globalization::USpoofChecker*, restrictionLevel : Win32cr::Globalization::URestrictionLevel) : Void
     {% if !flag?(:docs) %}
-    C.uspoof_setRestrictionLevel(sc, restrictionLevel)
+    Win32cr::LibCBridge.call C.uspoof_setRestrictionLevel(sc, restrictionLevel), "icuin.dll"
     {% end %}
   end
 
   def uspoofGetRestrictionLevel(sc : Win32cr::Globalization::USpoofChecker*) : Win32cr::Globalization::URestrictionLevel
     {% if !flag?(:docs) %}
-    C.uspoof_getRestrictionLevel(sc)
+    Win32cr::LibCBridge.call C.uspoof_getRestrictionLevel(sc), "icuin.dll"
     {% end %}
   end
 
   def uspoofSetAllowedLocales(sc : Win32cr::Globalization::USpoofChecker*, localesList : Win32cr::Foundation::PSTR, status : Win32cr::Globalization::UErrorCode*) : Void
     {% if !flag?(:docs) %}
-    C.uspoof_setAllowedLocales(sc, localesList, status)
+    Win32cr::LibCBridge.call C.uspoof_setAllowedLocales(sc, localesList, status), "icuin.dll"
     {% end %}
   end
 
   def uspoofGetAllowedLocales(sc : Win32cr::Globalization::USpoofChecker*, status : Win32cr::Globalization::UErrorCode*) : Win32cr::Foundation::PSTR
     {% if !flag?(:docs) %}
-    C.uspoof_getAllowedLocales(sc, status)
+    Win32cr::LibCBridge.call C.uspoof_getAllowedLocales(sc, status), "icuin.dll"
     {% end %}
   end
 
   def uspoofSetAllowedChars(sc : Win32cr::Globalization::USpoofChecker*, chars : Win32cr::Globalization::USet*, status : Win32cr::Globalization::UErrorCode*) : Void
     {% if !flag?(:docs) %}
-    C.uspoof_setAllowedChars(sc, chars, status)
+    Win32cr::LibCBridge.call C.uspoof_setAllowedChars(sc, chars, status), "icuin.dll"
     {% end %}
   end
 
   def uspoofGetAllowedChars(sc : Win32cr::Globalization::USpoofChecker*, status : Win32cr::Globalization::UErrorCode*) : Win32cr::Globalization::USet*
     {% if !flag?(:docs) %}
-    C.uspoof_getAllowedChars(sc, status)
+    Win32cr::LibCBridge.call C.uspoof_getAllowedChars(sc, status), "icuin.dll"
     {% end %}
   end
 
   def uspoofCheck(sc : Win32cr::Globalization::USpoofChecker*, id : UInt16*, length : Int32, position : Int32*, status : Win32cr::Globalization::UErrorCode*) : Int32
     {% if !flag?(:docs) %}
-    C.uspoof_check(sc, id, length, position, status)
+    Win32cr::LibCBridge.call C.uspoof_check(sc, id, length, position, status), "icuin.dll"
     {% end %}
   end
 
   def uspoofCheckUTF8(sc : Win32cr::Globalization::USpoofChecker*, id : Win32cr::Foundation::PSTR, length : Int32, position : Int32*, status : Win32cr::Globalization::UErrorCode*) : Int32
     {% if !flag?(:docs) %}
-    C.uspoof_checkUTF8(sc, id, length, position, status)
+    Win32cr::LibCBridge.call C.uspoof_checkUTF8(sc, id, length, position, status), "icuin.dll"
     {% end %}
   end
 
   def uspoofCheck2(sc : Win32cr::Globalization::USpoofChecker*, id : UInt16*, length : Int32, checkResult : Win32cr::Globalization::USpoofCheckResult*, status : Win32cr::Globalization::UErrorCode*) : Int32
     {% if !flag?(:docs) %}
-    C.uspoof_check2(sc, id, length, checkResult, status)
+    Win32cr::LibCBridge.call C.uspoof_check2(sc, id, length, checkResult, status), "icuin.dll"
     {% end %}
   end
 
   def uspoofCheck2UTF8(sc : Win32cr::Globalization::USpoofChecker*, id : Win32cr::Foundation::PSTR, length : Int32, checkResult : Win32cr::Globalization::USpoofCheckResult*, status : Win32cr::Globalization::UErrorCode*) : Int32
     {% if !flag?(:docs) %}
-    C.uspoof_check2UTF8(sc, id, length, checkResult, status)
+    Win32cr::LibCBridge.call C.uspoof_check2UTF8(sc, id, length, checkResult, status), "icuin.dll"
     {% end %}
   end
 
   def uspoofOpenCheckResult(status : Win32cr::Globalization::UErrorCode*) : Win32cr::Globalization::USpoofCheckResult*
     {% if !flag?(:docs) %}
-    C.uspoof_openCheckResult(status)
+    Win32cr::LibCBridge.call C.uspoof_openCheckResult(status), "icuin.dll"
     {% end %}
   end
 
   def uspoofCloseCheckResult(checkResult : Win32cr::Globalization::USpoofCheckResult*) : Void
     {% if !flag?(:docs) %}
-    C.uspoof_closeCheckResult(checkResult)
+    Win32cr::LibCBridge.call C.uspoof_closeCheckResult(checkResult), "icuin.dll"
     {% end %}
   end
 
   def uspoofGetCheckResultChecks(checkResult : Win32cr::Globalization::USpoofCheckResult*, status : Win32cr::Globalization::UErrorCode*) : Int32
     {% if !flag?(:docs) %}
-    C.uspoof_getCheckResultChecks(checkResult, status)
+    Win32cr::LibCBridge.call C.uspoof_getCheckResultChecks(checkResult, status), "icuin.dll"
     {% end %}
   end
 
   def uspoofGetCheckResultRestrictionLevel(checkResult : Win32cr::Globalization::USpoofCheckResult*, status : Win32cr::Globalization::UErrorCode*) : Win32cr::Globalization::URestrictionLevel
     {% if !flag?(:docs) %}
-    C.uspoof_getCheckResultRestrictionLevel(checkResult, status)
+    Win32cr::LibCBridge.call C.uspoof_getCheckResultRestrictionLevel(checkResult, status), "icuin.dll"
     {% end %}
   end
 
   def uspoofGetCheckResultNumerics(checkResult : Win32cr::Globalization::USpoofCheckResult*, status : Win32cr::Globalization::UErrorCode*) : Win32cr::Globalization::USet*
     {% if !flag?(:docs) %}
-    C.uspoof_getCheckResultNumerics(checkResult, status)
+    Win32cr::LibCBridge.call C.uspoof_getCheckResultNumerics(checkResult, status), "icuin.dll"
     {% end %}
   end
 
   def uspoofAreConfusable(sc : Win32cr::Globalization::USpoofChecker*, id1 : UInt16*, length1 : Int32, id2 : UInt16*, length2 : Int32, status : Win32cr::Globalization::UErrorCode*) : Int32
     {% if !flag?(:docs) %}
-    C.uspoof_areConfusable(sc, id1, length1, id2, length2, status)
+    Win32cr::LibCBridge.call C.uspoof_areConfusable(sc, id1, length1, id2, length2, status), "icuin.dll"
     {% end %}
   end
 
   def uspoofAreConfusableUTF8(sc : Win32cr::Globalization::USpoofChecker*, id1 : Win32cr::Foundation::PSTR, length1 : Int32, id2 : Win32cr::Foundation::PSTR, length2 : Int32, status : Win32cr::Globalization::UErrorCode*) : Int32
     {% if !flag?(:docs) %}
-    C.uspoof_areConfusableUTF8(sc, id1, length1, id2, length2, status)
+    Win32cr::LibCBridge.call C.uspoof_areConfusableUTF8(sc, id1, length1, id2, length2, status), "icuin.dll"
     {% end %}
   end
 
   def uspoofGetSkeleton(sc : Win32cr::Globalization::USpoofChecker*, type__ : UInt32, id : UInt16*, length : Int32, dest : UInt16*, destCapacity : Int32, status : Win32cr::Globalization::UErrorCode*) : Int32
     {% if !flag?(:docs) %}
-    C.uspoof_getSkeleton(sc, type__, id, length, dest, destCapacity, status)
+    Win32cr::LibCBridge.call C.uspoof_getSkeleton(sc, type__, id, length, dest, destCapacity, status), "icuin.dll"
     {% end %}
   end
 
   def uspoofGetSkeletonUTF8(sc : Win32cr::Globalization::USpoofChecker*, type__ : UInt32, id : Win32cr::Foundation::PSTR, length : Int32, dest : Win32cr::Foundation::PSTR, destCapacity : Int32, status : Win32cr::Globalization::UErrorCode*) : Int32
     {% if !flag?(:docs) %}
-    C.uspoof_getSkeletonUTF8(sc, type__, id, length, dest, destCapacity, status)
+    Win32cr::LibCBridge.call C.uspoof_getSkeletonUTF8(sc, type__, id, length, dest, destCapacity, status), "icuin.dll"
     {% end %}
   end
 
   def uspoofGetInclusionSet(status : Win32cr::Globalization::UErrorCode*) : Win32cr::Globalization::USet*
     {% if !flag?(:docs) %}
-    C.uspoof_getInclusionSet(status)
+    Win32cr::LibCBridge.call C.uspoof_getInclusionSet(status), "icuin.dll"
     {% end %}
   end
 
   def uspoofGetRecommendedSet(status : Win32cr::Globalization::UErrorCode*) : Win32cr::Globalization::USet*
     {% if !flag?(:docs) %}
-    C.uspoof_getRecommendedSet(status)
+    Win32cr::LibCBridge.call C.uspoof_getRecommendedSet(status), "icuin.dll"
     {% end %}
   end
 
   def uspoofSerialize(sc : Win32cr::Globalization::USpoofChecker*, data : Void*, capacity : Int32, status : Win32cr::Globalization::UErrorCode*) : Int32
     {% if !flag?(:docs) %}
-    C.uspoof_serialize(sc, data, capacity, status)
+    Win32cr::LibCBridge.call C.uspoof_serialize(sc, data, capacity, status), "icuin.dll"
     {% end %}
   end
 
   def utmscaleGetTimeScaleValue(timeScale : Win32cr::Globalization::UDateTimeScale, value : Win32cr::Globalization::UTimeScaleValue, status : Win32cr::Globalization::UErrorCode*) : Int64
     {% if !flag?(:docs) %}
-    C.utmscale_getTimeScaleValue(timeScale, value, status)
+    Win32cr::LibCBridge.call C.utmscale_getTimeScaleValue(timeScale, value, status), "icuin.dll"
     {% end %}
   end
 
   def utmscaleFromInt64(otherTime : Int64, timeScale : Win32cr::Globalization::UDateTimeScale, status : Win32cr::Globalization::UErrorCode*) : Int64
     {% if !flag?(:docs) %}
-    C.utmscale_fromInt64(otherTime, timeScale, status)
+    Win32cr::LibCBridge.call C.utmscale_fromInt64(otherTime, timeScale, status), "icuin.dll"
     {% end %}
   end
 
   def utmscaleToInt64(universalTime : Int64, timeScale : Win32cr::Globalization::UDateTimeScale, status : Win32cr::Globalization::UErrorCode*) : Int64
     {% if !flag?(:docs) %}
-    C.utmscale_toInt64(universalTime, timeScale, status)
+    Win32cr::LibCBridge.call C.utmscale_toInt64(universalTime, timeScale, status), "icuin.dll"
     {% end %}
   end
 
   def utransOpenU(id : UInt16*, idLength : Int32, dir : Win32cr::Globalization::UTransDirection, rules : UInt16*, rulesLength : Int32, parseError : Win32cr::Globalization::UParseError*, pErrorCode : Win32cr::Globalization::UErrorCode*) : Void**
     {% if !flag?(:docs) %}
-    C.utrans_openU(id, idLength, dir, rules, rulesLength, parseError, pErrorCode)
+    Win32cr::LibCBridge.call C.utrans_openU(id, idLength, dir, rules, rulesLength, parseError, pErrorCode), "icuin.dll"
     {% end %}
   end
 
   def utransOpenInverse(trans : Void**, status : Win32cr::Globalization::UErrorCode*) : Void**
     {% if !flag?(:docs) %}
-    C.utrans_openInverse(trans, status)
+    Win32cr::LibCBridge.call C.utrans_openInverse(trans, status), "icuin.dll"
     {% end %}
   end
 
   def utransClone(trans : Void**, status : Win32cr::Globalization::UErrorCode*) : Void**
     {% if !flag?(:docs) %}
-    C.utrans_clone(trans, status)
+    Win32cr::LibCBridge.call C.utrans_clone(trans, status), "icuin.dll"
     {% end %}
   end
 
   def utransClose(trans : Void**) : Void
     {% if !flag?(:docs) %}
-    C.utrans_close(trans)
+    Win32cr::LibCBridge.call C.utrans_close(trans), "icuin.dll"
     {% end %}
   end
 
   def utransGetUnicodeID(trans : Void**, resultLength : Int32*) : UInt16*
     {% if !flag?(:docs) %}
-    C.utrans_getUnicodeID(trans, resultLength)
+    Win32cr::LibCBridge.call C.utrans_getUnicodeID(trans, resultLength), "icuin.dll"
     {% end %}
   end
 
   def utransRegister(adoptedTrans : Void**, status : Win32cr::Globalization::UErrorCode*) : Void
     {% if !flag?(:docs) %}
-    C.utrans_register(adoptedTrans, status)
+    Win32cr::LibCBridge.call C.utrans_register(adoptedTrans, status), "icuin.dll"
     {% end %}
   end
 
   def utransUnregisterID(id : UInt16*, idLength : Int32) : Void
     {% if !flag?(:docs) %}
-    C.utrans_unregisterID(id, idLength)
+    Win32cr::LibCBridge.call C.utrans_unregisterID(id, idLength), "icuin.dll"
     {% end %}
   end
 
   def utransSetFilter(trans : Void**, filterPattern : UInt16*, filterPatternLen : Int32, status : Win32cr::Globalization::UErrorCode*) : Void
     {% if !flag?(:docs) %}
-    C.utrans_setFilter(trans, filterPattern, filterPatternLen, status)
+    Win32cr::LibCBridge.call C.utrans_setFilter(trans, filterPattern, filterPatternLen, status), "icuin.dll"
     {% end %}
   end
 
   def utransCountAvailableIDs : Int32
     {% if !flag?(:docs) %}
-    C.utrans_countAvailableIDs
+    Win32cr::LibCBridge.call C.utrans_countAvailableIDs, "icuin.dll"
     {% end %}
   end
 
   def utransOpenIDs(pErrorCode : Win32cr::Globalization::UErrorCode*) : Win32cr::Globalization::UEnumeration*
     {% if !flag?(:docs) %}
-    C.utrans_openIDs(pErrorCode)
+    Win32cr::LibCBridge.call C.utrans_openIDs(pErrorCode), "icuin.dll"
     {% end %}
   end
 
   def utransTrans(trans : Void**, rep : Void**, repFunc : Win32cr::Globalization::UReplaceableCallbacks*, start : Int32, limit : Int32*, status : Win32cr::Globalization::UErrorCode*) : Void
     {% if !flag?(:docs) %}
-    C.utrans_trans(trans, rep, repFunc, start, limit, status)
+    Win32cr::LibCBridge.call C.utrans_trans(trans, rep, repFunc, start, limit, status), "icuin.dll"
     {% end %}
   end
 
   def utransTransIncremental(trans : Void**, rep : Void**, repFunc : Win32cr::Globalization::UReplaceableCallbacks*, pos : Win32cr::Globalization::UTransPosition*, status : Win32cr::Globalization::UErrorCode*) : Void
     {% if !flag?(:docs) %}
-    C.utrans_transIncremental(trans, rep, repFunc, pos, status)
+    Win32cr::LibCBridge.call C.utrans_transIncremental(trans, rep, repFunc, pos, status), "icuin.dll"
     {% end %}
   end
 
   def utransTransUChars(trans : Void**, text : UInt16*, textLength : Int32*, textCapacity : Int32, start : Int32, limit : Int32*, status : Win32cr::Globalization::UErrorCode*) : Void
     {% if !flag?(:docs) %}
-    C.utrans_transUChars(trans, text, textLength, textCapacity, start, limit, status)
+    Win32cr::LibCBridge.call C.utrans_transUChars(trans, text, textLength, textCapacity, start, limit, status), "icuin.dll"
     {% end %}
   end
 
   def utransTransIncrementalUChars(trans : Void**, text : UInt16*, textLength : Int32*, textCapacity : Int32, pos : Win32cr::Globalization::UTransPosition*, status : Win32cr::Globalization::UErrorCode*) : Void
     {% if !flag?(:docs) %}
-    C.utrans_transIncrementalUChars(trans, text, textLength, textCapacity, pos, status)
+    Win32cr::LibCBridge.call C.utrans_transIncrementalUChars(trans, text, textLength, textCapacity, pos, status), "icuin.dll"
     {% end %}
   end
 
   def utransToRules(trans : Void**, escapeUnprintable : Int8, result : UInt16*, resultLength : Int32, status : Win32cr::Globalization::UErrorCode*) : Int32
     {% if !flag?(:docs) %}
-    C.utrans_toRules(trans, escapeUnprintable, result, resultLength, status)
+    Win32cr::LibCBridge.call C.utrans_toRules(trans, escapeUnprintable, result, resultLength, status), "icuin.dll"
     {% end %}
   end
 
   def utransGetSourceSet(trans : Void**, ignoreFilter : Int8, fillIn : Win32cr::Globalization::USet*, status : Win32cr::Globalization::UErrorCode*) : Win32cr::Globalization::USet*
     {% if !flag?(:docs) %}
-    C.utrans_getSourceSet(trans, ignoreFilter, fillIn, status)
+    Win32cr::LibCBridge.call C.utrans_getSourceSet(trans, ignoreFilter, fillIn, status), "icuin.dll"
     {% end %}
   end
 
   def getDistanceOfClosestLanguageInList(pszLanguage : Win32cr::Foundation::PWSTR, pszLanguagesList : Win32cr::Foundation::PWSTR, wchListDelimiter : UInt16, pClosestDistance : Float64*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.GetDistanceOfClosestLanguageInList(pszLanguage, pszLanguagesList, wchListDelimiter, pClosestDistance)
+    Win32cr::LibCBridge.call C.GetDistanceOfClosestLanguageInList(pszLanguage, pszLanguagesList, wchListDelimiter, pClosestDistance), "bcp47mrm.dll"
     {% end %}
   end
 
   def isWellFormedTag(pszTag : Win32cr::Foundation::PWSTR) : UInt8
     {% if !flag?(:docs) %}
-    C.IsWellFormedTag(pszTag)
+    Win32cr::LibCBridge.call C.IsWellFormedTag(pszTag), "bcp47mrm.dll"
     {% end %}
   end
 
+  # Loaded from `kernel32.dll` at runtime: there is no import library for it.
   def getCalendarSupportedDateRange(calendar : UInt32, lpCalMinDateTime : Win32cr::Globalization::CALDATETIME*, lpCalMaxDateTime : Win32cr::Globalization::CALDATETIME*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetCalendarSupportedDateRange(calendar, lpCalMinDateTime, lpCalMaxDateTime)
+    Win32cr::LibCBridge.call C.GetCalendarSupportedDateRange(calendar, lpCalMinDateTime, lpCalMaxDateTime), "kernel32.dll", link: false
     {% end %}
   end
 
+  # Loaded from `kernel32.dll` at runtime: there is no import library for it.
   def getCalendarDateFormatEx(lpszLocale : Win32cr::Foundation::PWSTR, dwFlags : UInt32, lpCalDateTime : Win32cr::Globalization::CALDATETIME*, lpFormat : Win32cr::Foundation::PWSTR, lpDateStr : Win32cr::Foundation::PWSTR, cchDate : Int32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetCalendarDateFormatEx(lpszLocale, dwFlags, lpCalDateTime, lpFormat, lpDateStr, cchDate)
+    Win32cr::LibCBridge.call C.GetCalendarDateFormatEx(lpszLocale, dwFlags, lpCalDateTime, lpFormat, lpDateStr, cchDate), "kernel32.dll", link: false
     {% end %}
   end
 
+  # Loaded from `kernel32.dll` at runtime: there is no import library for it.
   def convertSystemTimeToCalDateTime(lpSysTime : Win32cr::Foundation::SYSTEMTIME*, calId : UInt32, lpCalDateTime : Win32cr::Globalization::CALDATETIME*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.ConvertSystemTimeToCalDateTime(lpSysTime, calId, lpCalDateTime)
+    Win32cr::LibCBridge.call C.ConvertSystemTimeToCalDateTime(lpSysTime, calId, lpCalDateTime), "kernel32.dll", link: false
     {% end %}
   end
 
+  # Loaded from `kernel32.dll` at runtime: there is no import library for it.
   def updateCalendarDayOfWeek(lpCalDateTime : Win32cr::Globalization::CALDATETIME*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.UpdateCalendarDayOfWeek(lpCalDateTime)
+    Win32cr::LibCBridge.call C.UpdateCalendarDayOfWeek(lpCalDateTime), "kernel32.dll", link: false
     {% end %}
   end
 
+  # Loaded from `kernel32.dll` at runtime: there is no import library for it.
   def adjustCalendarDate(lpCalDateTime : Win32cr::Globalization::CALDATETIME*, calUnit : Win32cr::Globalization::CALDATETIME_DATEUNIT, amount : Int32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.AdjustCalendarDate(lpCalDateTime, calUnit, amount)
+    Win32cr::LibCBridge.call C.AdjustCalendarDate(lpCalDateTime, calUnit, amount), "kernel32.dll", link: false
     {% end %}
   end
 
+  # Loaded from `kernel32.dll` at runtime: there is no import library for it.
   def convertCalDateTimeToSystemTime(lpCalDateTime : Win32cr::Globalization::CALDATETIME*, lpSysTime : Win32cr::Foundation::SYSTEMTIME*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.ConvertCalDateTimeToSystemTime(lpCalDateTime, lpSysTime)
+    Win32cr::LibCBridge.call C.ConvertCalDateTimeToSystemTime(lpCalDateTime, lpSysTime), "kernel32.dll", link: false
     {% end %}
   end
 
+  # Loaded from `kernel32.dll` at runtime: there is no import library for it.
   def isCalendarLeapYear(calId : UInt32, year : UInt32, era : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.IsCalendarLeapYear(calId, year, era)
+    Win32cr::LibCBridge.call C.IsCalendarLeapYear(calId, year, era), "kernel32.dll", link: false
     {% end %}
   end
 
   def findStringOrdinal(dwFindStringOrdinalFlags : UInt32, lpStringSource : Win32cr::Foundation::PWSTR, cchSource : Int32, lpStringValue : Win32cr::Foundation::PWSTR, cchValue : Int32, bIgnoreCase : Win32cr::Foundation::BOOL) : Int32
     {% if !flag?(:docs) %}
-    C.FindStringOrdinal(dwFindStringOrdinalFlags, lpStringSource, cchSource, lpStringValue, cchValue, bIgnoreCase)
+    Win32cr::LibCBridge.call C.FindStringOrdinal(dwFindStringOrdinalFlags, lpStringSource, cchSource, lpStringValue, cchValue, bIgnoreCase), "kernel32.dll"
     {% end %}
   end
 
   def lstrcmpA(lpString1 : Win32cr::Foundation::PSTR, lpString2 : Win32cr::Foundation::PSTR) : Int32
     {% if !flag?(:docs) %}
-    C.lstrcmpA(lpString1, lpString2)
+    Win32cr::LibCBridge.call C.lstrcmpA(lpString1, lpString2), "kernel32.dll"
     {% end %}
   end
 
   def lstrcmpW(lpString1 : Win32cr::Foundation::PWSTR, lpString2 : Win32cr::Foundation::PWSTR) : Int32
     {% if !flag?(:docs) %}
-    C.lstrcmpW(lpString1, lpString2)
+    Win32cr::LibCBridge.call C.lstrcmpW(lpString1, lpString2), "kernel32.dll"
     {% end %}
   end
 
   def lstrcmpiA(lpString1 : Win32cr::Foundation::PSTR, lpString2 : Win32cr::Foundation::PSTR) : Int32
     {% if !flag?(:docs) %}
-    C.lstrcmpiA(lpString1, lpString2)
+    Win32cr::LibCBridge.call C.lstrcmpiA(lpString1, lpString2), "kernel32.dll"
     {% end %}
   end
 
   def lstrcmpiW(lpString1 : Win32cr::Foundation::PWSTR, lpString2 : Win32cr::Foundation::PWSTR) : Int32
     {% if !flag?(:docs) %}
-    C.lstrcmpiW(lpString1, lpString2)
+    Win32cr::LibCBridge.call C.lstrcmpiW(lpString1, lpString2), "kernel32.dll"
     {% end %}
   end
 
   def lstrcpynA(lpString1 : Win32cr::Foundation::PSTR, lpString2 : Win32cr::Foundation::PSTR, iMaxLength : Int32) : Win32cr::Foundation::PSTR
     {% if !flag?(:docs) %}
-    C.lstrcpynA(lpString1, lpString2, iMaxLength)
+    Win32cr::LibCBridge.call C.lstrcpynA(lpString1, lpString2, iMaxLength), "kernel32.dll"
     {% end %}
   end
 
   def lstrcpynW(lpString1 : Win32cr::Foundation::PWSTR, lpString2 : Win32cr::Foundation::PWSTR, iMaxLength : Int32) : Win32cr::Foundation::PWSTR
     {% if !flag?(:docs) %}
-    C.lstrcpynW(lpString1, lpString2, iMaxLength)
+    Win32cr::LibCBridge.call C.lstrcpynW(lpString1, lpString2, iMaxLength), "kernel32.dll"
     {% end %}
   end
 
   def lstrcpyA(lpString1 : Win32cr::Foundation::PSTR, lpString2 : Win32cr::Foundation::PSTR) : Win32cr::Foundation::PSTR
     {% if !flag?(:docs) %}
-    C.lstrcpyA(lpString1, lpString2)
+    Win32cr::LibCBridge.call C.lstrcpyA(lpString1, lpString2), "kernel32.dll"
     {% end %}
   end
 
   def lstrcpyW(lpString1 : Win32cr::Foundation::PWSTR, lpString2 : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::PWSTR
     {% if !flag?(:docs) %}
-    C.lstrcpyW(lpString1, lpString2)
+    Win32cr::LibCBridge.call C.lstrcpyW(lpString1, lpString2), "kernel32.dll"
     {% end %}
   end
 
   def lstrcatA(lpString1 : Win32cr::Foundation::PSTR, lpString2 : Win32cr::Foundation::PSTR) : Win32cr::Foundation::PSTR
     {% if !flag?(:docs) %}
-    C.lstrcatA(lpString1, lpString2)
+    Win32cr::LibCBridge.call C.lstrcatA(lpString1, lpString2), "kernel32.dll"
     {% end %}
   end
 
   def lstrcatW(lpString1 : Win32cr::Foundation::PWSTR, lpString2 : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::PWSTR
     {% if !flag?(:docs) %}
-    C.lstrcatW(lpString1, lpString2)
+    Win32cr::LibCBridge.call C.lstrcatW(lpString1, lpString2), "kernel32.dll"
     {% end %}
   end
 
   def lstrlenA(lpString : Win32cr::Foundation::PSTR) : Int32
     {% if !flag?(:docs) %}
-    C.lstrlenA(lpString)
+    Win32cr::LibCBridge.call C.lstrlenA(lpString), "kernel32.dll"
     {% end %}
   end
 
   def lstrlenW(lpString : Win32cr::Foundation::PWSTR) : Int32
     {% if !flag?(:docs) %}
-    C.lstrlenW(lpString)
+    Win32cr::LibCBridge.call C.lstrlenW(lpString), "kernel32.dll"
     {% end %}
   end
 
   def isTextUnicode(lpv : Void*, iSize : Int32, lpiResult : Win32cr::Globalization::IS_TEXT_UNICODE_RESULT*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.IsTextUnicode(lpv, iSize, lpiResult)
+    Win32cr::LibCBridge.call C.IsTextUnicode(lpv, iSize, lpiResult), "advapi32.dll"
     {% end %}
   end
 
@@ -13636,11 +13645,9 @@ module Win32cr::Globalization
     # :nodoc:
     fun GetUILanguageInfo(dwFlags : UInt32, pwmszLanguage : Win32cr::Foundation::PWSTR, pwszFallbackLanguages : Win32cr::Foundation::PWSTR, pcchFallbackLanguages : UInt32*, pAttributes : UInt32*) : Win32cr::Foundation::BOOL
 
-    # :nodoc:
-    fun SetThreadPreferredUILanguages2(flags : UInt32, languages : Win32cr::Foundation::PWSTR, numLanguagesSet : UInt32*, snapshot : Win32cr::Globalization::HSAVEDUILANGUAGES*) : Win32cr::Foundation::BOOL
+    # SetThreadPreferredUILanguages2 is loaded from api-ms-win-core-localization-l1-2-4.dll at runtime; there is no import library for it.
 
-    # :nodoc:
-    fun RestoreThreadPreferredUILanguages(snapshot : Win32cr::Globalization::HSAVEDUILANGUAGES) : Void
+    # RestoreThreadPreferredUILanguages is loaded from api-ms-win-core-localization-l1-2-4.dll at runtime; there is no import library for it.
 
     # :nodoc:
     fun NotifyUILanguageChange(dwFlags : UInt32, pcwstrNewLanguage : Win32cr::Foundation::PWSTR, pcwstrPreviousLanguage : Win32cr::Foundation::PWSTR, dwReserved : UInt32, pdwStatusRtrn : UInt32*) : Win32cr::Foundation::BOOL
@@ -17056,26 +17063,19 @@ module Win32cr::Globalization
     # :nodoc:
     fun IsWellFormedTag(pszTag : Win32cr::Foundation::PWSTR) : UInt8
 
-    # :nodoc:
-    fun GetCalendarSupportedDateRange(calendar : UInt32, lpCalMinDateTime : Win32cr::Globalization::CALDATETIME*, lpCalMaxDateTime : Win32cr::Globalization::CALDATETIME*) : Win32cr::Foundation::BOOL
+    # GetCalendarSupportedDateRange is loaded from kernel32.dll at runtime; there is no import library for it.
 
-    # :nodoc:
-    fun GetCalendarDateFormatEx(lpszLocale : Win32cr::Foundation::PWSTR, dwFlags : UInt32, lpCalDateTime : Win32cr::Globalization::CALDATETIME*, lpFormat : Win32cr::Foundation::PWSTR, lpDateStr : Win32cr::Foundation::PWSTR, cchDate : Int32) : Win32cr::Foundation::BOOL
+    # GetCalendarDateFormatEx is loaded from kernel32.dll at runtime; there is no import library for it.
 
-    # :nodoc:
-    fun ConvertSystemTimeToCalDateTime(lpSysTime : Win32cr::Foundation::SYSTEMTIME*, calId : UInt32, lpCalDateTime : Win32cr::Globalization::CALDATETIME*) : Win32cr::Foundation::BOOL
+    # ConvertSystemTimeToCalDateTime is loaded from kernel32.dll at runtime; there is no import library for it.
 
-    # :nodoc:
-    fun UpdateCalendarDayOfWeek(lpCalDateTime : Win32cr::Globalization::CALDATETIME*) : Win32cr::Foundation::BOOL
+    # UpdateCalendarDayOfWeek is loaded from kernel32.dll at runtime; there is no import library for it.
 
-    # :nodoc:
-    fun AdjustCalendarDate(lpCalDateTime : Win32cr::Globalization::CALDATETIME*, calUnit : Win32cr::Globalization::CALDATETIME_DATEUNIT, amount : Int32) : Win32cr::Foundation::BOOL
+    # AdjustCalendarDate is loaded from kernel32.dll at runtime; there is no import library for it.
 
-    # :nodoc:
-    fun ConvertCalDateTimeToSystemTime(lpCalDateTime : Win32cr::Globalization::CALDATETIME*, lpSysTime : Win32cr::Foundation::SYSTEMTIME*) : Win32cr::Foundation::BOOL
+    # ConvertCalDateTimeToSystemTime is loaded from kernel32.dll at runtime; there is no import library for it.
 
-    # :nodoc:
-    fun IsCalendarLeapYear(calId : UInt32, year : UInt32, era : UInt32) : Win32cr::Foundation::BOOL
+    # IsCalendarLeapYear is loaded from kernel32.dll at runtime; there is no import library for it.
 
     # :nodoc:
     fun FindStringOrdinal(dwFindStringOrdinalFlags : UInt32, lpStringSource : Win32cr::Foundation::PWSTR, cchSource : Int32, lpStringValue : Win32cr::Foundation::PWSTR, cchValue : Int32, bIgnoreCase : Win32cr::Foundation::BOOL) : Int32

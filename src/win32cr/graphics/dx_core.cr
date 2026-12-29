@@ -520,7 +520,7 @@ module Win32cr::Graphics::DXCore
 
   def dXCoreCreateAdapterFactory(riid : LibC::GUID*, ppvFactory : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.DXCoreCreateAdapterFactory(riid, ppvFactory)
+    Win32cr::LibCBridge.call C.DXCoreCreateAdapterFactory(riid, ppvFactory), "dxcore.dll"
     {% end %}
   end
 

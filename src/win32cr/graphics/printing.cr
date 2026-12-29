@@ -13,6 +13,7 @@ require "./../system/registry.cr"
 require "./imaging.cr"
 require "./../storage/xps.cr"
 require "./dxgi.cr"
+require "./../libc_bridge.cr"
 
 module Win32cr::Graphics::Printing
   extend self
@@ -9612,1310 +9613,1313 @@ module Win32cr::Graphics::Printing
 
   def commonPropertySheetUIA(hWndOwner : Win32cr::Foundation::HWND, pfnPropSheetUI : Win32cr::Graphics::Printing::PFNPROPSHEETUI, lParam : Win32cr::Foundation::LPARAM, pResult : UInt32*) : Int32
     {% if !flag?(:docs) %}
-    C.CommonPropertySheetUIA(hWndOwner, pfnPropSheetUI, lParam, pResult)
+    Win32cr::LibCBridge.call C.CommonPropertySheetUIA(hWndOwner, pfnPropSheetUI, lParam, pResult), "compstui.dll"
     {% end %}
   end
 
   def commonPropertySheetUIW(hWndOwner : Win32cr::Foundation::HWND, pfnPropSheetUI : Win32cr::Graphics::Printing::PFNPROPSHEETUI, lParam : Win32cr::Foundation::LPARAM, pResult : UInt32*) : Int32
     {% if !flag?(:docs) %}
-    C.CommonPropertySheetUIW(hWndOwner, pfnPropSheetUI, lParam, pResult)
+    Win32cr::LibCBridge.call C.CommonPropertySheetUIW(hWndOwner, pfnPropSheetUI, lParam, pResult), "compstui.dll"
     {% end %}
   end
 
   def getCPSUIUserData(hDlg : Win32cr::Foundation::HWND) : LibC::UIntPtrT
     {% if !flag?(:docs) %}
-    C.GetCPSUIUserData(hDlg)
+    Win32cr::LibCBridge.call C.GetCPSUIUserData(hDlg), "compstui.dll"
     {% end %}
   end
 
   def setCPSUIUserData(hDlg : Win32cr::Foundation::HWND, cpsui_user_data : LibC::UIntPtrT) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetCPSUIUserData(hDlg, cpsui_user_data)
+    Win32cr::LibCBridge.call C.SetCPSUIUserData(hDlg, cpsui_user_data), "compstui.dll"
     {% end %}
   end
 
   def enumPrintersA(flags : UInt32, name : Win32cr::Foundation::PSTR, level : UInt32, pPrinterEnum : UInt8*, cbBuf : UInt32, pcbNeeded : UInt32*, pcReturned : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.EnumPrintersA(flags, name, level, pPrinterEnum, cbBuf, pcbNeeded, pcReturned)
+    Win32cr::LibCBridge.call C.EnumPrintersA(flags, name, level, pPrinterEnum, cbBuf, pcbNeeded, pcReturned), "winspool.drv"
     {% end %}
   end
 
   def enumPrintersW(flags : UInt32, name : Win32cr::Foundation::PWSTR, level : UInt32, pPrinterEnum : UInt8*, cbBuf : UInt32, pcbNeeded : UInt32*, pcReturned : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.EnumPrintersW(flags, name, level, pPrinterEnum, cbBuf, pcbNeeded, pcReturned)
+    Win32cr::LibCBridge.call C.EnumPrintersW(flags, name, level, pPrinterEnum, cbBuf, pcbNeeded, pcReturned), "winspool.drv"
     {% end %}
   end
 
   def getSpoolFileHandle(hPrinter : Win32cr::Graphics::Printing::PRINTER_HANDLE) : Win32cr::Foundation::HANDLE
     {% if !flag?(:docs) %}
-    C.GetSpoolFileHandle(hPrinter)
+    Win32cr::LibCBridge.call C.GetSpoolFileHandle(hPrinter), "winspool.drv"
     {% end %}
   end
 
   def commitSpoolData(hPrinter : Win32cr::Graphics::Printing::PRINTER_HANDLE, hSpoolFile : Win32cr::Foundation::HANDLE, cbCommit : UInt32) : Win32cr::Foundation::HANDLE
     {% if !flag?(:docs) %}
-    C.CommitSpoolData(hPrinter, hSpoolFile, cbCommit)
+    Win32cr::LibCBridge.call C.CommitSpoolData(hPrinter, hSpoolFile, cbCommit), "winspool.drv"
     {% end %}
   end
 
   def closeSpoolFileHandle(hPrinter : Win32cr::Graphics::Printing::PRINTER_HANDLE, hSpoolFile : Win32cr::Foundation::HANDLE) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.CloseSpoolFileHandle(hPrinter, hSpoolFile)
+    Win32cr::LibCBridge.call C.CloseSpoolFileHandle(hPrinter, hSpoolFile), "winspool.drv"
     {% end %}
   end
 
   def openPrinterA(pPrinterName : Win32cr::Foundation::PSTR, phPrinter : Win32cr::Graphics::Printing::PRINTER_HANDLE*, pDefault : Win32cr::Graphics::Printing::PRINTER_DEFAULTSA*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.OpenPrinterA(pPrinterName, phPrinter, pDefault)
+    Win32cr::LibCBridge.call C.OpenPrinterA(pPrinterName, phPrinter, pDefault), "winspool.drv"
     {% end %}
   end
 
   def openPrinterW(pPrinterName : Win32cr::Foundation::PWSTR, phPrinter : Win32cr::Graphics::Printing::PRINTER_HANDLE*, pDefault : Win32cr::Graphics::Printing::PRINTER_DEFAULTSW*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.OpenPrinterW(pPrinterName, phPrinter, pDefault)
+    Win32cr::LibCBridge.call C.OpenPrinterW(pPrinterName, phPrinter, pDefault), "winspool.drv"
     {% end %}
   end
 
   def resetPrinterA(hPrinter : Win32cr::Graphics::Printing::PRINTER_HANDLE, pDefault : Win32cr::Graphics::Printing::PRINTER_DEFAULTSA*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.ResetPrinterA(hPrinter, pDefault)
+    Win32cr::LibCBridge.call C.ResetPrinterA(hPrinter, pDefault), "winspool.drv"
     {% end %}
   end
 
   def resetPrinterW(hPrinter : Win32cr::Graphics::Printing::PRINTER_HANDLE, pDefault : Win32cr::Graphics::Printing::PRINTER_DEFAULTSW*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.ResetPrinterW(hPrinter, pDefault)
+    Win32cr::LibCBridge.call C.ResetPrinterW(hPrinter, pDefault), "winspool.drv"
     {% end %}
   end
 
   def setJobA(hPrinter : Win32cr::Graphics::Printing::PRINTER_HANDLE, job_id : UInt32, level : UInt32, pJob : UInt8*, command : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetJobA(hPrinter, job_id, level, pJob, command)
+    Win32cr::LibCBridge.call C.SetJobA(hPrinter, job_id, level, pJob, command), "winspool.drv"
     {% end %}
   end
 
   def setJobW(hPrinter : Win32cr::Graphics::Printing::PRINTER_HANDLE, job_id : UInt32, level : UInt32, pJob : UInt8*, command : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetJobW(hPrinter, job_id, level, pJob, command)
+    Win32cr::LibCBridge.call C.SetJobW(hPrinter, job_id, level, pJob, command), "winspool.drv"
     {% end %}
   end
 
   def getJobA(hPrinter : Win32cr::Graphics::Printing::PRINTER_HANDLE, job_id : UInt32, level : UInt32, pJob : UInt8*, cbBuf : UInt32, pcbNeeded : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetJobA(hPrinter, job_id, level, pJob, cbBuf, pcbNeeded)
+    Win32cr::LibCBridge.call C.GetJobA(hPrinter, job_id, level, pJob, cbBuf, pcbNeeded), "winspool.drv"
     {% end %}
   end
 
   def getJobW(hPrinter : Win32cr::Graphics::Printing::PRINTER_HANDLE, job_id : UInt32, level : UInt32, pJob : UInt8*, cbBuf : UInt32, pcbNeeded : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetJobW(hPrinter, job_id, level, pJob, cbBuf, pcbNeeded)
+    Win32cr::LibCBridge.call C.GetJobW(hPrinter, job_id, level, pJob, cbBuf, pcbNeeded), "winspool.drv"
     {% end %}
   end
 
   def enumJobsA(hPrinter : Win32cr::Graphics::Printing::PRINTER_HANDLE, first_job : UInt32, no_jobs : UInt32, level : UInt32, pJob : UInt8*, cbBuf : UInt32, pcbNeeded : UInt32*, pcReturned : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.EnumJobsA(hPrinter, first_job, no_jobs, level, pJob, cbBuf, pcbNeeded, pcReturned)
+    Win32cr::LibCBridge.call C.EnumJobsA(hPrinter, first_job, no_jobs, level, pJob, cbBuf, pcbNeeded, pcReturned), "winspool.drv"
     {% end %}
   end
 
   def enumJobsW(hPrinter : Win32cr::Graphics::Printing::PRINTER_HANDLE, first_job : UInt32, no_jobs : UInt32, level : UInt32, pJob : UInt8*, cbBuf : UInt32, pcbNeeded : UInt32*, pcReturned : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.EnumJobsW(hPrinter, first_job, no_jobs, level, pJob, cbBuf, pcbNeeded, pcReturned)
+    Win32cr::LibCBridge.call C.EnumJobsW(hPrinter, first_job, no_jobs, level, pJob, cbBuf, pcbNeeded, pcReturned), "winspool.drv"
     {% end %}
   end
 
   def addPrinterA(pName : Win32cr::Foundation::PSTR, level : UInt32, pPrinter : UInt8*) : Win32cr::Graphics::Printing::PRINTER_HANDLE
     {% if !flag?(:docs) %}
-    C.AddPrinterA(pName, level, pPrinter)
+    Win32cr::LibCBridge.call C.AddPrinterA(pName, level, pPrinter), "winspool.drv"
     {% end %}
   end
 
   def addPrinterW(pName : Win32cr::Foundation::PWSTR, level : UInt32, pPrinter : UInt8*) : Win32cr::Graphics::Printing::PRINTER_HANDLE
     {% if !flag?(:docs) %}
-    C.AddPrinterW(pName, level, pPrinter)
+    Win32cr::LibCBridge.call C.AddPrinterW(pName, level, pPrinter), "winspool.drv"
     {% end %}
   end
 
   def deletePrinter(hPrinter : Win32cr::Graphics::Printing::PRINTER_HANDLE) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.DeletePrinter(hPrinter)
+    Win32cr::LibCBridge.call C.DeletePrinter(hPrinter), "winspool.drv"
     {% end %}
   end
 
   def setPrinterA(hPrinter : Win32cr::Graphics::Printing::PRINTER_HANDLE, level : UInt32, pPrinter : UInt8*, command : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetPrinterA(hPrinter, level, pPrinter, command)
+    Win32cr::LibCBridge.call C.SetPrinterA(hPrinter, level, pPrinter, command), "winspool.drv"
     {% end %}
   end
 
   def setPrinterW(hPrinter : Win32cr::Graphics::Printing::PRINTER_HANDLE, level : UInt32, pPrinter : UInt8*, command : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetPrinterW(hPrinter, level, pPrinter, command)
+    Win32cr::LibCBridge.call C.SetPrinterW(hPrinter, level, pPrinter, command), "winspool.drv"
     {% end %}
   end
 
   def getPrinterA(hPrinter : Win32cr::Graphics::Printing::PRINTER_HANDLE, level : UInt32, pPrinter : UInt8*, cbBuf : UInt32, pcbNeeded : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetPrinterA(hPrinter, level, pPrinter, cbBuf, pcbNeeded)
+    Win32cr::LibCBridge.call C.GetPrinterA(hPrinter, level, pPrinter, cbBuf, pcbNeeded), "winspool.drv"
     {% end %}
   end
 
   def getPrinterW(hPrinter : Win32cr::Graphics::Printing::PRINTER_HANDLE, level : UInt32, pPrinter : UInt8*, cbBuf : UInt32, pcbNeeded : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetPrinterW(hPrinter, level, pPrinter, cbBuf, pcbNeeded)
+    Win32cr::LibCBridge.call C.GetPrinterW(hPrinter, level, pPrinter, cbBuf, pcbNeeded), "winspool.drv"
     {% end %}
   end
 
   def addPrinterDriverA(pName : Win32cr::Foundation::PSTR, level : UInt32, pDriverInfo : UInt8*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.AddPrinterDriverA(pName, level, pDriverInfo)
+    Win32cr::LibCBridge.call C.AddPrinterDriverA(pName, level, pDriverInfo), "winspool.drv"
     {% end %}
   end
 
   def addPrinterDriverW(pName : Win32cr::Foundation::PWSTR, level : UInt32, pDriverInfo : UInt8*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.AddPrinterDriverW(pName, level, pDriverInfo)
+    Win32cr::LibCBridge.call C.AddPrinterDriverW(pName, level, pDriverInfo), "winspool.drv"
     {% end %}
   end
 
   def addPrinterDriverExA(pName : Win32cr::Foundation::PSTR, level : UInt32, lpbDriverInfo : UInt8*, dwFileCopyFlags : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.AddPrinterDriverExA(pName, level, lpbDriverInfo, dwFileCopyFlags)
+    Win32cr::LibCBridge.call C.AddPrinterDriverExA(pName, level, lpbDriverInfo, dwFileCopyFlags), "winspool.drv"
     {% end %}
   end
 
   def addPrinterDriverExW(pName : Win32cr::Foundation::PWSTR, level : UInt32, lpbDriverInfo : UInt8*, dwFileCopyFlags : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.AddPrinterDriverExW(pName, level, lpbDriverInfo, dwFileCopyFlags)
+    Win32cr::LibCBridge.call C.AddPrinterDriverExW(pName, level, lpbDriverInfo, dwFileCopyFlags), "winspool.drv"
     {% end %}
   end
 
   def enumPrinterDriversA(pName : Win32cr::Foundation::PSTR, pEnvironment : Win32cr::Foundation::PSTR, level : UInt32, pDriverInfo : UInt8*, cbBuf : UInt32, pcbNeeded : UInt32*, pcReturned : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.EnumPrinterDriversA(pName, pEnvironment, level, pDriverInfo, cbBuf, pcbNeeded, pcReturned)
+    Win32cr::LibCBridge.call C.EnumPrinterDriversA(pName, pEnvironment, level, pDriverInfo, cbBuf, pcbNeeded, pcReturned), "winspool.drv"
     {% end %}
   end
 
   def enumPrinterDriversW(pName : Win32cr::Foundation::PWSTR, pEnvironment : Win32cr::Foundation::PWSTR, level : UInt32, pDriverInfo : UInt8*, cbBuf : UInt32, pcbNeeded : UInt32*, pcReturned : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.EnumPrinterDriversW(pName, pEnvironment, level, pDriverInfo, cbBuf, pcbNeeded, pcReturned)
+    Win32cr::LibCBridge.call C.EnumPrinterDriversW(pName, pEnvironment, level, pDriverInfo, cbBuf, pcbNeeded, pcReturned), "winspool.drv"
     {% end %}
   end
 
   def getPrinterDriverA(hPrinter : Win32cr::Graphics::Printing::PRINTER_HANDLE, pEnvironment : Win32cr::Foundation::PSTR, level : UInt32, pDriverInfo : UInt8*, cbBuf : UInt32, pcbNeeded : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetPrinterDriverA(hPrinter, pEnvironment, level, pDriverInfo, cbBuf, pcbNeeded)
+    Win32cr::LibCBridge.call C.GetPrinterDriverA(hPrinter, pEnvironment, level, pDriverInfo, cbBuf, pcbNeeded), "winspool.drv"
     {% end %}
   end
 
   def getPrinterDriverW(hPrinter : Win32cr::Graphics::Printing::PRINTER_HANDLE, pEnvironment : Win32cr::Foundation::PWSTR, level : UInt32, pDriverInfo : UInt8*, cbBuf : UInt32, pcbNeeded : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetPrinterDriverW(hPrinter, pEnvironment, level, pDriverInfo, cbBuf, pcbNeeded)
+    Win32cr::LibCBridge.call C.GetPrinterDriverW(hPrinter, pEnvironment, level, pDriverInfo, cbBuf, pcbNeeded), "winspool.drv"
     {% end %}
   end
 
   def getPrinterDriverDirectoryA(pName : Win32cr::Foundation::PSTR, pEnvironment : Win32cr::Foundation::PSTR, level : UInt32, pDriverDirectory : UInt8*, cbBuf : UInt32, pcbNeeded : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetPrinterDriverDirectoryA(pName, pEnvironment, level, pDriverDirectory, cbBuf, pcbNeeded)
+    Win32cr::LibCBridge.call C.GetPrinterDriverDirectoryA(pName, pEnvironment, level, pDriverDirectory, cbBuf, pcbNeeded), "winspool.drv"
     {% end %}
   end
 
   def getPrinterDriverDirectoryW(pName : Win32cr::Foundation::PWSTR, pEnvironment : Win32cr::Foundation::PWSTR, level : UInt32, pDriverDirectory : UInt8*, cbBuf : UInt32, pcbNeeded : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetPrinterDriverDirectoryW(pName, pEnvironment, level, pDriverDirectory, cbBuf, pcbNeeded)
+    Win32cr::LibCBridge.call C.GetPrinterDriverDirectoryW(pName, pEnvironment, level, pDriverDirectory, cbBuf, pcbNeeded), "winspool.drv"
     {% end %}
   end
 
   def deletePrinterDriverA(pName : Win32cr::Foundation::PSTR, pEnvironment : Win32cr::Foundation::PSTR, pDriverName : Win32cr::Foundation::PSTR) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.DeletePrinterDriverA(pName, pEnvironment, pDriverName)
+    Win32cr::LibCBridge.call C.DeletePrinterDriverA(pName, pEnvironment, pDriverName), "winspool.drv"
     {% end %}
   end
 
   def deletePrinterDriverW(pName : Win32cr::Foundation::PWSTR, pEnvironment : Win32cr::Foundation::PWSTR, pDriverName : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.DeletePrinterDriverW(pName, pEnvironment, pDriverName)
+    Win32cr::LibCBridge.call C.DeletePrinterDriverW(pName, pEnvironment, pDriverName), "winspool.drv"
     {% end %}
   end
 
   def deletePrinterDriverExA(pName : Win32cr::Foundation::PSTR, pEnvironment : Win32cr::Foundation::PSTR, pDriverName : Win32cr::Foundation::PSTR, dwDeleteFlag : UInt32, dwVersionFlag : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.DeletePrinterDriverExA(pName, pEnvironment, pDriverName, dwDeleteFlag, dwVersionFlag)
+    Win32cr::LibCBridge.call C.DeletePrinterDriverExA(pName, pEnvironment, pDriverName, dwDeleteFlag, dwVersionFlag), "winspool.drv"
     {% end %}
   end
 
   def deletePrinterDriverExW(pName : Win32cr::Foundation::PWSTR, pEnvironment : Win32cr::Foundation::PWSTR, pDriverName : Win32cr::Foundation::PWSTR, dwDeleteFlag : UInt32, dwVersionFlag : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.DeletePrinterDriverExW(pName, pEnvironment, pDriverName, dwDeleteFlag, dwVersionFlag)
+    Win32cr::LibCBridge.call C.DeletePrinterDriverExW(pName, pEnvironment, pDriverName, dwDeleteFlag, dwVersionFlag), "winspool.drv"
     {% end %}
   end
 
   def addPrintProcessorA(pName : Win32cr::Foundation::PSTR, pEnvironment : Win32cr::Foundation::PSTR, pPathName : Win32cr::Foundation::PSTR, pPrintProcessorName : Win32cr::Foundation::PSTR) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.AddPrintProcessorA(pName, pEnvironment, pPathName, pPrintProcessorName)
+    Win32cr::LibCBridge.call C.AddPrintProcessorA(pName, pEnvironment, pPathName, pPrintProcessorName), "winspool.drv"
     {% end %}
   end
 
   def addPrintProcessorW(pName : Win32cr::Foundation::PWSTR, pEnvironment : Win32cr::Foundation::PWSTR, pPathName : Win32cr::Foundation::PWSTR, pPrintProcessorName : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.AddPrintProcessorW(pName, pEnvironment, pPathName, pPrintProcessorName)
+    Win32cr::LibCBridge.call C.AddPrintProcessorW(pName, pEnvironment, pPathName, pPrintProcessorName), "winspool.drv"
     {% end %}
   end
 
   def enumPrintProcessorsA(pName : Win32cr::Foundation::PSTR, pEnvironment : Win32cr::Foundation::PSTR, level : UInt32, pPrintProcessorInfo : UInt8*, cbBuf : UInt32, pcbNeeded : UInt32*, pcReturned : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.EnumPrintProcessorsA(pName, pEnvironment, level, pPrintProcessorInfo, cbBuf, pcbNeeded, pcReturned)
+    Win32cr::LibCBridge.call C.EnumPrintProcessorsA(pName, pEnvironment, level, pPrintProcessorInfo, cbBuf, pcbNeeded, pcReturned), "winspool.drv"
     {% end %}
   end
 
   def enumPrintProcessorsW(pName : Win32cr::Foundation::PWSTR, pEnvironment : Win32cr::Foundation::PWSTR, level : UInt32, pPrintProcessorInfo : UInt8*, cbBuf : UInt32, pcbNeeded : UInt32*, pcReturned : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.EnumPrintProcessorsW(pName, pEnvironment, level, pPrintProcessorInfo, cbBuf, pcbNeeded, pcReturned)
+    Win32cr::LibCBridge.call C.EnumPrintProcessorsW(pName, pEnvironment, level, pPrintProcessorInfo, cbBuf, pcbNeeded, pcReturned), "winspool.drv"
     {% end %}
   end
 
   def getPrintProcessorDirectoryA(pName : Win32cr::Foundation::PSTR, pEnvironment : Win32cr::Foundation::PSTR, level : UInt32, pPrintProcessorInfo : UInt8*, cbBuf : UInt32, pcbNeeded : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetPrintProcessorDirectoryA(pName, pEnvironment, level, pPrintProcessorInfo, cbBuf, pcbNeeded)
+    Win32cr::LibCBridge.call C.GetPrintProcessorDirectoryA(pName, pEnvironment, level, pPrintProcessorInfo, cbBuf, pcbNeeded), "winspool.drv"
     {% end %}
   end
 
   def getPrintProcessorDirectoryW(pName : Win32cr::Foundation::PWSTR, pEnvironment : Win32cr::Foundation::PWSTR, level : UInt32, pPrintProcessorInfo : UInt8*, cbBuf : UInt32, pcbNeeded : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetPrintProcessorDirectoryW(pName, pEnvironment, level, pPrintProcessorInfo, cbBuf, pcbNeeded)
+    Win32cr::LibCBridge.call C.GetPrintProcessorDirectoryW(pName, pEnvironment, level, pPrintProcessorInfo, cbBuf, pcbNeeded), "winspool.drv"
     {% end %}
   end
 
   def enumPrintProcessorDatatypesA(pName : Win32cr::Foundation::PSTR, pPrintProcessorName : Win32cr::Foundation::PSTR, level : UInt32, pDatatypes : UInt8*, cbBuf : UInt32, pcbNeeded : UInt32*, pcReturned : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.EnumPrintProcessorDatatypesA(pName, pPrintProcessorName, level, pDatatypes, cbBuf, pcbNeeded, pcReturned)
+    Win32cr::LibCBridge.call C.EnumPrintProcessorDatatypesA(pName, pPrintProcessorName, level, pDatatypes, cbBuf, pcbNeeded, pcReturned), "winspool.drv"
     {% end %}
   end
 
   def enumPrintProcessorDatatypesW(pName : Win32cr::Foundation::PWSTR, pPrintProcessorName : Win32cr::Foundation::PWSTR, level : UInt32, pDatatypes : UInt8*, cbBuf : UInt32, pcbNeeded : UInt32*, pcReturned : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.EnumPrintProcessorDatatypesW(pName, pPrintProcessorName, level, pDatatypes, cbBuf, pcbNeeded, pcReturned)
+    Win32cr::LibCBridge.call C.EnumPrintProcessorDatatypesW(pName, pPrintProcessorName, level, pDatatypes, cbBuf, pcbNeeded, pcReturned), "winspool.drv"
     {% end %}
   end
 
   def deletePrintProcessorA(pName : Win32cr::Foundation::PSTR, pEnvironment : Win32cr::Foundation::PSTR, pPrintProcessorName : Win32cr::Foundation::PSTR) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.DeletePrintProcessorA(pName, pEnvironment, pPrintProcessorName)
+    Win32cr::LibCBridge.call C.DeletePrintProcessorA(pName, pEnvironment, pPrintProcessorName), "winspool.drv"
     {% end %}
   end
 
   def deletePrintProcessorW(pName : Win32cr::Foundation::PWSTR, pEnvironment : Win32cr::Foundation::PWSTR, pPrintProcessorName : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.DeletePrintProcessorW(pName, pEnvironment, pPrintProcessorName)
+    Win32cr::LibCBridge.call C.DeletePrintProcessorW(pName, pEnvironment, pPrintProcessorName), "winspool.drv"
     {% end %}
   end
 
   def startDocPrinterA(hPrinter : Win32cr::Graphics::Printing::PRINTER_HANDLE, level : UInt32, pDocInfo : Win32cr::Graphics::Printing::DOC_INFO_1A*) : UInt32
     {% if !flag?(:docs) %}
-    C.StartDocPrinterA(hPrinter, level, pDocInfo)
+    Win32cr::LibCBridge.call C.StartDocPrinterA(hPrinter, level, pDocInfo), "winspool.drv"
     {% end %}
   end
 
   def startDocPrinterW(hPrinter : Win32cr::Graphics::Printing::PRINTER_HANDLE, level : UInt32, pDocInfo : Win32cr::Graphics::Printing::DOC_INFO_1W*) : UInt32
     {% if !flag?(:docs) %}
-    C.StartDocPrinterW(hPrinter, level, pDocInfo)
+    Win32cr::LibCBridge.call C.StartDocPrinterW(hPrinter, level, pDocInfo), "winspool.drv"
     {% end %}
   end
 
   def startPagePrinter(hPrinter : Win32cr::Graphics::Printing::PRINTER_HANDLE) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.StartPagePrinter(hPrinter)
+    Win32cr::LibCBridge.call C.StartPagePrinter(hPrinter), "winspool.drv"
     {% end %}
   end
 
   def writePrinter(hPrinter : Win32cr::Graphics::Printing::PRINTER_HANDLE, pBuf : Void*, cbBuf : UInt32, pcWritten : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.WritePrinter(hPrinter, pBuf, cbBuf, pcWritten)
+    Win32cr::LibCBridge.call C.WritePrinter(hPrinter, pBuf, cbBuf, pcWritten), "winspool.drv"
     {% end %}
   end
 
   def flushPrinter(hPrinter : Win32cr::Graphics::Printing::PRINTER_HANDLE, pBuf : Void*, cbBuf : UInt32, pcWritten : UInt32*, cSleep : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.FlushPrinter(hPrinter, pBuf, cbBuf, pcWritten, cSleep)
+    Win32cr::LibCBridge.call C.FlushPrinter(hPrinter, pBuf, cbBuf, pcWritten, cSleep), "winspool.drv"
     {% end %}
   end
 
   def endPagePrinter(hPrinter : Win32cr::Graphics::Printing::PRINTER_HANDLE) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.EndPagePrinter(hPrinter)
+    Win32cr::LibCBridge.call C.EndPagePrinter(hPrinter), "winspool.drv"
     {% end %}
   end
 
   def abortPrinter(hPrinter : Win32cr::Graphics::Printing::PRINTER_HANDLE) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.AbortPrinter(hPrinter)
+    Win32cr::LibCBridge.call C.AbortPrinter(hPrinter), "winspool.drv"
     {% end %}
   end
 
   def readPrinter(hPrinter : Win32cr::Graphics::Printing::PRINTER_HANDLE, pBuf : Void*, cbBuf : UInt32, pNoBytesRead : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.ReadPrinter(hPrinter, pBuf, cbBuf, pNoBytesRead)
+    Win32cr::LibCBridge.call C.ReadPrinter(hPrinter, pBuf, cbBuf, pNoBytesRead), "winspool.drv"
     {% end %}
   end
 
   def endDocPrinter(hPrinter : Win32cr::Graphics::Printing::PRINTER_HANDLE) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.EndDocPrinter(hPrinter)
+    Win32cr::LibCBridge.call C.EndDocPrinter(hPrinter), "winspool.drv"
     {% end %}
   end
 
   def addJobA(hPrinter : Win32cr::Graphics::Printing::PRINTER_HANDLE, level : UInt32, pData : UInt8*, cbBuf : UInt32, pcbNeeded : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.AddJobA(hPrinter, level, pData, cbBuf, pcbNeeded)
+    Win32cr::LibCBridge.call C.AddJobA(hPrinter, level, pData, cbBuf, pcbNeeded), "winspool.drv"
     {% end %}
   end
 
   def addJobW(hPrinter : Win32cr::Graphics::Printing::PRINTER_HANDLE, level : UInt32, pData : UInt8*, cbBuf : UInt32, pcbNeeded : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.AddJobW(hPrinter, level, pData, cbBuf, pcbNeeded)
+    Win32cr::LibCBridge.call C.AddJobW(hPrinter, level, pData, cbBuf, pcbNeeded), "winspool.drv"
     {% end %}
   end
 
   def scheduleJob(hPrinter : Win32cr::Graphics::Printing::PRINTER_HANDLE, job_id : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.ScheduleJob(hPrinter, job_id)
+    Win32cr::LibCBridge.call C.ScheduleJob(hPrinter, job_id), "winspool.drv"
     {% end %}
   end
 
   def printerProperties(hWnd : Win32cr::Foundation::HWND, hPrinter : Win32cr::Graphics::Printing::PRINTER_HANDLE) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.PrinterProperties(hWnd, hPrinter)
+    Win32cr::LibCBridge.call C.PrinterProperties(hWnd, hPrinter), "winspool.drv"
     {% end %}
   end
 
   def documentPropertiesA(hWnd : Win32cr::Foundation::HWND, hPrinter : Win32cr::Graphics::Printing::PRINTER_HANDLE, pDeviceName : Win32cr::Foundation::PSTR, pDevModeOutput : Win32cr::Graphics::Gdi::DEVMODEA*, pDevModeInput : Win32cr::Graphics::Gdi::DEVMODEA*, fMode : UInt32) : Int32
     {% if !flag?(:docs) %}
-    C.DocumentPropertiesA(hWnd, hPrinter, pDeviceName, pDevModeOutput, pDevModeInput, fMode)
+    Win32cr::LibCBridge.call C.DocumentPropertiesA(hWnd, hPrinter, pDeviceName, pDevModeOutput, pDevModeInput, fMode), "winspool.drv"
     {% end %}
   end
 
   def documentPropertiesW(hWnd : Win32cr::Foundation::HWND, hPrinter : Win32cr::Graphics::Printing::PRINTER_HANDLE, pDeviceName : Win32cr::Foundation::PWSTR, pDevModeOutput : Win32cr::Graphics::Gdi::DEVMODEW*, pDevModeInput : Win32cr::Graphics::Gdi::DEVMODEW*, fMode : UInt32) : Int32
     {% if !flag?(:docs) %}
-    C.DocumentPropertiesW(hWnd, hPrinter, pDeviceName, pDevModeOutput, pDevModeInput, fMode)
+    Win32cr::LibCBridge.call C.DocumentPropertiesW(hWnd, hPrinter, pDeviceName, pDevModeOutput, pDevModeInput, fMode), "winspool.drv"
     {% end %}
   end
 
   def advancedDocumentPropertiesA(hWnd : Win32cr::Foundation::HWND, hPrinter : Win32cr::Graphics::Printing::PRINTER_HANDLE, pDeviceName : Win32cr::Foundation::PSTR, pDevModeOutput : Win32cr::Graphics::Gdi::DEVMODEA*, pDevModeInput : Win32cr::Graphics::Gdi::DEVMODEA*) : Int32
     {% if !flag?(:docs) %}
-    C.AdvancedDocumentPropertiesA(hWnd, hPrinter, pDeviceName, pDevModeOutput, pDevModeInput)
+    Win32cr::LibCBridge.call C.AdvancedDocumentPropertiesA(hWnd, hPrinter, pDeviceName, pDevModeOutput, pDevModeInput), "winspool.drv"
     {% end %}
   end
 
   def advancedDocumentPropertiesW(hWnd : Win32cr::Foundation::HWND, hPrinter : Win32cr::Graphics::Printing::PRINTER_HANDLE, pDeviceName : Win32cr::Foundation::PWSTR, pDevModeOutput : Win32cr::Graphics::Gdi::DEVMODEW*, pDevModeInput : Win32cr::Graphics::Gdi::DEVMODEW*) : Int32
     {% if !flag?(:docs) %}
-    C.AdvancedDocumentPropertiesW(hWnd, hPrinter, pDeviceName, pDevModeOutput, pDevModeInput)
+    Win32cr::LibCBridge.call C.AdvancedDocumentPropertiesW(hWnd, hPrinter, pDeviceName, pDevModeOutput, pDevModeInput), "winspool.drv"
     {% end %}
   end
 
   def extDeviceMode(hWnd : Win32cr::Foundation::HWND, hInst : Win32cr::Foundation::HANDLE, pDevModeOutput : Win32cr::Graphics::Gdi::DEVMODEA*, pDeviceName : Win32cr::Foundation::PSTR, pPort : Win32cr::Foundation::PSTR, pDevModeInput : Win32cr::Graphics::Gdi::DEVMODEA*, pProfile : Win32cr::Foundation::PSTR, fMode : UInt32) : Int32
     {% if !flag?(:docs) %}
-    C.ExtDeviceMode(hWnd, hInst, pDevModeOutput, pDeviceName, pPort, pDevModeInput, pProfile, fMode)
+    Win32cr::LibCBridge.call C.ExtDeviceMode(hWnd, hInst, pDevModeOutput, pDeviceName, pPort, pDevModeInput, pProfile, fMode), "winspool.drv"
     {% end %}
   end
 
   def getPrinterDataA(hPrinter : Win32cr::Graphics::Printing::PRINTER_HANDLE, pValueName : Win32cr::Foundation::PSTR, pType : UInt32*, pData : UInt8*, nSize : UInt32, pcbNeeded : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.GetPrinterDataA(hPrinter, pValueName, pType, pData, nSize, pcbNeeded)
+    Win32cr::LibCBridge.call C.GetPrinterDataA(hPrinter, pValueName, pType, pData, nSize, pcbNeeded), "winspool.drv"
     {% end %}
   end
 
   def getPrinterDataW(hPrinter : Win32cr::Graphics::Printing::PRINTER_HANDLE, pValueName : Win32cr::Foundation::PWSTR, pType : UInt32*, pData : UInt8*, nSize : UInt32, pcbNeeded : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.GetPrinterDataW(hPrinter, pValueName, pType, pData, nSize, pcbNeeded)
+    Win32cr::LibCBridge.call C.GetPrinterDataW(hPrinter, pValueName, pType, pData, nSize, pcbNeeded), "winspool.drv"
     {% end %}
   end
 
   def getPrinterDataExA(hPrinter : Win32cr::Graphics::Printing::PRINTER_HANDLE, pKeyName : Win32cr::Foundation::PSTR, pValueName : Win32cr::Foundation::PSTR, pType : UInt32*, pData : UInt8*, nSize : UInt32, pcbNeeded : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.GetPrinterDataExA(hPrinter, pKeyName, pValueName, pType, pData, nSize, pcbNeeded)
+    Win32cr::LibCBridge.call C.GetPrinterDataExA(hPrinter, pKeyName, pValueName, pType, pData, nSize, pcbNeeded), "winspool.drv"
     {% end %}
   end
 
   def getPrinterDataExW(hPrinter : Win32cr::Graphics::Printing::PRINTER_HANDLE, pKeyName : Win32cr::Foundation::PWSTR, pValueName : Win32cr::Foundation::PWSTR, pType : UInt32*, pData : UInt8*, nSize : UInt32, pcbNeeded : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.GetPrinterDataExW(hPrinter, pKeyName, pValueName, pType, pData, nSize, pcbNeeded)
+    Win32cr::LibCBridge.call C.GetPrinterDataExW(hPrinter, pKeyName, pValueName, pType, pData, nSize, pcbNeeded), "winspool.drv"
     {% end %}
   end
 
   def enumPrinterDataA(hPrinter : Win32cr::Graphics::Printing::PRINTER_HANDLE, dwIndex : UInt32, pValueName : Win32cr::Foundation::PSTR, cbValueName : UInt32, pcbValueName : UInt32*, pType : UInt32*, pData : UInt8*, cbData : UInt32, pcbData : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.EnumPrinterDataA(hPrinter, dwIndex, pValueName, cbValueName, pcbValueName, pType, pData, cbData, pcbData)
+    Win32cr::LibCBridge.call C.EnumPrinterDataA(hPrinter, dwIndex, pValueName, cbValueName, pcbValueName, pType, pData, cbData, pcbData), "winspool.drv"
     {% end %}
   end
 
   def enumPrinterDataW(hPrinter : Win32cr::Graphics::Printing::PRINTER_HANDLE, dwIndex : UInt32, pValueName : Win32cr::Foundation::PWSTR, cbValueName : UInt32, pcbValueName : UInt32*, pType : UInt32*, pData : UInt8*, cbData : UInt32, pcbData : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.EnumPrinterDataW(hPrinter, dwIndex, pValueName, cbValueName, pcbValueName, pType, pData, cbData, pcbData)
+    Win32cr::LibCBridge.call C.EnumPrinterDataW(hPrinter, dwIndex, pValueName, cbValueName, pcbValueName, pType, pData, cbData, pcbData), "winspool.drv"
     {% end %}
   end
 
   def enumPrinterDataExA(hPrinter : Win32cr::Graphics::Printing::PRINTER_HANDLE, pKeyName : Win32cr::Foundation::PSTR, pEnumValues : UInt8*, cbEnumValues : UInt32, pcbEnumValues : UInt32*, pnEnumValues : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.EnumPrinterDataExA(hPrinter, pKeyName, pEnumValues, cbEnumValues, pcbEnumValues, pnEnumValues)
+    Win32cr::LibCBridge.call C.EnumPrinterDataExA(hPrinter, pKeyName, pEnumValues, cbEnumValues, pcbEnumValues, pnEnumValues), "winspool.drv"
     {% end %}
   end
 
   def enumPrinterDataExW(hPrinter : Win32cr::Graphics::Printing::PRINTER_HANDLE, pKeyName : Win32cr::Foundation::PWSTR, pEnumValues : UInt8*, cbEnumValues : UInt32, pcbEnumValues : UInt32*, pnEnumValues : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.EnumPrinterDataExW(hPrinter, pKeyName, pEnumValues, cbEnumValues, pcbEnumValues, pnEnumValues)
+    Win32cr::LibCBridge.call C.EnumPrinterDataExW(hPrinter, pKeyName, pEnumValues, cbEnumValues, pcbEnumValues, pnEnumValues), "winspool.drv"
     {% end %}
   end
 
   def enumPrinterKeyA(hPrinter : Win32cr::Graphics::Printing::PRINTER_HANDLE, pKeyName : Win32cr::Foundation::PSTR, pSubkey : Win32cr::Foundation::PSTR, cbSubkey : UInt32, pcbSubkey : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.EnumPrinterKeyA(hPrinter, pKeyName, pSubkey, cbSubkey, pcbSubkey)
+    Win32cr::LibCBridge.call C.EnumPrinterKeyA(hPrinter, pKeyName, pSubkey, cbSubkey, pcbSubkey), "winspool.drv"
     {% end %}
   end
 
   def enumPrinterKeyW(hPrinter : Win32cr::Graphics::Printing::PRINTER_HANDLE, pKeyName : Win32cr::Foundation::PWSTR, pSubkey : Win32cr::Foundation::PWSTR, cbSubkey : UInt32, pcbSubkey : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.EnumPrinterKeyW(hPrinter, pKeyName, pSubkey, cbSubkey, pcbSubkey)
+    Win32cr::LibCBridge.call C.EnumPrinterKeyW(hPrinter, pKeyName, pSubkey, cbSubkey, pcbSubkey), "winspool.drv"
     {% end %}
   end
 
   def setPrinterDataA(hPrinter : Win32cr::Graphics::Printing::PRINTER_HANDLE, pValueName : Win32cr::Foundation::PSTR, type__ : UInt32, pData : UInt8*, cbData : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.SetPrinterDataA(hPrinter, pValueName, type__, pData, cbData)
+    Win32cr::LibCBridge.call C.SetPrinterDataA(hPrinter, pValueName, type__, pData, cbData), "winspool.drv"
     {% end %}
   end
 
   def setPrinterDataW(hPrinter : Win32cr::Graphics::Printing::PRINTER_HANDLE, pValueName : Win32cr::Foundation::PWSTR, type__ : UInt32, pData : UInt8*, cbData : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.SetPrinterDataW(hPrinter, pValueName, type__, pData, cbData)
+    Win32cr::LibCBridge.call C.SetPrinterDataW(hPrinter, pValueName, type__, pData, cbData), "winspool.drv"
     {% end %}
   end
 
   def setPrinterDataExA(hPrinter : Win32cr::Graphics::Printing::PRINTER_HANDLE, pKeyName : Win32cr::Foundation::PSTR, pValueName : Win32cr::Foundation::PSTR, type__ : UInt32, pData : UInt8*, cbData : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.SetPrinterDataExA(hPrinter, pKeyName, pValueName, type__, pData, cbData)
+    Win32cr::LibCBridge.call C.SetPrinterDataExA(hPrinter, pKeyName, pValueName, type__, pData, cbData), "winspool.drv"
     {% end %}
   end
 
   def setPrinterDataExW(hPrinter : Win32cr::Graphics::Printing::PRINTER_HANDLE, pKeyName : Win32cr::Foundation::PWSTR, pValueName : Win32cr::Foundation::PWSTR, type__ : UInt32, pData : UInt8*, cbData : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.SetPrinterDataExW(hPrinter, pKeyName, pValueName, type__, pData, cbData)
+    Win32cr::LibCBridge.call C.SetPrinterDataExW(hPrinter, pKeyName, pValueName, type__, pData, cbData), "winspool.drv"
     {% end %}
   end
 
   def deletePrinterDataA(hPrinter : Win32cr::Graphics::Printing::PRINTER_HANDLE, pValueName : Win32cr::Foundation::PSTR) : UInt32
     {% if !flag?(:docs) %}
-    C.DeletePrinterDataA(hPrinter, pValueName)
+    Win32cr::LibCBridge.call C.DeletePrinterDataA(hPrinter, pValueName), "winspool.drv"
     {% end %}
   end
 
   def deletePrinterDataW(hPrinter : Win32cr::Graphics::Printing::PRINTER_HANDLE, pValueName : Win32cr::Foundation::PWSTR) : UInt32
     {% if !flag?(:docs) %}
-    C.DeletePrinterDataW(hPrinter, pValueName)
+    Win32cr::LibCBridge.call C.DeletePrinterDataW(hPrinter, pValueName), "winspool.drv"
     {% end %}
   end
 
   def deletePrinterDataExA(hPrinter : Win32cr::Graphics::Printing::PRINTER_HANDLE, pKeyName : Win32cr::Foundation::PSTR, pValueName : Win32cr::Foundation::PSTR) : UInt32
     {% if !flag?(:docs) %}
-    C.DeletePrinterDataExA(hPrinter, pKeyName, pValueName)
+    Win32cr::LibCBridge.call C.DeletePrinterDataExA(hPrinter, pKeyName, pValueName), "winspool.drv"
     {% end %}
   end
 
   def deletePrinterDataExW(hPrinter : Win32cr::Graphics::Printing::PRINTER_HANDLE, pKeyName : Win32cr::Foundation::PWSTR, pValueName : Win32cr::Foundation::PWSTR) : UInt32
     {% if !flag?(:docs) %}
-    C.DeletePrinterDataExW(hPrinter, pKeyName, pValueName)
+    Win32cr::LibCBridge.call C.DeletePrinterDataExW(hPrinter, pKeyName, pValueName), "winspool.drv"
     {% end %}
   end
 
   def deletePrinterKeyA(hPrinter : Win32cr::Graphics::Printing::PRINTER_HANDLE, pKeyName : Win32cr::Foundation::PSTR) : UInt32
     {% if !flag?(:docs) %}
-    C.DeletePrinterKeyA(hPrinter, pKeyName)
+    Win32cr::LibCBridge.call C.DeletePrinterKeyA(hPrinter, pKeyName), "winspool.drv"
     {% end %}
   end
 
   def deletePrinterKeyW(hPrinter : Win32cr::Graphics::Printing::PRINTER_HANDLE, pKeyName : Win32cr::Foundation::PWSTR) : UInt32
     {% if !flag?(:docs) %}
-    C.DeletePrinterKeyW(hPrinter, pKeyName)
+    Win32cr::LibCBridge.call C.DeletePrinterKeyW(hPrinter, pKeyName), "winspool.drv"
     {% end %}
   end
 
   def waitForPrinterChange(hPrinter : Win32cr::Graphics::Printing::PRINTER_HANDLE, flags : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.WaitForPrinterChange(hPrinter, flags)
+    Win32cr::LibCBridge.call C.WaitForPrinterChange(hPrinter, flags), "winspool.drv"
     {% end %}
   end
 
   def findFirstPrinterChangeNotification(hPrinter : Win32cr::Graphics::Printing::PRINTER_HANDLE, fdwFilter : UInt32, fdwOptions : UInt32, pPrinterNotifyOptions : Void*) : Win32cr::Graphics::Printing::FINDPRINTERCHANGENOTIFICATION_HANDLE
     {% if !flag?(:docs) %}
-    C.FindFirstPrinterChangeNotification(hPrinter, fdwFilter, fdwOptions, pPrinterNotifyOptions)
+    Win32cr::LibCBridge.call C.FindFirstPrinterChangeNotification(hPrinter, fdwFilter, fdwOptions, pPrinterNotifyOptions), "winspool.drv"
     {% end %}
   end
 
   def findNextPrinterChangeNotification(hChange : Win32cr::Graphics::Printing::FINDPRINTERCHANGENOTIFICATION_HANDLE, pdwChange : UInt32*, pvReserved : Void*, ppPrinterNotifyInfo : Void**) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.FindNextPrinterChangeNotification(hChange, pdwChange, pvReserved, ppPrinterNotifyInfo)
+    Win32cr::LibCBridge.call C.FindNextPrinterChangeNotification(hChange, pdwChange, pvReserved, ppPrinterNotifyInfo), "winspool.drv"
     {% end %}
   end
 
   def freePrinterNotifyInfo(pPrinterNotifyInfo : Win32cr::Graphics::Printing::PRINTER_NOTIFY_INFO*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.FreePrinterNotifyInfo(pPrinterNotifyInfo)
+    Win32cr::LibCBridge.call C.FreePrinterNotifyInfo(pPrinterNotifyInfo), "winspool.drv"
     {% end %}
   end
 
   def findClosePrinterChangeNotification(hChange : Win32cr::Graphics::Printing::FINDPRINTERCHANGENOTIFICATION_HANDLE) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.FindClosePrinterChangeNotification(hChange)
+    Win32cr::LibCBridge.call C.FindClosePrinterChangeNotification(hChange), "winspool.drv"
     {% end %}
   end
 
   def printerMessageBoxA(hPrinter : Win32cr::Graphics::Printing::PRINTER_HANDLE, error : UInt32, hWnd : Win32cr::Foundation::HWND, pText : Win32cr::Foundation::PSTR, pCaption : Win32cr::Foundation::PSTR, dwType : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.PrinterMessageBoxA(hPrinter, error, hWnd, pText, pCaption, dwType)
+    Win32cr::LibCBridge.call C.PrinterMessageBoxA(hPrinter, error, hWnd, pText, pCaption, dwType), "winspool.drv"
     {% end %}
   end
 
   def printerMessageBoxW(hPrinter : Win32cr::Graphics::Printing::PRINTER_HANDLE, error : UInt32, hWnd : Win32cr::Foundation::HWND, pText : Win32cr::Foundation::PWSTR, pCaption : Win32cr::Foundation::PWSTR, dwType : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.PrinterMessageBoxW(hPrinter, error, hWnd, pText, pCaption, dwType)
+    Win32cr::LibCBridge.call C.PrinterMessageBoxW(hPrinter, error, hWnd, pText, pCaption, dwType), "winspool.drv"
     {% end %}
   end
 
   def closePrinter(hPrinter : Win32cr::Graphics::Printing::PRINTER_HANDLE) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.ClosePrinter(hPrinter)
+    Win32cr::LibCBridge.call C.ClosePrinter(hPrinter), "winspool.drv"
     {% end %}
   end
 
   def addFormA(hPrinter : Win32cr::Graphics::Printing::PRINTER_HANDLE, level : UInt32, pForm : UInt8*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.AddFormA(hPrinter, level, pForm)
+    Win32cr::LibCBridge.call C.AddFormA(hPrinter, level, pForm), "winspool.drv"
     {% end %}
   end
 
   def addFormW(hPrinter : Win32cr::Graphics::Printing::PRINTER_HANDLE, level : UInt32, pForm : UInt8*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.AddFormW(hPrinter, level, pForm)
+    Win32cr::LibCBridge.call C.AddFormW(hPrinter, level, pForm), "winspool.drv"
     {% end %}
   end
 
   def deleteFormA(hPrinter : Win32cr::Graphics::Printing::PRINTER_HANDLE, pFormName : Win32cr::Foundation::PSTR) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.DeleteFormA(hPrinter, pFormName)
+    Win32cr::LibCBridge.call C.DeleteFormA(hPrinter, pFormName), "winspool.drv"
     {% end %}
   end
 
   def deleteFormW(hPrinter : Win32cr::Graphics::Printing::PRINTER_HANDLE, pFormName : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.DeleteFormW(hPrinter, pFormName)
+    Win32cr::LibCBridge.call C.DeleteFormW(hPrinter, pFormName), "winspool.drv"
     {% end %}
   end
 
   def getFormA(hPrinter : Win32cr::Graphics::Printing::PRINTER_HANDLE, pFormName : Win32cr::Foundation::PSTR, level : UInt32, pForm : UInt8*, cbBuf : UInt32, pcbNeeded : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetFormA(hPrinter, pFormName, level, pForm, cbBuf, pcbNeeded)
+    Win32cr::LibCBridge.call C.GetFormA(hPrinter, pFormName, level, pForm, cbBuf, pcbNeeded), "winspool.drv"
     {% end %}
   end
 
   def getFormW(hPrinter : Win32cr::Graphics::Printing::PRINTER_HANDLE, pFormName : Win32cr::Foundation::PWSTR, level : UInt32, pForm : UInt8*, cbBuf : UInt32, pcbNeeded : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetFormW(hPrinter, pFormName, level, pForm, cbBuf, pcbNeeded)
+    Win32cr::LibCBridge.call C.GetFormW(hPrinter, pFormName, level, pForm, cbBuf, pcbNeeded), "winspool.drv"
     {% end %}
   end
 
   def setFormA(hPrinter : Win32cr::Graphics::Printing::PRINTER_HANDLE, pFormName : Win32cr::Foundation::PSTR, level : UInt32, pForm : UInt8*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetFormA(hPrinter, pFormName, level, pForm)
+    Win32cr::LibCBridge.call C.SetFormA(hPrinter, pFormName, level, pForm), "winspool.drv"
     {% end %}
   end
 
   def setFormW(hPrinter : Win32cr::Graphics::Printing::PRINTER_HANDLE, pFormName : Win32cr::Foundation::PWSTR, level : UInt32, pForm : UInt8*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetFormW(hPrinter, pFormName, level, pForm)
+    Win32cr::LibCBridge.call C.SetFormW(hPrinter, pFormName, level, pForm), "winspool.drv"
     {% end %}
   end
 
   def enumFormsA(hPrinter : Win32cr::Graphics::Printing::PRINTER_HANDLE, level : UInt32, pForm : UInt8*, cbBuf : UInt32, pcbNeeded : UInt32*, pcReturned : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.EnumFormsA(hPrinter, level, pForm, cbBuf, pcbNeeded, pcReturned)
+    Win32cr::LibCBridge.call C.EnumFormsA(hPrinter, level, pForm, cbBuf, pcbNeeded, pcReturned), "winspool.drv"
     {% end %}
   end
 
   def enumFormsW(hPrinter : Win32cr::Graphics::Printing::PRINTER_HANDLE, level : UInt32, pForm : UInt8*, cbBuf : UInt32, pcbNeeded : UInt32*, pcReturned : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.EnumFormsW(hPrinter, level, pForm, cbBuf, pcbNeeded, pcReturned)
+    Win32cr::LibCBridge.call C.EnumFormsW(hPrinter, level, pForm, cbBuf, pcbNeeded, pcReturned), "winspool.drv"
     {% end %}
   end
 
   def enumMonitorsA(pName : Win32cr::Foundation::PSTR, level : UInt32, pMonitor : UInt8*, cbBuf : UInt32, pcbNeeded : UInt32*, pcReturned : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.EnumMonitorsA(pName, level, pMonitor, cbBuf, pcbNeeded, pcReturned)
+    Win32cr::LibCBridge.call C.EnumMonitorsA(pName, level, pMonitor, cbBuf, pcbNeeded, pcReturned), "winspool.drv"
     {% end %}
   end
 
   def enumMonitorsW(pName : Win32cr::Foundation::PWSTR, level : UInt32, pMonitor : UInt8*, cbBuf : UInt32, pcbNeeded : UInt32*, pcReturned : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.EnumMonitorsW(pName, level, pMonitor, cbBuf, pcbNeeded, pcReturned)
+    Win32cr::LibCBridge.call C.EnumMonitorsW(pName, level, pMonitor, cbBuf, pcbNeeded, pcReturned), "winspool.drv"
     {% end %}
   end
 
   def addMonitorA(pName : Win32cr::Foundation::PSTR, level : UInt32, pMonitors : UInt8*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.AddMonitorA(pName, level, pMonitors)
+    Win32cr::LibCBridge.call C.AddMonitorA(pName, level, pMonitors), "winspool.drv"
     {% end %}
   end
 
   def addMonitorW(pName : Win32cr::Foundation::PWSTR, level : UInt32, pMonitors : UInt8*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.AddMonitorW(pName, level, pMonitors)
+    Win32cr::LibCBridge.call C.AddMonitorW(pName, level, pMonitors), "winspool.drv"
     {% end %}
   end
 
   def deleteMonitorA(pName : Win32cr::Foundation::PSTR, pEnvironment : Win32cr::Foundation::PSTR, pMonitorName : Win32cr::Foundation::PSTR) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.DeleteMonitorA(pName, pEnvironment, pMonitorName)
+    Win32cr::LibCBridge.call C.DeleteMonitorA(pName, pEnvironment, pMonitorName), "winspool.drv"
     {% end %}
   end
 
   def deleteMonitorW(pName : Win32cr::Foundation::PWSTR, pEnvironment : Win32cr::Foundation::PWSTR, pMonitorName : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.DeleteMonitorW(pName, pEnvironment, pMonitorName)
+    Win32cr::LibCBridge.call C.DeleteMonitorW(pName, pEnvironment, pMonitorName), "winspool.drv"
     {% end %}
   end
 
   def enumPortsA(pName : Win32cr::Foundation::PSTR, level : UInt32, pPort : UInt8*, cbBuf : UInt32, pcbNeeded : UInt32*, pcReturned : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.EnumPortsA(pName, level, pPort, cbBuf, pcbNeeded, pcReturned)
+    Win32cr::LibCBridge.call C.EnumPortsA(pName, level, pPort, cbBuf, pcbNeeded, pcReturned), "winspool.drv"
     {% end %}
   end
 
   def enumPortsW(pName : Win32cr::Foundation::PWSTR, level : UInt32, pPort : UInt8*, cbBuf : UInt32, pcbNeeded : UInt32*, pcReturned : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.EnumPortsW(pName, level, pPort, cbBuf, pcbNeeded, pcReturned)
+    Win32cr::LibCBridge.call C.EnumPortsW(pName, level, pPort, cbBuf, pcbNeeded, pcReturned), "winspool.drv"
     {% end %}
   end
 
   def addPortA(pName : Win32cr::Foundation::PSTR, hWnd : Win32cr::Foundation::HWND, pMonitorName : Win32cr::Foundation::PSTR) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.AddPortA(pName, hWnd, pMonitorName)
+    Win32cr::LibCBridge.call C.AddPortA(pName, hWnd, pMonitorName), "winspool.drv"
     {% end %}
   end
 
   def addPortW(pName : Win32cr::Foundation::PWSTR, hWnd : Win32cr::Foundation::HWND, pMonitorName : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.AddPortW(pName, hWnd, pMonitorName)
+    Win32cr::LibCBridge.call C.AddPortW(pName, hWnd, pMonitorName), "winspool.drv"
     {% end %}
   end
 
   def configurePortA(pName : Win32cr::Foundation::PSTR, hWnd : Win32cr::Foundation::HWND, pPortName : Win32cr::Foundation::PSTR) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.ConfigurePortA(pName, hWnd, pPortName)
+    Win32cr::LibCBridge.call C.ConfigurePortA(pName, hWnd, pPortName), "winspool.drv"
     {% end %}
   end
 
   def configurePortW(pName : Win32cr::Foundation::PWSTR, hWnd : Win32cr::Foundation::HWND, pPortName : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.ConfigurePortW(pName, hWnd, pPortName)
+    Win32cr::LibCBridge.call C.ConfigurePortW(pName, hWnd, pPortName), "winspool.drv"
     {% end %}
   end
 
   def deletePortA(pName : Win32cr::Foundation::PSTR, hWnd : Win32cr::Foundation::HWND, pPortName : Win32cr::Foundation::PSTR) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.DeletePortA(pName, hWnd, pPortName)
+    Win32cr::LibCBridge.call C.DeletePortA(pName, hWnd, pPortName), "winspool.drv"
     {% end %}
   end
 
   def deletePortW(pName : Win32cr::Foundation::PWSTR, hWnd : Win32cr::Foundation::HWND, pPortName : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.DeletePortW(pName, hWnd, pPortName)
+    Win32cr::LibCBridge.call C.DeletePortW(pName, hWnd, pPortName), "winspool.drv"
     {% end %}
   end
 
   def xcvDataW(hXcv : Win32cr::Foundation::HANDLE, pszDataName : Win32cr::Foundation::PWSTR, pInputData : UInt8*, cbInputData : UInt32, pOutputData : UInt8*, cbOutputData : UInt32, pcbOutputNeeded : UInt32*, pdwStatus : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.XcvDataW(hXcv, pszDataName, pInputData, cbInputData, pOutputData, cbOutputData, pcbOutputNeeded, pdwStatus)
+    Win32cr::LibCBridge.call C.XcvDataW(hXcv, pszDataName, pInputData, cbInputData, pOutputData, cbOutputData, pcbOutputNeeded, pdwStatus), "winspool.drv"
     {% end %}
   end
 
   def getDefaultPrinterA(pszBuffer : Win32cr::Foundation::PSTR, pcchBuffer : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetDefaultPrinterA(pszBuffer, pcchBuffer)
+    Win32cr::LibCBridge.call C.GetDefaultPrinterA(pszBuffer, pcchBuffer), "winspool.drv"
     {% end %}
   end
 
   def getDefaultPrinterW(pszBuffer : Win32cr::Foundation::PWSTR, pcchBuffer : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetDefaultPrinterW(pszBuffer, pcchBuffer)
+    Win32cr::LibCBridge.call C.GetDefaultPrinterW(pszBuffer, pcchBuffer), "winspool.drv"
     {% end %}
   end
 
   def setDefaultPrinterA(pszPrinter : Win32cr::Foundation::PSTR) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetDefaultPrinterA(pszPrinter)
+    Win32cr::LibCBridge.call C.SetDefaultPrinterA(pszPrinter), "winspool.drv"
     {% end %}
   end
 
   def setDefaultPrinterW(pszPrinter : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetDefaultPrinterW(pszPrinter)
+    Win32cr::LibCBridge.call C.SetDefaultPrinterW(pszPrinter), "winspool.drv"
     {% end %}
   end
 
   def setPortA(pName : Win32cr::Foundation::PSTR, pPortName : Win32cr::Foundation::PSTR, dwLevel : UInt32, pPortInfo : UInt8*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetPortA(pName, pPortName, dwLevel, pPortInfo)
+    Win32cr::LibCBridge.call C.SetPortA(pName, pPortName, dwLevel, pPortInfo), "winspool.drv"
     {% end %}
   end
 
   def setPortW(pName : Win32cr::Foundation::PWSTR, pPortName : Win32cr::Foundation::PWSTR, dwLevel : UInt32, pPortInfo : UInt8*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetPortW(pName, pPortName, dwLevel, pPortInfo)
+    Win32cr::LibCBridge.call C.SetPortW(pName, pPortName, dwLevel, pPortInfo), "winspool.drv"
     {% end %}
   end
 
   def addPrinterConnectionA(pName : Win32cr::Foundation::PSTR) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.AddPrinterConnectionA(pName)
+    Win32cr::LibCBridge.call C.AddPrinterConnectionA(pName), "winspool.drv"
     {% end %}
   end
 
   def addPrinterConnectionW(pName : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.AddPrinterConnectionW(pName)
+    Win32cr::LibCBridge.call C.AddPrinterConnectionW(pName), "winspool.drv"
     {% end %}
   end
 
   def deletePrinterConnectionA(pName : Win32cr::Foundation::PSTR) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.DeletePrinterConnectionA(pName)
+    Win32cr::LibCBridge.call C.DeletePrinterConnectionA(pName), "winspool.drv"
     {% end %}
   end
 
   def deletePrinterConnectionW(pName : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.DeletePrinterConnectionW(pName)
+    Win32cr::LibCBridge.call C.DeletePrinterConnectionW(pName), "winspool.drv"
     {% end %}
   end
 
   def connectToPrinterDlg(hwnd : Win32cr::Foundation::HWND, flags : UInt32) : Win32cr::Foundation::HANDLE
     {% if !flag?(:docs) %}
-    C.ConnectToPrinterDlg(hwnd, flags)
+    Win32cr::LibCBridge.call C.ConnectToPrinterDlg(hwnd, flags), "winspool.drv"
     {% end %}
   end
 
   def addPrintProvidorA(pName : Win32cr::Foundation::PSTR, level : UInt32, pProvidorInfo : UInt8*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.AddPrintProvidorA(pName, level, pProvidorInfo)
+    Win32cr::LibCBridge.call C.AddPrintProvidorA(pName, level, pProvidorInfo), "winspool.drv"
     {% end %}
   end
 
   def addPrintProvidorW(pName : Win32cr::Foundation::PWSTR, level : UInt32, pProvidorInfo : UInt8*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.AddPrintProvidorW(pName, level, pProvidorInfo)
+    Win32cr::LibCBridge.call C.AddPrintProvidorW(pName, level, pProvidorInfo), "winspool.drv"
     {% end %}
   end
 
   def deletePrintProvidorA(pName : Win32cr::Foundation::PSTR, pEnvironment : Win32cr::Foundation::PSTR, pPrintProvidorName : Win32cr::Foundation::PSTR) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.DeletePrintProvidorA(pName, pEnvironment, pPrintProvidorName)
+    Win32cr::LibCBridge.call C.DeletePrintProvidorA(pName, pEnvironment, pPrintProvidorName), "winspool.drv"
     {% end %}
   end
 
   def deletePrintProvidorW(pName : Win32cr::Foundation::PWSTR, pEnvironment : Win32cr::Foundation::PWSTR, pPrintProvidorName : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.DeletePrintProvidorW(pName, pEnvironment, pPrintProvidorName)
+    Win32cr::LibCBridge.call C.DeletePrintProvidorW(pName, pEnvironment, pPrintProvidorName), "winspool.drv"
     {% end %}
   end
 
   def isValidDevmodeA(pDevmode : Win32cr::Graphics::Gdi::DEVMODEA*, devmode_size : LibC::UIntPtrT) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.IsValidDevmodeA(pDevmode, devmode_size)
+    Win32cr::LibCBridge.call C.IsValidDevmodeA(pDevmode, devmode_size), "winspool.drv"
     {% end %}
   end
 
   def isValidDevmodeW(pDevmode : Win32cr::Graphics::Gdi::DEVMODEW*, devmode_size : LibC::UIntPtrT) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.IsValidDevmodeW(pDevmode, devmode_size)
+    Win32cr::LibCBridge.call C.IsValidDevmodeW(pDevmode, devmode_size), "winspool.drv"
     {% end %}
   end
 
   def openPrinter2A(pPrinterName : Win32cr::Foundation::PSTR, phPrinter : Win32cr::Graphics::Printing::PRINTER_HANDLE*, pDefault : Win32cr::Graphics::Printing::PRINTER_DEFAULTSA*, pOptions : Win32cr::Graphics::Printing::PRINTER_OPTIONSA*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.OpenPrinter2A(pPrinterName, phPrinter, pDefault, pOptions)
+    Win32cr::LibCBridge.call C.OpenPrinter2A(pPrinterName, phPrinter, pDefault, pOptions), "winspool.drv"
     {% end %}
   end
 
   def openPrinter2W(pPrinterName : Win32cr::Foundation::PWSTR, phPrinter : Win32cr::Graphics::Printing::PRINTER_HANDLE*, pDefault : Win32cr::Graphics::Printing::PRINTER_DEFAULTSW*, pOptions : Win32cr::Graphics::Printing::PRINTER_OPTIONSW*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.OpenPrinter2W(pPrinterName, phPrinter, pDefault, pOptions)
+    Win32cr::LibCBridge.call C.OpenPrinter2W(pPrinterName, phPrinter, pDefault, pOptions), "winspool.drv"
     {% end %}
   end
 
   def addPrinterConnection2A(hWnd : Win32cr::Foundation::HWND, pszName : Win32cr::Foundation::PSTR, dwLevel : UInt32, pConnectionInfo : Void*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.AddPrinterConnection2A(hWnd, pszName, dwLevel, pConnectionInfo)
+    Win32cr::LibCBridge.call C.AddPrinterConnection2A(hWnd, pszName, dwLevel, pConnectionInfo), "winspool.drv"
     {% end %}
   end
 
   def addPrinterConnection2W(hWnd : Win32cr::Foundation::HWND, pszName : Win32cr::Foundation::PWSTR, dwLevel : UInt32, pConnectionInfo : Void*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.AddPrinterConnection2W(hWnd, pszName, dwLevel, pConnectionInfo)
+    Win32cr::LibCBridge.call C.AddPrinterConnection2W(hWnd, pszName, dwLevel, pConnectionInfo), "winspool.drv"
     {% end %}
   end
 
   def installPrinterDriverFromPackageA(pszServer : Win32cr::Foundation::PSTR, pszInfPath : Win32cr::Foundation::PSTR, pszDriverName : Win32cr::Foundation::PSTR, pszEnvironment : Win32cr::Foundation::PSTR, dwFlags : UInt32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.InstallPrinterDriverFromPackageA(pszServer, pszInfPath, pszDriverName, pszEnvironment, dwFlags)
+    Win32cr::LibCBridge.call C.InstallPrinterDriverFromPackageA(pszServer, pszInfPath, pszDriverName, pszEnvironment, dwFlags), "winspool.drv"
     {% end %}
   end
 
   def installPrinterDriverFromPackageW(pszServer : Win32cr::Foundation::PWSTR, pszInfPath : Win32cr::Foundation::PWSTR, pszDriverName : Win32cr::Foundation::PWSTR, pszEnvironment : Win32cr::Foundation::PWSTR, dwFlags : UInt32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.InstallPrinterDriverFromPackageW(pszServer, pszInfPath, pszDriverName, pszEnvironment, dwFlags)
+    Win32cr::LibCBridge.call C.InstallPrinterDriverFromPackageW(pszServer, pszInfPath, pszDriverName, pszEnvironment, dwFlags), "winspool.drv"
     {% end %}
   end
 
   def uploadPrinterDriverPackageA(pszServer : Win32cr::Foundation::PSTR, pszInfPath : Win32cr::Foundation::PSTR, pszEnvironment : Win32cr::Foundation::PSTR, dwFlags : UInt32, hwnd : Win32cr::Foundation::HWND, pszDestInfPath : Win32cr::Foundation::PSTR, pcchDestInfPath : UInt32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.UploadPrinterDriverPackageA(pszServer, pszInfPath, pszEnvironment, dwFlags, hwnd, pszDestInfPath, pcchDestInfPath)
+    Win32cr::LibCBridge.call C.UploadPrinterDriverPackageA(pszServer, pszInfPath, pszEnvironment, dwFlags, hwnd, pszDestInfPath, pcchDestInfPath), "winspool.drv"
     {% end %}
   end
 
   def uploadPrinterDriverPackageW(pszServer : Win32cr::Foundation::PWSTR, pszInfPath : Win32cr::Foundation::PWSTR, pszEnvironment : Win32cr::Foundation::PWSTR, dwFlags : UInt32, hwnd : Win32cr::Foundation::HWND, pszDestInfPath : Win32cr::Foundation::PWSTR, pcchDestInfPath : UInt32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.UploadPrinterDriverPackageW(pszServer, pszInfPath, pszEnvironment, dwFlags, hwnd, pszDestInfPath, pcchDestInfPath)
+    Win32cr::LibCBridge.call C.UploadPrinterDriverPackageW(pszServer, pszInfPath, pszEnvironment, dwFlags, hwnd, pszDestInfPath, pcchDestInfPath), "winspool.drv"
     {% end %}
   end
 
   def getCorePrinterDriversA(pszServer : Win32cr::Foundation::PSTR, pszEnvironment : Win32cr::Foundation::PSTR, pszzCoreDriverDependencies : Win32cr::Foundation::PSTR, cCorePrinterDrivers : UInt32, pCorePrinterDrivers : Win32cr::Graphics::Printing::CORE_PRINTER_DRIVERA*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.GetCorePrinterDriversA(pszServer, pszEnvironment, pszzCoreDriverDependencies, cCorePrinterDrivers, pCorePrinterDrivers)
+    Win32cr::LibCBridge.call C.GetCorePrinterDriversA(pszServer, pszEnvironment, pszzCoreDriverDependencies, cCorePrinterDrivers, pCorePrinterDrivers), "winspool.drv"
     {% end %}
   end
 
   def getCorePrinterDriversW(pszServer : Win32cr::Foundation::PWSTR, pszEnvironment : Win32cr::Foundation::PWSTR, pszzCoreDriverDependencies : Win32cr::Foundation::PWSTR, cCorePrinterDrivers : UInt32, pCorePrinterDrivers : Win32cr::Graphics::Printing::CORE_PRINTER_DRIVERW*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.GetCorePrinterDriversW(pszServer, pszEnvironment, pszzCoreDriverDependencies, cCorePrinterDrivers, pCorePrinterDrivers)
+    Win32cr::LibCBridge.call C.GetCorePrinterDriversW(pszServer, pszEnvironment, pszzCoreDriverDependencies, cCorePrinterDrivers, pCorePrinterDrivers), "winspool.drv"
     {% end %}
   end
 
   def corePrinterDriverInstalledA(pszServer : Win32cr::Foundation::PSTR, pszEnvironment : Win32cr::Foundation::PSTR, core_driver_guid : LibC::GUID, ftDriverDate : Win32cr::Foundation::FILETIME, dwlDriverVersion : UInt64, pbDriverInstalled : Win32cr::Foundation::BOOL*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.CorePrinterDriverInstalledA(pszServer, pszEnvironment, core_driver_guid, ftDriverDate, dwlDriverVersion, pbDriverInstalled)
+    Win32cr::LibCBridge.call C.CorePrinterDriverInstalledA(pszServer, pszEnvironment, core_driver_guid, ftDriverDate, dwlDriverVersion, pbDriverInstalled), "winspool.drv"
     {% end %}
   end
 
   def corePrinterDriverInstalledW(pszServer : Win32cr::Foundation::PWSTR, pszEnvironment : Win32cr::Foundation::PWSTR, core_driver_guid : LibC::GUID, ftDriverDate : Win32cr::Foundation::FILETIME, dwlDriverVersion : UInt64, pbDriverInstalled : Win32cr::Foundation::BOOL*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.CorePrinterDriverInstalledW(pszServer, pszEnvironment, core_driver_guid, ftDriverDate, dwlDriverVersion, pbDriverInstalled)
+    Win32cr::LibCBridge.call C.CorePrinterDriverInstalledW(pszServer, pszEnvironment, core_driver_guid, ftDriverDate, dwlDriverVersion, pbDriverInstalled), "winspool.drv"
     {% end %}
   end
 
   def getPrinterDriverPackagePathA(pszServer : Win32cr::Foundation::PSTR, pszEnvironment : Win32cr::Foundation::PSTR, pszLanguage : Win32cr::Foundation::PSTR, pszPackageID : Win32cr::Foundation::PSTR, pszDriverPackageCab : Win32cr::Foundation::PSTR, cchDriverPackageCab : UInt32, pcchRequiredSize : UInt32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.GetPrinterDriverPackagePathA(pszServer, pszEnvironment, pszLanguage, pszPackageID, pszDriverPackageCab, cchDriverPackageCab, pcchRequiredSize)
+    Win32cr::LibCBridge.call C.GetPrinterDriverPackagePathA(pszServer, pszEnvironment, pszLanguage, pszPackageID, pszDriverPackageCab, cchDriverPackageCab, pcchRequiredSize), "winspool.drv"
     {% end %}
   end
 
   def getPrinterDriverPackagePathW(pszServer : Win32cr::Foundation::PWSTR, pszEnvironment : Win32cr::Foundation::PWSTR, pszLanguage : Win32cr::Foundation::PWSTR, pszPackageID : Win32cr::Foundation::PWSTR, pszDriverPackageCab : Win32cr::Foundation::PWSTR, cchDriverPackageCab : UInt32, pcchRequiredSize : UInt32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.GetPrinterDriverPackagePathW(pszServer, pszEnvironment, pszLanguage, pszPackageID, pszDriverPackageCab, cchDriverPackageCab, pcchRequiredSize)
+    Win32cr::LibCBridge.call C.GetPrinterDriverPackagePathW(pszServer, pszEnvironment, pszLanguage, pszPackageID, pszDriverPackageCab, cchDriverPackageCab, pcchRequiredSize), "winspool.drv"
     {% end %}
   end
 
   def deletePrinterDriverPackageA(pszServer : Win32cr::Foundation::PSTR, pszInfPath : Win32cr::Foundation::PSTR, pszEnvironment : Win32cr::Foundation::PSTR) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.DeletePrinterDriverPackageA(pszServer, pszInfPath, pszEnvironment)
+    Win32cr::LibCBridge.call C.DeletePrinterDriverPackageA(pszServer, pszInfPath, pszEnvironment), "winspool.drv"
     {% end %}
   end
 
   def deletePrinterDriverPackageW(pszServer : Win32cr::Foundation::PWSTR, pszInfPath : Win32cr::Foundation::PWSTR, pszEnvironment : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.DeletePrinterDriverPackageW(pszServer, pszInfPath, pszEnvironment)
+    Win32cr::LibCBridge.call C.DeletePrinterDriverPackageW(pszServer, pszInfPath, pszEnvironment), "winspool.drv"
     {% end %}
   end
 
   def reportJobProcessingProgress(printerHandle : Win32cr::Foundation::HANDLE, jobId : UInt32, jobOperation : Win32cr::Graphics::Printing::EPrintXPSJobOperation, jobProgress : Win32cr::Graphics::Printing::EPrintXPSJobProgress) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.ReportJobProcessingProgress(printerHandle, jobId, jobOperation, jobProgress)
+    Win32cr::LibCBridge.call C.ReportJobProcessingProgress(printerHandle, jobId, jobOperation, jobProgress), "winspool.drv"
     {% end %}
   end
 
   def getPrinterDriver2A(hWnd : Win32cr::Foundation::HWND, hPrinter : Win32cr::Graphics::Printing::PRINTER_HANDLE, pEnvironment : Win32cr::Foundation::PSTR, level : UInt32, pDriverInfo : UInt8*, cbBuf : UInt32, pcbNeeded : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetPrinterDriver2A(hWnd, hPrinter, pEnvironment, level, pDriverInfo, cbBuf, pcbNeeded)
+    Win32cr::LibCBridge.call C.GetPrinterDriver2A(hWnd, hPrinter, pEnvironment, level, pDriverInfo, cbBuf, pcbNeeded), "winspool.drv"
     {% end %}
   end
 
   def getPrinterDriver2W(hWnd : Win32cr::Foundation::HWND, hPrinter : Win32cr::Graphics::Printing::PRINTER_HANDLE, pEnvironment : Win32cr::Foundation::PWSTR, level : UInt32, pDriverInfo : UInt8*, cbBuf : UInt32, pcbNeeded : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetPrinterDriver2W(hWnd, hPrinter, pEnvironment, level, pDriverInfo, cbBuf, pcbNeeded)
+    Win32cr::LibCBridge.call C.GetPrinterDriver2W(hWnd, hPrinter, pEnvironment, level, pDriverInfo, cbBuf, pcbNeeded), "winspool.drv"
     {% end %}
   end
 
   def getPrintExecutionData(pData : Win32cr::Graphics::Printing::PRINT_EXECUTION_DATA*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetPrintExecutionData(pData)
+    Win32cr::LibCBridge.call C.GetPrintExecutionData(pData), "winspool.drv"
     {% end %}
   end
 
   def getJobNamedPropertyValue(hPrinter : Win32cr::Graphics::Printing::PRINTER_HANDLE, job_id : UInt32, pszName : Win32cr::Foundation::PWSTR, pValue : Win32cr::Graphics::Printing::PrintPropertyValue*) : UInt32
     {% if !flag?(:docs) %}
-    C.GetJobNamedPropertyValue(hPrinter, job_id, pszName, pValue)
+    Win32cr::LibCBridge.call C.GetJobNamedPropertyValue(hPrinter, job_id, pszName, pValue), "winspool.drv"
     {% end %}
   end
 
   def freePrintPropertyValue(pValue : Win32cr::Graphics::Printing::PrintPropertyValue*) : Void
     {% if !flag?(:docs) %}
-    C.FreePrintPropertyValue(pValue)
+    Win32cr::LibCBridge.call C.FreePrintPropertyValue(pValue), "winspool.drv"
     {% end %}
   end
 
   def freePrintNamedPropertyArray(cProperties : UInt32, ppProperties : Win32cr::Graphics::Printing::PrintNamedProperty**) : Void
     {% if !flag?(:docs) %}
-    C.FreePrintNamedPropertyArray(cProperties, ppProperties)
+    Win32cr::LibCBridge.call C.FreePrintNamedPropertyArray(cProperties, ppProperties), "winspool.drv"
     {% end %}
   end
 
   def setJobNamedProperty(hPrinter : Win32cr::Graphics::Printing::PRINTER_HANDLE, job_id : UInt32, pProperty : Win32cr::Graphics::Printing::PrintNamedProperty*) : UInt32
     {% if !flag?(:docs) %}
-    C.SetJobNamedProperty(hPrinter, job_id, pProperty)
+    Win32cr::LibCBridge.call C.SetJobNamedProperty(hPrinter, job_id, pProperty), "winspool.drv"
     {% end %}
   end
 
   def deleteJobNamedProperty(hPrinter : Win32cr::Graphics::Printing::PRINTER_HANDLE, job_id : UInt32, pszName : Win32cr::Foundation::PWSTR) : UInt32
     {% if !flag?(:docs) %}
-    C.DeleteJobNamedProperty(hPrinter, job_id, pszName)
+    Win32cr::LibCBridge.call C.DeleteJobNamedProperty(hPrinter, job_id, pszName), "winspool.drv"
     {% end %}
   end
 
   def enumJobNamedProperties(hPrinter : Win32cr::Graphics::Printing::PRINTER_HANDLE, job_id : UInt32, pcProperties : UInt32*, ppProperties : Win32cr::Graphics::Printing::PrintNamedProperty**) : UInt32
     {% if !flag?(:docs) %}
-    C.EnumJobNamedProperties(hPrinter, job_id, pcProperties, ppProperties)
+    Win32cr::LibCBridge.call C.EnumJobNamedProperties(hPrinter, job_id, pcProperties, ppProperties), "winspool.drv"
     {% end %}
   end
 
   def getPrintOutputInfo(hWnd : Win32cr::Foundation::HWND, pszPrinter : Win32cr::Foundation::PWSTR, phFile : Win32cr::Foundation::HANDLE*, ppszOutputFile : Win32cr::Foundation::PWSTR*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.GetPrintOutputInfo(hWnd, pszPrinter, phFile, ppszOutputFile)
+    Win32cr::LibCBridge.call C.GetPrintOutputInfo(hWnd, pszPrinter, phFile, ppszOutputFile), "winspool.drv"
     {% end %}
   end
 
   def devQueryPrintEx(pDQPInfo : Win32cr::Graphics::Printing::DEVQUERYPRINT_INFO*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.DevQueryPrintEx(pDQPInfo)
+    Win32cr::LibCBridge.call C.DevQueryPrintEx(pDQPInfo), "winspool.drv"
     {% end %}
   end
 
   def registerForPrintAsyncNotifications(pszName : Win32cr::Foundation::PWSTR, pNotificationType : LibC::GUID*, eUserFilter : Win32cr::Graphics::Printing::PrintAsyncNotifyUserFilter, eConversationStyle : Win32cr::Graphics::Printing::PrintAsyncNotifyConversationStyle, pCallback : Void*, phNotify : Win32cr::Foundation::HANDLE*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.RegisterForPrintAsyncNotifications(pszName, pNotificationType, eUserFilter, eConversationStyle, pCallback, phNotify)
+    Win32cr::LibCBridge.call C.RegisterForPrintAsyncNotifications(pszName, pNotificationType, eUserFilter, eConversationStyle, pCallback, phNotify), "winspool.drv"
     {% end %}
   end
 
   def unRegisterForPrintAsyncNotifications(param0 : Win32cr::Foundation::HANDLE) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.UnRegisterForPrintAsyncNotifications(param0)
+    Win32cr::LibCBridge.call C.UnRegisterForPrintAsyncNotifications(param0), "winspool.drv"
     {% end %}
   end
 
   def createPrintAsyncNotifyChannel(pszName : Win32cr::Foundation::PWSTR, pNotificationType : LibC::GUID*, eUserFilter : Win32cr::Graphics::Printing::PrintAsyncNotifyUserFilter, eConversationStyle : Win32cr::Graphics::Printing::PrintAsyncNotifyConversationStyle, pCallback : Void*, ppIAsynchNotification : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.CreatePrintAsyncNotifyChannel(pszName, pNotificationType, eUserFilter, eConversationStyle, pCallback, ppIAsynchNotification)
+    Win32cr::LibCBridge.call C.CreatePrintAsyncNotifyChannel(pszName, pNotificationType, eUserFilter, eConversationStyle, pCallback, ppIAsynchNotification), "winspool.drv"
     {% end %}
   end
 
+  # Loaded from `spoolss.dll` at runtime: there is no import library for it.
   def routerUnregisterForPrintAsyncNotifications(hNotify : Win32cr::Foundation::HANDLE) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.RouterUnregisterForPrintAsyncNotifications(hNotify)
+    Win32cr::LibCBridge.call C.RouterUnregisterForPrintAsyncNotifications(hNotify), "spoolss.dll", link: false
     {% end %}
   end
 
+  # Loaded from `spoolss.dll` at runtime: there is no import library for it.
   def routerCreatePrintAsyncNotificationChannel(pName : Win32cr::Foundation::PWSTR, pNotificationType : LibC::GUID*, eNotifyFilter : Win32cr::Graphics::Printing::PrintAsyncNotifyUserFilter, eConversationStyle : Win32cr::Graphics::Printing::PrintAsyncNotifyConversationStyle, pCallback : Void*, ppIAsynchNotification : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.RouterCreatePrintAsyncNotificationChannel(pName, pNotificationType, eNotifyFilter, eConversationStyle, pCallback, ppIAsynchNotification)
+    Win32cr::LibCBridge.call C.RouterCreatePrintAsyncNotificationChannel(pName, pNotificationType, eNotifyFilter, eConversationStyle, pCallback, ppIAsynchNotification), "spoolss.dll", link: false
     {% end %}
   end
 
+  # Loaded from `spoolss.dll` at runtime: there is no import library for it.
   def routerGetPrintClassObject(pPrinter : Win32cr::Foundation::PWSTR, riid : LibC::GUID*, ppv : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.RouterGetPrintClassObject(pPrinter, riid, ppv)
+    Win32cr::LibCBridge.call C.RouterGetPrintClassObject(pPrinter, riid, ppv), "spoolss.dll", link: false
     {% end %}
   end
 
   def gdiGetSpoolFileHandle(pwszPrinterName : Win32cr::Foundation::PWSTR, pDevmode : Win32cr::Graphics::Gdi::DEVMODEW*, pwszDocName : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::HANDLE
     {% if !flag?(:docs) %}
-    C.GdiGetSpoolFileHandle(pwszPrinterName, pDevmode, pwszDocName)
+    Win32cr::LibCBridge.call C.GdiGetSpoolFileHandle(pwszPrinterName, pDevmode, pwszDocName), "gdi32.dll"
     {% end %}
   end
 
   def gdiDeleteSpoolFileHandle(spool_file_handle : Win32cr::Foundation::HANDLE) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GdiDeleteSpoolFileHandle(spool_file_handle)
+    Win32cr::LibCBridge.call C.GdiDeleteSpoolFileHandle(spool_file_handle), "gdi32.dll"
     {% end %}
   end
 
   def gdiGetPageCount(spool_file_handle : Win32cr::Foundation::HANDLE) : UInt32
     {% if !flag?(:docs) %}
-    C.GdiGetPageCount(spool_file_handle)
+    Win32cr::LibCBridge.call C.GdiGetPageCount(spool_file_handle), "gdi32.dll"
     {% end %}
   end
 
   def gdiGetDC(spool_file_handle : Win32cr::Foundation::HANDLE) : Win32cr::Graphics::Gdi::HDC
     {% if !flag?(:docs) %}
-    C.GdiGetDC(spool_file_handle)
+    Win32cr::LibCBridge.call C.GdiGetDC(spool_file_handle), "gdi32.dll"
     {% end %}
   end
 
   def gdiGetPageHandle(spool_file_handle : Win32cr::Foundation::HANDLE, page : UInt32, pdwPageType : UInt32*) : Win32cr::Foundation::HANDLE
     {% if !flag?(:docs) %}
-    C.GdiGetPageHandle(spool_file_handle, page, pdwPageType)
+    Win32cr::LibCBridge.call C.GdiGetPageHandle(spool_file_handle, page, pdwPageType), "gdi32.dll"
     {% end %}
   end
 
   def gdiStartDocEMF(spool_file_handle : Win32cr::Foundation::HANDLE, pDocInfo : Win32cr::Storage::Xps::DOCINFOW*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GdiStartDocEMF(spool_file_handle, pDocInfo)
+    Win32cr::LibCBridge.call C.GdiStartDocEMF(spool_file_handle, pDocInfo), "gdi32.dll"
     {% end %}
   end
 
   def gdiStartPageEMF(spool_file_handle : Win32cr::Foundation::HANDLE) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GdiStartPageEMF(spool_file_handle)
+    Win32cr::LibCBridge.call C.GdiStartPageEMF(spool_file_handle), "gdi32.dll"
     {% end %}
   end
 
   def gdiPlayPageEMF(spool_file_handle : Win32cr::Foundation::HANDLE, hemf : Win32cr::Foundation::HANDLE, prectDocument : Win32cr::Foundation::RECT*, prectBorder : Win32cr::Foundation::RECT*, prectClip : Win32cr::Foundation::RECT*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GdiPlayPageEMF(spool_file_handle, hemf, prectDocument, prectBorder, prectClip)
+    Win32cr::LibCBridge.call C.GdiPlayPageEMF(spool_file_handle, hemf, prectDocument, prectBorder, prectClip), "gdi32.dll"
     {% end %}
   end
 
   def gdiEndPageEMF(spool_file_handle : Win32cr::Foundation::HANDLE, dwOptimization : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GdiEndPageEMF(spool_file_handle, dwOptimization)
+    Win32cr::LibCBridge.call C.GdiEndPageEMF(spool_file_handle, dwOptimization), "gdi32.dll"
     {% end %}
   end
 
   def gdiEndDocEMF(spool_file_handle : Win32cr::Foundation::HANDLE) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GdiEndDocEMF(spool_file_handle)
+    Win32cr::LibCBridge.call C.GdiEndDocEMF(spool_file_handle), "gdi32.dll"
     {% end %}
   end
 
   def gdiGetDevmodeForPage(spool_file_handle : Win32cr::Foundation::HANDLE, dwPageNumber : UInt32, pCurrDM : Win32cr::Graphics::Gdi::DEVMODEW**, pLastDM : Win32cr::Graphics::Gdi::DEVMODEW**) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GdiGetDevmodeForPage(spool_file_handle, dwPageNumber, pCurrDM, pLastDM)
+    Win32cr::LibCBridge.call C.GdiGetDevmodeForPage(spool_file_handle, dwPageNumber, pCurrDM, pLastDM), "gdi32.dll"
     {% end %}
   end
 
   def gdiResetDCEMF(spool_file_handle : Win32cr::Foundation::HANDLE, pCurrDM : Win32cr::Graphics::Gdi::DEVMODEW*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GdiResetDCEMF(spool_file_handle, pCurrDM)
+    Win32cr::LibCBridge.call C.GdiResetDCEMF(spool_file_handle, pCurrDM), "gdi32.dll"
     {% end %}
   end
 
   def getJobAttributes(pPrinterName : Win32cr::Foundation::PWSTR, pDevmode : Win32cr::Graphics::Gdi::DEVMODEW*, pAttributeInfo : Win32cr::Graphics::Printing::ATTRIBUTE_INFO_3*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetJobAttributes(pPrinterName, pDevmode, pAttributeInfo)
+    Win32cr::LibCBridge.call C.GetJobAttributes(pPrinterName, pDevmode, pAttributeInfo), "spoolss.dll"
     {% end %}
   end
 
   def getJobAttributesEx(pPrinterName : Win32cr::Foundation::PWSTR, pDevmode : Win32cr::Graphics::Gdi::DEVMODEW*, dwLevel : UInt32, pAttributeInfo : UInt8*, nSize : UInt32, dwFlags : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetJobAttributesEx(pPrinterName, pDevmode, dwLevel, pAttributeInfo, nSize, dwFlags)
+    Win32cr::LibCBridge.call C.GetJobAttributesEx(pPrinterName, pDevmode, dwLevel, pAttributeInfo, nSize, dwFlags), "spoolss.dll"
     {% end %}
   end
 
   def createPrinterIC(hPrinter : Win32cr::Graphics::Printing::PRINTER_HANDLE, pDevMode : Win32cr::Graphics::Gdi::DEVMODEW*) : Win32cr::Foundation::HANDLE
     {% if !flag?(:docs) %}
-    C.CreatePrinterIC(hPrinter, pDevMode)
+    Win32cr::LibCBridge.call C.CreatePrinterIC(hPrinter, pDevMode), "winspool.drv"
     {% end %}
   end
 
   def playGdiScriptOnPrinterIC(hPrinterIC : Win32cr::Foundation::HANDLE, pIn : UInt8*, cIn : UInt32, pOut : UInt8*, cOut : UInt32, ul : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.PlayGdiScriptOnPrinterIC(hPrinterIC, pIn, cIn, pOut, cOut, ul)
+    Win32cr::LibCBridge.call C.PlayGdiScriptOnPrinterIC(hPrinterIC, pIn, cIn, pOut, cOut, ul), "winspool.drv"
     {% end %}
   end
 
   def deletePrinterIC(hPrinterIC : Win32cr::Foundation::HANDLE) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.DeletePrinterIC(hPrinterIC)
+    Win32cr::LibCBridge.call C.DeletePrinterIC(hPrinterIC), "winspool.drv"
     {% end %}
   end
 
   def devQueryPrint(hPrinter : Win32cr::Graphics::Printing::PRINTER_HANDLE, pDevMode : Win32cr::Graphics::Gdi::DEVMODEA*, pResID : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.DevQueryPrint(hPrinter, pDevMode, pResID)
+    Win32cr::LibCBridge.call C.DevQueryPrint(hPrinter, pDevMode, pResID), "winspool.drv"
     {% end %}
   end
 
   def revertToPrinterSelf : Win32cr::Foundation::HANDLE
     {% if !flag?(:docs) %}
-    C.RevertToPrinterSelf
+    Win32cr::LibCBridge.call C.RevertToPrinterSelf, "spoolss.dll"
     {% end %}
   end
 
   def impersonatePrinterClient(hToken : Win32cr::Foundation::HANDLE) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.ImpersonatePrinterClient(hToken)
+    Win32cr::LibCBridge.call C.ImpersonatePrinterClient(hToken), "spoolss.dll"
     {% end %}
   end
 
   def replyPrinterChangeNotification(hPrinter : Win32cr::Graphics::Printing::PRINTER_HANDLE, fdwChangeFlags : UInt32, pdwResult : UInt32*, pPrinterNotifyInfo : Void*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.ReplyPrinterChangeNotification(hPrinter, fdwChangeFlags, pdwResult, pPrinterNotifyInfo)
+    Win32cr::LibCBridge.call C.ReplyPrinterChangeNotification(hPrinter, fdwChangeFlags, pdwResult, pPrinterNotifyInfo), "spoolss.dll"
     {% end %}
   end
 
   def replyPrinterChangeNotificationEx(hNotify : Win32cr::Foundation::HANDLE, dwColor : UInt32, fdwFlags : UInt32, pdwResult : UInt32*, pPrinterNotifyInfo : Void*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.ReplyPrinterChangeNotificationEx(hNotify, dwColor, fdwFlags, pdwResult, pPrinterNotifyInfo)
+    Win32cr::LibCBridge.call C.ReplyPrinterChangeNotificationEx(hNotify, dwColor, fdwFlags, pdwResult, pPrinterNotifyInfo), "spoolss.dll"
     {% end %}
   end
 
   def partialReplyPrinterChangeNotification(hPrinter : Win32cr::Graphics::Printing::PRINTER_HANDLE, pDataSrc : Win32cr::Graphics::Printing::PRINTER_NOTIFY_INFO_DATA*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.PartialReplyPrinterChangeNotification(hPrinter, pDataSrc)
+    Win32cr::LibCBridge.call C.PartialReplyPrinterChangeNotification(hPrinter, pDataSrc), "spoolss.dll"
     {% end %}
   end
 
   def routerAllocPrinterNotifyInfo(cPrinterNotifyInfoData : UInt32) : Win32cr::Graphics::Printing::PRINTER_NOTIFY_INFO*
     {% if !flag?(:docs) %}
-    C.RouterAllocPrinterNotifyInfo(cPrinterNotifyInfoData)
+    Win32cr::LibCBridge.call C.RouterAllocPrinterNotifyInfo(cPrinterNotifyInfoData), "spoolss.dll"
     {% end %}
   end
 
   def routerFreePrinterNotifyInfo(pInfo : Win32cr::Graphics::Printing::PRINTER_NOTIFY_INFO*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.RouterFreePrinterNotifyInfo(pInfo)
+    Win32cr::LibCBridge.call C.RouterFreePrinterNotifyInfo(pInfo), "spoolss.dll"
     {% end %}
   end
 
   def routerAllocBidiResponseContainer(count : UInt32) : Win32cr::Graphics::Printing::BIDI_RESPONSE_CONTAINER*
     {% if !flag?(:docs) %}
-    C.RouterAllocBidiResponseContainer(count)
+    Win32cr::LibCBridge.call C.RouterAllocBidiResponseContainer(count), "spoolss.dll"
     {% end %}
   end
 
   def routerAllocBidiMem(num_bytes : LibC::UIntPtrT) : Void*
     {% if !flag?(:docs) %}
-    C.RouterAllocBidiMem(num_bytes)
+    Win32cr::LibCBridge.call C.RouterAllocBidiMem(num_bytes), "spoolss.dll"
     {% end %}
   end
 
   def routerFreeBidiResponseContainer(pData : Win32cr::Graphics::Printing::BIDI_RESPONSE_CONTAINER*) : UInt32
     {% if !flag?(:docs) %}
-    C.RouterFreeBidiResponseContainer(pData)
+    Win32cr::LibCBridge.call C.RouterFreeBidiResponseContainer(pData), "spoolss.dll"
     {% end %}
   end
 
   def routerFreeBidiMem(pMemPointer : Void*) : Void
     {% if !flag?(:docs) %}
-    C.RouterFreeBidiMem(pMemPointer)
+    Win32cr::LibCBridge.call C.RouterFreeBidiMem(pMemPointer), "spoolss.dll"
     {% end %}
   end
 
   def appendPrinterNotifyInfoData(pInfoDest : Win32cr::Graphics::Printing::PRINTER_NOTIFY_INFO*, pDataSrc : Win32cr::Graphics::Printing::PRINTER_NOTIFY_INFO_DATA*, fdwFlags : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.AppendPrinterNotifyInfoData(pInfoDest, pDataSrc, fdwFlags)
+    Win32cr::LibCBridge.call C.AppendPrinterNotifyInfoData(pInfoDest, pDataSrc, fdwFlags), "spoolss.dll"
     {% end %}
   end
 
   def callRouterFindFirstPrinterChangeNotification(hPrinterRPC : Win32cr::Foundation::HANDLE, fdwFilterFlags : UInt32, fdwOptions : UInt32, hNotify : Win32cr::Foundation::HANDLE, pPrinterNotifyOptions : Win32cr::Graphics::Printing::PRINTER_NOTIFY_OPTIONS*) : UInt32
     {% if !flag?(:docs) %}
-    C.CallRouterFindFirstPrinterChangeNotification(hPrinterRPC, fdwFilterFlags, fdwOptions, hNotify, pPrinterNotifyOptions)
+    Win32cr::LibCBridge.call C.CallRouterFindFirstPrinterChangeNotification(hPrinterRPC, fdwFilterFlags, fdwOptions, hNotify, pPrinterNotifyOptions), "spoolss.dll"
     {% end %}
   end
 
   def providorFindFirstPrinterChangeNotification(hPrinter : Win32cr::Graphics::Printing::PRINTER_HANDLE, fdwFlags : UInt32, fdwOptions : UInt32, hNotify : Win32cr::Foundation::HANDLE, pPrinterNotifyOptions : Void*, pvReserved1 : Void*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.ProvidorFindFirstPrinterChangeNotification(hPrinter, fdwFlags, fdwOptions, hNotify, pPrinterNotifyOptions, pvReserved1)
+    Win32cr::LibCBridge.call C.ProvidorFindFirstPrinterChangeNotification(hPrinter, fdwFlags, fdwOptions, hNotify, pPrinterNotifyOptions, pvReserved1), "spoolss.dll"
     {% end %}
   end
 
   def providorFindClosePrinterChangeNotification(hPrinter : Win32cr::Graphics::Printing::PRINTER_HANDLE) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.ProvidorFindClosePrinterChangeNotification(hPrinter)
+    Win32cr::LibCBridge.call C.ProvidorFindClosePrinterChangeNotification(hPrinter), "spoolss.dll"
     {% end %}
   end
 
   def spoolerFindFirstPrinterChangeNotification(hPrinter : Win32cr::Graphics::Printing::PRINTER_HANDLE, fdwFilterFlags : UInt32, fdwOptions : UInt32, pPrinterNotifyOptions : Void*, pvReserved : Void*, pNotificationConfig : Void*, phNotify : Win32cr::Foundation::HANDLE*, phEvent : Win32cr::Foundation::HANDLE*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SpoolerFindFirstPrinterChangeNotification(hPrinter, fdwFilterFlags, fdwOptions, pPrinterNotifyOptions, pvReserved, pNotificationConfig, phNotify, phEvent)
+    Win32cr::LibCBridge.call C.SpoolerFindFirstPrinterChangeNotification(hPrinter, fdwFilterFlags, fdwOptions, pPrinterNotifyOptions, pvReserved, pNotificationConfig, phNotify, phEvent), "spoolss.dll"
     {% end %}
   end
 
   def spoolerFindNextPrinterChangeNotification(hPrinter : Win32cr::Graphics::Printing::PRINTER_HANDLE, pfdwChange : UInt32*, pPrinterNotifyOptions : Void*, ppPrinterNotifyInfo : Void**) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SpoolerFindNextPrinterChangeNotification(hPrinter, pfdwChange, pPrinterNotifyOptions, ppPrinterNotifyInfo)
+    Win32cr::LibCBridge.call C.SpoolerFindNextPrinterChangeNotification(hPrinter, pfdwChange, pPrinterNotifyOptions, ppPrinterNotifyInfo), "spoolss.dll"
     {% end %}
   end
 
   def spoolerRefreshPrinterChangeNotification(hPrinter : Win32cr::Graphics::Printing::PRINTER_HANDLE, dwColor : UInt32, pOptions : Win32cr::Graphics::Printing::PRINTER_NOTIFY_OPTIONS*, ppInfo : Win32cr::Graphics::Printing::PRINTER_NOTIFY_INFO**) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SpoolerRefreshPrinterChangeNotification(hPrinter, dwColor, pOptions, ppInfo)
+    Win32cr::LibCBridge.call C.SpoolerRefreshPrinterChangeNotification(hPrinter, dwColor, pOptions, ppInfo), "spoolss.dll"
     {% end %}
   end
 
   def spoolerFreePrinterNotifyInfo(pInfo : Win32cr::Graphics::Printing::PRINTER_NOTIFY_INFO*) : Void
     {% if !flag?(:docs) %}
-    C.SpoolerFreePrinterNotifyInfo(pInfo)
+    Win32cr::LibCBridge.call C.SpoolerFreePrinterNotifyInfo(pInfo), "spoolss.dll"
     {% end %}
   end
 
   def spoolerFindClosePrinterChangeNotification(hPrinter : Win32cr::Graphics::Printing::PRINTER_HANDLE) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SpoolerFindClosePrinterChangeNotification(hPrinter)
+    Win32cr::LibCBridge.call C.SpoolerFindClosePrinterChangeNotification(hPrinter), "spoolss.dll"
     {% end %}
   end
 
   def spoolerCopyFileEvent(pszPrinterName : Win32cr::Foundation::PWSTR, pszKey : Win32cr::Foundation::PWSTR, dwCopyFileEvent : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SpoolerCopyFileEvent(pszPrinterName, pszKey, dwCopyFileEvent)
+    Win32cr::LibCBridge.call C.SpoolerCopyFileEvent(pszPrinterName, pszKey, dwCopyFileEvent), "mscms.dll"
     {% end %}
   end
 
   def generateCopyFilePaths(pszPrinterName : Win32cr::Foundation::PWSTR, pszDirectory : Win32cr::Foundation::PWSTR, pSplClientInfo : UInt8*, dwLevel : UInt32, pszSourceDir : Win32cr::Foundation::PWSTR, pcchSourceDirSize : UInt32*, pszTargetDir : Win32cr::Foundation::PWSTR, pcchTargetDirSize : UInt32*, dwFlags : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.GenerateCopyFilePaths(pszPrinterName, pszDirectory, pSplClientInfo, dwLevel, pszSourceDir, pcchSourceDirSize, pszTargetDir, pcchTargetDirSize, dwFlags)
+    Win32cr::LibCBridge.call C.GenerateCopyFilePaths(pszPrinterName, pszDirectory, pSplClientInfo, dwLevel, pszSourceDir, pcchSourceDirSize, pszTargetDir, pcchTargetDirSize, dwFlags), "mscms.dll"
     {% end %}
   end
 
   def splPromptUIInUsersSession(hPrinter : Win32cr::Graphics::Printing::PRINTER_HANDLE, job_id : UInt32, pUIParams : Win32cr::Graphics::Printing::SHOWUIPARAMS*, pResponse : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SplPromptUIInUsersSession(hPrinter, job_id, pUIParams, pResponse)
+    Win32cr::LibCBridge.call C.SplPromptUIInUsersSession(hPrinter, job_id, pUIParams, pResponse), "spoolss.dll"
     {% end %}
   end
 
   def splIsSessionZero(hPrinter : Win32cr::Graphics::Printing::PRINTER_HANDLE, job_id : UInt32, pIsSessionZero : Win32cr::Foundation::BOOL*) : UInt32
     {% if !flag?(:docs) %}
-    C.SplIsSessionZero(hPrinter, job_id, pIsSessionZero)
+    Win32cr::LibCBridge.call C.SplIsSessionZero(hPrinter, job_id, pIsSessionZero), "spoolss.dll"
     {% end %}
   end
 
   def addPrintDeviceObject(hPrinter : Win32cr::Graphics::Printing::PRINTER_HANDLE, phDeviceObject : Win32cr::Foundation::HANDLE*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.AddPrintDeviceObject(hPrinter, phDeviceObject)
+    Win32cr::LibCBridge.call C.AddPrintDeviceObject(hPrinter, phDeviceObject), "spoolss.dll"
     {% end %}
   end
 
   def updatePrintDeviceObject(hPrinter : Win32cr::Graphics::Printing::PRINTER_HANDLE, hDeviceObject : Win32cr::Foundation::HANDLE) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.UpdatePrintDeviceObject(hPrinter, hDeviceObject)
+    Win32cr::LibCBridge.call C.UpdatePrintDeviceObject(hPrinter, hDeviceObject), "spoolss.dll"
     {% end %}
   end
 
   def removePrintDeviceObject(hDeviceObject : Win32cr::Foundation::HANDLE) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.RemovePrintDeviceObject(hDeviceObject)
+    Win32cr::LibCBridge.call C.RemovePrintDeviceObject(hDeviceObject), "spoolss.dll"
     {% end %}
   end
 
   @[Link("compstui")]
   @[Link("winspool")]
-  @[Link("spoolss")]
   @[Link("gdi32")]
+  @[Link("spoolss")]
   @[Link("mscms")]
   {% if !flag?(:docs) %}
   lib C
@@ -11426,14 +11430,11 @@ module Win32cr::Graphics::Printing
     # :nodoc:
     fun CreatePrintAsyncNotifyChannel(pszName : Win32cr::Foundation::PWSTR, pNotificationType : LibC::GUID*, eUserFilter : Win32cr::Graphics::Printing::PrintAsyncNotifyUserFilter, eConversationStyle : Win32cr::Graphics::Printing::PrintAsyncNotifyConversationStyle, pCallback : Void*, ppIAsynchNotification : Void**) : Win32cr::Foundation::HRESULT
 
-    # :nodoc:
-    fun RouterUnregisterForPrintAsyncNotifications(hNotify : Win32cr::Foundation::HANDLE) : Win32cr::Foundation::HRESULT
+    # RouterUnregisterForPrintAsyncNotifications is loaded from spoolss.dll at runtime; there is no import library for it.
 
-    # :nodoc:
-    fun RouterCreatePrintAsyncNotificationChannel(pName : Win32cr::Foundation::PWSTR, pNotificationType : LibC::GUID*, eNotifyFilter : Win32cr::Graphics::Printing::PrintAsyncNotifyUserFilter, eConversationStyle : Win32cr::Graphics::Printing::PrintAsyncNotifyConversationStyle, pCallback : Void*, ppIAsynchNotification : Void**) : Win32cr::Foundation::HRESULT
+    # RouterCreatePrintAsyncNotificationChannel is loaded from spoolss.dll at runtime; there is no import library for it.
 
-    # :nodoc:
-    fun RouterGetPrintClassObject(pPrinter : Win32cr::Foundation::PWSTR, riid : LibC::GUID*, ppv : Void**) : Win32cr::Foundation::HRESULT
+    # RouterGetPrintClassObject is loaded from spoolss.dll at runtime; there is no import library for it.
 
     # :nodoc:
     fun GdiGetSpoolFileHandle(pwszPrinterName : Win32cr::Foundation::PWSTR, pDevmode : Win32cr::Graphics::Gdi::DEVMODEW*, pwszDocName : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::HANDLE

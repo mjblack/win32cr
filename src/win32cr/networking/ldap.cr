@@ -1,6 +1,7 @@
 require "./../foundation.cr"
 require "./../security/authentication/identity.cr"
 require "./../security/cryptography.cr"
+require "./../libc_bridge.cr"
 
 module Win32cr::Networking::Ldap
   extend self
@@ -637,1459 +638,1459 @@ module Win32cr::Networking::Ldap
 
   def ldapOpenW(host_name : Win32cr::Foundation::PWSTR, port_number : UInt32) : Win32cr::Networking::Ldap::LDAP*
     {% if !flag?(:docs) %}
-    C.ldap_openW(host_name, port_number)
+    Win32cr::LibCBridge.call C.ldap_openW(host_name, port_number), "wldap32.dll"
     {% end %}
   end
 
   def ldapOpenA(host_name : Win32cr::Foundation::PSTR, port_number : UInt32) : Win32cr::Networking::Ldap::LDAP*
     {% if !flag?(:docs) %}
-    C.ldap_openA(host_name, port_number)
+    Win32cr::LibCBridge.call C.ldap_openA(host_name, port_number), "wldap32.dll"
     {% end %}
   end
 
   def ldapInitW(host_name : Win32cr::Foundation::PWSTR, port_number : UInt32) : Win32cr::Networking::Ldap::LDAP*
     {% if !flag?(:docs) %}
-    C.ldap_initW(host_name, port_number)
+    Win32cr::LibCBridge.call C.ldap_initW(host_name, port_number), "wldap32.dll"
     {% end %}
   end
 
   def ldapInitA(host_name : Win32cr::Foundation::PSTR, port_number : UInt32) : Win32cr::Networking::Ldap::LDAP*
     {% if !flag?(:docs) %}
-    C.ldap_initA(host_name, port_number)
+    Win32cr::LibCBridge.call C.ldap_initA(host_name, port_number), "wldap32.dll"
     {% end %}
   end
 
   def ldapSslinitW(host_name : Win32cr::Foundation::PWSTR, port_number : UInt32, secure : Int32) : Win32cr::Networking::Ldap::LDAP*
     {% if !flag?(:docs) %}
-    C.ldap_sslinitW(host_name, port_number, secure)
+    Win32cr::LibCBridge.call C.ldap_sslinitW(host_name, port_number, secure), "wldap32.dll"
     {% end %}
   end
 
   def ldapSslinitA(host_name : Win32cr::Foundation::PSTR, port_number : UInt32, secure : Int32) : Win32cr::Networking::Ldap::LDAP*
     {% if !flag?(:docs) %}
-    C.ldap_sslinitA(host_name, port_number, secure)
+    Win32cr::LibCBridge.call C.ldap_sslinitA(host_name, port_number, secure), "wldap32.dll"
     {% end %}
   end
 
   def ldapConnect(ld : Win32cr::Networking::Ldap::LDAP*, timeout : Win32cr::Networking::Ldap::LDAP_TIMEVAL*) : UInt32
     {% if !flag?(:docs) %}
-    C.ldap_connect(ld, timeout)
+    Win32cr::LibCBridge.call C.ldap_connect(ld, timeout), "wldap32.dll"
     {% end %}
   end
 
   def ldapOpen(host_name : Win32cr::Foundation::PSTR, port_number : UInt32) : Win32cr::Networking::Ldap::LDAP*
     {% if !flag?(:docs) %}
-    C.ldap_open(host_name, port_number)
+    Win32cr::LibCBridge.call C.ldap_open(host_name, port_number), "wldap32.dll"
     {% end %}
   end
 
   def ldapInit(host_name : Win32cr::Foundation::PSTR, port_number : UInt32) : Win32cr::Networking::Ldap::LDAP*
     {% if !flag?(:docs) %}
-    C.ldap_init(host_name, port_number)
+    Win32cr::LibCBridge.call C.ldap_init(host_name, port_number), "wldap32.dll"
     {% end %}
   end
 
   def ldapSslinit(host_name : Win32cr::Foundation::PSTR, port_number : UInt32, secure : Int32) : Win32cr::Networking::Ldap::LDAP*
     {% if !flag?(:docs) %}
-    C.ldap_sslinit(host_name, port_number, secure)
+    Win32cr::LibCBridge.call C.ldap_sslinit(host_name, port_number, secure), "wldap32.dll"
     {% end %}
   end
 
   def cldapOpenW(host_name : Win32cr::Foundation::PWSTR, port_number : UInt32) : Win32cr::Networking::Ldap::LDAP*
     {% if !flag?(:docs) %}
-    C.cldap_openW(host_name, port_number)
+    Win32cr::LibCBridge.call C.cldap_openW(host_name, port_number), "wldap32.dll"
     {% end %}
   end
 
   def cldapOpenA(host_name : Win32cr::Foundation::PSTR, port_number : UInt32) : Win32cr::Networking::Ldap::LDAP*
     {% if !flag?(:docs) %}
-    C.cldap_openA(host_name, port_number)
+    Win32cr::LibCBridge.call C.cldap_openA(host_name, port_number), "wldap32.dll"
     {% end %}
   end
 
   def cldapOpen(host_name : Win32cr::Foundation::PSTR, port_number : UInt32) : Win32cr::Networking::Ldap::LDAP*
     {% if !flag?(:docs) %}
-    C.cldap_open(host_name, port_number)
+    Win32cr::LibCBridge.call C.cldap_open(host_name, port_number), "wldap32.dll"
     {% end %}
   end
 
   def ldapUnbind(ld : Win32cr::Networking::Ldap::LDAP*) : UInt32
     {% if !flag?(:docs) %}
-    C.ldap_unbind(ld)
+    Win32cr::LibCBridge.call C.ldap_unbind(ld), "wldap32.dll"
     {% end %}
   end
 
   def ldapUnbindS(ld : Win32cr::Networking::Ldap::LDAP*) : UInt32
     {% if !flag?(:docs) %}
-    C.ldap_unbind_s(ld)
+    Win32cr::LibCBridge.call C.ldap_unbind_s(ld), "wldap32.dll"
     {% end %}
   end
 
   def ldapGetOption(ld : Win32cr::Networking::Ldap::LDAP*, option : Int32, outvalue : Void*) : UInt32
     {% if !flag?(:docs) %}
-    C.ldap_get_option(ld, option, outvalue)
+    Win32cr::LibCBridge.call C.ldap_get_option(ld, option, outvalue), "wldap32.dll"
     {% end %}
   end
 
   def ldapGetOptionW(ld : Win32cr::Networking::Ldap::LDAP*, option : Int32, outvalue : Void*) : UInt32
     {% if !flag?(:docs) %}
-    C.ldap_get_optionW(ld, option, outvalue)
+    Win32cr::LibCBridge.call C.ldap_get_optionW(ld, option, outvalue), "wldap32.dll"
     {% end %}
   end
 
   def ldapSetOption(ld : Win32cr::Networking::Ldap::LDAP*, option : Int32, invalue : Void*) : UInt32
     {% if !flag?(:docs) %}
-    C.ldap_set_option(ld, option, invalue)
+    Win32cr::LibCBridge.call C.ldap_set_option(ld, option, invalue), "wldap32.dll"
     {% end %}
   end
 
   def ldapSetOptionW(ld : Win32cr::Networking::Ldap::LDAP*, option : Int32, invalue : Void*) : UInt32
     {% if !flag?(:docs) %}
-    C.ldap_set_optionW(ld, option, invalue)
+    Win32cr::LibCBridge.call C.ldap_set_optionW(ld, option, invalue), "wldap32.dll"
     {% end %}
   end
 
   def ldapSimpleBindW(ld : Win32cr::Networking::Ldap::LDAP*, dn : Win32cr::Foundation::PWSTR, passwd : Win32cr::Foundation::PWSTR) : UInt32
     {% if !flag?(:docs) %}
-    C.ldap_simple_bindW(ld, dn, passwd)
+    Win32cr::LibCBridge.call C.ldap_simple_bindW(ld, dn, passwd), "wldap32.dll"
     {% end %}
   end
 
   def ldapSimpleBindA(ld : Win32cr::Networking::Ldap::LDAP*, dn : Win32cr::Foundation::PSTR, passwd : Win32cr::Foundation::PSTR) : UInt32
     {% if !flag?(:docs) %}
-    C.ldap_simple_bindA(ld, dn, passwd)
+    Win32cr::LibCBridge.call C.ldap_simple_bindA(ld, dn, passwd), "wldap32.dll"
     {% end %}
   end
 
   def ldapSimpleBindSW(ld : Win32cr::Networking::Ldap::LDAP*, dn : Win32cr::Foundation::PWSTR, passwd : Win32cr::Foundation::PWSTR) : UInt32
     {% if !flag?(:docs) %}
-    C.ldap_simple_bind_sW(ld, dn, passwd)
+    Win32cr::LibCBridge.call C.ldap_simple_bind_sW(ld, dn, passwd), "wldap32.dll"
     {% end %}
   end
 
   def ldapSimpleBindSA(ld : Win32cr::Networking::Ldap::LDAP*, dn : Win32cr::Foundation::PSTR, passwd : Win32cr::Foundation::PSTR) : UInt32
     {% if !flag?(:docs) %}
-    C.ldap_simple_bind_sA(ld, dn, passwd)
+    Win32cr::LibCBridge.call C.ldap_simple_bind_sA(ld, dn, passwd), "wldap32.dll"
     {% end %}
   end
 
   def ldapBindW(ld : Win32cr::Networking::Ldap::LDAP*, dn : Win32cr::Foundation::PWSTR, cred : Win32cr::Foundation::PWSTR, method : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.ldap_bindW(ld, dn, cred, method)
+    Win32cr::LibCBridge.call C.ldap_bindW(ld, dn, cred, method), "wldap32.dll"
     {% end %}
   end
 
   def ldapBindA(ld : Win32cr::Networking::Ldap::LDAP*, dn : Win32cr::Foundation::PSTR, cred : Win32cr::Foundation::PSTR, method : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.ldap_bindA(ld, dn, cred, method)
+    Win32cr::LibCBridge.call C.ldap_bindA(ld, dn, cred, method), "wldap32.dll"
     {% end %}
   end
 
   def ldapBindSW(ld : Win32cr::Networking::Ldap::LDAP*, dn : Win32cr::Foundation::PWSTR, cred : Win32cr::Foundation::PWSTR, method : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.ldap_bind_sW(ld, dn, cred, method)
+    Win32cr::LibCBridge.call C.ldap_bind_sW(ld, dn, cred, method), "wldap32.dll"
     {% end %}
   end
 
   def ldapBindSA(ld : Win32cr::Networking::Ldap::LDAP*, dn : Win32cr::Foundation::PSTR, cred : Win32cr::Foundation::PSTR, method : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.ldap_bind_sA(ld, dn, cred, method)
+    Win32cr::LibCBridge.call C.ldap_bind_sA(ld, dn, cred, method), "wldap32.dll"
     {% end %}
   end
 
   def ldapSaslBindA(external_handle : Win32cr::Networking::Ldap::LDAP*, dist_name : Win32cr::Foundation::PSTR, auth_mechanism : Win32cr::Foundation::PSTR, cred : Win32cr::Networking::Ldap::LDAP_BERVAL*, server_ctrls : Win32cr::Networking::Ldap::LDAPControlA**, client_ctrls : Win32cr::Networking::Ldap::LDAPControlA**, message_number : Int32*) : Int32
     {% if !flag?(:docs) %}
-    C.ldap_sasl_bindA(external_handle, dist_name, auth_mechanism, cred, server_ctrls, client_ctrls, message_number)
+    Win32cr::LibCBridge.call C.ldap_sasl_bindA(external_handle, dist_name, auth_mechanism, cred, server_ctrls, client_ctrls, message_number), "wldap32.dll"
     {% end %}
   end
 
   def ldapSaslBindW(external_handle : Win32cr::Networking::Ldap::LDAP*, dist_name : Win32cr::Foundation::PWSTR, auth_mechanism : Win32cr::Foundation::PWSTR, cred : Win32cr::Networking::Ldap::LDAP_BERVAL*, server_ctrls : Win32cr::Networking::Ldap::LDAPControlW**, client_ctrls : Win32cr::Networking::Ldap::LDAPControlW**, message_number : Int32*) : Int32
     {% if !flag?(:docs) %}
-    C.ldap_sasl_bindW(external_handle, dist_name, auth_mechanism, cred, server_ctrls, client_ctrls, message_number)
+    Win32cr::LibCBridge.call C.ldap_sasl_bindW(external_handle, dist_name, auth_mechanism, cred, server_ctrls, client_ctrls, message_number), "wldap32.dll"
     {% end %}
   end
 
   def ldapSaslBindSA(external_handle : Win32cr::Networking::Ldap::LDAP*, dist_name : Win32cr::Foundation::PSTR, auth_mechanism : Win32cr::Foundation::PSTR, cred : Win32cr::Networking::Ldap::LDAP_BERVAL*, server_ctrls : Win32cr::Networking::Ldap::LDAPControlA**, client_ctrls : Win32cr::Networking::Ldap::LDAPControlA**, server_data : Win32cr::Networking::Ldap::LDAP_BERVAL**) : Int32
     {% if !flag?(:docs) %}
-    C.ldap_sasl_bind_sA(external_handle, dist_name, auth_mechanism, cred, server_ctrls, client_ctrls, server_data)
+    Win32cr::LibCBridge.call C.ldap_sasl_bind_sA(external_handle, dist_name, auth_mechanism, cred, server_ctrls, client_ctrls, server_data), "wldap32.dll"
     {% end %}
   end
 
   def ldapSaslBindSW(external_handle : Win32cr::Networking::Ldap::LDAP*, dist_name : Win32cr::Foundation::PWSTR, auth_mechanism : Win32cr::Foundation::PWSTR, cred : Win32cr::Networking::Ldap::LDAP_BERVAL*, server_ctrls : Win32cr::Networking::Ldap::LDAPControlW**, client_ctrls : Win32cr::Networking::Ldap::LDAPControlW**, server_data : Win32cr::Networking::Ldap::LDAP_BERVAL**) : Int32
     {% if !flag?(:docs) %}
-    C.ldap_sasl_bind_sW(external_handle, dist_name, auth_mechanism, cred, server_ctrls, client_ctrls, server_data)
+    Win32cr::LibCBridge.call C.ldap_sasl_bind_sW(external_handle, dist_name, auth_mechanism, cred, server_ctrls, client_ctrls, server_data), "wldap32.dll"
     {% end %}
   end
 
   def ldapSimpleBind(ld : Win32cr::Networking::Ldap::LDAP*, dn : Win32cr::Foundation::PSTR, passwd : Win32cr::Foundation::PSTR) : UInt32
     {% if !flag?(:docs) %}
-    C.ldap_simple_bind(ld, dn, passwd)
+    Win32cr::LibCBridge.call C.ldap_simple_bind(ld, dn, passwd), "wldap32.dll"
     {% end %}
   end
 
   def ldapSimpleBindS(ld : Win32cr::Networking::Ldap::LDAP*, dn : Win32cr::Foundation::PSTR, passwd : Win32cr::Foundation::PSTR) : UInt32
     {% if !flag?(:docs) %}
-    C.ldap_simple_bind_s(ld, dn, passwd)
+    Win32cr::LibCBridge.call C.ldap_simple_bind_s(ld, dn, passwd), "wldap32.dll"
     {% end %}
   end
 
   def ldapBind(ld : Win32cr::Networking::Ldap::LDAP*, dn : Win32cr::Foundation::PSTR, cred : Win32cr::Foundation::PSTR, method : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.ldap_bind(ld, dn, cred, method)
+    Win32cr::LibCBridge.call C.ldap_bind(ld, dn, cred, method), "wldap32.dll"
     {% end %}
   end
 
   def ldapBindS(ld : Win32cr::Networking::Ldap::LDAP*, dn : Win32cr::Foundation::PSTR, cred : Win32cr::Foundation::PSTR, method : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.ldap_bind_s(ld, dn, cred, method)
+    Win32cr::LibCBridge.call C.ldap_bind_s(ld, dn, cred, method), "wldap32.dll"
     {% end %}
   end
 
   def ldapSearchW(ld : Win32cr::Networking::Ldap::LDAP*, base : Win32cr::Foundation::PWSTR, scope : UInt32, filter : Win32cr::Foundation::PWSTR, attrs : UInt16**, attrsonly : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.ldap_searchW(ld, base, scope, filter, attrs, attrsonly)
+    Win32cr::LibCBridge.call C.ldap_searchW(ld, base, scope, filter, attrs, attrsonly), "wldap32.dll"
     {% end %}
   end
 
   def ldapSearchA(ld : Win32cr::Networking::Ldap::LDAP*, base : Win32cr::Foundation::PSTR, scope : UInt32, filter : Win32cr::Foundation::PSTR, attrs : Int8**, attrsonly : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.ldap_searchA(ld, base, scope, filter, attrs, attrsonly)
+    Win32cr::LibCBridge.call C.ldap_searchA(ld, base, scope, filter, attrs, attrsonly), "wldap32.dll"
     {% end %}
   end
 
   def ldapSearchSW(ld : Win32cr::Networking::Ldap::LDAP*, base : Win32cr::Foundation::PWSTR, scope : UInt32, filter : Win32cr::Foundation::PWSTR, attrs : UInt16**, attrsonly : UInt32, res : Win32cr::Networking::Ldap::LDAPMessage**) : UInt32
     {% if !flag?(:docs) %}
-    C.ldap_search_sW(ld, base, scope, filter, attrs, attrsonly, res)
+    Win32cr::LibCBridge.call C.ldap_search_sW(ld, base, scope, filter, attrs, attrsonly, res), "wldap32.dll"
     {% end %}
   end
 
   def ldapSearchSA(ld : Win32cr::Networking::Ldap::LDAP*, base : Win32cr::Foundation::PSTR, scope : UInt32, filter : Win32cr::Foundation::PSTR, attrs : Int8**, attrsonly : UInt32, res : Win32cr::Networking::Ldap::LDAPMessage**) : UInt32
     {% if !flag?(:docs) %}
-    C.ldap_search_sA(ld, base, scope, filter, attrs, attrsonly, res)
+    Win32cr::LibCBridge.call C.ldap_search_sA(ld, base, scope, filter, attrs, attrsonly, res), "wldap32.dll"
     {% end %}
   end
 
   def ldapSearchStW(ld : Win32cr::Networking::Ldap::LDAP*, base : Win32cr::Foundation::PWSTR, scope : UInt32, filter : Win32cr::Foundation::PWSTR, attrs : UInt16**, attrsonly : UInt32, timeout : Win32cr::Networking::Ldap::LDAP_TIMEVAL*, res : Win32cr::Networking::Ldap::LDAPMessage**) : UInt32
     {% if !flag?(:docs) %}
-    C.ldap_search_stW(ld, base, scope, filter, attrs, attrsonly, timeout, res)
+    Win32cr::LibCBridge.call C.ldap_search_stW(ld, base, scope, filter, attrs, attrsonly, timeout, res), "wldap32.dll"
     {% end %}
   end
 
   def ldapSearchStA(ld : Win32cr::Networking::Ldap::LDAP*, base : Win32cr::Foundation::PSTR, scope : UInt32, filter : Win32cr::Foundation::PSTR, attrs : Int8**, attrsonly : UInt32, timeout : Win32cr::Networking::Ldap::LDAP_TIMEVAL*, res : Win32cr::Networking::Ldap::LDAPMessage**) : UInt32
     {% if !flag?(:docs) %}
-    C.ldap_search_stA(ld, base, scope, filter, attrs, attrsonly, timeout, res)
+    Win32cr::LibCBridge.call C.ldap_search_stA(ld, base, scope, filter, attrs, attrsonly, timeout, res), "wldap32.dll"
     {% end %}
   end
 
   def ldapSearchExtW(ld : Win32cr::Networking::Ldap::LDAP*, base : Win32cr::Foundation::PWSTR, scope : UInt32, filter : Win32cr::Foundation::PWSTR, attrs : UInt16**, attrsonly : UInt32, server_controls : Win32cr::Networking::Ldap::LDAPControlW**, client_controls : Win32cr::Networking::Ldap::LDAPControlW**, time_limit : UInt32, size_limit : UInt32, message_number : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.ldap_search_extW(ld, base, scope, filter, attrs, attrsonly, server_controls, client_controls, time_limit, size_limit, message_number)
+    Win32cr::LibCBridge.call C.ldap_search_extW(ld, base, scope, filter, attrs, attrsonly, server_controls, client_controls, time_limit, size_limit, message_number), "wldap32.dll"
     {% end %}
   end
 
   def ldapSearchExtA(ld : Win32cr::Networking::Ldap::LDAP*, base : Win32cr::Foundation::PSTR, scope : UInt32, filter : Win32cr::Foundation::PSTR, attrs : Int8**, attrsonly : UInt32, server_controls : Win32cr::Networking::Ldap::LDAPControlA**, client_controls : Win32cr::Networking::Ldap::LDAPControlA**, time_limit : UInt32, size_limit : UInt32, message_number : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.ldap_search_extA(ld, base, scope, filter, attrs, attrsonly, server_controls, client_controls, time_limit, size_limit, message_number)
+    Win32cr::LibCBridge.call C.ldap_search_extA(ld, base, scope, filter, attrs, attrsonly, server_controls, client_controls, time_limit, size_limit, message_number), "wldap32.dll"
     {% end %}
   end
 
   def ldapSearchExtSW(ld : Win32cr::Networking::Ldap::LDAP*, base : Win32cr::Foundation::PWSTR, scope : UInt32, filter : Win32cr::Foundation::PWSTR, attrs : UInt16**, attrsonly : UInt32, server_controls : Win32cr::Networking::Ldap::LDAPControlW**, client_controls : Win32cr::Networking::Ldap::LDAPControlW**, timeout : Win32cr::Networking::Ldap::LDAP_TIMEVAL*, size_limit : UInt32, res : Win32cr::Networking::Ldap::LDAPMessage**) : UInt32
     {% if !flag?(:docs) %}
-    C.ldap_search_ext_sW(ld, base, scope, filter, attrs, attrsonly, server_controls, client_controls, timeout, size_limit, res)
+    Win32cr::LibCBridge.call C.ldap_search_ext_sW(ld, base, scope, filter, attrs, attrsonly, server_controls, client_controls, timeout, size_limit, res), "wldap32.dll"
     {% end %}
   end
 
   def ldapSearchExtSA(ld : Win32cr::Networking::Ldap::LDAP*, base : Win32cr::Foundation::PSTR, scope : UInt32, filter : Win32cr::Foundation::PSTR, attrs : Int8**, attrsonly : UInt32, server_controls : Win32cr::Networking::Ldap::LDAPControlA**, client_controls : Win32cr::Networking::Ldap::LDAPControlA**, timeout : Win32cr::Networking::Ldap::LDAP_TIMEVAL*, size_limit : UInt32, res : Win32cr::Networking::Ldap::LDAPMessage**) : UInt32
     {% if !flag?(:docs) %}
-    C.ldap_search_ext_sA(ld, base, scope, filter, attrs, attrsonly, server_controls, client_controls, timeout, size_limit, res)
+    Win32cr::LibCBridge.call C.ldap_search_ext_sA(ld, base, scope, filter, attrs, attrsonly, server_controls, client_controls, timeout, size_limit, res), "wldap32.dll"
     {% end %}
   end
 
   def ldapSearch(ld : Win32cr::Networking::Ldap::LDAP*, base : Win32cr::Foundation::PSTR, scope : UInt32, filter : Win32cr::Foundation::PSTR, attrs : Int8**, attrsonly : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.ldap_search(ld, base, scope, filter, attrs, attrsonly)
+    Win32cr::LibCBridge.call C.ldap_search(ld, base, scope, filter, attrs, attrsonly), "wldap32.dll"
     {% end %}
   end
 
   def ldapSearchS(ld : Win32cr::Networking::Ldap::LDAP*, base : Win32cr::Foundation::PSTR, scope : UInt32, filter : Win32cr::Foundation::PSTR, attrs : Int8**, attrsonly : UInt32, res : Win32cr::Networking::Ldap::LDAPMessage**) : UInt32
     {% if !flag?(:docs) %}
-    C.ldap_search_s(ld, base, scope, filter, attrs, attrsonly, res)
+    Win32cr::LibCBridge.call C.ldap_search_s(ld, base, scope, filter, attrs, attrsonly, res), "wldap32.dll"
     {% end %}
   end
 
   def ldapSearchSt(ld : Win32cr::Networking::Ldap::LDAP*, base : Win32cr::Foundation::PSTR, scope : UInt32, filter : Win32cr::Foundation::PSTR, attrs : Int8**, attrsonly : UInt32, timeout : Win32cr::Networking::Ldap::LDAP_TIMEVAL*, res : Win32cr::Networking::Ldap::LDAPMessage**) : UInt32
     {% if !flag?(:docs) %}
-    C.ldap_search_st(ld, base, scope, filter, attrs, attrsonly, timeout, res)
+    Win32cr::LibCBridge.call C.ldap_search_st(ld, base, scope, filter, attrs, attrsonly, timeout, res), "wldap32.dll"
     {% end %}
   end
 
   def ldapSearchExt(ld : Win32cr::Networking::Ldap::LDAP*, base : Win32cr::Foundation::PSTR, scope : UInt32, filter : Win32cr::Foundation::PSTR, attrs : Int8**, attrsonly : UInt32, server_controls : Win32cr::Networking::Ldap::LDAPControlA**, client_controls : Win32cr::Networking::Ldap::LDAPControlA**, time_limit : UInt32, size_limit : UInt32, message_number : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.ldap_search_ext(ld, base, scope, filter, attrs, attrsonly, server_controls, client_controls, time_limit, size_limit, message_number)
+    Win32cr::LibCBridge.call C.ldap_search_ext(ld, base, scope, filter, attrs, attrsonly, server_controls, client_controls, time_limit, size_limit, message_number), "wldap32.dll"
     {% end %}
   end
 
   def ldapSearchExtS(ld : Win32cr::Networking::Ldap::LDAP*, base : Win32cr::Foundation::PSTR, scope : UInt32, filter : Win32cr::Foundation::PSTR, attrs : Int8**, attrsonly : UInt32, server_controls : Win32cr::Networking::Ldap::LDAPControlA**, client_controls : Win32cr::Networking::Ldap::LDAPControlA**, timeout : Win32cr::Networking::Ldap::LDAP_TIMEVAL*, size_limit : UInt32, res : Win32cr::Networking::Ldap::LDAPMessage**) : UInt32
     {% if !flag?(:docs) %}
-    C.ldap_search_ext_s(ld, base, scope, filter, attrs, attrsonly, server_controls, client_controls, timeout, size_limit, res)
+    Win32cr::LibCBridge.call C.ldap_search_ext_s(ld, base, scope, filter, attrs, attrsonly, server_controls, client_controls, timeout, size_limit, res), "wldap32.dll"
     {% end %}
   end
 
   def ldapCheckFilterW(ld : Win32cr::Networking::Ldap::LDAP*, search_filter : Win32cr::Foundation::PWSTR) : UInt32
     {% if !flag?(:docs) %}
-    C.ldap_check_filterW(ld, search_filter)
+    Win32cr::LibCBridge.call C.ldap_check_filterW(ld, search_filter), "wldap32.dll"
     {% end %}
   end
 
   def ldapCheckFilterA(ld : Win32cr::Networking::Ldap::LDAP*, search_filter : Win32cr::Foundation::PSTR) : UInt32
     {% if !flag?(:docs) %}
-    C.ldap_check_filterA(ld, search_filter)
+    Win32cr::LibCBridge.call C.ldap_check_filterA(ld, search_filter), "wldap32.dll"
     {% end %}
   end
 
   def ldapModifyW(ld : Win32cr::Networking::Ldap::LDAP*, dn : Win32cr::Foundation::PWSTR, mods : Win32cr::Networking::Ldap::LDAPModW**) : UInt32
     {% if !flag?(:docs) %}
-    C.ldap_modifyW(ld, dn, mods)
+    Win32cr::LibCBridge.call C.ldap_modifyW(ld, dn, mods), "wldap32.dll"
     {% end %}
   end
 
   def ldapModifyA(ld : Win32cr::Networking::Ldap::LDAP*, dn : Win32cr::Foundation::PSTR, mods : Win32cr::Networking::Ldap::LDAPModA**) : UInt32
     {% if !flag?(:docs) %}
-    C.ldap_modifyA(ld, dn, mods)
+    Win32cr::LibCBridge.call C.ldap_modifyA(ld, dn, mods), "wldap32.dll"
     {% end %}
   end
 
   def ldapModifySW(ld : Win32cr::Networking::Ldap::LDAP*, dn : Win32cr::Foundation::PWSTR, mods : Win32cr::Networking::Ldap::LDAPModW**) : UInt32
     {% if !flag?(:docs) %}
-    C.ldap_modify_sW(ld, dn, mods)
+    Win32cr::LibCBridge.call C.ldap_modify_sW(ld, dn, mods), "wldap32.dll"
     {% end %}
   end
 
   def ldapModifySA(ld : Win32cr::Networking::Ldap::LDAP*, dn : Win32cr::Foundation::PSTR, mods : Win32cr::Networking::Ldap::LDAPModA**) : UInt32
     {% if !flag?(:docs) %}
-    C.ldap_modify_sA(ld, dn, mods)
+    Win32cr::LibCBridge.call C.ldap_modify_sA(ld, dn, mods), "wldap32.dll"
     {% end %}
   end
 
   def ldapModifyExtW(ld : Win32cr::Networking::Ldap::LDAP*, dn : Win32cr::Foundation::PWSTR, mods : Win32cr::Networking::Ldap::LDAPModW**, server_controls : Win32cr::Networking::Ldap::LDAPControlW**, client_controls : Win32cr::Networking::Ldap::LDAPControlW**, message_number : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.ldap_modify_extW(ld, dn, mods, server_controls, client_controls, message_number)
+    Win32cr::LibCBridge.call C.ldap_modify_extW(ld, dn, mods, server_controls, client_controls, message_number), "wldap32.dll"
     {% end %}
   end
 
   def ldapModifyExtA(ld : Win32cr::Networking::Ldap::LDAP*, dn : Win32cr::Foundation::PSTR, mods : Win32cr::Networking::Ldap::LDAPModA**, server_controls : Win32cr::Networking::Ldap::LDAPControlA**, client_controls : Win32cr::Networking::Ldap::LDAPControlA**, message_number : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.ldap_modify_extA(ld, dn, mods, server_controls, client_controls, message_number)
+    Win32cr::LibCBridge.call C.ldap_modify_extA(ld, dn, mods, server_controls, client_controls, message_number), "wldap32.dll"
     {% end %}
   end
 
   def ldapModifyExtSW(ld : Win32cr::Networking::Ldap::LDAP*, dn : Win32cr::Foundation::PWSTR, mods : Win32cr::Networking::Ldap::LDAPModW**, server_controls : Win32cr::Networking::Ldap::LDAPControlW**, client_controls : Win32cr::Networking::Ldap::LDAPControlW**) : UInt32
     {% if !flag?(:docs) %}
-    C.ldap_modify_ext_sW(ld, dn, mods, server_controls, client_controls)
+    Win32cr::LibCBridge.call C.ldap_modify_ext_sW(ld, dn, mods, server_controls, client_controls), "wldap32.dll"
     {% end %}
   end
 
   def ldapModifyExtSA(ld : Win32cr::Networking::Ldap::LDAP*, dn : Win32cr::Foundation::PSTR, mods : Win32cr::Networking::Ldap::LDAPModA**, server_controls : Win32cr::Networking::Ldap::LDAPControlA**, client_controls : Win32cr::Networking::Ldap::LDAPControlA**) : UInt32
     {% if !flag?(:docs) %}
-    C.ldap_modify_ext_sA(ld, dn, mods, server_controls, client_controls)
+    Win32cr::LibCBridge.call C.ldap_modify_ext_sA(ld, dn, mods, server_controls, client_controls), "wldap32.dll"
     {% end %}
   end
 
   def ldapModify(ld : Win32cr::Networking::Ldap::LDAP*, dn : Win32cr::Foundation::PSTR, mods : Win32cr::Networking::Ldap::LDAPModA**) : UInt32
     {% if !flag?(:docs) %}
-    C.ldap_modify(ld, dn, mods)
+    Win32cr::LibCBridge.call C.ldap_modify(ld, dn, mods), "wldap32.dll"
     {% end %}
   end
 
   def ldapModifyS(ld : Win32cr::Networking::Ldap::LDAP*, dn : Win32cr::Foundation::PSTR, mods : Win32cr::Networking::Ldap::LDAPModA**) : UInt32
     {% if !flag?(:docs) %}
-    C.ldap_modify_s(ld, dn, mods)
+    Win32cr::LibCBridge.call C.ldap_modify_s(ld, dn, mods), "wldap32.dll"
     {% end %}
   end
 
   def ldapModifyExt(ld : Win32cr::Networking::Ldap::LDAP*, dn : Win32cr::Foundation::PSTR, mods : Win32cr::Networking::Ldap::LDAPModA**, server_controls : Win32cr::Networking::Ldap::LDAPControlA**, client_controls : Win32cr::Networking::Ldap::LDAPControlA**, message_number : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.ldap_modify_ext(ld, dn, mods, server_controls, client_controls, message_number)
+    Win32cr::LibCBridge.call C.ldap_modify_ext(ld, dn, mods, server_controls, client_controls, message_number), "wldap32.dll"
     {% end %}
   end
 
   def ldapModifyExtS(ld : Win32cr::Networking::Ldap::LDAP*, dn : Win32cr::Foundation::PSTR, mods : Win32cr::Networking::Ldap::LDAPModA**, server_controls : Win32cr::Networking::Ldap::LDAPControlA**, client_controls : Win32cr::Networking::Ldap::LDAPControlA**) : UInt32
     {% if !flag?(:docs) %}
-    C.ldap_modify_ext_s(ld, dn, mods, server_controls, client_controls)
+    Win32cr::LibCBridge.call C.ldap_modify_ext_s(ld, dn, mods, server_controls, client_controls), "wldap32.dll"
     {% end %}
   end
 
   def ldapModrdn2W(external_handle : Win32cr::Networking::Ldap::LDAP*, distinguished_name : Win32cr::Foundation::PWSTR, new_distinguished_name : Win32cr::Foundation::PWSTR, delete_old_rdn : Int32) : UInt32
     {% if !flag?(:docs) %}
-    C.ldap_modrdn2W(external_handle, distinguished_name, new_distinguished_name, delete_old_rdn)
+    Win32cr::LibCBridge.call C.ldap_modrdn2W(external_handle, distinguished_name, new_distinguished_name, delete_old_rdn), "wldap32.dll"
     {% end %}
   end
 
   def ldapModrdn2A(external_handle : Win32cr::Networking::Ldap::LDAP*, distinguished_name : Win32cr::Foundation::PSTR, new_distinguished_name : Win32cr::Foundation::PSTR, delete_old_rdn : Int32) : UInt32
     {% if !flag?(:docs) %}
-    C.ldap_modrdn2A(external_handle, distinguished_name, new_distinguished_name, delete_old_rdn)
+    Win32cr::LibCBridge.call C.ldap_modrdn2A(external_handle, distinguished_name, new_distinguished_name, delete_old_rdn), "wldap32.dll"
     {% end %}
   end
 
   def ldapModrdnW(external_handle : Win32cr::Networking::Ldap::LDAP*, distinguished_name : Win32cr::Foundation::PWSTR, new_distinguished_name : Win32cr::Foundation::PWSTR) : UInt32
     {% if !flag?(:docs) %}
-    C.ldap_modrdnW(external_handle, distinguished_name, new_distinguished_name)
+    Win32cr::LibCBridge.call C.ldap_modrdnW(external_handle, distinguished_name, new_distinguished_name), "wldap32.dll"
     {% end %}
   end
 
   def ldapModrdnA(external_handle : Win32cr::Networking::Ldap::LDAP*, distinguished_name : Win32cr::Foundation::PSTR, new_distinguished_name : Win32cr::Foundation::PSTR) : UInt32
     {% if !flag?(:docs) %}
-    C.ldap_modrdnA(external_handle, distinguished_name, new_distinguished_name)
+    Win32cr::LibCBridge.call C.ldap_modrdnA(external_handle, distinguished_name, new_distinguished_name), "wldap32.dll"
     {% end %}
   end
 
   def ldapModrdn2SW(external_handle : Win32cr::Networking::Ldap::LDAP*, distinguished_name : Win32cr::Foundation::PWSTR, new_distinguished_name : Win32cr::Foundation::PWSTR, delete_old_rdn : Int32) : UInt32
     {% if !flag?(:docs) %}
-    C.ldap_modrdn2_sW(external_handle, distinguished_name, new_distinguished_name, delete_old_rdn)
+    Win32cr::LibCBridge.call C.ldap_modrdn2_sW(external_handle, distinguished_name, new_distinguished_name, delete_old_rdn), "wldap32.dll"
     {% end %}
   end
 
   def ldapModrdn2SA(external_handle : Win32cr::Networking::Ldap::LDAP*, distinguished_name : Win32cr::Foundation::PSTR, new_distinguished_name : Win32cr::Foundation::PSTR, delete_old_rdn : Int32) : UInt32
     {% if !flag?(:docs) %}
-    C.ldap_modrdn2_sA(external_handle, distinguished_name, new_distinguished_name, delete_old_rdn)
+    Win32cr::LibCBridge.call C.ldap_modrdn2_sA(external_handle, distinguished_name, new_distinguished_name, delete_old_rdn), "wldap32.dll"
     {% end %}
   end
 
   def ldapModrdnSW(external_handle : Win32cr::Networking::Ldap::LDAP*, distinguished_name : Win32cr::Foundation::PWSTR, new_distinguished_name : Win32cr::Foundation::PWSTR) : UInt32
     {% if !flag?(:docs) %}
-    C.ldap_modrdn_sW(external_handle, distinguished_name, new_distinguished_name)
+    Win32cr::LibCBridge.call C.ldap_modrdn_sW(external_handle, distinguished_name, new_distinguished_name), "wldap32.dll"
     {% end %}
   end
 
   def ldapModrdnSA(external_handle : Win32cr::Networking::Ldap::LDAP*, distinguished_name : Win32cr::Foundation::PSTR, new_distinguished_name : Win32cr::Foundation::PSTR) : UInt32
     {% if !flag?(:docs) %}
-    C.ldap_modrdn_sA(external_handle, distinguished_name, new_distinguished_name)
+    Win32cr::LibCBridge.call C.ldap_modrdn_sA(external_handle, distinguished_name, new_distinguished_name), "wldap32.dll"
     {% end %}
   end
 
   def ldapModrdn2(external_handle : Win32cr::Networking::Ldap::LDAP*, distinguished_name : Win32cr::Foundation::PSTR, new_distinguished_name : Win32cr::Foundation::PSTR, delete_old_rdn : Int32) : UInt32
     {% if !flag?(:docs) %}
-    C.ldap_modrdn2(external_handle, distinguished_name, new_distinguished_name, delete_old_rdn)
+    Win32cr::LibCBridge.call C.ldap_modrdn2(external_handle, distinguished_name, new_distinguished_name, delete_old_rdn), "wldap32.dll"
     {% end %}
   end
 
   def ldapModrdn(external_handle : Win32cr::Networking::Ldap::LDAP*, distinguished_name : Win32cr::Foundation::PSTR, new_distinguished_name : Win32cr::Foundation::PSTR) : UInt32
     {% if !flag?(:docs) %}
-    C.ldap_modrdn(external_handle, distinguished_name, new_distinguished_name)
+    Win32cr::LibCBridge.call C.ldap_modrdn(external_handle, distinguished_name, new_distinguished_name), "wldap32.dll"
     {% end %}
   end
 
   def ldapModrdn2S(external_handle : Win32cr::Networking::Ldap::LDAP*, distinguished_name : Win32cr::Foundation::PSTR, new_distinguished_name : Win32cr::Foundation::PSTR, delete_old_rdn : Int32) : UInt32
     {% if !flag?(:docs) %}
-    C.ldap_modrdn2_s(external_handle, distinguished_name, new_distinguished_name, delete_old_rdn)
+    Win32cr::LibCBridge.call C.ldap_modrdn2_s(external_handle, distinguished_name, new_distinguished_name, delete_old_rdn), "wldap32.dll"
     {% end %}
   end
 
   def ldapModrdnS(external_handle : Win32cr::Networking::Ldap::LDAP*, distinguished_name : Win32cr::Foundation::PSTR, new_distinguished_name : Win32cr::Foundation::PSTR) : UInt32
     {% if !flag?(:docs) %}
-    C.ldap_modrdn_s(external_handle, distinguished_name, new_distinguished_name)
+    Win32cr::LibCBridge.call C.ldap_modrdn_s(external_handle, distinguished_name, new_distinguished_name), "wldap32.dll"
     {% end %}
   end
 
   def ldapRenameExtW(ld : Win32cr::Networking::Ldap::LDAP*, dn : Win32cr::Foundation::PWSTR, new_rdn : Win32cr::Foundation::PWSTR, new_parent : Win32cr::Foundation::PWSTR, delete_old_rdn : Int32, server_controls : Win32cr::Networking::Ldap::LDAPControlW**, client_controls : Win32cr::Networking::Ldap::LDAPControlW**, message_number : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.ldap_rename_extW(ld, dn, new_rdn, new_parent, delete_old_rdn, server_controls, client_controls, message_number)
+    Win32cr::LibCBridge.call C.ldap_rename_extW(ld, dn, new_rdn, new_parent, delete_old_rdn, server_controls, client_controls, message_number), "wldap32.dll"
     {% end %}
   end
 
   def ldapRenameExtA(ld : Win32cr::Networking::Ldap::LDAP*, dn : Win32cr::Foundation::PSTR, new_rdn : Win32cr::Foundation::PSTR, new_parent : Win32cr::Foundation::PSTR, delete_old_rdn : Int32, server_controls : Win32cr::Networking::Ldap::LDAPControlA**, client_controls : Win32cr::Networking::Ldap::LDAPControlA**, message_number : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.ldap_rename_extA(ld, dn, new_rdn, new_parent, delete_old_rdn, server_controls, client_controls, message_number)
+    Win32cr::LibCBridge.call C.ldap_rename_extA(ld, dn, new_rdn, new_parent, delete_old_rdn, server_controls, client_controls, message_number), "wldap32.dll"
     {% end %}
   end
 
   def ldapRenameExtSW(ld : Win32cr::Networking::Ldap::LDAP*, dn : Win32cr::Foundation::PWSTR, new_rdn : Win32cr::Foundation::PWSTR, new_parent : Win32cr::Foundation::PWSTR, delete_old_rdn : Int32, server_controls : Win32cr::Networking::Ldap::LDAPControlW**, client_controls : Win32cr::Networking::Ldap::LDAPControlW**) : UInt32
     {% if !flag?(:docs) %}
-    C.ldap_rename_ext_sW(ld, dn, new_rdn, new_parent, delete_old_rdn, server_controls, client_controls)
+    Win32cr::LibCBridge.call C.ldap_rename_ext_sW(ld, dn, new_rdn, new_parent, delete_old_rdn, server_controls, client_controls), "wldap32.dll"
     {% end %}
   end
 
   def ldapRenameExtSA(ld : Win32cr::Networking::Ldap::LDAP*, dn : Win32cr::Foundation::PSTR, new_rdn : Win32cr::Foundation::PSTR, new_parent : Win32cr::Foundation::PSTR, delete_old_rdn : Int32, server_controls : Win32cr::Networking::Ldap::LDAPControlA**, client_controls : Win32cr::Networking::Ldap::LDAPControlA**) : UInt32
     {% if !flag?(:docs) %}
-    C.ldap_rename_ext_sA(ld, dn, new_rdn, new_parent, delete_old_rdn, server_controls, client_controls)
+    Win32cr::LibCBridge.call C.ldap_rename_ext_sA(ld, dn, new_rdn, new_parent, delete_old_rdn, server_controls, client_controls), "wldap32.dll"
     {% end %}
   end
 
   def ldapRenameExt(ld : Win32cr::Networking::Ldap::LDAP*, dn : Win32cr::Foundation::PSTR, new_rdn : Win32cr::Foundation::PSTR, new_parent : Win32cr::Foundation::PSTR, delete_old_rdn : Int32, server_controls : Win32cr::Networking::Ldap::LDAPControlA**, client_controls : Win32cr::Networking::Ldap::LDAPControlA**, message_number : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.ldap_rename_ext(ld, dn, new_rdn, new_parent, delete_old_rdn, server_controls, client_controls, message_number)
+    Win32cr::LibCBridge.call C.ldap_rename_ext(ld, dn, new_rdn, new_parent, delete_old_rdn, server_controls, client_controls, message_number), "wldap32.dll"
     {% end %}
   end
 
   def ldapRenameExtS(ld : Win32cr::Networking::Ldap::LDAP*, dn : Win32cr::Foundation::PSTR, new_rdn : Win32cr::Foundation::PSTR, new_parent : Win32cr::Foundation::PSTR, delete_old_rdn : Int32, server_controls : Win32cr::Networking::Ldap::LDAPControlA**, client_controls : Win32cr::Networking::Ldap::LDAPControlA**) : UInt32
     {% if !flag?(:docs) %}
-    C.ldap_rename_ext_s(ld, dn, new_rdn, new_parent, delete_old_rdn, server_controls, client_controls)
+    Win32cr::LibCBridge.call C.ldap_rename_ext_s(ld, dn, new_rdn, new_parent, delete_old_rdn, server_controls, client_controls), "wldap32.dll"
     {% end %}
   end
 
   def ldapAddW(ld : Win32cr::Networking::Ldap::LDAP*, dn : Win32cr::Foundation::PWSTR, attrs : Win32cr::Networking::Ldap::LDAPModW**) : UInt32
     {% if !flag?(:docs) %}
-    C.ldap_addW(ld, dn, attrs)
+    Win32cr::LibCBridge.call C.ldap_addW(ld, dn, attrs), "wldap32.dll"
     {% end %}
   end
 
   def ldapAddA(ld : Win32cr::Networking::Ldap::LDAP*, dn : Win32cr::Foundation::PSTR, attrs : Win32cr::Networking::Ldap::LDAPModA**) : UInt32
     {% if !flag?(:docs) %}
-    C.ldap_addA(ld, dn, attrs)
+    Win32cr::LibCBridge.call C.ldap_addA(ld, dn, attrs), "wldap32.dll"
     {% end %}
   end
 
   def ldapAddSW(ld : Win32cr::Networking::Ldap::LDAP*, dn : Win32cr::Foundation::PWSTR, attrs : Win32cr::Networking::Ldap::LDAPModW**) : UInt32
     {% if !flag?(:docs) %}
-    C.ldap_add_sW(ld, dn, attrs)
+    Win32cr::LibCBridge.call C.ldap_add_sW(ld, dn, attrs), "wldap32.dll"
     {% end %}
   end
 
   def ldapAddSA(ld : Win32cr::Networking::Ldap::LDAP*, dn : Win32cr::Foundation::PSTR, attrs : Win32cr::Networking::Ldap::LDAPModA**) : UInt32
     {% if !flag?(:docs) %}
-    C.ldap_add_sA(ld, dn, attrs)
+    Win32cr::LibCBridge.call C.ldap_add_sA(ld, dn, attrs), "wldap32.dll"
     {% end %}
   end
 
   def ldapAddExtW(ld : Win32cr::Networking::Ldap::LDAP*, dn : Win32cr::Foundation::PWSTR, attrs : Win32cr::Networking::Ldap::LDAPModW**, server_controls : Win32cr::Networking::Ldap::LDAPControlW**, client_controls : Win32cr::Networking::Ldap::LDAPControlW**, message_number : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.ldap_add_extW(ld, dn, attrs, server_controls, client_controls, message_number)
+    Win32cr::LibCBridge.call C.ldap_add_extW(ld, dn, attrs, server_controls, client_controls, message_number), "wldap32.dll"
     {% end %}
   end
 
   def ldapAddExtA(ld : Win32cr::Networking::Ldap::LDAP*, dn : Win32cr::Foundation::PSTR, attrs : Win32cr::Networking::Ldap::LDAPModA**, server_controls : Win32cr::Networking::Ldap::LDAPControlA**, client_controls : Win32cr::Networking::Ldap::LDAPControlA**, message_number : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.ldap_add_extA(ld, dn, attrs, server_controls, client_controls, message_number)
+    Win32cr::LibCBridge.call C.ldap_add_extA(ld, dn, attrs, server_controls, client_controls, message_number), "wldap32.dll"
     {% end %}
   end
 
   def ldapAddExtSW(ld : Win32cr::Networking::Ldap::LDAP*, dn : Win32cr::Foundation::PWSTR, attrs : Win32cr::Networking::Ldap::LDAPModW**, server_controls : Win32cr::Networking::Ldap::LDAPControlW**, client_controls : Win32cr::Networking::Ldap::LDAPControlW**) : UInt32
     {% if !flag?(:docs) %}
-    C.ldap_add_ext_sW(ld, dn, attrs, server_controls, client_controls)
+    Win32cr::LibCBridge.call C.ldap_add_ext_sW(ld, dn, attrs, server_controls, client_controls), "wldap32.dll"
     {% end %}
   end
 
   def ldapAddExtSA(ld : Win32cr::Networking::Ldap::LDAP*, dn : Win32cr::Foundation::PSTR, attrs : Win32cr::Networking::Ldap::LDAPModA**, server_controls : Win32cr::Networking::Ldap::LDAPControlA**, client_controls : Win32cr::Networking::Ldap::LDAPControlA**) : UInt32
     {% if !flag?(:docs) %}
-    C.ldap_add_ext_sA(ld, dn, attrs, server_controls, client_controls)
+    Win32cr::LibCBridge.call C.ldap_add_ext_sA(ld, dn, attrs, server_controls, client_controls), "wldap32.dll"
     {% end %}
   end
 
   def ldapAdd(ld : Win32cr::Networking::Ldap::LDAP*, dn : Win32cr::Foundation::PSTR, attrs : Win32cr::Networking::Ldap::LDAPModA**) : UInt32
     {% if !flag?(:docs) %}
-    C.ldap_add(ld, dn, attrs)
+    Win32cr::LibCBridge.call C.ldap_add(ld, dn, attrs), "wldap32.dll"
     {% end %}
   end
 
   def ldapAddS(ld : Win32cr::Networking::Ldap::LDAP*, dn : Win32cr::Foundation::PSTR, attrs : Win32cr::Networking::Ldap::LDAPModA**) : UInt32
     {% if !flag?(:docs) %}
-    C.ldap_add_s(ld, dn, attrs)
+    Win32cr::LibCBridge.call C.ldap_add_s(ld, dn, attrs), "wldap32.dll"
     {% end %}
   end
 
   def ldapAddExt(ld : Win32cr::Networking::Ldap::LDAP*, dn : Win32cr::Foundation::PSTR, attrs : Win32cr::Networking::Ldap::LDAPModA**, server_controls : Win32cr::Networking::Ldap::LDAPControlA**, client_controls : Win32cr::Networking::Ldap::LDAPControlA**, message_number : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.ldap_add_ext(ld, dn, attrs, server_controls, client_controls, message_number)
+    Win32cr::LibCBridge.call C.ldap_add_ext(ld, dn, attrs, server_controls, client_controls, message_number), "wldap32.dll"
     {% end %}
   end
 
   def ldapAddExtS(ld : Win32cr::Networking::Ldap::LDAP*, dn : Win32cr::Foundation::PSTR, attrs : Win32cr::Networking::Ldap::LDAPModA**, server_controls : Win32cr::Networking::Ldap::LDAPControlA**, client_controls : Win32cr::Networking::Ldap::LDAPControlA**) : UInt32
     {% if !flag?(:docs) %}
-    C.ldap_add_ext_s(ld, dn, attrs, server_controls, client_controls)
+    Win32cr::LibCBridge.call C.ldap_add_ext_s(ld, dn, attrs, server_controls, client_controls), "wldap32.dll"
     {% end %}
   end
 
   def ldapCompareW(ld : Win32cr::Networking::Ldap::LDAP*, dn : Win32cr::Foundation::PWSTR, attr : Win32cr::Foundation::PWSTR, value : Win32cr::Foundation::PWSTR) : UInt32
     {% if !flag?(:docs) %}
-    C.ldap_compareW(ld, dn, attr, value)
+    Win32cr::LibCBridge.call C.ldap_compareW(ld, dn, attr, value), "wldap32.dll"
     {% end %}
   end
 
   def ldapCompareA(ld : Win32cr::Networking::Ldap::LDAP*, dn : Win32cr::Foundation::PSTR, attr : Win32cr::Foundation::PSTR, value : Win32cr::Foundation::PSTR) : UInt32
     {% if !flag?(:docs) %}
-    C.ldap_compareA(ld, dn, attr, value)
+    Win32cr::LibCBridge.call C.ldap_compareA(ld, dn, attr, value), "wldap32.dll"
     {% end %}
   end
 
   def ldapCompareSW(ld : Win32cr::Networking::Ldap::LDAP*, dn : Win32cr::Foundation::PWSTR, attr : Win32cr::Foundation::PWSTR, value : Win32cr::Foundation::PWSTR) : UInt32
     {% if !flag?(:docs) %}
-    C.ldap_compare_sW(ld, dn, attr, value)
+    Win32cr::LibCBridge.call C.ldap_compare_sW(ld, dn, attr, value), "wldap32.dll"
     {% end %}
   end
 
   def ldapCompareSA(ld : Win32cr::Networking::Ldap::LDAP*, dn : Win32cr::Foundation::PSTR, attr : Win32cr::Foundation::PSTR, value : Win32cr::Foundation::PSTR) : UInt32
     {% if !flag?(:docs) %}
-    C.ldap_compare_sA(ld, dn, attr, value)
+    Win32cr::LibCBridge.call C.ldap_compare_sA(ld, dn, attr, value), "wldap32.dll"
     {% end %}
   end
 
   def ldapCompare(ld : Win32cr::Networking::Ldap::LDAP*, dn : Win32cr::Foundation::PSTR, attr : Win32cr::Foundation::PSTR, value : Win32cr::Foundation::PSTR) : UInt32
     {% if !flag?(:docs) %}
-    C.ldap_compare(ld, dn, attr, value)
+    Win32cr::LibCBridge.call C.ldap_compare(ld, dn, attr, value), "wldap32.dll"
     {% end %}
   end
 
   def ldapCompareS(ld : Win32cr::Networking::Ldap::LDAP*, dn : Win32cr::Foundation::PSTR, attr : Win32cr::Foundation::PSTR, value : Win32cr::Foundation::PSTR) : UInt32
     {% if !flag?(:docs) %}
-    C.ldap_compare_s(ld, dn, attr, value)
+    Win32cr::LibCBridge.call C.ldap_compare_s(ld, dn, attr, value), "wldap32.dll"
     {% end %}
   end
 
   def ldapCompareExtW(ld : Win32cr::Networking::Ldap::LDAP*, dn : Win32cr::Foundation::PWSTR, attr : Win32cr::Foundation::PWSTR, value : Win32cr::Foundation::PWSTR, data : Win32cr::Networking::Ldap::LDAP_BERVAL*, server_controls : Win32cr::Networking::Ldap::LDAPControlW**, client_controls : Win32cr::Networking::Ldap::LDAPControlW**, message_number : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.ldap_compare_extW(ld, dn, attr, value, data, server_controls, client_controls, message_number)
+    Win32cr::LibCBridge.call C.ldap_compare_extW(ld, dn, attr, value, data, server_controls, client_controls, message_number), "wldap32.dll"
     {% end %}
   end
 
   def ldapCompareExtA(ld : Win32cr::Networking::Ldap::LDAP*, dn : Win32cr::Foundation::PSTR, attr : Win32cr::Foundation::PSTR, value : Win32cr::Foundation::PSTR, data : Win32cr::Networking::Ldap::LDAP_BERVAL*, server_controls : Win32cr::Networking::Ldap::LDAPControlA**, client_controls : Win32cr::Networking::Ldap::LDAPControlA**, message_number : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.ldap_compare_extA(ld, dn, attr, value, data, server_controls, client_controls, message_number)
+    Win32cr::LibCBridge.call C.ldap_compare_extA(ld, dn, attr, value, data, server_controls, client_controls, message_number), "wldap32.dll"
     {% end %}
   end
 
   def ldapCompareExtSW(ld : Win32cr::Networking::Ldap::LDAP*, dn : Win32cr::Foundation::PWSTR, attr : Win32cr::Foundation::PWSTR, value : Win32cr::Foundation::PWSTR, data : Win32cr::Networking::Ldap::LDAP_BERVAL*, server_controls : Win32cr::Networking::Ldap::LDAPControlW**, client_controls : Win32cr::Networking::Ldap::LDAPControlW**) : UInt32
     {% if !flag?(:docs) %}
-    C.ldap_compare_ext_sW(ld, dn, attr, value, data, server_controls, client_controls)
+    Win32cr::LibCBridge.call C.ldap_compare_ext_sW(ld, dn, attr, value, data, server_controls, client_controls), "wldap32.dll"
     {% end %}
   end
 
   def ldapCompareExtSA(ld : Win32cr::Networking::Ldap::LDAP*, dn : Win32cr::Foundation::PSTR, attr : Win32cr::Foundation::PSTR, value : Win32cr::Foundation::PSTR, data : Win32cr::Networking::Ldap::LDAP_BERVAL*, server_controls : Win32cr::Networking::Ldap::LDAPControlA**, client_controls : Win32cr::Networking::Ldap::LDAPControlA**) : UInt32
     {% if !flag?(:docs) %}
-    C.ldap_compare_ext_sA(ld, dn, attr, value, data, server_controls, client_controls)
+    Win32cr::LibCBridge.call C.ldap_compare_ext_sA(ld, dn, attr, value, data, server_controls, client_controls), "wldap32.dll"
     {% end %}
   end
 
   def ldapCompareExt(ld : Win32cr::Networking::Ldap::LDAP*, dn : Win32cr::Foundation::PSTR, attr : Win32cr::Foundation::PSTR, value : Win32cr::Foundation::PSTR, data : Win32cr::Networking::Ldap::LDAP_BERVAL*, server_controls : Win32cr::Networking::Ldap::LDAPControlA**, client_controls : Win32cr::Networking::Ldap::LDAPControlA**, message_number : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.ldap_compare_ext(ld, dn, attr, value, data, server_controls, client_controls, message_number)
+    Win32cr::LibCBridge.call C.ldap_compare_ext(ld, dn, attr, value, data, server_controls, client_controls, message_number), "wldap32.dll"
     {% end %}
   end
 
   def ldapCompareExtS(ld : Win32cr::Networking::Ldap::LDAP*, dn : Win32cr::Foundation::PSTR, attr : Win32cr::Foundation::PSTR, value : Win32cr::Foundation::PSTR, data : Win32cr::Networking::Ldap::LDAP_BERVAL*, server_controls : Win32cr::Networking::Ldap::LDAPControlA**, client_controls : Win32cr::Networking::Ldap::LDAPControlA**) : UInt32
     {% if !flag?(:docs) %}
-    C.ldap_compare_ext_s(ld, dn, attr, value, data, server_controls, client_controls)
+    Win32cr::LibCBridge.call C.ldap_compare_ext_s(ld, dn, attr, value, data, server_controls, client_controls), "wldap32.dll"
     {% end %}
   end
 
   def ldapDeleteW(ld : Win32cr::Networking::Ldap::LDAP*, dn : Win32cr::Foundation::PWSTR) : UInt32
     {% if !flag?(:docs) %}
-    C.ldap_deleteW(ld, dn)
+    Win32cr::LibCBridge.call C.ldap_deleteW(ld, dn), "wldap32.dll"
     {% end %}
   end
 
   def ldapDeleteA(ld : Win32cr::Networking::Ldap::LDAP*, dn : Win32cr::Foundation::PSTR) : UInt32
     {% if !flag?(:docs) %}
-    C.ldap_deleteA(ld, dn)
+    Win32cr::LibCBridge.call C.ldap_deleteA(ld, dn), "wldap32.dll"
     {% end %}
   end
 
   def ldapDeleteSW(ld : Win32cr::Networking::Ldap::LDAP*, dn : Win32cr::Foundation::PWSTR) : UInt32
     {% if !flag?(:docs) %}
-    C.ldap_delete_sW(ld, dn)
+    Win32cr::LibCBridge.call C.ldap_delete_sW(ld, dn), "wldap32.dll"
     {% end %}
   end
 
   def ldapDeleteSA(ld : Win32cr::Networking::Ldap::LDAP*, dn : Win32cr::Foundation::PSTR) : UInt32
     {% if !flag?(:docs) %}
-    C.ldap_delete_sA(ld, dn)
+    Win32cr::LibCBridge.call C.ldap_delete_sA(ld, dn), "wldap32.dll"
     {% end %}
   end
 
   def ldapDeleteExtW(ld : Win32cr::Networking::Ldap::LDAP*, dn : Win32cr::Foundation::PWSTR, server_controls : Win32cr::Networking::Ldap::LDAPControlW**, client_controls : Win32cr::Networking::Ldap::LDAPControlW**, message_number : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.ldap_delete_extW(ld, dn, server_controls, client_controls, message_number)
+    Win32cr::LibCBridge.call C.ldap_delete_extW(ld, dn, server_controls, client_controls, message_number), "wldap32.dll"
     {% end %}
   end
 
   def ldapDeleteExtA(ld : Win32cr::Networking::Ldap::LDAP*, dn : Win32cr::Foundation::PSTR, server_controls : Win32cr::Networking::Ldap::LDAPControlA**, client_controls : Win32cr::Networking::Ldap::LDAPControlA**, message_number : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.ldap_delete_extA(ld, dn, server_controls, client_controls, message_number)
+    Win32cr::LibCBridge.call C.ldap_delete_extA(ld, dn, server_controls, client_controls, message_number), "wldap32.dll"
     {% end %}
   end
 
   def ldapDeleteExtSW(ld : Win32cr::Networking::Ldap::LDAP*, dn : Win32cr::Foundation::PWSTR, server_controls : Win32cr::Networking::Ldap::LDAPControlW**, client_controls : Win32cr::Networking::Ldap::LDAPControlW**) : UInt32
     {% if !flag?(:docs) %}
-    C.ldap_delete_ext_sW(ld, dn, server_controls, client_controls)
+    Win32cr::LibCBridge.call C.ldap_delete_ext_sW(ld, dn, server_controls, client_controls), "wldap32.dll"
     {% end %}
   end
 
   def ldapDeleteExtSA(ld : Win32cr::Networking::Ldap::LDAP*, dn : Win32cr::Foundation::PSTR, server_controls : Win32cr::Networking::Ldap::LDAPControlA**, client_controls : Win32cr::Networking::Ldap::LDAPControlA**) : UInt32
     {% if !flag?(:docs) %}
-    C.ldap_delete_ext_sA(ld, dn, server_controls, client_controls)
+    Win32cr::LibCBridge.call C.ldap_delete_ext_sA(ld, dn, server_controls, client_controls), "wldap32.dll"
     {% end %}
   end
 
   def ldapDelete(ld : Win32cr::Networking::Ldap::LDAP*, dn : Win32cr::Foundation::PSTR) : UInt32
     {% if !flag?(:docs) %}
-    C.ldap_delete(ld, dn)
+    Win32cr::LibCBridge.call C.ldap_delete(ld, dn), "wldap32.dll"
     {% end %}
   end
 
   def ldapDeleteS(ld : Win32cr::Networking::Ldap::LDAP*, dn : Win32cr::Foundation::PSTR) : UInt32
     {% if !flag?(:docs) %}
-    C.ldap_delete_s(ld, dn)
+    Win32cr::LibCBridge.call C.ldap_delete_s(ld, dn), "wldap32.dll"
     {% end %}
   end
 
   def ldapDeleteExt(ld : Win32cr::Networking::Ldap::LDAP*, dn : Win32cr::Foundation::PSTR, server_controls : Win32cr::Networking::Ldap::LDAPControlA**, client_controls : Win32cr::Networking::Ldap::LDAPControlA**, message_number : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.ldap_delete_ext(ld, dn, server_controls, client_controls, message_number)
+    Win32cr::LibCBridge.call C.ldap_delete_ext(ld, dn, server_controls, client_controls, message_number), "wldap32.dll"
     {% end %}
   end
 
   def ldapDeleteExtS(ld : Win32cr::Networking::Ldap::LDAP*, dn : Win32cr::Foundation::PSTR, server_controls : Win32cr::Networking::Ldap::LDAPControlA**, client_controls : Win32cr::Networking::Ldap::LDAPControlA**) : UInt32
     {% if !flag?(:docs) %}
-    C.ldap_delete_ext_s(ld, dn, server_controls, client_controls)
+    Win32cr::LibCBridge.call C.ldap_delete_ext_s(ld, dn, server_controls, client_controls), "wldap32.dll"
     {% end %}
   end
 
   def ldapAbandon(ld : Win32cr::Networking::Ldap::LDAP*, msgid : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.ldap_abandon(ld, msgid)
+    Win32cr::LibCBridge.call C.ldap_abandon(ld, msgid), "wldap32.dll"
     {% end %}
   end
 
   def ldapResult(ld : Win32cr::Networking::Ldap::LDAP*, msgid : UInt32, all : UInt32, timeout : Win32cr::Networking::Ldap::LDAP_TIMEVAL*, res : Win32cr::Networking::Ldap::LDAPMessage**) : UInt32
     {% if !flag?(:docs) %}
-    C.ldap_result(ld, msgid, all, timeout, res)
+    Win32cr::LibCBridge.call C.ldap_result(ld, msgid, all, timeout, res), "wldap32.dll"
     {% end %}
   end
 
   def ldapMsgfree(res : Win32cr::Networking::Ldap::LDAPMessage*) : UInt32
     {% if !flag?(:docs) %}
-    C.ldap_msgfree(res)
+    Win32cr::LibCBridge.call C.ldap_msgfree(res), "wldap32.dll"
     {% end %}
   end
 
   def ldapResult2error(ld : Win32cr::Networking::Ldap::LDAP*, res : Win32cr::Networking::Ldap::LDAPMessage*, freeit : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.ldap_result2error(ld, res, freeit)
+    Win32cr::LibCBridge.call C.ldap_result2error(ld, res, freeit), "wldap32.dll"
     {% end %}
   end
 
   def ldapParseResultW(connection : Win32cr::Networking::Ldap::LDAP*, result_message : Win32cr::Networking::Ldap::LDAPMessage*, return_code : UInt32*, matched_d_ns : Win32cr::Foundation::PWSTR*, error_message : Win32cr::Foundation::PWSTR*, referrals : UInt16***, server_controls : Win32cr::Networking::Ldap::LDAPControlW***, freeit : Win32cr::Foundation::BOOLEAN) : UInt32
     {% if !flag?(:docs) %}
-    C.ldap_parse_resultW(connection, result_message, return_code, matched_d_ns, error_message, referrals, server_controls, freeit)
+    Win32cr::LibCBridge.call C.ldap_parse_resultW(connection, result_message, return_code, matched_d_ns, error_message, referrals, server_controls, freeit), "wldap32.dll"
     {% end %}
   end
 
   def ldapParseResultA(connection : Win32cr::Networking::Ldap::LDAP*, result_message : Win32cr::Networking::Ldap::LDAPMessage*, return_code : UInt32*, matched_d_ns : Win32cr::Foundation::PSTR*, error_message : Win32cr::Foundation::PSTR*, referrals : Int8***, server_controls : Win32cr::Networking::Ldap::LDAPControlA***, freeit : Win32cr::Foundation::BOOLEAN) : UInt32
     {% if !flag?(:docs) %}
-    C.ldap_parse_resultA(connection, result_message, return_code, matched_d_ns, error_message, referrals, server_controls, freeit)
+    Win32cr::LibCBridge.call C.ldap_parse_resultA(connection, result_message, return_code, matched_d_ns, error_message, referrals, server_controls, freeit), "wldap32.dll"
     {% end %}
   end
 
   def ldapParseExtendedResultA(connection : Win32cr::Networking::Ldap::LDAP*, result_message : Win32cr::Networking::Ldap::LDAPMessage*, result_oid : Win32cr::Foundation::PSTR*, result_data : Win32cr::Networking::Ldap::LDAP_BERVAL**, freeit : Win32cr::Foundation::BOOLEAN) : UInt32
     {% if !flag?(:docs) %}
-    C.ldap_parse_extended_resultA(connection, result_message, result_oid, result_data, freeit)
+    Win32cr::LibCBridge.call C.ldap_parse_extended_resultA(connection, result_message, result_oid, result_data, freeit), "wldap32.dll"
     {% end %}
   end
 
   def ldapParseExtendedResultW(connection : Win32cr::Networking::Ldap::LDAP*, result_message : Win32cr::Networking::Ldap::LDAPMessage*, result_oid : Win32cr::Foundation::PWSTR*, result_data : Win32cr::Networking::Ldap::LDAP_BERVAL**, freeit : Win32cr::Foundation::BOOLEAN) : UInt32
     {% if !flag?(:docs) %}
-    C.ldap_parse_extended_resultW(connection, result_message, result_oid, result_data, freeit)
+    Win32cr::LibCBridge.call C.ldap_parse_extended_resultW(connection, result_message, result_oid, result_data, freeit), "wldap32.dll"
     {% end %}
   end
 
   def ldapControlsFreeA(controls : Win32cr::Networking::Ldap::LDAPControlA**) : UInt32
     {% if !flag?(:docs) %}
-    C.ldap_controls_freeA(controls)
+    Win32cr::LibCBridge.call C.ldap_controls_freeA(controls), "wldap32.dll"
     {% end %}
   end
 
   def ldapControlFreeA(controls : Win32cr::Networking::Ldap::LDAPControlA*) : UInt32
     {% if !flag?(:docs) %}
-    C.ldap_control_freeA(controls)
+    Win32cr::LibCBridge.call C.ldap_control_freeA(controls), "wldap32.dll"
     {% end %}
   end
 
   def ldapControlsFreeW(control : Win32cr::Networking::Ldap::LDAPControlW**) : UInt32
     {% if !flag?(:docs) %}
-    C.ldap_controls_freeW(control)
+    Win32cr::LibCBridge.call C.ldap_controls_freeW(control), "wldap32.dll"
     {% end %}
   end
 
   def ldapControlFreeW(control : Win32cr::Networking::Ldap::LDAPControlW*) : UInt32
     {% if !flag?(:docs) %}
-    C.ldap_control_freeW(control)
+    Win32cr::LibCBridge.call C.ldap_control_freeW(control), "wldap32.dll"
     {% end %}
   end
 
   def ldapFreeControlsW(controls : Win32cr::Networking::Ldap::LDAPControlW**) : UInt32
     {% if !flag?(:docs) %}
-    C.ldap_free_controlsW(controls)
+    Win32cr::LibCBridge.call C.ldap_free_controlsW(controls), "wldap32.dll"
     {% end %}
   end
 
   def ldapFreeControlsA(controls : Win32cr::Networking::Ldap::LDAPControlA**) : UInt32
     {% if !flag?(:docs) %}
-    C.ldap_free_controlsA(controls)
+    Win32cr::LibCBridge.call C.ldap_free_controlsA(controls), "wldap32.dll"
     {% end %}
   end
 
   def ldapParseResult(connection : Win32cr::Networking::Ldap::LDAP*, result_message : Win32cr::Networking::Ldap::LDAPMessage*, return_code : UInt32*, matched_d_ns : Win32cr::Foundation::PSTR*, error_message : Win32cr::Foundation::PSTR*, referrals : Win32cr::Foundation::PSTR**, server_controls : Win32cr::Networking::Ldap::LDAPControlA***, freeit : Win32cr::Foundation::BOOLEAN) : UInt32
     {% if !flag?(:docs) %}
-    C.ldap_parse_result(connection, result_message, return_code, matched_d_ns, error_message, referrals, server_controls, freeit)
+    Win32cr::LibCBridge.call C.ldap_parse_result(connection, result_message, return_code, matched_d_ns, error_message, referrals, server_controls, freeit), "wldap32.dll"
     {% end %}
   end
 
   def ldapControlsFree(controls : Win32cr::Networking::Ldap::LDAPControlA**) : UInt32
     {% if !flag?(:docs) %}
-    C.ldap_controls_free(controls)
+    Win32cr::LibCBridge.call C.ldap_controls_free(controls), "wldap32.dll"
     {% end %}
   end
 
   def ldapControlFree(control : Win32cr::Networking::Ldap::LDAPControlA*) : UInt32
     {% if !flag?(:docs) %}
-    C.ldap_control_free(control)
+    Win32cr::LibCBridge.call C.ldap_control_free(control), "wldap32.dll"
     {% end %}
   end
 
   def ldapFreeControls(controls : Win32cr::Networking::Ldap::LDAPControlA**) : UInt32
     {% if !flag?(:docs) %}
-    C.ldap_free_controls(controls)
+    Win32cr::LibCBridge.call C.ldap_free_controls(controls), "wldap32.dll"
     {% end %}
   end
 
   def ldapErr2stringW(err : UInt32) : Win32cr::Foundation::PWSTR
     {% if !flag?(:docs) %}
-    C.ldap_err2stringW(err)
+    Win32cr::LibCBridge.call C.ldap_err2stringW(err), "wldap32.dll"
     {% end %}
   end
 
   def ldapErr2stringA(err : UInt32) : Win32cr::Foundation::PSTR
     {% if !flag?(:docs) %}
-    C.ldap_err2stringA(err)
+    Win32cr::LibCBridge.call C.ldap_err2stringA(err), "wldap32.dll"
     {% end %}
   end
 
   def ldapErr2string(err : UInt32) : Win32cr::Foundation::PSTR
     {% if !flag?(:docs) %}
-    C.ldap_err2string(err)
+    Win32cr::LibCBridge.call C.ldap_err2string(err), "wldap32.dll"
     {% end %}
   end
 
   def ldapPerror(ld : Win32cr::Networking::Ldap::LDAP*, msg : Win32cr::Foundation::PSTR) : Void
     {% if !flag?(:docs) %}
-    C.ldap_perror(ld, msg)
+    Win32cr::LibCBridge.call C.ldap_perror(ld, msg), "wldap32.dll"
     {% end %}
   end
 
   def ldapFirstEntry(ld : Win32cr::Networking::Ldap::LDAP*, res : Win32cr::Networking::Ldap::LDAPMessage*) : Win32cr::Networking::Ldap::LDAPMessage*
     {% if !flag?(:docs) %}
-    C.ldap_first_entry(ld, res)
+    Win32cr::LibCBridge.call C.ldap_first_entry(ld, res), "wldap32.dll"
     {% end %}
   end
 
   def ldapNextEntry(ld : Win32cr::Networking::Ldap::LDAP*, entry : Win32cr::Networking::Ldap::LDAPMessage*) : Win32cr::Networking::Ldap::LDAPMessage*
     {% if !flag?(:docs) %}
-    C.ldap_next_entry(ld, entry)
+    Win32cr::LibCBridge.call C.ldap_next_entry(ld, entry), "wldap32.dll"
     {% end %}
   end
 
   def ldapCountEntries(ld : Win32cr::Networking::Ldap::LDAP*, res : Win32cr::Networking::Ldap::LDAPMessage*) : UInt32
     {% if !flag?(:docs) %}
-    C.ldap_count_entries(ld, res)
+    Win32cr::LibCBridge.call C.ldap_count_entries(ld, res), "wldap32.dll"
     {% end %}
   end
 
   def ldapFirstAttributeW(ld : Win32cr::Networking::Ldap::LDAP*, entry : Win32cr::Networking::Ldap::LDAPMessage*, ptr : Win32cr::Networking::Ldap::BerElement**) : Win32cr::Foundation::PWSTR
     {% if !flag?(:docs) %}
-    C.ldap_first_attributeW(ld, entry, ptr)
+    Win32cr::LibCBridge.call C.ldap_first_attributeW(ld, entry, ptr), "wldap32.dll"
     {% end %}
   end
 
   def ldapFirstAttributeA(ld : Win32cr::Networking::Ldap::LDAP*, entry : Win32cr::Networking::Ldap::LDAPMessage*, ptr : Win32cr::Networking::Ldap::BerElement**) : Win32cr::Foundation::PSTR
     {% if !flag?(:docs) %}
-    C.ldap_first_attributeA(ld, entry, ptr)
+    Win32cr::LibCBridge.call C.ldap_first_attributeA(ld, entry, ptr), "wldap32.dll"
     {% end %}
   end
 
   def ldapFirstAttribute(ld : Win32cr::Networking::Ldap::LDAP*, entry : Win32cr::Networking::Ldap::LDAPMessage*, ptr : Win32cr::Networking::Ldap::BerElement**) : Win32cr::Foundation::PSTR
     {% if !flag?(:docs) %}
-    C.ldap_first_attribute(ld, entry, ptr)
+    Win32cr::LibCBridge.call C.ldap_first_attribute(ld, entry, ptr), "wldap32.dll"
     {% end %}
   end
 
   def ldapNextAttributeW(ld : Win32cr::Networking::Ldap::LDAP*, entry : Win32cr::Networking::Ldap::LDAPMessage*, ptr : Win32cr::Networking::Ldap::BerElement*) : Win32cr::Foundation::PWSTR
     {% if !flag?(:docs) %}
-    C.ldap_next_attributeW(ld, entry, ptr)
+    Win32cr::LibCBridge.call C.ldap_next_attributeW(ld, entry, ptr), "wldap32.dll"
     {% end %}
   end
 
   def ldapNextAttributeA(ld : Win32cr::Networking::Ldap::LDAP*, entry : Win32cr::Networking::Ldap::LDAPMessage*, ptr : Win32cr::Networking::Ldap::BerElement*) : Win32cr::Foundation::PSTR
     {% if !flag?(:docs) %}
-    C.ldap_next_attributeA(ld, entry, ptr)
+    Win32cr::LibCBridge.call C.ldap_next_attributeA(ld, entry, ptr), "wldap32.dll"
     {% end %}
   end
 
   def ldapNextAttribute(ld : Win32cr::Networking::Ldap::LDAP*, entry : Win32cr::Networking::Ldap::LDAPMessage*, ptr : Win32cr::Networking::Ldap::BerElement*) : Win32cr::Foundation::PSTR
     {% if !flag?(:docs) %}
-    C.ldap_next_attribute(ld, entry, ptr)
+    Win32cr::LibCBridge.call C.ldap_next_attribute(ld, entry, ptr), "wldap32.dll"
     {% end %}
   end
 
   def ldapGetValuesW(ld : Win32cr::Networking::Ldap::LDAP*, entry : Win32cr::Networking::Ldap::LDAPMessage*, attr : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::PWSTR*
     {% if !flag?(:docs) %}
-    C.ldap_get_valuesW(ld, entry, attr)
+    Win32cr::LibCBridge.call C.ldap_get_valuesW(ld, entry, attr), "wldap32.dll"
     {% end %}
   end
 
   def ldapGetValuesA(ld : Win32cr::Networking::Ldap::LDAP*, entry : Win32cr::Networking::Ldap::LDAPMessage*, attr : Win32cr::Foundation::PSTR) : Win32cr::Foundation::PSTR*
     {% if !flag?(:docs) %}
-    C.ldap_get_valuesA(ld, entry, attr)
+    Win32cr::LibCBridge.call C.ldap_get_valuesA(ld, entry, attr), "wldap32.dll"
     {% end %}
   end
 
   def ldapGetValues(ld : Win32cr::Networking::Ldap::LDAP*, entry : Win32cr::Networking::Ldap::LDAPMessage*, attr : Win32cr::Foundation::PSTR) : Win32cr::Foundation::PSTR*
     {% if !flag?(:docs) %}
-    C.ldap_get_values(ld, entry, attr)
+    Win32cr::LibCBridge.call C.ldap_get_values(ld, entry, attr), "wldap32.dll"
     {% end %}
   end
 
   def ldapGetValuesLenW(external_handle : Win32cr::Networking::Ldap::LDAP*, message : Win32cr::Networking::Ldap::LDAPMessage*, attr : Win32cr::Foundation::PWSTR) : Win32cr::Networking::Ldap::LDAP_BERVAL**
     {% if !flag?(:docs) %}
-    C.ldap_get_values_lenW(external_handle, message, attr)
+    Win32cr::LibCBridge.call C.ldap_get_values_lenW(external_handle, message, attr), "wldap32.dll"
     {% end %}
   end
 
   def ldapGetValuesLenA(external_handle : Win32cr::Networking::Ldap::LDAP*, message : Win32cr::Networking::Ldap::LDAPMessage*, attr : Win32cr::Foundation::PSTR) : Win32cr::Networking::Ldap::LDAP_BERVAL**
     {% if !flag?(:docs) %}
-    C.ldap_get_values_lenA(external_handle, message, attr)
+    Win32cr::LibCBridge.call C.ldap_get_values_lenA(external_handle, message, attr), "wldap32.dll"
     {% end %}
   end
 
   def ldapGetValuesLen(external_handle : Win32cr::Networking::Ldap::LDAP*, message : Win32cr::Networking::Ldap::LDAPMessage*, attr : Win32cr::Foundation::PSTR) : Win32cr::Networking::Ldap::LDAP_BERVAL**
     {% if !flag?(:docs) %}
-    C.ldap_get_values_len(external_handle, message, attr)
+    Win32cr::LibCBridge.call C.ldap_get_values_len(external_handle, message, attr), "wldap32.dll"
     {% end %}
   end
 
   def ldapCountValuesW(vals : Win32cr::Foundation::PWSTR*) : UInt32
     {% if !flag?(:docs) %}
-    C.ldap_count_valuesW(vals)
+    Win32cr::LibCBridge.call C.ldap_count_valuesW(vals), "wldap32.dll"
     {% end %}
   end
 
   def ldapCountValuesA(vals : Win32cr::Foundation::PSTR*) : UInt32
     {% if !flag?(:docs) %}
-    C.ldap_count_valuesA(vals)
+    Win32cr::LibCBridge.call C.ldap_count_valuesA(vals), "wldap32.dll"
     {% end %}
   end
 
   def ldapCountValues(vals : Win32cr::Foundation::PSTR*) : UInt32
     {% if !flag?(:docs) %}
-    C.ldap_count_values(vals)
+    Win32cr::LibCBridge.call C.ldap_count_values(vals), "wldap32.dll"
     {% end %}
   end
 
   def ldapCountValuesLen(vals : Win32cr::Networking::Ldap::LDAP_BERVAL**) : UInt32
     {% if !flag?(:docs) %}
-    C.ldap_count_values_len(vals)
+    Win32cr::LibCBridge.call C.ldap_count_values_len(vals), "wldap32.dll"
     {% end %}
   end
 
   def ldapValueFreeW(vals : Win32cr::Foundation::PWSTR*) : UInt32
     {% if !flag?(:docs) %}
-    C.ldap_value_freeW(vals)
+    Win32cr::LibCBridge.call C.ldap_value_freeW(vals), "wldap32.dll"
     {% end %}
   end
 
   def ldapValueFreeA(vals : Win32cr::Foundation::PSTR*) : UInt32
     {% if !flag?(:docs) %}
-    C.ldap_value_freeA(vals)
+    Win32cr::LibCBridge.call C.ldap_value_freeA(vals), "wldap32.dll"
     {% end %}
   end
 
   def ldapValueFree(vals : Win32cr::Foundation::PSTR*) : UInt32
     {% if !flag?(:docs) %}
-    C.ldap_value_free(vals)
+    Win32cr::LibCBridge.call C.ldap_value_free(vals), "wldap32.dll"
     {% end %}
   end
 
   def ldapValueFreeLen(vals : Win32cr::Networking::Ldap::LDAP_BERVAL**) : UInt32
     {% if !flag?(:docs) %}
-    C.ldap_value_free_len(vals)
+    Win32cr::LibCBridge.call C.ldap_value_free_len(vals), "wldap32.dll"
     {% end %}
   end
 
   def ldapGetDnW(ld : Win32cr::Networking::Ldap::LDAP*, entry : Win32cr::Networking::Ldap::LDAPMessage*) : Win32cr::Foundation::PWSTR
     {% if !flag?(:docs) %}
-    C.ldap_get_dnW(ld, entry)
+    Win32cr::LibCBridge.call C.ldap_get_dnW(ld, entry), "wldap32.dll"
     {% end %}
   end
 
   def ldapGetDnA(ld : Win32cr::Networking::Ldap::LDAP*, entry : Win32cr::Networking::Ldap::LDAPMessage*) : Win32cr::Foundation::PSTR
     {% if !flag?(:docs) %}
-    C.ldap_get_dnA(ld, entry)
+    Win32cr::LibCBridge.call C.ldap_get_dnA(ld, entry), "wldap32.dll"
     {% end %}
   end
 
   def ldapGetDn(ld : Win32cr::Networking::Ldap::LDAP*, entry : Win32cr::Networking::Ldap::LDAPMessage*) : Win32cr::Foundation::PSTR
     {% if !flag?(:docs) %}
-    C.ldap_get_dn(ld, entry)
+    Win32cr::LibCBridge.call C.ldap_get_dn(ld, entry), "wldap32.dll"
     {% end %}
   end
 
   def ldapExplodeDnW(dn : Win32cr::Foundation::PWSTR, notypes : UInt32) : Win32cr::Foundation::PWSTR*
     {% if !flag?(:docs) %}
-    C.ldap_explode_dnW(dn, notypes)
+    Win32cr::LibCBridge.call C.ldap_explode_dnW(dn, notypes), "wldap32.dll"
     {% end %}
   end
 
   def ldapExplodeDnA(dn : Win32cr::Foundation::PSTR, notypes : UInt32) : Win32cr::Foundation::PSTR*
     {% if !flag?(:docs) %}
-    C.ldap_explode_dnA(dn, notypes)
+    Win32cr::LibCBridge.call C.ldap_explode_dnA(dn, notypes), "wldap32.dll"
     {% end %}
   end
 
   def ldapExplodeDn(dn : Win32cr::Foundation::PSTR, notypes : UInt32) : Win32cr::Foundation::PSTR*
     {% if !flag?(:docs) %}
-    C.ldap_explode_dn(dn, notypes)
+    Win32cr::LibCBridge.call C.ldap_explode_dn(dn, notypes), "wldap32.dll"
     {% end %}
   end
 
   def ldapDn2ufnW(dn : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::PWSTR
     {% if !flag?(:docs) %}
-    C.ldap_dn2ufnW(dn)
+    Win32cr::LibCBridge.call C.ldap_dn2ufnW(dn), "wldap32.dll"
     {% end %}
   end
 
   def ldapDn2ufnA(dn : Win32cr::Foundation::PSTR) : Win32cr::Foundation::PSTR
     {% if !flag?(:docs) %}
-    C.ldap_dn2ufnA(dn)
+    Win32cr::LibCBridge.call C.ldap_dn2ufnA(dn), "wldap32.dll"
     {% end %}
   end
 
   def ldapDn2ufn(dn : Win32cr::Foundation::PSTR) : Win32cr::Foundation::PSTR
     {% if !flag?(:docs) %}
-    C.ldap_dn2ufn(dn)
+    Win32cr::LibCBridge.call C.ldap_dn2ufn(dn), "wldap32.dll"
     {% end %}
   end
 
   def ldapMemfreeW(block : Win32cr::Foundation::PWSTR) : Void
     {% if !flag?(:docs) %}
-    C.ldap_memfreeW(block)
+    Win32cr::LibCBridge.call C.ldap_memfreeW(block), "wldap32.dll"
     {% end %}
   end
 
   def ldapMemfreeA(block : Win32cr::Foundation::PSTR) : Void
     {% if !flag?(:docs) %}
-    C.ldap_memfreeA(block)
+    Win32cr::LibCBridge.call C.ldap_memfreeA(block), "wldap32.dll"
     {% end %}
   end
 
   def berBvfree(bv : Win32cr::Networking::Ldap::LDAP_BERVAL*) : Void
     {% if !flag?(:docs) %}
-    C.ber_bvfree(bv)
+    Win32cr::LibCBridge.call C.ber_bvfree(bv), "wldap32.dll"
     {% end %}
   end
 
   def ldapMemfree(block : Win32cr::Foundation::PSTR) : Void
     {% if !flag?(:docs) %}
-    C.ldap_memfree(block)
+    Win32cr::LibCBridge.call C.ldap_memfree(block), "wldap32.dll"
     {% end %}
   end
 
   def ldapUfn2dnW(ufn : Win32cr::Foundation::PWSTR, pDn : Win32cr::Foundation::PWSTR*) : UInt32
     {% if !flag?(:docs) %}
-    C.ldap_ufn2dnW(ufn, pDn)
+    Win32cr::LibCBridge.call C.ldap_ufn2dnW(ufn, pDn), "wldap32.dll"
     {% end %}
   end
 
   def ldapUfn2dnA(ufn : Win32cr::Foundation::PSTR, pDn : Win32cr::Foundation::PSTR*) : UInt32
     {% if !flag?(:docs) %}
-    C.ldap_ufn2dnA(ufn, pDn)
+    Win32cr::LibCBridge.call C.ldap_ufn2dnA(ufn, pDn), "wldap32.dll"
     {% end %}
   end
 
   def ldapUfn2dn(ufn : Win32cr::Foundation::PSTR, pDn : Win32cr::Foundation::PSTR*) : UInt32
     {% if !flag?(:docs) %}
-    C.ldap_ufn2dn(ufn, pDn)
+    Win32cr::LibCBridge.call C.ldap_ufn2dn(ufn, pDn), "wldap32.dll"
     {% end %}
   end
 
   def ldapStartup(version : Win32cr::Networking::Ldap::LDAP_VERSION_INFO*, instance : Win32cr::Foundation::HANDLE*) : UInt32
     {% if !flag?(:docs) %}
-    C.ldap_startup(version, instance)
+    Win32cr::LibCBridge.call C.ldap_startup(version, instance), "wldap32.dll"
     {% end %}
   end
 
   def ldapCleanup(hInstance : Win32cr::Foundation::HANDLE) : UInt32
     {% if !flag?(:docs) %}
-    C.ldap_cleanup(hInstance)
+    Win32cr::LibCBridge.call C.ldap_cleanup(hInstance), "wldap32.dll"
     {% end %}
   end
 
   def ldapEscapeFilterElementW(sourceFilterElement : Win32cr::Foundation::PSTR, sourceLength : UInt32, destFilterElement : Win32cr::Foundation::PWSTR, destLength : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.ldap_escape_filter_elementW(sourceFilterElement, sourceLength, destFilterElement, destLength)
+    Win32cr::LibCBridge.call C.ldap_escape_filter_elementW(sourceFilterElement, sourceLength, destFilterElement, destLength), "wldap32.dll"
     {% end %}
   end
 
   def ldapEscapeFilterElementA(sourceFilterElement : Win32cr::Foundation::PSTR, sourceLength : UInt32, destFilterElement : Win32cr::Foundation::PSTR, destLength : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.ldap_escape_filter_elementA(sourceFilterElement, sourceLength, destFilterElement, destLength)
+    Win32cr::LibCBridge.call C.ldap_escape_filter_elementA(sourceFilterElement, sourceLength, destFilterElement, destLength), "wldap32.dll"
     {% end %}
   end
 
   def ldapEscapeFilterElement(sourceFilterElement : Win32cr::Foundation::PSTR, sourceLength : UInt32, destFilterElement : Win32cr::Foundation::PSTR, destLength : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.ldap_escape_filter_element(sourceFilterElement, sourceLength, destFilterElement, destLength)
+    Win32cr::LibCBridge.call C.ldap_escape_filter_element(sourceFilterElement, sourceLength, destFilterElement, destLength), "wldap32.dll"
     {% end %}
   end
 
   def ldapSetDbgFlags(new_flags : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.ldap_set_dbg_flags(new_flags)
+    Win32cr::LibCBridge.call C.ldap_set_dbg_flags(new_flags), "wldap32.dll"
     {% end %}
   end
 
   def ldapSetDbgRoutine(debug_print_routine : Win32cr::Networking::Ldap::DBGPRINT) : Void
     {% if !flag?(:docs) %}
-    C.ldap_set_dbg_routine(debug_print_routine)
+    Win32cr::LibCBridge.call C.ldap_set_dbg_routine(debug_print_routine), "wldap32.dll"
     {% end %}
   end
 
   def ldapUTF8ToUnicode(lpSrcStr : Win32cr::Foundation::PSTR, cchSrc : Int32, lpDestStr : Win32cr::Foundation::PWSTR, cchDest : Int32) : Int32
     {% if !flag?(:docs) %}
-    C.LdapUTF8ToUnicode(lpSrcStr, cchSrc, lpDestStr, cchDest)
+    Win32cr::LibCBridge.call C.LdapUTF8ToUnicode(lpSrcStr, cchSrc, lpDestStr, cchDest), "wldap32.dll"
     {% end %}
   end
 
   def ldapUnicodeToUTF8(lpSrcStr : Win32cr::Foundation::PWSTR, cchSrc : Int32, lpDestStr : Win32cr::Foundation::PSTR, cchDest : Int32) : Int32
     {% if !flag?(:docs) %}
-    C.LdapUnicodeToUTF8(lpSrcStr, cchSrc, lpDestStr, cchDest)
+    Win32cr::LibCBridge.call C.LdapUnicodeToUTF8(lpSrcStr, cchSrc, lpDestStr, cchDest), "wldap32.dll"
     {% end %}
   end
 
   def ldapCreateSortControlA(external_handle : Win32cr::Networking::Ldap::LDAP*, sort_keys : Win32cr::Networking::Ldap::LDAPSortKeyA**, is_critical : UInt8, control : Win32cr::Networking::Ldap::LDAPControlA**) : UInt32
     {% if !flag?(:docs) %}
-    C.ldap_create_sort_controlA(external_handle, sort_keys, is_critical, control)
+    Win32cr::LibCBridge.call C.ldap_create_sort_controlA(external_handle, sort_keys, is_critical, control), "wldap32.dll"
     {% end %}
   end
 
   def ldapCreateSortControlW(external_handle : Win32cr::Networking::Ldap::LDAP*, sort_keys : Win32cr::Networking::Ldap::LDAPSortKeyW**, is_critical : UInt8, control : Win32cr::Networking::Ldap::LDAPControlW**) : UInt32
     {% if !flag?(:docs) %}
-    C.ldap_create_sort_controlW(external_handle, sort_keys, is_critical, control)
+    Win32cr::LibCBridge.call C.ldap_create_sort_controlW(external_handle, sort_keys, is_critical, control), "wldap32.dll"
     {% end %}
   end
 
   def ldapParseSortControlA(external_handle : Win32cr::Networking::Ldap::LDAP*, control : Win32cr::Networking::Ldap::LDAPControlA**, result : UInt32*, attribute : Win32cr::Foundation::PSTR*) : UInt32
     {% if !flag?(:docs) %}
-    C.ldap_parse_sort_controlA(external_handle, control, result, attribute)
+    Win32cr::LibCBridge.call C.ldap_parse_sort_controlA(external_handle, control, result, attribute), "wldap32.dll"
     {% end %}
   end
 
   def ldapParseSortControlW(external_handle : Win32cr::Networking::Ldap::LDAP*, control : Win32cr::Networking::Ldap::LDAPControlW**, result : UInt32*, attribute : Win32cr::Foundation::PWSTR*) : UInt32
     {% if !flag?(:docs) %}
-    C.ldap_parse_sort_controlW(external_handle, control, result, attribute)
+    Win32cr::LibCBridge.call C.ldap_parse_sort_controlW(external_handle, control, result, attribute), "wldap32.dll"
     {% end %}
   end
 
   def ldapCreateSortControl(external_handle : Win32cr::Networking::Ldap::LDAP*, sort_keys : Win32cr::Networking::Ldap::LDAPSortKeyA**, is_critical : UInt8, control : Win32cr::Networking::Ldap::LDAPControlA**) : UInt32
     {% if !flag?(:docs) %}
-    C.ldap_create_sort_control(external_handle, sort_keys, is_critical, control)
+    Win32cr::LibCBridge.call C.ldap_create_sort_control(external_handle, sort_keys, is_critical, control), "wldap32.dll"
     {% end %}
   end
 
   def ldapParseSortControl(external_handle : Win32cr::Networking::Ldap::LDAP*, control : Win32cr::Networking::Ldap::LDAPControlA**, result : UInt32*, attribute : Win32cr::Foundation::PSTR*) : UInt32
     {% if !flag?(:docs) %}
-    C.ldap_parse_sort_control(external_handle, control, result, attribute)
+    Win32cr::LibCBridge.call C.ldap_parse_sort_control(external_handle, control, result, attribute), "wldap32.dll"
     {% end %}
   end
 
   def ldapEncodeSortControlW(external_handle : Win32cr::Networking::Ldap::LDAP*, sort_keys : Win32cr::Networking::Ldap::LDAPSortKeyW**, control : Win32cr::Networking::Ldap::LDAPControlW*, criticality : Win32cr::Foundation::BOOLEAN) : UInt32
     {% if !flag?(:docs) %}
-    C.ldap_encode_sort_controlW(external_handle, sort_keys, control, criticality)
+    Win32cr::LibCBridge.call C.ldap_encode_sort_controlW(external_handle, sort_keys, control, criticality), "wldap32.dll"
     {% end %}
   end
 
   def ldapEncodeSortControlA(external_handle : Win32cr::Networking::Ldap::LDAP*, sort_keys : Win32cr::Networking::Ldap::LDAPSortKeyA**, control : Win32cr::Networking::Ldap::LDAPControlA*, criticality : Win32cr::Foundation::BOOLEAN) : UInt32
     {% if !flag?(:docs) %}
-    C.ldap_encode_sort_controlA(external_handle, sort_keys, control, criticality)
+    Win32cr::LibCBridge.call C.ldap_encode_sort_controlA(external_handle, sort_keys, control, criticality), "wldap32.dll"
     {% end %}
   end
 
   def ldapCreatePageControlW(external_handle : Win32cr::Networking::Ldap::LDAP*, page_size : UInt32, cookie : Win32cr::Networking::Ldap::LDAP_BERVAL*, is_critical : UInt8, control : Win32cr::Networking::Ldap::LDAPControlW**) : UInt32
     {% if !flag?(:docs) %}
-    C.ldap_create_page_controlW(external_handle, page_size, cookie, is_critical, control)
+    Win32cr::LibCBridge.call C.ldap_create_page_controlW(external_handle, page_size, cookie, is_critical, control), "wldap32.dll"
     {% end %}
   end
 
   def ldapCreatePageControlA(external_handle : Win32cr::Networking::Ldap::LDAP*, page_size : UInt32, cookie : Win32cr::Networking::Ldap::LDAP_BERVAL*, is_critical : UInt8, control : Win32cr::Networking::Ldap::LDAPControlA**) : UInt32
     {% if !flag?(:docs) %}
-    C.ldap_create_page_controlA(external_handle, page_size, cookie, is_critical, control)
+    Win32cr::LibCBridge.call C.ldap_create_page_controlA(external_handle, page_size, cookie, is_critical, control), "wldap32.dll"
     {% end %}
   end
 
   def ldapParsePageControlW(external_handle : Win32cr::Networking::Ldap::LDAP*, server_controls : Win32cr::Networking::Ldap::LDAPControlW**, total_count : UInt32*, cookie : Win32cr::Networking::Ldap::LDAP_BERVAL**) : UInt32
     {% if !flag?(:docs) %}
-    C.ldap_parse_page_controlW(external_handle, server_controls, total_count, cookie)
+    Win32cr::LibCBridge.call C.ldap_parse_page_controlW(external_handle, server_controls, total_count, cookie), "wldap32.dll"
     {% end %}
   end
 
   def ldapParsePageControlA(external_handle : Win32cr::Networking::Ldap::LDAP*, server_controls : Win32cr::Networking::Ldap::LDAPControlA**, total_count : UInt32*, cookie : Win32cr::Networking::Ldap::LDAP_BERVAL**) : UInt32
     {% if !flag?(:docs) %}
-    C.ldap_parse_page_controlA(external_handle, server_controls, total_count, cookie)
+    Win32cr::LibCBridge.call C.ldap_parse_page_controlA(external_handle, server_controls, total_count, cookie), "wldap32.dll"
     {% end %}
   end
 
   def ldapCreatePageControl(external_handle : Win32cr::Networking::Ldap::LDAP*, page_size : UInt32, cookie : Win32cr::Networking::Ldap::LDAP_BERVAL*, is_critical : UInt8, control : Win32cr::Networking::Ldap::LDAPControlA**) : UInt32
     {% if !flag?(:docs) %}
-    C.ldap_create_page_control(external_handle, page_size, cookie, is_critical, control)
+    Win32cr::LibCBridge.call C.ldap_create_page_control(external_handle, page_size, cookie, is_critical, control), "wldap32.dll"
     {% end %}
   end
 
   def ldapParsePageControl(external_handle : Win32cr::Networking::Ldap::LDAP*, server_controls : Win32cr::Networking::Ldap::LDAPControlA**, total_count : UInt32*, cookie : Win32cr::Networking::Ldap::LDAP_BERVAL**) : UInt32
     {% if !flag?(:docs) %}
-    C.ldap_parse_page_control(external_handle, server_controls, total_count, cookie)
+    Win32cr::LibCBridge.call C.ldap_parse_page_control(external_handle, server_controls, total_count, cookie), "wldap32.dll"
     {% end %}
   end
 
   def ldapSearchInitPageW(external_handle : Win32cr::Networking::Ldap::LDAP*, distinguished_name : Win32cr::Foundation::PWSTR, scope_of_search : UInt32, search_filter : Win32cr::Foundation::PWSTR, attribute_list : UInt16**, attributes_only : UInt32, server_controls : Win32cr::Networking::Ldap::LDAPControlW**, client_controls : Win32cr::Networking::Ldap::LDAPControlW**, page_time_limit : UInt32, total_size_limit : UInt32, sort_keys : Win32cr::Networking::Ldap::LDAPSortKeyW**) : Win32cr::Networking::Ldap::PLDAPSearch
     {% if !flag?(:docs) %}
-    C.ldap_search_init_pageW(external_handle, distinguished_name, scope_of_search, search_filter, attribute_list, attributes_only, server_controls, client_controls, page_time_limit, total_size_limit, sort_keys)
+    Win32cr::LibCBridge.call C.ldap_search_init_pageW(external_handle, distinguished_name, scope_of_search, search_filter, attribute_list, attributes_only, server_controls, client_controls, page_time_limit, total_size_limit, sort_keys), "wldap32.dll"
     {% end %}
   end
 
   def ldapSearchInitPageA(external_handle : Win32cr::Networking::Ldap::LDAP*, distinguished_name : Win32cr::Foundation::PSTR, scope_of_search : UInt32, search_filter : Win32cr::Foundation::PSTR, attribute_list : Int8**, attributes_only : UInt32, server_controls : Win32cr::Networking::Ldap::LDAPControlA**, client_controls : Win32cr::Networking::Ldap::LDAPControlA**, page_time_limit : UInt32, total_size_limit : UInt32, sort_keys : Win32cr::Networking::Ldap::LDAPSortKeyA**) : Win32cr::Networking::Ldap::PLDAPSearch
     {% if !flag?(:docs) %}
-    C.ldap_search_init_pageA(external_handle, distinguished_name, scope_of_search, search_filter, attribute_list, attributes_only, server_controls, client_controls, page_time_limit, total_size_limit, sort_keys)
+    Win32cr::LibCBridge.call C.ldap_search_init_pageA(external_handle, distinguished_name, scope_of_search, search_filter, attribute_list, attributes_only, server_controls, client_controls, page_time_limit, total_size_limit, sort_keys), "wldap32.dll"
     {% end %}
   end
 
   def ldapSearchInitPage(external_handle : Win32cr::Networking::Ldap::LDAP*, distinguished_name : Win32cr::Foundation::PSTR, scope_of_search : UInt32, search_filter : Win32cr::Foundation::PSTR, attribute_list : Int8**, attributes_only : UInt32, server_controls : Win32cr::Networking::Ldap::LDAPControlA**, client_controls : Win32cr::Networking::Ldap::LDAPControlA**, page_time_limit : UInt32, total_size_limit : UInt32, sort_keys : Win32cr::Networking::Ldap::LDAPSortKeyA**) : Win32cr::Networking::Ldap::PLDAPSearch
     {% if !flag?(:docs) %}
-    C.ldap_search_init_page(external_handle, distinguished_name, scope_of_search, search_filter, attribute_list, attributes_only, server_controls, client_controls, page_time_limit, total_size_limit, sort_keys)
+    Win32cr::LibCBridge.call C.ldap_search_init_page(external_handle, distinguished_name, scope_of_search, search_filter, attribute_list, attributes_only, server_controls, client_controls, page_time_limit, total_size_limit, sort_keys), "wldap32.dll"
     {% end %}
   end
 
   def ldapGetNextPage(external_handle : Win32cr::Networking::Ldap::LDAP*, search_handle : Win32cr::Networking::Ldap::PLDAPSearch, page_size : UInt32, message_number : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.ldap_get_next_page(external_handle, search_handle, page_size, message_number)
+    Win32cr::LibCBridge.call C.ldap_get_next_page(external_handle, search_handle, page_size, message_number), "wldap32.dll"
     {% end %}
   end
 
   def ldapGetNextPageS(external_handle : Win32cr::Networking::Ldap::LDAP*, search_handle : Win32cr::Networking::Ldap::PLDAPSearch, timeout : Win32cr::Networking::Ldap::LDAP_TIMEVAL*, page_size : UInt32, total_count : UInt32*, results : Win32cr::Networking::Ldap::LDAPMessage**) : UInt32
     {% if !flag?(:docs) %}
-    C.ldap_get_next_page_s(external_handle, search_handle, timeout, page_size, total_count, results)
+    Win32cr::LibCBridge.call C.ldap_get_next_page_s(external_handle, search_handle, timeout, page_size, total_count, results), "wldap32.dll"
     {% end %}
   end
 
   def ldapGetPagedCount(external_handle : Win32cr::Networking::Ldap::LDAP*, search_block : Win32cr::Networking::Ldap::PLDAPSearch, total_count : UInt32*, results : Win32cr::Networking::Ldap::LDAPMessage*) : UInt32
     {% if !flag?(:docs) %}
-    C.ldap_get_paged_count(external_handle, search_block, total_count, results)
+    Win32cr::LibCBridge.call C.ldap_get_paged_count(external_handle, search_block, total_count, results), "wldap32.dll"
     {% end %}
   end
 
   def ldapSearchAbandonPage(external_handle : Win32cr::Networking::Ldap::LDAP*, search_block : Win32cr::Networking::Ldap::PLDAPSearch) : UInt32
     {% if !flag?(:docs) %}
-    C.ldap_search_abandon_page(external_handle, search_block)
+    Win32cr::LibCBridge.call C.ldap_search_abandon_page(external_handle, search_block), "wldap32.dll"
     {% end %}
   end
 
   def ldapCreateVlvControlW(external_handle : Win32cr::Networking::Ldap::LDAP*, vlv_info : Win32cr::Networking::Ldap::LDAPVLVInfo*, is_critical : UInt8, control : Win32cr::Networking::Ldap::LDAPControlW**) : Int32
     {% if !flag?(:docs) %}
-    C.ldap_create_vlv_controlW(external_handle, vlv_info, is_critical, control)
+    Win32cr::LibCBridge.call C.ldap_create_vlv_controlW(external_handle, vlv_info, is_critical, control), "wldap32.dll"
     {% end %}
   end
 
   def ldapCreateVlvControlA(external_handle : Win32cr::Networking::Ldap::LDAP*, vlv_info : Win32cr::Networking::Ldap::LDAPVLVInfo*, is_critical : UInt8, control : Win32cr::Networking::Ldap::LDAPControlA**) : Int32
     {% if !flag?(:docs) %}
-    C.ldap_create_vlv_controlA(external_handle, vlv_info, is_critical, control)
+    Win32cr::LibCBridge.call C.ldap_create_vlv_controlA(external_handle, vlv_info, is_critical, control), "wldap32.dll"
     {% end %}
   end
 
   def ldapParseVlvControlW(external_handle : Win32cr::Networking::Ldap::LDAP*, control : Win32cr::Networking::Ldap::LDAPControlW**, target_pos : UInt32*, list_count : UInt32*, context : Win32cr::Networking::Ldap::LDAP_BERVAL**, err_code : Int32*) : Int32
     {% if !flag?(:docs) %}
-    C.ldap_parse_vlv_controlW(external_handle, control, target_pos, list_count, context, err_code)
+    Win32cr::LibCBridge.call C.ldap_parse_vlv_controlW(external_handle, control, target_pos, list_count, context, err_code), "wldap32.dll"
     {% end %}
   end
 
   def ldapParseVlvControlA(external_handle : Win32cr::Networking::Ldap::LDAP*, control : Win32cr::Networking::Ldap::LDAPControlA**, target_pos : UInt32*, list_count : UInt32*, context : Win32cr::Networking::Ldap::LDAP_BERVAL**, err_code : Int32*) : Int32
     {% if !flag?(:docs) %}
-    C.ldap_parse_vlv_controlA(external_handle, control, target_pos, list_count, context, err_code)
+    Win32cr::LibCBridge.call C.ldap_parse_vlv_controlA(external_handle, control, target_pos, list_count, context, err_code), "wldap32.dll"
     {% end %}
   end
 
   def ldapStartTlsSW(external_handle : Win32cr::Networking::Ldap::LDAP*, server_return_value : UInt32*, result : Win32cr::Networking::Ldap::LDAPMessage**, server_controls : Win32cr::Networking::Ldap::LDAPControlW**, client_controls : Win32cr::Networking::Ldap::LDAPControlW**) : UInt32
     {% if !flag?(:docs) %}
-    C.ldap_start_tls_sW(external_handle, server_return_value, result, server_controls, client_controls)
+    Win32cr::LibCBridge.call C.ldap_start_tls_sW(external_handle, server_return_value, result, server_controls, client_controls), "wldap32.dll"
     {% end %}
   end
 
   def ldapStartTlsSA(external_handle : Win32cr::Networking::Ldap::LDAP*, server_return_value : UInt32*, result : Win32cr::Networking::Ldap::LDAPMessage**, server_controls : Win32cr::Networking::Ldap::LDAPControlA**, client_controls : Win32cr::Networking::Ldap::LDAPControlA**) : UInt32
     {% if !flag?(:docs) %}
-    C.ldap_start_tls_sA(external_handle, server_return_value, result, server_controls, client_controls)
+    Win32cr::LibCBridge.call C.ldap_start_tls_sA(external_handle, server_return_value, result, server_controls, client_controls), "wldap32.dll"
     {% end %}
   end
 
   def ldapStopTlsS(external_handle : Win32cr::Networking::Ldap::LDAP*) : Win32cr::Foundation::BOOLEAN
     {% if !flag?(:docs) %}
-    C.ldap_stop_tls_s(external_handle)
+    Win32cr::LibCBridge.call C.ldap_stop_tls_s(external_handle), "wldap32.dll"
     {% end %}
   end
 
   def ldapFirstReference(ld : Win32cr::Networking::Ldap::LDAP*, res : Win32cr::Networking::Ldap::LDAPMessage*) : Win32cr::Networking::Ldap::LDAPMessage*
     {% if !flag?(:docs) %}
-    C.ldap_first_reference(ld, res)
+    Win32cr::LibCBridge.call C.ldap_first_reference(ld, res), "wldap32.dll"
     {% end %}
   end
 
   def ldapNextReference(ld : Win32cr::Networking::Ldap::LDAP*, entry : Win32cr::Networking::Ldap::LDAPMessage*) : Win32cr::Networking::Ldap::LDAPMessage*
     {% if !flag?(:docs) %}
-    C.ldap_next_reference(ld, entry)
+    Win32cr::LibCBridge.call C.ldap_next_reference(ld, entry), "wldap32.dll"
     {% end %}
   end
 
   def ldapCountReferences(ld : Win32cr::Networking::Ldap::LDAP*, res : Win32cr::Networking::Ldap::LDAPMessage*) : UInt32
     {% if !flag?(:docs) %}
-    C.ldap_count_references(ld, res)
+    Win32cr::LibCBridge.call C.ldap_count_references(ld, res), "wldap32.dll"
     {% end %}
   end
 
   def ldapParseReferenceW(connection : Win32cr::Networking::Ldap::LDAP*, result_message : Win32cr::Networking::Ldap::LDAPMessage*, referrals : Win32cr::Foundation::PWSTR**) : UInt32
     {% if !flag?(:docs) %}
-    C.ldap_parse_referenceW(connection, result_message, referrals)
+    Win32cr::LibCBridge.call C.ldap_parse_referenceW(connection, result_message, referrals), "wldap32.dll"
     {% end %}
   end
 
   def ldapParseReferenceA(connection : Win32cr::Networking::Ldap::LDAP*, result_message : Win32cr::Networking::Ldap::LDAPMessage*, referrals : Win32cr::Foundation::PSTR**) : UInt32
     {% if !flag?(:docs) %}
-    C.ldap_parse_referenceA(connection, result_message, referrals)
+    Win32cr::LibCBridge.call C.ldap_parse_referenceA(connection, result_message, referrals), "wldap32.dll"
     {% end %}
   end
 
   def ldapParseReference(connection : Win32cr::Networking::Ldap::LDAP*, result_message : Win32cr::Networking::Ldap::LDAPMessage*, referrals : Win32cr::Foundation::PSTR**) : UInt32
     {% if !flag?(:docs) %}
-    C.ldap_parse_reference(connection, result_message, referrals)
+    Win32cr::LibCBridge.call C.ldap_parse_reference(connection, result_message, referrals), "wldap32.dll"
     {% end %}
   end
 
   def ldapExtendedOperationW(ld : Win32cr::Networking::Ldap::LDAP*, oid : Win32cr::Foundation::PWSTR, data : Win32cr::Networking::Ldap::LDAP_BERVAL*, server_controls : Win32cr::Networking::Ldap::LDAPControlW**, client_controls : Win32cr::Networking::Ldap::LDAPControlW**, message_number : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.ldap_extended_operationW(ld, oid, data, server_controls, client_controls, message_number)
+    Win32cr::LibCBridge.call C.ldap_extended_operationW(ld, oid, data, server_controls, client_controls, message_number), "wldap32.dll"
     {% end %}
   end
 
   def ldapExtendedOperationA(ld : Win32cr::Networking::Ldap::LDAP*, oid : Win32cr::Foundation::PSTR, data : Win32cr::Networking::Ldap::LDAP_BERVAL*, server_controls : Win32cr::Networking::Ldap::LDAPControlA**, client_controls : Win32cr::Networking::Ldap::LDAPControlA**, message_number : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.ldap_extended_operationA(ld, oid, data, server_controls, client_controls, message_number)
+    Win32cr::LibCBridge.call C.ldap_extended_operationA(ld, oid, data, server_controls, client_controls, message_number), "wldap32.dll"
     {% end %}
   end
 
   def ldapExtendedOperationSA(external_handle : Win32cr::Networking::Ldap::LDAP*, oid : Win32cr::Foundation::PSTR, data : Win32cr::Networking::Ldap::LDAP_BERVAL*, server_controls : Win32cr::Networking::Ldap::LDAPControlA**, client_controls : Win32cr::Networking::Ldap::LDAPControlA**, returned_oid : Win32cr::Foundation::PSTR*, returned_data : Win32cr::Networking::Ldap::LDAP_BERVAL**) : UInt32
     {% if !flag?(:docs) %}
-    C.ldap_extended_operation_sA(external_handle, oid, data, server_controls, client_controls, returned_oid, returned_data)
+    Win32cr::LibCBridge.call C.ldap_extended_operation_sA(external_handle, oid, data, server_controls, client_controls, returned_oid, returned_data), "wldap32.dll"
     {% end %}
   end
 
   def ldapExtendedOperationSW(external_handle : Win32cr::Networking::Ldap::LDAP*, oid : Win32cr::Foundation::PWSTR, data : Win32cr::Networking::Ldap::LDAP_BERVAL*, server_controls : Win32cr::Networking::Ldap::LDAPControlW**, client_controls : Win32cr::Networking::Ldap::LDAPControlW**, returned_oid : Win32cr::Foundation::PWSTR*, returned_data : Win32cr::Networking::Ldap::LDAP_BERVAL**) : UInt32
     {% if !flag?(:docs) %}
-    C.ldap_extended_operation_sW(external_handle, oid, data, server_controls, client_controls, returned_oid, returned_data)
+    Win32cr::LibCBridge.call C.ldap_extended_operation_sW(external_handle, oid, data, server_controls, client_controls, returned_oid, returned_data), "wldap32.dll"
     {% end %}
   end
 
   def ldapExtendedOperation(ld : Win32cr::Networking::Ldap::LDAP*, oid : Win32cr::Foundation::PSTR, data : Win32cr::Networking::Ldap::LDAP_BERVAL*, server_controls : Win32cr::Networking::Ldap::LDAPControlA**, client_controls : Win32cr::Networking::Ldap::LDAPControlA**, message_number : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.ldap_extended_operation(ld, oid, data, server_controls, client_controls, message_number)
+    Win32cr::LibCBridge.call C.ldap_extended_operation(ld, oid, data, server_controls, client_controls, message_number), "wldap32.dll"
     {% end %}
   end
 
   def ldapCloseExtendedOp(ld : Win32cr::Networking::Ldap::LDAP*, message_number : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.ldap_close_extended_op(ld, message_number)
+    Win32cr::LibCBridge.call C.ldap_close_extended_op(ld, message_number), "wldap32.dll"
     {% end %}
   end
 
   def ldapGetLastError : UInt32
     {% if !flag?(:docs) %}
-    C.LdapGetLastError
+    Win32cr::LibCBridge.call C.LdapGetLastError, "wldap32.dll"
     {% end %}
   end
 
   def ldapMapErrorToWin32(ldap_error : Win32cr::Networking::Ldap::LDAP_RETCODE) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.LdapMapErrorToWin32(ldap_error)
+    Win32cr::LibCBridge.call C.LdapMapErrorToWin32(ldap_error), "wldap32.dll"
     {% end %}
   end
 
   def ldapConnFromMsg(primary_conn : Win32cr::Networking::Ldap::LDAP*, res : Win32cr::Networking::Ldap::LDAPMessage*) : Win32cr::Networking::Ldap::LDAP*
     {% if !flag?(:docs) %}
-    C.ldap_conn_from_msg(primary_conn, res)
+    Win32cr::LibCBridge.call C.ldap_conn_from_msg(primary_conn, res), "wldap32.dll"
     {% end %}
   end
 
   def berInit(pBerVal : Win32cr::Networking::Ldap::LDAP_BERVAL*) : Win32cr::Networking::Ldap::BerElement*
     {% if !flag?(:docs) %}
-    C.ber_init(pBerVal)
+    Win32cr::LibCBridge.call C.ber_init(pBerVal), "wldap32.dll"
     {% end %}
   end
 
   def berFree(pBerElement : Win32cr::Networking::Ldap::BerElement*, fbuf : Int32) : Void
     {% if !flag?(:docs) %}
-    C.ber_free(pBerElement, fbuf)
+    Win32cr::LibCBridge.call C.ber_free(pBerElement, fbuf), "wldap32.dll"
     {% end %}
   end
 
   def berBvecfree(pBerVal : Win32cr::Networking::Ldap::LDAP_BERVAL**) : Void
     {% if !flag?(:docs) %}
-    C.ber_bvecfree(pBerVal)
+    Win32cr::LibCBridge.call C.ber_bvecfree(pBerVal), "wldap32.dll"
     {% end %}
   end
 
   def berBvdup(pBerVal : Win32cr::Networking::Ldap::LDAP_BERVAL*) : Win32cr::Networking::Ldap::LDAP_BERVAL*
     {% if !flag?(:docs) %}
-    C.ber_bvdup(pBerVal)
+    Win32cr::LibCBridge.call C.ber_bvdup(pBerVal), "wldap32.dll"
     {% end %}
   end
 
   def berAllocT(options : Int32) : Win32cr::Networking::Ldap::BerElement*
     {% if !flag?(:docs) %}
-    C.ber_alloc_t(options)
+    Win32cr::LibCBridge.call C.ber_alloc_t(options), "wldap32.dll"
     {% end %}
   end
 
   def berSkipTag(pBerElement : Win32cr::Networking::Ldap::BerElement*, pLen : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.ber_skip_tag(pBerElement, pLen)
+    Win32cr::LibCBridge.call C.ber_skip_tag(pBerElement, pLen), "wldap32.dll"
     {% end %}
   end
 
   def berPeekTag(pBerElement : Win32cr::Networking::Ldap::BerElement*, pLen : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.ber_peek_tag(pBerElement, pLen)
+    Win32cr::LibCBridge.call C.ber_peek_tag(pBerElement, pLen), "wldap32.dll"
     {% end %}
   end
 
   def berFirstElement(pBerElement : Win32cr::Networking::Ldap::BerElement*, pLen : UInt32*, ppOpaque : Win32cr::Foundation::CHAR**) : UInt32
     {% if !flag?(:docs) %}
-    C.ber_first_element(pBerElement, pLen, ppOpaque)
+    Win32cr::LibCBridge.call C.ber_first_element(pBerElement, pLen, ppOpaque), "wldap32.dll"
     {% end %}
   end
 
   def berNextElement(pBerElement : Win32cr::Networking::Ldap::BerElement*, pLen : UInt32*, opaque : Win32cr::Foundation::PSTR) : UInt32
     {% if !flag?(:docs) %}
-    C.ber_next_element(pBerElement, pLen, opaque)
+    Win32cr::LibCBridge.call C.ber_next_element(pBerElement, pLen, opaque), "wldap32.dll"
     {% end %}
   end
 
   def berFlatten(pBerElement : Win32cr::Networking::Ldap::BerElement*, pBerVal : Win32cr::Networking::Ldap::LDAP_BERVAL**) : Int32
     {% if !flag?(:docs) %}
-    C.ber_flatten(pBerElement, pBerVal)
+    Win32cr::LibCBridge.call C.ber_flatten(pBerElement, pBerVal), "wldap32.dll"
     {% end %}
   end
 
   def berPrintf(pBerElement : Win32cr::Networking::Ldap::BerElement*, fmt : Win32cr::Foundation::PSTR) : Int32
     {% if !flag?(:docs) %}
-    C.ber_printf(pBerElement, fmt)
+    Win32cr::LibCBridge.call C.ber_printf(pBerElement, fmt), "wldap32.dll"
     {% end %}
   end
 
   def berScanf(pBerElement : Win32cr::Networking::Ldap::BerElement*, fmt : Win32cr::Foundation::PSTR) : UInt32
     {% if !flag?(:docs) %}
-    C.ber_scanf(pBerElement, fmt)
+    Win32cr::LibCBridge.call C.ber_scanf(pBerElement, fmt), "wldap32.dll"
     {% end %}
   end
 

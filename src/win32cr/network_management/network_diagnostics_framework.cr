@@ -2,6 +2,7 @@ require "./../foundation.cr"
 require "./../system/com.cr"
 require "./../networking/win_sock.cr"
 require "./../security.cr"
+require "./../libc_bridge.cr"
 
 module Win32cr::NetworkManagement::NetworkDiagnosticsFramework
   extend self
@@ -485,97 +486,97 @@ module Win32cr::NetworkManagement::NetworkDiagnosticsFramework
 
   def ndfCreateIncident(helperClassName : Win32cr::Foundation::PWSTR, celt : UInt32, attributes : Win32cr::NetworkManagement::NetworkDiagnosticsFramework::HELPER_ATTRIBUTE*, handle : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.NdfCreateIncident(helperClassName, celt, attributes, handle)
+    Win32cr::LibCBridge.call C.NdfCreateIncident(helperClassName, celt, attributes, handle), "ndfapi.dll"
     {% end %}
   end
 
   def ndfCreateWinSockIncident(sock : Win32cr::Networking::WinSock::SOCKET, host : Win32cr::Foundation::PWSTR, port : UInt16, appId : Win32cr::Foundation::PWSTR, userId : Win32cr::Security::SID*, handle : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.NdfCreateWinSockIncident(sock, host, port, appId, userId, handle)
+    Win32cr::LibCBridge.call C.NdfCreateWinSockIncident(sock, host, port, appId, userId, handle), "ndfapi.dll"
     {% end %}
   end
 
   def ndfCreateWebIncident(url : Win32cr::Foundation::PWSTR, handle : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.NdfCreateWebIncident(url, handle)
+    Win32cr::LibCBridge.call C.NdfCreateWebIncident(url, handle), "ndfapi.dll"
     {% end %}
   end
 
   def ndfCreateWebIncidentEx(url : Win32cr::Foundation::PWSTR, useWinHTTP : Win32cr::Foundation::BOOL, moduleName : Win32cr::Foundation::PWSTR, handle : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.NdfCreateWebIncidentEx(url, useWinHTTP, moduleName, handle)
+    Win32cr::LibCBridge.call C.NdfCreateWebIncidentEx(url, useWinHTTP, moduleName, handle), "ndfapi.dll"
     {% end %}
   end
 
   def ndfCreateSharingIncident(unc_path : Win32cr::Foundation::PWSTR, handle : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.NdfCreateSharingIncident(unc_path, handle)
+    Win32cr::LibCBridge.call C.NdfCreateSharingIncident(unc_path, handle), "ndfapi.dll"
     {% end %}
   end
 
   def ndfCreateDNSIncident(hostname : Win32cr::Foundation::PWSTR, queryType : UInt16, handle : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.NdfCreateDNSIncident(hostname, queryType, handle)
+    Win32cr::LibCBridge.call C.NdfCreateDNSIncident(hostname, queryType, handle), "ndfapi.dll"
     {% end %}
   end
 
   def ndfCreateConnectivityIncident(handle : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.NdfCreateConnectivityIncident(handle)
+    Win32cr::LibCBridge.call C.NdfCreateConnectivityIncident(handle), "ndfapi.dll"
     {% end %}
   end
 
   def ndfCreateNetConnectionIncident(handle : Void**, id : LibC::GUID) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.NdfCreateNetConnectionIncident(handle, id)
+    Win32cr::LibCBridge.call C.NdfCreateNetConnectionIncident(handle, id), "ndfapi.dll"
     {% end %}
   end
 
   def ndfCreatePnrpIncident(cloudname : Win32cr::Foundation::PWSTR, peername : Win32cr::Foundation::PWSTR, diagnosePublish : Win32cr::Foundation::BOOL, appId : Win32cr::Foundation::PWSTR, handle : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.NdfCreatePnrpIncident(cloudname, peername, diagnosePublish, appId, handle)
+    Win32cr::LibCBridge.call C.NdfCreatePnrpIncident(cloudname, peername, diagnosePublish, appId, handle), "ndfapi.dll"
     {% end %}
   end
 
   def ndfCreateGroupingIncident(cloud_name : Win32cr::Foundation::PWSTR, group_name : Win32cr::Foundation::PWSTR, identity : Win32cr::Foundation::PWSTR, invitation : Win32cr::Foundation::PWSTR, addresses : Win32cr::Networking::WinSock::SOCKET_ADDRESS_LIST*, appId : Win32cr::Foundation::PWSTR, handle : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.NdfCreateGroupingIncident(cloud_name, group_name, identity, invitation, addresses, appId, handle)
+    Win32cr::LibCBridge.call C.NdfCreateGroupingIncident(cloud_name, group_name, identity, invitation, addresses, appId, handle), "ndfapi.dll"
     {% end %}
   end
 
   def ndfExecuteDiagnosis(handle : Void*, hwnd : Win32cr::Foundation::HWND) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.NdfExecuteDiagnosis(handle, hwnd)
+    Win32cr::LibCBridge.call C.NdfExecuteDiagnosis(handle, hwnd), "ndfapi.dll"
     {% end %}
   end
 
   def ndfCloseIncident(handle : Void*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.NdfCloseIncident(handle)
+    Win32cr::LibCBridge.call C.NdfCloseIncident(handle), "ndfapi.dll"
     {% end %}
   end
 
   def ndfDiagnoseIncident(handle : Void*, root_cause_count : UInt32*, root_causes : Win32cr::NetworkManagement::NetworkDiagnosticsFramework::RootCauseInfo**, dwWait : UInt32, dwFlags : UInt32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.NdfDiagnoseIncident(handle, root_cause_count, root_causes, dwWait, dwFlags)
+    Win32cr::LibCBridge.call C.NdfDiagnoseIncident(handle, root_cause_count, root_causes, dwWait, dwFlags), "ndfapi.dll"
     {% end %}
   end
 
   def ndfRepairIncident(handle : Void*, repair_ex : Win32cr::NetworkManagement::NetworkDiagnosticsFramework::RepairInfoEx*, dwWait : UInt32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.NdfRepairIncident(handle, repair_ex, dwWait)
+    Win32cr::LibCBridge.call C.NdfRepairIncident(handle, repair_ex, dwWait), "ndfapi.dll"
     {% end %}
   end
 
   def ndfCancelIncident(handle : Void*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.NdfCancelIncident(handle)
+    Win32cr::LibCBridge.call C.NdfCancelIncident(handle), "ndfapi.dll"
     {% end %}
   end
 
   def ndfGetTraceFile(handle : Void*, trace_file_location : Win32cr::Foundation::PWSTR*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.NdfGetTraceFile(handle, trace_file_location)
+    Win32cr::LibCBridge.call C.NdfGetTraceFile(handle, trace_file_location), "ndfapi.dll"
     {% end %}
   end
 

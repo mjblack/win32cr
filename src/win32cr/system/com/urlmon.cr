@@ -1,6 +1,7 @@
 require "./../../foundation.cr"
 require "./../com.cr"
 require "./../../data/xml/ms_xml.cr"
+require "./../../libc_bridge.cr"
 
 module Win32cr::System::Com::Urlmon
   extend self
@@ -2936,439 +2937,439 @@ module Win32cr::System::Com::Urlmon
 
   def createURLMoniker(pMkCtx : Void*, szURL : Win32cr::Foundation::PWSTR, ppmk : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.CreateURLMoniker(pMkCtx, szURL, ppmk)
+    Win32cr::LibCBridge.call C.CreateURLMoniker(pMkCtx, szURL, ppmk), "urlmon.dll"
     {% end %}
   end
 
   def createURLMonikerEx(pMkCtx : Void*, szURL : Win32cr::Foundation::PWSTR, ppmk : Void**, dwFlags : UInt32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.CreateURLMonikerEx(pMkCtx, szURL, ppmk, dwFlags)
+    Win32cr::LibCBridge.call C.CreateURLMonikerEx(pMkCtx, szURL, ppmk, dwFlags), "urlmon.dll"
     {% end %}
   end
 
   def getClassURL(szURL : Win32cr::Foundation::PWSTR, pClsID : LibC::GUID*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.GetClassURL(szURL, pClsID)
+    Win32cr::LibCBridge.call C.GetClassURL(szURL, pClsID), "urlmon.dll"
     {% end %}
   end
 
   def createAsyncBindCtx(reserved : UInt32, pBSCb : Void*, pEFetc : Void*, ppBC : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.CreateAsyncBindCtx(reserved, pBSCb, pEFetc, ppBC)
+    Win32cr::LibCBridge.call C.CreateAsyncBindCtx(reserved, pBSCb, pEFetc, ppBC), "urlmon.dll"
     {% end %}
   end
 
   def createURLMonikerEx2(pMkCtx : Void*, pUri : Void*, ppmk : Void**, dwFlags : UInt32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.CreateURLMonikerEx2(pMkCtx, pUri, ppmk, dwFlags)
+    Win32cr::LibCBridge.call C.CreateURLMonikerEx2(pMkCtx, pUri, ppmk, dwFlags), "urlmon.dll"
     {% end %}
   end
 
   def createAsyncBindCtxEx(pbc : Void*, dwOptions : UInt32, pBSCb : Void*, pEnum : Void*, ppBC : Void**, reserved : UInt32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.CreateAsyncBindCtxEx(pbc, dwOptions, pBSCb, pEnum, ppBC, reserved)
+    Win32cr::LibCBridge.call C.CreateAsyncBindCtxEx(pbc, dwOptions, pBSCb, pEnum, ppBC, reserved), "urlmon.dll"
     {% end %}
   end
 
   def mkParseDisplayNameEx(pbc : Void*, szDisplayName : Win32cr::Foundation::PWSTR, pchEaten : UInt32*, ppmk : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.MkParseDisplayNameEx(pbc, szDisplayName, pchEaten, ppmk)
+    Win32cr::LibCBridge.call C.MkParseDisplayNameEx(pbc, szDisplayName, pchEaten, ppmk), "urlmon.dll"
     {% end %}
   end
 
   def registerBindStatusCallback(pBC : Void*, pBSCb : Void*, ppBSCBPrev : Void**, dwReserved : UInt32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.RegisterBindStatusCallback(pBC, pBSCb, ppBSCBPrev, dwReserved)
+    Win32cr::LibCBridge.call C.RegisterBindStatusCallback(pBC, pBSCb, ppBSCBPrev, dwReserved), "urlmon.dll"
     {% end %}
   end
 
   def revokeBindStatusCallback(pBC : Void*, pBSCb : Void*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.RevokeBindStatusCallback(pBC, pBSCb)
+    Win32cr::LibCBridge.call C.RevokeBindStatusCallback(pBC, pBSCb), "urlmon.dll"
     {% end %}
   end
 
   def getClassFileOrMime(pBC : Void*, szFilename : Win32cr::Foundation::PWSTR, pBuffer : Void*, cbSize : UInt32, szMime : Win32cr::Foundation::PWSTR, dwReserved : UInt32, pclsid : LibC::GUID*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.GetClassFileOrMime(pBC, szFilename, pBuffer, cbSize, szMime, dwReserved, pclsid)
+    Win32cr::LibCBridge.call C.GetClassFileOrMime(pBC, szFilename, pBuffer, cbSize, szMime, dwReserved, pclsid), "urlmon.dll"
     {% end %}
   end
 
   def isValidURL(pBC : Void*, szURL : Win32cr::Foundation::PWSTR, dwReserved : UInt32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.IsValidURL(pBC, szURL, dwReserved)
+    Win32cr::LibCBridge.call C.IsValidURL(pBC, szURL, dwReserved), "urlmon.dll"
     {% end %}
   end
 
   def coGetClassObjectFromURL(rCLASSID : LibC::GUID*, szCODE : Win32cr::Foundation::PWSTR, dwFileVersionMS : UInt32, dwFileVersionLS : UInt32, szTYPE : Win32cr::Foundation::PWSTR, pBindCtx : Void*, dwClsContext : Win32cr::System::Com::CLSCTX, pvReserved : Void*, riid : LibC::GUID*, ppv : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.CoGetClassObjectFromURL(rCLASSID, szCODE, dwFileVersionMS, dwFileVersionLS, szTYPE, pBindCtx, dwClsContext, pvReserved, riid, ppv)
+    Win32cr::LibCBridge.call C.CoGetClassObjectFromURL(rCLASSID, szCODE, dwFileVersionMS, dwFileVersionLS, szTYPE, pBindCtx, dwClsContext, pvReserved, riid, ppv), "urlmon.dll"
     {% end %}
   end
 
   def iEInstallScope(pdwScope : UInt32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.IEInstallScope(pdwScope)
+    Win32cr::LibCBridge.call C.IEInstallScope(pdwScope), "urlmon.dll"
     {% end %}
   end
 
   def faultInIEFeature(hWnd : Win32cr::Foundation::HWND, pClassSpec : Win32cr::System::Com::Uclsspec*, pQuery : Win32cr::System::Com::QUERYCONTEXT*, dwFlags : UInt32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.FaultInIEFeature(hWnd, pClassSpec, pQuery, dwFlags)
+    Win32cr::LibCBridge.call C.FaultInIEFeature(hWnd, pClassSpec, pQuery, dwFlags), "urlmon.dll"
     {% end %}
   end
 
   def getComponentIDFromCLSSPEC(pClassspec : Win32cr::System::Com::Uclsspec*, ppszComponentID : Win32cr::Foundation::PSTR*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.GetComponentIDFromCLSSPEC(pClassspec, ppszComponentID)
+    Win32cr::LibCBridge.call C.GetComponentIDFromCLSSPEC(pClassspec, ppszComponentID), "urlmon.dll"
     {% end %}
   end
 
   def isAsyncMoniker(pmk : Void*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.IsAsyncMoniker(pmk)
+    Win32cr::LibCBridge.call C.IsAsyncMoniker(pmk), "urlmon.dll"
     {% end %}
   end
 
   def registerMediaTypes(ctypes : UInt32, rgszTypes : Win32cr::Foundation::PSTR*, rgcfTypes : UInt16*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.RegisterMediaTypes(ctypes, rgszTypes, rgcfTypes)
+    Win32cr::LibCBridge.call C.RegisterMediaTypes(ctypes, rgszTypes, rgcfTypes), "urlmon.dll"
     {% end %}
   end
 
   def findMediaType(rgszTypes : Win32cr::Foundation::PSTR, rgcfTypes : UInt16*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.FindMediaType(rgszTypes, rgcfTypes)
+    Win32cr::LibCBridge.call C.FindMediaType(rgszTypes, rgcfTypes), "urlmon.dll"
     {% end %}
   end
 
   def createFormatEnumerator(cfmtetc : UInt32, rgfmtetc : Win32cr::System::Com::FORMATETC*, ppenumfmtetc : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.CreateFormatEnumerator(cfmtetc, rgfmtetc, ppenumfmtetc)
+    Win32cr::LibCBridge.call C.CreateFormatEnumerator(cfmtetc, rgfmtetc, ppenumfmtetc), "urlmon.dll"
     {% end %}
   end
 
   def registerFormatEnumerator(pBC : Void*, pEFetc : Void*, reserved : UInt32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.RegisterFormatEnumerator(pBC, pEFetc, reserved)
+    Win32cr::LibCBridge.call C.RegisterFormatEnumerator(pBC, pEFetc, reserved), "urlmon.dll"
     {% end %}
   end
 
   def revokeFormatEnumerator(pBC : Void*, pEFetc : Void*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.RevokeFormatEnumerator(pBC, pEFetc)
+    Win32cr::LibCBridge.call C.RevokeFormatEnumerator(pBC, pEFetc), "urlmon.dll"
     {% end %}
   end
 
   def registerMediaTypeClass(pBC : Void*, ctypes : UInt32, rgszTypes : Win32cr::Foundation::PSTR*, rgclsID : LibC::GUID*, reserved : UInt32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.RegisterMediaTypeClass(pBC, ctypes, rgszTypes, rgclsID, reserved)
+    Win32cr::LibCBridge.call C.RegisterMediaTypeClass(pBC, ctypes, rgszTypes, rgclsID, reserved), "urlmon.dll"
     {% end %}
   end
 
   def findMediaTypeClass(pBC : Void*, szType : Win32cr::Foundation::PSTR, pclsID : LibC::GUID*, reserved : UInt32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.FindMediaTypeClass(pBC, szType, pclsID, reserved)
+    Win32cr::LibCBridge.call C.FindMediaTypeClass(pBC, szType, pclsID, reserved), "urlmon.dll"
     {% end %}
   end
 
   def urlMkSetSessionOption(dwOption : UInt32, pBuffer : Void*, dwBufferLength : UInt32, dwReserved : UInt32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.UrlMkSetSessionOption(dwOption, pBuffer, dwBufferLength, dwReserved)
+    Win32cr::LibCBridge.call C.UrlMkSetSessionOption(dwOption, pBuffer, dwBufferLength, dwReserved), "urlmon.dll"
     {% end %}
   end
 
   def urlMkGetSessionOption(dwOption : UInt32, pBuffer : Void*, dwBufferLength : UInt32, pdwBufferLengthOut : UInt32*, dwReserved : UInt32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.UrlMkGetSessionOption(dwOption, pBuffer, dwBufferLength, pdwBufferLengthOut, dwReserved)
+    Win32cr::LibCBridge.call C.UrlMkGetSessionOption(dwOption, pBuffer, dwBufferLength, pdwBufferLengthOut, dwReserved), "urlmon.dll"
     {% end %}
   end
 
   def findMimeFromData(pBC : Void*, pwzUrl : Win32cr::Foundation::PWSTR, pBuffer : Void*, cbSize : UInt32, pwzMimeProposed : Win32cr::Foundation::PWSTR, dwMimeFlags : UInt32, ppwzMimeOut : Win32cr::Foundation::PWSTR*, dwReserved : UInt32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.FindMimeFromData(pBC, pwzUrl, pBuffer, cbSize, pwzMimeProposed, dwMimeFlags, ppwzMimeOut, dwReserved)
+    Win32cr::LibCBridge.call C.FindMimeFromData(pBC, pwzUrl, pBuffer, cbSize, pwzMimeProposed, dwMimeFlags, ppwzMimeOut, dwReserved), "urlmon.dll"
     {% end %}
   end
 
   def obtainUserAgentString(dwOption : UInt32, pszUAOut : Win32cr::Foundation::PSTR, cbSize : UInt32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.ObtainUserAgentString(dwOption, pszUAOut, cbSize)
+    Win32cr::LibCBridge.call C.ObtainUserAgentString(dwOption, pszUAOut, cbSize), "urlmon.dll"
     {% end %}
   end
 
   def compareSecurityIds(pbSecurityId1 : UInt8*, dwLen1 : UInt32, pbSecurityId2 : UInt8*, dwLen2 : UInt32, dwReserved : UInt32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.CompareSecurityIds(pbSecurityId1, dwLen1, pbSecurityId2, dwLen2, dwReserved)
+    Win32cr::LibCBridge.call C.CompareSecurityIds(pbSecurityId1, dwLen1, pbSecurityId2, dwLen2, dwReserved), "urlmon.dll"
     {% end %}
   end
 
   def compatFlagsFromClsid(pclsid : LibC::GUID*, pdwCompatFlags : UInt32*, pdwMiscStatusFlags : UInt32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.CompatFlagsFromClsid(pclsid, pdwCompatFlags, pdwMiscStatusFlags)
+    Win32cr::LibCBridge.call C.CompatFlagsFromClsid(pclsid, pdwCompatFlags, pdwMiscStatusFlags), "urlmon.dll"
     {% end %}
   end
 
   def setAccessForIEAppContainer(hObject : Win32cr::Foundation::HANDLE, ieObjectType : Win32cr::System::Com::Urlmon::IEObjectType, dwAccessMask : UInt32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.SetAccessForIEAppContainer(hObject, ieObjectType, dwAccessMask)
+    Win32cr::LibCBridge.call C.SetAccessForIEAppContainer(hObject, ieObjectType, dwAccessMask), "urlmon.dll"
     {% end %}
   end
 
   def hlinkSimpleNavigateToString(szTarget : Win32cr::Foundation::PWSTR, szLocation : Win32cr::Foundation::PWSTR, szTargetFrameName : Win32cr::Foundation::PWSTR, pUnk : Void*, pbc : Void*, param5 : Void*, grfHLNF : UInt32, dwReserved : UInt32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.HlinkSimpleNavigateToString(szTarget, szLocation, szTargetFrameName, pUnk, pbc, param5, grfHLNF, dwReserved)
+    Win32cr::LibCBridge.call C.HlinkSimpleNavigateToString(szTarget, szLocation, szTargetFrameName, pUnk, pbc, param5, grfHLNF, dwReserved), "urlmon.dll"
     {% end %}
   end
 
   def hlinkSimpleNavigateToMoniker(pmkTarget : Void*, szLocation : Win32cr::Foundation::PWSTR, szTargetFrameName : Win32cr::Foundation::PWSTR, pUnk : Void*, pbc : Void*, param5 : Void*, grfHLNF : UInt32, dwReserved : UInt32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.HlinkSimpleNavigateToMoniker(pmkTarget, szLocation, szTargetFrameName, pUnk, pbc, param5, grfHLNF, dwReserved)
+    Win32cr::LibCBridge.call C.HlinkSimpleNavigateToMoniker(pmkTarget, szLocation, szTargetFrameName, pUnk, pbc, param5, grfHLNF, dwReserved), "urlmon.dll"
     {% end %}
   end
 
   def uRLOpenStreamA(param0 : Void*, param1 : Win32cr::Foundation::PSTR, param2 : UInt32, param3 : Void*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.URLOpenStreamA(param0, param1, param2, param3)
+    Win32cr::LibCBridge.call C.URLOpenStreamA(param0, param1, param2, param3), "urlmon.dll"
     {% end %}
   end
 
   def uRLOpenStreamW(param0 : Void*, param1 : Win32cr::Foundation::PWSTR, param2 : UInt32, param3 : Void*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.URLOpenStreamW(param0, param1, param2, param3)
+    Win32cr::LibCBridge.call C.URLOpenStreamW(param0, param1, param2, param3), "urlmon.dll"
     {% end %}
   end
 
   def uRLOpenPullStreamA(param0 : Void*, param1 : Win32cr::Foundation::PSTR, param2 : UInt32, param3 : Void*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.URLOpenPullStreamA(param0, param1, param2, param3)
+    Win32cr::LibCBridge.call C.URLOpenPullStreamA(param0, param1, param2, param3), "urlmon.dll"
     {% end %}
   end
 
   def uRLOpenPullStreamW(param0 : Void*, param1 : Win32cr::Foundation::PWSTR, param2 : UInt32, param3 : Void*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.URLOpenPullStreamW(param0, param1, param2, param3)
+    Win32cr::LibCBridge.call C.URLOpenPullStreamW(param0, param1, param2, param3), "urlmon.dll"
     {% end %}
   end
 
   def uRLDownloadToFileA(param0 : Void*, param1 : Win32cr::Foundation::PSTR, param2 : Win32cr::Foundation::PSTR, param3 : UInt32, param4 : Void*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.URLDownloadToFileA(param0, param1, param2, param3, param4)
+    Win32cr::LibCBridge.call C.URLDownloadToFileA(param0, param1, param2, param3, param4), "urlmon.dll"
     {% end %}
   end
 
   def uRLDownloadToFileW(param0 : Void*, param1 : Win32cr::Foundation::PWSTR, param2 : Win32cr::Foundation::PWSTR, param3 : UInt32, param4 : Void*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.URLDownloadToFileW(param0, param1, param2, param3, param4)
+    Win32cr::LibCBridge.call C.URLDownloadToFileW(param0, param1, param2, param3, param4), "urlmon.dll"
     {% end %}
   end
 
   def uRLDownloadToCacheFileA(param0 : Void*, param1 : Win32cr::Foundation::PSTR, param2 : Win32cr::Foundation::PSTR, cchFileName : UInt32, param4 : UInt32, param5 : Void*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.URLDownloadToCacheFileA(param0, param1, param2, cchFileName, param4, param5)
+    Win32cr::LibCBridge.call C.URLDownloadToCacheFileA(param0, param1, param2, cchFileName, param4, param5), "urlmon.dll"
     {% end %}
   end
 
   def uRLDownloadToCacheFileW(param0 : Void*, param1 : Win32cr::Foundation::PWSTR, param2 : Win32cr::Foundation::PWSTR, cchFileName : UInt32, param4 : UInt32, param5 : Void*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.URLDownloadToCacheFileW(param0, param1, param2, cchFileName, param4, param5)
+    Win32cr::LibCBridge.call C.URLDownloadToCacheFileW(param0, param1, param2, cchFileName, param4, param5), "urlmon.dll"
     {% end %}
   end
 
   def uRLOpenBlockingStreamA(param0 : Void*, param1 : Win32cr::Foundation::PSTR, param2 : Void**, param3 : UInt32, param4 : Void*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.URLOpenBlockingStreamA(param0, param1, param2, param3, param4)
+    Win32cr::LibCBridge.call C.URLOpenBlockingStreamA(param0, param1, param2, param3, param4), "urlmon.dll"
     {% end %}
   end
 
   def uRLOpenBlockingStreamW(param0 : Void*, param1 : Win32cr::Foundation::PWSTR, param2 : Void**, param3 : UInt32, param4 : Void*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.URLOpenBlockingStreamW(param0, param1, param2, param3, param4)
+    Win32cr::LibCBridge.call C.URLOpenBlockingStreamW(param0, param1, param2, param3, param4), "urlmon.dll"
     {% end %}
   end
 
   def hlinkGoBack(pUnk : Void*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.HlinkGoBack(pUnk)
+    Win32cr::LibCBridge.call C.HlinkGoBack(pUnk), "urlmon.dll"
     {% end %}
   end
 
   def hlinkGoForward(pUnk : Void*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.HlinkGoForward(pUnk)
+    Win32cr::LibCBridge.call C.HlinkGoForward(pUnk), "urlmon.dll"
     {% end %}
   end
 
   def hlinkNavigateString(pUnk : Void*, szTarget : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.HlinkNavigateString(pUnk, szTarget)
+    Win32cr::LibCBridge.call C.HlinkNavigateString(pUnk, szTarget), "urlmon.dll"
     {% end %}
   end
 
   def hlinkNavigateMoniker(pUnk : Void*, pmkTarget : Void*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.HlinkNavigateMoniker(pUnk, pmkTarget)
+    Win32cr::LibCBridge.call C.HlinkNavigateMoniker(pUnk, pmkTarget), "urlmon.dll"
     {% end %}
   end
 
   def coInternetParseUrl(pwzUrl : Win32cr::Foundation::PWSTR, parse_action : Win32cr::System::Com::Urlmon::PARSEACTION, dwFlags : UInt32, pszResult : Win32cr::Foundation::PWSTR, cchResult : UInt32, pcchResult : UInt32*, dwReserved : UInt32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.CoInternetParseUrl(pwzUrl, parse_action, dwFlags, pszResult, cchResult, pcchResult, dwReserved)
+    Win32cr::LibCBridge.call C.CoInternetParseUrl(pwzUrl, parse_action, dwFlags, pszResult, cchResult, pcchResult, dwReserved), "urlmon.dll"
     {% end %}
   end
 
   def coInternetParseIUri(pIUri : Void*, parse_action : Win32cr::System::Com::Urlmon::PARSEACTION, dwFlags : UInt32, pwzResult : Win32cr::Foundation::PWSTR, cchResult : UInt32, pcchResult : UInt32*, dwReserved : LibC::UIntPtrT) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.CoInternetParseIUri(pIUri, parse_action, dwFlags, pwzResult, cchResult, pcchResult, dwReserved)
+    Win32cr::LibCBridge.call C.CoInternetParseIUri(pIUri, parse_action, dwFlags, pwzResult, cchResult, pcchResult, dwReserved), "urlmon.dll"
     {% end %}
   end
 
   def coInternetCombineUrl(pwzBaseUrl : Win32cr::Foundation::PWSTR, pwzRelativeUrl : Win32cr::Foundation::PWSTR, dwCombineFlags : UInt32, pszResult : Win32cr::Foundation::PWSTR, cchResult : UInt32, pcchResult : UInt32*, dwReserved : UInt32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.CoInternetCombineUrl(pwzBaseUrl, pwzRelativeUrl, dwCombineFlags, pszResult, cchResult, pcchResult, dwReserved)
+    Win32cr::LibCBridge.call C.CoInternetCombineUrl(pwzBaseUrl, pwzRelativeUrl, dwCombineFlags, pszResult, cchResult, pcchResult, dwReserved), "urlmon.dll"
     {% end %}
   end
 
   def coInternetCombineUrlEx(pBaseUri : Void*, pwzRelativeUrl : Win32cr::Foundation::PWSTR, dwCombineFlags : UInt32, ppCombinedUri : Void**, dwReserved : LibC::UIntPtrT) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.CoInternetCombineUrlEx(pBaseUri, pwzRelativeUrl, dwCombineFlags, ppCombinedUri, dwReserved)
+    Win32cr::LibCBridge.call C.CoInternetCombineUrlEx(pBaseUri, pwzRelativeUrl, dwCombineFlags, ppCombinedUri, dwReserved), "urlmon.dll"
     {% end %}
   end
 
   def coInternetCombineIUri(pBaseUri : Void*, pRelativeUri : Void*, dwCombineFlags : UInt32, ppCombinedUri : Void**, dwReserved : LibC::UIntPtrT) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.CoInternetCombineIUri(pBaseUri, pRelativeUri, dwCombineFlags, ppCombinedUri, dwReserved)
+    Win32cr::LibCBridge.call C.CoInternetCombineIUri(pBaseUri, pRelativeUri, dwCombineFlags, ppCombinedUri, dwReserved), "urlmon.dll"
     {% end %}
   end
 
   def coInternetCompareUrl(pwzUrl1 : Win32cr::Foundation::PWSTR, pwzUrl2 : Win32cr::Foundation::PWSTR, dwFlags : UInt32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.CoInternetCompareUrl(pwzUrl1, pwzUrl2, dwFlags)
+    Win32cr::LibCBridge.call C.CoInternetCompareUrl(pwzUrl1, pwzUrl2, dwFlags), "urlmon.dll"
     {% end %}
   end
 
   def coInternetGetProtocolFlags(pwzUrl : Win32cr::Foundation::PWSTR, pdwFlags : UInt32*, dwReserved : UInt32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.CoInternetGetProtocolFlags(pwzUrl, pdwFlags, dwReserved)
+    Win32cr::LibCBridge.call C.CoInternetGetProtocolFlags(pwzUrl, pdwFlags, dwReserved), "urlmon.dll"
     {% end %}
   end
 
   def coInternetQueryInfo(pwzUrl : Win32cr::Foundation::PWSTR, query_options : Win32cr::System::Com::Urlmon::QUERYOPTION, dwQueryFlags : UInt32, pvBuffer : Void*, cbBuffer : UInt32, pcbBuffer : UInt32*, dwReserved : UInt32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.CoInternetQueryInfo(pwzUrl, query_options, dwQueryFlags, pvBuffer, cbBuffer, pcbBuffer, dwReserved)
+    Win32cr::LibCBridge.call C.CoInternetQueryInfo(pwzUrl, query_options, dwQueryFlags, pvBuffer, cbBuffer, pcbBuffer, dwReserved), "urlmon.dll"
     {% end %}
   end
 
   def coInternetGetSession(dwSessionMode : UInt32, ppIInternetSession : Void**, dwReserved : UInt32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.CoInternetGetSession(dwSessionMode, ppIInternetSession, dwReserved)
+    Win32cr::LibCBridge.call C.CoInternetGetSession(dwSessionMode, ppIInternetSession, dwReserved), "urlmon.dll"
     {% end %}
   end
 
   def coInternetGetSecurityUrl(pwszUrl : Win32cr::Foundation::PWSTR, ppwszSecUrl : Win32cr::Foundation::PWSTR*, psuAction : Win32cr::System::Com::Urlmon::PSUACTION, dwReserved : UInt32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.CoInternetGetSecurityUrl(pwszUrl, ppwszSecUrl, psuAction, dwReserved)
+    Win32cr::LibCBridge.call C.CoInternetGetSecurityUrl(pwszUrl, ppwszSecUrl, psuAction, dwReserved), "urlmon.dll"
     {% end %}
   end
 
   def coInternetGetSecurityUrlEx(pUri : Void*, ppSecUri : Void**, psuAction : Win32cr::System::Com::Urlmon::PSUACTION, dwReserved : LibC::UIntPtrT) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.CoInternetGetSecurityUrlEx(pUri, ppSecUri, psuAction, dwReserved)
+    Win32cr::LibCBridge.call C.CoInternetGetSecurityUrlEx(pUri, ppSecUri, psuAction, dwReserved), "urlmon.dll"
     {% end %}
   end
 
   def coInternetSetFeatureEnabled(feature_entry : Win32cr::System::Com::Urlmon::INTERNETFEATURELIST, dwFlags : UInt32, fEnable : Win32cr::Foundation::BOOL) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.CoInternetSetFeatureEnabled(feature_entry, dwFlags, fEnable)
+    Win32cr::LibCBridge.call C.CoInternetSetFeatureEnabled(feature_entry, dwFlags, fEnable), "urlmon.dll"
     {% end %}
   end
 
   def coInternetIsFeatureEnabled(feature_entry : Win32cr::System::Com::Urlmon::INTERNETFEATURELIST, dwFlags : UInt32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.CoInternetIsFeatureEnabled(feature_entry, dwFlags)
+    Win32cr::LibCBridge.call C.CoInternetIsFeatureEnabled(feature_entry, dwFlags), "urlmon.dll"
     {% end %}
   end
 
   def coInternetIsFeatureEnabledForUrl(feature_entry : Win32cr::System::Com::Urlmon::INTERNETFEATURELIST, dwFlags : UInt32, szURL : Win32cr::Foundation::PWSTR, pSecMgr : Void*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.CoInternetIsFeatureEnabledForUrl(feature_entry, dwFlags, szURL, pSecMgr)
+    Win32cr::LibCBridge.call C.CoInternetIsFeatureEnabledForUrl(feature_entry, dwFlags, szURL, pSecMgr), "urlmon.dll"
     {% end %}
   end
 
   def coInternetIsFeatureEnabledForIUri(feature_entry : Win32cr::System::Com::Urlmon::INTERNETFEATURELIST, dwFlags : UInt32, pIUri : Void*, pSecMgr : Void*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.CoInternetIsFeatureEnabledForIUri(feature_entry, dwFlags, pIUri, pSecMgr)
+    Win32cr::LibCBridge.call C.CoInternetIsFeatureEnabledForIUri(feature_entry, dwFlags, pIUri, pSecMgr), "urlmon.dll"
     {% end %}
   end
 
   def coInternetIsFeatureZoneElevationEnabled(szFromURL : Win32cr::Foundation::PWSTR, szToURL : Win32cr::Foundation::PWSTR, pSecMgr : Void*, dwFlags : UInt32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.CoInternetIsFeatureZoneElevationEnabled(szFromURL, szToURL, pSecMgr, dwFlags)
+    Win32cr::LibCBridge.call C.CoInternetIsFeatureZoneElevationEnabled(szFromURL, szToURL, pSecMgr, dwFlags), "urlmon.dll"
     {% end %}
   end
 
   def copyStgMedium(pcstgmedSrc : Win32cr::System::Com::STGMEDIUM*, pstgmedDest : Win32cr::System::Com::STGMEDIUM*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.CopyStgMedium(pcstgmedSrc, pstgmedDest)
+    Win32cr::LibCBridge.call C.CopyStgMedium(pcstgmedSrc, pstgmedDest), "urlmon.dll"
     {% end %}
   end
 
   def copyBindInfo(pcbiSrc : Win32cr::System::Com::BINDINFO*, pbiDest : Win32cr::System::Com::BINDINFO*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.CopyBindInfo(pcbiSrc, pbiDest)
+    Win32cr::LibCBridge.call C.CopyBindInfo(pcbiSrc, pbiDest), "urlmon.dll"
     {% end %}
   end
 
   def releaseBindInfo(pbindinfo : Win32cr::System::Com::BINDINFO*) : Void
     {% if !flag?(:docs) %}
-    C.ReleaseBindInfo(pbindinfo)
+    Win32cr::LibCBridge.call C.ReleaseBindInfo(pbindinfo), "urlmon.dll"
     {% end %}
   end
 
   def iEGetUserPrivateNamespaceName : Win32cr::Foundation::PWSTR
     {% if !flag?(:docs) %}
-    C.IEGetUserPrivateNamespaceName
+    Win32cr::LibCBridge.call C.IEGetUserPrivateNamespaceName, "urlmon.dll"
     {% end %}
   end
 
   def coInternetCreateSecurityManager(pSP : Void*, ppSM : Void**, dwReserved : UInt32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.CoInternetCreateSecurityManager(pSP, ppSM, dwReserved)
+    Win32cr::LibCBridge.call C.CoInternetCreateSecurityManager(pSP, ppSM, dwReserved), "urlmon.dll"
     {% end %}
   end
 
   def coInternetCreateZoneManager(pSP : Void*, ppZM : Void**, dwReserved : UInt32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.CoInternetCreateZoneManager(pSP, ppZM, dwReserved)
+    Win32cr::LibCBridge.call C.CoInternetCreateZoneManager(pSP, ppZM, dwReserved), "urlmon.dll"
     {% end %}
   end
 
   def getSoftwareUpdateInfo(szDistUnit : Win32cr::Foundation::PWSTR, psdi : Win32cr::System::Com::Urlmon::SOFTDISTINFO*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.GetSoftwareUpdateInfo(szDistUnit, psdi)
+    Win32cr::LibCBridge.call C.GetSoftwareUpdateInfo(szDistUnit, psdi), "urlmon.dll"
     {% end %}
   end
 
   def setSoftwareUpdateAdvertisementState(szDistUnit : Win32cr::Foundation::PWSTR, dwAdState : UInt32, dwAdvertisedVersionMS : UInt32, dwAdvertisedVersionLS : UInt32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.SetSoftwareUpdateAdvertisementState(szDistUnit, dwAdState, dwAdvertisedVersionMS, dwAdvertisedVersionLS)
+    Win32cr::LibCBridge.call C.SetSoftwareUpdateAdvertisementState(szDistUnit, dwAdState, dwAdvertisedVersionMS, dwAdvertisedVersionLS), "urlmon.dll"
     {% end %}
   end
 
   def isLoggingEnabledA(pszUrl : Win32cr::Foundation::PSTR) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.IsLoggingEnabledA(pszUrl)
+    Win32cr::LibCBridge.call C.IsLoggingEnabledA(pszUrl), "urlmon.dll"
     {% end %}
   end
 
   def isLoggingEnabledW(pwszUrl : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.IsLoggingEnabledW(pwszUrl)
+    Win32cr::LibCBridge.call C.IsLoggingEnabledW(pwszUrl), "urlmon.dll"
     {% end %}
   end
 
   def writeHitLogging(lpLogginginfo : Win32cr::System::Com::Urlmon::HIT_LOGGING_INFO*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.WriteHitLogging(lpLogginginfo)
+    Win32cr::LibCBridge.call C.WriteHitLogging(lpLogginginfo), "urlmon.dll"
     {% end %}
   end
 

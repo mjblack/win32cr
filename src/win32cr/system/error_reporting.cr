@@ -1,5 +1,6 @@
 require "./../foundation.cr"
 require "./diagnostics/debug.cr"
+require "./../libc_bridge.cr"
 
 module Win32cr::System::ErrorReporting
   extend self
@@ -402,247 +403,247 @@ module Win32cr::System::ErrorReporting
 
   def werReportCreate(pwzEventType : Win32cr::Foundation::PWSTR, repType : Win32cr::System::ErrorReporting::WER_REPORT_TYPE, pReportInformation : Win32cr::System::ErrorReporting::WER_REPORT_INFORMATION*, phReportHandle : Win32cr::System::ErrorReporting::HREPORT*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WerReportCreate(pwzEventType, repType, pReportInformation, phReportHandle)
+    Win32cr::LibCBridge.call C.WerReportCreate(pwzEventType, repType, pReportInformation, phReportHandle), "wer.dll"
     {% end %}
   end
 
   def werReportSetParameter(hReportHandle : Win32cr::System::ErrorReporting::HREPORT, dwparamID : UInt32, pwzName : Win32cr::Foundation::PWSTR, pwzValue : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WerReportSetParameter(hReportHandle, dwparamID, pwzName, pwzValue)
+    Win32cr::LibCBridge.call C.WerReportSetParameter(hReportHandle, dwparamID, pwzName, pwzValue), "wer.dll"
     {% end %}
   end
 
   def werReportAddFile(hReportHandle : Win32cr::System::ErrorReporting::HREPORT, pwzPath : Win32cr::Foundation::PWSTR, repFileType : Win32cr::System::ErrorReporting::WER_FILE_TYPE, dwFileFlags : Win32cr::System::ErrorReporting::WER_FILE) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WerReportAddFile(hReportHandle, pwzPath, repFileType, dwFileFlags)
+    Win32cr::LibCBridge.call C.WerReportAddFile(hReportHandle, pwzPath, repFileType, dwFileFlags), "wer.dll"
     {% end %}
   end
 
   def werReportSetUIOption(hReportHandle : Win32cr::System::ErrorReporting::HREPORT, repUITypeID : Win32cr::System::ErrorReporting::WER_REPORT_UI, pwzValue : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WerReportSetUIOption(hReportHandle, repUITypeID, pwzValue)
+    Win32cr::LibCBridge.call C.WerReportSetUIOption(hReportHandle, repUITypeID, pwzValue), "wer.dll"
     {% end %}
   end
 
   def werReportSubmit(hReportHandle : Win32cr::System::ErrorReporting::HREPORT, consent : Win32cr::System::ErrorReporting::WER_CONSENT, dwFlags : Win32cr::System::ErrorReporting::WER_SUBMIT_FLAGS, pSubmitResult : Win32cr::System::ErrorReporting::WER_SUBMIT_RESULT*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WerReportSubmit(hReportHandle, consent, dwFlags, pSubmitResult)
+    Win32cr::LibCBridge.call C.WerReportSubmit(hReportHandle, consent, dwFlags, pSubmitResult), "wer.dll"
     {% end %}
   end
 
   def werReportAddDump(hReportHandle : Win32cr::System::ErrorReporting::HREPORT, hProcess : Win32cr::Foundation::HANDLE, hThread : Win32cr::Foundation::HANDLE, dumpType : Win32cr::System::ErrorReporting::WER_DUMP_TYPE, pExceptionParam : Win32cr::System::ErrorReporting::WER_EXCEPTION_INFORMATION*, pDumpCustomOptions : Win32cr::System::ErrorReporting::WER_DUMP_CUSTOM_OPTIONS*, dwFlags : UInt32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WerReportAddDump(hReportHandle, hProcess, hThread, dumpType, pExceptionParam, pDumpCustomOptions, dwFlags)
+    Win32cr::LibCBridge.call C.WerReportAddDump(hReportHandle, hProcess, hThread, dumpType, pExceptionParam, pDumpCustomOptions, dwFlags), "wer.dll"
     {% end %}
   end
 
   def werReportCloseHandle(hReportHandle : Win32cr::System::ErrorReporting::HREPORT) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WerReportCloseHandle(hReportHandle)
+    Win32cr::LibCBridge.call C.WerReportCloseHandle(hReportHandle), "wer.dll"
     {% end %}
   end
 
   def werRegisterFile(pwzFile : Win32cr::Foundation::PWSTR, regFileType : Win32cr::System::ErrorReporting::WER_REGISTER_FILE_TYPE, dwFlags : Win32cr::System::ErrorReporting::WER_FILE) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WerRegisterFile(pwzFile, regFileType, dwFlags)
+    Win32cr::LibCBridge.call C.WerRegisterFile(pwzFile, regFileType, dwFlags), "kernel32.dll"
     {% end %}
   end
 
   def werUnregisterFile(pwzFilePath : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WerUnregisterFile(pwzFilePath)
+    Win32cr::LibCBridge.call C.WerUnregisterFile(pwzFilePath), "kernel32.dll"
     {% end %}
   end
 
   def werRegisterMemoryBlock(pvAddress : Void*, dwSize : UInt32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WerRegisterMemoryBlock(pvAddress, dwSize)
+    Win32cr::LibCBridge.call C.WerRegisterMemoryBlock(pvAddress, dwSize), "kernel32.dll"
     {% end %}
   end
 
   def werUnregisterMemoryBlock(pvAddress : Void*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WerUnregisterMemoryBlock(pvAddress)
+    Win32cr::LibCBridge.call C.WerUnregisterMemoryBlock(pvAddress), "kernel32.dll"
     {% end %}
   end
 
   def werRegisterExcludedMemoryBlock(address : Void*, size : UInt32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WerRegisterExcludedMemoryBlock(address, size)
+    Win32cr::LibCBridge.call C.WerRegisterExcludedMemoryBlock(address, size), "kernel32.dll"
     {% end %}
   end
 
   def werUnregisterExcludedMemoryBlock(address : Void*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WerUnregisterExcludedMemoryBlock(address)
+    Win32cr::LibCBridge.call C.WerUnregisterExcludedMemoryBlock(address), "kernel32.dll"
     {% end %}
   end
 
   def werRegisterCustomMetadata(key : Win32cr::Foundation::PWSTR, value : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WerRegisterCustomMetadata(key, value)
+    Win32cr::LibCBridge.call C.WerRegisterCustomMetadata(key, value), "kernel32.dll"
     {% end %}
   end
 
   def werUnregisterCustomMetadata(key : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WerUnregisterCustomMetadata(key)
+    Win32cr::LibCBridge.call C.WerUnregisterCustomMetadata(key), "kernel32.dll"
     {% end %}
   end
 
   def werRegisterAdditionalProcess(processId : UInt32, captureExtraInfoForThreadId : UInt32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WerRegisterAdditionalProcess(processId, captureExtraInfoForThreadId)
+    Win32cr::LibCBridge.call C.WerRegisterAdditionalProcess(processId, captureExtraInfoForThreadId), "kernel32.dll"
     {% end %}
   end
 
   def werUnregisterAdditionalProcess(processId : UInt32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WerUnregisterAdditionalProcess(processId)
+    Win32cr::LibCBridge.call C.WerUnregisterAdditionalProcess(processId), "kernel32.dll"
     {% end %}
   end
 
   def werRegisterAppLocalDump(localAppDataRelativePath : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WerRegisterAppLocalDump(localAppDataRelativePath)
+    Win32cr::LibCBridge.call C.WerRegisterAppLocalDump(localAppDataRelativePath), "kernel32.dll"
     {% end %}
   end
 
   def werUnregisterAppLocalDump : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WerUnregisterAppLocalDump
+    Win32cr::LibCBridge.call C.WerUnregisterAppLocalDump, "kernel32.dll"
     {% end %}
   end
 
   def werSetFlags(dwFlags : Win32cr::System::ErrorReporting::WER_FAULT_REPORTING) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WerSetFlags(dwFlags)
+    Win32cr::LibCBridge.call C.WerSetFlags(dwFlags), "kernel32.dll"
     {% end %}
   end
 
   def werGetFlags(hProcess : Win32cr::Foundation::HANDLE, pdwFlags : Win32cr::System::ErrorReporting::WER_FAULT_REPORTING*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WerGetFlags(hProcess, pdwFlags)
+    Win32cr::LibCBridge.call C.WerGetFlags(hProcess, pdwFlags), "kernel32.dll"
     {% end %}
   end
 
   def werAddExcludedApplication(pwzExeName : Win32cr::Foundation::PWSTR, bAllUsers : Win32cr::Foundation::BOOL) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WerAddExcludedApplication(pwzExeName, bAllUsers)
+    Win32cr::LibCBridge.call C.WerAddExcludedApplication(pwzExeName, bAllUsers), "wer.dll"
     {% end %}
   end
 
   def werRemoveExcludedApplication(pwzExeName : Win32cr::Foundation::PWSTR, bAllUsers : Win32cr::Foundation::BOOL) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WerRemoveExcludedApplication(pwzExeName, bAllUsers)
+    Win32cr::LibCBridge.call C.WerRemoveExcludedApplication(pwzExeName, bAllUsers), "wer.dll"
     {% end %}
   end
 
   def werRegisterRuntimeExceptionModule(pwszOutOfProcessCallbackDll : Win32cr::Foundation::PWSTR, pContext : Void*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WerRegisterRuntimeExceptionModule(pwszOutOfProcessCallbackDll, pContext)
+    Win32cr::LibCBridge.call C.WerRegisterRuntimeExceptionModule(pwszOutOfProcessCallbackDll, pContext), "kernel32.dll"
     {% end %}
   end
 
   def werUnregisterRuntimeExceptionModule(pwszOutOfProcessCallbackDll : Win32cr::Foundation::PWSTR, pContext : Void*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WerUnregisterRuntimeExceptionModule(pwszOutOfProcessCallbackDll, pContext)
+    Win32cr::LibCBridge.call C.WerUnregisterRuntimeExceptionModule(pwszOutOfProcessCallbackDll, pContext), "kernel32.dll"
     {% end %}
   end
 
   def werStoreOpen(repStoreType : Win32cr::System::ErrorReporting::REPORT_STORE_TYPES, phReportStore : Win32cr::System::ErrorReporting::HREPORTSTORE*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WerStoreOpen(repStoreType, phReportStore)
+    Win32cr::LibCBridge.call C.WerStoreOpen(repStoreType, phReportStore), "wer.dll"
     {% end %}
   end
 
   def werStoreClose(hReportStore : Win32cr::System::ErrorReporting::HREPORTSTORE) : Void
     {% if !flag?(:docs) %}
-    C.WerStoreClose(hReportStore)
+    Win32cr::LibCBridge.call C.WerStoreClose(hReportStore), "wer.dll"
     {% end %}
   end
 
   def werStoreGetFirstReportKey(hReportStore : Win32cr::System::ErrorReporting::HREPORTSTORE, ppszReportKey : Win32cr::Foundation::PWSTR*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WerStoreGetFirstReportKey(hReportStore, ppszReportKey)
+    Win32cr::LibCBridge.call C.WerStoreGetFirstReportKey(hReportStore, ppszReportKey), "wer.dll"
     {% end %}
   end
 
   def werStoreGetNextReportKey(hReportStore : Win32cr::System::ErrorReporting::HREPORTSTORE, ppszReportKey : Win32cr::Foundation::PWSTR*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WerStoreGetNextReportKey(hReportStore, ppszReportKey)
+    Win32cr::LibCBridge.call C.WerStoreGetNextReportKey(hReportStore, ppszReportKey), "wer.dll"
     {% end %}
   end
 
   def werStoreQueryReportMetadataV2(hReportStore : Win32cr::System::ErrorReporting::HREPORTSTORE, pszReportKey : Win32cr::Foundation::PWSTR, pReportMetadata : Win32cr::System::ErrorReporting::WER_REPORT_METADATA_V2*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WerStoreQueryReportMetadataV2(hReportStore, pszReportKey, pReportMetadata)
+    Win32cr::LibCBridge.call C.WerStoreQueryReportMetadataV2(hReportStore, pszReportKey, pReportMetadata), "wer.dll"
     {% end %}
   end
 
   def werStoreQueryReportMetadataV3(hReportStore : Win32cr::System::ErrorReporting::HREPORTSTORE, pszReportKey : Win32cr::Foundation::PWSTR, pReportMetadata : Win32cr::System::ErrorReporting::WER_REPORT_METADATA_V3*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WerStoreQueryReportMetadataV3(hReportStore, pszReportKey, pReportMetadata)
+    Win32cr::LibCBridge.call C.WerStoreQueryReportMetadataV3(hReportStore, pszReportKey, pReportMetadata), "wer.dll"
     {% end %}
   end
 
   def werFreeString(pwszStr : Win32cr::Foundation::PWSTR) : Void
     {% if !flag?(:docs) %}
-    C.WerFreeString(pwszStr)
+    Win32cr::LibCBridge.call C.WerFreeString(pwszStr), "wer.dll"
     {% end %}
   end
 
   def werStorePurge : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WerStorePurge
+    Win32cr::LibCBridge.call C.WerStorePurge, "wer.dll"
     {% end %}
   end
 
   def werStoreGetReportCount(hReportStore : Win32cr::System::ErrorReporting::HREPORTSTORE, pdwReportCount : UInt32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WerStoreGetReportCount(hReportStore, pdwReportCount)
+    Win32cr::LibCBridge.call C.WerStoreGetReportCount(hReportStore, pdwReportCount), "wer.dll"
     {% end %}
   end
 
   def werStoreGetSizeOnDisk(hReportStore : Win32cr::System::ErrorReporting::HREPORTSTORE, pqwSizeInBytes : UInt64*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WerStoreGetSizeOnDisk(hReportStore, pqwSizeInBytes)
+    Win32cr::LibCBridge.call C.WerStoreGetSizeOnDisk(hReportStore, pqwSizeInBytes), "wer.dll"
     {% end %}
   end
 
   def werStoreQueryReportMetadataV1(hReportStore : Win32cr::System::ErrorReporting::HREPORTSTORE, pszReportKey : Win32cr::Foundation::PWSTR, pReportMetadata : Win32cr::System::ErrorReporting::WER_REPORT_METADATA_V1*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WerStoreQueryReportMetadataV1(hReportStore, pszReportKey, pReportMetadata)
+    Win32cr::LibCBridge.call C.WerStoreQueryReportMetadataV1(hReportStore, pszReportKey, pReportMetadata), "wer.dll"
     {% end %}
   end
 
   def werStoreUploadReport(hReportStore : Win32cr::System::ErrorReporting::HREPORTSTORE, pszReportKey : Win32cr::Foundation::PWSTR, dwFlags : UInt32, pSubmitResult : Win32cr::System::ErrorReporting::WER_SUBMIT_RESULT*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WerStoreUploadReport(hReportStore, pszReportKey, dwFlags, pSubmitResult)
+    Win32cr::LibCBridge.call C.WerStoreUploadReport(hReportStore, pszReportKey, dwFlags, pSubmitResult), "wer.dll"
     {% end %}
   end
 
   def reportFault(pep : Win32cr::System::Diagnostics::Debug::EXCEPTION_POINTERS*, dwOpt : UInt32) : Win32cr::System::ErrorReporting::EFaultRepRetVal
     {% if !flag?(:docs) %}
-    C.ReportFault(pep, dwOpt)
+    Win32cr::LibCBridge.call C.ReportFault(pep, dwOpt), "faultrep.dll"
     {% end %}
   end
 
   def addERExcludedApplicationA(szApplication : Win32cr::Foundation::PSTR) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.AddERExcludedApplicationA(szApplication)
+    Win32cr::LibCBridge.call C.AddERExcludedApplicationA(szApplication), "faultrep.dll"
     {% end %}
   end
 
   def addERExcludedApplicationW(wszApplication : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.AddERExcludedApplicationW(wszApplication)
+    Win32cr::LibCBridge.call C.AddERExcludedApplicationW(wszApplication), "faultrep.dll"
     {% end %}
   end
 
   def werReportHang(hwndHungApp : Win32cr::Foundation::HWND, pwzHungApplicationName : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WerReportHang(hwndHungApp, pwzHungApplicationName)
+    Win32cr::LibCBridge.call C.WerReportHang(hwndHungApp, pwzHungApplicationName), "faultrep.dll"
     {% end %}
   end
 

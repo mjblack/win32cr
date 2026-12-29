@@ -6864,607 +6864,607 @@ module Win32cr::System::Com
 
   def coBuildVersion : UInt32
     {% if !flag?(:docs) %}
-    C.CoBuildVersion
+    Win32cr::LibCBridge.call C.CoBuildVersion, "ole32.dll"
     {% end %}
   end
 
   def coInitialize(pvReserved : Void*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.CoInitialize(pvReserved)
+    Win32cr::LibCBridge.call C.CoInitialize(pvReserved), "ole32.dll"
     {% end %}
   end
 
   def coRegisterMallocSpy(pMallocSpy : Void*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.CoRegisterMallocSpy(pMallocSpy)
+    Win32cr::LibCBridge.call C.CoRegisterMallocSpy(pMallocSpy), "ole32.dll"
     {% end %}
   end
 
   def coRevokeMallocSpy : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.CoRevokeMallocSpy
+    Win32cr::LibCBridge.call C.CoRevokeMallocSpy, "ole32.dll"
     {% end %}
   end
 
   def coRegisterInitializeSpy(pSpy : Void*, puliCookie : UInt64*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.CoRegisterInitializeSpy(pSpy, puliCookie)
+    Win32cr::LibCBridge.call C.CoRegisterInitializeSpy(pSpy, puliCookie), "ole32.dll"
     {% end %}
   end
 
   def coRevokeInitializeSpy(uliCookie : UInt64) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.CoRevokeInitializeSpy(uliCookie)
+    Win32cr::LibCBridge.call C.CoRevokeInitializeSpy(uliCookie), "ole32.dll"
     {% end %}
   end
 
   def coGetSystemSecurityPermissions(comSDType : Win32cr::System::Com::COMSD, ppSD : Win32cr::Security::PSECURITY_DESCRIPTOR*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.CoGetSystemSecurityPermissions(comSDType, ppSD)
+    Win32cr::LibCBridge.call C.CoGetSystemSecurityPermissions(comSDType, ppSD), "ole32.dll"
     {% end %}
   end
 
   def coLoadLibrary(lpszLibName : Win32cr::Foundation::PWSTR, bAutoFree : Win32cr::Foundation::BOOL) : Win32cr::Foundation::HINSTANCE
     {% if !flag?(:docs) %}
-    C.CoLoadLibrary(lpszLibName, bAutoFree)
+    Win32cr::LibCBridge.call C.CoLoadLibrary(lpszLibName, bAutoFree), "ole32.dll"
     {% end %}
   end
 
   def coFreeLibrary(hInst : Win32cr::Foundation::HINSTANCE) : Void
     {% if !flag?(:docs) %}
-    C.CoFreeLibrary(hInst)
+    Win32cr::LibCBridge.call C.CoFreeLibrary(hInst), "ole32.dll"
     {% end %}
   end
 
   def coFreeAllLibraries : Void
     {% if !flag?(:docs) %}
-    C.CoFreeAllLibraries
+    Win32cr::LibCBridge.call C.CoFreeAllLibraries, "ole32.dll"
     {% end %}
   end
 
   def coAllowSetForegroundWindow(pUnk : Void*, lpvReserved : Void*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.CoAllowSetForegroundWindow(pUnk, lpvReserved)
+    Win32cr::LibCBridge.call C.CoAllowSetForegroundWindow(pUnk, lpvReserved), "ole32.dll"
     {% end %}
   end
 
   def dcomChannelSetHResult(pvReserved : Void*, pulReserved : UInt32*, appsHR : Win32cr::Foundation::HRESULT) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.DcomChannelSetHResult(pvReserved, pulReserved, appsHR)
+    Win32cr::LibCBridge.call C.DcomChannelSetHResult(pvReserved, pulReserved, appsHR), "ole32.dll"
     {% end %}
   end
 
   def coIsOle1Class(rclsid : LibC::GUID*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.CoIsOle1Class(rclsid)
+    Win32cr::LibCBridge.call C.CoIsOle1Class(rclsid), "ole32.dll"
     {% end %}
   end
 
   def cLSIDFromProgIDEx(lpszProgID : Win32cr::Foundation::PWSTR, lpclsid : LibC::GUID*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.CLSIDFromProgIDEx(lpszProgID, lpclsid)
+    Win32cr::LibCBridge.call C.CLSIDFromProgIDEx(lpszProgID, lpclsid), "ole32.dll"
     {% end %}
   end
 
   def coFileTimeToDosDateTime(lpFileTime : Win32cr::Foundation::FILETIME*, lpDosDate : UInt16*, lpDosTime : UInt16*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.CoFileTimeToDosDateTime(lpFileTime, lpDosDate, lpDosTime)
+    Win32cr::LibCBridge.call C.CoFileTimeToDosDateTime(lpFileTime, lpDosDate, lpDosTime), "ole32.dll"
     {% end %}
   end
 
   def coDosDateTimeToFileTime(nDosDate : UInt16, nDosTime : UInt16, lpFileTime : Win32cr::Foundation::FILETIME*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.CoDosDateTimeToFileTime(nDosDate, nDosTime, lpFileTime)
+    Win32cr::LibCBridge.call C.CoDosDateTimeToFileTime(nDosDate, nDosTime, lpFileTime), "ole32.dll"
     {% end %}
   end
 
   def coFileTimeNow(lpFileTime : Win32cr::Foundation::FILETIME*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.CoFileTimeNow(lpFileTime)
+    Win32cr::LibCBridge.call C.CoFileTimeNow(lpFileTime), "ole32.dll"
     {% end %}
   end
 
   def coRegisterChannelHook(extension_uuid : LibC::GUID*, pChannelHook : Void*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.CoRegisterChannelHook(extension_uuid, pChannelHook)
+    Win32cr::LibCBridge.call C.CoRegisterChannelHook(extension_uuid, pChannelHook), "ole32.dll"
     {% end %}
   end
 
   def coTreatAsClass(clsidOld : LibC::GUID*, clsidNew : LibC::GUID*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.CoTreatAsClass(clsidOld, clsidNew)
+    Win32cr::LibCBridge.call C.CoTreatAsClass(clsidOld, clsidNew), "ole32.dll"
     {% end %}
   end
 
   def createDataAdviseHolder(ppDAHolder : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.CreateDataAdviseHolder(ppDAHolder)
+    Win32cr::LibCBridge.call C.CreateDataAdviseHolder(ppDAHolder), "ole32.dll"
     {% end %}
   end
 
   def createDataCache(pUnkOuter : Void*, rclsid : LibC::GUID*, iid : LibC::GUID*, ppv : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.CreateDataCache(pUnkOuter, rclsid, iid, ppv)
+    Win32cr::LibCBridge.call C.CreateDataCache(pUnkOuter, rclsid, iid, ppv), "ole32.dll"
     {% end %}
   end
 
   def coInstall(pbc : Void*, dwFlags : UInt32, pClassSpec : Win32cr::System::Com::Uclsspec*, pQuery : Win32cr::System::Com::QUERYCONTEXT*, pszCodeBase : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.CoInstall(pbc, dwFlags, pClassSpec, pQuery, pszCodeBase)
+    Win32cr::LibCBridge.call C.CoInstall(pbc, dwFlags, pClassSpec, pQuery, pszCodeBase), "ole32.dll"
     {% end %}
   end
 
   def bindMoniker(pmk : Void*, grfOpt : UInt32, iidResult : LibC::GUID*, ppvResult : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.BindMoniker(pmk, grfOpt, iidResult, ppvResult)
+    Win32cr::LibCBridge.call C.BindMoniker(pmk, grfOpt, iidResult, ppvResult), "ole32.dll"
     {% end %}
   end
 
   def coGetObject(pszName : Win32cr::Foundation::PWSTR, pBindOptions : Win32cr::System::Com::BIND_OPTS*, riid : LibC::GUID*, ppv : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.CoGetObject(pszName, pBindOptions, riid, ppv)
+    Win32cr::LibCBridge.call C.CoGetObject(pszName, pBindOptions, riid, ppv), "ole32.dll"
     {% end %}
   end
 
   def mkParseDisplayName(pbc : Void*, szUserName : Win32cr::Foundation::PWSTR, pchEaten : UInt32*, ppmk : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.MkParseDisplayName(pbc, szUserName, pchEaten, ppmk)
+    Win32cr::LibCBridge.call C.MkParseDisplayName(pbc, szUserName, pchEaten, ppmk), "ole32.dll"
     {% end %}
   end
 
   def monikerRelativePathTo(pmkSrc : Void*, pmkDest : Void*, ppmkRelPath : Void**, dwReserved : Win32cr::Foundation::BOOL) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.MonikerRelativePathTo(pmkSrc, pmkDest, ppmkRelPath, dwReserved)
+    Win32cr::LibCBridge.call C.MonikerRelativePathTo(pmkSrc, pmkDest, ppmkRelPath, dwReserved), "ole32.dll"
     {% end %}
   end
 
   def monikerCommonPrefixWith(pmkThis : Void*, pmkOther : Void*, ppmkCommon : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.MonikerCommonPrefixWith(pmkThis, pmkOther, ppmkCommon)
+    Win32cr::LibCBridge.call C.MonikerCommonPrefixWith(pmkThis, pmkOther, ppmkCommon), "ole32.dll"
     {% end %}
   end
 
   def createBindCtx(reserved : UInt32, ppbc : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.CreateBindCtx(reserved, ppbc)
+    Win32cr::LibCBridge.call C.CreateBindCtx(reserved, ppbc), "ole32.dll"
     {% end %}
   end
 
   def createGenericComposite(pmkFirst : Void*, pmkRest : Void*, ppmkComposite : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.CreateGenericComposite(pmkFirst, pmkRest, ppmkComposite)
+    Win32cr::LibCBridge.call C.CreateGenericComposite(pmkFirst, pmkRest, ppmkComposite), "ole32.dll"
     {% end %}
   end
 
   def getClassFile(szFilename : Win32cr::Foundation::PWSTR, pclsid : LibC::GUID*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.GetClassFile(szFilename, pclsid)
+    Win32cr::LibCBridge.call C.GetClassFile(szFilename, pclsid), "ole32.dll"
     {% end %}
   end
 
   def createClassMoniker(rclsid : LibC::GUID*, ppmk : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.CreateClassMoniker(rclsid, ppmk)
+    Win32cr::LibCBridge.call C.CreateClassMoniker(rclsid, ppmk), "ole32.dll"
     {% end %}
   end
 
   def createFileMoniker(lpszPathName : Win32cr::Foundation::PWSTR, ppmk : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.CreateFileMoniker(lpszPathName, ppmk)
+    Win32cr::LibCBridge.call C.CreateFileMoniker(lpszPathName, ppmk), "ole32.dll"
     {% end %}
   end
 
   def createItemMoniker(lpszDelim : Win32cr::Foundation::PWSTR, lpszItem : Win32cr::Foundation::PWSTR, ppmk : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.CreateItemMoniker(lpszDelim, lpszItem, ppmk)
+    Win32cr::LibCBridge.call C.CreateItemMoniker(lpszDelim, lpszItem, ppmk), "ole32.dll"
     {% end %}
   end
 
   def createAntiMoniker(ppmk : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.CreateAntiMoniker(ppmk)
+    Win32cr::LibCBridge.call C.CreateAntiMoniker(ppmk), "ole32.dll"
     {% end %}
   end
 
   def createPointerMoniker(punk : Void*, ppmk : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.CreatePointerMoniker(punk, ppmk)
+    Win32cr::LibCBridge.call C.CreatePointerMoniker(punk, ppmk), "ole32.dll"
     {% end %}
   end
 
   def createObjrefMoniker(punk : Void*, ppmk : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.CreateObjrefMoniker(punk, ppmk)
+    Win32cr::LibCBridge.call C.CreateObjrefMoniker(punk, ppmk), "ole32.dll"
     {% end %}
   end
 
   def getRunningObjectTable(reserved : UInt32, pprot : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.GetRunningObjectTable(reserved, pprot)
+    Win32cr::LibCBridge.call C.GetRunningObjectTable(reserved, pprot), "ole32.dll"
     {% end %}
   end
 
   def createStdProgressIndicator(hwndParent : Win32cr::Foundation::HWND, pszTitle : Win32cr::Foundation::PWSTR, pIbscCaller : Void*, ppIbsc : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.CreateStdProgressIndicator(hwndParent, pszTitle, pIbscCaller, ppIbsc)
+    Win32cr::LibCBridge.call C.CreateStdProgressIndicator(hwndParent, pszTitle, pIbscCaller, ppIbsc), "ole32.dll"
     {% end %}
   end
 
   def coGetMalloc(dwMemContext : UInt32, ppMalloc : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.CoGetMalloc(dwMemContext, ppMalloc)
+    Win32cr::LibCBridge.call C.CoGetMalloc(dwMemContext, ppMalloc), "ole32.dll"
     {% end %}
   end
 
   def coUninitialize : Void
     {% if !flag?(:docs) %}
-    C.CoUninitialize
+    Win32cr::LibCBridge.call C.CoUninitialize, "ole32.dll"
     {% end %}
   end
 
   def coGetCurrentProcess : UInt32
     {% if !flag?(:docs) %}
-    C.CoGetCurrentProcess
+    Win32cr::LibCBridge.call C.CoGetCurrentProcess, "ole32.dll"
     {% end %}
   end
 
   def coInitializeEx(pvReserved : Void*, dwCoInit : Win32cr::System::Com::COINIT) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.CoInitializeEx(pvReserved, dwCoInit)
+    Win32cr::LibCBridge.call C.CoInitializeEx(pvReserved, dwCoInit), "ole32.dll"
     {% end %}
   end
 
   def coGetCallerTID(lpdwTID : UInt32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.CoGetCallerTID(lpdwTID)
+    Win32cr::LibCBridge.call C.CoGetCallerTID(lpdwTID), "ole32.dll"
     {% end %}
   end
 
   def coGetCurrentLogicalThreadId(pguid : LibC::GUID*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.CoGetCurrentLogicalThreadId(pguid)
+    Win32cr::LibCBridge.call C.CoGetCurrentLogicalThreadId(pguid), "ole32.dll"
     {% end %}
   end
 
   def coGetContextToken(pToken : LibC::UIntPtrT*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.CoGetContextToken(pToken)
+    Win32cr::LibCBridge.call C.CoGetContextToken(pToken), "ole32.dll"
     {% end %}
   end
 
   def coGetApartmentType(pAptType : Win32cr::System::Com::APTTYPE*, pAptQualifier : Win32cr::System::Com::APTTYPEQUALIFIER*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.CoGetApartmentType(pAptType, pAptQualifier)
+    Win32cr::LibCBridge.call C.CoGetApartmentType(pAptType, pAptQualifier), "ole32.dll"
     {% end %}
   end
 
   def coIncrementMTAUsage(pCookie : Win32cr::System::Com::CO_MTA_USAGE_COOKIE*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.CoIncrementMTAUsage(pCookie)
+    Win32cr::LibCBridge.call C.CoIncrementMTAUsage(pCookie), "ole32.dll"
     {% end %}
   end
 
   def coDecrementMTAUsage(cookie : Win32cr::System::Com::CO_MTA_USAGE_COOKIE) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.CoDecrementMTAUsage(cookie)
+    Win32cr::LibCBridge.call C.CoDecrementMTAUsage(cookie), "ole32.dll"
     {% end %}
   end
 
   def coAllowUnmarshalerCLSID(clsid : LibC::GUID*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.CoAllowUnmarshalerCLSID(clsid)
+    Win32cr::LibCBridge.call C.CoAllowUnmarshalerCLSID(clsid), "ole32.dll"
     {% end %}
   end
 
   def coGetObjectContext(riid : LibC::GUID*, ppv : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.CoGetObjectContext(riid, ppv)
+    Win32cr::LibCBridge.call C.CoGetObjectContext(riid, ppv), "ole32.dll"
     {% end %}
   end
 
   def coGetClassObject(rclsid : LibC::GUID*, dwClsContext : Win32cr::System::Com::CLSCTX, pvReserved : Void*, riid : LibC::GUID*, ppv : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.CoGetClassObject(rclsid, dwClsContext, pvReserved, riid, ppv)
+    Win32cr::LibCBridge.call C.CoGetClassObject(rclsid, dwClsContext, pvReserved, riid, ppv), "ole32.dll"
     {% end %}
   end
 
   def coRegisterClassObject(rclsid : LibC::GUID*, pUnk : Void*, dwClsContext : Win32cr::System::Com::CLSCTX, flags : Win32cr::System::Com::REGCLS, lpdwRegister : UInt32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.CoRegisterClassObject(rclsid, pUnk, dwClsContext, flags, lpdwRegister)
+    Win32cr::LibCBridge.call C.CoRegisterClassObject(rclsid, pUnk, dwClsContext, flags, lpdwRegister), "ole32.dll"
     {% end %}
   end
 
   def coRevokeClassObject(dwRegister : UInt32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.CoRevokeClassObject(dwRegister)
+    Win32cr::LibCBridge.call C.CoRevokeClassObject(dwRegister), "ole32.dll"
     {% end %}
   end
 
   def coResumeClassObjects : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.CoResumeClassObjects
+    Win32cr::LibCBridge.call C.CoResumeClassObjects, "ole32.dll"
     {% end %}
   end
 
   def coSuspendClassObjects : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.CoSuspendClassObjects
+    Win32cr::LibCBridge.call C.CoSuspendClassObjects, "ole32.dll"
     {% end %}
   end
 
   def coAddRefServerProcess : UInt32
     {% if !flag?(:docs) %}
-    C.CoAddRefServerProcess
+    Win32cr::LibCBridge.call C.CoAddRefServerProcess, "ole32.dll"
     {% end %}
   end
 
   def coReleaseServerProcess : UInt32
     {% if !flag?(:docs) %}
-    C.CoReleaseServerProcess
+    Win32cr::LibCBridge.call C.CoReleaseServerProcess, "ole32.dll"
     {% end %}
   end
 
   def coGetPSClsid(riid : LibC::GUID*, pClsid : LibC::GUID*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.CoGetPSClsid(riid, pClsid)
+    Win32cr::LibCBridge.call C.CoGetPSClsid(riid, pClsid), "ole32.dll"
     {% end %}
   end
 
   def coRegisterPSClsid(riid : LibC::GUID*, rclsid : LibC::GUID*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.CoRegisterPSClsid(riid, rclsid)
+    Win32cr::LibCBridge.call C.CoRegisterPSClsid(riid, rclsid), "ole32.dll"
     {% end %}
   end
 
   def coRegisterSurrogate(pSurrogate : Void*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.CoRegisterSurrogate(pSurrogate)
+    Win32cr::LibCBridge.call C.CoRegisterSurrogate(pSurrogate), "ole32.dll"
     {% end %}
   end
 
   def coDisconnectObject(pUnk : Void*, dwReserved : UInt32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.CoDisconnectObject(pUnk, dwReserved)
+    Win32cr::LibCBridge.call C.CoDisconnectObject(pUnk, dwReserved), "ole32.dll"
     {% end %}
   end
 
   def coLockObjectExternal(pUnk : Void*, fLock : Win32cr::Foundation::BOOL, fLastUnlockReleases : Win32cr::Foundation::BOOL) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.CoLockObjectExternal(pUnk, fLock, fLastUnlockReleases)
+    Win32cr::LibCBridge.call C.CoLockObjectExternal(pUnk, fLock, fLastUnlockReleases), "ole32.dll"
     {% end %}
   end
 
   def coIsHandlerConnected(pUnk : Void*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.CoIsHandlerConnected(pUnk)
+    Win32cr::LibCBridge.call C.CoIsHandlerConnected(pUnk), "ole32.dll"
     {% end %}
   end
 
   def coCreateFreeThreadedMarshaler(punkOuter : Void*, ppunkMarshal : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.CoCreateFreeThreadedMarshaler(punkOuter, ppunkMarshal)
+    Win32cr::LibCBridge.call C.CoCreateFreeThreadedMarshaler(punkOuter, ppunkMarshal), "ole32.dll"
     {% end %}
   end
 
   def coFreeUnusedLibraries : Void
     {% if !flag?(:docs) %}
-    C.CoFreeUnusedLibraries
+    Win32cr::LibCBridge.call C.CoFreeUnusedLibraries, "ole32.dll"
     {% end %}
   end
 
   def coFreeUnusedLibrariesEx(dwUnloadDelay : UInt32, dwReserved : UInt32) : Void
     {% if !flag?(:docs) %}
-    C.CoFreeUnusedLibrariesEx(dwUnloadDelay, dwReserved)
+    Win32cr::LibCBridge.call C.CoFreeUnusedLibrariesEx(dwUnloadDelay, dwReserved), "ole32.dll"
     {% end %}
   end
 
   def coDisconnectContext(dwTimeout : UInt32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.CoDisconnectContext(dwTimeout)
+    Win32cr::LibCBridge.call C.CoDisconnectContext(dwTimeout), "ole32.dll"
     {% end %}
   end
 
   def coInitializeSecurity(pSecDesc : Win32cr::Security::PSECURITY_DESCRIPTOR, cAuthSvc : Int32, asAuthSvc : Win32cr::System::Com::SOLE_AUTHENTICATION_SERVICE*, pReserved1 : Void*, dwAuthnLevel : Win32cr::System::Com::RPC_C_AUTHN_LEVEL, dwImpLevel : Win32cr::System::Com::RPC_C_IMP_LEVEL, pAuthList : Void*, dwCapabilities : Win32cr::System::Com::EOLE_AUTHENTICATION_CAPABILITIES, pReserved3 : Void*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.CoInitializeSecurity(pSecDesc, cAuthSvc, asAuthSvc, pReserved1, dwAuthnLevel, dwImpLevel, pAuthList, dwCapabilities, pReserved3)
+    Win32cr::LibCBridge.call C.CoInitializeSecurity(pSecDesc, cAuthSvc, asAuthSvc, pReserved1, dwAuthnLevel, dwImpLevel, pAuthList, dwCapabilities, pReserved3), "ole32.dll"
     {% end %}
   end
 
   def coGetCallContext(riid : LibC::GUID*, ppInterface : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.CoGetCallContext(riid, ppInterface)
+    Win32cr::LibCBridge.call C.CoGetCallContext(riid, ppInterface), "ole32.dll"
     {% end %}
   end
 
   def coQueryProxyBlanket(pProxy : Void*, pwAuthnSvc : UInt32*, pAuthzSvc : UInt32*, pServerPrincName : Win32cr::Foundation::PWSTR*, pAuthnLevel : UInt32*, pImpLevel : UInt32*, pAuthInfo : Void**, pCapabilites : UInt32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.CoQueryProxyBlanket(pProxy, pwAuthnSvc, pAuthzSvc, pServerPrincName, pAuthnLevel, pImpLevel, pAuthInfo, pCapabilites)
+    Win32cr::LibCBridge.call C.CoQueryProxyBlanket(pProxy, pwAuthnSvc, pAuthzSvc, pServerPrincName, pAuthnLevel, pImpLevel, pAuthInfo, pCapabilites), "ole32.dll"
     {% end %}
   end
 
   def coSetProxyBlanket(pProxy : Void*, dwAuthnSvc : UInt32, dwAuthzSvc : UInt32, pServerPrincName : Win32cr::Foundation::PWSTR, dwAuthnLevel : Win32cr::System::Com::RPC_C_AUTHN_LEVEL, dwImpLevel : Win32cr::System::Com::RPC_C_IMP_LEVEL, pAuthInfo : Void*, dwCapabilities : Win32cr::System::Com::EOLE_AUTHENTICATION_CAPABILITIES) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.CoSetProxyBlanket(pProxy, dwAuthnSvc, dwAuthzSvc, pServerPrincName, dwAuthnLevel, dwImpLevel, pAuthInfo, dwCapabilities)
+    Win32cr::LibCBridge.call C.CoSetProxyBlanket(pProxy, dwAuthnSvc, dwAuthzSvc, pServerPrincName, dwAuthnLevel, dwImpLevel, pAuthInfo, dwCapabilities), "ole32.dll"
     {% end %}
   end
 
   def coCopyProxy(pProxy : Void*, ppCopy : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.CoCopyProxy(pProxy, ppCopy)
+    Win32cr::LibCBridge.call C.CoCopyProxy(pProxy, ppCopy), "ole32.dll"
     {% end %}
   end
 
   def coQueryClientBlanket(pAuthnSvc : UInt32*, pAuthzSvc : UInt32*, pServerPrincName : Win32cr::Foundation::PWSTR*, pAuthnLevel : UInt32*, pImpLevel : UInt32*, pPrivs : Void**, pCapabilities : UInt32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.CoQueryClientBlanket(pAuthnSvc, pAuthzSvc, pServerPrincName, pAuthnLevel, pImpLevel, pPrivs, pCapabilities)
+    Win32cr::LibCBridge.call C.CoQueryClientBlanket(pAuthnSvc, pAuthzSvc, pServerPrincName, pAuthnLevel, pImpLevel, pPrivs, pCapabilities), "ole32.dll"
     {% end %}
   end
 
   def coImpersonateClient : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.CoImpersonateClient
+    Win32cr::LibCBridge.call C.CoImpersonateClient, "ole32.dll"
     {% end %}
   end
 
   def coRevertToSelf : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.CoRevertToSelf
+    Win32cr::LibCBridge.call C.CoRevertToSelf, "ole32.dll"
     {% end %}
   end
 
   def coQueryAuthenticationServices(pcAuthSvc : UInt32*, asAuthSvc : Win32cr::System::Com::SOLE_AUTHENTICATION_SERVICE**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.CoQueryAuthenticationServices(pcAuthSvc, asAuthSvc)
+    Win32cr::LibCBridge.call C.CoQueryAuthenticationServices(pcAuthSvc, asAuthSvc), "ole32.dll"
     {% end %}
   end
 
   def coSwitchCallContext(pNewObject : Void*, ppOldObject : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.CoSwitchCallContext(pNewObject, ppOldObject)
+    Win32cr::LibCBridge.call C.CoSwitchCallContext(pNewObject, ppOldObject), "ole32.dll"
     {% end %}
   end
 
   def coCreateInstance(rclsid : LibC::GUID*, pUnkOuter : Void*, dwClsContext : Win32cr::System::Com::CLSCTX, riid : LibC::GUID*, ppv : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.CoCreateInstance(rclsid, pUnkOuter, dwClsContext, riid, ppv)
+    Win32cr::LibCBridge.call C.CoCreateInstance(rclsid, pUnkOuter, dwClsContext, riid, ppv), "ole32.dll"
     {% end %}
   end
 
   def coCreateInstanceEx(clsid : LibC::GUID*, punkOuter : Void*, dwClsCtx : Win32cr::System::Com::CLSCTX, pServerInfo : Win32cr::System::Com::COSERVERINFO*, dwCount : UInt32, pResults : Win32cr::System::Com::MULTI_QI*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.CoCreateInstanceEx(clsid, punkOuter, dwClsCtx, pServerInfo, dwCount, pResults)
+    Win32cr::LibCBridge.call C.CoCreateInstanceEx(clsid, punkOuter, dwClsCtx, pServerInfo, dwCount, pResults), "ole32.dll"
     {% end %}
   end
 
   def coCreateInstanceFromApp(clsid : LibC::GUID*, punkOuter : Void*, dwClsCtx : Win32cr::System::Com::CLSCTX, reserved : Void*, dwCount : UInt32, pResults : Win32cr::System::Com::MULTI_QI*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.CoCreateInstanceFromApp(clsid, punkOuter, dwClsCtx, reserved, dwCount, pResults)
+    Win32cr::LibCBridge.call C.CoCreateInstanceFromApp(clsid, punkOuter, dwClsCtx, reserved, dwCount, pResults), "ole32.dll"
     {% end %}
   end
 
   def coRegisterActivationFilter(pActivationFilter : Void*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.CoRegisterActivationFilter(pActivationFilter)
+    Win32cr::LibCBridge.call C.CoRegisterActivationFilter(pActivationFilter), "ole32.dll"
     {% end %}
   end
 
   def coGetCancelObject(dwThreadId : UInt32, iid : LibC::GUID*, ppUnk : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.CoGetCancelObject(dwThreadId, iid, ppUnk)
+    Win32cr::LibCBridge.call C.CoGetCancelObject(dwThreadId, iid, ppUnk), "ole32.dll"
     {% end %}
   end
 
   def coSetCancelObject(pUnk : Void*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.CoSetCancelObject(pUnk)
+    Win32cr::LibCBridge.call C.CoSetCancelObject(pUnk), "ole32.dll"
     {% end %}
   end
 
   def coCancelCall(dwThreadId : UInt32, ulTimeout : UInt32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.CoCancelCall(dwThreadId, ulTimeout)
+    Win32cr::LibCBridge.call C.CoCancelCall(dwThreadId, ulTimeout), "ole32.dll"
     {% end %}
   end
 
   def coTestCancel : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.CoTestCancel
+    Win32cr::LibCBridge.call C.CoTestCancel, "ole32.dll"
     {% end %}
   end
 
   def coEnableCallCancellation(pReserved : Void*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.CoEnableCallCancellation(pReserved)
+    Win32cr::LibCBridge.call C.CoEnableCallCancellation(pReserved), "ole32.dll"
     {% end %}
   end
 
   def coDisableCallCancellation(pReserved : Void*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.CoDisableCallCancellation(pReserved)
+    Win32cr::LibCBridge.call C.CoDisableCallCancellation(pReserved), "ole32.dll"
     {% end %}
   end
 
   def stringFromCLSID(rclsid : LibC::GUID*, lplpsz : Win32cr::Foundation::PWSTR*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.StringFromCLSID(rclsid, lplpsz)
+    Win32cr::LibCBridge.call C.StringFromCLSID(rclsid, lplpsz), "ole32.dll"
     {% end %}
   end
 
   def cLSIDFromString(lpsz : Win32cr::Foundation::PWSTR, pclsid : LibC::GUID*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.CLSIDFromString(lpsz, pclsid)
+    Win32cr::LibCBridge.call C.CLSIDFromString(lpsz, pclsid), "ole32.dll"
     {% end %}
   end
 
   def stringFromIID(rclsid : LibC::GUID*, lplpsz : Win32cr::Foundation::PWSTR*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.StringFromIID(rclsid, lplpsz)
+    Win32cr::LibCBridge.call C.StringFromIID(rclsid, lplpsz), "ole32.dll"
     {% end %}
   end
 
   def iIDFromString(lpsz : Win32cr::Foundation::PWSTR, lpiid : LibC::GUID*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.IIDFromString(lpsz, lpiid)
+    Win32cr::LibCBridge.call C.IIDFromString(lpsz, lpiid), "ole32.dll"
     {% end %}
   end
 
   def progIDFromCLSID(clsid : LibC::GUID*, lplpszProgID : Win32cr::Foundation::PWSTR*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.ProgIDFromCLSID(clsid, lplpszProgID)
+    Win32cr::LibCBridge.call C.ProgIDFromCLSID(clsid, lplpszProgID), "ole32.dll"
     {% end %}
   end
 
   def cLSIDFromProgID(lpszProgID : Win32cr::Foundation::PWSTR, lpclsid : LibC::GUID*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.CLSIDFromProgID(lpszProgID, lpclsid)
+    Win32cr::LibCBridge.call C.CLSIDFromProgID(lpszProgID, lpclsid), "ole32.dll"
     {% end %}
   end
 
   def stringFromGUID2(rguid : LibC::GUID*, lpsz : Win32cr::Foundation::PWSTR, cchMax : Int32) : Int32
     {% if !flag?(:docs) %}
-    C.StringFromGUID2(rguid, lpsz, cchMax)
+    Win32cr::LibCBridge.call C.StringFromGUID2(rguid, lpsz, cchMax), "ole32.dll"
     {% end %}
   end
 
   def coCreateGuid(pguid : LibC::GUID*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.CoCreateGuid(pguid)
+    Win32cr::LibCBridge.call C.CoCreateGuid(pguid), "ole32.dll"
     {% end %}
   end
 
   def coWaitForMultipleHandles(dwFlags : UInt32, dwTimeout : UInt32, cHandles : UInt32, pHandles : Win32cr::Foundation::HANDLE*, lpdwindex : UInt32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.CoWaitForMultipleHandles(dwFlags, dwTimeout, cHandles, pHandles, lpdwindex)
+    Win32cr::LibCBridge.call C.CoWaitForMultipleHandles(dwFlags, dwTimeout, cHandles, pHandles, lpdwindex), "ole32.dll"
     {% end %}
   end
 
   def coWaitForMultipleObjects(dwFlags : UInt32, dwTimeout : UInt32, cHandles : UInt32, pHandles : Win32cr::Foundation::HANDLE*, lpdwindex : UInt32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.CoWaitForMultipleObjects(dwFlags, dwTimeout, cHandles, pHandles, lpdwindex)
+    Win32cr::LibCBridge.call C.CoWaitForMultipleObjects(dwFlags, dwTimeout, cHandles, pHandles, lpdwindex), "ole32.dll"
     {% end %}
   end
 
   def coGetTreatAsClass(clsidOld : LibC::GUID*, pClsidNew : LibC::GUID*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.CoGetTreatAsClass(clsidOld, pClsidNew)
+    Win32cr::LibCBridge.call C.CoGetTreatAsClass(clsidOld, pClsidNew), "ole32.dll"
     {% end %}
   end
 
   def coInvalidateRemoteMachineBindings(pszMachineName : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.CoInvalidateRemoteMachineBindings(pszMachineName)
+    Win32cr::LibCBridge.call C.CoInvalidateRemoteMachineBindings(pszMachineName), "ole32.dll"
     {% end %}
   end
 
   def coTaskMemAlloc(cb : LibC::UIntPtrT) : Void*
     {% if !flag?(:docs) %}
-    C.CoTaskMemAlloc(cb)
+    Win32cr::LibCBridge.call C.CoTaskMemAlloc(cb), "ole32.dll"
     {% end %}
   end
 
   def coTaskMemRealloc(pv : Void*, cb : LibC::UIntPtrT) : Void*
     {% if !flag?(:docs) %}
-    C.CoTaskMemRealloc(pv, cb)
+    Win32cr::LibCBridge.call C.CoTaskMemRealloc(pv, cb), "ole32.dll"
     {% end %}
   end
 
@@ -7475,51 +7475,53 @@ module Win32cr::System::Com
     {% end %}
   end
 
+  # Loaded from `api-ms-win-core-com-l1-1-3.dll` at runtime: there is no import library for it.
   def coRegisterDeviceCatalog(deviceInstanceId : Win32cr::Foundation::PWSTR, cookie : Win32cr::System::Com::CO_DEVICE_CATALOG_COOKIE*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.CoRegisterDeviceCatalog(deviceInstanceId, cookie)
+    Win32cr::LibCBridge.call C.CoRegisterDeviceCatalog(deviceInstanceId, cookie), "api-ms-win-core-com-l1-1-3.dll", link: false
     {% end %}
   end
 
+  # Loaded from `api-ms-win-core-com-l1-1-3.dll` at runtime: there is no import library for it.
   def coRevokeDeviceCatalog(cookie : Win32cr::System::Com::CO_DEVICE_CATALOG_COOKIE) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.CoRevokeDeviceCatalog(cookie)
+    Win32cr::LibCBridge.call C.CoRevokeDeviceCatalog(cookie), "api-ms-win-core-com-l1-1-3.dll", link: false
     {% end %}
   end
 
   def createUri(pwzURI : Win32cr::Foundation::PWSTR, dwFlags : Win32cr::System::Com::URI_CREATE_FLAGS, dwReserved : LibC::UIntPtrT, ppURI : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.CreateUri(pwzURI, dwFlags, dwReserved, ppURI)
+    Win32cr::LibCBridge.call C.CreateUri(pwzURI, dwFlags, dwReserved, ppURI), "urlmon.dll"
     {% end %}
   end
 
   def createUriWithFragment(pwzURI : Win32cr::Foundation::PWSTR, pwzFragment : Win32cr::Foundation::PWSTR, dwFlags : UInt32, dwReserved : LibC::UIntPtrT, ppURI : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.CreateUriWithFragment(pwzURI, pwzFragment, dwFlags, dwReserved, ppURI)
+    Win32cr::LibCBridge.call C.CreateUriWithFragment(pwzURI, pwzFragment, dwFlags, dwReserved, ppURI), "urlmon.dll"
     {% end %}
   end
 
   def createUriFromMultiByteString(pszANSIInputUri : Win32cr::Foundation::PSTR, dwEncodingFlags : UInt32, dwCodePage : UInt32, dwCreateFlags : UInt32, dwReserved : LibC::UIntPtrT, ppUri : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.CreateUriFromMultiByteString(pszANSIInputUri, dwEncodingFlags, dwCodePage, dwCreateFlags, dwReserved, ppUri)
+    Win32cr::LibCBridge.call C.CreateUriFromMultiByteString(pszANSIInputUri, dwEncodingFlags, dwCodePage, dwCreateFlags, dwReserved, ppUri), "urlmon.dll"
     {% end %}
   end
 
   def createIUriBuilder(pIUri : Void*, dwFlags : UInt32, dwReserved : LibC::UIntPtrT, ppIUriBuilder : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.CreateIUriBuilder(pIUri, dwFlags, dwReserved, ppIUriBuilder)
+    Win32cr::LibCBridge.call C.CreateIUriBuilder(pIUri, dwFlags, dwReserved, ppIUriBuilder), "urlmon.dll"
     {% end %}
   end
 
   def setErrorInfo(dwReserved : UInt32, perrinfo : Void*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.SetErrorInfo(dwReserved, perrinfo)
+    Win32cr::LibCBridge.call C.SetErrorInfo(dwReserved, perrinfo), "oleaut32.dll"
     {% end %}
   end
 
   def getErrorInfo(dwReserved : UInt32, pperrinfo : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.GetErrorInfo(dwReserved, pperrinfo)
+    Win32cr::LibCBridge.call C.GetErrorInfo(dwReserved, pperrinfo), "oleaut32.dll"
     {% end %}
   end
 
@@ -7835,11 +7837,9 @@ module Win32cr::System::Com
     # :nodoc:
     #fun CoTaskMemFree(pv : Void*) : Void
 
-    # :nodoc:
-    fun CoRegisterDeviceCatalog(deviceInstanceId : Win32cr::Foundation::PWSTR, cookie : Win32cr::System::Com::CO_DEVICE_CATALOG_COOKIE*) : Win32cr::Foundation::HRESULT
+    # CoRegisterDeviceCatalog is loaded from api-ms-win-core-com-l1-1-3.dll at runtime; there is no import library for it.
 
-    # :nodoc:
-    fun CoRevokeDeviceCatalog(cookie : Win32cr::System::Com::CO_DEVICE_CATALOG_COOKIE) : Win32cr::Foundation::HRESULT
+    # CoRevokeDeviceCatalog is loaded from api-ms-win-core-com-l1-1-3.dll at runtime; there is no import library for it.
 
     # :nodoc:
     fun CreateUri(pwzURI : Win32cr::Foundation::PWSTR, dwFlags : Win32cr::System::Com::URI_CREATE_FLAGS, dwReserved : LibC::UIntPtrT, ppURI : Void**) : Win32cr::Foundation::HRESULT

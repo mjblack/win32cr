@@ -3,6 +3,7 @@ require "./dxgi/common.cr"
 require "./gdi.cr"
 require "./../system/com.cr"
 require "./../security.cr"
+require "./../libc_bridge.cr"
 
 module Win32cr::Graphics::Dxgi
   extend self
@@ -5705,37 +5706,37 @@ module Win32cr::Graphics::Dxgi
 
   def createDXGIFactory(riid : LibC::GUID*, ppFactory : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.CreateDXGIFactory(riid, ppFactory)
+    Win32cr::LibCBridge.call C.CreateDXGIFactory(riid, ppFactory), "dxgi.dll"
     {% end %}
   end
 
   def createDXGIFactory1(riid : LibC::GUID*, ppFactory : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.CreateDXGIFactory1(riid, ppFactory)
+    Win32cr::LibCBridge.call C.CreateDXGIFactory1(riid, ppFactory), "dxgi.dll"
     {% end %}
   end
 
   def createDXGIFactory2(flags : Win32cr::Graphics::Dxgi::DXGI_CREATE_FACTORY_FLAGS, riid : LibC::GUID*, ppFactory : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.CreateDXGIFactory2(flags, riid, ppFactory)
+    Win32cr::LibCBridge.call C.CreateDXGIFactory2(flags, riid, ppFactory), "dxgi.dll"
     {% end %}
   end
 
   def dXGIGetDebugInterface1(flags : UInt32, riid : LibC::GUID*, pDebug : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.DXGIGetDebugInterface1(flags, riid, pDebug)
+    Win32cr::LibCBridge.call C.DXGIGetDebugInterface1(flags, riid, pDebug), "dxgi.dll"
     {% end %}
   end
 
   def dXGIDeclareAdapterRemovalSupport : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.DXGIDeclareAdapterRemovalSupport
+    Win32cr::LibCBridge.call C.DXGIDeclareAdapterRemovalSupport, "dxgi.dll"
     {% end %}
   end
 
   def dXGIDisableVBlankVirtualization : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.DXGIDisableVBlankVirtualization
+    Win32cr::LibCBridge.call C.DXGIDisableVBlankVirtualization, "dxgi.dll"
     {% end %}
   end
 

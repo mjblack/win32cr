@@ -3,6 +3,7 @@ require "./../system/com.cr"
 require "./../system/com/structured_storage.cr"
 require "./../ui/shell/properties_system.cr"
 require "./properties.cr"
+require "./../libc_bridge.cr"
 
 module Win32cr::Devices::PortableDevices
   extend self
@@ -3268,7 +3269,7 @@ module Win32cr::Devices::PortableDevices
 
   def dMProcessConfigXMLFiltered(pszXmlIn : Win32cr::Foundation::PWSTR, rgszAllowedCspNodes : Win32cr::Foundation::PWSTR*, dwNumAllowedCspNodes : UInt32, pbstrXmlOut : Win32cr::Foundation::BSTR*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.DMProcessConfigXMLFiltered(pszXmlIn, rgszAllowedCspNodes, dwNumAllowedCspNodes, pbstrXmlOut)
+    Win32cr::LibCBridge.call C.DMProcessConfigXMLFiltered(pszXmlIn, rgszAllowedCspNodes, dwNumAllowedCspNodes, pbstrXmlOut), "dmprocessxmlfiltered.dll"
     {% end %}
   end
 

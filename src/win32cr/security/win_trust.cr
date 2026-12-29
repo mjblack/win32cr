@@ -1,6 +1,7 @@
 require "./../foundation.cr"
 require "./cryptography.cr"
 require "./cryptography/sip.cr"
+require "./../libc_bridge.cr"
 
 module Win32cr::Security::WinTrust
   extend self
@@ -1004,109 +1005,109 @@ module Win32cr::Security::WinTrust
 
   def winVerifyTrust(hwnd : Win32cr::Foundation::HWND, pgActionID : LibC::GUID*, pWVTData : Void*) : Int32
     {% if !flag?(:docs) %}
-    C.WinVerifyTrust(hwnd, pgActionID, pWVTData)
+    Win32cr::LibCBridge.call C.WinVerifyTrust(hwnd, pgActionID, pWVTData), "wintrust.dll"
     {% end %}
   end
 
   def winVerifyTrustEx(hwnd : Win32cr::Foundation::HWND, pgActionID : LibC::GUID*, pWinTrustData : Win32cr::Security::WinTrust::WINTRUST_DATA*) : Int32
     {% if !flag?(:docs) %}
-    C.WinVerifyTrustEx(hwnd, pgActionID, pWinTrustData)
+    Win32cr::LibCBridge.call C.WinVerifyTrustEx(hwnd, pgActionID, pWinTrustData), "wintrust.dll"
     {% end %}
   end
 
   def wintrustGetRegPolicyFlags(pdwPolicyFlags : Win32cr::Security::WinTrust::WINTRUST_POLICY_FLAGS*) : Void
     {% if !flag?(:docs) %}
-    C.WintrustGetRegPolicyFlags(pdwPolicyFlags)
+    Win32cr::LibCBridge.call C.WintrustGetRegPolicyFlags(pdwPolicyFlags), "wintrust.dll"
     {% end %}
   end
 
   def wintrustSetRegPolicyFlags(dwPolicyFlags : Win32cr::Security::WinTrust::WINTRUST_POLICY_FLAGS) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.WintrustSetRegPolicyFlags(dwPolicyFlags)
+    Win32cr::LibCBridge.call C.WintrustSetRegPolicyFlags(dwPolicyFlags), "wintrust.dll"
     {% end %}
   end
 
   def wintrustAddActionID(pgActionID : LibC::GUID*, fdwFlags : UInt32, psProvInfo : Win32cr::Security::WinTrust::CRYPT_REGISTER_ACTIONID*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.WintrustAddActionID(pgActionID, fdwFlags, psProvInfo)
+    Win32cr::LibCBridge.call C.WintrustAddActionID(pgActionID, fdwFlags, psProvInfo), "wintrust.dll"
     {% end %}
   end
 
   def wintrustRemoveActionID(pgActionID : LibC::GUID*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.WintrustRemoveActionID(pgActionID)
+    Win32cr::LibCBridge.call C.WintrustRemoveActionID(pgActionID), "wintrust.dll"
     {% end %}
   end
 
   def wintrustLoadFunctionPointers(pgActionID : LibC::GUID*, pPfns : Win32cr::Security::WinTrust::CRYPT_PROVIDER_FUNCTIONS*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.WintrustLoadFunctionPointers(pgActionID, pPfns)
+    Win32cr::LibCBridge.call C.WintrustLoadFunctionPointers(pgActionID, pPfns), "wintrust.dll"
     {% end %}
   end
 
   def wintrustAddDefaultForUsage(pszUsageOID : Win32cr::Foundation::PSTR, psDefUsage : Win32cr::Security::WinTrust::CRYPT_PROVIDER_REGDEFUSAGE*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.WintrustAddDefaultForUsage(pszUsageOID, psDefUsage)
+    Win32cr::LibCBridge.call C.WintrustAddDefaultForUsage(pszUsageOID, psDefUsage), "wintrust.dll"
     {% end %}
   end
 
   def wintrustGetDefaultForUsage(dwAction : Win32cr::Security::WinTrust::WINTRUST_GET_DEFAULT_FOR_USAGE_ACTION, pszUsageOID : Win32cr::Foundation::PSTR, psUsage : Win32cr::Security::WinTrust::CRYPT_PROVIDER_DEFUSAGE*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.WintrustGetDefaultForUsage(dwAction, pszUsageOID, psUsage)
+    Win32cr::LibCBridge.call C.WintrustGetDefaultForUsage(dwAction, pszUsageOID, psUsage), "wintrust.dll"
     {% end %}
   end
 
   def wTHelperGetProvSignerFromChain(pProvData : Win32cr::Security::WinTrust::CRYPT_PROVIDER_DATA*, idxSigner : UInt32, fCounterSigner : Win32cr::Foundation::BOOL, idxCounterSigner : UInt32) : Win32cr::Security::WinTrust::CRYPT_PROVIDER_SGNR*
     {% if !flag?(:docs) %}
-    C.WTHelperGetProvSignerFromChain(pProvData, idxSigner, fCounterSigner, idxCounterSigner)
+    Win32cr::LibCBridge.call C.WTHelperGetProvSignerFromChain(pProvData, idxSigner, fCounterSigner, idxCounterSigner), "wintrust.dll"
     {% end %}
   end
 
   def wTHelperGetProvCertFromChain(pSgnr : Win32cr::Security::WinTrust::CRYPT_PROVIDER_SGNR*, idxCert : UInt32) : Win32cr::Security::WinTrust::CRYPT_PROVIDER_CERT*
     {% if !flag?(:docs) %}
-    C.WTHelperGetProvCertFromChain(pSgnr, idxCert)
+    Win32cr::LibCBridge.call C.WTHelperGetProvCertFromChain(pSgnr, idxCert), "wintrust.dll"
     {% end %}
   end
 
   def wTHelperProvDataFromStateData(hStateData : Win32cr::Foundation::HANDLE) : Win32cr::Security::WinTrust::CRYPT_PROVIDER_DATA*
     {% if !flag?(:docs) %}
-    C.WTHelperProvDataFromStateData(hStateData)
+    Win32cr::LibCBridge.call C.WTHelperProvDataFromStateData(hStateData), "wintrust.dll"
     {% end %}
   end
 
   def wTHelperGetProvPrivateDataFromChain(pProvData : Win32cr::Security::WinTrust::CRYPT_PROVIDER_DATA*, pgProviderID : LibC::GUID*) : Win32cr::Security::WinTrust::CRYPT_PROVIDER_PRIVDATA*
     {% if !flag?(:docs) %}
-    C.WTHelperGetProvPrivateDataFromChain(pProvData, pgProviderID)
+    Win32cr::LibCBridge.call C.WTHelperGetProvPrivateDataFromChain(pProvData, pgProviderID), "wintrust.dll"
     {% end %}
   end
 
   def wTHelperCertIsSelfSigned(dwEncoding : UInt32, pCert : Win32cr::Security::Cryptography::CERT_INFO*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.WTHelperCertIsSelfSigned(dwEncoding, pCert)
+    Win32cr::LibCBridge.call C.WTHelperCertIsSelfSigned(dwEncoding, pCert), "wintrust.dll"
     {% end %}
   end
 
   def wTHelperCertCheckValidSignature(pProvData : Win32cr::Security::WinTrust::CRYPT_PROVIDER_DATA*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WTHelperCertCheckValidSignature(pProvData)
+    Win32cr::LibCBridge.call C.WTHelperCertCheckValidSignature(pProvData), "wintrust.dll"
     {% end %}
   end
 
   def openPersonalTrustDBDialogEx(hwndParent : Win32cr::Foundation::HWND, dwFlags : UInt32, pvReserved : Void**) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.OpenPersonalTrustDBDialogEx(hwndParent, dwFlags, pvReserved)
+    Win32cr::LibCBridge.call C.OpenPersonalTrustDBDialogEx(hwndParent, dwFlags, pvReserved), "wintrust.dll"
     {% end %}
   end
 
   def openPersonalTrustDBDialog(hwndParent : Win32cr::Foundation::HWND) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.OpenPersonalTrustDBDialog(hwndParent)
+    Win32cr::LibCBridge.call C.OpenPersonalTrustDBDialog(hwndParent), "wintrust.dll"
     {% end %}
   end
 
   def wintrustSetDefaultIncludePEPageHashes(fIncludePEPageHashes : Win32cr::Foundation::BOOL) : Void
     {% if !flag?(:docs) %}
-    C.WintrustSetDefaultIncludePEPageHashes(fIncludePEPageHashes)
+    Win32cr::LibCBridge.call C.WintrustSetDefaultIncludePEPageHashes(fIncludePEPageHashes), "wintrust.dll"
     {% end %}
   end
 

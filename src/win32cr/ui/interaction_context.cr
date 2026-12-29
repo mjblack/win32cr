@@ -1,6 +1,7 @@
 require "./windows_and_messaging.cr"
 require "./../foundation.cr"
 require "./input/pointer.cr"
+require "./../libc_bridge.cr"
 
 module Win32cr::UI::InteractionContext
   extend self
@@ -241,181 +242,181 @@ module Win32cr::UI::InteractionContext
 
   def createInteractionContext(interactionContext : Win32cr::UI::InteractionContext::HINTERACTIONCONTEXT*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.CreateInteractionContext(interactionContext)
+    Win32cr::LibCBridge.call C.CreateInteractionContext(interactionContext), "ninput.dll"
     {% end %}
   end
 
   def destroyInteractionContext(interactionContext : Win32cr::UI::InteractionContext::HINTERACTIONCONTEXT) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.DestroyInteractionContext(interactionContext)
+    Win32cr::LibCBridge.call C.DestroyInteractionContext(interactionContext), "ninput.dll"
     {% end %}
   end
 
   def registerOutputCallbackInteractionContext(interactionContext : Win32cr::UI::InteractionContext::HINTERACTIONCONTEXT, outputCallback : Win32cr::UI::InteractionContext::INTERACTION_CONTEXT_OUTPUT_CALLBACK, clientData : Void*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.RegisterOutputCallbackInteractionContext(interactionContext, outputCallback, clientData)
+    Win32cr::LibCBridge.call C.RegisterOutputCallbackInteractionContext(interactionContext, outputCallback, clientData), "ninput.dll"
     {% end %}
   end
 
   def registerOutputCallbackInteractionContext2(interactionContext : Win32cr::UI::InteractionContext::HINTERACTIONCONTEXT, outputCallback : Win32cr::UI::InteractionContext::INTERACTION_CONTEXT_OUTPUT_CALLBACK2, clientData : Void*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.RegisterOutputCallbackInteractionContext2(interactionContext, outputCallback, clientData)
+    Win32cr::LibCBridge.call C.RegisterOutputCallbackInteractionContext2(interactionContext, outputCallback, clientData), "ninput.dll"
     {% end %}
   end
 
   def setInteractionConfigurationInteractionContext(interactionContext : Win32cr::UI::InteractionContext::HINTERACTIONCONTEXT, configurationCount : UInt32, configuration : Win32cr::UI::InteractionContext::INTERACTION_CONTEXT_CONFIGURATION*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.SetInteractionConfigurationInteractionContext(interactionContext, configurationCount, configuration)
+    Win32cr::LibCBridge.call C.SetInteractionConfigurationInteractionContext(interactionContext, configurationCount, configuration), "ninput.dll"
     {% end %}
   end
 
   def getInteractionConfigurationInteractionContext(interactionContext : Win32cr::UI::InteractionContext::HINTERACTIONCONTEXT, configurationCount : UInt32, configuration : Win32cr::UI::InteractionContext::INTERACTION_CONTEXT_CONFIGURATION*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.GetInteractionConfigurationInteractionContext(interactionContext, configurationCount, configuration)
+    Win32cr::LibCBridge.call C.GetInteractionConfigurationInteractionContext(interactionContext, configurationCount, configuration), "ninput.dll"
     {% end %}
   end
 
   def setPropertyInteractionContext(interactionContext : Win32cr::UI::InteractionContext::HINTERACTIONCONTEXT, contextProperty : Win32cr::UI::InteractionContext::INTERACTION_CONTEXT_PROPERTY, value : UInt32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.SetPropertyInteractionContext(interactionContext, contextProperty, value)
+    Win32cr::LibCBridge.call C.SetPropertyInteractionContext(interactionContext, contextProperty, value), "ninput.dll"
     {% end %}
   end
 
   def getPropertyInteractionContext(interactionContext : Win32cr::UI::InteractionContext::HINTERACTIONCONTEXT, contextProperty : Win32cr::UI::InteractionContext::INTERACTION_CONTEXT_PROPERTY, value : UInt32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.GetPropertyInteractionContext(interactionContext, contextProperty, value)
+    Win32cr::LibCBridge.call C.GetPropertyInteractionContext(interactionContext, contextProperty, value), "ninput.dll"
     {% end %}
   end
 
   def setInertiaParameterInteractionContext(interactionContext : Win32cr::UI::InteractionContext::HINTERACTIONCONTEXT, inertiaParameter : Win32cr::UI::InteractionContext::INERTIA_PARAMETER, value : Float32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.SetInertiaParameterInteractionContext(interactionContext, inertiaParameter, value)
+    Win32cr::LibCBridge.call C.SetInertiaParameterInteractionContext(interactionContext, inertiaParameter, value), "ninput.dll"
     {% end %}
   end
 
   def getInertiaParameterInteractionContext(interactionContext : Win32cr::UI::InteractionContext::HINTERACTIONCONTEXT, inertiaParameter : Win32cr::UI::InteractionContext::INERTIA_PARAMETER, value : Float32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.GetInertiaParameterInteractionContext(interactionContext, inertiaParameter, value)
+    Win32cr::LibCBridge.call C.GetInertiaParameterInteractionContext(interactionContext, inertiaParameter, value), "ninput.dll"
     {% end %}
   end
 
   def setCrossSlideParametersInteractionContext(interactionContext : Win32cr::UI::InteractionContext::HINTERACTIONCONTEXT, parameterCount : UInt32, crossSlideParameters : Win32cr::UI::InteractionContext::CROSS_SLIDE_PARAMETER*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.SetCrossSlideParametersInteractionContext(interactionContext, parameterCount, crossSlideParameters)
+    Win32cr::LibCBridge.call C.SetCrossSlideParametersInteractionContext(interactionContext, parameterCount, crossSlideParameters), "ninput.dll"
     {% end %}
   end
 
   def getCrossSlideParameterInteractionContext(interactionContext : Win32cr::UI::InteractionContext::HINTERACTIONCONTEXT, threshold : Win32cr::UI::InteractionContext::CROSS_SLIDE_THRESHOLD, distance : Float32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.GetCrossSlideParameterInteractionContext(interactionContext, threshold, distance)
+    Win32cr::LibCBridge.call C.GetCrossSlideParameterInteractionContext(interactionContext, threshold, distance), "ninput.dll"
     {% end %}
   end
 
   def setTapParameterInteractionContext(interactionContext : Win32cr::UI::InteractionContext::HINTERACTIONCONTEXT, parameter : Win32cr::UI::InteractionContext::TAP_PARAMETER, value : Float32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.SetTapParameterInteractionContext(interactionContext, parameter, value)
+    Win32cr::LibCBridge.call C.SetTapParameterInteractionContext(interactionContext, parameter, value), "ninput.dll"
     {% end %}
   end
 
   def getTapParameterInteractionContext(interactionContext : Win32cr::UI::InteractionContext::HINTERACTIONCONTEXT, parameter : Win32cr::UI::InteractionContext::TAP_PARAMETER, value : Float32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.GetTapParameterInteractionContext(interactionContext, parameter, value)
+    Win32cr::LibCBridge.call C.GetTapParameterInteractionContext(interactionContext, parameter, value), "ninput.dll"
     {% end %}
   end
 
   def setHoldParameterInteractionContext(interactionContext : Win32cr::UI::InteractionContext::HINTERACTIONCONTEXT, parameter : Win32cr::UI::InteractionContext::HOLD_PARAMETER, value : Float32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.SetHoldParameterInteractionContext(interactionContext, parameter, value)
+    Win32cr::LibCBridge.call C.SetHoldParameterInteractionContext(interactionContext, parameter, value), "ninput.dll"
     {% end %}
   end
 
   def getHoldParameterInteractionContext(interactionContext : Win32cr::UI::InteractionContext::HINTERACTIONCONTEXT, parameter : Win32cr::UI::InteractionContext::HOLD_PARAMETER, value : Float32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.GetHoldParameterInteractionContext(interactionContext, parameter, value)
+    Win32cr::LibCBridge.call C.GetHoldParameterInteractionContext(interactionContext, parameter, value), "ninput.dll"
     {% end %}
   end
 
   def setTranslationParameterInteractionContext(interactionContext : Win32cr::UI::InteractionContext::HINTERACTIONCONTEXT, parameter : Win32cr::UI::InteractionContext::TRANSLATION_PARAMETER, value : Float32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.SetTranslationParameterInteractionContext(interactionContext, parameter, value)
+    Win32cr::LibCBridge.call C.SetTranslationParameterInteractionContext(interactionContext, parameter, value), "ninput.dll"
     {% end %}
   end
 
   def getTranslationParameterInteractionContext(interactionContext : Win32cr::UI::InteractionContext::HINTERACTIONCONTEXT, parameter : Win32cr::UI::InteractionContext::TRANSLATION_PARAMETER, value : Float32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.GetTranslationParameterInteractionContext(interactionContext, parameter, value)
+    Win32cr::LibCBridge.call C.GetTranslationParameterInteractionContext(interactionContext, parameter, value), "ninput.dll"
     {% end %}
   end
 
   def setMouseWheelParameterInteractionContext(interactionContext : Win32cr::UI::InteractionContext::HINTERACTIONCONTEXT, parameter : Win32cr::UI::InteractionContext::MOUSE_WHEEL_PARAMETER, value : Float32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.SetMouseWheelParameterInteractionContext(interactionContext, parameter, value)
+    Win32cr::LibCBridge.call C.SetMouseWheelParameterInteractionContext(interactionContext, parameter, value), "ninput.dll"
     {% end %}
   end
 
   def getMouseWheelParameterInteractionContext(interactionContext : Win32cr::UI::InteractionContext::HINTERACTIONCONTEXT, parameter : Win32cr::UI::InteractionContext::MOUSE_WHEEL_PARAMETER, value : Float32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.GetMouseWheelParameterInteractionContext(interactionContext, parameter, value)
+    Win32cr::LibCBridge.call C.GetMouseWheelParameterInteractionContext(interactionContext, parameter, value), "ninput.dll"
     {% end %}
   end
 
   def resetInteractionContext(interactionContext : Win32cr::UI::InteractionContext::HINTERACTIONCONTEXT) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.ResetInteractionContext(interactionContext)
+    Win32cr::LibCBridge.call C.ResetInteractionContext(interactionContext), "ninput.dll"
     {% end %}
   end
 
   def getStateInteractionContext(interactionContext : Win32cr::UI::InteractionContext::HINTERACTIONCONTEXT, pointerInfo : Win32cr::UI::Input::Pointer::POINTER_INFO*, state : Win32cr::UI::InteractionContext::INTERACTION_STATE*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.GetStateInteractionContext(interactionContext, pointerInfo, state)
+    Win32cr::LibCBridge.call C.GetStateInteractionContext(interactionContext, pointerInfo, state), "ninput.dll"
     {% end %}
   end
 
   def addPointerInteractionContext(interactionContext : Win32cr::UI::InteractionContext::HINTERACTIONCONTEXT, pointerId : UInt32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.AddPointerInteractionContext(interactionContext, pointerId)
+    Win32cr::LibCBridge.call C.AddPointerInteractionContext(interactionContext, pointerId), "ninput.dll"
     {% end %}
   end
 
   def removePointerInteractionContext(interactionContext : Win32cr::UI::InteractionContext::HINTERACTIONCONTEXT, pointerId : UInt32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.RemovePointerInteractionContext(interactionContext, pointerId)
+    Win32cr::LibCBridge.call C.RemovePointerInteractionContext(interactionContext, pointerId), "ninput.dll"
     {% end %}
   end
 
   def processPointerFramesInteractionContext(interactionContext : Win32cr::UI::InteractionContext::HINTERACTIONCONTEXT, entriesCount : UInt32, pointerCount : UInt32, pointerInfo : Win32cr::UI::Input::Pointer::POINTER_INFO*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.ProcessPointerFramesInteractionContext(interactionContext, entriesCount, pointerCount, pointerInfo)
+    Win32cr::LibCBridge.call C.ProcessPointerFramesInteractionContext(interactionContext, entriesCount, pointerCount, pointerInfo), "ninput.dll"
     {% end %}
   end
 
   def bufferPointerPacketsInteractionContext(interactionContext : Win32cr::UI::InteractionContext::HINTERACTIONCONTEXT, entriesCount : UInt32, pointerInfo : Win32cr::UI::Input::Pointer::POINTER_INFO*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.BufferPointerPacketsInteractionContext(interactionContext, entriesCount, pointerInfo)
+    Win32cr::LibCBridge.call C.BufferPointerPacketsInteractionContext(interactionContext, entriesCount, pointerInfo), "ninput.dll"
     {% end %}
   end
 
   def processBufferedPacketsInteractionContext(interactionContext : Win32cr::UI::InteractionContext::HINTERACTIONCONTEXT) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.ProcessBufferedPacketsInteractionContext(interactionContext)
+    Win32cr::LibCBridge.call C.ProcessBufferedPacketsInteractionContext(interactionContext), "ninput.dll"
     {% end %}
   end
 
   def processInertiaInteractionContext(interactionContext : Win32cr::UI::InteractionContext::HINTERACTIONCONTEXT) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.ProcessInertiaInteractionContext(interactionContext)
+    Win32cr::LibCBridge.call C.ProcessInertiaInteractionContext(interactionContext), "ninput.dll"
     {% end %}
   end
 
   def stopInteractionContext(interactionContext : Win32cr::UI::InteractionContext::HINTERACTIONCONTEXT) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.StopInteractionContext(interactionContext)
+    Win32cr::LibCBridge.call C.StopInteractionContext(interactionContext), "ninput.dll"
     {% end %}
   end
 
   def setPivotInteractionContext(interactionContext : Win32cr::UI::InteractionContext::HINTERACTIONCONTEXT, x : Float32, y : Float32, radius : Float32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.SetPivotInteractionContext(interactionContext, x, y, radius)
+    Win32cr::LibCBridge.call C.SetPivotInteractionContext(interactionContext, x, y, radius), "ninput.dll"
     {% end %}
   end
 

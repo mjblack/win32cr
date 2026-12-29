@@ -30,5 +30,35 @@ jobs:
       - name: WinMD version
         run: bin\winmd.exe --version
 
+      - name: Type-check all bindings
+        shell: pwsh
+        run: ./scripts/check_bindings.ps1
+
+      - name: Run tests
+        run: crystal spec --error-trace
+
+  # Links the import libraries instead of loading functions at runtime. Uses the
+  # committed bindings, as programs do.
+  link:
+    runs-on: windows-latest
+    env:
+      # Added to every crystal command, also those that the specs run.
+      CRYSTAL_OPTS: -Dwin32cr_link
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install latest Crystal
+        uses: crystal-lang/install-crystal@v1
+        with:
+          crystal: latest
+
+      - name: Crystal version
+        run: crystal version
+
+      - name: Type-check all bindings
+        shell: pwsh
+        run: ./scripts/check_bindings.ps1
+
       - name: Run tests
         run: crystal spec --error-trace

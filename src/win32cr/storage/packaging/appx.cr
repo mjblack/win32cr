@@ -4027,445 +4027,471 @@ module Win32cr::Storage::Packaging::Appx
 
   def getCurrentPackageId(bufferLength : UInt32*, buffer : UInt8*) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.GetCurrentPackageId(bufferLength, buffer)
+    Win32cr::LibCBridge.call C.GetCurrentPackageId(bufferLength, buffer), "kernel32.dll"
     {% end %}
   end
 
   def getCurrentPackageFullName(packageFullNameLength : UInt32*, packageFullName : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.GetCurrentPackageFullName(packageFullNameLength, packageFullName)
+    Win32cr::LibCBridge.call C.GetCurrentPackageFullName(packageFullNameLength, packageFullName), "kernel32.dll"
     {% end %}
   end
 
   def getCurrentPackageFamilyName(packageFamilyNameLength : UInt32*, packageFamilyName : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.GetCurrentPackageFamilyName(packageFamilyNameLength, packageFamilyName)
+    Win32cr::LibCBridge.call C.GetCurrentPackageFamilyName(packageFamilyNameLength, packageFamilyName), "kernel32.dll"
     {% end %}
   end
 
   def getCurrentPackagePath(pathLength : UInt32*, path : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.GetCurrentPackagePath(pathLength, path)
+    Win32cr::LibCBridge.call C.GetCurrentPackagePath(pathLength, path), "kernel32.dll"
     {% end %}
   end
 
   def getPackageId(hProcess : Win32cr::Foundation::HANDLE, bufferLength : UInt32*, buffer : UInt8*) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.GetPackageId(hProcess, bufferLength, buffer)
+    Win32cr::LibCBridge.call C.GetPackageId(hProcess, bufferLength, buffer), "kernel32.dll"
     {% end %}
   end
 
   def getPackageFullName(hProcess : Win32cr::Foundation::HANDLE, packageFullNameLength : UInt32*, packageFullName : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.GetPackageFullName(hProcess, packageFullNameLength, packageFullName)
+    Win32cr::LibCBridge.call C.GetPackageFullName(hProcess, packageFullNameLength, packageFullName), "kernel32.dll"
     {% end %}
   end
 
+  # Loaded from `api-ms-win-appmodel-runtime-l1-1-1.dll` at runtime: there is no import library for it.
   def getPackageFullNameFromToken(token : Win32cr::Foundation::HANDLE, packageFullNameLength : UInt32*, packageFullName : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.GetPackageFullNameFromToken(token, packageFullNameLength, packageFullName)
+    Win32cr::LibCBridge.call C.GetPackageFullNameFromToken(token, packageFullNameLength, packageFullName), "api-ms-win-appmodel-runtime-l1-1-1.dll", link: false
     {% end %}
   end
 
   def getPackageFamilyName(hProcess : Win32cr::Foundation::HANDLE, packageFamilyNameLength : UInt32*, packageFamilyName : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.GetPackageFamilyName(hProcess, packageFamilyNameLength, packageFamilyName)
+    Win32cr::LibCBridge.call C.GetPackageFamilyName(hProcess, packageFamilyNameLength, packageFamilyName), "kernel32.dll"
     {% end %}
   end
 
+  # Loaded from `api-ms-win-appmodel-runtime-l1-1-1.dll` at runtime: there is no import library for it.
   def getPackageFamilyNameFromToken(token : Win32cr::Foundation::HANDLE, packageFamilyNameLength : UInt32*, packageFamilyName : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.GetPackageFamilyNameFromToken(token, packageFamilyNameLength, packageFamilyName)
+    Win32cr::LibCBridge.call C.GetPackageFamilyNameFromToken(token, packageFamilyNameLength, packageFamilyName), "api-ms-win-appmodel-runtime-l1-1-1.dll", link: false
     {% end %}
   end
 
   def getPackagePath(packageId : Win32cr::Storage::Packaging::Appx::PACKAGE_ID*, reserved : UInt32, pathLength : UInt32*, path : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.GetPackagePath(packageId, reserved, pathLength, path)
+    Win32cr::LibCBridge.call C.GetPackagePath(packageId, reserved, pathLength, path), "kernel32.dll"
     {% end %}
   end
 
   def getPackagePathByFullName(packageFullName : Win32cr::Foundation::PWSTR, pathLength : UInt32*, path : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.GetPackagePathByFullName(packageFullName, pathLength, path)
+    Win32cr::LibCBridge.call C.GetPackagePathByFullName(packageFullName, pathLength, path), "kernel32.dll"
     {% end %}
   end
 
   def getStagedPackagePathByFullName(packageFullName : Win32cr::Foundation::PWSTR, pathLength : UInt32*, path : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.GetStagedPackagePathByFullName(packageFullName, pathLength, path)
+    Win32cr::LibCBridge.call C.GetStagedPackagePathByFullName(packageFullName, pathLength, path), "kernel32.dll"
     {% end %}
   end
 
+  # Loaded from `api-ms-win-appmodel-runtime-l1-1-3.dll` at runtime: there is no import library for it.
   def getPackagePathByFullName2(packageFullName : Win32cr::Foundation::PWSTR, packagePathType : Win32cr::Storage::Packaging::Appx::PackagePathType, pathLength : UInt32*, path : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.GetPackagePathByFullName2(packageFullName, packagePathType, pathLength, path)
+    Win32cr::LibCBridge.call C.GetPackagePathByFullName2(packageFullName, packagePathType, pathLength, path), "api-ms-win-appmodel-runtime-l1-1-3.dll", link: false
     {% end %}
   end
 
+  # Loaded from `api-ms-win-appmodel-runtime-l1-1-3.dll` at runtime: there is no import library for it.
   def getStagedPackagePathByFullName2(packageFullName : Win32cr::Foundation::PWSTR, packagePathType : Win32cr::Storage::Packaging::Appx::PackagePathType, pathLength : UInt32*, path : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.GetStagedPackagePathByFullName2(packageFullName, packagePathType, pathLength, path)
+    Win32cr::LibCBridge.call C.GetStagedPackagePathByFullName2(packageFullName, packagePathType, pathLength, path), "api-ms-win-appmodel-runtime-l1-1-3.dll", link: false
     {% end %}
   end
 
+  # Loaded from `api-ms-win-appmodel-runtime-l1-1-3.dll` at runtime: there is no import library for it.
   def getCurrentPackageInfo2(flags : UInt32, packagePathType : Win32cr::Storage::Packaging::Appx::PackagePathType, bufferLength : UInt32*, buffer : UInt8*, count : UInt32*) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.GetCurrentPackageInfo2(flags, packagePathType, bufferLength, buffer, count)
+    Win32cr::LibCBridge.call C.GetCurrentPackageInfo2(flags, packagePathType, bufferLength, buffer, count), "api-ms-win-appmodel-runtime-l1-1-3.dll", link: false
     {% end %}
   end
 
+  # Loaded from `api-ms-win-appmodel-runtime-l1-1-3.dll` at runtime: there is no import library for it.
   def getCurrentPackagePath2(packagePathType : Win32cr::Storage::Packaging::Appx::PackagePathType, pathLength : UInt32*, path : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.GetCurrentPackagePath2(packagePathType, pathLength, path)
+    Win32cr::LibCBridge.call C.GetCurrentPackagePath2(packagePathType, pathLength, path), "api-ms-win-appmodel-runtime-l1-1-3.dll", link: false
     {% end %}
   end
 
   def getCurrentApplicationUserModelId(applicationUserModelIdLength : UInt32*, applicationUserModelId : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.GetCurrentApplicationUserModelId(applicationUserModelIdLength, applicationUserModelId)
+    Win32cr::LibCBridge.call C.GetCurrentApplicationUserModelId(applicationUserModelIdLength, applicationUserModelId), "kernel32.dll"
     {% end %}
   end
 
   def getApplicationUserModelId(hProcess : Win32cr::Foundation::HANDLE, applicationUserModelIdLength : UInt32*, applicationUserModelId : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.GetApplicationUserModelId(hProcess, applicationUserModelIdLength, applicationUserModelId)
+    Win32cr::LibCBridge.call C.GetApplicationUserModelId(hProcess, applicationUserModelIdLength, applicationUserModelId), "kernel32.dll"
     {% end %}
   end
 
+  # Loaded from `api-ms-win-appmodel-runtime-l1-1-1.dll` at runtime: there is no import library for it.
   def getApplicationUserModelIdFromToken(token : Win32cr::Foundation::HANDLE, applicationUserModelIdLength : UInt32*, applicationUserModelId : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.GetApplicationUserModelIdFromToken(token, applicationUserModelIdLength, applicationUserModelId)
+    Win32cr::LibCBridge.call C.GetApplicationUserModelIdFromToken(token, applicationUserModelIdLength, applicationUserModelId), "api-ms-win-appmodel-runtime-l1-1-1.dll", link: false
     {% end %}
   end
 
+  # Loaded from `api-ms-win-appmodel-runtime-l1-1-1.dll` at runtime: there is no import library for it.
   def verifyPackageFullName(packageFullName : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.VerifyPackageFullName(packageFullName)
+    Win32cr::LibCBridge.call C.VerifyPackageFullName(packageFullName), "api-ms-win-appmodel-runtime-l1-1-1.dll", link: false
     {% end %}
   end
 
+  # Loaded from `api-ms-win-appmodel-runtime-l1-1-1.dll` at runtime: there is no import library for it.
   def verifyPackageFamilyName(packageFamilyName : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.VerifyPackageFamilyName(packageFamilyName)
+    Win32cr::LibCBridge.call C.VerifyPackageFamilyName(packageFamilyName), "api-ms-win-appmodel-runtime-l1-1-1.dll", link: false
     {% end %}
   end
 
+  # Loaded from `api-ms-win-appmodel-runtime-l1-1-1.dll` at runtime: there is no import library for it.
   def verifyPackageId(packageId : Win32cr::Storage::Packaging::Appx::PACKAGE_ID*) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.VerifyPackageId(packageId)
+    Win32cr::LibCBridge.call C.VerifyPackageId(packageId), "api-ms-win-appmodel-runtime-l1-1-1.dll", link: false
     {% end %}
   end
 
+  # Loaded from `api-ms-win-appmodel-runtime-l1-1-1.dll` at runtime: there is no import library for it.
   def verifyApplicationUserModelId(applicationUserModelId : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.VerifyApplicationUserModelId(applicationUserModelId)
+    Win32cr::LibCBridge.call C.VerifyApplicationUserModelId(applicationUserModelId), "api-ms-win-appmodel-runtime-l1-1-1.dll", link: false
     {% end %}
   end
 
+  # Loaded from `api-ms-win-appmodel-runtime-l1-1-1.dll` at runtime: there is no import library for it.
   def verifyPackageRelativeApplicationId(packageRelativeApplicationId : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.VerifyPackageRelativeApplicationId(packageRelativeApplicationId)
+    Win32cr::LibCBridge.call C.VerifyPackageRelativeApplicationId(packageRelativeApplicationId), "api-ms-win-appmodel-runtime-l1-1-1.dll", link: false
     {% end %}
   end
 
   def packageIdFromFullName(packageFullName : Win32cr::Foundation::PWSTR, flags : UInt32, bufferLength : UInt32*, buffer : UInt8*) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.PackageIdFromFullName(packageFullName, flags, bufferLength, buffer)
+    Win32cr::LibCBridge.call C.PackageIdFromFullName(packageFullName, flags, bufferLength, buffer), "kernel32.dll"
     {% end %}
   end
 
   def packageFullNameFromId(packageId : Win32cr::Storage::Packaging::Appx::PACKAGE_ID*, packageFullNameLength : UInt32*, packageFullName : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.PackageFullNameFromId(packageId, packageFullNameLength, packageFullName)
+    Win32cr::LibCBridge.call C.PackageFullNameFromId(packageId, packageFullNameLength, packageFullName), "kernel32.dll"
     {% end %}
   end
 
   def packageFamilyNameFromId(packageId : Win32cr::Storage::Packaging::Appx::PACKAGE_ID*, packageFamilyNameLength : UInt32*, packageFamilyName : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.PackageFamilyNameFromId(packageId, packageFamilyNameLength, packageFamilyName)
+    Win32cr::LibCBridge.call C.PackageFamilyNameFromId(packageId, packageFamilyNameLength, packageFamilyName), "kernel32.dll"
     {% end %}
   end
 
   def packageFamilyNameFromFullName(packageFullName : Win32cr::Foundation::PWSTR, packageFamilyNameLength : UInt32*, packageFamilyName : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.PackageFamilyNameFromFullName(packageFullName, packageFamilyNameLength, packageFamilyName)
+    Win32cr::LibCBridge.call C.PackageFamilyNameFromFullName(packageFullName, packageFamilyNameLength, packageFamilyName), "kernel32.dll"
     {% end %}
   end
 
   def packageNameAndPublisherIdFromFamilyName(packageFamilyName : Win32cr::Foundation::PWSTR, packageNameLength : UInt32*, packageName : Win32cr::Foundation::PWSTR, packagePublisherIdLength : UInt32*, packagePublisherId : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.PackageNameAndPublisherIdFromFamilyName(packageFamilyName, packageNameLength, packageName, packagePublisherIdLength, packagePublisherId)
+    Win32cr::LibCBridge.call C.PackageNameAndPublisherIdFromFamilyName(packageFamilyName, packageNameLength, packageName, packagePublisherIdLength, packagePublisherId), "kernel32.dll"
     {% end %}
   end
 
   def formatApplicationUserModelId(packageFamilyName : Win32cr::Foundation::PWSTR, packageRelativeApplicationId : Win32cr::Foundation::PWSTR, applicationUserModelIdLength : UInt32*, applicationUserModelId : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.FormatApplicationUserModelId(packageFamilyName, packageRelativeApplicationId, applicationUserModelIdLength, applicationUserModelId)
+    Win32cr::LibCBridge.call C.FormatApplicationUserModelId(packageFamilyName, packageRelativeApplicationId, applicationUserModelIdLength, applicationUserModelId), "kernel32.dll"
     {% end %}
   end
 
   def parseApplicationUserModelId(applicationUserModelId : Win32cr::Foundation::PWSTR, packageFamilyNameLength : UInt32*, packageFamilyName : Win32cr::Foundation::PWSTR, packageRelativeApplicationIdLength : UInt32*, packageRelativeApplicationId : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.ParseApplicationUserModelId(applicationUserModelId, packageFamilyNameLength, packageFamilyName, packageRelativeApplicationIdLength, packageRelativeApplicationId)
+    Win32cr::LibCBridge.call C.ParseApplicationUserModelId(applicationUserModelId, packageFamilyNameLength, packageFamilyName, packageRelativeApplicationIdLength, packageRelativeApplicationId), "kernel32.dll"
     {% end %}
   end
 
   def getPackagesByPackageFamily(packageFamilyName : Win32cr::Foundation::PWSTR, count : UInt32*, packageFullNames : Win32cr::Foundation::PWSTR*, bufferLength : UInt32*, buffer : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.GetPackagesByPackageFamily(packageFamilyName, count, packageFullNames, bufferLength, buffer)
+    Win32cr::LibCBridge.call C.GetPackagesByPackageFamily(packageFamilyName, count, packageFullNames, bufferLength, buffer), "kernel32.dll"
     {% end %}
   end
 
   def findPackagesByPackageFamily(packageFamilyName : Win32cr::Foundation::PWSTR, packageFilters : UInt32, count : UInt32*, packageFullNames : Win32cr::Foundation::PWSTR*, bufferLength : UInt32*, buffer : Win32cr::Foundation::PWSTR, packageProperties : UInt32*) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.FindPackagesByPackageFamily(packageFamilyName, packageFilters, count, packageFullNames, bufferLength, buffer, packageProperties)
+    Win32cr::LibCBridge.call C.FindPackagesByPackageFamily(packageFamilyName, packageFilters, count, packageFullNames, bufferLength, buffer, packageProperties), "kernel32.dll"
     {% end %}
   end
 
+  # Loaded from `api-ms-win-appmodel-runtime-l1-1-1.dll` at runtime: there is no import library for it.
   def getStagedPackageOrigin(packageFullName : Win32cr::Foundation::PWSTR, origin : Win32cr::Storage::Packaging::Appx::PackageOrigin*) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.GetStagedPackageOrigin(packageFullName, origin)
+    Win32cr::LibCBridge.call C.GetStagedPackageOrigin(packageFullName, origin), "api-ms-win-appmodel-runtime-l1-1-1.dll", link: false
     {% end %}
   end
 
+  # Loaded from `api-ms-win-appmodel-runtime-l1-1-7.dll` at runtime: there is no import library for it.
   def getStagedPackageOrigin2(packageFullName : Win32cr::Foundation::PWSTR, origin : Win32cr::Storage::Packaging::Appx::PackageOrigin2*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.GetStagedPackageOrigin2(packageFullName, origin)
+    Win32cr::LibCBridge.call C.GetStagedPackageOrigin2(packageFullName, origin), "api-ms-win-appmodel-runtime-l1-1-7.dll", link: false
     {% end %}
   end
 
+  # Loaded from `api-ms-win-appmodel-runtime-l1-1-7.dll` at runtime: there is no import library for it.
   def isPackageFeatureSupported(feature : Win32cr::Storage::Packaging::Appx::AppModelPackageFeature) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.IsPackageFeatureSupported(feature)
+    Win32cr::LibCBridge.call C.IsPackageFeatureSupported(feature), "api-ms-win-appmodel-runtime-l1-1-7.dll", link: false
     {% end %}
   end
 
   def getCurrentPackageInfo(flags : UInt32, bufferLength : UInt32*, buffer : UInt8*, count : UInt32*) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.GetCurrentPackageInfo(flags, bufferLength, buffer, count)
+    Win32cr::LibCBridge.call C.GetCurrentPackageInfo(flags, bufferLength, buffer, count), "kernel32.dll"
     {% end %}
   end
 
   def openPackageInfoByFullName(packageFullName : Win32cr::Foundation::PWSTR, reserved : UInt32, packageInfoReference : Win32cr::Storage::Packaging::Appx::PACKAGE_INFO_REFERENCE_**) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.OpenPackageInfoByFullName(packageFullName, reserved, packageInfoReference)
+    Win32cr::LibCBridge.call C.OpenPackageInfoByFullName(packageFullName, reserved, packageInfoReference), "kernel32.dll"
     {% end %}
   end
 
+  # Loaded from `api-ms-win-appmodel-runtime-l1-1-1.dll` at runtime: there is no import library for it.
   def openPackageInfoByFullNameForUser(userSid : Win32cr::Security::PSID, packageFullName : Win32cr::Foundation::PWSTR, reserved : UInt32, packageInfoReference : Win32cr::Storage::Packaging::Appx::PACKAGE_INFO_REFERENCE_**) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.OpenPackageInfoByFullNameForUser(userSid, packageFullName, reserved, packageInfoReference)
+    Win32cr::LibCBridge.call C.OpenPackageInfoByFullNameForUser(userSid, packageFullName, reserved, packageInfoReference), "api-ms-win-appmodel-runtime-l1-1-1.dll", link: false
     {% end %}
   end
 
   def closePackageInfo(packageInfoReference : Win32cr::Storage::Packaging::Appx::PACKAGE_INFO_REFERENCE_*) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.ClosePackageInfo(packageInfoReference)
+    Win32cr::LibCBridge.call C.ClosePackageInfo(packageInfoReference), "kernel32.dll"
     {% end %}
   end
 
   def getPackageInfo(packageInfoReference : Win32cr::Storage::Packaging::Appx::PACKAGE_INFO_REFERENCE_*, flags : UInt32, bufferLength : UInt32*, buffer : UInt8*, count : UInt32*) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.GetPackageInfo(packageInfoReference, flags, bufferLength, buffer, count)
+    Win32cr::LibCBridge.call C.GetPackageInfo(packageInfoReference, flags, bufferLength, buffer, count), "kernel32.dll"
     {% end %}
   end
 
   def getPackageApplicationIds(packageInfoReference : Win32cr::Storage::Packaging::Appx::PACKAGE_INFO_REFERENCE_*, bufferLength : UInt32*, buffer : UInt8*, count : UInt32*) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.GetPackageApplicationIds(packageInfoReference, bufferLength, buffer, count)
+    Win32cr::LibCBridge.call C.GetPackageApplicationIds(packageInfoReference, bufferLength, buffer, count), "kernel32.dll"
     {% end %}
   end
 
+  # Loaded from `api-ms-win-appmodel-runtime-l1-1-3.dll` at runtime: there is no import library for it.
   def getPackageInfo2(packageInfoReference : Win32cr::Storage::Packaging::Appx::PACKAGE_INFO_REFERENCE_*, flags : UInt32, packagePathType : Win32cr::Storage::Packaging::Appx::PackagePathType, bufferLength : UInt32*, buffer : UInt8*, count : UInt32*) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.GetPackageInfo2(packageInfoReference, flags, packagePathType, bufferLength, buffer, count)
+    Win32cr::LibCBridge.call C.GetPackageInfo2(packageInfoReference, flags, packagePathType, bufferLength, buffer, count), "api-ms-win-appmodel-runtime-l1-1-3.dll", link: false
     {% end %}
   end
 
+  # Loaded from `api-ms-win-appmodel-runtime-l1-1-4.dll` at runtime: there is no import library for it.
   def checkIsMSIXPackage(packageFullName : Win32cr::Foundation::PWSTR, isMSIXPackage : Win32cr::Foundation::BOOL*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.CheckIsMSIXPackage(packageFullName, isMSIXPackage)
+    Win32cr::LibCBridge.call C.CheckIsMSIXPackage(packageFullName, isMSIXPackage), "api-ms-win-appmodel-runtime-l1-1-4.dll", link: false
     {% end %}
   end
 
   # Loaded from `kernelbase.dll` at runtime: there is no import library for it.
   def tryCreatePackageDependency(user : Win32cr::Security::PSID, packageFamilyName : Win32cr::Foundation::PWSTR, minVersion : Win32cr::Storage::Packaging::Appx::PACKAGE_VERSION, packageDependencyProcessorArchitectures : Win32cr::Storage::Packaging::Appx::PackageDependencyProcessorArchitectures, lifetimeKind : Win32cr::Storage::Packaging::Appx::PackageDependencyLifetimeKind, lifetimeArtifact : Win32cr::Foundation::PWSTR, options : Win32cr::Storage::Packaging::Appx::CreatePackageDependencyOptions, packageDependencyId : Win32cr::Foundation::PWSTR*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    Win32cr::LibCBridge.proc("kernelbase.dll", "TryCreatePackageDependency", Proc(Win32cr::Security::PSID, Win32cr::Foundation::PWSTR, Win32cr::Storage::Packaging::Appx::PACKAGE_VERSION, Win32cr::Storage::Packaging::Appx::PackageDependencyProcessorArchitectures, Win32cr::Storage::Packaging::Appx::PackageDependencyLifetimeKind, Win32cr::Foundation::PWSTR, Win32cr::Storage::Packaging::Appx::CreatePackageDependencyOptions, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)).call(user, packageFamilyName, minVersion, packageDependencyProcessorArchitectures, lifetimeKind, lifetimeArtifact, options, packageDependencyId)
+    Win32cr::LibCBridge.call C.TryCreatePackageDependency(user, packageFamilyName, minVersion, packageDependencyProcessorArchitectures, lifetimeKind, lifetimeArtifact, options, packageDependencyId), "kernelbase.dll", link: false
     {% end %}
   end
 
+  # Loaded from `api-ms-win-appmodel-runtime-l1-1-7.dll` at runtime: there is no import library for it.
   def tryCreatePackageDependency2(user : Win32cr::Security::PSID, packageFamilyName : Win32cr::Foundation::PWSTR, minVersion : Win32cr::Storage::Packaging::Appx::PACKAGE_VERSION, packageDependencyProcessorArchitectures : Win32cr::Storage::Packaging::Appx::PackageDependencyProcessorArchitectures, lifetimeKind : Win32cr::Storage::Packaging::Appx::PackageDependencyLifetimeKind, lifetimeArtifact : Win32cr::Foundation::PWSTR, options : Win32cr::Storage::Packaging::Appx::CreatePackageDependencyOptions, lifetimeExpiration : Win32cr::Foundation::FILETIME*, packageDependencyId : Win32cr::Foundation::PWSTR*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.TryCreatePackageDependency2(user, packageFamilyName, minVersion, packageDependencyProcessorArchitectures, lifetimeKind, lifetimeArtifact, options, lifetimeExpiration, packageDependencyId)
+    Win32cr::LibCBridge.call C.TryCreatePackageDependency2(user, packageFamilyName, minVersion, packageDependencyProcessorArchitectures, lifetimeKind, lifetimeArtifact, options, lifetimeExpiration, packageDependencyId), "api-ms-win-appmodel-runtime-l1-1-7.dll", link: false
     {% end %}
   end
 
   # Loaded from `kernelbase.dll` at runtime: there is no import library for it.
   def deletePackageDependency(packageDependencyId : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    Win32cr::LibCBridge.proc("kernelbase.dll", "DeletePackageDependency", Proc(Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)).call(packageDependencyId)
+    Win32cr::LibCBridge.call C.DeletePackageDependency(packageDependencyId), "kernelbase.dll", link: false
     {% end %}
   end
 
   # Loaded from `kernelbase.dll` at runtime: there is no import library for it.
   def addPackageDependency(packageDependencyId : Win32cr::Foundation::PWSTR, rank : Int32, options : Win32cr::Storage::Packaging::Appx::AddPackageDependencyOptions, packageDependencyContext : Win32cr::Storage::Packaging::Appx::PACKAGEDEPENDENCY_CONTEXT*, packageFullName : Win32cr::Foundation::PWSTR*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    Win32cr::LibCBridge.proc("kernelbase.dll", "AddPackageDependency", Proc(Win32cr::Foundation::PWSTR, Int32, Win32cr::Storage::Packaging::Appx::AddPackageDependencyOptions, Win32cr::Storage::Packaging::Appx::PACKAGEDEPENDENCY_CONTEXT*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)).call(packageDependencyId, rank, options, packageDependencyContext, packageFullName)
+    Win32cr::LibCBridge.call C.AddPackageDependency(packageDependencyId, rank, options, packageDependencyContext, packageFullName), "kernelbase.dll", link: false
     {% end %}
   end
 
+  # Loaded from `api-ms-win-appmodel-runtime-l1-1-7.dll` at runtime: there is no import library for it.
   def addPackageDependency2(packageDependencyId : Win32cr::Foundation::PWSTR, rank : Int32, options : Win32cr::Storage::Packaging::Appx::AddPackageDependencyOptions2, packageDependencyContext : Win32cr::Storage::Packaging::Appx::PACKAGEDEPENDENCY_CONTEXT*, packageFullName : Win32cr::Foundation::PWSTR*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.AddPackageDependency2(packageDependencyId, rank, options, packageDependencyContext, packageFullName)
+    Win32cr::LibCBridge.call C.AddPackageDependency2(packageDependencyId, rank, options, packageDependencyContext, packageFullName), "api-ms-win-appmodel-runtime-l1-1-7.dll", link: false
     {% end %}
   end
 
   # Loaded from `kernelbase.dll` at runtime: there is no import library for it.
   def removePackageDependency(packageDependencyContext : Win32cr::Storage::Packaging::Appx::PACKAGEDEPENDENCY_CONTEXT) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    Win32cr::LibCBridge.proc("kernelbase.dll", "RemovePackageDependency", Proc(Win32cr::Storage::Packaging::Appx::PACKAGEDEPENDENCY_CONTEXT, Win32cr::Foundation::HRESULT)).call(packageDependencyContext)
+    Win32cr::LibCBridge.call C.RemovePackageDependency(packageDependencyContext), "kernelbase.dll", link: false
     {% end %}
   end
 
   # Loaded from `kernelbase.dll` at runtime: there is no import library for it.
   def getResolvedPackageFullNameForPackageDependency(packageDependencyId : Win32cr::Foundation::PWSTR, packageFullName : Win32cr::Foundation::PWSTR*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    Win32cr::LibCBridge.proc("kernelbase.dll", "GetResolvedPackageFullNameForPackageDependency", Proc(Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)).call(packageDependencyId, packageFullName)
+    Win32cr::LibCBridge.call C.GetResolvedPackageFullNameForPackageDependency(packageDependencyId, packageFullName), "kernelbase.dll", link: false
     {% end %}
   end
 
+  # Loaded from `api-ms-win-appmodel-runtime-l1-1-7.dll` at runtime: there is no import library for it.
   def getResolvedPackageFullNameForPackageDependency2(packageDependencyId : Win32cr::Foundation::PWSTR, packageFullName : Win32cr::Foundation::PWSTR*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.GetResolvedPackageFullNameForPackageDependency2(packageDependencyId, packageFullName)
+    Win32cr::LibCBridge.call C.GetResolvedPackageFullNameForPackageDependency2(packageDependencyId, packageFullName), "api-ms-win-appmodel-runtime-l1-1-7.dll", link: false
     {% end %}
   end
 
   # Loaded from `kernelbase.dll` at runtime: there is no import library for it.
   def getIdForPackageDependencyContext(packageDependencyContext : Win32cr::Storage::Packaging::Appx::PACKAGEDEPENDENCY_CONTEXT, packageDependencyId : Win32cr::Foundation::PWSTR*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    Win32cr::LibCBridge.proc("kernelbase.dll", "GetIdForPackageDependencyContext", Proc(Win32cr::Storage::Packaging::Appx::PACKAGEDEPENDENCY_CONTEXT, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)).call(packageDependencyContext, packageDependencyId)
+    Win32cr::LibCBridge.call C.GetIdForPackageDependencyContext(packageDependencyContext, packageDependencyId), "kernelbase.dll", link: false
     {% end %}
   end
 
+  # Loaded from `api-ms-win-appmodel-runtime-l1-1-6.dll` at runtime: there is no import library for it.
   def getPackageGraphRevisionId : UInt32
     {% if !flag?(:docs) %}
-    C.GetPackageGraphRevisionId
+    Win32cr::LibCBridge.call C.GetPackageGraphRevisionId, "api-ms-win-appmodel-runtime-l1-1-6.dll", link: false
     {% end %}
   end
 
+  # Loaded from `api-ms-win-appmodel-runtime-l1-1-7.dll` at runtime: there is no import library for it.
   def findPackageDependency(findPackageDependencyCriteria : Win32cr::Storage::Packaging::Appx::FindPackageDependencyCriteria*, packageDependencyIdsCount : UInt32*, packageDependencyIds : Win32cr::Foundation::PWSTR**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.FindPackageDependency(findPackageDependencyCriteria, packageDependencyIdsCount, packageDependencyIds)
+    Win32cr::LibCBridge.call C.FindPackageDependency(findPackageDependencyCriteria, packageDependencyIdsCount, packageDependencyIds), "api-ms-win-appmodel-runtime-l1-1-7.dll", link: false
     {% end %}
   end
 
+  # Loaded from `api-ms-win-appmodel-runtime-l1-1-7.dll` at runtime: there is no import library for it.
   def getPackageDependencyInformation(packageDependencyId : Win32cr::Foundation::PWSTR, user : Win32cr::Security::PSID*, packageFamilyName : Win32cr::Foundation::PWSTR*, minVersion : Win32cr::Storage::Packaging::Appx::PACKAGE_VERSION*, packageDependencyProcessorArchitectures : Win32cr::Storage::Packaging::Appx::PackageDependencyProcessorArchitectures*, lifetimeKind : Win32cr::Storage::Packaging::Appx::PackageDependencyLifetimeKind*, lifetimeArtifact : Win32cr::Foundation::PWSTR*, options : Win32cr::Storage::Packaging::Appx::CreatePackageDependencyOptions*, lifetimeExpiration : Win32cr::Foundation::FILETIME*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.GetPackageDependencyInformation(packageDependencyId, user, packageFamilyName, minVersion, packageDependencyProcessorArchitectures, lifetimeKind, lifetimeArtifact, options, lifetimeExpiration)
+    Win32cr::LibCBridge.call C.GetPackageDependencyInformation(packageDependencyId, user, packageFamilyName, minVersion, packageDependencyProcessorArchitectures, lifetimeKind, lifetimeArtifact, options, lifetimeExpiration), "api-ms-win-appmodel-runtime-l1-1-7.dll", link: false
     {% end %}
   end
 
+  # Loaded from `api-ms-win-appmodel-runtime-l1-1-7.dll` at runtime: there is no import library for it.
   def getProcessesUsingPackageDependency(packageDependencyId : Win32cr::Foundation::PWSTR, user : Win32cr::Security::PSID, scopeIsSystem : Win32cr::Foundation::BOOL, processIdsCount : UInt32*, processIds : UInt32**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.GetProcessesUsingPackageDependency(packageDependencyId, user, scopeIsSystem, processIdsCount, processIds)
+    Win32cr::LibCBridge.call C.GetProcessesUsingPackageDependency(packageDependencyId, user, scopeIsSystem, processIdsCount, processIds), "api-ms-win-appmodel-runtime-l1-1-7.dll", link: false
     {% end %}
   end
 
   def appPolicyGetLifecycleManagement(processToken : Win32cr::Foundation::HANDLE, policy : Win32cr::Storage::Packaging::Appx::AppPolicyLifecycleManagement*) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.AppPolicyGetLifecycleManagement(processToken, policy)
+    Win32cr::LibCBridge.call C.AppPolicyGetLifecycleManagement(processToken, policy), "kernel32.dll"
     {% end %}
   end
 
   def appPolicyGetWindowingModel(processToken : Win32cr::Foundation::HANDLE, policy : Win32cr::Storage::Packaging::Appx::AppPolicyWindowingModel*) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.AppPolicyGetWindowingModel(processToken, policy)
+    Win32cr::LibCBridge.call C.AppPolicyGetWindowingModel(processToken, policy), "kernel32.dll"
     {% end %}
   end
 
   def appPolicyGetMediaFoundationCodecLoading(processToken : Win32cr::Foundation::HANDLE, policy : Win32cr::Storage::Packaging::Appx::AppPolicyMediaFoundationCodecLoading*) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.AppPolicyGetMediaFoundationCodecLoading(processToken, policy)
+    Win32cr::LibCBridge.call C.AppPolicyGetMediaFoundationCodecLoading(processToken, policy), "kernel32.dll"
     {% end %}
   end
 
   def appPolicyGetClrCompat(processToken : Win32cr::Foundation::HANDLE, policy : Win32cr::Storage::Packaging::Appx::AppPolicyClrCompat*) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.AppPolicyGetClrCompat(processToken, policy)
+    Win32cr::LibCBridge.call C.AppPolicyGetClrCompat(processToken, policy), "kernel32.dll"
     {% end %}
   end
 
   def appPolicyGetThreadInitializationType(processToken : Win32cr::Foundation::HANDLE, policy : Win32cr::Storage::Packaging::Appx::AppPolicyThreadInitializationType*) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.AppPolicyGetThreadInitializationType(processToken, policy)
+    Win32cr::LibCBridge.call C.AppPolicyGetThreadInitializationType(processToken, policy), "kernel32.dll"
     {% end %}
   end
 
   def appPolicyGetShowDeveloperDiagnostic(processToken : Win32cr::Foundation::HANDLE, policy : Win32cr::Storage::Packaging::Appx::AppPolicyShowDeveloperDiagnostic*) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.AppPolicyGetShowDeveloperDiagnostic(processToken, policy)
+    Win32cr::LibCBridge.call C.AppPolicyGetShowDeveloperDiagnostic(processToken, policy), "kernel32.dll"
     {% end %}
   end
 
   def appPolicyGetProcessTerminationMethod(processToken : Win32cr::Foundation::HANDLE, policy : Win32cr::Storage::Packaging::Appx::AppPolicyProcessTerminationMethod*) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.AppPolicyGetProcessTerminationMethod(processToken, policy)
+    Win32cr::LibCBridge.call C.AppPolicyGetProcessTerminationMethod(processToken, policy), "kernel32.dll"
     {% end %}
   end
 
   def appPolicyGetCreateFileAccess(processToken : Win32cr::Foundation::HANDLE, policy : Win32cr::Storage::Packaging::Appx::AppPolicyCreateFileAccess*) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.AppPolicyGetCreateFileAccess(processToken, policy)
+    Win32cr::LibCBridge.call C.AppPolicyGetCreateFileAccess(processToken, policy), "kernel32.dll"
     {% end %}
   end
 
   def createPackageVirtualizationContext(packageFamilyName : Win32cr::Foundation::PWSTR, context : Win32cr::Storage::Packaging::Appx::PACKAGE_VIRTUALIZATION_CONTEXT_HANDLE*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.CreatePackageVirtualizationContext(packageFamilyName, context)
+    Win32cr::LibCBridge.call C.CreatePackageVirtualizationContext(packageFamilyName, context), "kernel32.dll"
     {% end %}
   end
 
   def activatePackageVirtualizationContext(context : Win32cr::Storage::Packaging::Appx::PACKAGE_VIRTUALIZATION_CONTEXT_HANDLE, cookie : LibC::UIntPtrT*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.ActivatePackageVirtualizationContext(context, cookie)
+    Win32cr::LibCBridge.call C.ActivatePackageVirtualizationContext(context, cookie), "kernel32.dll"
     {% end %}
   end
 
   def releasePackageVirtualizationContext(context : Win32cr::Storage::Packaging::Appx::PACKAGE_VIRTUALIZATION_CONTEXT_HANDLE) : Void
     {% if !flag?(:docs) %}
-    C.ReleasePackageVirtualizationContext(context)
+    Win32cr::LibCBridge.call C.ReleasePackageVirtualizationContext(context), "kernel32.dll"
     {% end %}
   end
 
   def deactivatePackageVirtualizationContext(cookie : LibC::UIntPtrT) : Void
     {% if !flag?(:docs) %}
-    C.DeactivatePackageVirtualizationContext(cookie)
+    Win32cr::LibCBridge.call C.DeactivatePackageVirtualizationContext(cookie), "kernel32.dll"
     {% end %}
   end
 
   def duplicatePackageVirtualizationContext(sourceContext : Win32cr::Storage::Packaging::Appx::PACKAGE_VIRTUALIZATION_CONTEXT_HANDLE, destContext : Win32cr::Storage::Packaging::Appx::PACKAGE_VIRTUALIZATION_CONTEXT_HANDLE*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.DuplicatePackageVirtualizationContext(sourceContext, destContext)
+    Win32cr::LibCBridge.call C.DuplicatePackageVirtualizationContext(sourceContext, destContext), "kernel32.dll"
     {% end %}
   end
 
   def getCurrentPackageVirtualizationContext : Win32cr::Storage::Packaging::Appx::PACKAGE_VIRTUALIZATION_CONTEXT_HANDLE
     {% if !flag?(:docs) %}
-    C.GetCurrentPackageVirtualizationContext
+    Win32cr::LibCBridge.call C.GetCurrentPackageVirtualizationContext, "kernel32.dll"
     {% end %}
   end
 
   def getProcessesInVirtualizationContext(packageFamilyName : Win32cr::Foundation::PWSTR, count : UInt32*, processes : Win32cr::Foundation::HANDLE**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.GetProcessesInVirtualizationContext(packageFamilyName, count, processes)
+    Win32cr::LibCBridge.call C.GetProcessesInVirtualizationContext(packageFamilyName, count, processes), "kernel32.dll"
     {% end %}
   end
 
+  # Loaded from `kernelbase.dll` at runtime: there is no import library for it.
   def getCurrentPackageInfo3(flags : UInt32, packageInfoType : Win32cr::Storage::Packaging::Appx::PackageInfo3Type, bufferLength : UInt32*, buffer : Void*, count : UInt32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.GetCurrentPackageInfo3(flags, packageInfoType, bufferLength, buffer, count)
+    Win32cr::LibCBridge.call C.GetCurrentPackageInfo3(flags, packageInfoType, bufferLength, buffer, count), "kernelbase.dll", link: false
     {% end %}
   end
 
@@ -4490,14 +4516,12 @@ module Win32cr::Storage::Packaging::Appx
     # :nodoc:
     fun GetPackageFullName(hProcess : Win32cr::Foundation::HANDLE, packageFullNameLength : UInt32*, packageFullName : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::WIN32_ERROR
 
-    # :nodoc:
-    fun GetPackageFullNameFromToken(token : Win32cr::Foundation::HANDLE, packageFullNameLength : UInt32*, packageFullName : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::WIN32_ERROR
+    # GetPackageFullNameFromToken is loaded from api-ms-win-appmodel-runtime-l1-1-1.dll at runtime; there is no import library for it.
 
     # :nodoc:
     fun GetPackageFamilyName(hProcess : Win32cr::Foundation::HANDLE, packageFamilyNameLength : UInt32*, packageFamilyName : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::WIN32_ERROR
 
-    # :nodoc:
-    fun GetPackageFamilyNameFromToken(token : Win32cr::Foundation::HANDLE, packageFamilyNameLength : UInt32*, packageFamilyName : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::WIN32_ERROR
+    # GetPackageFamilyNameFromToken is loaded from api-ms-win-appmodel-runtime-l1-1-1.dll at runtime; there is no import library for it.
 
     # :nodoc:
     fun GetPackagePath(packageId : Win32cr::Storage::Packaging::Appx::PACKAGE_ID*, reserved : UInt32, pathLength : UInt32*, path : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::WIN32_ERROR
@@ -4508,17 +4532,13 @@ module Win32cr::Storage::Packaging::Appx
     # :nodoc:
     fun GetStagedPackagePathByFullName(packageFullName : Win32cr::Foundation::PWSTR, pathLength : UInt32*, path : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::WIN32_ERROR
 
-    # :nodoc:
-    fun GetPackagePathByFullName2(packageFullName : Win32cr::Foundation::PWSTR, packagePathType : Win32cr::Storage::Packaging::Appx::PackagePathType, pathLength : UInt32*, path : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::WIN32_ERROR
+    # GetPackagePathByFullName2 is loaded from api-ms-win-appmodel-runtime-l1-1-3.dll at runtime; there is no import library for it.
 
-    # :nodoc:
-    fun GetStagedPackagePathByFullName2(packageFullName : Win32cr::Foundation::PWSTR, packagePathType : Win32cr::Storage::Packaging::Appx::PackagePathType, pathLength : UInt32*, path : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::WIN32_ERROR
+    # GetStagedPackagePathByFullName2 is loaded from api-ms-win-appmodel-runtime-l1-1-3.dll at runtime; there is no import library for it.
 
-    # :nodoc:
-    fun GetCurrentPackageInfo2(flags : UInt32, packagePathType : Win32cr::Storage::Packaging::Appx::PackagePathType, bufferLength : UInt32*, buffer : UInt8*, count : UInt32*) : Win32cr::Foundation::WIN32_ERROR
+    # GetCurrentPackageInfo2 is loaded from api-ms-win-appmodel-runtime-l1-1-3.dll at runtime; there is no import library for it.
 
-    # :nodoc:
-    fun GetCurrentPackagePath2(packagePathType : Win32cr::Storage::Packaging::Appx::PackagePathType, pathLength : UInt32*, path : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::WIN32_ERROR
+    # GetCurrentPackagePath2 is loaded from api-ms-win-appmodel-runtime-l1-1-3.dll at runtime; there is no import library for it.
 
     # :nodoc:
     fun GetCurrentApplicationUserModelId(applicationUserModelIdLength : UInt32*, applicationUserModelId : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::WIN32_ERROR
@@ -4526,23 +4546,17 @@ module Win32cr::Storage::Packaging::Appx
     # :nodoc:
     fun GetApplicationUserModelId(hProcess : Win32cr::Foundation::HANDLE, applicationUserModelIdLength : UInt32*, applicationUserModelId : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::WIN32_ERROR
 
-    # :nodoc:
-    fun GetApplicationUserModelIdFromToken(token : Win32cr::Foundation::HANDLE, applicationUserModelIdLength : UInt32*, applicationUserModelId : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::WIN32_ERROR
+    # GetApplicationUserModelIdFromToken is loaded from api-ms-win-appmodel-runtime-l1-1-1.dll at runtime; there is no import library for it.
 
-    # :nodoc:
-    fun VerifyPackageFullName(packageFullName : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::WIN32_ERROR
+    # VerifyPackageFullName is loaded from api-ms-win-appmodel-runtime-l1-1-1.dll at runtime; there is no import library for it.
 
-    # :nodoc:
-    fun VerifyPackageFamilyName(packageFamilyName : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::WIN32_ERROR
+    # VerifyPackageFamilyName is loaded from api-ms-win-appmodel-runtime-l1-1-1.dll at runtime; there is no import library for it.
 
-    # :nodoc:
-    fun VerifyPackageId(packageId : Win32cr::Storage::Packaging::Appx::PACKAGE_ID*) : Win32cr::Foundation::WIN32_ERROR
+    # VerifyPackageId is loaded from api-ms-win-appmodel-runtime-l1-1-1.dll at runtime; there is no import library for it.
 
-    # :nodoc:
-    fun VerifyApplicationUserModelId(applicationUserModelId : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::WIN32_ERROR
+    # VerifyApplicationUserModelId is loaded from api-ms-win-appmodel-runtime-l1-1-1.dll at runtime; there is no import library for it.
 
-    # :nodoc:
-    fun VerifyPackageRelativeApplicationId(packageRelativeApplicationId : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::WIN32_ERROR
+    # VerifyPackageRelativeApplicationId is loaded from api-ms-win-appmodel-runtime-l1-1-1.dll at runtime; there is no import library for it.
 
     # :nodoc:
     fun PackageIdFromFullName(packageFullName : Win32cr::Foundation::PWSTR, flags : UInt32, bufferLength : UInt32*, buffer : UInt8*) : Win32cr::Foundation::WIN32_ERROR
@@ -4571,14 +4585,11 @@ module Win32cr::Storage::Packaging::Appx
     # :nodoc:
     fun FindPackagesByPackageFamily(packageFamilyName : Win32cr::Foundation::PWSTR, packageFilters : UInt32, count : UInt32*, packageFullNames : Win32cr::Foundation::PWSTR*, bufferLength : UInt32*, buffer : Win32cr::Foundation::PWSTR, packageProperties : UInt32*) : Win32cr::Foundation::WIN32_ERROR
 
-    # :nodoc:
-    fun GetStagedPackageOrigin(packageFullName : Win32cr::Foundation::PWSTR, origin : Win32cr::Storage::Packaging::Appx::PackageOrigin*) : Win32cr::Foundation::WIN32_ERROR
+    # GetStagedPackageOrigin is loaded from api-ms-win-appmodel-runtime-l1-1-1.dll at runtime; there is no import library for it.
 
-    # :nodoc:
-    fun GetStagedPackageOrigin2(packageFullName : Win32cr::Foundation::PWSTR, origin : Win32cr::Storage::Packaging::Appx::PackageOrigin2*) : Win32cr::Foundation::HRESULT
+    # GetStagedPackageOrigin2 is loaded from api-ms-win-appmodel-runtime-l1-1-7.dll at runtime; there is no import library for it.
 
-    # :nodoc:
-    fun IsPackageFeatureSupported(feature : Win32cr::Storage::Packaging::Appx::AppModelPackageFeature) : Win32cr::Foundation::BOOL
+    # IsPackageFeatureSupported is loaded from api-ms-win-appmodel-runtime-l1-1-7.dll at runtime; there is no import library for it.
 
     # :nodoc:
     fun GetCurrentPackageInfo(flags : UInt32, bufferLength : UInt32*, buffer : UInt8*, count : UInt32*) : Win32cr::Foundation::WIN32_ERROR
@@ -4586,8 +4597,7 @@ module Win32cr::Storage::Packaging::Appx
     # :nodoc:
     fun OpenPackageInfoByFullName(packageFullName : Win32cr::Foundation::PWSTR, reserved : UInt32, packageInfoReference : Win32cr::Storage::Packaging::Appx::PACKAGE_INFO_REFERENCE_**) : Win32cr::Foundation::WIN32_ERROR
 
-    # :nodoc:
-    fun OpenPackageInfoByFullNameForUser(userSid : Win32cr::Security::PSID, packageFullName : Win32cr::Foundation::PWSTR, reserved : UInt32, packageInfoReference : Win32cr::Storage::Packaging::Appx::PACKAGE_INFO_REFERENCE_**) : Win32cr::Foundation::WIN32_ERROR
+    # OpenPackageInfoByFullNameForUser is loaded from api-ms-win-appmodel-runtime-l1-1-1.dll at runtime; there is no import library for it.
 
     # :nodoc:
     fun ClosePackageInfo(packageInfoReference : Win32cr::Storage::Packaging::Appx::PACKAGE_INFO_REFERENCE_*) : Win32cr::Foundation::WIN32_ERROR
@@ -4598,44 +4608,35 @@ module Win32cr::Storage::Packaging::Appx
     # :nodoc:
     fun GetPackageApplicationIds(packageInfoReference : Win32cr::Storage::Packaging::Appx::PACKAGE_INFO_REFERENCE_*, bufferLength : UInt32*, buffer : UInt8*, count : UInt32*) : Win32cr::Foundation::WIN32_ERROR
 
-    # :nodoc:
-    fun GetPackageInfo2(packageInfoReference : Win32cr::Storage::Packaging::Appx::PACKAGE_INFO_REFERENCE_*, flags : UInt32, packagePathType : Win32cr::Storage::Packaging::Appx::PackagePathType, bufferLength : UInt32*, buffer : UInt8*, count : UInt32*) : Win32cr::Foundation::WIN32_ERROR
+    # GetPackageInfo2 is loaded from api-ms-win-appmodel-runtime-l1-1-3.dll at runtime; there is no import library for it.
 
-    # :nodoc:
-    fun CheckIsMSIXPackage(packageFullName : Win32cr::Foundation::PWSTR, isMSIXPackage : Win32cr::Foundation::BOOL*) : Win32cr::Foundation::HRESULT
+    # CheckIsMSIXPackage is loaded from api-ms-win-appmodel-runtime-l1-1-4.dll at runtime; there is no import library for it.
 
-    # TryCreatePackageDependency is loaded from kernelbase.dll at runtime; there is no import library.
+    # TryCreatePackageDependency is loaded from kernelbase.dll at runtime; there is no import library for it.
 
-    # :nodoc:
-    fun TryCreatePackageDependency2(user : Win32cr::Security::PSID, packageFamilyName : Win32cr::Foundation::PWSTR, minVersion : Win32cr::Storage::Packaging::Appx::PACKAGE_VERSION, packageDependencyProcessorArchitectures : Win32cr::Storage::Packaging::Appx::PackageDependencyProcessorArchitectures, lifetimeKind : Win32cr::Storage::Packaging::Appx::PackageDependencyLifetimeKind, lifetimeArtifact : Win32cr::Foundation::PWSTR, options : Win32cr::Storage::Packaging::Appx::CreatePackageDependencyOptions, lifetimeExpiration : Win32cr::Foundation::FILETIME*, packageDependencyId : Win32cr::Foundation::PWSTR*) : Win32cr::Foundation::HRESULT
+    # TryCreatePackageDependency2 is loaded from api-ms-win-appmodel-runtime-l1-1-7.dll at runtime; there is no import library for it.
 
-    # DeletePackageDependency is loaded from kernelbase.dll at runtime; there is no import library.
+    # DeletePackageDependency is loaded from kernelbase.dll at runtime; there is no import library for it.
 
-    # AddPackageDependency is loaded from kernelbase.dll at runtime; there is no import library.
+    # AddPackageDependency is loaded from kernelbase.dll at runtime; there is no import library for it.
 
-    # :nodoc:
-    fun AddPackageDependency2(packageDependencyId : Win32cr::Foundation::PWSTR, rank : Int32, options : Win32cr::Storage::Packaging::Appx::AddPackageDependencyOptions2, packageDependencyContext : Win32cr::Storage::Packaging::Appx::PACKAGEDEPENDENCY_CONTEXT*, packageFullName : Win32cr::Foundation::PWSTR*) : Win32cr::Foundation::HRESULT
+    # AddPackageDependency2 is loaded from api-ms-win-appmodel-runtime-l1-1-7.dll at runtime; there is no import library for it.
 
-    # RemovePackageDependency is loaded from kernelbase.dll at runtime; there is no import library.
+    # RemovePackageDependency is loaded from kernelbase.dll at runtime; there is no import library for it.
 
-    # GetResolvedPackageFullNameForPackageDependency is loaded from kernelbase.dll at runtime; there is no import library.
+    # GetResolvedPackageFullNameForPackageDependency is loaded from kernelbase.dll at runtime; there is no import library for it.
 
-    # :nodoc:
-    fun GetResolvedPackageFullNameForPackageDependency2(packageDependencyId : Win32cr::Foundation::PWSTR, packageFullName : Win32cr::Foundation::PWSTR*) : Win32cr::Foundation::HRESULT
+    # GetResolvedPackageFullNameForPackageDependency2 is loaded from api-ms-win-appmodel-runtime-l1-1-7.dll at runtime; there is no import library for it.
 
-    # GetIdForPackageDependencyContext is loaded from kernelbase.dll at runtime; there is no import library.
+    # GetIdForPackageDependencyContext is loaded from kernelbase.dll at runtime; there is no import library for it.
 
-    # :nodoc:
-    fun GetPackageGraphRevisionId : UInt32
+    # GetPackageGraphRevisionId is loaded from api-ms-win-appmodel-runtime-l1-1-6.dll at runtime; there is no import library for it.
 
-    # :nodoc:
-    fun FindPackageDependency(findPackageDependencyCriteria : Win32cr::Storage::Packaging::Appx::FindPackageDependencyCriteria*, packageDependencyIdsCount : UInt32*, packageDependencyIds : Win32cr::Foundation::PWSTR**) : Win32cr::Foundation::HRESULT
+    # FindPackageDependency is loaded from api-ms-win-appmodel-runtime-l1-1-7.dll at runtime; there is no import library for it.
 
-    # :nodoc:
-    fun GetPackageDependencyInformation(packageDependencyId : Win32cr::Foundation::PWSTR, user : Win32cr::Security::PSID*, packageFamilyName : Win32cr::Foundation::PWSTR*, minVersion : Win32cr::Storage::Packaging::Appx::PACKAGE_VERSION*, packageDependencyProcessorArchitectures : Win32cr::Storage::Packaging::Appx::PackageDependencyProcessorArchitectures*, lifetimeKind : Win32cr::Storage::Packaging::Appx::PackageDependencyLifetimeKind*, lifetimeArtifact : Win32cr::Foundation::PWSTR*, options : Win32cr::Storage::Packaging::Appx::CreatePackageDependencyOptions*, lifetimeExpiration : Win32cr::Foundation::FILETIME*) : Win32cr::Foundation::HRESULT
+    # GetPackageDependencyInformation is loaded from api-ms-win-appmodel-runtime-l1-1-7.dll at runtime; there is no import library for it.
 
-    # :nodoc:
-    fun GetProcessesUsingPackageDependency(packageDependencyId : Win32cr::Foundation::PWSTR, user : Win32cr::Security::PSID, scopeIsSystem : Win32cr::Foundation::BOOL, processIdsCount : UInt32*, processIds : UInt32**) : Win32cr::Foundation::HRESULT
+    # GetProcessesUsingPackageDependency is loaded from api-ms-win-appmodel-runtime-l1-1-7.dll at runtime; there is no import library for it.
 
     # :nodoc:
     fun AppPolicyGetLifecycleManagement(processToken : Win32cr::Foundation::HANDLE, policy : Win32cr::Storage::Packaging::Appx::AppPolicyLifecycleManagement*) : Win32cr::Foundation::WIN32_ERROR
@@ -4682,8 +4683,7 @@ module Win32cr::Storage::Packaging::Appx
     # :nodoc:
     fun GetProcessesInVirtualizationContext(packageFamilyName : Win32cr::Foundation::PWSTR, count : UInt32*, processes : Win32cr::Foundation::HANDLE**) : Win32cr::Foundation::HRESULT
 
-    # :nodoc:
-    fun GetCurrentPackageInfo3(flags : UInt32, packageInfoType : Win32cr::Storage::Packaging::Appx::PackageInfo3Type, bufferLength : UInt32*, buffer : Void*, count : UInt32*) : Win32cr::Foundation::HRESULT
+    # GetCurrentPackageInfo3 is loaded from kernelbase.dll at runtime; there is no import library for it.
 
   end
   {% end %}

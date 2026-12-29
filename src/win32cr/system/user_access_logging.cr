@@ -1,5 +1,6 @@
 require "./../networking/win_sock.cr"
 require "./../foundation.cr"
+require "./../libc_bridge.cr"
 
 module Win32cr::System::UserAccessLogging
   extend self
@@ -18,25 +19,25 @@ module Win32cr::System::UserAccessLogging
 
   def ualStart(data : Win32cr::System::UserAccessLogging::UAL_DATA_BLOB*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.UalStart(data)
+    Win32cr::LibCBridge.call C.UalStart(data), "ualapi.dll"
     {% end %}
   end
 
   def ualStop(data : Win32cr::System::UserAccessLogging::UAL_DATA_BLOB*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.UalStop(data)
+    Win32cr::LibCBridge.call C.UalStop(data), "ualapi.dll"
     {% end %}
   end
 
   def ualInstrument(data : Win32cr::System::UserAccessLogging::UAL_DATA_BLOB*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.UalInstrument(data)
+    Win32cr::LibCBridge.call C.UalInstrument(data), "ualapi.dll"
     {% end %}
   end
 
   def ualRegisterProduct(wszProductName : Win32cr::Foundation::PWSTR, wszRoleName : Win32cr::Foundation::PWSTR, wszGuid : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.UalRegisterProduct(wszProductName, wszRoleName, wszGuid)
+    Win32cr::LibCBridge.call C.UalRegisterProduct(wszProductName, wszRoleName, wszGuid), "ualapi.dll"
     {% end %}
   end
 

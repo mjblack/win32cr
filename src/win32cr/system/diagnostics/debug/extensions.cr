@@ -5,6 +5,7 @@ require "./../../memory.cr"
 require "./../../variant.cr"
 require "./../../kernel.cr"
 require "./../../../data/xml/ms_xml.cr"
+require "./../../../libc_bridge.cr"
 
 module Win32cr::System::Diagnostics::Debug::Extensions
   extend self
@@ -23457,31 +23458,31 @@ module Win32cr::System::Diagnostics::Debug::Extensions
 
   def debugConnect(remote_options : Win32cr::Foundation::PSTR, interface_id : LibC::GUID*, interface : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.DebugConnect(remote_options, interface_id, interface)
+    Win32cr::LibCBridge.call C.DebugConnect(remote_options, interface_id, interface), "dbgeng.dll"
     {% end %}
   end
 
   def debugConnectWide(remote_options : Win32cr::Foundation::PWSTR, interface_id : LibC::GUID*, interface : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.DebugConnectWide(remote_options, interface_id, interface)
+    Win32cr::LibCBridge.call C.DebugConnectWide(remote_options, interface_id, interface), "dbgeng.dll"
     {% end %}
   end
 
   def debugCreate(interface_id : LibC::GUID*, interface : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.DebugCreate(interface_id, interface)
+    Win32cr::LibCBridge.call C.DebugCreate(interface_id, interface), "dbgeng.dll"
     {% end %}
   end
 
   def debugCreateEx(interface_id : LibC::GUID*, dbg_eng_options : UInt32, interface : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.DebugCreateEx(interface_id, dbg_eng_options, interface)
+    Win32cr::LibCBridge.call C.DebugCreateEx(interface_id, dbg_eng_options, interface), "dbgeng.dll"
     {% end %}
   end
 
   def createDataModelManager(debugHost : Void*, manager : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.CreateDataModelManager(debugHost, manager)
+    Win32cr::LibCBridge.call C.CreateDataModelManager(debugHost, manager), "dbgmodel.dll"
     {% end %}
   end
 

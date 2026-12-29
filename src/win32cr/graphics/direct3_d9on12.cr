@@ -1,6 +1,7 @@
 require "./../foundation.cr"
 require "./../system/com.cr"
 require "./direct3_d9.cr"
+require "./../libc_bridge.cr"
 
 module Win32cr::Graphics::Direct3D9on12
   extend self
@@ -63,13 +64,13 @@ module Win32cr::Graphics::Direct3D9on12
 
   def direct3DCreate9On12Ex(sdk_version : UInt32, pOverrideList : Win32cr::Graphics::Direct3D9on12::D3D9ON12_ARGS*, num_override_entries : UInt32, ppOutputInterface : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.Direct3DCreate9On12Ex(sdk_version, pOverrideList, num_override_entries, ppOutputInterface)
+    Win32cr::LibCBridge.call C.Direct3DCreate9On12Ex(sdk_version, pOverrideList, num_override_entries, ppOutputInterface), "d3d9.dll"
     {% end %}
   end
 
   def direct3DCreate9On12(sdk_version : UInt32, pOverrideList : Win32cr::Graphics::Direct3D9on12::D3D9ON12_ARGS*, num_override_entries : UInt32) : Void*
     {% if !flag?(:docs) %}
-    C.Direct3DCreate9On12(sdk_version, pOverrideList, num_override_entries)
+    Win32cr::LibCBridge.call C.Direct3DCreate9On12(sdk_version, pOverrideList, num_override_entries), "d3d9.dll"
     {% end %}
   end
 

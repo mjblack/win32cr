@@ -44,6 +44,9 @@ $kinds = [ordered]@{
 # the enclosing struct from the hunk, so renames inside a struct show up even
 # though the struct's own name line does not change.
 $declaration = '^([+-])\s+(fun|struct|enum|alias|record)\s+([A-Za-z_][A-Za-z0-9_]*)'
+# Functions without an import library have no fun, only the method that loads
+# them; until win32cr 1.9.0 that used LibCBridge.proc.
+$loaded      = '^([+-]).*LibCBridge\.(?:call C\.(\w+)\b.*, link: false$|proc\("[^"]+", "(\w+)")'
 $constant    = '^([+-])\s{2}([A-Z][A-Za-z0-9_]*)\s*=\s'
 $enumMember  = '^([+-])\s{4}([A-Z][A-Za-z0-9_]*)\s*=\s'
 $field       = '^([+-])\s{4,}property\s+([A-Za-z_][A-Za-z0-9_]*)'
@@ -59,6 +62,9 @@ git diff -U0 @range -- src | ForEach-Object {
     $set = if ($Matches[1] -eq '+') { 'Plus' } else { 'Minus' }
     [void]$kinds[$Matches[2]][$set].Add($Matches[3])
     if ($Matches[2] -eq 'struct') { $currentStruct = $Matches[3] }
+  } elseif ($_ -match $loaded) {
+    $set = if ($Matches[1] -eq '+') { 'Plus' } else { 'Minus' }
+    [void]$kinds['fun'][$set].Add($Matches[2] + $Matches[3])
   } elseif ($_ -match $constant) {
     $set = if ($Matches[1] -eq '+') { 'Plus' } else { 'Minus' }
     [void]$kinds['constant'][$set].Add($Matches[2])

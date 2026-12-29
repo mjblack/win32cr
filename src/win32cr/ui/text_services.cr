@@ -4,6 +4,7 @@ require "./../system/com.cr"
 require "./windows_and_messaging.cr"
 require "./../graphics/gdi.cr"
 require "./input/keyboard_and_mouse.cr"
+require "./../libc_bridge.cr"
 
 module Win32cr::UI::TextServices
   extend self
@@ -8184,19 +8185,19 @@ module Win32cr::UI::TextServices
 
   def doMsCtfMonitor(dwFlags : UInt32, hEventForServiceStop : Win32cr::Foundation::HANDLE) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.DoMsCtfMonitor(dwFlags, hEventForServiceStop)
+    Win32cr::LibCBridge.call C.DoMsCtfMonitor(dwFlags, hEventForServiceStop), "msctfmonitor.dll"
     {% end %}
   end
 
   def initLocalMsCtfMonitor(dwFlags : UInt32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.InitLocalMsCtfMonitor(dwFlags)
+    Win32cr::LibCBridge.call C.InitLocalMsCtfMonitor(dwFlags), "msctfmonitor.dll"
     {% end %}
   end
 
   def uninitLocalMsCtfMonitor : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.UninitLocalMsCtfMonitor
+    Win32cr::LibCBridge.call C.UninitLocalMsCtfMonitor, "msctfmonitor.dll"
     {% end %}
   end
 

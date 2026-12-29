@@ -5630,949 +5630,949 @@ module Win32cr::Media::Audio
 
   def coRegisterMessageFilter(lpMessageFilter : Void*, lplpMessageFilter : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.CoRegisterMessageFilter(lpMessageFilter, lplpMessageFilter)
+    Win32cr::LibCBridge.call C.CoRegisterMessageFilter(lpMessageFilter, lplpMessageFilter), "ole32.dll"
     {% end %}
   end
 
   def sndPlaySoundA(pszSound : Win32cr::Foundation::PSTR, fuSound : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.sndPlaySoundA(pszSound, fuSound)
+    Win32cr::LibCBridge.call C.sndPlaySoundA(pszSound, fuSound), "winmm.dll"
     {% end %}
   end
 
   def sndPlaySoundW(pszSound : Win32cr::Foundation::PWSTR, fuSound : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.sndPlaySoundW(pszSound, fuSound)
+    Win32cr::LibCBridge.call C.sndPlaySoundW(pszSound, fuSound), "winmm.dll"
     {% end %}
   end
 
   def playSoundA(pszSound : Win32cr::Foundation::PSTR, hmod : Win32cr::Foundation::HMODULE, fdwSound : Win32cr::Media::Audio::SND_FLAGS) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.PlaySoundA(pszSound, hmod, fdwSound)
+    Win32cr::LibCBridge.call C.PlaySoundA(pszSound, hmod, fdwSound), "winmm.dll"
     {% end %}
   end
 
   def playSoundW(pszSound : Win32cr::Foundation::PWSTR, hmod : Win32cr::Foundation::HMODULE, fdwSound : Win32cr::Media::Audio::SND_FLAGS) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.PlaySoundW(pszSound, hmod, fdwSound)
+    Win32cr::LibCBridge.call C.PlaySoundW(pszSound, hmod, fdwSound), "winmm.dll"
     {% end %}
   end
 
   def waveOutGetNumDevs : UInt32
     {% if !flag?(:docs) %}
-    C.waveOutGetNumDevs
+    Win32cr::LibCBridge.call C.waveOutGetNumDevs, "winmm.dll"
     {% end %}
   end
 
   def waveOutGetDevCapsA(uDeviceID : LibC::UIntPtrT, pwoc : Win32cr::Media::Audio::WAVEOUTCAPSA*, cbwoc : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.waveOutGetDevCapsA(uDeviceID, pwoc, cbwoc)
+    Win32cr::LibCBridge.call C.waveOutGetDevCapsA(uDeviceID, pwoc, cbwoc), "winmm.dll"
     {% end %}
   end
 
   def waveOutGetDevCapsW(uDeviceID : LibC::UIntPtrT, pwoc : Win32cr::Media::Audio::WAVEOUTCAPSW*, cbwoc : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.waveOutGetDevCapsW(uDeviceID, pwoc, cbwoc)
+    Win32cr::LibCBridge.call C.waveOutGetDevCapsW(uDeviceID, pwoc, cbwoc), "winmm.dll"
     {% end %}
   end
 
   def waveOutGetVolume(hwo : Win32cr::Media::Audio::HWAVEOUT, pdwVolume : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.waveOutGetVolume(hwo, pdwVolume)
+    Win32cr::LibCBridge.call C.waveOutGetVolume(hwo, pdwVolume), "winmm.dll"
     {% end %}
   end
 
   def waveOutSetVolume(hwo : Win32cr::Media::Audio::HWAVEOUT, dwVolume : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.waveOutSetVolume(hwo, dwVolume)
+    Win32cr::LibCBridge.call C.waveOutSetVolume(hwo, dwVolume), "winmm.dll"
     {% end %}
   end
 
   def waveOutGetErrorTextA(mmrError : UInt32, pszText : Win32cr::Foundation::PSTR, cchText : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.waveOutGetErrorTextA(mmrError, pszText, cchText)
+    Win32cr::LibCBridge.call C.waveOutGetErrorTextA(mmrError, pszText, cchText), "winmm.dll"
     {% end %}
   end
 
   def waveOutGetErrorTextW(mmrError : UInt32, pszText : Win32cr::Foundation::PWSTR, cchText : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.waveOutGetErrorTextW(mmrError, pszText, cchText)
+    Win32cr::LibCBridge.call C.waveOutGetErrorTextW(mmrError, pszText, cchText), "winmm.dll"
     {% end %}
   end
 
   def waveOutOpen(phwo : Win32cr::Media::Audio::HWAVEOUT*, uDeviceID : UInt32, pwfx : Win32cr::Media::Audio::WAVEFORMATEX*, dwCallback : LibC::UIntPtrT, dwInstance : LibC::UIntPtrT, fdwOpen : Win32cr::Media::Audio::MIDI_WAVE_OPEN_TYPE) : UInt32
     {% if !flag?(:docs) %}
-    C.waveOutOpen(phwo, uDeviceID, pwfx, dwCallback, dwInstance, fdwOpen)
+    Win32cr::LibCBridge.call C.waveOutOpen(phwo, uDeviceID, pwfx, dwCallback, dwInstance, fdwOpen), "winmm.dll"
     {% end %}
   end
 
   def waveOutClose(hwo : Win32cr::Media::Audio::HWAVEOUT) : UInt32
     {% if !flag?(:docs) %}
-    C.waveOutClose(hwo)
+    Win32cr::LibCBridge.call C.waveOutClose(hwo), "winmm.dll"
     {% end %}
   end
 
   def waveOutPrepareHeader(hwo : Win32cr::Media::Audio::HWAVEOUT, pwh : Win32cr::Media::Audio::WAVEHDR*, cbwh : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.waveOutPrepareHeader(hwo, pwh, cbwh)
+    Win32cr::LibCBridge.call C.waveOutPrepareHeader(hwo, pwh, cbwh), "winmm.dll"
     {% end %}
   end
 
   def waveOutUnprepareHeader(hwo : Win32cr::Media::Audio::HWAVEOUT, pwh : Win32cr::Media::Audio::WAVEHDR*, cbwh : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.waveOutUnprepareHeader(hwo, pwh, cbwh)
+    Win32cr::LibCBridge.call C.waveOutUnprepareHeader(hwo, pwh, cbwh), "winmm.dll"
     {% end %}
   end
 
   def waveOutWrite(hwo : Win32cr::Media::Audio::HWAVEOUT, pwh : Win32cr::Media::Audio::WAVEHDR*, cbwh : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.waveOutWrite(hwo, pwh, cbwh)
+    Win32cr::LibCBridge.call C.waveOutWrite(hwo, pwh, cbwh), "winmm.dll"
     {% end %}
   end
 
   def waveOutPause(hwo : Win32cr::Media::Audio::HWAVEOUT) : UInt32
     {% if !flag?(:docs) %}
-    C.waveOutPause(hwo)
+    Win32cr::LibCBridge.call C.waveOutPause(hwo), "winmm.dll"
     {% end %}
   end
 
   def waveOutRestart(hwo : Win32cr::Media::Audio::HWAVEOUT) : UInt32
     {% if !flag?(:docs) %}
-    C.waveOutRestart(hwo)
+    Win32cr::LibCBridge.call C.waveOutRestart(hwo), "winmm.dll"
     {% end %}
   end
 
   def waveOutReset(hwo : Win32cr::Media::Audio::HWAVEOUT) : UInt32
     {% if !flag?(:docs) %}
-    C.waveOutReset(hwo)
+    Win32cr::LibCBridge.call C.waveOutReset(hwo), "winmm.dll"
     {% end %}
   end
 
   def waveOutBreakLoop(hwo : Win32cr::Media::Audio::HWAVEOUT) : UInt32
     {% if !flag?(:docs) %}
-    C.waveOutBreakLoop(hwo)
+    Win32cr::LibCBridge.call C.waveOutBreakLoop(hwo), "winmm.dll"
     {% end %}
   end
 
   def waveOutGetPosition(hwo : Win32cr::Media::Audio::HWAVEOUT, pmmt : Win32cr::Media::MMTIME*, cbmmt : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.waveOutGetPosition(hwo, pmmt, cbmmt)
+    Win32cr::LibCBridge.call C.waveOutGetPosition(hwo, pmmt, cbmmt), "winmm.dll"
     {% end %}
   end
 
   def waveOutGetPitch(hwo : Win32cr::Media::Audio::HWAVEOUT, pdwPitch : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.waveOutGetPitch(hwo, pdwPitch)
+    Win32cr::LibCBridge.call C.waveOutGetPitch(hwo, pdwPitch), "winmm.dll"
     {% end %}
   end
 
   def waveOutSetPitch(hwo : Win32cr::Media::Audio::HWAVEOUT, dwPitch : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.waveOutSetPitch(hwo, dwPitch)
+    Win32cr::LibCBridge.call C.waveOutSetPitch(hwo, dwPitch), "winmm.dll"
     {% end %}
   end
 
   def waveOutGetPlaybackRate(hwo : Win32cr::Media::Audio::HWAVEOUT, pdwRate : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.waveOutGetPlaybackRate(hwo, pdwRate)
+    Win32cr::LibCBridge.call C.waveOutGetPlaybackRate(hwo, pdwRate), "winmm.dll"
     {% end %}
   end
 
   def waveOutSetPlaybackRate(hwo : Win32cr::Media::Audio::HWAVEOUT, dwRate : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.waveOutSetPlaybackRate(hwo, dwRate)
+    Win32cr::LibCBridge.call C.waveOutSetPlaybackRate(hwo, dwRate), "winmm.dll"
     {% end %}
   end
 
   def waveOutGetID(hwo : Win32cr::Media::Audio::HWAVEOUT, puDeviceID : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.waveOutGetID(hwo, puDeviceID)
+    Win32cr::LibCBridge.call C.waveOutGetID(hwo, puDeviceID), "winmm.dll"
     {% end %}
   end
 
   def waveOutMessage(hwo : Win32cr::Media::Audio::HWAVEOUT, uMsg : UInt32, dw1 : LibC::UIntPtrT, dw2 : LibC::UIntPtrT) : UInt32
     {% if !flag?(:docs) %}
-    C.waveOutMessage(hwo, uMsg, dw1, dw2)
+    Win32cr::LibCBridge.call C.waveOutMessage(hwo, uMsg, dw1, dw2), "winmm.dll"
     {% end %}
   end
 
   def waveInGetNumDevs : UInt32
     {% if !flag?(:docs) %}
-    C.waveInGetNumDevs
+    Win32cr::LibCBridge.call C.waveInGetNumDevs, "winmm.dll"
     {% end %}
   end
 
   def waveInGetDevCapsA(uDeviceID : LibC::UIntPtrT, pwic : Win32cr::Media::Audio::WAVEINCAPSA*, cbwic : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.waveInGetDevCapsA(uDeviceID, pwic, cbwic)
+    Win32cr::LibCBridge.call C.waveInGetDevCapsA(uDeviceID, pwic, cbwic), "winmm.dll"
     {% end %}
   end
 
   def waveInGetDevCapsW(uDeviceID : LibC::UIntPtrT, pwic : Win32cr::Media::Audio::WAVEINCAPSW*, cbwic : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.waveInGetDevCapsW(uDeviceID, pwic, cbwic)
+    Win32cr::LibCBridge.call C.waveInGetDevCapsW(uDeviceID, pwic, cbwic), "winmm.dll"
     {% end %}
   end
 
   def waveInGetErrorTextA(mmrError : UInt32, pszText : Win32cr::Foundation::PSTR, cchText : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.waveInGetErrorTextA(mmrError, pszText, cchText)
+    Win32cr::LibCBridge.call C.waveInGetErrorTextA(mmrError, pszText, cchText), "winmm.dll"
     {% end %}
   end
 
   def waveInGetErrorTextW(mmrError : UInt32, pszText : Win32cr::Foundation::PWSTR, cchText : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.waveInGetErrorTextW(mmrError, pszText, cchText)
+    Win32cr::LibCBridge.call C.waveInGetErrorTextW(mmrError, pszText, cchText), "winmm.dll"
     {% end %}
   end
 
   def waveInOpen(phwi : Win32cr::Media::Audio::HWAVEIN*, uDeviceID : UInt32, pwfx : Win32cr::Media::Audio::WAVEFORMATEX*, dwCallback : LibC::UIntPtrT, dwInstance : LibC::UIntPtrT, fdwOpen : Win32cr::Media::Audio::MIDI_WAVE_OPEN_TYPE) : UInt32
     {% if !flag?(:docs) %}
-    C.waveInOpen(phwi, uDeviceID, pwfx, dwCallback, dwInstance, fdwOpen)
+    Win32cr::LibCBridge.call C.waveInOpen(phwi, uDeviceID, pwfx, dwCallback, dwInstance, fdwOpen), "winmm.dll"
     {% end %}
   end
 
   def waveInClose(hwi : Win32cr::Media::Audio::HWAVEIN) : UInt32
     {% if !flag?(:docs) %}
-    C.waveInClose(hwi)
+    Win32cr::LibCBridge.call C.waveInClose(hwi), "winmm.dll"
     {% end %}
   end
 
   def waveInPrepareHeader(hwi : Win32cr::Media::Audio::HWAVEIN, pwh : Win32cr::Media::Audio::WAVEHDR*, cbwh : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.waveInPrepareHeader(hwi, pwh, cbwh)
+    Win32cr::LibCBridge.call C.waveInPrepareHeader(hwi, pwh, cbwh), "winmm.dll"
     {% end %}
   end
 
   def waveInUnprepareHeader(hwi : Win32cr::Media::Audio::HWAVEIN, pwh : Win32cr::Media::Audio::WAVEHDR*, cbwh : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.waveInUnprepareHeader(hwi, pwh, cbwh)
+    Win32cr::LibCBridge.call C.waveInUnprepareHeader(hwi, pwh, cbwh), "winmm.dll"
     {% end %}
   end
 
   def waveInAddBuffer(hwi : Win32cr::Media::Audio::HWAVEIN, pwh : Win32cr::Media::Audio::WAVEHDR*, cbwh : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.waveInAddBuffer(hwi, pwh, cbwh)
+    Win32cr::LibCBridge.call C.waveInAddBuffer(hwi, pwh, cbwh), "winmm.dll"
     {% end %}
   end
 
   def waveInStart(hwi : Win32cr::Media::Audio::HWAVEIN) : UInt32
     {% if !flag?(:docs) %}
-    C.waveInStart(hwi)
+    Win32cr::LibCBridge.call C.waveInStart(hwi), "winmm.dll"
     {% end %}
   end
 
   def waveInStop(hwi : Win32cr::Media::Audio::HWAVEIN) : UInt32
     {% if !flag?(:docs) %}
-    C.waveInStop(hwi)
+    Win32cr::LibCBridge.call C.waveInStop(hwi), "winmm.dll"
     {% end %}
   end
 
   def waveInReset(hwi : Win32cr::Media::Audio::HWAVEIN) : UInt32
     {% if !flag?(:docs) %}
-    C.waveInReset(hwi)
+    Win32cr::LibCBridge.call C.waveInReset(hwi), "winmm.dll"
     {% end %}
   end
 
   def waveInGetPosition(hwi : Win32cr::Media::Audio::HWAVEIN, pmmt : Win32cr::Media::MMTIME*, cbmmt : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.waveInGetPosition(hwi, pmmt, cbmmt)
+    Win32cr::LibCBridge.call C.waveInGetPosition(hwi, pmmt, cbmmt), "winmm.dll"
     {% end %}
   end
 
   def waveInGetID(hwi : Win32cr::Media::Audio::HWAVEIN, puDeviceID : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.waveInGetID(hwi, puDeviceID)
+    Win32cr::LibCBridge.call C.waveInGetID(hwi, puDeviceID), "winmm.dll"
     {% end %}
   end
 
   def waveInMessage(hwi : Win32cr::Media::Audio::HWAVEIN, uMsg : UInt32, dw1 : LibC::UIntPtrT, dw2 : LibC::UIntPtrT) : UInt32
     {% if !flag?(:docs) %}
-    C.waveInMessage(hwi, uMsg, dw1, dw2)
+    Win32cr::LibCBridge.call C.waveInMessage(hwi, uMsg, dw1, dw2), "winmm.dll"
     {% end %}
   end
 
   def midiOutGetNumDevs : UInt32
     {% if !flag?(:docs) %}
-    C.midiOutGetNumDevs
+    Win32cr::LibCBridge.call C.midiOutGetNumDevs, "winmm.dll"
     {% end %}
   end
 
   def midiStreamOpen(phms : Win32cr::Media::Audio::HMIDISTRM*, puDeviceID : UInt32*, cMidi : UInt32, dwCallback : LibC::UIntPtrT, dwInstance : LibC::UIntPtrT, fdwOpen : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.midiStreamOpen(phms, puDeviceID, cMidi, dwCallback, dwInstance, fdwOpen)
+    Win32cr::LibCBridge.call C.midiStreamOpen(phms, puDeviceID, cMidi, dwCallback, dwInstance, fdwOpen), "winmm.dll"
     {% end %}
   end
 
   def midiStreamClose(hms : Win32cr::Media::Audio::HMIDISTRM) : UInt32
     {% if !flag?(:docs) %}
-    C.midiStreamClose(hms)
+    Win32cr::LibCBridge.call C.midiStreamClose(hms), "winmm.dll"
     {% end %}
   end
 
   def midiStreamProperty(hms : Win32cr::Media::Audio::HMIDISTRM, lppropdata : UInt8*, dwProperty : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.midiStreamProperty(hms, lppropdata, dwProperty)
+    Win32cr::LibCBridge.call C.midiStreamProperty(hms, lppropdata, dwProperty), "winmm.dll"
     {% end %}
   end
 
   def midiStreamPosition(hms : Win32cr::Media::Audio::HMIDISTRM, lpmmt : Win32cr::Media::MMTIME*, cbmmt : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.midiStreamPosition(hms, lpmmt, cbmmt)
+    Win32cr::LibCBridge.call C.midiStreamPosition(hms, lpmmt, cbmmt), "winmm.dll"
     {% end %}
   end
 
   def midiStreamOut(hms : Win32cr::Media::Audio::HMIDISTRM, pmh : Win32cr::Media::Audio::MIDIHDR*, cbmh : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.midiStreamOut(hms, pmh, cbmh)
+    Win32cr::LibCBridge.call C.midiStreamOut(hms, pmh, cbmh), "winmm.dll"
     {% end %}
   end
 
   def midiStreamPause(hms : Win32cr::Media::Audio::HMIDISTRM) : UInt32
     {% if !flag?(:docs) %}
-    C.midiStreamPause(hms)
+    Win32cr::LibCBridge.call C.midiStreamPause(hms), "winmm.dll"
     {% end %}
   end
 
   def midiStreamRestart(hms : Win32cr::Media::Audio::HMIDISTRM) : UInt32
     {% if !flag?(:docs) %}
-    C.midiStreamRestart(hms)
+    Win32cr::LibCBridge.call C.midiStreamRestart(hms), "winmm.dll"
     {% end %}
   end
 
   def midiStreamStop(hms : Win32cr::Media::Audio::HMIDISTRM) : UInt32
     {% if !flag?(:docs) %}
-    C.midiStreamStop(hms)
+    Win32cr::LibCBridge.call C.midiStreamStop(hms), "winmm.dll"
     {% end %}
   end
 
   def midiConnect(hmi : Win32cr::Media::Audio::HMIDI, hmo : Win32cr::Media::Audio::HMIDIOUT, pReserved : Void*) : UInt32
     {% if !flag?(:docs) %}
-    C.midiConnect(hmi, hmo, pReserved)
+    Win32cr::LibCBridge.call C.midiConnect(hmi, hmo, pReserved), "winmm.dll"
     {% end %}
   end
 
   def midiDisconnect(hmi : Win32cr::Media::Audio::HMIDI, hmo : Win32cr::Media::Audio::HMIDIOUT, pReserved : Void*) : UInt32
     {% if !flag?(:docs) %}
-    C.midiDisconnect(hmi, hmo, pReserved)
+    Win32cr::LibCBridge.call C.midiDisconnect(hmi, hmo, pReserved), "winmm.dll"
     {% end %}
   end
 
   def midiOutGetDevCapsA(uDeviceID : LibC::UIntPtrT, pmoc : Win32cr::Media::Audio::MIDIOUTCAPSA*, cbmoc : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.midiOutGetDevCapsA(uDeviceID, pmoc, cbmoc)
+    Win32cr::LibCBridge.call C.midiOutGetDevCapsA(uDeviceID, pmoc, cbmoc), "winmm.dll"
     {% end %}
   end
 
   def midiOutGetDevCapsW(uDeviceID : LibC::UIntPtrT, pmoc : Win32cr::Media::Audio::MIDIOUTCAPSW*, cbmoc : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.midiOutGetDevCapsW(uDeviceID, pmoc, cbmoc)
+    Win32cr::LibCBridge.call C.midiOutGetDevCapsW(uDeviceID, pmoc, cbmoc), "winmm.dll"
     {% end %}
   end
 
   def midiOutGetVolume(hmo : Win32cr::Media::Audio::HMIDIOUT, pdwVolume : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.midiOutGetVolume(hmo, pdwVolume)
+    Win32cr::LibCBridge.call C.midiOutGetVolume(hmo, pdwVolume), "winmm.dll"
     {% end %}
   end
 
   def midiOutSetVolume(hmo : Win32cr::Media::Audio::HMIDIOUT, dwVolume : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.midiOutSetVolume(hmo, dwVolume)
+    Win32cr::LibCBridge.call C.midiOutSetVolume(hmo, dwVolume), "winmm.dll"
     {% end %}
   end
 
   def midiOutGetErrorTextA(mmrError : UInt32, pszText : Win32cr::Foundation::PSTR, cchText : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.midiOutGetErrorTextA(mmrError, pszText, cchText)
+    Win32cr::LibCBridge.call C.midiOutGetErrorTextA(mmrError, pszText, cchText), "winmm.dll"
     {% end %}
   end
 
   def midiOutGetErrorTextW(mmrError : UInt32, pszText : Win32cr::Foundation::PWSTR, cchText : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.midiOutGetErrorTextW(mmrError, pszText, cchText)
+    Win32cr::LibCBridge.call C.midiOutGetErrorTextW(mmrError, pszText, cchText), "winmm.dll"
     {% end %}
   end
 
   def midiOutOpen(phmo : Win32cr::Media::Audio::HMIDIOUT*, uDeviceID : UInt32, dwCallback : LibC::UIntPtrT, dwInstance : LibC::UIntPtrT, fdwOpen : Win32cr::Media::Audio::MIDI_WAVE_OPEN_TYPE) : UInt32
     {% if !flag?(:docs) %}
-    C.midiOutOpen(phmo, uDeviceID, dwCallback, dwInstance, fdwOpen)
+    Win32cr::LibCBridge.call C.midiOutOpen(phmo, uDeviceID, dwCallback, dwInstance, fdwOpen), "winmm.dll"
     {% end %}
   end
 
   def midiOutClose(hmo : Win32cr::Media::Audio::HMIDIOUT) : UInt32
     {% if !flag?(:docs) %}
-    C.midiOutClose(hmo)
+    Win32cr::LibCBridge.call C.midiOutClose(hmo), "winmm.dll"
     {% end %}
   end
 
   def midiOutPrepareHeader(hmo : Win32cr::Media::Audio::HMIDIOUT, pmh : Win32cr::Media::Audio::MIDIHDR*, cbmh : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.midiOutPrepareHeader(hmo, pmh, cbmh)
+    Win32cr::LibCBridge.call C.midiOutPrepareHeader(hmo, pmh, cbmh), "winmm.dll"
     {% end %}
   end
 
   def midiOutUnprepareHeader(hmo : Win32cr::Media::Audio::HMIDIOUT, pmh : Win32cr::Media::Audio::MIDIHDR*, cbmh : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.midiOutUnprepareHeader(hmo, pmh, cbmh)
+    Win32cr::LibCBridge.call C.midiOutUnprepareHeader(hmo, pmh, cbmh), "winmm.dll"
     {% end %}
   end
 
   def midiOutShortMsg(hmo : Win32cr::Media::Audio::HMIDIOUT, dwMsg : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.midiOutShortMsg(hmo, dwMsg)
+    Win32cr::LibCBridge.call C.midiOutShortMsg(hmo, dwMsg), "winmm.dll"
     {% end %}
   end
 
   def midiOutLongMsg(hmo : Win32cr::Media::Audio::HMIDIOUT, pmh : Win32cr::Media::Audio::MIDIHDR*, cbmh : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.midiOutLongMsg(hmo, pmh, cbmh)
+    Win32cr::LibCBridge.call C.midiOutLongMsg(hmo, pmh, cbmh), "winmm.dll"
     {% end %}
   end
 
   def midiOutReset(hmo : Win32cr::Media::Audio::HMIDIOUT) : UInt32
     {% if !flag?(:docs) %}
-    C.midiOutReset(hmo)
+    Win32cr::LibCBridge.call C.midiOutReset(hmo), "winmm.dll"
     {% end %}
   end
 
   def midiOutCachePatches(hmo : Win32cr::Media::Audio::HMIDIOUT, uBank : UInt32, pwpa : UInt16*, fuCache : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.midiOutCachePatches(hmo, uBank, pwpa, fuCache)
+    Win32cr::LibCBridge.call C.midiOutCachePatches(hmo, uBank, pwpa, fuCache), "winmm.dll"
     {% end %}
   end
 
   def midiOutCacheDrumPatches(hmo : Win32cr::Media::Audio::HMIDIOUT, uPatch : UInt32, pwkya : UInt16*, fuCache : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.midiOutCacheDrumPatches(hmo, uPatch, pwkya, fuCache)
+    Win32cr::LibCBridge.call C.midiOutCacheDrumPatches(hmo, uPatch, pwkya, fuCache), "winmm.dll"
     {% end %}
   end
 
   def midiOutGetID(hmo : Win32cr::Media::Audio::HMIDIOUT, puDeviceID : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.midiOutGetID(hmo, puDeviceID)
+    Win32cr::LibCBridge.call C.midiOutGetID(hmo, puDeviceID), "winmm.dll"
     {% end %}
   end
 
   def midiOutMessage(hmo : Win32cr::Media::Audio::HMIDIOUT, uMsg : UInt32, dw1 : LibC::UIntPtrT, dw2 : LibC::UIntPtrT) : UInt32
     {% if !flag?(:docs) %}
-    C.midiOutMessage(hmo, uMsg, dw1, dw2)
+    Win32cr::LibCBridge.call C.midiOutMessage(hmo, uMsg, dw1, dw2), "winmm.dll"
     {% end %}
   end
 
   def midiInGetNumDevs : UInt32
     {% if !flag?(:docs) %}
-    C.midiInGetNumDevs
+    Win32cr::LibCBridge.call C.midiInGetNumDevs, "winmm.dll"
     {% end %}
   end
 
   def midiInGetDevCapsA(uDeviceID : LibC::UIntPtrT, pmic : Win32cr::Media::Audio::MIDIINCAPSA*, cbmic : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.midiInGetDevCapsA(uDeviceID, pmic, cbmic)
+    Win32cr::LibCBridge.call C.midiInGetDevCapsA(uDeviceID, pmic, cbmic), "winmm.dll"
     {% end %}
   end
 
   def midiInGetDevCapsW(uDeviceID : LibC::UIntPtrT, pmic : Win32cr::Media::Audio::MIDIINCAPSW*, cbmic : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.midiInGetDevCapsW(uDeviceID, pmic, cbmic)
+    Win32cr::LibCBridge.call C.midiInGetDevCapsW(uDeviceID, pmic, cbmic), "winmm.dll"
     {% end %}
   end
 
   def midiInGetErrorTextA(mmrError : UInt32, pszText : Win32cr::Foundation::PSTR, cchText : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.midiInGetErrorTextA(mmrError, pszText, cchText)
+    Win32cr::LibCBridge.call C.midiInGetErrorTextA(mmrError, pszText, cchText), "winmm.dll"
     {% end %}
   end
 
   def midiInGetErrorTextW(mmrError : UInt32, pszText : Win32cr::Foundation::PWSTR, cchText : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.midiInGetErrorTextW(mmrError, pszText, cchText)
+    Win32cr::LibCBridge.call C.midiInGetErrorTextW(mmrError, pszText, cchText), "winmm.dll"
     {% end %}
   end
 
   def midiInOpen(phmi : Win32cr::Media::Audio::HMIDIIN*, uDeviceID : UInt32, dwCallback : LibC::UIntPtrT, dwInstance : LibC::UIntPtrT, fdwOpen : Win32cr::Media::Audio::MIDI_WAVE_OPEN_TYPE) : UInt32
     {% if !flag?(:docs) %}
-    C.midiInOpen(phmi, uDeviceID, dwCallback, dwInstance, fdwOpen)
+    Win32cr::LibCBridge.call C.midiInOpen(phmi, uDeviceID, dwCallback, dwInstance, fdwOpen), "winmm.dll"
     {% end %}
   end
 
   def midiInClose(hmi : Win32cr::Media::Audio::HMIDIIN) : UInt32
     {% if !flag?(:docs) %}
-    C.midiInClose(hmi)
+    Win32cr::LibCBridge.call C.midiInClose(hmi), "winmm.dll"
     {% end %}
   end
 
   def midiInPrepareHeader(hmi : Win32cr::Media::Audio::HMIDIIN, pmh : Win32cr::Media::Audio::MIDIHDR*, cbmh : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.midiInPrepareHeader(hmi, pmh, cbmh)
+    Win32cr::LibCBridge.call C.midiInPrepareHeader(hmi, pmh, cbmh), "winmm.dll"
     {% end %}
   end
 
   def midiInUnprepareHeader(hmi : Win32cr::Media::Audio::HMIDIIN, pmh : Win32cr::Media::Audio::MIDIHDR*, cbmh : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.midiInUnprepareHeader(hmi, pmh, cbmh)
+    Win32cr::LibCBridge.call C.midiInUnprepareHeader(hmi, pmh, cbmh), "winmm.dll"
     {% end %}
   end
 
   def midiInAddBuffer(hmi : Win32cr::Media::Audio::HMIDIIN, pmh : Win32cr::Media::Audio::MIDIHDR*, cbmh : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.midiInAddBuffer(hmi, pmh, cbmh)
+    Win32cr::LibCBridge.call C.midiInAddBuffer(hmi, pmh, cbmh), "winmm.dll"
     {% end %}
   end
 
   def midiInStart(hmi : Win32cr::Media::Audio::HMIDIIN) : UInt32
     {% if !flag?(:docs) %}
-    C.midiInStart(hmi)
+    Win32cr::LibCBridge.call C.midiInStart(hmi), "winmm.dll"
     {% end %}
   end
 
   def midiInStop(hmi : Win32cr::Media::Audio::HMIDIIN) : UInt32
     {% if !flag?(:docs) %}
-    C.midiInStop(hmi)
+    Win32cr::LibCBridge.call C.midiInStop(hmi), "winmm.dll"
     {% end %}
   end
 
   def midiInReset(hmi : Win32cr::Media::Audio::HMIDIIN) : UInt32
     {% if !flag?(:docs) %}
-    C.midiInReset(hmi)
+    Win32cr::LibCBridge.call C.midiInReset(hmi), "winmm.dll"
     {% end %}
   end
 
   def midiInGetID(hmi : Win32cr::Media::Audio::HMIDIIN, puDeviceID : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.midiInGetID(hmi, puDeviceID)
+    Win32cr::LibCBridge.call C.midiInGetID(hmi, puDeviceID), "winmm.dll"
     {% end %}
   end
 
   def midiInMessage(hmi : Win32cr::Media::Audio::HMIDIIN, uMsg : UInt32, dw1 : LibC::UIntPtrT, dw2 : LibC::UIntPtrT) : UInt32
     {% if !flag?(:docs) %}
-    C.midiInMessage(hmi, uMsg, dw1, dw2)
+    Win32cr::LibCBridge.call C.midiInMessage(hmi, uMsg, dw1, dw2), "winmm.dll"
     {% end %}
   end
 
   def auxGetNumDevs : UInt32
     {% if !flag?(:docs) %}
-    C.auxGetNumDevs
+    Win32cr::LibCBridge.call C.auxGetNumDevs, "winmm.dll"
     {% end %}
   end
 
   def auxGetDevCapsA(uDeviceID : LibC::UIntPtrT, pac : Win32cr::Media::Audio::AUXCAPSA*, cbac : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.auxGetDevCapsA(uDeviceID, pac, cbac)
+    Win32cr::LibCBridge.call C.auxGetDevCapsA(uDeviceID, pac, cbac), "winmm.dll"
     {% end %}
   end
 
   def auxGetDevCapsW(uDeviceID : LibC::UIntPtrT, pac : Win32cr::Media::Audio::AUXCAPSW*, cbac : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.auxGetDevCapsW(uDeviceID, pac, cbac)
+    Win32cr::LibCBridge.call C.auxGetDevCapsW(uDeviceID, pac, cbac), "winmm.dll"
     {% end %}
   end
 
   def auxSetVolume(uDeviceID : UInt32, dwVolume : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.auxSetVolume(uDeviceID, dwVolume)
+    Win32cr::LibCBridge.call C.auxSetVolume(uDeviceID, dwVolume), "winmm.dll"
     {% end %}
   end
 
   def auxGetVolume(uDeviceID : UInt32, pdwVolume : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.auxGetVolume(uDeviceID, pdwVolume)
+    Win32cr::LibCBridge.call C.auxGetVolume(uDeviceID, pdwVolume), "winmm.dll"
     {% end %}
   end
 
   def auxOutMessage(uDeviceID : UInt32, uMsg : UInt32, dw1 : LibC::UIntPtrT, dw2 : LibC::UIntPtrT) : UInt32
     {% if !flag?(:docs) %}
-    C.auxOutMessage(uDeviceID, uMsg, dw1, dw2)
+    Win32cr::LibCBridge.call C.auxOutMessage(uDeviceID, uMsg, dw1, dw2), "winmm.dll"
     {% end %}
   end
 
   def mixerGetNumDevs : UInt32
     {% if !flag?(:docs) %}
-    C.mixerGetNumDevs
+    Win32cr::LibCBridge.call C.mixerGetNumDevs, "winmm.dll"
     {% end %}
   end
 
   def mixerGetDevCapsA(uMxId : LibC::UIntPtrT, pmxcaps : Win32cr::Media::Audio::MIXERCAPSA*, cbmxcaps : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.mixerGetDevCapsA(uMxId, pmxcaps, cbmxcaps)
+    Win32cr::LibCBridge.call C.mixerGetDevCapsA(uMxId, pmxcaps, cbmxcaps), "winmm.dll"
     {% end %}
   end
 
   def mixerGetDevCapsW(uMxId : LibC::UIntPtrT, pmxcaps : Win32cr::Media::Audio::MIXERCAPSW*, cbmxcaps : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.mixerGetDevCapsW(uMxId, pmxcaps, cbmxcaps)
+    Win32cr::LibCBridge.call C.mixerGetDevCapsW(uMxId, pmxcaps, cbmxcaps), "winmm.dll"
     {% end %}
   end
 
   def mixerOpen(phmx : Win32cr::Media::Audio::HMIXER*, uMxId : UInt32, dwCallback : LibC::UIntPtrT, dwInstance : LibC::UIntPtrT, fdwOpen : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.mixerOpen(phmx, uMxId, dwCallback, dwInstance, fdwOpen)
+    Win32cr::LibCBridge.call C.mixerOpen(phmx, uMxId, dwCallback, dwInstance, fdwOpen), "winmm.dll"
     {% end %}
   end
 
   def mixerClose(hmx : Win32cr::Media::Audio::HMIXER) : UInt32
     {% if !flag?(:docs) %}
-    C.mixerClose(hmx)
+    Win32cr::LibCBridge.call C.mixerClose(hmx), "winmm.dll"
     {% end %}
   end
 
   def mixerMessage(hmx : Win32cr::Media::Audio::HMIXER, uMsg : UInt32, dwParam1 : LibC::UIntPtrT, dwParam2 : LibC::UIntPtrT) : UInt32
     {% if !flag?(:docs) %}
-    C.mixerMessage(hmx, uMsg, dwParam1, dwParam2)
+    Win32cr::LibCBridge.call C.mixerMessage(hmx, uMsg, dwParam1, dwParam2), "winmm.dll"
     {% end %}
   end
 
   def mixerGetLineInfoA(hmxobj : Win32cr::Media::Audio::HMIXEROBJ, pmxl : Win32cr::Media::Audio::MIXERLINEA*, fdwInfo : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.mixerGetLineInfoA(hmxobj, pmxl, fdwInfo)
+    Win32cr::LibCBridge.call C.mixerGetLineInfoA(hmxobj, pmxl, fdwInfo), "winmm.dll"
     {% end %}
   end
 
   def mixerGetLineInfoW(hmxobj : Win32cr::Media::Audio::HMIXEROBJ, pmxl : Win32cr::Media::Audio::MIXERLINEW*, fdwInfo : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.mixerGetLineInfoW(hmxobj, pmxl, fdwInfo)
+    Win32cr::LibCBridge.call C.mixerGetLineInfoW(hmxobj, pmxl, fdwInfo), "winmm.dll"
     {% end %}
   end
 
   def mixerGetID(hmxobj : Win32cr::Media::Audio::HMIXEROBJ, puMxId : UInt32*, fdwId : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.mixerGetID(hmxobj, puMxId, fdwId)
+    Win32cr::LibCBridge.call C.mixerGetID(hmxobj, puMxId, fdwId), "winmm.dll"
     {% end %}
   end
 
   def mixerGetLineControlsA(hmxobj : Win32cr::Media::Audio::HMIXEROBJ, pmxlc : Win32cr::Media::Audio::MIXERLINECONTROLSA*, fdwControls : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.mixerGetLineControlsA(hmxobj, pmxlc, fdwControls)
+    Win32cr::LibCBridge.call C.mixerGetLineControlsA(hmxobj, pmxlc, fdwControls), "winmm.dll"
     {% end %}
   end
 
   def mixerGetLineControlsW(hmxobj : Win32cr::Media::Audio::HMIXEROBJ, pmxlc : Win32cr::Media::Audio::MIXERLINECONTROLSW*, fdwControls : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.mixerGetLineControlsW(hmxobj, pmxlc, fdwControls)
+    Win32cr::LibCBridge.call C.mixerGetLineControlsW(hmxobj, pmxlc, fdwControls), "winmm.dll"
     {% end %}
   end
 
   def mixerGetControlDetailsA(hmxobj : Win32cr::Media::Audio::HMIXEROBJ, pmxcd : Win32cr::Media::Audio::MIXERCONTROLDETAILS*, fdwDetails : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.mixerGetControlDetailsA(hmxobj, pmxcd, fdwDetails)
+    Win32cr::LibCBridge.call C.mixerGetControlDetailsA(hmxobj, pmxcd, fdwDetails), "winmm.dll"
     {% end %}
   end
 
   def mixerGetControlDetailsW(hmxobj : Win32cr::Media::Audio::HMIXEROBJ, pmxcd : Win32cr::Media::Audio::MIXERCONTROLDETAILS*, fdwDetails : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.mixerGetControlDetailsW(hmxobj, pmxcd, fdwDetails)
+    Win32cr::LibCBridge.call C.mixerGetControlDetailsW(hmxobj, pmxcd, fdwDetails), "winmm.dll"
     {% end %}
   end
 
   def mixerSetControlDetails(hmxobj : Win32cr::Media::Audio::HMIXEROBJ, pmxcd : Win32cr::Media::Audio::MIXERCONTROLDETAILS*, fdwDetails : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.mixerSetControlDetails(hmxobj, pmxcd, fdwDetails)
+    Win32cr::LibCBridge.call C.mixerSetControlDetails(hmxobj, pmxcd, fdwDetails), "winmm.dll"
     {% end %}
   end
 
   def activateAudioInterfaceAsync(deviceInterfacePath : Win32cr::Foundation::PWSTR, riid : LibC::GUID*, activationParams : Win32cr::System::Com::StructuredStorage::PROPVARIANT*, completionHandler : Void*, activationOperation : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.ActivateAudioInterfaceAsync(deviceInterfacePath, riid, activationParams, completionHandler, activationOperation)
+    Win32cr::LibCBridge.call C.ActivateAudioInterfaceAsync(deviceInterfacePath, riid, activationParams, completionHandler, activationOperation), "mmdevapi.dll"
     {% end %}
   end
 
   def createRenderAudioStateMonitor(audioStateMonitor : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.CreateRenderAudioStateMonitor(audioStateMonitor)
+    Win32cr::LibCBridge.call C.CreateRenderAudioStateMonitor(audioStateMonitor), "windows.media.mediacontrol.dll"
     {% end %}
   end
 
   def createRenderAudioStateMonitorForCategory(category : Win32cr::Media::Audio::AUDIO_STREAM_CATEGORY, audioStateMonitor : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.CreateRenderAudioStateMonitorForCategory(category, audioStateMonitor)
+    Win32cr::LibCBridge.call C.CreateRenderAudioStateMonitorForCategory(category, audioStateMonitor), "windows.media.mediacontrol.dll"
     {% end %}
   end
 
   def createRenderAudioStateMonitorForCategoryAndDeviceRole(category : Win32cr::Media::Audio::AUDIO_STREAM_CATEGORY, role : Win32cr::Media::Audio::ERole, audioStateMonitor : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.CreateRenderAudioStateMonitorForCategoryAndDeviceRole(category, role, audioStateMonitor)
+    Win32cr::LibCBridge.call C.CreateRenderAudioStateMonitorForCategoryAndDeviceRole(category, role, audioStateMonitor), "windows.media.mediacontrol.dll"
     {% end %}
   end
 
   def createRenderAudioStateMonitorForCategoryAndDeviceId(category : Win32cr::Media::Audio::AUDIO_STREAM_CATEGORY, deviceId : Win32cr::Foundation::PWSTR, audioStateMonitor : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.CreateRenderAudioStateMonitorForCategoryAndDeviceId(category, deviceId, audioStateMonitor)
+    Win32cr::LibCBridge.call C.CreateRenderAudioStateMonitorForCategoryAndDeviceId(category, deviceId, audioStateMonitor), "windows.media.mediacontrol.dll"
     {% end %}
   end
 
   def createCaptureAudioStateMonitor(audioStateMonitor : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.CreateCaptureAudioStateMonitor(audioStateMonitor)
+    Win32cr::LibCBridge.call C.CreateCaptureAudioStateMonitor(audioStateMonitor), "windows.media.mediacontrol.dll"
     {% end %}
   end
 
   def createCaptureAudioStateMonitorForCategory(category : Win32cr::Media::Audio::AUDIO_STREAM_CATEGORY, audioStateMonitor : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.CreateCaptureAudioStateMonitorForCategory(category, audioStateMonitor)
+    Win32cr::LibCBridge.call C.CreateCaptureAudioStateMonitorForCategory(category, audioStateMonitor), "windows.media.mediacontrol.dll"
     {% end %}
   end
 
   def createCaptureAudioStateMonitorForCategoryAndDeviceRole(category : Win32cr::Media::Audio::AUDIO_STREAM_CATEGORY, role : Win32cr::Media::Audio::ERole, audioStateMonitor : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.CreateCaptureAudioStateMonitorForCategoryAndDeviceRole(category, role, audioStateMonitor)
+    Win32cr::LibCBridge.call C.CreateCaptureAudioStateMonitorForCategoryAndDeviceRole(category, role, audioStateMonitor), "windows.media.mediacontrol.dll"
     {% end %}
   end
 
   def createCaptureAudioStateMonitorForCategoryAndDeviceId(category : Win32cr::Media::Audio::AUDIO_STREAM_CATEGORY, deviceId : Win32cr::Foundation::PWSTR, audioStateMonitor : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.CreateCaptureAudioStateMonitorForCategoryAndDeviceId(category, deviceId, audioStateMonitor)
+    Win32cr::LibCBridge.call C.CreateCaptureAudioStateMonitorForCategoryAndDeviceId(category, deviceId, audioStateMonitor), "windows.media.mediacontrol.dll"
     {% end %}
   end
 
   def acmGetVersion : UInt32
     {% if !flag?(:docs) %}
-    C.acmGetVersion
+    Win32cr::LibCBridge.call C.acmGetVersion, "msacm32.dll"
     {% end %}
   end
 
   def acmMetrics(hao : Win32cr::Media::Audio::HACMOBJ, uMetric : UInt32, pMetric : Void*) : UInt32
     {% if !flag?(:docs) %}
-    C.acmMetrics(hao, uMetric, pMetric)
+    Win32cr::LibCBridge.call C.acmMetrics(hao, uMetric, pMetric), "msacm32.dll"
     {% end %}
   end
 
   def acmDriverEnum(fnCallback : Win32cr::Media::Audio::ACMDRIVERENUMCB, dwInstance : LibC::UIntPtrT, fdwEnum : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.acmDriverEnum(fnCallback, dwInstance, fdwEnum)
+    Win32cr::LibCBridge.call C.acmDriverEnum(fnCallback, dwInstance, fdwEnum), "msacm32.dll"
     {% end %}
   end
 
   def acmDriverID(hao : Win32cr::Media::Audio::HACMOBJ, phadid : Win32cr::Media::Audio::HACMDRIVERID*, fdwDriverID : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.acmDriverID(hao, phadid, fdwDriverID)
+    Win32cr::LibCBridge.call C.acmDriverID(hao, phadid, fdwDriverID), "msacm32.dll"
     {% end %}
   end
 
   def acmDriverAddA(phadid : Win32cr::Media::Audio::HACMDRIVERID*, hinstModule : Win32cr::Foundation::HINSTANCE, lParam : Win32cr::Foundation::LPARAM, dwPriority : UInt32, fdwAdd : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.acmDriverAddA(phadid, hinstModule, lParam, dwPriority, fdwAdd)
+    Win32cr::LibCBridge.call C.acmDriverAddA(phadid, hinstModule, lParam, dwPriority, fdwAdd), "msacm32.dll"
     {% end %}
   end
 
   def acmDriverAddW(phadid : Win32cr::Media::Audio::HACMDRIVERID*, hinstModule : Win32cr::Foundation::HINSTANCE, lParam : Win32cr::Foundation::LPARAM, dwPriority : UInt32, fdwAdd : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.acmDriverAddW(phadid, hinstModule, lParam, dwPriority, fdwAdd)
+    Win32cr::LibCBridge.call C.acmDriverAddW(phadid, hinstModule, lParam, dwPriority, fdwAdd), "msacm32.dll"
     {% end %}
   end
 
   def acmDriverRemove(hadid : Win32cr::Media::Audio::HACMDRIVERID, fdwRemove : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.acmDriverRemove(hadid, fdwRemove)
+    Win32cr::LibCBridge.call C.acmDriverRemove(hadid, fdwRemove), "msacm32.dll"
     {% end %}
   end
 
   def acmDriverOpen(phad : Win32cr::Media::Audio::HACMDRIVER*, hadid : Win32cr::Media::Audio::HACMDRIVERID, fdwOpen : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.acmDriverOpen(phad, hadid, fdwOpen)
+    Win32cr::LibCBridge.call C.acmDriverOpen(phad, hadid, fdwOpen), "msacm32.dll"
     {% end %}
   end
 
   def acmDriverClose(had : Win32cr::Media::Audio::HACMDRIVER, fdwClose : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.acmDriverClose(had, fdwClose)
+    Win32cr::LibCBridge.call C.acmDriverClose(had, fdwClose), "msacm32.dll"
     {% end %}
   end
 
   def acmDriverMessage(had : Win32cr::Media::Audio::HACMDRIVER, uMsg : UInt32, lParam1 : Win32cr::Foundation::LPARAM, lParam2 : Win32cr::Foundation::LPARAM) : Win32cr::Foundation::LRESULT
     {% if !flag?(:docs) %}
-    C.acmDriverMessage(had, uMsg, lParam1, lParam2)
+    Win32cr::LibCBridge.call C.acmDriverMessage(had, uMsg, lParam1, lParam2), "msacm32.dll"
     {% end %}
   end
 
   def acmDriverPriority(hadid : Win32cr::Media::Audio::HACMDRIVERID, dwPriority : UInt32, fdwPriority : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.acmDriverPriority(hadid, dwPriority, fdwPriority)
+    Win32cr::LibCBridge.call C.acmDriverPriority(hadid, dwPriority, fdwPriority), "msacm32.dll"
     {% end %}
   end
 
   def acmDriverDetailsA(hadid : Win32cr::Media::Audio::HACMDRIVERID, padd : Win32cr::Media::Audio::ACMDRIVERDETAILSA*, fdwDetails : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.acmDriverDetailsA(hadid, padd, fdwDetails)
+    Win32cr::LibCBridge.call C.acmDriverDetailsA(hadid, padd, fdwDetails), "msacm32.dll"
     {% end %}
   end
 
   def acmDriverDetailsW(hadid : Win32cr::Media::Audio::HACMDRIVERID, padd : Win32cr::Media::Audio::ACMDRIVERDETAILSW*, fdwDetails : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.acmDriverDetailsW(hadid, padd, fdwDetails)
+    Win32cr::LibCBridge.call C.acmDriverDetailsW(hadid, padd, fdwDetails), "msacm32.dll"
     {% end %}
   end
 
   def acmFormatTagDetailsA(had : Win32cr::Media::Audio::HACMDRIVER, paftd : Win32cr::Media::Audio::ACMFORMATTAGDETAILSA*, fdwDetails : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.acmFormatTagDetailsA(had, paftd, fdwDetails)
+    Win32cr::LibCBridge.call C.acmFormatTagDetailsA(had, paftd, fdwDetails), "msacm32.dll"
     {% end %}
   end
 
   def acmFormatTagDetailsW(had : Win32cr::Media::Audio::HACMDRIVER, paftd : Win32cr::Media::Audio::ACMFORMATTAGDETAILSW*, fdwDetails : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.acmFormatTagDetailsW(had, paftd, fdwDetails)
+    Win32cr::LibCBridge.call C.acmFormatTagDetailsW(had, paftd, fdwDetails), "msacm32.dll"
     {% end %}
   end
 
   def acmFormatTagEnumA(had : Win32cr::Media::Audio::HACMDRIVER, paftd : Win32cr::Media::Audio::ACMFORMATTAGDETAILSA*, fnCallback : Win32cr::Media::Audio::ACMFORMATTAGENUMCBA, dwInstance : LibC::UIntPtrT, fdwEnum : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.acmFormatTagEnumA(had, paftd, fnCallback, dwInstance, fdwEnum)
+    Win32cr::LibCBridge.call C.acmFormatTagEnumA(had, paftd, fnCallback, dwInstance, fdwEnum), "msacm32.dll"
     {% end %}
   end
 
   def acmFormatTagEnumW(had : Win32cr::Media::Audio::HACMDRIVER, paftd : Win32cr::Media::Audio::ACMFORMATTAGDETAILSW*, fnCallback : Win32cr::Media::Audio::ACMFORMATTAGENUMCBW, dwInstance : LibC::UIntPtrT, fdwEnum : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.acmFormatTagEnumW(had, paftd, fnCallback, dwInstance, fdwEnum)
+    Win32cr::LibCBridge.call C.acmFormatTagEnumW(had, paftd, fnCallback, dwInstance, fdwEnum), "msacm32.dll"
     {% end %}
   end
 
   def acmFormatDetailsA(had : Win32cr::Media::Audio::HACMDRIVER, pafd : Win32cr::Media::Audio::ACMFORMATDETAILSA*, fdwDetails : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.acmFormatDetailsA(had, pafd, fdwDetails)
+    Win32cr::LibCBridge.call C.acmFormatDetailsA(had, pafd, fdwDetails), "msacm32.dll"
     {% end %}
   end
 
   def acmFormatDetailsW(had : Win32cr::Media::Audio::HACMDRIVER, pafd : Win32cr::Media::Audio::Tacmformatdetailsw*, fdwDetails : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.acmFormatDetailsW(had, pafd, fdwDetails)
+    Win32cr::LibCBridge.call C.acmFormatDetailsW(had, pafd, fdwDetails), "msacm32.dll"
     {% end %}
   end
 
   def acmFormatEnumA(had : Win32cr::Media::Audio::HACMDRIVER, pafd : Win32cr::Media::Audio::ACMFORMATDETAILSA*, fnCallback : Win32cr::Media::Audio::ACMFORMATENUMCBA, dwInstance : LibC::UIntPtrT, fdwEnum : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.acmFormatEnumA(had, pafd, fnCallback, dwInstance, fdwEnum)
+    Win32cr::LibCBridge.call C.acmFormatEnumA(had, pafd, fnCallback, dwInstance, fdwEnum), "msacm32.dll"
     {% end %}
   end
 
   def acmFormatEnumW(had : Win32cr::Media::Audio::HACMDRIVER, pafd : Win32cr::Media::Audio::Tacmformatdetailsw*, fnCallback : Win32cr::Media::Audio::ACMFORMATENUMCBW, dwInstance : LibC::UIntPtrT, fdwEnum : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.acmFormatEnumW(had, pafd, fnCallback, dwInstance, fdwEnum)
+    Win32cr::LibCBridge.call C.acmFormatEnumW(had, pafd, fnCallback, dwInstance, fdwEnum), "msacm32.dll"
     {% end %}
   end
 
   def acmFormatSuggest(had : Win32cr::Media::Audio::HACMDRIVER, pwfxSrc : Win32cr::Media::Audio::WAVEFORMATEX*, pwfxDst : Win32cr::Media::Audio::WAVEFORMATEX*, cbwfxDst : UInt32, fdwSuggest : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.acmFormatSuggest(had, pwfxSrc, pwfxDst, cbwfxDst, fdwSuggest)
+    Win32cr::LibCBridge.call C.acmFormatSuggest(had, pwfxSrc, pwfxDst, cbwfxDst, fdwSuggest), "msacm32.dll"
     {% end %}
   end
 
   def acmFormatChooseA(pafmtc : Win32cr::Media::Audio::ACMFORMATCHOOSEA*) : UInt32
     {% if !flag?(:docs) %}
-    C.acmFormatChooseA(pafmtc)
+    Win32cr::LibCBridge.call C.acmFormatChooseA(pafmtc), "msacm32.dll"
     {% end %}
   end
 
   def acmFormatChooseW(pafmtc : Win32cr::Media::Audio::ACMFORMATCHOOSEW*) : UInt32
     {% if !flag?(:docs) %}
-    C.acmFormatChooseW(pafmtc)
+    Win32cr::LibCBridge.call C.acmFormatChooseW(pafmtc), "msacm32.dll"
     {% end %}
   end
 
   def acmFilterTagDetailsA(had : Win32cr::Media::Audio::HACMDRIVER, paftd : Win32cr::Media::Audio::ACMFILTERTAGDETAILSA*, fdwDetails : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.acmFilterTagDetailsA(had, paftd, fdwDetails)
+    Win32cr::LibCBridge.call C.acmFilterTagDetailsA(had, paftd, fdwDetails), "msacm32.dll"
     {% end %}
   end
 
   def acmFilterTagDetailsW(had : Win32cr::Media::Audio::HACMDRIVER, paftd : Win32cr::Media::Audio::ACMFILTERTAGDETAILSW*, fdwDetails : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.acmFilterTagDetailsW(had, paftd, fdwDetails)
+    Win32cr::LibCBridge.call C.acmFilterTagDetailsW(had, paftd, fdwDetails), "msacm32.dll"
     {% end %}
   end
 
   def acmFilterTagEnumA(had : Win32cr::Media::Audio::HACMDRIVER, paftd : Win32cr::Media::Audio::ACMFILTERTAGDETAILSA*, fnCallback : Win32cr::Media::Audio::ACMFILTERTAGENUMCBA, dwInstance : LibC::UIntPtrT, fdwEnum : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.acmFilterTagEnumA(had, paftd, fnCallback, dwInstance, fdwEnum)
+    Win32cr::LibCBridge.call C.acmFilterTagEnumA(had, paftd, fnCallback, dwInstance, fdwEnum), "msacm32.dll"
     {% end %}
   end
 
   def acmFilterTagEnumW(had : Win32cr::Media::Audio::HACMDRIVER, paftd : Win32cr::Media::Audio::ACMFILTERTAGDETAILSW*, fnCallback : Win32cr::Media::Audio::ACMFILTERTAGENUMCBW, dwInstance : LibC::UIntPtrT, fdwEnum : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.acmFilterTagEnumW(had, paftd, fnCallback, dwInstance, fdwEnum)
+    Win32cr::LibCBridge.call C.acmFilterTagEnumW(had, paftd, fnCallback, dwInstance, fdwEnum), "msacm32.dll"
     {% end %}
   end
 
   def acmFilterDetailsA(had : Win32cr::Media::Audio::HACMDRIVER, pafd : Win32cr::Media::Audio::ACMFILTERDETAILSA*, fdwDetails : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.acmFilterDetailsA(had, pafd, fdwDetails)
+    Win32cr::LibCBridge.call C.acmFilterDetailsA(had, pafd, fdwDetails), "msacm32.dll"
     {% end %}
   end
 
   def acmFilterDetailsW(had : Win32cr::Media::Audio::HACMDRIVER, pafd : Win32cr::Media::Audio::ACMFILTERDETAILSW*, fdwDetails : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.acmFilterDetailsW(had, pafd, fdwDetails)
+    Win32cr::LibCBridge.call C.acmFilterDetailsW(had, pafd, fdwDetails), "msacm32.dll"
     {% end %}
   end
 
   def acmFilterEnumA(had : Win32cr::Media::Audio::HACMDRIVER, pafd : Win32cr::Media::Audio::ACMFILTERDETAILSA*, fnCallback : Win32cr::Media::Audio::ACMFILTERENUMCBA, dwInstance : LibC::UIntPtrT, fdwEnum : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.acmFilterEnumA(had, pafd, fnCallback, dwInstance, fdwEnum)
+    Win32cr::LibCBridge.call C.acmFilterEnumA(had, pafd, fnCallback, dwInstance, fdwEnum), "msacm32.dll"
     {% end %}
   end
 
   def acmFilterEnumW(had : Win32cr::Media::Audio::HACMDRIVER, pafd : Win32cr::Media::Audio::ACMFILTERDETAILSW*, fnCallback : Win32cr::Media::Audio::ACMFILTERENUMCBW, dwInstance : LibC::UIntPtrT, fdwEnum : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.acmFilterEnumW(had, pafd, fnCallback, dwInstance, fdwEnum)
+    Win32cr::LibCBridge.call C.acmFilterEnumW(had, pafd, fnCallback, dwInstance, fdwEnum), "msacm32.dll"
     {% end %}
   end
 
   def acmFilterChooseA(pafltrc : Win32cr::Media::Audio::ACMFILTERCHOOSEA*) : UInt32
     {% if !flag?(:docs) %}
-    C.acmFilterChooseA(pafltrc)
+    Win32cr::LibCBridge.call C.acmFilterChooseA(pafltrc), "msacm32.dll"
     {% end %}
   end
 
   def acmFilterChooseW(pafltrc : Win32cr::Media::Audio::ACMFILTERCHOOSEW*) : UInt32
     {% if !flag?(:docs) %}
-    C.acmFilterChooseW(pafltrc)
+    Win32cr::LibCBridge.call C.acmFilterChooseW(pafltrc), "msacm32.dll"
     {% end %}
   end
 
   def acmStreamOpen(phas : Win32cr::Media::Audio::HACMSTREAM*, had : Win32cr::Media::Audio::HACMDRIVER, pwfxSrc : Win32cr::Media::Audio::WAVEFORMATEX*, pwfxDst : Win32cr::Media::Audio::WAVEFORMATEX*, pwfltr : Win32cr::Media::Audio::WAVEFILTER*, dwCallback : LibC::UIntPtrT, dwInstance : LibC::UIntPtrT, fdwOpen : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.acmStreamOpen(phas, had, pwfxSrc, pwfxDst, pwfltr, dwCallback, dwInstance, fdwOpen)
+    Win32cr::LibCBridge.call C.acmStreamOpen(phas, had, pwfxSrc, pwfxDst, pwfltr, dwCallback, dwInstance, fdwOpen), "msacm32.dll"
     {% end %}
   end
 
   def acmStreamClose(has : Win32cr::Media::Audio::HACMSTREAM, fdwClose : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.acmStreamClose(has, fdwClose)
+    Win32cr::LibCBridge.call C.acmStreamClose(has, fdwClose), "msacm32.dll"
     {% end %}
   end
 
   def acmStreamSize(has : Win32cr::Media::Audio::HACMSTREAM, cbInput : UInt32, pdwOutputBytes : UInt32*, fdwSize : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.acmStreamSize(has, cbInput, pdwOutputBytes, fdwSize)
+    Win32cr::LibCBridge.call C.acmStreamSize(has, cbInput, pdwOutputBytes, fdwSize), "msacm32.dll"
     {% end %}
   end
 
   def acmStreamReset(has : Win32cr::Media::Audio::HACMSTREAM, fdwReset : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.acmStreamReset(has, fdwReset)
+    Win32cr::LibCBridge.call C.acmStreamReset(has, fdwReset), "msacm32.dll"
     {% end %}
   end
 
   def acmStreamMessage(has : Win32cr::Media::Audio::HACMSTREAM, uMsg : UInt32, lParam1 : Win32cr::Foundation::LPARAM, lParam2 : Win32cr::Foundation::LPARAM) : UInt32
     {% if !flag?(:docs) %}
-    C.acmStreamMessage(has, uMsg, lParam1, lParam2)
+    Win32cr::LibCBridge.call C.acmStreamMessage(has, uMsg, lParam1, lParam2), "msacm32.dll"
     {% end %}
   end
 
   def acmStreamConvert(has : Win32cr::Media::Audio::HACMSTREAM, pash : Win32cr::Media::Audio::ACMSTREAMHEADER*, fdwConvert : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.acmStreamConvert(has, pash, fdwConvert)
+    Win32cr::LibCBridge.call C.acmStreamConvert(has, pash, fdwConvert), "msacm32.dll"
     {% end %}
   end
 
   def acmStreamPrepareHeader(has : Win32cr::Media::Audio::HACMSTREAM, pash : Win32cr::Media::Audio::ACMSTREAMHEADER*, fdwPrepare : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.acmStreamPrepareHeader(has, pash, fdwPrepare)
+    Win32cr::LibCBridge.call C.acmStreamPrepareHeader(has, pash, fdwPrepare), "msacm32.dll"
     {% end %}
   end
 
   def acmStreamUnprepareHeader(has : Win32cr::Media::Audio::HACMSTREAM, pash : Win32cr::Media::Audio::ACMSTREAMHEADER*, fdwUnprepare : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.acmStreamUnprepareHeader(has, pash, fdwUnprepare)
+    Win32cr::LibCBridge.call C.acmStreamUnprepareHeader(has, pash, fdwUnprepare), "msacm32.dll"
     {% end %}
   end
 

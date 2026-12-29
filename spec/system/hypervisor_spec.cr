@@ -1,8 +1,8 @@
 require "../spec_helper"
 require "../../src/win32cr/system/hypervisor"
 
-# Only sizes: a program that calls these functions does not start on machines
-# without the Windows Hypervisor Platform feature.
+# Only sizes: these functions need the Windows Hypervisor Platform feature, and
+# with -Dwin32cr_link a program that calls them does not start without it.
 module Win32cr::System
   describe Win32cr::System::Hypervisor do
     it "has the struct sizes of WinHvPlatformDefs.h on every architecture" do

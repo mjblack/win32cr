@@ -1,4 +1,5 @@
 require "./../foundation.cr"
+require "./../libc_bridge.cr"
 
 module Win32cr::NetworkManagement::WNet
   extend self
@@ -383,391 +384,391 @@ module Win32cr::NetworkManagement::WNet
 
   def wNetAddConnectionA(lpRemoteName : Win32cr::Foundation::PSTR, lpPassword : Win32cr::Foundation::PSTR, lpLocalName : Win32cr::Foundation::PSTR) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.WNetAddConnectionA(lpRemoteName, lpPassword, lpLocalName)
+    Win32cr::LibCBridge.call C.WNetAddConnectionA(lpRemoteName, lpPassword, lpLocalName), "mpr.dll"
     {% end %}
   end
 
   def wNetAddConnectionW(lpRemoteName : Win32cr::Foundation::PWSTR, lpPassword : Win32cr::Foundation::PWSTR, lpLocalName : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.WNetAddConnectionW(lpRemoteName, lpPassword, lpLocalName)
+    Win32cr::LibCBridge.call C.WNetAddConnectionW(lpRemoteName, lpPassword, lpLocalName), "mpr.dll"
     {% end %}
   end
 
   def wNetAddConnection2A(lpNetResource : Win32cr::NetworkManagement::WNet::NETRESOURCEA*, lpPassword : Win32cr::Foundation::PSTR, lpUserName : Win32cr::Foundation::PSTR, dwFlags : Win32cr::NetworkManagement::WNet::NET_CONNECT_FLAGS) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.WNetAddConnection2A(lpNetResource, lpPassword, lpUserName, dwFlags)
+    Win32cr::LibCBridge.call C.WNetAddConnection2A(lpNetResource, lpPassword, lpUserName, dwFlags), "mpr.dll"
     {% end %}
   end
 
   def wNetAddConnection2W(lpNetResource : Win32cr::NetworkManagement::WNet::NETRESOURCEW*, lpPassword : Win32cr::Foundation::PWSTR, lpUserName : Win32cr::Foundation::PWSTR, dwFlags : Win32cr::NetworkManagement::WNet::NET_CONNECT_FLAGS) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.WNetAddConnection2W(lpNetResource, lpPassword, lpUserName, dwFlags)
+    Win32cr::LibCBridge.call C.WNetAddConnection2W(lpNetResource, lpPassword, lpUserName, dwFlags), "mpr.dll"
     {% end %}
   end
 
   def wNetAddConnection3A(hwndOwner : Win32cr::Foundation::HWND, lpNetResource : Win32cr::NetworkManagement::WNet::NETRESOURCEA*, lpPassword : Win32cr::Foundation::PSTR, lpUserName : Win32cr::Foundation::PSTR, dwFlags : Win32cr::NetworkManagement::WNet::NET_CONNECT_FLAGS) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.WNetAddConnection3A(hwndOwner, lpNetResource, lpPassword, lpUserName, dwFlags)
+    Win32cr::LibCBridge.call C.WNetAddConnection3A(hwndOwner, lpNetResource, lpPassword, lpUserName, dwFlags), "mpr.dll"
     {% end %}
   end
 
   def wNetAddConnection3W(hwndOwner : Win32cr::Foundation::HWND, lpNetResource : Win32cr::NetworkManagement::WNet::NETRESOURCEW*, lpPassword : Win32cr::Foundation::PWSTR, lpUserName : Win32cr::Foundation::PWSTR, dwFlags : Win32cr::NetworkManagement::WNet::NET_CONNECT_FLAGS) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.WNetAddConnection3W(hwndOwner, lpNetResource, lpPassword, lpUserName, dwFlags)
+    Win32cr::LibCBridge.call C.WNetAddConnection3W(hwndOwner, lpNetResource, lpPassword, lpUserName, dwFlags), "mpr.dll"
     {% end %}
   end
 
   def wNetAddConnection4A(hwndOwner : Win32cr::Foundation::HWND, lpNetResource : Win32cr::NetworkManagement::WNet::NETRESOURCEA*, pAuthBuffer : Void*, cbAuthBuffer : UInt32, dwFlags : Win32cr::NetworkManagement::WNet::NET_CONNECT_FLAGS, lpUseOptions : UInt8*, cbUseOptions : UInt32) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.WNetAddConnection4A(hwndOwner, lpNetResource, pAuthBuffer, cbAuthBuffer, dwFlags, lpUseOptions, cbUseOptions)
+    Win32cr::LibCBridge.call C.WNetAddConnection4A(hwndOwner, lpNetResource, pAuthBuffer, cbAuthBuffer, dwFlags, lpUseOptions, cbUseOptions), "mpr.dll"
     {% end %}
   end
 
   def wNetAddConnection4W(hwndOwner : Win32cr::Foundation::HWND, lpNetResource : Win32cr::NetworkManagement::WNet::NETRESOURCEW*, pAuthBuffer : Void*, cbAuthBuffer : UInt32, dwFlags : Win32cr::NetworkManagement::WNet::NET_CONNECT_FLAGS, lpUseOptions : UInt8*, cbUseOptions : UInt32) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.WNetAddConnection4W(hwndOwner, lpNetResource, pAuthBuffer, cbAuthBuffer, dwFlags, lpUseOptions, cbUseOptions)
+    Win32cr::LibCBridge.call C.WNetAddConnection4W(hwndOwner, lpNetResource, pAuthBuffer, cbAuthBuffer, dwFlags, lpUseOptions, cbUseOptions), "mpr.dll"
     {% end %}
   end
 
   def wNetCancelConnectionA(lpName : Win32cr::Foundation::PSTR, fForce : Win32cr::Foundation::BOOL) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.WNetCancelConnectionA(lpName, fForce)
+    Win32cr::LibCBridge.call C.WNetCancelConnectionA(lpName, fForce), "mpr.dll"
     {% end %}
   end
 
   def wNetCancelConnectionW(lpName : Win32cr::Foundation::PWSTR, fForce : Win32cr::Foundation::BOOL) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.WNetCancelConnectionW(lpName, fForce)
+    Win32cr::LibCBridge.call C.WNetCancelConnectionW(lpName, fForce), "mpr.dll"
     {% end %}
   end
 
   def wNetCancelConnection2A(lpName : Win32cr::Foundation::PSTR, dwFlags : Win32cr::NetworkManagement::WNet::NET_CONNECT_FLAGS, fForce : Win32cr::Foundation::BOOL) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.WNetCancelConnection2A(lpName, dwFlags, fForce)
+    Win32cr::LibCBridge.call C.WNetCancelConnection2A(lpName, dwFlags, fForce), "mpr.dll"
     {% end %}
   end
 
   def wNetCancelConnection2W(lpName : Win32cr::Foundation::PWSTR, dwFlags : Win32cr::NetworkManagement::WNet::NET_CONNECT_FLAGS, fForce : Win32cr::Foundation::BOOL) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.WNetCancelConnection2W(lpName, dwFlags, fForce)
+    Win32cr::LibCBridge.call C.WNetCancelConnection2W(lpName, dwFlags, fForce), "mpr.dll"
     {% end %}
   end
 
   def wNetGetConnectionA(lpLocalName : Win32cr::Foundation::PSTR, lpRemoteName : Win32cr::Foundation::PSTR, lpnLength : UInt32*) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.WNetGetConnectionA(lpLocalName, lpRemoteName, lpnLength)
+    Win32cr::LibCBridge.call C.WNetGetConnectionA(lpLocalName, lpRemoteName, lpnLength), "mpr.dll"
     {% end %}
   end
 
   def wNetGetConnectionW(lpLocalName : Win32cr::Foundation::PWSTR, lpRemoteName : Win32cr::Foundation::PWSTR, lpnLength : UInt32*) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.WNetGetConnectionW(lpLocalName, lpRemoteName, lpnLength)
+    Win32cr::LibCBridge.call C.WNetGetConnectionW(lpLocalName, lpRemoteName, lpnLength), "mpr.dll"
     {% end %}
   end
 
   def wNetUseConnectionA(hwndOwner : Win32cr::Foundation::HWND, lpNetResource : Win32cr::NetworkManagement::WNet::NETRESOURCEA*, lpPassword : Win32cr::Foundation::PSTR, lpUserId : Win32cr::Foundation::PSTR, dwFlags : Win32cr::NetworkManagement::WNet::NET_CONNECT_FLAGS, lpAccessName : Win32cr::Foundation::PSTR, lpBufferSize : UInt32*, lpResult : UInt32*) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.WNetUseConnectionA(hwndOwner, lpNetResource, lpPassword, lpUserId, dwFlags, lpAccessName, lpBufferSize, lpResult)
+    Win32cr::LibCBridge.call C.WNetUseConnectionA(hwndOwner, lpNetResource, lpPassword, lpUserId, dwFlags, lpAccessName, lpBufferSize, lpResult), "mpr.dll"
     {% end %}
   end
 
   def wNetUseConnectionW(hwndOwner : Win32cr::Foundation::HWND, lpNetResource : Win32cr::NetworkManagement::WNet::NETRESOURCEW*, lpPassword : Win32cr::Foundation::PWSTR, lpUserId : Win32cr::Foundation::PWSTR, dwFlags : Win32cr::NetworkManagement::WNet::NET_CONNECT_FLAGS, lpAccessName : Win32cr::Foundation::PWSTR, lpBufferSize : UInt32*, lpResult : UInt32*) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.WNetUseConnectionW(hwndOwner, lpNetResource, lpPassword, lpUserId, dwFlags, lpAccessName, lpBufferSize, lpResult)
+    Win32cr::LibCBridge.call C.WNetUseConnectionW(hwndOwner, lpNetResource, lpPassword, lpUserId, dwFlags, lpAccessName, lpBufferSize, lpResult), "mpr.dll"
     {% end %}
   end
 
   def wNetUseConnection4A(hwndOwner : Win32cr::Foundation::HWND, lpNetResource : Win32cr::NetworkManagement::WNet::NETRESOURCEA*, pAuthBuffer : Void*, cbAuthBuffer : UInt32, dwFlags : UInt32, lpUseOptions : UInt8*, cbUseOptions : UInt32, lpAccessName : Win32cr::Foundation::PSTR, lpBufferSize : UInt32*, lpResult : UInt32*) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.WNetUseConnection4A(hwndOwner, lpNetResource, pAuthBuffer, cbAuthBuffer, dwFlags, lpUseOptions, cbUseOptions, lpAccessName, lpBufferSize, lpResult)
+    Win32cr::LibCBridge.call C.WNetUseConnection4A(hwndOwner, lpNetResource, pAuthBuffer, cbAuthBuffer, dwFlags, lpUseOptions, cbUseOptions, lpAccessName, lpBufferSize, lpResult), "mpr.dll"
     {% end %}
   end
 
   def wNetUseConnection4W(hwndOwner : Win32cr::Foundation::HWND, lpNetResource : Win32cr::NetworkManagement::WNet::NETRESOURCEW*, pAuthBuffer : Void*, cbAuthBuffer : UInt32, dwFlags : UInt32, lpUseOptions : UInt8*, cbUseOptions : UInt32, lpAccessName : Win32cr::Foundation::PWSTR, lpBufferSize : UInt32*, lpResult : UInt32*) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.WNetUseConnection4W(hwndOwner, lpNetResource, pAuthBuffer, cbAuthBuffer, dwFlags, lpUseOptions, cbUseOptions, lpAccessName, lpBufferSize, lpResult)
+    Win32cr::LibCBridge.call C.WNetUseConnection4W(hwndOwner, lpNetResource, pAuthBuffer, cbAuthBuffer, dwFlags, lpUseOptions, cbUseOptions, lpAccessName, lpBufferSize, lpResult), "mpr.dll"
     {% end %}
   end
 
   def wNetConnectionDialog(hwnd : Win32cr::Foundation::HWND, dwType : UInt32) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.WNetConnectionDialog(hwnd, dwType)
+    Win32cr::LibCBridge.call C.WNetConnectionDialog(hwnd, dwType), "mpr.dll"
     {% end %}
   end
 
   def wNetDisconnectDialog(hwnd : Win32cr::Foundation::HWND, dwType : UInt32) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.WNetDisconnectDialog(hwnd, dwType)
+    Win32cr::LibCBridge.call C.WNetDisconnectDialog(hwnd, dwType), "mpr.dll"
     {% end %}
   end
 
   def wNetConnectionDialog1A(lpConnDlgStruct : Win32cr::NetworkManagement::WNet::CONNECTDLGSTRUCTA*) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.WNetConnectionDialog1A(lpConnDlgStruct)
+    Win32cr::LibCBridge.call C.WNetConnectionDialog1A(lpConnDlgStruct), "mpr.dll"
     {% end %}
   end
 
   def wNetConnectionDialog1W(lpConnDlgStruct : Win32cr::NetworkManagement::WNet::CONNECTDLGSTRUCTW*) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.WNetConnectionDialog1W(lpConnDlgStruct)
+    Win32cr::LibCBridge.call C.WNetConnectionDialog1W(lpConnDlgStruct), "mpr.dll"
     {% end %}
   end
 
   def wNetDisconnectDialog1A(lpConnDlgStruct : Win32cr::NetworkManagement::WNet::DISCDLGSTRUCTA*) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.WNetDisconnectDialog1A(lpConnDlgStruct)
+    Win32cr::LibCBridge.call C.WNetDisconnectDialog1A(lpConnDlgStruct), "mpr.dll"
     {% end %}
   end
 
   def wNetDisconnectDialog1W(lpConnDlgStruct : Win32cr::NetworkManagement::WNet::DISCDLGSTRUCTW*) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.WNetDisconnectDialog1W(lpConnDlgStruct)
+    Win32cr::LibCBridge.call C.WNetDisconnectDialog1W(lpConnDlgStruct), "mpr.dll"
     {% end %}
   end
 
   def wNetOpenEnumA(dwScope : Win32cr::NetworkManagement::WNet::NET_RESOURCE_SCOPE, dwType : Win32cr::NetworkManagement::WNet::NET_RESOURCE_TYPE, dwUsage : Win32cr::NetworkManagement::WNet::WNET_OPEN_ENUM_USAGE, lpNetResource : Win32cr::NetworkManagement::WNet::NETRESOURCEA*, lphEnum : Win32cr::Foundation::HANDLE*) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.WNetOpenEnumA(dwScope, dwType, dwUsage, lpNetResource, lphEnum)
+    Win32cr::LibCBridge.call C.WNetOpenEnumA(dwScope, dwType, dwUsage, lpNetResource, lphEnum), "mpr.dll"
     {% end %}
   end
 
   def wNetOpenEnumW(dwScope : Win32cr::NetworkManagement::WNet::NET_RESOURCE_SCOPE, dwType : Win32cr::NetworkManagement::WNet::NET_RESOURCE_TYPE, dwUsage : Win32cr::NetworkManagement::WNet::WNET_OPEN_ENUM_USAGE, lpNetResource : Win32cr::NetworkManagement::WNet::NETRESOURCEW*, lphEnum : Win32cr::Foundation::HANDLE*) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.WNetOpenEnumW(dwScope, dwType, dwUsage, lpNetResource, lphEnum)
+    Win32cr::LibCBridge.call C.WNetOpenEnumW(dwScope, dwType, dwUsage, lpNetResource, lphEnum), "mpr.dll"
     {% end %}
   end
 
   def wNetEnumResourceA(hEnum : Win32cr::Foundation::HANDLE, lpcCount : UInt32*, lpBuffer : Void*, lpBufferSize : UInt32*) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.WNetEnumResourceA(hEnum, lpcCount, lpBuffer, lpBufferSize)
+    Win32cr::LibCBridge.call C.WNetEnumResourceA(hEnum, lpcCount, lpBuffer, lpBufferSize), "mpr.dll"
     {% end %}
   end
 
   def wNetEnumResourceW(hEnum : Win32cr::Foundation::HANDLE, lpcCount : UInt32*, lpBuffer : Void*, lpBufferSize : UInt32*) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.WNetEnumResourceW(hEnum, lpcCount, lpBuffer, lpBufferSize)
+    Win32cr::LibCBridge.call C.WNetEnumResourceW(hEnum, lpcCount, lpBuffer, lpBufferSize), "mpr.dll"
     {% end %}
   end
 
   def wNetCloseEnum(hEnum : Win32cr::Foundation::HANDLE) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.WNetCloseEnum(hEnum)
+    Win32cr::LibCBridge.call C.WNetCloseEnum(hEnum), "mpr.dll"
     {% end %}
   end
 
   def wNetGetResourceParentA(lpNetResource : Win32cr::NetworkManagement::WNet::NETRESOURCEA*, lpBuffer : Void*, lpcbBuffer : UInt32*) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.WNetGetResourceParentA(lpNetResource, lpBuffer, lpcbBuffer)
+    Win32cr::LibCBridge.call C.WNetGetResourceParentA(lpNetResource, lpBuffer, lpcbBuffer), "mpr.dll"
     {% end %}
   end
 
   def wNetGetResourceParentW(lpNetResource : Win32cr::NetworkManagement::WNet::NETRESOURCEW*, lpBuffer : Void*, lpcbBuffer : UInt32*) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.WNetGetResourceParentW(lpNetResource, lpBuffer, lpcbBuffer)
+    Win32cr::LibCBridge.call C.WNetGetResourceParentW(lpNetResource, lpBuffer, lpcbBuffer), "mpr.dll"
     {% end %}
   end
 
   def wNetGetResourceInformationA(lpNetResource : Win32cr::NetworkManagement::WNet::NETRESOURCEA*, lpBuffer : Void*, lpcbBuffer : UInt32*, lplpSystem : Win32cr::Foundation::PSTR*) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.WNetGetResourceInformationA(lpNetResource, lpBuffer, lpcbBuffer, lplpSystem)
+    Win32cr::LibCBridge.call C.WNetGetResourceInformationA(lpNetResource, lpBuffer, lpcbBuffer, lplpSystem), "mpr.dll"
     {% end %}
   end
 
   def wNetGetResourceInformationW(lpNetResource : Win32cr::NetworkManagement::WNet::NETRESOURCEW*, lpBuffer : Void*, lpcbBuffer : UInt32*, lplpSystem : Win32cr::Foundation::PWSTR*) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.WNetGetResourceInformationW(lpNetResource, lpBuffer, lpcbBuffer, lplpSystem)
+    Win32cr::LibCBridge.call C.WNetGetResourceInformationW(lpNetResource, lpBuffer, lpcbBuffer, lplpSystem), "mpr.dll"
     {% end %}
   end
 
   def wNetGetUniversalNameA(lpLocalPath : Win32cr::Foundation::PSTR, dwInfoLevel : Win32cr::NetworkManagement::WNet::UNC_INFO_LEVEL, lpBuffer : Void*, lpBufferSize : UInt32*) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.WNetGetUniversalNameA(lpLocalPath, dwInfoLevel, lpBuffer, lpBufferSize)
+    Win32cr::LibCBridge.call C.WNetGetUniversalNameA(lpLocalPath, dwInfoLevel, lpBuffer, lpBufferSize), "mpr.dll"
     {% end %}
   end
 
   def wNetGetUniversalNameW(lpLocalPath : Win32cr::Foundation::PWSTR, dwInfoLevel : Win32cr::NetworkManagement::WNet::UNC_INFO_LEVEL, lpBuffer : Void*, lpBufferSize : UInt32*) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.WNetGetUniversalNameW(lpLocalPath, dwInfoLevel, lpBuffer, lpBufferSize)
+    Win32cr::LibCBridge.call C.WNetGetUniversalNameW(lpLocalPath, dwInfoLevel, lpBuffer, lpBufferSize), "mpr.dll"
     {% end %}
   end
 
   def wNetGetUserA(lpName : Win32cr::Foundation::PSTR, lpUserName : Win32cr::Foundation::PSTR, lpnLength : UInt32*) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.WNetGetUserA(lpName, lpUserName, lpnLength)
+    Win32cr::LibCBridge.call C.WNetGetUserA(lpName, lpUserName, lpnLength), "mpr.dll"
     {% end %}
   end
 
   def wNetGetUserW(lpName : Win32cr::Foundation::PWSTR, lpUserName : Win32cr::Foundation::PWSTR, lpnLength : UInt32*) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.WNetGetUserW(lpName, lpUserName, lpnLength)
+    Win32cr::LibCBridge.call C.WNetGetUserW(lpName, lpUserName, lpnLength), "mpr.dll"
     {% end %}
   end
 
   def wNetGetProviderNameA(dwNetType : UInt32, lpProviderName : Win32cr::Foundation::PSTR, lpBufferSize : UInt32*) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.WNetGetProviderNameA(dwNetType, lpProviderName, lpBufferSize)
+    Win32cr::LibCBridge.call C.WNetGetProviderNameA(dwNetType, lpProviderName, lpBufferSize), "mpr.dll"
     {% end %}
   end
 
   def wNetGetProviderNameW(dwNetType : UInt32, lpProviderName : Win32cr::Foundation::PWSTR, lpBufferSize : UInt32*) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.WNetGetProviderNameW(dwNetType, lpProviderName, lpBufferSize)
+    Win32cr::LibCBridge.call C.WNetGetProviderNameW(dwNetType, lpProviderName, lpBufferSize), "mpr.dll"
     {% end %}
   end
 
   def wNetGetNetworkInformationA(lpProvider : Win32cr::Foundation::PSTR, lpNetInfoStruct : Win32cr::NetworkManagement::WNet::NETINFOSTRUCT*) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.WNetGetNetworkInformationA(lpProvider, lpNetInfoStruct)
+    Win32cr::LibCBridge.call C.WNetGetNetworkInformationA(lpProvider, lpNetInfoStruct), "mpr.dll"
     {% end %}
   end
 
   def wNetGetNetworkInformationW(lpProvider : Win32cr::Foundation::PWSTR, lpNetInfoStruct : Win32cr::NetworkManagement::WNet::NETINFOSTRUCT*) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.WNetGetNetworkInformationW(lpProvider, lpNetInfoStruct)
+    Win32cr::LibCBridge.call C.WNetGetNetworkInformationW(lpProvider, lpNetInfoStruct), "mpr.dll"
     {% end %}
   end
 
   def wNetGetLastErrorA(lpError : UInt32*, lpErrorBuf : Win32cr::Foundation::PSTR, nErrorBufSize : UInt32, lpNameBuf : Win32cr::Foundation::PSTR, nNameBufSize : UInt32) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.WNetGetLastErrorA(lpError, lpErrorBuf, nErrorBufSize, lpNameBuf, nNameBufSize)
+    Win32cr::LibCBridge.call C.WNetGetLastErrorA(lpError, lpErrorBuf, nErrorBufSize, lpNameBuf, nNameBufSize), "mpr.dll"
     {% end %}
   end
 
   def wNetGetLastErrorW(lpError : UInt32*, lpErrorBuf : Win32cr::Foundation::PWSTR, nErrorBufSize : UInt32, lpNameBuf : Win32cr::Foundation::PWSTR, nNameBufSize : UInt32) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.WNetGetLastErrorW(lpError, lpErrorBuf, nErrorBufSize, lpNameBuf, nNameBufSize)
+    Win32cr::LibCBridge.call C.WNetGetLastErrorW(lpError, lpErrorBuf, nErrorBufSize, lpNameBuf, nNameBufSize), "mpr.dll"
     {% end %}
   end
 
   def multinetGetConnectionPerformanceA(lpNetResource : Win32cr::NetworkManagement::WNet::NETRESOURCEA*, lpNetConnectInfoStruct : Win32cr::NetworkManagement::WNet::NETCONNECTINFOSTRUCT*) : UInt32
     {% if !flag?(:docs) %}
-    C.MultinetGetConnectionPerformanceA(lpNetResource, lpNetConnectInfoStruct)
+    Win32cr::LibCBridge.call C.MultinetGetConnectionPerformanceA(lpNetResource, lpNetConnectInfoStruct), "mpr.dll"
     {% end %}
   end
 
   def multinetGetConnectionPerformanceW(lpNetResource : Win32cr::NetworkManagement::WNet::NETRESOURCEW*, lpNetConnectInfoStruct : Win32cr::NetworkManagement::WNet::NETCONNECTINFOSTRUCT*) : UInt32
     {% if !flag?(:docs) %}
-    C.MultinetGetConnectionPerformanceW(lpNetResource, lpNetConnectInfoStruct)
+    Win32cr::LibCBridge.call C.MultinetGetConnectionPerformanceW(lpNetResource, lpNetConnectInfoStruct), "mpr.dll"
     {% end %}
   end
 
   def nPAddConnection(lpNetResource : Win32cr::NetworkManagement::WNet::NETRESOURCEW*, lpPassword : Win32cr::Foundation::PWSTR, lpUserName : Win32cr::Foundation::PWSTR) : UInt32
     {% if !flag?(:docs) %}
-    C.NPAddConnection(lpNetResource, lpPassword, lpUserName)
+    Win32cr::LibCBridge.call C.NPAddConnection(lpNetResource, lpPassword, lpUserName), "davclnt.dll"
     {% end %}
   end
 
   def nPAddConnection3(hwndOwner : Win32cr::Foundation::HWND, lpNetResource : Win32cr::NetworkManagement::WNet::NETRESOURCEW*, lpPassword : Win32cr::Foundation::PWSTR, lpUserName : Win32cr::Foundation::PWSTR, dwFlags : Win32cr::NetworkManagement::WNet::NET_CONNECT_FLAGS) : UInt32
     {% if !flag?(:docs) %}
-    C.NPAddConnection3(hwndOwner, lpNetResource, lpPassword, lpUserName, dwFlags)
+    Win32cr::LibCBridge.call C.NPAddConnection3(hwndOwner, lpNetResource, lpPassword, lpUserName, dwFlags), "davclnt.dll"
     {% end %}
   end
 
   def nPAddConnection4(hwndOwner : Win32cr::Foundation::HWND, lpNetResource : Win32cr::NetworkManagement::WNet::NETRESOURCEW*, lpAuthBuffer : Void*, cbAuthBuffer : UInt32, dwFlags : UInt32, lpUseOptions : UInt8*, cbUseOptions : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.NPAddConnection4(hwndOwner, lpNetResource, lpAuthBuffer, cbAuthBuffer, dwFlags, lpUseOptions, cbUseOptions)
+    Win32cr::LibCBridge.call C.NPAddConnection4(hwndOwner, lpNetResource, lpAuthBuffer, cbAuthBuffer, dwFlags, lpUseOptions, cbUseOptions), "ntlanman.dll"
     {% end %}
   end
 
   def nPCancelConnection(lpName : Win32cr::Foundation::PWSTR, fForce : Win32cr::Foundation::BOOL) : UInt32
     {% if !flag?(:docs) %}
-    C.NPCancelConnection(lpName, fForce)
+    Win32cr::LibCBridge.call C.NPCancelConnection(lpName, fForce), "davclnt.dll"
     {% end %}
   end
 
   def nPCancelConnection2(lpName : Win32cr::Foundation::PWSTR, fForce : Win32cr::Foundation::BOOL, dwFlags : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.NPCancelConnection2(lpName, fForce, dwFlags)
+    Win32cr::LibCBridge.call C.NPCancelConnection2(lpName, fForce, dwFlags), "ntlanman.dll"
     {% end %}
   end
 
   def nPGetConnection(lpLocalName : Win32cr::Foundation::PWSTR, lpRemoteName : Win32cr::Foundation::PWSTR, lpnBufferLen : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.NPGetConnection(lpLocalName, lpRemoteName, lpnBufferLen)
+    Win32cr::LibCBridge.call C.NPGetConnection(lpLocalName, lpRemoteName, lpnBufferLen), "davclnt.dll"
     {% end %}
   end
 
   def nPGetConnection3(lpLocalName : Win32cr::Foundation::PWSTR, dwLevel : UInt32, lpBuffer : Void*, lpBufferSize : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.NPGetConnection3(lpLocalName, dwLevel, lpBuffer, lpBufferSize)
+    Win32cr::LibCBridge.call C.NPGetConnection3(lpLocalName, dwLevel, lpBuffer, lpBufferSize), "ntlanman.dll"
     {% end %}
   end
 
   def nPGetUniversalName(lpLocalPath : Win32cr::Foundation::PWSTR, dwInfoLevel : Win32cr::NetworkManagement::WNet::UNC_INFO_LEVEL, lpBuffer : Void*, lpBufferSize : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.NPGetUniversalName(lpLocalPath, dwInfoLevel, lpBuffer, lpBufferSize)
+    Win32cr::LibCBridge.call C.NPGetUniversalName(lpLocalPath, dwInfoLevel, lpBuffer, lpBufferSize), "davclnt.dll"
     {% end %}
   end
 
   def nPGetConnectionPerformance(lpRemoteName : Win32cr::Foundation::PWSTR, lpNetConnectInfo : Win32cr::NetworkManagement::WNet::NETCONNECTINFOSTRUCT*) : UInt32
     {% if !flag?(:docs) %}
-    C.NPGetConnectionPerformance(lpRemoteName, lpNetConnectInfo)
+    Win32cr::LibCBridge.call C.NPGetConnectionPerformance(lpRemoteName, lpNetConnectInfo), "ntlanman.dll"
     {% end %}
   end
 
   def nPOpenEnum(dwScope : UInt32, dwType : UInt32, dwUsage : UInt32, lpNetResource : Win32cr::NetworkManagement::WNet::NETRESOURCEW*, lphEnum : Win32cr::Foundation::HANDLE*) : UInt32
     {% if !flag?(:docs) %}
-    C.NPOpenEnum(dwScope, dwType, dwUsage, lpNetResource, lphEnum)
+    Win32cr::LibCBridge.call C.NPOpenEnum(dwScope, dwType, dwUsage, lpNetResource, lphEnum), "davclnt.dll"
     {% end %}
   end
 
   def nPEnumResource(hEnum : Win32cr::Foundation::HANDLE, lpcCount : UInt32*, lpBuffer : Void*, lpBufferSize : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.NPEnumResource(hEnum, lpcCount, lpBuffer, lpBufferSize)
+    Win32cr::LibCBridge.call C.NPEnumResource(hEnum, lpcCount, lpBuffer, lpBufferSize), "davclnt.dll"
     {% end %}
   end
 
   def nPCloseEnum(hEnum : Win32cr::Foundation::HANDLE) : UInt32
     {% if !flag?(:docs) %}
-    C.NPCloseEnum(hEnum)
+    Win32cr::LibCBridge.call C.NPCloseEnum(hEnum), "davclnt.dll"
     {% end %}
   end
 
   def nPGetCaps(ndex : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.NPGetCaps(ndex)
+    Win32cr::LibCBridge.call C.NPGetCaps(ndex), "davclnt.dll"
     {% end %}
   end
 
   def nPGetUser(lpName : Win32cr::Foundation::PWSTR, lpUserName : Win32cr::Foundation::PWSTR, lpnBufferLen : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.NPGetUser(lpName, lpUserName, lpnBufferLen)
+    Win32cr::LibCBridge.call C.NPGetUser(lpName, lpUserName, lpnBufferLen), "davclnt.dll"
     {% end %}
   end
 
   def nPGetPersistentUseOptionsForConnection(lpRemotePath : Win32cr::Foundation::PWSTR, lpReadUseOptions : UInt8*, cbReadUseOptions : UInt32, lpWriteUseOptions : UInt8*, lpSizeWriteUseOptions : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.NPGetPersistentUseOptionsForConnection(lpRemotePath, lpReadUseOptions, cbReadUseOptions, lpWriteUseOptions, lpSizeWriteUseOptions)
+    Win32cr::LibCBridge.call C.NPGetPersistentUseOptionsForConnection(lpRemotePath, lpReadUseOptions, cbReadUseOptions, lpWriteUseOptions, lpSizeWriteUseOptions), "ntlanman.dll"
     {% end %}
   end
 
   def nPGetResourceParent(lpNetResource : Win32cr::NetworkManagement::WNet::NETRESOURCEW*, lpBuffer : Void*, lpBufferSize : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.NPGetResourceParent(lpNetResource, lpBuffer, lpBufferSize)
+    Win32cr::LibCBridge.call C.NPGetResourceParent(lpNetResource, lpBuffer, lpBufferSize), "davclnt.dll"
     {% end %}
   end
 
   def nPGetResourceInformation(lpNetResource : Win32cr::NetworkManagement::WNet::NETRESOURCEW*, lpBuffer : Void*, lpBufferSize : UInt32*, lplpSystem : Win32cr::Foundation::PWSTR*) : UInt32
     {% if !flag?(:docs) %}
-    C.NPGetResourceInformation(lpNetResource, lpBuffer, lpBufferSize, lplpSystem)
+    Win32cr::LibCBridge.call C.NPGetResourceInformation(lpNetResource, lpBuffer, lpBufferSize, lplpSystem), "davclnt.dll"
     {% end %}
   end
 
   def nPFormatNetworkName(lpRemoteName : Win32cr::Foundation::PWSTR, lpFormattedName : Win32cr::Foundation::PWSTR, lpnLength : UInt32*, dwFlags : Win32cr::NetworkManagement::WNet::NETWORK_NAME_FORMAT_FLAGS, dwAveCharPerLine : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.NPFormatNetworkName(lpRemoteName, lpFormattedName, lpnLength, dwFlags, dwAveCharPerLine)
+    Win32cr::LibCBridge.call C.NPFormatNetworkName(lpRemoteName, lpFormattedName, lpnLength, dwFlags, dwAveCharPerLine), "davclnt.dll"
     {% end %}
   end
 
   def wNetSetLastErrorA(err : UInt32, lpError : Win32cr::Foundation::PSTR, lpProviders : Win32cr::Foundation::PSTR) : Void
     {% if !flag?(:docs) %}
-    C.WNetSetLastErrorA(err, lpError, lpProviders)
+    Win32cr::LibCBridge.call C.WNetSetLastErrorA(err, lpError, lpProviders), "mpr.dll"
     {% end %}
   end
 
   def wNetSetLastErrorW(err : UInt32, lpError : Win32cr::Foundation::PWSTR, lpProviders : Win32cr::Foundation::PWSTR) : Void
     {% if !flag?(:docs) %}
-    C.WNetSetLastErrorW(err, lpError, lpProviders)
+    Win32cr::LibCBridge.call C.WNetSetLastErrorW(err, lpError, lpProviders), "mpr.dll"
     {% end %}
   end
 

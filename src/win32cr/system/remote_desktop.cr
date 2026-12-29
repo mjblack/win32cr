@@ -7,6 +7,7 @@ require "./com/structured_storage.cr"
 require "./variant.cr"
 require "./win_rt.cr"
 require "./../ui/windows_and_messaging.cr"
+require "./../libc_bridge.cr"
 
 module Win32cr::System::RemoteDesktop
   extend self
@@ -7236,433 +7237,433 @@ module Win32cr::System::RemoteDesktop
 
   def wTSStopRemoteControlSession(logon_id : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.WTSStopRemoteControlSession(logon_id)
+    Win32cr::LibCBridge.call C.WTSStopRemoteControlSession(logon_id), "wtsapi32.dll"
     {% end %}
   end
 
   def wTSStartRemoteControlSessionW(pTargetServerName : Win32cr::Foundation::PWSTR, target_logon_id : UInt32, hotkey_vk : UInt8, hotkey_modifiers : UInt16) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.WTSStartRemoteControlSessionW(pTargetServerName, target_logon_id, hotkey_vk, hotkey_modifiers)
+    Win32cr::LibCBridge.call C.WTSStartRemoteControlSessionW(pTargetServerName, target_logon_id, hotkey_vk, hotkey_modifiers), "wtsapi32.dll"
     {% end %}
   end
 
   def wTSStartRemoteControlSessionA(pTargetServerName : Win32cr::Foundation::PSTR, target_logon_id : UInt32, hotkey_vk : UInt8, hotkey_modifiers : UInt16) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.WTSStartRemoteControlSessionA(pTargetServerName, target_logon_id, hotkey_vk, hotkey_modifiers)
+    Win32cr::LibCBridge.call C.WTSStartRemoteControlSessionA(pTargetServerName, target_logon_id, hotkey_vk, hotkey_modifiers), "wtsapi32.dll"
     {% end %}
   end
 
   def wTSConnectSessionA(logon_id : UInt32, target_logon_id : UInt32, pPassword : Win32cr::Foundation::PSTR, bWait : Win32cr::Foundation::BOOL) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.WTSConnectSessionA(logon_id, target_logon_id, pPassword, bWait)
+    Win32cr::LibCBridge.call C.WTSConnectSessionA(logon_id, target_logon_id, pPassword, bWait), "wtsapi32.dll"
     {% end %}
   end
 
   def wTSConnectSessionW(logon_id : UInt32, target_logon_id : UInt32, pPassword : Win32cr::Foundation::PWSTR, bWait : Win32cr::Foundation::BOOL) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.WTSConnectSessionW(logon_id, target_logon_id, pPassword, bWait)
+    Win32cr::LibCBridge.call C.WTSConnectSessionW(logon_id, target_logon_id, pPassword, bWait), "wtsapi32.dll"
     {% end %}
   end
 
   def wTSEnumerateServersW(pDomainName : Win32cr::Foundation::PWSTR, reserved : UInt32, version : UInt32, ppServerInfo : Win32cr::System::RemoteDesktop::WTS_SERVER_INFOW**, pCount : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.WTSEnumerateServersW(pDomainName, reserved, version, ppServerInfo, pCount)
+    Win32cr::LibCBridge.call C.WTSEnumerateServersW(pDomainName, reserved, version, ppServerInfo, pCount), "wtsapi32.dll"
     {% end %}
   end
 
   def wTSEnumerateServersA(pDomainName : Win32cr::Foundation::PSTR, reserved : UInt32, version : UInt32, ppServerInfo : Win32cr::System::RemoteDesktop::WTS_SERVER_INFOA**, pCount : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.WTSEnumerateServersA(pDomainName, reserved, version, ppServerInfo, pCount)
+    Win32cr::LibCBridge.call C.WTSEnumerateServersA(pDomainName, reserved, version, ppServerInfo, pCount), "wtsapi32.dll"
     {% end %}
   end
 
   def wTSOpenServerW(pServerName : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::HANDLE
     {% if !flag?(:docs) %}
-    C.WTSOpenServerW(pServerName)
+    Win32cr::LibCBridge.call C.WTSOpenServerW(pServerName), "wtsapi32.dll"
     {% end %}
   end
 
   def wTSOpenServerA(pServerName : Win32cr::Foundation::PSTR) : Win32cr::Foundation::HANDLE
     {% if !flag?(:docs) %}
-    C.WTSOpenServerA(pServerName)
+    Win32cr::LibCBridge.call C.WTSOpenServerA(pServerName), "wtsapi32.dll"
     {% end %}
   end
 
   def wTSOpenServerExW(pServerName : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::HANDLE
     {% if !flag?(:docs) %}
-    C.WTSOpenServerExW(pServerName)
+    Win32cr::LibCBridge.call C.WTSOpenServerExW(pServerName), "wtsapi32.dll"
     {% end %}
   end
 
   def wTSOpenServerExA(pServerName : Win32cr::Foundation::PSTR) : Win32cr::Foundation::HANDLE
     {% if !flag?(:docs) %}
-    C.WTSOpenServerExA(pServerName)
+    Win32cr::LibCBridge.call C.WTSOpenServerExA(pServerName), "wtsapi32.dll"
     {% end %}
   end
 
   def wTSCloseServer(hServer : Win32cr::Foundation::HANDLE) : Void
     {% if !flag?(:docs) %}
-    C.WTSCloseServer(hServer)
+    Win32cr::LibCBridge.call C.WTSCloseServer(hServer), "wtsapi32.dll"
     {% end %}
   end
 
   def wTSEnumerateSessionsW(hServer : Win32cr::Foundation::HANDLE, reserved : UInt32, version : UInt32, ppSessionInfo : Win32cr::System::RemoteDesktop::WTS_SESSION_INFOW**, pCount : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.WTSEnumerateSessionsW(hServer, reserved, version, ppSessionInfo, pCount)
+    Win32cr::LibCBridge.call C.WTSEnumerateSessionsW(hServer, reserved, version, ppSessionInfo, pCount), "wtsapi32.dll"
     {% end %}
   end
 
   def wTSEnumerateSessionsA(hServer : Win32cr::Foundation::HANDLE, reserved : UInt32, version : UInt32, ppSessionInfo : Win32cr::System::RemoteDesktop::WTS_SESSION_INFOA**, pCount : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.WTSEnumerateSessionsA(hServer, reserved, version, ppSessionInfo, pCount)
+    Win32cr::LibCBridge.call C.WTSEnumerateSessionsA(hServer, reserved, version, ppSessionInfo, pCount), "wtsapi32.dll"
     {% end %}
   end
 
   def wTSEnumerateSessionsExW(hServer : Win32cr::Foundation::HANDLE, pLevel : UInt32*, filter : UInt32, ppSessionInfo : Win32cr::System::RemoteDesktop::WTS_SESSION_INFO_1W**, pCount : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.WTSEnumerateSessionsExW(hServer, pLevel, filter, ppSessionInfo, pCount)
+    Win32cr::LibCBridge.call C.WTSEnumerateSessionsExW(hServer, pLevel, filter, ppSessionInfo, pCount), "wtsapi32.dll"
     {% end %}
   end
 
   def wTSEnumerateSessionsExA(hServer : Win32cr::Foundation::HANDLE, pLevel : UInt32*, filter : UInt32, ppSessionInfo : Win32cr::System::RemoteDesktop::WTS_SESSION_INFO_1A**, pCount : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.WTSEnumerateSessionsExA(hServer, pLevel, filter, ppSessionInfo, pCount)
+    Win32cr::LibCBridge.call C.WTSEnumerateSessionsExA(hServer, pLevel, filter, ppSessionInfo, pCount), "wtsapi32.dll"
     {% end %}
   end
 
   def wTSEnumerateProcessesW(hServer : Win32cr::Foundation::HANDLE, reserved : UInt32, version : UInt32, ppProcessInfo : Win32cr::System::RemoteDesktop::WTS_PROCESS_INFOW**, pCount : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.WTSEnumerateProcessesW(hServer, reserved, version, ppProcessInfo, pCount)
+    Win32cr::LibCBridge.call C.WTSEnumerateProcessesW(hServer, reserved, version, ppProcessInfo, pCount), "wtsapi32.dll"
     {% end %}
   end
 
   def wTSEnumerateProcessesA(hServer : Win32cr::Foundation::HANDLE, reserved : UInt32, version : UInt32, ppProcessInfo : Win32cr::System::RemoteDesktop::WTS_PROCESS_INFOA**, pCount : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.WTSEnumerateProcessesA(hServer, reserved, version, ppProcessInfo, pCount)
+    Win32cr::LibCBridge.call C.WTSEnumerateProcessesA(hServer, reserved, version, ppProcessInfo, pCount), "wtsapi32.dll"
     {% end %}
   end
 
   def wTSTerminateProcess(hServer : Win32cr::Foundation::HANDLE, process_id : UInt32, exit_code : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.WTSTerminateProcess(hServer, process_id, exit_code)
+    Win32cr::LibCBridge.call C.WTSTerminateProcess(hServer, process_id, exit_code), "wtsapi32.dll"
     {% end %}
   end
 
   def wTSQuerySessionInformationW(hServer : Win32cr::Foundation::HANDLE, session_id : UInt32, wts_info_class : Win32cr::System::RemoteDesktop::WTS_INFO_CLASS, ppBuffer : Win32cr::Foundation::PWSTR*, pBytesReturned : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.WTSQuerySessionInformationW(hServer, session_id, wts_info_class, ppBuffer, pBytesReturned)
+    Win32cr::LibCBridge.call C.WTSQuerySessionInformationW(hServer, session_id, wts_info_class, ppBuffer, pBytesReturned), "wtsapi32.dll"
     {% end %}
   end
 
   def wTSQuerySessionInformationA(hServer : Win32cr::Foundation::HANDLE, session_id : UInt32, wts_info_class : Win32cr::System::RemoteDesktop::WTS_INFO_CLASS, ppBuffer : Win32cr::Foundation::PSTR*, pBytesReturned : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.WTSQuerySessionInformationA(hServer, session_id, wts_info_class, ppBuffer, pBytesReturned)
+    Win32cr::LibCBridge.call C.WTSQuerySessionInformationA(hServer, session_id, wts_info_class, ppBuffer, pBytesReturned), "wtsapi32.dll"
     {% end %}
   end
 
   def wTSQueryUserConfigW(pServerName : Win32cr::Foundation::PWSTR, pUserName : Win32cr::Foundation::PWSTR, wts_config_class : Win32cr::System::RemoteDesktop::WTS_CONFIG_CLASS, ppBuffer : Win32cr::Foundation::PWSTR*, pBytesReturned : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.WTSQueryUserConfigW(pServerName, pUserName, wts_config_class, ppBuffer, pBytesReturned)
+    Win32cr::LibCBridge.call C.WTSQueryUserConfigW(pServerName, pUserName, wts_config_class, ppBuffer, pBytesReturned), "wtsapi32.dll"
     {% end %}
   end
 
   def wTSQueryUserConfigA(pServerName : Win32cr::Foundation::PSTR, pUserName : Win32cr::Foundation::PSTR, wts_config_class : Win32cr::System::RemoteDesktop::WTS_CONFIG_CLASS, ppBuffer : Win32cr::Foundation::PSTR*, pBytesReturned : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.WTSQueryUserConfigA(pServerName, pUserName, wts_config_class, ppBuffer, pBytesReturned)
+    Win32cr::LibCBridge.call C.WTSQueryUserConfigA(pServerName, pUserName, wts_config_class, ppBuffer, pBytesReturned), "wtsapi32.dll"
     {% end %}
   end
 
   def wTSSetUserConfigW(pServerName : Win32cr::Foundation::PWSTR, pUserName : Win32cr::Foundation::PWSTR, wts_config_class : Win32cr::System::RemoteDesktop::WTS_CONFIG_CLASS, pBuffer : Win32cr::Foundation::PWSTR, data_length : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.WTSSetUserConfigW(pServerName, pUserName, wts_config_class, pBuffer, data_length)
+    Win32cr::LibCBridge.call C.WTSSetUserConfigW(pServerName, pUserName, wts_config_class, pBuffer, data_length), "wtsapi32.dll"
     {% end %}
   end
 
   def wTSSetUserConfigA(pServerName : Win32cr::Foundation::PSTR, pUserName : Win32cr::Foundation::PSTR, wts_config_class : Win32cr::System::RemoteDesktop::WTS_CONFIG_CLASS, pBuffer : Win32cr::Foundation::PSTR, data_length : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.WTSSetUserConfigA(pServerName, pUserName, wts_config_class, pBuffer, data_length)
+    Win32cr::LibCBridge.call C.WTSSetUserConfigA(pServerName, pUserName, wts_config_class, pBuffer, data_length), "wtsapi32.dll"
     {% end %}
   end
 
   def wTSSendMessageW(hServer : Win32cr::Foundation::HANDLE, session_id : UInt32, pTitle : Win32cr::Foundation::PWSTR, title_length : UInt32, pMessage : Win32cr::Foundation::PWSTR, message_length : UInt32, style : Win32cr::UI::WindowsAndMessaging::MESSAGEBOX_STYLE, timeout : UInt32, pResponse : Win32cr::UI::WindowsAndMessaging::MESSAGEBOX_RESULT*, bWait : Win32cr::Foundation::BOOL) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.WTSSendMessageW(hServer, session_id, pTitle, title_length, pMessage, message_length, style, timeout, pResponse, bWait)
+    Win32cr::LibCBridge.call C.WTSSendMessageW(hServer, session_id, pTitle, title_length, pMessage, message_length, style, timeout, pResponse, bWait), "wtsapi32.dll"
     {% end %}
   end
 
   def wTSSendMessageA(hServer : Win32cr::Foundation::HANDLE, session_id : UInt32, pTitle : Win32cr::Foundation::PSTR, title_length : UInt32, pMessage : Win32cr::Foundation::PSTR, message_length : UInt32, style : Win32cr::UI::WindowsAndMessaging::MESSAGEBOX_STYLE, timeout : UInt32, pResponse : Win32cr::UI::WindowsAndMessaging::MESSAGEBOX_RESULT*, bWait : Win32cr::Foundation::BOOL) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.WTSSendMessageA(hServer, session_id, pTitle, title_length, pMessage, message_length, style, timeout, pResponse, bWait)
+    Win32cr::LibCBridge.call C.WTSSendMessageA(hServer, session_id, pTitle, title_length, pMessage, message_length, style, timeout, pResponse, bWait), "wtsapi32.dll"
     {% end %}
   end
 
   def wTSDisconnectSession(hServer : Win32cr::Foundation::HANDLE, session_id : UInt32, bWait : Win32cr::Foundation::BOOL) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.WTSDisconnectSession(hServer, session_id, bWait)
+    Win32cr::LibCBridge.call C.WTSDisconnectSession(hServer, session_id, bWait), "wtsapi32.dll"
     {% end %}
   end
 
   def wTSLogoffSession(hServer : Win32cr::Foundation::HANDLE, session_id : UInt32, bWait : Win32cr::Foundation::BOOL) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.WTSLogoffSession(hServer, session_id, bWait)
+    Win32cr::LibCBridge.call C.WTSLogoffSession(hServer, session_id, bWait), "wtsapi32.dll"
     {% end %}
   end
 
   def wTSShutdownSystem(hServer : Win32cr::Foundation::HANDLE, shutdown_flag : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.WTSShutdownSystem(hServer, shutdown_flag)
+    Win32cr::LibCBridge.call C.WTSShutdownSystem(hServer, shutdown_flag), "wtsapi32.dll"
     {% end %}
   end
 
   def wTSWaitSystemEvent(hServer : Win32cr::Foundation::HANDLE, event_mask : UInt32, pEventFlags : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.WTSWaitSystemEvent(hServer, event_mask, pEventFlags)
+    Win32cr::LibCBridge.call C.WTSWaitSystemEvent(hServer, event_mask, pEventFlags), "wtsapi32.dll"
     {% end %}
   end
 
   def wTSVirtualChannelOpen(hServer : Win32cr::Foundation::HANDLE, session_id : UInt32, pVirtualName : Win32cr::Foundation::PSTR) : Win32cr::Foundation::HANDLE
     {% if !flag?(:docs) %}
-    C.WTSVirtualChannelOpen(hServer, session_id, pVirtualName)
+    Win32cr::LibCBridge.call C.WTSVirtualChannelOpen(hServer, session_id, pVirtualName), "wtsapi32.dll"
     {% end %}
   end
 
   def wTSVirtualChannelOpenEx(session_id : UInt32, pVirtualName : Win32cr::Foundation::PSTR, flags : UInt32) : Win32cr::Foundation::HANDLE
     {% if !flag?(:docs) %}
-    C.WTSVirtualChannelOpenEx(session_id, pVirtualName, flags)
+    Win32cr::LibCBridge.call C.WTSVirtualChannelOpenEx(session_id, pVirtualName, flags), "wtsapi32.dll"
     {% end %}
   end
 
   def wTSVirtualChannelClose(hChannelHandle : Win32cr::Foundation::HANDLE) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.WTSVirtualChannelClose(hChannelHandle)
+    Win32cr::LibCBridge.call C.WTSVirtualChannelClose(hChannelHandle), "wtsapi32.dll"
     {% end %}
   end
 
   def wTSVirtualChannelRead(hChannelHandle : Win32cr::Foundation::HANDLE, time_out : UInt32, buffer : Win32cr::Foundation::PSTR, buffer_size : UInt32, pBytesRead : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.WTSVirtualChannelRead(hChannelHandle, time_out, buffer, buffer_size, pBytesRead)
+    Win32cr::LibCBridge.call C.WTSVirtualChannelRead(hChannelHandle, time_out, buffer, buffer_size, pBytesRead), "wtsapi32.dll"
     {% end %}
   end
 
   def wTSVirtualChannelWrite(hChannelHandle : Win32cr::Foundation::HANDLE, buffer : Win32cr::Foundation::PSTR, length : UInt32, pBytesWritten : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.WTSVirtualChannelWrite(hChannelHandle, buffer, length, pBytesWritten)
+    Win32cr::LibCBridge.call C.WTSVirtualChannelWrite(hChannelHandle, buffer, length, pBytesWritten), "wtsapi32.dll"
     {% end %}
   end
 
   def wTSVirtualChannelPurgeInput(hChannelHandle : Win32cr::Foundation::HANDLE) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.WTSVirtualChannelPurgeInput(hChannelHandle)
+    Win32cr::LibCBridge.call C.WTSVirtualChannelPurgeInput(hChannelHandle), "wtsapi32.dll"
     {% end %}
   end
 
   def wTSVirtualChannelPurgeOutput(hChannelHandle : Win32cr::Foundation::HANDLE) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.WTSVirtualChannelPurgeOutput(hChannelHandle)
+    Win32cr::LibCBridge.call C.WTSVirtualChannelPurgeOutput(hChannelHandle), "wtsapi32.dll"
     {% end %}
   end
 
   def wTSVirtualChannelQuery(hChannelHandle : Win32cr::Foundation::HANDLE, param1 : Win32cr::System::RemoteDesktop::WTS_VIRTUAL_CLASS, ppBuffer : Void**, pBytesReturned : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.WTSVirtualChannelQuery(hChannelHandle, param1, ppBuffer, pBytesReturned)
+    Win32cr::LibCBridge.call C.WTSVirtualChannelQuery(hChannelHandle, param1, ppBuffer, pBytesReturned), "wtsapi32.dll"
     {% end %}
   end
 
   def wTSFreeMemory(pMemory : Void*) : Void
     {% if !flag?(:docs) %}
-    C.WTSFreeMemory(pMemory)
+    Win32cr::LibCBridge.call C.WTSFreeMemory(pMemory), "wtsapi32.dll"
     {% end %}
   end
 
   def wTSRegisterSessionNotification(hWnd : Win32cr::Foundation::HWND, dwFlags : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.WTSRegisterSessionNotification(hWnd, dwFlags)
+    Win32cr::LibCBridge.call C.WTSRegisterSessionNotification(hWnd, dwFlags), "wtsapi32.dll"
     {% end %}
   end
 
   def wTSUnRegisterSessionNotification(hWnd : Win32cr::Foundation::HWND) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.WTSUnRegisterSessionNotification(hWnd)
+    Win32cr::LibCBridge.call C.WTSUnRegisterSessionNotification(hWnd), "wtsapi32.dll"
     {% end %}
   end
 
   def wTSRegisterSessionNotificationEx(hServer : Win32cr::Foundation::HANDLE, hWnd : Win32cr::Foundation::HWND, dwFlags : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.WTSRegisterSessionNotificationEx(hServer, hWnd, dwFlags)
+    Win32cr::LibCBridge.call C.WTSRegisterSessionNotificationEx(hServer, hWnd, dwFlags), "wtsapi32.dll"
     {% end %}
   end
 
   def wTSUnRegisterSessionNotificationEx(hServer : Win32cr::Foundation::HANDLE, hWnd : Win32cr::Foundation::HWND) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.WTSUnRegisterSessionNotificationEx(hServer, hWnd)
+    Win32cr::LibCBridge.call C.WTSUnRegisterSessionNotificationEx(hServer, hWnd), "wtsapi32.dll"
     {% end %}
   end
 
   def wTSQueryUserToken(session_id : UInt32, phToken : Win32cr::Foundation::HANDLE*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.WTSQueryUserToken(session_id, phToken)
+    Win32cr::LibCBridge.call C.WTSQueryUserToken(session_id, phToken), "wtsapi32.dll"
     {% end %}
   end
 
   def wTSFreeMemoryExW(wts_type_class : Win32cr::System::RemoteDesktop::WTS_TYPE_CLASS, pMemory : Void*, number_of_entries : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.WTSFreeMemoryExW(wts_type_class, pMemory, number_of_entries)
+    Win32cr::LibCBridge.call C.WTSFreeMemoryExW(wts_type_class, pMemory, number_of_entries), "wtsapi32.dll"
     {% end %}
   end
 
   def wTSFreeMemoryExA(wts_type_class : Win32cr::System::RemoteDesktop::WTS_TYPE_CLASS, pMemory : Void*, number_of_entries : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.WTSFreeMemoryExA(wts_type_class, pMemory, number_of_entries)
+    Win32cr::LibCBridge.call C.WTSFreeMemoryExA(wts_type_class, pMemory, number_of_entries), "wtsapi32.dll"
     {% end %}
   end
 
   def wTSEnumerateProcessesExW(hServer : Win32cr::Foundation::HANDLE, pLevel : UInt32*, session_id : UInt32, ppProcessInfo : Win32cr::Foundation::PWSTR*, pCount : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.WTSEnumerateProcessesExW(hServer, pLevel, session_id, ppProcessInfo, pCount)
+    Win32cr::LibCBridge.call C.WTSEnumerateProcessesExW(hServer, pLevel, session_id, ppProcessInfo, pCount), "wtsapi32.dll"
     {% end %}
   end
 
   def wTSEnumerateProcessesExA(hServer : Win32cr::Foundation::HANDLE, pLevel : UInt32*, session_id : UInt32, ppProcessInfo : Win32cr::Foundation::PSTR*, pCount : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.WTSEnumerateProcessesExA(hServer, pLevel, session_id, ppProcessInfo, pCount)
+    Win32cr::LibCBridge.call C.WTSEnumerateProcessesExA(hServer, pLevel, session_id, ppProcessInfo, pCount), "wtsapi32.dll"
     {% end %}
   end
 
   def wTSEnumerateListenersW(hServer : Win32cr::Foundation::HANDLE, pReserved : Void*, reserved : UInt32, pListeners : UInt16**, pCount : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.WTSEnumerateListenersW(hServer, pReserved, reserved, pListeners, pCount)
+    Win32cr::LibCBridge.call C.WTSEnumerateListenersW(hServer, pReserved, reserved, pListeners, pCount), "wtsapi32.dll"
     {% end %}
   end
 
   def wTSEnumerateListenersA(hServer : Win32cr::Foundation::HANDLE, pReserved : Void*, reserved : UInt32, pListeners : Int8**, pCount : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.WTSEnumerateListenersA(hServer, pReserved, reserved, pListeners, pCount)
+    Win32cr::LibCBridge.call C.WTSEnumerateListenersA(hServer, pReserved, reserved, pListeners, pCount), "wtsapi32.dll"
     {% end %}
   end
 
   def wTSQueryListenerConfigW(hServer : Win32cr::Foundation::HANDLE, pReserved : Void*, reserved : UInt32, pListenerName : Win32cr::Foundation::PWSTR, pBuffer : Win32cr::System::RemoteDesktop::WTSLISTENERCONFIGW*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.WTSQueryListenerConfigW(hServer, pReserved, reserved, pListenerName, pBuffer)
+    Win32cr::LibCBridge.call C.WTSQueryListenerConfigW(hServer, pReserved, reserved, pListenerName, pBuffer), "wtsapi32.dll"
     {% end %}
   end
 
   def wTSQueryListenerConfigA(hServer : Win32cr::Foundation::HANDLE, pReserved : Void*, reserved : UInt32, pListenerName : Win32cr::Foundation::PSTR, pBuffer : Win32cr::System::RemoteDesktop::WTSLISTENERCONFIGA*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.WTSQueryListenerConfigA(hServer, pReserved, reserved, pListenerName, pBuffer)
+    Win32cr::LibCBridge.call C.WTSQueryListenerConfigA(hServer, pReserved, reserved, pListenerName, pBuffer), "wtsapi32.dll"
     {% end %}
   end
 
   def wTSCreateListenerW(hServer : Win32cr::Foundation::HANDLE, pReserved : Void*, reserved : UInt32, pListenerName : Win32cr::Foundation::PWSTR, pBuffer : Win32cr::System::RemoteDesktop::WTSLISTENERCONFIGW*, flag : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.WTSCreateListenerW(hServer, pReserved, reserved, pListenerName, pBuffer, flag)
+    Win32cr::LibCBridge.call C.WTSCreateListenerW(hServer, pReserved, reserved, pListenerName, pBuffer, flag), "wtsapi32.dll"
     {% end %}
   end
 
   def wTSCreateListenerA(hServer : Win32cr::Foundation::HANDLE, pReserved : Void*, reserved : UInt32, pListenerName : Win32cr::Foundation::PSTR, pBuffer : Win32cr::System::RemoteDesktop::WTSLISTENERCONFIGA*, flag : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.WTSCreateListenerA(hServer, pReserved, reserved, pListenerName, pBuffer, flag)
+    Win32cr::LibCBridge.call C.WTSCreateListenerA(hServer, pReserved, reserved, pListenerName, pBuffer, flag), "wtsapi32.dll"
     {% end %}
   end
 
   def wTSSetListenerSecurityW(hServer : Win32cr::Foundation::HANDLE, pReserved : Void*, reserved : UInt32, pListenerName : Win32cr::Foundation::PWSTR, security_information : Win32cr::Security::OBJECT_SECURITY_INFORMATION, pSecurityDescriptor : Win32cr::Security::PSECURITY_DESCRIPTOR) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.WTSSetListenerSecurityW(hServer, pReserved, reserved, pListenerName, security_information, pSecurityDescriptor)
+    Win32cr::LibCBridge.call C.WTSSetListenerSecurityW(hServer, pReserved, reserved, pListenerName, security_information, pSecurityDescriptor), "wtsapi32.dll"
     {% end %}
   end
 
   def wTSSetListenerSecurityA(hServer : Win32cr::Foundation::HANDLE, pReserved : Void*, reserved : UInt32, pListenerName : Win32cr::Foundation::PSTR, security_information : Win32cr::Security::OBJECT_SECURITY_INFORMATION, pSecurityDescriptor : Win32cr::Security::PSECURITY_DESCRIPTOR) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.WTSSetListenerSecurityA(hServer, pReserved, reserved, pListenerName, security_information, pSecurityDescriptor)
+    Win32cr::LibCBridge.call C.WTSSetListenerSecurityA(hServer, pReserved, reserved, pListenerName, security_information, pSecurityDescriptor), "wtsapi32.dll"
     {% end %}
   end
 
   def wTSGetListenerSecurityW(hServer : Win32cr::Foundation::HANDLE, pReserved : Void*, reserved : UInt32, pListenerName : Win32cr::Foundation::PWSTR, security_information : Win32cr::Security::OBJECT_SECURITY_INFORMATION, pSecurityDescriptor : Win32cr::Security::PSECURITY_DESCRIPTOR, nLength : UInt32, lpnLengthNeeded : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.WTSGetListenerSecurityW(hServer, pReserved, reserved, pListenerName, security_information, pSecurityDescriptor, nLength, lpnLengthNeeded)
+    Win32cr::LibCBridge.call C.WTSGetListenerSecurityW(hServer, pReserved, reserved, pListenerName, security_information, pSecurityDescriptor, nLength, lpnLengthNeeded), "wtsapi32.dll"
     {% end %}
   end
 
   def wTSGetListenerSecurityA(hServer : Win32cr::Foundation::HANDLE, pReserved : Void*, reserved : UInt32, pListenerName : Win32cr::Foundation::PSTR, security_information : Win32cr::Security::OBJECT_SECURITY_INFORMATION, pSecurityDescriptor : Win32cr::Security::PSECURITY_DESCRIPTOR, nLength : UInt32, lpnLengthNeeded : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.WTSGetListenerSecurityA(hServer, pReserved, reserved, pListenerName, security_information, pSecurityDescriptor, nLength, lpnLengthNeeded)
+    Win32cr::LibCBridge.call C.WTSGetListenerSecurityA(hServer, pReserved, reserved, pListenerName, security_information, pSecurityDescriptor, nLength, lpnLengthNeeded), "wtsapi32.dll"
     {% end %}
   end
 
   def wTSCloudAuthOpen(activityId : LibC::GUID*) : Win32cr::System::RemoteDesktop::WTS_CLOUD_AUTH_HANDLE
     {% if !flag?(:docs) %}
-    C.WTSCloudAuthOpen(activityId)
+    Win32cr::LibCBridge.call C.WTSCloudAuthOpen(activityId), "wtsapi32.dll"
     {% end %}
   end
 
   def wTSCloudAuthClose(cloudAuthHandle : Win32cr::System::RemoteDesktop::WTS_CLOUD_AUTH_HANDLE) : Void
     {% if !flag?(:docs) %}
-    C.WTSCloudAuthClose(cloudAuthHandle)
+    Win32cr::LibCBridge.call C.WTSCloudAuthClose(cloudAuthHandle), "wtsapi32.dll"
     {% end %}
   end
 
   def wTSCloudAuthGetServerNonce(cloudAuthHandle : Win32cr::System::RemoteDesktop::WTS_CLOUD_AUTH_HANDLE, serverNonce : Win32cr::Foundation::PWSTR*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.WTSCloudAuthGetServerNonce(cloudAuthHandle, serverNonce)
+    Win32cr::LibCBridge.call C.WTSCloudAuthGetServerNonce(cloudAuthHandle, serverNonce), "wtsapi32.dll"
     {% end %}
   end
 
   def wTSCloudAuthConvertAssertionToSerializedUserCredential(cloudAuthHandle : Win32cr::System::RemoteDesktop::WTS_CLOUD_AUTH_HANDLE, assertion : Win32cr::Foundation::PSTR, assertionLength : UInt32, resourceId : Win32cr::Foundation::PWSTR, userCredential : Win32cr::System::RemoteDesktop::WTS_SERIALIZED_USER_CREDENTIAL**) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.WTSCloudAuthConvertAssertionToSerializedUserCredential(cloudAuthHandle, assertion, assertionLength, resourceId, userCredential)
+    Win32cr::LibCBridge.call C.WTSCloudAuthConvertAssertionToSerializedUserCredential(cloudAuthHandle, assertion, assertionLength, resourceId, userCredential), "wtsapi32.dll"
     {% end %}
   end
 
   def wTSCloudAuthNetworkLogonWithSerializedCredential(cloudAuthHandle : Win32cr::System::RemoteDesktop::WTS_CLOUD_AUTH_HANDLE, userCredential : Win32cr::System::RemoteDesktop::WTS_SERIALIZED_USER_CREDENTIAL*, token : Win32cr::Foundation::HANDLE*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.WTSCloudAuthNetworkLogonWithSerializedCredential(cloudAuthHandle, userCredential, token)
+    Win32cr::LibCBridge.call C.WTSCloudAuthNetworkLogonWithSerializedCredential(cloudAuthHandle, userCredential, token), "wtsapi32.dll"
     {% end %}
   end
 
   def wTSCloudAuthDuplicateSerializedUserCredential(userCredential : Win32cr::System::RemoteDesktop::WTS_SERIALIZED_USER_CREDENTIAL*, duplicatedUserCredential : Win32cr::System::RemoteDesktop::WTS_SERIALIZED_USER_CREDENTIAL**) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.WTSCloudAuthDuplicateSerializedUserCredential(userCredential, duplicatedUserCredential)
+    Win32cr::LibCBridge.call C.WTSCloudAuthDuplicateSerializedUserCredential(userCredential, duplicatedUserCredential), "wtsapi32.dll"
     {% end %}
   end
 
   def wTSEnableChildSessions(bEnable : Win32cr::Foundation::BOOL) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.WTSEnableChildSessions(bEnable)
+    Win32cr::LibCBridge.call C.WTSEnableChildSessions(bEnable), "wtsapi32.dll"
     {% end %}
   end
 
   def wTSIsChildSessionsEnabled(pbEnabled : Win32cr::Foundation::BOOL*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.WTSIsChildSessionsEnabled(pbEnabled)
+    Win32cr::LibCBridge.call C.WTSIsChildSessionsEnabled(pbEnabled), "wtsapi32.dll"
     {% end %}
   end
 
   def wTSGetChildSessionId(pSessionId : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.WTSGetChildSessionId(pSessionId)
+    Win32cr::LibCBridge.call C.WTSGetChildSessionId(pSessionId), "wtsapi32.dll"
     {% end %}
   end
 
   def wTSActiveSessionExists(pbActiveSessionExists : Win32cr::Foundation::BOOL*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.WTSActiveSessionExists(pbActiveSessionExists)
+    Win32cr::LibCBridge.call C.WTSActiveSessionExists(pbActiveSessionExists), "wtsapi32.dll"
     {% end %}
   end
 
   def wTSSetRenderHint(pRenderHintID : UInt64*, hwndOwner : Win32cr::Foundation::HWND, renderHintType : UInt32, cbHintDataLength : UInt32, pHintData : UInt8*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WTSSetRenderHint(pRenderHintID, hwndOwner, renderHintType, cbHintDataLength, pHintData)
+    Win32cr::LibCBridge.call C.WTSSetRenderHint(pRenderHintID, hwndOwner, renderHintType, cbHintDataLength, pHintData), "wtsapi32.dll"
     {% end %}
   end
 
   def processIdToSessionId(dwProcessId : UInt32, pSessionId : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.ProcessIdToSessionId(dwProcessId, pSessionId)
+    Win32cr::LibCBridge.call C.ProcessIdToSessionId(dwProcessId, pSessionId), "kernel32.dll"
     {% end %}
   end
 
   def wTSGetActiveConsoleSessionId : UInt32
     {% if !flag?(:docs) %}
-    C.WTSGetActiveConsoleSessionId
+    Win32cr::LibCBridge.call C.WTSGetActiveConsoleSessionId, "kernel32.dll"
     {% end %}
   end
 

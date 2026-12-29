@@ -42,6 +42,36 @@ alias WM = Win32cr::UI::WindowsAndMessaging # Simplifies code
 WM.messageBoxW(Pointer(Void).null, pwstr("Message Box Body"), pwstr("Title"), WM::MESSAGEBOX_STYLE::MB_OK)
 ```
 
+### How functions are called
+
+A function is loaded from its DLL the first time a program calls it. No import
+libraries are needed, and a program starts even where Windows lacks a DLL or a
+function that it can use. Calling such a function raises a `RuntimeError` that
+names it, so a program can handle that:
+
+```crystal
+begin
+  Win32cr::System::Hypervisor.wHvGetCapability(code, buffer, size, written)
+rescue error : RuntimeError # The Windows feature is not installed
+  puts error.message # LoadLibraryExW(winhvplatform.dll): ...
+end
+```
+
+DLLs are looked for next to the program and in the system directory.
+
+Build with `-Dwin32cr_link` to link the import libraries of the Windows SDK
+instead. Windows then checks when the program starts that everything exists.
+Functions that no import library has are loaded with the flag too.
+
+#### Advanced mode
+
+Programs should call the methods of the modules, as above. If you know what you
+are doing, you can also call the C function itself, such as
+`Win32cr::UI::WindowsAndMessaging::C.MessageBoxW`. That links the import libraries
+of its module, with or without the flag, and you have to convert callbacks and
+other arguments yourself. Functions without an import library only have the
+method.
+
 ### Callbacks
 
 Functions and interface methods take a callback as it is. Function types, such
@@ -72,11 +102,12 @@ CI also compiles the bindings and runs the specs on ARM64. Where the metadata
 does not say that something only exists on x64, or looks different on ARM64,
 `dll_architectures.json` and `overrides.json` do.
 
-The Windows SDK has no import library for some DLLs, or names it differently.
-`dll_libraries.json` lists them. Functions without an import library are loaded
-the first time they are called, and raise a `RuntimeError` if Windows does not
-have them. `scripts/check_libraries.ps1` fails when the bindings link a library
-that the SDK does not have; CI and the metadata workflow run it.
+`dll_libraries.json` lists the DLLs and functions that the Windows SDK has no
+import library for, or one with another name. Rules in
+`overrides.json` correct a DLL or an export name that the metadata has wrong.
+`scripts/check_libraries.ps1` fails when the SDK does not have a library, when no
+linked library has a function, or when that library takes it from another DLL than
+the bindings do; CI and the metadata workflow run it.
 
 ## Contributing
 

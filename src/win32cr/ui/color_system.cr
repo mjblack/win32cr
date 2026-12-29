@@ -2,6 +2,7 @@ require "./../graphics/gdi.cr"
 require "./../foundation.cr"
 require "./../system/com.cr"
 require "./windows_and_messaging.cr"
+require "./../libc_bridge.cr"
 
 module Win32cr::UI::ColorSystem
   extend self
@@ -738,733 +739,733 @@ module Win32cr::UI::ColorSystem
 
   def setICMMode(hdc : Win32cr::Graphics::Gdi::HDC, mode : Win32cr::UI::ColorSystem::ICM_MODE) : Int32
     {% if !flag?(:docs) %}
-    C.SetICMMode(hdc, mode)
+    Win32cr::LibCBridge.call C.SetICMMode(hdc, mode), "gdi32.dll"
     {% end %}
   end
 
   def checkColorsInGamut(hdc : Win32cr::Graphics::Gdi::HDC, lpRGBTriple : Win32cr::Graphics::Gdi::RGBTRIPLE*, dlpBuffer : Void*, nCount : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.CheckColorsInGamut(hdc, lpRGBTriple, dlpBuffer, nCount)
+    Win32cr::LibCBridge.call C.CheckColorsInGamut(hdc, lpRGBTriple, dlpBuffer, nCount), "gdi32.dll"
     {% end %}
   end
 
   def getColorSpace(hdc : Win32cr::Graphics::Gdi::HDC) : Win32cr::UI::ColorSystem::HCOLORSPACE
     {% if !flag?(:docs) %}
-    C.GetColorSpace(hdc)
+    Win32cr::LibCBridge.call C.GetColorSpace(hdc), "gdi32.dll"
     {% end %}
   end
 
   def getLogColorSpaceA(hColorSpace : Win32cr::UI::ColorSystem::HCOLORSPACE, lpBuffer : Win32cr::UI::ColorSystem::LOGCOLORSPACEA*, nSize : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetLogColorSpaceA(hColorSpace, lpBuffer, nSize)
+    Win32cr::LibCBridge.call C.GetLogColorSpaceA(hColorSpace, lpBuffer, nSize), "gdi32.dll"
     {% end %}
   end
 
   def getLogColorSpaceW(hColorSpace : Win32cr::UI::ColorSystem::HCOLORSPACE, lpBuffer : Win32cr::UI::ColorSystem::LOGCOLORSPACEW*, nSize : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetLogColorSpaceW(hColorSpace, lpBuffer, nSize)
+    Win32cr::LibCBridge.call C.GetLogColorSpaceW(hColorSpace, lpBuffer, nSize), "gdi32.dll"
     {% end %}
   end
 
   def createColorSpaceA(lplcs : Win32cr::UI::ColorSystem::LOGCOLORSPACEA*) : Win32cr::UI::ColorSystem::HCOLORSPACE
     {% if !flag?(:docs) %}
-    C.CreateColorSpaceA(lplcs)
+    Win32cr::LibCBridge.call C.CreateColorSpaceA(lplcs), "gdi32.dll"
     {% end %}
   end
 
   def createColorSpaceW(lplcs : Win32cr::UI::ColorSystem::LOGCOLORSPACEW*) : Win32cr::UI::ColorSystem::HCOLORSPACE
     {% if !flag?(:docs) %}
-    C.CreateColorSpaceW(lplcs)
+    Win32cr::LibCBridge.call C.CreateColorSpaceW(lplcs), "gdi32.dll"
     {% end %}
   end
 
   def setColorSpace(hdc : Win32cr::Graphics::Gdi::HDC, hcs : Win32cr::UI::ColorSystem::HCOLORSPACE) : Win32cr::UI::ColorSystem::HCOLORSPACE
     {% if !flag?(:docs) %}
-    C.SetColorSpace(hdc, hcs)
+    Win32cr::LibCBridge.call C.SetColorSpace(hdc, hcs), "gdi32.dll"
     {% end %}
   end
 
   def deleteColorSpace(hcs : Win32cr::UI::ColorSystem::HCOLORSPACE) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.DeleteColorSpace(hcs)
+    Win32cr::LibCBridge.call C.DeleteColorSpace(hcs), "gdi32.dll"
     {% end %}
   end
 
   def getICMProfileA(hdc : Win32cr::Graphics::Gdi::HDC, pBufSize : UInt32*, pszFilename : Win32cr::Foundation::PSTR) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetICMProfileA(hdc, pBufSize, pszFilename)
+    Win32cr::LibCBridge.call C.GetICMProfileA(hdc, pBufSize, pszFilename), "gdi32.dll"
     {% end %}
   end
 
   def getICMProfileW(hdc : Win32cr::Graphics::Gdi::HDC, pBufSize : UInt32*, pszFilename : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetICMProfileW(hdc, pBufSize, pszFilename)
+    Win32cr::LibCBridge.call C.GetICMProfileW(hdc, pBufSize, pszFilename), "gdi32.dll"
     {% end %}
   end
 
   def setICMProfileA(hdc : Win32cr::Graphics::Gdi::HDC, lpFileName : Win32cr::Foundation::PSTR) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetICMProfileA(hdc, lpFileName)
+    Win32cr::LibCBridge.call C.SetICMProfileA(hdc, lpFileName), "gdi32.dll"
     {% end %}
   end
 
   def setICMProfileW(hdc : Win32cr::Graphics::Gdi::HDC, lpFileName : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetICMProfileW(hdc, lpFileName)
+    Win32cr::LibCBridge.call C.SetICMProfileW(hdc, lpFileName), "gdi32.dll"
     {% end %}
   end
 
   def getDeviceGammaRamp(hdc : Win32cr::Graphics::Gdi::HDC, lpRamp : Void*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetDeviceGammaRamp(hdc, lpRamp)
+    Win32cr::LibCBridge.call C.GetDeviceGammaRamp(hdc, lpRamp), "gdi32.dll"
     {% end %}
   end
 
   def setDeviceGammaRamp(hdc : Win32cr::Graphics::Gdi::HDC, lpRamp : Void*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetDeviceGammaRamp(hdc, lpRamp)
+    Win32cr::LibCBridge.call C.SetDeviceGammaRamp(hdc, lpRamp), "gdi32.dll"
     {% end %}
   end
 
   def colorMatchToTarget(hdc : Win32cr::Graphics::Gdi::HDC, hdcTarget : Win32cr::Graphics::Gdi::HDC, action : Win32cr::UI::ColorSystem::COLOR_MATCH_TO_TARGET_ACTION) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.ColorMatchToTarget(hdc, hdcTarget, action)
+    Win32cr::LibCBridge.call C.ColorMatchToTarget(hdc, hdcTarget, action), "gdi32.dll"
     {% end %}
   end
 
   def enumICMProfilesA(hdc : Win32cr::Graphics::Gdi::HDC, proc : Win32cr::UI::ColorSystem::ICMENUMPROCA, param2 : Win32cr::Foundation::LPARAM) : Int32
     {% if !flag?(:docs) %}
-    C.EnumICMProfilesA(hdc, proc, param2)
+    Win32cr::LibCBridge.call C.EnumICMProfilesA(hdc, proc, param2), "gdi32.dll"
     {% end %}
   end
 
   def enumICMProfilesW(hdc : Win32cr::Graphics::Gdi::HDC, proc : Win32cr::UI::ColorSystem::ICMENUMPROCW, param2 : Win32cr::Foundation::LPARAM) : Int32
     {% if !flag?(:docs) %}
-    C.EnumICMProfilesW(hdc, proc, param2)
+    Win32cr::LibCBridge.call C.EnumICMProfilesW(hdc, proc, param2), "gdi32.dll"
     {% end %}
   end
 
   def updateICMRegKeyA(reserved : UInt32, lpszCMID : Win32cr::Foundation::PSTR, lpszFileName : Win32cr::Foundation::PSTR, command : Win32cr::UI::ColorSystem::ICM_COMMAND) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.UpdateICMRegKeyA(reserved, lpszCMID, lpszFileName, command)
+    Win32cr::LibCBridge.call C.UpdateICMRegKeyA(reserved, lpszCMID, lpszFileName, command), "gdi32.dll"
     {% end %}
   end
 
   def updateICMRegKeyW(reserved : UInt32, lpszCMID : Win32cr::Foundation::PWSTR, lpszFileName : Win32cr::Foundation::PWSTR, command : Win32cr::UI::ColorSystem::ICM_COMMAND) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.UpdateICMRegKeyW(reserved, lpszCMID, lpszFileName, command)
+    Win32cr::LibCBridge.call C.UpdateICMRegKeyW(reserved, lpszCMID, lpszFileName, command), "gdi32.dll"
     {% end %}
   end
 
   def colorCorrectPalette(hdc : Win32cr::Graphics::Gdi::HDC, hPal : Win32cr::Graphics::Gdi::HPALETTE, deFirst : UInt32, num : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.ColorCorrectPalette(hdc, hPal, deFirst, num)
+    Win32cr::LibCBridge.call C.ColorCorrectPalette(hdc, hPal, deFirst, num), "gdi32.dll"
     {% end %}
   end
 
   def openColorProfileA(pProfile : Win32cr::UI::ColorSystem::PROFILE*, dwDesiredAccess : UInt32, dwShareMode : UInt32, dwCreationMode : UInt32) : LibC::IntPtrT
     {% if !flag?(:docs) %}
-    C.OpenColorProfileA(pProfile, dwDesiredAccess, dwShareMode, dwCreationMode)
+    Win32cr::LibCBridge.call C.OpenColorProfileA(pProfile, dwDesiredAccess, dwShareMode, dwCreationMode), "mscms.dll"
     {% end %}
   end
 
   def openColorProfileW(pProfile : Win32cr::UI::ColorSystem::PROFILE*, dwDesiredAccess : UInt32, dwShareMode : UInt32, dwCreationMode : UInt32) : LibC::IntPtrT
     {% if !flag?(:docs) %}
-    C.OpenColorProfileW(pProfile, dwDesiredAccess, dwShareMode, dwCreationMode)
+    Win32cr::LibCBridge.call C.OpenColorProfileW(pProfile, dwDesiredAccess, dwShareMode, dwCreationMode), "mscms.dll"
     {% end %}
   end
 
   def closeColorProfile(hProfile : LibC::IntPtrT) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.CloseColorProfile(hProfile)
+    Win32cr::LibCBridge.call C.CloseColorProfile(hProfile), "mscms.dll"
     {% end %}
   end
 
   def getColorProfileFromHandle(hProfile : LibC::IntPtrT, pProfile : UInt8*, pcbProfile : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetColorProfileFromHandle(hProfile, pProfile, pcbProfile)
+    Win32cr::LibCBridge.call C.GetColorProfileFromHandle(hProfile, pProfile, pcbProfile), "mscms.dll"
     {% end %}
   end
 
   def isColorProfileValid(hProfile : LibC::IntPtrT, pbValid : Win32cr::Foundation::BOOL*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.IsColorProfileValid(hProfile, pbValid)
+    Win32cr::LibCBridge.call C.IsColorProfileValid(hProfile, pbValid), "mscms.dll"
     {% end %}
   end
 
   def createProfileFromLogColorSpaceA(pLogColorSpace : Win32cr::UI::ColorSystem::LOGCOLORSPACEA*, pProfile : UInt8**) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.CreateProfileFromLogColorSpaceA(pLogColorSpace, pProfile)
+    Win32cr::LibCBridge.call C.CreateProfileFromLogColorSpaceA(pLogColorSpace, pProfile), "mscms.dll"
     {% end %}
   end
 
   def createProfileFromLogColorSpaceW(pLogColorSpace : Win32cr::UI::ColorSystem::LOGCOLORSPACEW*, pProfile : UInt8**) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.CreateProfileFromLogColorSpaceW(pLogColorSpace, pProfile)
+    Win32cr::LibCBridge.call C.CreateProfileFromLogColorSpaceW(pLogColorSpace, pProfile), "mscms.dll"
     {% end %}
   end
 
   def getCountColorProfileElements(hProfile : LibC::IntPtrT, pnElementCount : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetCountColorProfileElements(hProfile, pnElementCount)
+    Win32cr::LibCBridge.call C.GetCountColorProfileElements(hProfile, pnElementCount), "mscms.dll"
     {% end %}
   end
 
   def getColorProfileHeader(hProfile : LibC::IntPtrT, pHeader : Win32cr::UI::ColorSystem::PROFILEHEADER*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetColorProfileHeader(hProfile, pHeader)
+    Win32cr::LibCBridge.call C.GetColorProfileHeader(hProfile, pHeader), "mscms.dll"
     {% end %}
   end
 
   def getColorProfileElementTag(hProfile : LibC::IntPtrT, dwIndex : UInt32, pTag : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetColorProfileElementTag(hProfile, dwIndex, pTag)
+    Win32cr::LibCBridge.call C.GetColorProfileElementTag(hProfile, dwIndex, pTag), "mscms.dll"
     {% end %}
   end
 
   def isColorProfileTagPresent(hProfile : LibC::IntPtrT, tag : UInt32, pbPresent : Win32cr::Foundation::BOOL*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.IsColorProfileTagPresent(hProfile, tag, pbPresent)
+    Win32cr::LibCBridge.call C.IsColorProfileTagPresent(hProfile, tag, pbPresent), "mscms.dll"
     {% end %}
   end
 
   def getColorProfileElement(hProfile : LibC::IntPtrT, tag : UInt32, dwOffset : UInt32, pcbElement : UInt32*, pElement : Void*, pbReference : Win32cr::Foundation::BOOL*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetColorProfileElement(hProfile, tag, dwOffset, pcbElement, pElement, pbReference)
+    Win32cr::LibCBridge.call C.GetColorProfileElement(hProfile, tag, dwOffset, pcbElement, pElement, pbReference), "mscms.dll"
     {% end %}
   end
 
   def setColorProfileHeader(hProfile : LibC::IntPtrT, pHeader : Win32cr::UI::ColorSystem::PROFILEHEADER*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetColorProfileHeader(hProfile, pHeader)
+    Win32cr::LibCBridge.call C.SetColorProfileHeader(hProfile, pHeader), "mscms.dll"
     {% end %}
   end
 
   def setColorProfileElementSize(hProfile : LibC::IntPtrT, tagType : UInt32, pcbElement : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetColorProfileElementSize(hProfile, tagType, pcbElement)
+    Win32cr::LibCBridge.call C.SetColorProfileElementSize(hProfile, tagType, pcbElement), "mscms.dll"
     {% end %}
   end
 
   def setColorProfileElement(hProfile : LibC::IntPtrT, tag : UInt32, dwOffset : UInt32, pcbElement : UInt32*, pElement : Void*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetColorProfileElement(hProfile, tag, dwOffset, pcbElement, pElement)
+    Win32cr::LibCBridge.call C.SetColorProfileElement(hProfile, tag, dwOffset, pcbElement, pElement), "mscms.dll"
     {% end %}
   end
 
   def setColorProfileElementReference(hProfile : LibC::IntPtrT, newTag : UInt32, refTag : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetColorProfileElementReference(hProfile, newTag, refTag)
+    Win32cr::LibCBridge.call C.SetColorProfileElementReference(hProfile, newTag, refTag), "mscms.dll"
     {% end %}
   end
 
   def getPS2ColorSpaceArray(hProfile : LibC::IntPtrT, dwIntent : UInt32, dwCSAType : UInt32, pPS2ColorSpaceArray : UInt8*, pcbPS2ColorSpaceArray : UInt32*, pbBinary : Win32cr::Foundation::BOOL*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetPS2ColorSpaceArray(hProfile, dwIntent, dwCSAType, pPS2ColorSpaceArray, pcbPS2ColorSpaceArray, pbBinary)
+    Win32cr::LibCBridge.call C.GetPS2ColorSpaceArray(hProfile, dwIntent, dwCSAType, pPS2ColorSpaceArray, pcbPS2ColorSpaceArray, pbBinary), "mscms.dll"
     {% end %}
   end
 
   def getPS2ColorRenderingIntent(hProfile : LibC::IntPtrT, dwIntent : UInt32, pBuffer : UInt8*, pcbPS2ColorRenderingIntent : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetPS2ColorRenderingIntent(hProfile, dwIntent, pBuffer, pcbPS2ColorRenderingIntent)
+    Win32cr::LibCBridge.call C.GetPS2ColorRenderingIntent(hProfile, dwIntent, pBuffer, pcbPS2ColorRenderingIntent), "mscms.dll"
     {% end %}
   end
 
   def getPS2ColorRenderingDictionary(hProfile : LibC::IntPtrT, dwIntent : UInt32, pPS2ColorRenderingDictionary : UInt8*, pcbPS2ColorRenderingDictionary : UInt32*, pbBinary : Win32cr::Foundation::BOOL*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetPS2ColorRenderingDictionary(hProfile, dwIntent, pPS2ColorRenderingDictionary, pcbPS2ColorRenderingDictionary, pbBinary)
+    Win32cr::LibCBridge.call C.GetPS2ColorRenderingDictionary(hProfile, dwIntent, pPS2ColorRenderingDictionary, pcbPS2ColorRenderingDictionary, pbBinary), "mscms.dll"
     {% end %}
   end
 
   def getNamedProfileInfo(hProfile : LibC::IntPtrT, pNamedProfileInfo : Win32cr::UI::ColorSystem::NAMED_PROFILE_INFO*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetNamedProfileInfo(hProfile, pNamedProfileInfo)
+    Win32cr::LibCBridge.call C.GetNamedProfileInfo(hProfile, pNamedProfileInfo), "mscms.dll"
     {% end %}
   end
 
   def convertColorNameToIndex(hProfile : LibC::IntPtrT, paColorName : Int8**, paIndex : UInt32*, dwCount : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.ConvertColorNameToIndex(hProfile, paColorName, paIndex, dwCount)
+    Win32cr::LibCBridge.call C.ConvertColorNameToIndex(hProfile, paColorName, paIndex, dwCount), "mscms.dll"
     {% end %}
   end
 
   def convertIndexToColorName(hProfile : LibC::IntPtrT, paIndex : UInt32*, paColorName : Int8**, dwCount : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.ConvertIndexToColorName(hProfile, paIndex, paColorName, dwCount)
+    Win32cr::LibCBridge.call C.ConvertIndexToColorName(hProfile, paIndex, paColorName, dwCount), "mscms.dll"
     {% end %}
   end
 
   def createDeviceLinkProfile(hProfile : LibC::IntPtrT*, nProfiles : UInt32, padwIntent : UInt32*, nIntents : UInt32, dwFlags : UInt32, pProfileData : UInt8**, indexPreferredCMM : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.CreateDeviceLinkProfile(hProfile, nProfiles, padwIntent, nIntents, dwFlags, pProfileData, indexPreferredCMM)
+    Win32cr::LibCBridge.call C.CreateDeviceLinkProfile(hProfile, nProfiles, padwIntent, nIntents, dwFlags, pProfileData, indexPreferredCMM), "mscms.dll"
     {% end %}
   end
 
   def createColorTransformA(pLogColorSpace : Win32cr::UI::ColorSystem::LOGCOLORSPACEA*, hDestProfile : LibC::IntPtrT, hTargetProfile : LibC::IntPtrT, dwFlags : UInt32) : LibC::IntPtrT
     {% if !flag?(:docs) %}
-    C.CreateColorTransformA(pLogColorSpace, hDestProfile, hTargetProfile, dwFlags)
+    Win32cr::LibCBridge.call C.CreateColorTransformA(pLogColorSpace, hDestProfile, hTargetProfile, dwFlags), "mscms.dll"
     {% end %}
   end
 
   def createColorTransformW(pLogColorSpace : Win32cr::UI::ColorSystem::LOGCOLORSPACEW*, hDestProfile : LibC::IntPtrT, hTargetProfile : LibC::IntPtrT, dwFlags : UInt32) : LibC::IntPtrT
     {% if !flag?(:docs) %}
-    C.CreateColorTransformW(pLogColorSpace, hDestProfile, hTargetProfile, dwFlags)
+    Win32cr::LibCBridge.call C.CreateColorTransformW(pLogColorSpace, hDestProfile, hTargetProfile, dwFlags), "mscms.dll"
     {% end %}
   end
 
   def createMultiProfileTransform(pahProfiles : LibC::IntPtrT*, nProfiles : UInt32, padwIntent : UInt32*, nIntents : UInt32, dwFlags : UInt32, indexPreferredCMM : UInt32) : LibC::IntPtrT
     {% if !flag?(:docs) %}
-    C.CreateMultiProfileTransform(pahProfiles, nProfiles, padwIntent, nIntents, dwFlags, indexPreferredCMM)
+    Win32cr::LibCBridge.call C.CreateMultiProfileTransform(pahProfiles, nProfiles, padwIntent, nIntents, dwFlags, indexPreferredCMM), "mscms.dll"
     {% end %}
   end
 
   def deleteColorTransform(hxform : LibC::IntPtrT) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.DeleteColorTransform(hxform)
+    Win32cr::LibCBridge.call C.DeleteColorTransform(hxform), "mscms.dll"
     {% end %}
   end
 
   def translateBitmapBits(hColorTransform : LibC::IntPtrT, pSrcBits : Void*, bmInput : Win32cr::UI::ColorSystem::BMFORMAT, dwWidth : UInt32, dwHeight : UInt32, dwInputStride : UInt32, pDestBits : Void*, bmOutput : Win32cr::UI::ColorSystem::BMFORMAT, dwOutputStride : UInt32, pfnCallBack : Win32cr::UI::ColorSystem::LPBMCALLBACKFN, ulCallbackData : Win32cr::Foundation::LPARAM) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.TranslateBitmapBits(hColorTransform, pSrcBits, bmInput, dwWidth, dwHeight, dwInputStride, pDestBits, bmOutput, dwOutputStride, pfnCallBack, ulCallbackData)
+    Win32cr::LibCBridge.call C.TranslateBitmapBits(hColorTransform, pSrcBits, bmInput, dwWidth, dwHeight, dwInputStride, pDestBits, bmOutput, dwOutputStride, pfnCallBack, ulCallbackData), "mscms.dll"
     {% end %}
   end
 
   def checkBitmapBits(hColorTransform : LibC::IntPtrT, pSrcBits : Void*, bmInput : Win32cr::UI::ColorSystem::BMFORMAT, dwWidth : UInt32, dwHeight : UInt32, dwStride : UInt32, paResult : UInt8*, pfnCallback : Win32cr::UI::ColorSystem::LPBMCALLBACKFN, lpCallbackData : Win32cr::Foundation::LPARAM) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.CheckBitmapBits(hColorTransform, pSrcBits, bmInput, dwWidth, dwHeight, dwStride, paResult, pfnCallback, lpCallbackData)
+    Win32cr::LibCBridge.call C.CheckBitmapBits(hColorTransform, pSrcBits, bmInput, dwWidth, dwHeight, dwStride, paResult, pfnCallback, lpCallbackData), "mscms.dll"
     {% end %}
   end
 
   def translateColors(hColorTransform : LibC::IntPtrT, paInputColors : Win32cr::UI::ColorSystem::COLOR*, nColors : UInt32, ctInput : Win32cr::UI::ColorSystem::COLORTYPE, paOutputColors : Win32cr::UI::ColorSystem::COLOR*, ctOutput : Win32cr::UI::ColorSystem::COLORTYPE) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.TranslateColors(hColorTransform, paInputColors, nColors, ctInput, paOutputColors, ctOutput)
+    Win32cr::LibCBridge.call C.TranslateColors(hColorTransform, paInputColors, nColors, ctInput, paOutputColors, ctOutput), "mscms.dll"
     {% end %}
   end
 
   def checkColors(hColorTransform : LibC::IntPtrT, paInputColors : Win32cr::UI::ColorSystem::COLOR*, nColors : UInt32, ctInput : Win32cr::UI::ColorSystem::COLORTYPE, paResult : UInt8*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.CheckColors(hColorTransform, paInputColors, nColors, ctInput, paResult)
+    Win32cr::LibCBridge.call C.CheckColors(hColorTransform, paInputColors, nColors, ctInput, paResult), "mscms.dll"
     {% end %}
   end
 
   def getCMMInfo(hColorTransform : LibC::IntPtrT, param1 : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.GetCMMInfo(hColorTransform, param1)
+    Win32cr::LibCBridge.call C.GetCMMInfo(hColorTransform, param1), "mscms.dll"
     {% end %}
   end
 
   def registerCMMA(pMachineName : Win32cr::Foundation::PSTR, cmmID : UInt32, pCMMdll : Win32cr::Foundation::PSTR) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.RegisterCMMA(pMachineName, cmmID, pCMMdll)
+    Win32cr::LibCBridge.call C.RegisterCMMA(pMachineName, cmmID, pCMMdll), "mscms.dll"
     {% end %}
   end
 
   def registerCMMW(pMachineName : Win32cr::Foundation::PWSTR, cmmID : UInt32, pCMMdll : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.RegisterCMMW(pMachineName, cmmID, pCMMdll)
+    Win32cr::LibCBridge.call C.RegisterCMMW(pMachineName, cmmID, pCMMdll), "mscms.dll"
     {% end %}
   end
 
   def unregisterCMMA(pMachineName : Win32cr::Foundation::PSTR, cmmID : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.UnregisterCMMA(pMachineName, cmmID)
+    Win32cr::LibCBridge.call C.UnregisterCMMA(pMachineName, cmmID), "mscms.dll"
     {% end %}
   end
 
   def unregisterCMMW(pMachineName : Win32cr::Foundation::PWSTR, cmmID : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.UnregisterCMMW(pMachineName, cmmID)
+    Win32cr::LibCBridge.call C.UnregisterCMMW(pMachineName, cmmID), "mscms.dll"
     {% end %}
   end
 
   def selectCMM(dwCMMType : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SelectCMM(dwCMMType)
+    Win32cr::LibCBridge.call C.SelectCMM(dwCMMType), "mscms.dll"
     {% end %}
   end
 
   def getColorDirectoryA(pMachineName : Win32cr::Foundation::PSTR, pBuffer : Win32cr::Foundation::PSTR, pdwSize : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetColorDirectoryA(pMachineName, pBuffer, pdwSize)
+    Win32cr::LibCBridge.call C.GetColorDirectoryA(pMachineName, pBuffer, pdwSize), "mscms.dll"
     {% end %}
   end
 
   def getColorDirectoryW(pMachineName : Win32cr::Foundation::PWSTR, pBuffer : Win32cr::Foundation::PWSTR, pdwSize : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetColorDirectoryW(pMachineName, pBuffer, pdwSize)
+    Win32cr::LibCBridge.call C.GetColorDirectoryW(pMachineName, pBuffer, pdwSize), "mscms.dll"
     {% end %}
   end
 
   def installColorProfileA(pMachineName : Win32cr::Foundation::PSTR, pProfileName : Win32cr::Foundation::PSTR) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.InstallColorProfileA(pMachineName, pProfileName)
+    Win32cr::LibCBridge.call C.InstallColorProfileA(pMachineName, pProfileName), "mscms.dll"
     {% end %}
   end
 
   def installColorProfileW(pMachineName : Win32cr::Foundation::PWSTR, pProfileName : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.InstallColorProfileW(pMachineName, pProfileName)
+    Win32cr::LibCBridge.call C.InstallColorProfileW(pMachineName, pProfileName), "mscms.dll"
     {% end %}
   end
 
   def uninstallColorProfileA(pMachineName : Win32cr::Foundation::PSTR, pProfileName : Win32cr::Foundation::PSTR, bDelete : Win32cr::Foundation::BOOL) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.UninstallColorProfileA(pMachineName, pProfileName, bDelete)
+    Win32cr::LibCBridge.call C.UninstallColorProfileA(pMachineName, pProfileName, bDelete), "mscms.dll"
     {% end %}
   end
 
   def uninstallColorProfileW(pMachineName : Win32cr::Foundation::PWSTR, pProfileName : Win32cr::Foundation::PWSTR, bDelete : Win32cr::Foundation::BOOL) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.UninstallColorProfileW(pMachineName, pProfileName, bDelete)
+    Win32cr::LibCBridge.call C.UninstallColorProfileW(pMachineName, pProfileName, bDelete), "mscms.dll"
     {% end %}
   end
 
   def enumColorProfilesA(pMachineName : Win32cr::Foundation::PSTR, pEnumRecord : Win32cr::UI::ColorSystem::ENUMTYPEA*, pEnumerationBuffer : UInt8*, pdwSizeOfEnumerationBuffer : UInt32*, pnProfiles : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.EnumColorProfilesA(pMachineName, pEnumRecord, pEnumerationBuffer, pdwSizeOfEnumerationBuffer, pnProfiles)
+    Win32cr::LibCBridge.call C.EnumColorProfilesA(pMachineName, pEnumRecord, pEnumerationBuffer, pdwSizeOfEnumerationBuffer, pnProfiles), "mscms.dll"
     {% end %}
   end
 
   def enumColorProfilesW(pMachineName : Win32cr::Foundation::PWSTR, pEnumRecord : Win32cr::UI::ColorSystem::ENUMTYPEW*, pEnumerationBuffer : UInt8*, pdwSizeOfEnumerationBuffer : UInt32*, pnProfiles : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.EnumColorProfilesW(pMachineName, pEnumRecord, pEnumerationBuffer, pdwSizeOfEnumerationBuffer, pnProfiles)
+    Win32cr::LibCBridge.call C.EnumColorProfilesW(pMachineName, pEnumRecord, pEnumerationBuffer, pdwSizeOfEnumerationBuffer, pnProfiles), "mscms.dll"
     {% end %}
   end
 
   def setStandardColorSpaceProfileA(pMachineName : Win32cr::Foundation::PSTR, dwProfileID : UInt32, pProfilename : Win32cr::Foundation::PSTR) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetStandardColorSpaceProfileA(pMachineName, dwProfileID, pProfilename)
+    Win32cr::LibCBridge.call C.SetStandardColorSpaceProfileA(pMachineName, dwProfileID, pProfilename), "mscms.dll"
     {% end %}
   end
 
   def setStandardColorSpaceProfileW(pMachineName : Win32cr::Foundation::PWSTR, dwProfileID : UInt32, pProfileName : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetStandardColorSpaceProfileW(pMachineName, dwProfileID, pProfileName)
+    Win32cr::LibCBridge.call C.SetStandardColorSpaceProfileW(pMachineName, dwProfileID, pProfileName), "mscms.dll"
     {% end %}
   end
 
   def getStandardColorSpaceProfileA(pMachineName : Win32cr::Foundation::PSTR, dwSCS : UInt32, pBuffer : Win32cr::Foundation::PSTR, pcbSize : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetStandardColorSpaceProfileA(pMachineName, dwSCS, pBuffer, pcbSize)
+    Win32cr::LibCBridge.call C.GetStandardColorSpaceProfileA(pMachineName, dwSCS, pBuffer, pcbSize), "mscms.dll"
     {% end %}
   end
 
   def getStandardColorSpaceProfileW(pMachineName : Win32cr::Foundation::PWSTR, dwSCS : UInt32, pBuffer : Win32cr::Foundation::PWSTR, pcbSize : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetStandardColorSpaceProfileW(pMachineName, dwSCS, pBuffer, pcbSize)
+    Win32cr::LibCBridge.call C.GetStandardColorSpaceProfileW(pMachineName, dwSCS, pBuffer, pcbSize), "mscms.dll"
     {% end %}
   end
 
   def associateColorProfileWithDeviceA(pMachineName : Win32cr::Foundation::PSTR, pProfileName : Win32cr::Foundation::PSTR, pDeviceName : Win32cr::Foundation::PSTR) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.AssociateColorProfileWithDeviceA(pMachineName, pProfileName, pDeviceName)
+    Win32cr::LibCBridge.call C.AssociateColorProfileWithDeviceA(pMachineName, pProfileName, pDeviceName), "mscms.dll"
     {% end %}
   end
 
   def associateColorProfileWithDeviceW(pMachineName : Win32cr::Foundation::PWSTR, pProfileName : Win32cr::Foundation::PWSTR, pDeviceName : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.AssociateColorProfileWithDeviceW(pMachineName, pProfileName, pDeviceName)
+    Win32cr::LibCBridge.call C.AssociateColorProfileWithDeviceW(pMachineName, pProfileName, pDeviceName), "mscms.dll"
     {% end %}
   end
 
   def disassociateColorProfileFromDeviceA(pMachineName : Win32cr::Foundation::PSTR, pProfileName : Win32cr::Foundation::PSTR, pDeviceName : Win32cr::Foundation::PSTR) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.DisassociateColorProfileFromDeviceA(pMachineName, pProfileName, pDeviceName)
+    Win32cr::LibCBridge.call C.DisassociateColorProfileFromDeviceA(pMachineName, pProfileName, pDeviceName), "mscms.dll"
     {% end %}
   end
 
   def disassociateColorProfileFromDeviceW(pMachineName : Win32cr::Foundation::PWSTR, pProfileName : Win32cr::Foundation::PWSTR, pDeviceName : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.DisassociateColorProfileFromDeviceW(pMachineName, pProfileName, pDeviceName)
+    Win32cr::LibCBridge.call C.DisassociateColorProfileFromDeviceW(pMachineName, pProfileName, pDeviceName), "mscms.dll"
     {% end %}
   end
 
   def setupColorMatchingW(pcms : Win32cr::UI::ColorSystem::COLORMATCHSETUPW*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetupColorMatchingW(pcms)
+    Win32cr::LibCBridge.call C.SetupColorMatchingW(pcms), "icmui.dll"
     {% end %}
   end
 
   def setupColorMatchingA(pcms : Win32cr::UI::ColorSystem::COLORMATCHSETUPA*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetupColorMatchingA(pcms)
+    Win32cr::LibCBridge.call C.SetupColorMatchingA(pcms), "icmui.dll"
     {% end %}
   end
 
   def wcsAssociateColorProfileWithDevice(scope : Win32cr::UI::ColorSystem::WCS_PROFILE_MANAGEMENT_SCOPE, pProfileName : Win32cr::Foundation::PWSTR, pDeviceName : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.WcsAssociateColorProfileWithDevice(scope, pProfileName, pDeviceName)
+    Win32cr::LibCBridge.call C.WcsAssociateColorProfileWithDevice(scope, pProfileName, pDeviceName), "mscms.dll"
     {% end %}
   end
 
   def wcsDisassociateColorProfileFromDevice(scope : Win32cr::UI::ColorSystem::WCS_PROFILE_MANAGEMENT_SCOPE, pProfileName : Win32cr::Foundation::PWSTR, pDeviceName : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.WcsDisassociateColorProfileFromDevice(scope, pProfileName, pDeviceName)
+    Win32cr::LibCBridge.call C.WcsDisassociateColorProfileFromDevice(scope, pProfileName, pDeviceName), "mscms.dll"
     {% end %}
   end
 
   def wcsEnumColorProfilesSize(scope : Win32cr::UI::ColorSystem::WCS_PROFILE_MANAGEMENT_SCOPE, pEnumRecord : Win32cr::UI::ColorSystem::ENUMTYPEW*, pdwSize : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.WcsEnumColorProfilesSize(scope, pEnumRecord, pdwSize)
+    Win32cr::LibCBridge.call C.WcsEnumColorProfilesSize(scope, pEnumRecord, pdwSize), "mscms.dll"
     {% end %}
   end
 
   def wcsEnumColorProfiles(scope : Win32cr::UI::ColorSystem::WCS_PROFILE_MANAGEMENT_SCOPE, pEnumRecord : Win32cr::UI::ColorSystem::ENUMTYPEW*, pBuffer : UInt8*, dwSize : UInt32, pnProfiles : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.WcsEnumColorProfiles(scope, pEnumRecord, pBuffer, dwSize, pnProfiles)
+    Win32cr::LibCBridge.call C.WcsEnumColorProfiles(scope, pEnumRecord, pBuffer, dwSize, pnProfiles), "mscms.dll"
     {% end %}
   end
 
   def wcsGetDefaultColorProfileSize(scope : Win32cr::UI::ColorSystem::WCS_PROFILE_MANAGEMENT_SCOPE, pDeviceName : Win32cr::Foundation::PWSTR, cptColorProfileType : Win32cr::UI::ColorSystem::COLORPROFILETYPE, cpstColorProfileSubType : Win32cr::UI::ColorSystem::COLORPROFILESUBTYPE, dwProfileID : UInt32, pcbProfileName : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.WcsGetDefaultColorProfileSize(scope, pDeviceName, cptColorProfileType, cpstColorProfileSubType, dwProfileID, pcbProfileName)
+    Win32cr::LibCBridge.call C.WcsGetDefaultColorProfileSize(scope, pDeviceName, cptColorProfileType, cpstColorProfileSubType, dwProfileID, pcbProfileName), "mscms.dll"
     {% end %}
   end
 
   def wcsGetDefaultColorProfile(scope : Win32cr::UI::ColorSystem::WCS_PROFILE_MANAGEMENT_SCOPE, pDeviceName : Win32cr::Foundation::PWSTR, cptColorProfileType : Win32cr::UI::ColorSystem::COLORPROFILETYPE, cpstColorProfileSubType : Win32cr::UI::ColorSystem::COLORPROFILESUBTYPE, dwProfileID : UInt32, cbProfileName : UInt32, pProfileName : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.WcsGetDefaultColorProfile(scope, pDeviceName, cptColorProfileType, cpstColorProfileSubType, dwProfileID, cbProfileName, pProfileName)
+    Win32cr::LibCBridge.call C.WcsGetDefaultColorProfile(scope, pDeviceName, cptColorProfileType, cpstColorProfileSubType, dwProfileID, cbProfileName, pProfileName), "mscms.dll"
     {% end %}
   end
 
   def wcsSetDefaultColorProfile(scope : Win32cr::UI::ColorSystem::WCS_PROFILE_MANAGEMENT_SCOPE, pDeviceName : Win32cr::Foundation::PWSTR, cptColorProfileType : Win32cr::UI::ColorSystem::COLORPROFILETYPE, cpstColorProfileSubType : Win32cr::UI::ColorSystem::COLORPROFILESUBTYPE, dwProfileID : UInt32, pProfileName : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.WcsSetDefaultColorProfile(scope, pDeviceName, cptColorProfileType, cpstColorProfileSubType, dwProfileID, pProfileName)
+    Win32cr::LibCBridge.call C.WcsSetDefaultColorProfile(scope, pDeviceName, cptColorProfileType, cpstColorProfileSubType, dwProfileID, pProfileName), "mscms.dll"
     {% end %}
   end
 
   def wcsSetDefaultRenderingIntent(scope : Win32cr::UI::ColorSystem::WCS_PROFILE_MANAGEMENT_SCOPE, dwRenderingIntent : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.WcsSetDefaultRenderingIntent(scope, dwRenderingIntent)
+    Win32cr::LibCBridge.call C.WcsSetDefaultRenderingIntent(scope, dwRenderingIntent), "mscms.dll"
     {% end %}
   end
 
   def wcsGetDefaultRenderingIntent(scope : Win32cr::UI::ColorSystem::WCS_PROFILE_MANAGEMENT_SCOPE, pdwRenderingIntent : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.WcsGetDefaultRenderingIntent(scope, pdwRenderingIntent)
+    Win32cr::LibCBridge.call C.WcsGetDefaultRenderingIntent(scope, pdwRenderingIntent), "mscms.dll"
     {% end %}
   end
 
   def wcsGetUsePerUserProfiles(pDeviceName : Win32cr::Foundation::PWSTR, dwDeviceClass : UInt32, pUsePerUserProfiles : Win32cr::Foundation::BOOL*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.WcsGetUsePerUserProfiles(pDeviceName, dwDeviceClass, pUsePerUserProfiles)
+    Win32cr::LibCBridge.call C.WcsGetUsePerUserProfiles(pDeviceName, dwDeviceClass, pUsePerUserProfiles), "mscms.dll"
     {% end %}
   end
 
   def wcsSetUsePerUserProfiles(pDeviceName : Win32cr::Foundation::PWSTR, dwDeviceClass : UInt32, usePerUserProfiles : Win32cr::Foundation::BOOL) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.WcsSetUsePerUserProfiles(pDeviceName, dwDeviceClass, usePerUserProfiles)
+    Win32cr::LibCBridge.call C.WcsSetUsePerUserProfiles(pDeviceName, dwDeviceClass, usePerUserProfiles), "mscms.dll"
     {% end %}
   end
 
   def wcsTranslateColors(hColorTransform : LibC::IntPtrT, nColors : UInt32, nInputChannels : UInt32, cdtInput : Win32cr::UI::ColorSystem::COLORDATATYPE, cbInput : UInt32, pInputData : Void*, nOutputChannels : UInt32, cdtOutput : Win32cr::UI::ColorSystem::COLORDATATYPE, cbOutput : UInt32, pOutputData : Void*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.WcsTranslateColors(hColorTransform, nColors, nInputChannels, cdtInput, cbInput, pInputData, nOutputChannels, cdtOutput, cbOutput, pOutputData)
+    Win32cr::LibCBridge.call C.WcsTranslateColors(hColorTransform, nColors, nInputChannels, cdtInput, cbInput, pInputData, nOutputChannels, cdtOutput, cbOutput, pOutputData), "mscms.dll"
     {% end %}
   end
 
   def wcsCheckColors(hColorTransform : LibC::IntPtrT, nColors : UInt32, nInputChannels : UInt32, cdtInput : Win32cr::UI::ColorSystem::COLORDATATYPE, cbInput : UInt32, pInputData : Void*, paResult : UInt8*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.WcsCheckColors(hColorTransform, nColors, nInputChannels, cdtInput, cbInput, pInputData, paResult)
+    Win32cr::LibCBridge.call C.WcsCheckColors(hColorTransform, nColors, nInputChannels, cdtInput, cbInput, pInputData, paResult), "mscms.dll"
     {% end %}
   end
 
   def cMCheckColors(hcmTransform : LibC::IntPtrT, lpaInputColors : Win32cr::UI::ColorSystem::COLOR*, nColors : UInt32, ctInput : Win32cr::UI::ColorSystem::COLORTYPE, lpaResult : UInt8*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.CMCheckColors(hcmTransform, lpaInputColors, nColors, ctInput, lpaResult)
+    Win32cr::LibCBridge.call C.CMCheckColors(hcmTransform, lpaInputColors, nColors, ctInput, lpaResult), "icm32.dll"
     {% end %}
   end
 
   def cMCheckRGBs(hcmTransform : LibC::IntPtrT, lpSrcBits : Void*, bmInput : Win32cr::UI::ColorSystem::BMFORMAT, dwWidth : UInt32, dwHeight : UInt32, dwStride : UInt32, lpaResult : UInt8*, pfnCallback : Win32cr::UI::ColorSystem::LPBMCALLBACKFN, ulCallbackData : Win32cr::Foundation::LPARAM) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.CMCheckRGBs(hcmTransform, lpSrcBits, bmInput, dwWidth, dwHeight, dwStride, lpaResult, pfnCallback, ulCallbackData)
+    Win32cr::LibCBridge.call C.CMCheckRGBs(hcmTransform, lpSrcBits, bmInput, dwWidth, dwHeight, dwStride, lpaResult, pfnCallback, ulCallbackData), "icm32.dll"
     {% end %}
   end
 
   def cMConvertColorNameToIndex(hProfile : LibC::IntPtrT, paColorName : Int8**, paIndex : UInt32*, dwCount : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.CMConvertColorNameToIndex(hProfile, paColorName, paIndex, dwCount)
+    Win32cr::LibCBridge.call C.CMConvertColorNameToIndex(hProfile, paColorName, paIndex, dwCount), "icm32.dll"
     {% end %}
   end
 
   def cMConvertIndexToColorName(hProfile : LibC::IntPtrT, paIndex : UInt32*, paColorName : Int8**, dwCount : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.CMConvertIndexToColorName(hProfile, paIndex, paColorName, dwCount)
+    Win32cr::LibCBridge.call C.CMConvertIndexToColorName(hProfile, paIndex, paColorName, dwCount), "icm32.dll"
     {% end %}
   end
 
   def cMCreateDeviceLinkProfile(pahProfiles : LibC::IntPtrT*, nProfiles : UInt32, padwIntents : UInt32*, nIntents : UInt32, dwFlags : UInt32, lpProfileData : UInt8**) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.CMCreateDeviceLinkProfile(pahProfiles, nProfiles, padwIntents, nIntents, dwFlags, lpProfileData)
+    Win32cr::LibCBridge.call C.CMCreateDeviceLinkProfile(pahProfiles, nProfiles, padwIntents, nIntents, dwFlags, lpProfileData), "icm32.dll"
     {% end %}
   end
 
   def cMCreateMultiProfileTransform(pahProfiles : LibC::IntPtrT*, nProfiles : UInt32, padwIntents : UInt32*, nIntents : UInt32, dwFlags : UInt32) : LibC::IntPtrT
     {% if !flag?(:docs) %}
-    C.CMCreateMultiProfileTransform(pahProfiles, nProfiles, padwIntents, nIntents, dwFlags)
+    Win32cr::LibCBridge.call C.CMCreateMultiProfileTransform(pahProfiles, nProfiles, padwIntents, nIntents, dwFlags), "icm32.dll"
     {% end %}
   end
 
   def cMCreateProfileW(lpColorSpace : Win32cr::UI::ColorSystem::LOGCOLORSPACEW*, lpProfileData : Void**) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.CMCreateProfileW(lpColorSpace, lpProfileData)
+    Win32cr::LibCBridge.call C.CMCreateProfileW(lpColorSpace, lpProfileData), "icm32.dll"
     {% end %}
   end
 
   def cMCreateTransform(lpColorSpace : Win32cr::UI::ColorSystem::LOGCOLORSPACEA*, lpDevCharacter : Void*, lpTargetDevCharacter : Void*) : LibC::IntPtrT
     {% if !flag?(:docs) %}
-    C.CMCreateTransform(lpColorSpace, lpDevCharacter, lpTargetDevCharacter)
+    Win32cr::LibCBridge.call C.CMCreateTransform(lpColorSpace, lpDevCharacter, lpTargetDevCharacter), "icm32.dll"
     {% end %}
   end
 
   def cMCreateTransformW(lpColorSpace : Win32cr::UI::ColorSystem::LOGCOLORSPACEW*, lpDevCharacter : Void*, lpTargetDevCharacter : Void*) : LibC::IntPtrT
     {% if !flag?(:docs) %}
-    C.CMCreateTransformW(lpColorSpace, lpDevCharacter, lpTargetDevCharacter)
+    Win32cr::LibCBridge.call C.CMCreateTransformW(lpColorSpace, lpDevCharacter, lpTargetDevCharacter), "icm32.dll"
     {% end %}
   end
 
   def cMCreateTransformExt(lpColorSpace : Win32cr::UI::ColorSystem::LOGCOLORSPACEA*, lpDevCharacter : Void*, lpTargetDevCharacter : Void*, dwFlags : UInt32) : LibC::IntPtrT
     {% if !flag?(:docs) %}
-    C.CMCreateTransformExt(lpColorSpace, lpDevCharacter, lpTargetDevCharacter, dwFlags)
+    Win32cr::LibCBridge.call C.CMCreateTransformExt(lpColorSpace, lpDevCharacter, lpTargetDevCharacter, dwFlags), "icm32.dll"
     {% end %}
   end
 
   def cMCheckColorsInGamut(hcmTransform : LibC::IntPtrT, lpaRGBTriple : Win32cr::Graphics::Gdi::RGBTRIPLE*, lpaResult : UInt8*, nCount : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.CMCheckColorsInGamut(hcmTransform, lpaRGBTriple, lpaResult, nCount)
+    Win32cr::LibCBridge.call C.CMCheckColorsInGamut(hcmTransform, lpaRGBTriple, lpaResult, nCount), "icm32.dll"
     {% end %}
   end
 
   def cMCreateProfile(lpColorSpace : Win32cr::UI::ColorSystem::LOGCOLORSPACEA*, lpProfileData : Void**) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.CMCreateProfile(lpColorSpace, lpProfileData)
+    Win32cr::LibCBridge.call C.CMCreateProfile(lpColorSpace, lpProfileData), "icm32.dll"
     {% end %}
   end
 
   def cMTranslateRGB(hcmTransform : LibC::IntPtrT, color_ref : Win32cr::Foundation::COLORREF, lpColorRef : UInt32*, dwFlags : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.CMTranslateRGB(hcmTransform, color_ref, lpColorRef, dwFlags)
+    Win32cr::LibCBridge.call C.CMTranslateRGB(hcmTransform, color_ref, lpColorRef, dwFlags), "icm32.dll"
     {% end %}
   end
 
   def cMTranslateRGBs(hcmTransform : LibC::IntPtrT, lpSrcBits : Void*, bmInput : Win32cr::UI::ColorSystem::BMFORMAT, dwWidth : UInt32, dwHeight : UInt32, dwStride : UInt32, lpDestBits : Void*, bmOutput : Win32cr::UI::ColorSystem::BMFORMAT, dwTranslateDirection : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.CMTranslateRGBs(hcmTransform, lpSrcBits, bmInput, dwWidth, dwHeight, dwStride, lpDestBits, bmOutput, dwTranslateDirection)
+    Win32cr::LibCBridge.call C.CMTranslateRGBs(hcmTransform, lpSrcBits, bmInput, dwWidth, dwHeight, dwStride, lpDestBits, bmOutput, dwTranslateDirection), "icm32.dll"
     {% end %}
   end
 
   def cMCreateTransformExtW(lpColorSpace : Win32cr::UI::ColorSystem::LOGCOLORSPACEW*, lpDevCharacter : Void*, lpTargetDevCharacter : Void*, dwFlags : UInt32) : LibC::IntPtrT
     {% if !flag?(:docs) %}
-    C.CMCreateTransformExtW(lpColorSpace, lpDevCharacter, lpTargetDevCharacter, dwFlags)
+    Win32cr::LibCBridge.call C.CMCreateTransformExtW(lpColorSpace, lpDevCharacter, lpTargetDevCharacter, dwFlags), "icm32.dll"
     {% end %}
   end
 
   def cMDeleteTransform(hcmTransform : LibC::IntPtrT) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.CMDeleteTransform(hcmTransform)
+    Win32cr::LibCBridge.call C.CMDeleteTransform(hcmTransform), "icm32.dll"
     {% end %}
   end
 
   def cMGetInfo(dwInfo : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.CMGetInfo(dwInfo)
+    Win32cr::LibCBridge.call C.CMGetInfo(dwInfo), "icm32.dll"
     {% end %}
   end
 
   def cMGetNamedProfileInfo(hProfile : LibC::IntPtrT, pNamedProfileInfo : Win32cr::UI::ColorSystem::NAMED_PROFILE_INFO*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.CMGetNamedProfileInfo(hProfile, pNamedProfileInfo)
+    Win32cr::LibCBridge.call C.CMGetNamedProfileInfo(hProfile, pNamedProfileInfo), "icm32.dll"
     {% end %}
   end
 
   def cMIsProfileValid(hProfile : LibC::IntPtrT, lpbValid : Win32cr::Foundation::BOOL*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.CMIsProfileValid(hProfile, lpbValid)
+    Win32cr::LibCBridge.call C.CMIsProfileValid(hProfile, lpbValid), "icm32.dll"
     {% end %}
   end
 
   def cMTranslateColors(hcmTransform : LibC::IntPtrT, lpaInputColors : Win32cr::UI::ColorSystem::COLOR*, nColors : UInt32, ctInput : Win32cr::UI::ColorSystem::COLORTYPE, lpaOutputColors : Win32cr::UI::ColorSystem::COLOR*, ctOutput : Win32cr::UI::ColorSystem::COLORTYPE) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.CMTranslateColors(hcmTransform, lpaInputColors, nColors, ctInput, lpaOutputColors, ctOutput)
+    Win32cr::LibCBridge.call C.CMTranslateColors(hcmTransform, lpaInputColors, nColors, ctInput, lpaOutputColors, ctOutput), "icm32.dll"
     {% end %}
   end
 
   def cMTranslateRGBsExt(hcmTransform : LibC::IntPtrT, lpSrcBits : Void*, bmInput : Win32cr::UI::ColorSystem::BMFORMAT, dwWidth : UInt32, dwHeight : UInt32, dwInputStride : UInt32, lpDestBits : Void*, bmOutput : Win32cr::UI::ColorSystem::BMFORMAT, dwOutputStride : UInt32, lpfnCallback : Win32cr::UI::ColorSystem::LPBMCALLBACKFN, ulCallbackData : Win32cr::Foundation::LPARAM) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.CMTranslateRGBsExt(hcmTransform, lpSrcBits, bmInput, dwWidth, dwHeight, dwInputStride, lpDestBits, bmOutput, dwOutputStride, lpfnCallback, ulCallbackData)
+    Win32cr::LibCBridge.call C.CMTranslateRGBsExt(hcmTransform, lpSrcBits, bmInput, dwWidth, dwHeight, dwInputStride, lpDestBits, bmOutput, dwOutputStride, lpfnCallback, ulCallbackData), "icm32.dll"
     {% end %}
   end
 
   def wcsOpenColorProfileA(pCDMPProfile : Win32cr::UI::ColorSystem::PROFILE*, pCAMPProfile : Win32cr::UI::ColorSystem::PROFILE*, pGMMPProfile : Win32cr::UI::ColorSystem::PROFILE*, dwDesireAccess : UInt32, dwShareMode : UInt32, dwCreationMode : UInt32, dwFlags : UInt32) : LibC::IntPtrT
     {% if !flag?(:docs) %}
-    C.WcsOpenColorProfileA(pCDMPProfile, pCAMPProfile, pGMMPProfile, dwDesireAccess, dwShareMode, dwCreationMode, dwFlags)
+    Win32cr::LibCBridge.call C.WcsOpenColorProfileA(pCDMPProfile, pCAMPProfile, pGMMPProfile, dwDesireAccess, dwShareMode, dwCreationMode, dwFlags), "mscms.dll"
     {% end %}
   end
 
   def wcsOpenColorProfileW(pCDMPProfile : Win32cr::UI::ColorSystem::PROFILE*, pCAMPProfile : Win32cr::UI::ColorSystem::PROFILE*, pGMMPProfile : Win32cr::UI::ColorSystem::PROFILE*, dwDesireAccess : UInt32, dwShareMode : UInt32, dwCreationMode : UInt32, dwFlags : UInt32) : LibC::IntPtrT
     {% if !flag?(:docs) %}
-    C.WcsOpenColorProfileW(pCDMPProfile, pCAMPProfile, pGMMPProfile, dwDesireAccess, dwShareMode, dwCreationMode, dwFlags)
+    Win32cr::LibCBridge.call C.WcsOpenColorProfileW(pCDMPProfile, pCAMPProfile, pGMMPProfile, dwDesireAccess, dwShareMode, dwCreationMode, dwFlags), "mscms.dll"
     {% end %}
   end
 
   def wcsCreateIccProfile(hWcsProfile : LibC::IntPtrT, dwOptions : UInt32) : LibC::IntPtrT
     {% if !flag?(:docs) %}
-    C.WcsCreateIccProfile(hWcsProfile, dwOptions)
+    Win32cr::LibCBridge.call C.WcsCreateIccProfile(hWcsProfile, dwOptions), "mscms.dll"
     {% end %}
   end
 
   def wcsGetCalibrationManagementState(pbIsEnabled : Win32cr::Foundation::BOOL*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.WcsGetCalibrationManagementState(pbIsEnabled)
+    Win32cr::LibCBridge.call C.WcsGetCalibrationManagementState(pbIsEnabled), "mscms.dll"
     {% end %}
   end
 
   def wcsSetCalibrationManagementState(bIsEnabled : Win32cr::Foundation::BOOL) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.WcsSetCalibrationManagementState(bIsEnabled)
+    Win32cr::LibCBridge.call C.WcsSetCalibrationManagementState(bIsEnabled), "mscms.dll"
     {% end %}
   end
 
   def colorProfileAddDisplayAssociation(scope : Win32cr::UI::ColorSystem::WCS_PROFILE_MANAGEMENT_SCOPE, profileName : Win32cr::Foundation::PWSTR, targetAdapterID : Win32cr::Foundation::LUID, sourceID : UInt32, setAsDefault : Win32cr::Foundation::BOOL, associateAsAdvancedColor : Win32cr::Foundation::BOOL) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.ColorProfileAddDisplayAssociation(scope, profileName, targetAdapterID, sourceID, setAsDefault, associateAsAdvancedColor)
+    Win32cr::LibCBridge.call C.ColorProfileAddDisplayAssociation(scope, profileName, targetAdapterID, sourceID, setAsDefault, associateAsAdvancedColor), "mscms.dll"
     {% end %}
   end
 
   def colorProfileRemoveDisplayAssociation(scope : Win32cr::UI::ColorSystem::WCS_PROFILE_MANAGEMENT_SCOPE, profileName : Win32cr::Foundation::PWSTR, targetAdapterID : Win32cr::Foundation::LUID, sourceID : UInt32, dissociateAdvancedColor : Win32cr::Foundation::BOOL) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.ColorProfileRemoveDisplayAssociation(scope, profileName, targetAdapterID, sourceID, dissociateAdvancedColor)
+    Win32cr::LibCBridge.call C.ColorProfileRemoveDisplayAssociation(scope, profileName, targetAdapterID, sourceID, dissociateAdvancedColor), "mscms.dll"
     {% end %}
   end
 
   def colorProfileSetDisplayDefaultAssociation(scope : Win32cr::UI::ColorSystem::WCS_PROFILE_MANAGEMENT_SCOPE, profileName : Win32cr::Foundation::PWSTR, profileType : Win32cr::UI::ColorSystem::COLORPROFILETYPE, profileSubType : Win32cr::UI::ColorSystem::COLORPROFILESUBTYPE, targetAdapterID : Win32cr::Foundation::LUID, sourceID : UInt32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.ColorProfileSetDisplayDefaultAssociation(scope, profileName, profileType, profileSubType, targetAdapterID, sourceID)
+    Win32cr::LibCBridge.call C.ColorProfileSetDisplayDefaultAssociation(scope, profileName, profileType, profileSubType, targetAdapterID, sourceID), "mscms.dll"
     {% end %}
   end
 
   def colorProfileGetDisplayList(scope : Win32cr::UI::ColorSystem::WCS_PROFILE_MANAGEMENT_SCOPE, targetAdapterID : Win32cr::Foundation::LUID, sourceID : UInt32, profileList : Win32cr::Foundation::PWSTR**, profileCount : UInt32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.ColorProfileGetDisplayList(scope, targetAdapterID, sourceID, profileList, profileCount)
+    Win32cr::LibCBridge.call C.ColorProfileGetDisplayList(scope, targetAdapterID, sourceID, profileList, profileCount), "mscms.dll"
     {% end %}
   end
 
   def colorProfileGetDisplayDefault(scope : Win32cr::UI::ColorSystem::WCS_PROFILE_MANAGEMENT_SCOPE, targetAdapterID : Win32cr::Foundation::LUID, sourceID : UInt32, profileType : Win32cr::UI::ColorSystem::COLORPROFILETYPE, profileSubType : Win32cr::UI::ColorSystem::COLORPROFILESUBTYPE, profileName : Win32cr::Foundation::PWSTR*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.ColorProfileGetDisplayDefault(scope, targetAdapterID, sourceID, profileType, profileSubType, profileName)
+    Win32cr::LibCBridge.call C.ColorProfileGetDisplayDefault(scope, targetAdapterID, sourceID, profileType, profileSubType, profileName), "mscms.dll"
     {% end %}
   end
 
   def colorProfileGetDisplayUserScope(targetAdapterID : Win32cr::Foundation::LUID, sourceID : UInt32, scope : Win32cr::UI::ColorSystem::WCS_PROFILE_MANAGEMENT_SCOPE*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.ColorProfileGetDisplayUserScope(targetAdapterID, sourceID, scope)
+    Win32cr::LibCBridge.call C.ColorProfileGetDisplayUserScope(targetAdapterID, sourceID, scope), "mscms.dll"
     {% end %}
   end
 
   def colorProfileGetDeviceCapabilities(scope : Win32cr::UI::ColorSystem::WCS_PROFILE_MANAGEMENT_SCOPE, targetAdapterID : Win32cr::Foundation::LUID, sourceID : UInt32, capsType : Win32cr::UI::ColorSystem::WCS_DEVICE_CAPABILITIES_TYPE, outputCapabilities : Void*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.ColorProfileGetDeviceCapabilities(scope, targetAdapterID, sourceID, capsType, outputCapabilities)
+    Win32cr::LibCBridge.call C.ColorProfileGetDeviceCapabilities(scope, targetAdapterID, sourceID, capsType, outputCapabilities), "mscms.dll"
     {% end %}
   end
 

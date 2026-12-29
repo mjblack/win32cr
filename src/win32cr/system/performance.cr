@@ -5534,799 +5534,799 @@ module Win32cr::System::Performance
 
   def installPerfDllW(szComputerName : Win32cr::Foundation::PWSTR, lpIniFile : Win32cr::Foundation::PWSTR, dwFlags : LibC::UIntPtrT) : UInt32
     {% if !flag?(:docs) %}
-    C.InstallPerfDllW(szComputerName, lpIniFile, dwFlags)
+    Win32cr::LibCBridge.call C.InstallPerfDllW(szComputerName, lpIniFile, dwFlags), "loadperf.dll"
     {% end %}
   end
 
   def installPerfDllA(szComputerName : Win32cr::Foundation::PSTR, lpIniFile : Win32cr::Foundation::PSTR, dwFlags : LibC::UIntPtrT) : UInt32
     {% if !flag?(:docs) %}
-    C.InstallPerfDllA(szComputerName, lpIniFile, dwFlags)
+    Win32cr::LibCBridge.call C.InstallPerfDllA(szComputerName, lpIniFile, dwFlags), "loadperf.dll"
     {% end %}
   end
 
   def loadPerfCounterTextStringsA(lpCommandLine : Win32cr::Foundation::PSTR, bQuietModeArg : Win32cr::Foundation::BOOL) : UInt32
     {% if !flag?(:docs) %}
-    C.LoadPerfCounterTextStringsA(lpCommandLine, bQuietModeArg)
+    Win32cr::LibCBridge.call C.LoadPerfCounterTextStringsA(lpCommandLine, bQuietModeArg), "loadperf.dll"
     {% end %}
   end
 
   def loadPerfCounterTextStringsW(lpCommandLine : Win32cr::Foundation::PWSTR, bQuietModeArg : Win32cr::Foundation::BOOL) : UInt32
     {% if !flag?(:docs) %}
-    C.LoadPerfCounterTextStringsW(lpCommandLine, bQuietModeArg)
+    Win32cr::LibCBridge.call C.LoadPerfCounterTextStringsW(lpCommandLine, bQuietModeArg), "loadperf.dll"
     {% end %}
   end
 
   def unloadPerfCounterTextStringsW(lpCommandLine : Win32cr::Foundation::PWSTR, bQuietModeArg : Win32cr::Foundation::BOOL) : UInt32
     {% if !flag?(:docs) %}
-    C.UnloadPerfCounterTextStringsW(lpCommandLine, bQuietModeArg)
+    Win32cr::LibCBridge.call C.UnloadPerfCounterTextStringsW(lpCommandLine, bQuietModeArg), "loadperf.dll"
     {% end %}
   end
 
   def unloadPerfCounterTextStringsA(lpCommandLine : Win32cr::Foundation::PSTR, bQuietModeArg : Win32cr::Foundation::BOOL) : UInt32
     {% if !flag?(:docs) %}
-    C.UnloadPerfCounterTextStringsA(lpCommandLine, bQuietModeArg)
+    Win32cr::LibCBridge.call C.UnloadPerfCounterTextStringsA(lpCommandLine, bQuietModeArg), "loadperf.dll"
     {% end %}
   end
 
   def updatePerfNameFilesA(szNewCtrFilePath : Win32cr::Foundation::PSTR, szNewHlpFilePath : Win32cr::Foundation::PSTR, szLanguageID : Win32cr::Foundation::PSTR, dwModes : LibC::UIntPtrT) : UInt32
     {% if !flag?(:docs) %}
-    C.UpdatePerfNameFilesA(szNewCtrFilePath, szNewHlpFilePath, szLanguageID, dwModes)
+    Win32cr::LibCBridge.call C.UpdatePerfNameFilesA(szNewCtrFilePath, szNewHlpFilePath, szLanguageID, dwModes), "loadperf.dll"
     {% end %}
   end
 
   def updatePerfNameFilesW(szNewCtrFilePath : Win32cr::Foundation::PWSTR, szNewHlpFilePath : Win32cr::Foundation::PWSTR, szLanguageID : Win32cr::Foundation::PWSTR, dwModes : LibC::UIntPtrT) : UInt32
     {% if !flag?(:docs) %}
-    C.UpdatePerfNameFilesW(szNewCtrFilePath, szNewHlpFilePath, szLanguageID, dwModes)
+    Win32cr::LibCBridge.call C.UpdatePerfNameFilesW(szNewCtrFilePath, szNewHlpFilePath, szLanguageID, dwModes), "loadperf.dll"
     {% end %}
   end
 
   def setServiceAsTrustedA(szReserved : Win32cr::Foundation::PSTR, szServiceName : Win32cr::Foundation::PSTR) : UInt32
     {% if !flag?(:docs) %}
-    C.SetServiceAsTrustedA(szReserved, szServiceName)
+    Win32cr::LibCBridge.call C.SetServiceAsTrustedA(szReserved, szServiceName), "loadperf.dll"
     {% end %}
   end
 
   def setServiceAsTrustedW(szReserved : Win32cr::Foundation::PWSTR, szServiceName : Win32cr::Foundation::PWSTR) : UInt32
     {% if !flag?(:docs) %}
-    C.SetServiceAsTrustedW(szReserved, szServiceName)
+    Win32cr::LibCBridge.call C.SetServiceAsTrustedW(szReserved, szServiceName), "loadperf.dll"
     {% end %}
   end
 
   def backupPerfRegistryToFileW(szFileName : Win32cr::Foundation::PWSTR, szCommentString : Win32cr::Foundation::PWSTR) : UInt32
     {% if !flag?(:docs) %}
-    C.BackupPerfRegistryToFileW(szFileName, szCommentString)
+    Win32cr::LibCBridge.call C.BackupPerfRegistryToFileW(szFileName, szCommentString), "loadperf.dll"
     {% end %}
   end
 
   def restorePerfRegistryFromFileW(szFileName : Win32cr::Foundation::PWSTR, szLangId : Win32cr::Foundation::PWSTR) : UInt32
     {% if !flag?(:docs) %}
-    C.RestorePerfRegistryFromFileW(szFileName, szLangId)
+    Win32cr::LibCBridge.call C.RestorePerfRegistryFromFileW(szFileName, szLangId), "loadperf.dll"
     {% end %}
   end
 
   def perfStartProvider(provider_guid : LibC::GUID*, control_callback : Win32cr::System::Performance::PERFLIBREQUEST, phProvider : Win32cr::Foundation::HANDLE*) : UInt32
     {% if !flag?(:docs) %}
-    C.PerfStartProvider(provider_guid, control_callback, phProvider)
+    Win32cr::LibCBridge.call C.PerfStartProvider(provider_guid, control_callback, phProvider), "advapi32.dll"
     {% end %}
   end
 
   def perfStartProviderEx(provider_guid : LibC::GUID*, provider_context : Win32cr::System::Performance::PERF_PROVIDER_CONTEXT*, provider : Win32cr::Foundation::HANDLE*) : UInt32
     {% if !flag?(:docs) %}
-    C.PerfStartProviderEx(provider_guid, provider_context, provider)
+    Win32cr::LibCBridge.call C.PerfStartProviderEx(provider_guid, provider_context, provider), "advapi32.dll"
     {% end %}
   end
 
   def perfStopProvider(provider_handle : Win32cr::Foundation::HANDLE) : UInt32
     {% if !flag?(:docs) %}
-    C.PerfStopProvider(provider_handle)
+    Win32cr::LibCBridge.call C.PerfStopProvider(provider_handle), "advapi32.dll"
     {% end %}
   end
 
   def perfSetCounterSetInfo(provider_handle : Win32cr::Foundation::HANDLE, template : Win32cr::System::Performance::PERF_COUNTERSET_INFO*, template_size : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.PerfSetCounterSetInfo(provider_handle, template, template_size)
+    Win32cr::LibCBridge.call C.PerfSetCounterSetInfo(provider_handle, template, template_size), "advapi32.dll"
     {% end %}
   end
 
   def perfCreateInstance(provider_handle : Win32cr::Foundation::HANDLE, counter_set_guid : LibC::GUID*, name : Win32cr::Foundation::PWSTR, id : UInt32) : Win32cr::System::Performance::PERF_COUNTERSET_INSTANCE*
     {% if !flag?(:docs) %}
-    C.PerfCreateInstance(provider_handle, counter_set_guid, name, id)
+    Win32cr::LibCBridge.call C.PerfCreateInstance(provider_handle, counter_set_guid, name, id), "advapi32.dll"
     {% end %}
   end
 
   def perfDeleteInstance(provider : Win32cr::Foundation::HANDLE, instance_block : Win32cr::System::Performance::PERF_COUNTERSET_INSTANCE*) : UInt32
     {% if !flag?(:docs) %}
-    C.PerfDeleteInstance(provider, instance_block)
+    Win32cr::LibCBridge.call C.PerfDeleteInstance(provider, instance_block), "advapi32.dll"
     {% end %}
   end
 
   def perfQueryInstance(provider_handle : Win32cr::Foundation::HANDLE, counter_set_guid : LibC::GUID*, name : Win32cr::Foundation::PWSTR, id : UInt32) : Win32cr::System::Performance::PERF_COUNTERSET_INSTANCE*
     {% if !flag?(:docs) %}
-    C.PerfQueryInstance(provider_handle, counter_set_guid, name, id)
+    Win32cr::LibCBridge.call C.PerfQueryInstance(provider_handle, counter_set_guid, name, id), "advapi32.dll"
     {% end %}
   end
 
   def perfSetCounterRefValue(provider : Win32cr::Foundation::HANDLE, instance : Win32cr::System::Performance::PERF_COUNTERSET_INSTANCE*, counter_id : UInt32, address : Void*) : UInt32
     {% if !flag?(:docs) %}
-    C.PerfSetCounterRefValue(provider, instance, counter_id, address)
+    Win32cr::LibCBridge.call C.PerfSetCounterRefValue(provider, instance, counter_id, address), "advapi32.dll"
     {% end %}
   end
 
   def perfSetULongCounterValue(provider : Win32cr::Foundation::HANDLE, instance : Win32cr::System::Performance::PERF_COUNTERSET_INSTANCE*, counter_id : UInt32, value : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.PerfSetULongCounterValue(provider, instance, counter_id, value)
+    Win32cr::LibCBridge.call C.PerfSetULongCounterValue(provider, instance, counter_id, value), "advapi32.dll"
     {% end %}
   end
 
   def perfSetULongLongCounterValue(provider : Win32cr::Foundation::HANDLE, instance : Win32cr::System::Performance::PERF_COUNTERSET_INSTANCE*, counter_id : UInt32, value : UInt64) : UInt32
     {% if !flag?(:docs) %}
-    C.PerfSetULongLongCounterValue(provider, instance, counter_id, value)
+    Win32cr::LibCBridge.call C.PerfSetULongLongCounterValue(provider, instance, counter_id, value), "advapi32.dll"
     {% end %}
   end
 
   def perfIncrementULongCounterValue(provider : Win32cr::Foundation::HANDLE, instance : Win32cr::System::Performance::PERF_COUNTERSET_INSTANCE*, counter_id : UInt32, value : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.PerfIncrementULongCounterValue(provider, instance, counter_id, value)
+    Win32cr::LibCBridge.call C.PerfIncrementULongCounterValue(provider, instance, counter_id, value), "advapi32.dll"
     {% end %}
   end
 
   def perfIncrementULongLongCounterValue(provider : Win32cr::Foundation::HANDLE, instance : Win32cr::System::Performance::PERF_COUNTERSET_INSTANCE*, counter_id : UInt32, value : UInt64) : UInt32
     {% if !flag?(:docs) %}
-    C.PerfIncrementULongLongCounterValue(provider, instance, counter_id, value)
+    Win32cr::LibCBridge.call C.PerfIncrementULongLongCounterValue(provider, instance, counter_id, value), "advapi32.dll"
     {% end %}
   end
 
   def perfDecrementULongCounterValue(provider : Win32cr::Foundation::HANDLE, instance : Win32cr::System::Performance::PERF_COUNTERSET_INSTANCE*, counter_id : UInt32, value : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.PerfDecrementULongCounterValue(provider, instance, counter_id, value)
+    Win32cr::LibCBridge.call C.PerfDecrementULongCounterValue(provider, instance, counter_id, value), "advapi32.dll"
     {% end %}
   end
 
   def perfDecrementULongLongCounterValue(provider : Win32cr::Foundation::HANDLE, instance : Win32cr::System::Performance::PERF_COUNTERSET_INSTANCE*, counter_id : UInt32, value : UInt64) : UInt32
     {% if !flag?(:docs) %}
-    C.PerfDecrementULongLongCounterValue(provider, instance, counter_id, value)
+    Win32cr::LibCBridge.call C.PerfDecrementULongLongCounterValue(provider, instance, counter_id, value), "advapi32.dll"
     {% end %}
   end
 
   def perfEnumerateCounterSet(szMachine : Win32cr::Foundation::PWSTR, pCounterSetIds : LibC::GUID*, cCounterSetIds : UInt32, pcCounterSetIdsActual : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.PerfEnumerateCounterSet(szMachine, pCounterSetIds, cCounterSetIds, pcCounterSetIdsActual)
+    Win32cr::LibCBridge.call C.PerfEnumerateCounterSet(szMachine, pCounterSetIds, cCounterSetIds, pcCounterSetIdsActual), "advapi32.dll"
     {% end %}
   end
 
   def perfEnumerateCounterSetInstances(szMachine : Win32cr::Foundation::PWSTR, pCounterSetId : LibC::GUID*, pInstances : Win32cr::System::Performance::PERF_INSTANCE_HEADER*, cbInstances : UInt32, pcbInstancesActual : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.PerfEnumerateCounterSetInstances(szMachine, pCounterSetId, pInstances, cbInstances, pcbInstancesActual)
+    Win32cr::LibCBridge.call C.PerfEnumerateCounterSetInstances(szMachine, pCounterSetId, pInstances, cbInstances, pcbInstancesActual), "advapi32.dll"
     {% end %}
   end
 
   def perfQueryCounterSetRegistrationInfo(szMachine : Win32cr::Foundation::PWSTR, pCounterSetId : LibC::GUID*, requestCode : Win32cr::System::Performance::PerfRegInfoType, requestLangId : UInt32, pbRegInfo : UInt8*, cbRegInfo : UInt32, pcbRegInfoActual : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.PerfQueryCounterSetRegistrationInfo(szMachine, pCounterSetId, requestCode, requestLangId, pbRegInfo, cbRegInfo, pcbRegInfoActual)
+    Win32cr::LibCBridge.call C.PerfQueryCounterSetRegistrationInfo(szMachine, pCounterSetId, requestCode, requestLangId, pbRegInfo, cbRegInfo, pcbRegInfoActual), "advapi32.dll"
     {% end %}
   end
 
   def perfOpenQueryHandle(szMachine : Win32cr::Foundation::PWSTR, phQuery : Win32cr::Foundation::HANDLE*) : UInt32
     {% if !flag?(:docs) %}
-    C.PerfOpenQueryHandle(szMachine, phQuery)
+    Win32cr::LibCBridge.call C.PerfOpenQueryHandle(szMachine, phQuery), "advapi32.dll"
     {% end %}
   end
 
   def perfCloseQueryHandle(hQuery : Win32cr::Foundation::HANDLE) : UInt32
     {% if !flag?(:docs) %}
-    C.PerfCloseQueryHandle(hQuery)
+    Win32cr::LibCBridge.call C.PerfCloseQueryHandle(hQuery), "advapi32.dll"
     {% end %}
   end
 
   def perfQueryCounterInfo(hQuery : Win32cr::Foundation::HANDLE, pCounters : Win32cr::System::Performance::PERF_COUNTER_IDENTIFIER*, cbCounters : UInt32, pcbCountersActual : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.PerfQueryCounterInfo(hQuery, pCounters, cbCounters, pcbCountersActual)
+    Win32cr::LibCBridge.call C.PerfQueryCounterInfo(hQuery, pCounters, cbCounters, pcbCountersActual), "advapi32.dll"
     {% end %}
   end
 
   def perfQueryCounterData(hQuery : Win32cr::Foundation::HANDLE, pCounterBlock : Win32cr::System::Performance::PERF_DATA_HEADER*, cbCounterBlock : UInt32, pcbCounterBlockActual : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.PerfQueryCounterData(hQuery, pCounterBlock, cbCounterBlock, pcbCounterBlockActual)
+    Win32cr::LibCBridge.call C.PerfQueryCounterData(hQuery, pCounterBlock, cbCounterBlock, pcbCounterBlockActual), "advapi32.dll"
     {% end %}
   end
 
   def perfAddCounters(hQuery : Win32cr::Foundation::HANDLE, pCounters : Win32cr::System::Performance::PERF_COUNTER_IDENTIFIER*, cbCounters : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.PerfAddCounters(hQuery, pCounters, cbCounters)
+    Win32cr::LibCBridge.call C.PerfAddCounters(hQuery, pCounters, cbCounters), "advapi32.dll"
     {% end %}
   end
 
   def perfDeleteCounters(hQuery : Win32cr::Foundation::HANDLE, pCounters : Win32cr::System::Performance::PERF_COUNTER_IDENTIFIER*, cbCounters : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.PerfDeleteCounters(hQuery, pCounters, cbCounters)
+    Win32cr::LibCBridge.call C.PerfDeleteCounters(hQuery, pCounters, cbCounters), "advapi32.dll"
     {% end %}
   end
 
   def pdhGetDllVersion(lpdwVersion : Win32cr::System::Performance::PDH_DLL_VERSION*) : UInt32
     {% if !flag?(:docs) %}
-    C.PdhGetDllVersion(lpdwVersion)
+    Win32cr::LibCBridge.call C.PdhGetDllVersion(lpdwVersion), "pdh.dll"
     {% end %}
   end
 
   def pdhOpenQueryW(szDataSource : Win32cr::Foundation::PWSTR, dwUserData : LibC::UIntPtrT, phQuery : Win32cr::System::Performance::PDH_HQUERY*) : UInt32
     {% if !flag?(:docs) %}
-    C.PdhOpenQueryW(szDataSource, dwUserData, phQuery)
+    Win32cr::LibCBridge.call C.PdhOpenQueryW(szDataSource, dwUserData, phQuery), "pdh.dll"
     {% end %}
   end
 
   def pdhOpenQueryA(szDataSource : Win32cr::Foundation::PSTR, dwUserData : LibC::UIntPtrT, phQuery : Win32cr::System::Performance::PDH_HQUERY*) : UInt32
     {% if !flag?(:docs) %}
-    C.PdhOpenQueryA(szDataSource, dwUserData, phQuery)
+    Win32cr::LibCBridge.call C.PdhOpenQueryA(szDataSource, dwUserData, phQuery), "pdh.dll"
     {% end %}
   end
 
   def pdhAddCounterW(hQuery : Win32cr::System::Performance::PDH_HQUERY, szFullCounterPath : Win32cr::Foundation::PWSTR, dwUserData : LibC::UIntPtrT, phCounter : Win32cr::System::Performance::PDH_HCOUNTER*) : UInt32
     {% if !flag?(:docs) %}
-    C.PdhAddCounterW(hQuery, szFullCounterPath, dwUserData, phCounter)
+    Win32cr::LibCBridge.call C.PdhAddCounterW(hQuery, szFullCounterPath, dwUserData, phCounter), "pdh.dll"
     {% end %}
   end
 
   def pdhAddCounterA(hQuery : Win32cr::System::Performance::PDH_HQUERY, szFullCounterPath : Win32cr::Foundation::PSTR, dwUserData : LibC::UIntPtrT, phCounter : Win32cr::System::Performance::PDH_HCOUNTER*) : UInt32
     {% if !flag?(:docs) %}
-    C.PdhAddCounterA(hQuery, szFullCounterPath, dwUserData, phCounter)
+    Win32cr::LibCBridge.call C.PdhAddCounterA(hQuery, szFullCounterPath, dwUserData, phCounter), "pdh.dll"
     {% end %}
   end
 
   def pdhAddEnglishCounterW(hQuery : Win32cr::System::Performance::PDH_HQUERY, szFullCounterPath : Win32cr::Foundation::PWSTR, dwUserData : LibC::UIntPtrT, phCounter : Win32cr::System::Performance::PDH_HCOUNTER*) : UInt32
     {% if !flag?(:docs) %}
-    C.PdhAddEnglishCounterW(hQuery, szFullCounterPath, dwUserData, phCounter)
+    Win32cr::LibCBridge.call C.PdhAddEnglishCounterW(hQuery, szFullCounterPath, dwUserData, phCounter), "pdh.dll"
     {% end %}
   end
 
   def pdhAddEnglishCounterA(hQuery : Win32cr::System::Performance::PDH_HQUERY, szFullCounterPath : Win32cr::Foundation::PSTR, dwUserData : LibC::UIntPtrT, phCounter : Win32cr::System::Performance::PDH_HCOUNTER*) : UInt32
     {% if !flag?(:docs) %}
-    C.PdhAddEnglishCounterA(hQuery, szFullCounterPath, dwUserData, phCounter)
+    Win32cr::LibCBridge.call C.PdhAddEnglishCounterA(hQuery, szFullCounterPath, dwUserData, phCounter), "pdh.dll"
     {% end %}
   end
 
   def pdhCollectQueryDataWithTime(hQuery : Win32cr::System::Performance::PDH_HQUERY, pllTimeStamp : Int64*) : UInt32
     {% if !flag?(:docs) %}
-    C.PdhCollectQueryDataWithTime(hQuery, pllTimeStamp)
+    Win32cr::LibCBridge.call C.PdhCollectQueryDataWithTime(hQuery, pllTimeStamp), "pdh.dll"
     {% end %}
   end
 
   def pdhValidatePathExW(hDataSource : Win32cr::System::Performance::PDH_HLOG, szFullPathBuffer : Win32cr::Foundation::PWSTR) : UInt32
     {% if !flag?(:docs) %}
-    C.PdhValidatePathExW(hDataSource, szFullPathBuffer)
+    Win32cr::LibCBridge.call C.PdhValidatePathExW(hDataSource, szFullPathBuffer), "pdh.dll"
     {% end %}
   end
 
   def pdhValidatePathExA(hDataSource : Win32cr::System::Performance::PDH_HLOG, szFullPathBuffer : Win32cr::Foundation::PSTR) : UInt32
     {% if !flag?(:docs) %}
-    C.PdhValidatePathExA(hDataSource, szFullPathBuffer)
+    Win32cr::LibCBridge.call C.PdhValidatePathExA(hDataSource, szFullPathBuffer), "pdh.dll"
     {% end %}
   end
 
   def pdhRemoveCounter(hCounter : Win32cr::System::Performance::PDH_HCOUNTER) : UInt32
     {% if !flag?(:docs) %}
-    C.PdhRemoveCounter(hCounter)
+    Win32cr::LibCBridge.call C.PdhRemoveCounter(hCounter), "pdh.dll"
     {% end %}
   end
 
   def pdhCollectQueryData(hQuery : Win32cr::System::Performance::PDH_HQUERY) : UInt32
     {% if !flag?(:docs) %}
-    C.PdhCollectQueryData(hQuery)
+    Win32cr::LibCBridge.call C.PdhCollectQueryData(hQuery), "pdh.dll"
     {% end %}
   end
 
   def pdhCloseQuery(hQuery : Win32cr::System::Performance::PDH_HQUERY) : UInt32
     {% if !flag?(:docs) %}
-    C.PdhCloseQuery(hQuery)
+    Win32cr::LibCBridge.call C.PdhCloseQuery(hQuery), "pdh.dll"
     {% end %}
   end
 
   def pdhGetFormattedCounterValue(hCounter : Win32cr::System::Performance::PDH_HCOUNTER, dwFormat : Win32cr::System::Performance::PDH_FMT, lpdwType : UInt32*, pValue : Win32cr::System::Performance::PDH_FMT_COUNTERVALUE*) : UInt32
     {% if !flag?(:docs) %}
-    C.PdhGetFormattedCounterValue(hCounter, dwFormat, lpdwType, pValue)
+    Win32cr::LibCBridge.call C.PdhGetFormattedCounterValue(hCounter, dwFormat, lpdwType, pValue), "pdh.dll"
     {% end %}
   end
 
   def pdhGetFormattedCounterArrayA(hCounter : Win32cr::System::Performance::PDH_HCOUNTER, dwFormat : Win32cr::System::Performance::PDH_FMT, lpdwBufferSize : UInt32*, lpdwItemCount : UInt32*, item_buffer : Win32cr::System::Performance::PDH_FMT_COUNTERVALUE_ITEM_A*) : UInt32
     {% if !flag?(:docs) %}
-    C.PdhGetFormattedCounterArrayA(hCounter, dwFormat, lpdwBufferSize, lpdwItemCount, item_buffer)
+    Win32cr::LibCBridge.call C.PdhGetFormattedCounterArrayA(hCounter, dwFormat, lpdwBufferSize, lpdwItemCount, item_buffer), "pdh.dll"
     {% end %}
   end
 
   def pdhGetFormattedCounterArrayW(hCounter : Win32cr::System::Performance::PDH_HCOUNTER, dwFormat : Win32cr::System::Performance::PDH_FMT, lpdwBufferSize : UInt32*, lpdwItemCount : UInt32*, item_buffer : Win32cr::System::Performance::PDH_FMT_COUNTERVALUE_ITEM_W*) : UInt32
     {% if !flag?(:docs) %}
-    C.PdhGetFormattedCounterArrayW(hCounter, dwFormat, lpdwBufferSize, lpdwItemCount, item_buffer)
+    Win32cr::LibCBridge.call C.PdhGetFormattedCounterArrayW(hCounter, dwFormat, lpdwBufferSize, lpdwItemCount, item_buffer), "pdh.dll"
     {% end %}
   end
 
   def pdhGetRawCounterValue(hCounter : Win32cr::System::Performance::PDH_HCOUNTER, lpdwType : UInt32*, pValue : Win32cr::System::Performance::PDH_RAW_COUNTER*) : UInt32
     {% if !flag?(:docs) %}
-    C.PdhGetRawCounterValue(hCounter, lpdwType, pValue)
+    Win32cr::LibCBridge.call C.PdhGetRawCounterValue(hCounter, lpdwType, pValue), "pdh.dll"
     {% end %}
   end
 
   def pdhGetRawCounterArrayA(hCounter : Win32cr::System::Performance::PDH_HCOUNTER, lpdwBufferSize : UInt32*, lpdwItemCount : UInt32*, item_buffer : Win32cr::System::Performance::PDH_RAW_COUNTER_ITEM_A*) : UInt32
     {% if !flag?(:docs) %}
-    C.PdhGetRawCounterArrayA(hCounter, lpdwBufferSize, lpdwItemCount, item_buffer)
+    Win32cr::LibCBridge.call C.PdhGetRawCounterArrayA(hCounter, lpdwBufferSize, lpdwItemCount, item_buffer), "pdh.dll"
     {% end %}
   end
 
   def pdhGetRawCounterArrayW(hCounter : Win32cr::System::Performance::PDH_HCOUNTER, lpdwBufferSize : UInt32*, lpdwItemCount : UInt32*, item_buffer : Win32cr::System::Performance::PDH_RAW_COUNTER_ITEM_W*) : UInt32
     {% if !flag?(:docs) %}
-    C.PdhGetRawCounterArrayW(hCounter, lpdwBufferSize, lpdwItemCount, item_buffer)
+    Win32cr::LibCBridge.call C.PdhGetRawCounterArrayW(hCounter, lpdwBufferSize, lpdwItemCount, item_buffer), "pdh.dll"
     {% end %}
   end
 
   def pdhCalculateCounterFromRawValue(hCounter : Win32cr::System::Performance::PDH_HCOUNTER, dwFormat : Win32cr::System::Performance::PDH_FMT, rawValue1 : Win32cr::System::Performance::PDH_RAW_COUNTER*, rawValue2 : Win32cr::System::Performance::PDH_RAW_COUNTER*, fmtValue : Win32cr::System::Performance::PDH_FMT_COUNTERVALUE*) : UInt32
     {% if !flag?(:docs) %}
-    C.PdhCalculateCounterFromRawValue(hCounter, dwFormat, rawValue1, rawValue2, fmtValue)
+    Win32cr::LibCBridge.call C.PdhCalculateCounterFromRawValue(hCounter, dwFormat, rawValue1, rawValue2, fmtValue), "pdh.dll"
     {% end %}
   end
 
   def pdhComputeCounterStatistics(hCounter : Win32cr::System::Performance::PDH_HCOUNTER, dwFormat : Win32cr::System::Performance::PDH_FMT, dwFirstEntry : UInt32, dwNumEntries : UInt32, lpRawValueArray : Win32cr::System::Performance::PDH_RAW_COUNTER*, data : Win32cr::System::Performance::PDH_STATISTICS*) : UInt32
     {% if !flag?(:docs) %}
-    C.PdhComputeCounterStatistics(hCounter, dwFormat, dwFirstEntry, dwNumEntries, lpRawValueArray, data)
+    Win32cr::LibCBridge.call C.PdhComputeCounterStatistics(hCounter, dwFormat, dwFirstEntry, dwNumEntries, lpRawValueArray, data), "pdh.dll"
     {% end %}
   end
 
   def pdhGetCounterInfoW(hCounter : Win32cr::System::Performance::PDH_HCOUNTER, bRetrieveExplainText : Win32cr::Foundation::BOOLEAN, pdwBufferSize : UInt32*, lpBuffer : Win32cr::System::Performance::PDH_COUNTER_INFO_W*) : UInt32
     {% if !flag?(:docs) %}
-    C.PdhGetCounterInfoW(hCounter, bRetrieveExplainText, pdwBufferSize, lpBuffer)
+    Win32cr::LibCBridge.call C.PdhGetCounterInfoW(hCounter, bRetrieveExplainText, pdwBufferSize, lpBuffer), "pdh.dll"
     {% end %}
   end
 
   def pdhGetCounterInfoA(hCounter : Win32cr::System::Performance::PDH_HCOUNTER, bRetrieveExplainText : Win32cr::Foundation::BOOLEAN, pdwBufferSize : UInt32*, lpBuffer : Win32cr::System::Performance::PDH_COUNTER_INFO_A*) : UInt32
     {% if !flag?(:docs) %}
-    C.PdhGetCounterInfoA(hCounter, bRetrieveExplainText, pdwBufferSize, lpBuffer)
+    Win32cr::LibCBridge.call C.PdhGetCounterInfoA(hCounter, bRetrieveExplainText, pdwBufferSize, lpBuffer), "pdh.dll"
     {% end %}
   end
 
   def pdhSetCounterScaleFactor(hCounter : Win32cr::System::Performance::PDH_HCOUNTER, lFactor : Int32) : UInt32
     {% if !flag?(:docs) %}
-    C.PdhSetCounterScaleFactor(hCounter, lFactor)
+    Win32cr::LibCBridge.call C.PdhSetCounterScaleFactor(hCounter, lFactor), "pdh.dll"
     {% end %}
   end
 
   def pdhConnectMachineW(szMachineName : Win32cr::Foundation::PWSTR) : UInt32
     {% if !flag?(:docs) %}
-    C.PdhConnectMachineW(szMachineName)
+    Win32cr::LibCBridge.call C.PdhConnectMachineW(szMachineName), "pdh.dll"
     {% end %}
   end
 
   def pdhConnectMachineA(szMachineName : Win32cr::Foundation::PSTR) : UInt32
     {% if !flag?(:docs) %}
-    C.PdhConnectMachineA(szMachineName)
+    Win32cr::LibCBridge.call C.PdhConnectMachineA(szMachineName), "pdh.dll"
     {% end %}
   end
 
   def pdhEnumMachinesW(szDataSource : Win32cr::Foundation::PWSTR, mszMachineList : Win32cr::Foundation::PWSTR, pcchBufferSize : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.PdhEnumMachinesW(szDataSource, mszMachineList, pcchBufferSize)
+    Win32cr::LibCBridge.call C.PdhEnumMachinesW(szDataSource, mszMachineList, pcchBufferSize), "pdh.dll"
     {% end %}
   end
 
   def pdhEnumMachinesA(szDataSource : Win32cr::Foundation::PSTR, mszMachineList : Win32cr::Foundation::PSTR, pcchBufferSize : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.PdhEnumMachinesA(szDataSource, mszMachineList, pcchBufferSize)
+    Win32cr::LibCBridge.call C.PdhEnumMachinesA(szDataSource, mszMachineList, pcchBufferSize), "pdh.dll"
     {% end %}
   end
 
   def pdhEnumObjectsW(szDataSource : Win32cr::Foundation::PWSTR, szMachineName : Win32cr::Foundation::PWSTR, mszObjectList : Win32cr::Foundation::PWSTR, pcchBufferSize : UInt32*, dwDetailLevel : Win32cr::System::Performance::PERF_DETAIL, bRefresh : Win32cr::Foundation::BOOL) : UInt32
     {% if !flag?(:docs) %}
-    C.PdhEnumObjectsW(szDataSource, szMachineName, mszObjectList, pcchBufferSize, dwDetailLevel, bRefresh)
+    Win32cr::LibCBridge.call C.PdhEnumObjectsW(szDataSource, szMachineName, mszObjectList, pcchBufferSize, dwDetailLevel, bRefresh), "pdh.dll"
     {% end %}
   end
 
   def pdhEnumObjectsA(szDataSource : Win32cr::Foundation::PSTR, szMachineName : Win32cr::Foundation::PSTR, mszObjectList : Win32cr::Foundation::PSTR, pcchBufferSize : UInt32*, dwDetailLevel : Win32cr::System::Performance::PERF_DETAIL, bRefresh : Win32cr::Foundation::BOOL) : UInt32
     {% if !flag?(:docs) %}
-    C.PdhEnumObjectsA(szDataSource, szMachineName, mszObjectList, pcchBufferSize, dwDetailLevel, bRefresh)
+    Win32cr::LibCBridge.call C.PdhEnumObjectsA(szDataSource, szMachineName, mszObjectList, pcchBufferSize, dwDetailLevel, bRefresh), "pdh.dll"
     {% end %}
   end
 
   def pdhEnumObjectItemsW(szDataSource : Win32cr::Foundation::PWSTR, szMachineName : Win32cr::Foundation::PWSTR, szObjectName : Win32cr::Foundation::PWSTR, mszCounterList : Win32cr::Foundation::PWSTR, pcchCounterListLength : UInt32*, mszInstanceList : Win32cr::Foundation::PWSTR, pcchInstanceListLength : UInt32*, dwDetailLevel : Win32cr::System::Performance::PERF_DETAIL, dwFlags : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.PdhEnumObjectItemsW(szDataSource, szMachineName, szObjectName, mszCounterList, pcchCounterListLength, mszInstanceList, pcchInstanceListLength, dwDetailLevel, dwFlags)
+    Win32cr::LibCBridge.call C.PdhEnumObjectItemsW(szDataSource, szMachineName, szObjectName, mszCounterList, pcchCounterListLength, mszInstanceList, pcchInstanceListLength, dwDetailLevel, dwFlags), "pdh.dll"
     {% end %}
   end
 
   def pdhEnumObjectItemsA(szDataSource : Win32cr::Foundation::PSTR, szMachineName : Win32cr::Foundation::PSTR, szObjectName : Win32cr::Foundation::PSTR, mszCounterList : Win32cr::Foundation::PSTR, pcchCounterListLength : UInt32*, mszInstanceList : Win32cr::Foundation::PSTR, pcchInstanceListLength : UInt32*, dwDetailLevel : Win32cr::System::Performance::PERF_DETAIL, dwFlags : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.PdhEnumObjectItemsA(szDataSource, szMachineName, szObjectName, mszCounterList, pcchCounterListLength, mszInstanceList, pcchInstanceListLength, dwDetailLevel, dwFlags)
+    Win32cr::LibCBridge.call C.PdhEnumObjectItemsA(szDataSource, szMachineName, szObjectName, mszCounterList, pcchCounterListLength, mszInstanceList, pcchInstanceListLength, dwDetailLevel, dwFlags), "pdh.dll"
     {% end %}
   end
 
   def pdhMakeCounterPathW(pCounterPathElements : Win32cr::System::Performance::PDH_COUNTER_PATH_ELEMENTS_W*, szFullPathBuffer : Win32cr::Foundation::PWSTR, pcchBufferSize : UInt32*, dwFlags : Win32cr::System::Performance::PDH_PATH_FLAGS) : UInt32
     {% if !flag?(:docs) %}
-    C.PdhMakeCounterPathW(pCounterPathElements, szFullPathBuffer, pcchBufferSize, dwFlags)
+    Win32cr::LibCBridge.call C.PdhMakeCounterPathW(pCounterPathElements, szFullPathBuffer, pcchBufferSize, dwFlags), "pdh.dll"
     {% end %}
   end
 
   def pdhMakeCounterPathA(pCounterPathElements : Win32cr::System::Performance::PDH_COUNTER_PATH_ELEMENTS_A*, szFullPathBuffer : Win32cr::Foundation::PSTR, pcchBufferSize : UInt32*, dwFlags : Win32cr::System::Performance::PDH_PATH_FLAGS) : UInt32
     {% if !flag?(:docs) %}
-    C.PdhMakeCounterPathA(pCounterPathElements, szFullPathBuffer, pcchBufferSize, dwFlags)
+    Win32cr::LibCBridge.call C.PdhMakeCounterPathA(pCounterPathElements, szFullPathBuffer, pcchBufferSize, dwFlags), "pdh.dll"
     {% end %}
   end
 
   def pdhParseCounterPathW(szFullPathBuffer : Win32cr::Foundation::PWSTR, pCounterPathElements : Win32cr::System::Performance::PDH_COUNTER_PATH_ELEMENTS_W*, pdwBufferSize : UInt32*, dwFlags : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.PdhParseCounterPathW(szFullPathBuffer, pCounterPathElements, pdwBufferSize, dwFlags)
+    Win32cr::LibCBridge.call C.PdhParseCounterPathW(szFullPathBuffer, pCounterPathElements, pdwBufferSize, dwFlags), "pdh.dll"
     {% end %}
   end
 
   def pdhParseCounterPathA(szFullPathBuffer : Win32cr::Foundation::PSTR, pCounterPathElements : Win32cr::System::Performance::PDH_COUNTER_PATH_ELEMENTS_A*, pdwBufferSize : UInt32*, dwFlags : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.PdhParseCounterPathA(szFullPathBuffer, pCounterPathElements, pdwBufferSize, dwFlags)
+    Win32cr::LibCBridge.call C.PdhParseCounterPathA(szFullPathBuffer, pCounterPathElements, pdwBufferSize, dwFlags), "pdh.dll"
     {% end %}
   end
 
   def pdhParseInstanceNameW(szInstanceString : Win32cr::Foundation::PWSTR, szInstanceName : Win32cr::Foundation::PWSTR, pcchInstanceNameLength : UInt32*, szParentName : Win32cr::Foundation::PWSTR, pcchParentNameLength : UInt32*, lpIndex : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.PdhParseInstanceNameW(szInstanceString, szInstanceName, pcchInstanceNameLength, szParentName, pcchParentNameLength, lpIndex)
+    Win32cr::LibCBridge.call C.PdhParseInstanceNameW(szInstanceString, szInstanceName, pcchInstanceNameLength, szParentName, pcchParentNameLength, lpIndex), "pdh.dll"
     {% end %}
   end
 
   def pdhParseInstanceNameA(szInstanceString : Win32cr::Foundation::PSTR, szInstanceName : Win32cr::Foundation::PSTR, pcchInstanceNameLength : UInt32*, szParentName : Win32cr::Foundation::PSTR, pcchParentNameLength : UInt32*, lpIndex : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.PdhParseInstanceNameA(szInstanceString, szInstanceName, pcchInstanceNameLength, szParentName, pcchParentNameLength, lpIndex)
+    Win32cr::LibCBridge.call C.PdhParseInstanceNameA(szInstanceString, szInstanceName, pcchInstanceNameLength, szParentName, pcchParentNameLength, lpIndex), "pdh.dll"
     {% end %}
   end
 
   def pdhValidatePathW(szFullPathBuffer : Win32cr::Foundation::PWSTR) : UInt32
     {% if !flag?(:docs) %}
-    C.PdhValidatePathW(szFullPathBuffer)
+    Win32cr::LibCBridge.call C.PdhValidatePathW(szFullPathBuffer), "pdh.dll"
     {% end %}
   end
 
   def pdhValidatePathA(szFullPathBuffer : Win32cr::Foundation::PSTR) : UInt32
     {% if !flag?(:docs) %}
-    C.PdhValidatePathA(szFullPathBuffer)
+    Win32cr::LibCBridge.call C.PdhValidatePathA(szFullPathBuffer), "pdh.dll"
     {% end %}
   end
 
   def pdhGetDefaultPerfObjectW(szDataSource : Win32cr::Foundation::PWSTR, szMachineName : Win32cr::Foundation::PWSTR, szDefaultObjectName : Win32cr::Foundation::PWSTR, pcchBufferSize : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.PdhGetDefaultPerfObjectW(szDataSource, szMachineName, szDefaultObjectName, pcchBufferSize)
+    Win32cr::LibCBridge.call C.PdhGetDefaultPerfObjectW(szDataSource, szMachineName, szDefaultObjectName, pcchBufferSize), "pdh.dll"
     {% end %}
   end
 
   def pdhGetDefaultPerfObjectA(szDataSource : Win32cr::Foundation::PSTR, szMachineName : Win32cr::Foundation::PSTR, szDefaultObjectName : Win32cr::Foundation::PSTR, pcchBufferSize : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.PdhGetDefaultPerfObjectA(szDataSource, szMachineName, szDefaultObjectName, pcchBufferSize)
+    Win32cr::LibCBridge.call C.PdhGetDefaultPerfObjectA(szDataSource, szMachineName, szDefaultObjectName, pcchBufferSize), "pdh.dll"
     {% end %}
   end
 
   def pdhGetDefaultPerfCounterW(szDataSource : Win32cr::Foundation::PWSTR, szMachineName : Win32cr::Foundation::PWSTR, szObjectName : Win32cr::Foundation::PWSTR, szDefaultCounterName : Win32cr::Foundation::PWSTR, pcchBufferSize : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.PdhGetDefaultPerfCounterW(szDataSource, szMachineName, szObjectName, szDefaultCounterName, pcchBufferSize)
+    Win32cr::LibCBridge.call C.PdhGetDefaultPerfCounterW(szDataSource, szMachineName, szObjectName, szDefaultCounterName, pcchBufferSize), "pdh.dll"
     {% end %}
   end
 
   def pdhGetDefaultPerfCounterA(szDataSource : Win32cr::Foundation::PSTR, szMachineName : Win32cr::Foundation::PSTR, szObjectName : Win32cr::Foundation::PSTR, szDefaultCounterName : Win32cr::Foundation::PSTR, pcchBufferSize : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.PdhGetDefaultPerfCounterA(szDataSource, szMachineName, szObjectName, szDefaultCounterName, pcchBufferSize)
+    Win32cr::LibCBridge.call C.PdhGetDefaultPerfCounterA(szDataSource, szMachineName, szObjectName, szDefaultCounterName, pcchBufferSize), "pdh.dll"
     {% end %}
   end
 
   def pdhBrowseCountersW(pBrowseDlgData : Win32cr::System::Performance::PDH_BROWSE_DLG_CONFIG_W*) : UInt32
     {% if !flag?(:docs) %}
-    C.PdhBrowseCountersW(pBrowseDlgData)
+    Win32cr::LibCBridge.call C.PdhBrowseCountersW(pBrowseDlgData), "pdh.dll"
     {% end %}
   end
 
   def pdhBrowseCountersA(pBrowseDlgData : Win32cr::System::Performance::PDH_BROWSE_DLG_CONFIG_A*) : UInt32
     {% if !flag?(:docs) %}
-    C.PdhBrowseCountersA(pBrowseDlgData)
+    Win32cr::LibCBridge.call C.PdhBrowseCountersA(pBrowseDlgData), "pdh.dll"
     {% end %}
   end
 
   def pdhExpandCounterPathW(szWildCardPath : Win32cr::Foundation::PWSTR, mszExpandedPathList : Win32cr::Foundation::PWSTR, pcchPathListLength : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.PdhExpandCounterPathW(szWildCardPath, mszExpandedPathList, pcchPathListLength)
+    Win32cr::LibCBridge.call C.PdhExpandCounterPathW(szWildCardPath, mszExpandedPathList, pcchPathListLength), "pdh.dll"
     {% end %}
   end
 
   def pdhExpandCounterPathA(szWildCardPath : Win32cr::Foundation::PSTR, mszExpandedPathList : Win32cr::Foundation::PSTR, pcchPathListLength : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.PdhExpandCounterPathA(szWildCardPath, mszExpandedPathList, pcchPathListLength)
+    Win32cr::LibCBridge.call C.PdhExpandCounterPathA(szWildCardPath, mszExpandedPathList, pcchPathListLength), "pdh.dll"
     {% end %}
   end
 
   def pdhLookupPerfNameByIndexW(szMachineName : Win32cr::Foundation::PWSTR, dwNameIndex : UInt32, szNameBuffer : Win32cr::Foundation::PWSTR, pcchNameBufferSize : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.PdhLookupPerfNameByIndexW(szMachineName, dwNameIndex, szNameBuffer, pcchNameBufferSize)
+    Win32cr::LibCBridge.call C.PdhLookupPerfNameByIndexW(szMachineName, dwNameIndex, szNameBuffer, pcchNameBufferSize), "pdh.dll"
     {% end %}
   end
 
   def pdhLookupPerfNameByIndexA(szMachineName : Win32cr::Foundation::PSTR, dwNameIndex : UInt32, szNameBuffer : Win32cr::Foundation::PSTR, pcchNameBufferSize : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.PdhLookupPerfNameByIndexA(szMachineName, dwNameIndex, szNameBuffer, pcchNameBufferSize)
+    Win32cr::LibCBridge.call C.PdhLookupPerfNameByIndexA(szMachineName, dwNameIndex, szNameBuffer, pcchNameBufferSize), "pdh.dll"
     {% end %}
   end
 
   def pdhLookupPerfIndexByNameW(szMachineName : Win32cr::Foundation::PWSTR, szNameBuffer : Win32cr::Foundation::PWSTR, pdwIndex : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.PdhLookupPerfIndexByNameW(szMachineName, szNameBuffer, pdwIndex)
+    Win32cr::LibCBridge.call C.PdhLookupPerfIndexByNameW(szMachineName, szNameBuffer, pdwIndex), "pdh.dll"
     {% end %}
   end
 
   def pdhLookupPerfIndexByNameA(szMachineName : Win32cr::Foundation::PSTR, szNameBuffer : Win32cr::Foundation::PSTR, pdwIndex : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.PdhLookupPerfIndexByNameA(szMachineName, szNameBuffer, pdwIndex)
+    Win32cr::LibCBridge.call C.PdhLookupPerfIndexByNameA(szMachineName, szNameBuffer, pdwIndex), "pdh.dll"
     {% end %}
   end
 
   def pdhExpandWildCardPathA(szDataSource : Win32cr::Foundation::PSTR, szWildCardPath : Win32cr::Foundation::PSTR, mszExpandedPathList : Win32cr::Foundation::PSTR, pcchPathListLength : UInt32*, dwFlags : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.PdhExpandWildCardPathA(szDataSource, szWildCardPath, mszExpandedPathList, pcchPathListLength, dwFlags)
+    Win32cr::LibCBridge.call C.PdhExpandWildCardPathA(szDataSource, szWildCardPath, mszExpandedPathList, pcchPathListLength, dwFlags), "pdh.dll"
     {% end %}
   end
 
   def pdhExpandWildCardPathW(szDataSource : Win32cr::Foundation::PWSTR, szWildCardPath : Win32cr::Foundation::PWSTR, mszExpandedPathList : Win32cr::Foundation::PWSTR, pcchPathListLength : UInt32*, dwFlags : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.PdhExpandWildCardPathW(szDataSource, szWildCardPath, mszExpandedPathList, pcchPathListLength, dwFlags)
+    Win32cr::LibCBridge.call C.PdhExpandWildCardPathW(szDataSource, szWildCardPath, mszExpandedPathList, pcchPathListLength, dwFlags), "pdh.dll"
     {% end %}
   end
 
   def pdhOpenLogW(szLogFileName : Win32cr::Foundation::PWSTR, dwAccessFlags : Win32cr::System::Performance::PDH_LOG, lpdwLogType : Win32cr::System::Performance::PDH_LOG_TYPE*, hQuery : Win32cr::System::Performance::PDH_HQUERY, dwMaxSize : UInt32, szUserCaption : Win32cr::Foundation::PWSTR, phLog : Win32cr::System::Performance::PDH_HLOG*) : UInt32
     {% if !flag?(:docs) %}
-    C.PdhOpenLogW(szLogFileName, dwAccessFlags, lpdwLogType, hQuery, dwMaxSize, szUserCaption, phLog)
+    Win32cr::LibCBridge.call C.PdhOpenLogW(szLogFileName, dwAccessFlags, lpdwLogType, hQuery, dwMaxSize, szUserCaption, phLog), "pdh.dll"
     {% end %}
   end
 
   def pdhOpenLogA(szLogFileName : Win32cr::Foundation::PSTR, dwAccessFlags : Win32cr::System::Performance::PDH_LOG, lpdwLogType : Win32cr::System::Performance::PDH_LOG_TYPE*, hQuery : Win32cr::System::Performance::PDH_HQUERY, dwMaxSize : UInt32, szUserCaption : Win32cr::Foundation::PSTR, phLog : Win32cr::System::Performance::PDH_HLOG*) : UInt32
     {% if !flag?(:docs) %}
-    C.PdhOpenLogA(szLogFileName, dwAccessFlags, lpdwLogType, hQuery, dwMaxSize, szUserCaption, phLog)
+    Win32cr::LibCBridge.call C.PdhOpenLogA(szLogFileName, dwAccessFlags, lpdwLogType, hQuery, dwMaxSize, szUserCaption, phLog), "pdh.dll"
     {% end %}
   end
 
   def pdhUpdateLogW(hLog : Win32cr::System::Performance::PDH_HLOG, szUserString : Win32cr::Foundation::PWSTR) : UInt32
     {% if !flag?(:docs) %}
-    C.PdhUpdateLogW(hLog, szUserString)
+    Win32cr::LibCBridge.call C.PdhUpdateLogW(hLog, szUserString), "pdh.dll"
     {% end %}
   end
 
   def pdhUpdateLogA(hLog : Win32cr::System::Performance::PDH_HLOG, szUserString : Win32cr::Foundation::PSTR) : UInt32
     {% if !flag?(:docs) %}
-    C.PdhUpdateLogA(hLog, szUserString)
+    Win32cr::LibCBridge.call C.PdhUpdateLogA(hLog, szUserString), "pdh.dll"
     {% end %}
   end
 
   def pdhUpdateLogFileCatalog(hLog : Win32cr::System::Performance::PDH_HLOG) : UInt32
     {% if !flag?(:docs) %}
-    C.PdhUpdateLogFileCatalog(hLog)
+    Win32cr::LibCBridge.call C.PdhUpdateLogFileCatalog(hLog), "pdh.dll"
     {% end %}
   end
 
   def pdhGetLogFileSize(hLog : Win32cr::System::Performance::PDH_HLOG, llSize : Int64*) : UInt32
     {% if !flag?(:docs) %}
-    C.PdhGetLogFileSize(hLog, llSize)
+    Win32cr::LibCBridge.call C.PdhGetLogFileSize(hLog, llSize), "pdh.dll"
     {% end %}
   end
 
   def pdhCloseLog(hLog : Win32cr::System::Performance::PDH_HLOG, dwFlags : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.PdhCloseLog(hLog, dwFlags)
+    Win32cr::LibCBridge.call C.PdhCloseLog(hLog, dwFlags), "pdh.dll"
     {% end %}
   end
 
   def pdhSelectDataSourceW(hWndOwner : Win32cr::Foundation::HWND, dwFlags : Win32cr::System::Performance::PDH_SELECT_DATA_SOURCE_FLAGS, szDataSource : Win32cr::Foundation::PWSTR, pcchBufferLength : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.PdhSelectDataSourceW(hWndOwner, dwFlags, szDataSource, pcchBufferLength)
+    Win32cr::LibCBridge.call C.PdhSelectDataSourceW(hWndOwner, dwFlags, szDataSource, pcchBufferLength), "pdh.dll"
     {% end %}
   end
 
   def pdhSelectDataSourceA(hWndOwner : Win32cr::Foundation::HWND, dwFlags : Win32cr::System::Performance::PDH_SELECT_DATA_SOURCE_FLAGS, szDataSource : Win32cr::Foundation::PSTR, pcchBufferLength : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.PdhSelectDataSourceA(hWndOwner, dwFlags, szDataSource, pcchBufferLength)
+    Win32cr::LibCBridge.call C.PdhSelectDataSourceA(hWndOwner, dwFlags, szDataSource, pcchBufferLength), "pdh.dll"
     {% end %}
   end
 
   def pdhIsRealTimeQuery(hQuery : Win32cr::System::Performance::PDH_HQUERY) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.PdhIsRealTimeQuery(hQuery)
+    Win32cr::LibCBridge.call C.PdhIsRealTimeQuery(hQuery), "pdh.dll"
     {% end %}
   end
 
   def pdhSetQueryTimeRange(hQuery : Win32cr::System::Performance::PDH_HQUERY, pInfo : Win32cr::System::Performance::PDH_TIME_INFO*) : UInt32
     {% if !flag?(:docs) %}
-    C.PdhSetQueryTimeRange(hQuery, pInfo)
+    Win32cr::LibCBridge.call C.PdhSetQueryTimeRange(hQuery, pInfo), "pdh.dll"
     {% end %}
   end
 
   def pdhGetDataSourceTimeRangeW(szDataSource : Win32cr::Foundation::PWSTR, pdwNumEntries : UInt32*, pInfo : Win32cr::System::Performance::PDH_TIME_INFO*, pdwBufferSize : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.PdhGetDataSourceTimeRangeW(szDataSource, pdwNumEntries, pInfo, pdwBufferSize)
+    Win32cr::LibCBridge.call C.PdhGetDataSourceTimeRangeW(szDataSource, pdwNumEntries, pInfo, pdwBufferSize), "pdh.dll"
     {% end %}
   end
 
   def pdhGetDataSourceTimeRangeA(szDataSource : Win32cr::Foundation::PSTR, pdwNumEntries : UInt32*, pInfo : Win32cr::System::Performance::PDH_TIME_INFO*, pdwBufferSize : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.PdhGetDataSourceTimeRangeA(szDataSource, pdwNumEntries, pInfo, pdwBufferSize)
+    Win32cr::LibCBridge.call C.PdhGetDataSourceTimeRangeA(szDataSource, pdwNumEntries, pInfo, pdwBufferSize), "pdh.dll"
     {% end %}
   end
 
   def pdhCollectQueryDataEx(hQuery : Win32cr::System::Performance::PDH_HQUERY, dwIntervalTime : UInt32, hNewDataEvent : Win32cr::Foundation::HANDLE) : UInt32
     {% if !flag?(:docs) %}
-    C.PdhCollectQueryDataEx(hQuery, dwIntervalTime, hNewDataEvent)
+    Win32cr::LibCBridge.call C.PdhCollectQueryDataEx(hQuery, dwIntervalTime, hNewDataEvent), "pdh.dll"
     {% end %}
   end
 
   def pdhFormatFromRawValue(dwCounterType : UInt32, dwFormat : Win32cr::System::Performance::PDH_FMT, pTimeBase : Int64*, pRawValue1 : Win32cr::System::Performance::PDH_RAW_COUNTER*, pRawValue2 : Win32cr::System::Performance::PDH_RAW_COUNTER*, pFmtValue : Win32cr::System::Performance::PDH_FMT_COUNTERVALUE*) : UInt32
     {% if !flag?(:docs) %}
-    C.PdhFormatFromRawValue(dwCounterType, dwFormat, pTimeBase, pRawValue1, pRawValue2, pFmtValue)
+    Win32cr::LibCBridge.call C.PdhFormatFromRawValue(dwCounterType, dwFormat, pTimeBase, pRawValue1, pRawValue2, pFmtValue), "pdh.dll"
     {% end %}
   end
 
   def pdhGetCounterTimeBase(hCounter : Win32cr::System::Performance::PDH_HCOUNTER, pTimeBase : Int64*) : UInt32
     {% if !flag?(:docs) %}
-    C.PdhGetCounterTimeBase(hCounter, pTimeBase)
+    Win32cr::LibCBridge.call C.PdhGetCounterTimeBase(hCounter, pTimeBase), "pdh.dll"
     {% end %}
   end
 
   def pdhReadRawLogRecord(hLog : Win32cr::System::Performance::PDH_HLOG, ftRecord : Win32cr::Foundation::FILETIME, pRawLogRecord : Win32cr::System::Performance::PDH_RAW_LOG_RECORD*, pdwBufferLength : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.PdhReadRawLogRecord(hLog, ftRecord, pRawLogRecord, pdwBufferLength)
+    Win32cr::LibCBridge.call C.PdhReadRawLogRecord(hLog, ftRecord, pRawLogRecord, pdwBufferLength), "pdh.dll"
     {% end %}
   end
 
   def pdhSetDefaultRealTimeDataSource(dwDataSourceId : Win32cr::System::Performance::REAL_TIME_DATA_SOURCE_ID_FLAGS) : UInt32
     {% if !flag?(:docs) %}
-    C.PdhSetDefaultRealTimeDataSource(dwDataSourceId)
+    Win32cr::LibCBridge.call C.PdhSetDefaultRealTimeDataSource(dwDataSourceId), "pdh.dll"
     {% end %}
   end
 
   def pdhBindInputDataSourceW(phDataSource : Win32cr::System::Performance::PDH_HLOG*, log_file_name_list : Win32cr::Foundation::PWSTR) : UInt32
     {% if !flag?(:docs) %}
-    C.PdhBindInputDataSourceW(phDataSource, log_file_name_list)
+    Win32cr::LibCBridge.call C.PdhBindInputDataSourceW(phDataSource, log_file_name_list), "pdh.dll"
     {% end %}
   end
 
   def pdhBindInputDataSourceA(phDataSource : Win32cr::System::Performance::PDH_HLOG*, log_file_name_list : Win32cr::Foundation::PSTR) : UInt32
     {% if !flag?(:docs) %}
-    C.PdhBindInputDataSourceA(phDataSource, log_file_name_list)
+    Win32cr::LibCBridge.call C.PdhBindInputDataSourceA(phDataSource, log_file_name_list), "pdh.dll"
     {% end %}
   end
 
   def pdhOpenQueryH(hDataSource : Win32cr::System::Performance::PDH_HLOG, dwUserData : LibC::UIntPtrT, phQuery : Win32cr::System::Performance::PDH_HQUERY*) : UInt32
     {% if !flag?(:docs) %}
-    C.PdhOpenQueryH(hDataSource, dwUserData, phQuery)
+    Win32cr::LibCBridge.call C.PdhOpenQueryH(hDataSource, dwUserData, phQuery), "pdh.dll"
     {% end %}
   end
 
   def pdhEnumMachinesHW(hDataSource : Win32cr::System::Performance::PDH_HLOG, mszMachineList : Win32cr::Foundation::PWSTR, pcchBufferSize : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.PdhEnumMachinesHW(hDataSource, mszMachineList, pcchBufferSize)
+    Win32cr::LibCBridge.call C.PdhEnumMachinesHW(hDataSource, mszMachineList, pcchBufferSize), "pdh.dll"
     {% end %}
   end
 
   def pdhEnumMachinesHA(hDataSource : Win32cr::System::Performance::PDH_HLOG, mszMachineList : Win32cr::Foundation::PSTR, pcchBufferSize : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.PdhEnumMachinesHA(hDataSource, mszMachineList, pcchBufferSize)
+    Win32cr::LibCBridge.call C.PdhEnumMachinesHA(hDataSource, mszMachineList, pcchBufferSize), "pdh.dll"
     {% end %}
   end
 
   def pdhEnumObjectsHW(hDataSource : Win32cr::System::Performance::PDH_HLOG, szMachineName : Win32cr::Foundation::PWSTR, mszObjectList : Win32cr::Foundation::PWSTR, pcchBufferSize : UInt32*, dwDetailLevel : Win32cr::System::Performance::PERF_DETAIL, bRefresh : Win32cr::Foundation::BOOL) : UInt32
     {% if !flag?(:docs) %}
-    C.PdhEnumObjectsHW(hDataSource, szMachineName, mszObjectList, pcchBufferSize, dwDetailLevel, bRefresh)
+    Win32cr::LibCBridge.call C.PdhEnumObjectsHW(hDataSource, szMachineName, mszObjectList, pcchBufferSize, dwDetailLevel, bRefresh), "pdh.dll"
     {% end %}
   end
 
   def pdhEnumObjectsHA(hDataSource : Win32cr::System::Performance::PDH_HLOG, szMachineName : Win32cr::Foundation::PSTR, mszObjectList : Win32cr::Foundation::PSTR, pcchBufferSize : UInt32*, dwDetailLevel : Win32cr::System::Performance::PERF_DETAIL, bRefresh : Win32cr::Foundation::BOOL) : UInt32
     {% if !flag?(:docs) %}
-    C.PdhEnumObjectsHA(hDataSource, szMachineName, mszObjectList, pcchBufferSize, dwDetailLevel, bRefresh)
+    Win32cr::LibCBridge.call C.PdhEnumObjectsHA(hDataSource, szMachineName, mszObjectList, pcchBufferSize, dwDetailLevel, bRefresh), "pdh.dll"
     {% end %}
   end
 
   def pdhEnumObjectItemsHW(hDataSource : Win32cr::System::Performance::PDH_HLOG, szMachineName : Win32cr::Foundation::PWSTR, szObjectName : Win32cr::Foundation::PWSTR, mszCounterList : Win32cr::Foundation::PWSTR, pcchCounterListLength : UInt32*, mszInstanceList : Win32cr::Foundation::PWSTR, pcchInstanceListLength : UInt32*, dwDetailLevel : Win32cr::System::Performance::PERF_DETAIL, dwFlags : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.PdhEnumObjectItemsHW(hDataSource, szMachineName, szObjectName, mszCounterList, pcchCounterListLength, mszInstanceList, pcchInstanceListLength, dwDetailLevel, dwFlags)
+    Win32cr::LibCBridge.call C.PdhEnumObjectItemsHW(hDataSource, szMachineName, szObjectName, mszCounterList, pcchCounterListLength, mszInstanceList, pcchInstanceListLength, dwDetailLevel, dwFlags), "pdh.dll"
     {% end %}
   end
 
   def pdhEnumObjectItemsHA(hDataSource : Win32cr::System::Performance::PDH_HLOG, szMachineName : Win32cr::Foundation::PSTR, szObjectName : Win32cr::Foundation::PSTR, mszCounterList : Win32cr::Foundation::PSTR, pcchCounterListLength : UInt32*, mszInstanceList : Win32cr::Foundation::PSTR, pcchInstanceListLength : UInt32*, dwDetailLevel : Win32cr::System::Performance::PERF_DETAIL, dwFlags : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.PdhEnumObjectItemsHA(hDataSource, szMachineName, szObjectName, mszCounterList, pcchCounterListLength, mszInstanceList, pcchInstanceListLength, dwDetailLevel, dwFlags)
+    Win32cr::LibCBridge.call C.PdhEnumObjectItemsHA(hDataSource, szMachineName, szObjectName, mszCounterList, pcchCounterListLength, mszInstanceList, pcchInstanceListLength, dwDetailLevel, dwFlags), "pdh.dll"
     {% end %}
   end
 
   def pdhExpandWildCardPathHW(hDataSource : Win32cr::System::Performance::PDH_HLOG, szWildCardPath : Win32cr::Foundation::PWSTR, mszExpandedPathList : Win32cr::Foundation::PWSTR, pcchPathListLength : UInt32*, dwFlags : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.PdhExpandWildCardPathHW(hDataSource, szWildCardPath, mszExpandedPathList, pcchPathListLength, dwFlags)
+    Win32cr::LibCBridge.call C.PdhExpandWildCardPathHW(hDataSource, szWildCardPath, mszExpandedPathList, pcchPathListLength, dwFlags), "pdh.dll"
     {% end %}
   end
 
   def pdhExpandWildCardPathHA(hDataSource : Win32cr::System::Performance::PDH_HLOG, szWildCardPath : Win32cr::Foundation::PSTR, mszExpandedPathList : Win32cr::Foundation::PSTR, pcchPathListLength : UInt32*, dwFlags : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.PdhExpandWildCardPathHA(hDataSource, szWildCardPath, mszExpandedPathList, pcchPathListLength, dwFlags)
+    Win32cr::LibCBridge.call C.PdhExpandWildCardPathHA(hDataSource, szWildCardPath, mszExpandedPathList, pcchPathListLength, dwFlags), "pdh.dll"
     {% end %}
   end
 
   def pdhGetDataSourceTimeRangeH(hDataSource : Win32cr::System::Performance::PDH_HLOG, pdwNumEntries : UInt32*, pInfo : Win32cr::System::Performance::PDH_TIME_INFO*, pdwBufferSize : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.PdhGetDataSourceTimeRangeH(hDataSource, pdwNumEntries, pInfo, pdwBufferSize)
+    Win32cr::LibCBridge.call C.PdhGetDataSourceTimeRangeH(hDataSource, pdwNumEntries, pInfo, pdwBufferSize), "pdh.dll"
     {% end %}
   end
 
   def pdhGetDefaultPerfObjectHW(hDataSource : Win32cr::System::Performance::PDH_HLOG, szMachineName : Win32cr::Foundation::PWSTR, szDefaultObjectName : Win32cr::Foundation::PWSTR, pcchBufferSize : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.PdhGetDefaultPerfObjectHW(hDataSource, szMachineName, szDefaultObjectName, pcchBufferSize)
+    Win32cr::LibCBridge.call C.PdhGetDefaultPerfObjectHW(hDataSource, szMachineName, szDefaultObjectName, pcchBufferSize), "pdh.dll"
     {% end %}
   end
 
   def pdhGetDefaultPerfObjectHA(hDataSource : Win32cr::System::Performance::PDH_HLOG, szMachineName : Win32cr::Foundation::PSTR, szDefaultObjectName : Win32cr::Foundation::PSTR, pcchBufferSize : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.PdhGetDefaultPerfObjectHA(hDataSource, szMachineName, szDefaultObjectName, pcchBufferSize)
+    Win32cr::LibCBridge.call C.PdhGetDefaultPerfObjectHA(hDataSource, szMachineName, szDefaultObjectName, pcchBufferSize), "pdh.dll"
     {% end %}
   end
 
   def pdhGetDefaultPerfCounterHW(hDataSource : Win32cr::System::Performance::PDH_HLOG, szMachineName : Win32cr::Foundation::PWSTR, szObjectName : Win32cr::Foundation::PWSTR, szDefaultCounterName : Win32cr::Foundation::PWSTR, pcchBufferSize : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.PdhGetDefaultPerfCounterHW(hDataSource, szMachineName, szObjectName, szDefaultCounterName, pcchBufferSize)
+    Win32cr::LibCBridge.call C.PdhGetDefaultPerfCounterHW(hDataSource, szMachineName, szObjectName, szDefaultCounterName, pcchBufferSize), "pdh.dll"
     {% end %}
   end
 
   def pdhGetDefaultPerfCounterHA(hDataSource : Win32cr::System::Performance::PDH_HLOG, szMachineName : Win32cr::Foundation::PSTR, szObjectName : Win32cr::Foundation::PSTR, szDefaultCounterName : Win32cr::Foundation::PSTR, pcchBufferSize : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.PdhGetDefaultPerfCounterHA(hDataSource, szMachineName, szObjectName, szDefaultCounterName, pcchBufferSize)
+    Win32cr::LibCBridge.call C.PdhGetDefaultPerfCounterHA(hDataSource, szMachineName, szObjectName, szDefaultCounterName, pcchBufferSize), "pdh.dll"
     {% end %}
   end
 
   def pdhBrowseCountersHW(pBrowseDlgData : Win32cr::System::Performance::PDH_BROWSE_DLG_CONFIG_HW*) : UInt32
     {% if !flag?(:docs) %}
-    C.PdhBrowseCountersHW(pBrowseDlgData)
+    Win32cr::LibCBridge.call C.PdhBrowseCountersHW(pBrowseDlgData), "pdh.dll"
     {% end %}
   end
 
   def pdhBrowseCountersHA(pBrowseDlgData : Win32cr::System::Performance::PDH_BROWSE_DLG_CONFIG_HA*) : UInt32
     {% if !flag?(:docs) %}
-    C.PdhBrowseCountersHA(pBrowseDlgData)
+    Win32cr::LibCBridge.call C.PdhBrowseCountersHA(pBrowseDlgData), "pdh.dll"
     {% end %}
   end
 
   def pdhVerifySQLDBW(szDataSource : Win32cr::Foundation::PWSTR) : UInt32
     {% if !flag?(:docs) %}
-    C.PdhVerifySQLDBW(szDataSource)
+    Win32cr::LibCBridge.call C.PdhVerifySQLDBW(szDataSource), "pdh.dll"
     {% end %}
   end
 
   def pdhVerifySQLDBA(szDataSource : Win32cr::Foundation::PSTR) : UInt32
     {% if !flag?(:docs) %}
-    C.PdhVerifySQLDBA(szDataSource)
+    Win32cr::LibCBridge.call C.PdhVerifySQLDBA(szDataSource), "pdh.dll"
     {% end %}
   end
 
   def pdhCreateSQLTablesW(szDataSource : Win32cr::Foundation::PWSTR) : UInt32
     {% if !flag?(:docs) %}
-    C.PdhCreateSQLTablesW(szDataSource)
+    Win32cr::LibCBridge.call C.PdhCreateSQLTablesW(szDataSource), "pdh.dll"
     {% end %}
   end
 
   def pdhCreateSQLTablesA(szDataSource : Win32cr::Foundation::PSTR) : UInt32
     {% if !flag?(:docs) %}
-    C.PdhCreateSQLTablesA(szDataSource)
+    Win32cr::LibCBridge.call C.PdhCreateSQLTablesA(szDataSource), "pdh.dll"
     {% end %}
   end
 
   def pdhEnumLogSetNamesW(szDataSource : Win32cr::Foundation::PWSTR, mszDataSetNameList : Win32cr::Foundation::PWSTR, pcchBufferLength : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.PdhEnumLogSetNamesW(szDataSource, mszDataSetNameList, pcchBufferLength)
+    Win32cr::LibCBridge.call C.PdhEnumLogSetNamesW(szDataSource, mszDataSetNameList, pcchBufferLength), "pdh.dll"
     {% end %}
   end
 
   def pdhEnumLogSetNamesA(szDataSource : Win32cr::Foundation::PSTR, mszDataSetNameList : Win32cr::Foundation::PSTR, pcchBufferLength : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.PdhEnumLogSetNamesA(szDataSource, mszDataSetNameList, pcchBufferLength)
+    Win32cr::LibCBridge.call C.PdhEnumLogSetNamesA(szDataSource, mszDataSetNameList, pcchBufferLength), "pdh.dll"
     {% end %}
   end
 
   def pdhGetLogSetGUID(hLog : Win32cr::System::Performance::PDH_HLOG, pGuid : LibC::GUID*, pRunId : Int32*) : UInt32
     {% if !flag?(:docs) %}
-    C.PdhGetLogSetGUID(hLog, pGuid, pRunId)
+    Win32cr::LibCBridge.call C.PdhGetLogSetGUID(hLog, pGuid, pRunId), "pdh.dll"
     {% end %}
   end
 
   def pdhSetLogSetRunID(hLog : Win32cr::System::Performance::PDH_HLOG, run_id : Int32) : UInt32
     {% if !flag?(:docs) %}
-    C.PdhSetLogSetRunID(hLog, run_id)
+    Win32cr::LibCBridge.call C.PdhSetLogSetRunID(hLog, run_id), "pdh.dll"
     {% end %}
   end
 

@@ -2,6 +2,7 @@ require "./../../foundation.cr"
 require "./../time.cr"
 require "./../com.cr"
 require "./../../security.cr"
+require "./../../libc_bridge.cr"
 
 module Win32cr::System::Diagnostics::Etw
   extend self
@@ -2593,529 +2594,537 @@ module Win32cr::System::Diagnostics::Etw
 
   def startTraceW(trace_id : UInt64*, instance_name : Win32cr::Foundation::PWSTR, properties : Win32cr::System::Diagnostics::Etw::EVENT_TRACE_PROPERTIES*) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.StartTraceW(trace_id, instance_name, properties)
+    Win32cr::LibCBridge.call C.StartTraceW(trace_id, instance_name, properties), "advapi32.dll"
     {% end %}
   end
 
   def startTraceA(trace_id : UInt64*, instance_name : Win32cr::Foundation::PSTR, properties : Win32cr::System::Diagnostics::Etw::EVENT_TRACE_PROPERTIES*) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.StartTraceA(trace_id, instance_name, properties)
+    Win32cr::LibCBridge.call C.StartTraceA(trace_id, instance_name, properties), "advapi32.dll"
     {% end %}
   end
 
   def stopTraceW(trace_id : UInt64, instance_name : Win32cr::Foundation::PWSTR, properties : Win32cr::System::Diagnostics::Etw::EVENT_TRACE_PROPERTIES*) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.StopTraceW(trace_id, instance_name, properties)
+    Win32cr::LibCBridge.call C.StopTraceW(trace_id, instance_name, properties), "advapi32.dll"
     {% end %}
   end
 
   def stopTraceA(trace_id : UInt64, instance_name : Win32cr::Foundation::PSTR, properties : Win32cr::System::Diagnostics::Etw::EVENT_TRACE_PROPERTIES*) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.StopTraceA(trace_id, instance_name, properties)
+    Win32cr::LibCBridge.call C.StopTraceA(trace_id, instance_name, properties), "advapi32.dll"
     {% end %}
   end
 
   def queryTraceW(trace_id : UInt64, instance_name : Win32cr::Foundation::PWSTR, properties : Win32cr::System::Diagnostics::Etw::EVENT_TRACE_PROPERTIES*) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.QueryTraceW(trace_id, instance_name, properties)
+    Win32cr::LibCBridge.call C.QueryTraceW(trace_id, instance_name, properties), "advapi32.dll"
     {% end %}
   end
 
   def queryTraceA(trace_id : UInt64, instance_name : Win32cr::Foundation::PSTR, properties : Win32cr::System::Diagnostics::Etw::EVENT_TRACE_PROPERTIES*) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.QueryTraceA(trace_id, instance_name, properties)
+    Win32cr::LibCBridge.call C.QueryTraceA(trace_id, instance_name, properties), "advapi32.dll"
     {% end %}
   end
 
   def updateTraceW(trace_id : UInt64, instance_name : Win32cr::Foundation::PWSTR, properties : Win32cr::System::Diagnostics::Etw::EVENT_TRACE_PROPERTIES*) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.UpdateTraceW(trace_id, instance_name, properties)
+    Win32cr::LibCBridge.call C.UpdateTraceW(trace_id, instance_name, properties), "advapi32.dll"
     {% end %}
   end
 
   def updateTraceA(trace_id : UInt64, instance_name : Win32cr::Foundation::PSTR, properties : Win32cr::System::Diagnostics::Etw::EVENT_TRACE_PROPERTIES*) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.UpdateTraceA(trace_id, instance_name, properties)
+    Win32cr::LibCBridge.call C.UpdateTraceA(trace_id, instance_name, properties), "advapi32.dll"
     {% end %}
   end
 
   def flushTraceW(trace_id : UInt64, instance_name : Win32cr::Foundation::PWSTR, properties : Win32cr::System::Diagnostics::Etw::EVENT_TRACE_PROPERTIES*) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.FlushTraceW(trace_id, instance_name, properties)
+    Win32cr::LibCBridge.call C.FlushTraceW(trace_id, instance_name, properties), "advapi32.dll"
     {% end %}
   end
 
   def flushTraceA(trace_id : UInt64, instance_name : Win32cr::Foundation::PSTR, properties : Win32cr::System::Diagnostics::Etw::EVENT_TRACE_PROPERTIES*) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.FlushTraceA(trace_id, instance_name, properties)
+    Win32cr::LibCBridge.call C.FlushTraceA(trace_id, instance_name, properties), "advapi32.dll"
     {% end %}
   end
 
   def controlTraceW(trace_id : UInt64, instance_name : Win32cr::Foundation::PWSTR, properties : Win32cr::System::Diagnostics::Etw::EVENT_TRACE_PROPERTIES*, control_code : Win32cr::System::Diagnostics::Etw::EVENT_TRACE_CONTROL) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.ControlTraceW(trace_id, instance_name, properties, control_code)
+    Win32cr::LibCBridge.call C.ControlTraceW(trace_id, instance_name, properties, control_code), "advapi32.dll"
     {% end %}
   end
 
   def controlTraceA(trace_id : UInt64, instance_name : Win32cr::Foundation::PSTR, properties : Win32cr::System::Diagnostics::Etw::EVENT_TRACE_PROPERTIES*, control_code : Win32cr::System::Diagnostics::Etw::EVENT_TRACE_CONTROL) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.ControlTraceA(trace_id, instance_name, properties, control_code)
+    Win32cr::LibCBridge.call C.ControlTraceA(trace_id, instance_name, properties, control_code), "advapi32.dll"
     {% end %}
   end
 
   def queryAllTracesW(property_array : Win32cr::System::Diagnostics::Etw::EVENT_TRACE_PROPERTIES**, property_array_count : UInt32, logger_count : UInt32*) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.QueryAllTracesW(property_array, property_array_count, logger_count)
+    Win32cr::LibCBridge.call C.QueryAllTracesW(property_array, property_array_count, logger_count), "advapi32.dll"
     {% end %}
   end
 
   def queryAllTracesA(property_array : Win32cr::System::Diagnostics::Etw::EVENT_TRACE_PROPERTIES**, property_array_count : UInt32, logger_count : UInt32*) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.QueryAllTracesA(property_array, property_array_count, logger_count)
+    Win32cr::LibCBridge.call C.QueryAllTracesA(property_array, property_array_count, logger_count), "advapi32.dll"
     {% end %}
   end
 
   def enableTrace(enable : UInt32, enable_flag : UInt32, enable_level : UInt32, control_guid : LibC::GUID*, trace_id : UInt64) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.EnableTrace(enable, enable_flag, enable_level, control_guid, trace_id)
+    Win32cr::LibCBridge.call C.EnableTrace(enable, enable_flag, enable_level, control_guid, trace_id), "advapi32.dll"
     {% end %}
   end
 
   def enableTraceEx(provider_id : LibC::GUID*, source_id : LibC::GUID*, trace_id : UInt64, is_enabled : UInt32, level : UInt8, match_any_keyword : UInt64, match_all_keyword : UInt64, enable_property : UInt32, enable_filter_desc : Win32cr::System::Diagnostics::Etw::EVENT_FILTER_DESCRIPTOR*) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.EnableTraceEx(provider_id, source_id, trace_id, is_enabled, level, match_any_keyword, match_all_keyword, enable_property, enable_filter_desc)
+    Win32cr::LibCBridge.call C.EnableTraceEx(provider_id, source_id, trace_id, is_enabled, level, match_any_keyword, match_all_keyword, enable_property, enable_filter_desc), "advapi32.dll"
     {% end %}
   end
 
   def enableTraceEx2(trace_id : UInt64, provider_id : LibC::GUID*, control_code : UInt32, level : UInt8, match_any_keyword : UInt64, match_all_keyword : UInt64, timeout : UInt32, enable_parameters : Win32cr::System::Diagnostics::Etw::ENABLE_TRACE_PARAMETERS*) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.EnableTraceEx2(trace_id, provider_id, control_code, level, match_any_keyword, match_all_keyword, timeout, enable_parameters)
+    Win32cr::LibCBridge.call C.EnableTraceEx2(trace_id, provider_id, control_code, level, match_any_keyword, match_all_keyword, timeout, enable_parameters), "advapi32.dll"
     {% end %}
   end
 
   def enumerateTraceGuidsEx(trace_query_info_class : Win32cr::System::Diagnostics::Etw::TRACE_QUERY_INFO_CLASS, in_buffer : Void*, in_buffer_size : UInt32, out_buffer : Void*, out_buffer_size : UInt32, return_length : UInt32*) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.EnumerateTraceGuidsEx(trace_query_info_class, in_buffer, in_buffer_size, out_buffer, out_buffer_size, return_length)
+    Win32cr::LibCBridge.call C.EnumerateTraceGuidsEx(trace_query_info_class, in_buffer, in_buffer_size, out_buffer, out_buffer_size, return_length), "advapi32.dll"
     {% end %}
   end
 
   def traceSetInformation(trace_id : UInt64, information_class : Win32cr::System::Diagnostics::Etw::TRACE_QUERY_INFO_CLASS, trace_information : Void*, information_length : UInt32) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.TraceSetInformation(trace_id, information_class, trace_information, information_length)
+    Win32cr::LibCBridge.call C.TraceSetInformation(trace_id, information_class, trace_information, information_length), "advapi32.dll"
     {% end %}
   end
 
   def traceQueryInformation(trace_id : UInt64, information_class : Win32cr::System::Diagnostics::Etw::TRACE_QUERY_INFO_CLASS, trace_information : Void*, information_length : UInt32, return_length : UInt32*) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.TraceQueryInformation(trace_id, information_class, trace_information, information_length, return_length)
+    Win32cr::LibCBridge.call C.TraceQueryInformation(trace_id, information_class, trace_information, information_length, return_length), "advapi32.dll"
     {% end %}
   end
 
+  # Loaded from `api-ms-win-eventing-controller-l1-1-1.dll` at runtime: there is no import library for it.
   def traceConfigureLastBranchRecord(trace_id : UInt64, lbr_configuration : Win32cr::System::Diagnostics::Etw::TRACE_LBR_CONFIGURATION, events : Win32cr::System::Diagnostics::Etw::CLASSIC_EVENT_ID*, event_count : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.TraceConfigureLastBranchRecord(trace_id, lbr_configuration, events, event_count)
+    Win32cr::LibCBridge.call C.TraceConfigureLastBranchRecord(trace_id, lbr_configuration, events, event_count), "api-ms-win-eventing-controller-l1-1-1.dll", link: false
     {% end %}
   end
 
   def createTraceInstanceId(reg_handle : Win32cr::Foundation::HANDLE, inst_info : Win32cr::System::Diagnostics::Etw::EVENT_INSTANCE_INFO*) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.CreateTraceInstanceId(reg_handle, inst_info)
+    Win32cr::LibCBridge.call C.CreateTraceInstanceId(reg_handle, inst_info), "advapi32.dll"
     {% end %}
   end
 
   def traceEvent(trace_handle : UInt64, event_trace : Win32cr::System::Diagnostics::Etw::EVENT_TRACE_HEADER*) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.TraceEvent(trace_handle, event_trace)
+    Win32cr::LibCBridge.call C.TraceEvent(trace_handle, event_trace), "advapi32.dll"
     {% end %}
   end
 
   def traceEventInstance(trace_handle : UInt64, event_trace : Win32cr::System::Diagnostics::Etw::EVENT_INSTANCE_HEADER*, inst_info : Win32cr::System::Diagnostics::Etw::EVENT_INSTANCE_INFO*, parent_inst_info : Win32cr::System::Diagnostics::Etw::EVENT_INSTANCE_INFO*) : UInt32
     {% if !flag?(:docs) %}
-    C.TraceEventInstance(trace_handle, event_trace, inst_info, parent_inst_info)
+    Win32cr::LibCBridge.call C.TraceEventInstance(trace_handle, event_trace, inst_info, parent_inst_info), "advapi32.dll"
     {% end %}
   end
 
   def registerTraceGuidsW(request_address : Win32cr::System::Diagnostics::Etw::WMIDPREQUEST, request_context : Void*, control_guid : LibC::GUID*, guid_count : UInt32, trace_guid_reg : Win32cr::System::Diagnostics::Etw::TRACE_GUID_REGISTRATION*, mof_image_path : Win32cr::Foundation::PWSTR, mof_resource_name : Win32cr::Foundation::PWSTR, registration_handle : UInt64*) : UInt32
     {% if !flag?(:docs) %}
-    C.RegisterTraceGuidsW(request_address, request_context, control_guid, guid_count, trace_guid_reg, mof_image_path, mof_resource_name, registration_handle)
+    Win32cr::LibCBridge.call C.RegisterTraceGuidsW(request_address, request_context, control_guid, guid_count, trace_guid_reg, mof_image_path, mof_resource_name, registration_handle), "advapi32.dll"
     {% end %}
   end
 
   def registerTraceGuidsA(request_address : Win32cr::System::Diagnostics::Etw::WMIDPREQUEST, request_context : Void*, control_guid : LibC::GUID*, guid_count : UInt32, trace_guid_reg : Win32cr::System::Diagnostics::Etw::TRACE_GUID_REGISTRATION*, mof_image_path : Win32cr::Foundation::PSTR, mof_resource_name : Win32cr::Foundation::PSTR, registration_handle : UInt64*) : UInt32
     {% if !flag?(:docs) %}
-    C.RegisterTraceGuidsA(request_address, request_context, control_guid, guid_count, trace_guid_reg, mof_image_path, mof_resource_name, registration_handle)
+    Win32cr::LibCBridge.call C.RegisterTraceGuidsA(request_address, request_context, control_guid, guid_count, trace_guid_reg, mof_image_path, mof_resource_name, registration_handle), "advapi32.dll"
     {% end %}
   end
 
   def enumerateTraceGuids(guid_properties_array : Win32cr::System::Diagnostics::Etw::TRACE_GUID_PROPERTIES**, property_array_count : UInt32, guid_count : UInt32*) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.EnumerateTraceGuids(guid_properties_array, property_array_count, guid_count)
+    Win32cr::LibCBridge.call C.EnumerateTraceGuids(guid_properties_array, property_array_count, guid_count), "advapi32.dll"
     {% end %}
   end
 
   def unregisterTraceGuids(registration_handle : UInt64) : UInt32
     {% if !flag?(:docs) %}
-    C.UnregisterTraceGuids(registration_handle)
+    Win32cr::LibCBridge.call C.UnregisterTraceGuids(registration_handle), "advapi32.dll"
     {% end %}
   end
 
   def getTraceLoggerHandle(buffer : Void*) : UInt64
     {% if !flag?(:docs) %}
-    C.GetTraceLoggerHandle(buffer)
+    Win32cr::LibCBridge.call C.GetTraceLoggerHandle(buffer), "advapi32.dll"
     {% end %}
   end
 
   def getTraceEnableLevel(trace_handle : UInt64) : UInt8
     {% if !flag?(:docs) %}
-    C.GetTraceEnableLevel(trace_handle)
+    Win32cr::LibCBridge.call C.GetTraceEnableLevel(trace_handle), "advapi32.dll"
     {% end %}
   end
 
   def getTraceEnableFlags(trace_handle : UInt64) : UInt32
     {% if !flag?(:docs) %}
-    C.GetTraceEnableFlags(trace_handle)
+    Win32cr::LibCBridge.call C.GetTraceEnableFlags(trace_handle), "advapi32.dll"
     {% end %}
   end
 
   def openTraceW(logfile : Win32cr::System::Diagnostics::Etw::EVENT_TRACE_LOGFILEW*) : Win32cr::System::Diagnostics::Etw::PROCESSTRACE_HANDLE
     {% if !flag?(:docs) %}
-    C.OpenTraceW(logfile)
+    Win32cr::LibCBridge.call C.OpenTraceW(logfile), "advapi32.dll"
     {% end %}
   end
 
   def processTrace(handle_array : Win32cr::System::Diagnostics::Etw::PROCESSTRACE_HANDLE*, handle_count : UInt32, start_time : Win32cr::Foundation::FILETIME*, end_time : Win32cr::Foundation::FILETIME*) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.ProcessTrace(handle_array, handle_count, start_time, end_time)
+    Win32cr::LibCBridge.call C.ProcessTrace(handle_array, handle_count, start_time, end_time), "advapi32.dll"
     {% end %}
   end
 
   def closeTrace(trace_handle : Win32cr::System::Diagnostics::Etw::PROCESSTRACE_HANDLE) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.CloseTrace(trace_handle)
+    Win32cr::LibCBridge.call C.CloseTrace(trace_handle), "advapi32.dll"
     {% end %}
   end
 
+  # Loaded from `api-ms-win-eventing-consumer-l1-1-2.dll` at runtime: there is no import library for it.
   def openTraceFromBufferStream(options : Win32cr::System::Diagnostics::Etw::ETW_OPEN_TRACE_OPTIONS*, buffer_completion_callback : Win32cr::System::Diagnostics::Etw::PETW_BUFFER_COMPLETION_CALLBACK, buffer_completion_context : Void*) : Win32cr::System::Diagnostics::Etw::PROCESSTRACE_HANDLE
     {% if !flag?(:docs) %}
-    C.OpenTraceFromBufferStream(options, buffer_completion_callback, buffer_completion_context)
+    Win32cr::LibCBridge.call C.OpenTraceFromBufferStream(options, buffer_completion_callback, buffer_completion_context), "api-ms-win-eventing-consumer-l1-1-2.dll", link: false
     {% end %}
   end
 
+  # Loaded from `api-ms-win-eventing-consumer-l1-1-2.dll` at runtime: there is no import library for it.
   def openTraceFromRealTimeLogger(logger_name : Win32cr::Foundation::PWSTR, options : Win32cr::System::Diagnostics::Etw::ETW_OPEN_TRACE_OPTIONS*, log_file_header : Win32cr::System::Diagnostics::Etw::TRACE_LOGFILE_HEADER*) : Win32cr::System::Diagnostics::Etw::PROCESSTRACE_HANDLE
     {% if !flag?(:docs) %}
-    C.OpenTraceFromRealTimeLogger(logger_name, options, log_file_header)
+    Win32cr::LibCBridge.call C.OpenTraceFromRealTimeLogger(logger_name, options, log_file_header), "api-ms-win-eventing-consumer-l1-1-2.dll", link: false
     {% end %}
   end
 
+  # Loaded from `api-ms-win-eventing-consumer-l1-1-2.dll` at runtime: there is no import library for it.
   def openTraceFromRealTimeLoggerWithAllocationOptions(logger_name : Win32cr::Foundation::PWSTR, options : Win32cr::System::Diagnostics::Etw::ETW_OPEN_TRACE_OPTIONS*, allocation_size : LibC::UIntPtrT, memory_partition_handle : Win32cr::Foundation::HANDLE, log_file_header : Win32cr::System::Diagnostics::Etw::TRACE_LOGFILE_HEADER*) : Win32cr::System::Diagnostics::Etw::PROCESSTRACE_HANDLE
     {% if !flag?(:docs) %}
-    C.OpenTraceFromRealTimeLoggerWithAllocationOptions(logger_name, options, allocation_size, memory_partition_handle, log_file_header)
+    Win32cr::LibCBridge.call C.OpenTraceFromRealTimeLoggerWithAllocationOptions(logger_name, options, allocation_size, memory_partition_handle, log_file_header), "api-ms-win-eventing-consumer-l1-1-2.dll", link: false
     {% end %}
   end
 
+  # Loaded from `api-ms-win-eventing-consumer-l1-1-2.dll` at runtime: there is no import library for it.
   def openTraceFromFile(log_file_name : Win32cr::Foundation::PWSTR, options : Win32cr::System::Diagnostics::Etw::ETW_OPEN_TRACE_OPTIONS*, log_file_header : Win32cr::System::Diagnostics::Etw::TRACE_LOGFILE_HEADER*) : Win32cr::System::Diagnostics::Etw::PROCESSTRACE_HANDLE
     {% if !flag?(:docs) %}
-    C.OpenTraceFromFile(log_file_name, options, log_file_header)
+    Win32cr::LibCBridge.call C.OpenTraceFromFile(log_file_name, options, log_file_header), "api-ms-win-eventing-consumer-l1-1-2.dll", link: false
     {% end %}
   end
 
+  # Loaded from `api-ms-win-eventing-consumer-l1-1-2.dll` at runtime: there is no import library for it.
   def processTraceBufferIncrementReference(trace_handle : Win32cr::System::Diagnostics::Etw::PROCESSTRACE_HANDLE, buffer : Win32cr::System::Diagnostics::Etw::ETW_BUFFER_HEADER*) : UInt32
     {% if !flag?(:docs) %}
-    C.ProcessTraceBufferIncrementReference(trace_handle, buffer)
+    Win32cr::LibCBridge.call C.ProcessTraceBufferIncrementReference(trace_handle, buffer), "api-ms-win-eventing-consumer-l1-1-2.dll", link: false
     {% end %}
   end
 
+  # Loaded from `api-ms-win-eventing-consumer-l1-1-2.dll` at runtime: there is no import library for it.
   def processTraceBufferDecrementReference(buffer : Win32cr::System::Diagnostics::Etw::ETW_BUFFER_HEADER*) : UInt32
     {% if !flag?(:docs) %}
-    C.ProcessTraceBufferDecrementReference(buffer)
+    Win32cr::LibCBridge.call C.ProcessTraceBufferDecrementReference(buffer), "api-ms-win-eventing-consumer-l1-1-2.dll", link: false
     {% end %}
   end
 
+  # Loaded from `api-ms-win-eventing-consumer-l1-1-2.dll` at runtime: there is no import library for it.
   def processTraceAddBufferToBufferStream(trace_handle : Win32cr::System::Diagnostics::Etw::PROCESSTRACE_HANDLE, buffer : Win32cr::System::Diagnostics::Etw::ETW_BUFFER_HEADER*, buffer_size : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.ProcessTraceAddBufferToBufferStream(trace_handle, buffer, buffer_size)
+    Win32cr::LibCBridge.call C.ProcessTraceAddBufferToBufferStream(trace_handle, buffer, buffer_size), "api-ms-win-eventing-consumer-l1-1-2.dll", link: false
     {% end %}
   end
 
   def queryTraceProcessingHandle(processing_handle : Win32cr::System::Diagnostics::Etw::PROCESSTRACE_HANDLE, information_class : Win32cr::System::Diagnostics::Etw::ETW_PROCESS_HANDLE_INFO_TYPE, in_buffer : Void*, in_buffer_size : UInt32, out_buffer : Void*, out_buffer_size : UInt32, return_length : UInt32*) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.QueryTraceProcessingHandle(processing_handle, information_class, in_buffer, in_buffer_size, out_buffer, out_buffer_size, return_length)
+    Win32cr::LibCBridge.call C.QueryTraceProcessingHandle(processing_handle, information_class, in_buffer, in_buffer_size, out_buffer, out_buffer_size, return_length), "advapi32.dll"
     {% end %}
   end
 
   def openTraceA(logfile : Win32cr::System::Diagnostics::Etw::EVENT_TRACE_LOGFILEA*) : Win32cr::System::Diagnostics::Etw::PROCESSTRACE_HANDLE
     {% if !flag?(:docs) %}
-    C.OpenTraceA(logfile)
+    Win32cr::LibCBridge.call C.OpenTraceA(logfile), "advapi32.dll"
     {% end %}
   end
 
   def setTraceCallback(pGuid : LibC::GUID*, event_callback : Win32cr::System::Diagnostics::Etw::PEVENT_CALLBACK) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.SetTraceCallback(pGuid, event_callback)
+    Win32cr::LibCBridge.call C.SetTraceCallback(pGuid, event_callback), "advapi32.dll"
     {% end %}
   end
 
   def removeTraceCallback(pGuid : LibC::GUID*) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.RemoveTraceCallback(pGuid)
+    Win32cr::LibCBridge.call C.RemoveTraceCallback(pGuid), "advapi32.dll"
     {% end %}
   end
 
   def traceMessage(logger_handle : UInt64, message_flags : Win32cr::System::Diagnostics::Etw::TRACE_MESSAGE_FLAGS, message_guid : LibC::GUID*, message_number : UInt16) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.TraceMessage(logger_handle, message_flags, message_guid, message_number)
+    Win32cr::LibCBridge.call C.TraceMessage(logger_handle, message_flags, message_guid, message_number), "advapi32.dll"
     {% end %}
   end
 
   def traceMessageVa(logger_handle : UInt64, message_flags : Win32cr::System::Diagnostics::Etw::TRACE_MESSAGE_FLAGS, message_guid : LibC::GUID*, message_number : UInt16, message_arg_list : Int8*) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.TraceMessageVa(logger_handle, message_flags, message_guid, message_number, message_arg_list)
+    Win32cr::LibCBridge.call C.TraceMessageVa(logger_handle, message_flags, message_guid, message_number, message_arg_list), "advapi32.dll"
     {% end %}
   end
 
   def eventRegister(provider_id : LibC::GUID*, enable_callback : Win32cr::System::Diagnostics::Etw::PENABLECALLBACK, callback_context : Void*, reg_handle : Win32cr::System::Diagnostics::Etw::REGHANDLE*) : UInt32
     {% if !flag?(:docs) %}
-    C.EventRegister(provider_id, enable_callback, callback_context, reg_handle)
+    Win32cr::LibCBridge.call C.EventRegister(provider_id, enable_callback, callback_context, reg_handle), "advapi32.dll"
     {% end %}
   end
 
   def eventUnregister(reg_handle : Win32cr::System::Diagnostics::Etw::REGHANDLE) : UInt32
     {% if !flag?(:docs) %}
-    C.EventUnregister(reg_handle)
+    Win32cr::LibCBridge.call C.EventUnregister(reg_handle), "advapi32.dll"
     {% end %}
   end
 
   def eventSetInformation(reg_handle : Win32cr::System::Diagnostics::Etw::REGHANDLE, information_class : Win32cr::System::Diagnostics::Etw::EVENT_INFO_CLASS, event_information : Void*, information_length : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.EventSetInformation(reg_handle, information_class, event_information, information_length)
+    Win32cr::LibCBridge.call C.EventSetInformation(reg_handle, information_class, event_information, information_length), "advapi32.dll"
     {% end %}
   end
 
   def eventEnabled(reg_handle : Win32cr::System::Diagnostics::Etw::REGHANDLE, event_descriptor : Win32cr::System::Diagnostics::Etw::EVENT_DESCRIPTOR*) : Win32cr::Foundation::BOOLEAN
     {% if !flag?(:docs) %}
-    C.EventEnabled(reg_handle, event_descriptor)
+    Win32cr::LibCBridge.call C.EventEnabled(reg_handle, event_descriptor), "advapi32.dll"
     {% end %}
   end
 
   def eventProviderEnabled(reg_handle : Win32cr::System::Diagnostics::Etw::REGHANDLE, level : UInt8, keyword : UInt64) : Win32cr::Foundation::BOOLEAN
     {% if !flag?(:docs) %}
-    C.EventProviderEnabled(reg_handle, level, keyword)
+    Win32cr::LibCBridge.call C.EventProviderEnabled(reg_handle, level, keyword), "advapi32.dll"
     {% end %}
   end
 
   def eventWrite(reg_handle : Win32cr::System::Diagnostics::Etw::REGHANDLE, event_descriptor : Win32cr::System::Diagnostics::Etw::EVENT_DESCRIPTOR*, user_data_count : UInt32, user_data : Win32cr::System::Diagnostics::Etw::EVENT_DATA_DESCRIPTOR*) : UInt32
     {% if !flag?(:docs) %}
-    C.EventWrite(reg_handle, event_descriptor, user_data_count, user_data)
+    Win32cr::LibCBridge.call C.EventWrite(reg_handle, event_descriptor, user_data_count, user_data), "advapi32.dll"
     {% end %}
   end
 
   def eventWriteTransfer(reg_handle : Win32cr::System::Diagnostics::Etw::REGHANDLE, event_descriptor : Win32cr::System::Diagnostics::Etw::EVENT_DESCRIPTOR*, activity_id : LibC::GUID*, related_activity_id : LibC::GUID*, user_data_count : UInt32, user_data : Win32cr::System::Diagnostics::Etw::EVENT_DATA_DESCRIPTOR*) : UInt32
     {% if !flag?(:docs) %}
-    C.EventWriteTransfer(reg_handle, event_descriptor, activity_id, related_activity_id, user_data_count, user_data)
+    Win32cr::LibCBridge.call C.EventWriteTransfer(reg_handle, event_descriptor, activity_id, related_activity_id, user_data_count, user_data), "advapi32.dll"
     {% end %}
   end
 
   def eventWriteEx(reg_handle : Win32cr::System::Diagnostics::Etw::REGHANDLE, event_descriptor : Win32cr::System::Diagnostics::Etw::EVENT_DESCRIPTOR*, filter : UInt64, flags : UInt32, activity_id : LibC::GUID*, related_activity_id : LibC::GUID*, user_data_count : UInt32, user_data : Win32cr::System::Diagnostics::Etw::EVENT_DATA_DESCRIPTOR*) : UInt32
     {% if !flag?(:docs) %}
-    C.EventWriteEx(reg_handle, event_descriptor, filter, flags, activity_id, related_activity_id, user_data_count, user_data)
+    Win32cr::LibCBridge.call C.EventWriteEx(reg_handle, event_descriptor, filter, flags, activity_id, related_activity_id, user_data_count, user_data), "advapi32.dll"
     {% end %}
   end
 
   def eventWriteString(reg_handle : Win32cr::System::Diagnostics::Etw::REGHANDLE, level : UInt8, keyword : UInt64, string : Win32cr::Foundation::PWSTR) : UInt32
     {% if !flag?(:docs) %}
-    C.EventWriteString(reg_handle, level, keyword, string)
+    Win32cr::LibCBridge.call C.EventWriteString(reg_handle, level, keyword, string), "advapi32.dll"
     {% end %}
   end
 
   def eventActivityIdControl(control_code : UInt32, activity_id : LibC::GUID*) : UInt32
     {% if !flag?(:docs) %}
-    C.EventActivityIdControl(control_code, activity_id)
+    Win32cr::LibCBridge.call C.EventActivityIdControl(control_code, activity_id), "advapi32.dll"
     {% end %}
   end
 
   def eventAccessControl(guid : LibC::GUID*, operation : UInt32, sid : Win32cr::Security::PSID, rights : UInt32, allow_or_deny : Win32cr::Foundation::BOOLEAN) : UInt32
     {% if !flag?(:docs) %}
-    C.EventAccessControl(guid, operation, sid, rights, allow_or_deny)
+    Win32cr::LibCBridge.call C.EventAccessControl(guid, operation, sid, rights, allow_or_deny), "advapi32.dll"
     {% end %}
   end
 
   def eventAccessQuery(guid : LibC::GUID*, buffer : Win32cr::Security::PSECURITY_DESCRIPTOR, buffer_size : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.EventAccessQuery(guid, buffer, buffer_size)
+    Win32cr::LibCBridge.call C.EventAccessQuery(guid, buffer, buffer_size), "advapi32.dll"
     {% end %}
   end
 
   def eventAccessRemove(guid : LibC::GUID*) : UInt32
     {% if !flag?(:docs) %}
-    C.EventAccessRemove(guid)
+    Win32cr::LibCBridge.call C.EventAccessRemove(guid), "advapi32.dll"
     {% end %}
   end
 
   def tdhCreatePayloadFilter(provider_guid : LibC::GUID*, event_descriptor : Win32cr::System::Diagnostics::Etw::EVENT_DESCRIPTOR*, event_match_any : Win32cr::Foundation::BOOLEAN, payload_predicate_count : UInt32, payload_predicates : Win32cr::System::Diagnostics::Etw::PAYLOAD_FILTER_PREDICATE*, payload_filter : Void**) : UInt32
     {% if !flag?(:docs) %}
-    C.TdhCreatePayloadFilter(provider_guid, event_descriptor, event_match_any, payload_predicate_count, payload_predicates, payload_filter)
+    Win32cr::LibCBridge.call C.TdhCreatePayloadFilter(provider_guid, event_descriptor, event_match_any, payload_predicate_count, payload_predicates, payload_filter), "tdh.dll"
     {% end %}
   end
 
   def tdhDeletePayloadFilter(payload_filter : Void**) : UInt32
     {% if !flag?(:docs) %}
-    C.TdhDeletePayloadFilter(payload_filter)
+    Win32cr::LibCBridge.call C.TdhDeletePayloadFilter(payload_filter), "tdh.dll"
     {% end %}
   end
 
   def tdhAggregatePayloadFilters(payload_filter_count : UInt32, payload_filter_ptrs : Void**, event_match_all_flags : Win32cr::Foundation::BOOLEAN*, event_filter_descriptor : Win32cr::System::Diagnostics::Etw::EVENT_FILTER_DESCRIPTOR*) : UInt32
     {% if !flag?(:docs) %}
-    C.TdhAggregatePayloadFilters(payload_filter_count, payload_filter_ptrs, event_match_all_flags, event_filter_descriptor)
+    Win32cr::LibCBridge.call C.TdhAggregatePayloadFilters(payload_filter_count, payload_filter_ptrs, event_match_all_flags, event_filter_descriptor), "tdh.dll"
     {% end %}
   end
 
   def tdhCleanupPayloadEventFilterDescriptor(event_filter_descriptor : Win32cr::System::Diagnostics::Etw::EVENT_FILTER_DESCRIPTOR*) : UInt32
     {% if !flag?(:docs) %}
-    C.TdhCleanupPayloadEventFilterDescriptor(event_filter_descriptor)
+    Win32cr::LibCBridge.call C.TdhCleanupPayloadEventFilterDescriptor(event_filter_descriptor), "tdh.dll"
     {% end %}
   end
 
   def tdhGetEventInformation(event : Win32cr::System::Diagnostics::Etw::EVENT_RECORD*, tdh_context_count : UInt32, tdh_context : Win32cr::System::Diagnostics::Etw::TDH_CONTEXT*, buffer : Win32cr::System::Diagnostics::Etw::TRACE_EVENT_INFO*, buffer_size : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.TdhGetEventInformation(event, tdh_context_count, tdh_context, buffer, buffer_size)
+    Win32cr::LibCBridge.call C.TdhGetEventInformation(event, tdh_context_count, tdh_context, buffer, buffer_size), "tdh.dll"
     {% end %}
   end
 
   def tdhGetEventMapInformation(pEvent : Win32cr::System::Diagnostics::Etw::EVENT_RECORD*, pMapName : Win32cr::Foundation::PWSTR, pBuffer : Win32cr::System::Diagnostics::Etw::EVENT_MAP_INFO*, pBufferSize : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.TdhGetEventMapInformation(pEvent, pMapName, pBuffer, pBufferSize)
+    Win32cr::LibCBridge.call C.TdhGetEventMapInformation(pEvent, pMapName, pBuffer, pBufferSize), "tdh.dll"
     {% end %}
   end
 
   def tdhGetPropertySize(pEvent : Win32cr::System::Diagnostics::Etw::EVENT_RECORD*, tdh_context_count : UInt32, pTdhContext : Win32cr::System::Diagnostics::Etw::TDH_CONTEXT*, property_data_count : UInt32, pPropertyData : Win32cr::System::Diagnostics::Etw::PROPERTY_DATA_DESCRIPTOR*, pPropertySize : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.TdhGetPropertySize(pEvent, tdh_context_count, pTdhContext, property_data_count, pPropertyData, pPropertySize)
+    Win32cr::LibCBridge.call C.TdhGetPropertySize(pEvent, tdh_context_count, pTdhContext, property_data_count, pPropertyData, pPropertySize), "tdh.dll"
     {% end %}
   end
 
   def tdhGetProperty(pEvent : Win32cr::System::Diagnostics::Etw::EVENT_RECORD*, tdh_context_count : UInt32, pTdhContext : Win32cr::System::Diagnostics::Etw::TDH_CONTEXT*, property_data_count : UInt32, pPropertyData : Win32cr::System::Diagnostics::Etw::PROPERTY_DATA_DESCRIPTOR*, buffer_size : UInt32, pBuffer : UInt8*) : UInt32
     {% if !flag?(:docs) %}
-    C.TdhGetProperty(pEvent, tdh_context_count, pTdhContext, property_data_count, pPropertyData, buffer_size, pBuffer)
+    Win32cr::LibCBridge.call C.TdhGetProperty(pEvent, tdh_context_count, pTdhContext, property_data_count, pPropertyData, buffer_size, pBuffer), "tdh.dll"
     {% end %}
   end
 
   def tdhEnumerateProviders(pBuffer : Win32cr::System::Diagnostics::Etw::PROVIDER_ENUMERATION_INFO*, pBufferSize : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.TdhEnumerateProviders(pBuffer, pBufferSize)
+    Win32cr::LibCBridge.call C.TdhEnumerateProviders(pBuffer, pBufferSize), "tdh.dll"
     {% end %}
   end
 
   def tdhEnumerateProvidersForDecodingSource(filter : Win32cr::System::Diagnostics::Etw::DECODING_SOURCE, buffer : Win32cr::System::Diagnostics::Etw::PROVIDER_ENUMERATION_INFO*, bufferSize : UInt32, bufferRequired : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.TdhEnumerateProvidersForDecodingSource(filter, buffer, bufferSize, bufferRequired)
+    Win32cr::LibCBridge.call C.TdhEnumerateProvidersForDecodingSource(filter, buffer, bufferSize, bufferRequired), "tdh.dll"
     {% end %}
   end
 
   def tdhQueryProviderFieldInformation(pGuid : LibC::GUID*, event_field_value : UInt64, event_field_type : Win32cr::System::Diagnostics::Etw::EVENT_FIELD_TYPE, pBuffer : Win32cr::System::Diagnostics::Etw::PROVIDER_FIELD_INFOARRAY*, pBufferSize : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.TdhQueryProviderFieldInformation(pGuid, event_field_value, event_field_type, pBuffer, pBufferSize)
+    Win32cr::LibCBridge.call C.TdhQueryProviderFieldInformation(pGuid, event_field_value, event_field_type, pBuffer, pBufferSize), "tdh.dll"
     {% end %}
   end
 
   def tdhEnumerateProviderFieldInformation(pGuid : LibC::GUID*, event_field_type : Win32cr::System::Diagnostics::Etw::EVENT_FIELD_TYPE, pBuffer : Win32cr::System::Diagnostics::Etw::PROVIDER_FIELD_INFOARRAY*, pBufferSize : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.TdhEnumerateProviderFieldInformation(pGuid, event_field_type, pBuffer, pBufferSize)
+    Win32cr::LibCBridge.call C.TdhEnumerateProviderFieldInformation(pGuid, event_field_type, pBuffer, pBufferSize), "tdh.dll"
     {% end %}
   end
 
   def tdhEnumerateProviderFilters(guid : LibC::GUID*, tdh_context_count : UInt32, tdh_context : Win32cr::System::Diagnostics::Etw::TDH_CONTEXT*, filter_count : UInt32*, buffer : Win32cr::System::Diagnostics::Etw::PROVIDER_FILTER_INFO**, buffer_size : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.TdhEnumerateProviderFilters(guid, tdh_context_count, tdh_context, filter_count, buffer, buffer_size)
+    Win32cr::LibCBridge.call C.TdhEnumerateProviderFilters(guid, tdh_context_count, tdh_context, filter_count, buffer, buffer_size), "tdh.dll"
     {% end %}
   end
 
   def tdhLoadManifest(manifest : Win32cr::Foundation::PWSTR) : UInt32
     {% if !flag?(:docs) %}
-    C.TdhLoadManifest(manifest)
+    Win32cr::LibCBridge.call C.TdhLoadManifest(manifest), "tdh.dll"
     {% end %}
   end
 
   def tdhLoadManifestFromMemory(pData : Void*, cbData : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.TdhLoadManifestFromMemory(pData, cbData)
+    Win32cr::LibCBridge.call C.TdhLoadManifestFromMemory(pData, cbData), "tdh.dll"
     {% end %}
   end
 
   def tdhUnloadManifest(manifest : Win32cr::Foundation::PWSTR) : UInt32
     {% if !flag?(:docs) %}
-    C.TdhUnloadManifest(manifest)
+    Win32cr::LibCBridge.call C.TdhUnloadManifest(manifest), "tdh.dll"
     {% end %}
   end
 
   def tdhUnloadManifestFromMemory(pData : Void*, cbData : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.TdhUnloadManifestFromMemory(pData, cbData)
+    Win32cr::LibCBridge.call C.TdhUnloadManifestFromMemory(pData, cbData), "tdh.dll"
     {% end %}
   end
 
   def tdhFormatProperty(event_info : Win32cr::System::Diagnostics::Etw::TRACE_EVENT_INFO*, map_info : Win32cr::System::Diagnostics::Etw::EVENT_MAP_INFO*, pointer_size : UInt32, property_in_type : UInt16, property_out_type : UInt16, property_length : UInt16, user_data_length : UInt16, user_data : UInt8*, buffer_size : UInt32*, buffer : Win32cr::Foundation::PWSTR, user_data_consumed : UInt16*) : UInt32
     {% if !flag?(:docs) %}
-    C.TdhFormatProperty(event_info, map_info, pointer_size, property_in_type, property_out_type, property_length, user_data_length, user_data, buffer_size, buffer, user_data_consumed)
+    Win32cr::LibCBridge.call C.TdhFormatProperty(event_info, map_info, pointer_size, property_in_type, property_out_type, property_length, user_data_length, user_data, buffer_size, buffer, user_data_consumed), "tdh.dll"
     {% end %}
   end
 
   def tdhOpenDecodingHandle(handle : Win32cr::System::Diagnostics::Etw::TDH_HANDLE*) : UInt32
     {% if !flag?(:docs) %}
-    C.TdhOpenDecodingHandle(handle)
+    Win32cr::LibCBridge.call C.TdhOpenDecodingHandle(handle), "tdh.dll"
     {% end %}
   end
 
   def tdhSetDecodingParameter(handle : Win32cr::System::Diagnostics::Etw::TDH_HANDLE, tdh_context : Win32cr::System::Diagnostics::Etw::TDH_CONTEXT*) : UInt32
     {% if !flag?(:docs) %}
-    C.TdhSetDecodingParameter(handle, tdh_context)
+    Win32cr::LibCBridge.call C.TdhSetDecodingParameter(handle, tdh_context), "tdh.dll"
     {% end %}
   end
 
   def tdhGetDecodingParameter(handle : Win32cr::System::Diagnostics::Etw::TDH_HANDLE, tdh_context : Win32cr::System::Diagnostics::Etw::TDH_CONTEXT*) : UInt32
     {% if !flag?(:docs) %}
-    C.TdhGetDecodingParameter(handle, tdh_context)
+    Win32cr::LibCBridge.call C.TdhGetDecodingParameter(handle, tdh_context), "tdh.dll"
     {% end %}
   end
 
   def tdhGetWppProperty(handle : Win32cr::System::Diagnostics::Etw::TDH_HANDLE, event_record : Win32cr::System::Diagnostics::Etw::EVENT_RECORD*, property_name : Win32cr::Foundation::PWSTR, buffer_size : UInt32*, buffer : UInt8*) : UInt32
     {% if !flag?(:docs) %}
-    C.TdhGetWppProperty(handle, event_record, property_name, buffer_size, buffer)
+    Win32cr::LibCBridge.call C.TdhGetWppProperty(handle, event_record, property_name, buffer_size, buffer), "tdh.dll"
     {% end %}
   end
 
   def tdhGetWppMessage(handle : Win32cr::System::Diagnostics::Etw::TDH_HANDLE, event_record : Win32cr::System::Diagnostics::Etw::EVENT_RECORD*, buffer_size : UInt32*, buffer : UInt8*) : UInt32
     {% if !flag?(:docs) %}
-    C.TdhGetWppMessage(handle, event_record, buffer_size, buffer)
+    Win32cr::LibCBridge.call C.TdhGetWppMessage(handle, event_record, buffer_size, buffer), "tdh.dll"
     {% end %}
   end
 
   def tdhCloseDecodingHandle(handle : Win32cr::System::Diagnostics::Etw::TDH_HANDLE) : UInt32
     {% if !flag?(:docs) %}
-    C.TdhCloseDecodingHandle(handle)
+    Win32cr::LibCBridge.call C.TdhCloseDecodingHandle(handle), "tdh.dll"
     {% end %}
   end
 
   def tdhLoadManifestFromBinary(binary_path : Win32cr::Foundation::PWSTR) : UInt32
     {% if !flag?(:docs) %}
-    C.TdhLoadManifestFromBinary(binary_path)
+    Win32cr::LibCBridge.call C.TdhLoadManifestFromBinary(binary_path), "tdh.dll"
     {% end %}
   end
 
   def tdhEnumerateManifestProviderEvents(provider_guid : LibC::GUID*, buffer : Win32cr::System::Diagnostics::Etw::PROVIDER_EVENT_INFO*, buffer_size : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.TdhEnumerateManifestProviderEvents(provider_guid, buffer, buffer_size)
+    Win32cr::LibCBridge.call C.TdhEnumerateManifestProviderEvents(provider_guid, buffer, buffer_size), "tdh.dll"
     {% end %}
   end
 
   def tdhGetManifestEventInformation(provider_guid : LibC::GUID*, event_descriptor : Win32cr::System::Diagnostics::Etw::EVENT_DESCRIPTOR*, buffer : Win32cr::System::Diagnostics::Etw::TRACE_EVENT_INFO*, buffer_size : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.TdhGetManifestEventInformation(provider_guid, event_descriptor, buffer, buffer_size)
+    Win32cr::LibCBridge.call C.TdhGetManifestEventInformation(provider_guid, event_descriptor, buffer, buffer_size), "tdh.dll"
     {% end %}
   end
 
   def cveEventWrite(cve_id : Win32cr::Foundation::PWSTR, additional_details : Win32cr::Foundation::PWSTR) : Int32
     {% if !flag?(:docs) %}
-    C.CveEventWrite(cve_id, additional_details)
+    Win32cr::LibCBridge.call C.CveEventWrite(cve_id, additional_details), "advapi32.dll"
     {% end %}
   end
 
@@ -3183,8 +3192,7 @@ module Win32cr::System::Diagnostics::Etw
     # :nodoc:
     fun TraceQueryInformation(trace_id : UInt64, information_class : Win32cr::System::Diagnostics::Etw::TRACE_QUERY_INFO_CLASS, trace_information : Void*, information_length : UInt32, return_length : UInt32*) : Win32cr::Foundation::WIN32_ERROR
 
-    # :nodoc:
-    fun TraceConfigureLastBranchRecord(trace_id : UInt64, lbr_configuration : Win32cr::System::Diagnostics::Etw::TRACE_LBR_CONFIGURATION, events : Win32cr::System::Diagnostics::Etw::CLASSIC_EVENT_ID*, event_count : UInt32) : UInt32
+    # TraceConfigureLastBranchRecord is loaded from api-ms-win-eventing-controller-l1-1-1.dll at runtime; there is no import library for it.
 
     # :nodoc:
     fun CreateTraceInstanceId(reg_handle : Win32cr::Foundation::HANDLE, inst_info : Win32cr::System::Diagnostics::Etw::EVENT_INSTANCE_INFO*) : Win32cr::Foundation::WIN32_ERROR
@@ -3225,26 +3233,19 @@ module Win32cr::System::Diagnostics::Etw
     # :nodoc:
     fun CloseTrace(trace_handle : Win32cr::System::Diagnostics::Etw::PROCESSTRACE_HANDLE) : Win32cr::Foundation::WIN32_ERROR
 
-    # :nodoc:
-    fun OpenTraceFromBufferStream(options : Win32cr::System::Diagnostics::Etw::ETW_OPEN_TRACE_OPTIONS*, buffer_completion_callback : Win32cr::System::Diagnostics::Etw::PETW_BUFFER_COMPLETION_CALLBACK, buffer_completion_context : Void*) : Win32cr::System::Diagnostics::Etw::PROCESSTRACE_HANDLE
+    # OpenTraceFromBufferStream is loaded from api-ms-win-eventing-consumer-l1-1-2.dll at runtime; there is no import library for it.
 
-    # :nodoc:
-    fun OpenTraceFromRealTimeLogger(logger_name : Win32cr::Foundation::PWSTR, options : Win32cr::System::Diagnostics::Etw::ETW_OPEN_TRACE_OPTIONS*, log_file_header : Win32cr::System::Diagnostics::Etw::TRACE_LOGFILE_HEADER*) : Win32cr::System::Diagnostics::Etw::PROCESSTRACE_HANDLE
+    # OpenTraceFromRealTimeLogger is loaded from api-ms-win-eventing-consumer-l1-1-2.dll at runtime; there is no import library for it.
 
-    # :nodoc:
-    fun OpenTraceFromRealTimeLoggerWithAllocationOptions(logger_name : Win32cr::Foundation::PWSTR, options : Win32cr::System::Diagnostics::Etw::ETW_OPEN_TRACE_OPTIONS*, allocation_size : LibC::UIntPtrT, memory_partition_handle : Win32cr::Foundation::HANDLE, log_file_header : Win32cr::System::Diagnostics::Etw::TRACE_LOGFILE_HEADER*) : Win32cr::System::Diagnostics::Etw::PROCESSTRACE_HANDLE
+    # OpenTraceFromRealTimeLoggerWithAllocationOptions is loaded from api-ms-win-eventing-consumer-l1-1-2.dll at runtime; there is no import library for it.
 
-    # :nodoc:
-    fun OpenTraceFromFile(log_file_name : Win32cr::Foundation::PWSTR, options : Win32cr::System::Diagnostics::Etw::ETW_OPEN_TRACE_OPTIONS*, log_file_header : Win32cr::System::Diagnostics::Etw::TRACE_LOGFILE_HEADER*) : Win32cr::System::Diagnostics::Etw::PROCESSTRACE_HANDLE
+    # OpenTraceFromFile is loaded from api-ms-win-eventing-consumer-l1-1-2.dll at runtime; there is no import library for it.
 
-    # :nodoc:
-    fun ProcessTraceBufferIncrementReference(trace_handle : Win32cr::System::Diagnostics::Etw::PROCESSTRACE_HANDLE, buffer : Win32cr::System::Diagnostics::Etw::ETW_BUFFER_HEADER*) : UInt32
+    # ProcessTraceBufferIncrementReference is loaded from api-ms-win-eventing-consumer-l1-1-2.dll at runtime; there is no import library for it.
 
-    # :nodoc:
-    fun ProcessTraceBufferDecrementReference(buffer : Win32cr::System::Diagnostics::Etw::ETW_BUFFER_HEADER*) : UInt32
+    # ProcessTraceBufferDecrementReference is loaded from api-ms-win-eventing-consumer-l1-1-2.dll at runtime; there is no import library for it.
 
-    # :nodoc:
-    fun ProcessTraceAddBufferToBufferStream(trace_handle : Win32cr::System::Diagnostics::Etw::PROCESSTRACE_HANDLE, buffer : Win32cr::System::Diagnostics::Etw::ETW_BUFFER_HEADER*, buffer_size : UInt32) : UInt32
+    # ProcessTraceAddBufferToBufferStream is loaded from api-ms-win-eventing-consumer-l1-1-2.dll at runtime; there is no import library for it.
 
     # :nodoc:
     fun QueryTraceProcessingHandle(processing_handle : Win32cr::System::Diagnostics::Etw::PROCESSTRACE_HANDLE, information_class : Win32cr::System::Diagnostics::Etw::ETW_PROCESS_HANDLE_INFO_TYPE, in_buffer : Void*, in_buffer_size : UInt32, out_buffer : Void*, out_buffer_size : UInt32, return_length : UInt32*) : Win32cr::Foundation::WIN32_ERROR

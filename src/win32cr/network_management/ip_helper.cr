@@ -3292,913 +3292,913 @@ module Win32cr::NetworkManagement::IpHelper
 
   def icmpCreateFile : Win32cr::Foundation::HANDLE
     {% if !flag?(:docs) %}
-    C.IcmpCreateFile
+    Win32cr::LibCBridge.call C.IcmpCreateFile, "iphlpapi.dll"
     {% end %}
   end
 
   def icmp6CreateFile : Win32cr::Foundation::HANDLE
     {% if !flag?(:docs) %}
-    C.Icmp6CreateFile
+    Win32cr::LibCBridge.call C.Icmp6CreateFile, "iphlpapi.dll"
     {% end %}
   end
 
   def icmpCloseHandle(icmp_handle : Win32cr::Foundation::HANDLE) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.IcmpCloseHandle(icmp_handle)
+    Win32cr::LibCBridge.call C.IcmpCloseHandle(icmp_handle), "iphlpapi.dll"
     {% end %}
   end
 
   def icmpSendEcho(icmp_handle : Win32cr::Foundation::HANDLE, destination_address : UInt32, request_data : Void*, request_size : UInt16, request_options : Win32cr::NetworkManagement::IpHelper::IP_OPTION_INFORMATION*, reply_buffer : Void*, reply_size : UInt32, timeout : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.IcmpSendEcho(icmp_handle, destination_address, request_data, request_size, request_options, reply_buffer, reply_size, timeout)
+    Win32cr::LibCBridge.call C.IcmpSendEcho(icmp_handle, destination_address, request_data, request_size, request_options, reply_buffer, reply_size, timeout), "iphlpapi.dll"
     {% end %}
   end
 
   def icmpSendEcho2(icmp_handle : Win32cr::Foundation::HANDLE, event : Win32cr::Foundation::HANDLE, apc_routine : Win32cr::System::IO::PIO_APC_ROUTINE, apc_context : Void*, destination_address : UInt32, request_data : Void*, request_size : UInt16, request_options : Win32cr::NetworkManagement::IpHelper::IP_OPTION_INFORMATION*, reply_buffer : Void*, reply_size : UInt32, timeout : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.IcmpSendEcho2(icmp_handle, event, apc_routine, apc_context, destination_address, request_data, request_size, request_options, reply_buffer, reply_size, timeout)
+    Win32cr::LibCBridge.call C.IcmpSendEcho2(icmp_handle, event, apc_routine, apc_context, destination_address, request_data, request_size, request_options, reply_buffer, reply_size, timeout), "iphlpapi.dll"
     {% end %}
   end
 
   def icmpSendEcho2Ex(icmp_handle : Win32cr::Foundation::HANDLE, event : Win32cr::Foundation::HANDLE, apc_routine : Win32cr::System::IO::PIO_APC_ROUTINE, apc_context : Void*, source_address : UInt32, destination_address : UInt32, request_data : Void*, request_size : UInt16, request_options : Win32cr::NetworkManagement::IpHelper::IP_OPTION_INFORMATION*, reply_buffer : Void*, reply_size : UInt32, timeout : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.IcmpSendEcho2Ex(icmp_handle, event, apc_routine, apc_context, source_address, destination_address, request_data, request_size, request_options, reply_buffer, reply_size, timeout)
+    Win32cr::LibCBridge.call C.IcmpSendEcho2Ex(icmp_handle, event, apc_routine, apc_context, source_address, destination_address, request_data, request_size, request_options, reply_buffer, reply_size, timeout), "iphlpapi.dll"
     {% end %}
   end
 
   def icmp6SendEcho2(icmp_handle : Win32cr::Foundation::HANDLE, event : Win32cr::Foundation::HANDLE, apc_routine : Win32cr::System::IO::PIO_APC_ROUTINE, apc_context : Void*, source_address : Win32cr::Networking::WinSock::SOCKADDR_IN6*, destination_address : Win32cr::Networking::WinSock::SOCKADDR_IN6*, request_data : Void*, request_size : UInt16, request_options : Win32cr::NetworkManagement::IpHelper::IP_OPTION_INFORMATION*, reply_buffer : Void*, reply_size : UInt32, timeout : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.Icmp6SendEcho2(icmp_handle, event, apc_routine, apc_context, source_address, destination_address, request_data, request_size, request_options, reply_buffer, reply_size, timeout)
+    Win32cr::LibCBridge.call C.Icmp6SendEcho2(icmp_handle, event, apc_routine, apc_context, source_address, destination_address, request_data, request_size, request_options, reply_buffer, reply_size, timeout), "iphlpapi.dll"
     {% end %}
   end
 
   def icmpParseReplies(reply_buffer : Void*, reply_size : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.IcmpParseReplies(reply_buffer, reply_size)
+    Win32cr::LibCBridge.call C.IcmpParseReplies(reply_buffer, reply_size), "iphlpapi.dll"
     {% end %}
   end
 
   def icmp6ParseReplies(reply_buffer : Void*, reply_size : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.Icmp6ParseReplies(reply_buffer, reply_size)
+    Win32cr::LibCBridge.call C.Icmp6ParseReplies(reply_buffer, reply_size), "iphlpapi.dll"
     {% end %}
   end
 
   def getNumberOfInterfaces(pdwNumIf : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.GetNumberOfInterfaces(pdwNumIf)
+    Win32cr::LibCBridge.call C.GetNumberOfInterfaces(pdwNumIf), "iphlpapi.dll"
     {% end %}
   end
 
   def getIfEntry(pIfRow : Win32cr::NetworkManagement::IpHelper::MIB_IFROW*) : UInt32
     {% if !flag?(:docs) %}
-    C.GetIfEntry(pIfRow)
+    Win32cr::LibCBridge.call C.GetIfEntry(pIfRow), "iphlpapi.dll"
     {% end %}
   end
 
   def getIfTable(pIfTable : Win32cr::NetworkManagement::IpHelper::MIB_IFTABLE*, pdwSize : UInt32*, bOrder : Win32cr::Foundation::BOOL) : UInt32
     {% if !flag?(:docs) %}
-    C.GetIfTable(pIfTable, pdwSize, bOrder)
+    Win32cr::LibCBridge.call C.GetIfTable(pIfTable, pdwSize, bOrder), "iphlpapi.dll"
     {% end %}
   end
 
   def getIpAddrTable(pIpAddrTable : Win32cr::NetworkManagement::IpHelper::MIB_IPADDRTABLE*, pdwSize : UInt32*, bOrder : Win32cr::Foundation::BOOL) : UInt32
     {% if !flag?(:docs) %}
-    C.GetIpAddrTable(pIpAddrTable, pdwSize, bOrder)
+    Win32cr::LibCBridge.call C.GetIpAddrTable(pIpAddrTable, pdwSize, bOrder), "iphlpapi.dll"
     {% end %}
   end
 
   def getIpNetTable(ip_net_table : Win32cr::NetworkManagement::IpHelper::MIB_IPNETTABLE*, size_pointer : UInt32*, order : Win32cr::Foundation::BOOL) : UInt32
     {% if !flag?(:docs) %}
-    C.GetIpNetTable(ip_net_table, size_pointer, order)
+    Win32cr::LibCBridge.call C.GetIpNetTable(ip_net_table, size_pointer, order), "iphlpapi.dll"
     {% end %}
   end
 
   def getIpForwardTable(pIpForwardTable : Win32cr::NetworkManagement::IpHelper::MIB_IPFORWARDTABLE*, pdwSize : UInt32*, bOrder : Win32cr::Foundation::BOOL) : UInt32
     {% if !flag?(:docs) %}
-    C.GetIpForwardTable(pIpForwardTable, pdwSize, bOrder)
+    Win32cr::LibCBridge.call C.GetIpForwardTable(pIpForwardTable, pdwSize, bOrder), "iphlpapi.dll"
     {% end %}
   end
 
   def getTcpTable(tcp_table : Win32cr::NetworkManagement::IpHelper::MIB_TCPTABLE*, size_pointer : UInt32*, order : Win32cr::Foundation::BOOL) : UInt32
     {% if !flag?(:docs) %}
-    C.GetTcpTable(tcp_table, size_pointer, order)
+    Win32cr::LibCBridge.call C.GetTcpTable(tcp_table, size_pointer, order), "iphlpapi.dll"
     {% end %}
   end
 
   def getExtendedTcpTable(pTcpTable : Void*, pdwSize : UInt32*, bOrder : Win32cr::Foundation::BOOL, ulAf : UInt32, table_class : Win32cr::NetworkManagement::IpHelper::TCP_TABLE_CLASS, reserved : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.GetExtendedTcpTable(pTcpTable, pdwSize, bOrder, ulAf, table_class, reserved)
+    Win32cr::LibCBridge.call C.GetExtendedTcpTable(pTcpTable, pdwSize, bOrder, ulAf, table_class, reserved), "iphlpapi.dll"
     {% end %}
   end
 
   def getOwnerModuleFromTcpEntry(pTcpEntry : Win32cr::NetworkManagement::IpHelper::MIB_TCPROW_OWNER_MODULE*, class__ : Win32cr::NetworkManagement::IpHelper::TCPIP_OWNER_MODULE_INFO_CLASS, pBuffer : Void*, pdwSize : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.GetOwnerModuleFromTcpEntry(pTcpEntry, class__, pBuffer, pdwSize)
+    Win32cr::LibCBridge.call C.GetOwnerModuleFromTcpEntry(pTcpEntry, class__, pBuffer, pdwSize), "iphlpapi.dll"
     {% end %}
   end
 
   def getUdpTable(udp_table : Win32cr::NetworkManagement::IpHelper::MIB_UDPTABLE*, size_pointer : UInt32*, order : Win32cr::Foundation::BOOL) : UInt32
     {% if !flag?(:docs) %}
-    C.GetUdpTable(udp_table, size_pointer, order)
+    Win32cr::LibCBridge.call C.GetUdpTable(udp_table, size_pointer, order), "iphlpapi.dll"
     {% end %}
   end
 
   def getExtendedUdpTable(pUdpTable : Void*, pdwSize : UInt32*, bOrder : Win32cr::Foundation::BOOL, ulAf : UInt32, table_class : Win32cr::NetworkManagement::IpHelper::UDP_TABLE_CLASS, reserved : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.GetExtendedUdpTable(pUdpTable, pdwSize, bOrder, ulAf, table_class, reserved)
+    Win32cr::LibCBridge.call C.GetExtendedUdpTable(pUdpTable, pdwSize, bOrder, ulAf, table_class, reserved), "iphlpapi.dll"
     {% end %}
   end
 
   def getOwnerModuleFromUdpEntry(pUdpEntry : Win32cr::NetworkManagement::IpHelper::MIB_UDPROW_OWNER_MODULE*, class__ : Win32cr::NetworkManagement::IpHelper::TCPIP_OWNER_MODULE_INFO_CLASS, pBuffer : Void*, pdwSize : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.GetOwnerModuleFromUdpEntry(pUdpEntry, class__, pBuffer, pdwSize)
+    Win32cr::LibCBridge.call C.GetOwnerModuleFromUdpEntry(pUdpEntry, class__, pBuffer, pdwSize), "iphlpapi.dll"
     {% end %}
   end
 
   def getTcpTable2(tcp_table : Win32cr::NetworkManagement::IpHelper::MIB_TCPTABLE2*, size_pointer : UInt32*, order : Win32cr::Foundation::BOOL) : UInt32
     {% if !flag?(:docs) %}
-    C.GetTcpTable2(tcp_table, size_pointer, order)
+    Win32cr::LibCBridge.call C.GetTcpTable2(tcp_table, size_pointer, order), "iphlpapi.dll"
     {% end %}
   end
 
   def getTcp6Table(tcp_table : Win32cr::NetworkManagement::IpHelper::MIB_TCP6TABLE*, size_pointer : UInt32*, order : Win32cr::Foundation::BOOL) : UInt32
     {% if !flag?(:docs) %}
-    C.GetTcp6Table(tcp_table, size_pointer, order)
+    Win32cr::LibCBridge.call C.GetTcp6Table(tcp_table, size_pointer, order), "iphlpapi.dll"
     {% end %}
   end
 
   def getTcp6Table2(tcp_table : Win32cr::NetworkManagement::IpHelper::MIB_TCP6TABLE2*, size_pointer : UInt32*, order : Win32cr::Foundation::BOOL) : UInt32
     {% if !flag?(:docs) %}
-    C.GetTcp6Table2(tcp_table, size_pointer, order)
+    Win32cr::LibCBridge.call C.GetTcp6Table2(tcp_table, size_pointer, order), "iphlpapi.dll"
     {% end %}
   end
 
   def getPerTcpConnectionEStats(row : Win32cr::NetworkManagement::IpHelper::MIB_TCPROW_LH*, estats_type : Win32cr::NetworkManagement::IpHelper::TCP_ESTATS_TYPE, rw : UInt8*, rw_version : UInt32, rw_size : UInt32, ros : UInt8*, ros_version : UInt32, ros_size : UInt32, rod : UInt8*, rod_version : UInt32, rod_size : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.GetPerTcpConnectionEStats(row, estats_type, rw, rw_version, rw_size, ros, ros_version, ros_size, rod, rod_version, rod_size)
+    Win32cr::LibCBridge.call C.GetPerTcpConnectionEStats(row, estats_type, rw, rw_version, rw_size, ros, ros_version, ros_size, rod, rod_version, rod_size), "iphlpapi.dll"
     {% end %}
   end
 
   def setPerTcpConnectionEStats(row : Win32cr::NetworkManagement::IpHelper::MIB_TCPROW_LH*, estats_type : Win32cr::NetworkManagement::IpHelper::TCP_ESTATS_TYPE, rw : UInt8*, rw_version : UInt32, rw_size : UInt32, offset : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.SetPerTcpConnectionEStats(row, estats_type, rw, rw_version, rw_size, offset)
+    Win32cr::LibCBridge.call C.SetPerTcpConnectionEStats(row, estats_type, rw, rw_version, rw_size, offset), "iphlpapi.dll"
     {% end %}
   end
 
   def getPerTcp6ConnectionEStats(row : Win32cr::NetworkManagement::IpHelper::MIB_TCP6ROW*, estats_type : Win32cr::NetworkManagement::IpHelper::TCP_ESTATS_TYPE, rw : UInt8*, rw_version : UInt32, rw_size : UInt32, ros : UInt8*, ros_version : UInt32, ros_size : UInt32, rod : UInt8*, rod_version : UInt32, rod_size : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.GetPerTcp6ConnectionEStats(row, estats_type, rw, rw_version, rw_size, ros, ros_version, ros_size, rod, rod_version, rod_size)
+    Win32cr::LibCBridge.call C.GetPerTcp6ConnectionEStats(row, estats_type, rw, rw_version, rw_size, ros, ros_version, ros_size, rod, rod_version, rod_size), "iphlpapi.dll"
     {% end %}
   end
 
   def setPerTcp6ConnectionEStats(row : Win32cr::NetworkManagement::IpHelper::MIB_TCP6ROW*, estats_type : Win32cr::NetworkManagement::IpHelper::TCP_ESTATS_TYPE, rw : UInt8*, rw_version : UInt32, rw_size : UInt32, offset : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.SetPerTcp6ConnectionEStats(row, estats_type, rw, rw_version, rw_size, offset)
+    Win32cr::LibCBridge.call C.SetPerTcp6ConnectionEStats(row, estats_type, rw, rw_version, rw_size, offset), "iphlpapi.dll"
     {% end %}
   end
 
   def getOwnerModuleFromTcp6Entry(pTcpEntry : Win32cr::NetworkManagement::IpHelper::MIB_TCP6ROW_OWNER_MODULE*, class__ : Win32cr::NetworkManagement::IpHelper::TCPIP_OWNER_MODULE_INFO_CLASS, pBuffer : Void*, pdwSize : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.GetOwnerModuleFromTcp6Entry(pTcpEntry, class__, pBuffer, pdwSize)
+    Win32cr::LibCBridge.call C.GetOwnerModuleFromTcp6Entry(pTcpEntry, class__, pBuffer, pdwSize), "iphlpapi.dll"
     {% end %}
   end
 
   def getUdp6Table(udp6_table : Win32cr::NetworkManagement::IpHelper::MIB_UDP6TABLE*, size_pointer : UInt32*, order : Win32cr::Foundation::BOOL) : UInt32
     {% if !flag?(:docs) %}
-    C.GetUdp6Table(udp6_table, size_pointer, order)
+    Win32cr::LibCBridge.call C.GetUdp6Table(udp6_table, size_pointer, order), "iphlpapi.dll"
     {% end %}
   end
 
   def getOwnerModuleFromUdp6Entry(pUdpEntry : Win32cr::NetworkManagement::IpHelper::MIB_UDP6ROW_OWNER_MODULE*, class__ : Win32cr::NetworkManagement::IpHelper::TCPIP_OWNER_MODULE_INFO_CLASS, pBuffer : Void*, pdwSize : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.GetOwnerModuleFromUdp6Entry(pUdpEntry, class__, pBuffer, pdwSize)
+    Win32cr::LibCBridge.call C.GetOwnerModuleFromUdp6Entry(pUdpEntry, class__, pBuffer, pdwSize), "iphlpapi.dll"
     {% end %}
   end
 
   def getOwnerModuleFromPidAndInfo(ulPid : UInt32, pInfo : UInt64*, class__ : Win32cr::NetworkManagement::IpHelper::TCPIP_OWNER_MODULE_INFO_CLASS, pBuffer : Void*, pdwSize : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.GetOwnerModuleFromPidAndInfo(ulPid, pInfo, class__, pBuffer, pdwSize)
+    Win32cr::LibCBridge.call C.GetOwnerModuleFromPidAndInfo(ulPid, pInfo, class__, pBuffer, pdwSize), "iphlpapi.dll"
     {% end %}
   end
 
   def getIpStatistics(statistics : Win32cr::NetworkManagement::IpHelper::MIB_IPSTATS_LH*) : UInt32
     {% if !flag?(:docs) %}
-    C.GetIpStatistics(statistics)
+    Win32cr::LibCBridge.call C.GetIpStatistics(statistics), "iphlpapi.dll"
     {% end %}
   end
 
   def getIcmpStatistics(statistics : Win32cr::NetworkManagement::IpHelper::MIB_ICMP*) : UInt32
     {% if !flag?(:docs) %}
-    C.GetIcmpStatistics(statistics)
+    Win32cr::LibCBridge.call C.GetIcmpStatistics(statistics), "iphlpapi.dll"
     {% end %}
   end
 
   def getTcpStatistics(statistics : Win32cr::NetworkManagement::IpHelper::MIB_TCPSTATS_LH*) : UInt32
     {% if !flag?(:docs) %}
-    C.GetTcpStatistics(statistics)
+    Win32cr::LibCBridge.call C.GetTcpStatistics(statistics), "iphlpapi.dll"
     {% end %}
   end
 
   def getUdpStatistics(stats : Win32cr::NetworkManagement::IpHelper::MIB_UDPSTATS*) : UInt32
     {% if !flag?(:docs) %}
-    C.GetUdpStatistics(stats)
+    Win32cr::LibCBridge.call C.GetUdpStatistics(stats), "iphlpapi.dll"
     {% end %}
   end
 
   def setIpStatisticsEx(statistics : Win32cr::NetworkManagement::IpHelper::MIB_IPSTATS_LH*, family : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.SetIpStatisticsEx(statistics, family)
+    Win32cr::LibCBridge.call C.SetIpStatisticsEx(statistics, family), "iphlpapi.dll"
     {% end %}
   end
 
   def getIpStatisticsEx(statistics : Win32cr::NetworkManagement::IpHelper::MIB_IPSTATS_LH*, family : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.GetIpStatisticsEx(statistics, family)
+    Win32cr::LibCBridge.call C.GetIpStatisticsEx(statistics, family), "iphlpapi.dll"
     {% end %}
   end
 
   def getIcmpStatisticsEx(statistics : Win32cr::NetworkManagement::IpHelper::MIB_ICMP_EX_XPSP1*, family : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.GetIcmpStatisticsEx(statistics, family)
+    Win32cr::LibCBridge.call C.GetIcmpStatisticsEx(statistics, family), "iphlpapi.dll"
     {% end %}
   end
 
   def getTcpStatisticsEx(statistics : Win32cr::NetworkManagement::IpHelper::MIB_TCPSTATS_LH*, family : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.GetTcpStatisticsEx(statistics, family)
+    Win32cr::LibCBridge.call C.GetTcpStatisticsEx(statistics, family), "iphlpapi.dll"
     {% end %}
   end
 
   def getUdpStatisticsEx(statistics : Win32cr::NetworkManagement::IpHelper::MIB_UDPSTATS*, family : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.GetUdpStatisticsEx(statistics, family)
+    Win32cr::LibCBridge.call C.GetUdpStatisticsEx(statistics, family), "iphlpapi.dll"
     {% end %}
   end
 
   def getTcpStatisticsEx2(statistics : Win32cr::NetworkManagement::IpHelper::MIB_TCPSTATS2*, family : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.GetTcpStatisticsEx2(statistics, family)
+    Win32cr::LibCBridge.call C.GetTcpStatisticsEx2(statistics, family), "iphlpapi.dll"
     {% end %}
   end
 
   def getUdpStatisticsEx2(statistics : Win32cr::NetworkManagement::IpHelper::MIB_UDPSTATS2*, family : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.GetUdpStatisticsEx2(statistics, family)
+    Win32cr::LibCBridge.call C.GetUdpStatisticsEx2(statistics, family), "iphlpapi.dll"
     {% end %}
   end
 
   def setIfEntry(pIfRow : Win32cr::NetworkManagement::IpHelper::MIB_IFROW*) : UInt32
     {% if !flag?(:docs) %}
-    C.SetIfEntry(pIfRow)
+    Win32cr::LibCBridge.call C.SetIfEntry(pIfRow), "iphlpapi.dll"
     {% end %}
   end
 
   def createIpForwardEntry(pRoute : Win32cr::NetworkManagement::IpHelper::MIB_IPFORWARDROW*) : UInt32
     {% if !flag?(:docs) %}
-    C.CreateIpForwardEntry(pRoute)
+    Win32cr::LibCBridge.call C.CreateIpForwardEntry(pRoute), "iphlpapi.dll"
     {% end %}
   end
 
   def setIpForwardEntry(pRoute : Win32cr::NetworkManagement::IpHelper::MIB_IPFORWARDROW*) : UInt32
     {% if !flag?(:docs) %}
-    C.SetIpForwardEntry(pRoute)
+    Win32cr::LibCBridge.call C.SetIpForwardEntry(pRoute), "iphlpapi.dll"
     {% end %}
   end
 
   def deleteIpForwardEntry(pRoute : Win32cr::NetworkManagement::IpHelper::MIB_IPFORWARDROW*) : UInt32
     {% if !flag?(:docs) %}
-    C.DeleteIpForwardEntry(pRoute)
+    Win32cr::LibCBridge.call C.DeleteIpForwardEntry(pRoute), "iphlpapi.dll"
     {% end %}
   end
 
   def setIpStatistics(pIpStats : Win32cr::NetworkManagement::IpHelper::MIB_IPSTATS_LH*) : UInt32
     {% if !flag?(:docs) %}
-    C.SetIpStatistics(pIpStats)
+    Win32cr::LibCBridge.call C.SetIpStatistics(pIpStats), "iphlpapi.dll"
     {% end %}
   end
 
   def setIpTTL(nTTL : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.SetIpTTL(nTTL)
+    Win32cr::LibCBridge.call C.SetIpTTL(nTTL), "iphlpapi.dll"
     {% end %}
   end
 
   def createIpNetEntry(pArpEntry : Win32cr::NetworkManagement::IpHelper::MIB_IPNETROW_LH*) : UInt32
     {% if !flag?(:docs) %}
-    C.CreateIpNetEntry(pArpEntry)
+    Win32cr::LibCBridge.call C.CreateIpNetEntry(pArpEntry), "iphlpapi.dll"
     {% end %}
   end
 
   def setIpNetEntry(pArpEntry : Win32cr::NetworkManagement::IpHelper::MIB_IPNETROW_LH*) : UInt32
     {% if !flag?(:docs) %}
-    C.SetIpNetEntry(pArpEntry)
+    Win32cr::LibCBridge.call C.SetIpNetEntry(pArpEntry), "iphlpapi.dll"
     {% end %}
   end
 
   def deleteIpNetEntry(pArpEntry : Win32cr::NetworkManagement::IpHelper::MIB_IPNETROW_LH*) : UInt32
     {% if !flag?(:docs) %}
-    C.DeleteIpNetEntry(pArpEntry)
+    Win32cr::LibCBridge.call C.DeleteIpNetEntry(pArpEntry), "iphlpapi.dll"
     {% end %}
   end
 
   def flushIpNetTable(dwIfIndex : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.FlushIpNetTable(dwIfIndex)
+    Win32cr::LibCBridge.call C.FlushIpNetTable(dwIfIndex), "iphlpapi.dll"
     {% end %}
   end
 
   def createProxyArpEntry(dwAddress : UInt32, dwMask : UInt32, dwIfIndex : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.CreateProxyArpEntry(dwAddress, dwMask, dwIfIndex)
+    Win32cr::LibCBridge.call C.CreateProxyArpEntry(dwAddress, dwMask, dwIfIndex), "iphlpapi.dll"
     {% end %}
   end
 
   def deleteProxyArpEntry(dwAddress : UInt32, dwMask : UInt32, dwIfIndex : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.DeleteProxyArpEntry(dwAddress, dwMask, dwIfIndex)
+    Win32cr::LibCBridge.call C.DeleteProxyArpEntry(dwAddress, dwMask, dwIfIndex), "iphlpapi.dll"
     {% end %}
   end
 
   def setTcpEntry(pTcpRow : Win32cr::NetworkManagement::IpHelper::MIB_TCPROW_LH*) : UInt32
     {% if !flag?(:docs) %}
-    C.SetTcpEntry(pTcpRow)
+    Win32cr::LibCBridge.call C.SetTcpEntry(pTcpRow), "iphlpapi.dll"
     {% end %}
   end
 
   def getInterfaceInfo(pIfTable : Win32cr::NetworkManagement::IpHelper::IP_INTERFACE_INFO*, dwOutBufLen : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.GetInterfaceInfo(pIfTable, dwOutBufLen)
+    Win32cr::LibCBridge.call C.GetInterfaceInfo(pIfTable, dwOutBufLen), "iphlpapi.dll"
     {% end %}
   end
 
   def getUniDirectionalAdapterInfo(pIPIfInfo : Win32cr::NetworkManagement::IpHelper::IP_UNIDIRECTIONAL_ADAPTER_ADDRESS*, dwOutBufLen : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.GetUniDirectionalAdapterInfo(pIPIfInfo, dwOutBufLen)
+    Win32cr::LibCBridge.call C.GetUniDirectionalAdapterInfo(pIPIfInfo, dwOutBufLen), "iphlpapi.dll"
     {% end %}
   end
 
   def nhpAllocateAndGetInterfaceInfoFromStack(ppTable : Win32cr::NetworkManagement::IpHelper::IP_INTERFACE_NAME_INFO_W2KSP1**, pdwCount : UInt32*, bOrder : Win32cr::Foundation::BOOL, hHeap : Win32cr::Foundation::HANDLE, dwFlags : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.NhpAllocateAndGetInterfaceInfoFromStack(ppTable, pdwCount, bOrder, hHeap, dwFlags)
+    Win32cr::LibCBridge.call C.NhpAllocateAndGetInterfaceInfoFromStack(ppTable, pdwCount, bOrder, hHeap, dwFlags), "iphlpapi.dll"
     {% end %}
   end
 
   def getBestInterface(dwDestAddr : UInt32, pdwBestIfIndex : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.GetBestInterface(dwDestAddr, pdwBestIfIndex)
+    Win32cr::LibCBridge.call C.GetBestInterface(dwDestAddr, pdwBestIfIndex), "iphlpapi.dll"
     {% end %}
   end
 
   def getBestRoute(dwDestAddr : UInt32, dwSourceAddr : UInt32, pBestRoute : Win32cr::NetworkManagement::IpHelper::MIB_IPFORWARDROW*) : UInt32
     {% if !flag?(:docs) %}
-    C.GetBestRoute(dwDestAddr, dwSourceAddr, pBestRoute)
+    Win32cr::LibCBridge.call C.GetBestRoute(dwDestAddr, dwSourceAddr, pBestRoute), "iphlpapi.dll"
     {% end %}
   end
 
   def notifyAddrChange(handle : Win32cr::Foundation::HANDLE*, overlapped : Win32cr::System::IO::OVERLAPPED*) : UInt32
     {% if !flag?(:docs) %}
-    C.NotifyAddrChange(handle, overlapped)
+    Win32cr::LibCBridge.call C.NotifyAddrChange(handle, overlapped), "iphlpapi.dll"
     {% end %}
   end
 
   def notifyRouteChange(handle : Win32cr::Foundation::HANDLE*, overlapped : Win32cr::System::IO::OVERLAPPED*) : UInt32
     {% if !flag?(:docs) %}
-    C.NotifyRouteChange(handle, overlapped)
+    Win32cr::LibCBridge.call C.NotifyRouteChange(handle, overlapped), "iphlpapi.dll"
     {% end %}
   end
 
   def cancelIPChangeNotify(notifyOverlapped : Win32cr::System::IO::OVERLAPPED*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.CancelIPChangeNotify(notifyOverlapped)
+    Win32cr::LibCBridge.call C.CancelIPChangeNotify(notifyOverlapped), "iphlpapi.dll"
     {% end %}
   end
 
   def getAdapterIndex(adapter_name : Win32cr::Foundation::PWSTR, if_index : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.GetAdapterIndex(adapter_name, if_index)
+    Win32cr::LibCBridge.call C.GetAdapterIndex(adapter_name, if_index), "iphlpapi.dll"
     {% end %}
   end
 
   def addIPAddress(address : UInt32, ip_mask : UInt32, if_index : UInt32, nte_context : UInt32*, nte_instance : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.AddIPAddress(address, ip_mask, if_index, nte_context, nte_instance)
+    Win32cr::LibCBridge.call C.AddIPAddress(address, ip_mask, if_index, nte_context, nte_instance), "iphlpapi.dll"
     {% end %}
   end
 
   def deleteIPAddress(nte_context : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.DeleteIPAddress(nte_context)
+    Win32cr::LibCBridge.call C.DeleteIPAddress(nte_context), "iphlpapi.dll"
     {% end %}
   end
 
   def getNetworkParams(pFixedInfo : Win32cr::NetworkManagement::IpHelper::FIXED_INFO_W2KSP1*, pOutBufLen : UInt32*) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.GetNetworkParams(pFixedInfo, pOutBufLen)
+    Win32cr::LibCBridge.call C.GetNetworkParams(pFixedInfo, pOutBufLen), "iphlpapi.dll"
     {% end %}
   end
 
   def getAdaptersInfo(adapter_info : Win32cr::NetworkManagement::IpHelper::IP_ADAPTER_INFO*, size_pointer : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.GetAdaptersInfo(adapter_info, size_pointer)
+    Win32cr::LibCBridge.call C.GetAdaptersInfo(adapter_info, size_pointer), "iphlpapi.dll"
     {% end %}
   end
 
   def getAdapterOrderMap : Win32cr::NetworkManagement::IpHelper::IP_ADAPTER_ORDER_MAP*
     {% if !flag?(:docs) %}
-    C.GetAdapterOrderMap
+    Win32cr::LibCBridge.call C.GetAdapterOrderMap, "iphlpapi.dll"
     {% end %}
   end
 
   def getAdaptersAddresses(family : UInt32, flags : Win32cr::NetworkManagement::IpHelper::GET_ADAPTERS_ADDRESSES_FLAGS, reserved : Void*, adapter_addresses : Win32cr::NetworkManagement::IpHelper::IP_ADAPTER_ADDRESSES_LH*, size_pointer : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.GetAdaptersAddresses(family, flags, reserved, adapter_addresses, size_pointer)
+    Win32cr::LibCBridge.call C.GetAdaptersAddresses(family, flags, reserved, adapter_addresses, size_pointer), "iphlpapi.dll"
     {% end %}
   end
 
   def getPerAdapterInfo(if_index : UInt32, pPerAdapterInfo : Win32cr::NetworkManagement::IpHelper::IP_PER_ADAPTER_INFO_W2KSP1*, pOutBufLen : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.GetPerAdapterInfo(if_index, pPerAdapterInfo, pOutBufLen)
+    Win32cr::LibCBridge.call C.GetPerAdapterInfo(if_index, pPerAdapterInfo, pOutBufLen), "iphlpapi.dll"
     {% end %}
   end
 
   def getInterfaceActiveTimestampCapabilities(interface_luid : Win32cr::NetworkManagement::Ndis::NET_LUID_LH*, timestamp_capabilites : Win32cr::NetworkManagement::IpHelper::INTERFACE_TIMESTAMP_CAPABILITIES*) : UInt32
     {% if !flag?(:docs) %}
-    C.GetInterfaceActiveTimestampCapabilities(interface_luid, timestamp_capabilites)
+    Win32cr::LibCBridge.call C.GetInterfaceActiveTimestampCapabilities(interface_luid, timestamp_capabilites), "iphlpapi.dll"
     {% end %}
   end
 
   def getInterfaceSupportedTimestampCapabilities(interface_luid : Win32cr::NetworkManagement::Ndis::NET_LUID_LH*, timestamp_capabilites : Win32cr::NetworkManagement::IpHelper::INTERFACE_TIMESTAMP_CAPABILITIES*) : UInt32
     {% if !flag?(:docs) %}
-    C.GetInterfaceSupportedTimestampCapabilities(interface_luid, timestamp_capabilites)
+    Win32cr::LibCBridge.call C.GetInterfaceSupportedTimestampCapabilities(interface_luid, timestamp_capabilites), "iphlpapi.dll"
     {% end %}
   end
 
   def captureInterfaceHardwareCrossTimestamp(interface_luid : Win32cr::NetworkManagement::Ndis::NET_LUID_LH*, cross_timestamp : Win32cr::NetworkManagement::IpHelper::INTERFACE_HARDWARE_CROSSTIMESTAMP*) : UInt32
     {% if !flag?(:docs) %}
-    C.CaptureInterfaceHardwareCrossTimestamp(interface_luid, cross_timestamp)
+    Win32cr::LibCBridge.call C.CaptureInterfaceHardwareCrossTimestamp(interface_luid, cross_timestamp), "iphlpapi.dll"
     {% end %}
   end
 
   def registerInterfaceTimestampConfigChange(callback : Win32cr::NetworkManagement::IpHelper::PINTERFACE_TIMESTAMP_CONFIG_CHANGE_CALLBACK, caller_context : Void*, notification_handle : Win32cr::NetworkManagement::IpHelper::HIFTIMESTAMPCHANGE*) : UInt32
     {% if !flag?(:docs) %}
-    C.RegisterInterfaceTimestampConfigChange(callback, caller_context, notification_handle)
+    Win32cr::LibCBridge.call C.RegisterInterfaceTimestampConfigChange(callback, caller_context, notification_handle), "iphlpapi.dll"
     {% end %}
   end
 
   def unregisterInterfaceTimestampConfigChange(notification_handle : Win32cr::NetworkManagement::IpHelper::HIFTIMESTAMPCHANGE) : Void
     {% if !flag?(:docs) %}
-    C.UnregisterInterfaceTimestampConfigChange(notification_handle)
+    Win32cr::LibCBridge.call C.UnregisterInterfaceTimestampConfigChange(notification_handle), "iphlpapi.dll"
     {% end %}
   end
 
   def getInterfaceCurrentTimestampCapabilities(interface_luid : Win32cr::NetworkManagement::Ndis::NET_LUID_LH*, timestamp_capabilites : Win32cr::NetworkManagement::IpHelper::INTERFACE_TIMESTAMP_CAPABILITIES*) : UInt32
     {% if !flag?(:docs) %}
-    C.GetInterfaceCurrentTimestampCapabilities(interface_luid, timestamp_capabilites)
+    Win32cr::LibCBridge.call C.GetInterfaceCurrentTimestampCapabilities(interface_luid, timestamp_capabilites), "iphlpapi.dll"
     {% end %}
   end
 
   def getInterfaceHardwareTimestampCapabilities(interface_luid : Win32cr::NetworkManagement::Ndis::NET_LUID_LH*, timestamp_capabilites : Win32cr::NetworkManagement::IpHelper::INTERFACE_TIMESTAMP_CAPABILITIES*) : UInt32
     {% if !flag?(:docs) %}
-    C.GetInterfaceHardwareTimestampCapabilities(interface_luid, timestamp_capabilites)
+    Win32cr::LibCBridge.call C.GetInterfaceHardwareTimestampCapabilities(interface_luid, timestamp_capabilites), "iphlpapi.dll"
     {% end %}
   end
 
   def notifyIfTimestampConfigChange(caller_context : Void*, callback : Win32cr::NetworkManagement::IpHelper::PINTERFACE_TIMESTAMP_CONFIG_CHANGE_CALLBACK, notification_handle : Win32cr::NetworkManagement::IpHelper::HIFTIMESTAMPCHANGE*) : UInt32
     {% if !flag?(:docs) %}
-    C.NotifyIfTimestampConfigChange(caller_context, callback, notification_handle)
+    Win32cr::LibCBridge.call C.NotifyIfTimestampConfigChange(caller_context, callback, notification_handle), "iphlpapi.dll"
     {% end %}
   end
 
   def cancelIfTimestampConfigChange(notification_handle : Win32cr::NetworkManagement::IpHelper::HIFTIMESTAMPCHANGE) : Void
     {% if !flag?(:docs) %}
-    C.CancelIfTimestampConfigChange(notification_handle)
+    Win32cr::LibCBridge.call C.CancelIfTimestampConfigChange(notification_handle), "iphlpapi.dll"
     {% end %}
   end
 
   def ipReleaseAddress(adapter_info : Win32cr::NetworkManagement::IpHelper::IP_ADAPTER_INDEX_MAP*) : UInt32
     {% if !flag?(:docs) %}
-    C.IpReleaseAddress(adapter_info)
+    Win32cr::LibCBridge.call C.IpReleaseAddress(adapter_info), "iphlpapi.dll"
     {% end %}
   end
 
   def ipRenewAddress(adapter_info : Win32cr::NetworkManagement::IpHelper::IP_ADAPTER_INDEX_MAP*) : UInt32
     {% if !flag?(:docs) %}
-    C.IpRenewAddress(adapter_info)
+    Win32cr::LibCBridge.call C.IpRenewAddress(adapter_info), "iphlpapi.dll"
     {% end %}
   end
 
   def sendARP(dest_ip : UInt32, src_ip : UInt32, pMacAddr : Void*, phy_addr_len : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.SendARP(dest_ip, src_ip, pMacAddr, phy_addr_len)
+    Win32cr::LibCBridge.call C.SendARP(dest_ip, src_ip, pMacAddr, phy_addr_len), "iphlpapi.dll"
     {% end %}
   end
 
   def getRTTAndHopCount(dest_ip_address : UInt32, hop_count : UInt32*, max_hops : UInt32, rtt : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetRTTAndHopCount(dest_ip_address, hop_count, max_hops, rtt)
+    Win32cr::LibCBridge.call C.GetRTTAndHopCount(dest_ip_address, hop_count, max_hops, rtt), "iphlpapi.dll"
     {% end %}
   end
 
   def getFriendlyIfIndex(if_index : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.GetFriendlyIfIndex(if_index)
+    Win32cr::LibCBridge.call C.GetFriendlyIfIndex(if_index), "iphlpapi.dll"
     {% end %}
   end
 
   def enableRouter(pHandle : Win32cr::Foundation::HANDLE*, pOverlapped : Win32cr::System::IO::OVERLAPPED*) : UInt32
     {% if !flag?(:docs) %}
-    C.EnableRouter(pHandle, pOverlapped)
+    Win32cr::LibCBridge.call C.EnableRouter(pHandle, pOverlapped), "iphlpapi.dll"
     {% end %}
   end
 
   def unenableRouter(pOverlapped : Win32cr::System::IO::OVERLAPPED*, lpdwEnableCount : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.UnenableRouter(pOverlapped, lpdwEnableCount)
+    Win32cr::LibCBridge.call C.UnenableRouter(pOverlapped, lpdwEnableCount), "iphlpapi.dll"
     {% end %}
   end
 
   def disableMediaSense(pHandle : Win32cr::Foundation::HANDLE*, pOverLapped : Win32cr::System::IO::OVERLAPPED*) : UInt32
     {% if !flag?(:docs) %}
-    C.DisableMediaSense(pHandle, pOverLapped)
+    Win32cr::LibCBridge.call C.DisableMediaSense(pHandle, pOverLapped), "iphlpapi.dll"
     {% end %}
   end
 
   def restoreMediaSense(pOverlapped : Win32cr::System::IO::OVERLAPPED*, lpdwEnableCount : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.RestoreMediaSense(pOverlapped, lpdwEnableCount)
+    Win32cr::LibCBridge.call C.RestoreMediaSense(pOverlapped, lpdwEnableCount), "iphlpapi.dll"
     {% end %}
   end
 
   def getIpErrorString(error_code : UInt32, buffer : Win32cr::Foundation::PWSTR, size : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.GetIpErrorString(error_code, buffer, size)
+    Win32cr::LibCBridge.call C.GetIpErrorString(error_code, buffer, size), "iphlpapi.dll"
     {% end %}
   end
 
   def resolveNeighbor(network_address : Win32cr::Networking::WinSock::SOCKADDR*, physical_address : Void*, physical_address_length : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.ResolveNeighbor(network_address, physical_address, physical_address_length)
+    Win32cr::LibCBridge.call C.ResolveNeighbor(network_address, physical_address, physical_address_length), "iphlpapi.dll"
     {% end %}
   end
 
   def createPersistentTcpPortReservation(start_port : UInt16, number_of_ports : UInt16, token : UInt64*) : UInt32
     {% if !flag?(:docs) %}
-    C.CreatePersistentTcpPortReservation(start_port, number_of_ports, token)
+    Win32cr::LibCBridge.call C.CreatePersistentTcpPortReservation(start_port, number_of_ports, token), "iphlpapi.dll"
     {% end %}
   end
 
   def createPersistentUdpPortReservation(start_port : UInt16, number_of_ports : UInt16, token : UInt64*) : UInt32
     {% if !flag?(:docs) %}
-    C.CreatePersistentUdpPortReservation(start_port, number_of_ports, token)
+    Win32cr::LibCBridge.call C.CreatePersistentUdpPortReservation(start_port, number_of_ports, token), "iphlpapi.dll"
     {% end %}
   end
 
   def deletePersistentTcpPortReservation(start_port : UInt16, number_of_ports : UInt16) : UInt32
     {% if !flag?(:docs) %}
-    C.DeletePersistentTcpPortReservation(start_port, number_of_ports)
+    Win32cr::LibCBridge.call C.DeletePersistentTcpPortReservation(start_port, number_of_ports), "iphlpapi.dll"
     {% end %}
   end
 
   def deletePersistentUdpPortReservation(start_port : UInt16, number_of_ports : UInt16) : UInt32
     {% if !flag?(:docs) %}
-    C.DeletePersistentUdpPortReservation(start_port, number_of_ports)
+    Win32cr::LibCBridge.call C.DeletePersistentUdpPortReservation(start_port, number_of_ports), "iphlpapi.dll"
     {% end %}
   end
 
   def lookupPersistentTcpPortReservation(start_port : UInt16, number_of_ports : UInt16, token : UInt64*) : UInt32
     {% if !flag?(:docs) %}
-    C.LookupPersistentTcpPortReservation(start_port, number_of_ports, token)
+    Win32cr::LibCBridge.call C.LookupPersistentTcpPortReservation(start_port, number_of_ports, token), "iphlpapi.dll"
     {% end %}
   end
 
   def lookupPersistentUdpPortReservation(start_port : UInt16, number_of_ports : UInt16, token : UInt64*) : UInt32
     {% if !flag?(:docs) %}
-    C.LookupPersistentUdpPortReservation(start_port, number_of_ports, token)
+    Win32cr::LibCBridge.call C.LookupPersistentUdpPortReservation(start_port, number_of_ports, token), "iphlpapi.dll"
     {% end %}
   end
 
   def parseNetworkString(network_string : Win32cr::Foundation::PWSTR, types : UInt32, address_info : Win32cr::NetworkManagement::IpHelper::NET_ADDRESS_INFO*, port_number : UInt16*, prefix_length : UInt8*) : UInt32
     {% if !flag?(:docs) %}
-    C.ParseNetworkString(network_string, types, address_info, port_number, prefix_length)
+    Win32cr::LibCBridge.call C.ParseNetworkString(network_string, types, address_info, port_number, prefix_length), "iphlpapi.dll"
     {% end %}
   end
 
   def getIfEntry2(row : Win32cr::NetworkManagement::IpHelper::MIB_IF_ROW2*) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.GetIfEntry2(row)
+    Win32cr::LibCBridge.call C.GetIfEntry2(row), "iphlpapi.dll"
     {% end %}
   end
 
   def getIfEntry2Ex(level : Win32cr::NetworkManagement::IpHelper::MIB_IF_ENTRY_LEVEL, row : Win32cr::NetworkManagement::IpHelper::MIB_IF_ROW2*) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.GetIfEntry2Ex(level, row)
+    Win32cr::LibCBridge.call C.GetIfEntry2Ex(level, row), "iphlpapi.dll"
     {% end %}
   end
 
   def getIfTable2(table : Win32cr::NetworkManagement::IpHelper::MIB_IF_TABLE2**) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.GetIfTable2(table)
+    Win32cr::LibCBridge.call C.GetIfTable2(table), "iphlpapi.dll"
     {% end %}
   end
 
   def getIfTable2Ex(level : Win32cr::NetworkManagement::IpHelper::MIB_IF_TABLE_LEVEL, table : Win32cr::NetworkManagement::IpHelper::MIB_IF_TABLE2**) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.GetIfTable2Ex(level, table)
+    Win32cr::LibCBridge.call C.GetIfTable2Ex(level, table), "iphlpapi.dll"
     {% end %}
   end
 
   def getIfStackTable(table : Win32cr::NetworkManagement::IpHelper::MIB_IFSTACK_TABLE**) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.GetIfStackTable(table)
+    Win32cr::LibCBridge.call C.GetIfStackTable(table), "iphlpapi.dll"
     {% end %}
   end
 
   def getInvertedIfStackTable(table : Win32cr::NetworkManagement::IpHelper::MIB_INVERTEDIFSTACK_TABLE**) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.GetInvertedIfStackTable(table)
+    Win32cr::LibCBridge.call C.GetInvertedIfStackTable(table), "iphlpapi.dll"
     {% end %}
   end
 
   def getIpInterfaceEntry(row : Win32cr::NetworkManagement::IpHelper::MIB_IPINTERFACE_ROW*) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.GetIpInterfaceEntry(row)
+    Win32cr::LibCBridge.call C.GetIpInterfaceEntry(row), "iphlpapi.dll"
     {% end %}
   end
 
   def getIpInterfaceTable(family : Win32cr::Networking::WinSock::ADDRESS_FAMILY, table : Win32cr::NetworkManagement::IpHelper::MIB_IPINTERFACE_TABLE**) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.GetIpInterfaceTable(family, table)
+    Win32cr::LibCBridge.call C.GetIpInterfaceTable(family, table), "iphlpapi.dll"
     {% end %}
   end
 
   def initializeIpInterfaceEntry(row : Win32cr::NetworkManagement::IpHelper::MIB_IPINTERFACE_ROW*) : Void
     {% if !flag?(:docs) %}
-    C.InitializeIpInterfaceEntry(row)
+    Win32cr::LibCBridge.call C.InitializeIpInterfaceEntry(row), "iphlpapi.dll"
     {% end %}
   end
 
   def notifyIpInterfaceChange(family : Win32cr::Networking::WinSock::ADDRESS_FAMILY, callback : Win32cr::NetworkManagement::IpHelper::PIPINTERFACE_CHANGE_CALLBACK, caller_context : Void*, initial_notification : Win32cr::Foundation::BOOLEAN, notification_handle : Win32cr::Foundation::HANDLE*) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.NotifyIpInterfaceChange(family, callback, caller_context, initial_notification, notification_handle)
+    Win32cr::LibCBridge.call C.NotifyIpInterfaceChange(family, callback, caller_context, initial_notification, notification_handle), "iphlpapi.dll"
     {% end %}
   end
 
   def setIpInterfaceEntry(row : Win32cr::NetworkManagement::IpHelper::MIB_IPINTERFACE_ROW*) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.SetIpInterfaceEntry(row)
+    Win32cr::LibCBridge.call C.SetIpInterfaceEntry(row), "iphlpapi.dll"
     {% end %}
   end
 
   def getIpNetworkConnectionBandwidthEstimates(interface_index : UInt32, address_family : Win32cr::Networking::WinSock::ADDRESS_FAMILY, bandwidth_estimates : Win32cr::NetworkManagement::IpHelper::MIB_IP_NETWORK_CONNECTION_BANDWIDTH_ESTIMATES*) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.GetIpNetworkConnectionBandwidthEstimates(interface_index, address_family, bandwidth_estimates)
+    Win32cr::LibCBridge.call C.GetIpNetworkConnectionBandwidthEstimates(interface_index, address_family, bandwidth_estimates), "iphlpapi.dll"
     {% end %}
   end
 
   def createUnicastIpAddressEntry(row : Win32cr::NetworkManagement::IpHelper::MIB_UNICASTIPADDRESS_ROW*) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.CreateUnicastIpAddressEntry(row)
+    Win32cr::LibCBridge.call C.CreateUnicastIpAddressEntry(row), "iphlpapi.dll"
     {% end %}
   end
 
   def deleteUnicastIpAddressEntry(row : Win32cr::NetworkManagement::IpHelper::MIB_UNICASTIPADDRESS_ROW*) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.DeleteUnicastIpAddressEntry(row)
+    Win32cr::LibCBridge.call C.DeleteUnicastIpAddressEntry(row), "iphlpapi.dll"
     {% end %}
   end
 
   def getUnicastIpAddressEntry(row : Win32cr::NetworkManagement::IpHelper::MIB_UNICASTIPADDRESS_ROW*) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.GetUnicastIpAddressEntry(row)
+    Win32cr::LibCBridge.call C.GetUnicastIpAddressEntry(row), "iphlpapi.dll"
     {% end %}
   end
 
   def getUnicastIpAddressTable(family : Win32cr::Networking::WinSock::ADDRESS_FAMILY, table : Win32cr::NetworkManagement::IpHelper::MIB_UNICASTIPADDRESS_TABLE**) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.GetUnicastIpAddressTable(family, table)
+    Win32cr::LibCBridge.call C.GetUnicastIpAddressTable(family, table), "iphlpapi.dll"
     {% end %}
   end
 
   def initializeUnicastIpAddressEntry(row : Win32cr::NetworkManagement::IpHelper::MIB_UNICASTIPADDRESS_ROW*) : Void
     {% if !flag?(:docs) %}
-    C.InitializeUnicastIpAddressEntry(row)
+    Win32cr::LibCBridge.call C.InitializeUnicastIpAddressEntry(row), "iphlpapi.dll"
     {% end %}
   end
 
   def notifyUnicastIpAddressChange(family : Win32cr::Networking::WinSock::ADDRESS_FAMILY, callback : Win32cr::NetworkManagement::IpHelper::PUNICAST_IPADDRESS_CHANGE_CALLBACK, caller_context : Void*, initial_notification : Win32cr::Foundation::BOOLEAN, notification_handle : Win32cr::Foundation::HANDLE*) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.NotifyUnicastIpAddressChange(family, callback, caller_context, initial_notification, notification_handle)
+    Win32cr::LibCBridge.call C.NotifyUnicastIpAddressChange(family, callback, caller_context, initial_notification, notification_handle), "iphlpapi.dll"
     {% end %}
   end
 
   def notifyStableUnicastIpAddressTable(family : Win32cr::Networking::WinSock::ADDRESS_FAMILY, table : Win32cr::NetworkManagement::IpHelper::MIB_UNICASTIPADDRESS_TABLE**, caller_callback : Win32cr::NetworkManagement::IpHelper::PSTABLE_UNICAST_IPADDRESS_TABLE_CALLBACK, caller_context : Void*, notification_handle : Win32cr::Foundation::HANDLE*) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.NotifyStableUnicastIpAddressTable(family, table, caller_callback, caller_context, notification_handle)
+    Win32cr::LibCBridge.call C.NotifyStableUnicastIpAddressTable(family, table, caller_callback, caller_context, notification_handle), "iphlpapi.dll"
     {% end %}
   end
 
   def setUnicastIpAddressEntry(row : Win32cr::NetworkManagement::IpHelper::MIB_UNICASTIPADDRESS_ROW*) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.SetUnicastIpAddressEntry(row)
+    Win32cr::LibCBridge.call C.SetUnicastIpAddressEntry(row), "iphlpapi.dll"
     {% end %}
   end
 
   def createAnycastIpAddressEntry(row : Win32cr::NetworkManagement::IpHelper::MIB_ANYCASTIPADDRESS_ROW*) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.CreateAnycastIpAddressEntry(row)
+    Win32cr::LibCBridge.call C.CreateAnycastIpAddressEntry(row), "iphlpapi.dll"
     {% end %}
   end
 
   def deleteAnycastIpAddressEntry(row : Win32cr::NetworkManagement::IpHelper::MIB_ANYCASTIPADDRESS_ROW*) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.DeleteAnycastIpAddressEntry(row)
+    Win32cr::LibCBridge.call C.DeleteAnycastIpAddressEntry(row), "iphlpapi.dll"
     {% end %}
   end
 
   def getAnycastIpAddressEntry(row : Win32cr::NetworkManagement::IpHelper::MIB_ANYCASTIPADDRESS_ROW*) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.GetAnycastIpAddressEntry(row)
+    Win32cr::LibCBridge.call C.GetAnycastIpAddressEntry(row), "iphlpapi.dll"
     {% end %}
   end
 
   def getAnycastIpAddressTable(family : Win32cr::Networking::WinSock::ADDRESS_FAMILY, table : Win32cr::NetworkManagement::IpHelper::MIB_ANYCASTIPADDRESS_TABLE**) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.GetAnycastIpAddressTable(family, table)
+    Win32cr::LibCBridge.call C.GetAnycastIpAddressTable(family, table), "iphlpapi.dll"
     {% end %}
   end
 
   def getMulticastIpAddressEntry(row : Win32cr::NetworkManagement::IpHelper::MIB_MULTICASTIPADDRESS_ROW*) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.GetMulticastIpAddressEntry(row)
+    Win32cr::LibCBridge.call C.GetMulticastIpAddressEntry(row), "iphlpapi.dll"
     {% end %}
   end
 
   def getMulticastIpAddressTable(family : Win32cr::Networking::WinSock::ADDRESS_FAMILY, table : Win32cr::NetworkManagement::IpHelper::MIB_MULTICASTIPADDRESS_TABLE**) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.GetMulticastIpAddressTable(family, table)
+    Win32cr::LibCBridge.call C.GetMulticastIpAddressTable(family, table), "iphlpapi.dll"
     {% end %}
   end
 
   def createIpForwardEntry2(row : Win32cr::NetworkManagement::IpHelper::MIB_IPFORWARD_ROW2*) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.CreateIpForwardEntry2(row)
+    Win32cr::LibCBridge.call C.CreateIpForwardEntry2(row), "iphlpapi.dll"
     {% end %}
   end
 
   def deleteIpForwardEntry2(row : Win32cr::NetworkManagement::IpHelper::MIB_IPFORWARD_ROW2*) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.DeleteIpForwardEntry2(row)
+    Win32cr::LibCBridge.call C.DeleteIpForwardEntry2(row), "iphlpapi.dll"
     {% end %}
   end
 
   def getBestRoute2(interface_luid : Win32cr::NetworkManagement::Ndis::NET_LUID_LH*, interface_index : UInt32, source_address : Win32cr::Networking::WinSock::SOCKADDR_INET*, destination_address : Win32cr::Networking::WinSock::SOCKADDR_INET*, address_sort_options : UInt32, best_route : Win32cr::NetworkManagement::IpHelper::MIB_IPFORWARD_ROW2*, best_source_address : Win32cr::Networking::WinSock::SOCKADDR_INET*) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.GetBestRoute2(interface_luid, interface_index, source_address, destination_address, address_sort_options, best_route, best_source_address)
+    Win32cr::LibCBridge.call C.GetBestRoute2(interface_luid, interface_index, source_address, destination_address, address_sort_options, best_route, best_source_address), "iphlpapi.dll"
     {% end %}
   end
 
   def getIpForwardEntry2(row : Win32cr::NetworkManagement::IpHelper::MIB_IPFORWARD_ROW2*) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.GetIpForwardEntry2(row)
+    Win32cr::LibCBridge.call C.GetIpForwardEntry2(row), "iphlpapi.dll"
     {% end %}
   end
 
   def getIpForwardTable2(family : Win32cr::Networking::WinSock::ADDRESS_FAMILY, table : Win32cr::NetworkManagement::IpHelper::MIB_IPFORWARD_TABLE2**) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.GetIpForwardTable2(family, table)
+    Win32cr::LibCBridge.call C.GetIpForwardTable2(family, table), "iphlpapi.dll"
     {% end %}
   end
 
   def initializeIpForwardEntry(row : Win32cr::NetworkManagement::IpHelper::MIB_IPFORWARD_ROW2*) : Void
     {% if !flag?(:docs) %}
-    C.InitializeIpForwardEntry(row)
+    Win32cr::LibCBridge.call C.InitializeIpForwardEntry(row), "iphlpapi.dll"
     {% end %}
   end
 
   def notifyRouteChange2(address_family : Win32cr::Networking::WinSock::ADDRESS_FAMILY, callback : Win32cr::NetworkManagement::IpHelper::PIPFORWARD_CHANGE_CALLBACK, caller_context : Void*, initial_notification : Win32cr::Foundation::BOOLEAN, notification_handle : Win32cr::Foundation::HANDLE*) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.NotifyRouteChange2(address_family, callback, caller_context, initial_notification, notification_handle)
+    Win32cr::LibCBridge.call C.NotifyRouteChange2(address_family, callback, caller_context, initial_notification, notification_handle), "iphlpapi.dll"
     {% end %}
   end
 
   def setIpForwardEntry2(route : Win32cr::NetworkManagement::IpHelper::MIB_IPFORWARD_ROW2*) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.SetIpForwardEntry2(route)
+    Win32cr::LibCBridge.call C.SetIpForwardEntry2(route), "iphlpapi.dll"
     {% end %}
   end
 
   def flushIpPathTable(family : Win32cr::Networking::WinSock::ADDRESS_FAMILY) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.FlushIpPathTable(family)
+    Win32cr::LibCBridge.call C.FlushIpPathTable(family), "iphlpapi.dll"
     {% end %}
   end
 
   def getIpPathEntry(row : Win32cr::NetworkManagement::IpHelper::MIB_IPPATH_ROW*) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.GetIpPathEntry(row)
+    Win32cr::LibCBridge.call C.GetIpPathEntry(row), "iphlpapi.dll"
     {% end %}
   end
 
   def getIpPathTable(family : Win32cr::Networking::WinSock::ADDRESS_FAMILY, table : Win32cr::NetworkManagement::IpHelper::MIB_IPPATH_TABLE**) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.GetIpPathTable(family, table)
+    Win32cr::LibCBridge.call C.GetIpPathTable(family, table), "iphlpapi.dll"
     {% end %}
   end
 
   def createIpNetEntry2(row : Win32cr::NetworkManagement::IpHelper::MIB_IPNET_ROW2*) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.CreateIpNetEntry2(row)
+    Win32cr::LibCBridge.call C.CreateIpNetEntry2(row), "iphlpapi.dll"
     {% end %}
   end
 
   def deleteIpNetEntry2(row : Win32cr::NetworkManagement::IpHelper::MIB_IPNET_ROW2*) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.DeleteIpNetEntry2(row)
+    Win32cr::LibCBridge.call C.DeleteIpNetEntry2(row), "iphlpapi.dll"
     {% end %}
   end
 
   def flushIpNetTable2(family : Win32cr::Networking::WinSock::ADDRESS_FAMILY, interface_index : UInt32) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.FlushIpNetTable2(family, interface_index)
+    Win32cr::LibCBridge.call C.FlushIpNetTable2(family, interface_index), "iphlpapi.dll"
     {% end %}
   end
 
   def getIpNetEntry2(row : Win32cr::NetworkManagement::IpHelper::MIB_IPNET_ROW2*) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.GetIpNetEntry2(row)
+    Win32cr::LibCBridge.call C.GetIpNetEntry2(row), "iphlpapi.dll"
     {% end %}
   end
 
   def getIpNetTable2(family : Win32cr::Networking::WinSock::ADDRESS_FAMILY, table : Win32cr::NetworkManagement::IpHelper::MIB_IPNET_TABLE2**) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.GetIpNetTable2(family, table)
+    Win32cr::LibCBridge.call C.GetIpNetTable2(family, table), "iphlpapi.dll"
     {% end %}
   end
 
   def resolveIpNetEntry2(row : Win32cr::NetworkManagement::IpHelper::MIB_IPNET_ROW2*, source_address : Win32cr::Networking::WinSock::SOCKADDR_INET*) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.ResolveIpNetEntry2(row, source_address)
+    Win32cr::LibCBridge.call C.ResolveIpNetEntry2(row, source_address), "iphlpapi.dll"
     {% end %}
   end
 
   def setIpNetEntry2(row : Win32cr::NetworkManagement::IpHelper::MIB_IPNET_ROW2*) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.SetIpNetEntry2(row)
+    Win32cr::LibCBridge.call C.SetIpNetEntry2(row), "iphlpapi.dll"
     {% end %}
   end
 
   def notifyTeredoPortChange(callback : Win32cr::NetworkManagement::IpHelper::PTEREDO_PORT_CHANGE_CALLBACK, caller_context : Void*, initial_notification : Win32cr::Foundation::BOOLEAN, notification_handle : Win32cr::Foundation::HANDLE*) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.NotifyTeredoPortChange(callback, caller_context, initial_notification, notification_handle)
+    Win32cr::LibCBridge.call C.NotifyTeredoPortChange(callback, caller_context, initial_notification, notification_handle), "iphlpapi.dll"
     {% end %}
   end
 
   def getTeredoPort(port : UInt16*) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.GetTeredoPort(port)
+    Win32cr::LibCBridge.call C.GetTeredoPort(port), "iphlpapi.dll"
     {% end %}
   end
 
   def cancelMibChangeNotify2(notification_handle : Win32cr::Foundation::HANDLE) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.CancelMibChangeNotify2(notification_handle)
+    Win32cr::LibCBridge.call C.CancelMibChangeNotify2(notification_handle), "iphlpapi.dll"
     {% end %}
   end
 
   def freeMibTable(memory : Void*) : Void
     {% if !flag?(:docs) %}
-    C.FreeMibTable(memory)
+    Win32cr::LibCBridge.call C.FreeMibTable(memory), "iphlpapi.dll"
     {% end %}
   end
 
   def createSortedAddressPairs(source_address_list : Win32cr::Networking::WinSock::SOCKADDR_IN6*, source_address_count : UInt32, destination_address_list : Win32cr::Networking::WinSock::SOCKADDR_IN6*, destination_address_count : UInt32, address_sort_options : UInt32, sorted_address_pair_list : Win32cr::Networking::WinSock::SOCKADDR_IN6_PAIR**, sorted_address_pair_count : UInt32*) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.CreateSortedAddressPairs(source_address_list, source_address_count, destination_address_list, destination_address_count, address_sort_options, sorted_address_pair_list, sorted_address_pair_count)
+    Win32cr::LibCBridge.call C.CreateSortedAddressPairs(source_address_list, source_address_count, destination_address_list, destination_address_count, address_sort_options, sorted_address_pair_list, sorted_address_pair_count), "iphlpapi.dll"
     {% end %}
   end
 
   def getBestInterfaceEx(destination_address : Win32cr::Networking::WinSock::SOCKADDR*, best_if_index : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.GetBestInterfaceEx(destination_address, best_if_index)
+    Win32cr::LibCBridge.call C.GetBestInterfaceEx(destination_address, best_if_index), "iphlpapi.dll"
     {% end %}
   end
 
   def convertCompartmentGuidToId(compartment_guid : LibC::GUID*, compartment_id : UInt32*) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.ConvertCompartmentGuidToId(compartment_guid, compartment_id)
+    Win32cr::LibCBridge.call C.ConvertCompartmentGuidToId(compartment_guid, compartment_id), "iphlpapi.dll"
     {% end %}
   end
 
   def convertCompartmentIdToGuid(compartment_id : Win32cr::NetworkManagement::Ndis::NET_IF_COMPARTMENT_ID, compartment_guid : LibC::GUID*) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.ConvertCompartmentIdToGuid(compartment_id, compartment_guid)
+    Win32cr::LibCBridge.call C.ConvertCompartmentIdToGuid(compartment_id, compartment_guid), "iphlpapi.dll"
     {% end %}
   end
 
   def convertInterfaceNameToLuidA(interface_name : Win32cr::Foundation::PSTR, interface_luid : Win32cr::NetworkManagement::Ndis::NET_LUID_LH*) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.ConvertInterfaceNameToLuidA(interface_name, interface_luid)
+    Win32cr::LibCBridge.call C.ConvertInterfaceNameToLuidA(interface_name, interface_luid), "iphlpapi.dll"
     {% end %}
   end
 
@@ -4211,7 +4211,7 @@ module Win32cr::NetworkManagement::IpHelper
 
   def convertInterfaceLuidToNameA(interface_luid : Win32cr::NetworkManagement::Ndis::NET_LUID_LH*, interface_name : Win32cr::Foundation::PSTR, length : LibC::UIntPtrT) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.ConvertInterfaceLuidToNameA(interface_luid, interface_name, length)
+    Win32cr::LibCBridge.call C.ConvertInterfaceLuidToNameA(interface_luid, interface_name, length), "iphlpapi.dll"
     {% end %}
   end
 
@@ -4238,25 +4238,25 @@ module Win32cr::NetworkManagement::IpHelper
 
   def convertInterfaceLuidToAlias(interface_luid : Win32cr::NetworkManagement::Ndis::NET_LUID_LH*, interface_alias : Win32cr::Foundation::PWSTR, length : LibC::UIntPtrT) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.ConvertInterfaceLuidToAlias(interface_luid, interface_alias, length)
+    Win32cr::LibCBridge.call C.ConvertInterfaceLuidToAlias(interface_luid, interface_alias, length), "iphlpapi.dll"
     {% end %}
   end
 
   def convertInterfaceAliasToLuid(interface_alias : Win32cr::Foundation::PWSTR, interface_luid : Win32cr::NetworkManagement::Ndis::NET_LUID_LH*) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.ConvertInterfaceAliasToLuid(interface_alias, interface_luid)
+    Win32cr::LibCBridge.call C.ConvertInterfaceAliasToLuid(interface_alias, interface_luid), "iphlpapi.dll"
     {% end %}
   end
 
   def convertInterfaceLuidToGuid(interface_luid : Win32cr::NetworkManagement::Ndis::NET_LUID_LH*, interface_guid : LibC::GUID*) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.ConvertInterfaceLuidToGuid(interface_luid, interface_guid)
+    Win32cr::LibCBridge.call C.ConvertInterfaceLuidToGuid(interface_luid, interface_guid), "iphlpapi.dll"
     {% end %}
   end
 
   def convertInterfaceGuidToLuid(interface_guid : LibC::GUID*, interface_luid : Win32cr::NetworkManagement::Ndis::NET_LUID_LH*) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.ConvertInterfaceGuidToLuid(interface_guid, interface_luid)
+    Win32cr::LibCBridge.call C.ConvertInterfaceGuidToLuid(interface_guid, interface_luid), "iphlpapi.dll"
     {% end %}
   end
 
@@ -4276,265 +4276,265 @@ module Win32cr::NetworkManagement::IpHelper
 
   def getCurrentThreadCompartmentId : Win32cr::NetworkManagement::Ndis::NET_IF_COMPARTMENT_ID
     {% if !flag?(:docs) %}
-    C.GetCurrentThreadCompartmentId
+    Win32cr::LibCBridge.call C.GetCurrentThreadCompartmentId, "iphlpapi.dll"
     {% end %}
   end
 
   def setCurrentThreadCompartmentId(compartment_id : Win32cr::NetworkManagement::Ndis::NET_IF_COMPARTMENT_ID) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.SetCurrentThreadCompartmentId(compartment_id)
+    Win32cr::LibCBridge.call C.SetCurrentThreadCompartmentId(compartment_id), "iphlpapi.dll"
     {% end %}
   end
 
   def getCurrentThreadCompartmentScope(compartment_scope : UInt32*, compartment_id : UInt32*) : Void
     {% if !flag?(:docs) %}
-    C.GetCurrentThreadCompartmentScope(compartment_scope, compartment_id)
+    Win32cr::LibCBridge.call C.GetCurrentThreadCompartmentScope(compartment_scope, compartment_id), "iphlpapi.dll"
     {% end %}
   end
 
   def setCurrentThreadCompartmentScope(compartment_scope : UInt32) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.SetCurrentThreadCompartmentScope(compartment_scope)
+    Win32cr::LibCBridge.call C.SetCurrentThreadCompartmentScope(compartment_scope), "iphlpapi.dll"
     {% end %}
   end
 
   def getJobCompartmentId(job_handle : Win32cr::Foundation::HANDLE) : Win32cr::NetworkManagement::Ndis::NET_IF_COMPARTMENT_ID
     {% if !flag?(:docs) %}
-    C.GetJobCompartmentId(job_handle)
+    Win32cr::LibCBridge.call C.GetJobCompartmentId(job_handle), "iphlpapi.dll"
     {% end %}
   end
 
   def setJobCompartmentId(job_handle : Win32cr::Foundation::HANDLE, compartment_id : Win32cr::NetworkManagement::Ndis::NET_IF_COMPARTMENT_ID) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.SetJobCompartmentId(job_handle, compartment_id)
+    Win32cr::LibCBridge.call C.SetJobCompartmentId(job_handle, compartment_id), "iphlpapi.dll"
     {% end %}
   end
 
   def getSessionCompartmentId(session_id : UInt32) : Win32cr::NetworkManagement::Ndis::NET_IF_COMPARTMENT_ID
     {% if !flag?(:docs) %}
-    C.GetSessionCompartmentId(session_id)
+    Win32cr::LibCBridge.call C.GetSessionCompartmentId(session_id), "iphlpapi.dll"
     {% end %}
   end
 
   def setSessionCompartmentId(session_id : UInt32, compartment_id : Win32cr::NetworkManagement::Ndis::NET_IF_COMPARTMENT_ID) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.SetSessionCompartmentId(session_id, compartment_id)
+    Win32cr::LibCBridge.call C.SetSessionCompartmentId(session_id, compartment_id), "iphlpapi.dll"
     {% end %}
   end
 
   def getDefaultCompartmentId : Win32cr::NetworkManagement::Ndis::NET_IF_COMPARTMENT_ID
     {% if !flag?(:docs) %}
-    C.GetDefaultCompartmentId
+    Win32cr::LibCBridge.call C.GetDefaultCompartmentId, "iphlpapi.dll"
     {% end %}
   end
 
   def getNetworkInformation(network_guid : LibC::GUID*, compartment_id : UInt32*, site_id : UInt32*, network_name : Win32cr::Foundation::PWSTR, length : UInt32) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.GetNetworkInformation(network_guid, compartment_id, site_id, network_name, length)
+    Win32cr::LibCBridge.call C.GetNetworkInformation(network_guid, compartment_id, site_id, network_name, length), "iphlpapi.dll"
     {% end %}
   end
 
   def setNetworkInformation(network_guid : LibC::GUID*, compartment_id : Win32cr::NetworkManagement::Ndis::NET_IF_COMPARTMENT_ID, network_name : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.SetNetworkInformation(network_guid, compartment_id, network_name)
+    Win32cr::LibCBridge.call C.SetNetworkInformation(network_guid, compartment_id, network_name), "iphlpapi.dll"
     {% end %}
   end
 
   def convertLengthToIpv4Mask(mask_length : UInt32, mask : UInt32*) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.ConvertLengthToIpv4Mask(mask_length, mask)
+    Win32cr::LibCBridge.call C.ConvertLengthToIpv4Mask(mask_length, mask), "iphlpapi.dll"
     {% end %}
   end
 
   def convertIpv4MaskToLength(mask : UInt32, mask_length : UInt8*) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.ConvertIpv4MaskToLength(mask, mask_length)
+    Win32cr::LibCBridge.call C.ConvertIpv4MaskToLength(mask, mask_length), "iphlpapi.dll"
     {% end %}
   end
 
   def getDnsSettings(settings : Win32cr::NetworkManagement::IpHelper::DNS_SETTINGS*) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.GetDnsSettings(settings)
+    Win32cr::LibCBridge.call C.GetDnsSettings(settings), "iphlpapi.dll"
     {% end %}
   end
 
   def freeDnsSettings(settings : Win32cr::NetworkManagement::IpHelper::DNS_SETTINGS*) : Void
     {% if !flag?(:docs) %}
-    C.FreeDnsSettings(settings)
+    Win32cr::LibCBridge.call C.FreeDnsSettings(settings), "iphlpapi.dll"
     {% end %}
   end
 
   def setDnsSettings(settings : Win32cr::NetworkManagement::IpHelper::DNS_SETTINGS*) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.SetDnsSettings(settings)
+    Win32cr::LibCBridge.call C.SetDnsSettings(settings), "iphlpapi.dll"
     {% end %}
   end
 
   def getInterfaceDnsSettings(interface : LibC::GUID, settings : Win32cr::NetworkManagement::IpHelper::DNS_INTERFACE_SETTINGS*) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.GetInterfaceDnsSettings(interface, settings)
+    Win32cr::LibCBridge.call C.GetInterfaceDnsSettings(interface, settings), "iphlpapi.dll"
     {% end %}
   end
 
   def freeInterfaceDnsSettings(settings : Win32cr::NetworkManagement::IpHelper::DNS_INTERFACE_SETTINGS*) : Void
     {% if !flag?(:docs) %}
-    C.FreeInterfaceDnsSettings(settings)
+    Win32cr::LibCBridge.call C.FreeInterfaceDnsSettings(settings), "iphlpapi.dll"
     {% end %}
   end
 
   def setInterfaceDnsSettings(interface : LibC::GUID, settings : Win32cr::NetworkManagement::IpHelper::DNS_INTERFACE_SETTINGS*) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.SetInterfaceDnsSettings(interface, settings)
+    Win32cr::LibCBridge.call C.SetInterfaceDnsSettings(interface, settings), "iphlpapi.dll"
     {% end %}
   end
 
   def getNetworkConnectivityHint(connectivity_hint : Win32cr::Networking::WinSock::NL_NETWORK_CONNECTIVITY_HINT*) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.GetNetworkConnectivityHint(connectivity_hint)
+    Win32cr::LibCBridge.call C.GetNetworkConnectivityHint(connectivity_hint), "iphlpapi.dll"
     {% end %}
   end
 
   def getNetworkConnectivityHintForInterface(interface_index : UInt32, connectivity_hint : Win32cr::Networking::WinSock::NL_NETWORK_CONNECTIVITY_HINT*) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.GetNetworkConnectivityHintForInterface(interface_index, connectivity_hint)
+    Win32cr::LibCBridge.call C.GetNetworkConnectivityHintForInterface(interface_index, connectivity_hint), "iphlpapi.dll"
     {% end %}
   end
 
   def notifyNetworkConnectivityHintChange(callback : Win32cr::NetworkManagement::IpHelper::PNETWORK_CONNECTIVITY_HINT_CHANGE_CALLBACK, caller_context : Void*, initial_notification : Win32cr::Foundation::BOOLEAN, notification_handle : Win32cr::Foundation::HANDLE*) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.NotifyNetworkConnectivityHintChange(callback, caller_context, initial_notification, notification_handle)
+    Win32cr::LibCBridge.call C.NotifyNetworkConnectivityHintChange(callback, caller_context, initial_notification, notification_handle), "iphlpapi.dll"
     {% end %}
   end
 
   def createFlVirtualInterface(row : Win32cr::NetworkManagement::IpHelper::MIB_FL_VIRTUAL_INTERFACE_ROW*) : UInt32
     {% if !flag?(:docs) %}
-    C.CreateFlVirtualInterface(row)
+    Win32cr::LibCBridge.call C.CreateFlVirtualInterface(row), "iphlpapi.dll"
     {% end %}
   end
 
   def deleteFlVirtualInterface(row : Win32cr::NetworkManagement::IpHelper::MIB_FL_VIRTUAL_INTERFACE_ROW*) : UInt32
     {% if !flag?(:docs) %}
-    C.DeleteFlVirtualInterface(row)
+    Win32cr::LibCBridge.call C.DeleteFlVirtualInterface(row), "iphlpapi.dll"
     {% end %}
   end
 
   def initializeFlVirtualInterfaceEntry(row : Win32cr::NetworkManagement::IpHelper::MIB_FL_VIRTUAL_INTERFACE_ROW*) : Void
     {% if !flag?(:docs) %}
-    C.InitializeFlVirtualInterfaceEntry(row)
+    Win32cr::LibCBridge.call C.InitializeFlVirtualInterfaceEntry(row), "iphlpapi.dll"
     {% end %}
   end
 
   def setFlVirtualInterface(row : Win32cr::NetworkManagement::IpHelper::MIB_FL_VIRTUAL_INTERFACE_ROW*) : UInt32
     {% if !flag?(:docs) %}
-    C.SetFlVirtualInterface(row)
+    Win32cr::LibCBridge.call C.SetFlVirtualInterface(row), "iphlpapi.dll"
     {% end %}
   end
 
   def getFlVirtualInterface(row : Win32cr::NetworkManagement::IpHelper::MIB_FL_VIRTUAL_INTERFACE_ROW*) : UInt32
     {% if !flag?(:docs) %}
-    C.GetFlVirtualInterface(row)
+    Win32cr::LibCBridge.call C.GetFlVirtualInterface(row), "iphlpapi.dll"
     {% end %}
   end
 
   def getFlVirtualInterfaceTable(family : Win32cr::Networking::WinSock::ADDRESS_FAMILY, table : Win32cr::NetworkManagement::IpHelper::MIB_FL_VIRTUAL_INTERFACE_TABLE**) : UInt32
     {% if !flag?(:docs) %}
-    C.GetFlVirtualInterfaceTable(family, table)
+    Win32cr::LibCBridge.call C.GetFlVirtualInterfaceTable(family, table), "iphlpapi.dll"
     {% end %}
   end
 
   def pfCreateInterface(dwName : UInt32, inAction : Win32cr::NetworkManagement::IpHelper::PFFORWARD_ACTION, outAction : Win32cr::NetworkManagement::IpHelper::PFFORWARD_ACTION, bUseLog : Win32cr::Foundation::BOOL, bMustBeUnique : Win32cr::Foundation::BOOL, ppInterface : Void**) : UInt32
     {% if !flag?(:docs) %}
-    C.PfCreateInterface(dwName, inAction, outAction, bUseLog, bMustBeUnique, ppInterface)
+    Win32cr::LibCBridge.call C.PfCreateInterface(dwName, inAction, outAction, bUseLog, bMustBeUnique, ppInterface), "iphlpapi.dll"
     {% end %}
   end
 
   def pfDeleteInterface(pInterface : Void*) : UInt32
     {% if !flag?(:docs) %}
-    C.PfDeleteInterface(pInterface)
+    Win32cr::LibCBridge.call C.PfDeleteInterface(pInterface), "iphlpapi.dll"
     {% end %}
   end
 
   def pfAddFiltersToInterface(ih : Void*, cInFilters : UInt32, pfiltIn : Win32cr::NetworkManagement::IpHelper::PF_FILTER_DESCRIPTOR*, cOutFilters : UInt32, pfiltOut : Win32cr::NetworkManagement::IpHelper::PF_FILTER_DESCRIPTOR*, pfHandle : Void**) : UInt32
     {% if !flag?(:docs) %}
-    C.PfAddFiltersToInterface(ih, cInFilters, pfiltIn, cOutFilters, pfiltOut, pfHandle)
+    Win32cr::LibCBridge.call C.PfAddFiltersToInterface(ih, cInFilters, pfiltIn, cOutFilters, pfiltOut, pfHandle), "iphlpapi.dll"
     {% end %}
   end
 
   def pfRemoveFiltersFromInterface(ih : Void*, cInFilters : UInt32, pfiltIn : Win32cr::NetworkManagement::IpHelper::PF_FILTER_DESCRIPTOR*, cOutFilters : UInt32, pfiltOut : Win32cr::NetworkManagement::IpHelper::PF_FILTER_DESCRIPTOR*) : UInt32
     {% if !flag?(:docs) %}
-    C.PfRemoveFiltersFromInterface(ih, cInFilters, pfiltIn, cOutFilters, pfiltOut)
+    Win32cr::LibCBridge.call C.PfRemoveFiltersFromInterface(ih, cInFilters, pfiltIn, cOutFilters, pfiltOut), "iphlpapi.dll"
     {% end %}
   end
 
   def pfRemoveFilterHandles(pInterface : Void*, cFilters : UInt32, pvHandles : Void**) : UInt32
     {% if !flag?(:docs) %}
-    C.PfRemoveFilterHandles(pInterface, cFilters, pvHandles)
+    Win32cr::LibCBridge.call C.PfRemoveFilterHandles(pInterface, cFilters, pvHandles), "iphlpapi.dll"
     {% end %}
   end
 
   def pfUnBindInterface(pInterface : Void*) : UInt32
     {% if !flag?(:docs) %}
-    C.PfUnBindInterface(pInterface)
+    Win32cr::LibCBridge.call C.PfUnBindInterface(pInterface), "iphlpapi.dll"
     {% end %}
   end
 
   def pfBindInterfaceToIndex(pInterface : Void*, dwIndex : UInt32, pfatLinkType : Win32cr::NetworkManagement::IpHelper::PFADDRESSTYPE, link_ip_address : UInt8*) : UInt32
     {% if !flag?(:docs) %}
-    C.PfBindInterfaceToIndex(pInterface, dwIndex, pfatLinkType, link_ip_address)
+    Win32cr::LibCBridge.call C.PfBindInterfaceToIndex(pInterface, dwIndex, pfatLinkType, link_ip_address), "iphlpapi.dll"
     {% end %}
   end
 
   def pfBindInterfaceToIPAddress(pInterface : Void*, pfatType : Win32cr::NetworkManagement::IpHelper::PFADDRESSTYPE, ip_address : UInt8*) : UInt32
     {% if !flag?(:docs) %}
-    C.PfBindInterfaceToIPAddress(pInterface, pfatType, ip_address)
+    Win32cr::LibCBridge.call C.PfBindInterfaceToIPAddress(pInterface, pfatType, ip_address), "iphlpapi.dll"
     {% end %}
   end
 
   def pfRebindFilters(pInterface : Void*, pLateBindInfo : Win32cr::NetworkManagement::IpHelper::PF_LATEBIND_INFO*) : UInt32
     {% if !flag?(:docs) %}
-    C.PfRebindFilters(pInterface, pLateBindInfo)
+    Win32cr::LibCBridge.call C.PfRebindFilters(pInterface, pLateBindInfo), "iphlpapi.dll"
     {% end %}
   end
 
   def pfAddGlobalFilterToInterface(pInterface : Void*, gfFilter : Win32cr::NetworkManagement::IpHelper::GLOBAL_FILTER) : UInt32
     {% if !flag?(:docs) %}
-    C.PfAddGlobalFilterToInterface(pInterface, gfFilter)
+    Win32cr::LibCBridge.call C.PfAddGlobalFilterToInterface(pInterface, gfFilter), "iphlpapi.dll"
     {% end %}
   end
 
   def pfRemoveGlobalFilterFromInterface(pInterface : Void*, gfFilter : Win32cr::NetworkManagement::IpHelper::GLOBAL_FILTER) : UInt32
     {% if !flag?(:docs) %}
-    C.PfRemoveGlobalFilterFromInterface(pInterface, gfFilter)
+    Win32cr::LibCBridge.call C.PfRemoveGlobalFilterFromInterface(pInterface, gfFilter), "iphlpapi.dll"
     {% end %}
   end
 
   def pfMakeLog(hEvent : Win32cr::Foundation::HANDLE) : UInt32
     {% if !flag?(:docs) %}
-    C.PfMakeLog(hEvent)
+    Win32cr::LibCBridge.call C.PfMakeLog(hEvent), "iphlpapi.dll"
     {% end %}
   end
 
   def pfSetLogBuffer(pbBuffer : UInt8*, dwSize : UInt32, dwThreshold : UInt32, dwEntries : UInt32, pdwLoggedEntries : UInt32*, pdwLostEntries : UInt32*, pdwSizeUsed : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.PfSetLogBuffer(pbBuffer, dwSize, dwThreshold, dwEntries, pdwLoggedEntries, pdwLostEntries, pdwSizeUsed)
+    Win32cr::LibCBridge.call C.PfSetLogBuffer(pbBuffer, dwSize, dwThreshold, dwEntries, pdwLoggedEntries, pdwLostEntries, pdwSizeUsed), "iphlpapi.dll"
     {% end %}
   end
 
   def pfDeleteLog : UInt32
     {% if !flag?(:docs) %}
-    C.PfDeleteLog
+    Win32cr::LibCBridge.call C.PfDeleteLog, "iphlpapi.dll"
     {% end %}
   end
 
   def pfGetInterfaceStatistics(pInterface : Void*, ppfStats : Win32cr::NetworkManagement::IpHelper::PF_INTERFACE_STATS*, pdwBufferSize : UInt32*, fResetCounters : Win32cr::Foundation::BOOL) : UInt32
     {% if !flag?(:docs) %}
-    C.PfGetInterfaceStatistics(pInterface, ppfStats, pdwBufferSize, fResetCounters)
+    Win32cr::LibCBridge.call C.PfGetInterfaceStatistics(pInterface, ppfStats, pdwBufferSize, fResetCounters), "iphlpapi.dll"
     {% end %}
   end
 
   def pfTestPacket(pInInterface : Void*, pOutInterface : Void*, cBytes : UInt32, pbPacket : UInt8*, ppAction : Win32cr::NetworkManagement::IpHelper::PFFORWARD_ACTION*) : UInt32
     {% if !flag?(:docs) %}
-    C.PfTestPacket(pInInterface, pOutInterface, cBytes, pbPacket, ppAction)
+    Win32cr::LibCBridge.call C.PfTestPacket(pInInterface, pOutInterface, cBytes, pbPacket, ppAction), "iphlpapi.dll"
     {% end %}
   end
 

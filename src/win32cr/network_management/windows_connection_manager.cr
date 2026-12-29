@@ -1,4 +1,5 @@
 require "./../foundation.cr"
+require "./../libc_bridge.cr"
 
 module Win32cr::NetworkManagement::WindowsConnectionManager
   extend self
@@ -140,61 +141,61 @@ module Win32cr::NetworkManagement::WindowsConnectionManager
 
   def wcmQueryProperty(pInterface : LibC::GUID*, strProfileName : Win32cr::Foundation::PWSTR, property : Win32cr::NetworkManagement::WindowsConnectionManager::WCM_PROPERTY, pReserved : Void*, pdwDataSize : UInt32*, ppData : UInt8**) : UInt32
     {% if !flag?(:docs) %}
-    C.WcmQueryProperty(pInterface, strProfileName, property, pReserved, pdwDataSize, ppData)
+    Win32cr::LibCBridge.call C.WcmQueryProperty(pInterface, strProfileName, property, pReserved, pdwDataSize, ppData), "wcmapi.dll"
     {% end %}
   end
 
   def wcmSetProperty(pInterface : LibC::GUID*, strProfileName : Win32cr::Foundation::PWSTR, property : Win32cr::NetworkManagement::WindowsConnectionManager::WCM_PROPERTY, pReserved : Void*, dwDataSize : UInt32, pbData : UInt8*) : UInt32
     {% if !flag?(:docs) %}
-    C.WcmSetProperty(pInterface, strProfileName, property, pReserved, dwDataSize, pbData)
+    Win32cr::LibCBridge.call C.WcmSetProperty(pInterface, strProfileName, property, pReserved, dwDataSize, pbData), "wcmapi.dll"
     {% end %}
   end
 
   def wcmGetProfileList(pReserved : Void*, ppProfileList : Win32cr::NetworkManagement::WindowsConnectionManager::WCM_PROFILE_INFO_LIST**) : UInt32
     {% if !flag?(:docs) %}
-    C.WcmGetProfileList(pReserved, ppProfileList)
+    Win32cr::LibCBridge.call C.WcmGetProfileList(pReserved, ppProfileList), "wcmapi.dll"
     {% end %}
   end
 
   def wcmSetProfileList(pProfileList : Win32cr::NetworkManagement::WindowsConnectionManager::WCM_PROFILE_INFO_LIST*, dwPosition : UInt32, fIgnoreUnknownProfiles : Win32cr::Foundation::BOOL, pReserved : Void*) : UInt32
     {% if !flag?(:docs) %}
-    C.WcmSetProfileList(pProfileList, dwPosition, fIgnoreUnknownProfiles, pReserved)
+    Win32cr::LibCBridge.call C.WcmSetProfileList(pProfileList, dwPosition, fIgnoreUnknownProfiles, pReserved), "wcmapi.dll"
     {% end %}
   end
 
   def wcmFreeMemory(pMemory : Void*) : Void
     {% if !flag?(:docs) %}
-    C.WcmFreeMemory(pMemory)
+    Win32cr::LibCBridge.call C.WcmFreeMemory(pMemory), "wcmapi.dll"
     {% end %}
   end
 
   def onDemandGetRoutingHint(destinationHostName : Win32cr::Foundation::PWSTR, interfaceIndex : UInt32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.OnDemandGetRoutingHint(destinationHostName, interfaceIndex)
+    Win32cr::LibCBridge.call C.OnDemandGetRoutingHint(destinationHostName, interfaceIndex), "ondemandconnroutehelper.dll"
     {% end %}
   end
 
   def onDemandRegisterNotification(callback : Win32cr::NetworkManagement::WindowsConnectionManager::ONDEMAND_NOTIFICATION_CALLBACK, callbackContext : Void*, registrationHandle : Win32cr::Foundation::HANDLE*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.OnDemandRegisterNotification(callback, callbackContext, registrationHandle)
+    Win32cr::LibCBridge.call C.OnDemandRegisterNotification(callback, callbackContext, registrationHandle), "ondemandconnroutehelper.dll"
     {% end %}
   end
 
   def onDemandUnRegisterNotification(registrationHandle : Win32cr::Foundation::HANDLE) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.OnDemandUnRegisterNotification(registrationHandle)
+    Win32cr::LibCBridge.call C.OnDemandUnRegisterNotification(registrationHandle), "ondemandconnroutehelper.dll"
     {% end %}
   end
 
   def getInterfaceContextTableForHostName(host_name : Win32cr::Foundation::PWSTR, proxy_name : Win32cr::Foundation::PWSTR, flags : UInt32, connection_profile_filter_raw_data : UInt8*, connection_profile_filter_raw_data_size : UInt32, interface_context_table : Win32cr::NetworkManagement::WindowsConnectionManager::NET_INTERFACE_CONTEXT_TABLE**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.GetInterfaceContextTableForHostName(host_name, proxy_name, flags, connection_profile_filter_raw_data, connection_profile_filter_raw_data_size, interface_context_table)
+    Win32cr::LibCBridge.call C.GetInterfaceContextTableForHostName(host_name, proxy_name, flags, connection_profile_filter_raw_data, connection_profile_filter_raw_data_size, interface_context_table), "ondemandconnroutehelper.dll"
     {% end %}
   end
 
   def freeInterfaceContextTable(interface_context_table : Win32cr::NetworkManagement::WindowsConnectionManager::NET_INTERFACE_CONTEXT_TABLE*) : Void
     {% if !flag?(:docs) %}
-    C.FreeInterfaceContextTable(interface_context_table)
+    Win32cr::LibCBridge.call C.FreeInterfaceContextTable(interface_context_table), "ondemandconnroutehelper.dll"
     {% end %}
   end
 

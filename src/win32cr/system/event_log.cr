@@ -1,5 +1,6 @@
 require "./../foundation.cr"
 require "./../security.cr"
+require "./../libc_bridge.cr"
 
 module Win32cr::System::EventLog
   extend self
@@ -362,331 +363,331 @@ module Win32cr::System::EventLog
 
   def evtOpenSession(login_class : Win32cr::System::EventLog::EVT_LOGIN_CLASS, login : Void*, timeout : UInt32, flags : UInt32) : Win32cr::System::EventLog::EVT_HANDLE
     {% if !flag?(:docs) %}
-    C.EvtOpenSession(login_class, login, timeout, flags)
+    Win32cr::LibCBridge.call C.EvtOpenSession(login_class, login, timeout, flags), "wevtapi.dll"
     {% end %}
   end
 
   def evtClose(object : Win32cr::System::EventLog::EVT_HANDLE) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.EvtClose(object)
+    Win32cr::LibCBridge.call C.EvtClose(object), "wevtapi.dll"
     {% end %}
   end
 
   def evtCancel(object : Win32cr::System::EventLog::EVT_HANDLE) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.EvtCancel(object)
+    Win32cr::LibCBridge.call C.EvtCancel(object), "wevtapi.dll"
     {% end %}
   end
 
   def evtGetExtendedStatus(buffer_size : UInt32, buffer : Win32cr::Foundation::PWSTR, buffer_used : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.EvtGetExtendedStatus(buffer_size, buffer, buffer_used)
+    Win32cr::LibCBridge.call C.EvtGetExtendedStatus(buffer_size, buffer, buffer_used), "wevtapi.dll"
     {% end %}
   end
 
   def evtQuery(session : Win32cr::System::EventLog::EVT_HANDLE, path : Win32cr::Foundation::PWSTR, query : Win32cr::Foundation::PWSTR, flags : UInt32) : Win32cr::System::EventLog::EVT_HANDLE
     {% if !flag?(:docs) %}
-    C.EvtQuery(session, path, query, flags)
+    Win32cr::LibCBridge.call C.EvtQuery(session, path, query, flags), "wevtapi.dll"
     {% end %}
   end
 
   def evtNext(result_set : Win32cr::System::EventLog::EVT_HANDLE, events_size : UInt32, events : LibC::IntPtrT*, timeout : UInt32, flags : UInt32, returned : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.EvtNext(result_set, events_size, events, timeout, flags, returned)
+    Win32cr::LibCBridge.call C.EvtNext(result_set, events_size, events, timeout, flags, returned), "wevtapi.dll"
     {% end %}
   end
 
   def evtSeek(result_set : Win32cr::System::EventLog::EVT_HANDLE, position : Int64, bookmark : Win32cr::System::EventLog::EVT_HANDLE, timeout : UInt32, flags : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.EvtSeek(result_set, position, bookmark, timeout, flags)
+    Win32cr::LibCBridge.call C.EvtSeek(result_set, position, bookmark, timeout, flags), "wevtapi.dll"
     {% end %}
   end
 
   def evtSubscribe(session : Win32cr::System::EventLog::EVT_HANDLE, signal_event : Win32cr::Foundation::HANDLE, channel_path : Win32cr::Foundation::PWSTR, query : Win32cr::Foundation::PWSTR, bookmark : Win32cr::System::EventLog::EVT_HANDLE, context : Void*, callback : Win32cr::System::EventLog::EVT_SUBSCRIBE_CALLBACK, flags : UInt32) : Win32cr::System::EventLog::EVT_HANDLE
     {% if !flag?(:docs) %}
-    C.EvtSubscribe(session, signal_event, channel_path, query, bookmark, context, callback, flags)
+    Win32cr::LibCBridge.call C.EvtSubscribe(session, signal_event, channel_path, query, bookmark, context, callback, flags), "wevtapi.dll"
     {% end %}
   end
 
   def evtCreateRenderContext(value_paths_count : UInt32, value_paths : Win32cr::Foundation::PWSTR*, flags : UInt32) : Win32cr::System::EventLog::EVT_HANDLE
     {% if !flag?(:docs) %}
-    C.EvtCreateRenderContext(value_paths_count, value_paths, flags)
+    Win32cr::LibCBridge.call C.EvtCreateRenderContext(value_paths_count, value_paths, flags), "wevtapi.dll"
     {% end %}
   end
 
   def evtRender(context : Win32cr::System::EventLog::EVT_HANDLE, fragment : Win32cr::System::EventLog::EVT_HANDLE, flags : UInt32, buffer_size : UInt32, buffer : Void*, buffer_used : UInt32*, property_count : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.EvtRender(context, fragment, flags, buffer_size, buffer, buffer_used, property_count)
+    Win32cr::LibCBridge.call C.EvtRender(context, fragment, flags, buffer_size, buffer, buffer_used, property_count), "wevtapi.dll"
     {% end %}
   end
 
   def evtFormatMessage(publisher_metadata : Win32cr::System::EventLog::EVT_HANDLE, event : Win32cr::System::EventLog::EVT_HANDLE, message_id : UInt32, value_count : UInt32, values : Win32cr::System::EventLog::EVT_VARIANT*, flags : UInt32, buffer_size : UInt32, buffer : Win32cr::Foundation::PWSTR, buffer_used : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.EvtFormatMessage(publisher_metadata, event, message_id, value_count, values, flags, buffer_size, buffer, buffer_used)
+    Win32cr::LibCBridge.call C.EvtFormatMessage(publisher_metadata, event, message_id, value_count, values, flags, buffer_size, buffer, buffer_used), "wevtapi.dll"
     {% end %}
   end
 
   def evtOpenLog(session : Win32cr::System::EventLog::EVT_HANDLE, path : Win32cr::Foundation::PWSTR, flags : UInt32) : Win32cr::System::EventLog::EVT_HANDLE
     {% if !flag?(:docs) %}
-    C.EvtOpenLog(session, path, flags)
+    Win32cr::LibCBridge.call C.EvtOpenLog(session, path, flags), "wevtapi.dll"
     {% end %}
   end
 
   def evtGetLogInfo(log : Win32cr::System::EventLog::EVT_HANDLE, property_id : Win32cr::System::EventLog::EVT_LOG_PROPERTY_ID, property_value_buffer_size : UInt32, property_value_buffer : Win32cr::System::EventLog::EVT_VARIANT*, property_value_buffer_used : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.EvtGetLogInfo(log, property_id, property_value_buffer_size, property_value_buffer, property_value_buffer_used)
+    Win32cr::LibCBridge.call C.EvtGetLogInfo(log, property_id, property_value_buffer_size, property_value_buffer, property_value_buffer_used), "wevtapi.dll"
     {% end %}
   end
 
   def evtClearLog(session : Win32cr::System::EventLog::EVT_HANDLE, channel_path : Win32cr::Foundation::PWSTR, target_file_path : Win32cr::Foundation::PWSTR, flags : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.EvtClearLog(session, channel_path, target_file_path, flags)
+    Win32cr::LibCBridge.call C.EvtClearLog(session, channel_path, target_file_path, flags), "wevtapi.dll"
     {% end %}
   end
 
   def evtExportLog(session : Win32cr::System::EventLog::EVT_HANDLE, path : Win32cr::Foundation::PWSTR, query : Win32cr::Foundation::PWSTR, target_file_path : Win32cr::Foundation::PWSTR, flags : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.EvtExportLog(session, path, query, target_file_path, flags)
+    Win32cr::LibCBridge.call C.EvtExportLog(session, path, query, target_file_path, flags), "wevtapi.dll"
     {% end %}
   end
 
   def evtArchiveExportedLog(session : Win32cr::System::EventLog::EVT_HANDLE, log_file_path : Win32cr::Foundation::PWSTR, locale : UInt32, flags : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.EvtArchiveExportedLog(session, log_file_path, locale, flags)
+    Win32cr::LibCBridge.call C.EvtArchiveExportedLog(session, log_file_path, locale, flags), "wevtapi.dll"
     {% end %}
   end
 
   def evtOpenChannelEnum(session : Win32cr::System::EventLog::EVT_HANDLE, flags : UInt32) : Win32cr::System::EventLog::EVT_HANDLE
     {% if !flag?(:docs) %}
-    C.EvtOpenChannelEnum(session, flags)
+    Win32cr::LibCBridge.call C.EvtOpenChannelEnum(session, flags), "wevtapi.dll"
     {% end %}
   end
 
   def evtNextChannelPath(channel_enum : Win32cr::System::EventLog::EVT_HANDLE, channel_path_buffer_size : UInt32, channel_path_buffer : Win32cr::Foundation::PWSTR, channel_path_buffer_used : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.EvtNextChannelPath(channel_enum, channel_path_buffer_size, channel_path_buffer, channel_path_buffer_used)
+    Win32cr::LibCBridge.call C.EvtNextChannelPath(channel_enum, channel_path_buffer_size, channel_path_buffer, channel_path_buffer_used), "wevtapi.dll"
     {% end %}
   end
 
   def evtOpenChannelConfig(session : Win32cr::System::EventLog::EVT_HANDLE, channel_path : Win32cr::Foundation::PWSTR, flags : UInt32) : Win32cr::System::EventLog::EVT_HANDLE
     {% if !flag?(:docs) %}
-    C.EvtOpenChannelConfig(session, channel_path, flags)
+    Win32cr::LibCBridge.call C.EvtOpenChannelConfig(session, channel_path, flags), "wevtapi.dll"
     {% end %}
   end
 
   def evtSaveChannelConfig(channel_config : Win32cr::System::EventLog::EVT_HANDLE, flags : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.EvtSaveChannelConfig(channel_config, flags)
+    Win32cr::LibCBridge.call C.EvtSaveChannelConfig(channel_config, flags), "wevtapi.dll"
     {% end %}
   end
 
   def evtSetChannelConfigProperty(channel_config : Win32cr::System::EventLog::EVT_HANDLE, property_id : Win32cr::System::EventLog::EVT_CHANNEL_CONFIG_PROPERTY_ID, flags : UInt32, property_value : Win32cr::System::EventLog::EVT_VARIANT*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.EvtSetChannelConfigProperty(channel_config, property_id, flags, property_value)
+    Win32cr::LibCBridge.call C.EvtSetChannelConfigProperty(channel_config, property_id, flags, property_value), "wevtapi.dll"
     {% end %}
   end
 
   def evtGetChannelConfigProperty(channel_config : Win32cr::System::EventLog::EVT_HANDLE, property_id : Win32cr::System::EventLog::EVT_CHANNEL_CONFIG_PROPERTY_ID, flags : UInt32, property_value_buffer_size : UInt32, property_value_buffer : Win32cr::System::EventLog::EVT_VARIANT*, property_value_buffer_used : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.EvtGetChannelConfigProperty(channel_config, property_id, flags, property_value_buffer_size, property_value_buffer, property_value_buffer_used)
+    Win32cr::LibCBridge.call C.EvtGetChannelConfigProperty(channel_config, property_id, flags, property_value_buffer_size, property_value_buffer, property_value_buffer_used), "wevtapi.dll"
     {% end %}
   end
 
   def evtOpenPublisherEnum(session : Win32cr::System::EventLog::EVT_HANDLE, flags : UInt32) : Win32cr::System::EventLog::EVT_HANDLE
     {% if !flag?(:docs) %}
-    C.EvtOpenPublisherEnum(session, flags)
+    Win32cr::LibCBridge.call C.EvtOpenPublisherEnum(session, flags), "wevtapi.dll"
     {% end %}
   end
 
   def evtNextPublisherId(publisher_enum : Win32cr::System::EventLog::EVT_HANDLE, publisher_id_buffer_size : UInt32, publisher_id_buffer : Win32cr::Foundation::PWSTR, publisher_id_buffer_used : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.EvtNextPublisherId(publisher_enum, publisher_id_buffer_size, publisher_id_buffer, publisher_id_buffer_used)
+    Win32cr::LibCBridge.call C.EvtNextPublisherId(publisher_enum, publisher_id_buffer_size, publisher_id_buffer, publisher_id_buffer_used), "wevtapi.dll"
     {% end %}
   end
 
   def evtOpenPublisherMetadata(session : Win32cr::System::EventLog::EVT_HANDLE, publisher_id : Win32cr::Foundation::PWSTR, log_file_path : Win32cr::Foundation::PWSTR, locale : UInt32, flags : UInt32) : Win32cr::System::EventLog::EVT_HANDLE
     {% if !flag?(:docs) %}
-    C.EvtOpenPublisherMetadata(session, publisher_id, log_file_path, locale, flags)
+    Win32cr::LibCBridge.call C.EvtOpenPublisherMetadata(session, publisher_id, log_file_path, locale, flags), "wevtapi.dll"
     {% end %}
   end
 
   def evtGetPublisherMetadataProperty(publisher_metadata : Win32cr::System::EventLog::EVT_HANDLE, property_id : Win32cr::System::EventLog::EVT_PUBLISHER_METADATA_PROPERTY_ID, flags : UInt32, publisher_metadata_property_buffer_size : UInt32, publisher_metadata_property_buffer : Win32cr::System::EventLog::EVT_VARIANT*, publisher_metadata_property_buffer_used : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.EvtGetPublisherMetadataProperty(publisher_metadata, property_id, flags, publisher_metadata_property_buffer_size, publisher_metadata_property_buffer, publisher_metadata_property_buffer_used)
+    Win32cr::LibCBridge.call C.EvtGetPublisherMetadataProperty(publisher_metadata, property_id, flags, publisher_metadata_property_buffer_size, publisher_metadata_property_buffer, publisher_metadata_property_buffer_used), "wevtapi.dll"
     {% end %}
   end
 
   def evtOpenEventMetadataEnum(publisher_metadata : Win32cr::System::EventLog::EVT_HANDLE, flags : UInt32) : Win32cr::System::EventLog::EVT_HANDLE
     {% if !flag?(:docs) %}
-    C.EvtOpenEventMetadataEnum(publisher_metadata, flags)
+    Win32cr::LibCBridge.call C.EvtOpenEventMetadataEnum(publisher_metadata, flags), "wevtapi.dll"
     {% end %}
   end
 
   def evtNextEventMetadata(event_metadata_enum : Win32cr::System::EventLog::EVT_HANDLE, flags : UInt32) : Win32cr::System::EventLog::EVT_HANDLE
     {% if !flag?(:docs) %}
-    C.EvtNextEventMetadata(event_metadata_enum, flags)
+    Win32cr::LibCBridge.call C.EvtNextEventMetadata(event_metadata_enum, flags), "wevtapi.dll"
     {% end %}
   end
 
   def evtGetEventMetadataProperty(event_metadata : Win32cr::System::EventLog::EVT_HANDLE, property_id : Win32cr::System::EventLog::EVT_EVENT_METADATA_PROPERTY_ID, flags : UInt32, event_metadata_property_buffer_size : UInt32, event_metadata_property_buffer : Win32cr::System::EventLog::EVT_VARIANT*, event_metadata_property_buffer_used : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.EvtGetEventMetadataProperty(event_metadata, property_id, flags, event_metadata_property_buffer_size, event_metadata_property_buffer, event_metadata_property_buffer_used)
+    Win32cr::LibCBridge.call C.EvtGetEventMetadataProperty(event_metadata, property_id, flags, event_metadata_property_buffer_size, event_metadata_property_buffer, event_metadata_property_buffer_used), "wevtapi.dll"
     {% end %}
   end
 
   def evtGetObjectArraySize(object_array : LibC::IntPtrT, object_array_size : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.EvtGetObjectArraySize(object_array, object_array_size)
+    Win32cr::LibCBridge.call C.EvtGetObjectArraySize(object_array, object_array_size), "wevtapi.dll"
     {% end %}
   end
 
   def evtGetObjectArrayProperty(object_array : LibC::IntPtrT, property_id : UInt32, array_index : UInt32, flags : UInt32, property_value_buffer_size : UInt32, property_value_buffer : Win32cr::System::EventLog::EVT_VARIANT*, property_value_buffer_used : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.EvtGetObjectArrayProperty(object_array, property_id, array_index, flags, property_value_buffer_size, property_value_buffer, property_value_buffer_used)
+    Win32cr::LibCBridge.call C.EvtGetObjectArrayProperty(object_array, property_id, array_index, flags, property_value_buffer_size, property_value_buffer, property_value_buffer_used), "wevtapi.dll"
     {% end %}
   end
 
   def evtGetQueryInfo(query_or_subscription : Win32cr::System::EventLog::EVT_HANDLE, property_id : Win32cr::System::EventLog::EVT_QUERY_PROPERTY_ID, property_value_buffer_size : UInt32, property_value_buffer : Win32cr::System::EventLog::EVT_VARIANT*, property_value_buffer_used : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.EvtGetQueryInfo(query_or_subscription, property_id, property_value_buffer_size, property_value_buffer, property_value_buffer_used)
+    Win32cr::LibCBridge.call C.EvtGetQueryInfo(query_or_subscription, property_id, property_value_buffer_size, property_value_buffer, property_value_buffer_used), "wevtapi.dll"
     {% end %}
   end
 
   def evtCreateBookmark(bookmark_xml : Win32cr::Foundation::PWSTR) : Win32cr::System::EventLog::EVT_HANDLE
     {% if !flag?(:docs) %}
-    C.EvtCreateBookmark(bookmark_xml)
+    Win32cr::LibCBridge.call C.EvtCreateBookmark(bookmark_xml), "wevtapi.dll"
     {% end %}
   end
 
   def evtUpdateBookmark(bookmark : Win32cr::System::EventLog::EVT_HANDLE, event : Win32cr::System::EventLog::EVT_HANDLE) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.EvtUpdateBookmark(bookmark, event)
+    Win32cr::LibCBridge.call C.EvtUpdateBookmark(bookmark, event), "wevtapi.dll"
     {% end %}
   end
 
   def evtGetEventInfo(event : Win32cr::System::EventLog::EVT_HANDLE, property_id : Win32cr::System::EventLog::EVT_EVENT_PROPERTY_ID, property_value_buffer_size : UInt32, property_value_buffer : Win32cr::System::EventLog::EVT_VARIANT*, property_value_buffer_used : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.EvtGetEventInfo(event, property_id, property_value_buffer_size, property_value_buffer, property_value_buffer_used)
+    Win32cr::LibCBridge.call C.EvtGetEventInfo(event, property_id, property_value_buffer_size, property_value_buffer, property_value_buffer_used), "wevtapi.dll"
     {% end %}
   end
 
   def clearEventLogA(hEventLog : Win32cr::Foundation::HANDLE, lpBackupFileName : Win32cr::Foundation::PSTR) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.ClearEventLogA(hEventLog, lpBackupFileName)
+    Win32cr::LibCBridge.call C.ClearEventLogA(hEventLog, lpBackupFileName), "advapi32.dll"
     {% end %}
   end
 
   def clearEventLogW(hEventLog : Win32cr::Foundation::HANDLE, lpBackupFileName : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.ClearEventLogW(hEventLog, lpBackupFileName)
+    Win32cr::LibCBridge.call C.ClearEventLogW(hEventLog, lpBackupFileName), "advapi32.dll"
     {% end %}
   end
 
   def backupEventLogA(hEventLog : Win32cr::Foundation::HANDLE, lpBackupFileName : Win32cr::Foundation::PSTR) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.BackupEventLogA(hEventLog, lpBackupFileName)
+    Win32cr::LibCBridge.call C.BackupEventLogA(hEventLog, lpBackupFileName), "advapi32.dll"
     {% end %}
   end
 
   def backupEventLogW(hEventLog : Win32cr::Foundation::HANDLE, lpBackupFileName : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.BackupEventLogW(hEventLog, lpBackupFileName)
+    Win32cr::LibCBridge.call C.BackupEventLogW(hEventLog, lpBackupFileName), "advapi32.dll"
     {% end %}
   end
 
   def closeEventLog(hEventLog : Win32cr::Foundation::HANDLE) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.CloseEventLog(hEventLog)
+    Win32cr::LibCBridge.call C.CloseEventLog(hEventLog), "advapi32.dll"
     {% end %}
   end
 
   def deregisterEventSource(hEventLog : Win32cr::Foundation::HANDLE) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.DeregisterEventSource(hEventLog)
+    Win32cr::LibCBridge.call C.DeregisterEventSource(hEventLog), "advapi32.dll"
     {% end %}
   end
 
   def notifyChangeEventLog(hEventLog : Win32cr::Foundation::HANDLE, hEvent : Win32cr::Foundation::HANDLE) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.NotifyChangeEventLog(hEventLog, hEvent)
+    Win32cr::LibCBridge.call C.NotifyChangeEventLog(hEventLog, hEvent), "advapi32.dll"
     {% end %}
   end
 
   def getNumberOfEventLogRecords(hEventLog : Win32cr::Foundation::HANDLE, number_of_records : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetNumberOfEventLogRecords(hEventLog, number_of_records)
+    Win32cr::LibCBridge.call C.GetNumberOfEventLogRecords(hEventLog, number_of_records), "advapi32.dll"
     {% end %}
   end
 
   def getOldestEventLogRecord(hEventLog : Win32cr::Foundation::HANDLE, oldest_record : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetOldestEventLogRecord(hEventLog, oldest_record)
+    Win32cr::LibCBridge.call C.GetOldestEventLogRecord(hEventLog, oldest_record), "advapi32.dll"
     {% end %}
   end
 
   def openEventLogA(lpUNCServerName : Win32cr::Foundation::PSTR, lpSourceName : Win32cr::Foundation::PSTR) : Win32cr::Foundation::HANDLE
     {% if !flag?(:docs) %}
-    C.OpenEventLogA(lpUNCServerName, lpSourceName)
+    Win32cr::LibCBridge.call C.OpenEventLogA(lpUNCServerName, lpSourceName), "advapi32.dll"
     {% end %}
   end
 
   def openEventLogW(lpUNCServerName : Win32cr::Foundation::PWSTR, lpSourceName : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::HANDLE
     {% if !flag?(:docs) %}
-    C.OpenEventLogW(lpUNCServerName, lpSourceName)
+    Win32cr::LibCBridge.call C.OpenEventLogW(lpUNCServerName, lpSourceName), "advapi32.dll"
     {% end %}
   end
 
   def registerEventSourceA(lpUNCServerName : Win32cr::Foundation::PSTR, lpSourceName : Win32cr::Foundation::PSTR) : Win32cr::Foundation::HANDLE
     {% if !flag?(:docs) %}
-    C.RegisterEventSourceA(lpUNCServerName, lpSourceName)
+    Win32cr::LibCBridge.call C.RegisterEventSourceA(lpUNCServerName, lpSourceName), "advapi32.dll"
     {% end %}
   end
 
   def registerEventSourceW(lpUNCServerName : Win32cr::Foundation::PWSTR, lpSourceName : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::HANDLE
     {% if !flag?(:docs) %}
-    C.RegisterEventSourceW(lpUNCServerName, lpSourceName)
+    Win32cr::LibCBridge.call C.RegisterEventSourceW(lpUNCServerName, lpSourceName), "advapi32.dll"
     {% end %}
   end
 
   def openBackupEventLogA(lpUNCServerName : Win32cr::Foundation::PSTR, lpFileName : Win32cr::Foundation::PSTR) : Win32cr::Foundation::HANDLE
     {% if !flag?(:docs) %}
-    C.OpenBackupEventLogA(lpUNCServerName, lpFileName)
+    Win32cr::LibCBridge.call C.OpenBackupEventLogA(lpUNCServerName, lpFileName), "advapi32.dll"
     {% end %}
   end
 
   def openBackupEventLogW(lpUNCServerName : Win32cr::Foundation::PWSTR, lpFileName : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::HANDLE
     {% if !flag?(:docs) %}
-    C.OpenBackupEventLogW(lpUNCServerName, lpFileName)
+    Win32cr::LibCBridge.call C.OpenBackupEventLogW(lpUNCServerName, lpFileName), "advapi32.dll"
     {% end %}
   end
 
   def readEventLogA(hEventLog : Win32cr::Foundation::HANDLE, dwReadFlags : Win32cr::System::EventLog::READ_EVENT_LOG_READ_FLAGS, dwRecordOffset : UInt32, lpBuffer : Void*, nNumberOfBytesToRead : UInt32, pnBytesRead : UInt32*, pnMinNumberOfBytesNeeded : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.ReadEventLogA(hEventLog, dwReadFlags, dwRecordOffset, lpBuffer, nNumberOfBytesToRead, pnBytesRead, pnMinNumberOfBytesNeeded)
+    Win32cr::LibCBridge.call C.ReadEventLogA(hEventLog, dwReadFlags, dwRecordOffset, lpBuffer, nNumberOfBytesToRead, pnBytesRead, pnMinNumberOfBytesNeeded), "advapi32.dll"
     {% end %}
   end
 
   def readEventLogW(hEventLog : Win32cr::Foundation::HANDLE, dwReadFlags : Win32cr::System::EventLog::READ_EVENT_LOG_READ_FLAGS, dwRecordOffset : UInt32, lpBuffer : Void*, nNumberOfBytesToRead : UInt32, pnBytesRead : UInt32*, pnMinNumberOfBytesNeeded : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.ReadEventLogW(hEventLog, dwReadFlags, dwRecordOffset, lpBuffer, nNumberOfBytesToRead, pnBytesRead, pnMinNumberOfBytesNeeded)
+    Win32cr::LibCBridge.call C.ReadEventLogW(hEventLog, dwReadFlags, dwRecordOffset, lpBuffer, nNumberOfBytesToRead, pnBytesRead, pnMinNumberOfBytesNeeded), "advapi32.dll"
     {% end %}
   end
 
   def reportEventA(hEventLog : Win32cr::Foundation::HANDLE, wType : Win32cr::System::EventLog::REPORT_EVENT_TYPE, wCategory : UInt16, dwEventID : UInt32, lpUserSid : Win32cr::Security::PSID, wNumStrings : UInt16, dwDataSize : UInt32, lpStrings : Win32cr::Foundation::PSTR*, lpRawData : Void*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.ReportEventA(hEventLog, wType, wCategory, dwEventID, lpUserSid, wNumStrings, dwDataSize, lpStrings, lpRawData)
+    Win32cr::LibCBridge.call C.ReportEventA(hEventLog, wType, wCategory, dwEventID, lpUserSid, wNumStrings, dwDataSize, lpStrings, lpRawData), "advapi32.dll"
     {% end %}
   end
 
   def reportEventW(hEventLog : Win32cr::Foundation::HANDLE, wType : Win32cr::System::EventLog::REPORT_EVENT_TYPE, wCategory : UInt16, dwEventID : UInt32, lpUserSid : Win32cr::Security::PSID, wNumStrings : UInt16, dwDataSize : UInt32, lpStrings : Win32cr::Foundation::PWSTR*, lpRawData : Void*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.ReportEventW(hEventLog, wType, wCategory, dwEventID, lpUserSid, wNumStrings, dwDataSize, lpStrings, lpRawData)
+    Win32cr::LibCBridge.call C.ReportEventW(hEventLog, wType, wCategory, dwEventID, lpUserSid, wNumStrings, dwDataSize, lpStrings, lpRawData), "advapi32.dll"
     {% end %}
   end
 
   def getEventLogInformation(hEventLog : Win32cr::Foundation::HANDLE, dwInfoLevel : UInt32, lpBuffer : Void*, cbBufSize : UInt32, pcbBytesNeeded : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetEventLogInformation(hEventLog, dwInfoLevel, lpBuffer, cbBufSize, pcbBytesNeeded)
+    Win32cr::LibCBridge.call C.GetEventLogInformation(hEventLog, dwInfoLevel, lpBuffer, cbBufSize, pcbBytesNeeded), "advapi32.dll"
     {% end %}
   end
 

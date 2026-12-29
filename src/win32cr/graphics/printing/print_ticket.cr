@@ -1,6 +1,7 @@
 require "./../../foundation.cr"
 require "./../../system/com.cr"
 require "./../gdi.cr"
+require "./../../libc_bridge.cr"
 
 module Win32cr::Graphics::Printing::PrintTicket
   extend self
@@ -25,67 +26,67 @@ module Win32cr::Graphics::Printing::PrintTicket
 
   def pTQuerySchemaVersionSupport(pszPrinterName : Win32cr::Foundation::PWSTR, pMaxVersion : UInt32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.PTQuerySchemaVersionSupport(pszPrinterName, pMaxVersion)
+    Win32cr::LibCBridge.call C.PTQuerySchemaVersionSupport(pszPrinterName, pMaxVersion), "prntvpt.dll"
     {% end %}
   end
 
   def pTOpenProvider(pszPrinterName : Win32cr::Foundation::PWSTR, dwVersion : UInt32, phProvider : Win32cr::Graphics::Printing::PrintTicket::HPTPROVIDER*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.PTOpenProvider(pszPrinterName, dwVersion, phProvider)
+    Win32cr::LibCBridge.call C.PTOpenProvider(pszPrinterName, dwVersion, phProvider), "prntvpt.dll"
     {% end %}
   end
 
   def pTOpenProviderEx(pszPrinterName : Win32cr::Foundation::PWSTR, dwMaxVersion : UInt32, dwPrefVersion : UInt32, phProvider : Win32cr::Graphics::Printing::PrintTicket::HPTPROVIDER*, pUsedVersion : UInt32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.PTOpenProviderEx(pszPrinterName, dwMaxVersion, dwPrefVersion, phProvider, pUsedVersion)
+    Win32cr::LibCBridge.call C.PTOpenProviderEx(pszPrinterName, dwMaxVersion, dwPrefVersion, phProvider, pUsedVersion), "prntvpt.dll"
     {% end %}
   end
 
   def pTCloseProvider(hProvider : Win32cr::Graphics::Printing::PrintTicket::HPTPROVIDER) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.PTCloseProvider(hProvider)
+    Win32cr::LibCBridge.call C.PTCloseProvider(hProvider), "prntvpt.dll"
     {% end %}
   end
 
   def pTReleaseMemory(pBuffer : Void*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.PTReleaseMemory(pBuffer)
+    Win32cr::LibCBridge.call C.PTReleaseMemory(pBuffer), "prntvpt.dll"
     {% end %}
   end
 
   def pTGetPrintCapabilities(hProvider : Win32cr::Graphics::Printing::PrintTicket::HPTPROVIDER, pPrintTicket : Void*, pCapabilities : Void*, pbstrErrorMessage : Win32cr::Foundation::BSTR*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.PTGetPrintCapabilities(hProvider, pPrintTicket, pCapabilities, pbstrErrorMessage)
+    Win32cr::LibCBridge.call C.PTGetPrintCapabilities(hProvider, pPrintTicket, pCapabilities, pbstrErrorMessage), "prntvpt.dll"
     {% end %}
   end
 
   def pTGetPrintDeviceCapabilities(hProvider : Win32cr::Graphics::Printing::PrintTicket::HPTPROVIDER, pPrintTicket : Void*, pDeviceCapabilities : Void*, pbstrErrorMessage : Win32cr::Foundation::BSTR*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.PTGetPrintDeviceCapabilities(hProvider, pPrintTicket, pDeviceCapabilities, pbstrErrorMessage)
+    Win32cr::LibCBridge.call C.PTGetPrintDeviceCapabilities(hProvider, pPrintTicket, pDeviceCapabilities, pbstrErrorMessage), "prntvpt.dll"
     {% end %}
   end
 
   def pTGetPrintDeviceResources(hProvider : Win32cr::Graphics::Printing::PrintTicket::HPTPROVIDER, pszLocaleName : Win32cr::Foundation::PWSTR, pPrintTicket : Void*, pDeviceResources : Void*, pbstrErrorMessage : Win32cr::Foundation::BSTR*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.PTGetPrintDeviceResources(hProvider, pszLocaleName, pPrintTicket, pDeviceResources, pbstrErrorMessage)
+    Win32cr::LibCBridge.call C.PTGetPrintDeviceResources(hProvider, pszLocaleName, pPrintTicket, pDeviceResources, pbstrErrorMessage), "prntvpt.dll"
     {% end %}
   end
 
   def pTMergeAndValidatePrintTicket(hProvider : Win32cr::Graphics::Printing::PrintTicket::HPTPROVIDER, pBaseTicket : Void*, pDeltaTicket : Void*, scope : Win32cr::Graphics::Printing::PrintTicket::EPrintTicketScope, pResultTicket : Void*, pbstrErrorMessage : Win32cr::Foundation::BSTR*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.PTMergeAndValidatePrintTicket(hProvider, pBaseTicket, pDeltaTicket, scope, pResultTicket, pbstrErrorMessage)
+    Win32cr::LibCBridge.call C.PTMergeAndValidatePrintTicket(hProvider, pBaseTicket, pDeltaTicket, scope, pResultTicket, pbstrErrorMessage), "prntvpt.dll"
     {% end %}
   end
 
   def pTConvertPrintTicketToDevMode(hProvider : Win32cr::Graphics::Printing::PrintTicket::HPTPROVIDER, pPrintTicket : Void*, baseDevmodeType : Win32cr::Graphics::Printing::PrintTicket::EDefaultDevmodeType, scope : Win32cr::Graphics::Printing::PrintTicket::EPrintTicketScope, pcbDevmode : UInt32*, ppDevmode : Win32cr::Graphics::Gdi::DEVMODEA**, pbstrErrorMessage : Win32cr::Foundation::BSTR*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.PTConvertPrintTicketToDevMode(hProvider, pPrintTicket, baseDevmodeType, scope, pcbDevmode, ppDevmode, pbstrErrorMessage)
+    Win32cr::LibCBridge.call C.PTConvertPrintTicketToDevMode(hProvider, pPrintTicket, baseDevmodeType, scope, pcbDevmode, ppDevmode, pbstrErrorMessage), "prntvpt.dll"
     {% end %}
   end
 
   def pTConvertDevModeToPrintTicket(hProvider : Win32cr::Graphics::Printing::PrintTicket::HPTPROVIDER, cbDevmode : UInt32, pDevmode : Win32cr::Graphics::Gdi::DEVMODEA*, scope : Win32cr::Graphics::Printing::PrintTicket::EPrintTicketScope, pPrintTicket : Void*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.PTConvertDevModeToPrintTicket(hProvider, cbDevmode, pDevmode, scope, pPrintTicket)
+    Win32cr::LibCBridge.call C.PTConvertDevModeToPrintTicket(hProvider, cbDevmode, pDevmode, scope, pPrintTicket), "prntvpt.dll"
     {% end %}
   end
 

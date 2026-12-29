@@ -1,6 +1,7 @@
 require "./../system/com.cr"
 require "./../foundation.cr"
 require "./../system/variant.cr"
+require "./../libc_bridge.cr"
 
 module Win32cr::Storage::OfflineFiles
   extend self
@@ -2373,25 +2374,25 @@ module Win32cr::Storage::OfflineFiles
 
   def offlineFilesEnable(bEnable : Win32cr::Foundation::BOOL, pbRebootRequired : Win32cr::Foundation::BOOL*) : UInt32
     {% if !flag?(:docs) %}
-    C.OfflineFilesEnable(bEnable, pbRebootRequired)
+    Win32cr::LibCBridge.call C.OfflineFilesEnable(bEnable, pbRebootRequired), "cscapi.dll"
     {% end %}
   end
 
   def offlineFilesStart : UInt32
     {% if !flag?(:docs) %}
-    C.OfflineFilesStart
+    Win32cr::LibCBridge.call C.OfflineFilesStart, "cscapi.dll"
     {% end %}
   end
 
   def offlineFilesQueryStatus(pbActive : Win32cr::Foundation::BOOL*, pbEnabled : Win32cr::Foundation::BOOL*) : UInt32
     {% if !flag?(:docs) %}
-    C.OfflineFilesQueryStatus(pbActive, pbEnabled)
+    Win32cr::LibCBridge.call C.OfflineFilesQueryStatus(pbActive, pbEnabled), "cscapi.dll"
     {% end %}
   end
 
   def offlineFilesQueryStatusEx(pbActive : Win32cr::Foundation::BOOL*, pbEnabled : Win32cr::Foundation::BOOL*, pbAvailable : Win32cr::Foundation::BOOL*) : UInt32
     {% if !flag?(:docs) %}
-    C.OfflineFilesQueryStatusEx(pbActive, pbEnabled, pbAvailable)
+    Win32cr::LibCBridge.call C.OfflineFilesQueryStatusEx(pbActive, pbEnabled, pbAvailable), "cscapi.dll"
     {% end %}
   end
 

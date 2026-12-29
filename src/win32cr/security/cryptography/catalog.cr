@@ -1,6 +1,7 @@
 require "./../../foundation.cr"
 require "./sip.cr"
 require "./../cryptography.cr"
+require "./../../libc_bridge.cr"
 
 module Win32cr::Security::Cryptography::Catalog
   extend self
@@ -132,217 +133,217 @@ module Win32cr::Security::Cryptography::Catalog
 
   def cryptCATOpen(pwszFileName : Win32cr::Foundation::PWSTR, fdwOpenFlags : Win32cr::Security::Cryptography::Catalog::CRYPTCAT_OPEN_FLAGS, hProv : LibC::UIntPtrT, dwPublicVersion : Win32cr::Security::Cryptography::Catalog::CRYPTCAT_VERSION, dwEncodingType : UInt32) : Win32cr::Foundation::HANDLE
     {% if !flag?(:docs) %}
-    C.CryptCATOpen(pwszFileName, fdwOpenFlags, hProv, dwPublicVersion, dwEncodingType)
+    Win32cr::LibCBridge.call C.CryptCATOpen(pwszFileName, fdwOpenFlags, hProv, dwPublicVersion, dwEncodingType), "wintrust.dll"
     {% end %}
   end
 
   def cryptCATClose(hCatalog : Win32cr::Foundation::HANDLE) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.CryptCATClose(hCatalog)
+    Win32cr::LibCBridge.call C.CryptCATClose(hCatalog), "wintrust.dll"
     {% end %}
   end
 
   def cryptCATStoreFromHandle(hCatalog : Win32cr::Foundation::HANDLE) : Win32cr::Security::Cryptography::Catalog::CRYPTCATSTORE*
     {% if !flag?(:docs) %}
-    C.CryptCATStoreFromHandle(hCatalog)
+    Win32cr::LibCBridge.call C.CryptCATStoreFromHandle(hCatalog), "wintrust.dll"
     {% end %}
   end
 
   def cryptCATHandleFromStore(pCatStore : Win32cr::Security::Cryptography::Catalog::CRYPTCATSTORE*) : Win32cr::Foundation::HANDLE
     {% if !flag?(:docs) %}
-    C.CryptCATHandleFromStore(pCatStore)
+    Win32cr::LibCBridge.call C.CryptCATHandleFromStore(pCatStore), "wintrust.dll"
     {% end %}
   end
 
   def cryptCATPersistStore(hCatalog : Win32cr::Foundation::HANDLE) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.CryptCATPersistStore(hCatalog)
+    Win32cr::LibCBridge.call C.CryptCATPersistStore(hCatalog), "wintrust.dll"
     {% end %}
   end
 
   def cryptCATGetCatAttrInfo(hCatalog : Win32cr::Foundation::HANDLE, pwszReferenceTag : Win32cr::Foundation::PWSTR) : Win32cr::Security::Cryptography::Catalog::CRYPTCATATTRIBUTE*
     {% if !flag?(:docs) %}
-    C.CryptCATGetCatAttrInfo(hCatalog, pwszReferenceTag)
+    Win32cr::LibCBridge.call C.CryptCATGetCatAttrInfo(hCatalog, pwszReferenceTag), "wintrust.dll"
     {% end %}
   end
 
   def cryptCATPutCatAttrInfo(hCatalog : Win32cr::Foundation::HANDLE, pwszReferenceTag : Win32cr::Foundation::PWSTR, dwAttrTypeAndAction : UInt32, cbData : UInt32, pbData : UInt8*) : Win32cr::Security::Cryptography::Catalog::CRYPTCATATTRIBUTE*
     {% if !flag?(:docs) %}
-    C.CryptCATPutCatAttrInfo(hCatalog, pwszReferenceTag, dwAttrTypeAndAction, cbData, pbData)
+    Win32cr::LibCBridge.call C.CryptCATPutCatAttrInfo(hCatalog, pwszReferenceTag, dwAttrTypeAndAction, cbData, pbData), "wintrust.dll"
     {% end %}
   end
 
   def cryptCATEnumerateCatAttr(hCatalog : Win32cr::Foundation::HANDLE, pPrevAttr : Win32cr::Security::Cryptography::Catalog::CRYPTCATATTRIBUTE*) : Win32cr::Security::Cryptography::Catalog::CRYPTCATATTRIBUTE*
     {% if !flag?(:docs) %}
-    C.CryptCATEnumerateCatAttr(hCatalog, pPrevAttr)
+    Win32cr::LibCBridge.call C.CryptCATEnumerateCatAttr(hCatalog, pPrevAttr), "wintrust.dll"
     {% end %}
   end
 
   def cryptCATGetMemberInfo(hCatalog : Win32cr::Foundation::HANDLE, pwszReferenceTag : Win32cr::Foundation::PWSTR) : Win32cr::Security::Cryptography::Catalog::CRYPTCATMEMBER*
     {% if !flag?(:docs) %}
-    C.CryptCATGetMemberInfo(hCatalog, pwszReferenceTag)
+    Win32cr::LibCBridge.call C.CryptCATGetMemberInfo(hCatalog, pwszReferenceTag), "wintrust.dll"
     {% end %}
   end
 
   def cryptCATAllocSortedMemberInfo(hCatalog : Win32cr::Foundation::HANDLE, pwszReferenceTag : Win32cr::Foundation::PWSTR) : Win32cr::Security::Cryptography::Catalog::CRYPTCATMEMBER*
     {% if !flag?(:docs) %}
-    C.CryptCATAllocSortedMemberInfo(hCatalog, pwszReferenceTag)
+    Win32cr::LibCBridge.call C.CryptCATAllocSortedMemberInfo(hCatalog, pwszReferenceTag), "wintrust.dll"
     {% end %}
   end
 
   def cryptCATFreeSortedMemberInfo(hCatalog : Win32cr::Foundation::HANDLE, pCatMember : Win32cr::Security::Cryptography::Catalog::CRYPTCATMEMBER*) : Void
     {% if !flag?(:docs) %}
-    C.CryptCATFreeSortedMemberInfo(hCatalog, pCatMember)
+    Win32cr::LibCBridge.call C.CryptCATFreeSortedMemberInfo(hCatalog, pCatMember), "wintrust.dll"
     {% end %}
   end
 
   def cryptCATGetAttrInfo(hCatalog : Win32cr::Foundation::HANDLE, pCatMember : Win32cr::Security::Cryptography::Catalog::CRYPTCATMEMBER*, pwszReferenceTag : Win32cr::Foundation::PWSTR) : Win32cr::Security::Cryptography::Catalog::CRYPTCATATTRIBUTE*
     {% if !flag?(:docs) %}
-    C.CryptCATGetAttrInfo(hCatalog, pCatMember, pwszReferenceTag)
+    Win32cr::LibCBridge.call C.CryptCATGetAttrInfo(hCatalog, pCatMember, pwszReferenceTag), "wintrust.dll"
     {% end %}
   end
 
   def cryptCATPutMemberInfo(hCatalog : Win32cr::Foundation::HANDLE, pwszFileName : Win32cr::Foundation::PWSTR, pwszReferenceTag : Win32cr::Foundation::PWSTR, pgSubjectType : LibC::GUID*, dwCertVersion : UInt32, cbSIPIndirectData : UInt32, pbSIPIndirectData : UInt8*) : Win32cr::Security::Cryptography::Catalog::CRYPTCATMEMBER*
     {% if !flag?(:docs) %}
-    C.CryptCATPutMemberInfo(hCatalog, pwszFileName, pwszReferenceTag, pgSubjectType, dwCertVersion, cbSIPIndirectData, pbSIPIndirectData)
+    Win32cr::LibCBridge.call C.CryptCATPutMemberInfo(hCatalog, pwszFileName, pwszReferenceTag, pgSubjectType, dwCertVersion, cbSIPIndirectData, pbSIPIndirectData), "wintrust.dll"
     {% end %}
   end
 
   def cryptCATPutAttrInfo(hCatalog : Win32cr::Foundation::HANDLE, pCatMember : Win32cr::Security::Cryptography::Catalog::CRYPTCATMEMBER*, pwszReferenceTag : Win32cr::Foundation::PWSTR, dwAttrTypeAndAction : UInt32, cbData : UInt32, pbData : UInt8*) : Win32cr::Security::Cryptography::Catalog::CRYPTCATATTRIBUTE*
     {% if !flag?(:docs) %}
-    C.CryptCATPutAttrInfo(hCatalog, pCatMember, pwszReferenceTag, dwAttrTypeAndAction, cbData, pbData)
+    Win32cr::LibCBridge.call C.CryptCATPutAttrInfo(hCatalog, pCatMember, pwszReferenceTag, dwAttrTypeAndAction, cbData, pbData), "wintrust.dll"
     {% end %}
   end
 
   def cryptCATEnumerateMember(hCatalog : Win32cr::Foundation::HANDLE, pPrevMember : Win32cr::Security::Cryptography::Catalog::CRYPTCATMEMBER*) : Win32cr::Security::Cryptography::Catalog::CRYPTCATMEMBER*
     {% if !flag?(:docs) %}
-    C.CryptCATEnumerateMember(hCatalog, pPrevMember)
+    Win32cr::LibCBridge.call C.CryptCATEnumerateMember(hCatalog, pPrevMember), "wintrust.dll"
     {% end %}
   end
 
   def cryptCATEnumerateAttr(hCatalog : Win32cr::Foundation::HANDLE, pCatMember : Win32cr::Security::Cryptography::Catalog::CRYPTCATMEMBER*, pPrevAttr : Win32cr::Security::Cryptography::Catalog::CRYPTCATATTRIBUTE*) : Win32cr::Security::Cryptography::Catalog::CRYPTCATATTRIBUTE*
     {% if !flag?(:docs) %}
-    C.CryptCATEnumerateAttr(hCatalog, pCatMember, pPrevAttr)
+    Win32cr::LibCBridge.call C.CryptCATEnumerateAttr(hCatalog, pCatMember, pPrevAttr), "wintrust.dll"
     {% end %}
   end
 
   def cryptCATCDFOpen(pwszFilePath : Win32cr::Foundation::PWSTR, pfnParseError : Win32cr::Security::Cryptography::Catalog::PFN_CDF_PARSE_ERROR_CALLBACK) : Win32cr::Security::Cryptography::Catalog::CRYPTCATCDF*
     {% if !flag?(:docs) %}
-    C.CryptCATCDFOpen(pwszFilePath, pfnParseError)
+    Win32cr::LibCBridge.call C.CryptCATCDFOpen(pwszFilePath, pfnParseError), "wintrust.dll"
     {% end %}
   end
 
   def cryptCATCDFClose(pCDF : Win32cr::Security::Cryptography::Catalog::CRYPTCATCDF*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.CryptCATCDFClose(pCDF)
+    Win32cr::LibCBridge.call C.CryptCATCDFClose(pCDF), "wintrust.dll"
     {% end %}
   end
 
   def cryptCATCDFEnumCatAttributes(pCDF : Win32cr::Security::Cryptography::Catalog::CRYPTCATCDF*, pPrevAttr : Win32cr::Security::Cryptography::Catalog::CRYPTCATATTRIBUTE*, pfnParseError : Win32cr::Security::Cryptography::Catalog::PFN_CDF_PARSE_ERROR_CALLBACK) : Win32cr::Security::Cryptography::Catalog::CRYPTCATATTRIBUTE*
     {% if !flag?(:docs) %}
-    C.CryptCATCDFEnumCatAttributes(pCDF, pPrevAttr, pfnParseError)
+    Win32cr::LibCBridge.call C.CryptCATCDFEnumCatAttributes(pCDF, pPrevAttr, pfnParseError), "wintrust.dll"
     {% end %}
   end
 
   def cryptCATCDFEnumMembers(pCDF : Win32cr::Security::Cryptography::Catalog::CRYPTCATCDF*, pPrevMember : Win32cr::Security::Cryptography::Catalog::CRYPTCATMEMBER*, pfnParseError : Win32cr::Security::Cryptography::Catalog::PFN_CDF_PARSE_ERROR_CALLBACK) : Win32cr::Security::Cryptography::Catalog::CRYPTCATMEMBER*
     {% if !flag?(:docs) %}
-    C.CryptCATCDFEnumMembers(pCDF, pPrevMember, pfnParseError)
+    Win32cr::LibCBridge.call C.CryptCATCDFEnumMembers(pCDF, pPrevMember, pfnParseError), "wintrust.dll"
     {% end %}
   end
 
   def cryptCATCDFEnumAttributes(pCDF : Win32cr::Security::Cryptography::Catalog::CRYPTCATCDF*, pMember : Win32cr::Security::Cryptography::Catalog::CRYPTCATMEMBER*, pPrevAttr : Win32cr::Security::Cryptography::Catalog::CRYPTCATATTRIBUTE*, pfnParseError : Win32cr::Security::Cryptography::Catalog::PFN_CDF_PARSE_ERROR_CALLBACK) : Win32cr::Security::Cryptography::Catalog::CRYPTCATATTRIBUTE*
     {% if !flag?(:docs) %}
-    C.CryptCATCDFEnumAttributes(pCDF, pMember, pPrevAttr, pfnParseError)
+    Win32cr::LibCBridge.call C.CryptCATCDFEnumAttributes(pCDF, pMember, pPrevAttr, pfnParseError), "wintrust.dll"
     {% end %}
   end
 
   def isCatalogFile(hFile : Win32cr::Foundation::HANDLE, pwszFileName : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.IsCatalogFile(hFile, pwszFileName)
+    Win32cr::LibCBridge.call C.IsCatalogFile(hFile, pwszFileName), "wintrust.dll"
     {% end %}
   end
 
   def cryptCATAdminAcquireContext(phCatAdmin : LibC::IntPtrT*, pgSubsystem : LibC::GUID*, dwFlags : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.CryptCATAdminAcquireContext(phCatAdmin, pgSubsystem, dwFlags)
+    Win32cr::LibCBridge.call C.CryptCATAdminAcquireContext(phCatAdmin, pgSubsystem, dwFlags), "wintrust.dll"
     {% end %}
   end
 
   def cryptCATAdminAcquireContext2(phCatAdmin : LibC::IntPtrT*, pgSubsystem : LibC::GUID*, pwszHashAlgorithm : Win32cr::Foundation::PWSTR, pStrongHashPolicy : Win32cr::Security::Cryptography::CERT_STRONG_SIGN_PARA*, dwFlags : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.CryptCATAdminAcquireContext2(phCatAdmin, pgSubsystem, pwszHashAlgorithm, pStrongHashPolicy, dwFlags)
+    Win32cr::LibCBridge.call C.CryptCATAdminAcquireContext2(phCatAdmin, pgSubsystem, pwszHashAlgorithm, pStrongHashPolicy, dwFlags), "wintrust.dll"
     {% end %}
   end
 
   def cryptCATAdminReleaseContext(hCatAdmin : LibC::IntPtrT, dwFlags : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.CryptCATAdminReleaseContext(hCatAdmin, dwFlags)
+    Win32cr::LibCBridge.call C.CryptCATAdminReleaseContext(hCatAdmin, dwFlags), "wintrust.dll"
     {% end %}
   end
 
   def cryptCATAdminReleaseCatalogContext(hCatAdmin : LibC::IntPtrT, hCatInfo : LibC::IntPtrT, dwFlags : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.CryptCATAdminReleaseCatalogContext(hCatAdmin, hCatInfo, dwFlags)
+    Win32cr::LibCBridge.call C.CryptCATAdminReleaseCatalogContext(hCatAdmin, hCatInfo, dwFlags), "wintrust.dll"
     {% end %}
   end
 
   def cryptCATAdminEnumCatalogFromHash(hCatAdmin : LibC::IntPtrT, pbHash : UInt8*, cbHash : UInt32, dwFlags : UInt32, phPrevCatInfo : LibC::IntPtrT*) : LibC::IntPtrT
     {% if !flag?(:docs) %}
-    C.CryptCATAdminEnumCatalogFromHash(hCatAdmin, pbHash, cbHash, dwFlags, phPrevCatInfo)
+    Win32cr::LibCBridge.call C.CryptCATAdminEnumCatalogFromHash(hCatAdmin, pbHash, cbHash, dwFlags, phPrevCatInfo), "wintrust.dll"
     {% end %}
   end
 
   def cryptCATAdminCalcHashFromFileHandle(hFile : Win32cr::Foundation::HANDLE, pcbHash : UInt32*, pbHash : UInt8*, dwFlags : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.CryptCATAdminCalcHashFromFileHandle(hFile, pcbHash, pbHash, dwFlags)
+    Win32cr::LibCBridge.call C.CryptCATAdminCalcHashFromFileHandle(hFile, pcbHash, pbHash, dwFlags), "wintrust.dll"
     {% end %}
   end
 
   def cryptCATAdminCalcHashFromFileHandle2(hCatAdmin : LibC::IntPtrT, hFile : Win32cr::Foundation::HANDLE, pcbHash : UInt32*, pbHash : UInt8*, dwFlags : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.CryptCATAdminCalcHashFromFileHandle2(hCatAdmin, hFile, pcbHash, pbHash, dwFlags)
+    Win32cr::LibCBridge.call C.CryptCATAdminCalcHashFromFileHandle2(hCatAdmin, hFile, pcbHash, pbHash, dwFlags), "wintrust.dll"
     {% end %}
   end
 
   def cryptCATAdminAddCatalog(hCatAdmin : LibC::IntPtrT, pwszCatalogFile : Win32cr::Foundation::PWSTR, pwszSelectBaseName : Win32cr::Foundation::PWSTR, dwFlags : UInt32) : LibC::IntPtrT
     {% if !flag?(:docs) %}
-    C.CryptCATAdminAddCatalog(hCatAdmin, pwszCatalogFile, pwszSelectBaseName, dwFlags)
+    Win32cr::LibCBridge.call C.CryptCATAdminAddCatalog(hCatAdmin, pwszCatalogFile, pwszSelectBaseName, dwFlags), "wintrust.dll"
     {% end %}
   end
 
   def cryptCATAdminRemoveCatalog(hCatAdmin : LibC::IntPtrT, pwszCatalogFile : Win32cr::Foundation::PWSTR, dwFlags : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.CryptCATAdminRemoveCatalog(hCatAdmin, pwszCatalogFile, dwFlags)
+    Win32cr::LibCBridge.call C.CryptCATAdminRemoveCatalog(hCatAdmin, pwszCatalogFile, dwFlags), "wintrust.dll"
     {% end %}
   end
 
   def cryptCATCatalogInfoFromContext(hCatInfo : LibC::IntPtrT, psCatInfo : Win32cr::Security::Cryptography::Catalog::CATALOG_INFO*, dwFlags : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.CryptCATCatalogInfoFromContext(hCatInfo, psCatInfo, dwFlags)
+    Win32cr::LibCBridge.call C.CryptCATCatalogInfoFromContext(hCatInfo, psCatInfo, dwFlags), "wintrust.dll"
     {% end %}
   end
 
   def cryptCATAdminResolveCatalogPath(hCatAdmin : LibC::IntPtrT, pwszCatalogFile : Win32cr::Foundation::PWSTR, psCatInfo : Win32cr::Security::Cryptography::Catalog::CATALOG_INFO*, dwFlags : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.CryptCATAdminResolveCatalogPath(hCatAdmin, pwszCatalogFile, psCatInfo, dwFlags)
+    Win32cr::LibCBridge.call C.CryptCATAdminResolveCatalogPath(hCatAdmin, pwszCatalogFile, psCatInfo, dwFlags), "wintrust.dll"
     {% end %}
   end
 
   def cryptCATAdminPauseServiceForBackup(dwFlags : UInt32, fResume : Win32cr::Foundation::BOOL) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.CryptCATAdminPauseServiceForBackup(dwFlags, fResume)
+    Win32cr::LibCBridge.call C.CryptCATAdminPauseServiceForBackup(dwFlags, fResume), "wintrust.dll"
     {% end %}
   end
 
   def cryptCATCDFEnumMembersByCDFTagEx(pCDF : Win32cr::Security::Cryptography::Catalog::CRYPTCATCDF*, pwszPrevCDFTag : Win32cr::Foundation::PWSTR, pfnParseError : Win32cr::Security::Cryptography::Catalog::PFN_CDF_PARSE_ERROR_CALLBACK, ppMember : Win32cr::Security::Cryptography::Catalog::CRYPTCATMEMBER**, fContinueOnError : Win32cr::Foundation::BOOL, pvReserved : Void*) : Win32cr::Foundation::PWSTR
     {% if !flag?(:docs) %}
-    C.CryptCATCDFEnumMembersByCDFTagEx(pCDF, pwszPrevCDFTag, pfnParseError, ppMember, fContinueOnError, pvReserved)
+    Win32cr::LibCBridge.call C.CryptCATCDFEnumMembersByCDFTagEx(pCDF, pwszPrevCDFTag, pfnParseError, ppMember, fContinueOnError, pvReserved), "wintrust.dll"
     {% end %}
   end
 
   def cryptCATCDFEnumAttributesWithCDFTag(pCDF : Win32cr::Security::Cryptography::Catalog::CRYPTCATCDF*, pwszMemberTag : Win32cr::Foundation::PWSTR, pMember : Win32cr::Security::Cryptography::Catalog::CRYPTCATMEMBER*, pPrevAttr : Win32cr::Security::Cryptography::Catalog::CRYPTCATATTRIBUTE*, pfnParseError : Win32cr::Security::Cryptography::Catalog::PFN_CDF_PARSE_ERROR_CALLBACK) : Win32cr::Security::Cryptography::Catalog::CRYPTCATATTRIBUTE*
     {% if !flag?(:docs) %}
-    C.CryptCATCDFEnumAttributesWithCDFTag(pCDF, pwszMemberTag, pMember, pPrevAttr, pfnParseError)
+    Win32cr::LibCBridge.call C.CryptCATCDFEnumAttributesWithCDFTag(pCDF, pwszMemberTag, pMember, pPrevAttr, pfnParseError), "wintrust.dll"
     {% end %}
   end
 

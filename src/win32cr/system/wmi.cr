@@ -1,6 +1,7 @@
 require "./com.cr"
 require "./../foundation.cr"
 require "./variant.cr"
+require "./../libc_bridge.cr"
 
 module Win32cr::System::Wmi
   extend self
@@ -7238,7 +7239,7 @@ module Win32cr::System::Wmi
 
   def mIApplicationInitializeV1(flags : UInt32, applicationID : UInt16*, extendedError : Win32cr::System::Wmi::MI_Instance**, application : Win32cr::System::Wmi::MI_Application*) : Win32cr::System::Wmi::MI_Result
     {% if !flag?(:docs) %}
-    C.MI_Application_InitializeV1(flags, applicationID, extendedError, application)
+    Win32cr::LibCBridge.call C.MI_Application_InitializeV1(flags, applicationID, extendedError, application), "mi.dll"
     {% end %}
   end
 

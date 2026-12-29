@@ -2,6 +2,7 @@ require "./../foundation.cr"
 require "./../networking/win_sock.cr"
 require "./power.cr"
 require "./host_compute_system.cr"
+require "./../libc_bridge.cr"
 
 module Win32cr::System::Hypervisor
   extend self
@@ -4440,7 +4441,7 @@ module Win32cr::System::Hypervisor
 {% if flag?(:x86_64) || flag?(:aarch64) %}
   def wHvGetCapability(capability_code : Win32cr::System::Hypervisor::WHV_CAPABILITY_CODE, capability_buffer : Void*, capability_buffer_size_in_bytes : UInt32, written_size_in_bytes : UInt32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WHvGetCapability(capability_code, capability_buffer, capability_buffer_size_in_bytes, written_size_in_bytes)
+    Win32cr::LibCBridge.call C.WHvGetCapability(capability_code, capability_buffer, capability_buffer_size_in_bytes, written_size_in_bytes), "winhvplatform.dll"
     {% end %}
   end
 {% end %}
@@ -4448,7 +4449,7 @@ module Win32cr::System::Hypervisor
 {% if flag?(:x86_64) || flag?(:aarch64) %}
   def wHvCreatePartition(partition : Win32cr::System::Hypervisor::WHV_PARTITION_HANDLE*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WHvCreatePartition(partition)
+    Win32cr::LibCBridge.call C.WHvCreatePartition(partition), "winhvplatform.dll"
     {% end %}
   end
 {% end %}
@@ -4456,7 +4457,7 @@ module Win32cr::System::Hypervisor
 {% if flag?(:x86_64) || flag?(:aarch64) %}
   def wHvSetupPartition(partition : Win32cr::System::Hypervisor::WHV_PARTITION_HANDLE) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WHvSetupPartition(partition)
+    Win32cr::LibCBridge.call C.WHvSetupPartition(partition), "winhvplatform.dll"
     {% end %}
   end
 {% end %}
@@ -4464,7 +4465,7 @@ module Win32cr::System::Hypervisor
 {% if flag?(:x86_64) || flag?(:aarch64) %}
   def wHvResetPartition(partition : Win32cr::System::Hypervisor::WHV_PARTITION_HANDLE) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WHvResetPartition(partition)
+    Win32cr::LibCBridge.call C.WHvResetPartition(partition), "winhvplatform.dll"
     {% end %}
   end
 {% end %}
@@ -4472,7 +4473,7 @@ module Win32cr::System::Hypervisor
 {% if flag?(:x86_64) || flag?(:aarch64) %}
   def wHvDeletePartition(partition : Win32cr::System::Hypervisor::WHV_PARTITION_HANDLE) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WHvDeletePartition(partition)
+    Win32cr::LibCBridge.call C.WHvDeletePartition(partition), "winhvplatform.dll"
     {% end %}
   end
 {% end %}
@@ -4480,7 +4481,7 @@ module Win32cr::System::Hypervisor
 {% if flag?(:x86_64) || flag?(:aarch64) %}
   def wHvGetPartitionProperty(partition : Win32cr::System::Hypervisor::WHV_PARTITION_HANDLE, property_code : Win32cr::System::Hypervisor::WHV_PARTITION_PROPERTY_CODE, property_buffer : Void*, property_buffer_size_in_bytes : UInt32, written_size_in_bytes : UInt32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WHvGetPartitionProperty(partition, property_code, property_buffer, property_buffer_size_in_bytes, written_size_in_bytes)
+    Win32cr::LibCBridge.call C.WHvGetPartitionProperty(partition, property_code, property_buffer, property_buffer_size_in_bytes, written_size_in_bytes), "winhvplatform.dll"
     {% end %}
   end
 {% end %}
@@ -4488,7 +4489,7 @@ module Win32cr::System::Hypervisor
 {% if flag?(:x86_64) || flag?(:aarch64) %}
   def wHvSetPartitionProperty(partition : Win32cr::System::Hypervisor::WHV_PARTITION_HANDLE, property_code : Win32cr::System::Hypervisor::WHV_PARTITION_PROPERTY_CODE, property_buffer : Void*, property_buffer_size_in_bytes : UInt32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WHvSetPartitionProperty(partition, property_code, property_buffer, property_buffer_size_in_bytes)
+    Win32cr::LibCBridge.call C.WHvSetPartitionProperty(partition, property_code, property_buffer, property_buffer_size_in_bytes), "winhvplatform.dll"
     {% end %}
   end
 {% end %}
@@ -4496,7 +4497,7 @@ module Win32cr::System::Hypervisor
 {% if flag?(:x86_64) || flag?(:aarch64) %}
   def wHvSuspendPartitionTime(partition : Win32cr::System::Hypervisor::WHV_PARTITION_HANDLE) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WHvSuspendPartitionTime(partition)
+    Win32cr::LibCBridge.call C.WHvSuspendPartitionTime(partition), "winhvplatform.dll"
     {% end %}
   end
 {% end %}
@@ -4504,7 +4505,7 @@ module Win32cr::System::Hypervisor
 {% if flag?(:x86_64) || flag?(:aarch64) %}
   def wHvResumePartitionTime(partition : Win32cr::System::Hypervisor::WHV_PARTITION_HANDLE) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WHvResumePartitionTime(partition)
+    Win32cr::LibCBridge.call C.WHvResumePartitionTime(partition), "winhvplatform.dll"
     {% end %}
   end
 {% end %}
@@ -4512,7 +4513,7 @@ module Win32cr::System::Hypervisor
 {% if flag?(:x86_64) || flag?(:aarch64) %}
   def wHvMapGpaRange(partition : Win32cr::System::Hypervisor::WHV_PARTITION_HANDLE, source_address : Void*, guest_address : UInt64, size_in_bytes : UInt64, flags : Win32cr::System::Hypervisor::WHV_MAP_GPA_RANGE_FLAGS) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WHvMapGpaRange(partition, source_address, guest_address, size_in_bytes, flags)
+    Win32cr::LibCBridge.call C.WHvMapGpaRange(partition, source_address, guest_address, size_in_bytes, flags), "winhvplatform.dll"
     {% end %}
   end
 {% end %}
@@ -4520,7 +4521,7 @@ module Win32cr::System::Hypervisor
 {% if flag?(:x86_64) || flag?(:aarch64) %}
   def wHvMapGpaRange2(partition : Win32cr::System::Hypervisor::WHV_PARTITION_HANDLE, process : Win32cr::Foundation::HANDLE, source_address : Void*, guest_address : UInt64, size_in_bytes : UInt64, flags : Win32cr::System::Hypervisor::WHV_MAP_GPA_RANGE_FLAGS) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WHvMapGpaRange2(partition, process, source_address, guest_address, size_in_bytes, flags)
+    Win32cr::LibCBridge.call C.WHvMapGpaRange2(partition, process, source_address, guest_address, size_in_bytes, flags), "winhvplatform.dll"
     {% end %}
   end
 {% end %}
@@ -4528,7 +4529,7 @@ module Win32cr::System::Hypervisor
 {% if flag?(:x86_64) || flag?(:aarch64) %}
   def wHvUnmapGpaRange(partition : Win32cr::System::Hypervisor::WHV_PARTITION_HANDLE, guest_address : UInt64, size_in_bytes : UInt64) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WHvUnmapGpaRange(partition, guest_address, size_in_bytes)
+    Win32cr::LibCBridge.call C.WHvUnmapGpaRange(partition, guest_address, size_in_bytes), "winhvplatform.dll"
     {% end %}
   end
 {% end %}
@@ -4536,7 +4537,7 @@ module Win32cr::System::Hypervisor
 {% if flag?(:x86_64) || flag?(:aarch64) %}
   def wHvTranslateGva(partition : Win32cr::System::Hypervisor::WHV_PARTITION_HANDLE, vp_index : UInt32, gva : UInt64, translate_flags : Win32cr::System::Hypervisor::WHV_TRANSLATE_GVA_FLAGS, translation_result : Win32cr::System::Hypervisor::WHV_TRANSLATE_GVA_RESULT*, gpa : UInt64*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WHvTranslateGva(partition, vp_index, gva, translate_flags, translation_result, gpa)
+    Win32cr::LibCBridge.call C.WHvTranslateGva(partition, vp_index, gva, translate_flags, translation_result, gpa), "winhvplatform.dll"
     {% end %}
   end
 {% end %}
@@ -4544,7 +4545,7 @@ module Win32cr::System::Hypervisor
 {% if flag?(:x86_64) || flag?(:aarch64) %}
   def wHvCreateVirtualProcessor(partition : Win32cr::System::Hypervisor::WHV_PARTITION_HANDLE, vp_index : UInt32, flags : UInt32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WHvCreateVirtualProcessor(partition, vp_index, flags)
+    Win32cr::LibCBridge.call C.WHvCreateVirtualProcessor(partition, vp_index, flags), "winhvplatform.dll"
     {% end %}
   end
 {% end %}
@@ -4552,7 +4553,7 @@ module Win32cr::System::Hypervisor
 {% if flag?(:x86_64) || flag?(:aarch64) %}
   def wHvCreateVirtualProcessor2(partition : Win32cr::System::Hypervisor::WHV_PARTITION_HANDLE, vp_index : UInt32, properties : Win32cr::System::Hypervisor::WHV_VIRTUAL_PROCESSOR_PROPERTY*, property_count : UInt32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WHvCreateVirtualProcessor2(partition, vp_index, properties, property_count)
+    Win32cr::LibCBridge.call C.WHvCreateVirtualProcessor2(partition, vp_index, properties, property_count), "winhvplatform.dll"
     {% end %}
   end
 {% end %}
@@ -4560,7 +4561,7 @@ module Win32cr::System::Hypervisor
 {% if flag?(:x86_64) || flag?(:aarch64) %}
   def wHvDeleteVirtualProcessor(partition : Win32cr::System::Hypervisor::WHV_PARTITION_HANDLE, vp_index : UInt32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WHvDeleteVirtualProcessor(partition, vp_index)
+    Win32cr::LibCBridge.call C.WHvDeleteVirtualProcessor(partition, vp_index), "winhvplatform.dll"
     {% end %}
   end
 {% end %}
@@ -4568,7 +4569,7 @@ module Win32cr::System::Hypervisor
 {% if flag?(:x86_64) || flag?(:aarch64) %}
   def wHvRunVirtualProcessor(partition : Win32cr::System::Hypervisor::WHV_PARTITION_HANDLE, vp_index : UInt32, exit_context : Void*, exit_context_size_in_bytes : UInt32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WHvRunVirtualProcessor(partition, vp_index, exit_context, exit_context_size_in_bytes)
+    Win32cr::LibCBridge.call C.WHvRunVirtualProcessor(partition, vp_index, exit_context, exit_context_size_in_bytes), "winhvplatform.dll"
     {% end %}
   end
 {% end %}
@@ -4576,7 +4577,7 @@ module Win32cr::System::Hypervisor
 {% if flag?(:x86_64) || flag?(:aarch64) %}
   def wHvCancelRunVirtualProcessor(partition : Win32cr::System::Hypervisor::WHV_PARTITION_HANDLE, vp_index : UInt32, flags : UInt32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WHvCancelRunVirtualProcessor(partition, vp_index, flags)
+    Win32cr::LibCBridge.call C.WHvCancelRunVirtualProcessor(partition, vp_index, flags), "winhvplatform.dll"
     {% end %}
   end
 {% end %}
@@ -4584,7 +4585,7 @@ module Win32cr::System::Hypervisor
 {% if flag?(:x86_64) || flag?(:aarch64) %}
   def wHvGetVirtualProcessorRegisters(partition : Win32cr::System::Hypervisor::WHV_PARTITION_HANDLE, vp_index : UInt32, register_names : Win32cr::System::Hypervisor::WHV_REGISTER_NAME*, register_count : UInt32, register_values : Win32cr::System::Hypervisor::WHV_REGISTER_VALUE*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WHvGetVirtualProcessorRegisters(partition, vp_index, register_names, register_count, register_values)
+    Win32cr::LibCBridge.call C.WHvGetVirtualProcessorRegisters(partition, vp_index, register_names, register_count, register_values), "winhvplatform.dll"
     {% end %}
   end
 {% end %}
@@ -4592,7 +4593,7 @@ module Win32cr::System::Hypervisor
 {% if flag?(:x86_64) || flag?(:aarch64) %}
   def wHvSetVirtualProcessorRegisters(partition : Win32cr::System::Hypervisor::WHV_PARTITION_HANDLE, vp_index : UInt32, register_names : Win32cr::System::Hypervisor::WHV_REGISTER_NAME*, register_count : UInt32, register_values : Win32cr::System::Hypervisor::WHV_REGISTER_VALUE*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WHvSetVirtualProcessorRegisters(partition, vp_index, register_names, register_count, register_values)
+    Win32cr::LibCBridge.call C.WHvSetVirtualProcessorRegisters(partition, vp_index, register_names, register_count, register_values), "winhvplatform.dll"
     {% end %}
   end
 {% end %}
@@ -4600,7 +4601,7 @@ module Win32cr::System::Hypervisor
 {% if flag?(:x86_64) %}
   def wHvGetVirtualProcessorInterruptControllerState(partition : Win32cr::System::Hypervisor::WHV_PARTITION_HANDLE, vp_index : UInt32, state : Void*, state_size : UInt32, written_size : UInt32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WHvGetVirtualProcessorInterruptControllerState(partition, vp_index, state, state_size, written_size)
+    Win32cr::LibCBridge.call C.WHvGetVirtualProcessorInterruptControllerState(partition, vp_index, state, state_size, written_size), "winhvplatform.dll"
     {% end %}
   end
 {% end %}
@@ -4608,7 +4609,7 @@ module Win32cr::System::Hypervisor
 {% if flag?(:x86_64) %}
   def wHvSetVirtualProcessorInterruptControllerState(partition : Win32cr::System::Hypervisor::WHV_PARTITION_HANDLE, vp_index : UInt32, state : Void*, state_size : UInt32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WHvSetVirtualProcessorInterruptControllerState(partition, vp_index, state, state_size)
+    Win32cr::LibCBridge.call C.WHvSetVirtualProcessorInterruptControllerState(partition, vp_index, state, state_size), "winhvplatform.dll"
     {% end %}
   end
 {% end %}
@@ -4616,7 +4617,7 @@ module Win32cr::System::Hypervisor
 {% if flag?(:x86_64) || flag?(:aarch64) %}
   def wHvRequestInterrupt(partition : Win32cr::System::Hypervisor::WHV_PARTITION_HANDLE, interrupt : Win32cr::System::Hypervisor::WHV_INTERRUPT_CONTROL*, interrupt_control_size : UInt32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WHvRequestInterrupt(partition, interrupt, interrupt_control_size)
+    Win32cr::LibCBridge.call C.WHvRequestInterrupt(partition, interrupt, interrupt_control_size), "winhvplatform.dll"
     {% end %}
   end
 {% end %}
@@ -4624,7 +4625,7 @@ module Win32cr::System::Hypervisor
 {% if flag?(:x86_64) %}
   def wHvGetVirtualProcessorXsaveState(partition : Win32cr::System::Hypervisor::WHV_PARTITION_HANDLE, vp_index : UInt32, buffer : Void*, buffer_size_in_bytes : UInt32, bytes_written : UInt32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WHvGetVirtualProcessorXsaveState(partition, vp_index, buffer, buffer_size_in_bytes, bytes_written)
+    Win32cr::LibCBridge.call C.WHvGetVirtualProcessorXsaveState(partition, vp_index, buffer, buffer_size_in_bytes, bytes_written), "winhvplatform.dll"
     {% end %}
   end
 {% end %}
@@ -4632,7 +4633,7 @@ module Win32cr::System::Hypervisor
 {% if flag?(:x86_64) %}
   def wHvSetVirtualProcessorXsaveState(partition : Win32cr::System::Hypervisor::WHV_PARTITION_HANDLE, vp_index : UInt32, buffer : Void*, buffer_size_in_bytes : UInt32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WHvSetVirtualProcessorXsaveState(partition, vp_index, buffer, buffer_size_in_bytes)
+    Win32cr::LibCBridge.call C.WHvSetVirtualProcessorXsaveState(partition, vp_index, buffer, buffer_size_in_bytes), "winhvplatform.dll"
     {% end %}
   end
 {% end %}
@@ -4640,7 +4641,7 @@ module Win32cr::System::Hypervisor
 {% if flag?(:x86_64) || flag?(:aarch64) %}
   def wHvQueryGpaRangeDirtyBitmap(partition : Win32cr::System::Hypervisor::WHV_PARTITION_HANDLE, guest_address : UInt64, range_size_in_bytes : UInt64, bitmap : UInt64*, bitmap_size_in_bytes : UInt32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WHvQueryGpaRangeDirtyBitmap(partition, guest_address, range_size_in_bytes, bitmap, bitmap_size_in_bytes)
+    Win32cr::LibCBridge.call C.WHvQueryGpaRangeDirtyBitmap(partition, guest_address, range_size_in_bytes, bitmap, bitmap_size_in_bytes), "winhvplatform.dll"
     {% end %}
   end
 {% end %}
@@ -4648,7 +4649,7 @@ module Win32cr::System::Hypervisor
 {% if flag?(:x86_64) || flag?(:aarch64) %}
   def wHvGetPartitionCounters(partition : Win32cr::System::Hypervisor::WHV_PARTITION_HANDLE, counter_set : Win32cr::System::Hypervisor::WHV_PARTITION_COUNTER_SET, buffer : Void*, buffer_size_in_bytes : UInt32, bytes_written : UInt32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WHvGetPartitionCounters(partition, counter_set, buffer, buffer_size_in_bytes, bytes_written)
+    Win32cr::LibCBridge.call C.WHvGetPartitionCounters(partition, counter_set, buffer, buffer_size_in_bytes, bytes_written), "winhvplatform.dll"
     {% end %}
   end
 {% end %}
@@ -4656,7 +4657,7 @@ module Win32cr::System::Hypervisor
 {% if flag?(:x86_64) || flag?(:aarch64) %}
   def wHvGetVirtualProcessorCounters(partition : Win32cr::System::Hypervisor::WHV_PARTITION_HANDLE, vp_index : UInt32, counter_set : Win32cr::System::Hypervisor::WHV_PROCESSOR_COUNTER_SET, buffer : Void*, buffer_size_in_bytes : UInt32, bytes_written : UInt32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WHvGetVirtualProcessorCounters(partition, vp_index, counter_set, buffer, buffer_size_in_bytes, bytes_written)
+    Win32cr::LibCBridge.call C.WHvGetVirtualProcessorCounters(partition, vp_index, counter_set, buffer, buffer_size_in_bytes, bytes_written), "winhvplatform.dll"
     {% end %}
   end
 {% end %}
@@ -4664,7 +4665,7 @@ module Win32cr::System::Hypervisor
 {% if flag?(:x86_64) %}
   def wHvGetVirtualProcessorInterruptControllerState2(partition : Win32cr::System::Hypervisor::WHV_PARTITION_HANDLE, vp_index : UInt32, state : Void*, state_size : UInt32, written_size : UInt32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WHvGetVirtualProcessorInterruptControllerState2(partition, vp_index, state, state_size, written_size)
+    Win32cr::LibCBridge.call C.WHvGetVirtualProcessorInterruptControllerState2(partition, vp_index, state, state_size, written_size), "winhvplatform.dll"
     {% end %}
   end
 {% end %}
@@ -4672,7 +4673,7 @@ module Win32cr::System::Hypervisor
 {% if flag?(:x86_64) %}
   def wHvSetVirtualProcessorInterruptControllerState2(partition : Win32cr::System::Hypervisor::WHV_PARTITION_HANDLE, vp_index : UInt32, state : Void*, state_size : UInt32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WHvSetVirtualProcessorInterruptControllerState2(partition, vp_index, state, state_size)
+    Win32cr::LibCBridge.call C.WHvSetVirtualProcessorInterruptControllerState2(partition, vp_index, state, state_size), "winhvplatform.dll"
     {% end %}
   end
 {% end %}
@@ -4680,7 +4681,7 @@ module Win32cr::System::Hypervisor
 {% if flag?(:x86_64) || flag?(:aarch64) %}
   def wHvRegisterPartitionDoorbellEvent(partition : Win32cr::System::Hypervisor::WHV_PARTITION_HANDLE, match_data : Win32cr::System::Hypervisor::WHV_DOORBELL_MATCH_DATA*, event_handle : Win32cr::Foundation::HANDLE) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WHvRegisterPartitionDoorbellEvent(partition, match_data, event_handle)
+    Win32cr::LibCBridge.call C.WHvRegisterPartitionDoorbellEvent(partition, match_data, event_handle), "winhvplatform.dll"
     {% end %}
   end
 {% end %}
@@ -4688,7 +4689,7 @@ module Win32cr::System::Hypervisor
 {% if flag?(:x86_64) || flag?(:aarch64) %}
   def wHvUnregisterPartitionDoorbellEvent(partition : Win32cr::System::Hypervisor::WHV_PARTITION_HANDLE, match_data : Win32cr::System::Hypervisor::WHV_DOORBELL_MATCH_DATA*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WHvUnregisterPartitionDoorbellEvent(partition, match_data)
+    Win32cr::LibCBridge.call C.WHvUnregisterPartitionDoorbellEvent(partition, match_data), "winhvplatform.dll"
     {% end %}
   end
 {% end %}
@@ -4696,7 +4697,7 @@ module Win32cr::System::Hypervisor
 {% if flag?(:x86_64) || flag?(:aarch64) %}
   def wHvAdviseGpaRange(partition : Win32cr::System::Hypervisor::WHV_PARTITION_HANDLE, gpa_ranges : Win32cr::System::Hypervisor::WHV_MEMORY_RANGE_ENTRY*, gpa_ranges_count : UInt32, advice : Win32cr::System::Hypervisor::WHV_ADVISE_GPA_RANGE_CODE, advice_buffer : Void*, advice_buffer_size_in_bytes : UInt32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WHvAdviseGpaRange(partition, gpa_ranges, gpa_ranges_count, advice, advice_buffer, advice_buffer_size_in_bytes)
+    Win32cr::LibCBridge.call C.WHvAdviseGpaRange(partition, gpa_ranges, gpa_ranges_count, advice, advice_buffer, advice_buffer_size_in_bytes), "winhvplatform.dll"
     {% end %}
   end
 {% end %}
@@ -4704,7 +4705,7 @@ module Win32cr::System::Hypervisor
 {% if flag?(:x86_64) || flag?(:aarch64) %}
   def wHvReadGpaRange(partition : Win32cr::System::Hypervisor::WHV_PARTITION_HANDLE, vp_index : UInt32, guest_address : UInt64, controls : Win32cr::System::Hypervisor::WHV_ACCESS_GPA_CONTROLS, data : Void*, data_size_in_bytes : UInt32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WHvReadGpaRange(partition, vp_index, guest_address, controls, data, data_size_in_bytes)
+    Win32cr::LibCBridge.call C.WHvReadGpaRange(partition, vp_index, guest_address, controls, data, data_size_in_bytes), "winhvplatform.dll"
     {% end %}
   end
 {% end %}
@@ -4712,7 +4713,7 @@ module Win32cr::System::Hypervisor
 {% if flag?(:x86_64) || flag?(:aarch64) %}
   def wHvWriteGpaRange(partition : Win32cr::System::Hypervisor::WHV_PARTITION_HANDLE, vp_index : UInt32, guest_address : UInt64, controls : Win32cr::System::Hypervisor::WHV_ACCESS_GPA_CONTROLS, data : Void*, data_size_in_bytes : UInt32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WHvWriteGpaRange(partition, vp_index, guest_address, controls, data, data_size_in_bytes)
+    Win32cr::LibCBridge.call C.WHvWriteGpaRange(partition, vp_index, guest_address, controls, data, data_size_in_bytes), "winhvplatform.dll"
     {% end %}
   end
 {% end %}
@@ -4720,7 +4721,7 @@ module Win32cr::System::Hypervisor
 {% if flag?(:x86_64) || flag?(:aarch64) %}
   def wHvSignalVirtualProcessorSynicEvent(partition : Win32cr::System::Hypervisor::WHV_PARTITION_HANDLE, synic_event : Win32cr::System::Hypervisor::WHV_SYNIC_EVENT_PARAMETERS, newly_signaled : Win32cr::Foundation::BOOL*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WHvSignalVirtualProcessorSynicEvent(partition, synic_event, newly_signaled)
+    Win32cr::LibCBridge.call C.WHvSignalVirtualProcessorSynicEvent(partition, synic_event, newly_signaled), "winhvplatform.dll"
     {% end %}
   end
 {% end %}
@@ -4728,7 +4729,7 @@ module Win32cr::System::Hypervisor
 {% if flag?(:x86_64) || flag?(:aarch64) %}
   def wHvGetVirtualProcessorState(partition : Win32cr::System::Hypervisor::WHV_PARTITION_HANDLE, vp_index : UInt32, state_type : Win32cr::System::Hypervisor::WHV_VIRTUAL_PROCESSOR_STATE_TYPE, buffer : Void*, buffer_size_in_bytes : UInt32, bytes_written : UInt32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WHvGetVirtualProcessorState(partition, vp_index, state_type, buffer, buffer_size_in_bytes, bytes_written)
+    Win32cr::LibCBridge.call C.WHvGetVirtualProcessorState(partition, vp_index, state_type, buffer, buffer_size_in_bytes, bytes_written), "winhvplatform.dll"
     {% end %}
   end
 {% end %}
@@ -4736,7 +4737,7 @@ module Win32cr::System::Hypervisor
 {% if flag?(:x86_64) || flag?(:aarch64) %}
   def wHvSetVirtualProcessorState(partition : Win32cr::System::Hypervisor::WHV_PARTITION_HANDLE, vp_index : UInt32, state_type : Win32cr::System::Hypervisor::WHV_VIRTUAL_PROCESSOR_STATE_TYPE, buffer : Void*, buffer_size_in_bytes : UInt32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WHvSetVirtualProcessorState(partition, vp_index, state_type, buffer, buffer_size_in_bytes)
+    Win32cr::LibCBridge.call C.WHvSetVirtualProcessorState(partition, vp_index, state_type, buffer, buffer_size_in_bytes), "winhvplatform.dll"
     {% end %}
   end
 {% end %}
@@ -4744,7 +4745,7 @@ module Win32cr::System::Hypervisor
 {% if flag?(:x86_64) || flag?(:aarch64) %}
   def wHvAllocateVpciResource(provider_id : LibC::GUID*, flags : Win32cr::System::Hypervisor::WHV_ALLOCATE_VPCI_RESOURCE_FLAGS, resource_descriptor : Void*, resource_descriptor_size_in_bytes : UInt32, vpci_resource : Win32cr::Foundation::HANDLE*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WHvAllocateVpciResource(provider_id, flags, resource_descriptor, resource_descriptor_size_in_bytes, vpci_resource)
+    Win32cr::LibCBridge.call C.WHvAllocateVpciResource(provider_id, flags, resource_descriptor, resource_descriptor_size_in_bytes, vpci_resource), "winhvplatform.dll"
     {% end %}
   end
 {% end %}
@@ -4752,7 +4753,7 @@ module Win32cr::System::Hypervisor
 {% if flag?(:x86_64) || flag?(:aarch64) %}
   def wHvCreateVpciDevice(partition : Win32cr::System::Hypervisor::WHV_PARTITION_HANDLE, logical_device_id : UInt64, vpci_resource : Win32cr::Foundation::HANDLE, flags : Win32cr::System::Hypervisor::WHV_CREATE_VPCI_DEVICE_FLAGS, notification_event_handle : Win32cr::Foundation::HANDLE) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WHvCreateVpciDevice(partition, logical_device_id, vpci_resource, flags, notification_event_handle)
+    Win32cr::LibCBridge.call C.WHvCreateVpciDevice(partition, logical_device_id, vpci_resource, flags, notification_event_handle), "winhvplatform.dll"
     {% end %}
   end
 {% end %}
@@ -4760,7 +4761,7 @@ module Win32cr::System::Hypervisor
 {% if flag?(:x86_64) || flag?(:aarch64) %}
   def wHvDeleteVpciDevice(partition : Win32cr::System::Hypervisor::WHV_PARTITION_HANDLE, logical_device_id : UInt64) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WHvDeleteVpciDevice(partition, logical_device_id)
+    Win32cr::LibCBridge.call C.WHvDeleteVpciDevice(partition, logical_device_id), "winhvplatform.dll"
     {% end %}
   end
 {% end %}
@@ -4768,7 +4769,7 @@ module Win32cr::System::Hypervisor
 {% if flag?(:x86_64) || flag?(:aarch64) %}
   def wHvGetVpciDeviceProperty(partition : Win32cr::System::Hypervisor::WHV_PARTITION_HANDLE, logical_device_id : UInt64, property_code : Win32cr::System::Hypervisor::WHV_VPCI_DEVICE_PROPERTY_CODE, property_buffer : Void*, property_buffer_size_in_bytes : UInt32, written_size_in_bytes : UInt32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WHvGetVpciDeviceProperty(partition, logical_device_id, property_code, property_buffer, property_buffer_size_in_bytes, written_size_in_bytes)
+    Win32cr::LibCBridge.call C.WHvGetVpciDeviceProperty(partition, logical_device_id, property_code, property_buffer, property_buffer_size_in_bytes, written_size_in_bytes), "winhvplatform.dll"
     {% end %}
   end
 {% end %}
@@ -4776,7 +4777,7 @@ module Win32cr::System::Hypervisor
 {% if flag?(:x86_64) || flag?(:aarch64) %}
   def wHvGetVpciDeviceNotification(partition : Win32cr::System::Hypervisor::WHV_PARTITION_HANDLE, logical_device_id : UInt64, notification : Win32cr::System::Hypervisor::WHV_VPCI_DEVICE_NOTIFICATION*, notification_size_in_bytes : UInt32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WHvGetVpciDeviceNotification(partition, logical_device_id, notification, notification_size_in_bytes)
+    Win32cr::LibCBridge.call C.WHvGetVpciDeviceNotification(partition, logical_device_id, notification, notification_size_in_bytes), "winhvplatform.dll"
     {% end %}
   end
 {% end %}
@@ -4784,7 +4785,7 @@ module Win32cr::System::Hypervisor
 {% if flag?(:x86_64) || flag?(:aarch64) %}
   def wHvMapVpciDeviceMmioRanges(partition : Win32cr::System::Hypervisor::WHV_PARTITION_HANDLE, logical_device_id : UInt64, mapping_count : UInt32*, mappings : Win32cr::System::Hypervisor::WHV_VPCI_MMIO_MAPPING**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WHvMapVpciDeviceMmioRanges(partition, logical_device_id, mapping_count, mappings)
+    Win32cr::LibCBridge.call C.WHvMapVpciDeviceMmioRanges(partition, logical_device_id, mapping_count, mappings), "winhvplatform.dll"
     {% end %}
   end
 {% end %}
@@ -4792,7 +4793,7 @@ module Win32cr::System::Hypervisor
 {% if flag?(:x86_64) || flag?(:aarch64) %}
   def wHvUnmapVpciDeviceMmioRanges(partition : Win32cr::System::Hypervisor::WHV_PARTITION_HANDLE, logical_device_id : UInt64) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WHvUnmapVpciDeviceMmioRanges(partition, logical_device_id)
+    Win32cr::LibCBridge.call C.WHvUnmapVpciDeviceMmioRanges(partition, logical_device_id), "winhvplatform.dll"
     {% end %}
   end
 {% end %}
@@ -4800,7 +4801,7 @@ module Win32cr::System::Hypervisor
 {% if flag?(:x86_64) || flag?(:aarch64) %}
   def wHvSetVpciDevicePowerState(partition : Win32cr::System::Hypervisor::WHV_PARTITION_HANDLE, logical_device_id : UInt64, power_state : Win32cr::System::Power::DEVICE_POWER_STATE) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WHvSetVpciDevicePowerState(partition, logical_device_id, power_state)
+    Win32cr::LibCBridge.call C.WHvSetVpciDevicePowerState(partition, logical_device_id, power_state), "winhvplatform.dll"
     {% end %}
   end
 {% end %}
@@ -4808,7 +4809,7 @@ module Win32cr::System::Hypervisor
 {% if flag?(:x86_64) || flag?(:aarch64) %}
   def wHvReadVpciDeviceRegister(partition : Win32cr::System::Hypervisor::WHV_PARTITION_HANDLE, logical_device_id : UInt64, register : Win32cr::System::Hypervisor::WHV_VPCI_DEVICE_REGISTER*, data : Void*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WHvReadVpciDeviceRegister(partition, logical_device_id, register, data)
+    Win32cr::LibCBridge.call C.WHvReadVpciDeviceRegister(partition, logical_device_id, register, data), "winhvplatform.dll"
     {% end %}
   end
 {% end %}
@@ -4816,7 +4817,7 @@ module Win32cr::System::Hypervisor
 {% if flag?(:x86_64) || flag?(:aarch64) %}
   def wHvWriteVpciDeviceRegister(partition : Win32cr::System::Hypervisor::WHV_PARTITION_HANDLE, logical_device_id : UInt64, register : Win32cr::System::Hypervisor::WHV_VPCI_DEVICE_REGISTER*, data : Void*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WHvWriteVpciDeviceRegister(partition, logical_device_id, register, data)
+    Win32cr::LibCBridge.call C.WHvWriteVpciDeviceRegister(partition, logical_device_id, register, data), "winhvplatform.dll"
     {% end %}
   end
 {% end %}
@@ -4824,7 +4825,7 @@ module Win32cr::System::Hypervisor
 {% if flag?(:x86_64) || flag?(:aarch64) %}
   def wHvMapVpciDeviceInterrupt(partition : Win32cr::System::Hypervisor::WHV_PARTITION_HANDLE, logical_device_id : UInt64, index : UInt32, message_count : UInt32, target : Win32cr::System::Hypervisor::WHV_VPCI_INTERRUPT_TARGET*, msi_address : UInt64*, msi_data : UInt32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WHvMapVpciDeviceInterrupt(partition, logical_device_id, index, message_count, target, msi_address, msi_data)
+    Win32cr::LibCBridge.call C.WHvMapVpciDeviceInterrupt(partition, logical_device_id, index, message_count, target, msi_address, msi_data), "winhvplatform.dll"
     {% end %}
   end
 {% end %}
@@ -4832,7 +4833,7 @@ module Win32cr::System::Hypervisor
 {% if flag?(:x86_64) || flag?(:aarch64) %}
   def wHvUnmapVpciDeviceInterrupt(partition : Win32cr::System::Hypervisor::WHV_PARTITION_HANDLE, logical_device_id : UInt64, index : UInt32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WHvUnmapVpciDeviceInterrupt(partition, logical_device_id, index)
+    Win32cr::LibCBridge.call C.WHvUnmapVpciDeviceInterrupt(partition, logical_device_id, index), "winhvplatform.dll"
     {% end %}
   end
 {% end %}
@@ -4840,7 +4841,7 @@ module Win32cr::System::Hypervisor
 {% if flag?(:x86_64) || flag?(:aarch64) %}
   def wHvRetargetVpciDeviceInterrupt(partition : Win32cr::System::Hypervisor::WHV_PARTITION_HANDLE, logical_device_id : UInt64, msi_address : UInt64, msi_data : UInt32, target : Win32cr::System::Hypervisor::WHV_VPCI_INTERRUPT_TARGET*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WHvRetargetVpciDeviceInterrupt(partition, logical_device_id, msi_address, msi_data, target)
+    Win32cr::LibCBridge.call C.WHvRetargetVpciDeviceInterrupt(partition, logical_device_id, msi_address, msi_data, target), "winhvplatform.dll"
     {% end %}
   end
 {% end %}
@@ -4848,7 +4849,7 @@ module Win32cr::System::Hypervisor
 {% if flag?(:x86_64) || flag?(:aarch64) %}
   def wHvRequestVpciDeviceInterrupt(partition : Win32cr::System::Hypervisor::WHV_PARTITION_HANDLE, logical_device_id : UInt64, msi_address : UInt64, msi_data : UInt32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WHvRequestVpciDeviceInterrupt(partition, logical_device_id, msi_address, msi_data)
+    Win32cr::LibCBridge.call C.WHvRequestVpciDeviceInterrupt(partition, logical_device_id, msi_address, msi_data), "winhvplatform.dll"
     {% end %}
   end
 {% end %}
@@ -4856,7 +4857,7 @@ module Win32cr::System::Hypervisor
 {% if flag?(:x86_64) || flag?(:aarch64) %}
   def wHvGetVpciDeviceInterruptTarget(partition : Win32cr::System::Hypervisor::WHV_PARTITION_HANDLE, logical_device_id : UInt64, index : UInt32, multi_message_number : UInt32, target : Win32cr::System::Hypervisor::WHV_VPCI_INTERRUPT_TARGET*, target_size_in_bytes : UInt32, bytes_written : UInt32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WHvGetVpciDeviceInterruptTarget(partition, logical_device_id, index, multi_message_number, target, target_size_in_bytes, bytes_written)
+    Win32cr::LibCBridge.call C.WHvGetVpciDeviceInterruptTarget(partition, logical_device_id, index, multi_message_number, target, target_size_in_bytes, bytes_written), "winhvplatform.dll"
     {% end %}
   end
 {% end %}
@@ -4864,7 +4865,7 @@ module Win32cr::System::Hypervisor
 {% if flag?(:x86_64) || flag?(:aarch64) %}
   def wHvCreateTrigger(partition : Win32cr::System::Hypervisor::WHV_PARTITION_HANDLE, parameters : Win32cr::System::Hypervisor::WHV_TRIGGER_PARAMETERS*, trigger_handle : Void**, event_handle : Win32cr::Foundation::HANDLE*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WHvCreateTrigger(partition, parameters, trigger_handle, event_handle)
+    Win32cr::LibCBridge.call C.WHvCreateTrigger(partition, parameters, trigger_handle, event_handle), "winhvplatform.dll"
     {% end %}
   end
 {% end %}
@@ -4872,7 +4873,7 @@ module Win32cr::System::Hypervisor
 {% if flag?(:x86_64) || flag?(:aarch64) %}
   def wHvUpdateTriggerParameters(partition : Win32cr::System::Hypervisor::WHV_PARTITION_HANDLE, parameters : Win32cr::System::Hypervisor::WHV_TRIGGER_PARAMETERS*, trigger_handle : Void*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WHvUpdateTriggerParameters(partition, parameters, trigger_handle)
+    Win32cr::LibCBridge.call C.WHvUpdateTriggerParameters(partition, parameters, trigger_handle), "winhvplatform.dll"
     {% end %}
   end
 {% end %}
@@ -4880,7 +4881,7 @@ module Win32cr::System::Hypervisor
 {% if flag?(:x86_64) || flag?(:aarch64) %}
   def wHvDeleteTrigger(partition : Win32cr::System::Hypervisor::WHV_PARTITION_HANDLE, trigger_handle : Void*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WHvDeleteTrigger(partition, trigger_handle)
+    Win32cr::LibCBridge.call C.WHvDeleteTrigger(partition, trigger_handle), "winhvplatform.dll"
     {% end %}
   end
 {% end %}
@@ -4888,7 +4889,7 @@ module Win32cr::System::Hypervisor
 {% if flag?(:x86_64) || flag?(:aarch64) %}
   def wHvCreateNotificationPort(partition : Win32cr::System::Hypervisor::WHV_PARTITION_HANDLE, parameters : Win32cr::System::Hypervisor::WHV_NOTIFICATION_PORT_PARAMETERS*, event_handle : Win32cr::Foundation::HANDLE, port_handle : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WHvCreateNotificationPort(partition, parameters, event_handle, port_handle)
+    Win32cr::LibCBridge.call C.WHvCreateNotificationPort(partition, parameters, event_handle, port_handle), "winhvplatform.dll"
     {% end %}
   end
 {% end %}
@@ -4896,7 +4897,7 @@ module Win32cr::System::Hypervisor
 {% if flag?(:x86_64) || flag?(:aarch64) %}
   def wHvSetNotificationPortProperty(partition : Win32cr::System::Hypervisor::WHV_PARTITION_HANDLE, port_handle : Void*, property_code : Win32cr::System::Hypervisor::WHV_NOTIFICATION_PORT_PROPERTY_CODE, property_value : UInt64) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WHvSetNotificationPortProperty(partition, port_handle, property_code, property_value)
+    Win32cr::LibCBridge.call C.WHvSetNotificationPortProperty(partition, port_handle, property_code, property_value), "winhvplatform.dll"
     {% end %}
   end
 {% end %}
@@ -4904,7 +4905,7 @@ module Win32cr::System::Hypervisor
 {% if flag?(:x86_64) || flag?(:aarch64) %}
   def wHvDeleteNotificationPort(partition : Win32cr::System::Hypervisor::WHV_PARTITION_HANDLE, port_handle : Void*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WHvDeleteNotificationPort(partition, port_handle)
+    Win32cr::LibCBridge.call C.WHvDeleteNotificationPort(partition, port_handle), "winhvplatform.dll"
     {% end %}
   end
 {% end %}
@@ -4912,7 +4913,7 @@ module Win32cr::System::Hypervisor
 {% if flag?(:x86_64) || flag?(:aarch64) %}
   def wHvPostVirtualProcessorSynicMessage(partition : Win32cr::System::Hypervisor::WHV_PARTITION_HANDLE, vp_index : UInt32, sint_index : UInt32, message : Void*, message_size_in_bytes : UInt32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WHvPostVirtualProcessorSynicMessage(partition, vp_index, sint_index, message, message_size_in_bytes)
+    Win32cr::LibCBridge.call C.WHvPostVirtualProcessorSynicMessage(partition, vp_index, sint_index, message, message_size_in_bytes), "winhvplatform.dll"
     {% end %}
   end
 {% end %}
@@ -4920,7 +4921,7 @@ module Win32cr::System::Hypervisor
 {% if flag?(:x86_64) %}
   def wHvGetVirtualProcessorCpuidOutput(partition : Win32cr::System::Hypervisor::WHV_PARTITION_HANDLE, vp_index : UInt32, eax : UInt32, ecx : UInt32, cpuid_output : Win32cr::System::Hypervisor::WHV_CPUID_OUTPUT*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WHvGetVirtualProcessorCpuidOutput(partition, vp_index, eax, ecx, cpuid_output)
+    Win32cr::LibCBridge.call C.WHvGetVirtualProcessorCpuidOutput(partition, vp_index, eax, ecx, cpuid_output), "winhvplatform.dll"
     {% end %}
   end
 {% end %}
@@ -4928,7 +4929,7 @@ module Win32cr::System::Hypervisor
 {% if flag?(:x86_64) %}
   def wHvGetInterruptTargetVpSet(partition : Win32cr::System::Hypervisor::WHV_PARTITION_HANDLE, destination : UInt64, destination_mode : Win32cr::System::Hypervisor::WHV_INTERRUPT_DESTINATION_MODE, target_vps : UInt32*, vp_count : UInt32, target_vp_count : UInt32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WHvGetInterruptTargetVpSet(partition, destination, destination_mode, target_vps, vp_count, target_vp_count)
+    Win32cr::LibCBridge.call C.WHvGetInterruptTargetVpSet(partition, destination, destination_mode, target_vps, vp_count, target_vp_count), "winhvplatform.dll"
     {% end %}
   end
 {% end %}
@@ -4936,7 +4937,7 @@ module Win32cr::System::Hypervisor
 {% if flag?(:x86_64) || flag?(:aarch64) %}
   def wHvStartPartitionMigration(partition : Win32cr::System::Hypervisor::WHV_PARTITION_HANDLE, migration_handle : Win32cr::Foundation::HANDLE*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WHvStartPartitionMigration(partition, migration_handle)
+    Win32cr::LibCBridge.call C.WHvStartPartitionMigration(partition, migration_handle), "winhvplatform.dll"
     {% end %}
   end
 {% end %}
@@ -4944,7 +4945,7 @@ module Win32cr::System::Hypervisor
 {% if flag?(:x86_64) || flag?(:aarch64) %}
   def wHvCancelPartitionMigration(partition : Win32cr::System::Hypervisor::WHV_PARTITION_HANDLE) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WHvCancelPartitionMigration(partition)
+    Win32cr::LibCBridge.call C.WHvCancelPartitionMigration(partition), "winhvplatform.dll"
     {% end %}
   end
 {% end %}
@@ -4952,7 +4953,7 @@ module Win32cr::System::Hypervisor
 {% if flag?(:x86_64) || flag?(:aarch64) %}
   def wHvCompletePartitionMigration(partition : Win32cr::System::Hypervisor::WHV_PARTITION_HANDLE) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WHvCompletePartitionMigration(partition)
+    Win32cr::LibCBridge.call C.WHvCompletePartitionMigration(partition), "winhvplatform.dll"
     {% end %}
   end
 {% end %}
@@ -4960,7 +4961,7 @@ module Win32cr::System::Hypervisor
 {% if flag?(:x86_64) || flag?(:aarch64) %}
   def wHvAcceptPartitionMigration(migration_handle : Win32cr::Foundation::HANDLE, partition : Win32cr::System::Hypervisor::WHV_PARTITION_HANDLE*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WHvAcceptPartitionMigration(migration_handle, partition)
+    Win32cr::LibCBridge.call C.WHvAcceptPartitionMigration(migration_handle, partition), "winhvplatform.dll"
     {% end %}
   end
 {% end %}
@@ -4968,7 +4969,7 @@ module Win32cr::System::Hypervisor
 {% if flag?(:x86_64) %}
   def wHvEmulatorCreateEmulator(callbacks : Win32cr::System::Hypervisor::WHV_EMULATOR_CALLBACKS*, emulator : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WHvEmulatorCreateEmulator(callbacks, emulator)
+    Win32cr::LibCBridge.call C.WHvEmulatorCreateEmulator(callbacks, emulator), "winhvemulation.dll"
     {% end %}
   end
 {% end %}
@@ -4976,7 +4977,7 @@ module Win32cr::System::Hypervisor
 {% if flag?(:x86_64) %}
   def wHvEmulatorDestroyEmulator(emulator : Void*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WHvEmulatorDestroyEmulator(emulator)
+    Win32cr::LibCBridge.call C.WHvEmulatorDestroyEmulator(emulator), "winhvemulation.dll"
     {% end %}
   end
 {% end %}
@@ -4984,7 +4985,7 @@ module Win32cr::System::Hypervisor
 {% if flag?(:x86_64) %}
   def wHvEmulatorTryIoEmulation(emulator : Void*, context : Void*, vp_context : Win32cr::System::Hypervisor::WHV_X64_VP_EXIT_CONTEXT*, io_instruction_context : Win32cr::System::Hypervisor::WHV_X64_IO_PORT_ACCESS_CONTEXT*, emulator_return_status : Win32cr::System::Hypervisor::WHV_EMULATOR_STATUS*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WHvEmulatorTryIoEmulation(emulator, context, vp_context, io_instruction_context, emulator_return_status)
+    Win32cr::LibCBridge.call C.WHvEmulatorTryIoEmulation(emulator, context, vp_context, io_instruction_context, emulator_return_status), "winhvemulation.dll"
     {% end %}
   end
 {% end %}
@@ -4992,93 +4993,93 @@ module Win32cr::System::Hypervisor
 {% if flag?(:x86_64) %}
   def wHvEmulatorTryMmioEmulation(emulator : Void*, context : Void*, vp_context : Win32cr::System::Hypervisor::WHV_X64_VP_EXIT_CONTEXT*, mmio_instruction_context : Win32cr::System::Hypervisor::WHV_MEMORY_ACCESS_CONTEXT*, emulator_return_status : Win32cr::System::Hypervisor::WHV_EMULATOR_STATUS*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.WHvEmulatorTryMmioEmulation(emulator, context, vp_context, mmio_instruction_context, emulator_return_status)
+    Win32cr::LibCBridge.call C.WHvEmulatorTryMmioEmulation(emulator, context, vp_context, mmio_instruction_context, emulator_return_status), "winhvemulation.dll"
     {% end %}
   end
 {% end %}
 
   def hdvInitializeDeviceHost(computeSystem : Win32cr::System::HostComputeSystem::HCS_SYSTEM, deviceHostHandle : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.HdvInitializeDeviceHost(computeSystem, deviceHostHandle)
+    Win32cr::LibCBridge.call C.HdvInitializeDeviceHost(computeSystem, deviceHostHandle), "vmdevicehost.dll"
     {% end %}
   end
 
   def hdvInitializeDeviceHostEx(computeSystem : Win32cr::System::HostComputeSystem::HCS_SYSTEM, flags : Win32cr::System::Hypervisor::HDV_DEVICE_HOST_FLAGS, deviceHostHandle : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.HdvInitializeDeviceHostEx(computeSystem, flags, deviceHostHandle)
+    Win32cr::LibCBridge.call C.HdvInitializeDeviceHostEx(computeSystem, flags, deviceHostHandle), "vmdevicehost.dll"
     {% end %}
   end
 
   def hdvTeardownDeviceHost(deviceHostHandle : Void*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.HdvTeardownDeviceHost(deviceHostHandle)
+    Win32cr::LibCBridge.call C.HdvTeardownDeviceHost(deviceHostHandle), "vmdevicehost.dll"
     {% end %}
   end
 
   def hdvCreateDeviceInstance(deviceHostHandle : Void*, deviceType : Win32cr::System::Hypervisor::HDV_DEVICE_TYPE, deviceClassId : LibC::GUID*, deviceInstanceId : LibC::GUID*, deviceInterface : Void*, deviceContext : Void*, deviceHandle : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.HdvCreateDeviceInstance(deviceHostHandle, deviceType, deviceClassId, deviceInstanceId, deviceInterface, deviceContext, deviceHandle)
+    Win32cr::LibCBridge.call C.HdvCreateDeviceInstance(deviceHostHandle, deviceType, deviceClassId, deviceInstanceId, deviceInterface, deviceContext, deviceHandle), "vmdevicehost.dll"
     {% end %}
   end
 
   def hdvReadGuestMemory(requestor : Void*, guestPhysicalAddress : UInt64, byteCount : UInt32, buffer : UInt8*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.HdvReadGuestMemory(requestor, guestPhysicalAddress, byteCount, buffer)
+    Win32cr::LibCBridge.call C.HdvReadGuestMemory(requestor, guestPhysicalAddress, byteCount, buffer), "vmdevicehost.dll"
     {% end %}
   end
 
   def hdvWriteGuestMemory(requestor : Void*, guestPhysicalAddress : UInt64, byteCount : UInt32, buffer : UInt8*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.HdvWriteGuestMemory(requestor, guestPhysicalAddress, byteCount, buffer)
+    Win32cr::LibCBridge.call C.HdvWriteGuestMemory(requestor, guestPhysicalAddress, byteCount, buffer), "vmdevicehost.dll"
     {% end %}
   end
 
   def hdvCreateGuestMemoryAperture(requestor : Void*, guestPhysicalAddress : UInt64, byteCount : UInt32, writeProtected : Win32cr::Foundation::BOOL, mappedAddress : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.HdvCreateGuestMemoryAperture(requestor, guestPhysicalAddress, byteCount, writeProtected, mappedAddress)
+    Win32cr::LibCBridge.call C.HdvCreateGuestMemoryAperture(requestor, guestPhysicalAddress, byteCount, writeProtected, mappedAddress), "vmdevicehost.dll"
     {% end %}
   end
 
   def hdvDestroyGuestMemoryAperture(requestor : Void*, mappedAddress : Void*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.HdvDestroyGuestMemoryAperture(requestor, mappedAddress)
+    Win32cr::LibCBridge.call C.HdvDestroyGuestMemoryAperture(requestor, mappedAddress), "vmdevicehost.dll"
     {% end %}
   end
 
   def hdvDeliverGuestInterrupt(requestor : Void*, msiAddress : UInt64, msiData : UInt32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.HdvDeliverGuestInterrupt(requestor, msiAddress, msiData)
+    Win32cr::LibCBridge.call C.HdvDeliverGuestInterrupt(requestor, msiAddress, msiData), "vmdevicehost.dll"
     {% end %}
   end
 
   def hdvRegisterDoorbell(requestor : Void*, bar_index : Win32cr::System::Hypervisor::HDV_PCI_BAR_SELECTOR, bar_offset : UInt64, trigger_value : UInt64, flags : UInt64, doorbell_event : Win32cr::Foundation::HANDLE) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.HdvRegisterDoorbell(requestor, bar_index, bar_offset, trigger_value, flags, doorbell_event)
+    Win32cr::LibCBridge.call C.HdvRegisterDoorbell(requestor, bar_index, bar_offset, trigger_value, flags, doorbell_event), "vmdevicehost.dll"
     {% end %}
   end
 
   def hdvUnregisterDoorbell(requestor : Void*, bar_index : Win32cr::System::Hypervisor::HDV_PCI_BAR_SELECTOR, bar_offset : UInt64, trigger_value : UInt64, flags : UInt64) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.HdvUnregisterDoorbell(requestor, bar_index, bar_offset, trigger_value, flags)
+    Win32cr::LibCBridge.call C.HdvUnregisterDoorbell(requestor, bar_index, bar_offset, trigger_value, flags), "vmdevicehost.dll"
     {% end %}
   end
 
   def hdvCreateSectionBackedMmioRange(requestor : Void*, barIndex : Win32cr::System::Hypervisor::HDV_PCI_BAR_SELECTOR, offsetInPages : UInt64, lengthInPages : UInt64, mapping_flags : Win32cr::System::Hypervisor::HDV_MMIO_MAPPING_FLAGS, sectionHandle : Win32cr::Foundation::HANDLE, sectionOffsetInPages : UInt64) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.HdvCreateSectionBackedMmioRange(requestor, barIndex, offsetInPages, lengthInPages, mapping_flags, sectionHandle, sectionOffsetInPages)
+    Win32cr::LibCBridge.call C.HdvCreateSectionBackedMmioRange(requestor, barIndex, offsetInPages, lengthInPages, mapping_flags, sectionHandle, sectionOffsetInPages), "vmdevicehost.dll"
     {% end %}
   end
 
   def hdvDestroySectionBackedMmioRange(requestor : Void*, barIndex : Win32cr::System::Hypervisor::HDV_PCI_BAR_SELECTOR, offsetInPages : UInt64) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.HdvDestroySectionBackedMmioRange(requestor, barIndex, offsetInPages)
+    Win32cr::LibCBridge.call C.HdvDestroySectionBackedMmioRange(requestor, barIndex, offsetInPages), "vmdevicehost.dll"
     {% end %}
   end
 
 {% if flag?(:x86_64) %}
   def locateSavedStateFiles(vmName : Win32cr::Foundation::PWSTR, snapshotName : Win32cr::Foundation::PWSTR, binPath : Win32cr::Foundation::PWSTR*, vsvPath : Win32cr::Foundation::PWSTR*, vmrsPath : Win32cr::Foundation::PWSTR*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.LocateSavedStateFiles(vmName, snapshotName, binPath, vsvPath, vmrsPath)
+    Win32cr::LibCBridge.call C.LocateSavedStateFiles(vmName, snapshotName, binPath, vsvPath, vmrsPath), "vmsavedstatedumpprovider.dll"
     {% end %}
   end
 {% end %}
@@ -5086,7 +5087,7 @@ module Win32cr::System::Hypervisor
 {% if flag?(:x86_64) %}
   def loadSavedStateFile(vmrsFile : Win32cr::Foundation::PWSTR, vmSavedStateDumpHandle : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.LoadSavedStateFile(vmrsFile, vmSavedStateDumpHandle)
+    Win32cr::LibCBridge.call C.LoadSavedStateFile(vmrsFile, vmSavedStateDumpHandle), "vmsavedstatedumpprovider.dll"
     {% end %}
   end
 {% end %}
@@ -5094,7 +5095,7 @@ module Win32cr::System::Hypervisor
 {% if flag?(:x86_64) %}
   def applyPendingSavedStateFileReplayLog(vmrsFile : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.ApplyPendingSavedStateFileReplayLog(vmrsFile)
+    Win32cr::LibCBridge.call C.ApplyPendingSavedStateFileReplayLog(vmrsFile), "vmsavedstatedumpprovider.dll"
     {% end %}
   end
 {% end %}
@@ -5102,7 +5103,7 @@ module Win32cr::System::Hypervisor
 {% if flag?(:x86_64) %}
   def loadSavedStateFiles(binFile : Win32cr::Foundation::PWSTR, vsvFile : Win32cr::Foundation::PWSTR, vmSavedStateDumpHandle : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.LoadSavedStateFiles(binFile, vsvFile, vmSavedStateDumpHandle)
+    Win32cr::LibCBridge.call C.LoadSavedStateFiles(binFile, vsvFile, vmSavedStateDumpHandle), "vmsavedstatedumpprovider.dll"
     {% end %}
   end
 {% end %}
@@ -5110,7 +5111,7 @@ module Win32cr::System::Hypervisor
 {% if flag?(:x86_64) %}
   def releaseSavedStateFiles(vmSavedStateDumpHandle : Void*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.ReleaseSavedStateFiles(vmSavedStateDumpHandle)
+    Win32cr::LibCBridge.call C.ReleaseSavedStateFiles(vmSavedStateDumpHandle), "vmsavedstatedumpprovider.dll"
     {% end %}
   end
 {% end %}
@@ -5118,7 +5119,7 @@ module Win32cr::System::Hypervisor
 {% if flag?(:x86_64) %}
   def getGuestEnabledVirtualTrustLevels(vmSavedStateDumpHandle : Void*, virtualTrustLevels : UInt32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.GetGuestEnabledVirtualTrustLevels(vmSavedStateDumpHandle, virtualTrustLevels)
+    Win32cr::LibCBridge.call C.GetGuestEnabledVirtualTrustLevels(vmSavedStateDumpHandle, virtualTrustLevels), "vmsavedstatedumpprovider.dll"
     {% end %}
   end
 {% end %}
@@ -5126,7 +5127,7 @@ module Win32cr::System::Hypervisor
 {% if flag?(:x86_64) %}
   def getGuestOsInfo(vmSavedStateDumpHandle : Void*, virtualTrustLevel : UInt8, guestOsInfo : Win32cr::System::Hypervisor::GUEST_OS_INFO*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.GetGuestOsInfo(vmSavedStateDumpHandle, virtualTrustLevel, guestOsInfo)
+    Win32cr::LibCBridge.call C.GetGuestOsInfo(vmSavedStateDumpHandle, virtualTrustLevel, guestOsInfo), "vmsavedstatedumpprovider.dll"
     {% end %}
   end
 {% end %}
@@ -5134,7 +5135,7 @@ module Win32cr::System::Hypervisor
 {% if flag?(:x86_64) %}
   def getVpCount(vmSavedStateDumpHandle : Void*, vpCount : UInt32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.GetVpCount(vmSavedStateDumpHandle, vpCount)
+    Win32cr::LibCBridge.call C.GetVpCount(vmSavedStateDumpHandle, vpCount), "vmsavedstatedumpprovider.dll"
     {% end %}
   end
 {% end %}
@@ -5142,7 +5143,7 @@ module Win32cr::System::Hypervisor
 {% if flag?(:x86_64) %}
   def getArchitecture(vmSavedStateDumpHandle : Void*, vpId : UInt32, architecture : Win32cr::System::Hypervisor::VIRTUAL_PROCESSOR_ARCH*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.GetArchitecture(vmSavedStateDumpHandle, vpId, architecture)
+    Win32cr::LibCBridge.call C.GetArchitecture(vmSavedStateDumpHandle, vpId, architecture), "vmsavedstatedumpprovider.dll"
     {% end %}
   end
 {% end %}
@@ -5150,7 +5151,7 @@ module Win32cr::System::Hypervisor
 {% if flag?(:x86_64) %}
   def forceArchitecture(vmSavedStateDumpHandle : Void*, vpId : UInt32, architecture : Win32cr::System::Hypervisor::VIRTUAL_PROCESSOR_ARCH) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.ForceArchitecture(vmSavedStateDumpHandle, vpId, architecture)
+    Win32cr::LibCBridge.call C.ForceArchitecture(vmSavedStateDumpHandle, vpId, architecture), "vmsavedstatedumpprovider.dll"
     {% end %}
   end
 {% end %}
@@ -5158,7 +5159,7 @@ module Win32cr::System::Hypervisor
 {% if flag?(:x86_64) %}
   def getActiveVirtualTrustLevel(vmSavedStateDumpHandle : Void*, vpId : UInt32, virtualTrustLevel : UInt8*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.GetActiveVirtualTrustLevel(vmSavedStateDumpHandle, vpId, virtualTrustLevel)
+    Win32cr::LibCBridge.call C.GetActiveVirtualTrustLevel(vmSavedStateDumpHandle, vpId, virtualTrustLevel), "vmsavedstatedumpprovider.dll"
     {% end %}
   end
 {% end %}
@@ -5166,7 +5167,7 @@ module Win32cr::System::Hypervisor
 {% if flag?(:x86_64) %}
   def getEnabledVirtualTrustLevels(vmSavedStateDumpHandle : Void*, vpId : UInt32, virtualTrustLevels : UInt32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.GetEnabledVirtualTrustLevels(vmSavedStateDumpHandle, vpId, virtualTrustLevels)
+    Win32cr::LibCBridge.call C.GetEnabledVirtualTrustLevels(vmSavedStateDumpHandle, vpId, virtualTrustLevels), "vmsavedstatedumpprovider.dll"
     {% end %}
   end
 {% end %}
@@ -5174,7 +5175,7 @@ module Win32cr::System::Hypervisor
 {% if flag?(:x86_64) %}
   def forceActiveVirtualTrustLevel(vmSavedStateDumpHandle : Void*, vpId : UInt32, virtualTrustLevel : UInt8) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.ForceActiveVirtualTrustLevel(vmSavedStateDumpHandle, vpId, virtualTrustLevel)
+    Win32cr::LibCBridge.call C.ForceActiveVirtualTrustLevel(vmSavedStateDumpHandle, vpId, virtualTrustLevel), "vmsavedstatedumpprovider.dll"
     {% end %}
   end
 {% end %}
@@ -5182,7 +5183,7 @@ module Win32cr::System::Hypervisor
 {% if flag?(:x86_64) %}
   def isActiveVirtualTrustLevelEnabled(vmSavedStateDumpHandle : Void*, vpId : UInt32, activeVirtualTrustLevelEnabled : Win32cr::Foundation::BOOL*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.IsActiveVirtualTrustLevelEnabled(vmSavedStateDumpHandle, vpId, activeVirtualTrustLevelEnabled)
+    Win32cr::LibCBridge.call C.IsActiveVirtualTrustLevelEnabled(vmSavedStateDumpHandle, vpId, activeVirtualTrustLevelEnabled), "vmsavedstatedumpprovider.dll"
     {% end %}
   end
 {% end %}
@@ -5190,7 +5191,7 @@ module Win32cr::System::Hypervisor
 {% if flag?(:x86_64) %}
   def isNestedVirtualizationEnabled(vmSavedStateDumpHandle : Void*, enabled : Win32cr::Foundation::BOOL*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.IsNestedVirtualizationEnabled(vmSavedStateDumpHandle, enabled)
+    Win32cr::LibCBridge.call C.IsNestedVirtualizationEnabled(vmSavedStateDumpHandle, enabled), "vmsavedstatedumpprovider.dll"
     {% end %}
   end
 {% end %}
@@ -5198,7 +5199,7 @@ module Win32cr::System::Hypervisor
 {% if flag?(:x86_64) %}
   def getNestedVirtualizationMode(vmSavedStateDumpHandle : Void*, vpId : UInt32, enabled : Win32cr::Foundation::BOOL*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.GetNestedVirtualizationMode(vmSavedStateDumpHandle, vpId, enabled)
+    Win32cr::LibCBridge.call C.GetNestedVirtualizationMode(vmSavedStateDumpHandle, vpId, enabled), "vmsavedstatedumpprovider.dll"
     {% end %}
   end
 {% end %}
@@ -5206,7 +5207,7 @@ module Win32cr::System::Hypervisor
 {% if flag?(:x86_64) %}
   def forceNestedHostMode(vmSavedStateDumpHandle : Void*, vpId : UInt32, hostMode : Win32cr::Foundation::BOOL, oldMode : Win32cr::Foundation::BOOL*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.ForceNestedHostMode(vmSavedStateDumpHandle, vpId, hostMode, oldMode)
+    Win32cr::LibCBridge.call C.ForceNestedHostMode(vmSavedStateDumpHandle, vpId, hostMode, oldMode), "vmsavedstatedumpprovider.dll"
     {% end %}
   end
 {% end %}
@@ -5214,7 +5215,7 @@ module Win32cr::System::Hypervisor
 {% if flag?(:x86_64) %}
   def inKernelSpace(vmSavedStateDumpHandle : Void*, vpId : UInt32, inKernelSpace : Win32cr::Foundation::BOOL*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.InKernelSpace(vmSavedStateDumpHandle, vpId, inKernelSpace)
+    Win32cr::LibCBridge.call C.InKernelSpace(vmSavedStateDumpHandle, vpId, inKernelSpace), "vmsavedstatedumpprovider.dll"
     {% end %}
   end
 {% end %}
@@ -5222,7 +5223,7 @@ module Win32cr::System::Hypervisor
 {% if flag?(:x86_64) %}
   def getRegisterValue(vmSavedStateDumpHandle : Void*, vpId : UInt32, registerId : UInt32, registerValue : Win32cr::System::Hypervisor::VIRTUAL_PROCESSOR_REGISTER*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.GetRegisterValue(vmSavedStateDumpHandle, vpId, registerId, registerValue)
+    Win32cr::LibCBridge.call C.GetRegisterValue(vmSavedStateDumpHandle, vpId, registerId, registerValue), "vmsavedstatedumpprovider.dll"
     {% end %}
   end
 {% end %}
@@ -5230,7 +5231,7 @@ module Win32cr::System::Hypervisor
 {% if flag?(:x86_64) %}
   def getPagingMode(vmSavedStateDumpHandle : Void*, vpId : UInt32, pagingMode : Win32cr::System::Hypervisor::PAGING_MODE*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.GetPagingMode(vmSavedStateDumpHandle, vpId, pagingMode)
+    Win32cr::LibCBridge.call C.GetPagingMode(vmSavedStateDumpHandle, vpId, pagingMode), "vmsavedstatedumpprovider.dll"
     {% end %}
   end
 {% end %}
@@ -5238,7 +5239,7 @@ module Win32cr::System::Hypervisor
 {% if flag?(:x86_64) %}
   def forcePagingMode(vmSavedStateDumpHandle : Void*, vpId : UInt32, pagingMode : Win32cr::System::Hypervisor::PAGING_MODE) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.ForcePagingMode(vmSavedStateDumpHandle, vpId, pagingMode)
+    Win32cr::LibCBridge.call C.ForcePagingMode(vmSavedStateDumpHandle, vpId, pagingMode), "vmsavedstatedumpprovider.dll"
     {% end %}
   end
 {% end %}
@@ -5246,7 +5247,7 @@ module Win32cr::System::Hypervisor
 {% if flag?(:x86_64) %}
   def readGuestPhysicalAddress(vmSavedStateDumpHandle : Void*, physicalAddress : UInt64, buffer : Void*, bufferSize : UInt32, bytesRead : UInt32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.ReadGuestPhysicalAddress(vmSavedStateDumpHandle, physicalAddress, buffer, bufferSize, bytesRead)
+    Win32cr::LibCBridge.call C.ReadGuestPhysicalAddress(vmSavedStateDumpHandle, physicalAddress, buffer, bufferSize, bytesRead), "vmsavedstatedumpprovider.dll"
     {% end %}
   end
 {% end %}
@@ -5254,7 +5255,7 @@ module Win32cr::System::Hypervisor
 {% if flag?(:x86_64) %}
   def guestVirtualAddressToPhysicalAddress(vmSavedStateDumpHandle : Void*, vpId : UInt32, virtualAddress : UInt64, physicalAddress : UInt64*, unmappedRegionSize : UInt64*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.GuestVirtualAddressToPhysicalAddress(vmSavedStateDumpHandle, vpId, virtualAddress, physicalAddress, unmappedRegionSize)
+    Win32cr::LibCBridge.call C.GuestVirtualAddressToPhysicalAddress(vmSavedStateDumpHandle, vpId, virtualAddress, physicalAddress, unmappedRegionSize), "vmsavedstatedumpprovider.dll"
     {% end %}
   end
 {% end %}
@@ -5262,7 +5263,7 @@ module Win32cr::System::Hypervisor
 {% if flag?(:x86_64) %}
   def getGuestPhysicalMemoryChunks(vmSavedStateDumpHandle : Void*, memoryChunkPageSize : UInt64*, memoryChunks : Win32cr::System::Hypervisor::GPA_MEMORY_CHUNK*, memoryChunkCount : UInt64*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.GetGuestPhysicalMemoryChunks(vmSavedStateDumpHandle, memoryChunkPageSize, memoryChunks, memoryChunkCount)
+    Win32cr::LibCBridge.call C.GetGuestPhysicalMemoryChunks(vmSavedStateDumpHandle, memoryChunkPageSize, memoryChunks, memoryChunkCount), "vmsavedstatedumpprovider.dll"
     {% end %}
   end
 {% end %}
@@ -5270,7 +5271,7 @@ module Win32cr::System::Hypervisor
 {% if flag?(:x86_64) %}
   def guestPhysicalAddressToRawSavedMemoryOffset(vmSavedStateDumpHandle : Void*, physicalAddress : UInt64, rawSavedMemoryOffset : UInt64*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.GuestPhysicalAddressToRawSavedMemoryOffset(vmSavedStateDumpHandle, physicalAddress, rawSavedMemoryOffset)
+    Win32cr::LibCBridge.call C.GuestPhysicalAddressToRawSavedMemoryOffset(vmSavedStateDumpHandle, physicalAddress, rawSavedMemoryOffset), "vmsavedstatedumpprovider.dll"
     {% end %}
   end
 {% end %}
@@ -5278,7 +5279,7 @@ module Win32cr::System::Hypervisor
 {% if flag?(:x86_64) %}
   def readGuestRawSavedMemory(vmSavedStateDumpHandle : Void*, rawSavedMemoryOffset : UInt64, buffer : Void*, bufferSize : UInt32, bytesRead : UInt32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.ReadGuestRawSavedMemory(vmSavedStateDumpHandle, rawSavedMemoryOffset, buffer, bufferSize, bytesRead)
+    Win32cr::LibCBridge.call C.ReadGuestRawSavedMemory(vmSavedStateDumpHandle, rawSavedMemoryOffset, buffer, bufferSize, bytesRead), "vmsavedstatedumpprovider.dll"
     {% end %}
   end
 {% end %}
@@ -5286,7 +5287,7 @@ module Win32cr::System::Hypervisor
 {% if flag?(:x86_64) %}
   def getGuestRawSavedMemorySize(vmSavedStateDumpHandle : Void*, guestRawSavedMemorySize : UInt64*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.GetGuestRawSavedMemorySize(vmSavedStateDumpHandle, guestRawSavedMemorySize)
+    Win32cr::LibCBridge.call C.GetGuestRawSavedMemorySize(vmSavedStateDumpHandle, guestRawSavedMemorySize), "vmsavedstatedumpprovider.dll"
     {% end %}
   end
 {% end %}
@@ -5294,7 +5295,7 @@ module Win32cr::System::Hypervisor
 {% if flag?(:x86_64) %}
   def setMemoryBlockCacheLimit(vmSavedStateDumpHandle : Void*, memoryBlockCacheLimit : UInt64) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.SetMemoryBlockCacheLimit(vmSavedStateDumpHandle, memoryBlockCacheLimit)
+    Win32cr::LibCBridge.call C.SetMemoryBlockCacheLimit(vmSavedStateDumpHandle, memoryBlockCacheLimit), "vmsavedstatedumpprovider.dll"
     {% end %}
   end
 {% end %}
@@ -5302,7 +5303,7 @@ module Win32cr::System::Hypervisor
 {% if flag?(:x86_64) %}
   def getMemoryBlockCacheLimit(vmSavedStateDumpHandle : Void*, memoryBlockCacheLimit : UInt64*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.GetMemoryBlockCacheLimit(vmSavedStateDumpHandle, memoryBlockCacheLimit)
+    Win32cr::LibCBridge.call C.GetMemoryBlockCacheLimit(vmSavedStateDumpHandle, memoryBlockCacheLimit), "vmsavedstatedumpprovider.dll"
     {% end %}
   end
 {% end %}
@@ -5310,7 +5311,7 @@ module Win32cr::System::Hypervisor
 {% if flag?(:x86_64) %}
   def applyGuestMemoryFix(vmSavedStateDumpHandle : Void*, vpId : UInt32, virtualAddress : UInt64, fixBuffer : Void*, fixBufferSize : UInt32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.ApplyGuestMemoryFix(vmSavedStateDumpHandle, vpId, virtualAddress, fixBuffer, fixBufferSize)
+    Win32cr::LibCBridge.call C.ApplyGuestMemoryFix(vmSavedStateDumpHandle, vpId, virtualAddress, fixBuffer, fixBufferSize), "vmsavedstatedumpprovider.dll"
     {% end %}
   end
 {% end %}
@@ -5318,7 +5319,7 @@ module Win32cr::System::Hypervisor
 {% if flag?(:x86_64) %}
   def loadSavedStateSymbolProvider(vmSavedStateDumpHandle : Void*, userSymbols : Win32cr::Foundation::PWSTR, force : Win32cr::Foundation::BOOL) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.LoadSavedStateSymbolProvider(vmSavedStateDumpHandle, userSymbols, force)
+    Win32cr::LibCBridge.call C.LoadSavedStateSymbolProvider(vmSavedStateDumpHandle, userSymbols, force), "vmsavedstatedumpprovider.dll"
     {% end %}
   end
 {% end %}
@@ -5326,7 +5327,7 @@ module Win32cr::System::Hypervisor
 {% if flag?(:x86_64) %}
   def releaseSavedStateSymbolProvider(vmSavedStateDumpHandle : Void*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.ReleaseSavedStateSymbolProvider(vmSavedStateDumpHandle)
+    Win32cr::LibCBridge.call C.ReleaseSavedStateSymbolProvider(vmSavedStateDumpHandle), "vmsavedstatedumpprovider.dll"
     {% end %}
   end
 {% end %}
@@ -5334,7 +5335,7 @@ module Win32cr::System::Hypervisor
 {% if flag?(:x86_64) %}
   def getSavedStateSymbolProviderHandle(vmSavedStateDumpHandle : Void*) : Win32cr::Foundation::HANDLE
     {% if !flag?(:docs) %}
-    C.GetSavedStateSymbolProviderHandle(vmSavedStateDumpHandle)
+    Win32cr::LibCBridge.call C.GetSavedStateSymbolProviderHandle(vmSavedStateDumpHandle), "vmsavedstatedumpprovider.dll"
     {% end %}
   end
 {% end %}
@@ -5342,7 +5343,7 @@ module Win32cr::System::Hypervisor
 {% if flag?(:x86_64) %}
   def setSavedStateSymbolProviderDebugInfoCallback(vmSavedStateDumpHandle : Void*, callback : Win32cr::System::Hypervisor::GUEST_SYMBOLS_PROVIDER_DEBUG_INFO_CALLBACK) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.SetSavedStateSymbolProviderDebugInfoCallback(vmSavedStateDumpHandle, callback)
+    Win32cr::LibCBridge.call C.SetSavedStateSymbolProviderDebugInfoCallback(vmSavedStateDumpHandle, callback), "vmsavedstatedumpprovider.dll"
     {% end %}
   end
 {% end %}
@@ -5350,7 +5351,7 @@ module Win32cr::System::Hypervisor
 {% if flag?(:x86_64) %}
   def loadSavedStateModuleSymbols(vmSavedStateDumpHandle : Void*, imageName : Win32cr::Foundation::PSTR, moduleName : Win32cr::Foundation::PSTR, baseAddress : UInt64, sizeOfBase : UInt32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.LoadSavedStateModuleSymbols(vmSavedStateDumpHandle, imageName, moduleName, baseAddress, sizeOfBase)
+    Win32cr::LibCBridge.call C.LoadSavedStateModuleSymbols(vmSavedStateDumpHandle, imageName, moduleName, baseAddress, sizeOfBase), "vmsavedstatedumpprovider.dll"
     {% end %}
   end
 {% end %}
@@ -5358,7 +5359,7 @@ module Win32cr::System::Hypervisor
 {% if flag?(:x86_64) %}
   def loadSavedStateModuleSymbolsEx(vmSavedStateDumpHandle : Void*, imageName : Win32cr::Foundation::PSTR, imageTimestamp : UInt32, moduleName : Win32cr::Foundation::PSTR, baseAddress : UInt64, sizeOfBase : UInt32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.LoadSavedStateModuleSymbolsEx(vmSavedStateDumpHandle, imageName, imageTimestamp, moduleName, baseAddress, sizeOfBase)
+    Win32cr::LibCBridge.call C.LoadSavedStateModuleSymbolsEx(vmSavedStateDumpHandle, imageName, imageTimestamp, moduleName, baseAddress, sizeOfBase), "vmsavedstatedumpprovider.dll"
     {% end %}
   end
 {% end %}
@@ -5366,7 +5367,7 @@ module Win32cr::System::Hypervisor
 {% if flag?(:x86_64) %}
   def resolveSavedStateGlobalVariableAddress(vmSavedStateDumpHandle : Void*, vpId : UInt32, globalName : Win32cr::Foundation::PSTR, virtualAddress : UInt64*, size : UInt32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.ResolveSavedStateGlobalVariableAddress(vmSavedStateDumpHandle, vpId, globalName, virtualAddress, size)
+    Win32cr::LibCBridge.call C.ResolveSavedStateGlobalVariableAddress(vmSavedStateDumpHandle, vpId, globalName, virtualAddress, size), "vmsavedstatedumpprovider.dll"
     {% end %}
   end
 {% end %}
@@ -5374,7 +5375,7 @@ module Win32cr::System::Hypervisor
 {% if flag?(:x86_64) %}
   def readSavedStateGlobalVariable(vmSavedStateDumpHandle : Void*, vpId : UInt32, globalName : Win32cr::Foundation::PSTR, buffer : Void*, bufferSize : UInt32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.ReadSavedStateGlobalVariable(vmSavedStateDumpHandle, vpId, globalName, buffer, bufferSize)
+    Win32cr::LibCBridge.call C.ReadSavedStateGlobalVariable(vmSavedStateDumpHandle, vpId, globalName, buffer, bufferSize), "vmsavedstatedumpprovider.dll"
     {% end %}
   end
 {% end %}
@@ -5382,7 +5383,7 @@ module Win32cr::System::Hypervisor
 {% if flag?(:x86_64) %}
   def getSavedStateSymbolTypeSize(vmSavedStateDumpHandle : Void*, vpId : UInt32, typeName : Win32cr::Foundation::PSTR, size : UInt32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.GetSavedStateSymbolTypeSize(vmSavedStateDumpHandle, vpId, typeName, size)
+    Win32cr::LibCBridge.call C.GetSavedStateSymbolTypeSize(vmSavedStateDumpHandle, vpId, typeName, size), "vmsavedstatedumpprovider.dll"
     {% end %}
   end
 {% end %}
@@ -5390,7 +5391,7 @@ module Win32cr::System::Hypervisor
 {% if flag?(:x86_64) %}
   def findSavedStateSymbolFieldInType(vmSavedStateDumpHandle : Void*, vpId : UInt32, typeName : Win32cr::Foundation::PSTR, fieldName : Win32cr::Foundation::PWSTR, offset : UInt32*, found : Win32cr::Foundation::BOOL*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.FindSavedStateSymbolFieldInType(vmSavedStateDumpHandle, vpId, typeName, fieldName, offset, found)
+    Win32cr::LibCBridge.call C.FindSavedStateSymbolFieldInType(vmSavedStateDumpHandle, vpId, typeName, fieldName, offset, found), "vmsavedstatedumpprovider.dll"
     {% end %}
   end
 {% end %}
@@ -5398,7 +5399,7 @@ module Win32cr::System::Hypervisor
 {% if flag?(:x86_64) %}
   def getSavedStateSymbolFieldInfo(vmSavedStateDumpHandle : Void*, vpId : UInt32, typeName : Win32cr::Foundation::PSTR, typeFieldInfoMap : Win32cr::Foundation::PWSTR*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.GetSavedStateSymbolFieldInfo(vmSavedStateDumpHandle, vpId, typeName, typeFieldInfoMap)
+    Win32cr::LibCBridge.call C.GetSavedStateSymbolFieldInfo(vmSavedStateDumpHandle, vpId, typeName, typeFieldInfoMap), "vmsavedstatedumpprovider.dll"
     {% end %}
   end
 {% end %}
@@ -5406,7 +5407,7 @@ module Win32cr::System::Hypervisor
 {% if flag?(:x86_64) %}
   def scanMemoryForDosImages(vmSavedStateDumpHandle : Void*, vpId : UInt32, startAddress : UInt64, endAddress : UInt64, callbackContext : Void*, foundImageCallback : Win32cr::System::Hypervisor::FOUND_IMAGE_CALLBACK, standaloneAddress : UInt64*, standaloneAddressCount : UInt32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.ScanMemoryForDosImages(vmSavedStateDumpHandle, vpId, startAddress, endAddress, callbackContext, foundImageCallback, standaloneAddress, standaloneAddressCount)
+    Win32cr::LibCBridge.call C.ScanMemoryForDosImages(vmSavedStateDumpHandle, vpId, startAddress, endAddress, callbackContext, foundImageCallback, standaloneAddress, standaloneAddressCount), "vmsavedstatedumpprovider.dll"
     {% end %}
   end
 {% end %}
@@ -5414,7 +5415,7 @@ module Win32cr::System::Hypervisor
 {% if flag?(:x86_64) %}
   def callStackUnwind(vmSavedStateDumpHandle : Void*, vpId : UInt32, imageInfo : Win32cr::System::Hypervisor::MODULE_INFO*, imageInfoCount : UInt32, frameCount : UInt32, callStack : Win32cr::Foundation::PWSTR*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.CallStackUnwind(vmSavedStateDumpHandle, vpId, imageInfo, imageInfoCount, frameCount, callStack)
+    Win32cr::LibCBridge.call C.CallStackUnwind(vmSavedStateDumpHandle, vpId, imageInfo, imageInfoCount, frameCount, callStack), "vmsavedstatedumpprovider.dll"
     {% end %}
   end
 {% end %}

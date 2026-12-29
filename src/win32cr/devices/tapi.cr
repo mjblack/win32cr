@@ -5,6 +5,7 @@ require "./../media/media_foundation.cr"
 require "./../media/direct_show.cr"
 require "./../system/address_book.cr"
 require "./../ui/windows_and_messaging.cr"
+require "./../libc_bridge.cr"
 
 module Win32cr::Devices::Tapi
   extend self
@@ -10948,1513 +10949,1513 @@ module Win32cr::Devices::Tapi
 
   def lineAccept(hCall : UInt32, lpsUserUserInfo : Win32cr::Foundation::PSTR, dwSize : UInt32) : Int32
     {% if !flag?(:docs) %}
-    C.lineAccept(hCall, lpsUserUserInfo, dwSize)
+    Win32cr::LibCBridge.call C.lineAccept(hCall, lpsUserUserInfo, dwSize), "tapi32.dll"
     {% end %}
   end
 
   def lineAddProvider(lpszProviderFilename : Win32cr::Foundation::PSTR, hwndOwner : Win32cr::Foundation::HWND, lpdwPermanentProviderID : UInt32*) : Int32
     {% if !flag?(:docs) %}
-    C.lineAddProvider(lpszProviderFilename, hwndOwner, lpdwPermanentProviderID)
+    Win32cr::LibCBridge.call C.lineAddProvider(lpszProviderFilename, hwndOwner, lpdwPermanentProviderID), "tapi32.dll"
     {% end %}
   end
 
   def lineAddProviderA(lpszProviderFilename : Win32cr::Foundation::PSTR, hwndOwner : Win32cr::Foundation::HWND, lpdwPermanentProviderID : UInt32*) : Int32
     {% if !flag?(:docs) %}
-    C.lineAddProviderA(lpszProviderFilename, hwndOwner, lpdwPermanentProviderID)
+    Win32cr::LibCBridge.call C.lineAddProviderA(lpszProviderFilename, hwndOwner, lpdwPermanentProviderID), "tapi32.dll"
     {% end %}
   end
 
   def lineAddProviderW(lpszProviderFilename : Win32cr::Foundation::PWSTR, hwndOwner : Win32cr::Foundation::HWND, lpdwPermanentProviderID : UInt32*) : Int32
     {% if !flag?(:docs) %}
-    C.lineAddProviderW(lpszProviderFilename, hwndOwner, lpdwPermanentProviderID)
+    Win32cr::LibCBridge.call C.lineAddProviderW(lpszProviderFilename, hwndOwner, lpdwPermanentProviderID), "tapi32.dll"
     {% end %}
   end
 
   def lineAddToConference(hConfCall : UInt32, hConsultCall : UInt32) : Int32
     {% if !flag?(:docs) %}
-    C.lineAddToConference(hConfCall, hConsultCall)
+    Win32cr::LibCBridge.call C.lineAddToConference(hConfCall, hConsultCall), "tapi32.dll"
     {% end %}
   end
 
   def lineAgentSpecific(hLine : UInt32, dwAddressID : UInt32, dwAgentExtensionIDIndex : UInt32, lpParams : Void*, dwSize : UInt32) : Int32
     {% if !flag?(:docs) %}
-    C.lineAgentSpecific(hLine, dwAddressID, dwAgentExtensionIDIndex, lpParams, dwSize)
+    Win32cr::LibCBridge.call C.lineAgentSpecific(hLine, dwAddressID, dwAgentExtensionIDIndex, lpParams, dwSize), "tapi32.dll"
     {% end %}
   end
 
   def lineAnswer(hCall : UInt32, lpsUserUserInfo : Win32cr::Foundation::PSTR, dwSize : UInt32) : Int32
     {% if !flag?(:docs) %}
-    C.lineAnswer(hCall, lpsUserUserInfo, dwSize)
+    Win32cr::LibCBridge.call C.lineAnswer(hCall, lpsUserUserInfo, dwSize), "tapi32.dll"
     {% end %}
   end
 
   def lineBlindTransfer(hCall : UInt32, lpszDestAddress : Win32cr::Foundation::PSTR, dwCountryCode : UInt32) : Int32
     {% if !flag?(:docs) %}
-    C.lineBlindTransfer(hCall, lpszDestAddress, dwCountryCode)
+    Win32cr::LibCBridge.call C.lineBlindTransfer(hCall, lpszDestAddress, dwCountryCode), "tapi32.dll"
     {% end %}
   end
 
   def lineBlindTransferA(hCall : UInt32, lpszDestAddress : Win32cr::Foundation::PSTR, dwCountryCode : UInt32) : Int32
     {% if !flag?(:docs) %}
-    C.lineBlindTransferA(hCall, lpszDestAddress, dwCountryCode)
+    Win32cr::LibCBridge.call C.lineBlindTransferA(hCall, lpszDestAddress, dwCountryCode), "tapi32.dll"
     {% end %}
   end
 
   def lineBlindTransferW(hCall : UInt32, lpszDestAddressW : Win32cr::Foundation::PWSTR, dwCountryCode : UInt32) : Int32
     {% if !flag?(:docs) %}
-    C.lineBlindTransferW(hCall, lpszDestAddressW, dwCountryCode)
+    Win32cr::LibCBridge.call C.lineBlindTransferW(hCall, lpszDestAddressW, dwCountryCode), "tapi32.dll"
     {% end %}
   end
 
   def lineClose(hLine : UInt32) : Int32
     {% if !flag?(:docs) %}
-    C.lineClose(hLine)
+    Win32cr::LibCBridge.call C.lineClose(hLine), "tapi32.dll"
     {% end %}
   end
 
   def lineCompleteCall(hCall : UInt32, lpdwCompletionID : UInt32*, dwCompletionMode : UInt32, dwMessageID : UInt32) : Int32
     {% if !flag?(:docs) %}
-    C.lineCompleteCall(hCall, lpdwCompletionID, dwCompletionMode, dwMessageID)
+    Win32cr::LibCBridge.call C.lineCompleteCall(hCall, lpdwCompletionID, dwCompletionMode, dwMessageID), "tapi32.dll"
     {% end %}
   end
 
   def lineCompleteTransfer(hCall : UInt32, hConsultCall : UInt32, lphConfCall : UInt32*, dwTransferMode : UInt32) : Int32
     {% if !flag?(:docs) %}
-    C.lineCompleteTransfer(hCall, hConsultCall, lphConfCall, dwTransferMode)
+    Win32cr::LibCBridge.call C.lineCompleteTransfer(hCall, hConsultCall, lphConfCall, dwTransferMode), "tapi32.dll"
     {% end %}
   end
 
   def lineConfigDialog(dwDeviceID : UInt32, hwndOwner : Win32cr::Foundation::HWND, lpszDeviceClass : Win32cr::Foundation::PSTR) : Int32
     {% if !flag?(:docs) %}
-    C.lineConfigDialog(dwDeviceID, hwndOwner, lpszDeviceClass)
+    Win32cr::LibCBridge.call C.lineConfigDialog(dwDeviceID, hwndOwner, lpszDeviceClass), "tapi32.dll"
     {% end %}
   end
 
   def lineConfigDialogA(dwDeviceID : UInt32, hwndOwner : Win32cr::Foundation::HWND, lpszDeviceClass : Win32cr::Foundation::PSTR) : Int32
     {% if !flag?(:docs) %}
-    C.lineConfigDialogA(dwDeviceID, hwndOwner, lpszDeviceClass)
+    Win32cr::LibCBridge.call C.lineConfigDialogA(dwDeviceID, hwndOwner, lpszDeviceClass), "tapi32.dll"
     {% end %}
   end
 
   def lineConfigDialogW(dwDeviceID : UInt32, hwndOwner : Win32cr::Foundation::HWND, lpszDeviceClass : Win32cr::Foundation::PWSTR) : Int32
     {% if !flag?(:docs) %}
-    C.lineConfigDialogW(dwDeviceID, hwndOwner, lpszDeviceClass)
+    Win32cr::LibCBridge.call C.lineConfigDialogW(dwDeviceID, hwndOwner, lpszDeviceClass), "tapi32.dll"
     {% end %}
   end
 
   def lineConfigDialogEdit(dwDeviceID : UInt32, hwndOwner : Win32cr::Foundation::HWND, lpszDeviceClass : Win32cr::Foundation::PSTR, lpDeviceConfigIn : Void*, dwSize : UInt32, lpDeviceConfigOut : Win32cr::Devices::Tapi::VARSTRING*) : Int32
     {% if !flag?(:docs) %}
-    C.lineConfigDialogEdit(dwDeviceID, hwndOwner, lpszDeviceClass, lpDeviceConfigIn, dwSize, lpDeviceConfigOut)
+    Win32cr::LibCBridge.call C.lineConfigDialogEdit(dwDeviceID, hwndOwner, lpszDeviceClass, lpDeviceConfigIn, dwSize, lpDeviceConfigOut), "tapi32.dll"
     {% end %}
   end
 
   def lineConfigDialogEditA(dwDeviceID : UInt32, hwndOwner : Win32cr::Foundation::HWND, lpszDeviceClass : Win32cr::Foundation::PSTR, lpDeviceConfigIn : Void*, dwSize : UInt32, lpDeviceConfigOut : Win32cr::Devices::Tapi::VARSTRING*) : Int32
     {% if !flag?(:docs) %}
-    C.lineConfigDialogEditA(dwDeviceID, hwndOwner, lpszDeviceClass, lpDeviceConfigIn, dwSize, lpDeviceConfigOut)
+    Win32cr::LibCBridge.call C.lineConfigDialogEditA(dwDeviceID, hwndOwner, lpszDeviceClass, lpDeviceConfigIn, dwSize, lpDeviceConfigOut), "tapi32.dll"
     {% end %}
   end
 
   def lineConfigDialogEditW(dwDeviceID : UInt32, hwndOwner : Win32cr::Foundation::HWND, lpszDeviceClass : Win32cr::Foundation::PWSTR, lpDeviceConfigIn : Void*, dwSize : UInt32, lpDeviceConfigOut : Win32cr::Devices::Tapi::VARSTRING*) : Int32
     {% if !flag?(:docs) %}
-    C.lineConfigDialogEditW(dwDeviceID, hwndOwner, lpszDeviceClass, lpDeviceConfigIn, dwSize, lpDeviceConfigOut)
+    Win32cr::LibCBridge.call C.lineConfigDialogEditW(dwDeviceID, hwndOwner, lpszDeviceClass, lpDeviceConfigIn, dwSize, lpDeviceConfigOut), "tapi32.dll"
     {% end %}
   end
 
   def lineConfigProvider(hwndOwner : Win32cr::Foundation::HWND, dwPermanentProviderID : UInt32) : Int32
     {% if !flag?(:docs) %}
-    C.lineConfigProvider(hwndOwner, dwPermanentProviderID)
+    Win32cr::LibCBridge.call C.lineConfigProvider(hwndOwner, dwPermanentProviderID), "tapi32.dll"
     {% end %}
   end
 
   def lineCreateAgentW(hLine : UInt32, lpszAgentID : Win32cr::Foundation::PWSTR, lpszAgentPIN : Win32cr::Foundation::PWSTR, lphAgent : UInt32*) : Int32
     {% if !flag?(:docs) %}
-    C.lineCreateAgentW(hLine, lpszAgentID, lpszAgentPIN, lphAgent)
+    Win32cr::LibCBridge.call C.lineCreateAgentW(hLine, lpszAgentID, lpszAgentPIN, lphAgent), "tapi32.dll"
     {% end %}
   end
 
   def lineCreateAgentA(hLine : UInt32, lpszAgentID : Win32cr::Foundation::PSTR, lpszAgentPIN : Win32cr::Foundation::PSTR, lphAgent : UInt32*) : Int32
     {% if !flag?(:docs) %}
-    C.lineCreateAgentA(hLine, lpszAgentID, lpszAgentPIN, lphAgent)
+    Win32cr::LibCBridge.call C.lineCreateAgentA(hLine, lpszAgentID, lpszAgentPIN, lphAgent), "tapi32.dll"
     {% end %}
   end
 
   def lineCreateAgentSessionW(hLine : UInt32, hAgent : UInt32, lpszAgentPIN : Win32cr::Foundation::PWSTR, dwWorkingAddressID : UInt32, lpGroupID : LibC::GUID*, lphAgentSession : UInt32*) : Int32
     {% if !flag?(:docs) %}
-    C.lineCreateAgentSessionW(hLine, hAgent, lpszAgentPIN, dwWorkingAddressID, lpGroupID, lphAgentSession)
+    Win32cr::LibCBridge.call C.lineCreateAgentSessionW(hLine, hAgent, lpszAgentPIN, dwWorkingAddressID, lpGroupID, lphAgentSession), "tapi32.dll"
     {% end %}
   end
 
   def lineCreateAgentSessionA(hLine : UInt32, hAgent : UInt32, lpszAgentPIN : Win32cr::Foundation::PSTR, dwWorkingAddressID : UInt32, lpGroupID : LibC::GUID*, lphAgentSession : UInt32*) : Int32
     {% if !flag?(:docs) %}
-    C.lineCreateAgentSessionA(hLine, hAgent, lpszAgentPIN, dwWorkingAddressID, lpGroupID, lphAgentSession)
+    Win32cr::LibCBridge.call C.lineCreateAgentSessionA(hLine, hAgent, lpszAgentPIN, dwWorkingAddressID, lpGroupID, lphAgentSession), "tapi32.dll"
     {% end %}
   end
 
   def lineDeallocateCall(hCall : UInt32) : Int32
     {% if !flag?(:docs) %}
-    C.lineDeallocateCall(hCall)
+    Win32cr::LibCBridge.call C.lineDeallocateCall(hCall), "tapi32.dll"
     {% end %}
   end
 
   def lineDevSpecific(hLine : UInt32, dwAddressID : UInt32, hCall : UInt32, lpParams : Void*, dwSize : UInt32) : Int32
     {% if !flag?(:docs) %}
-    C.lineDevSpecific(hLine, dwAddressID, hCall, lpParams, dwSize)
+    Win32cr::LibCBridge.call C.lineDevSpecific(hLine, dwAddressID, hCall, lpParams, dwSize), "tapi32.dll"
     {% end %}
   end
 
   def lineDevSpecificFeature(hLine : UInt32, dwFeature : UInt32, lpParams : Void*, dwSize : UInt32) : Int32
     {% if !flag?(:docs) %}
-    C.lineDevSpecificFeature(hLine, dwFeature, lpParams, dwSize)
+    Win32cr::LibCBridge.call C.lineDevSpecificFeature(hLine, dwFeature, lpParams, dwSize), "tapi32.dll"
     {% end %}
   end
 
   def lineDial(hCall : UInt32, lpszDestAddress : Win32cr::Foundation::PSTR, dwCountryCode : UInt32) : Int32
     {% if !flag?(:docs) %}
-    C.lineDial(hCall, lpszDestAddress, dwCountryCode)
+    Win32cr::LibCBridge.call C.lineDial(hCall, lpszDestAddress, dwCountryCode), "tapi32.dll"
     {% end %}
   end
 
   def lineDialA(hCall : UInt32, lpszDestAddress : Win32cr::Foundation::PSTR, dwCountryCode : UInt32) : Int32
     {% if !flag?(:docs) %}
-    C.lineDialA(hCall, lpszDestAddress, dwCountryCode)
+    Win32cr::LibCBridge.call C.lineDialA(hCall, lpszDestAddress, dwCountryCode), "tapi32.dll"
     {% end %}
   end
 
   def lineDialW(hCall : UInt32, lpszDestAddress : Win32cr::Foundation::PWSTR, dwCountryCode : UInt32) : Int32
     {% if !flag?(:docs) %}
-    C.lineDialW(hCall, lpszDestAddress, dwCountryCode)
+    Win32cr::LibCBridge.call C.lineDialW(hCall, lpszDestAddress, dwCountryCode), "tapi32.dll"
     {% end %}
   end
 
   def lineDrop(hCall : UInt32, lpsUserUserInfo : Win32cr::Foundation::PSTR, dwSize : UInt32) : Int32
     {% if !flag?(:docs) %}
-    C.lineDrop(hCall, lpsUserUserInfo, dwSize)
+    Win32cr::LibCBridge.call C.lineDrop(hCall, lpsUserUserInfo, dwSize), "tapi32.dll"
     {% end %}
   end
 
   def lineForward(hLine : UInt32, bAllAddresses : UInt32, dwAddressID : UInt32, lpForwardList : Win32cr::Devices::Tapi::LINEFORWARDLIST*, dwNumRingsNoAnswer : UInt32, lphConsultCall : UInt32*, lpCallParams : Win32cr::Devices::Tapi::LINECALLPARAMS*) : Int32
     {% if !flag?(:docs) %}
-    C.lineForward(hLine, bAllAddresses, dwAddressID, lpForwardList, dwNumRingsNoAnswer, lphConsultCall, lpCallParams)
+    Win32cr::LibCBridge.call C.lineForward(hLine, bAllAddresses, dwAddressID, lpForwardList, dwNumRingsNoAnswer, lphConsultCall, lpCallParams), "tapi32.dll"
     {% end %}
   end
 
   def lineForwardA(hLine : UInt32, bAllAddresses : UInt32, dwAddressID : UInt32, lpForwardList : Win32cr::Devices::Tapi::LINEFORWARDLIST*, dwNumRingsNoAnswer : UInt32, lphConsultCall : UInt32*, lpCallParams : Win32cr::Devices::Tapi::LINECALLPARAMS*) : Int32
     {% if !flag?(:docs) %}
-    C.lineForwardA(hLine, bAllAddresses, dwAddressID, lpForwardList, dwNumRingsNoAnswer, lphConsultCall, lpCallParams)
+    Win32cr::LibCBridge.call C.lineForwardA(hLine, bAllAddresses, dwAddressID, lpForwardList, dwNumRingsNoAnswer, lphConsultCall, lpCallParams), "tapi32.dll"
     {% end %}
   end
 
   def lineForwardW(hLine : UInt32, bAllAddresses : UInt32, dwAddressID : UInt32, lpForwardList : Win32cr::Devices::Tapi::LINEFORWARDLIST*, dwNumRingsNoAnswer : UInt32, lphConsultCall : UInt32*, lpCallParams : Win32cr::Devices::Tapi::LINECALLPARAMS*) : Int32
     {% if !flag?(:docs) %}
-    C.lineForwardW(hLine, bAllAddresses, dwAddressID, lpForwardList, dwNumRingsNoAnswer, lphConsultCall, lpCallParams)
+    Win32cr::LibCBridge.call C.lineForwardW(hLine, bAllAddresses, dwAddressID, lpForwardList, dwNumRingsNoAnswer, lphConsultCall, lpCallParams), "tapi32.dll"
     {% end %}
   end
 
   def lineGatherDigits(hCall : UInt32, dwDigitModes : UInt32, lpsDigits : Win32cr::Foundation::PSTR, dwNumDigits : UInt32, lpszTerminationDigits : Win32cr::Foundation::PSTR, dwFirstDigitTimeout : UInt32, dwInterDigitTimeout : UInt32) : Int32
     {% if !flag?(:docs) %}
-    C.lineGatherDigits(hCall, dwDigitModes, lpsDigits, dwNumDigits, lpszTerminationDigits, dwFirstDigitTimeout, dwInterDigitTimeout)
+    Win32cr::LibCBridge.call C.lineGatherDigits(hCall, dwDigitModes, lpsDigits, dwNumDigits, lpszTerminationDigits, dwFirstDigitTimeout, dwInterDigitTimeout), "tapi32.dll"
     {% end %}
   end
 
   def lineGatherDigitsA(hCall : UInt32, dwDigitModes : UInt32, lpsDigits : Win32cr::Foundation::PSTR, dwNumDigits : UInt32, lpszTerminationDigits : Win32cr::Foundation::PSTR, dwFirstDigitTimeout : UInt32, dwInterDigitTimeout : UInt32) : Int32
     {% if !flag?(:docs) %}
-    C.lineGatherDigitsA(hCall, dwDigitModes, lpsDigits, dwNumDigits, lpszTerminationDigits, dwFirstDigitTimeout, dwInterDigitTimeout)
+    Win32cr::LibCBridge.call C.lineGatherDigitsA(hCall, dwDigitModes, lpsDigits, dwNumDigits, lpszTerminationDigits, dwFirstDigitTimeout, dwInterDigitTimeout), "tapi32.dll"
     {% end %}
   end
 
   def lineGatherDigitsW(hCall : UInt32, dwDigitModes : UInt32, lpsDigits : Win32cr::Foundation::PWSTR, dwNumDigits : UInt32, lpszTerminationDigits : Win32cr::Foundation::PWSTR, dwFirstDigitTimeout : UInt32, dwInterDigitTimeout : UInt32) : Int32
     {% if !flag?(:docs) %}
-    C.lineGatherDigitsW(hCall, dwDigitModes, lpsDigits, dwNumDigits, lpszTerminationDigits, dwFirstDigitTimeout, dwInterDigitTimeout)
+    Win32cr::LibCBridge.call C.lineGatherDigitsW(hCall, dwDigitModes, lpsDigits, dwNumDigits, lpszTerminationDigits, dwFirstDigitTimeout, dwInterDigitTimeout), "tapi32.dll"
     {% end %}
   end
 
   def lineGenerateDigits(hCall : UInt32, dwDigitMode : UInt32, lpszDigits : Win32cr::Foundation::PSTR, dwDuration : UInt32) : Int32
     {% if !flag?(:docs) %}
-    C.lineGenerateDigits(hCall, dwDigitMode, lpszDigits, dwDuration)
+    Win32cr::LibCBridge.call C.lineGenerateDigits(hCall, dwDigitMode, lpszDigits, dwDuration), "tapi32.dll"
     {% end %}
   end
 
   def lineGenerateDigitsA(hCall : UInt32, dwDigitMode : UInt32, lpszDigits : Win32cr::Foundation::PSTR, dwDuration : UInt32) : Int32
     {% if !flag?(:docs) %}
-    C.lineGenerateDigitsA(hCall, dwDigitMode, lpszDigits, dwDuration)
+    Win32cr::LibCBridge.call C.lineGenerateDigitsA(hCall, dwDigitMode, lpszDigits, dwDuration), "tapi32.dll"
     {% end %}
   end
 
   def lineGenerateDigitsW(hCall : UInt32, dwDigitMode : UInt32, lpszDigits : Win32cr::Foundation::PWSTR, dwDuration : UInt32) : Int32
     {% if !flag?(:docs) %}
-    C.lineGenerateDigitsW(hCall, dwDigitMode, lpszDigits, dwDuration)
+    Win32cr::LibCBridge.call C.lineGenerateDigitsW(hCall, dwDigitMode, lpszDigits, dwDuration), "tapi32.dll"
     {% end %}
   end
 
   def lineGenerateTone(hCall : UInt32, dwToneMode : UInt32, dwDuration : UInt32, dwNumTones : UInt32, lpTones : Win32cr::Devices::Tapi::LINEGENERATETONE*) : Int32
     {% if !flag?(:docs) %}
-    C.lineGenerateTone(hCall, dwToneMode, dwDuration, dwNumTones, lpTones)
+    Win32cr::LibCBridge.call C.lineGenerateTone(hCall, dwToneMode, dwDuration, dwNumTones, lpTones), "tapi32.dll"
     {% end %}
   end
 
   def lineGetAddressCaps(hLineApp : UInt32, dwDeviceID : UInt32, dwAddressID : UInt32, dwAPIVersion : UInt32, dwExtVersion : UInt32, lpAddressCaps : Win32cr::Devices::Tapi::LINEADDRESSCAPS*) : Int32
     {% if !flag?(:docs) %}
-    C.lineGetAddressCaps(hLineApp, dwDeviceID, dwAddressID, dwAPIVersion, dwExtVersion, lpAddressCaps)
+    Win32cr::LibCBridge.call C.lineGetAddressCaps(hLineApp, dwDeviceID, dwAddressID, dwAPIVersion, dwExtVersion, lpAddressCaps), "tapi32.dll"
     {% end %}
   end
 
   def lineGetAddressCapsA(hLineApp : UInt32, dwDeviceID : UInt32, dwAddressID : UInt32, dwAPIVersion : UInt32, dwExtVersion : UInt32, lpAddressCaps : Win32cr::Devices::Tapi::LINEADDRESSCAPS*) : Int32
     {% if !flag?(:docs) %}
-    C.lineGetAddressCapsA(hLineApp, dwDeviceID, dwAddressID, dwAPIVersion, dwExtVersion, lpAddressCaps)
+    Win32cr::LibCBridge.call C.lineGetAddressCapsA(hLineApp, dwDeviceID, dwAddressID, dwAPIVersion, dwExtVersion, lpAddressCaps), "tapi32.dll"
     {% end %}
   end
 
   def lineGetAddressCapsW(hLineApp : UInt32, dwDeviceID : UInt32, dwAddressID : UInt32, dwAPIVersion : UInt32, dwExtVersion : UInt32, lpAddressCaps : Win32cr::Devices::Tapi::LINEADDRESSCAPS*) : Int32
     {% if !flag?(:docs) %}
-    C.lineGetAddressCapsW(hLineApp, dwDeviceID, dwAddressID, dwAPIVersion, dwExtVersion, lpAddressCaps)
+    Win32cr::LibCBridge.call C.lineGetAddressCapsW(hLineApp, dwDeviceID, dwAddressID, dwAPIVersion, dwExtVersion, lpAddressCaps), "tapi32.dll"
     {% end %}
   end
 
   def lineGetAddressID(hLine : UInt32, lpdwAddressID : UInt32*, dwAddressMode : UInt32, lpsAddress : Win32cr::Foundation::PSTR, dwSize : UInt32) : Int32
     {% if !flag?(:docs) %}
-    C.lineGetAddressID(hLine, lpdwAddressID, dwAddressMode, lpsAddress, dwSize)
+    Win32cr::LibCBridge.call C.lineGetAddressID(hLine, lpdwAddressID, dwAddressMode, lpsAddress, dwSize), "tapi32.dll"
     {% end %}
   end
 
   def lineGetAddressIDA(hLine : UInt32, lpdwAddressID : UInt32*, dwAddressMode : UInt32, lpsAddress : Win32cr::Foundation::PSTR, dwSize : UInt32) : Int32
     {% if !flag?(:docs) %}
-    C.lineGetAddressIDA(hLine, lpdwAddressID, dwAddressMode, lpsAddress, dwSize)
+    Win32cr::LibCBridge.call C.lineGetAddressIDA(hLine, lpdwAddressID, dwAddressMode, lpsAddress, dwSize), "tapi32.dll"
     {% end %}
   end
 
   def lineGetAddressIDW(hLine : UInt32, lpdwAddressID : UInt32*, dwAddressMode : UInt32, lpsAddress : Win32cr::Foundation::PWSTR, dwSize : UInt32) : Int32
     {% if !flag?(:docs) %}
-    C.lineGetAddressIDW(hLine, lpdwAddressID, dwAddressMode, lpsAddress, dwSize)
+    Win32cr::LibCBridge.call C.lineGetAddressIDW(hLine, lpdwAddressID, dwAddressMode, lpsAddress, dwSize), "tapi32.dll"
     {% end %}
   end
 
   def lineGetAddressStatus(hLine : UInt32, dwAddressID : UInt32, lpAddressStatus : Win32cr::Devices::Tapi::LINEADDRESSSTATUS*) : Int32
     {% if !flag?(:docs) %}
-    C.lineGetAddressStatus(hLine, dwAddressID, lpAddressStatus)
+    Win32cr::LibCBridge.call C.lineGetAddressStatus(hLine, dwAddressID, lpAddressStatus), "tapi32.dll"
     {% end %}
   end
 
   def lineGetAddressStatusA(hLine : UInt32, dwAddressID : UInt32, lpAddressStatus : Win32cr::Devices::Tapi::LINEADDRESSSTATUS*) : Int32
     {% if !flag?(:docs) %}
-    C.lineGetAddressStatusA(hLine, dwAddressID, lpAddressStatus)
+    Win32cr::LibCBridge.call C.lineGetAddressStatusA(hLine, dwAddressID, lpAddressStatus), "tapi32.dll"
     {% end %}
   end
 
   def lineGetAddressStatusW(hLine : UInt32, dwAddressID : UInt32, lpAddressStatus : Win32cr::Devices::Tapi::LINEADDRESSSTATUS*) : Int32
     {% if !flag?(:docs) %}
-    C.lineGetAddressStatusW(hLine, dwAddressID, lpAddressStatus)
+    Win32cr::LibCBridge.call C.lineGetAddressStatusW(hLine, dwAddressID, lpAddressStatus), "tapi32.dll"
     {% end %}
   end
 
   def lineGetAgentActivityListA(hLine : UInt32, dwAddressID : UInt32, lpAgentActivityList : Win32cr::Devices::Tapi::LINEAGENTACTIVITYLIST*) : Int32
     {% if !flag?(:docs) %}
-    C.lineGetAgentActivityListA(hLine, dwAddressID, lpAgentActivityList)
+    Win32cr::LibCBridge.call C.lineGetAgentActivityListA(hLine, dwAddressID, lpAgentActivityList), "tapi32.dll"
     {% end %}
   end
 
   def lineGetAgentActivityListW(hLine : UInt32, dwAddressID : UInt32, lpAgentActivityList : Win32cr::Devices::Tapi::LINEAGENTACTIVITYLIST*) : Int32
     {% if !flag?(:docs) %}
-    C.lineGetAgentActivityListW(hLine, dwAddressID, lpAgentActivityList)
+    Win32cr::LibCBridge.call C.lineGetAgentActivityListW(hLine, dwAddressID, lpAgentActivityList), "tapi32.dll"
     {% end %}
   end
 
   def lineGetAgentCapsA(hLineApp : UInt32, dwDeviceID : UInt32, dwAddressID : UInt32, dwAppAPIVersion : UInt32, lpAgentCaps : Win32cr::Devices::Tapi::LINEAGENTCAPS*) : Int32
     {% if !flag?(:docs) %}
-    C.lineGetAgentCapsA(hLineApp, dwDeviceID, dwAddressID, dwAppAPIVersion, lpAgentCaps)
+    Win32cr::LibCBridge.call C.lineGetAgentCapsA(hLineApp, dwDeviceID, dwAddressID, dwAppAPIVersion, lpAgentCaps), "tapi32.dll"
     {% end %}
   end
 
   def lineGetAgentCapsW(hLineApp : UInt32, dwDeviceID : UInt32, dwAddressID : UInt32, dwAppAPIVersion : UInt32, lpAgentCaps : Win32cr::Devices::Tapi::LINEAGENTCAPS*) : Int32
     {% if !flag?(:docs) %}
-    C.lineGetAgentCapsW(hLineApp, dwDeviceID, dwAddressID, dwAppAPIVersion, lpAgentCaps)
+    Win32cr::LibCBridge.call C.lineGetAgentCapsW(hLineApp, dwDeviceID, dwAddressID, dwAppAPIVersion, lpAgentCaps), "tapi32.dll"
     {% end %}
   end
 
   def lineGetAgentGroupListA(hLine : UInt32, dwAddressID : UInt32, lpAgentGroupList : Win32cr::Devices::Tapi::LINEAGENTGROUPLIST*) : Int32
     {% if !flag?(:docs) %}
-    C.lineGetAgentGroupListA(hLine, dwAddressID, lpAgentGroupList)
+    Win32cr::LibCBridge.call C.lineGetAgentGroupListA(hLine, dwAddressID, lpAgentGroupList), "tapi32.dll"
     {% end %}
   end
 
   def lineGetAgentGroupListW(hLine : UInt32, dwAddressID : UInt32, lpAgentGroupList : Win32cr::Devices::Tapi::LINEAGENTGROUPLIST*) : Int32
     {% if !flag?(:docs) %}
-    C.lineGetAgentGroupListW(hLine, dwAddressID, lpAgentGroupList)
+    Win32cr::LibCBridge.call C.lineGetAgentGroupListW(hLine, dwAddressID, lpAgentGroupList), "tapi32.dll"
     {% end %}
   end
 
   def lineGetAgentInfo(hLine : UInt32, hAgent : UInt32, lpAgentInfo : Win32cr::Devices::Tapi::LINEAGENTINFO*) : Int32
     {% if !flag?(:docs) %}
-    C.lineGetAgentInfo(hLine, hAgent, lpAgentInfo)
+    Win32cr::LibCBridge.call C.lineGetAgentInfo(hLine, hAgent, lpAgentInfo), "tapi32.dll"
     {% end %}
   end
 
   def lineGetAgentSessionInfo(hLine : UInt32, hAgentSession : UInt32, lpAgentSessionInfo : Win32cr::Devices::Tapi::LINEAGENTSESSIONINFO*) : Int32
     {% if !flag?(:docs) %}
-    C.lineGetAgentSessionInfo(hLine, hAgentSession, lpAgentSessionInfo)
+    Win32cr::LibCBridge.call C.lineGetAgentSessionInfo(hLine, hAgentSession, lpAgentSessionInfo), "tapi32.dll"
     {% end %}
   end
 
   def lineGetAgentSessionList(hLine : UInt32, hAgent : UInt32, lpAgentSessionList : Win32cr::Devices::Tapi::LINEAGENTSESSIONLIST*) : Int32
     {% if !flag?(:docs) %}
-    C.lineGetAgentSessionList(hLine, hAgent, lpAgentSessionList)
+    Win32cr::LibCBridge.call C.lineGetAgentSessionList(hLine, hAgent, lpAgentSessionList), "tapi32.dll"
     {% end %}
   end
 
   def lineGetAgentStatusA(hLine : UInt32, dwAddressID : UInt32, lpAgentStatus : Win32cr::Devices::Tapi::LINEAGENTSTATUS*) : Int32
     {% if !flag?(:docs) %}
-    C.lineGetAgentStatusA(hLine, dwAddressID, lpAgentStatus)
+    Win32cr::LibCBridge.call C.lineGetAgentStatusA(hLine, dwAddressID, lpAgentStatus), "tapi32.dll"
     {% end %}
   end
 
   def lineGetAgentStatusW(hLine : UInt32, dwAddressID : UInt32, lpAgentStatus : Win32cr::Devices::Tapi::LINEAGENTSTATUS*) : Int32
     {% if !flag?(:docs) %}
-    C.lineGetAgentStatusW(hLine, dwAddressID, lpAgentStatus)
+    Win32cr::LibCBridge.call C.lineGetAgentStatusW(hLine, dwAddressID, lpAgentStatus), "tapi32.dll"
     {% end %}
   end
 
   def lineGetAppPriority(lpszAppFilename : Win32cr::Foundation::PSTR, dwMediaMode : UInt32, lpExtensionID : Win32cr::Devices::Tapi::LINEEXTENSIONID*, dwRequestMode : UInt32, lpExtensionName : Win32cr::Devices::Tapi::VARSTRING*, lpdwPriority : UInt32*) : Int32
     {% if !flag?(:docs) %}
-    C.lineGetAppPriority(lpszAppFilename, dwMediaMode, lpExtensionID, dwRequestMode, lpExtensionName, lpdwPriority)
+    Win32cr::LibCBridge.call C.lineGetAppPriority(lpszAppFilename, dwMediaMode, lpExtensionID, dwRequestMode, lpExtensionName, lpdwPriority), "tapi32.dll"
     {% end %}
   end
 
   def lineGetAppPriorityA(lpszAppFilename : Win32cr::Foundation::PSTR, dwMediaMode : UInt32, lpExtensionID : Win32cr::Devices::Tapi::LINEEXTENSIONID*, dwRequestMode : UInt32, lpExtensionName : Win32cr::Devices::Tapi::VARSTRING*, lpdwPriority : UInt32*) : Int32
     {% if !flag?(:docs) %}
-    C.lineGetAppPriorityA(lpszAppFilename, dwMediaMode, lpExtensionID, dwRequestMode, lpExtensionName, lpdwPriority)
+    Win32cr::LibCBridge.call C.lineGetAppPriorityA(lpszAppFilename, dwMediaMode, lpExtensionID, dwRequestMode, lpExtensionName, lpdwPriority), "tapi32.dll"
     {% end %}
   end
 
   def lineGetAppPriorityW(lpszAppFilename : Win32cr::Foundation::PWSTR, dwMediaMode : UInt32, lpExtensionID : Win32cr::Devices::Tapi::LINEEXTENSIONID*, dwRequestMode : UInt32, lpExtensionName : Win32cr::Devices::Tapi::VARSTRING*, lpdwPriority : UInt32*) : Int32
     {% if !flag?(:docs) %}
-    C.lineGetAppPriorityW(lpszAppFilename, dwMediaMode, lpExtensionID, dwRequestMode, lpExtensionName, lpdwPriority)
+    Win32cr::LibCBridge.call C.lineGetAppPriorityW(lpszAppFilename, dwMediaMode, lpExtensionID, dwRequestMode, lpExtensionName, lpdwPriority), "tapi32.dll"
     {% end %}
   end
 
   def lineGetCallInfo(hCall : UInt32, lpCallInfo : Win32cr::Devices::Tapi::LINECALLINFO*) : Int32
     {% if !flag?(:docs) %}
-    C.lineGetCallInfo(hCall, lpCallInfo)
+    Win32cr::LibCBridge.call C.lineGetCallInfo(hCall, lpCallInfo), "tapi32.dll"
     {% end %}
   end
 
   def lineGetCallInfoA(hCall : UInt32, lpCallInfo : Win32cr::Devices::Tapi::LINECALLINFO*) : Int32
     {% if !flag?(:docs) %}
-    C.lineGetCallInfoA(hCall, lpCallInfo)
+    Win32cr::LibCBridge.call C.lineGetCallInfoA(hCall, lpCallInfo), "tapi32.dll"
     {% end %}
   end
 
   def lineGetCallInfoW(hCall : UInt32, lpCallInfo : Win32cr::Devices::Tapi::LINECALLINFO*) : Int32
     {% if !flag?(:docs) %}
-    C.lineGetCallInfoW(hCall, lpCallInfo)
+    Win32cr::LibCBridge.call C.lineGetCallInfoW(hCall, lpCallInfo), "tapi32.dll"
     {% end %}
   end
 
   def lineGetCallStatus(hCall : UInt32, lpCallStatus : Win32cr::Devices::Tapi::LINECALLSTATUS*) : Int32
     {% if !flag?(:docs) %}
-    C.lineGetCallStatus(hCall, lpCallStatus)
+    Win32cr::LibCBridge.call C.lineGetCallStatus(hCall, lpCallStatus), "tapi32.dll"
     {% end %}
   end
 
   def lineGetConfRelatedCalls(hCall : UInt32, lpCallList : Win32cr::Devices::Tapi::LINECALLLIST*) : Int32
     {% if !flag?(:docs) %}
-    C.lineGetConfRelatedCalls(hCall, lpCallList)
+    Win32cr::LibCBridge.call C.lineGetConfRelatedCalls(hCall, lpCallList), "tapi32.dll"
     {% end %}
   end
 
   def lineGetCountry(dwCountryID : UInt32, dwAPIVersion : UInt32, lpLineCountryList : Win32cr::Devices::Tapi::LINECOUNTRYLIST*) : Int32
     {% if !flag?(:docs) %}
-    C.lineGetCountry(dwCountryID, dwAPIVersion, lpLineCountryList)
+    Win32cr::LibCBridge.call C.lineGetCountry(dwCountryID, dwAPIVersion, lpLineCountryList), "tapi32.dll"
     {% end %}
   end
 
   def lineGetCountryA(dwCountryID : UInt32, dwAPIVersion : UInt32, lpLineCountryList : Win32cr::Devices::Tapi::LINECOUNTRYLIST*) : Int32
     {% if !flag?(:docs) %}
-    C.lineGetCountryA(dwCountryID, dwAPIVersion, lpLineCountryList)
+    Win32cr::LibCBridge.call C.lineGetCountryA(dwCountryID, dwAPIVersion, lpLineCountryList), "tapi32.dll"
     {% end %}
   end
 
   def lineGetCountryW(dwCountryID : UInt32, dwAPIVersion : UInt32, lpLineCountryList : Win32cr::Devices::Tapi::LINECOUNTRYLIST*) : Int32
     {% if !flag?(:docs) %}
-    C.lineGetCountryW(dwCountryID, dwAPIVersion, lpLineCountryList)
+    Win32cr::LibCBridge.call C.lineGetCountryW(dwCountryID, dwAPIVersion, lpLineCountryList), "tapi32.dll"
     {% end %}
   end
 
   def lineGetDevCaps(hLineApp : UInt32, dwDeviceID : UInt32, dwAPIVersion : UInt32, dwExtVersion : UInt32, lpLineDevCaps : Win32cr::Devices::Tapi::LINEDEVCAPS*) : Int32
     {% if !flag?(:docs) %}
-    C.lineGetDevCaps(hLineApp, dwDeviceID, dwAPIVersion, dwExtVersion, lpLineDevCaps)
+    Win32cr::LibCBridge.call C.lineGetDevCaps(hLineApp, dwDeviceID, dwAPIVersion, dwExtVersion, lpLineDevCaps), "tapi32.dll"
     {% end %}
   end
 
   def lineGetDevCapsA(hLineApp : UInt32, dwDeviceID : UInt32, dwAPIVersion : UInt32, dwExtVersion : UInt32, lpLineDevCaps : Win32cr::Devices::Tapi::LINEDEVCAPS*) : Int32
     {% if !flag?(:docs) %}
-    C.lineGetDevCapsA(hLineApp, dwDeviceID, dwAPIVersion, dwExtVersion, lpLineDevCaps)
+    Win32cr::LibCBridge.call C.lineGetDevCapsA(hLineApp, dwDeviceID, dwAPIVersion, dwExtVersion, lpLineDevCaps), "tapi32.dll"
     {% end %}
   end
 
   def lineGetDevCapsW(hLineApp : UInt32, dwDeviceID : UInt32, dwAPIVersion : UInt32, dwExtVersion : UInt32, lpLineDevCaps : Win32cr::Devices::Tapi::LINEDEVCAPS*) : Int32
     {% if !flag?(:docs) %}
-    C.lineGetDevCapsW(hLineApp, dwDeviceID, dwAPIVersion, dwExtVersion, lpLineDevCaps)
+    Win32cr::LibCBridge.call C.lineGetDevCapsW(hLineApp, dwDeviceID, dwAPIVersion, dwExtVersion, lpLineDevCaps), "tapi32.dll"
     {% end %}
   end
 
   def lineGetDevConfig(dwDeviceID : UInt32, lpDeviceConfig : Win32cr::Devices::Tapi::VARSTRING*, lpszDeviceClass : Win32cr::Foundation::PSTR) : Int32
     {% if !flag?(:docs) %}
-    C.lineGetDevConfig(dwDeviceID, lpDeviceConfig, lpszDeviceClass)
+    Win32cr::LibCBridge.call C.lineGetDevConfig(dwDeviceID, lpDeviceConfig, lpszDeviceClass), "tapi32.dll"
     {% end %}
   end
 
   def lineGetDevConfigA(dwDeviceID : UInt32, lpDeviceConfig : Win32cr::Devices::Tapi::VARSTRING*, lpszDeviceClass : Win32cr::Foundation::PSTR) : Int32
     {% if !flag?(:docs) %}
-    C.lineGetDevConfigA(dwDeviceID, lpDeviceConfig, lpszDeviceClass)
+    Win32cr::LibCBridge.call C.lineGetDevConfigA(dwDeviceID, lpDeviceConfig, lpszDeviceClass), "tapi32.dll"
     {% end %}
   end
 
   def lineGetDevConfigW(dwDeviceID : UInt32, lpDeviceConfig : Win32cr::Devices::Tapi::VARSTRING*, lpszDeviceClass : Win32cr::Foundation::PWSTR) : Int32
     {% if !flag?(:docs) %}
-    C.lineGetDevConfigW(dwDeviceID, lpDeviceConfig, lpszDeviceClass)
+    Win32cr::LibCBridge.call C.lineGetDevConfigW(dwDeviceID, lpDeviceConfig, lpszDeviceClass), "tapi32.dll"
     {% end %}
   end
 
   def lineGetGroupListA(hLine : UInt32, lpGroupList : Win32cr::Devices::Tapi::LINEAGENTGROUPLIST*) : Int32
     {% if !flag?(:docs) %}
-    C.lineGetGroupListA(hLine, lpGroupList)
+    Win32cr::LibCBridge.call C.lineGetGroupListA(hLine, lpGroupList), "tapi32.dll"
     {% end %}
   end
 
   def lineGetGroupListW(hLine : UInt32, lpGroupList : Win32cr::Devices::Tapi::LINEAGENTGROUPLIST*) : Int32
     {% if !flag?(:docs) %}
-    C.lineGetGroupListW(hLine, lpGroupList)
+    Win32cr::LibCBridge.call C.lineGetGroupListW(hLine, lpGroupList), "tapi32.dll"
     {% end %}
   end
 
   def lineGetIcon(dwDeviceID : UInt32, lpszDeviceClass : Win32cr::Foundation::PSTR, lphIcon : Win32cr::UI::WindowsAndMessaging::HICON*) : Int32
     {% if !flag?(:docs) %}
-    C.lineGetIcon(dwDeviceID, lpszDeviceClass, lphIcon)
+    Win32cr::LibCBridge.call C.lineGetIcon(dwDeviceID, lpszDeviceClass, lphIcon), "tapi32.dll"
     {% end %}
   end
 
   def lineGetIconA(dwDeviceID : UInt32, lpszDeviceClass : Win32cr::Foundation::PSTR, lphIcon : Win32cr::UI::WindowsAndMessaging::HICON*) : Int32
     {% if !flag?(:docs) %}
-    C.lineGetIconA(dwDeviceID, lpszDeviceClass, lphIcon)
+    Win32cr::LibCBridge.call C.lineGetIconA(dwDeviceID, lpszDeviceClass, lphIcon), "tapi32.dll"
     {% end %}
   end
 
   def lineGetIconW(dwDeviceID : UInt32, lpszDeviceClass : Win32cr::Foundation::PWSTR, lphIcon : Win32cr::UI::WindowsAndMessaging::HICON*) : Int32
     {% if !flag?(:docs) %}
-    C.lineGetIconW(dwDeviceID, lpszDeviceClass, lphIcon)
+    Win32cr::LibCBridge.call C.lineGetIconW(dwDeviceID, lpszDeviceClass, lphIcon), "tapi32.dll"
     {% end %}
   end
 
   def lineGetID(hLine : UInt32, dwAddressID : UInt32, hCall : UInt32, dwSelect : UInt32, lpDeviceID : Win32cr::Devices::Tapi::VARSTRING*, lpszDeviceClass : Win32cr::Foundation::PSTR) : Int32
     {% if !flag?(:docs) %}
-    C.lineGetID(hLine, dwAddressID, hCall, dwSelect, lpDeviceID, lpszDeviceClass)
+    Win32cr::LibCBridge.call C.lineGetID(hLine, dwAddressID, hCall, dwSelect, lpDeviceID, lpszDeviceClass), "tapi32.dll"
     {% end %}
   end
 
   def lineGetIDA(hLine : UInt32, dwAddressID : UInt32, hCall : UInt32, dwSelect : UInt32, lpDeviceID : Win32cr::Devices::Tapi::VARSTRING*, lpszDeviceClass : Win32cr::Foundation::PSTR) : Int32
     {% if !flag?(:docs) %}
-    C.lineGetIDA(hLine, dwAddressID, hCall, dwSelect, lpDeviceID, lpszDeviceClass)
+    Win32cr::LibCBridge.call C.lineGetIDA(hLine, dwAddressID, hCall, dwSelect, lpDeviceID, lpszDeviceClass), "tapi32.dll"
     {% end %}
   end
 
   def lineGetIDW(hLine : UInt32, dwAddressID : UInt32, hCall : UInt32, dwSelect : UInt32, lpDeviceID : Win32cr::Devices::Tapi::VARSTRING*, lpszDeviceClass : Win32cr::Foundation::PWSTR) : Int32
     {% if !flag?(:docs) %}
-    C.lineGetIDW(hLine, dwAddressID, hCall, dwSelect, lpDeviceID, lpszDeviceClass)
+    Win32cr::LibCBridge.call C.lineGetIDW(hLine, dwAddressID, hCall, dwSelect, lpDeviceID, lpszDeviceClass), "tapi32.dll"
     {% end %}
   end
 
   def lineGetLineDevStatus(hLine : UInt32, lpLineDevStatus : Win32cr::Devices::Tapi::LINEDEVSTATUS*) : Int32
     {% if !flag?(:docs) %}
-    C.lineGetLineDevStatus(hLine, lpLineDevStatus)
+    Win32cr::LibCBridge.call C.lineGetLineDevStatus(hLine, lpLineDevStatus), "tapi32.dll"
     {% end %}
   end
 
   def lineGetLineDevStatusA(hLine : UInt32, lpLineDevStatus : Win32cr::Devices::Tapi::LINEDEVSTATUS*) : Int32
     {% if !flag?(:docs) %}
-    C.lineGetLineDevStatusA(hLine, lpLineDevStatus)
+    Win32cr::LibCBridge.call C.lineGetLineDevStatusA(hLine, lpLineDevStatus), "tapi32.dll"
     {% end %}
   end
 
   def lineGetLineDevStatusW(hLine : UInt32, lpLineDevStatus : Win32cr::Devices::Tapi::LINEDEVSTATUS*) : Int32
     {% if !flag?(:docs) %}
-    C.lineGetLineDevStatusW(hLine, lpLineDevStatus)
+    Win32cr::LibCBridge.call C.lineGetLineDevStatusW(hLine, lpLineDevStatus), "tapi32.dll"
     {% end %}
   end
 
   def lineGetMessage(hLineApp : UInt32, lpMessage : Win32cr::Devices::Tapi::LINEMESSAGE*, dwTimeout : UInt32) : Int32
     {% if !flag?(:docs) %}
-    C.lineGetMessage(hLineApp, lpMessage, dwTimeout)
+    Win32cr::LibCBridge.call C.lineGetMessage(hLineApp, lpMessage, dwTimeout), "tapi32.dll"
     {% end %}
   end
 
   def lineGetNewCalls(hLine : UInt32, dwAddressID : UInt32, dwSelect : UInt32, lpCallList : Win32cr::Devices::Tapi::LINECALLLIST*) : Int32
     {% if !flag?(:docs) %}
-    C.lineGetNewCalls(hLine, dwAddressID, dwSelect, lpCallList)
+    Win32cr::LibCBridge.call C.lineGetNewCalls(hLine, dwAddressID, dwSelect, lpCallList), "tapi32.dll"
     {% end %}
   end
 
   def lineGetNumRings(hLine : UInt32, dwAddressID : UInt32, lpdwNumRings : UInt32*) : Int32
     {% if !flag?(:docs) %}
-    C.lineGetNumRings(hLine, dwAddressID, lpdwNumRings)
+    Win32cr::LibCBridge.call C.lineGetNumRings(hLine, dwAddressID, lpdwNumRings), "tapi32.dll"
     {% end %}
   end
 
   def lineGetProviderList(dwAPIVersion : UInt32, lpProviderList : Win32cr::Devices::Tapi::LINEPROVIDERLIST*) : Int32
     {% if !flag?(:docs) %}
-    C.lineGetProviderList(dwAPIVersion, lpProviderList)
+    Win32cr::LibCBridge.call C.lineGetProviderList(dwAPIVersion, lpProviderList), "tapi32.dll"
     {% end %}
   end
 
   def lineGetProviderListA(dwAPIVersion : UInt32, lpProviderList : Win32cr::Devices::Tapi::LINEPROVIDERLIST*) : Int32
     {% if !flag?(:docs) %}
-    C.lineGetProviderListA(dwAPIVersion, lpProviderList)
+    Win32cr::LibCBridge.call C.lineGetProviderListA(dwAPIVersion, lpProviderList), "tapi32.dll"
     {% end %}
   end
 
   def lineGetProviderListW(dwAPIVersion : UInt32, lpProviderList : Win32cr::Devices::Tapi::LINEPROVIDERLIST*) : Int32
     {% if !flag?(:docs) %}
-    C.lineGetProviderListW(dwAPIVersion, lpProviderList)
+    Win32cr::LibCBridge.call C.lineGetProviderListW(dwAPIVersion, lpProviderList), "tapi32.dll"
     {% end %}
   end
 
   def lineGetProxyStatus(hLineApp : UInt32, dwDeviceID : UInt32, dwAppAPIVersion : UInt32, lpLineProxyReqestList : Win32cr::Devices::Tapi::LINEPROXYREQUESTLIST*) : Int32
     {% if !flag?(:docs) %}
-    C.lineGetProxyStatus(hLineApp, dwDeviceID, dwAppAPIVersion, lpLineProxyReqestList)
+    Win32cr::LibCBridge.call C.lineGetProxyStatus(hLineApp, dwDeviceID, dwAppAPIVersion, lpLineProxyReqestList), "tapi32.dll"
     {% end %}
   end
 
   def lineGetQueueInfo(hLine : UInt32, dwQueueID : UInt32, lpLineQueueInfo : Win32cr::Devices::Tapi::LINEQUEUEINFO*) : Int32
     {% if !flag?(:docs) %}
-    C.lineGetQueueInfo(hLine, dwQueueID, lpLineQueueInfo)
+    Win32cr::LibCBridge.call C.lineGetQueueInfo(hLine, dwQueueID, lpLineQueueInfo), "tapi32.dll"
     {% end %}
   end
 
   def lineGetQueueListA(hLine : UInt32, lpGroupID : LibC::GUID*, lpQueueList : Win32cr::Devices::Tapi::LINEQUEUELIST*) : Int32
     {% if !flag?(:docs) %}
-    C.lineGetQueueListA(hLine, lpGroupID, lpQueueList)
+    Win32cr::LibCBridge.call C.lineGetQueueListA(hLine, lpGroupID, lpQueueList), "tapi32.dll"
     {% end %}
   end
 
   def lineGetQueueListW(hLine : UInt32, lpGroupID : LibC::GUID*, lpQueueList : Win32cr::Devices::Tapi::LINEQUEUELIST*) : Int32
     {% if !flag?(:docs) %}
-    C.lineGetQueueListW(hLine, lpGroupID, lpQueueList)
+    Win32cr::LibCBridge.call C.lineGetQueueListW(hLine, lpGroupID, lpQueueList), "tapi32.dll"
     {% end %}
   end
 
   def lineGetRequest(hLineApp : UInt32, dwRequestMode : UInt32, lpRequestBuffer : Void*) : Int32
     {% if !flag?(:docs) %}
-    C.lineGetRequest(hLineApp, dwRequestMode, lpRequestBuffer)
+    Win32cr::LibCBridge.call C.lineGetRequest(hLineApp, dwRequestMode, lpRequestBuffer), "tapi32.dll"
     {% end %}
   end
 
   def lineGetRequestA(hLineApp : UInt32, dwRequestMode : UInt32, lpRequestBuffer : Void*) : Int32
     {% if !flag?(:docs) %}
-    C.lineGetRequestA(hLineApp, dwRequestMode, lpRequestBuffer)
+    Win32cr::LibCBridge.call C.lineGetRequestA(hLineApp, dwRequestMode, lpRequestBuffer), "tapi32.dll"
     {% end %}
   end
 
   def lineGetRequestW(hLineApp : UInt32, dwRequestMode : UInt32, lpRequestBuffer : Void*) : Int32
     {% if !flag?(:docs) %}
-    C.lineGetRequestW(hLineApp, dwRequestMode, lpRequestBuffer)
+    Win32cr::LibCBridge.call C.lineGetRequestW(hLineApp, dwRequestMode, lpRequestBuffer), "tapi32.dll"
     {% end %}
   end
 
   def lineGetStatusMessages(hLine : UInt32, lpdwLineStates : UInt32*, lpdwAddressStates : UInt32*) : Int32
     {% if !flag?(:docs) %}
-    C.lineGetStatusMessages(hLine, lpdwLineStates, lpdwAddressStates)
+    Win32cr::LibCBridge.call C.lineGetStatusMessages(hLine, lpdwLineStates, lpdwAddressStates), "tapi32.dll"
     {% end %}
   end
 
   def lineGetTranslateCaps(hLineApp : UInt32, dwAPIVersion : UInt32, lpTranslateCaps : Win32cr::Devices::Tapi::LINETRANSLATECAPS*) : Int32
     {% if !flag?(:docs) %}
-    C.lineGetTranslateCaps(hLineApp, dwAPIVersion, lpTranslateCaps)
+    Win32cr::LibCBridge.call C.lineGetTranslateCaps(hLineApp, dwAPIVersion, lpTranslateCaps), "tapi32.dll"
     {% end %}
   end
 
   def lineGetTranslateCapsA(hLineApp : UInt32, dwAPIVersion : UInt32, lpTranslateCaps : Win32cr::Devices::Tapi::LINETRANSLATECAPS*) : Int32
     {% if !flag?(:docs) %}
-    C.lineGetTranslateCapsA(hLineApp, dwAPIVersion, lpTranslateCaps)
+    Win32cr::LibCBridge.call C.lineGetTranslateCapsA(hLineApp, dwAPIVersion, lpTranslateCaps), "tapi32.dll"
     {% end %}
   end
 
   def lineGetTranslateCapsW(hLineApp : UInt32, dwAPIVersion : UInt32, lpTranslateCaps : Win32cr::Devices::Tapi::LINETRANSLATECAPS*) : Int32
     {% if !flag?(:docs) %}
-    C.lineGetTranslateCapsW(hLineApp, dwAPIVersion, lpTranslateCaps)
+    Win32cr::LibCBridge.call C.lineGetTranslateCapsW(hLineApp, dwAPIVersion, lpTranslateCaps), "tapi32.dll"
     {% end %}
   end
 
   def lineHandoff(hCall : UInt32, lpszFileName : Win32cr::Foundation::PSTR, dwMediaMode : UInt32) : Int32
     {% if !flag?(:docs) %}
-    C.lineHandoff(hCall, lpszFileName, dwMediaMode)
+    Win32cr::LibCBridge.call C.lineHandoff(hCall, lpszFileName, dwMediaMode), "tapi32.dll"
     {% end %}
   end
 
   def lineHandoffA(hCall : UInt32, lpszFileName : Win32cr::Foundation::PSTR, dwMediaMode : UInt32) : Int32
     {% if !flag?(:docs) %}
-    C.lineHandoffA(hCall, lpszFileName, dwMediaMode)
+    Win32cr::LibCBridge.call C.lineHandoffA(hCall, lpszFileName, dwMediaMode), "tapi32.dll"
     {% end %}
   end
 
   def lineHandoffW(hCall : UInt32, lpszFileName : Win32cr::Foundation::PWSTR, dwMediaMode : UInt32) : Int32
     {% if !flag?(:docs) %}
-    C.lineHandoffW(hCall, lpszFileName, dwMediaMode)
+    Win32cr::LibCBridge.call C.lineHandoffW(hCall, lpszFileName, dwMediaMode), "tapi32.dll"
     {% end %}
   end
 
   def lineHold(hCall : UInt32) : Int32
     {% if !flag?(:docs) %}
-    C.lineHold(hCall)
+    Win32cr::LibCBridge.call C.lineHold(hCall), "tapi32.dll"
     {% end %}
   end
 
   def lineInitialize(lphLineApp : UInt32*, hInstance : Win32cr::Foundation::HINSTANCE, lpfnCallback : Win32cr::Devices::Tapi::LINECALLBACK, lpszAppName : Win32cr::Foundation::PSTR, lpdwNumDevs : UInt32*) : Int32
     {% if !flag?(:docs) %}
-    C.lineInitialize(lphLineApp, hInstance, lpfnCallback, lpszAppName, lpdwNumDevs)
+    Win32cr::LibCBridge.call C.lineInitialize(lphLineApp, hInstance, lpfnCallback, lpszAppName, lpdwNumDevs), "tapi32.dll"
     {% end %}
   end
 
   def lineInitializeExA(lphLineApp : UInt32*, hInstance : Win32cr::Foundation::HINSTANCE, lpfnCallback : Win32cr::Devices::Tapi::LINECALLBACK, lpszFriendlyAppName : Win32cr::Foundation::PSTR, lpdwNumDevs : UInt32*, lpdwAPIVersion : UInt32*, lpLineInitializeExParams : Win32cr::Devices::Tapi::LINEINITIALIZEEXPARAMS*) : Int32
     {% if !flag?(:docs) %}
-    C.lineInitializeExA(lphLineApp, hInstance, lpfnCallback, lpszFriendlyAppName, lpdwNumDevs, lpdwAPIVersion, lpLineInitializeExParams)
+    Win32cr::LibCBridge.call C.lineInitializeExA(lphLineApp, hInstance, lpfnCallback, lpszFriendlyAppName, lpdwNumDevs, lpdwAPIVersion, lpLineInitializeExParams), "tapi32.dll"
     {% end %}
   end
 
   def lineInitializeExW(lphLineApp : UInt32*, hInstance : Win32cr::Foundation::HINSTANCE, lpfnCallback : Win32cr::Devices::Tapi::LINECALLBACK, lpszFriendlyAppName : Win32cr::Foundation::PWSTR, lpdwNumDevs : UInt32*, lpdwAPIVersion : UInt32*, lpLineInitializeExParams : Win32cr::Devices::Tapi::LINEINITIALIZEEXPARAMS*) : Int32
     {% if !flag?(:docs) %}
-    C.lineInitializeExW(lphLineApp, hInstance, lpfnCallback, lpszFriendlyAppName, lpdwNumDevs, lpdwAPIVersion, lpLineInitializeExParams)
+    Win32cr::LibCBridge.call C.lineInitializeExW(lphLineApp, hInstance, lpfnCallback, lpszFriendlyAppName, lpdwNumDevs, lpdwAPIVersion, lpLineInitializeExParams), "tapi32.dll"
     {% end %}
   end
 
   def lineMakeCall(hLine : UInt32, lphCall : UInt32*, lpszDestAddress : Win32cr::Foundation::PSTR, dwCountryCode : UInt32, lpCallParams : Win32cr::Devices::Tapi::LINECALLPARAMS*) : Int32
     {% if !flag?(:docs) %}
-    C.lineMakeCall(hLine, lphCall, lpszDestAddress, dwCountryCode, lpCallParams)
+    Win32cr::LibCBridge.call C.lineMakeCall(hLine, lphCall, lpszDestAddress, dwCountryCode, lpCallParams), "tapi32.dll"
     {% end %}
   end
 
   def lineMakeCallA(hLine : UInt32, lphCall : UInt32*, lpszDestAddress : Win32cr::Foundation::PSTR, dwCountryCode : UInt32, lpCallParams : Win32cr::Devices::Tapi::LINECALLPARAMS*) : Int32
     {% if !flag?(:docs) %}
-    C.lineMakeCallA(hLine, lphCall, lpszDestAddress, dwCountryCode, lpCallParams)
+    Win32cr::LibCBridge.call C.lineMakeCallA(hLine, lphCall, lpszDestAddress, dwCountryCode, lpCallParams), "tapi32.dll"
     {% end %}
   end
 
   def lineMakeCallW(hLine : UInt32, lphCall : UInt32*, lpszDestAddress : Win32cr::Foundation::PWSTR, dwCountryCode : UInt32, lpCallParams : Win32cr::Devices::Tapi::LINECALLPARAMS*) : Int32
     {% if !flag?(:docs) %}
-    C.lineMakeCallW(hLine, lphCall, lpszDestAddress, dwCountryCode, lpCallParams)
+    Win32cr::LibCBridge.call C.lineMakeCallW(hLine, lphCall, lpszDestAddress, dwCountryCode, lpCallParams), "tapi32.dll"
     {% end %}
   end
 
   def lineMonitorDigits(hCall : UInt32, dwDigitModes : UInt32) : Int32
     {% if !flag?(:docs) %}
-    C.lineMonitorDigits(hCall, dwDigitModes)
+    Win32cr::LibCBridge.call C.lineMonitorDigits(hCall, dwDigitModes), "tapi32.dll"
     {% end %}
   end
 
   def lineMonitorMedia(hCall : UInt32, dwMediaModes : UInt32) : Int32
     {% if !flag?(:docs) %}
-    C.lineMonitorMedia(hCall, dwMediaModes)
+    Win32cr::LibCBridge.call C.lineMonitorMedia(hCall, dwMediaModes), "tapi32.dll"
     {% end %}
   end
 
   def lineMonitorTones(hCall : UInt32, lpToneList : Win32cr::Devices::Tapi::LINEMONITORTONE*, dwNumEntries : UInt32) : Int32
     {% if !flag?(:docs) %}
-    C.lineMonitorTones(hCall, lpToneList, dwNumEntries)
+    Win32cr::LibCBridge.call C.lineMonitorTones(hCall, lpToneList, dwNumEntries), "tapi32.dll"
     {% end %}
   end
 
   def lineNegotiateAPIVersion(hLineApp : UInt32, dwDeviceID : UInt32, dwAPILowVersion : UInt32, dwAPIHighVersion : UInt32, lpdwAPIVersion : UInt32*, lpExtensionID : Win32cr::Devices::Tapi::LINEEXTENSIONID*) : Int32
     {% if !flag?(:docs) %}
-    C.lineNegotiateAPIVersion(hLineApp, dwDeviceID, dwAPILowVersion, dwAPIHighVersion, lpdwAPIVersion, lpExtensionID)
+    Win32cr::LibCBridge.call C.lineNegotiateAPIVersion(hLineApp, dwDeviceID, dwAPILowVersion, dwAPIHighVersion, lpdwAPIVersion, lpExtensionID), "tapi32.dll"
     {% end %}
   end
 
   def lineNegotiateExtVersion(hLineApp : UInt32, dwDeviceID : UInt32, dwAPIVersion : UInt32, dwExtLowVersion : UInt32, dwExtHighVersion : UInt32, lpdwExtVersion : UInt32*) : Int32
     {% if !flag?(:docs) %}
-    C.lineNegotiateExtVersion(hLineApp, dwDeviceID, dwAPIVersion, dwExtLowVersion, dwExtHighVersion, lpdwExtVersion)
+    Win32cr::LibCBridge.call C.lineNegotiateExtVersion(hLineApp, dwDeviceID, dwAPIVersion, dwExtLowVersion, dwExtHighVersion, lpdwExtVersion), "tapi32.dll"
     {% end %}
   end
 
   def lineOpen(hLineApp : UInt32, dwDeviceID : UInt32, lphLine : UInt32*, dwAPIVersion : UInt32, dwExtVersion : UInt32, dwCallbackInstance : LibC::UIntPtrT, dwPrivileges : UInt32, dwMediaModes : UInt32, lpCallParams : Win32cr::Devices::Tapi::LINECALLPARAMS*) : Int32
     {% if !flag?(:docs) %}
-    C.lineOpen(hLineApp, dwDeviceID, lphLine, dwAPIVersion, dwExtVersion, dwCallbackInstance, dwPrivileges, dwMediaModes, lpCallParams)
+    Win32cr::LibCBridge.call C.lineOpen(hLineApp, dwDeviceID, lphLine, dwAPIVersion, dwExtVersion, dwCallbackInstance, dwPrivileges, dwMediaModes, lpCallParams), "tapi32.dll"
     {% end %}
   end
 
   def lineOpenA(hLineApp : UInt32, dwDeviceID : UInt32, lphLine : UInt32*, dwAPIVersion : UInt32, dwExtVersion : UInt32, dwCallbackInstance : LibC::UIntPtrT, dwPrivileges : UInt32, dwMediaModes : UInt32, lpCallParams : Win32cr::Devices::Tapi::LINECALLPARAMS*) : Int32
     {% if !flag?(:docs) %}
-    C.lineOpenA(hLineApp, dwDeviceID, lphLine, dwAPIVersion, dwExtVersion, dwCallbackInstance, dwPrivileges, dwMediaModes, lpCallParams)
+    Win32cr::LibCBridge.call C.lineOpenA(hLineApp, dwDeviceID, lphLine, dwAPIVersion, dwExtVersion, dwCallbackInstance, dwPrivileges, dwMediaModes, lpCallParams), "tapi32.dll"
     {% end %}
   end
 
   def lineOpenW(hLineApp : UInt32, dwDeviceID : UInt32, lphLine : UInt32*, dwAPIVersion : UInt32, dwExtVersion : UInt32, dwCallbackInstance : LibC::UIntPtrT, dwPrivileges : UInt32, dwMediaModes : UInt32, lpCallParams : Win32cr::Devices::Tapi::LINECALLPARAMS*) : Int32
     {% if !flag?(:docs) %}
-    C.lineOpenW(hLineApp, dwDeviceID, lphLine, dwAPIVersion, dwExtVersion, dwCallbackInstance, dwPrivileges, dwMediaModes, lpCallParams)
+    Win32cr::LibCBridge.call C.lineOpenW(hLineApp, dwDeviceID, lphLine, dwAPIVersion, dwExtVersion, dwCallbackInstance, dwPrivileges, dwMediaModes, lpCallParams), "tapi32.dll"
     {% end %}
   end
 
   def linePark(hCall : UInt32, dwParkMode : UInt32, lpszDirAddress : Win32cr::Foundation::PSTR, lpNonDirAddress : Win32cr::Devices::Tapi::VARSTRING*) : Int32
     {% if !flag?(:docs) %}
-    C.linePark(hCall, dwParkMode, lpszDirAddress, lpNonDirAddress)
+    Win32cr::LibCBridge.call C.linePark(hCall, dwParkMode, lpszDirAddress, lpNonDirAddress), "tapi32.dll"
     {% end %}
   end
 
   def lineParkA(hCall : UInt32, dwParkMode : UInt32, lpszDirAddress : Win32cr::Foundation::PSTR, lpNonDirAddress : Win32cr::Devices::Tapi::VARSTRING*) : Int32
     {% if !flag?(:docs) %}
-    C.lineParkA(hCall, dwParkMode, lpszDirAddress, lpNonDirAddress)
+    Win32cr::LibCBridge.call C.lineParkA(hCall, dwParkMode, lpszDirAddress, lpNonDirAddress), "tapi32.dll"
     {% end %}
   end
 
   def lineParkW(hCall : UInt32, dwParkMode : UInt32, lpszDirAddress : Win32cr::Foundation::PWSTR, lpNonDirAddress : Win32cr::Devices::Tapi::VARSTRING*) : Int32
     {% if !flag?(:docs) %}
-    C.lineParkW(hCall, dwParkMode, lpszDirAddress, lpNonDirAddress)
+    Win32cr::LibCBridge.call C.lineParkW(hCall, dwParkMode, lpszDirAddress, lpNonDirAddress), "tapi32.dll"
     {% end %}
   end
 
   def linePickup(hLine : UInt32, dwAddressID : UInt32, lphCall : UInt32*, lpszDestAddress : Win32cr::Foundation::PSTR, lpszGroupID : Win32cr::Foundation::PSTR) : Int32
     {% if !flag?(:docs) %}
-    C.linePickup(hLine, dwAddressID, lphCall, lpszDestAddress, lpszGroupID)
+    Win32cr::LibCBridge.call C.linePickup(hLine, dwAddressID, lphCall, lpszDestAddress, lpszGroupID), "tapi32.dll"
     {% end %}
   end
 
   def linePickupA(hLine : UInt32, dwAddressID : UInt32, lphCall : UInt32*, lpszDestAddress : Win32cr::Foundation::PSTR, lpszGroupID : Win32cr::Foundation::PSTR) : Int32
     {% if !flag?(:docs) %}
-    C.linePickupA(hLine, dwAddressID, lphCall, lpszDestAddress, lpszGroupID)
+    Win32cr::LibCBridge.call C.linePickupA(hLine, dwAddressID, lphCall, lpszDestAddress, lpszGroupID), "tapi32.dll"
     {% end %}
   end
 
   def linePickupW(hLine : UInt32, dwAddressID : UInt32, lphCall : UInt32*, lpszDestAddress : Win32cr::Foundation::PWSTR, lpszGroupID : Win32cr::Foundation::PWSTR) : Int32
     {% if !flag?(:docs) %}
-    C.linePickupW(hLine, dwAddressID, lphCall, lpszDestAddress, lpszGroupID)
+    Win32cr::LibCBridge.call C.linePickupW(hLine, dwAddressID, lphCall, lpszDestAddress, lpszGroupID), "tapi32.dll"
     {% end %}
   end
 
   def linePrepareAddToConference(hConfCall : UInt32, lphConsultCall : UInt32*, lpCallParams : Win32cr::Devices::Tapi::LINECALLPARAMS*) : Int32
     {% if !flag?(:docs) %}
-    C.linePrepareAddToConference(hConfCall, lphConsultCall, lpCallParams)
+    Win32cr::LibCBridge.call C.linePrepareAddToConference(hConfCall, lphConsultCall, lpCallParams), "tapi32.dll"
     {% end %}
   end
 
   def linePrepareAddToConferenceA(hConfCall : UInt32, lphConsultCall : UInt32*, lpCallParams : Win32cr::Devices::Tapi::LINECALLPARAMS*) : Int32
     {% if !flag?(:docs) %}
-    C.linePrepareAddToConferenceA(hConfCall, lphConsultCall, lpCallParams)
+    Win32cr::LibCBridge.call C.linePrepareAddToConferenceA(hConfCall, lphConsultCall, lpCallParams), "tapi32.dll"
     {% end %}
   end
 
   def linePrepareAddToConferenceW(hConfCall : UInt32, lphConsultCall : UInt32*, lpCallParams : Win32cr::Devices::Tapi::LINECALLPARAMS*) : Int32
     {% if !flag?(:docs) %}
-    C.linePrepareAddToConferenceW(hConfCall, lphConsultCall, lpCallParams)
+    Win32cr::LibCBridge.call C.linePrepareAddToConferenceW(hConfCall, lphConsultCall, lpCallParams), "tapi32.dll"
     {% end %}
   end
 
   def lineProxyMessage(hLine : UInt32, hCall : UInt32, dwMsg : UInt32, dwParam1 : UInt32, dwParam2 : UInt32, dwParam3 : UInt32) : Int32
     {% if !flag?(:docs) %}
-    C.lineProxyMessage(hLine, hCall, dwMsg, dwParam1, dwParam2, dwParam3)
+    Win32cr::LibCBridge.call C.lineProxyMessage(hLine, hCall, dwMsg, dwParam1, dwParam2, dwParam3), "tapi32.dll"
     {% end %}
   end
 
   def lineProxyResponse(hLine : UInt32, lpProxyRequest : Win32cr::Devices::Tapi::LINEPROXYREQUEST*, dwResult : UInt32) : Int32
     {% if !flag?(:docs) %}
-    C.lineProxyResponse(hLine, lpProxyRequest, dwResult)
+    Win32cr::LibCBridge.call C.lineProxyResponse(hLine, lpProxyRequest, dwResult), "tapi32.dll"
     {% end %}
   end
 
   def lineRedirect(hCall : UInt32, lpszDestAddress : Win32cr::Foundation::PSTR, dwCountryCode : UInt32) : Int32
     {% if !flag?(:docs) %}
-    C.lineRedirect(hCall, lpszDestAddress, dwCountryCode)
+    Win32cr::LibCBridge.call C.lineRedirect(hCall, lpszDestAddress, dwCountryCode), "tapi32.dll"
     {% end %}
   end
 
   def lineRedirectA(hCall : UInt32, lpszDestAddress : Win32cr::Foundation::PSTR, dwCountryCode : UInt32) : Int32
     {% if !flag?(:docs) %}
-    C.lineRedirectA(hCall, lpszDestAddress, dwCountryCode)
+    Win32cr::LibCBridge.call C.lineRedirectA(hCall, lpszDestAddress, dwCountryCode), "tapi32.dll"
     {% end %}
   end
 
   def lineRedirectW(hCall : UInt32, lpszDestAddress : Win32cr::Foundation::PWSTR, dwCountryCode : UInt32) : Int32
     {% if !flag?(:docs) %}
-    C.lineRedirectW(hCall, lpszDestAddress, dwCountryCode)
+    Win32cr::LibCBridge.call C.lineRedirectW(hCall, lpszDestAddress, dwCountryCode), "tapi32.dll"
     {% end %}
   end
 
   def lineRegisterRequestRecipient(hLineApp : UInt32, dwRegistrationInstance : UInt32, dwRequestMode : UInt32, bEnable : UInt32) : Int32
     {% if !flag?(:docs) %}
-    C.lineRegisterRequestRecipient(hLineApp, dwRegistrationInstance, dwRequestMode, bEnable)
+    Win32cr::LibCBridge.call C.lineRegisterRequestRecipient(hLineApp, dwRegistrationInstance, dwRequestMode, bEnable), "tapi32.dll"
     {% end %}
   end
 
   def lineReleaseUserUserInfo(hCall : UInt32) : Int32
     {% if !flag?(:docs) %}
-    C.lineReleaseUserUserInfo(hCall)
+    Win32cr::LibCBridge.call C.lineReleaseUserUserInfo(hCall), "tapi32.dll"
     {% end %}
   end
 
   def lineRemoveFromConference(hCall : UInt32) : Int32
     {% if !flag?(:docs) %}
-    C.lineRemoveFromConference(hCall)
+    Win32cr::LibCBridge.call C.lineRemoveFromConference(hCall), "tapi32.dll"
     {% end %}
   end
 
   def lineRemoveProvider(dwPermanentProviderID : UInt32, hwndOwner : Win32cr::Foundation::HWND) : Int32
     {% if !flag?(:docs) %}
-    C.lineRemoveProvider(dwPermanentProviderID, hwndOwner)
+    Win32cr::LibCBridge.call C.lineRemoveProvider(dwPermanentProviderID, hwndOwner), "tapi32.dll"
     {% end %}
   end
 
   def lineSecureCall(hCall : UInt32) : Int32
     {% if !flag?(:docs) %}
-    C.lineSecureCall(hCall)
+    Win32cr::LibCBridge.call C.lineSecureCall(hCall), "tapi32.dll"
     {% end %}
   end
 
   def lineSendUserUserInfo(hCall : UInt32, lpsUserUserInfo : Win32cr::Foundation::PSTR, dwSize : UInt32) : Int32
     {% if !flag?(:docs) %}
-    C.lineSendUserUserInfo(hCall, lpsUserUserInfo, dwSize)
+    Win32cr::LibCBridge.call C.lineSendUserUserInfo(hCall, lpsUserUserInfo, dwSize), "tapi32.dll"
     {% end %}
   end
 
   def lineSetAgentActivity(hLine : UInt32, dwAddressID : UInt32, dwActivityID : UInt32) : Int32
     {% if !flag?(:docs) %}
-    C.lineSetAgentActivity(hLine, dwAddressID, dwActivityID)
+    Win32cr::LibCBridge.call C.lineSetAgentActivity(hLine, dwAddressID, dwActivityID), "tapi32.dll"
     {% end %}
   end
 
   def lineSetAgentGroup(hLine : UInt32, dwAddressID : UInt32, lpAgentGroupList : Win32cr::Devices::Tapi::LINEAGENTGROUPLIST*) : Int32
     {% if !flag?(:docs) %}
-    C.lineSetAgentGroup(hLine, dwAddressID, lpAgentGroupList)
+    Win32cr::LibCBridge.call C.lineSetAgentGroup(hLine, dwAddressID, lpAgentGroupList), "tapi32.dll"
     {% end %}
   end
 
   def lineSetAgentMeasurementPeriod(hLine : UInt32, hAgent : UInt32, dwMeasurementPeriod : UInt32) : Int32
     {% if !flag?(:docs) %}
-    C.lineSetAgentMeasurementPeriod(hLine, hAgent, dwMeasurementPeriod)
+    Win32cr::LibCBridge.call C.lineSetAgentMeasurementPeriod(hLine, hAgent, dwMeasurementPeriod), "tapi32.dll"
     {% end %}
   end
 
   def lineSetAgentSessionState(hLine : UInt32, hAgentSession : UInt32, dwAgentSessionState : UInt32, dwNextAgentSessionState : UInt32) : Int32
     {% if !flag?(:docs) %}
-    C.lineSetAgentSessionState(hLine, hAgentSession, dwAgentSessionState, dwNextAgentSessionState)
+    Win32cr::LibCBridge.call C.lineSetAgentSessionState(hLine, hAgentSession, dwAgentSessionState, dwNextAgentSessionState), "tapi32.dll"
     {% end %}
   end
 
   def lineSetAgentStateEx(hLine : UInt32, hAgent : UInt32, dwAgentState : UInt32, dwNextAgentState : UInt32) : Int32
     {% if !flag?(:docs) %}
-    C.lineSetAgentStateEx(hLine, hAgent, dwAgentState, dwNextAgentState)
+    Win32cr::LibCBridge.call C.lineSetAgentStateEx(hLine, hAgent, dwAgentState, dwNextAgentState), "tapi32.dll"
     {% end %}
   end
 
   def lineSetAgentState(hLine : UInt32, dwAddressID : UInt32, dwAgentState : UInt32, dwNextAgentState : UInt32) : Int32
     {% if !flag?(:docs) %}
-    C.lineSetAgentState(hLine, dwAddressID, dwAgentState, dwNextAgentState)
+    Win32cr::LibCBridge.call C.lineSetAgentState(hLine, dwAddressID, dwAgentState, dwNextAgentState), "tapi32.dll"
     {% end %}
   end
 
   def lineSetAppPriority(lpszAppFilename : Win32cr::Foundation::PSTR, dwMediaMode : UInt32, lpExtensionID : Win32cr::Devices::Tapi::LINEEXTENSIONID*, dwRequestMode : UInt32, lpszExtensionName : Win32cr::Foundation::PSTR, dwPriority : UInt32) : Int32
     {% if !flag?(:docs) %}
-    C.lineSetAppPriority(lpszAppFilename, dwMediaMode, lpExtensionID, dwRequestMode, lpszExtensionName, dwPriority)
+    Win32cr::LibCBridge.call C.lineSetAppPriority(lpszAppFilename, dwMediaMode, lpExtensionID, dwRequestMode, lpszExtensionName, dwPriority), "tapi32.dll"
     {% end %}
   end
 
   def lineSetAppPriorityA(lpszAppFilename : Win32cr::Foundation::PSTR, dwMediaMode : UInt32, lpExtensionID : Win32cr::Devices::Tapi::LINEEXTENSIONID*, dwRequestMode : UInt32, lpszExtensionName : Win32cr::Foundation::PSTR, dwPriority : UInt32) : Int32
     {% if !flag?(:docs) %}
-    C.lineSetAppPriorityA(lpszAppFilename, dwMediaMode, lpExtensionID, dwRequestMode, lpszExtensionName, dwPriority)
+    Win32cr::LibCBridge.call C.lineSetAppPriorityA(lpszAppFilename, dwMediaMode, lpExtensionID, dwRequestMode, lpszExtensionName, dwPriority), "tapi32.dll"
     {% end %}
   end
 
   def lineSetAppPriorityW(lpszAppFilename : Win32cr::Foundation::PWSTR, dwMediaMode : UInt32, lpExtensionID : Win32cr::Devices::Tapi::LINEEXTENSIONID*, dwRequestMode : UInt32, lpszExtensionName : Win32cr::Foundation::PWSTR, dwPriority : UInt32) : Int32
     {% if !flag?(:docs) %}
-    C.lineSetAppPriorityW(lpszAppFilename, dwMediaMode, lpExtensionID, dwRequestMode, lpszExtensionName, dwPriority)
+    Win32cr::LibCBridge.call C.lineSetAppPriorityW(lpszAppFilename, dwMediaMode, lpExtensionID, dwRequestMode, lpszExtensionName, dwPriority), "tapi32.dll"
     {% end %}
   end
 
   def lineSetAppSpecific(hCall : UInt32, dwAppSpecific : UInt32) : Int32
     {% if !flag?(:docs) %}
-    C.lineSetAppSpecific(hCall, dwAppSpecific)
+    Win32cr::LibCBridge.call C.lineSetAppSpecific(hCall, dwAppSpecific), "tapi32.dll"
     {% end %}
   end
 
   def lineSetCallData(hCall : UInt32, lpCallData : Void*, dwSize : UInt32) : Int32
     {% if !flag?(:docs) %}
-    C.lineSetCallData(hCall, lpCallData, dwSize)
+    Win32cr::LibCBridge.call C.lineSetCallData(hCall, lpCallData, dwSize), "tapi32.dll"
     {% end %}
   end
 
   def lineSetCallParams(hCall : UInt32, dwBearerMode : UInt32, dwMinRate : UInt32, dwMaxRate : UInt32, lpDialParams : Win32cr::Devices::Tapi::LINEDIALPARAMS*) : Int32
     {% if !flag?(:docs) %}
-    C.lineSetCallParams(hCall, dwBearerMode, dwMinRate, dwMaxRate, lpDialParams)
+    Win32cr::LibCBridge.call C.lineSetCallParams(hCall, dwBearerMode, dwMinRate, dwMaxRate, lpDialParams), "tapi32.dll"
     {% end %}
   end
 
   def lineSetCallPrivilege(hCall : UInt32, dwCallPrivilege : UInt32) : Int32
     {% if !flag?(:docs) %}
-    C.lineSetCallPrivilege(hCall, dwCallPrivilege)
+    Win32cr::LibCBridge.call C.lineSetCallPrivilege(hCall, dwCallPrivilege), "tapi32.dll"
     {% end %}
   end
 
   def lineSetCallQualityOfService(hCall : UInt32, lpSendingFlowspec : Void*, dwSendingFlowspecSize : UInt32, lpReceivingFlowspec : Void*, dwReceivingFlowspecSize : UInt32) : Int32
     {% if !flag?(:docs) %}
-    C.lineSetCallQualityOfService(hCall, lpSendingFlowspec, dwSendingFlowspecSize, lpReceivingFlowspec, dwReceivingFlowspecSize)
+    Win32cr::LibCBridge.call C.lineSetCallQualityOfService(hCall, lpSendingFlowspec, dwSendingFlowspecSize, lpReceivingFlowspec, dwReceivingFlowspecSize), "tapi32.dll"
     {% end %}
   end
 
   def lineSetCallTreatment(hCall : UInt32, dwTreatment : UInt32) : Int32
     {% if !flag?(:docs) %}
-    C.lineSetCallTreatment(hCall, dwTreatment)
+    Win32cr::LibCBridge.call C.lineSetCallTreatment(hCall, dwTreatment), "tapi32.dll"
     {% end %}
   end
 
   def lineSetCurrentLocation(hLineApp : UInt32, dwLocation : UInt32) : Int32
     {% if !flag?(:docs) %}
-    C.lineSetCurrentLocation(hLineApp, dwLocation)
+    Win32cr::LibCBridge.call C.lineSetCurrentLocation(hLineApp, dwLocation), "tapi32.dll"
     {% end %}
   end
 
   def lineSetDevConfig(dwDeviceID : UInt32, lpDeviceConfig : Void*, dwSize : UInt32, lpszDeviceClass : Win32cr::Foundation::PSTR) : Int32
     {% if !flag?(:docs) %}
-    C.lineSetDevConfig(dwDeviceID, lpDeviceConfig, dwSize, lpszDeviceClass)
+    Win32cr::LibCBridge.call C.lineSetDevConfig(dwDeviceID, lpDeviceConfig, dwSize, lpszDeviceClass), "tapi32.dll"
     {% end %}
   end
 
   def lineSetDevConfigA(dwDeviceID : UInt32, lpDeviceConfig : Void*, dwSize : UInt32, lpszDeviceClass : Win32cr::Foundation::PSTR) : Int32
     {% if !flag?(:docs) %}
-    C.lineSetDevConfigA(dwDeviceID, lpDeviceConfig, dwSize, lpszDeviceClass)
+    Win32cr::LibCBridge.call C.lineSetDevConfigA(dwDeviceID, lpDeviceConfig, dwSize, lpszDeviceClass), "tapi32.dll"
     {% end %}
   end
 
   def lineSetDevConfigW(dwDeviceID : UInt32, lpDeviceConfig : Void*, dwSize : UInt32, lpszDeviceClass : Win32cr::Foundation::PWSTR) : Int32
     {% if !flag?(:docs) %}
-    C.lineSetDevConfigW(dwDeviceID, lpDeviceConfig, dwSize, lpszDeviceClass)
+    Win32cr::LibCBridge.call C.lineSetDevConfigW(dwDeviceID, lpDeviceConfig, dwSize, lpszDeviceClass), "tapi32.dll"
     {% end %}
   end
 
   def lineSetLineDevStatus(hLine : UInt32, dwStatusToChange : UInt32, fStatus : UInt32) : Int32
     {% if !flag?(:docs) %}
-    C.lineSetLineDevStatus(hLine, dwStatusToChange, fStatus)
+    Win32cr::LibCBridge.call C.lineSetLineDevStatus(hLine, dwStatusToChange, fStatus), "tapi32.dll"
     {% end %}
   end
 
   def lineSetMediaControl(hLine : UInt32, dwAddressID : UInt32, hCall : UInt32, dwSelect : UInt32, lpDigitList : Win32cr::Devices::Tapi::LINEMEDIACONTROLDIGIT*, dwDigitNumEntries : UInt32, lpMediaList : Win32cr::Devices::Tapi::LINEMEDIACONTROLMEDIA*, dwMediaNumEntries : UInt32, lpToneList : Win32cr::Devices::Tapi::LINEMEDIACONTROLTONE*, dwToneNumEntries : UInt32, lpCallStateList : Win32cr::Devices::Tapi::LINEMEDIACONTROLCALLSTATE*, dwCallStateNumEntries : UInt32) : Int32
     {% if !flag?(:docs) %}
-    C.lineSetMediaControl(hLine, dwAddressID, hCall, dwSelect, lpDigitList, dwDigitNumEntries, lpMediaList, dwMediaNumEntries, lpToneList, dwToneNumEntries, lpCallStateList, dwCallStateNumEntries)
+    Win32cr::LibCBridge.call C.lineSetMediaControl(hLine, dwAddressID, hCall, dwSelect, lpDigitList, dwDigitNumEntries, lpMediaList, dwMediaNumEntries, lpToneList, dwToneNumEntries, lpCallStateList, dwCallStateNumEntries), "tapi32.dll"
     {% end %}
   end
 
   def lineSetMediaMode(hCall : UInt32, dwMediaModes : UInt32) : Int32
     {% if !flag?(:docs) %}
-    C.lineSetMediaMode(hCall, dwMediaModes)
+    Win32cr::LibCBridge.call C.lineSetMediaMode(hCall, dwMediaModes), "tapi32.dll"
     {% end %}
   end
 
   def lineSetQueueMeasurementPeriod(hLine : UInt32, dwQueueID : UInt32, dwMeasurementPeriod : UInt32) : Int32
     {% if !flag?(:docs) %}
-    C.lineSetQueueMeasurementPeriod(hLine, dwQueueID, dwMeasurementPeriod)
+    Win32cr::LibCBridge.call C.lineSetQueueMeasurementPeriod(hLine, dwQueueID, dwMeasurementPeriod), "tapi32.dll"
     {% end %}
   end
 
   def lineSetNumRings(hLine : UInt32, dwAddressID : UInt32, dwNumRings : UInt32) : Int32
     {% if !flag?(:docs) %}
-    C.lineSetNumRings(hLine, dwAddressID, dwNumRings)
+    Win32cr::LibCBridge.call C.lineSetNumRings(hLine, dwAddressID, dwNumRings), "tapi32.dll"
     {% end %}
   end
 
   def lineSetStatusMessages(hLine : UInt32, dwLineStates : UInt32, dwAddressStates : UInt32) : Int32
     {% if !flag?(:docs) %}
-    C.lineSetStatusMessages(hLine, dwLineStates, dwAddressStates)
+    Win32cr::LibCBridge.call C.lineSetStatusMessages(hLine, dwLineStates, dwAddressStates), "tapi32.dll"
     {% end %}
   end
 
   def lineSetTerminal(hLine : UInt32, dwAddressID : UInt32, hCall : UInt32, dwSelect : UInt32, dwTerminalModes : UInt32, dwTerminalID : UInt32, bEnable : UInt32) : Int32
     {% if !flag?(:docs) %}
-    C.lineSetTerminal(hLine, dwAddressID, hCall, dwSelect, dwTerminalModes, dwTerminalID, bEnable)
+    Win32cr::LibCBridge.call C.lineSetTerminal(hLine, dwAddressID, hCall, dwSelect, dwTerminalModes, dwTerminalID, bEnable), "tapi32.dll"
     {% end %}
   end
 
   def lineSetTollList(hLineApp : UInt32, dwDeviceID : UInt32, lpszAddressIn : Win32cr::Foundation::PSTR, dwTollListOption : UInt32) : Int32
     {% if !flag?(:docs) %}
-    C.lineSetTollList(hLineApp, dwDeviceID, lpszAddressIn, dwTollListOption)
+    Win32cr::LibCBridge.call C.lineSetTollList(hLineApp, dwDeviceID, lpszAddressIn, dwTollListOption), "tapi32.dll"
     {% end %}
   end
 
   def lineSetTollListA(hLineApp : UInt32, dwDeviceID : UInt32, lpszAddressIn : Win32cr::Foundation::PSTR, dwTollListOption : UInt32) : Int32
     {% if !flag?(:docs) %}
-    C.lineSetTollListA(hLineApp, dwDeviceID, lpszAddressIn, dwTollListOption)
+    Win32cr::LibCBridge.call C.lineSetTollListA(hLineApp, dwDeviceID, lpszAddressIn, dwTollListOption), "tapi32.dll"
     {% end %}
   end
 
   def lineSetTollListW(hLineApp : UInt32, dwDeviceID : UInt32, lpszAddressInW : Win32cr::Foundation::PWSTR, dwTollListOption : UInt32) : Int32
     {% if !flag?(:docs) %}
-    C.lineSetTollListW(hLineApp, dwDeviceID, lpszAddressInW, dwTollListOption)
+    Win32cr::LibCBridge.call C.lineSetTollListW(hLineApp, dwDeviceID, lpszAddressInW, dwTollListOption), "tapi32.dll"
     {% end %}
   end
 
   def lineSetupConference(hCall : UInt32, hLine : UInt32, lphConfCall : UInt32*, lphConsultCall : UInt32*, dwNumParties : UInt32, lpCallParams : Win32cr::Devices::Tapi::LINECALLPARAMS*) : Int32
     {% if !flag?(:docs) %}
-    C.lineSetupConference(hCall, hLine, lphConfCall, lphConsultCall, dwNumParties, lpCallParams)
+    Win32cr::LibCBridge.call C.lineSetupConference(hCall, hLine, lphConfCall, lphConsultCall, dwNumParties, lpCallParams), "tapi32.dll"
     {% end %}
   end
 
   def lineSetupConferenceA(hCall : UInt32, hLine : UInt32, lphConfCall : UInt32*, lphConsultCall : UInt32*, dwNumParties : UInt32, lpCallParams : Win32cr::Devices::Tapi::LINECALLPARAMS*) : Int32
     {% if !flag?(:docs) %}
-    C.lineSetupConferenceA(hCall, hLine, lphConfCall, lphConsultCall, dwNumParties, lpCallParams)
+    Win32cr::LibCBridge.call C.lineSetupConferenceA(hCall, hLine, lphConfCall, lphConsultCall, dwNumParties, lpCallParams), "tapi32.dll"
     {% end %}
   end
 
   def lineSetupConferenceW(hCall : UInt32, hLine : UInt32, lphConfCall : UInt32*, lphConsultCall : UInt32*, dwNumParties : UInt32, lpCallParams : Win32cr::Devices::Tapi::LINECALLPARAMS*) : Int32
     {% if !flag?(:docs) %}
-    C.lineSetupConferenceW(hCall, hLine, lphConfCall, lphConsultCall, dwNumParties, lpCallParams)
+    Win32cr::LibCBridge.call C.lineSetupConferenceW(hCall, hLine, lphConfCall, lphConsultCall, dwNumParties, lpCallParams), "tapi32.dll"
     {% end %}
   end
 
   def lineSetupTransfer(hCall : UInt32, lphConsultCall : UInt32*, lpCallParams : Win32cr::Devices::Tapi::LINECALLPARAMS*) : Int32
     {% if !flag?(:docs) %}
-    C.lineSetupTransfer(hCall, lphConsultCall, lpCallParams)
+    Win32cr::LibCBridge.call C.lineSetupTransfer(hCall, lphConsultCall, lpCallParams), "tapi32.dll"
     {% end %}
   end
 
   def lineSetupTransferA(hCall : UInt32, lphConsultCall : UInt32*, lpCallParams : Win32cr::Devices::Tapi::LINECALLPARAMS*) : Int32
     {% if !flag?(:docs) %}
-    C.lineSetupTransferA(hCall, lphConsultCall, lpCallParams)
+    Win32cr::LibCBridge.call C.lineSetupTransferA(hCall, lphConsultCall, lpCallParams), "tapi32.dll"
     {% end %}
   end
 
   def lineSetupTransferW(hCall : UInt32, lphConsultCall : UInt32*, lpCallParams : Win32cr::Devices::Tapi::LINECALLPARAMS*) : Int32
     {% if !flag?(:docs) %}
-    C.lineSetupTransferW(hCall, lphConsultCall, lpCallParams)
+    Win32cr::LibCBridge.call C.lineSetupTransferW(hCall, lphConsultCall, lpCallParams), "tapi32.dll"
     {% end %}
   end
 
   def lineShutdown(hLineApp : UInt32) : Int32
     {% if !flag?(:docs) %}
-    C.lineShutdown(hLineApp)
+    Win32cr::LibCBridge.call C.lineShutdown(hLineApp), "tapi32.dll"
     {% end %}
   end
 
   def lineSwapHold(hActiveCall : UInt32, hHeldCall : UInt32) : Int32
     {% if !flag?(:docs) %}
-    C.lineSwapHold(hActiveCall, hHeldCall)
+    Win32cr::LibCBridge.call C.lineSwapHold(hActiveCall, hHeldCall), "tapi32.dll"
     {% end %}
   end
 
   def lineTranslateAddress(hLineApp : UInt32, dwDeviceID : UInt32, dwAPIVersion : UInt32, lpszAddressIn : Win32cr::Foundation::PSTR, dwCard : UInt32, dwTranslateOptions : UInt32, lpTranslateOutput : Win32cr::Devices::Tapi::LINETRANSLATEOUTPUT*) : Int32
     {% if !flag?(:docs) %}
-    C.lineTranslateAddress(hLineApp, dwDeviceID, dwAPIVersion, lpszAddressIn, dwCard, dwTranslateOptions, lpTranslateOutput)
+    Win32cr::LibCBridge.call C.lineTranslateAddress(hLineApp, dwDeviceID, dwAPIVersion, lpszAddressIn, dwCard, dwTranslateOptions, lpTranslateOutput), "tapi32.dll"
     {% end %}
   end
 
   def lineTranslateAddressA(hLineApp : UInt32, dwDeviceID : UInt32, dwAPIVersion : UInt32, lpszAddressIn : Win32cr::Foundation::PSTR, dwCard : UInt32, dwTranslateOptions : UInt32, lpTranslateOutput : Win32cr::Devices::Tapi::LINETRANSLATEOUTPUT*) : Int32
     {% if !flag?(:docs) %}
-    C.lineTranslateAddressA(hLineApp, dwDeviceID, dwAPIVersion, lpszAddressIn, dwCard, dwTranslateOptions, lpTranslateOutput)
+    Win32cr::LibCBridge.call C.lineTranslateAddressA(hLineApp, dwDeviceID, dwAPIVersion, lpszAddressIn, dwCard, dwTranslateOptions, lpTranslateOutput), "tapi32.dll"
     {% end %}
   end
 
   def lineTranslateAddressW(hLineApp : UInt32, dwDeviceID : UInt32, dwAPIVersion : UInt32, lpszAddressIn : Win32cr::Foundation::PWSTR, dwCard : UInt32, dwTranslateOptions : UInt32, lpTranslateOutput : Win32cr::Devices::Tapi::LINETRANSLATEOUTPUT*) : Int32
     {% if !flag?(:docs) %}
-    C.lineTranslateAddressW(hLineApp, dwDeviceID, dwAPIVersion, lpszAddressIn, dwCard, dwTranslateOptions, lpTranslateOutput)
+    Win32cr::LibCBridge.call C.lineTranslateAddressW(hLineApp, dwDeviceID, dwAPIVersion, lpszAddressIn, dwCard, dwTranslateOptions, lpTranslateOutput), "tapi32.dll"
     {% end %}
   end
 
   def lineTranslateDialog(hLineApp : UInt32, dwDeviceID : UInt32, dwAPIVersion : UInt32, hwndOwner : Win32cr::Foundation::HWND, lpszAddressIn : Win32cr::Foundation::PSTR) : Int32
     {% if !flag?(:docs) %}
-    C.lineTranslateDialog(hLineApp, dwDeviceID, dwAPIVersion, hwndOwner, lpszAddressIn)
+    Win32cr::LibCBridge.call C.lineTranslateDialog(hLineApp, dwDeviceID, dwAPIVersion, hwndOwner, lpszAddressIn), "tapi32.dll"
     {% end %}
   end
 
   def lineTranslateDialogA(hLineApp : UInt32, dwDeviceID : UInt32, dwAPIVersion : UInt32, hwndOwner : Win32cr::Foundation::HWND, lpszAddressIn : Win32cr::Foundation::PSTR) : Int32
     {% if !flag?(:docs) %}
-    C.lineTranslateDialogA(hLineApp, dwDeviceID, dwAPIVersion, hwndOwner, lpszAddressIn)
+    Win32cr::LibCBridge.call C.lineTranslateDialogA(hLineApp, dwDeviceID, dwAPIVersion, hwndOwner, lpszAddressIn), "tapi32.dll"
     {% end %}
   end
 
   def lineTranslateDialogW(hLineApp : UInt32, dwDeviceID : UInt32, dwAPIVersion : UInt32, hwndOwner : Win32cr::Foundation::HWND, lpszAddressIn : Win32cr::Foundation::PWSTR) : Int32
     {% if !flag?(:docs) %}
-    C.lineTranslateDialogW(hLineApp, dwDeviceID, dwAPIVersion, hwndOwner, lpszAddressIn)
+    Win32cr::LibCBridge.call C.lineTranslateDialogW(hLineApp, dwDeviceID, dwAPIVersion, hwndOwner, lpszAddressIn), "tapi32.dll"
     {% end %}
   end
 
   def lineUncompleteCall(hLine : UInt32, dwCompletionID : UInt32) : Int32
     {% if !flag?(:docs) %}
-    C.lineUncompleteCall(hLine, dwCompletionID)
+    Win32cr::LibCBridge.call C.lineUncompleteCall(hLine, dwCompletionID), "tapi32.dll"
     {% end %}
   end
 
   def lineUnhold(hCall : UInt32) : Int32
     {% if !flag?(:docs) %}
-    C.lineUnhold(hCall)
+    Win32cr::LibCBridge.call C.lineUnhold(hCall), "tapi32.dll"
     {% end %}
   end
 
   def lineUnpark(hLine : UInt32, dwAddressID : UInt32, lphCall : UInt32*, lpszDestAddress : Win32cr::Foundation::PSTR) : Int32
     {% if !flag?(:docs) %}
-    C.lineUnpark(hLine, dwAddressID, lphCall, lpszDestAddress)
+    Win32cr::LibCBridge.call C.lineUnpark(hLine, dwAddressID, lphCall, lpszDestAddress), "tapi32.dll"
     {% end %}
   end
 
   def lineUnparkA(hLine : UInt32, dwAddressID : UInt32, lphCall : UInt32*, lpszDestAddress : Win32cr::Foundation::PSTR) : Int32
     {% if !flag?(:docs) %}
-    C.lineUnparkA(hLine, dwAddressID, lphCall, lpszDestAddress)
+    Win32cr::LibCBridge.call C.lineUnparkA(hLine, dwAddressID, lphCall, lpszDestAddress), "tapi32.dll"
     {% end %}
   end
 
   def lineUnparkW(hLine : UInt32, dwAddressID : UInt32, lphCall : UInt32*, lpszDestAddress : Win32cr::Foundation::PWSTR) : Int32
     {% if !flag?(:docs) %}
-    C.lineUnparkW(hLine, dwAddressID, lphCall, lpszDestAddress)
+    Win32cr::LibCBridge.call C.lineUnparkW(hLine, dwAddressID, lphCall, lpszDestAddress), "tapi32.dll"
     {% end %}
   end
 
   def phoneClose(hPhone : UInt32) : Int32
     {% if !flag?(:docs) %}
-    C.phoneClose(hPhone)
+    Win32cr::LibCBridge.call C.phoneClose(hPhone), "tapi32.dll"
     {% end %}
   end
 
   def phoneConfigDialog(dwDeviceID : UInt32, hwndOwner : Win32cr::Foundation::HWND, lpszDeviceClass : Win32cr::Foundation::PSTR) : Int32
     {% if !flag?(:docs) %}
-    C.phoneConfigDialog(dwDeviceID, hwndOwner, lpszDeviceClass)
+    Win32cr::LibCBridge.call C.phoneConfigDialog(dwDeviceID, hwndOwner, lpszDeviceClass), "tapi32.dll"
     {% end %}
   end
 
   def phoneConfigDialogA(dwDeviceID : UInt32, hwndOwner : Win32cr::Foundation::HWND, lpszDeviceClass : Win32cr::Foundation::PSTR) : Int32
     {% if !flag?(:docs) %}
-    C.phoneConfigDialogA(dwDeviceID, hwndOwner, lpszDeviceClass)
+    Win32cr::LibCBridge.call C.phoneConfigDialogA(dwDeviceID, hwndOwner, lpszDeviceClass), "tapi32.dll"
     {% end %}
   end
 
   def phoneConfigDialogW(dwDeviceID : UInt32, hwndOwner : Win32cr::Foundation::HWND, lpszDeviceClass : Win32cr::Foundation::PWSTR) : Int32
     {% if !flag?(:docs) %}
-    C.phoneConfigDialogW(dwDeviceID, hwndOwner, lpszDeviceClass)
+    Win32cr::LibCBridge.call C.phoneConfigDialogW(dwDeviceID, hwndOwner, lpszDeviceClass), "tapi32.dll"
     {% end %}
   end
 
   def phoneDevSpecific(hPhone : UInt32, lpParams : Void*, dwSize : UInt32) : Int32
     {% if !flag?(:docs) %}
-    C.phoneDevSpecific(hPhone, lpParams, dwSize)
+    Win32cr::LibCBridge.call C.phoneDevSpecific(hPhone, lpParams, dwSize), "tapi32.dll"
     {% end %}
   end
 
   def phoneGetButtonInfo(hPhone : UInt32, dwButtonLampID : UInt32, lpButtonInfo : Win32cr::Devices::Tapi::PHONEBUTTONINFO*) : Int32
     {% if !flag?(:docs) %}
-    C.phoneGetButtonInfo(hPhone, dwButtonLampID, lpButtonInfo)
+    Win32cr::LibCBridge.call C.phoneGetButtonInfo(hPhone, dwButtonLampID, lpButtonInfo), "tapi32.dll"
     {% end %}
   end
 
   def phoneGetButtonInfoA(hPhone : UInt32, dwButtonLampID : UInt32, lpButtonInfo : Win32cr::Devices::Tapi::PHONEBUTTONINFO*) : Int32
     {% if !flag?(:docs) %}
-    C.phoneGetButtonInfoA(hPhone, dwButtonLampID, lpButtonInfo)
+    Win32cr::LibCBridge.call C.phoneGetButtonInfoA(hPhone, dwButtonLampID, lpButtonInfo), "tapi32.dll"
     {% end %}
   end
 
   def phoneGetButtonInfoW(hPhone : UInt32, dwButtonLampID : UInt32, lpButtonInfo : Win32cr::Devices::Tapi::PHONEBUTTONINFO*) : Int32
     {% if !flag?(:docs) %}
-    C.phoneGetButtonInfoW(hPhone, dwButtonLampID, lpButtonInfo)
+    Win32cr::LibCBridge.call C.phoneGetButtonInfoW(hPhone, dwButtonLampID, lpButtonInfo), "tapi32.dll"
     {% end %}
   end
 
   def phoneGetData(hPhone : UInt32, dwDataID : UInt32, lpData : Void*, dwSize : UInt32) : Int32
     {% if !flag?(:docs) %}
-    C.phoneGetData(hPhone, dwDataID, lpData, dwSize)
+    Win32cr::LibCBridge.call C.phoneGetData(hPhone, dwDataID, lpData, dwSize), "tapi32.dll"
     {% end %}
   end
 
   def phoneGetDevCaps(hPhoneApp : UInt32, dwDeviceID : UInt32, dwAPIVersion : UInt32, dwExtVersion : UInt32, lpPhoneCaps : Win32cr::Devices::Tapi::PHONECAPS*) : Int32
     {% if !flag?(:docs) %}
-    C.phoneGetDevCaps(hPhoneApp, dwDeviceID, dwAPIVersion, dwExtVersion, lpPhoneCaps)
+    Win32cr::LibCBridge.call C.phoneGetDevCaps(hPhoneApp, dwDeviceID, dwAPIVersion, dwExtVersion, lpPhoneCaps), "tapi32.dll"
     {% end %}
   end
 
   def phoneGetDevCapsA(hPhoneApp : UInt32, dwDeviceID : UInt32, dwAPIVersion : UInt32, dwExtVersion : UInt32, lpPhoneCaps : Win32cr::Devices::Tapi::PHONECAPS*) : Int32
     {% if !flag?(:docs) %}
-    C.phoneGetDevCapsA(hPhoneApp, dwDeviceID, dwAPIVersion, dwExtVersion, lpPhoneCaps)
+    Win32cr::LibCBridge.call C.phoneGetDevCapsA(hPhoneApp, dwDeviceID, dwAPIVersion, dwExtVersion, lpPhoneCaps), "tapi32.dll"
     {% end %}
   end
 
   def phoneGetDevCapsW(hPhoneApp : UInt32, dwDeviceID : UInt32, dwAPIVersion : UInt32, dwExtVersion : UInt32, lpPhoneCaps : Win32cr::Devices::Tapi::PHONECAPS*) : Int32
     {% if !flag?(:docs) %}
-    C.phoneGetDevCapsW(hPhoneApp, dwDeviceID, dwAPIVersion, dwExtVersion, lpPhoneCaps)
+    Win32cr::LibCBridge.call C.phoneGetDevCapsW(hPhoneApp, dwDeviceID, dwAPIVersion, dwExtVersion, lpPhoneCaps), "tapi32.dll"
     {% end %}
   end
 
   def phoneGetDisplay(hPhone : UInt32, lpDisplay : Win32cr::Devices::Tapi::VARSTRING*) : Int32
     {% if !flag?(:docs) %}
-    C.phoneGetDisplay(hPhone, lpDisplay)
+    Win32cr::LibCBridge.call C.phoneGetDisplay(hPhone, lpDisplay), "tapi32.dll"
     {% end %}
   end
 
   def phoneGetGain(hPhone : UInt32, dwHookSwitchDev : UInt32, lpdwGain : UInt32*) : Int32
     {% if !flag?(:docs) %}
-    C.phoneGetGain(hPhone, dwHookSwitchDev, lpdwGain)
+    Win32cr::LibCBridge.call C.phoneGetGain(hPhone, dwHookSwitchDev, lpdwGain), "tapi32.dll"
     {% end %}
   end
 
   def phoneGetHookSwitch(hPhone : UInt32, lpdwHookSwitchDevs : UInt32*) : Int32
     {% if !flag?(:docs) %}
-    C.phoneGetHookSwitch(hPhone, lpdwHookSwitchDevs)
+    Win32cr::LibCBridge.call C.phoneGetHookSwitch(hPhone, lpdwHookSwitchDevs), "tapi32.dll"
     {% end %}
   end
 
   def phoneGetIcon(dwDeviceID : UInt32, lpszDeviceClass : Win32cr::Foundation::PSTR, lphIcon : Win32cr::UI::WindowsAndMessaging::HICON*) : Int32
     {% if !flag?(:docs) %}
-    C.phoneGetIcon(dwDeviceID, lpszDeviceClass, lphIcon)
+    Win32cr::LibCBridge.call C.phoneGetIcon(dwDeviceID, lpszDeviceClass, lphIcon), "tapi32.dll"
     {% end %}
   end
 
   def phoneGetIconA(dwDeviceID : UInt32, lpszDeviceClass : Win32cr::Foundation::PSTR, lphIcon : Win32cr::UI::WindowsAndMessaging::HICON*) : Int32
     {% if !flag?(:docs) %}
-    C.phoneGetIconA(dwDeviceID, lpszDeviceClass, lphIcon)
+    Win32cr::LibCBridge.call C.phoneGetIconA(dwDeviceID, lpszDeviceClass, lphIcon), "tapi32.dll"
     {% end %}
   end
 
   def phoneGetIconW(dwDeviceID : UInt32, lpszDeviceClass : Win32cr::Foundation::PWSTR, lphIcon : Win32cr::UI::WindowsAndMessaging::HICON*) : Int32
     {% if !flag?(:docs) %}
-    C.phoneGetIconW(dwDeviceID, lpszDeviceClass, lphIcon)
+    Win32cr::LibCBridge.call C.phoneGetIconW(dwDeviceID, lpszDeviceClass, lphIcon), "tapi32.dll"
     {% end %}
   end
 
   def phoneGetID(hPhone : UInt32, lpDeviceID : Win32cr::Devices::Tapi::VARSTRING*, lpszDeviceClass : Win32cr::Foundation::PSTR) : Int32
     {% if !flag?(:docs) %}
-    C.phoneGetID(hPhone, lpDeviceID, lpszDeviceClass)
+    Win32cr::LibCBridge.call C.phoneGetID(hPhone, lpDeviceID, lpszDeviceClass), "tapi32.dll"
     {% end %}
   end
 
   def phoneGetIDA(hPhone : UInt32, lpDeviceID : Win32cr::Devices::Tapi::VARSTRING*, lpszDeviceClass : Win32cr::Foundation::PSTR) : Int32
     {% if !flag?(:docs) %}
-    C.phoneGetIDA(hPhone, lpDeviceID, lpszDeviceClass)
+    Win32cr::LibCBridge.call C.phoneGetIDA(hPhone, lpDeviceID, lpszDeviceClass), "tapi32.dll"
     {% end %}
   end
 
   def phoneGetIDW(hPhone : UInt32, lpDeviceID : Win32cr::Devices::Tapi::VARSTRING*, lpszDeviceClass : Win32cr::Foundation::PWSTR) : Int32
     {% if !flag?(:docs) %}
-    C.phoneGetIDW(hPhone, lpDeviceID, lpszDeviceClass)
+    Win32cr::LibCBridge.call C.phoneGetIDW(hPhone, lpDeviceID, lpszDeviceClass), "tapi32.dll"
     {% end %}
   end
 
   def phoneGetLamp(hPhone : UInt32, dwButtonLampID : UInt32, lpdwLampMode : UInt32*) : Int32
     {% if !flag?(:docs) %}
-    C.phoneGetLamp(hPhone, dwButtonLampID, lpdwLampMode)
+    Win32cr::LibCBridge.call C.phoneGetLamp(hPhone, dwButtonLampID, lpdwLampMode), "tapi32.dll"
     {% end %}
   end
 
   def phoneGetMessage(hPhoneApp : UInt32, lpMessage : Win32cr::Devices::Tapi::PHONEMESSAGE*, dwTimeout : UInt32) : Int32
     {% if !flag?(:docs) %}
-    C.phoneGetMessage(hPhoneApp, lpMessage, dwTimeout)
+    Win32cr::LibCBridge.call C.phoneGetMessage(hPhoneApp, lpMessage, dwTimeout), "tapi32.dll"
     {% end %}
   end
 
   def phoneGetRing(hPhone : UInt32, lpdwRingMode : UInt32*, lpdwVolume : UInt32*) : Int32
     {% if !flag?(:docs) %}
-    C.phoneGetRing(hPhone, lpdwRingMode, lpdwVolume)
+    Win32cr::LibCBridge.call C.phoneGetRing(hPhone, lpdwRingMode, lpdwVolume), "tapi32.dll"
     {% end %}
   end
 
   def phoneGetStatus(hPhone : UInt32, lpPhoneStatus : Win32cr::Devices::Tapi::PHONESTATUS*) : Int32
     {% if !flag?(:docs) %}
-    C.phoneGetStatus(hPhone, lpPhoneStatus)
+    Win32cr::LibCBridge.call C.phoneGetStatus(hPhone, lpPhoneStatus), "tapi32.dll"
     {% end %}
   end
 
   def phoneGetStatusA(hPhone : UInt32, lpPhoneStatus : Win32cr::Devices::Tapi::PHONESTATUS*) : Int32
     {% if !flag?(:docs) %}
-    C.phoneGetStatusA(hPhone, lpPhoneStatus)
+    Win32cr::LibCBridge.call C.phoneGetStatusA(hPhone, lpPhoneStatus), "tapi32.dll"
     {% end %}
   end
 
   def phoneGetStatusW(hPhone : UInt32, lpPhoneStatus : Win32cr::Devices::Tapi::PHONESTATUS*) : Int32
     {% if !flag?(:docs) %}
-    C.phoneGetStatusW(hPhone, lpPhoneStatus)
+    Win32cr::LibCBridge.call C.phoneGetStatusW(hPhone, lpPhoneStatus), "tapi32.dll"
     {% end %}
   end
 
   def phoneGetStatusMessages(hPhone : UInt32, lpdwPhoneStates : UInt32*, lpdwButtonModes : UInt32*, lpdwButtonStates : UInt32*) : Int32
     {% if !flag?(:docs) %}
-    C.phoneGetStatusMessages(hPhone, lpdwPhoneStates, lpdwButtonModes, lpdwButtonStates)
+    Win32cr::LibCBridge.call C.phoneGetStatusMessages(hPhone, lpdwPhoneStates, lpdwButtonModes, lpdwButtonStates), "tapi32.dll"
     {% end %}
   end
 
   def phoneGetVolume(hPhone : UInt32, dwHookSwitchDev : UInt32, lpdwVolume : UInt32*) : Int32
     {% if !flag?(:docs) %}
-    C.phoneGetVolume(hPhone, dwHookSwitchDev, lpdwVolume)
+    Win32cr::LibCBridge.call C.phoneGetVolume(hPhone, dwHookSwitchDev, lpdwVolume), "tapi32.dll"
     {% end %}
   end
 
   def phoneInitialize(lphPhoneApp : UInt32*, hInstance : Win32cr::Foundation::HINSTANCE, lpfnCallback : Win32cr::Devices::Tapi::PHONECALLBACK, lpszAppName : Win32cr::Foundation::PSTR, lpdwNumDevs : UInt32*) : Int32
     {% if !flag?(:docs) %}
-    C.phoneInitialize(lphPhoneApp, hInstance, lpfnCallback, lpszAppName, lpdwNumDevs)
+    Win32cr::LibCBridge.call C.phoneInitialize(lphPhoneApp, hInstance, lpfnCallback, lpszAppName, lpdwNumDevs), "tapi32.dll"
     {% end %}
   end
 
   def phoneInitializeExA(lphPhoneApp : UInt32*, hInstance : Win32cr::Foundation::HINSTANCE, lpfnCallback : Win32cr::Devices::Tapi::PHONECALLBACK, lpszFriendlyAppName : Win32cr::Foundation::PSTR, lpdwNumDevs : UInt32*, lpdwAPIVersion : UInt32*, lpPhoneInitializeExParams : Win32cr::Devices::Tapi::PHONEINITIALIZEEXPARAMS*) : Int32
     {% if !flag?(:docs) %}
-    C.phoneInitializeExA(lphPhoneApp, hInstance, lpfnCallback, lpszFriendlyAppName, lpdwNumDevs, lpdwAPIVersion, lpPhoneInitializeExParams)
+    Win32cr::LibCBridge.call C.phoneInitializeExA(lphPhoneApp, hInstance, lpfnCallback, lpszFriendlyAppName, lpdwNumDevs, lpdwAPIVersion, lpPhoneInitializeExParams), "tapi32.dll"
     {% end %}
   end
 
   def phoneInitializeExW(lphPhoneApp : UInt32*, hInstance : Win32cr::Foundation::HINSTANCE, lpfnCallback : Win32cr::Devices::Tapi::PHONECALLBACK, lpszFriendlyAppName : Win32cr::Foundation::PWSTR, lpdwNumDevs : UInt32*, lpdwAPIVersion : UInt32*, lpPhoneInitializeExParams : Win32cr::Devices::Tapi::PHONEINITIALIZEEXPARAMS*) : Int32
     {% if !flag?(:docs) %}
-    C.phoneInitializeExW(lphPhoneApp, hInstance, lpfnCallback, lpszFriendlyAppName, lpdwNumDevs, lpdwAPIVersion, lpPhoneInitializeExParams)
+    Win32cr::LibCBridge.call C.phoneInitializeExW(lphPhoneApp, hInstance, lpfnCallback, lpszFriendlyAppName, lpdwNumDevs, lpdwAPIVersion, lpPhoneInitializeExParams), "tapi32.dll"
     {% end %}
   end
 
   def phoneNegotiateAPIVersion(hPhoneApp : UInt32, dwDeviceID : UInt32, dwAPILowVersion : UInt32, dwAPIHighVersion : UInt32, lpdwAPIVersion : UInt32*, lpExtensionID : Win32cr::Devices::Tapi::PHONEEXTENSIONID*) : Int32
     {% if !flag?(:docs) %}
-    C.phoneNegotiateAPIVersion(hPhoneApp, dwDeviceID, dwAPILowVersion, dwAPIHighVersion, lpdwAPIVersion, lpExtensionID)
+    Win32cr::LibCBridge.call C.phoneNegotiateAPIVersion(hPhoneApp, dwDeviceID, dwAPILowVersion, dwAPIHighVersion, lpdwAPIVersion, lpExtensionID), "tapi32.dll"
     {% end %}
   end
 
   def phoneNegotiateExtVersion(hPhoneApp : UInt32, dwDeviceID : UInt32, dwAPIVersion : UInt32, dwExtLowVersion : UInt32, dwExtHighVersion : UInt32, lpdwExtVersion : UInt32*) : Int32
     {% if !flag?(:docs) %}
-    C.phoneNegotiateExtVersion(hPhoneApp, dwDeviceID, dwAPIVersion, dwExtLowVersion, dwExtHighVersion, lpdwExtVersion)
+    Win32cr::LibCBridge.call C.phoneNegotiateExtVersion(hPhoneApp, dwDeviceID, dwAPIVersion, dwExtLowVersion, dwExtHighVersion, lpdwExtVersion), "tapi32.dll"
     {% end %}
   end
 
   def phoneOpen(hPhoneApp : UInt32, dwDeviceID : UInt32, lphPhone : UInt32*, dwAPIVersion : UInt32, dwExtVersion : UInt32, dwCallbackInstance : LibC::UIntPtrT, dwPrivilege : UInt32) : Int32
     {% if !flag?(:docs) %}
-    C.phoneOpen(hPhoneApp, dwDeviceID, lphPhone, dwAPIVersion, dwExtVersion, dwCallbackInstance, dwPrivilege)
+    Win32cr::LibCBridge.call C.phoneOpen(hPhoneApp, dwDeviceID, lphPhone, dwAPIVersion, dwExtVersion, dwCallbackInstance, dwPrivilege), "tapi32.dll"
     {% end %}
   end
 
   def phoneSetButtonInfo(hPhone : UInt32, dwButtonLampID : UInt32, lpButtonInfo : Win32cr::Devices::Tapi::PHONEBUTTONINFO*) : Int32
     {% if !flag?(:docs) %}
-    C.phoneSetButtonInfo(hPhone, dwButtonLampID, lpButtonInfo)
+    Win32cr::LibCBridge.call C.phoneSetButtonInfo(hPhone, dwButtonLampID, lpButtonInfo), "tapi32.dll"
     {% end %}
   end
 
   def phoneSetButtonInfoA(hPhone : UInt32, dwButtonLampID : UInt32, lpButtonInfo : Win32cr::Devices::Tapi::PHONEBUTTONINFO*) : Int32
     {% if !flag?(:docs) %}
-    C.phoneSetButtonInfoA(hPhone, dwButtonLampID, lpButtonInfo)
+    Win32cr::LibCBridge.call C.phoneSetButtonInfoA(hPhone, dwButtonLampID, lpButtonInfo), "tapi32.dll"
     {% end %}
   end
 
   def phoneSetButtonInfoW(hPhone : UInt32, dwButtonLampID : UInt32, lpButtonInfo : Win32cr::Devices::Tapi::PHONEBUTTONINFO*) : Int32
     {% if !flag?(:docs) %}
-    C.phoneSetButtonInfoW(hPhone, dwButtonLampID, lpButtonInfo)
+    Win32cr::LibCBridge.call C.phoneSetButtonInfoW(hPhone, dwButtonLampID, lpButtonInfo), "tapi32.dll"
     {% end %}
   end
 
   def phoneSetData(hPhone : UInt32, dwDataID : UInt32, lpData : Void*, dwSize : UInt32) : Int32
     {% if !flag?(:docs) %}
-    C.phoneSetData(hPhone, dwDataID, lpData, dwSize)
+    Win32cr::LibCBridge.call C.phoneSetData(hPhone, dwDataID, lpData, dwSize), "tapi32.dll"
     {% end %}
   end
 
   def phoneSetDisplay(hPhone : UInt32, dwRow : UInt32, dwColumn : UInt32, lpsDisplay : Win32cr::Foundation::PSTR, dwSize : UInt32) : Int32
     {% if !flag?(:docs) %}
-    C.phoneSetDisplay(hPhone, dwRow, dwColumn, lpsDisplay, dwSize)
+    Win32cr::LibCBridge.call C.phoneSetDisplay(hPhone, dwRow, dwColumn, lpsDisplay, dwSize), "tapi32.dll"
     {% end %}
   end
 
   def phoneSetGain(hPhone : UInt32, dwHookSwitchDev : UInt32, dwGain : UInt32) : Int32
     {% if !flag?(:docs) %}
-    C.phoneSetGain(hPhone, dwHookSwitchDev, dwGain)
+    Win32cr::LibCBridge.call C.phoneSetGain(hPhone, dwHookSwitchDev, dwGain), "tapi32.dll"
     {% end %}
   end
 
   def phoneSetHookSwitch(hPhone : UInt32, dwHookSwitchDevs : UInt32, dwHookSwitchMode : UInt32) : Int32
     {% if !flag?(:docs) %}
-    C.phoneSetHookSwitch(hPhone, dwHookSwitchDevs, dwHookSwitchMode)
+    Win32cr::LibCBridge.call C.phoneSetHookSwitch(hPhone, dwHookSwitchDevs, dwHookSwitchMode), "tapi32.dll"
     {% end %}
   end
 
   def phoneSetLamp(hPhone : UInt32, dwButtonLampID : UInt32, dwLampMode : UInt32) : Int32
     {% if !flag?(:docs) %}
-    C.phoneSetLamp(hPhone, dwButtonLampID, dwLampMode)
+    Win32cr::LibCBridge.call C.phoneSetLamp(hPhone, dwButtonLampID, dwLampMode), "tapi32.dll"
     {% end %}
   end
 
   def phoneSetRing(hPhone : UInt32, dwRingMode : UInt32, dwVolume : UInt32) : Int32
     {% if !flag?(:docs) %}
-    C.phoneSetRing(hPhone, dwRingMode, dwVolume)
+    Win32cr::LibCBridge.call C.phoneSetRing(hPhone, dwRingMode, dwVolume), "tapi32.dll"
     {% end %}
   end
 
   def phoneSetStatusMessages(hPhone : UInt32, dwPhoneStates : UInt32, dwButtonModes : UInt32, dwButtonStates : UInt32) : Int32
     {% if !flag?(:docs) %}
-    C.phoneSetStatusMessages(hPhone, dwPhoneStates, dwButtonModes, dwButtonStates)
+    Win32cr::LibCBridge.call C.phoneSetStatusMessages(hPhone, dwPhoneStates, dwButtonModes, dwButtonStates), "tapi32.dll"
     {% end %}
   end
 
   def phoneSetVolume(hPhone : UInt32, dwHookSwitchDev : UInt32, dwVolume : UInt32) : Int32
     {% if !flag?(:docs) %}
-    C.phoneSetVolume(hPhone, dwHookSwitchDev, dwVolume)
+    Win32cr::LibCBridge.call C.phoneSetVolume(hPhone, dwHookSwitchDev, dwVolume), "tapi32.dll"
     {% end %}
   end
 
   def phoneShutdown(hPhoneApp : UInt32) : Int32
     {% if !flag?(:docs) %}
-    C.phoneShutdown(hPhoneApp)
+    Win32cr::LibCBridge.call C.phoneShutdown(hPhoneApp), "tapi32.dll"
     {% end %}
   end
 
   def tapiGetLocationInfo(lpszCountryCode : Win32cr::Foundation::PSTR, lpszCityCode : Win32cr::Foundation::PSTR) : Int32
     {% if !flag?(:docs) %}
-    C.tapiGetLocationInfo(lpszCountryCode, lpszCityCode)
+    Win32cr::LibCBridge.call C.tapiGetLocationInfo(lpszCountryCode, lpszCityCode), "tapi32.dll"
     {% end %}
   end
 
   def tapiGetLocationInfoA(lpszCountryCode : Win32cr::Foundation::PSTR, lpszCityCode : Win32cr::Foundation::PSTR) : Int32
     {% if !flag?(:docs) %}
-    C.tapiGetLocationInfoA(lpszCountryCode, lpszCityCode)
+    Win32cr::LibCBridge.call C.tapiGetLocationInfoA(lpszCountryCode, lpszCityCode), "tapi32.dll"
     {% end %}
   end
 
   def tapiGetLocationInfoW(lpszCountryCodeW : Win32cr::Foundation::PWSTR, lpszCityCodeW : Win32cr::Foundation::PWSTR) : Int32
     {% if !flag?(:docs) %}
-    C.tapiGetLocationInfoW(lpszCountryCodeW, lpszCityCodeW)
+    Win32cr::LibCBridge.call C.tapiGetLocationInfoW(lpszCountryCodeW, lpszCityCodeW), "tapi32.dll"
     {% end %}
   end
 
   def tapiRequestDrop(hwnd : Win32cr::Foundation::HWND, wRequestID : Win32cr::Foundation::WPARAM) : Int32
     {% if !flag?(:docs) %}
-    C.tapiRequestDrop(hwnd, wRequestID)
+    Win32cr::LibCBridge.call C.tapiRequestDrop(hwnd, wRequestID), "tapi32.dll"
     {% end %}
   end
 
   def tapiRequestMakeCall(lpszDestAddress : Win32cr::Foundation::PSTR, lpszAppName : Win32cr::Foundation::PSTR, lpszCalledParty : Win32cr::Foundation::PSTR, lpszComment : Win32cr::Foundation::PSTR) : Int32
     {% if !flag?(:docs) %}
-    C.tapiRequestMakeCall(lpszDestAddress, lpszAppName, lpszCalledParty, lpszComment)
+    Win32cr::LibCBridge.call C.tapiRequestMakeCall(lpszDestAddress, lpszAppName, lpszCalledParty, lpszComment), "tapi32.dll"
     {% end %}
   end
 
   def tapiRequestMakeCallA(lpszDestAddress : Win32cr::Foundation::PSTR, lpszAppName : Win32cr::Foundation::PSTR, lpszCalledParty : Win32cr::Foundation::PSTR, lpszComment : Win32cr::Foundation::PSTR) : Int32
     {% if !flag?(:docs) %}
-    C.tapiRequestMakeCallA(lpszDestAddress, lpszAppName, lpszCalledParty, lpszComment)
+    Win32cr::LibCBridge.call C.tapiRequestMakeCallA(lpszDestAddress, lpszAppName, lpszCalledParty, lpszComment), "tapi32.dll"
     {% end %}
   end
 
   def tapiRequestMakeCallW(lpszDestAddress : Win32cr::Foundation::PWSTR, lpszAppName : Win32cr::Foundation::PWSTR, lpszCalledParty : Win32cr::Foundation::PWSTR, lpszComment : Win32cr::Foundation::PWSTR) : Int32
     {% if !flag?(:docs) %}
-    C.tapiRequestMakeCallW(lpszDestAddress, lpszAppName, lpszCalledParty, lpszComment)
+    Win32cr::LibCBridge.call C.tapiRequestMakeCallW(lpszDestAddress, lpszAppName, lpszCalledParty, lpszComment), "tapi32.dll"
     {% end %}
   end
 
   def tapiRequestMediaCall(hwnd : Win32cr::Foundation::HWND, wRequestID : Win32cr::Foundation::WPARAM, lpszDeviceClass : Win32cr::Foundation::PSTR, lpDeviceID : Win32cr::Foundation::PSTR, dwSize : UInt32, dwSecure : UInt32, lpszDestAddress : Win32cr::Foundation::PSTR, lpszAppName : Win32cr::Foundation::PSTR, lpszCalledParty : Win32cr::Foundation::PSTR, lpszComment : Win32cr::Foundation::PSTR) : Int32
     {% if !flag?(:docs) %}
-    C.tapiRequestMediaCall(hwnd, wRequestID, lpszDeviceClass, lpDeviceID, dwSize, dwSecure, lpszDestAddress, lpszAppName, lpszCalledParty, lpszComment)
+    Win32cr::LibCBridge.call C.tapiRequestMediaCall(hwnd, wRequestID, lpszDeviceClass, lpDeviceID, dwSize, dwSecure, lpszDestAddress, lpszAppName, lpszCalledParty, lpszComment), "tapi32.dll"
     {% end %}
   end
 
   def tapiRequestMediaCallA(hwnd : Win32cr::Foundation::HWND, wRequestID : Win32cr::Foundation::WPARAM, lpszDeviceClass : Win32cr::Foundation::PSTR, lpDeviceID : Win32cr::Foundation::PSTR, dwSize : UInt32, dwSecure : UInt32, lpszDestAddress : Win32cr::Foundation::PSTR, lpszAppName : Win32cr::Foundation::PSTR, lpszCalledParty : Win32cr::Foundation::PSTR, lpszComment : Win32cr::Foundation::PSTR) : Int32
     {% if !flag?(:docs) %}
-    C.tapiRequestMediaCallA(hwnd, wRequestID, lpszDeviceClass, lpDeviceID, dwSize, dwSecure, lpszDestAddress, lpszAppName, lpszCalledParty, lpszComment)
+    Win32cr::LibCBridge.call C.tapiRequestMediaCallA(hwnd, wRequestID, lpszDeviceClass, lpDeviceID, dwSize, dwSecure, lpszDestAddress, lpszAppName, lpszCalledParty, lpszComment), "tapi32.dll"
     {% end %}
   end
 
   def tapiRequestMediaCallW(hwnd : Win32cr::Foundation::HWND, wRequestID : Win32cr::Foundation::WPARAM, lpszDeviceClass : Win32cr::Foundation::PWSTR, lpDeviceID : Win32cr::Foundation::PWSTR, dwSize : UInt32, dwSecure : UInt32, lpszDestAddress : Win32cr::Foundation::PWSTR, lpszAppName : Win32cr::Foundation::PWSTR, lpszCalledParty : Win32cr::Foundation::PWSTR, lpszComment : Win32cr::Foundation::PWSTR) : Int32
     {% if !flag?(:docs) %}
-    C.tapiRequestMediaCallW(hwnd, wRequestID, lpszDeviceClass, lpDeviceID, dwSize, dwSecure, lpszDestAddress, lpszAppName, lpszCalledParty, lpszComment)
+    Win32cr::LibCBridge.call C.tapiRequestMediaCallW(hwnd, wRequestID, lpszDeviceClass, lpDeviceID, dwSize, dwSecure, lpszDestAddress, lpszAppName, lpszCalledParty, lpszComment), "tapi32.dll"
     {% end %}
   end
 
   def openTnefStream(lpvSupport : Void*, lpStream : Void*, lpszStreamName : Int8*, ulFlags : UInt32, lpMessage : Void*, wKeyVal : UInt16, lppTNEF : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.OpenTnefStream(lpvSupport, lpStream, lpszStreamName, ulFlags, lpMessage, wKeyVal, lppTNEF)
+    Win32cr::LibCBridge.call C.OpenTnefStream(lpvSupport, lpStream, lpszStreamName, ulFlags, lpMessage, wKeyVal, lppTNEF), "mapi32.dll"
     {% end %}
   end
 
   def openTnefStreamEx(lpvSupport : Void*, lpStream : Void*, lpszStreamName : Int8*, ulFlags : UInt32, lpMessage : Void*, wKeyVal : UInt16, lpAdressBook : Void*, lppTNEF : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.OpenTnefStreamEx(lpvSupport, lpStream, lpszStreamName, ulFlags, lpMessage, wKeyVal, lpAdressBook, lppTNEF)
+    Win32cr::LibCBridge.call C.OpenTnefStreamEx(lpvSupport, lpStream, lpszStreamName, ulFlags, lpMessage, wKeyVal, lpAdressBook, lppTNEF), "mapi32.dll"
     {% end %}
   end
 
   def getTnefStreamCodepage(lpStream : Void*, lpulCodepage : UInt32*, lpulSubCodepage : UInt32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.GetTnefStreamCodepage(lpStream, lpulCodepage, lpulSubCodepage)
+    Win32cr::LibCBridge.call C.GetTnefStreamCodepage(lpStream, lpulCodepage, lpulSubCodepage), "mapi32.dll"
     {% end %}
   end
 

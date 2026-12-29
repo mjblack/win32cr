@@ -6883,7 +6883,7 @@ module Win32cr::System::Diagnostics::Debug
 {% if flag?(:aarch64) %}
   def rtlAddFunctionTable(function_table : Win32cr::System::Diagnostics::Debug::IMAGE_ARM64_RUNTIME_FUNCTION_ENTRY*, entry_count : UInt32, base_address : LibC::UIntPtrT) : Win32cr::Foundation::BOOLEAN
     {% if !flag?(:docs) %}
-    C.RtlAddFunctionTable(function_table, entry_count, base_address)
+    Win32cr::LibCBridge.call C.RtlAddFunctionTable(function_table, entry_count, base_address), "kernel32.dll"
     {% end %}
   end
 {% end %}
@@ -6891,7 +6891,7 @@ module Win32cr::System::Diagnostics::Debug
 {% if flag?(:aarch64) %}
   def rtlDeleteFunctionTable(function_table : Win32cr::System::Diagnostics::Debug::IMAGE_ARM64_RUNTIME_FUNCTION_ENTRY*) : Win32cr::Foundation::BOOLEAN
     {% if !flag?(:docs) %}
-    C.RtlDeleteFunctionTable(function_table)
+    Win32cr::LibCBridge.call C.RtlDeleteFunctionTable(function_table), "kernel32.dll"
     {% end %}
   end
 {% end %}
@@ -6899,7 +6899,7 @@ module Win32cr::System::Diagnostics::Debug
 {% if flag?(:aarch64) %}
   def rtlInstallFunctionTableCallback(table_identifier : UInt64, base_address : UInt64, length : UInt32, callback : Win32cr::System::Diagnostics::Debug::PGET_RUNTIME_FUNCTION_CALLBACK, context : Void*, out_of_process_callback_dll : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::BOOLEAN
     {% if !flag?(:docs) %}
-    C.RtlInstallFunctionTableCallback(table_identifier, base_address, length, callback, context, out_of_process_callback_dll)
+    Win32cr::LibCBridge.call C.RtlInstallFunctionTableCallback(table_identifier, base_address, length, callback, context, out_of_process_callback_dll), "kernel32.dll"
     {% end %}
   end
 {% end %}
@@ -6907,7 +6907,7 @@ module Win32cr::System::Diagnostics::Debug
 {% if flag?(:aarch64) %}
   def rtlAddGrowableFunctionTable(dynamic_table : Void**, function_table : Win32cr::System::Diagnostics::Debug::IMAGE_ARM64_RUNTIME_FUNCTION_ENTRY*, entry_count : UInt32, maximum_entry_count : UInt32, range_base : LibC::UIntPtrT, range_end : LibC::UIntPtrT) : UInt32
     {% if !flag?(:docs) %}
-    C.RtlAddGrowableFunctionTable(dynamic_table, function_table, entry_count, maximum_entry_count, range_base, range_end)
+    Win32cr::LibCBridge.call C.RtlAddGrowableFunctionTable(dynamic_table, function_table, entry_count, maximum_entry_count, range_base, range_end), "ntdll.dll"
     {% end %}
   end
 {% end %}
@@ -6915,7 +6915,7 @@ module Win32cr::System::Diagnostics::Debug
 {% if flag?(:aarch64) %}
   def rtlLookupFunctionEntry(control_pc : LibC::UIntPtrT, image_base : LibC::UIntPtrT*, history_table : Win32cr::System::Diagnostics::Debug::UNWIND_HISTORY_TABLE*) : Win32cr::System::Diagnostics::Debug::IMAGE_ARM64_RUNTIME_FUNCTION_ENTRY*
     {% if !flag?(:docs) %}
-    C.RtlLookupFunctionEntry(control_pc, image_base, history_table)
+    Win32cr::LibCBridge.call C.RtlLookupFunctionEntry(control_pc, image_base, history_table), "kernel32.dll"
     {% end %}
   end
 {% end %}
@@ -6923,7 +6923,7 @@ module Win32cr::System::Diagnostics::Debug
 {% if flag?(:aarch64) %}
   def rtlVirtualUnwind(handler_type : Win32cr::System::Diagnostics::Debug::RTL_VIRTUAL_UNWIND_HANDLER_TYPE, image_base : LibC::UIntPtrT, control_pc : LibC::UIntPtrT, function_entry : Win32cr::System::Diagnostics::Debug::IMAGE_ARM64_RUNTIME_FUNCTION_ENTRY*, context_record : Win32cr::System::Diagnostics::Debug::CONTEXT*, handler_data : Void**, establisher_frame : LibC::UIntPtrT*, context_pointers : Win32cr::System::Diagnostics::Debug::KNONVOLATILE_CONTEXT_POINTERS*) : Win32cr::System::Kernel::EXCEPTION_ROUTINE
     {% if !flag?(:docs) %}
-    C.RtlVirtualUnwind(handler_type, image_base, control_pc, function_entry, context_record, handler_data, establisher_frame, context_pointers)
+    Win32cr::LibCBridge.call C.RtlVirtualUnwind(handler_type, image_base, control_pc, function_entry, context_record, handler_data, establisher_frame, context_pointers), "kernel32.dll"
     {% end %}
   end
 {% end %}
@@ -6931,20 +6931,20 @@ module Win32cr::System::Diagnostics::Debug
 {% if flag?(:aarch64) %}
   def rtlVirtualUnwind2(handler_type : UInt32, image_base : LibC::UIntPtrT, control_pc : LibC::UIntPtrT, function_entry : Win32cr::System::Diagnostics::Debug::IMAGE_ARM64_RUNTIME_FUNCTION_ENTRY*, context_record : Win32cr::System::Diagnostics::Debug::CONTEXT*, machine_frame_unwound : Win32cr::Foundation::BOOLEAN*, handler_data : Void**, establisher_frame : LibC::UIntPtrT*, context_pointers : Win32cr::System::Diagnostics::Debug::KNONVOLATILE_CONTEXT_POINTERS*, low_limit : LibC::UIntPtrT*, high_limit : LibC::UIntPtrT*, handler_routine : Win32cr::System::Kernel::EXCEPTION_ROUTINE*, unwind_flags : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.RtlVirtualUnwind2(handler_type, image_base, control_pc, function_entry, context_record, machine_frame_unwound, handler_data, establisher_frame, context_pointers, low_limit, high_limit, handler_routine, unwind_flags)
+    Win32cr::LibCBridge.call C.RtlVirtualUnwind2(handler_type, image_base, control_pc, function_entry, context_record, machine_frame_unwound, handler_data, establisher_frame, context_pointers, low_limit, high_limit, handler_routine, unwind_flags), "kernel32.dll"
     {% end %}
   end
 {% end %}
 
   def readProcessMemory(hProcess : Win32cr::Foundation::HANDLE, lpBaseAddress : Void*, lpBuffer : Void*, nSize : LibC::UIntPtrT, lpNumberOfBytesRead : LibC::UIntPtrT*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.ReadProcessMemory(hProcess, lpBaseAddress, lpBuffer, nSize, lpNumberOfBytesRead)
+    Win32cr::LibCBridge.call C.ReadProcessMemory(hProcess, lpBaseAddress, lpBuffer, nSize, lpNumberOfBytesRead), "kernel32.dll"
     {% end %}
   end
 
   def writeProcessMemory(hProcess : Win32cr::Foundation::HANDLE, lpBaseAddress : Void*, lpBuffer : Void*, nSize : LibC::UIntPtrT, lpNumberOfBytesWritten : LibC::UIntPtrT*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.WriteProcessMemory(hProcess, lpBaseAddress, lpBuffer, nSize, lpNumberOfBytesWritten)
+    Win32cr::LibCBridge.call C.WriteProcessMemory(hProcess, lpBaseAddress, lpBuffer, nSize, lpNumberOfBytesWritten), "kernel32.dll"
     {% end %}
   end
 
@@ -6957,32 +6957,32 @@ module Win32cr::System::Diagnostics::Debug
 
   def setThreadContext(hThread : Win32cr::Foundation::HANDLE, lpContext : Win32cr::System::Diagnostics::Debug::CONTEXT*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetThreadContext(hThread, lpContext)
+    Win32cr::LibCBridge.call C.SetThreadContext(hThread, lpContext), "kernel32.dll"
     {% end %}
   end
 
   def flushInstructionCache(hProcess : Win32cr::Foundation::HANDLE, lpBaseAddress : Void*, dwSize : LibC::UIntPtrT) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.FlushInstructionCache(hProcess, lpBaseAddress, dwSize)
+    Win32cr::LibCBridge.call C.FlushInstructionCache(hProcess, lpBaseAddress, dwSize), "kernel32.dll"
     {% end %}
   end
 
   def wow64GetThreadContext(hThread : Win32cr::Foundation::HANDLE, lpContext : Win32cr::System::Diagnostics::Debug::WOW64_CONTEXT*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.Wow64GetThreadContext(hThread, lpContext)
+    Win32cr::LibCBridge.call C.Wow64GetThreadContext(hThread, lpContext), "kernel32.dll"
     {% end %}
   end
 
   def wow64SetThreadContext(hThread : Win32cr::Foundation::HANDLE, lpContext : Win32cr::System::Diagnostics::Debug::WOW64_CONTEXT*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.Wow64SetThreadContext(hThread, lpContext)
+    Win32cr::LibCBridge.call C.Wow64SetThreadContext(hThread, lpContext), "kernel32.dll"
     {% end %}
   end
 
 {% if flag?(:x86_64) %}
   def rtlAddFunctionTable(function_table : Win32cr::System::Diagnostics::Debug::IMAGE_RUNTIME_FUNCTION_ENTRY*, entry_count : UInt32, base_address : UInt64) : Win32cr::Foundation::BOOLEAN
     {% if !flag?(:docs) %}
-    C.RtlAddFunctionTable(function_table, entry_count, base_address)
+    Win32cr::LibCBridge.call C.RtlAddFunctionTable(function_table, entry_count, base_address), "kernel32.dll"
     {% end %}
   end
 {% end %}
@@ -6990,7 +6990,7 @@ module Win32cr::System::Diagnostics::Debug
 {% if flag?(:x86_64) %}
   def rtlDeleteFunctionTable(function_table : Win32cr::System::Diagnostics::Debug::IMAGE_RUNTIME_FUNCTION_ENTRY*) : Win32cr::Foundation::BOOLEAN
     {% if !flag?(:docs) %}
-    C.RtlDeleteFunctionTable(function_table)
+    Win32cr::LibCBridge.call C.RtlDeleteFunctionTable(function_table), "kernel32.dll"
     {% end %}
   end
 {% end %}
@@ -6998,7 +6998,7 @@ module Win32cr::System::Diagnostics::Debug
 {% if flag?(:x86_64) %}
   def rtlInstallFunctionTableCallback(table_identifier : UInt64, base_address : UInt64, length : UInt32, callback : Win32cr::System::Diagnostics::Debug::PGET_RUNTIME_FUNCTION_CALLBACK, context : Void*, out_of_process_callback_dll : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::BOOLEAN
     {% if !flag?(:docs) %}
-    C.RtlInstallFunctionTableCallback(table_identifier, base_address, length, callback, context, out_of_process_callback_dll)
+    Win32cr::LibCBridge.call C.RtlInstallFunctionTableCallback(table_identifier, base_address, length, callback, context, out_of_process_callback_dll), "kernel32.dll"
     {% end %}
   end
 {% end %}
@@ -7006,7 +7006,7 @@ module Win32cr::System::Diagnostics::Debug
 {% if flag?(:x86_64) %}
   def rtlAddGrowableFunctionTable(dynamic_table : Void**, function_table : Win32cr::System::Diagnostics::Debug::IMAGE_RUNTIME_FUNCTION_ENTRY*, entry_count : UInt32, maximum_entry_count : UInt32, range_base : LibC::UIntPtrT, range_end : LibC::UIntPtrT) : UInt32
     {% if !flag?(:docs) %}
-    C.RtlAddGrowableFunctionTable(dynamic_table, function_table, entry_count, maximum_entry_count, range_base, range_end)
+    Win32cr::LibCBridge.call C.RtlAddGrowableFunctionTable(dynamic_table, function_table, entry_count, maximum_entry_count, range_base, range_end), "ntdll.dll"
     {% end %}
   end
 {% end %}
@@ -7014,7 +7014,7 @@ module Win32cr::System::Diagnostics::Debug
 {% if flag?(:x86_64) || flag?(:aarch64) %}
   def rtlGrowFunctionTable(dynamic_table : Void*, new_entry_count : UInt32) : Void
     {% if !flag?(:docs) %}
-    C.RtlGrowFunctionTable(dynamic_table, new_entry_count)
+    Win32cr::LibCBridge.call C.RtlGrowFunctionTable(dynamic_table, new_entry_count), "ntdll.dll"
     {% end %}
   end
 {% end %}
@@ -7022,7 +7022,7 @@ module Win32cr::System::Diagnostics::Debug
 {% if flag?(:x86_64) || flag?(:aarch64) %}
   def rtlDeleteGrowableFunctionTable(dynamic_table : Void*) : Void
     {% if !flag?(:docs) %}
-    C.RtlDeleteGrowableFunctionTable(dynamic_table)
+    Win32cr::LibCBridge.call C.RtlDeleteGrowableFunctionTable(dynamic_table), "ntdll.dll"
     {% end %}
   end
 {% end %}
@@ -7030,7 +7030,7 @@ module Win32cr::System::Diagnostics::Debug
 {% if flag?(:x86_64) %}
   def rtlLookupFunctionEntry(control_pc : UInt64, image_base : UInt64*, history_table : Win32cr::System::Diagnostics::Debug::UNWIND_HISTORY_TABLE*) : Win32cr::System::Diagnostics::Debug::IMAGE_RUNTIME_FUNCTION_ENTRY*
     {% if !flag?(:docs) %}
-    C.RtlLookupFunctionEntry(control_pc, image_base, history_table)
+    Win32cr::LibCBridge.call C.RtlLookupFunctionEntry(control_pc, image_base, history_table), "kernel32.dll"
     {% end %}
   end
 {% end %}
@@ -7038,7 +7038,7 @@ module Win32cr::System::Diagnostics::Debug
 {% if flag?(:x86_64) || flag?(:aarch64) %}
   def rtlUnwindEx(target_frame : Void*, target_ip : Void*, exception_record : Win32cr::System::Diagnostics::Debug::EXCEPTION_RECORD*, return_value : Void*, context_record : Win32cr::System::Diagnostics::Debug::CONTEXT*, history_table : Win32cr::System::Diagnostics::Debug::UNWIND_HISTORY_TABLE*) : Void
     {% if !flag?(:docs) %}
-    C.RtlUnwindEx(target_frame, target_ip, exception_record, return_value, context_record, history_table)
+    Win32cr::LibCBridge.call C.RtlUnwindEx(target_frame, target_ip, exception_record, return_value, context_record, history_table), "kernel32.dll"
     {% end %}
   end
 {% end %}
@@ -7046,7 +7046,7 @@ module Win32cr::System::Diagnostics::Debug
 {% if flag?(:x86_64) %}
   def rtlVirtualUnwind(handler_type : Win32cr::System::Diagnostics::Debug::RTL_VIRTUAL_UNWIND_HANDLER_TYPE, image_base : UInt64, control_pc : UInt64, function_entry : Win32cr::System::Diagnostics::Debug::IMAGE_RUNTIME_FUNCTION_ENTRY*, context_record : Win32cr::System::Diagnostics::Debug::CONTEXT*, handler_data : Void**, establisher_frame : UInt64*, context_pointers : Win32cr::System::Diagnostics::Debug::KNONVOLATILE_CONTEXT_POINTERS*) : Win32cr::System::Kernel::EXCEPTION_ROUTINE
     {% if !flag?(:docs) %}
-    C.RtlVirtualUnwind(handler_type, image_base, control_pc, function_entry, context_record, handler_data, establisher_frame, context_pointers)
+    Win32cr::LibCBridge.call C.RtlVirtualUnwind(handler_type, image_base, control_pc, function_entry, context_record, handler_data, establisher_frame, context_pointers), "kernel32.dll"
     {% end %}
   end
 {% end %}
@@ -7054,7 +7054,7 @@ module Win32cr::System::Diagnostics::Debug
 {% if flag?(:x86_64) %}
   def rtlVirtualUnwind2(handler_type : UInt32, image_base : UInt64, control_pc : UInt64, function_entry : Win32cr::System::Diagnostics::Debug::IMAGE_RUNTIME_FUNCTION_ENTRY*, context_record : Win32cr::System::Diagnostics::Debug::CONTEXT*, machine_frame_unwound : Win32cr::Foundation::BOOLEAN*, handler_data : Void**, establisher_frame : UInt64*, context_pointers : Win32cr::System::Diagnostics::Debug::KNONVOLATILE_CONTEXT_POINTERS*, low_limit : UInt64*, high_limit : UInt64*, handler_routine : Win32cr::System::Kernel::EXCEPTION_ROUTINE*, unwind_flags : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.RtlVirtualUnwind2(handler_type, image_base, control_pc, function_entry, context_record, machine_frame_unwound, handler_data, establisher_frame, context_pointers, low_limit, high_limit, handler_routine, unwind_flags)
+    Win32cr::LibCBridge.call C.RtlVirtualUnwind2(handler_type, image_base, control_pc, function_entry, context_record, machine_frame_unwound, handler_data, establisher_frame, context_pointers, low_limit, high_limit, handler_routine, unwind_flags), "kernel32.dll"
     {% end %}
   end
 {% end %}
@@ -7062,7 +7062,7 @@ module Win32cr::System::Diagnostics::Debug
 {% if flag?(:x86_64) || flag?(:aarch64) %}
   def checkSumMappedFile(base_address : Void*, file_length : UInt32, header_sum : UInt32*, check_sum : UInt32*) : Win32cr::System::Diagnostics::Debug::IMAGE_NT_HEADERS64*
     {% if !flag?(:docs) %}
-    C.CheckSumMappedFile(base_address, file_length, header_sum, check_sum)
+    Win32cr::LibCBridge.call C.CheckSumMappedFile(base_address, file_length, header_sum, check_sum), "imagehlp.dll"
     {% end %}
   end
 {% end %}
@@ -7070,7 +7070,7 @@ module Win32cr::System::Diagnostics::Debug
 {% if flag?(:x86_64) || flag?(:aarch64) %}
   def getImageConfigInformation(loaded_image : Win32cr::System::Diagnostics::Debug::LOADED_IMAGE*, image_config_information : Win32cr::System::Diagnostics::Debug::IMAGE_LOAD_CONFIG_DIRECTORY64*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetImageConfigInformation(loaded_image, image_config_information)
+    Win32cr::LibCBridge.call C.GetImageConfigInformation(loaded_image, image_config_information), "imagehlp.dll"
     {% end %}
   end
 {% end %}
@@ -7078,7 +7078,7 @@ module Win32cr::System::Diagnostics::Debug
 {% if flag?(:x86_64) || flag?(:aarch64) %}
   def setImageConfigInformation(loaded_image : Win32cr::System::Diagnostics::Debug::LOADED_IMAGE*, image_config_information : Win32cr::System::Diagnostics::Debug::IMAGE_LOAD_CONFIG_DIRECTORY64*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetImageConfigInformation(loaded_image, image_config_information)
+    Win32cr::LibCBridge.call C.SetImageConfigInformation(loaded_image, image_config_information), "imagehlp.dll"
     {% end %}
   end
 {% end %}
@@ -7086,7 +7086,7 @@ module Win32cr::System::Diagnostics::Debug
 {% if flag?(:x86_64) || flag?(:aarch64) %}
   def imageNtHeader(base : Void*) : Win32cr::System::Diagnostics::Debug::IMAGE_NT_HEADERS64*
     {% if !flag?(:docs) %}
-    C.ImageNtHeader(base)
+    Win32cr::LibCBridge.call C.ImageNtHeader(base), "dbghelp.dll"
     {% end %}
   end
 {% end %}
@@ -7094,7 +7094,7 @@ module Win32cr::System::Diagnostics::Debug
 {% if flag?(:x86_64) || flag?(:aarch64) %}
   def imageRvaToSection(nt_headers : Win32cr::System::Diagnostics::Debug::IMAGE_NT_HEADERS64*, base : Void*, rva : UInt32) : Win32cr::System::Diagnostics::Debug::IMAGE_SECTION_HEADER*
     {% if !flag?(:docs) %}
-    C.ImageRvaToSection(nt_headers, base, rva)
+    Win32cr::LibCBridge.call C.ImageRvaToSection(nt_headers, base, rva), "dbghelp.dll"
     {% end %}
   end
 {% end %}
@@ -7102,14 +7102,14 @@ module Win32cr::System::Diagnostics::Debug
 {% if flag?(:x86_64) || flag?(:aarch64) %}
   def imageRvaToVa(nt_headers : Win32cr::System::Diagnostics::Debug::IMAGE_NT_HEADERS64*, base : Void*, rva : UInt32, last_rva_section : Win32cr::System::Diagnostics::Debug::IMAGE_SECTION_HEADER**) : Void*
     {% if !flag?(:docs) %}
-    C.ImageRvaToVa(nt_headers, base, rva, last_rva_section)
+    Win32cr::LibCBridge.call C.ImageRvaToVa(nt_headers, base, rva, last_rva_section), "dbghelp.dll"
     {% end %}
   end
 {% end %}
 
   def rtlCaptureStackBackTrace(frames_to_skip : UInt32, frames_to_capture : UInt32, back_trace : Void**, back_trace_hash : UInt32*) : UInt16
     {% if !flag?(:docs) %}
-    C.RtlCaptureStackBackTrace(frames_to_skip, frames_to_capture, back_trace, back_trace_hash)
+    Win32cr::LibCBridge.call C.RtlCaptureStackBackTrace(frames_to_skip, frames_to_capture, back_trace, back_trace_hash), "kernel32.dll"
     {% end %}
   end
 
@@ -7120,33 +7120,35 @@ module Win32cr::System::Diagnostics::Debug
     {% end %}
   end
 
+{% if flag?(:x86_64) %}
   def rtlCaptureContext2(context_record : Win32cr::System::Diagnostics::Debug::CONTEXT*) : Void
     {% if !flag?(:docs) %}
-    C.RtlCaptureContext2(context_record)
+    Win32cr::LibCBridge.call C.RtlCaptureContext2(context_record), "ntdll.dll"
     {% end %}
   end
+{% end %}
 
   def rtlUnwind(target_frame : Void*, target_ip : Void*, exception_record : Win32cr::System::Diagnostics::Debug::EXCEPTION_RECORD*, return_value : Void*) : Void
     {% if !flag?(:docs) %}
-    C.RtlUnwind(target_frame, target_ip, exception_record, return_value)
+    Win32cr::LibCBridge.call C.RtlUnwind(target_frame, target_ip, exception_record, return_value), "kernel32.dll"
     {% end %}
   end
 
   def rtlRestoreContext(context_record : Win32cr::System::Diagnostics::Debug::CONTEXT*, exception_record : Win32cr::System::Diagnostics::Debug::EXCEPTION_RECORD*) : Void
     {% if !flag?(:docs) %}
-    C.RtlRestoreContext(context_record, exception_record)
+    Win32cr::LibCBridge.call C.RtlRestoreContext(context_record, exception_record), "kernel32.dll"
     {% end %}
   end
 
   def rtlRaiseException(exception_record : Win32cr::System::Diagnostics::Debug::EXCEPTION_RECORD*) : Void
     {% if !flag?(:docs) %}
-    C.RtlRaiseException(exception_record)
+    Win32cr::LibCBridge.call C.RtlRaiseException(exception_record), "ntdll.dll"
     {% end %}
   end
 
   def rtlPcToFileHeader(pc_value : Void*, base_of_image : Void**) : Void*
     {% if !flag?(:docs) %}
-    C.RtlPcToFileHeader(pc_value, base_of_image)
+    Win32cr::LibCBridge.call C.RtlPcToFileHeader(pc_value, base_of_image), "kernel32.dll"
     {% end %}
   end
 
@@ -7159,127 +7161,129 @@ module Win32cr::System::Diagnostics::Debug
 
   def debugBreak : Void
     {% if !flag?(:docs) %}
-    C.DebugBreak
+    Win32cr::LibCBridge.call C.DebugBreak, "kernel32.dll"
     {% end %}
   end
 
   def outputDebugStringA(lpOutputString : Win32cr::Foundation::PSTR) : Void
     {% if !flag?(:docs) %}
-    C.OutputDebugStringA(lpOutputString)
+    Win32cr::LibCBridge.call C.OutputDebugStringA(lpOutputString), "kernel32.dll"
     {% end %}
   end
 
   def outputDebugStringW(lpOutputString : Win32cr::Foundation::PWSTR) : Void
     {% if !flag?(:docs) %}
-    C.OutputDebugStringW(lpOutputString)
+    Win32cr::LibCBridge.call C.OutputDebugStringW(lpOutputString), "kernel32.dll"
     {% end %}
   end
 
   def continueDebugEvent(dwProcessId : UInt32, dwThreadId : UInt32, dwContinueStatus : Win32cr::Foundation::NTSTATUS) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.ContinueDebugEvent(dwProcessId, dwThreadId, dwContinueStatus)
+    Win32cr::LibCBridge.call C.ContinueDebugEvent(dwProcessId, dwThreadId, dwContinueStatus), "kernel32.dll"
     {% end %}
   end
 
   def waitForDebugEvent(lpDebugEvent : Win32cr::System::Diagnostics::Debug::DEBUG_EVENT*, dwMilliseconds : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.WaitForDebugEvent(lpDebugEvent, dwMilliseconds)
+    Win32cr::LibCBridge.call C.WaitForDebugEvent(lpDebugEvent, dwMilliseconds), "kernel32.dll"
     {% end %}
   end
 
   def debugActiveProcess(dwProcessId : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.DebugActiveProcess(dwProcessId)
+    Win32cr::LibCBridge.call C.DebugActiveProcess(dwProcessId), "kernel32.dll"
     {% end %}
   end
 
   def debugActiveProcessStop(dwProcessId : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.DebugActiveProcessStop(dwProcessId)
+    Win32cr::LibCBridge.call C.DebugActiveProcessStop(dwProcessId), "kernel32.dll"
     {% end %}
   end
 
   def checkRemoteDebuggerPresent(hProcess : Win32cr::Foundation::HANDLE, pbDebuggerPresent : Win32cr::Foundation::BOOL*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.CheckRemoteDebuggerPresent(hProcess, pbDebuggerPresent)
+    Win32cr::LibCBridge.call C.CheckRemoteDebuggerPresent(hProcess, pbDebuggerPresent), "kernel32.dll"
     {% end %}
   end
 
   def waitForDebugEventEx(lpDebugEvent : Win32cr::System::Diagnostics::Debug::DEBUG_EVENT*, dwMilliseconds : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.WaitForDebugEventEx(lpDebugEvent, dwMilliseconds)
+    Win32cr::LibCBridge.call C.WaitForDebugEventEx(lpDebugEvent, dwMilliseconds), "kernel32.dll"
     {% end %}
   end
 
   def encodePointer(ptr : Void*) : Void*
     {% if !flag?(:docs) %}
-    C.EncodePointer(ptr)
+    Win32cr::LibCBridge.call C.EncodePointer(ptr), "kernel32.dll"
     {% end %}
   end
 
   def decodePointer(ptr : Void*) : Void*
     {% if !flag?(:docs) %}
-    C.DecodePointer(ptr)
+    Win32cr::LibCBridge.call C.DecodePointer(ptr), "kernel32.dll"
     {% end %}
   end
 
   def encodeSystemPointer(ptr : Void*) : Void*
     {% if !flag?(:docs) %}
-    C.EncodeSystemPointer(ptr)
+    Win32cr::LibCBridge.call C.EncodeSystemPointer(ptr), "kernel32.dll"
     {% end %}
   end
 
   def decodeSystemPointer(ptr : Void*) : Void*
     {% if !flag?(:docs) %}
-    C.DecodeSystemPointer(ptr)
+    Win32cr::LibCBridge.call C.DecodeSystemPointer(ptr), "kernel32.dll"
     {% end %}
   end
 
+  # Loaded from `kernelbase.dll` at runtime: there is no import library for it.
   def encodeRemotePointer(process_handle : Win32cr::Foundation::HANDLE, ptr : Void*, encoded_ptr : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.EncodeRemotePointer(process_handle, ptr, encoded_ptr)
+    Win32cr::LibCBridge.call C.EncodeRemotePointer(process_handle, ptr, encoded_ptr), "kernelbase.dll", link: false
     {% end %}
   end
 
+  # Loaded from `kernelbase.dll` at runtime: there is no import library for it.
   def decodeRemotePointer(process_handle : Win32cr::Foundation::HANDLE, ptr : Void*, decoded_ptr : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.DecodeRemotePointer(process_handle, ptr, decoded_ptr)
+    Win32cr::LibCBridge.call C.DecodeRemotePointer(process_handle, ptr, decoded_ptr), "kernelbase.dll", link: false
     {% end %}
   end
 
   def beep(dwFreq : UInt32, dwDuration : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.Beep(dwFreq, dwDuration)
+    Win32cr::LibCBridge.call C.Beep(dwFreq, dwDuration), "kernel32.dll"
     {% end %}
   end
 
   def raiseException(dwExceptionCode : UInt32, dwExceptionFlags : UInt32, nNumberOfArguments : UInt32, lpArguments : LibC::UIntPtrT*) : Void
     {% if !flag?(:docs) %}
-    C.RaiseException(dwExceptionCode, dwExceptionFlags, nNumberOfArguments, lpArguments)
+    Win32cr::LibCBridge.call C.RaiseException(dwExceptionCode, dwExceptionFlags, nNumberOfArguments, lpArguments), "kernel32.dll"
     {% end %}
   end
 
   def unhandledExceptionFilter(exception_info : Win32cr::System::Diagnostics::Debug::EXCEPTION_POINTERS*) : Int32
     {% if !flag?(:docs) %}
-    C.UnhandledExceptionFilter(exception_info)
+    Win32cr::LibCBridge.call C.UnhandledExceptionFilter(exception_info), "kernel32.dll"
     {% end %}
   end
 
   def setUnhandledExceptionFilter(lpTopLevelExceptionFilter : Win32cr::System::Diagnostics::Debug::LPTOP_LEVEL_EXCEPTION_FILTER) : Win32cr::System::Diagnostics::Debug::LPTOP_LEVEL_EXCEPTION_FILTER
     {% if !flag?(:docs) %}
-    C.SetUnhandledExceptionFilter(lpTopLevelExceptionFilter)
+    Win32cr::LibCBridge.call C.SetUnhandledExceptionFilter(lpTopLevelExceptionFilter), "kernel32.dll"
     {% end %}
   end
 
   def getErrorMode : UInt32
     {% if !flag?(:docs) %}
-    C.GetErrorMode
+    Win32cr::LibCBridge.call C.GetErrorMode, "kernel32.dll"
     {% end %}
   end
 
   def setErrorMode(uMode : Win32cr::System::Diagnostics::Debug::THREAD_ERROR_MODE) : Win32cr::System::Diagnostics::Debug::THREAD_ERROR_MODE
     {% if !flag?(:docs) %}
-    C.SetErrorMode(uMode)
+    Win32cr::LibCBridge.call C.SetErrorMode(uMode), "kernel32.dll"
     {% end %}
   end
 
@@ -7292,334 +7296,335 @@ module Win32cr::System::Diagnostics::Debug
 
   def removeVectoredExceptionHandler(handle : Void*) : UInt32
     {% if !flag?(:docs) %}
-    C.RemoveVectoredExceptionHandler(handle)
+    Win32cr::LibCBridge.call C.RemoveVectoredExceptionHandler(handle), "kernel32.dll"
     {% end %}
   end
 
   def addVectoredContinueHandler(first : UInt32, handler : Win32cr::System::Diagnostics::Debug::PVECTORED_EXCEPTION_HANDLER) : Void*
     {% if !flag?(:docs) %}
-    C.AddVectoredContinueHandler(first, handler)
+    Win32cr::LibCBridge.call C.AddVectoredContinueHandler(first, handler), "kernel32.dll"
     {% end %}
   end
 
   def removeVectoredContinueHandler(handle : Void*) : UInt32
     {% if !flag?(:docs) %}
-    C.RemoveVectoredContinueHandler(handle)
+    Win32cr::LibCBridge.call C.RemoveVectoredContinueHandler(handle), "kernel32.dll"
     {% end %}
   end
 
   def raiseFailFastException(pExceptionRecord : Win32cr::System::Diagnostics::Debug::EXCEPTION_RECORD*, pContextRecord : Win32cr::System::Diagnostics::Debug::CONTEXT*, dwFlags : UInt32) : Void
     {% if !flag?(:docs) %}
-    C.RaiseFailFastException(pExceptionRecord, pContextRecord, dwFlags)
+    Win32cr::LibCBridge.call C.RaiseFailFastException(pExceptionRecord, pContextRecord, dwFlags), "kernel32.dll"
     {% end %}
   end
 
   def fatalAppExitA(uAction : UInt32, lpMessageText : Win32cr::Foundation::PSTR) : Void
     {% if !flag?(:docs) %}
-    C.FatalAppExitA(uAction, lpMessageText)
+    Win32cr::LibCBridge.call C.FatalAppExitA(uAction, lpMessageText), "kernel32.dll"
     {% end %}
   end
 
   def fatalAppExitW(uAction : UInt32, lpMessageText : Win32cr::Foundation::PWSTR) : Void
     {% if !flag?(:docs) %}
-    C.FatalAppExitW(uAction, lpMessageText)
+    Win32cr::LibCBridge.call C.FatalAppExitW(uAction, lpMessageText), "kernel32.dll"
     {% end %}
   end
 
   def getThreadErrorMode : UInt32
     {% if !flag?(:docs) %}
-    C.GetThreadErrorMode
+    Win32cr::LibCBridge.call C.GetThreadErrorMode, "kernel32.dll"
     {% end %}
   end
 
   def setThreadErrorMode(dwNewMode : Win32cr::System::Diagnostics::Debug::THREAD_ERROR_MODE, lpOldMode : Win32cr::System::Diagnostics::Debug::THREAD_ERROR_MODE*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetThreadErrorMode(dwNewMode, lpOldMode)
+    Win32cr::LibCBridge.call C.SetThreadErrorMode(dwNewMode, lpOldMode), "kernel32.dll"
     {% end %}
   end
 
+  # Loaded from `api-ms-win-core-errorhandling-l1-1-3.dll` at runtime: there is no import library for it.
   def terminateProcessOnMemoryExhaustion(failed_allocation_size : LibC::UIntPtrT) : Void
     {% if !flag?(:docs) %}
-    C.TerminateProcessOnMemoryExhaustion(failed_allocation_size)
+    Win32cr::LibCBridge.call C.TerminateProcessOnMemoryExhaustion(failed_allocation_size), "api-ms-win-core-errorhandling-l1-1-3.dll", link: false
     {% end %}
   end
 
   def openThreadWaitChainSession(flags : Win32cr::System::Diagnostics::Debug::OPEN_THREAD_WAIT_CHAIN_SESSION_FLAGS, callback : Win32cr::System::Diagnostics::Debug::PWAITCHAINCALLBACK) : Void*
     {% if !flag?(:docs) %}
-    C.OpenThreadWaitChainSession(flags, callback)
+    Win32cr::LibCBridge.call C.OpenThreadWaitChainSession(flags, callback), "advapi32.dll"
     {% end %}
   end
 
   def closeThreadWaitChainSession(wct_handle : Void*) : Void
     {% if !flag?(:docs) %}
-    C.CloseThreadWaitChainSession(wct_handle)
+    Win32cr::LibCBridge.call C.CloseThreadWaitChainSession(wct_handle), "advapi32.dll"
     {% end %}
   end
 
   def getThreadWaitChain(wct_handle : Void*, context : LibC::UIntPtrT, flags : Win32cr::System::Diagnostics::Debug::WAIT_CHAIN_THREAD_OPTIONS, thread_id : UInt32, node_count : UInt32*, node_info_array : Win32cr::System::Diagnostics::Debug::WAITCHAIN_NODE_INFO*, is_cycle : Win32cr::Foundation::BOOL*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetThreadWaitChain(wct_handle, context, flags, thread_id, node_count, node_info_array, is_cycle)
+    Win32cr::LibCBridge.call C.GetThreadWaitChain(wct_handle, context, flags, thread_id, node_count, node_info_array, is_cycle), "advapi32.dll"
     {% end %}
   end
 
   def registerWaitChainCOMCallback(call_state_callback : Win32cr::System::Diagnostics::Debug::PCOGETCALLSTATE, activation_state_callback : Win32cr::System::Diagnostics::Debug::PCOGETACTIVATIONSTATE) : Void
     {% if !flag?(:docs) %}
-    C.RegisterWaitChainCOMCallback(call_state_callback, activation_state_callback)
+    Win32cr::LibCBridge.call C.RegisterWaitChainCOMCallback(call_state_callback, activation_state_callback), "advapi32.dll"
     {% end %}
   end
 
   def miniDumpWriteDump(hProcess : Win32cr::Foundation::HANDLE, process_id : UInt32, hFile : Win32cr::Foundation::HANDLE, dump_type : Win32cr::System::Diagnostics::Debug::MINIDUMP_TYPE, exception_param : Win32cr::System::Diagnostics::Debug::MINIDUMP_EXCEPTION_INFORMATION*, user_stream_param : Win32cr::System::Diagnostics::Debug::MINIDUMP_USER_STREAM_INFORMATION*, callback_param : Win32cr::System::Diagnostics::Debug::MINIDUMP_CALLBACK_INFORMATION*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.MiniDumpWriteDump(hProcess, process_id, hFile, dump_type, exception_param, user_stream_param, callback_param)
+    Win32cr::LibCBridge.call C.MiniDumpWriteDump(hProcess, process_id, hFile, dump_type, exception_param, user_stream_param, callback_param), "dbghelp.dll"
     {% end %}
   end
 
   def miniDumpReadDumpStream(base_of_dump : Void*, stream_number : UInt32, dir : Win32cr::System::Diagnostics::Debug::MINIDUMP_DIRECTORY**, stream_pointer : Void**, stream_size : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.MiniDumpReadDumpStream(base_of_dump, stream_number, dir, stream_pointer, stream_size)
+    Win32cr::LibCBridge.call C.MiniDumpReadDumpStream(base_of_dump, stream_number, dir, stream_pointer, stream_size), "dbghelp.dll"
     {% end %}
   end
 
   def bindImage(image_name : Win32cr::Foundation::PSTR, dll_path : Win32cr::Foundation::PSTR, symbol_path : Win32cr::Foundation::PSTR) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.BindImage(image_name, dll_path, symbol_path)
+    Win32cr::LibCBridge.call C.BindImage(image_name, dll_path, symbol_path), "imagehlp.dll"
     {% end %}
   end
 
   def bindImageEx(flags : UInt32, image_name : Win32cr::Foundation::PSTR, dll_path : Win32cr::Foundation::PSTR, symbol_path : Win32cr::Foundation::PSTR, status_routine : Win32cr::System::Diagnostics::Debug::PIMAGEHLP_STATUS_ROUTINE) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.BindImageEx(flags, image_name, dll_path, symbol_path, status_routine)
+    Win32cr::LibCBridge.call C.BindImageEx(flags, image_name, dll_path, symbol_path, status_routine), "imagehlp.dll"
     {% end %}
   end
 
   def reBaseImage(current_image_name : Win32cr::Foundation::PSTR, symbol_path : Win32cr::Foundation::PSTR, fReBase : Win32cr::Foundation::BOOL, fRebaseSysfileOk : Win32cr::Foundation::BOOL, fGoingDown : Win32cr::Foundation::BOOL, check_image_size : UInt32, old_image_size : UInt32*, old_image_base : LibC::UIntPtrT*, new_image_size : UInt32*, new_image_base : LibC::UIntPtrT*, time_stamp : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.ReBaseImage(current_image_name, symbol_path, fReBase, fRebaseSysfileOk, fGoingDown, check_image_size, old_image_size, old_image_base, new_image_size, new_image_base, time_stamp)
+    Win32cr::LibCBridge.call C.ReBaseImage(current_image_name, symbol_path, fReBase, fRebaseSysfileOk, fGoingDown, check_image_size, old_image_size, old_image_base, new_image_size, new_image_base, time_stamp), "imagehlp.dll"
     {% end %}
   end
 
   def reBaseImage64(current_image_name : Win32cr::Foundation::PSTR, symbol_path : Win32cr::Foundation::PSTR, fReBase : Win32cr::Foundation::BOOL, fRebaseSysfileOk : Win32cr::Foundation::BOOL, fGoingDown : Win32cr::Foundation::BOOL, check_image_size : UInt32, old_image_size : UInt32*, old_image_base : UInt64*, new_image_size : UInt32*, new_image_base : UInt64*, time_stamp : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.ReBaseImage64(current_image_name, symbol_path, fReBase, fRebaseSysfileOk, fGoingDown, check_image_size, old_image_size, old_image_base, new_image_size, new_image_base, time_stamp)
+    Win32cr::LibCBridge.call C.ReBaseImage64(current_image_name, symbol_path, fReBase, fRebaseSysfileOk, fGoingDown, check_image_size, old_image_size, old_image_base, new_image_size, new_image_base, time_stamp), "imagehlp.dll"
     {% end %}
   end
 
 {% if flag?(:i386) %}
   def checkSumMappedFile(base_address : Void*, file_length : UInt32, header_sum : UInt32*, check_sum : UInt32*) : Win32cr::System::Diagnostics::Debug::IMAGE_NT_HEADERS32*
     {% if !flag?(:docs) %}
-    C.CheckSumMappedFile(base_address, file_length, header_sum, check_sum)
+    Win32cr::LibCBridge.call C.CheckSumMappedFile(base_address, file_length, header_sum, check_sum), "imagehlp.dll"
     {% end %}
   end
 {% end %}
 
   def mapFileAndCheckSumA(filename : Win32cr::Foundation::PSTR, header_sum : UInt32*, check_sum : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.MapFileAndCheckSumA(filename, header_sum, check_sum)
+    Win32cr::LibCBridge.call C.MapFileAndCheckSumA(filename, header_sum, check_sum), "imagehlp.dll"
     {% end %}
   end
 
   def mapFileAndCheckSumW(filename : Win32cr::Foundation::PWSTR, header_sum : UInt32*, check_sum : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.MapFileAndCheckSumW(filename, header_sum, check_sum)
+    Win32cr::LibCBridge.call C.MapFileAndCheckSumW(filename, header_sum, check_sum), "imagehlp.dll"
     {% end %}
   end
 
 {% if flag?(:i386) %}
   def getImageConfigInformation(loaded_image : Win32cr::System::Diagnostics::Debug::LOADED_IMAGE*, image_config_information : Win32cr::System::Diagnostics::Debug::IMAGE_LOAD_CONFIG_DIRECTORY32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetImageConfigInformation(loaded_image, image_config_information)
+    Win32cr::LibCBridge.call C.GetImageConfigInformation(loaded_image, image_config_information), "imagehlp.dll"
     {% end %}
   end
 {% end %}
 
   def getImageUnusedHeaderBytes(loaded_image : Win32cr::System::Diagnostics::Debug::LOADED_IMAGE*, size_unused_header_bytes : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.GetImageUnusedHeaderBytes(loaded_image, size_unused_header_bytes)
+    Win32cr::LibCBridge.call C.GetImageUnusedHeaderBytes(loaded_image, size_unused_header_bytes), "imagehlp.dll"
     {% end %}
   end
 
 {% if flag?(:i386) %}
   def setImageConfigInformation(loaded_image : Win32cr::System::Diagnostics::Debug::LOADED_IMAGE*, image_config_information : Win32cr::System::Diagnostics::Debug::IMAGE_LOAD_CONFIG_DIRECTORY32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetImageConfigInformation(loaded_image, image_config_information)
+    Win32cr::LibCBridge.call C.SetImageConfigInformation(loaded_image, image_config_information), "imagehlp.dll"
     {% end %}
   end
 {% end %}
 
   def imageGetDigestStream(file_handle : Win32cr::Foundation::HANDLE, digest_level : UInt32, digest_function : Win32cr::System::Diagnostics::Debug::DIGEST_FUNCTION, digest_handle : Void*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.ImageGetDigestStream(file_handle, digest_level, digest_function, digest_handle)
+    Win32cr::LibCBridge.call C.ImageGetDigestStream(file_handle, digest_level, digest_function, digest_handle), "imagehlp.dll"
     {% end %}
   end
 
   def imageAddCertificate(file_handle : Win32cr::Foundation::HANDLE, certificate : Win32cr::Security::WinTrust::WIN_CERTIFICATE*, index : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.ImageAddCertificate(file_handle, certificate, index)
+    Win32cr::LibCBridge.call C.ImageAddCertificate(file_handle, certificate, index), "imagehlp.dll"
     {% end %}
   end
 
   def imageRemoveCertificate(file_handle : Win32cr::Foundation::HANDLE, index : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.ImageRemoveCertificate(file_handle, index)
+    Win32cr::LibCBridge.call C.ImageRemoveCertificate(file_handle, index), "imagehlp.dll"
     {% end %}
   end
 
   def imageEnumerateCertificates(file_handle : Win32cr::Foundation::HANDLE, type_filter : UInt16, certificate_count : UInt32*, indices : UInt32*, index_count : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.ImageEnumerateCertificates(file_handle, type_filter, certificate_count, indices, index_count)
+    Win32cr::LibCBridge.call C.ImageEnumerateCertificates(file_handle, type_filter, certificate_count, indices, index_count), "imagehlp.dll"
     {% end %}
   end
 
   def imageGetCertificateData(file_handle : Win32cr::Foundation::HANDLE, certificate_index : UInt32, certificate : Win32cr::Security::WinTrust::WIN_CERTIFICATE*, required_length : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.ImageGetCertificateData(file_handle, certificate_index, certificate, required_length)
+    Win32cr::LibCBridge.call C.ImageGetCertificateData(file_handle, certificate_index, certificate, required_length), "imagehlp.dll"
     {% end %}
   end
 
   def imageGetCertificateHeader(file_handle : Win32cr::Foundation::HANDLE, certificate_index : UInt32, certificateheader : Win32cr::Security::WinTrust::WIN_CERTIFICATE*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.ImageGetCertificateHeader(file_handle, certificate_index, certificateheader)
+    Win32cr::LibCBridge.call C.ImageGetCertificateHeader(file_handle, certificate_index, certificateheader), "imagehlp.dll"
     {% end %}
   end
 
   def imageLoad(dll_name : Win32cr::Foundation::PSTR, dll_path : Win32cr::Foundation::PSTR) : Win32cr::System::Diagnostics::Debug::LOADED_IMAGE*
     {% if !flag?(:docs) %}
-    C.ImageLoad(dll_name, dll_path)
+    Win32cr::LibCBridge.call C.ImageLoad(dll_name, dll_path), "imagehlp.dll"
     {% end %}
   end
 
   def imageUnload(loaded_image : Win32cr::System::Diagnostics::Debug::LOADED_IMAGE*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.ImageUnload(loaded_image)
+    Win32cr::LibCBridge.call C.ImageUnload(loaded_image), "imagehlp.dll"
     {% end %}
   end
 
   def mapAndLoad(image_name : Win32cr::Foundation::PSTR, dll_path : Win32cr::Foundation::PSTR, loaded_image : Win32cr::System::Diagnostics::Debug::LOADED_IMAGE*, dot_dll : Win32cr::Foundation::BOOL, read_only : Win32cr::Foundation::BOOL) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.MapAndLoad(image_name, dll_path, loaded_image, dot_dll, read_only)
+    Win32cr::LibCBridge.call C.MapAndLoad(image_name, dll_path, loaded_image, dot_dll, read_only), "imagehlp.dll"
     {% end %}
   end
 
   def unMapAndLoad(loaded_image : Win32cr::System::Diagnostics::Debug::LOADED_IMAGE*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.UnMapAndLoad(loaded_image)
+    Win32cr::LibCBridge.call C.UnMapAndLoad(loaded_image), "imagehlp.dll"
     {% end %}
   end
 
   def touchFileTimes(file_handle : Win32cr::Foundation::HANDLE, pSystemTime : Win32cr::Foundation::SYSTEMTIME*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.TouchFileTimes(file_handle, pSystemTime)
+    Win32cr::LibCBridge.call C.TouchFileTimes(file_handle, pSystemTime), "imagehlp.dll"
     {% end %}
   end
 
   def updateDebugInfoFile(image_file_name : Win32cr::Foundation::PSTR, symbol_path : Win32cr::Foundation::PSTR, debug_file_path : Win32cr::Foundation::PSTR, nt_headers : Win32cr::System::Diagnostics::Debug::IMAGE_NT_HEADERS32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.UpdateDebugInfoFile(image_file_name, symbol_path, debug_file_path, nt_headers)
+    Win32cr::LibCBridge.call C.UpdateDebugInfoFile(image_file_name, symbol_path, debug_file_path, nt_headers), "imagehlp.dll"
     {% end %}
   end
 
   def updateDebugInfoFileEx(image_file_name : Win32cr::Foundation::PSTR, symbol_path : Win32cr::Foundation::PSTR, debug_file_path : Win32cr::Foundation::PSTR, nt_headers : Win32cr::System::Diagnostics::Debug::IMAGE_NT_HEADERS32*, old_check_sum : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.UpdateDebugInfoFileEx(image_file_name, symbol_path, debug_file_path, nt_headers, old_check_sum)
+    Win32cr::LibCBridge.call C.UpdateDebugInfoFileEx(image_file_name, symbol_path, debug_file_path, nt_headers, old_check_sum), "imagehlp.dll"
     {% end %}
   end
 
   def symFindDebugInfoFile(hProcess : Win32cr::Foundation::HANDLE, file_name : Win32cr::Foundation::PSTR, debug_file_path : Win32cr::Foundation::PSTR, callback : Win32cr::System::Diagnostics::Debug::PFIND_DEBUG_FILE_CALLBACK, caller_data : Void*) : Win32cr::Foundation::HANDLE
     {% if !flag?(:docs) %}
-    C.SymFindDebugInfoFile(hProcess, file_name, debug_file_path, callback, caller_data)
+    Win32cr::LibCBridge.call C.SymFindDebugInfoFile(hProcess, file_name, debug_file_path, callback, caller_data), "dbghelp.dll"
     {% end %}
   end
 
   def symFindDebugInfoFileW(hProcess : Win32cr::Foundation::HANDLE, file_name : Win32cr::Foundation::PWSTR, debug_file_path : Win32cr::Foundation::PWSTR, callback : Win32cr::System::Diagnostics::Debug::PFIND_DEBUG_FILE_CALLBACKW, caller_data : Void*) : Win32cr::Foundation::HANDLE
     {% if !flag?(:docs) %}
-    C.SymFindDebugInfoFileW(hProcess, file_name, debug_file_path, callback, caller_data)
+    Win32cr::LibCBridge.call C.SymFindDebugInfoFileW(hProcess, file_name, debug_file_path, callback, caller_data), "dbghelp.dll"
     {% end %}
   end
 
   def findDebugInfoFile(file_name : Win32cr::Foundation::PSTR, symbol_path : Win32cr::Foundation::PSTR, debug_file_path : Win32cr::Foundation::PSTR) : Win32cr::Foundation::HANDLE
     {% if !flag?(:docs) %}
-    C.FindDebugInfoFile(file_name, symbol_path, debug_file_path)
+    Win32cr::LibCBridge.call C.FindDebugInfoFile(file_name, symbol_path, debug_file_path), "dbghelp.dll"
     {% end %}
   end
 
   def findDebugInfoFileEx(file_name : Win32cr::Foundation::PSTR, symbol_path : Win32cr::Foundation::PSTR, debug_file_path : Win32cr::Foundation::PSTR, callback : Win32cr::System::Diagnostics::Debug::PFIND_DEBUG_FILE_CALLBACK, caller_data : Void*) : Win32cr::Foundation::HANDLE
     {% if !flag?(:docs) %}
-    C.FindDebugInfoFileEx(file_name, symbol_path, debug_file_path, callback, caller_data)
+    Win32cr::LibCBridge.call C.FindDebugInfoFileEx(file_name, symbol_path, debug_file_path, callback, caller_data), "dbghelp.dll"
     {% end %}
   end
 
   def findDebugInfoFileExW(file_name : Win32cr::Foundation::PWSTR, symbol_path : Win32cr::Foundation::PWSTR, debug_file_path : Win32cr::Foundation::PWSTR, callback : Win32cr::System::Diagnostics::Debug::PFIND_DEBUG_FILE_CALLBACKW, caller_data : Void*) : Win32cr::Foundation::HANDLE
     {% if !flag?(:docs) %}
-    C.FindDebugInfoFileExW(file_name, symbol_path, debug_file_path, callback, caller_data)
+    Win32cr::LibCBridge.call C.FindDebugInfoFileExW(file_name, symbol_path, debug_file_path, callback, caller_data), "dbghelp.dll"
     {% end %}
   end
 
   def symFindFileInPath(hprocess : Win32cr::Foundation::HANDLE, search_path_a : Win32cr::Foundation::PSTR, file_name : Win32cr::Foundation::PSTR, id : Void*, two : UInt32, three : UInt32, flags : Win32cr::System::Diagnostics::Debug::SYM_FIND_ID_OPTION, found_file : Win32cr::Foundation::PSTR, callback : Win32cr::System::Diagnostics::Debug::PFINDFILEINPATHCALLBACK, context : Void*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SymFindFileInPath(hprocess, search_path_a, file_name, id, two, three, flags, found_file, callback, context)
+    Win32cr::LibCBridge.call C.SymFindFileInPath(hprocess, search_path_a, file_name, id, two, three, flags, found_file, callback, context), "dbghelp.dll"
     {% end %}
   end
 
   def symFindFileInPathW(hprocess : Win32cr::Foundation::HANDLE, search_path_a : Win32cr::Foundation::PWSTR, file_name : Win32cr::Foundation::PWSTR, id : Void*, two : UInt32, three : UInt32, flags : Win32cr::System::Diagnostics::Debug::SYM_FIND_ID_OPTION, found_file : Win32cr::Foundation::PWSTR, callback : Win32cr::System::Diagnostics::Debug::PFINDFILEINPATHCALLBACKW, context : Void*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SymFindFileInPathW(hprocess, search_path_a, file_name, id, two, three, flags, found_file, callback, context)
+    Win32cr::LibCBridge.call C.SymFindFileInPathW(hprocess, search_path_a, file_name, id, two, three, flags, found_file, callback, context), "dbghelp.dll"
     {% end %}
   end
 
   def symFindExecutableImage(hProcess : Win32cr::Foundation::HANDLE, file_name : Win32cr::Foundation::PSTR, image_file_path : Win32cr::Foundation::PSTR, callback : Win32cr::System::Diagnostics::Debug::PFIND_EXE_FILE_CALLBACK, caller_data : Void*) : Win32cr::Foundation::HANDLE
     {% if !flag?(:docs) %}
-    C.SymFindExecutableImage(hProcess, file_name, image_file_path, callback, caller_data)
+    Win32cr::LibCBridge.call C.SymFindExecutableImage(hProcess, file_name, image_file_path, callback, caller_data), "dbghelp.dll"
     {% end %}
   end
 
   def symFindExecutableImageW(hProcess : Win32cr::Foundation::HANDLE, file_name : Win32cr::Foundation::PWSTR, image_file_path : Win32cr::Foundation::PWSTR, callback : Win32cr::System::Diagnostics::Debug::PFIND_EXE_FILE_CALLBACKW, caller_data : Void*) : Win32cr::Foundation::HANDLE
     {% if !flag?(:docs) %}
-    C.SymFindExecutableImageW(hProcess, file_name, image_file_path, callback, caller_data)
+    Win32cr::LibCBridge.call C.SymFindExecutableImageW(hProcess, file_name, image_file_path, callback, caller_data), "dbghelp.dll"
     {% end %}
   end
 
   def findExecutableImage(file_name : Win32cr::Foundation::PSTR, symbol_path : Win32cr::Foundation::PSTR, image_file_path : Win32cr::Foundation::PSTR) : Win32cr::Foundation::HANDLE
     {% if !flag?(:docs) %}
-    C.FindExecutableImage(file_name, symbol_path, image_file_path)
+    Win32cr::LibCBridge.call C.FindExecutableImage(file_name, symbol_path, image_file_path), "dbghelp.dll"
     {% end %}
   end
 
   def findExecutableImageEx(file_name : Win32cr::Foundation::PSTR, symbol_path : Win32cr::Foundation::PSTR, image_file_path : Win32cr::Foundation::PSTR, callback : Win32cr::System::Diagnostics::Debug::PFIND_EXE_FILE_CALLBACK, caller_data : Void*) : Win32cr::Foundation::HANDLE
     {% if !flag?(:docs) %}
-    C.FindExecutableImageEx(file_name, symbol_path, image_file_path, callback, caller_data)
+    Win32cr::LibCBridge.call C.FindExecutableImageEx(file_name, symbol_path, image_file_path, callback, caller_data), "dbghelp.dll"
     {% end %}
   end
 
   def findExecutableImageExW(file_name : Win32cr::Foundation::PWSTR, symbol_path : Win32cr::Foundation::PWSTR, image_file_path : Win32cr::Foundation::PWSTR, callback : Win32cr::System::Diagnostics::Debug::PFIND_EXE_FILE_CALLBACKW, caller_data : Void*) : Win32cr::Foundation::HANDLE
     {% if !flag?(:docs) %}
-    C.FindExecutableImageExW(file_name, symbol_path, image_file_path, callback, caller_data)
+    Win32cr::LibCBridge.call C.FindExecutableImageExW(file_name, symbol_path, image_file_path, callback, caller_data), "dbghelp.dll"
     {% end %}
   end
 
 {% if flag?(:i386) %}
   def imageNtHeader(base : Void*) : Win32cr::System::Diagnostics::Debug::IMAGE_NT_HEADERS32*
     {% if !flag?(:docs) %}
-    C.ImageNtHeader(base)
+    Win32cr::LibCBridge.call C.ImageNtHeader(base), "dbghelp.dll"
     {% end %}
   end
 {% end %}
 
   def imageDirectoryEntryToDataEx(base : Void*, mapped_as_image : Win32cr::Foundation::BOOLEAN, directory_entry : Win32cr::System::Diagnostics::Debug::IMAGE_DIRECTORY_ENTRY, size : UInt32*, found_header : Win32cr::System::Diagnostics::Debug::IMAGE_SECTION_HEADER**) : Void*
     {% if !flag?(:docs) %}
-    C.ImageDirectoryEntryToDataEx(base, mapped_as_image, directory_entry, size, found_header)
+    Win32cr::LibCBridge.call C.ImageDirectoryEntryToDataEx(base, mapped_as_image, directory_entry, size, found_header), "dbghelp.dll"
     {% end %}
   end
 
   def imageDirectoryEntryToData(base : Void*, mapped_as_image : Win32cr::Foundation::BOOLEAN, directory_entry : Win32cr::System::Diagnostics::Debug::IMAGE_DIRECTORY_ENTRY, size : UInt32*) : Void*
     {% if !flag?(:docs) %}
-    C.ImageDirectoryEntryToData(base, mapped_as_image, directory_entry, size)
+    Win32cr::LibCBridge.call C.ImageDirectoryEntryToData(base, mapped_as_image, directory_entry, size), "dbghelp.dll"
     {% end %}
   end
 
 {% if flag?(:i386) %}
   def imageRvaToSection(nt_headers : Win32cr::System::Diagnostics::Debug::IMAGE_NT_HEADERS32*, base : Void*, rva : UInt32) : Win32cr::System::Diagnostics::Debug::IMAGE_SECTION_HEADER*
     {% if !flag?(:docs) %}
-    C.ImageRvaToSection(nt_headers, base, rva)
+    Win32cr::LibCBridge.call C.ImageRvaToSection(nt_headers, base, rva), "dbghelp.dll"
     {% end %}
   end
 {% end %}
@@ -7627,50 +7632,50 @@ module Win32cr::System::Diagnostics::Debug
 {% if flag?(:i386) %}
   def imageRvaToVa(nt_headers : Win32cr::System::Diagnostics::Debug::IMAGE_NT_HEADERS32*, base : Void*, rva : UInt32, last_rva_section : Win32cr::System::Diagnostics::Debug::IMAGE_SECTION_HEADER**) : Void*
     {% if !flag?(:docs) %}
-    C.ImageRvaToVa(nt_headers, base, rva, last_rva_section)
+    Win32cr::LibCBridge.call C.ImageRvaToVa(nt_headers, base, rva, last_rva_section), "dbghelp.dll"
     {% end %}
   end
 {% end %}
 
   def searchTreeForFile(root_path : Win32cr::Foundation::PSTR, input_path_name : Win32cr::Foundation::PSTR, output_path_buffer : Win32cr::Foundation::PSTR) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SearchTreeForFile(root_path, input_path_name, output_path_buffer)
+    Win32cr::LibCBridge.call C.SearchTreeForFile(root_path, input_path_name, output_path_buffer), "dbghelp.dll"
     {% end %}
   end
 
   def searchTreeForFileW(root_path : Win32cr::Foundation::PWSTR, input_path_name : Win32cr::Foundation::PWSTR, output_path_buffer : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SearchTreeForFileW(root_path, input_path_name, output_path_buffer)
+    Win32cr::LibCBridge.call C.SearchTreeForFileW(root_path, input_path_name, output_path_buffer), "dbghelp.dll"
     {% end %}
   end
 
   def enumDirTree(hProcess : Win32cr::Foundation::HANDLE, root_path : Win32cr::Foundation::PSTR, input_path_name : Win32cr::Foundation::PSTR, output_path_buffer : Win32cr::Foundation::PSTR, cb : Win32cr::System::Diagnostics::Debug::PENUMDIRTREE_CALLBACK, data : Void*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.EnumDirTree(hProcess, root_path, input_path_name, output_path_buffer, cb, data)
+    Win32cr::LibCBridge.call C.EnumDirTree(hProcess, root_path, input_path_name, output_path_buffer, cb, data), "dbghelp.dll"
     {% end %}
   end
 
   def enumDirTreeW(hProcess : Win32cr::Foundation::HANDLE, root_path : Win32cr::Foundation::PWSTR, input_path_name : Win32cr::Foundation::PWSTR, output_path_buffer : Win32cr::Foundation::PWSTR, cb : Win32cr::System::Diagnostics::Debug::PENUMDIRTREE_CALLBACKW, data : Void*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.EnumDirTreeW(hProcess, root_path, input_path_name, output_path_buffer, cb, data)
+    Win32cr::LibCBridge.call C.EnumDirTreeW(hProcess, root_path, input_path_name, output_path_buffer, cb, data), "dbghelp.dll"
     {% end %}
   end
 
   def makeSureDirectoryPathExists(dir_path : Win32cr::Foundation::PSTR) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.MakeSureDirectoryPathExists(dir_path)
+    Win32cr::LibCBridge.call C.MakeSureDirectoryPathExists(dir_path), "dbghelp.dll"
     {% end %}
   end
 
   def unDecorateSymbolName(name : Win32cr::Foundation::PSTR, outputString : Win32cr::Foundation::PSTR, maxStringLength : UInt32, flags : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.UnDecorateSymbolName(name, outputString, maxStringLength, flags)
+    Win32cr::LibCBridge.call C.UnDecorateSymbolName(name, outputString, maxStringLength, flags), "dbghelp.dll"
     {% end %}
   end
 
   def unDecorateSymbolNameW(name : Win32cr::Foundation::PWSTR, outputString : Win32cr::Foundation::PWSTR, maxStringLength : UInt32, flags : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.UnDecorateSymbolNameW(name, outputString, maxStringLength, flags)
+    Win32cr::LibCBridge.call C.UnDecorateSymbolNameW(name, outputString, maxStringLength, flags), "dbghelp.dll"
     {% end %}
   end
 
@@ -7683,81 +7688,81 @@ module Win32cr::System::Diagnostics::Debug
 
   def stackWalkEx(machine_type : UInt32, hProcess : Win32cr::Foundation::HANDLE, hThread : Win32cr::Foundation::HANDLE, stack_frame : Win32cr::System::Diagnostics::Debug::STACKFRAME_EX*, context_record : Void*, read_memory_routine : Win32cr::System::Diagnostics::Debug::PREAD_PROCESS_MEMORY_ROUTINE64, function_table_access_routine : Win32cr::System::Diagnostics::Debug::PFUNCTION_TABLE_ACCESS_ROUTINE64, get_module_base_routine : Win32cr::System::Diagnostics::Debug::PGET_MODULE_BASE_ROUTINE64, translate_address : Win32cr::System::Diagnostics::Debug::PTRANSLATE_ADDRESS_ROUTINE64, flags : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.StackWalkEx(machine_type, hProcess, hThread, stack_frame, context_record, read_memory_routine, function_table_access_routine, get_module_base_routine, translate_address, flags)
+    Win32cr::LibCBridge.call C.StackWalkEx(machine_type, hProcess, hThread, stack_frame, context_record, read_memory_routine, function_table_access_routine, get_module_base_routine, translate_address, flags), "dbghelp.dll"
     {% end %}
   end
 
   def stackWalk2(machine_type : UInt32, hProcess : Win32cr::Foundation::HANDLE, hThread : Win32cr::Foundation::HANDLE, stack_frame : Win32cr::System::Diagnostics::Debug::STACKFRAME_EX*, context_record : Void*, read_memory_routine : Win32cr::System::Diagnostics::Debug::PREAD_PROCESS_MEMORY_ROUTINE64, function_table_access_routine : Win32cr::System::Diagnostics::Debug::PFUNCTION_TABLE_ACCESS_ROUTINE64, get_module_base_routine : Win32cr::System::Diagnostics::Debug::PGET_MODULE_BASE_ROUTINE64, translate_address : Win32cr::System::Diagnostics::Debug::PTRANSLATE_ADDRESS_ROUTINE64, get_target_attribute_value : Win32cr::System::Diagnostics::Debug::PGET_TARGET_ATTRIBUTE_VALUE64, flags : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.StackWalk2(machine_type, hProcess, hThread, stack_frame, context_record, read_memory_routine, function_table_access_routine, get_module_base_routine, translate_address, get_target_attribute_value, flags)
+    Win32cr::LibCBridge.call C.StackWalk2(machine_type, hProcess, hThread, stack_frame, context_record, read_memory_routine, function_table_access_routine, get_module_base_routine, translate_address, get_target_attribute_value, flags), "dbghelp.dll"
     {% end %}
   end
 
 {% if flag?(:i386) %}
   def stackWalk(machine_type : UInt32, hProcess : Win32cr::Foundation::HANDLE, hThread : Win32cr::Foundation::HANDLE, stack_frame : Win32cr::System::Diagnostics::Debug::STACKFRAME*, context_record : Void*, read_memory_routine : Win32cr::System::Diagnostics::Debug::PREAD_PROCESS_MEMORY_ROUTINE, function_table_access_routine : Win32cr::System::Diagnostics::Debug::PFUNCTION_TABLE_ACCESS_ROUTINE, get_module_base_routine : Win32cr::System::Diagnostics::Debug::PGET_MODULE_BASE_ROUTINE, translate_address : Win32cr::System::Diagnostics::Debug::PTRANSLATE_ADDRESS_ROUTINE) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.StackWalk(machine_type, hProcess, hThread, stack_frame, context_record, read_memory_routine, function_table_access_routine, get_module_base_routine, translate_address)
+    Win32cr::LibCBridge.call C.StackWalk(machine_type, hProcess, hThread, stack_frame, context_record, read_memory_routine, function_table_access_routine, get_module_base_routine, translate_address), "dbghelp.dll"
     {% end %}
   end
 {% end %}
 
   def imagehlpApiVersion : Win32cr::System::Diagnostics::Debug::API_VERSION*
     {% if !flag?(:docs) %}
-    C.ImagehlpApiVersion
+    Win32cr::LibCBridge.call C.ImagehlpApiVersion, "dbghelp.dll"
     {% end %}
   end
 
   def imagehlpApiVersionEx(app_version : Win32cr::System::Diagnostics::Debug::API_VERSION*) : Win32cr::System::Diagnostics::Debug::API_VERSION*
     {% if !flag?(:docs) %}
-    C.ImagehlpApiVersionEx(app_version)
+    Win32cr::LibCBridge.call C.ImagehlpApiVersionEx(app_version), "dbghelp.dll"
     {% end %}
   end
 
   def getTimestampForLoadedLibrary(module__ : Win32cr::Foundation::HMODULE) : UInt32
     {% if !flag?(:docs) %}
-    C.GetTimestampForLoadedLibrary(module__)
+    Win32cr::LibCBridge.call C.GetTimestampForLoadedLibrary(module__), "dbghelp.dll"
     {% end %}
   end
 
   def symSetParentWindow(hwnd : Win32cr::Foundation::HWND) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SymSetParentWindow(hwnd)
+    Win32cr::LibCBridge.call C.SymSetParentWindow(hwnd), "dbghelp.dll"
     {% end %}
   end
 
   def symGetParentWindow(pHwnd : Win32cr::Foundation::HWND*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SymGetParentWindow(pHwnd)
+    Win32cr::LibCBridge.call C.SymGetParentWindow(pHwnd), "dbghelp.dll"
     {% end %}
   end
 
   def symSetHomeDirectory(hProcess : Win32cr::Foundation::HANDLE, dir : Win32cr::Foundation::PSTR) : Win32cr::Foundation::PSTR
     {% if !flag?(:docs) %}
-    C.SymSetHomeDirectory(hProcess, dir)
+    Win32cr::LibCBridge.call C.SymSetHomeDirectory(hProcess, dir), "dbghelp.dll"
     {% end %}
   end
 
   def symSetHomeDirectoryW(hProcess : Win32cr::Foundation::HANDLE, dir : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::PWSTR
     {% if !flag?(:docs) %}
-    C.SymSetHomeDirectoryW(hProcess, dir)
+    Win32cr::LibCBridge.call C.SymSetHomeDirectoryW(hProcess, dir), "dbghelp.dll"
     {% end %}
   end
 
   def symGetHomeDirectory(type__ : Win32cr::System::Diagnostics::Debug::IMAGEHLP_HD_TYPE, dir : Win32cr::Foundation::PSTR, size : LibC::UIntPtrT) : Win32cr::Foundation::PSTR
     {% if !flag?(:docs) %}
-    C.SymGetHomeDirectory(type__, dir, size)
+    Win32cr::LibCBridge.call C.SymGetHomeDirectory(type__, dir, size), "dbghelp.dll"
     {% end %}
   end
 
   def symGetHomeDirectoryW(type__ : Win32cr::System::Diagnostics::Debug::IMAGEHLP_HD_TYPE, dir : Win32cr::Foundation::PWSTR, size : LibC::UIntPtrT) : Win32cr::Foundation::PWSTR
     {% if !flag?(:docs) %}
-    C.SymGetHomeDirectoryW(type__, dir, size)
+    Win32cr::LibCBridge.call C.SymGetHomeDirectoryW(type__, dir, size), "dbghelp.dll"
     {% end %}
   end
 
   def symGetOmaps(hProcess : Win32cr::Foundation::HANDLE, base_of_dll : UInt64, omap_to : Win32cr::System::Diagnostics::Debug::OMAP**, cOmapTo : UInt64*, omap_from : Win32cr::System::Diagnostics::Debug::OMAP**, cOmapFrom : UInt64*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SymGetOmaps(hProcess, base_of_dll, omap_to, cOmapTo, omap_from, cOmapFrom)
+    Win32cr::LibCBridge.call C.SymGetOmaps(hProcess, base_of_dll, omap_to, cOmapTo, omap_from, cOmapFrom), "dbghelp.dll"
     {% end %}
   end
 
@@ -7784,127 +7789,127 @@ module Win32cr::System::Diagnostics::Debug
 
   def symGetExtendedOption(option : Win32cr::System::Diagnostics::Debug::IMAGEHLP_EXTENDED_OPTIONS) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SymGetExtendedOption(option)
+    Win32cr::LibCBridge.call C.SymGetExtendedOption(option), "dbghelp.dll"
     {% end %}
   end
 
   def symSetExtendedOption(option : Win32cr::System::Diagnostics::Debug::IMAGEHLP_EXTENDED_OPTIONS, value : Win32cr::Foundation::BOOL) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SymSetExtendedOption(option, value)
+    Win32cr::LibCBridge.call C.SymSetExtendedOption(option, value), "dbghelp.dll"
     {% end %}
   end
 
   def symMatchString(string : Win32cr::Foundation::PSTR, expression : Win32cr::Foundation::PSTR, fCase : Win32cr::Foundation::BOOL) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SymMatchString(string, expression, fCase)
+    Win32cr::LibCBridge.call C.SymMatchString(string, expression, fCase), "dbghelp.dll"
     {% end %}
   end
 
   def symMatchStringA(string : Win32cr::Foundation::PSTR, expression : Win32cr::Foundation::PSTR, fCase : Win32cr::Foundation::BOOL) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SymMatchStringA(string, expression, fCase)
+    Win32cr::LibCBridge.call C.SymMatchStringA(string, expression, fCase), "dbghelp.dll"
     {% end %}
   end
 
   def symMatchStringW(string : Win32cr::Foundation::PWSTR, expression : Win32cr::Foundation::PWSTR, fCase : Win32cr::Foundation::BOOL) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SymMatchStringW(string, expression, fCase)
+    Win32cr::LibCBridge.call C.SymMatchStringW(string, expression, fCase), "dbghelp.dll"
     {% end %}
   end
 
   def symEnumSourceFiles(hProcess : Win32cr::Foundation::HANDLE, mod_base : UInt64, mask : Win32cr::Foundation::PSTR, cbSrcFiles : Win32cr::System::Diagnostics::Debug::PSYM_ENUMSOURCEFILES_CALLBACK, user_context : Void*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SymEnumSourceFiles(hProcess, mod_base, mask, cbSrcFiles, user_context)
+    Win32cr::LibCBridge.call C.SymEnumSourceFiles(hProcess, mod_base, mask, cbSrcFiles, user_context), "dbghelp.dll"
     {% end %}
   end
 
   def symEnumSourceFilesW(hProcess : Win32cr::Foundation::HANDLE, mod_base : UInt64, mask : Win32cr::Foundation::PWSTR, cbSrcFiles : Win32cr::System::Diagnostics::Debug::PSYM_ENUMSOURCEFILES_CALLBACKW, user_context : Void*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SymEnumSourceFilesW(hProcess, mod_base, mask, cbSrcFiles, user_context)
+    Win32cr::LibCBridge.call C.SymEnumSourceFilesW(hProcess, mod_base, mask, cbSrcFiles, user_context), "dbghelp.dll"
     {% end %}
   end
 
   def symEnumerateModules64(hProcess : Win32cr::Foundation::HANDLE, enum_modules_callback : Win32cr::System::Diagnostics::Debug::PSYM_ENUMMODULES_CALLBACK64, user_context : Void*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SymEnumerateModules64(hProcess, enum_modules_callback, user_context)
+    Win32cr::LibCBridge.call C.SymEnumerateModules64(hProcess, enum_modules_callback, user_context), "dbghelp.dll"
     {% end %}
   end
 
   def symEnumerateModulesW64(hProcess : Win32cr::Foundation::HANDLE, enum_modules_callback : Win32cr::System::Diagnostics::Debug::PSYM_ENUMMODULES_CALLBACKW64, user_context : Void*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SymEnumerateModulesW64(hProcess, enum_modules_callback, user_context)
+    Win32cr::LibCBridge.call C.SymEnumerateModulesW64(hProcess, enum_modules_callback, user_context), "dbghelp.dll"
     {% end %}
   end
 
 {% if flag?(:i386) %}
   def symEnumerateModules(hProcess : Win32cr::Foundation::HANDLE, enum_modules_callback : Win32cr::System::Diagnostics::Debug::PSYM_ENUMMODULES_CALLBACK, user_context : Void*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SymEnumerateModules(hProcess, enum_modules_callback, user_context)
+    Win32cr::LibCBridge.call C.SymEnumerateModules(hProcess, enum_modules_callback, user_context), "dbghelp.dll"
     {% end %}
   end
 {% end %}
 
   def enumerateLoadedModulesEx(hProcess : Win32cr::Foundation::HANDLE, enum_loaded_modules_callback : Win32cr::System::Diagnostics::Debug::PENUMLOADED_MODULES_CALLBACK64, user_context : Void*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.EnumerateLoadedModulesEx(hProcess, enum_loaded_modules_callback, user_context)
+    Win32cr::LibCBridge.call C.EnumerateLoadedModulesEx(hProcess, enum_loaded_modules_callback, user_context), "dbghelp.dll"
     {% end %}
   end
 
   def enumerateLoadedModulesExW(hProcess : Win32cr::Foundation::HANDLE, enum_loaded_modules_callback : Win32cr::System::Diagnostics::Debug::PENUMLOADED_MODULES_CALLBACKW64, user_context : Void*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.EnumerateLoadedModulesExW(hProcess, enum_loaded_modules_callback, user_context)
+    Win32cr::LibCBridge.call C.EnumerateLoadedModulesExW(hProcess, enum_loaded_modules_callback, user_context), "dbghelp.dll"
     {% end %}
   end
 
   def enumerateLoadedModules64(hProcess : Win32cr::Foundation::HANDLE, enum_loaded_modules_callback : Win32cr::System::Diagnostics::Debug::PENUMLOADED_MODULES_CALLBACK64, user_context : Void*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.EnumerateLoadedModules64(hProcess, enum_loaded_modules_callback, user_context)
+    Win32cr::LibCBridge.call C.EnumerateLoadedModules64(hProcess, enum_loaded_modules_callback, user_context), "dbghelp.dll"
     {% end %}
   end
 
   def enumerateLoadedModulesW64(hProcess : Win32cr::Foundation::HANDLE, enum_loaded_modules_callback : Win32cr::System::Diagnostics::Debug::PENUMLOADED_MODULES_CALLBACKW64, user_context : Void*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.EnumerateLoadedModulesW64(hProcess, enum_loaded_modules_callback, user_context)
+    Win32cr::LibCBridge.call C.EnumerateLoadedModulesW64(hProcess, enum_loaded_modules_callback, user_context), "dbghelp.dll"
     {% end %}
   end
 
 {% if flag?(:i386) %}
   def enumerateLoadedModules(hProcess : Win32cr::Foundation::HANDLE, enum_loaded_modules_callback : Win32cr::System::Diagnostics::Debug::PENUMLOADED_MODULES_CALLBACK, user_context : Void*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.EnumerateLoadedModules(hProcess, enum_loaded_modules_callback, user_context)
+    Win32cr::LibCBridge.call C.EnumerateLoadedModules(hProcess, enum_loaded_modules_callback, user_context), "dbghelp.dll"
     {% end %}
   end
 {% end %}
 
   def symFunctionTableAccess64(hProcess : Win32cr::Foundation::HANDLE, addr_base : UInt64) : Void*
     {% if !flag?(:docs) %}
-    C.SymFunctionTableAccess64(hProcess, addr_base)
+    Win32cr::LibCBridge.call C.SymFunctionTableAccess64(hProcess, addr_base), "dbghelp.dll"
     {% end %}
   end
 
   def symFunctionTableAccess64AccessRoutines(hProcess : Win32cr::Foundation::HANDLE, addr_base : UInt64, read_memory_routine : Win32cr::System::Diagnostics::Debug::PREAD_PROCESS_MEMORY_ROUTINE64, get_module_base_routine : Win32cr::System::Diagnostics::Debug::PGET_MODULE_BASE_ROUTINE64) : Void*
     {% if !flag?(:docs) %}
-    C.SymFunctionTableAccess64AccessRoutines(hProcess, addr_base, read_memory_routine, get_module_base_routine)
+    Win32cr::LibCBridge.call C.SymFunctionTableAccess64AccessRoutines(hProcess, addr_base, read_memory_routine, get_module_base_routine), "dbghelp.dll"
     {% end %}
   end
 
 {% if flag?(:i386) %}
   def symFunctionTableAccess(hProcess : Win32cr::Foundation::HANDLE, addr_base : UInt32) : Void*
     {% if !flag?(:docs) %}
-    C.SymFunctionTableAccess(hProcess, addr_base)
+    Win32cr::LibCBridge.call C.SymFunctionTableAccess(hProcess, addr_base), "dbghelp.dll"
     {% end %}
   end
 {% end %}
 
   def symGetUnwindInfo(hProcess : Win32cr::Foundation::HANDLE, address : UInt64, buffer : Void*, size : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SymGetUnwindInfo(hProcess, address, buffer, size)
+    Win32cr::LibCBridge.call C.SymGetUnwindInfo(hProcess, address, buffer, size), "dbghelp.dll"
     {% end %}
   end
 
   def symGetModuleInfo64(hProcess : Win32cr::Foundation::HANDLE, qwAddr : UInt64, module_info : Win32cr::System::Diagnostics::Debug::IMAGEHLP_MODULE64*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SymGetModuleInfo64(hProcess, qwAddr, module_info)
+    Win32cr::LibCBridge.call C.SymGetModuleInfo64(hProcess, qwAddr, module_info), "dbghelp.dll"
     {% end %}
   end
 
@@ -7918,7 +7923,7 @@ module Win32cr::System::Diagnostics::Debug
 {% if flag?(:i386) %}
   def symGetModuleInfo(hProcess : Win32cr::Foundation::HANDLE, dwAddr : UInt32, module_info : Win32cr::System::Diagnostics::Debug::IMAGEHLP_MODULE*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SymGetModuleInfo(hProcess, dwAddr, module_info)
+    Win32cr::LibCBridge.call C.SymGetModuleInfo(hProcess, dwAddr, module_info), "dbghelp.dll"
     {% end %}
   end
 {% end %}
@@ -7926,7 +7931,7 @@ module Win32cr::System::Diagnostics::Debug
 {% if flag?(:i386) %}
   def symGetModuleInfoW(hProcess : Win32cr::Foundation::HANDLE, dwAddr : UInt32, module_info : Win32cr::System::Diagnostics::Debug::IMAGEHLP_MODULEW*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SymGetModuleInfoW(hProcess, dwAddr, module_info)
+    Win32cr::LibCBridge.call C.SymGetModuleInfoW(hProcess, dwAddr, module_info), "dbghelp.dll"
     {% end %}
   end
 {% end %}
@@ -7941,26 +7946,26 @@ module Win32cr::System::Diagnostics::Debug
 {% if flag?(:i386) %}
   def symGetModuleBase(hProcess : Win32cr::Foundation::HANDLE, dwAddr : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.SymGetModuleBase(hProcess, dwAddr)
+    Win32cr::LibCBridge.call C.SymGetModuleBase(hProcess, dwAddr), "dbghelp.dll"
     {% end %}
   end
 {% end %}
 
   def symEnumLines(hProcess : Win32cr::Foundation::HANDLE, base : UInt64, obj : Win32cr::Foundation::PSTR, file : Win32cr::Foundation::PSTR, enum_lines_callback : Win32cr::System::Diagnostics::Debug::PSYM_ENUMLINES_CALLBACK, user_context : Void*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SymEnumLines(hProcess, base, obj, file, enum_lines_callback, user_context)
+    Win32cr::LibCBridge.call C.SymEnumLines(hProcess, base, obj, file, enum_lines_callback, user_context), "dbghelp.dll"
     {% end %}
   end
 
   def symEnumLinesW(hProcess : Win32cr::Foundation::HANDLE, base : UInt64, obj : Win32cr::Foundation::PWSTR, file : Win32cr::Foundation::PWSTR, enum_lines_callback : Win32cr::System::Diagnostics::Debug::PSYM_ENUMLINES_CALLBACKW, user_context : Void*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SymEnumLinesW(hProcess, base, obj, file, enum_lines_callback, user_context)
+    Win32cr::LibCBridge.call C.SymEnumLinesW(hProcess, base, obj, file, enum_lines_callback, user_context), "dbghelp.dll"
     {% end %}
   end
 
   def symGetLineFromAddr64(hProcess : Win32cr::Foundation::HANDLE, qwAddr : UInt64, pdwDisplacement : UInt32*, line64 : Win32cr::System::Diagnostics::Debug::IMAGEHLP_LINE64*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SymGetLineFromAddr64(hProcess, qwAddr, pdwDisplacement, line64)
+    Win32cr::LibCBridge.call C.SymGetLineFromAddr64(hProcess, qwAddr, pdwDisplacement, line64), "dbghelp.dll"
     {% end %}
   end
 
@@ -7973,225 +7978,225 @@ module Win32cr::System::Diagnostics::Debug
 
   def symGetLineFromInlineContext(hProcess : Win32cr::Foundation::HANDLE, qwAddr : UInt64, inline_context : UInt32, qwModuleBaseAddress : UInt64, pdwDisplacement : UInt32*, line64 : Win32cr::System::Diagnostics::Debug::IMAGEHLP_LINE64*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SymGetLineFromInlineContext(hProcess, qwAddr, inline_context, qwModuleBaseAddress, pdwDisplacement, line64)
+    Win32cr::LibCBridge.call C.SymGetLineFromInlineContext(hProcess, qwAddr, inline_context, qwModuleBaseAddress, pdwDisplacement, line64), "dbghelp.dll"
     {% end %}
   end
 
   def symGetLineFromInlineContextW(hProcess : Win32cr::Foundation::HANDLE, dwAddr : UInt64, inline_context : UInt32, qwModuleBaseAddress : UInt64, pdwDisplacement : UInt32*, line : Win32cr::System::Diagnostics::Debug::IMAGEHLP_LINEW64*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SymGetLineFromInlineContextW(hProcess, dwAddr, inline_context, qwModuleBaseAddress, pdwDisplacement, line)
+    Win32cr::LibCBridge.call C.SymGetLineFromInlineContextW(hProcess, dwAddr, inline_context, qwModuleBaseAddress, pdwDisplacement, line), "dbghelp.dll"
     {% end %}
   end
 
   def symEnumSourceLines(hProcess : Win32cr::Foundation::HANDLE, base : UInt64, obj : Win32cr::Foundation::PSTR, file : Win32cr::Foundation::PSTR, line : UInt32, flags : UInt32, enum_lines_callback : Win32cr::System::Diagnostics::Debug::PSYM_ENUMLINES_CALLBACK, user_context : Void*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SymEnumSourceLines(hProcess, base, obj, file, line, flags, enum_lines_callback, user_context)
+    Win32cr::LibCBridge.call C.SymEnumSourceLines(hProcess, base, obj, file, line, flags, enum_lines_callback, user_context), "dbghelp.dll"
     {% end %}
   end
 
   def symEnumSourceLinesW(hProcess : Win32cr::Foundation::HANDLE, base : UInt64, obj : Win32cr::Foundation::PWSTR, file : Win32cr::Foundation::PWSTR, line : UInt32, flags : UInt32, enum_lines_callback : Win32cr::System::Diagnostics::Debug::PSYM_ENUMLINES_CALLBACKW, user_context : Void*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SymEnumSourceLinesW(hProcess, base, obj, file, line, flags, enum_lines_callback, user_context)
+    Win32cr::LibCBridge.call C.SymEnumSourceLinesW(hProcess, base, obj, file, line, flags, enum_lines_callback, user_context), "dbghelp.dll"
     {% end %}
   end
 
   def symAddrIncludeInlineTrace(hProcess : Win32cr::Foundation::HANDLE, address : UInt64) : UInt32
     {% if !flag?(:docs) %}
-    C.SymAddrIncludeInlineTrace(hProcess, address)
+    Win32cr::LibCBridge.call C.SymAddrIncludeInlineTrace(hProcess, address), "dbghelp.dll"
     {% end %}
   end
 
   def symCompareInlineTrace(hProcess : Win32cr::Foundation::HANDLE, address1 : UInt64, inline_context1 : UInt32, ret_address1 : UInt64, address2 : UInt64, ret_address2 : UInt64) : UInt32
     {% if !flag?(:docs) %}
-    C.SymCompareInlineTrace(hProcess, address1, inline_context1, ret_address1, address2, ret_address2)
+    Win32cr::LibCBridge.call C.SymCompareInlineTrace(hProcess, address1, inline_context1, ret_address1, address2, ret_address2), "dbghelp.dll"
     {% end %}
   end
 
   def symQueryInlineTrace(hProcess : Win32cr::Foundation::HANDLE, start_address : UInt64, start_context : UInt32, start_ret_address : UInt64, cur_address : UInt64, cur_context : UInt32*, cur_frame_index : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SymQueryInlineTrace(hProcess, start_address, start_context, start_ret_address, cur_address, cur_context, cur_frame_index)
+    Win32cr::LibCBridge.call C.SymQueryInlineTrace(hProcess, start_address, start_context, start_ret_address, cur_address, cur_context, cur_frame_index), "dbghelp.dll"
     {% end %}
   end
 
 {% if flag?(:i386) %}
   def symGetLineFromAddr(hProcess : Win32cr::Foundation::HANDLE, dwAddr : UInt32, pdwDisplacement : UInt32*, line : Win32cr::System::Diagnostics::Debug::IMAGEHLP_LINE*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SymGetLineFromAddr(hProcess, dwAddr, pdwDisplacement, line)
+    Win32cr::LibCBridge.call C.SymGetLineFromAddr(hProcess, dwAddr, pdwDisplacement, line), "dbghelp.dll"
     {% end %}
   end
 {% end %}
 
   def symGetLineFromName64(hProcess : Win32cr::Foundation::HANDLE, module_name : Win32cr::Foundation::PSTR, file_name : Win32cr::Foundation::PSTR, dwLineNumber : UInt32, plDisplacement : Int32*, line : Win32cr::System::Diagnostics::Debug::IMAGEHLP_LINE64*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SymGetLineFromName64(hProcess, module_name, file_name, dwLineNumber, plDisplacement, line)
+    Win32cr::LibCBridge.call C.SymGetLineFromName64(hProcess, module_name, file_name, dwLineNumber, plDisplacement, line), "dbghelp.dll"
     {% end %}
   end
 
   def symGetLineFromNameW64(hProcess : Win32cr::Foundation::HANDLE, module_name : Win32cr::Foundation::PWSTR, file_name : Win32cr::Foundation::PWSTR, dwLineNumber : UInt32, plDisplacement : Int32*, line : Win32cr::System::Diagnostics::Debug::IMAGEHLP_LINEW64*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SymGetLineFromNameW64(hProcess, module_name, file_name, dwLineNumber, plDisplacement, line)
+    Win32cr::LibCBridge.call C.SymGetLineFromNameW64(hProcess, module_name, file_name, dwLineNumber, plDisplacement, line), "dbghelp.dll"
     {% end %}
   end
 
 {% if flag?(:i386) %}
   def symGetLineFromName(hProcess : Win32cr::Foundation::HANDLE, module_name : Win32cr::Foundation::PSTR, file_name : Win32cr::Foundation::PSTR, dwLineNumber : UInt32, plDisplacement : Int32*, line : Win32cr::System::Diagnostics::Debug::IMAGEHLP_LINE*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SymGetLineFromName(hProcess, module_name, file_name, dwLineNumber, plDisplacement, line)
+    Win32cr::LibCBridge.call C.SymGetLineFromName(hProcess, module_name, file_name, dwLineNumber, plDisplacement, line), "dbghelp.dll"
     {% end %}
   end
 {% end %}
 
   def symGetLineNext64(hProcess : Win32cr::Foundation::HANDLE, line : Win32cr::System::Diagnostics::Debug::IMAGEHLP_LINE64*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SymGetLineNext64(hProcess, line)
+    Win32cr::LibCBridge.call C.SymGetLineNext64(hProcess, line), "dbghelp.dll"
     {% end %}
   end
 
   def symGetLineNextW64(hProcess : Win32cr::Foundation::HANDLE, line : Win32cr::System::Diagnostics::Debug::IMAGEHLP_LINEW64*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SymGetLineNextW64(hProcess, line)
+    Win32cr::LibCBridge.call C.SymGetLineNextW64(hProcess, line), "dbghelp.dll"
     {% end %}
   end
 
 {% if flag?(:i386) %}
   def symGetLineNext(hProcess : Win32cr::Foundation::HANDLE, line : Win32cr::System::Diagnostics::Debug::IMAGEHLP_LINE*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SymGetLineNext(hProcess, line)
+    Win32cr::LibCBridge.call C.SymGetLineNext(hProcess, line), "dbghelp.dll"
     {% end %}
   end
 {% end %}
 
   def symGetLinePrev64(hProcess : Win32cr::Foundation::HANDLE, line : Win32cr::System::Diagnostics::Debug::IMAGEHLP_LINE64*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SymGetLinePrev64(hProcess, line)
+    Win32cr::LibCBridge.call C.SymGetLinePrev64(hProcess, line), "dbghelp.dll"
     {% end %}
   end
 
   def symGetLinePrevW64(hProcess : Win32cr::Foundation::HANDLE, line : Win32cr::System::Diagnostics::Debug::IMAGEHLP_LINEW64*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SymGetLinePrevW64(hProcess, line)
+    Win32cr::LibCBridge.call C.SymGetLinePrevW64(hProcess, line), "dbghelp.dll"
     {% end %}
   end
 
 {% if flag?(:i386) %}
   def symGetLinePrev(hProcess : Win32cr::Foundation::HANDLE, line : Win32cr::System::Diagnostics::Debug::IMAGEHLP_LINE*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SymGetLinePrev(hProcess, line)
+    Win32cr::LibCBridge.call C.SymGetLinePrev(hProcess, line), "dbghelp.dll"
     {% end %}
   end
 {% end %}
 
   def symGetFileLineOffsets64(hProcess : Win32cr::Foundation::HANDLE, module_name : Win32cr::Foundation::PSTR, file_name : Win32cr::Foundation::PSTR, buffer : UInt64*, buffer_lines : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.SymGetFileLineOffsets64(hProcess, module_name, file_name, buffer, buffer_lines)
+    Win32cr::LibCBridge.call C.SymGetFileLineOffsets64(hProcess, module_name, file_name, buffer, buffer_lines), "dbghelp.dll"
     {% end %}
   end
 
   def symMatchFileName(file_name : Win32cr::Foundation::PSTR, match : Win32cr::Foundation::PSTR, file_name_stop : Win32cr::Foundation::PSTR*, match_stop : Win32cr::Foundation::PSTR*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SymMatchFileName(file_name, match, file_name_stop, match_stop)
+    Win32cr::LibCBridge.call C.SymMatchFileName(file_name, match, file_name_stop, match_stop), "dbghelp.dll"
     {% end %}
   end
 
   def symMatchFileNameW(file_name : Win32cr::Foundation::PWSTR, match : Win32cr::Foundation::PWSTR, file_name_stop : Win32cr::Foundation::PWSTR*, match_stop : Win32cr::Foundation::PWSTR*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SymMatchFileNameW(file_name, match, file_name_stop, match_stop)
+    Win32cr::LibCBridge.call C.SymMatchFileNameW(file_name, match, file_name_stop, match_stop), "dbghelp.dll"
     {% end %}
   end
 
   def symGetSourceFile(hProcess : Win32cr::Foundation::HANDLE, base : UInt64, params : Win32cr::Foundation::PSTR, file_spec : Win32cr::Foundation::PSTR, file_path : Win32cr::Foundation::PSTR, size : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SymGetSourceFile(hProcess, base, params, file_spec, file_path, size)
+    Win32cr::LibCBridge.call C.SymGetSourceFile(hProcess, base, params, file_spec, file_path, size), "dbghelp.dll"
     {% end %}
   end
 
   def symGetSourceFileW(hProcess : Win32cr::Foundation::HANDLE, base : UInt64, params : Win32cr::Foundation::PWSTR, file_spec : Win32cr::Foundation::PWSTR, file_path : Win32cr::Foundation::PWSTR, size : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SymGetSourceFileW(hProcess, base, params, file_spec, file_path, size)
+    Win32cr::LibCBridge.call C.SymGetSourceFileW(hProcess, base, params, file_spec, file_path, size), "dbghelp.dll"
     {% end %}
   end
 
   def symGetSourceFileToken(hProcess : Win32cr::Foundation::HANDLE, base : UInt64, file_spec : Win32cr::Foundation::PSTR, token : Void**, size : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SymGetSourceFileToken(hProcess, base, file_spec, token, size)
+    Win32cr::LibCBridge.call C.SymGetSourceFileToken(hProcess, base, file_spec, token, size), "dbghelp.dll"
     {% end %}
   end
 
   def symGetSourceFileTokenByTokenName(hProcess : Win32cr::Foundation::HANDLE, base : UInt64, file_spec : Win32cr::Foundation::PSTR, token_name : Win32cr::Foundation::PSTR, token_parameters : Win32cr::Foundation::PSTR, token : Void**, size : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SymGetSourceFileTokenByTokenName(hProcess, base, file_spec, token_name, token_parameters, token, size)
+    Win32cr::LibCBridge.call C.SymGetSourceFileTokenByTokenName(hProcess, base, file_spec, token_name, token_parameters, token, size), "dbghelp.dll"
     {% end %}
   end
 
   def symGetSourceFileChecksumW(hProcess : Win32cr::Foundation::HANDLE, base : UInt64, file_spec : Win32cr::Foundation::PWSTR, pCheckSumType : UInt32*, pChecksum : UInt8*, checksumSize : UInt32, pActualBytesWritten : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SymGetSourceFileChecksumW(hProcess, base, file_spec, pCheckSumType, pChecksum, checksumSize, pActualBytesWritten)
+    Win32cr::LibCBridge.call C.SymGetSourceFileChecksumW(hProcess, base, file_spec, pCheckSumType, pChecksum, checksumSize, pActualBytesWritten), "dbghelp.dll"
     {% end %}
   end
 
   def symGetSourceFileChecksum(hProcess : Win32cr::Foundation::HANDLE, base : UInt64, file_spec : Win32cr::Foundation::PSTR, pCheckSumType : UInt32*, pChecksum : UInt8*, checksumSize : UInt32, pActualBytesWritten : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SymGetSourceFileChecksum(hProcess, base, file_spec, pCheckSumType, pChecksum, checksumSize, pActualBytesWritten)
+    Win32cr::LibCBridge.call C.SymGetSourceFileChecksum(hProcess, base, file_spec, pCheckSumType, pChecksum, checksumSize, pActualBytesWritten), "dbghelp.dll"
     {% end %}
   end
 
   def symGetSourceFileTokenW(hProcess : Win32cr::Foundation::HANDLE, base : UInt64, file_spec : Win32cr::Foundation::PWSTR, token : Void**, size : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SymGetSourceFileTokenW(hProcess, base, file_spec, token, size)
+    Win32cr::LibCBridge.call C.SymGetSourceFileTokenW(hProcess, base, file_spec, token, size), "dbghelp.dll"
     {% end %}
   end
 
   def symGetSourceFileTokenByTokenNameW(hProcess : Win32cr::Foundation::HANDLE, base : UInt64, file_spec : Win32cr::Foundation::PWSTR, token_name : Win32cr::Foundation::PWSTR, token_parameters : Win32cr::Foundation::PWSTR, token : Void**, size : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SymGetSourceFileTokenByTokenNameW(hProcess, base, file_spec, token_name, token_parameters, token, size)
+    Win32cr::LibCBridge.call C.SymGetSourceFileTokenByTokenNameW(hProcess, base, file_spec, token_name, token_parameters, token, size), "dbghelp.dll"
     {% end %}
   end
 
   def symGetSourceFileFromToken(hProcess : Win32cr::Foundation::HANDLE, token : Void*, params : Win32cr::Foundation::PSTR, file_path : Win32cr::Foundation::PSTR, size : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SymGetSourceFileFromToken(hProcess, token, params, file_path, size)
+    Win32cr::LibCBridge.call C.SymGetSourceFileFromToken(hProcess, token, params, file_path, size), "dbghelp.dll"
     {% end %}
   end
 
   def symGetSourceFileFromTokenByTokenName(hProcess : Win32cr::Foundation::HANDLE, token : Void*, token_name : Win32cr::Foundation::PSTR, params : Win32cr::Foundation::PSTR, file_path : Win32cr::Foundation::PSTR, size : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SymGetSourceFileFromTokenByTokenName(hProcess, token, token_name, params, file_path, size)
+    Win32cr::LibCBridge.call C.SymGetSourceFileFromTokenByTokenName(hProcess, token, token_name, params, file_path, size), "dbghelp.dll"
     {% end %}
   end
 
   def symGetSourceFileFromTokenW(hProcess : Win32cr::Foundation::HANDLE, token : Void*, params : Win32cr::Foundation::PWSTR, file_path : Win32cr::Foundation::PWSTR, size : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SymGetSourceFileFromTokenW(hProcess, token, params, file_path, size)
+    Win32cr::LibCBridge.call C.SymGetSourceFileFromTokenW(hProcess, token, params, file_path, size), "dbghelp.dll"
     {% end %}
   end
 
   def symGetSourceFileFromTokenByTokenNameW(hProcess : Win32cr::Foundation::HANDLE, token : Void*, token_name : Win32cr::Foundation::PWSTR, params : Win32cr::Foundation::PWSTR, file_path : Win32cr::Foundation::PWSTR, size : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SymGetSourceFileFromTokenByTokenNameW(hProcess, token, token_name, params, file_path, size)
+    Win32cr::LibCBridge.call C.SymGetSourceFileFromTokenByTokenNameW(hProcess, token, token_name, params, file_path, size), "dbghelp.dll"
     {% end %}
   end
 
   def symGetSourceVarFromToken(hProcess : Win32cr::Foundation::HANDLE, token : Void*, params : Win32cr::Foundation::PSTR, var_name : Win32cr::Foundation::PSTR, value : Win32cr::Foundation::PSTR, size : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SymGetSourceVarFromToken(hProcess, token, params, var_name, value, size)
+    Win32cr::LibCBridge.call C.SymGetSourceVarFromToken(hProcess, token, params, var_name, value, size), "dbghelp.dll"
     {% end %}
   end
 
   def symGetSourceVarFromTokenW(hProcess : Win32cr::Foundation::HANDLE, token : Void*, params : Win32cr::Foundation::PWSTR, var_name : Win32cr::Foundation::PWSTR, value : Win32cr::Foundation::PWSTR, size : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SymGetSourceVarFromTokenW(hProcess, token, params, var_name, value, size)
+    Win32cr::LibCBridge.call C.SymGetSourceVarFromTokenW(hProcess, token, params, var_name, value, size), "dbghelp.dll"
     {% end %}
   end
 
   def symEnumSourceFileTokens(hProcess : Win32cr::Foundation::HANDLE, base : UInt64, callback : Win32cr::System::Diagnostics::Debug::PENUMSOURCEFILETOKENSCALLBACK) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SymEnumSourceFileTokens(hProcess, base, callback)
+    Win32cr::LibCBridge.call C.SymEnumSourceFileTokens(hProcess, base, callback), "dbghelp.dll"
     {% end %}
   end
 
   def symInitialize(hProcess : Win32cr::Foundation::HANDLE, user_search_path : Win32cr::Foundation::PSTR, fInvadeProcess : Win32cr::Foundation::BOOL) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SymInitialize(hProcess, user_search_path, fInvadeProcess)
+    Win32cr::LibCBridge.call C.SymInitialize(hProcess, user_search_path, fInvadeProcess), "dbghelp.dll"
     {% end %}
   end
 
@@ -8204,90 +8209,90 @@ module Win32cr::System::Diagnostics::Debug
 
   def symGetSearchPath(hProcess : Win32cr::Foundation::HANDLE, search_path_a : Win32cr::Foundation::PSTR, search_path_length : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SymGetSearchPath(hProcess, search_path_a, search_path_length)
+    Win32cr::LibCBridge.call C.SymGetSearchPath(hProcess, search_path_a, search_path_length), "dbghelp.dll"
     {% end %}
   end
 
   def symGetSearchPathW(hProcess : Win32cr::Foundation::HANDLE, search_path_a : Win32cr::Foundation::PWSTR, search_path_length : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SymGetSearchPathW(hProcess, search_path_a, search_path_length)
+    Win32cr::LibCBridge.call C.SymGetSearchPathW(hProcess, search_path_a, search_path_length), "dbghelp.dll"
     {% end %}
   end
 
   def symSetSearchPath(hProcess : Win32cr::Foundation::HANDLE, search_path_a : Win32cr::Foundation::PSTR) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SymSetSearchPath(hProcess, search_path_a)
+    Win32cr::LibCBridge.call C.SymSetSearchPath(hProcess, search_path_a), "dbghelp.dll"
     {% end %}
   end
 
   def symSetSearchPathW(hProcess : Win32cr::Foundation::HANDLE, search_path_a : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SymSetSearchPathW(hProcess, search_path_a)
+    Win32cr::LibCBridge.call C.SymSetSearchPathW(hProcess, search_path_a), "dbghelp.dll"
     {% end %}
   end
 
   def symLoadModuleEx(hProcess : Win32cr::Foundation::HANDLE, hFile : Win32cr::Foundation::HANDLE, image_name : Win32cr::Foundation::PSTR, module_name : Win32cr::Foundation::PSTR, base_of_dll : UInt64, dll_size : UInt32, data : Win32cr::System::Diagnostics::Debug::MODLOAD_DATA*, flags : Win32cr::System::Diagnostics::Debug::SYM_LOAD_FLAGS) : UInt64
     {% if !flag?(:docs) %}
-    C.SymLoadModuleEx(hProcess, hFile, image_name, module_name, base_of_dll, dll_size, data, flags)
+    Win32cr::LibCBridge.call C.SymLoadModuleEx(hProcess, hFile, image_name, module_name, base_of_dll, dll_size, data, flags), "dbghelp.dll"
     {% end %}
   end
 
   def symLoadModuleExW(hProcess : Win32cr::Foundation::HANDLE, hFile : Win32cr::Foundation::HANDLE, image_name : Win32cr::Foundation::PWSTR, module_name : Win32cr::Foundation::PWSTR, base_of_dll : UInt64, dll_size : UInt32, data : Win32cr::System::Diagnostics::Debug::MODLOAD_DATA*, flags : Win32cr::System::Diagnostics::Debug::SYM_LOAD_FLAGS) : UInt64
     {% if !flag?(:docs) %}
-    C.SymLoadModuleExW(hProcess, hFile, image_name, module_name, base_of_dll, dll_size, data, flags)
+    Win32cr::LibCBridge.call C.SymLoadModuleExW(hProcess, hFile, image_name, module_name, base_of_dll, dll_size, data, flags), "dbghelp.dll"
     {% end %}
   end
 
   def symUnloadModule64(hProcess : Win32cr::Foundation::HANDLE, base_of_dll : UInt64) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SymUnloadModule64(hProcess, base_of_dll)
+    Win32cr::LibCBridge.call C.SymUnloadModule64(hProcess, base_of_dll), "dbghelp.dll"
     {% end %}
   end
 
 {% if flag?(:i386) %}
   def symUnloadModule(hProcess : Win32cr::Foundation::HANDLE, base_of_dll : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SymUnloadModule(hProcess, base_of_dll)
+    Win32cr::LibCBridge.call C.SymUnloadModule(hProcess, base_of_dll), "dbghelp.dll"
     {% end %}
   end
 {% end %}
 
   def symUnDName64(sym : Win32cr::System::Diagnostics::Debug::IMAGEHLP_SYMBOL64*, un_dec_name : Win32cr::Foundation::PSTR, un_dec_name_length : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SymUnDName64(sym, un_dec_name, un_dec_name_length)
+    Win32cr::LibCBridge.call C.SymUnDName64(sym, un_dec_name, un_dec_name_length), "dbghelp.dll"
     {% end %}
   end
 
 {% if flag?(:i386) %}
   def symUnDName(sym : Win32cr::System::Diagnostics::Debug::IMAGEHLP_SYMBOL*, un_dec_name : Win32cr::Foundation::PSTR, un_dec_name_length : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SymUnDName(sym, un_dec_name, un_dec_name_length)
+    Win32cr::LibCBridge.call C.SymUnDName(sym, un_dec_name, un_dec_name_length), "dbghelp.dll"
     {% end %}
   end
 {% end %}
 
   def symRegisterCallback64(hProcess : Win32cr::Foundation::HANDLE, callback_function : Win32cr::System::Diagnostics::Debug::PSYMBOL_REGISTERED_CALLBACK64, user_context : UInt64) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SymRegisterCallback64(hProcess, callback_function, user_context)
+    Win32cr::LibCBridge.call C.SymRegisterCallback64(hProcess, callback_function, user_context), "dbghelp.dll"
     {% end %}
   end
 
   def symRegisterCallbackW64(hProcess : Win32cr::Foundation::HANDLE, callback_function : Win32cr::System::Diagnostics::Debug::PSYMBOL_REGISTERED_CALLBACK64, user_context : UInt64) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SymRegisterCallbackW64(hProcess, callback_function, user_context)
+    Win32cr::LibCBridge.call C.SymRegisterCallbackW64(hProcess, callback_function, user_context), "dbghelp.dll"
     {% end %}
   end
 
   def symRegisterFunctionEntryCallback64(hProcess : Win32cr::Foundation::HANDLE, callback_function : Win32cr::System::Diagnostics::Debug::PSYMBOL_FUNCENTRY_CALLBACK64, user_context : UInt64) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SymRegisterFunctionEntryCallback64(hProcess, callback_function, user_context)
+    Win32cr::LibCBridge.call C.SymRegisterFunctionEntryCallback64(hProcess, callback_function, user_context), "dbghelp.dll"
     {% end %}
   end
 
 {% if flag?(:i386) %}
   def symRegisterCallback(hProcess : Win32cr::Foundation::HANDLE, callback_function : Win32cr::System::Diagnostics::Debug::PSYMBOL_REGISTERED_CALLBACK, user_context : Void*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SymRegisterCallback(hProcess, callback_function, user_context)
+    Win32cr::LibCBridge.call C.SymRegisterCallback(hProcess, callback_function, user_context), "dbghelp.dll"
     {% end %}
   end
 {% end %}
@@ -8295,44 +8300,44 @@ module Win32cr::System::Diagnostics::Debug
 {% if flag?(:i386) %}
   def symRegisterFunctionEntryCallback(hProcess : Win32cr::Foundation::HANDLE, callback_function : Win32cr::System::Diagnostics::Debug::PSYMBOL_FUNCENTRY_CALLBACK, user_context : Void*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SymRegisterFunctionEntryCallback(hProcess, callback_function, user_context)
+    Win32cr::LibCBridge.call C.SymRegisterFunctionEntryCallback(hProcess, callback_function, user_context), "dbghelp.dll"
     {% end %}
   end
 {% end %}
 
   def symSetContext(hProcess : Win32cr::Foundation::HANDLE, stack_frame : Win32cr::System::Diagnostics::Debug::IMAGEHLP_STACK_FRAME*, context : Void*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SymSetContext(hProcess, stack_frame, context)
+    Win32cr::LibCBridge.call C.SymSetContext(hProcess, stack_frame, context), "dbghelp.dll"
     {% end %}
   end
 
   def symSetScopeFromAddr(hProcess : Win32cr::Foundation::HANDLE, address : UInt64) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SymSetScopeFromAddr(hProcess, address)
+    Win32cr::LibCBridge.call C.SymSetScopeFromAddr(hProcess, address), "dbghelp.dll"
     {% end %}
   end
 
   def symSetScopeFromInlineContext(hProcess : Win32cr::Foundation::HANDLE, address : UInt64, inline_context : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SymSetScopeFromInlineContext(hProcess, address, inline_context)
+    Win32cr::LibCBridge.call C.SymSetScopeFromInlineContext(hProcess, address, inline_context), "dbghelp.dll"
     {% end %}
   end
 
   def symSetScopeFromIndex(hProcess : Win32cr::Foundation::HANDLE, base_of_dll : UInt64, index : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SymSetScopeFromIndex(hProcess, base_of_dll, index)
+    Win32cr::LibCBridge.call C.SymSetScopeFromIndex(hProcess, base_of_dll, index), "dbghelp.dll"
     {% end %}
   end
 
   def symEnumProcesses(enum_processes_callback : Win32cr::System::Diagnostics::Debug::PSYM_ENUMPROCESSES_CALLBACK, user_context : Void*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SymEnumProcesses(enum_processes_callback, user_context)
+    Win32cr::LibCBridge.call C.SymEnumProcesses(enum_processes_callback, user_context), "dbghelp.dll"
     {% end %}
   end
 
   def symFromAddr(hProcess : Win32cr::Foundation::HANDLE, address : UInt64, displacement : UInt64*, symbol : Win32cr::System::Diagnostics::Debug::SYMBOL_INFO*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SymFromAddr(hProcess, address, displacement, symbol)
+    Win32cr::LibCBridge.call C.SymFromAddr(hProcess, address, displacement, symbol), "dbghelp.dll"
     {% end %}
   end
 
@@ -8345,414 +8350,414 @@ module Win32cr::System::Diagnostics::Debug
 
   def symFromInlineContext(hProcess : Win32cr::Foundation::HANDLE, address : UInt64, inline_context : UInt32, displacement : UInt64*, symbol : Win32cr::System::Diagnostics::Debug::SYMBOL_INFO*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SymFromInlineContext(hProcess, address, inline_context, displacement, symbol)
+    Win32cr::LibCBridge.call C.SymFromInlineContext(hProcess, address, inline_context, displacement, symbol), "dbghelp.dll"
     {% end %}
   end
 
   def symFromInlineContextW(hProcess : Win32cr::Foundation::HANDLE, address : UInt64, inline_context : UInt32, displacement : UInt64*, symbol : Win32cr::System::Diagnostics::Debug::SYMBOL_INFOW*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SymFromInlineContextW(hProcess, address, inline_context, displacement, symbol)
+    Win32cr::LibCBridge.call C.SymFromInlineContextW(hProcess, address, inline_context, displacement, symbol), "dbghelp.dll"
     {% end %}
   end
 
   def symFromToken(hProcess : Win32cr::Foundation::HANDLE, base : UInt64, token : UInt32, symbol : Win32cr::System::Diagnostics::Debug::SYMBOL_INFO*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SymFromToken(hProcess, base, token, symbol)
+    Win32cr::LibCBridge.call C.SymFromToken(hProcess, base, token, symbol), "dbghelp.dll"
     {% end %}
   end
 
   def symFromTokenW(hProcess : Win32cr::Foundation::HANDLE, base : UInt64, token : UInt32, symbol : Win32cr::System::Diagnostics::Debug::SYMBOL_INFOW*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SymFromTokenW(hProcess, base, token, symbol)
+    Win32cr::LibCBridge.call C.SymFromTokenW(hProcess, base, token, symbol), "dbghelp.dll"
     {% end %}
   end
 
   def symNext(hProcess : Win32cr::Foundation::HANDLE, si : Win32cr::System::Diagnostics::Debug::SYMBOL_INFO*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SymNext(hProcess, si)
+    Win32cr::LibCBridge.call C.SymNext(hProcess, si), "dbghelp.dll"
     {% end %}
   end
 
   def symNextW(hProcess : Win32cr::Foundation::HANDLE, siw : Win32cr::System::Diagnostics::Debug::SYMBOL_INFOW*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SymNextW(hProcess, siw)
+    Win32cr::LibCBridge.call C.SymNextW(hProcess, siw), "dbghelp.dll"
     {% end %}
   end
 
   def symPrev(hProcess : Win32cr::Foundation::HANDLE, si : Win32cr::System::Diagnostics::Debug::SYMBOL_INFO*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SymPrev(hProcess, si)
+    Win32cr::LibCBridge.call C.SymPrev(hProcess, si), "dbghelp.dll"
     {% end %}
   end
 
   def symPrevW(hProcess : Win32cr::Foundation::HANDLE, siw : Win32cr::System::Diagnostics::Debug::SYMBOL_INFOW*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SymPrevW(hProcess, siw)
+    Win32cr::LibCBridge.call C.SymPrevW(hProcess, siw), "dbghelp.dll"
     {% end %}
   end
 
   def symFromName(hProcess : Win32cr::Foundation::HANDLE, name : Win32cr::Foundation::PSTR, symbol : Win32cr::System::Diagnostics::Debug::SYMBOL_INFO*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SymFromName(hProcess, name, symbol)
+    Win32cr::LibCBridge.call C.SymFromName(hProcess, name, symbol), "dbghelp.dll"
     {% end %}
   end
 
   def symFromNameW(hProcess : Win32cr::Foundation::HANDLE, name : Win32cr::Foundation::PWSTR, symbol : Win32cr::System::Diagnostics::Debug::SYMBOL_INFOW*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SymFromNameW(hProcess, name, symbol)
+    Win32cr::LibCBridge.call C.SymFromNameW(hProcess, name, symbol), "dbghelp.dll"
     {% end %}
   end
 
   def symEnumSymbols(hProcess : Win32cr::Foundation::HANDLE, base_of_dll : UInt64, mask : Win32cr::Foundation::PSTR, enum_symbols_callback : Win32cr::System::Diagnostics::Debug::PSYM_ENUMERATESYMBOLS_CALLBACK, user_context : Void*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SymEnumSymbols(hProcess, base_of_dll, mask, enum_symbols_callback, user_context)
+    Win32cr::LibCBridge.call C.SymEnumSymbols(hProcess, base_of_dll, mask, enum_symbols_callback, user_context), "dbghelp.dll"
     {% end %}
   end
 
   def symEnumSymbolsEx(hProcess : Win32cr::Foundation::HANDLE, base_of_dll : UInt64, mask : Win32cr::Foundation::PSTR, enum_symbols_callback : Win32cr::System::Diagnostics::Debug::PSYM_ENUMERATESYMBOLS_CALLBACK, user_context : Void*, options : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SymEnumSymbolsEx(hProcess, base_of_dll, mask, enum_symbols_callback, user_context, options)
+    Win32cr::LibCBridge.call C.SymEnumSymbolsEx(hProcess, base_of_dll, mask, enum_symbols_callback, user_context, options), "dbghelp.dll"
     {% end %}
   end
 
   def symEnumSymbolsW(hProcess : Win32cr::Foundation::HANDLE, base_of_dll : UInt64, mask : Win32cr::Foundation::PWSTR, enum_symbols_callback : Win32cr::System::Diagnostics::Debug::PSYM_ENUMERATESYMBOLS_CALLBACKW, user_context : Void*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SymEnumSymbolsW(hProcess, base_of_dll, mask, enum_symbols_callback, user_context)
+    Win32cr::LibCBridge.call C.SymEnumSymbolsW(hProcess, base_of_dll, mask, enum_symbols_callback, user_context), "dbghelp.dll"
     {% end %}
   end
 
   def symEnumSymbolsExW(hProcess : Win32cr::Foundation::HANDLE, base_of_dll : UInt64, mask : Win32cr::Foundation::PWSTR, enum_symbols_callback : Win32cr::System::Diagnostics::Debug::PSYM_ENUMERATESYMBOLS_CALLBACKW, user_context : Void*, options : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SymEnumSymbolsExW(hProcess, base_of_dll, mask, enum_symbols_callback, user_context, options)
+    Win32cr::LibCBridge.call C.SymEnumSymbolsExW(hProcess, base_of_dll, mask, enum_symbols_callback, user_context, options), "dbghelp.dll"
     {% end %}
   end
 
   def symEnumSymbolsForAddr(hProcess : Win32cr::Foundation::HANDLE, address : UInt64, enum_symbols_callback : Win32cr::System::Diagnostics::Debug::PSYM_ENUMERATESYMBOLS_CALLBACK, user_context : Void*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SymEnumSymbolsForAddr(hProcess, address, enum_symbols_callback, user_context)
+    Win32cr::LibCBridge.call C.SymEnumSymbolsForAddr(hProcess, address, enum_symbols_callback, user_context), "dbghelp.dll"
     {% end %}
   end
 
   def symEnumSymbolsForAddrW(hProcess : Win32cr::Foundation::HANDLE, address : UInt64, enum_symbols_callback : Win32cr::System::Diagnostics::Debug::PSYM_ENUMERATESYMBOLS_CALLBACKW, user_context : Void*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SymEnumSymbolsForAddrW(hProcess, address, enum_symbols_callback, user_context)
+    Win32cr::LibCBridge.call C.SymEnumSymbolsForAddrW(hProcess, address, enum_symbols_callback, user_context), "dbghelp.dll"
     {% end %}
   end
 
   def symSearch(hProcess : Win32cr::Foundation::HANDLE, base_of_dll : UInt64, index : UInt32, sym_tag : UInt32, mask : Win32cr::Foundation::PSTR, address : UInt64, enum_symbols_callback : Win32cr::System::Diagnostics::Debug::PSYM_ENUMERATESYMBOLS_CALLBACK, user_context : Void*, options : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SymSearch(hProcess, base_of_dll, index, sym_tag, mask, address, enum_symbols_callback, user_context, options)
+    Win32cr::LibCBridge.call C.SymSearch(hProcess, base_of_dll, index, sym_tag, mask, address, enum_symbols_callback, user_context, options), "dbghelp.dll"
     {% end %}
   end
 
   def symSearchW(hProcess : Win32cr::Foundation::HANDLE, base_of_dll : UInt64, index : UInt32, sym_tag : UInt32, mask : Win32cr::Foundation::PWSTR, address : UInt64, enum_symbols_callback : Win32cr::System::Diagnostics::Debug::PSYM_ENUMERATESYMBOLS_CALLBACKW, user_context : Void*, options : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SymSearchW(hProcess, base_of_dll, index, sym_tag, mask, address, enum_symbols_callback, user_context, options)
+    Win32cr::LibCBridge.call C.SymSearchW(hProcess, base_of_dll, index, sym_tag, mask, address, enum_symbols_callback, user_context, options), "dbghelp.dll"
     {% end %}
   end
 
   def symGetScope(hProcess : Win32cr::Foundation::HANDLE, base_of_dll : UInt64, index : UInt32, symbol : Win32cr::System::Diagnostics::Debug::SYMBOL_INFO*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SymGetScope(hProcess, base_of_dll, index, symbol)
+    Win32cr::LibCBridge.call C.SymGetScope(hProcess, base_of_dll, index, symbol), "dbghelp.dll"
     {% end %}
   end
 
   def symGetScopeW(hProcess : Win32cr::Foundation::HANDLE, base_of_dll : UInt64, index : UInt32, symbol : Win32cr::System::Diagnostics::Debug::SYMBOL_INFOW*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SymGetScopeW(hProcess, base_of_dll, index, symbol)
+    Win32cr::LibCBridge.call C.SymGetScopeW(hProcess, base_of_dll, index, symbol), "dbghelp.dll"
     {% end %}
   end
 
   def symFromIndex(hProcess : Win32cr::Foundation::HANDLE, base_of_dll : UInt64, index : UInt32, symbol : Win32cr::System::Diagnostics::Debug::SYMBOL_INFO*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SymFromIndex(hProcess, base_of_dll, index, symbol)
+    Win32cr::LibCBridge.call C.SymFromIndex(hProcess, base_of_dll, index, symbol), "dbghelp.dll"
     {% end %}
   end
 
   def symFromIndexW(hProcess : Win32cr::Foundation::HANDLE, base_of_dll : UInt64, index : UInt32, symbol : Win32cr::System::Diagnostics::Debug::SYMBOL_INFOW*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SymFromIndexW(hProcess, base_of_dll, index, symbol)
+    Win32cr::LibCBridge.call C.SymFromIndexW(hProcess, base_of_dll, index, symbol), "dbghelp.dll"
     {% end %}
   end
 
   def symGetTypeInfo(hProcess : Win32cr::Foundation::HANDLE, mod_base : UInt64, type_id : UInt32, get_type : Win32cr::System::Diagnostics::Debug::IMAGEHLP_SYMBOL_TYPE_INFO, pInfo : Void*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SymGetTypeInfo(hProcess, mod_base, type_id, get_type, pInfo)
+    Win32cr::LibCBridge.call C.SymGetTypeInfo(hProcess, mod_base, type_id, get_type, pInfo), "dbghelp.dll"
     {% end %}
   end
 
   def symGetTypeInfoEx(hProcess : Win32cr::Foundation::HANDLE, mod_base : UInt64, params : Win32cr::System::Diagnostics::Debug::IMAGEHLP_GET_TYPE_INFO_PARAMS*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SymGetTypeInfoEx(hProcess, mod_base, params)
+    Win32cr::LibCBridge.call C.SymGetTypeInfoEx(hProcess, mod_base, params), "dbghelp.dll"
     {% end %}
   end
 
   def symEnumTypes(hProcess : Win32cr::Foundation::HANDLE, base_of_dll : UInt64, enum_symbols_callback : Win32cr::System::Diagnostics::Debug::PSYM_ENUMERATESYMBOLS_CALLBACK, user_context : Void*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SymEnumTypes(hProcess, base_of_dll, enum_symbols_callback, user_context)
+    Win32cr::LibCBridge.call C.SymEnumTypes(hProcess, base_of_dll, enum_symbols_callback, user_context), "dbghelp.dll"
     {% end %}
   end
 
   def symEnumTypesW(hProcess : Win32cr::Foundation::HANDLE, base_of_dll : UInt64, enum_symbols_callback : Win32cr::System::Diagnostics::Debug::PSYM_ENUMERATESYMBOLS_CALLBACKW, user_context : Void*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SymEnumTypesW(hProcess, base_of_dll, enum_symbols_callback, user_context)
+    Win32cr::LibCBridge.call C.SymEnumTypesW(hProcess, base_of_dll, enum_symbols_callback, user_context), "dbghelp.dll"
     {% end %}
   end
 
   def symEnumTypesByName(hProcess : Win32cr::Foundation::HANDLE, base_of_dll : UInt64, mask : Win32cr::Foundation::PSTR, enum_symbols_callback : Win32cr::System::Diagnostics::Debug::PSYM_ENUMERATESYMBOLS_CALLBACK, user_context : Void*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SymEnumTypesByName(hProcess, base_of_dll, mask, enum_symbols_callback, user_context)
+    Win32cr::LibCBridge.call C.SymEnumTypesByName(hProcess, base_of_dll, mask, enum_symbols_callback, user_context), "dbghelp.dll"
     {% end %}
   end
 
   def symEnumTypesByNameW(hProcess : Win32cr::Foundation::HANDLE, base_of_dll : UInt64, mask : Win32cr::Foundation::PWSTR, enum_symbols_callback : Win32cr::System::Diagnostics::Debug::PSYM_ENUMERATESYMBOLS_CALLBACKW, user_context : Void*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SymEnumTypesByNameW(hProcess, base_of_dll, mask, enum_symbols_callback, user_context)
+    Win32cr::LibCBridge.call C.SymEnumTypesByNameW(hProcess, base_of_dll, mask, enum_symbols_callback, user_context), "dbghelp.dll"
     {% end %}
   end
 
   def symGetTypeFromName(hProcess : Win32cr::Foundation::HANDLE, base_of_dll : UInt64, name : Win32cr::Foundation::PSTR, symbol : Win32cr::System::Diagnostics::Debug::SYMBOL_INFO*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SymGetTypeFromName(hProcess, base_of_dll, name, symbol)
+    Win32cr::LibCBridge.call C.SymGetTypeFromName(hProcess, base_of_dll, name, symbol), "dbghelp.dll"
     {% end %}
   end
 
   def symGetTypeFromNameW(hProcess : Win32cr::Foundation::HANDLE, base_of_dll : UInt64, name : Win32cr::Foundation::PWSTR, symbol : Win32cr::System::Diagnostics::Debug::SYMBOL_INFOW*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SymGetTypeFromNameW(hProcess, base_of_dll, name, symbol)
+    Win32cr::LibCBridge.call C.SymGetTypeFromNameW(hProcess, base_of_dll, name, symbol), "dbghelp.dll"
     {% end %}
   end
 
   def symAddSymbol(hProcess : Win32cr::Foundation::HANDLE, base_of_dll : UInt64, name : Win32cr::Foundation::PSTR, address : UInt64, size : UInt32, flags : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SymAddSymbol(hProcess, base_of_dll, name, address, size, flags)
+    Win32cr::LibCBridge.call C.SymAddSymbol(hProcess, base_of_dll, name, address, size, flags), "dbghelp.dll"
     {% end %}
   end
 
   def symAddSymbolW(hProcess : Win32cr::Foundation::HANDLE, base_of_dll : UInt64, name : Win32cr::Foundation::PWSTR, address : UInt64, size : UInt32, flags : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SymAddSymbolW(hProcess, base_of_dll, name, address, size, flags)
+    Win32cr::LibCBridge.call C.SymAddSymbolW(hProcess, base_of_dll, name, address, size, flags), "dbghelp.dll"
     {% end %}
   end
 
   def symDeleteSymbol(hProcess : Win32cr::Foundation::HANDLE, base_of_dll : UInt64, name : Win32cr::Foundation::PSTR, address : UInt64, flags : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SymDeleteSymbol(hProcess, base_of_dll, name, address, flags)
+    Win32cr::LibCBridge.call C.SymDeleteSymbol(hProcess, base_of_dll, name, address, flags), "dbghelp.dll"
     {% end %}
   end
 
   def symDeleteSymbolW(hProcess : Win32cr::Foundation::HANDLE, base_of_dll : UInt64, name : Win32cr::Foundation::PWSTR, address : UInt64, flags : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SymDeleteSymbolW(hProcess, base_of_dll, name, address, flags)
+    Win32cr::LibCBridge.call C.SymDeleteSymbolW(hProcess, base_of_dll, name, address, flags), "dbghelp.dll"
     {% end %}
   end
 
   def symRefreshModuleList(hProcess : Win32cr::Foundation::HANDLE) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SymRefreshModuleList(hProcess)
+    Win32cr::LibCBridge.call C.SymRefreshModuleList(hProcess), "dbghelp.dll"
     {% end %}
   end
 
   def symAddSourceStream(hProcess : Win32cr::Foundation::HANDLE, base : UInt64, stream_file : Win32cr::Foundation::PSTR, buffer : UInt8*, size : LibC::UIntPtrT) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SymAddSourceStream(hProcess, base, stream_file, buffer, size)
+    Win32cr::LibCBridge.call C.SymAddSourceStream(hProcess, base, stream_file, buffer, size), "dbghelp.dll"
     {% end %}
   end
 
   def symAddSourceStreamA(hProcess : Win32cr::Foundation::HANDLE, base : UInt64, stream_file : Win32cr::Foundation::PSTR, buffer : UInt8*, size : LibC::UIntPtrT) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SymAddSourceStreamA(hProcess, base, stream_file, buffer, size)
+    Win32cr::LibCBridge.call C.SymAddSourceStreamA(hProcess, base, stream_file, buffer, size), "dbghelp.dll"
     {% end %}
   end
 
   def symAddSourceStreamW(hProcess : Win32cr::Foundation::HANDLE, base : UInt64, file_spec : Win32cr::Foundation::PWSTR, buffer : UInt8*, size : LibC::UIntPtrT) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SymAddSourceStreamW(hProcess, base, file_spec, buffer, size)
+    Win32cr::LibCBridge.call C.SymAddSourceStreamW(hProcess, base, file_spec, buffer, size), "dbghelp.dll"
     {% end %}
   end
 
   def symSrvIsStoreW(hProcess : Win32cr::Foundation::HANDLE, path : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SymSrvIsStoreW(hProcess, path)
+    Win32cr::LibCBridge.call C.SymSrvIsStoreW(hProcess, path), "dbghelp.dll"
     {% end %}
   end
 
   def symSrvIsStore(hProcess : Win32cr::Foundation::HANDLE, path : Win32cr::Foundation::PSTR) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SymSrvIsStore(hProcess, path)
+    Win32cr::LibCBridge.call C.SymSrvIsStore(hProcess, path), "dbghelp.dll"
     {% end %}
   end
 
   def symSrvDeltaName(hProcess : Win32cr::Foundation::HANDLE, sym_path : Win32cr::Foundation::PSTR, type__ : Win32cr::Foundation::PSTR, file1 : Win32cr::Foundation::PSTR, file2 : Win32cr::Foundation::PSTR) : Win32cr::Foundation::PSTR
     {% if !flag?(:docs) %}
-    C.SymSrvDeltaName(hProcess, sym_path, type__, file1, file2)
+    Win32cr::LibCBridge.call C.SymSrvDeltaName(hProcess, sym_path, type__, file1, file2), "dbghelp.dll"
     {% end %}
   end
 
   def symSrvDeltaNameW(hProcess : Win32cr::Foundation::HANDLE, sym_path : Win32cr::Foundation::PWSTR, type__ : Win32cr::Foundation::PWSTR, file1 : Win32cr::Foundation::PWSTR, file2 : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::PWSTR
     {% if !flag?(:docs) %}
-    C.SymSrvDeltaNameW(hProcess, sym_path, type__, file1, file2)
+    Win32cr::LibCBridge.call C.SymSrvDeltaNameW(hProcess, sym_path, type__, file1, file2), "dbghelp.dll"
     {% end %}
   end
 
   def symSrvGetSupplement(hProcess : Win32cr::Foundation::HANDLE, sym_path : Win32cr::Foundation::PSTR, node : Win32cr::Foundation::PSTR, file : Win32cr::Foundation::PSTR) : Win32cr::Foundation::PSTR
     {% if !flag?(:docs) %}
-    C.SymSrvGetSupplement(hProcess, sym_path, node, file)
+    Win32cr::LibCBridge.call C.SymSrvGetSupplement(hProcess, sym_path, node, file), "dbghelp.dll"
     {% end %}
   end
 
   def symSrvGetSupplementW(hProcess : Win32cr::Foundation::HANDLE, sym_path : Win32cr::Foundation::PWSTR, node : Win32cr::Foundation::PWSTR, file : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::PWSTR
     {% if !flag?(:docs) %}
-    C.SymSrvGetSupplementW(hProcess, sym_path, node, file)
+    Win32cr::LibCBridge.call C.SymSrvGetSupplementW(hProcess, sym_path, node, file), "dbghelp.dll"
     {% end %}
   end
 
   def symSrvGetFileIndexes(file : Win32cr::Foundation::PSTR, id : LibC::GUID*, val1 : UInt32*, val2 : UInt32*, flags : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SymSrvGetFileIndexes(file, id, val1, val2, flags)
+    Win32cr::LibCBridge.call C.SymSrvGetFileIndexes(file, id, val1, val2, flags), "dbghelp.dll"
     {% end %}
   end
 
   def symSrvGetFileIndexesW(file : Win32cr::Foundation::PWSTR, id : LibC::GUID*, val1 : UInt32*, val2 : UInt32*, flags : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SymSrvGetFileIndexesW(file, id, val1, val2, flags)
+    Win32cr::LibCBridge.call C.SymSrvGetFileIndexesW(file, id, val1, val2, flags), "dbghelp.dll"
     {% end %}
   end
 
   def symSrvGetFileIndexStringW(hProcess : Win32cr::Foundation::HANDLE, srv_path : Win32cr::Foundation::PWSTR, file : Win32cr::Foundation::PWSTR, index : Win32cr::Foundation::PWSTR, size : LibC::UIntPtrT, flags : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SymSrvGetFileIndexStringW(hProcess, srv_path, file, index, size, flags)
+    Win32cr::LibCBridge.call C.SymSrvGetFileIndexStringW(hProcess, srv_path, file, index, size, flags), "dbghelp.dll"
     {% end %}
   end
 
   def symSrvGetFileIndexString(hProcess : Win32cr::Foundation::HANDLE, srv_path : Win32cr::Foundation::PSTR, file : Win32cr::Foundation::PSTR, index : Win32cr::Foundation::PSTR, size : LibC::UIntPtrT, flags : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SymSrvGetFileIndexString(hProcess, srv_path, file, index, size, flags)
+    Win32cr::LibCBridge.call C.SymSrvGetFileIndexString(hProcess, srv_path, file, index, size, flags), "dbghelp.dll"
     {% end %}
   end
 
   def symSrvGetFileIndexInfo(file : Win32cr::Foundation::PSTR, info : Win32cr::System::Diagnostics::Debug::SYMSRV_INDEX_INFO*, flags : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SymSrvGetFileIndexInfo(file, info, flags)
+    Win32cr::LibCBridge.call C.SymSrvGetFileIndexInfo(file, info, flags), "dbghelp.dll"
     {% end %}
   end
 
   def symSrvGetFileIndexInfoW(file : Win32cr::Foundation::PWSTR, info : Win32cr::System::Diagnostics::Debug::SYMSRV_INDEX_INFOW*, flags : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SymSrvGetFileIndexInfoW(file, info, flags)
+    Win32cr::LibCBridge.call C.SymSrvGetFileIndexInfoW(file, info, flags), "dbghelp.dll"
     {% end %}
   end
 
   def symSrvStoreSupplement(hProcess : Win32cr::Foundation::HANDLE, srv_path : Win32cr::Foundation::PSTR, node : Win32cr::Foundation::PSTR, file : Win32cr::Foundation::PSTR, flags : UInt32) : Win32cr::Foundation::PSTR
     {% if !flag?(:docs) %}
-    C.SymSrvStoreSupplement(hProcess, srv_path, node, file, flags)
+    Win32cr::LibCBridge.call C.SymSrvStoreSupplement(hProcess, srv_path, node, file, flags), "dbghelp.dll"
     {% end %}
   end
 
   def symSrvStoreSupplementW(hProcess : Win32cr::Foundation::HANDLE, sym_path : Win32cr::Foundation::PWSTR, node : Win32cr::Foundation::PWSTR, file : Win32cr::Foundation::PWSTR, flags : UInt32) : Win32cr::Foundation::PWSTR
     {% if !flag?(:docs) %}
-    C.SymSrvStoreSupplementW(hProcess, sym_path, node, file, flags)
+    Win32cr::LibCBridge.call C.SymSrvStoreSupplementW(hProcess, sym_path, node, file, flags), "dbghelp.dll"
     {% end %}
   end
 
   def symSrvStoreFile(hProcess : Win32cr::Foundation::HANDLE, srv_path : Win32cr::Foundation::PSTR, file : Win32cr::Foundation::PSTR, flags : Win32cr::System::Diagnostics::Debug::SYM_SRV_STORE_FILE_FLAGS) : Win32cr::Foundation::PSTR
     {% if !flag?(:docs) %}
-    C.SymSrvStoreFile(hProcess, srv_path, file, flags)
+    Win32cr::LibCBridge.call C.SymSrvStoreFile(hProcess, srv_path, file, flags), "dbghelp.dll"
     {% end %}
   end
 
   def symSrvStoreFileW(hProcess : Win32cr::Foundation::HANDLE, srv_path : Win32cr::Foundation::PWSTR, file : Win32cr::Foundation::PWSTR, flags : Win32cr::System::Diagnostics::Debug::SYM_SRV_STORE_FILE_FLAGS) : Win32cr::Foundation::PWSTR
     {% if !flag?(:docs) %}
-    C.SymSrvStoreFileW(hProcess, srv_path, file, flags)
+    Win32cr::LibCBridge.call C.SymSrvStoreFileW(hProcess, srv_path, file, flags), "dbghelp.dll"
     {% end %}
   end
 
   def symGetSymbolFile(hProcess : Win32cr::Foundation::HANDLE, sym_path : Win32cr::Foundation::PSTR, image_file : Win32cr::Foundation::PSTR, type__ : Win32cr::System::Diagnostics::Debug::IMAGEHLP_SF_TYPE, symbol_file : Win32cr::Foundation::PSTR, cSymbolFile : LibC::UIntPtrT, dbg_file : Win32cr::Foundation::PSTR, cDbgFile : LibC::UIntPtrT) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SymGetSymbolFile(hProcess, sym_path, image_file, type__, symbol_file, cSymbolFile, dbg_file, cDbgFile)
+    Win32cr::LibCBridge.call C.SymGetSymbolFile(hProcess, sym_path, image_file, type__, symbol_file, cSymbolFile, dbg_file, cDbgFile), "dbghelp.dll"
     {% end %}
   end
 
   def symGetSymbolFileW(hProcess : Win32cr::Foundation::HANDLE, sym_path : Win32cr::Foundation::PWSTR, image_file : Win32cr::Foundation::PWSTR, type__ : Win32cr::System::Diagnostics::Debug::IMAGEHLP_SF_TYPE, symbol_file : Win32cr::Foundation::PWSTR, cSymbolFile : LibC::UIntPtrT, dbg_file : Win32cr::Foundation::PWSTR, cDbgFile : LibC::UIntPtrT) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SymGetSymbolFileW(hProcess, sym_path, image_file, type__, symbol_file, cSymbolFile, dbg_file, cDbgFile)
+    Win32cr::LibCBridge.call C.SymGetSymbolFileW(hProcess, sym_path, image_file, type__, symbol_file, cSymbolFile, dbg_file, cDbgFile), "dbghelp.dll"
     {% end %}
   end
 
   def dbgHelpCreateUserDump(file_name : Win32cr::Foundation::PSTR, callback : Win32cr::System::Diagnostics::Debug::PDBGHELP_CREATE_USER_DUMP_CALLBACK, user_data : Void*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.DbgHelpCreateUserDump(file_name, callback, user_data)
+    Win32cr::LibCBridge.call C.DbgHelpCreateUserDump(file_name, callback, user_data), "dbghelp.dll"
     {% end %}
   end
 
   def dbgHelpCreateUserDumpW(file_name : Win32cr::Foundation::PWSTR, callback : Win32cr::System::Diagnostics::Debug::PDBGHELP_CREATE_USER_DUMP_CALLBACK, user_data : Void*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.DbgHelpCreateUserDumpW(file_name, callback, user_data)
+    Win32cr::LibCBridge.call C.DbgHelpCreateUserDumpW(file_name, callback, user_data), "dbghelp.dll"
     {% end %}
   end
 
   def symGetSymFromAddr64(hProcess : Win32cr::Foundation::HANDLE, qwAddr : UInt64, pdwDisplacement : UInt64*, symbol : Win32cr::System::Diagnostics::Debug::IMAGEHLP_SYMBOL64*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SymGetSymFromAddr64(hProcess, qwAddr, pdwDisplacement, symbol)
+    Win32cr::LibCBridge.call C.SymGetSymFromAddr64(hProcess, qwAddr, pdwDisplacement, symbol), "dbghelp.dll"
     {% end %}
   end
 
 {% if flag?(:i386) %}
   def symGetSymFromAddr(hProcess : Win32cr::Foundation::HANDLE, dwAddr : UInt32, pdwDisplacement : UInt32*, symbol : Win32cr::System::Diagnostics::Debug::IMAGEHLP_SYMBOL*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SymGetSymFromAddr(hProcess, dwAddr, pdwDisplacement, symbol)
+    Win32cr::LibCBridge.call C.SymGetSymFromAddr(hProcess, dwAddr, pdwDisplacement, symbol), "dbghelp.dll"
     {% end %}
   end
 {% end %}
 
   def symGetSymFromName64(hProcess : Win32cr::Foundation::HANDLE, name : Win32cr::Foundation::PSTR, symbol : Win32cr::System::Diagnostics::Debug::IMAGEHLP_SYMBOL64*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SymGetSymFromName64(hProcess, name, symbol)
+    Win32cr::LibCBridge.call C.SymGetSymFromName64(hProcess, name, symbol), "dbghelp.dll"
     {% end %}
   end
 
 {% if flag?(:i386) %}
   def symGetSymFromName(hProcess : Win32cr::Foundation::HANDLE, name : Win32cr::Foundation::PSTR, symbol : Win32cr::System::Diagnostics::Debug::IMAGEHLP_SYMBOL*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SymGetSymFromName(hProcess, name, symbol)
+    Win32cr::LibCBridge.call C.SymGetSymFromName(hProcess, name, symbol), "dbghelp.dll"
     {% end %}
   end
 {% end %}
 
   def findFileInPath(hprocess : Win32cr::Foundation::HANDLE, search_path_a : Win32cr::Foundation::PSTR, file_name : Win32cr::Foundation::PSTR, id : Void*, two : UInt32, three : UInt32, flags : UInt32, file_path : Win32cr::Foundation::PSTR) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.FindFileInPath(hprocess, search_path_a, file_name, id, two, three, flags, file_path)
+    Win32cr::LibCBridge.call C.FindFileInPath(hprocess, search_path_a, file_name, id, two, three, flags, file_path), "dbghelp.dll"
     {% end %}
   end
 
   def findFileInSearchPath(hprocess : Win32cr::Foundation::HANDLE, search_path_a : Win32cr::Foundation::PSTR, file_name : Win32cr::Foundation::PSTR, one : UInt32, two : UInt32, three : UInt32, file_path : Win32cr::Foundation::PSTR) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.FindFileInSearchPath(hprocess, search_path_a, file_name, one, two, three, file_path)
+    Win32cr::LibCBridge.call C.FindFileInSearchPath(hprocess, search_path_a, file_name, one, two, three, file_path), "dbghelp.dll"
     {% end %}
   end
 
   def symEnumSym(hProcess : Win32cr::Foundation::HANDLE, base_of_dll : UInt64, enum_symbols_callback : Win32cr::System::Diagnostics::Debug::PSYM_ENUMERATESYMBOLS_CALLBACK, user_context : Void*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SymEnumSym(hProcess, base_of_dll, enum_symbols_callback, user_context)
+    Win32cr::LibCBridge.call C.SymEnumSym(hProcess, base_of_dll, enum_symbols_callback, user_context), "dbghelp.dll"
     {% end %}
   end
 
   def symEnumerateSymbols64(hProcess : Win32cr::Foundation::HANDLE, base_of_dll : UInt64, enum_symbols_callback : Win32cr::System::Diagnostics::Debug::PSYM_ENUMSYMBOLS_CALLBACK64, user_context : Void*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SymEnumerateSymbols64(hProcess, base_of_dll, enum_symbols_callback, user_context)
+    Win32cr::LibCBridge.call C.SymEnumerateSymbols64(hProcess, base_of_dll, enum_symbols_callback, user_context), "dbghelp.dll"
     {% end %}
   end
 
   def symEnumerateSymbolsW64(hProcess : Win32cr::Foundation::HANDLE, base_of_dll : UInt64, enum_symbols_callback : Win32cr::System::Diagnostics::Debug::PSYM_ENUMSYMBOLS_CALLBACK64W, user_context : Void*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SymEnumerateSymbolsW64(hProcess, base_of_dll, enum_symbols_callback, user_context)
+    Win32cr::LibCBridge.call C.SymEnumerateSymbolsW64(hProcess, base_of_dll, enum_symbols_callback, user_context), "dbghelp.dll"
     {% end %}
   end
 
 {% if flag?(:i386) %}
   def symEnumerateSymbols(hProcess : Win32cr::Foundation::HANDLE, base_of_dll : UInt32, enum_symbols_callback : Win32cr::System::Diagnostics::Debug::PSYM_ENUMSYMBOLS_CALLBACK, user_context : Void*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SymEnumerateSymbols(hProcess, base_of_dll, enum_symbols_callback, user_context)
+    Win32cr::LibCBridge.call C.SymEnumerateSymbols(hProcess, base_of_dll, enum_symbols_callback, user_context), "dbghelp.dll"
     {% end %}
   end
 {% end %}
@@ -8760,152 +8765,152 @@ module Win32cr::System::Diagnostics::Debug
 {% if flag?(:i386) %}
   def symEnumerateSymbolsW(hProcess : Win32cr::Foundation::HANDLE, base_of_dll : UInt32, enum_symbols_callback : Win32cr::System::Diagnostics::Debug::PSYM_ENUMSYMBOLS_CALLBACKW, user_context : Void*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SymEnumerateSymbolsW(hProcess, base_of_dll, enum_symbols_callback, user_context)
+    Win32cr::LibCBridge.call C.SymEnumerateSymbolsW(hProcess, base_of_dll, enum_symbols_callback, user_context), "dbghelp.dll"
     {% end %}
   end
 {% end %}
 
   def symLoadModule64(hProcess : Win32cr::Foundation::HANDLE, hFile : Win32cr::Foundation::HANDLE, image_name : Win32cr::Foundation::PSTR, module_name : Win32cr::Foundation::PSTR, base_of_dll : UInt64, size_of_dll : UInt32) : UInt64
     {% if !flag?(:docs) %}
-    C.SymLoadModule64(hProcess, hFile, image_name, module_name, base_of_dll, size_of_dll)
+    Win32cr::LibCBridge.call C.SymLoadModule64(hProcess, hFile, image_name, module_name, base_of_dll, size_of_dll), "dbghelp.dll"
     {% end %}
   end
 
 {% if flag?(:i386) %}
   def symLoadModule(hProcess : Win32cr::Foundation::HANDLE, hFile : Win32cr::Foundation::HANDLE, image_name : Win32cr::Foundation::PSTR, module_name : Win32cr::Foundation::PSTR, base_of_dll : UInt32, size_of_dll : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.SymLoadModule(hProcess, hFile, image_name, module_name, base_of_dll, size_of_dll)
+    Win32cr::LibCBridge.call C.SymLoadModule(hProcess, hFile, image_name, module_name, base_of_dll, size_of_dll), "dbghelp.dll"
     {% end %}
   end
 {% end %}
 
   def symGetSymNext64(hProcess : Win32cr::Foundation::HANDLE, symbol : Win32cr::System::Diagnostics::Debug::IMAGEHLP_SYMBOL64*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SymGetSymNext64(hProcess, symbol)
+    Win32cr::LibCBridge.call C.SymGetSymNext64(hProcess, symbol), "dbghelp.dll"
     {% end %}
   end
 
 {% if flag?(:i386) %}
   def symGetSymNext(hProcess : Win32cr::Foundation::HANDLE, symbol : Win32cr::System::Diagnostics::Debug::IMAGEHLP_SYMBOL*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SymGetSymNext(hProcess, symbol)
+    Win32cr::LibCBridge.call C.SymGetSymNext(hProcess, symbol), "dbghelp.dll"
     {% end %}
   end
 {% end %}
 
   def symGetSymPrev64(hProcess : Win32cr::Foundation::HANDLE, symbol : Win32cr::System::Diagnostics::Debug::IMAGEHLP_SYMBOL64*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SymGetSymPrev64(hProcess, symbol)
+    Win32cr::LibCBridge.call C.SymGetSymPrev64(hProcess, symbol), "dbghelp.dll"
     {% end %}
   end
 
 {% if flag?(:i386) %}
   def symGetSymPrev(hProcess : Win32cr::Foundation::HANDLE, symbol : Win32cr::System::Diagnostics::Debug::IMAGEHLP_SYMBOL*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SymGetSymPrev(hProcess, symbol)
+    Win32cr::LibCBridge.call C.SymGetSymPrev(hProcess, symbol), "dbghelp.dll"
     {% end %}
   end
 {% end %}
 
   def setCheckUserInterruptShared(lpStartAddress : Win32cr::System::Diagnostics::Debug::LPCALL_BACK_USER_INTERRUPT_ROUTINE) : Void
     {% if !flag?(:docs) %}
-    C.SetCheckUserInterruptShared(lpStartAddress)
+    Win32cr::LibCBridge.call C.SetCheckUserInterruptShared(lpStartAddress), "dbghelp.dll"
     {% end %}
   end
 
   def getSymLoadError : UInt32
     {% if !flag?(:docs) %}
-    C.GetSymLoadError
+    Win32cr::LibCBridge.call C.GetSymLoadError, "dbghelp.dll"
     {% end %}
   end
 
   def setSymLoadError(error : UInt32) : Void
     {% if !flag?(:docs) %}
-    C.SetSymLoadError(error)
+    Win32cr::LibCBridge.call C.SetSymLoadError(error), "dbghelp.dll"
     {% end %}
   end
 
   def reportSymbolLoadSummary(hProcess : Win32cr::Foundation::HANDLE, pLoadModule : Win32cr::Foundation::PWSTR, pSymbolData : Win32cr::System::Diagnostics::Debug::DBGHELP_DATA_REPORT_STRUCT*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.ReportSymbolLoadSummary(hProcess, pLoadModule, pSymbolData)
+    Win32cr::LibCBridge.call C.ReportSymbolLoadSummary(hProcess, pLoadModule, pSymbolData), "dbghelp.dll"
     {% end %}
   end
 
   def removeInvalidModuleList(hProcess : Win32cr::Foundation::HANDLE) : Void
     {% if !flag?(:docs) %}
-    C.RemoveInvalidModuleList(hProcess)
+    Win32cr::LibCBridge.call C.RemoveInvalidModuleList(hProcess), "dbghelp.dll"
     {% end %}
   end
 
   def rangeMapCreate : Void*
     {% if !flag?(:docs) %}
-    C.RangeMapCreate
+    Win32cr::LibCBridge.call C.RangeMapCreate, "dbghelp.dll"
     {% end %}
   end
 
   def rangeMapFree(rmap_handle : Void*) : Void
     {% if !flag?(:docs) %}
-    C.RangeMapFree(rmap_handle)
+    Win32cr::LibCBridge.call C.RangeMapFree(rmap_handle), "dbghelp.dll"
     {% end %}
   end
 
   def rangeMapAddPeImageSections(rmap_handle : Void*, image_name : Win32cr::Foundation::PWSTR, mapped_image : Void*, mapping_bytes : UInt32, image_base : UInt64, user_tag : UInt64, mapping_flags : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.RangeMapAddPeImageSections(rmap_handle, image_name, mapped_image, mapping_bytes, image_base, user_tag, mapping_flags)
+    Win32cr::LibCBridge.call C.RangeMapAddPeImageSections(rmap_handle, image_name, mapped_image, mapping_bytes, image_base, user_tag, mapping_flags), "dbghelp.dll"
     {% end %}
   end
 
   def rangeMapRemove(rmap_handle : Void*, user_tag : UInt64) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.RangeMapRemove(rmap_handle, user_tag)
+    Win32cr::LibCBridge.call C.RangeMapRemove(rmap_handle, user_tag), "dbghelp.dll"
     {% end %}
   end
 
   def rangeMapRead(rmap_handle : Void*, offset : UInt64, buffer : Void*, request_bytes : UInt32, flags : UInt32, done_bytes : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.RangeMapRead(rmap_handle, offset, buffer, request_bytes, flags, done_bytes)
+    Win32cr::LibCBridge.call C.RangeMapRead(rmap_handle, offset, buffer, request_bytes, flags, done_bytes), "dbghelp.dll"
     {% end %}
   end
 
   def rangeMapWrite(rmap_handle : Void*, offset : UInt64, buffer : Void*, request_bytes : UInt32, flags : UInt32, done_bytes : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.RangeMapWrite(rmap_handle, offset, buffer, request_bytes, flags, done_bytes)
+    Win32cr::LibCBridge.call C.RangeMapWrite(rmap_handle, offset, buffer, request_bytes, flags, done_bytes), "dbghelp.dll"
     {% end %}
   end
 
   def messageBeep(uType : Win32cr::UI::WindowsAndMessaging::MESSAGEBOX_STYLE) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.MessageBeep(uType)
+    Win32cr::LibCBridge.call C.MessageBeep(uType), "user32.dll"
     {% end %}
   end
 
   def fatalExit(exit_code : Int32) : Void
     {% if !flag?(:docs) %}
-    C.FatalExit(exit_code)
+    Win32cr::LibCBridge.call C.FatalExit(exit_code), "kernel32.dll"
     {% end %}
   end
 
   def getThreadSelectorEntry(hThread : Win32cr::Foundation::HANDLE, dwSelector : UInt32, lpSelectorEntry : Win32cr::System::Diagnostics::Debug::LDT_ENTRY*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetThreadSelectorEntry(hThread, dwSelector, lpSelectorEntry)
+    Win32cr::LibCBridge.call C.GetThreadSelectorEntry(hThread, dwSelector, lpSelectorEntry), "kernel32.dll"
     {% end %}
   end
 
   def wow64GetThreadSelectorEntry(hThread : Win32cr::Foundation::HANDLE, dwSelector : UInt32, lpSelectorEntry : Win32cr::System::Diagnostics::Debug::WOW64_LDT_ENTRY*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.Wow64GetThreadSelectorEntry(hThread, dwSelector, lpSelectorEntry)
+    Win32cr::LibCBridge.call C.Wow64GetThreadSelectorEntry(hThread, dwSelector, lpSelectorEntry), "kernel32.dll"
     {% end %}
   end
 
   def debugSetProcessKillOnExit(kill_on_exit : Win32cr::Foundation::BOOL) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.DebugSetProcessKillOnExit(kill_on_exit)
+    Win32cr::LibCBridge.call C.DebugSetProcessKillOnExit(kill_on_exit), "kernel32.dll"
     {% end %}
   end
 
   def debugBreakProcess(process : Win32cr::Foundation::HANDLE) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.DebugBreakProcess(process)
+    Win32cr::LibCBridge.call C.DebugBreakProcess(process), "kernel32.dll"
     {% end %}
   end
 
@@ -8925,43 +8930,43 @@ module Win32cr::System::Diagnostics::Debug
 
   def copyContext(destination : Win32cr::System::Diagnostics::Debug::CONTEXT*, context_flags : Win32cr::System::Diagnostics::Debug::CONTEXT_FLAGS, source : Win32cr::System::Diagnostics::Debug::CONTEXT*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.CopyContext(destination, context_flags, source)
+    Win32cr::LibCBridge.call C.CopyContext(destination, context_flags, source), "kernel32.dll"
     {% end %}
   end
 
   def initializeContext(buffer : Void*, context_flags : Win32cr::System::Diagnostics::Debug::CONTEXT_FLAGS, context : Win32cr::System::Diagnostics::Debug::CONTEXT**, context_length : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.InitializeContext(buffer, context_flags, context, context_length)
+    Win32cr::LibCBridge.call C.InitializeContext(buffer, context_flags, context, context_length), "kernel32.dll"
     {% end %}
   end
 
   def initializeContext2(buffer : Void*, context_flags : Win32cr::System::Diagnostics::Debug::CONTEXT_FLAGS, context : Win32cr::System::Diagnostics::Debug::CONTEXT**, context_length : UInt32*, x_state_compaction_mask : UInt64) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.InitializeContext2(buffer, context_flags, context, context_length, x_state_compaction_mask)
+    Win32cr::LibCBridge.call C.InitializeContext2(buffer, context_flags, context, context_length, x_state_compaction_mask), "kernel32.dll"
     {% end %}
   end
 
   def getEnabledXStateFeatures : UInt64
     {% if !flag?(:docs) %}
-    C.GetEnabledXStateFeatures
+    Win32cr::LibCBridge.call C.GetEnabledXStateFeatures, "kernel32.dll"
     {% end %}
   end
 
   def getXStateFeaturesMask(context : Win32cr::System::Diagnostics::Debug::CONTEXT*, feature_mask : UInt64*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetXStateFeaturesMask(context, feature_mask)
+    Win32cr::LibCBridge.call C.GetXStateFeaturesMask(context, feature_mask), "kernel32.dll"
     {% end %}
   end
 
   def locateXStateFeature(context : Win32cr::System::Diagnostics::Debug::CONTEXT*, feature_id : UInt32, length : UInt32*) : Void*
     {% if !flag?(:docs) %}
-    C.LocateXStateFeature(context, feature_id, length)
+    Win32cr::LibCBridge.call C.LocateXStateFeature(context, feature_id, length), "kernel32.dll"
     {% end %}
   end
 
   def setXStateFeaturesMask(context : Win32cr::System::Diagnostics::Debug::CONTEXT*, feature_mask : UInt64) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SetXStateFeaturesMask(context, feature_mask)
+    Win32cr::LibCBridge.call C.SetXStateFeaturesMask(context, feature_mask), "kernel32.dll"
     {% end %}
   end
 
@@ -9117,8 +9122,10 @@ module Win32cr::System::Diagnostics::Debug
     # :nodoc:
     #fun RtlCaptureContext(context_record : Win32cr::System::Diagnostics::Debug::CONTEXT*) : Void
 
+    {% if flag?(:x86_64) %}
     # :nodoc:
     fun RtlCaptureContext2(context_record : Win32cr::System::Diagnostics::Debug::CONTEXT*) : Void
+    {% end %}
 
     # :nodoc:
     fun RtlUnwind(target_frame : Void*, target_ip : Void*, exception_record : Win32cr::System::Diagnostics::Debug::EXCEPTION_RECORD*, return_value : Void*) : Void
@@ -9175,11 +9182,9 @@ module Win32cr::System::Diagnostics::Debug
     # :nodoc:
     fun DecodeSystemPointer(ptr : Void*) : Void*
 
-    # :nodoc:
-    fun EncodeRemotePointer(process_handle : Win32cr::Foundation::HANDLE, ptr : Void*, encoded_ptr : Void**) : Win32cr::Foundation::HRESULT
+    # EncodeRemotePointer is loaded from kernelbase.dll at runtime; there is no import library for it.
 
-    # :nodoc:
-    fun DecodeRemotePointer(process_handle : Win32cr::Foundation::HANDLE, ptr : Void*, decoded_ptr : Void**) : Win32cr::Foundation::HRESULT
+    # DecodeRemotePointer is loaded from kernelbase.dll at runtime; there is no import library for it.
 
     # :nodoc:
     fun Beep(dwFreq : UInt32, dwDuration : UInt32) : Win32cr::Foundation::BOOL
@@ -9227,8 +9232,7 @@ module Win32cr::System::Diagnostics::Debug
     # :nodoc:
     fun SetThreadErrorMode(dwNewMode : Win32cr::System::Diagnostics::Debug::THREAD_ERROR_MODE, lpOldMode : Win32cr::System::Diagnostics::Debug::THREAD_ERROR_MODE*) : Win32cr::Foundation::BOOL
 
-    # :nodoc:
-    fun TerminateProcessOnMemoryExhaustion(failed_allocation_size : LibC::UIntPtrT) : Void
+    # TerminateProcessOnMemoryExhaustion is loaded from api-ms-win-core-errorhandling-l1-1-3.dll at runtime; there is no import library for it.
 
     # :nodoc:
     fun OpenThreadWaitChainSession(flags : Win32cr::System::Diagnostics::Debug::OPEN_THREAD_WAIT_CHAIN_SESSION_FLAGS, callback : Win32cr::System::Diagnostics::Debug::PWAITCHAINCALLBACK) : Void*

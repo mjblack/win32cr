@@ -1,6 +1,7 @@
 require "./system/com.cr"
 require "./foundation.cr"
 require "./system/win_rt.cr"
+require "./libc_bridge.cr"
 
 module Win32cr::Gaming
   extend self
@@ -513,331 +514,331 @@ module Win32cr::Gaming
 
   end
 
+  # Loaded from `api-ms-win-gaming-expandedresources-l1-1-0.dll` at runtime: there is no import library for it.
   def hasExpandedResources(hasExpandedResources : Win32cr::Foundation::BOOL*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.HasExpandedResources(hasExpandedResources)
+    Win32cr::LibCBridge.call C.HasExpandedResources(hasExpandedResources), "api-ms-win-gaming-expandedresources-l1-1-0.dll", link: false
     {% end %}
   end
 
+  # Loaded from `api-ms-win-gaming-expandedresources-l1-1-0.dll` at runtime: there is no import library for it.
   def getExpandedResourceExclusiveCpuCount(exclusiveCpuCount : UInt32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.GetExpandedResourceExclusiveCpuCount(exclusiveCpuCount)
+    Win32cr::LibCBridge.call C.GetExpandedResourceExclusiveCpuCount(exclusiveCpuCount), "api-ms-win-gaming-expandedresources-l1-1-0.dll", link: false
     {% end %}
   end
 
+  # Loaded from `api-ms-win-gaming-expandedresources-l1-1-0.dll` at runtime: there is no import library for it.
   def releaseExclusiveCpuSets : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.ReleaseExclusiveCpuSets
+    Win32cr::LibCBridge.call C.ReleaseExclusiveCpuSets, "api-ms-win-gaming-expandedresources-l1-1-0.dll", link: false
     {% end %}
   end
 
+  # Loaded from `api-ms-win-gaming-experience-l1-1-0.dll` at runtime: there is no import library for it.
   def isGamingFullScreenExperienceSupported : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.IsGamingFullScreenExperienceSupported
+    Win32cr::LibCBridge.call C.IsGamingFullScreenExperienceSupported, "api-ms-win-gaming-experience-l1-1-0.dll", link: false
     {% end %}
   end
 
+  # Loaded from `api-ms-win-gaming-experience-l1-1-0.dll` at runtime: there is no import library for it.
   def isGamingFullScreenExperienceActive : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.IsGamingFullScreenExperienceActive
+    Win32cr::LibCBridge.call C.IsGamingFullScreenExperienceActive, "api-ms-win-gaming-experience-l1-1-0.dll", link: false
     {% end %}
   end
 
+  # Loaded from `api-ms-win-gaming-experience-l1-1-0.dll` at runtime: there is no import library for it.
   def canSetGamingFullScreenExperience : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.CanSetGamingFullScreenExperience
+    Win32cr::LibCBridge.call C.CanSetGamingFullScreenExperience, "api-ms-win-gaming-experience-l1-1-0.dll", link: false
     {% end %}
   end
 
+  # Loaded from `api-ms-win-gaming-experience-l1-1-0.dll` at runtime: there is no import library for it.
   def setGamingFullScreenExperience(active : Win32cr::Foundation::BOOL) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.SetGamingFullScreenExperience(active)
+    Win32cr::LibCBridge.call C.SetGamingFullScreenExperience(active), "api-ms-win-gaming-experience-l1-1-0.dll", link: false
     {% end %}
   end
 
+  # Loaded from `api-ms-win-gaming-experience-l1-1-0.dll` at runtime: there is no import library for it.
   def registerGamingFullScreenExperienceChangeNotification(routine : Win32cr::Gaming::PGAMING_FULL_SCREEN_EXPERIENCE_CHANGE_ROUTINE, context : Void*, registration : Win32cr::Gaming::GAMING_FULL_SCREEN_EXPERIENCE_REGISTRATION*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.RegisterGamingFullScreenExperienceChangeNotification(routine, context, registration)
+    Win32cr::LibCBridge.call C.RegisterGamingFullScreenExperienceChangeNotification(routine, context, registration), "api-ms-win-gaming-experience-l1-1-0.dll", link: false
     {% end %}
   end
 
+  # Loaded from `api-ms-win-gaming-experience-l1-1-0.dll` at runtime: there is no import library for it.
   def unregisterGamingFullScreenExperienceChangeNotification(registration : Win32cr::Gaming::GAMING_FULL_SCREEN_EXPERIENCE_REGISTRATION) : Void
     {% if !flag?(:docs) %}
-    C.UnregisterGamingFullScreenExperienceChangeNotification(registration)
+    Win32cr::LibCBridge.call C.UnregisterGamingFullScreenExperienceChangeNotification(registration), "api-ms-win-gaming-experience-l1-1-0.dll", link: false
     {% end %}
   end
 
+  # Loaded from `api-ms-win-gaming-deviceinformation-l1-1-0.dll` at runtime: there is no import library for it.
   def getGamingDeviceModelInformation(information : Win32cr::Gaming::GAMING_DEVICE_MODEL_INFORMATION*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.GetGamingDeviceModelInformation(information)
+    Win32cr::LibCBridge.call C.GetGamingDeviceModelInformation(information), "api-ms-win-gaming-deviceinformation-l1-1-0.dll", link: false
     {% end %}
   end
 
+  # Loaded from `api-ms-win-gaming-tcui-l1-1-0.dll` at runtime: there is no import library for it.
   def showGameInviteUI(serviceConfigurationId : Win32cr::System::WinRT::HSTRING, sessionTemplateName : Win32cr::System::WinRT::HSTRING, sessionId : Win32cr::System::WinRT::HSTRING, invitationDisplayText : Win32cr::System::WinRT::HSTRING, completionRoutine : Win32cr::Gaming::GameUICompletionRoutine, context : Void*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.ShowGameInviteUI(serviceConfigurationId, sessionTemplateName, sessionId, invitationDisplayText, completionRoutine, context)
+    Win32cr::LibCBridge.call C.ShowGameInviteUI(serviceConfigurationId, sessionTemplateName, sessionId, invitationDisplayText, completionRoutine, context), "api-ms-win-gaming-tcui-l1-1-0.dll", link: false
     {% end %}
   end
 
+  # Loaded from `api-ms-win-gaming-tcui-l1-1-0.dll` at runtime: there is no import library for it.
   def showPlayerPickerUI(promptDisplayText : Win32cr::System::WinRT::HSTRING, xuids : Win32cr::System::WinRT::HSTRING*, xuidsCount : LibC::UIntPtrT, preSelectedXuids : Win32cr::System::WinRT::HSTRING*, preSelectedXuidsCount : LibC::UIntPtrT, minSelectionCount : LibC::UIntPtrT, maxSelectionCount : LibC::UIntPtrT, completionRoutine : Win32cr::Gaming::PlayerPickerUICompletionRoutine, context : Void*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.ShowPlayerPickerUI(promptDisplayText, xuids, xuidsCount, preSelectedXuids, preSelectedXuidsCount, minSelectionCount, maxSelectionCount, completionRoutine, context)
+    Win32cr::LibCBridge.call C.ShowPlayerPickerUI(promptDisplayText, xuids, xuidsCount, preSelectedXuids, preSelectedXuidsCount, minSelectionCount, maxSelectionCount, completionRoutine, context), "api-ms-win-gaming-tcui-l1-1-0.dll", link: false
     {% end %}
   end
 
+  # Loaded from `api-ms-win-gaming-tcui-l1-1-0.dll` at runtime: there is no import library for it.
   def showProfileCardUI(targetUserXuid : Win32cr::System::WinRT::HSTRING, completionRoutine : Win32cr::Gaming::GameUICompletionRoutine, context : Void*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.ShowProfileCardUI(targetUserXuid, completionRoutine, context)
+    Win32cr::LibCBridge.call C.ShowProfileCardUI(targetUserXuid, completionRoutine, context), "api-ms-win-gaming-tcui-l1-1-0.dll", link: false
     {% end %}
   end
 
+  # Loaded from `api-ms-win-gaming-tcui-l1-1-0.dll` at runtime: there is no import library for it.
   def showChangeFriendRelationshipUI(targetUserXuid : Win32cr::System::WinRT::HSTRING, completionRoutine : Win32cr::Gaming::GameUICompletionRoutine, context : Void*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.ShowChangeFriendRelationshipUI(targetUserXuid, completionRoutine, context)
+    Win32cr::LibCBridge.call C.ShowChangeFriendRelationshipUI(targetUserXuid, completionRoutine, context), "api-ms-win-gaming-tcui-l1-1-0.dll", link: false
     {% end %}
   end
 
+  # Loaded from `api-ms-win-gaming-tcui-l1-1-0.dll` at runtime: there is no import library for it.
   def showTitleAchievementsUI(titleId : UInt32, completionRoutine : Win32cr::Gaming::GameUICompletionRoutine, context : Void*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.ShowTitleAchievementsUI(titleId, completionRoutine, context)
+    Win32cr::LibCBridge.call C.ShowTitleAchievementsUI(titleId, completionRoutine, context), "api-ms-win-gaming-tcui-l1-1-0.dll", link: false
     {% end %}
   end
 
+  # Loaded from `api-ms-win-gaming-tcui-l1-1-0.dll` at runtime: there is no import library for it.
   def processPendingGameUI(waitForCompletion : Win32cr::Foundation::BOOL) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.ProcessPendingGameUI(waitForCompletion)
+    Win32cr::LibCBridge.call C.ProcessPendingGameUI(waitForCompletion), "api-ms-win-gaming-tcui-l1-1-0.dll", link: false
     {% end %}
   end
 
+  # Loaded from `api-ms-win-gaming-tcui-l1-1-0.dll` at runtime: there is no import library for it.
   def tryCancelPendingGameUI : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.TryCancelPendingGameUI
+    Win32cr::LibCBridge.call C.TryCancelPendingGameUI, "api-ms-win-gaming-tcui-l1-1-0.dll", link: false
     {% end %}
   end
 
+  # Loaded from `api-ms-win-gaming-tcui-l1-1-1.dll` at runtime: there is no import library for it.
   def checkGamingPrivilegeWithUI(privilegeId : UInt32, scope : Win32cr::System::WinRT::HSTRING, policy : Win32cr::System::WinRT::HSTRING, friendlyMessage : Win32cr::System::WinRT::HSTRING, completionRoutine : Win32cr::Gaming::GameUICompletionRoutine, context : Void*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.CheckGamingPrivilegeWithUI(privilegeId, scope, policy, friendlyMessage, completionRoutine, context)
+    Win32cr::LibCBridge.call C.CheckGamingPrivilegeWithUI(privilegeId, scope, policy, friendlyMessage, completionRoutine, context), "api-ms-win-gaming-tcui-l1-1-1.dll", link: false
     {% end %}
   end
 
+  # Loaded from `api-ms-win-gaming-tcui-l1-1-1.dll` at runtime: there is no import library for it.
   def checkGamingPrivilegeSilently(privilegeId : UInt32, scope : Win32cr::System::WinRT::HSTRING, policy : Win32cr::System::WinRT::HSTRING, hasPrivilege : Win32cr::Foundation::BOOL*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.CheckGamingPrivilegeSilently(privilegeId, scope, policy, hasPrivilege)
+    Win32cr::LibCBridge.call C.CheckGamingPrivilegeSilently(privilegeId, scope, policy, hasPrivilege), "api-ms-win-gaming-tcui-l1-1-1.dll", link: false
     {% end %}
   end
 
+  # Loaded from `api-ms-win-gaming-tcui-l1-1-2.dll` at runtime: there is no import library for it.
   def showGameInviteUIForUser(user : Void*, serviceConfigurationId : Win32cr::System::WinRT::HSTRING, sessionTemplateName : Win32cr::System::WinRT::HSTRING, sessionId : Win32cr::System::WinRT::HSTRING, invitationDisplayText : Win32cr::System::WinRT::HSTRING, completionRoutine : Win32cr::Gaming::GameUICompletionRoutine, context : Void*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.ShowGameInviteUIForUser(user, serviceConfigurationId, sessionTemplateName, sessionId, invitationDisplayText, completionRoutine, context)
+    Win32cr::LibCBridge.call C.ShowGameInviteUIForUser(user, serviceConfigurationId, sessionTemplateName, sessionId, invitationDisplayText, completionRoutine, context), "api-ms-win-gaming-tcui-l1-1-2.dll", link: false
     {% end %}
   end
 
+  # Loaded from `api-ms-win-gaming-tcui-l1-1-2.dll` at runtime: there is no import library for it.
   def showPlayerPickerUIForUser(user : Void*, promptDisplayText : Win32cr::System::WinRT::HSTRING, xuids : Win32cr::System::WinRT::HSTRING*, xuidsCount : LibC::UIntPtrT, preSelectedXuids : Win32cr::System::WinRT::HSTRING*, preSelectedXuidsCount : LibC::UIntPtrT, minSelectionCount : LibC::UIntPtrT, maxSelectionCount : LibC::UIntPtrT, completionRoutine : Win32cr::Gaming::PlayerPickerUICompletionRoutine, context : Void*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.ShowPlayerPickerUIForUser(user, promptDisplayText, xuids, xuidsCount, preSelectedXuids, preSelectedXuidsCount, minSelectionCount, maxSelectionCount, completionRoutine, context)
+    Win32cr::LibCBridge.call C.ShowPlayerPickerUIForUser(user, promptDisplayText, xuids, xuidsCount, preSelectedXuids, preSelectedXuidsCount, minSelectionCount, maxSelectionCount, completionRoutine, context), "api-ms-win-gaming-tcui-l1-1-2.dll", link: false
     {% end %}
   end
 
+  # Loaded from `api-ms-win-gaming-tcui-l1-1-2.dll` at runtime: there is no import library for it.
   def showProfileCardUIForUser(user : Void*, targetUserXuid : Win32cr::System::WinRT::HSTRING, completionRoutine : Win32cr::Gaming::GameUICompletionRoutine, context : Void*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.ShowProfileCardUIForUser(user, targetUserXuid, completionRoutine, context)
+    Win32cr::LibCBridge.call C.ShowProfileCardUIForUser(user, targetUserXuid, completionRoutine, context), "api-ms-win-gaming-tcui-l1-1-2.dll", link: false
     {% end %}
   end
 
+  # Loaded from `api-ms-win-gaming-tcui-l1-1-2.dll` at runtime: there is no import library for it.
   def showChangeFriendRelationshipUIForUser(user : Void*, targetUserXuid : Win32cr::System::WinRT::HSTRING, completionRoutine : Win32cr::Gaming::GameUICompletionRoutine, context : Void*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.ShowChangeFriendRelationshipUIForUser(user, targetUserXuid, completionRoutine, context)
+    Win32cr::LibCBridge.call C.ShowChangeFriendRelationshipUIForUser(user, targetUserXuid, completionRoutine, context), "api-ms-win-gaming-tcui-l1-1-2.dll", link: false
     {% end %}
   end
 
+  # Loaded from `api-ms-win-gaming-tcui-l1-1-2.dll` at runtime: there is no import library for it.
   def showTitleAchievementsUIForUser(user : Void*, titleId : UInt32, completionRoutine : Win32cr::Gaming::GameUICompletionRoutine, context : Void*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.ShowTitleAchievementsUIForUser(user, titleId, completionRoutine, context)
+    Win32cr::LibCBridge.call C.ShowTitleAchievementsUIForUser(user, titleId, completionRoutine, context), "api-ms-win-gaming-tcui-l1-1-2.dll", link: false
     {% end %}
   end
 
+  # Loaded from `api-ms-win-gaming-tcui-l1-1-2.dll` at runtime: there is no import library for it.
   def checkGamingPrivilegeWithUIForUser(user : Void*, privilegeId : UInt32, scope : Win32cr::System::WinRT::HSTRING, policy : Win32cr::System::WinRT::HSTRING, friendlyMessage : Win32cr::System::WinRT::HSTRING, completionRoutine : Win32cr::Gaming::GameUICompletionRoutine, context : Void*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.CheckGamingPrivilegeWithUIForUser(user, privilegeId, scope, policy, friendlyMessage, completionRoutine, context)
+    Win32cr::LibCBridge.call C.CheckGamingPrivilegeWithUIForUser(user, privilegeId, scope, policy, friendlyMessage, completionRoutine, context), "api-ms-win-gaming-tcui-l1-1-2.dll", link: false
     {% end %}
   end
 
+  # Loaded from `api-ms-win-gaming-tcui-l1-1-2.dll` at runtime: there is no import library for it.
   def checkGamingPrivilegeSilentlyForUser(user : Void*, privilegeId : UInt32, scope : Win32cr::System::WinRT::HSTRING, policy : Win32cr::System::WinRT::HSTRING, hasPrivilege : Win32cr::Foundation::BOOL*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.CheckGamingPrivilegeSilentlyForUser(user, privilegeId, scope, policy, hasPrivilege)
+    Win32cr::LibCBridge.call C.CheckGamingPrivilegeSilentlyForUser(user, privilegeId, scope, policy, hasPrivilege), "api-ms-win-gaming-tcui-l1-1-2.dll", link: false
     {% end %}
   end
 
+  # Loaded from `api-ms-win-gaming-tcui-l1-1-3.dll` at runtime: there is no import library for it.
   def showGameInviteUIWithContext(serviceConfigurationId : Win32cr::System::WinRT::HSTRING, sessionTemplateName : Win32cr::System::WinRT::HSTRING, sessionId : Win32cr::System::WinRT::HSTRING, invitationDisplayText : Win32cr::System::WinRT::HSTRING, customActivationContext : Win32cr::System::WinRT::HSTRING, completionRoutine : Win32cr::Gaming::GameUICompletionRoutine, context : Void*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.ShowGameInviteUIWithContext(serviceConfigurationId, sessionTemplateName, sessionId, invitationDisplayText, customActivationContext, completionRoutine, context)
+    Win32cr::LibCBridge.call C.ShowGameInviteUIWithContext(serviceConfigurationId, sessionTemplateName, sessionId, invitationDisplayText, customActivationContext, completionRoutine, context), "api-ms-win-gaming-tcui-l1-1-3.dll", link: false
     {% end %}
   end
 
+  # Loaded from `api-ms-win-gaming-tcui-l1-1-3.dll` at runtime: there is no import library for it.
   def showGameInviteUIWithContextForUser(user : Void*, serviceConfigurationId : Win32cr::System::WinRT::HSTRING, sessionTemplateName : Win32cr::System::WinRT::HSTRING, sessionId : Win32cr::System::WinRT::HSTRING, invitationDisplayText : Win32cr::System::WinRT::HSTRING, customActivationContext : Win32cr::System::WinRT::HSTRING, completionRoutine : Win32cr::Gaming::GameUICompletionRoutine, context : Void*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.ShowGameInviteUIWithContextForUser(user, serviceConfigurationId, sessionTemplateName, sessionId, invitationDisplayText, customActivationContext, completionRoutine, context)
+    Win32cr::LibCBridge.call C.ShowGameInviteUIWithContextForUser(user, serviceConfigurationId, sessionTemplateName, sessionId, invitationDisplayText, customActivationContext, completionRoutine, context), "api-ms-win-gaming-tcui-l1-1-3.dll", link: false
     {% end %}
   end
 
+  # Loaded from `api-ms-win-gaming-tcui-l1-1-4.dll` at runtime: there is no import library for it.
   def showGameInfoUI(titleId : UInt32, completionRoutine : Win32cr::Gaming::GameUICompletionRoutine, context : Void*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.ShowGameInfoUI(titleId, completionRoutine, context)
+    Win32cr::LibCBridge.call C.ShowGameInfoUI(titleId, completionRoutine, context), "api-ms-win-gaming-tcui-l1-1-4.dll", link: false
     {% end %}
   end
 
+  # Loaded from `api-ms-win-gaming-tcui-l1-1-4.dll` at runtime: there is no import library for it.
   def showGameInfoUIForUser(user : Void*, titleId : UInt32, completionRoutine : Win32cr::Gaming::GameUICompletionRoutine, context : Void*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.ShowGameInfoUIForUser(user, titleId, completionRoutine, context)
+    Win32cr::LibCBridge.call C.ShowGameInfoUIForUser(user, titleId, completionRoutine, context), "api-ms-win-gaming-tcui-l1-1-4.dll", link: false
     {% end %}
   end
 
+  # Loaded from `api-ms-win-gaming-tcui-l1-1-4.dll` at runtime: there is no import library for it.
   def showFindFriendsUI(completionRoutine : Win32cr::Gaming::GameUICompletionRoutine, context : Void*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.ShowFindFriendsUI(completionRoutine, context)
+    Win32cr::LibCBridge.call C.ShowFindFriendsUI(completionRoutine, context), "api-ms-win-gaming-tcui-l1-1-4.dll", link: false
     {% end %}
   end
 
+  # Loaded from `api-ms-win-gaming-tcui-l1-1-4.dll` at runtime: there is no import library for it.
   def showFindFriendsUIForUser(user : Void*, completionRoutine : Win32cr::Gaming::GameUICompletionRoutine, context : Void*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.ShowFindFriendsUIForUser(user, completionRoutine, context)
+    Win32cr::LibCBridge.call C.ShowFindFriendsUIForUser(user, completionRoutine, context), "api-ms-win-gaming-tcui-l1-1-4.dll", link: false
     {% end %}
   end
 
+  # Loaded from `api-ms-win-gaming-tcui-l1-1-4.dll` at runtime: there is no import library for it.
   def showCustomizeUserProfileUI(completionRoutine : Win32cr::Gaming::GameUICompletionRoutine, context : Void*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.ShowCustomizeUserProfileUI(completionRoutine, context)
+    Win32cr::LibCBridge.call C.ShowCustomizeUserProfileUI(completionRoutine, context), "api-ms-win-gaming-tcui-l1-1-4.dll", link: false
     {% end %}
   end
 
+  # Loaded from `api-ms-win-gaming-tcui-l1-1-4.dll` at runtime: there is no import library for it.
   def showCustomizeUserProfileUIForUser(user : Void*, completionRoutine : Win32cr::Gaming::GameUICompletionRoutine, context : Void*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.ShowCustomizeUserProfileUIForUser(user, completionRoutine, context)
+    Win32cr::LibCBridge.call C.ShowCustomizeUserProfileUIForUser(user, completionRoutine, context), "api-ms-win-gaming-tcui-l1-1-4.dll", link: false
     {% end %}
   end
 
+  # Loaded from `api-ms-win-gaming-tcui-l1-1-4.dll` at runtime: there is no import library for it.
   def showUserSettingsUI(completionRoutine : Win32cr::Gaming::GameUICompletionRoutine, context : Void*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.ShowUserSettingsUI(completionRoutine, context)
+    Win32cr::LibCBridge.call C.ShowUserSettingsUI(completionRoutine, context), "api-ms-win-gaming-tcui-l1-1-4.dll", link: false
     {% end %}
   end
 
+  # Loaded from `api-ms-win-gaming-tcui-l1-1-4.dll` at runtime: there is no import library for it.
   def showUserSettingsUIForUser(user : Void*, completionRoutine : Win32cr::Gaming::GameUICompletionRoutine, context : Void*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.ShowUserSettingsUIForUser(user, completionRoutine, context)
+    Win32cr::LibCBridge.call C.ShowUserSettingsUIForUser(user, completionRoutine, context), "api-ms-win-gaming-tcui-l1-1-4.dll", link: false
     {% end %}
   end
 
   {% if !flag?(:docs) %}
   lib C
-    # :nodoc:
-    fun HasExpandedResources(hasExpandedResources : Win32cr::Foundation::BOOL*) : Win32cr::Foundation::HRESULT
+    # HasExpandedResources is loaded from api-ms-win-gaming-expandedresources-l1-1-0.dll at runtime; there is no import library for it.
 
-    # :nodoc:
-    fun GetExpandedResourceExclusiveCpuCount(exclusiveCpuCount : UInt32*) : Win32cr::Foundation::HRESULT
+    # GetExpandedResourceExclusiveCpuCount is loaded from api-ms-win-gaming-expandedresources-l1-1-0.dll at runtime; there is no import library for it.
 
-    # :nodoc:
-    fun ReleaseExclusiveCpuSets : Win32cr::Foundation::HRESULT
+    # ReleaseExclusiveCpuSets is loaded from api-ms-win-gaming-expandedresources-l1-1-0.dll at runtime; there is no import library for it.
 
-    # :nodoc:
-    fun IsGamingFullScreenExperienceSupported : Win32cr::Foundation::BOOL
+    # IsGamingFullScreenExperienceSupported is loaded from api-ms-win-gaming-experience-l1-1-0.dll at runtime; there is no import library for it.
 
-    # :nodoc:
-    fun IsGamingFullScreenExperienceActive : Win32cr::Foundation::BOOL
+    # IsGamingFullScreenExperienceActive is loaded from api-ms-win-gaming-experience-l1-1-0.dll at runtime; there is no import library for it.
 
-    # :nodoc:
-    fun CanSetGamingFullScreenExperience : Win32cr::Foundation::BOOL
+    # CanSetGamingFullScreenExperience is loaded from api-ms-win-gaming-experience-l1-1-0.dll at runtime; there is no import library for it.
 
-    # :nodoc:
-    fun SetGamingFullScreenExperience(active : Win32cr::Foundation::BOOL) : Win32cr::Foundation::HRESULT
+    # SetGamingFullScreenExperience is loaded from api-ms-win-gaming-experience-l1-1-0.dll at runtime; there is no import library for it.
 
-    # :nodoc:
-    fun RegisterGamingFullScreenExperienceChangeNotification(routine : Win32cr::Gaming::PGAMING_FULL_SCREEN_EXPERIENCE_CHANGE_ROUTINE, context : Void*, registration : Win32cr::Gaming::GAMING_FULL_SCREEN_EXPERIENCE_REGISTRATION*) : Win32cr::Foundation::HRESULT
+    # RegisterGamingFullScreenExperienceChangeNotification is loaded from api-ms-win-gaming-experience-l1-1-0.dll at runtime; there is no import library for it.
 
-    # :nodoc:
-    fun UnregisterGamingFullScreenExperienceChangeNotification(registration : Win32cr::Gaming::GAMING_FULL_SCREEN_EXPERIENCE_REGISTRATION) : Void
+    # UnregisterGamingFullScreenExperienceChangeNotification is loaded from api-ms-win-gaming-experience-l1-1-0.dll at runtime; there is no import library for it.
 
-    # :nodoc:
-    fun GetGamingDeviceModelInformation(information : Win32cr::Gaming::GAMING_DEVICE_MODEL_INFORMATION*) : Win32cr::Foundation::HRESULT
+    # GetGamingDeviceModelInformation is loaded from api-ms-win-gaming-deviceinformation-l1-1-0.dll at runtime; there is no import library for it.
 
-    # :nodoc:
-    fun ShowGameInviteUI(serviceConfigurationId : Win32cr::System::WinRT::HSTRING, sessionTemplateName : Win32cr::System::WinRT::HSTRING, sessionId : Win32cr::System::WinRT::HSTRING, invitationDisplayText : Win32cr::System::WinRT::HSTRING, completionRoutine : Win32cr::Gaming::GameUICompletionRoutine, context : Void*) : Win32cr::Foundation::HRESULT
+    # ShowGameInviteUI is loaded from api-ms-win-gaming-tcui-l1-1-0.dll at runtime; there is no import library for it.
 
-    # :nodoc:
-    fun ShowPlayerPickerUI(promptDisplayText : Win32cr::System::WinRT::HSTRING, xuids : Win32cr::System::WinRT::HSTRING*, xuidsCount : LibC::UIntPtrT, preSelectedXuids : Win32cr::System::WinRT::HSTRING*, preSelectedXuidsCount : LibC::UIntPtrT, minSelectionCount : LibC::UIntPtrT, maxSelectionCount : LibC::UIntPtrT, completionRoutine : Win32cr::Gaming::PlayerPickerUICompletionRoutine, context : Void*) : Win32cr::Foundation::HRESULT
+    # ShowPlayerPickerUI is loaded from api-ms-win-gaming-tcui-l1-1-0.dll at runtime; there is no import library for it.
 
-    # :nodoc:
-    fun ShowProfileCardUI(targetUserXuid : Win32cr::System::WinRT::HSTRING, completionRoutine : Win32cr::Gaming::GameUICompletionRoutine, context : Void*) : Win32cr::Foundation::HRESULT
+    # ShowProfileCardUI is loaded from api-ms-win-gaming-tcui-l1-1-0.dll at runtime; there is no import library for it.
 
-    # :nodoc:
-    fun ShowChangeFriendRelationshipUI(targetUserXuid : Win32cr::System::WinRT::HSTRING, completionRoutine : Win32cr::Gaming::GameUICompletionRoutine, context : Void*) : Win32cr::Foundation::HRESULT
+    # ShowChangeFriendRelationshipUI is loaded from api-ms-win-gaming-tcui-l1-1-0.dll at runtime; there is no import library for it.
 
-    # :nodoc:
-    fun ShowTitleAchievementsUI(titleId : UInt32, completionRoutine : Win32cr::Gaming::GameUICompletionRoutine, context : Void*) : Win32cr::Foundation::HRESULT
+    # ShowTitleAchievementsUI is loaded from api-ms-win-gaming-tcui-l1-1-0.dll at runtime; there is no import library for it.
 
-    # :nodoc:
-    fun ProcessPendingGameUI(waitForCompletion : Win32cr::Foundation::BOOL) : Win32cr::Foundation::HRESULT
+    # ProcessPendingGameUI is loaded from api-ms-win-gaming-tcui-l1-1-0.dll at runtime; there is no import library for it.
 
-    # :nodoc:
-    fun TryCancelPendingGameUI : Win32cr::Foundation::BOOL
+    # TryCancelPendingGameUI is loaded from api-ms-win-gaming-tcui-l1-1-0.dll at runtime; there is no import library for it.
 
-    # :nodoc:
-    fun CheckGamingPrivilegeWithUI(privilegeId : UInt32, scope : Win32cr::System::WinRT::HSTRING, policy : Win32cr::System::WinRT::HSTRING, friendlyMessage : Win32cr::System::WinRT::HSTRING, completionRoutine : Win32cr::Gaming::GameUICompletionRoutine, context : Void*) : Win32cr::Foundation::HRESULT
+    # CheckGamingPrivilegeWithUI is loaded from api-ms-win-gaming-tcui-l1-1-1.dll at runtime; there is no import library for it.
 
-    # :nodoc:
-    fun CheckGamingPrivilegeSilently(privilegeId : UInt32, scope : Win32cr::System::WinRT::HSTRING, policy : Win32cr::System::WinRT::HSTRING, hasPrivilege : Win32cr::Foundation::BOOL*) : Win32cr::Foundation::HRESULT
+    # CheckGamingPrivilegeSilently is loaded from api-ms-win-gaming-tcui-l1-1-1.dll at runtime; there is no import library for it.
 
-    # :nodoc:
-    fun ShowGameInviteUIForUser(user : Void*, serviceConfigurationId : Win32cr::System::WinRT::HSTRING, sessionTemplateName : Win32cr::System::WinRT::HSTRING, sessionId : Win32cr::System::WinRT::HSTRING, invitationDisplayText : Win32cr::System::WinRT::HSTRING, completionRoutine : Win32cr::Gaming::GameUICompletionRoutine, context : Void*) : Win32cr::Foundation::HRESULT
+    # ShowGameInviteUIForUser is loaded from api-ms-win-gaming-tcui-l1-1-2.dll at runtime; there is no import library for it.
 
-    # :nodoc:
-    fun ShowPlayerPickerUIForUser(user : Void*, promptDisplayText : Win32cr::System::WinRT::HSTRING, xuids : Win32cr::System::WinRT::HSTRING*, xuidsCount : LibC::UIntPtrT, preSelectedXuids : Win32cr::System::WinRT::HSTRING*, preSelectedXuidsCount : LibC::UIntPtrT, minSelectionCount : LibC::UIntPtrT, maxSelectionCount : LibC::UIntPtrT, completionRoutine : Win32cr::Gaming::PlayerPickerUICompletionRoutine, context : Void*) : Win32cr::Foundation::HRESULT
+    # ShowPlayerPickerUIForUser is loaded from api-ms-win-gaming-tcui-l1-1-2.dll at runtime; there is no import library for it.
 
-    # :nodoc:
-    fun ShowProfileCardUIForUser(user : Void*, targetUserXuid : Win32cr::System::WinRT::HSTRING, completionRoutine : Win32cr::Gaming::GameUICompletionRoutine, context : Void*) : Win32cr::Foundation::HRESULT
+    # ShowProfileCardUIForUser is loaded from api-ms-win-gaming-tcui-l1-1-2.dll at runtime; there is no import library for it.
 
-    # :nodoc:
-    fun ShowChangeFriendRelationshipUIForUser(user : Void*, targetUserXuid : Win32cr::System::WinRT::HSTRING, completionRoutine : Win32cr::Gaming::GameUICompletionRoutine, context : Void*) : Win32cr::Foundation::HRESULT
+    # ShowChangeFriendRelationshipUIForUser is loaded from api-ms-win-gaming-tcui-l1-1-2.dll at runtime; there is no import library for it.
 
-    # :nodoc:
-    fun ShowTitleAchievementsUIForUser(user : Void*, titleId : UInt32, completionRoutine : Win32cr::Gaming::GameUICompletionRoutine, context : Void*) : Win32cr::Foundation::HRESULT
+    # ShowTitleAchievementsUIForUser is loaded from api-ms-win-gaming-tcui-l1-1-2.dll at runtime; there is no import library for it.
 
-    # :nodoc:
-    fun CheckGamingPrivilegeWithUIForUser(user : Void*, privilegeId : UInt32, scope : Win32cr::System::WinRT::HSTRING, policy : Win32cr::System::WinRT::HSTRING, friendlyMessage : Win32cr::System::WinRT::HSTRING, completionRoutine : Win32cr::Gaming::GameUICompletionRoutine, context : Void*) : Win32cr::Foundation::HRESULT
+    # CheckGamingPrivilegeWithUIForUser is loaded from api-ms-win-gaming-tcui-l1-1-2.dll at runtime; there is no import library for it.
 
-    # :nodoc:
-    fun CheckGamingPrivilegeSilentlyForUser(user : Void*, privilegeId : UInt32, scope : Win32cr::System::WinRT::HSTRING, policy : Win32cr::System::WinRT::HSTRING, hasPrivilege : Win32cr::Foundation::BOOL*) : Win32cr::Foundation::HRESULT
+    # CheckGamingPrivilegeSilentlyForUser is loaded from api-ms-win-gaming-tcui-l1-1-2.dll at runtime; there is no import library for it.
 
-    # :nodoc:
-    fun ShowGameInviteUIWithContext(serviceConfigurationId : Win32cr::System::WinRT::HSTRING, sessionTemplateName : Win32cr::System::WinRT::HSTRING, sessionId : Win32cr::System::WinRT::HSTRING, invitationDisplayText : Win32cr::System::WinRT::HSTRING, customActivationContext : Win32cr::System::WinRT::HSTRING, completionRoutine : Win32cr::Gaming::GameUICompletionRoutine, context : Void*) : Win32cr::Foundation::HRESULT
+    # ShowGameInviteUIWithContext is loaded from api-ms-win-gaming-tcui-l1-1-3.dll at runtime; there is no import library for it.
 
-    # :nodoc:
-    fun ShowGameInviteUIWithContextForUser(user : Void*, serviceConfigurationId : Win32cr::System::WinRT::HSTRING, sessionTemplateName : Win32cr::System::WinRT::HSTRING, sessionId : Win32cr::System::WinRT::HSTRING, invitationDisplayText : Win32cr::System::WinRT::HSTRING, customActivationContext : Win32cr::System::WinRT::HSTRING, completionRoutine : Win32cr::Gaming::GameUICompletionRoutine, context : Void*) : Win32cr::Foundation::HRESULT
+    # ShowGameInviteUIWithContextForUser is loaded from api-ms-win-gaming-tcui-l1-1-3.dll at runtime; there is no import library for it.
 
-    # :nodoc:
-    fun ShowGameInfoUI(titleId : UInt32, completionRoutine : Win32cr::Gaming::GameUICompletionRoutine, context : Void*) : Win32cr::Foundation::HRESULT
+    # ShowGameInfoUI is loaded from api-ms-win-gaming-tcui-l1-1-4.dll at runtime; there is no import library for it.
 
-    # :nodoc:
-    fun ShowGameInfoUIForUser(user : Void*, titleId : UInt32, completionRoutine : Win32cr::Gaming::GameUICompletionRoutine, context : Void*) : Win32cr::Foundation::HRESULT
+    # ShowGameInfoUIForUser is loaded from api-ms-win-gaming-tcui-l1-1-4.dll at runtime; there is no import library for it.
 
-    # :nodoc:
-    fun ShowFindFriendsUI(completionRoutine : Win32cr::Gaming::GameUICompletionRoutine, context : Void*) : Win32cr::Foundation::HRESULT
+    # ShowFindFriendsUI is loaded from api-ms-win-gaming-tcui-l1-1-4.dll at runtime; there is no import library for it.
 
-    # :nodoc:
-    fun ShowFindFriendsUIForUser(user : Void*, completionRoutine : Win32cr::Gaming::GameUICompletionRoutine, context : Void*) : Win32cr::Foundation::HRESULT
+    # ShowFindFriendsUIForUser is loaded from api-ms-win-gaming-tcui-l1-1-4.dll at runtime; there is no import library for it.
 
-    # :nodoc:
-    fun ShowCustomizeUserProfileUI(completionRoutine : Win32cr::Gaming::GameUICompletionRoutine, context : Void*) : Win32cr::Foundation::HRESULT
+    # ShowCustomizeUserProfileUI is loaded from api-ms-win-gaming-tcui-l1-1-4.dll at runtime; there is no import library for it.
 
-    # :nodoc:
-    fun ShowCustomizeUserProfileUIForUser(user : Void*, completionRoutine : Win32cr::Gaming::GameUICompletionRoutine, context : Void*) : Win32cr::Foundation::HRESULT
+    # ShowCustomizeUserProfileUIForUser is loaded from api-ms-win-gaming-tcui-l1-1-4.dll at runtime; there is no import library for it.
 
-    # :nodoc:
-    fun ShowUserSettingsUI(completionRoutine : Win32cr::Gaming::GameUICompletionRoutine, context : Void*) : Win32cr::Foundation::HRESULT
+    # ShowUserSettingsUI is loaded from api-ms-win-gaming-tcui-l1-1-4.dll at runtime; there is no import library for it.
 
-    # :nodoc:
-    fun ShowUserSettingsUIForUser(user : Void*, completionRoutine : Win32cr::Gaming::GameUICompletionRoutine, context : Void*) : Win32cr::Foundation::HRESULT
+    # ShowUserSettingsUIForUser is loaded from api-ms-win-gaming-tcui-l1-1-4.dll at runtime; there is no import library for it.
 
   end
   {% end %}

@@ -2,6 +2,7 @@ require "./../../foundation.cr"
 require "./../audio.cr"
 require "./../../graphics/direct3_d.cr"
 require "./../../system/com.cr"
+require "./../../libc_bridge.cr"
 
 module Win32cr::Media::Audio::DirectSound
   extend self
@@ -1794,61 +1795,61 @@ module Win32cr::Media::Audio::DirectSound
 
   def directSoundCreate(pcGuidDevice : LibC::GUID*, ppDS : Void**, pUnkOuter : Void*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.DirectSoundCreate(pcGuidDevice, ppDS, pUnkOuter)
+    Win32cr::LibCBridge.call C.DirectSoundCreate(pcGuidDevice, ppDS, pUnkOuter), "dsound.dll"
     {% end %}
   end
 
   def directSoundEnumerateA(pDSEnumCallback : Win32cr::Media::Audio::DirectSound::LPDSENUMCALLBACKA, pContext : Void*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.DirectSoundEnumerateA(pDSEnumCallback, pContext)
+    Win32cr::LibCBridge.call C.DirectSoundEnumerateA(pDSEnumCallback, pContext), "dsound.dll"
     {% end %}
   end
 
   def directSoundEnumerateW(pDSEnumCallback : Win32cr::Media::Audio::DirectSound::LPDSENUMCALLBACKW, pContext : Void*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.DirectSoundEnumerateW(pDSEnumCallback, pContext)
+    Win32cr::LibCBridge.call C.DirectSoundEnumerateW(pDSEnumCallback, pContext), "dsound.dll"
     {% end %}
   end
 
   def directSoundCaptureCreate(pcGuidDevice : LibC::GUID*, ppDSC : Void**, pUnkOuter : Void*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.DirectSoundCaptureCreate(pcGuidDevice, ppDSC, pUnkOuter)
+    Win32cr::LibCBridge.call C.DirectSoundCaptureCreate(pcGuidDevice, ppDSC, pUnkOuter), "dsound.dll"
     {% end %}
   end
 
   def directSoundCaptureEnumerateA(pDSEnumCallback : Win32cr::Media::Audio::DirectSound::LPDSENUMCALLBACKA, pContext : Void*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.DirectSoundCaptureEnumerateA(pDSEnumCallback, pContext)
+    Win32cr::LibCBridge.call C.DirectSoundCaptureEnumerateA(pDSEnumCallback, pContext), "dsound.dll"
     {% end %}
   end
 
   def directSoundCaptureEnumerateW(pDSEnumCallback : Win32cr::Media::Audio::DirectSound::LPDSENUMCALLBACKW, pContext : Void*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.DirectSoundCaptureEnumerateW(pDSEnumCallback, pContext)
+    Win32cr::LibCBridge.call C.DirectSoundCaptureEnumerateW(pDSEnumCallback, pContext), "dsound.dll"
     {% end %}
   end
 
   def directSoundCreate8(pcGuidDevice : LibC::GUID*, ppDS8 : Void**, pUnkOuter : Void*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.DirectSoundCreate8(pcGuidDevice, ppDS8, pUnkOuter)
+    Win32cr::LibCBridge.call C.DirectSoundCreate8(pcGuidDevice, ppDS8, pUnkOuter), "dsound.dll"
     {% end %}
   end
 
   def directSoundCaptureCreate8(pcGuidDevice : LibC::GUID*, ppDSC8 : Void**, pUnkOuter : Void*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.DirectSoundCaptureCreate8(pcGuidDevice, ppDSC8, pUnkOuter)
+    Win32cr::LibCBridge.call C.DirectSoundCaptureCreate8(pcGuidDevice, ppDSC8, pUnkOuter), "dsound.dll"
     {% end %}
   end
 
   def directSoundFullDuplexCreate(pcGuidCaptureDevice : LibC::GUID*, pcGuidRenderDevice : LibC::GUID*, pcDSCBufferDesc : Win32cr::Media::Audio::DirectSound::DSCBUFFERDESC*, pcDSBufferDesc : Win32cr::Media::Audio::DirectSound::DSBUFFERDESC*, hWnd : Win32cr::Foundation::HWND, dwLevel : UInt32, ppDSFD : Void**, ppDSCBuffer8 : Void**, ppDSBuffer8 : Void**, pUnkOuter : Void*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.DirectSoundFullDuplexCreate(pcGuidCaptureDevice, pcGuidRenderDevice, pcDSCBufferDesc, pcDSBufferDesc, hWnd, dwLevel, ppDSFD, ppDSCBuffer8, ppDSBuffer8, pUnkOuter)
+    Win32cr::LibCBridge.call C.DirectSoundFullDuplexCreate(pcGuidCaptureDevice, pcGuidRenderDevice, pcDSCBufferDesc, pcDSBufferDesc, hWnd, dwLevel, ppDSFD, ppDSCBuffer8, ppDSBuffer8, pUnkOuter), "dsound.dll"
     {% end %}
   end
 
   def getDeviceID(pGuidSrc : LibC::GUID*, pGuidDest : LibC::GUID*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.GetDeviceID(pGuidSrc, pGuidDest)
+    Win32cr::LibCBridge.call C.GetDeviceID(pGuidSrc, pGuidDest), "dsound.dll"
     {% end %}
   end
 

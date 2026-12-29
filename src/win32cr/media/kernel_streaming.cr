@@ -3,6 +3,7 @@ require "./../system/com.cr"
 require "./../media.cr"
 require "./direct_show.cr"
 require "./media_foundation.cr"
+require "./../libc_bridge.cr"
 
 module Win32cr::Media::KernelStreaming
   extend self
@@ -8044,85 +8045,85 @@ module Win32cr::Media::KernelStreaming
 
   def ksCreateAllocator(connection_handle : Win32cr::Foundation::HANDLE, allocator_framing : Win32cr::Media::KernelStreaming::KSALLOCATOR_FRAMING*, allocator_handle : Win32cr::Foundation::HANDLE*) : UInt32
     {% if !flag?(:docs) %}
-    C.KsCreateAllocator(connection_handle, allocator_framing, allocator_handle)
+    Win32cr::LibCBridge.call C.KsCreateAllocator(connection_handle, allocator_framing, allocator_handle), "ksuser.dll"
     {% end %}
   end
 
   def ksCreateClock(connection_handle : Win32cr::Foundation::HANDLE, clock_create : Win32cr::Media::KernelStreaming::KSCLOCK_CREATE*, clock_handle : Win32cr::Foundation::HANDLE*) : UInt32
     {% if !flag?(:docs) %}
-    C.KsCreateClock(connection_handle, clock_create, clock_handle)
+    Win32cr::LibCBridge.call C.KsCreateClock(connection_handle, clock_create, clock_handle), "ksuser.dll"
     {% end %}
   end
 
   def ksCreatePin(filter_handle : Win32cr::Foundation::HANDLE, connect : Win32cr::Media::KernelStreaming::KSPIN_CONNECT*, desired_access : UInt32, connection_handle : Win32cr::Foundation::HANDLE*) : UInt32
     {% if !flag?(:docs) %}
-    C.KsCreatePin(filter_handle, connect, desired_access, connection_handle)
+    Win32cr::LibCBridge.call C.KsCreatePin(filter_handle, connect, desired_access, connection_handle), "ksuser.dll"
     {% end %}
   end
 
   def ksCreateTopologyNode(parent_handle : Win32cr::Foundation::HANDLE, node_create : Win32cr::Media::KernelStreaming::KSNODE_CREATE*, desired_access : UInt32, node_handle : Win32cr::Foundation::HANDLE*) : UInt32
     {% if !flag?(:docs) %}
-    C.KsCreateTopologyNode(parent_handle, node_create, desired_access, node_handle)
+    Win32cr::LibCBridge.call C.KsCreateTopologyNode(parent_handle, node_create, desired_access, node_handle), "ksuser.dll"
     {% end %}
   end
 
   def ksCreateAllocator2(connection_handle : Win32cr::Foundation::HANDLE, allocator_framing : Win32cr::Media::KernelStreaming::KSALLOCATOR_FRAMING*, allocator_handle : Win32cr::Foundation::HANDLE*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.KsCreateAllocator2(connection_handle, allocator_framing, allocator_handle)
+    Win32cr::LibCBridge.call C.KsCreateAllocator2(connection_handle, allocator_framing, allocator_handle), "ksuser.dll"
     {% end %}
   end
 
   def ksCreateClock2(connection_handle : Win32cr::Foundation::HANDLE, clock_create : Win32cr::Media::KernelStreaming::KSCLOCK_CREATE*, clock_handle : Win32cr::Foundation::HANDLE*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.KsCreateClock2(connection_handle, clock_create, clock_handle)
+    Win32cr::LibCBridge.call C.KsCreateClock2(connection_handle, clock_create, clock_handle), "ksuser.dll"
     {% end %}
   end
 
   def ksCreatePin2(filter_handle : Win32cr::Foundation::HANDLE, connect : Win32cr::Media::KernelStreaming::KSPIN_CONNECT*, desired_access : UInt32, connection_handle : Win32cr::Foundation::HANDLE*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.KsCreatePin2(filter_handle, connect, desired_access, connection_handle)
+    Win32cr::LibCBridge.call C.KsCreatePin2(filter_handle, connect, desired_access, connection_handle), "ksuser.dll"
     {% end %}
   end
 
   def ksCreateTopologyNode2(parent_handle : Win32cr::Foundation::HANDLE, node_create : Win32cr::Media::KernelStreaming::KSNODE_CREATE*, desired_access : UInt32, node_handle : Win32cr::Foundation::HANDLE*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.KsCreateTopologyNode2(parent_handle, node_create, desired_access, node_handle)
+    Win32cr::LibCBridge.call C.KsCreateTopologyNode2(parent_handle, node_create, desired_access, node_handle), "ksuser.dll"
     {% end %}
   end
 
   def ksResolveRequiredAttributes(data_range : Win32cr::Media::KernelStreaming::KSDATAFORMAT*, attributes : Win32cr::Media::KernelStreaming::KSMULTIPLE_ITEM*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.KsResolveRequiredAttributes(data_range, attributes)
+    Win32cr::LibCBridge.call C.KsResolveRequiredAttributes(data_range, attributes), "ksproxy.ax"
     {% end %}
   end
 
   def ksOpenDefaultDevice(category : LibC::GUID*, access : UInt32, device_handle : Win32cr::Foundation::HANDLE*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.KsOpenDefaultDevice(category, access, device_handle)
+    Win32cr::LibCBridge.call C.KsOpenDefaultDevice(category, access, device_handle), "ksproxy.ax"
     {% end %}
   end
 
   def ksSynchronousDeviceControl(handle : Win32cr::Foundation::HANDLE, io_control : UInt32, in_buffer : Void*, in_length : UInt32, out_buffer : Void*, out_length : UInt32, bytes_returned : UInt32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.KsSynchronousDeviceControl(handle, io_control, in_buffer, in_length, out_buffer, out_length, bytes_returned)
+    Win32cr::LibCBridge.call C.KsSynchronousDeviceControl(handle, io_control, in_buffer, in_length, out_buffer, out_length, bytes_returned), "ksproxy.ax"
     {% end %}
   end
 
   def ksGetMultiplePinFactoryItems(filter_handle : Win32cr::Foundation::HANDLE, pin_factory_id : UInt32, property_id : UInt32, items : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.KsGetMultiplePinFactoryItems(filter_handle, pin_factory_id, property_id, items)
+    Win32cr::LibCBridge.call C.KsGetMultiplePinFactoryItems(filter_handle, pin_factory_id, property_id, items), "ksproxy.ax"
     {% end %}
   end
 
   def ksGetMediaTypeCount(filter_handle : Win32cr::Foundation::HANDLE, pin_factory_id : UInt32, media_type_count : UInt32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.KsGetMediaTypeCount(filter_handle, pin_factory_id, media_type_count)
+    Win32cr::LibCBridge.call C.KsGetMediaTypeCount(filter_handle, pin_factory_id, media_type_count), "ksproxy.ax"
     {% end %}
   end
 
   def ksGetMediaType(position : Int32, am_media_type : Win32cr::Media::MediaFoundation::AM_MEDIA_TYPE*, filter_handle : Win32cr::Foundation::HANDLE, pin_factory_id : UInt32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.KsGetMediaType(position, am_media_type, filter_handle, pin_factory_id)
+    Win32cr::LibCBridge.call C.KsGetMediaType(position, am_media_type, filter_handle, pin_factory_id), "ksproxy.ax"
     {% end %}
   end
 

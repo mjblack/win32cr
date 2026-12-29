@@ -1,4 +1,5 @@
 require "./../foundation.cr"
+require "./../libc_bridge.cr"
 
 module Win32cr::Security::DiagnosticDataQuery
   extend self
@@ -152,211 +153,211 @@ module Win32cr::Security::DiagnosticDataQuery
 
   def ddqCreateSession(accessLevel : Win32cr::Security::DiagnosticDataQuery::DdqAccessLevel, hSession : Win32cr::Security::DiagnosticDataQuery::HDIAGNOSTIC_DATA_QUERY_SESSION*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.DdqCreateSession(accessLevel, hSession)
+    Win32cr::LibCBridge.call C.DdqCreateSession(accessLevel, hSession), "diagnosticdataquery.dll"
     {% end %}
   end
 
   def ddqCloseSession(hSession : Win32cr::Security::DiagnosticDataQuery::HDIAGNOSTIC_DATA_QUERY_SESSION) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.DdqCloseSession(hSession)
+    Win32cr::LibCBridge.call C.DdqCloseSession(hSession), "diagnosticdataquery.dll"
     {% end %}
   end
 
   def ddqGetSessionAccessLevel(hSession : Win32cr::Security::DiagnosticDataQuery::HDIAGNOSTIC_DATA_QUERY_SESSION, accessLevel : Win32cr::Security::DiagnosticDataQuery::DdqAccessLevel*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.DdqGetSessionAccessLevel(hSession, accessLevel)
+    Win32cr::LibCBridge.call C.DdqGetSessionAccessLevel(hSession, accessLevel), "diagnosticdataquery.dll"
     {% end %}
   end
 
   def ddqGetDiagnosticDataAccessLevelAllowed(accessLevel : Win32cr::Security::DiagnosticDataQuery::DdqAccessLevel*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.DdqGetDiagnosticDataAccessLevelAllowed(accessLevel)
+    Win32cr::LibCBridge.call C.DdqGetDiagnosticDataAccessLevelAllowed(accessLevel), "diagnosticdataquery.dll"
     {% end %}
   end
 
   def ddqGetDiagnosticRecordStats(hSession : Win32cr::Security::DiagnosticDataQuery::HDIAGNOSTIC_DATA_QUERY_SESSION, searchCriteria : Win32cr::Security::DiagnosticDataQuery::DIAGNOSTIC_DATA_SEARCH_CRITERIA*, recordCount : UInt32*, minRowId : Int64*, maxRowId : Int64*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.DdqGetDiagnosticRecordStats(hSession, searchCriteria, recordCount, minRowId, maxRowId)
+    Win32cr::LibCBridge.call C.DdqGetDiagnosticRecordStats(hSession, searchCriteria, recordCount, minRowId, maxRowId), "diagnosticdataquery.dll"
     {% end %}
   end
 
   def ddqGetDiagnosticRecordPayload(hSession : Win32cr::Security::DiagnosticDataQuery::HDIAGNOSTIC_DATA_QUERY_SESSION, rowId : Int64, payload : Win32cr::Foundation::PWSTR*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.DdqGetDiagnosticRecordPayload(hSession, rowId, payload)
+    Win32cr::LibCBridge.call C.DdqGetDiagnosticRecordPayload(hSession, rowId, payload), "diagnosticdataquery.dll"
     {% end %}
   end
 
   def ddqGetDiagnosticRecordLocaleTags(hSession : Win32cr::Security::DiagnosticDataQuery::HDIAGNOSTIC_DATA_QUERY_SESSION, locale : Win32cr::Foundation::PWSTR, hTagDescription : Win32cr::Security::DiagnosticDataQuery::HDIAGNOSTIC_EVENT_TAG_DESCRIPTION*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.DdqGetDiagnosticRecordLocaleTags(hSession, locale, hTagDescription)
+    Win32cr::LibCBridge.call C.DdqGetDiagnosticRecordLocaleTags(hSession, locale, hTagDescription), "diagnosticdataquery.dll"
     {% end %}
   end
 
   def ddqFreeDiagnosticRecordLocaleTags(hTagDescription : Win32cr::Security::DiagnosticDataQuery::HDIAGNOSTIC_EVENT_TAG_DESCRIPTION) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.DdqFreeDiagnosticRecordLocaleTags(hTagDescription)
+    Win32cr::LibCBridge.call C.DdqFreeDiagnosticRecordLocaleTags(hTagDescription), "diagnosticdataquery.dll"
     {% end %}
   end
 
   def ddqGetDiagnosticRecordLocaleTagAtIndex(hTagDescription : Win32cr::Security::DiagnosticDataQuery::HDIAGNOSTIC_EVENT_TAG_DESCRIPTION, index : UInt32, tagDescription : Win32cr::Security::DiagnosticDataQuery::DIAGNOSTIC_DATA_EVENT_TAG_DESCRIPTION*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.DdqGetDiagnosticRecordLocaleTagAtIndex(hTagDescription, index, tagDescription)
+    Win32cr::LibCBridge.call C.DdqGetDiagnosticRecordLocaleTagAtIndex(hTagDescription, index, tagDescription), "diagnosticdataquery.dll"
     {% end %}
   end
 
   def ddqGetDiagnosticRecordLocaleTagCount(hTagDescription : Win32cr::Security::DiagnosticDataQuery::HDIAGNOSTIC_EVENT_TAG_DESCRIPTION, tagDescriptionCount : UInt32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.DdqGetDiagnosticRecordLocaleTagCount(hTagDescription, tagDescriptionCount)
+    Win32cr::LibCBridge.call C.DdqGetDiagnosticRecordLocaleTagCount(hTagDescription, tagDescriptionCount), "diagnosticdataquery.dll"
     {% end %}
   end
 
   def ddqGetDiagnosticRecordProducers(hSession : Win32cr::Security::DiagnosticDataQuery::HDIAGNOSTIC_DATA_QUERY_SESSION, hProducerDescription : Win32cr::Security::DiagnosticDataQuery::HDIAGNOSTIC_EVENT_PRODUCER_DESCRIPTION*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.DdqGetDiagnosticRecordProducers(hSession, hProducerDescription)
+    Win32cr::LibCBridge.call C.DdqGetDiagnosticRecordProducers(hSession, hProducerDescription), "diagnosticdataquery.dll"
     {% end %}
   end
 
   def ddqFreeDiagnosticRecordProducers(hProducerDescription : Win32cr::Security::DiagnosticDataQuery::HDIAGNOSTIC_EVENT_PRODUCER_DESCRIPTION) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.DdqFreeDiagnosticRecordProducers(hProducerDescription)
+    Win32cr::LibCBridge.call C.DdqFreeDiagnosticRecordProducers(hProducerDescription), "diagnosticdataquery.dll"
     {% end %}
   end
 
   def ddqGetDiagnosticRecordProducerAtIndex(hProducerDescription : Win32cr::Security::DiagnosticDataQuery::HDIAGNOSTIC_EVENT_PRODUCER_DESCRIPTION, index : UInt32, producerDescription : Win32cr::Security::DiagnosticDataQuery::DIAGNOSTIC_DATA_EVENT_PRODUCER_DESCRIPTION*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.DdqGetDiagnosticRecordProducerAtIndex(hProducerDescription, index, producerDescription)
+    Win32cr::LibCBridge.call C.DdqGetDiagnosticRecordProducerAtIndex(hProducerDescription, index, producerDescription), "diagnosticdataquery.dll"
     {% end %}
   end
 
   def ddqGetDiagnosticRecordProducerCount(hProducerDescription : Win32cr::Security::DiagnosticDataQuery::HDIAGNOSTIC_EVENT_PRODUCER_DESCRIPTION, producerDescriptionCount : UInt32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.DdqGetDiagnosticRecordProducerCount(hProducerDescription, producerDescriptionCount)
+    Win32cr::LibCBridge.call C.DdqGetDiagnosticRecordProducerCount(hProducerDescription, producerDescriptionCount), "diagnosticdataquery.dll"
     {% end %}
   end
 
   def ddqGetDiagnosticRecordProducerCategories(hSession : Win32cr::Security::DiagnosticDataQuery::HDIAGNOSTIC_DATA_QUERY_SESSION, producerName : Win32cr::Foundation::PWSTR, hCategoryDescription : Win32cr::Security::DiagnosticDataQuery::HDIAGNOSTIC_EVENT_CATEGORY_DESCRIPTION*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.DdqGetDiagnosticRecordProducerCategories(hSession, producerName, hCategoryDescription)
+    Win32cr::LibCBridge.call C.DdqGetDiagnosticRecordProducerCategories(hSession, producerName, hCategoryDescription), "diagnosticdataquery.dll"
     {% end %}
   end
 
   def ddqFreeDiagnosticRecordProducerCategories(hCategoryDescription : Win32cr::Security::DiagnosticDataQuery::HDIAGNOSTIC_EVENT_CATEGORY_DESCRIPTION) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.DdqFreeDiagnosticRecordProducerCategories(hCategoryDescription)
+    Win32cr::LibCBridge.call C.DdqFreeDiagnosticRecordProducerCategories(hCategoryDescription), "diagnosticdataquery.dll"
     {% end %}
   end
 
   def ddqGetDiagnosticRecordCategoryAtIndex(hCategoryDescription : Win32cr::Security::DiagnosticDataQuery::HDIAGNOSTIC_EVENT_CATEGORY_DESCRIPTION, index : UInt32, categoryDescription : Win32cr::Security::DiagnosticDataQuery::DIAGNOSTIC_DATA_EVENT_CATEGORY_DESCRIPTION*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.DdqGetDiagnosticRecordCategoryAtIndex(hCategoryDescription, index, categoryDescription)
+    Win32cr::LibCBridge.call C.DdqGetDiagnosticRecordCategoryAtIndex(hCategoryDescription, index, categoryDescription), "diagnosticdataquery.dll"
     {% end %}
   end
 
   def ddqGetDiagnosticRecordCategoryCount(hCategoryDescription : Win32cr::Security::DiagnosticDataQuery::HDIAGNOSTIC_EVENT_CATEGORY_DESCRIPTION, categoryDescriptionCount : UInt32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.DdqGetDiagnosticRecordCategoryCount(hCategoryDescription, categoryDescriptionCount)
+    Win32cr::LibCBridge.call C.DdqGetDiagnosticRecordCategoryCount(hCategoryDescription, categoryDescriptionCount), "diagnosticdataquery.dll"
     {% end %}
   end
 
   def ddqIsDiagnosticRecordSampledIn(hSession : Win32cr::Security::DiagnosticDataQuery::HDIAGNOSTIC_DATA_QUERY_SESSION, providerGroup : LibC::GUID*, providerId : LibC::GUID*, providerName : Win32cr::Foundation::PWSTR, eventId : UInt32*, eventName : Win32cr::Foundation::PWSTR, eventVersion : UInt32*, eventKeywords : UInt64*, isSampledIn : Win32cr::Foundation::BOOL*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.DdqIsDiagnosticRecordSampledIn(hSession, providerGroup, providerId, providerName, eventId, eventName, eventVersion, eventKeywords, isSampledIn)
+    Win32cr::LibCBridge.call C.DdqIsDiagnosticRecordSampledIn(hSession, providerGroup, providerId, providerName, eventId, eventName, eventVersion, eventKeywords, isSampledIn), "diagnosticdataquery.dll"
     {% end %}
   end
 
   def ddqGetDiagnosticRecordPage(hSession : Win32cr::Security::DiagnosticDataQuery::HDIAGNOSTIC_DATA_QUERY_SESSION, searchCriteria : Win32cr::Security::DiagnosticDataQuery::DIAGNOSTIC_DATA_SEARCH_CRITERIA*, offset : UInt32, pageRecordCount : UInt32, baseRowId : Int64, hRecord : Win32cr::Security::DiagnosticDataQuery::HDIAGNOSTIC_RECORD*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.DdqGetDiagnosticRecordPage(hSession, searchCriteria, offset, pageRecordCount, baseRowId, hRecord)
+    Win32cr::LibCBridge.call C.DdqGetDiagnosticRecordPage(hSession, searchCriteria, offset, pageRecordCount, baseRowId, hRecord), "diagnosticdataquery.dll"
     {% end %}
   end
 
   def ddqFreeDiagnosticRecordPage(hRecord : Win32cr::Security::DiagnosticDataQuery::HDIAGNOSTIC_RECORD) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.DdqFreeDiagnosticRecordPage(hRecord)
+    Win32cr::LibCBridge.call C.DdqFreeDiagnosticRecordPage(hRecord), "diagnosticdataquery.dll"
     {% end %}
   end
 
   def ddqGetDiagnosticRecordAtIndex(hRecord : Win32cr::Security::DiagnosticDataQuery::HDIAGNOSTIC_RECORD, index : UInt32, record : Win32cr::Security::DiagnosticDataQuery::DIAGNOSTIC_DATA_RECORD*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.DdqGetDiagnosticRecordAtIndex(hRecord, index, record)
+    Win32cr::LibCBridge.call C.DdqGetDiagnosticRecordAtIndex(hRecord, index, record), "diagnosticdataquery.dll"
     {% end %}
   end
 
   def ddqGetDiagnosticRecordCount(hRecord : Win32cr::Security::DiagnosticDataQuery::HDIAGNOSTIC_RECORD, recordCount : UInt32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.DdqGetDiagnosticRecordCount(hRecord, recordCount)
+    Win32cr::LibCBridge.call C.DdqGetDiagnosticRecordCount(hRecord, recordCount), "diagnosticdataquery.dll"
     {% end %}
   end
 
   def ddqGetDiagnosticReportStoreReportCount(hSession : Win32cr::Security::DiagnosticDataQuery::HDIAGNOSTIC_DATA_QUERY_SESSION, reportStoreType : UInt32, reportCount : UInt32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.DdqGetDiagnosticReportStoreReportCount(hSession, reportStoreType, reportCount)
+    Win32cr::LibCBridge.call C.DdqGetDiagnosticReportStoreReportCount(hSession, reportStoreType, reportCount), "diagnosticdataquery.dll"
     {% end %}
   end
 
   def ddqCancelDiagnosticRecordOperation(hSession : Win32cr::Security::DiagnosticDataQuery::HDIAGNOSTIC_DATA_QUERY_SESSION) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.DdqCancelDiagnosticRecordOperation(hSession)
+    Win32cr::LibCBridge.call C.DdqCancelDiagnosticRecordOperation(hSession), "diagnosticdataquery.dll"
     {% end %}
   end
 
   def ddqGetDiagnosticReport(hSession : Win32cr::Security::DiagnosticDataQuery::HDIAGNOSTIC_DATA_QUERY_SESSION, reportStoreType : UInt32, hReport : Win32cr::Security::DiagnosticDataQuery::HDIAGNOSTIC_REPORT*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.DdqGetDiagnosticReport(hSession, reportStoreType, hReport)
+    Win32cr::LibCBridge.call C.DdqGetDiagnosticReport(hSession, reportStoreType, hReport), "diagnosticdataquery.dll"
     {% end %}
   end
 
   def ddqFreeDiagnosticReport(hReport : Win32cr::Security::DiagnosticDataQuery::HDIAGNOSTIC_REPORT) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.DdqFreeDiagnosticReport(hReport)
+    Win32cr::LibCBridge.call C.DdqFreeDiagnosticReport(hReport), "diagnosticdataquery.dll"
     {% end %}
   end
 
   def ddqGetDiagnosticReportAtIndex(hReport : Win32cr::Security::DiagnosticDataQuery::HDIAGNOSTIC_REPORT, index : UInt32, report : Win32cr::Security::DiagnosticDataQuery::DIAGNOSTIC_REPORT_DATA*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.DdqGetDiagnosticReportAtIndex(hReport, index, report)
+    Win32cr::LibCBridge.call C.DdqGetDiagnosticReportAtIndex(hReport, index, report), "diagnosticdataquery.dll"
     {% end %}
   end
 
   def ddqGetDiagnosticReportCount(hReport : Win32cr::Security::DiagnosticDataQuery::HDIAGNOSTIC_REPORT, reportCount : UInt32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.DdqGetDiagnosticReportCount(hReport, reportCount)
+    Win32cr::LibCBridge.call C.DdqGetDiagnosticReportCount(hReport, reportCount), "diagnosticdataquery.dll"
     {% end %}
   end
 
   def ddqExtractDiagnosticReport(hSession : Win32cr::Security::DiagnosticDataQuery::HDIAGNOSTIC_DATA_QUERY_SESSION, reportStoreType : UInt32, reportKey : Win32cr::Foundation::PWSTR, destinationPath : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.DdqExtractDiagnosticReport(hSession, reportStoreType, reportKey, destinationPath)
+    Win32cr::LibCBridge.call C.DdqExtractDiagnosticReport(hSession, reportStoreType, reportKey, destinationPath), "diagnosticdataquery.dll"
     {% end %}
   end
 
   def ddqGetDiagnosticRecordTagDistribution(hSession : Win32cr::Security::DiagnosticDataQuery::HDIAGNOSTIC_DATA_QUERY_SESSION, producerNames : Win32cr::Foundation::PWSTR*, producerNameCount : UInt32, tagStats : Win32cr::Security::DiagnosticDataQuery::DIAGNOSTIC_DATA_EVENT_TAG_STATS**, statCount : UInt32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.DdqGetDiagnosticRecordTagDistribution(hSession, producerNames, producerNameCount, tagStats, statCount)
+    Win32cr::LibCBridge.call C.DdqGetDiagnosticRecordTagDistribution(hSession, producerNames, producerNameCount, tagStats, statCount), "diagnosticdataquery.dll"
     {% end %}
   end
 
   def ddqGetDiagnosticRecordBinaryDistribution(hSession : Win32cr::Security::DiagnosticDataQuery::HDIAGNOSTIC_DATA_QUERY_SESSION, producerNames : Win32cr::Foundation::PWSTR*, producerNameCount : UInt32, topNBinaries : UInt32, binaryStats : Win32cr::Security::DiagnosticDataQuery::DIAGNOSTIC_DATA_EVENT_BINARY_STATS**, statCount : UInt32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.DdqGetDiagnosticRecordBinaryDistribution(hSession, producerNames, producerNameCount, topNBinaries, binaryStats, statCount)
+    Win32cr::LibCBridge.call C.DdqGetDiagnosticRecordBinaryDistribution(hSession, producerNames, producerNameCount, topNBinaries, binaryStats, statCount), "diagnosticdataquery.dll"
     {% end %}
   end
 
   def ddqGetDiagnosticRecordSummary(hSession : Win32cr::Security::DiagnosticDataQuery::HDIAGNOSTIC_DATA_QUERY_SESSION, producerNames : Win32cr::Foundation::PWSTR*, producerNameCount : UInt32, generalStats : Win32cr::Security::DiagnosticDataQuery::DIAGNOSTIC_DATA_GENERAL_STATS*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.DdqGetDiagnosticRecordSummary(hSession, producerNames, producerNameCount, generalStats)
+    Win32cr::LibCBridge.call C.DdqGetDiagnosticRecordSummary(hSession, producerNames, producerNameCount, generalStats), "diagnosticdataquery.dll"
     {% end %}
   end
 
   def ddqSetTranscriptConfiguration(hSession : Win32cr::Security::DiagnosticDataQuery::HDIAGNOSTIC_DATA_QUERY_SESSION, desiredConfig : Win32cr::Security::DiagnosticDataQuery::DIAGNOSTIC_DATA_EVENT_TRANSCRIPT_CONFIGURATION*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.DdqSetTranscriptConfiguration(hSession, desiredConfig)
+    Win32cr::LibCBridge.call C.DdqSetTranscriptConfiguration(hSession, desiredConfig), "diagnosticdataquery.dll"
     {% end %}
   end
 
   def ddqGetTranscriptConfiguration(hSession : Win32cr::Security::DiagnosticDataQuery::HDIAGNOSTIC_DATA_QUERY_SESSION, currentConfig : Win32cr::Security::DiagnosticDataQuery::DIAGNOSTIC_DATA_EVENT_TRANSCRIPT_CONFIGURATION*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.DdqGetTranscriptConfiguration(hSession, currentConfig)
+    Win32cr::LibCBridge.call C.DdqGetTranscriptConfiguration(hSession, currentConfig), "diagnosticdataquery.dll"
     {% end %}
   end
 

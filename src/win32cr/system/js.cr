@@ -1,6 +1,7 @@
 require "./diagnostics/debug/active_script.cr"
 require "./../foundation.cr"
 require "./variant.cr"
+require "./../libc_bridge.cr"
 
 module Win32cr::System::Js
   extend self
@@ -83,7 +84,7 @@ module Win32cr::System::Js
 {% if flag?(:x86_64) || flag?(:aarch64) %}
   def jsCreateContext(runtime : Void*, debugApplication : Void*, newContext : Void**) : Win32cr::System::Js::JsErrorCode
     {% if !flag?(:docs) %}
-    C.JsCreateContext(runtime, debugApplication, newContext)
+    Win32cr::LibCBridge.call C.JsCreateContext(runtime, debugApplication, newContext), "chakra.dll"
     {% end %}
   end
 {% end %}
@@ -91,522 +92,522 @@ module Win32cr::System::Js
 {% if flag?(:x86_64) || flag?(:aarch64) %}
   def jsStartDebugging(debugApplication : Void*) : Win32cr::System::Js::JsErrorCode
     {% if !flag?(:docs) %}
-    C.JsStartDebugging(debugApplication)
+    Win32cr::LibCBridge.call C.JsStartDebugging(debugApplication), "chakra.dll"
     {% end %}
   end
 {% end %}
 
   def jsCreateRuntime(attributes : Win32cr::System::Js::JsRuntimeAttributes, runtimeVersion : Win32cr::System::Js::JsRuntimeVersion, threadService : Win32cr::System::Js::JsThreadServiceCallback, runtime : Void**) : Win32cr::System::Js::JsErrorCode
     {% if !flag?(:docs) %}
-    C.JsCreateRuntime(attributes, runtimeVersion, threadService, runtime)
+    Win32cr::LibCBridge.call C.JsCreateRuntime(attributes, runtimeVersion, threadService, runtime), "chakra.dll"
     {% end %}
   end
 
   def jsCollectGarbage(runtime : Void*) : Win32cr::System::Js::JsErrorCode
     {% if !flag?(:docs) %}
-    C.JsCollectGarbage(runtime)
+    Win32cr::LibCBridge.call C.JsCollectGarbage(runtime), "chakra.dll"
     {% end %}
   end
 
   def jsDisposeRuntime(runtime : Void*) : Win32cr::System::Js::JsErrorCode
     {% if !flag?(:docs) %}
-    C.JsDisposeRuntime(runtime)
+    Win32cr::LibCBridge.call C.JsDisposeRuntime(runtime), "chakra.dll"
     {% end %}
   end
 
   def jsGetRuntimeMemoryUsage(runtime : Void*, memoryUsage : LibC::UIntPtrT*) : Win32cr::System::Js::JsErrorCode
     {% if !flag?(:docs) %}
-    C.JsGetRuntimeMemoryUsage(runtime, memoryUsage)
+    Win32cr::LibCBridge.call C.JsGetRuntimeMemoryUsage(runtime, memoryUsage), "chakra.dll"
     {% end %}
   end
 
   def jsGetRuntimeMemoryLimit(runtime : Void*, memoryLimit : LibC::UIntPtrT*) : Win32cr::System::Js::JsErrorCode
     {% if !flag?(:docs) %}
-    C.JsGetRuntimeMemoryLimit(runtime, memoryLimit)
+    Win32cr::LibCBridge.call C.JsGetRuntimeMemoryLimit(runtime, memoryLimit), "chakra.dll"
     {% end %}
   end
 
   def jsSetRuntimeMemoryLimit(runtime : Void*, memoryLimit : LibC::UIntPtrT) : Win32cr::System::Js::JsErrorCode
     {% if !flag?(:docs) %}
-    C.JsSetRuntimeMemoryLimit(runtime, memoryLimit)
+    Win32cr::LibCBridge.call C.JsSetRuntimeMemoryLimit(runtime, memoryLimit), "chakra.dll"
     {% end %}
   end
 
   def jsSetRuntimeMemoryAllocationCallback(runtime : Void*, callbackState : Void*, allocationCallback : Win32cr::System::Js::JsMemoryAllocationCallback) : Win32cr::System::Js::JsErrorCode
     {% if !flag?(:docs) %}
-    C.JsSetRuntimeMemoryAllocationCallback(runtime, callbackState, allocationCallback)
+    Win32cr::LibCBridge.call C.JsSetRuntimeMemoryAllocationCallback(runtime, callbackState, allocationCallback), "chakra.dll"
     {% end %}
   end
 
   def jsSetRuntimeBeforeCollectCallback(runtime : Void*, callbackState : Void*, beforeCollectCallback : Win32cr::System::Js::JsBeforeCollectCallback) : Win32cr::System::Js::JsErrorCode
     {% if !flag?(:docs) %}
-    C.JsSetRuntimeBeforeCollectCallback(runtime, callbackState, beforeCollectCallback)
+    Win32cr::LibCBridge.call C.JsSetRuntimeBeforeCollectCallback(runtime, callbackState, beforeCollectCallback), "chakra.dll"
     {% end %}
   end
 
   def jsAddRef(ref : Void*, count : UInt32*) : Win32cr::System::Js::JsErrorCode
     {% if !flag?(:docs) %}
-    C.JsAddRef(ref, count)
+    Win32cr::LibCBridge.call C.JsAddRef(ref, count), "chakra.dll"
     {% end %}
   end
 
   def jsRelease(ref : Void*, count : UInt32*) : Win32cr::System::Js::JsErrorCode
     {% if !flag?(:docs) %}
-    C.JsRelease(ref, count)
+    Win32cr::LibCBridge.call C.JsRelease(ref, count), "chakra.dll"
     {% end %}
   end
 
 {% if flag?(:i386) %}
   def jsCreateContext(runtime : Void*, debugApplication : Void*, newContext : Void**) : Win32cr::System::Js::JsErrorCode
     {% if !flag?(:docs) %}
-    C.JsCreateContext(runtime, debugApplication, newContext)
+    Win32cr::LibCBridge.call C.JsCreateContext(runtime, debugApplication, newContext), "chakra.dll"
     {% end %}
   end
 {% end %}
 
   def jsGetCurrentContext(currentContext : Void**) : Win32cr::System::Js::JsErrorCode
     {% if !flag?(:docs) %}
-    C.JsGetCurrentContext(currentContext)
+    Win32cr::LibCBridge.call C.JsGetCurrentContext(currentContext), "chakra.dll"
     {% end %}
   end
 
   def jsSetCurrentContext(context : Void*) : Win32cr::System::Js::JsErrorCode
     {% if !flag?(:docs) %}
-    C.JsSetCurrentContext(context)
+    Win32cr::LibCBridge.call C.JsSetCurrentContext(context), "chakra.dll"
     {% end %}
   end
 
   def jsGetRuntime(context : Void*, runtime : Void**) : Win32cr::System::Js::JsErrorCode
     {% if !flag?(:docs) %}
-    C.JsGetRuntime(context, runtime)
+    Win32cr::LibCBridge.call C.JsGetRuntime(context, runtime), "chakra.dll"
     {% end %}
   end
 
 {% if flag?(:i386) %}
   def jsStartDebugging(debugApplication : Void*) : Win32cr::System::Js::JsErrorCode
     {% if !flag?(:docs) %}
-    C.JsStartDebugging(debugApplication)
+    Win32cr::LibCBridge.call C.JsStartDebugging(debugApplication), "chakra.dll"
     {% end %}
   end
 {% end %}
 
   def jsIdle(nextIdleTick : UInt32*) : Win32cr::System::Js::JsErrorCode
     {% if !flag?(:docs) %}
-    C.JsIdle(nextIdleTick)
+    Win32cr::LibCBridge.call C.JsIdle(nextIdleTick), "chakra.dll"
     {% end %}
   end
 
   def jsParseScript(script : Win32cr::Foundation::PWSTR, sourceContext : LibC::UIntPtrT, sourceUrl : Win32cr::Foundation::PWSTR, result : Void**) : Win32cr::System::Js::JsErrorCode
     {% if !flag?(:docs) %}
-    C.JsParseScript(script, sourceContext, sourceUrl, result)
+    Win32cr::LibCBridge.call C.JsParseScript(script, sourceContext, sourceUrl, result), "chakra.dll"
     {% end %}
   end
 
   def jsRunScript(script : Win32cr::Foundation::PWSTR, sourceContext : LibC::UIntPtrT, sourceUrl : Win32cr::Foundation::PWSTR, result : Void**) : Win32cr::System::Js::JsErrorCode
     {% if !flag?(:docs) %}
-    C.JsRunScript(script, sourceContext, sourceUrl, result)
+    Win32cr::LibCBridge.call C.JsRunScript(script, sourceContext, sourceUrl, result), "chakra.dll"
     {% end %}
   end
 
   def jsSerializeScript(script : Win32cr::Foundation::PWSTR, buffer : UInt8*, bufferSize : UInt32*) : Win32cr::System::Js::JsErrorCode
     {% if !flag?(:docs) %}
-    C.JsSerializeScript(script, buffer, bufferSize)
+    Win32cr::LibCBridge.call C.JsSerializeScript(script, buffer, bufferSize), "chakra.dll"
     {% end %}
   end
 
   def jsParseSerializedScript(script : Win32cr::Foundation::PWSTR, buffer : UInt8*, sourceContext : LibC::UIntPtrT, sourceUrl : Win32cr::Foundation::PWSTR, result : Void**) : Win32cr::System::Js::JsErrorCode
     {% if !flag?(:docs) %}
-    C.JsParseSerializedScript(script, buffer, sourceContext, sourceUrl, result)
+    Win32cr::LibCBridge.call C.JsParseSerializedScript(script, buffer, sourceContext, sourceUrl, result), "chakra.dll"
     {% end %}
   end
 
   def jsRunSerializedScript(script : Win32cr::Foundation::PWSTR, buffer : UInt8*, sourceContext : LibC::UIntPtrT, sourceUrl : Win32cr::Foundation::PWSTR, result : Void**) : Win32cr::System::Js::JsErrorCode
     {% if !flag?(:docs) %}
-    C.JsRunSerializedScript(script, buffer, sourceContext, sourceUrl, result)
+    Win32cr::LibCBridge.call C.JsRunSerializedScript(script, buffer, sourceContext, sourceUrl, result), "chakra.dll"
     {% end %}
   end
 
   def jsGetPropertyIdFromName(name : Win32cr::Foundation::PWSTR, propertyId : Void**) : Win32cr::System::Js::JsErrorCode
     {% if !flag?(:docs) %}
-    C.JsGetPropertyIdFromName(name, propertyId)
+    Win32cr::LibCBridge.call C.JsGetPropertyIdFromName(name, propertyId), "chakra.dll"
     {% end %}
   end
 
   def jsGetPropertyNameFromId(propertyId : Void*, name : UInt16**) : Win32cr::System::Js::JsErrorCode
     {% if !flag?(:docs) %}
-    C.JsGetPropertyNameFromId(propertyId, name)
+    Win32cr::LibCBridge.call C.JsGetPropertyNameFromId(propertyId, name), "chakra.dll"
     {% end %}
   end
 
   def jsGetUndefinedValue(undefinedValue : Void**) : Win32cr::System::Js::JsErrorCode
     {% if !flag?(:docs) %}
-    C.JsGetUndefinedValue(undefinedValue)
+    Win32cr::LibCBridge.call C.JsGetUndefinedValue(undefinedValue), "chakra.dll"
     {% end %}
   end
 
   def jsGetNullValue(nullValue : Void**) : Win32cr::System::Js::JsErrorCode
     {% if !flag?(:docs) %}
-    C.JsGetNullValue(nullValue)
+    Win32cr::LibCBridge.call C.JsGetNullValue(nullValue), "chakra.dll"
     {% end %}
   end
 
   def jsGetTrueValue(trueValue : Void**) : Win32cr::System::Js::JsErrorCode
     {% if !flag?(:docs) %}
-    C.JsGetTrueValue(trueValue)
+    Win32cr::LibCBridge.call C.JsGetTrueValue(trueValue), "chakra.dll"
     {% end %}
   end
 
   def jsGetFalseValue(falseValue : Void**) : Win32cr::System::Js::JsErrorCode
     {% if !flag?(:docs) %}
-    C.JsGetFalseValue(falseValue)
+    Win32cr::LibCBridge.call C.JsGetFalseValue(falseValue), "chakra.dll"
     {% end %}
   end
 
   def jsBoolToBoolean(value : UInt8, booleanValue : Void**) : Win32cr::System::Js::JsErrorCode
     {% if !flag?(:docs) %}
-    C.JsBoolToBoolean(value, booleanValue)
+    Win32cr::LibCBridge.call C.JsBoolToBoolean(value, booleanValue), "chakra.dll"
     {% end %}
   end
 
   def jsBooleanToBool(value : Void*, boolValue : Bool*) : Win32cr::System::Js::JsErrorCode
     {% if !flag?(:docs) %}
-    C.JsBooleanToBool(value, boolValue)
+    Win32cr::LibCBridge.call C.JsBooleanToBool(value, boolValue), "chakra.dll"
     {% end %}
   end
 
   def jsConvertValueToBoolean(value : Void*, booleanValue : Void**) : Win32cr::System::Js::JsErrorCode
     {% if !flag?(:docs) %}
-    C.JsConvertValueToBoolean(value, booleanValue)
+    Win32cr::LibCBridge.call C.JsConvertValueToBoolean(value, booleanValue), "chakra.dll"
     {% end %}
   end
 
   def jsGetValueType(value : Void*, type__ : Win32cr::System::Js::JsValueType*) : Win32cr::System::Js::JsErrorCode
     {% if !flag?(:docs) %}
-    C.JsGetValueType(value, type__)
+    Win32cr::LibCBridge.call C.JsGetValueType(value, type__), "chakra.dll"
     {% end %}
   end
 
   def jsDoubleToNumber(doubleValue : Float64, value : Void**) : Win32cr::System::Js::JsErrorCode
     {% if !flag?(:docs) %}
-    C.JsDoubleToNumber(doubleValue, value)
+    Win32cr::LibCBridge.call C.JsDoubleToNumber(doubleValue, value), "chakra.dll"
     {% end %}
   end
 
   def jsIntToNumber(intValue : Int32, value : Void**) : Win32cr::System::Js::JsErrorCode
     {% if !flag?(:docs) %}
-    C.JsIntToNumber(intValue, value)
+    Win32cr::LibCBridge.call C.JsIntToNumber(intValue, value), "chakra.dll"
     {% end %}
   end
 
   def jsNumberToDouble(value : Void*, doubleValue : Float64*) : Win32cr::System::Js::JsErrorCode
     {% if !flag?(:docs) %}
-    C.JsNumberToDouble(value, doubleValue)
+    Win32cr::LibCBridge.call C.JsNumberToDouble(value, doubleValue), "chakra.dll"
     {% end %}
   end
 
   def jsConvertValueToNumber(value : Void*, numberValue : Void**) : Win32cr::System::Js::JsErrorCode
     {% if !flag?(:docs) %}
-    C.JsConvertValueToNumber(value, numberValue)
+    Win32cr::LibCBridge.call C.JsConvertValueToNumber(value, numberValue), "chakra.dll"
     {% end %}
   end
 
   def jsGetStringLength(stringValue : Void*, length : Int32*) : Win32cr::System::Js::JsErrorCode
     {% if !flag?(:docs) %}
-    C.JsGetStringLength(stringValue, length)
+    Win32cr::LibCBridge.call C.JsGetStringLength(stringValue, length), "chakra.dll"
     {% end %}
   end
 
   def jsPointerToString(stringValue : Win32cr::Foundation::PWSTR, stringLength : LibC::UIntPtrT, value : Void**) : Win32cr::System::Js::JsErrorCode
     {% if !flag?(:docs) %}
-    C.JsPointerToString(stringValue, stringLength, value)
+    Win32cr::LibCBridge.call C.JsPointerToString(stringValue, stringLength, value), "chakra.dll"
     {% end %}
   end
 
   def jsStringToPointer(value : Void*, stringValue : UInt16**, stringLength : LibC::UIntPtrT*) : Win32cr::System::Js::JsErrorCode
     {% if !flag?(:docs) %}
-    C.JsStringToPointer(value, stringValue, stringLength)
+    Win32cr::LibCBridge.call C.JsStringToPointer(value, stringValue, stringLength), "chakra.dll"
     {% end %}
   end
 
   def jsConvertValueToString(value : Void*, stringValue : Void**) : Win32cr::System::Js::JsErrorCode
     {% if !flag?(:docs) %}
-    C.JsConvertValueToString(value, stringValue)
+    Win32cr::LibCBridge.call C.JsConvertValueToString(value, stringValue), "chakra.dll"
     {% end %}
   end
 
   def jsVariantToValue(variant : Win32cr::System::Variant::VARIANT*, value : Void**) : Win32cr::System::Js::JsErrorCode
     {% if !flag?(:docs) %}
-    C.JsVariantToValue(variant, value)
+    Win32cr::LibCBridge.call C.JsVariantToValue(variant, value), "chakra.dll"
     {% end %}
   end
 
   def jsValueToVariant(object : Void*, variant : Win32cr::System::Variant::VARIANT*) : Win32cr::System::Js::JsErrorCode
     {% if !flag?(:docs) %}
-    C.JsValueToVariant(object, variant)
+    Win32cr::LibCBridge.call C.JsValueToVariant(object, variant), "chakra.dll"
     {% end %}
   end
 
   def jsGetGlobalObject(globalObject : Void**) : Win32cr::System::Js::JsErrorCode
     {% if !flag?(:docs) %}
-    C.JsGetGlobalObject(globalObject)
+    Win32cr::LibCBridge.call C.JsGetGlobalObject(globalObject), "chakra.dll"
     {% end %}
   end
 
   def jsCreateObject(object : Void**) : Win32cr::System::Js::JsErrorCode
     {% if !flag?(:docs) %}
-    C.JsCreateObject(object)
+    Win32cr::LibCBridge.call C.JsCreateObject(object), "chakra.dll"
     {% end %}
   end
 
   def jsCreateExternalObject(data : Void*, finalizeCallback : Win32cr::System::Js::JsFinalizeCallback, object : Void**) : Win32cr::System::Js::JsErrorCode
     {% if !flag?(:docs) %}
-    C.JsCreateExternalObject(data, finalizeCallback, object)
+    Win32cr::LibCBridge.call C.JsCreateExternalObject(data, finalizeCallback, object), "chakra.dll"
     {% end %}
   end
 
   def jsConvertValueToObject(value : Void*, object : Void**) : Win32cr::System::Js::JsErrorCode
     {% if !flag?(:docs) %}
-    C.JsConvertValueToObject(value, object)
+    Win32cr::LibCBridge.call C.JsConvertValueToObject(value, object), "chakra.dll"
     {% end %}
   end
 
   def jsGetPrototype(object : Void*, prototypeObject : Void**) : Win32cr::System::Js::JsErrorCode
     {% if !flag?(:docs) %}
-    C.JsGetPrototype(object, prototypeObject)
+    Win32cr::LibCBridge.call C.JsGetPrototype(object, prototypeObject), "chakra.dll"
     {% end %}
   end
 
   def jsSetPrototype(object : Void*, prototypeObject : Void*) : Win32cr::System::Js::JsErrorCode
     {% if !flag?(:docs) %}
-    C.JsSetPrototype(object, prototypeObject)
+    Win32cr::LibCBridge.call C.JsSetPrototype(object, prototypeObject), "chakra.dll"
     {% end %}
   end
 
   def jsGetExtensionAllowed(object : Void*, value : Bool*) : Win32cr::System::Js::JsErrorCode
     {% if !flag?(:docs) %}
-    C.JsGetExtensionAllowed(object, value)
+    Win32cr::LibCBridge.call C.JsGetExtensionAllowed(object, value), "chakra.dll"
     {% end %}
   end
 
   def jsPreventExtension(object : Void*) : Win32cr::System::Js::JsErrorCode
     {% if !flag?(:docs) %}
-    C.JsPreventExtension(object)
+    Win32cr::LibCBridge.call C.JsPreventExtension(object), "chakra.dll"
     {% end %}
   end
 
   def jsGetProperty(object : Void*, propertyId : Void*, value : Void**) : Win32cr::System::Js::JsErrorCode
     {% if !flag?(:docs) %}
-    C.JsGetProperty(object, propertyId, value)
+    Win32cr::LibCBridge.call C.JsGetProperty(object, propertyId, value), "chakra.dll"
     {% end %}
   end
 
   def jsGetOwnPropertyDescriptor(object : Void*, propertyId : Void*, propertyDescriptor : Void**) : Win32cr::System::Js::JsErrorCode
     {% if !flag?(:docs) %}
-    C.JsGetOwnPropertyDescriptor(object, propertyId, propertyDescriptor)
+    Win32cr::LibCBridge.call C.JsGetOwnPropertyDescriptor(object, propertyId, propertyDescriptor), "chakra.dll"
     {% end %}
   end
 
   def jsGetOwnPropertyNames(object : Void*, propertyNames : Void**) : Win32cr::System::Js::JsErrorCode
     {% if !flag?(:docs) %}
-    C.JsGetOwnPropertyNames(object, propertyNames)
+    Win32cr::LibCBridge.call C.JsGetOwnPropertyNames(object, propertyNames), "chakra.dll"
     {% end %}
   end
 
   def jsSetProperty(object : Void*, propertyId : Void*, value : Void*, useStrictRules : UInt8) : Win32cr::System::Js::JsErrorCode
     {% if !flag?(:docs) %}
-    C.JsSetProperty(object, propertyId, value, useStrictRules)
+    Win32cr::LibCBridge.call C.JsSetProperty(object, propertyId, value, useStrictRules), "chakra.dll"
     {% end %}
   end
 
   def jsHasProperty(object : Void*, propertyId : Void*, hasProperty : Bool*) : Win32cr::System::Js::JsErrorCode
     {% if !flag?(:docs) %}
-    C.JsHasProperty(object, propertyId, hasProperty)
+    Win32cr::LibCBridge.call C.JsHasProperty(object, propertyId, hasProperty), "chakra.dll"
     {% end %}
   end
 
   def jsDeleteProperty(object : Void*, propertyId : Void*, useStrictRules : UInt8, result : Void**) : Win32cr::System::Js::JsErrorCode
     {% if !flag?(:docs) %}
-    C.JsDeleteProperty(object, propertyId, useStrictRules, result)
+    Win32cr::LibCBridge.call C.JsDeleteProperty(object, propertyId, useStrictRules, result), "chakra.dll"
     {% end %}
   end
 
   def jsDefineProperty(object : Void*, propertyId : Void*, propertyDescriptor : Void*, result : Bool*) : Win32cr::System::Js::JsErrorCode
     {% if !flag?(:docs) %}
-    C.JsDefineProperty(object, propertyId, propertyDescriptor, result)
+    Win32cr::LibCBridge.call C.JsDefineProperty(object, propertyId, propertyDescriptor, result), "chakra.dll"
     {% end %}
   end
 
   def jsHasIndexedProperty(object : Void*, index : Void*, result : Bool*) : Win32cr::System::Js::JsErrorCode
     {% if !flag?(:docs) %}
-    C.JsHasIndexedProperty(object, index, result)
+    Win32cr::LibCBridge.call C.JsHasIndexedProperty(object, index, result), "chakra.dll"
     {% end %}
   end
 
   def jsGetIndexedProperty(object : Void*, index : Void*, result : Void**) : Win32cr::System::Js::JsErrorCode
     {% if !flag?(:docs) %}
-    C.JsGetIndexedProperty(object, index, result)
+    Win32cr::LibCBridge.call C.JsGetIndexedProperty(object, index, result), "chakra.dll"
     {% end %}
   end
 
   def jsSetIndexedProperty(object : Void*, index : Void*, value : Void*) : Win32cr::System::Js::JsErrorCode
     {% if !flag?(:docs) %}
-    C.JsSetIndexedProperty(object, index, value)
+    Win32cr::LibCBridge.call C.JsSetIndexedProperty(object, index, value), "chakra.dll"
     {% end %}
   end
 
   def jsDeleteIndexedProperty(object : Void*, index : Void*) : Win32cr::System::Js::JsErrorCode
     {% if !flag?(:docs) %}
-    C.JsDeleteIndexedProperty(object, index)
+    Win32cr::LibCBridge.call C.JsDeleteIndexedProperty(object, index), "chakra.dll"
     {% end %}
   end
 
   def jsEquals(object1 : Void*, object2 : Void*, result : Bool*) : Win32cr::System::Js::JsErrorCode
     {% if !flag?(:docs) %}
-    C.JsEquals(object1, object2, result)
+    Win32cr::LibCBridge.call C.JsEquals(object1, object2, result), "chakra.dll"
     {% end %}
   end
 
   def jsStrictEquals(object1 : Void*, object2 : Void*, result : Bool*) : Win32cr::System::Js::JsErrorCode
     {% if !flag?(:docs) %}
-    C.JsStrictEquals(object1, object2, result)
+    Win32cr::LibCBridge.call C.JsStrictEquals(object1, object2, result), "chakra.dll"
     {% end %}
   end
 
   def jsHasExternalData(object : Void*, value : Bool*) : Win32cr::System::Js::JsErrorCode
     {% if !flag?(:docs) %}
-    C.JsHasExternalData(object, value)
+    Win32cr::LibCBridge.call C.JsHasExternalData(object, value), "chakra.dll"
     {% end %}
   end
 
   def jsGetExternalData(object : Void*, externalData : Void**) : Win32cr::System::Js::JsErrorCode
     {% if !flag?(:docs) %}
-    C.JsGetExternalData(object, externalData)
+    Win32cr::LibCBridge.call C.JsGetExternalData(object, externalData), "chakra.dll"
     {% end %}
   end
 
   def jsSetExternalData(object : Void*, externalData : Void*) : Win32cr::System::Js::JsErrorCode
     {% if !flag?(:docs) %}
-    C.JsSetExternalData(object, externalData)
+    Win32cr::LibCBridge.call C.JsSetExternalData(object, externalData), "chakra.dll"
     {% end %}
   end
 
   def jsCreateArray(length : UInt32, result : Void**) : Win32cr::System::Js::JsErrorCode
     {% if !flag?(:docs) %}
-    C.JsCreateArray(length, result)
+    Win32cr::LibCBridge.call C.JsCreateArray(length, result), "chakra.dll"
     {% end %}
   end
 
   def jsCallFunction(function : Void*, arguments : Void**, argumentCount : UInt16, result : Void**) : Win32cr::System::Js::JsErrorCode
     {% if !flag?(:docs) %}
-    C.JsCallFunction(function, arguments, argumentCount, result)
+    Win32cr::LibCBridge.call C.JsCallFunction(function, arguments, argumentCount, result), "chakra.dll"
     {% end %}
   end
 
   def jsConstructObject(function : Void*, arguments : Void**, argumentCount : UInt16, result : Void**) : Win32cr::System::Js::JsErrorCode
     {% if !flag?(:docs) %}
-    C.JsConstructObject(function, arguments, argumentCount, result)
+    Win32cr::LibCBridge.call C.JsConstructObject(function, arguments, argumentCount, result), "chakra.dll"
     {% end %}
   end
 
   def jsCreateFunction(nativeFunction : Win32cr::System::Js::JsNativeFunction, callbackState : Void*, function : Void**) : Win32cr::System::Js::JsErrorCode
     {% if !flag?(:docs) %}
-    C.JsCreateFunction(nativeFunction, callbackState, function)
+    Win32cr::LibCBridge.call C.JsCreateFunction(nativeFunction, callbackState, function), "chakra.dll"
     {% end %}
   end
 
   def jsCreateError(message : Void*, error : Void**) : Win32cr::System::Js::JsErrorCode
     {% if !flag?(:docs) %}
-    C.JsCreateError(message, error)
+    Win32cr::LibCBridge.call C.JsCreateError(message, error), "chakra.dll"
     {% end %}
   end
 
   def jsCreateRangeError(message : Void*, error : Void**) : Win32cr::System::Js::JsErrorCode
     {% if !flag?(:docs) %}
-    C.JsCreateRangeError(message, error)
+    Win32cr::LibCBridge.call C.JsCreateRangeError(message, error), "chakra.dll"
     {% end %}
   end
 
   def jsCreateReferenceError(message : Void*, error : Void**) : Win32cr::System::Js::JsErrorCode
     {% if !flag?(:docs) %}
-    C.JsCreateReferenceError(message, error)
+    Win32cr::LibCBridge.call C.JsCreateReferenceError(message, error), "chakra.dll"
     {% end %}
   end
 
   def jsCreateSyntaxError(message : Void*, error : Void**) : Win32cr::System::Js::JsErrorCode
     {% if !flag?(:docs) %}
-    C.JsCreateSyntaxError(message, error)
+    Win32cr::LibCBridge.call C.JsCreateSyntaxError(message, error), "chakra.dll"
     {% end %}
   end
 
   def jsCreateTypeError(message : Void*, error : Void**) : Win32cr::System::Js::JsErrorCode
     {% if !flag?(:docs) %}
-    C.JsCreateTypeError(message, error)
+    Win32cr::LibCBridge.call C.JsCreateTypeError(message, error), "chakra.dll"
     {% end %}
   end
 
   def jsCreateURIError(message : Void*, error : Void**) : Win32cr::System::Js::JsErrorCode
     {% if !flag?(:docs) %}
-    C.JsCreateURIError(message, error)
+    Win32cr::LibCBridge.call C.JsCreateURIError(message, error), "chakra.dll"
     {% end %}
   end
 
   def jsHasException(hasException : Bool*) : Win32cr::System::Js::JsErrorCode
     {% if !flag?(:docs) %}
-    C.JsHasException(hasException)
+    Win32cr::LibCBridge.call C.JsHasException(hasException), "chakra.dll"
     {% end %}
   end
 
   def jsGetAndClearException(exception : Void**) : Win32cr::System::Js::JsErrorCode
     {% if !flag?(:docs) %}
-    C.JsGetAndClearException(exception)
+    Win32cr::LibCBridge.call C.JsGetAndClearException(exception), "chakra.dll"
     {% end %}
   end
 
   def jsSetException(exception : Void*) : Win32cr::System::Js::JsErrorCode
     {% if !flag?(:docs) %}
-    C.JsSetException(exception)
+    Win32cr::LibCBridge.call C.JsSetException(exception), "chakra.dll"
     {% end %}
   end
 
   def jsDisableRuntimeExecution(runtime : Void*) : Win32cr::System::Js::JsErrorCode
     {% if !flag?(:docs) %}
-    C.JsDisableRuntimeExecution(runtime)
+    Win32cr::LibCBridge.call C.JsDisableRuntimeExecution(runtime), "chakra.dll"
     {% end %}
   end
 
   def jsEnableRuntimeExecution(runtime : Void*) : Win32cr::System::Js::JsErrorCode
     {% if !flag?(:docs) %}
-    C.JsEnableRuntimeExecution(runtime)
+    Win32cr::LibCBridge.call C.JsEnableRuntimeExecution(runtime), "chakra.dll"
     {% end %}
   end
 
   def jsIsRuntimeExecutionDisabled(runtime : Void*, isDisabled : Bool*) : Win32cr::System::Js::JsErrorCode
     {% if !flag?(:docs) %}
-    C.JsIsRuntimeExecutionDisabled(runtime, isDisabled)
+    Win32cr::LibCBridge.call C.JsIsRuntimeExecutionDisabled(runtime, isDisabled), "chakra.dll"
     {% end %}
   end
 
   def jsStartProfiling(callback : Void*, eventMask : Win32cr::System::Diagnostics::Debug::ActiveScript::PROFILER_EVENT_MASK, context : UInt32) : Win32cr::System::Js::JsErrorCode
     {% if !flag?(:docs) %}
-    C.JsStartProfiling(callback, eventMask, context)
+    Win32cr::LibCBridge.call C.JsStartProfiling(callback, eventMask, context), "chakra.dll"
     {% end %}
   end
 
   def jsStopProfiling(reason : Win32cr::Foundation::HRESULT) : Win32cr::System::Js::JsErrorCode
     {% if !flag?(:docs) %}
-    C.JsStopProfiling(reason)
+    Win32cr::LibCBridge.call C.JsStopProfiling(reason), "chakra.dll"
     {% end %}
   end
 
   def jsEnumerateHeap(enumerator : Void**) : Win32cr::System::Js::JsErrorCode
     {% if !flag?(:docs) %}
-    C.JsEnumerateHeap(enumerator)
+    Win32cr::LibCBridge.call C.JsEnumerateHeap(enumerator), "chakra.dll"
     {% end %}
   end
 
   def jsIsEnumeratingHeap(isEnumeratingHeap : Bool*) : Win32cr::System::Js::JsErrorCode
     {% if !flag?(:docs) %}
-    C.JsIsEnumeratingHeap(isEnumeratingHeap)
+    Win32cr::LibCBridge.call C.JsIsEnumeratingHeap(isEnumeratingHeap), "chakra.dll"
     {% end %}
   end
 

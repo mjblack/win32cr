@@ -4379,1933 +4379,1933 @@ module Win32cr::System::ApplicationInstallationAndServicing
 
   def msiCloseHandle(hAny : Win32cr::System::ApplicationInstallationAndServicing::MSIHANDLE) : UInt32
     {% if !flag?(:docs) %}
-    C.MsiCloseHandle(hAny)
+    Win32cr::LibCBridge.call C.MsiCloseHandle(hAny), "msi.dll"
     {% end %}
   end
 
   def msiCloseAllHandles : UInt32
     {% if !flag?(:docs) %}
-    C.MsiCloseAllHandles
+    Win32cr::LibCBridge.call C.MsiCloseAllHandles, "msi.dll"
     {% end %}
   end
 
   def msiSetInternalUI(dwUILevel : Win32cr::System::ApplicationInstallationAndServicing::INSTALLUILEVEL, phWnd : Win32cr::Foundation::HWND*) : Win32cr::System::ApplicationInstallationAndServicing::INSTALLUILEVEL
     {% if !flag?(:docs) %}
-    C.MsiSetInternalUI(dwUILevel, phWnd)
+    Win32cr::LibCBridge.call C.MsiSetInternalUI(dwUILevel, phWnd), "msi.dll"
     {% end %}
   end
 
   def msiSetExternalUIA(puiHandler : Win32cr::System::ApplicationInstallationAndServicing::INSTALLUI_HANDLERA, dwMessageFilter : UInt32, pvContext : Void*) : Win32cr::System::ApplicationInstallationAndServicing::INSTALLUI_HANDLERA
     {% if !flag?(:docs) %}
-    C.MsiSetExternalUIA(puiHandler, dwMessageFilter, pvContext)
+    Win32cr::LibCBridge.call C.MsiSetExternalUIA(puiHandler, dwMessageFilter, pvContext), "msi.dll"
     {% end %}
   end
 
   def msiSetExternalUIW(puiHandler : Win32cr::System::ApplicationInstallationAndServicing::INSTALLUI_HANDLERW, dwMessageFilter : UInt32, pvContext : Void*) : Win32cr::System::ApplicationInstallationAndServicing::INSTALLUI_HANDLERW
     {% if !flag?(:docs) %}
-    C.MsiSetExternalUIW(puiHandler, dwMessageFilter, pvContext)
+    Win32cr::LibCBridge.call C.MsiSetExternalUIW(puiHandler, dwMessageFilter, pvContext), "msi.dll"
     {% end %}
   end
 
   def msiSetExternalUIRecord(puiHandler : Win32cr::System::ApplicationInstallationAndServicing::INSTALLUI_HANDLER_RECORD, dwMessageFilter : UInt32, pvContext : Void*, ppuiPrevHandler : Win32cr::System::ApplicationInstallationAndServicing::INSTALLUI_HANDLER_RECORD*) : UInt32
     {% if !flag?(:docs) %}
-    C.MsiSetExternalUIRecord(puiHandler, dwMessageFilter, pvContext, ppuiPrevHandler)
+    Win32cr::LibCBridge.call C.MsiSetExternalUIRecord(puiHandler, dwMessageFilter, pvContext, ppuiPrevHandler), "msi.dll"
     {% end %}
   end
 
   def msiEnableLogA(dwLogMode : Win32cr::System::ApplicationInstallationAndServicing::INSTALLLOGMODE, szLogFile : Win32cr::Foundation::PSTR, dwLogAttributes : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.MsiEnableLogA(dwLogMode, szLogFile, dwLogAttributes)
+    Win32cr::LibCBridge.call C.MsiEnableLogA(dwLogMode, szLogFile, dwLogAttributes), "msi.dll"
     {% end %}
   end
 
   def msiEnableLogW(dwLogMode : Win32cr::System::ApplicationInstallationAndServicing::INSTALLLOGMODE, szLogFile : Win32cr::Foundation::PWSTR, dwLogAttributes : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.MsiEnableLogW(dwLogMode, szLogFile, dwLogAttributes)
+    Win32cr::LibCBridge.call C.MsiEnableLogW(dwLogMode, szLogFile, dwLogAttributes), "msi.dll"
     {% end %}
   end
 
   def msiQueryProductStateA(szProduct : Win32cr::Foundation::PSTR) : Win32cr::System::ApplicationInstallationAndServicing::INSTALLSTATE
     {% if !flag?(:docs) %}
-    C.MsiQueryProductStateA(szProduct)
+    Win32cr::LibCBridge.call C.MsiQueryProductStateA(szProduct), "msi.dll"
     {% end %}
   end
 
   def msiQueryProductStateW(szProduct : Win32cr::Foundation::PWSTR) : Win32cr::System::ApplicationInstallationAndServicing::INSTALLSTATE
     {% if !flag?(:docs) %}
-    C.MsiQueryProductStateW(szProduct)
+    Win32cr::LibCBridge.call C.MsiQueryProductStateW(szProduct), "msi.dll"
     {% end %}
   end
 
   def msiGetProductInfoA(szProduct : Win32cr::Foundation::PSTR, szAttribute : Win32cr::Foundation::PSTR, lpValueBuf : Win32cr::Foundation::PSTR, pcchValueBuf : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.MsiGetProductInfoA(szProduct, szAttribute, lpValueBuf, pcchValueBuf)
+    Win32cr::LibCBridge.call C.MsiGetProductInfoA(szProduct, szAttribute, lpValueBuf, pcchValueBuf), "msi.dll"
     {% end %}
   end
 
   def msiGetProductInfoW(szProduct : Win32cr::Foundation::PWSTR, szAttribute : Win32cr::Foundation::PWSTR, lpValueBuf : Win32cr::Foundation::PWSTR, pcchValueBuf : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.MsiGetProductInfoW(szProduct, szAttribute, lpValueBuf, pcchValueBuf)
+    Win32cr::LibCBridge.call C.MsiGetProductInfoW(szProduct, szAttribute, lpValueBuf, pcchValueBuf), "msi.dll"
     {% end %}
   end
 
   def msiGetProductInfoExA(szProductCode : Win32cr::Foundation::PSTR, szUserSid : Win32cr::Foundation::PSTR, dwContext : Win32cr::System::ApplicationInstallationAndServicing::MSIINSTALLCONTEXT, szProperty : Win32cr::Foundation::PSTR, szValue : Win32cr::Foundation::PSTR, pcchValue : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.MsiGetProductInfoExA(szProductCode, szUserSid, dwContext, szProperty, szValue, pcchValue)
+    Win32cr::LibCBridge.call C.MsiGetProductInfoExA(szProductCode, szUserSid, dwContext, szProperty, szValue, pcchValue), "msi.dll"
     {% end %}
   end
 
   def msiGetProductInfoExW(szProductCode : Win32cr::Foundation::PWSTR, szUserSid : Win32cr::Foundation::PWSTR, dwContext : Win32cr::System::ApplicationInstallationAndServicing::MSIINSTALLCONTEXT, szProperty : Win32cr::Foundation::PWSTR, szValue : Win32cr::Foundation::PWSTR, pcchValue : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.MsiGetProductInfoExW(szProductCode, szUserSid, dwContext, szProperty, szValue, pcchValue)
+    Win32cr::LibCBridge.call C.MsiGetProductInfoExW(szProductCode, szUserSid, dwContext, szProperty, szValue, pcchValue), "msi.dll"
     {% end %}
   end
 
   def msiInstallProductA(szPackagePath : Win32cr::Foundation::PSTR, szCommandLine : Win32cr::Foundation::PSTR) : UInt32
     {% if !flag?(:docs) %}
-    C.MsiInstallProductA(szPackagePath, szCommandLine)
+    Win32cr::LibCBridge.call C.MsiInstallProductA(szPackagePath, szCommandLine), "msi.dll"
     {% end %}
   end
 
   def msiInstallProductW(szPackagePath : Win32cr::Foundation::PWSTR, szCommandLine : Win32cr::Foundation::PWSTR) : UInt32
     {% if !flag?(:docs) %}
-    C.MsiInstallProductW(szPackagePath, szCommandLine)
+    Win32cr::LibCBridge.call C.MsiInstallProductW(szPackagePath, szCommandLine), "msi.dll"
     {% end %}
   end
 
   def msiConfigureProductA(szProduct : Win32cr::Foundation::PSTR, iInstallLevel : Win32cr::System::ApplicationInstallationAndServicing::INSTALLLEVEL, eInstallState : Win32cr::System::ApplicationInstallationAndServicing::INSTALLSTATE) : UInt32
     {% if !flag?(:docs) %}
-    C.MsiConfigureProductA(szProduct, iInstallLevel, eInstallState)
+    Win32cr::LibCBridge.call C.MsiConfigureProductA(szProduct, iInstallLevel, eInstallState), "msi.dll"
     {% end %}
   end
 
   def msiConfigureProductW(szProduct : Win32cr::Foundation::PWSTR, iInstallLevel : Win32cr::System::ApplicationInstallationAndServicing::INSTALLLEVEL, eInstallState : Win32cr::System::ApplicationInstallationAndServicing::INSTALLSTATE) : UInt32
     {% if !flag?(:docs) %}
-    C.MsiConfigureProductW(szProduct, iInstallLevel, eInstallState)
+    Win32cr::LibCBridge.call C.MsiConfigureProductW(szProduct, iInstallLevel, eInstallState), "msi.dll"
     {% end %}
   end
 
   def msiConfigureProductExA(szProduct : Win32cr::Foundation::PSTR, iInstallLevel : Win32cr::System::ApplicationInstallationAndServicing::INSTALLLEVEL, eInstallState : Win32cr::System::ApplicationInstallationAndServicing::INSTALLSTATE, szCommandLine : Win32cr::Foundation::PSTR) : UInt32
     {% if !flag?(:docs) %}
-    C.MsiConfigureProductExA(szProduct, iInstallLevel, eInstallState, szCommandLine)
+    Win32cr::LibCBridge.call C.MsiConfigureProductExA(szProduct, iInstallLevel, eInstallState, szCommandLine), "msi.dll"
     {% end %}
   end
 
   def msiConfigureProductExW(szProduct : Win32cr::Foundation::PWSTR, iInstallLevel : Win32cr::System::ApplicationInstallationAndServicing::INSTALLLEVEL, eInstallState : Win32cr::System::ApplicationInstallationAndServicing::INSTALLSTATE, szCommandLine : Win32cr::Foundation::PWSTR) : UInt32
     {% if !flag?(:docs) %}
-    C.MsiConfigureProductExW(szProduct, iInstallLevel, eInstallState, szCommandLine)
+    Win32cr::LibCBridge.call C.MsiConfigureProductExW(szProduct, iInstallLevel, eInstallState, szCommandLine), "msi.dll"
     {% end %}
   end
 
   def msiReinstallProductA(szProduct : Win32cr::Foundation::PSTR, szReinstallMode : Win32cr::System::ApplicationInstallationAndServicing::REINSTALLMODE) : UInt32
     {% if !flag?(:docs) %}
-    C.MsiReinstallProductA(szProduct, szReinstallMode)
+    Win32cr::LibCBridge.call C.MsiReinstallProductA(szProduct, szReinstallMode), "msi.dll"
     {% end %}
   end
 
   def msiReinstallProductW(szProduct : Win32cr::Foundation::PWSTR, szReinstallMode : Win32cr::System::ApplicationInstallationAndServicing::REINSTALLMODE) : UInt32
     {% if !flag?(:docs) %}
-    C.MsiReinstallProductW(szProduct, szReinstallMode)
+    Win32cr::LibCBridge.call C.MsiReinstallProductW(szProduct, szReinstallMode), "msi.dll"
     {% end %}
   end
 
   def msiAdvertiseProductExA(szPackagePath : Win32cr::Foundation::PSTR, szScriptfilePath : Win32cr::Foundation::PSTR, szTransforms : Win32cr::Foundation::PSTR, lgidLanguage : UInt16, dwPlatform : UInt32, dwOptions : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.MsiAdvertiseProductExA(szPackagePath, szScriptfilePath, szTransforms, lgidLanguage, dwPlatform, dwOptions)
+    Win32cr::LibCBridge.call C.MsiAdvertiseProductExA(szPackagePath, szScriptfilePath, szTransforms, lgidLanguage, dwPlatform, dwOptions), "msi.dll"
     {% end %}
   end
 
   def msiAdvertiseProductExW(szPackagePath : Win32cr::Foundation::PWSTR, szScriptfilePath : Win32cr::Foundation::PWSTR, szTransforms : Win32cr::Foundation::PWSTR, lgidLanguage : UInt16, dwPlatform : UInt32, dwOptions : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.MsiAdvertiseProductExW(szPackagePath, szScriptfilePath, szTransforms, lgidLanguage, dwPlatform, dwOptions)
+    Win32cr::LibCBridge.call C.MsiAdvertiseProductExW(szPackagePath, szScriptfilePath, szTransforms, lgidLanguage, dwPlatform, dwOptions), "msi.dll"
     {% end %}
   end
 
   def msiAdvertiseProductA(szPackagePath : Win32cr::Foundation::PSTR, szScriptfilePath : Win32cr::Foundation::PSTR, szTransforms : Win32cr::Foundation::PSTR, lgidLanguage : UInt16) : UInt32
     {% if !flag?(:docs) %}
-    C.MsiAdvertiseProductA(szPackagePath, szScriptfilePath, szTransforms, lgidLanguage)
+    Win32cr::LibCBridge.call C.MsiAdvertiseProductA(szPackagePath, szScriptfilePath, szTransforms, lgidLanguage), "msi.dll"
     {% end %}
   end
 
   def msiAdvertiseProductW(szPackagePath : Win32cr::Foundation::PWSTR, szScriptfilePath : Win32cr::Foundation::PWSTR, szTransforms : Win32cr::Foundation::PWSTR, lgidLanguage : UInt16) : UInt32
     {% if !flag?(:docs) %}
-    C.MsiAdvertiseProductW(szPackagePath, szScriptfilePath, szTransforms, lgidLanguage)
+    Win32cr::LibCBridge.call C.MsiAdvertiseProductW(szPackagePath, szScriptfilePath, szTransforms, lgidLanguage), "msi.dll"
     {% end %}
   end
 
   def msiProcessAdvertiseScriptA(szScriptFile : Win32cr::Foundation::PSTR, szIconFolder : Win32cr::Foundation::PSTR, hRegData : Win32cr::System::Registry::HKEY, fShortcuts : Win32cr::Foundation::BOOL, fRemoveItems : Win32cr::Foundation::BOOL) : UInt32
     {% if !flag?(:docs) %}
-    C.MsiProcessAdvertiseScriptA(szScriptFile, szIconFolder, hRegData, fShortcuts, fRemoveItems)
+    Win32cr::LibCBridge.call C.MsiProcessAdvertiseScriptA(szScriptFile, szIconFolder, hRegData, fShortcuts, fRemoveItems), "msi.dll"
     {% end %}
   end
 
   def msiProcessAdvertiseScriptW(szScriptFile : Win32cr::Foundation::PWSTR, szIconFolder : Win32cr::Foundation::PWSTR, hRegData : Win32cr::System::Registry::HKEY, fShortcuts : Win32cr::Foundation::BOOL, fRemoveItems : Win32cr::Foundation::BOOL) : UInt32
     {% if !flag?(:docs) %}
-    C.MsiProcessAdvertiseScriptW(szScriptFile, szIconFolder, hRegData, fShortcuts, fRemoveItems)
+    Win32cr::LibCBridge.call C.MsiProcessAdvertiseScriptW(szScriptFile, szIconFolder, hRegData, fShortcuts, fRemoveItems), "msi.dll"
     {% end %}
   end
 
   def msiAdvertiseScriptA(szScriptFile : Win32cr::Foundation::PSTR, dwFlags : UInt32, phRegData : Win32cr::System::Registry::HKEY*, fRemoveItems : Win32cr::Foundation::BOOL) : UInt32
     {% if !flag?(:docs) %}
-    C.MsiAdvertiseScriptA(szScriptFile, dwFlags, phRegData, fRemoveItems)
+    Win32cr::LibCBridge.call C.MsiAdvertiseScriptA(szScriptFile, dwFlags, phRegData, fRemoveItems), "msi.dll"
     {% end %}
   end
 
   def msiAdvertiseScriptW(szScriptFile : Win32cr::Foundation::PWSTR, dwFlags : UInt32, phRegData : Win32cr::System::Registry::HKEY*, fRemoveItems : Win32cr::Foundation::BOOL) : UInt32
     {% if !flag?(:docs) %}
-    C.MsiAdvertiseScriptW(szScriptFile, dwFlags, phRegData, fRemoveItems)
+    Win32cr::LibCBridge.call C.MsiAdvertiseScriptW(szScriptFile, dwFlags, phRegData, fRemoveItems), "msi.dll"
     {% end %}
   end
 
   def msiGetProductInfoFromScriptA(szScriptFile : Win32cr::Foundation::PSTR, lpProductBuf39 : Win32cr::Foundation::PSTR, plgidLanguage : UInt16*, pdwVersion : UInt32*, lpNameBuf : Win32cr::Foundation::PSTR, pcchNameBuf : UInt32*, lpPackageBuf : Win32cr::Foundation::PSTR, pcchPackageBuf : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.MsiGetProductInfoFromScriptA(szScriptFile, lpProductBuf39, plgidLanguage, pdwVersion, lpNameBuf, pcchNameBuf, lpPackageBuf, pcchPackageBuf)
+    Win32cr::LibCBridge.call C.MsiGetProductInfoFromScriptA(szScriptFile, lpProductBuf39, plgidLanguage, pdwVersion, lpNameBuf, pcchNameBuf, lpPackageBuf, pcchPackageBuf), "msi.dll"
     {% end %}
   end
 
   def msiGetProductInfoFromScriptW(szScriptFile : Win32cr::Foundation::PWSTR, lpProductBuf39 : Win32cr::Foundation::PWSTR, plgidLanguage : UInt16*, pdwVersion : UInt32*, lpNameBuf : Win32cr::Foundation::PWSTR, pcchNameBuf : UInt32*, lpPackageBuf : Win32cr::Foundation::PWSTR, pcchPackageBuf : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.MsiGetProductInfoFromScriptW(szScriptFile, lpProductBuf39, plgidLanguage, pdwVersion, lpNameBuf, pcchNameBuf, lpPackageBuf, pcchPackageBuf)
+    Win32cr::LibCBridge.call C.MsiGetProductInfoFromScriptW(szScriptFile, lpProductBuf39, plgidLanguage, pdwVersion, lpNameBuf, pcchNameBuf, lpPackageBuf, pcchPackageBuf), "msi.dll"
     {% end %}
   end
 
   def msiGetProductCodeA(szComponent : Win32cr::Foundation::PSTR, lpBuf39 : Win32cr::Foundation::PSTR) : UInt32
     {% if !flag?(:docs) %}
-    C.MsiGetProductCodeA(szComponent, lpBuf39)
+    Win32cr::LibCBridge.call C.MsiGetProductCodeA(szComponent, lpBuf39), "msi.dll"
     {% end %}
   end
 
   def msiGetProductCodeW(szComponent : Win32cr::Foundation::PWSTR, lpBuf39 : Win32cr::Foundation::PWSTR) : UInt32
     {% if !flag?(:docs) %}
-    C.MsiGetProductCodeW(szComponent, lpBuf39)
+    Win32cr::LibCBridge.call C.MsiGetProductCodeW(szComponent, lpBuf39), "msi.dll"
     {% end %}
   end
 
   def msiGetUserInfoA(szProduct : Win32cr::Foundation::PSTR, lpUserNameBuf : Win32cr::Foundation::PSTR, pcchUserNameBuf : UInt32*, lpOrgNameBuf : Win32cr::Foundation::PSTR, pcchOrgNameBuf : UInt32*, lpSerialBuf : Win32cr::Foundation::PSTR, pcchSerialBuf : UInt32*) : Win32cr::System::ApplicationInstallationAndServicing::USERINFOSTATE
     {% if !flag?(:docs) %}
-    C.MsiGetUserInfoA(szProduct, lpUserNameBuf, pcchUserNameBuf, lpOrgNameBuf, pcchOrgNameBuf, lpSerialBuf, pcchSerialBuf)
+    Win32cr::LibCBridge.call C.MsiGetUserInfoA(szProduct, lpUserNameBuf, pcchUserNameBuf, lpOrgNameBuf, pcchOrgNameBuf, lpSerialBuf, pcchSerialBuf), "msi.dll"
     {% end %}
   end
 
   def msiGetUserInfoW(szProduct : Win32cr::Foundation::PWSTR, lpUserNameBuf : Win32cr::Foundation::PWSTR, pcchUserNameBuf : UInt32*, lpOrgNameBuf : Win32cr::Foundation::PWSTR, pcchOrgNameBuf : UInt32*, lpSerialBuf : Win32cr::Foundation::PWSTR, pcchSerialBuf : UInt32*) : Win32cr::System::ApplicationInstallationAndServicing::USERINFOSTATE
     {% if !flag?(:docs) %}
-    C.MsiGetUserInfoW(szProduct, lpUserNameBuf, pcchUserNameBuf, lpOrgNameBuf, pcchOrgNameBuf, lpSerialBuf, pcchSerialBuf)
+    Win32cr::LibCBridge.call C.MsiGetUserInfoW(szProduct, lpUserNameBuf, pcchUserNameBuf, lpOrgNameBuf, pcchOrgNameBuf, lpSerialBuf, pcchSerialBuf), "msi.dll"
     {% end %}
   end
 
   def msiCollectUserInfoA(szProduct : Win32cr::Foundation::PSTR) : UInt32
     {% if !flag?(:docs) %}
-    C.MsiCollectUserInfoA(szProduct)
+    Win32cr::LibCBridge.call C.MsiCollectUserInfoA(szProduct), "msi.dll"
     {% end %}
   end
 
   def msiCollectUserInfoW(szProduct : Win32cr::Foundation::PWSTR) : UInt32
     {% if !flag?(:docs) %}
-    C.MsiCollectUserInfoW(szProduct)
+    Win32cr::LibCBridge.call C.MsiCollectUserInfoW(szProduct), "msi.dll"
     {% end %}
   end
 
   def msiApplyPatchA(szPatchPackage : Win32cr::Foundation::PSTR, szInstallPackage : Win32cr::Foundation::PSTR, eInstallType : Win32cr::System::ApplicationInstallationAndServicing::INSTALLTYPE, szCommandLine : Win32cr::Foundation::PSTR) : UInt32
     {% if !flag?(:docs) %}
-    C.MsiApplyPatchA(szPatchPackage, szInstallPackage, eInstallType, szCommandLine)
+    Win32cr::LibCBridge.call C.MsiApplyPatchA(szPatchPackage, szInstallPackage, eInstallType, szCommandLine), "msi.dll"
     {% end %}
   end
 
   def msiApplyPatchW(szPatchPackage : Win32cr::Foundation::PWSTR, szInstallPackage : Win32cr::Foundation::PWSTR, eInstallType : Win32cr::System::ApplicationInstallationAndServicing::INSTALLTYPE, szCommandLine : Win32cr::Foundation::PWSTR) : UInt32
     {% if !flag?(:docs) %}
-    C.MsiApplyPatchW(szPatchPackage, szInstallPackage, eInstallType, szCommandLine)
+    Win32cr::LibCBridge.call C.MsiApplyPatchW(szPatchPackage, szInstallPackage, eInstallType, szCommandLine), "msi.dll"
     {% end %}
   end
 
   def msiGetPatchInfoA(szPatch : Win32cr::Foundation::PSTR, szAttribute : Win32cr::Foundation::PSTR, lpValueBuf : Win32cr::Foundation::PSTR, pcchValueBuf : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.MsiGetPatchInfoA(szPatch, szAttribute, lpValueBuf, pcchValueBuf)
+    Win32cr::LibCBridge.call C.MsiGetPatchInfoA(szPatch, szAttribute, lpValueBuf, pcchValueBuf), "msi.dll"
     {% end %}
   end
 
   def msiGetPatchInfoW(szPatch : Win32cr::Foundation::PWSTR, szAttribute : Win32cr::Foundation::PWSTR, lpValueBuf : Win32cr::Foundation::PWSTR, pcchValueBuf : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.MsiGetPatchInfoW(szPatch, szAttribute, lpValueBuf, pcchValueBuf)
+    Win32cr::LibCBridge.call C.MsiGetPatchInfoW(szPatch, szAttribute, lpValueBuf, pcchValueBuf), "msi.dll"
     {% end %}
   end
 
   def msiEnumPatchesA(szProduct : Win32cr::Foundation::PSTR, iPatchIndex : UInt32, lpPatchBuf : Win32cr::Foundation::PSTR, lpTransformsBuf : Win32cr::Foundation::PSTR, pcchTransformsBuf : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.MsiEnumPatchesA(szProduct, iPatchIndex, lpPatchBuf, lpTransformsBuf, pcchTransformsBuf)
+    Win32cr::LibCBridge.call C.MsiEnumPatchesA(szProduct, iPatchIndex, lpPatchBuf, lpTransformsBuf, pcchTransformsBuf), "msi.dll"
     {% end %}
   end
 
   def msiEnumPatchesW(szProduct : Win32cr::Foundation::PWSTR, iPatchIndex : UInt32, lpPatchBuf : Win32cr::Foundation::PWSTR, lpTransformsBuf : Win32cr::Foundation::PWSTR, pcchTransformsBuf : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.MsiEnumPatchesW(szProduct, iPatchIndex, lpPatchBuf, lpTransformsBuf, pcchTransformsBuf)
+    Win32cr::LibCBridge.call C.MsiEnumPatchesW(szProduct, iPatchIndex, lpPatchBuf, lpTransformsBuf, pcchTransformsBuf), "msi.dll"
     {% end %}
   end
 
   def msiRemovePatchesA(szPatchList : Win32cr::Foundation::PSTR, szProductCode : Win32cr::Foundation::PSTR, eUninstallType : Win32cr::System::ApplicationInstallationAndServicing::INSTALLTYPE, szPropertyList : Win32cr::Foundation::PSTR) : UInt32
     {% if !flag?(:docs) %}
-    C.MsiRemovePatchesA(szPatchList, szProductCode, eUninstallType, szPropertyList)
+    Win32cr::LibCBridge.call C.MsiRemovePatchesA(szPatchList, szProductCode, eUninstallType, szPropertyList), "msi.dll"
     {% end %}
   end
 
   def msiRemovePatchesW(szPatchList : Win32cr::Foundation::PWSTR, szProductCode : Win32cr::Foundation::PWSTR, eUninstallType : Win32cr::System::ApplicationInstallationAndServicing::INSTALLTYPE, szPropertyList : Win32cr::Foundation::PWSTR) : UInt32
     {% if !flag?(:docs) %}
-    C.MsiRemovePatchesW(szPatchList, szProductCode, eUninstallType, szPropertyList)
+    Win32cr::LibCBridge.call C.MsiRemovePatchesW(szPatchList, szProductCode, eUninstallType, szPropertyList), "msi.dll"
     {% end %}
   end
 
   def msiExtractPatchXMLDataA(szPatchPath : Win32cr::Foundation::PSTR, dwReserved : UInt32, szXMLData : Win32cr::Foundation::PSTR, pcchXMLData : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.MsiExtractPatchXMLDataA(szPatchPath, dwReserved, szXMLData, pcchXMLData)
+    Win32cr::LibCBridge.call C.MsiExtractPatchXMLDataA(szPatchPath, dwReserved, szXMLData, pcchXMLData), "msi.dll"
     {% end %}
   end
 
   def msiExtractPatchXMLDataW(szPatchPath : Win32cr::Foundation::PWSTR, dwReserved : UInt32, szXMLData : Win32cr::Foundation::PWSTR, pcchXMLData : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.MsiExtractPatchXMLDataW(szPatchPath, dwReserved, szXMLData, pcchXMLData)
+    Win32cr::LibCBridge.call C.MsiExtractPatchXMLDataW(szPatchPath, dwReserved, szXMLData, pcchXMLData), "msi.dll"
     {% end %}
   end
 
   def msiGetPatchInfoExA(szPatchCode : Win32cr::Foundation::PSTR, szProductCode : Win32cr::Foundation::PSTR, szUserSid : Win32cr::Foundation::PSTR, dwContext : Win32cr::System::ApplicationInstallationAndServicing::MSIINSTALLCONTEXT, szProperty : Win32cr::Foundation::PSTR, lpValue : Win32cr::Foundation::PSTR, pcchValue : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.MsiGetPatchInfoExA(szPatchCode, szProductCode, szUserSid, dwContext, szProperty, lpValue, pcchValue)
+    Win32cr::LibCBridge.call C.MsiGetPatchInfoExA(szPatchCode, szProductCode, szUserSid, dwContext, szProperty, lpValue, pcchValue), "msi.dll"
     {% end %}
   end
 
   def msiGetPatchInfoExW(szPatchCode : Win32cr::Foundation::PWSTR, szProductCode : Win32cr::Foundation::PWSTR, szUserSid : Win32cr::Foundation::PWSTR, dwContext : Win32cr::System::ApplicationInstallationAndServicing::MSIINSTALLCONTEXT, szProperty : Win32cr::Foundation::PWSTR, lpValue : Win32cr::Foundation::PWSTR, pcchValue : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.MsiGetPatchInfoExW(szPatchCode, szProductCode, szUserSid, dwContext, szProperty, lpValue, pcchValue)
+    Win32cr::LibCBridge.call C.MsiGetPatchInfoExW(szPatchCode, szProductCode, szUserSid, dwContext, szProperty, lpValue, pcchValue), "msi.dll"
     {% end %}
   end
 
   def msiApplyMultiplePatchesA(szPatchPackages : Win32cr::Foundation::PSTR, szProductCode : Win32cr::Foundation::PSTR, szPropertiesList : Win32cr::Foundation::PSTR) : UInt32
     {% if !flag?(:docs) %}
-    C.MsiApplyMultiplePatchesA(szPatchPackages, szProductCode, szPropertiesList)
+    Win32cr::LibCBridge.call C.MsiApplyMultiplePatchesA(szPatchPackages, szProductCode, szPropertiesList), "msi.dll"
     {% end %}
   end
 
   def msiApplyMultiplePatchesW(szPatchPackages : Win32cr::Foundation::PWSTR, szProductCode : Win32cr::Foundation::PWSTR, szPropertiesList : Win32cr::Foundation::PWSTR) : UInt32
     {% if !flag?(:docs) %}
-    C.MsiApplyMultiplePatchesW(szPatchPackages, szProductCode, szPropertiesList)
+    Win32cr::LibCBridge.call C.MsiApplyMultiplePatchesW(szPatchPackages, szProductCode, szPropertiesList), "msi.dll"
     {% end %}
   end
 
   def msiDeterminePatchSequenceA(szProductCode : Win32cr::Foundation::PSTR, szUserSid : Win32cr::Foundation::PSTR, dwContext : Win32cr::System::ApplicationInstallationAndServicing::MSIINSTALLCONTEXT, cPatchInfo : UInt32, pPatchInfo : Win32cr::System::ApplicationInstallationAndServicing::MSIPATCHSEQUENCEINFOA*) : UInt32
     {% if !flag?(:docs) %}
-    C.MsiDeterminePatchSequenceA(szProductCode, szUserSid, dwContext, cPatchInfo, pPatchInfo)
+    Win32cr::LibCBridge.call C.MsiDeterminePatchSequenceA(szProductCode, szUserSid, dwContext, cPatchInfo, pPatchInfo), "msi.dll"
     {% end %}
   end
 
   def msiDeterminePatchSequenceW(szProductCode : Win32cr::Foundation::PWSTR, szUserSid : Win32cr::Foundation::PWSTR, dwContext : Win32cr::System::ApplicationInstallationAndServicing::MSIINSTALLCONTEXT, cPatchInfo : UInt32, pPatchInfo : Win32cr::System::ApplicationInstallationAndServicing::MSIPATCHSEQUENCEINFOW*) : UInt32
     {% if !flag?(:docs) %}
-    C.MsiDeterminePatchSequenceW(szProductCode, szUserSid, dwContext, cPatchInfo, pPatchInfo)
+    Win32cr::LibCBridge.call C.MsiDeterminePatchSequenceW(szProductCode, szUserSid, dwContext, cPatchInfo, pPatchInfo), "msi.dll"
     {% end %}
   end
 
   def msiDetermineApplicablePatchesA(szProductPackagePath : Win32cr::Foundation::PSTR, cPatchInfo : UInt32, pPatchInfo : Win32cr::System::ApplicationInstallationAndServicing::MSIPATCHSEQUENCEINFOA*) : UInt32
     {% if !flag?(:docs) %}
-    C.MsiDetermineApplicablePatchesA(szProductPackagePath, cPatchInfo, pPatchInfo)
+    Win32cr::LibCBridge.call C.MsiDetermineApplicablePatchesA(szProductPackagePath, cPatchInfo, pPatchInfo), "msi.dll"
     {% end %}
   end
 
   def msiDetermineApplicablePatchesW(szProductPackagePath : Win32cr::Foundation::PWSTR, cPatchInfo : UInt32, pPatchInfo : Win32cr::System::ApplicationInstallationAndServicing::MSIPATCHSEQUENCEINFOW*) : UInt32
     {% if !flag?(:docs) %}
-    C.MsiDetermineApplicablePatchesW(szProductPackagePath, cPatchInfo, pPatchInfo)
+    Win32cr::LibCBridge.call C.MsiDetermineApplicablePatchesW(szProductPackagePath, cPatchInfo, pPatchInfo), "msi.dll"
     {% end %}
   end
 
   def msiEnumPatchesExA(szProductCode : Win32cr::Foundation::PSTR, szUserSid : Win32cr::Foundation::PSTR, dwContext : UInt32, dwFilter : UInt32, dwIndex : UInt32, szPatchCode : Win32cr::Foundation::PSTR, szTargetProductCode : Win32cr::Foundation::PSTR, pdwTargetProductContext : Win32cr::System::ApplicationInstallationAndServicing::MSIINSTALLCONTEXT*, szTargetUserSid : Win32cr::Foundation::PSTR, pcchTargetUserSid : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.MsiEnumPatchesExA(szProductCode, szUserSid, dwContext, dwFilter, dwIndex, szPatchCode, szTargetProductCode, pdwTargetProductContext, szTargetUserSid, pcchTargetUserSid)
+    Win32cr::LibCBridge.call C.MsiEnumPatchesExA(szProductCode, szUserSid, dwContext, dwFilter, dwIndex, szPatchCode, szTargetProductCode, pdwTargetProductContext, szTargetUserSid, pcchTargetUserSid), "msi.dll"
     {% end %}
   end
 
   def msiEnumPatchesExW(szProductCode : Win32cr::Foundation::PWSTR, szUserSid : Win32cr::Foundation::PWSTR, dwContext : UInt32, dwFilter : UInt32, dwIndex : UInt32, szPatchCode : Win32cr::Foundation::PWSTR, szTargetProductCode : Win32cr::Foundation::PWSTR, pdwTargetProductContext : Win32cr::System::ApplicationInstallationAndServicing::MSIINSTALLCONTEXT*, szTargetUserSid : Win32cr::Foundation::PWSTR, pcchTargetUserSid : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.MsiEnumPatchesExW(szProductCode, szUserSid, dwContext, dwFilter, dwIndex, szPatchCode, szTargetProductCode, pdwTargetProductContext, szTargetUserSid, pcchTargetUserSid)
+    Win32cr::LibCBridge.call C.MsiEnumPatchesExW(szProductCode, szUserSid, dwContext, dwFilter, dwIndex, szPatchCode, szTargetProductCode, pdwTargetProductContext, szTargetUserSid, pcchTargetUserSid), "msi.dll"
     {% end %}
   end
 
   def msiQueryFeatureStateA(szProduct : Win32cr::Foundation::PSTR, szFeature : Win32cr::Foundation::PSTR) : Win32cr::System::ApplicationInstallationAndServicing::INSTALLSTATE
     {% if !flag?(:docs) %}
-    C.MsiQueryFeatureStateA(szProduct, szFeature)
+    Win32cr::LibCBridge.call C.MsiQueryFeatureStateA(szProduct, szFeature), "msi.dll"
     {% end %}
   end
 
   def msiQueryFeatureStateW(szProduct : Win32cr::Foundation::PWSTR, szFeature : Win32cr::Foundation::PWSTR) : Win32cr::System::ApplicationInstallationAndServicing::INSTALLSTATE
     {% if !flag?(:docs) %}
-    C.MsiQueryFeatureStateW(szProduct, szFeature)
+    Win32cr::LibCBridge.call C.MsiQueryFeatureStateW(szProduct, szFeature), "msi.dll"
     {% end %}
   end
 
   def msiQueryFeatureStateExA(szProductCode : Win32cr::Foundation::PSTR, szUserSid : Win32cr::Foundation::PSTR, dwContext : Win32cr::System::ApplicationInstallationAndServicing::MSIINSTALLCONTEXT, szFeature : Win32cr::Foundation::PSTR, pdwState : Win32cr::System::ApplicationInstallationAndServicing::INSTALLSTATE*) : UInt32
     {% if !flag?(:docs) %}
-    C.MsiQueryFeatureStateExA(szProductCode, szUserSid, dwContext, szFeature, pdwState)
+    Win32cr::LibCBridge.call C.MsiQueryFeatureStateExA(szProductCode, szUserSid, dwContext, szFeature, pdwState), "msi.dll"
     {% end %}
   end
 
   def msiQueryFeatureStateExW(szProductCode : Win32cr::Foundation::PWSTR, szUserSid : Win32cr::Foundation::PWSTR, dwContext : Win32cr::System::ApplicationInstallationAndServicing::MSIINSTALLCONTEXT, szFeature : Win32cr::Foundation::PWSTR, pdwState : Win32cr::System::ApplicationInstallationAndServicing::INSTALLSTATE*) : UInt32
     {% if !flag?(:docs) %}
-    C.MsiQueryFeatureStateExW(szProductCode, szUserSid, dwContext, szFeature, pdwState)
+    Win32cr::LibCBridge.call C.MsiQueryFeatureStateExW(szProductCode, szUserSid, dwContext, szFeature, pdwState), "msi.dll"
     {% end %}
   end
 
   def msiUseFeatureA(szProduct : Win32cr::Foundation::PSTR, szFeature : Win32cr::Foundation::PSTR) : Win32cr::System::ApplicationInstallationAndServicing::INSTALLSTATE
     {% if !flag?(:docs) %}
-    C.MsiUseFeatureA(szProduct, szFeature)
+    Win32cr::LibCBridge.call C.MsiUseFeatureA(szProduct, szFeature), "msi.dll"
     {% end %}
   end
 
   def msiUseFeatureW(szProduct : Win32cr::Foundation::PWSTR, szFeature : Win32cr::Foundation::PWSTR) : Win32cr::System::ApplicationInstallationAndServicing::INSTALLSTATE
     {% if !flag?(:docs) %}
-    C.MsiUseFeatureW(szProduct, szFeature)
+    Win32cr::LibCBridge.call C.MsiUseFeatureW(szProduct, szFeature), "msi.dll"
     {% end %}
   end
 
   def msiUseFeatureExA(szProduct : Win32cr::Foundation::PSTR, szFeature : Win32cr::Foundation::PSTR, dwInstallMode : UInt32, dwReserved : UInt32) : Win32cr::System::ApplicationInstallationAndServicing::INSTALLSTATE
     {% if !flag?(:docs) %}
-    C.MsiUseFeatureExA(szProduct, szFeature, dwInstallMode, dwReserved)
+    Win32cr::LibCBridge.call C.MsiUseFeatureExA(szProduct, szFeature, dwInstallMode, dwReserved), "msi.dll"
     {% end %}
   end
 
   def msiUseFeatureExW(szProduct : Win32cr::Foundation::PWSTR, szFeature : Win32cr::Foundation::PWSTR, dwInstallMode : UInt32, dwReserved : UInt32) : Win32cr::System::ApplicationInstallationAndServicing::INSTALLSTATE
     {% if !flag?(:docs) %}
-    C.MsiUseFeatureExW(szProduct, szFeature, dwInstallMode, dwReserved)
+    Win32cr::LibCBridge.call C.MsiUseFeatureExW(szProduct, szFeature, dwInstallMode, dwReserved), "msi.dll"
     {% end %}
   end
 
   def msiGetFeatureUsageA(szProduct : Win32cr::Foundation::PSTR, szFeature : Win32cr::Foundation::PSTR, pdwUseCount : UInt32*, pwDateUsed : UInt16*) : UInt32
     {% if !flag?(:docs) %}
-    C.MsiGetFeatureUsageA(szProduct, szFeature, pdwUseCount, pwDateUsed)
+    Win32cr::LibCBridge.call C.MsiGetFeatureUsageA(szProduct, szFeature, pdwUseCount, pwDateUsed), "msi.dll"
     {% end %}
   end
 
   def msiGetFeatureUsageW(szProduct : Win32cr::Foundation::PWSTR, szFeature : Win32cr::Foundation::PWSTR, pdwUseCount : UInt32*, pwDateUsed : UInt16*) : UInt32
     {% if !flag?(:docs) %}
-    C.MsiGetFeatureUsageW(szProduct, szFeature, pdwUseCount, pwDateUsed)
+    Win32cr::LibCBridge.call C.MsiGetFeatureUsageW(szProduct, szFeature, pdwUseCount, pwDateUsed), "msi.dll"
     {% end %}
   end
 
   def msiConfigureFeatureA(szProduct : Win32cr::Foundation::PSTR, szFeature : Win32cr::Foundation::PSTR, eInstallState : Win32cr::System::ApplicationInstallationAndServicing::INSTALLSTATE) : UInt32
     {% if !flag?(:docs) %}
-    C.MsiConfigureFeatureA(szProduct, szFeature, eInstallState)
+    Win32cr::LibCBridge.call C.MsiConfigureFeatureA(szProduct, szFeature, eInstallState), "msi.dll"
     {% end %}
   end
 
   def msiConfigureFeatureW(szProduct : Win32cr::Foundation::PWSTR, szFeature : Win32cr::Foundation::PWSTR, eInstallState : Win32cr::System::ApplicationInstallationAndServicing::INSTALLSTATE) : UInt32
     {% if !flag?(:docs) %}
-    C.MsiConfigureFeatureW(szProduct, szFeature, eInstallState)
+    Win32cr::LibCBridge.call C.MsiConfigureFeatureW(szProduct, szFeature, eInstallState), "msi.dll"
     {% end %}
   end
 
   def msiReinstallFeatureA(szProduct : Win32cr::Foundation::PSTR, szFeature : Win32cr::Foundation::PSTR, dwReinstallMode : Win32cr::System::ApplicationInstallationAndServicing::REINSTALLMODE) : UInt32
     {% if !flag?(:docs) %}
-    C.MsiReinstallFeatureA(szProduct, szFeature, dwReinstallMode)
+    Win32cr::LibCBridge.call C.MsiReinstallFeatureA(szProduct, szFeature, dwReinstallMode), "msi.dll"
     {% end %}
   end
 
   def msiReinstallFeatureW(szProduct : Win32cr::Foundation::PWSTR, szFeature : Win32cr::Foundation::PWSTR, dwReinstallMode : Win32cr::System::ApplicationInstallationAndServicing::REINSTALLMODE) : UInt32
     {% if !flag?(:docs) %}
-    C.MsiReinstallFeatureW(szProduct, szFeature, dwReinstallMode)
+    Win32cr::LibCBridge.call C.MsiReinstallFeatureW(szProduct, szFeature, dwReinstallMode), "msi.dll"
     {% end %}
   end
 
   def msiProvideComponentA(szProduct : Win32cr::Foundation::PSTR, szFeature : Win32cr::Foundation::PSTR, szComponent : Win32cr::Foundation::PSTR, dwInstallMode : Win32cr::System::ApplicationInstallationAndServicing::INSTALLMODE, lpPathBuf : Win32cr::Foundation::PSTR, pcchPathBuf : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.MsiProvideComponentA(szProduct, szFeature, szComponent, dwInstallMode, lpPathBuf, pcchPathBuf)
+    Win32cr::LibCBridge.call C.MsiProvideComponentA(szProduct, szFeature, szComponent, dwInstallMode, lpPathBuf, pcchPathBuf), "msi.dll"
     {% end %}
   end
 
   def msiProvideComponentW(szProduct : Win32cr::Foundation::PWSTR, szFeature : Win32cr::Foundation::PWSTR, szComponent : Win32cr::Foundation::PWSTR, dwInstallMode : Win32cr::System::ApplicationInstallationAndServicing::INSTALLMODE, lpPathBuf : Win32cr::Foundation::PWSTR, pcchPathBuf : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.MsiProvideComponentW(szProduct, szFeature, szComponent, dwInstallMode, lpPathBuf, pcchPathBuf)
+    Win32cr::LibCBridge.call C.MsiProvideComponentW(szProduct, szFeature, szComponent, dwInstallMode, lpPathBuf, pcchPathBuf), "msi.dll"
     {% end %}
   end
 
   def msiProvideQualifiedComponentA(szCategory : Win32cr::Foundation::PSTR, szQualifier : Win32cr::Foundation::PSTR, dwInstallMode : Win32cr::System::ApplicationInstallationAndServicing::INSTALLMODE, lpPathBuf : Win32cr::Foundation::PSTR, pcchPathBuf : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.MsiProvideQualifiedComponentA(szCategory, szQualifier, dwInstallMode, lpPathBuf, pcchPathBuf)
+    Win32cr::LibCBridge.call C.MsiProvideQualifiedComponentA(szCategory, szQualifier, dwInstallMode, lpPathBuf, pcchPathBuf), "msi.dll"
     {% end %}
   end
 
   def msiProvideQualifiedComponentW(szCategory : Win32cr::Foundation::PWSTR, szQualifier : Win32cr::Foundation::PWSTR, dwInstallMode : Win32cr::System::ApplicationInstallationAndServicing::INSTALLMODE, lpPathBuf : Win32cr::Foundation::PWSTR, pcchPathBuf : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.MsiProvideQualifiedComponentW(szCategory, szQualifier, dwInstallMode, lpPathBuf, pcchPathBuf)
+    Win32cr::LibCBridge.call C.MsiProvideQualifiedComponentW(szCategory, szQualifier, dwInstallMode, lpPathBuf, pcchPathBuf), "msi.dll"
     {% end %}
   end
 
   def msiProvideQualifiedComponentExA(szCategory : Win32cr::Foundation::PSTR, szQualifier : Win32cr::Foundation::PSTR, dwInstallMode : Win32cr::System::ApplicationInstallationAndServicing::INSTALLMODE, szProduct : Win32cr::Foundation::PSTR, dwUnused1 : UInt32, dwUnused2 : UInt32, lpPathBuf : Win32cr::Foundation::PSTR, pcchPathBuf : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.MsiProvideQualifiedComponentExA(szCategory, szQualifier, dwInstallMode, szProduct, dwUnused1, dwUnused2, lpPathBuf, pcchPathBuf)
+    Win32cr::LibCBridge.call C.MsiProvideQualifiedComponentExA(szCategory, szQualifier, dwInstallMode, szProduct, dwUnused1, dwUnused2, lpPathBuf, pcchPathBuf), "msi.dll"
     {% end %}
   end
 
   def msiProvideQualifiedComponentExW(szCategory : Win32cr::Foundation::PWSTR, szQualifier : Win32cr::Foundation::PWSTR, dwInstallMode : Win32cr::System::ApplicationInstallationAndServicing::INSTALLMODE, szProduct : Win32cr::Foundation::PWSTR, dwUnused1 : UInt32, dwUnused2 : UInt32, lpPathBuf : Win32cr::Foundation::PWSTR, pcchPathBuf : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.MsiProvideQualifiedComponentExW(szCategory, szQualifier, dwInstallMode, szProduct, dwUnused1, dwUnused2, lpPathBuf, pcchPathBuf)
+    Win32cr::LibCBridge.call C.MsiProvideQualifiedComponentExW(szCategory, szQualifier, dwInstallMode, szProduct, dwUnused1, dwUnused2, lpPathBuf, pcchPathBuf), "msi.dll"
     {% end %}
   end
 
   def msiGetComponentPathA(szProduct : Win32cr::Foundation::PSTR, szComponent : Win32cr::Foundation::PSTR, lpPathBuf : Win32cr::Foundation::PSTR, pcchBuf : UInt32*) : Win32cr::System::ApplicationInstallationAndServicing::INSTALLSTATE
     {% if !flag?(:docs) %}
-    C.MsiGetComponentPathA(szProduct, szComponent, lpPathBuf, pcchBuf)
+    Win32cr::LibCBridge.call C.MsiGetComponentPathA(szProduct, szComponent, lpPathBuf, pcchBuf), "msi.dll"
     {% end %}
   end
 
   def msiGetComponentPathW(szProduct : Win32cr::Foundation::PWSTR, szComponent : Win32cr::Foundation::PWSTR, lpPathBuf : Win32cr::Foundation::PWSTR, pcchBuf : UInt32*) : Win32cr::System::ApplicationInstallationAndServicing::INSTALLSTATE
     {% if !flag?(:docs) %}
-    C.MsiGetComponentPathW(szProduct, szComponent, lpPathBuf, pcchBuf)
+    Win32cr::LibCBridge.call C.MsiGetComponentPathW(szProduct, szComponent, lpPathBuf, pcchBuf), "msi.dll"
     {% end %}
   end
 
   def msiGetComponentPathExA(szProductCode : Win32cr::Foundation::PSTR, szComponentCode : Win32cr::Foundation::PSTR, szUserSid : Win32cr::Foundation::PSTR, dwContext : Win32cr::System::ApplicationInstallationAndServicing::MSIINSTALLCONTEXT, lpOutPathBuffer : Win32cr::Foundation::PSTR, pcchOutPathBuffer : UInt32*) : Win32cr::System::ApplicationInstallationAndServicing::INSTALLSTATE
     {% if !flag?(:docs) %}
-    C.MsiGetComponentPathExA(szProductCode, szComponentCode, szUserSid, dwContext, lpOutPathBuffer, pcchOutPathBuffer)
+    Win32cr::LibCBridge.call C.MsiGetComponentPathExA(szProductCode, szComponentCode, szUserSid, dwContext, lpOutPathBuffer, pcchOutPathBuffer), "msi.dll"
     {% end %}
   end
 
   def msiGetComponentPathExW(szProductCode : Win32cr::Foundation::PWSTR, szComponentCode : Win32cr::Foundation::PWSTR, szUserSid : Win32cr::Foundation::PWSTR, dwContext : Win32cr::System::ApplicationInstallationAndServicing::MSIINSTALLCONTEXT, lpOutPathBuffer : Win32cr::Foundation::PWSTR, pcchOutPathBuffer : UInt32*) : Win32cr::System::ApplicationInstallationAndServicing::INSTALLSTATE
     {% if !flag?(:docs) %}
-    C.MsiGetComponentPathExW(szProductCode, szComponentCode, szUserSid, dwContext, lpOutPathBuffer, pcchOutPathBuffer)
+    Win32cr::LibCBridge.call C.MsiGetComponentPathExW(szProductCode, szComponentCode, szUserSid, dwContext, lpOutPathBuffer, pcchOutPathBuffer), "msi.dll"
     {% end %}
   end
 
   def msiProvideAssemblyA(szAssemblyName : Win32cr::Foundation::PSTR, szAppContext : Win32cr::Foundation::PSTR, dwInstallMode : Win32cr::System::ApplicationInstallationAndServicing::INSTALLMODE, dwAssemblyInfo : Win32cr::System::ApplicationInstallationAndServicing::MSIASSEMBLYINFO, lpPathBuf : Win32cr::Foundation::PSTR, pcchPathBuf : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.MsiProvideAssemblyA(szAssemblyName, szAppContext, dwInstallMode, dwAssemblyInfo, lpPathBuf, pcchPathBuf)
+    Win32cr::LibCBridge.call C.MsiProvideAssemblyA(szAssemblyName, szAppContext, dwInstallMode, dwAssemblyInfo, lpPathBuf, pcchPathBuf), "msi.dll"
     {% end %}
   end
 
   def msiProvideAssemblyW(szAssemblyName : Win32cr::Foundation::PWSTR, szAppContext : Win32cr::Foundation::PWSTR, dwInstallMode : Win32cr::System::ApplicationInstallationAndServicing::INSTALLMODE, dwAssemblyInfo : Win32cr::System::ApplicationInstallationAndServicing::MSIASSEMBLYINFO, lpPathBuf : Win32cr::Foundation::PWSTR, pcchPathBuf : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.MsiProvideAssemblyW(szAssemblyName, szAppContext, dwInstallMode, dwAssemblyInfo, lpPathBuf, pcchPathBuf)
+    Win32cr::LibCBridge.call C.MsiProvideAssemblyW(szAssemblyName, szAppContext, dwInstallMode, dwAssemblyInfo, lpPathBuf, pcchPathBuf), "msi.dll"
     {% end %}
   end
 
   def msiQueryComponentStateA(szProductCode : Win32cr::Foundation::PSTR, szUserSid : Win32cr::Foundation::PSTR, dwContext : Win32cr::System::ApplicationInstallationAndServicing::MSIINSTALLCONTEXT, szComponentCode : Win32cr::Foundation::PSTR, pdwState : Win32cr::System::ApplicationInstallationAndServicing::INSTALLSTATE*) : UInt32
     {% if !flag?(:docs) %}
-    C.MsiQueryComponentStateA(szProductCode, szUserSid, dwContext, szComponentCode, pdwState)
+    Win32cr::LibCBridge.call C.MsiQueryComponentStateA(szProductCode, szUserSid, dwContext, szComponentCode, pdwState), "msi.dll"
     {% end %}
   end
 
   def msiQueryComponentStateW(szProductCode : Win32cr::Foundation::PWSTR, szUserSid : Win32cr::Foundation::PWSTR, dwContext : Win32cr::System::ApplicationInstallationAndServicing::MSIINSTALLCONTEXT, szComponentCode : Win32cr::Foundation::PWSTR, pdwState : Win32cr::System::ApplicationInstallationAndServicing::INSTALLSTATE*) : UInt32
     {% if !flag?(:docs) %}
-    C.MsiQueryComponentStateW(szProductCode, szUserSid, dwContext, szComponentCode, pdwState)
+    Win32cr::LibCBridge.call C.MsiQueryComponentStateW(szProductCode, szUserSid, dwContext, szComponentCode, pdwState), "msi.dll"
     {% end %}
   end
 
   def msiEnumProductsA(iProductIndex : UInt32, lpProductBuf : Win32cr::Foundation::PSTR) : UInt32
     {% if !flag?(:docs) %}
-    C.MsiEnumProductsA(iProductIndex, lpProductBuf)
+    Win32cr::LibCBridge.call C.MsiEnumProductsA(iProductIndex, lpProductBuf), "msi.dll"
     {% end %}
   end
 
   def msiEnumProductsW(iProductIndex : UInt32, lpProductBuf : Win32cr::Foundation::PWSTR) : UInt32
     {% if !flag?(:docs) %}
-    C.MsiEnumProductsW(iProductIndex, lpProductBuf)
+    Win32cr::LibCBridge.call C.MsiEnumProductsW(iProductIndex, lpProductBuf), "msi.dll"
     {% end %}
   end
 
   def msiEnumProductsExA(szProductCode : Win32cr::Foundation::PSTR, szUserSid : Win32cr::Foundation::PSTR, dwContext : UInt32, dwIndex : UInt32, szInstalledProductCode : Win32cr::Foundation::PSTR, pdwInstalledContext : Win32cr::System::ApplicationInstallationAndServicing::MSIINSTALLCONTEXT*, szSid : Win32cr::Foundation::PSTR, pcchSid : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.MsiEnumProductsExA(szProductCode, szUserSid, dwContext, dwIndex, szInstalledProductCode, pdwInstalledContext, szSid, pcchSid)
+    Win32cr::LibCBridge.call C.MsiEnumProductsExA(szProductCode, szUserSid, dwContext, dwIndex, szInstalledProductCode, pdwInstalledContext, szSid, pcchSid), "msi.dll"
     {% end %}
   end
 
   def msiEnumProductsExW(szProductCode : Win32cr::Foundation::PWSTR, szUserSid : Win32cr::Foundation::PWSTR, dwContext : UInt32, dwIndex : UInt32, szInstalledProductCode : Win32cr::Foundation::PWSTR, pdwInstalledContext : Win32cr::System::ApplicationInstallationAndServicing::MSIINSTALLCONTEXT*, szSid : Win32cr::Foundation::PWSTR, pcchSid : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.MsiEnumProductsExW(szProductCode, szUserSid, dwContext, dwIndex, szInstalledProductCode, pdwInstalledContext, szSid, pcchSid)
+    Win32cr::LibCBridge.call C.MsiEnumProductsExW(szProductCode, szUserSid, dwContext, dwIndex, szInstalledProductCode, pdwInstalledContext, szSid, pcchSid), "msi.dll"
     {% end %}
   end
 
   def msiEnumRelatedProductsA(lpUpgradeCode : Win32cr::Foundation::PSTR, dwReserved : UInt32, iProductIndex : UInt32, lpProductBuf : Win32cr::Foundation::PSTR) : UInt32
     {% if !flag?(:docs) %}
-    C.MsiEnumRelatedProductsA(lpUpgradeCode, dwReserved, iProductIndex, lpProductBuf)
+    Win32cr::LibCBridge.call C.MsiEnumRelatedProductsA(lpUpgradeCode, dwReserved, iProductIndex, lpProductBuf), "msi.dll"
     {% end %}
   end
 
   def msiEnumRelatedProductsW(lpUpgradeCode : Win32cr::Foundation::PWSTR, dwReserved : UInt32, iProductIndex : UInt32, lpProductBuf : Win32cr::Foundation::PWSTR) : UInt32
     {% if !flag?(:docs) %}
-    C.MsiEnumRelatedProductsW(lpUpgradeCode, dwReserved, iProductIndex, lpProductBuf)
+    Win32cr::LibCBridge.call C.MsiEnumRelatedProductsW(lpUpgradeCode, dwReserved, iProductIndex, lpProductBuf), "msi.dll"
     {% end %}
   end
 
   def msiEnumFeaturesA(szProduct : Win32cr::Foundation::PSTR, iFeatureIndex : UInt32, lpFeatureBuf : Win32cr::Foundation::PSTR, lpParentBuf : Win32cr::Foundation::PSTR) : UInt32
     {% if !flag?(:docs) %}
-    C.MsiEnumFeaturesA(szProduct, iFeatureIndex, lpFeatureBuf, lpParentBuf)
+    Win32cr::LibCBridge.call C.MsiEnumFeaturesA(szProduct, iFeatureIndex, lpFeatureBuf, lpParentBuf), "msi.dll"
     {% end %}
   end
 
   def msiEnumFeaturesW(szProduct : Win32cr::Foundation::PWSTR, iFeatureIndex : UInt32, lpFeatureBuf : Win32cr::Foundation::PWSTR, lpParentBuf : Win32cr::Foundation::PWSTR) : UInt32
     {% if !flag?(:docs) %}
-    C.MsiEnumFeaturesW(szProduct, iFeatureIndex, lpFeatureBuf, lpParentBuf)
+    Win32cr::LibCBridge.call C.MsiEnumFeaturesW(szProduct, iFeatureIndex, lpFeatureBuf, lpParentBuf), "msi.dll"
     {% end %}
   end
 
   def msiEnumComponentsA(iComponentIndex : UInt32, lpComponentBuf : Win32cr::Foundation::PSTR) : UInt32
     {% if !flag?(:docs) %}
-    C.MsiEnumComponentsA(iComponentIndex, lpComponentBuf)
+    Win32cr::LibCBridge.call C.MsiEnumComponentsA(iComponentIndex, lpComponentBuf), "msi.dll"
     {% end %}
   end
 
   def msiEnumComponentsW(iComponentIndex : UInt32, lpComponentBuf : Win32cr::Foundation::PWSTR) : UInt32
     {% if !flag?(:docs) %}
-    C.MsiEnumComponentsW(iComponentIndex, lpComponentBuf)
+    Win32cr::LibCBridge.call C.MsiEnumComponentsW(iComponentIndex, lpComponentBuf), "msi.dll"
     {% end %}
   end
 
   def msiEnumComponentsExA(szUserSid : Win32cr::Foundation::PSTR, dwContext : UInt32, dwIndex : UInt32, szInstalledComponentCode : Win32cr::Foundation::PSTR, pdwInstalledContext : Win32cr::System::ApplicationInstallationAndServicing::MSIINSTALLCONTEXT*, szSid : Win32cr::Foundation::PSTR, pcchSid : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.MsiEnumComponentsExA(szUserSid, dwContext, dwIndex, szInstalledComponentCode, pdwInstalledContext, szSid, pcchSid)
+    Win32cr::LibCBridge.call C.MsiEnumComponentsExA(szUserSid, dwContext, dwIndex, szInstalledComponentCode, pdwInstalledContext, szSid, pcchSid), "msi.dll"
     {% end %}
   end
 
   def msiEnumComponentsExW(szUserSid : Win32cr::Foundation::PWSTR, dwContext : UInt32, dwIndex : UInt32, szInstalledComponentCode : Win32cr::Foundation::PWSTR, pdwInstalledContext : Win32cr::System::ApplicationInstallationAndServicing::MSIINSTALLCONTEXT*, szSid : Win32cr::Foundation::PWSTR, pcchSid : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.MsiEnumComponentsExW(szUserSid, dwContext, dwIndex, szInstalledComponentCode, pdwInstalledContext, szSid, pcchSid)
+    Win32cr::LibCBridge.call C.MsiEnumComponentsExW(szUserSid, dwContext, dwIndex, szInstalledComponentCode, pdwInstalledContext, szSid, pcchSid), "msi.dll"
     {% end %}
   end
 
   def msiEnumClientsA(szComponent : Win32cr::Foundation::PSTR, iProductIndex : UInt32, lpProductBuf : Win32cr::Foundation::PSTR) : UInt32
     {% if !flag?(:docs) %}
-    C.MsiEnumClientsA(szComponent, iProductIndex, lpProductBuf)
+    Win32cr::LibCBridge.call C.MsiEnumClientsA(szComponent, iProductIndex, lpProductBuf), "msi.dll"
     {% end %}
   end
 
   def msiEnumClientsW(szComponent : Win32cr::Foundation::PWSTR, iProductIndex : UInt32, lpProductBuf : Win32cr::Foundation::PWSTR) : UInt32
     {% if !flag?(:docs) %}
-    C.MsiEnumClientsW(szComponent, iProductIndex, lpProductBuf)
+    Win32cr::LibCBridge.call C.MsiEnumClientsW(szComponent, iProductIndex, lpProductBuf), "msi.dll"
     {% end %}
   end
 
   def msiEnumClientsExA(szComponent : Win32cr::Foundation::PSTR, szUserSid : Win32cr::Foundation::PSTR, dwContext : Win32cr::System::ApplicationInstallationAndServicing::MSIINSTALLCONTEXT, dwProductIndex : UInt32, szProductBuf : Win32cr::Foundation::PSTR, pdwInstalledContext : Win32cr::System::ApplicationInstallationAndServicing::MSIINSTALLCONTEXT*, szSid : Win32cr::Foundation::PSTR, pcchSid : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.MsiEnumClientsExA(szComponent, szUserSid, dwContext, dwProductIndex, szProductBuf, pdwInstalledContext, szSid, pcchSid)
+    Win32cr::LibCBridge.call C.MsiEnumClientsExA(szComponent, szUserSid, dwContext, dwProductIndex, szProductBuf, pdwInstalledContext, szSid, pcchSid), "msi.dll"
     {% end %}
   end
 
   def msiEnumClientsExW(szComponent : Win32cr::Foundation::PWSTR, szUserSid : Win32cr::Foundation::PWSTR, dwContext : Win32cr::System::ApplicationInstallationAndServicing::MSIINSTALLCONTEXT, dwProductIndex : UInt32, szProductBuf : Win32cr::Foundation::PWSTR, pdwInstalledContext : Win32cr::System::ApplicationInstallationAndServicing::MSIINSTALLCONTEXT*, szSid : Win32cr::Foundation::PWSTR, pcchSid : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.MsiEnumClientsExW(szComponent, szUserSid, dwContext, dwProductIndex, szProductBuf, pdwInstalledContext, szSid, pcchSid)
+    Win32cr::LibCBridge.call C.MsiEnumClientsExW(szComponent, szUserSid, dwContext, dwProductIndex, szProductBuf, pdwInstalledContext, szSid, pcchSid), "msi.dll"
     {% end %}
   end
 
   def msiEnumComponentQualifiersA(szComponent : Win32cr::Foundation::PSTR, iIndex : UInt32, lpQualifierBuf : Win32cr::Foundation::PSTR, pcchQualifierBuf : UInt32*, lpApplicationDataBuf : Win32cr::Foundation::PSTR, pcchApplicationDataBuf : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.MsiEnumComponentQualifiersA(szComponent, iIndex, lpQualifierBuf, pcchQualifierBuf, lpApplicationDataBuf, pcchApplicationDataBuf)
+    Win32cr::LibCBridge.call C.MsiEnumComponentQualifiersA(szComponent, iIndex, lpQualifierBuf, pcchQualifierBuf, lpApplicationDataBuf, pcchApplicationDataBuf), "msi.dll"
     {% end %}
   end
 
   def msiEnumComponentQualifiersW(szComponent : Win32cr::Foundation::PWSTR, iIndex : UInt32, lpQualifierBuf : Win32cr::Foundation::PWSTR, pcchQualifierBuf : UInt32*, lpApplicationDataBuf : Win32cr::Foundation::PWSTR, pcchApplicationDataBuf : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.MsiEnumComponentQualifiersW(szComponent, iIndex, lpQualifierBuf, pcchQualifierBuf, lpApplicationDataBuf, pcchApplicationDataBuf)
+    Win32cr::LibCBridge.call C.MsiEnumComponentQualifiersW(szComponent, iIndex, lpQualifierBuf, pcchQualifierBuf, lpApplicationDataBuf, pcchApplicationDataBuf), "msi.dll"
     {% end %}
   end
 
   def msiOpenProductA(szProduct : Win32cr::Foundation::PSTR, hProduct : Win32cr::System::ApplicationInstallationAndServicing::MSIHANDLE*) : UInt32
     {% if !flag?(:docs) %}
-    C.MsiOpenProductA(szProduct, hProduct)
+    Win32cr::LibCBridge.call C.MsiOpenProductA(szProduct, hProduct), "msi.dll"
     {% end %}
   end
 
   def msiOpenProductW(szProduct : Win32cr::Foundation::PWSTR, hProduct : Win32cr::System::ApplicationInstallationAndServicing::MSIHANDLE*) : UInt32
     {% if !flag?(:docs) %}
-    C.MsiOpenProductW(szProduct, hProduct)
+    Win32cr::LibCBridge.call C.MsiOpenProductW(szProduct, hProduct), "msi.dll"
     {% end %}
   end
 
   def msiOpenPackageA(szPackagePath : Win32cr::Foundation::PSTR, hProduct : Win32cr::System::ApplicationInstallationAndServicing::MSIHANDLE*) : UInt32
     {% if !flag?(:docs) %}
-    C.MsiOpenPackageA(szPackagePath, hProduct)
+    Win32cr::LibCBridge.call C.MsiOpenPackageA(szPackagePath, hProduct), "msi.dll"
     {% end %}
   end
 
   def msiOpenPackageW(szPackagePath : Win32cr::Foundation::PWSTR, hProduct : Win32cr::System::ApplicationInstallationAndServicing::MSIHANDLE*) : UInt32
     {% if !flag?(:docs) %}
-    C.MsiOpenPackageW(szPackagePath, hProduct)
+    Win32cr::LibCBridge.call C.MsiOpenPackageW(szPackagePath, hProduct), "msi.dll"
     {% end %}
   end
 
   def msiOpenPackageExA(szPackagePath : Win32cr::Foundation::PSTR, dwOptions : UInt32, hProduct : Win32cr::System::ApplicationInstallationAndServicing::MSIHANDLE*) : UInt32
     {% if !flag?(:docs) %}
-    C.MsiOpenPackageExA(szPackagePath, dwOptions, hProduct)
+    Win32cr::LibCBridge.call C.MsiOpenPackageExA(szPackagePath, dwOptions, hProduct), "msi.dll"
     {% end %}
   end
 
   def msiOpenPackageExW(szPackagePath : Win32cr::Foundation::PWSTR, dwOptions : UInt32, hProduct : Win32cr::System::ApplicationInstallationAndServicing::MSIHANDLE*) : UInt32
     {% if !flag?(:docs) %}
-    C.MsiOpenPackageExW(szPackagePath, dwOptions, hProduct)
+    Win32cr::LibCBridge.call C.MsiOpenPackageExW(szPackagePath, dwOptions, hProduct), "msi.dll"
     {% end %}
   end
 
   def msiGetPatchFileListA(szProductCode : Win32cr::Foundation::PSTR, szPatchPackages : Win32cr::Foundation::PSTR, pcFiles : UInt32*, pphFileRecords : Win32cr::System::ApplicationInstallationAndServicing::MSIHANDLE**) : UInt32
     {% if !flag?(:docs) %}
-    C.MsiGetPatchFileListA(szProductCode, szPatchPackages, pcFiles, pphFileRecords)
+    Win32cr::LibCBridge.call C.MsiGetPatchFileListA(szProductCode, szPatchPackages, pcFiles, pphFileRecords), "msi.dll"
     {% end %}
   end
 
   def msiGetPatchFileListW(szProductCode : Win32cr::Foundation::PWSTR, szPatchPackages : Win32cr::Foundation::PWSTR, pcFiles : UInt32*, pphFileRecords : Win32cr::System::ApplicationInstallationAndServicing::MSIHANDLE**) : UInt32
     {% if !flag?(:docs) %}
-    C.MsiGetPatchFileListW(szProductCode, szPatchPackages, pcFiles, pphFileRecords)
+    Win32cr::LibCBridge.call C.MsiGetPatchFileListW(szProductCode, szPatchPackages, pcFiles, pphFileRecords), "msi.dll"
     {% end %}
   end
 
   def msiGetProductPropertyA(hProduct : Win32cr::System::ApplicationInstallationAndServicing::MSIHANDLE, szProperty : Win32cr::Foundation::PSTR, lpValueBuf : Win32cr::Foundation::PSTR, pcchValueBuf : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.MsiGetProductPropertyA(hProduct, szProperty, lpValueBuf, pcchValueBuf)
+    Win32cr::LibCBridge.call C.MsiGetProductPropertyA(hProduct, szProperty, lpValueBuf, pcchValueBuf), "msi.dll"
     {% end %}
   end
 
   def msiGetProductPropertyW(hProduct : Win32cr::System::ApplicationInstallationAndServicing::MSIHANDLE, szProperty : Win32cr::Foundation::PWSTR, lpValueBuf : Win32cr::Foundation::PWSTR, pcchValueBuf : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.MsiGetProductPropertyW(hProduct, szProperty, lpValueBuf, pcchValueBuf)
+    Win32cr::LibCBridge.call C.MsiGetProductPropertyW(hProduct, szProperty, lpValueBuf, pcchValueBuf), "msi.dll"
     {% end %}
   end
 
   def msiVerifyPackageA(szPackagePath : Win32cr::Foundation::PSTR) : UInt32
     {% if !flag?(:docs) %}
-    C.MsiVerifyPackageA(szPackagePath)
+    Win32cr::LibCBridge.call C.MsiVerifyPackageA(szPackagePath), "msi.dll"
     {% end %}
   end
 
   def msiVerifyPackageW(szPackagePath : Win32cr::Foundation::PWSTR) : UInt32
     {% if !flag?(:docs) %}
-    C.MsiVerifyPackageW(szPackagePath)
+    Win32cr::LibCBridge.call C.MsiVerifyPackageW(szPackagePath), "msi.dll"
     {% end %}
   end
 
   def msiGetFeatureInfoA(hProduct : Win32cr::System::ApplicationInstallationAndServicing::MSIHANDLE, szFeature : Win32cr::Foundation::PSTR, lpAttributes : UInt32*, lpTitleBuf : Win32cr::Foundation::PSTR, pcchTitleBuf : UInt32*, lpHelpBuf : Win32cr::Foundation::PSTR, pcchHelpBuf : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.MsiGetFeatureInfoA(hProduct, szFeature, lpAttributes, lpTitleBuf, pcchTitleBuf, lpHelpBuf, pcchHelpBuf)
+    Win32cr::LibCBridge.call C.MsiGetFeatureInfoA(hProduct, szFeature, lpAttributes, lpTitleBuf, pcchTitleBuf, lpHelpBuf, pcchHelpBuf), "msi.dll"
     {% end %}
   end
 
   def msiGetFeatureInfoW(hProduct : Win32cr::System::ApplicationInstallationAndServicing::MSIHANDLE, szFeature : Win32cr::Foundation::PWSTR, lpAttributes : UInt32*, lpTitleBuf : Win32cr::Foundation::PWSTR, pcchTitleBuf : UInt32*, lpHelpBuf : Win32cr::Foundation::PWSTR, pcchHelpBuf : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.MsiGetFeatureInfoW(hProduct, szFeature, lpAttributes, lpTitleBuf, pcchTitleBuf, lpHelpBuf, pcchHelpBuf)
+    Win32cr::LibCBridge.call C.MsiGetFeatureInfoW(hProduct, szFeature, lpAttributes, lpTitleBuf, pcchTitleBuf, lpHelpBuf, pcchHelpBuf), "msi.dll"
     {% end %}
   end
 
   def msiInstallMissingComponentA(szProduct : Win32cr::Foundation::PSTR, szComponent : Win32cr::Foundation::PSTR, eInstallState : Win32cr::System::ApplicationInstallationAndServicing::INSTALLSTATE) : UInt32
     {% if !flag?(:docs) %}
-    C.MsiInstallMissingComponentA(szProduct, szComponent, eInstallState)
+    Win32cr::LibCBridge.call C.MsiInstallMissingComponentA(szProduct, szComponent, eInstallState), "msi.dll"
     {% end %}
   end
 
   def msiInstallMissingComponentW(szProduct : Win32cr::Foundation::PWSTR, szComponent : Win32cr::Foundation::PWSTR, eInstallState : Win32cr::System::ApplicationInstallationAndServicing::INSTALLSTATE) : UInt32
     {% if !flag?(:docs) %}
-    C.MsiInstallMissingComponentW(szProduct, szComponent, eInstallState)
+    Win32cr::LibCBridge.call C.MsiInstallMissingComponentW(szProduct, szComponent, eInstallState), "msi.dll"
     {% end %}
   end
 
   def msiInstallMissingFileA(szProduct : Win32cr::Foundation::PSTR, szFile : Win32cr::Foundation::PSTR) : UInt32
     {% if !flag?(:docs) %}
-    C.MsiInstallMissingFileA(szProduct, szFile)
+    Win32cr::LibCBridge.call C.MsiInstallMissingFileA(szProduct, szFile), "msi.dll"
     {% end %}
   end
 
   def msiInstallMissingFileW(szProduct : Win32cr::Foundation::PWSTR, szFile : Win32cr::Foundation::PWSTR) : UInt32
     {% if !flag?(:docs) %}
-    C.MsiInstallMissingFileW(szProduct, szFile)
+    Win32cr::LibCBridge.call C.MsiInstallMissingFileW(szProduct, szFile), "msi.dll"
     {% end %}
   end
 
   def msiLocateComponentA(szComponent : Win32cr::Foundation::PSTR, lpPathBuf : Win32cr::Foundation::PSTR, pcchBuf : UInt32*) : Win32cr::System::ApplicationInstallationAndServicing::INSTALLSTATE
     {% if !flag?(:docs) %}
-    C.MsiLocateComponentA(szComponent, lpPathBuf, pcchBuf)
+    Win32cr::LibCBridge.call C.MsiLocateComponentA(szComponent, lpPathBuf, pcchBuf), "msi.dll"
     {% end %}
   end
 
   def msiLocateComponentW(szComponent : Win32cr::Foundation::PWSTR, lpPathBuf : Win32cr::Foundation::PWSTR, pcchBuf : UInt32*) : Win32cr::System::ApplicationInstallationAndServicing::INSTALLSTATE
     {% if !flag?(:docs) %}
-    C.MsiLocateComponentW(szComponent, lpPathBuf, pcchBuf)
+    Win32cr::LibCBridge.call C.MsiLocateComponentW(szComponent, lpPathBuf, pcchBuf), "msi.dll"
     {% end %}
   end
 
   def msiSourceListClearAllA(szProduct : Win32cr::Foundation::PSTR, szUserName : Win32cr::Foundation::PSTR, dwReserved : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.MsiSourceListClearAllA(szProduct, szUserName, dwReserved)
+    Win32cr::LibCBridge.call C.MsiSourceListClearAllA(szProduct, szUserName, dwReserved), "msi.dll"
     {% end %}
   end
 
   def msiSourceListClearAllW(szProduct : Win32cr::Foundation::PWSTR, szUserName : Win32cr::Foundation::PWSTR, dwReserved : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.MsiSourceListClearAllW(szProduct, szUserName, dwReserved)
+    Win32cr::LibCBridge.call C.MsiSourceListClearAllW(szProduct, szUserName, dwReserved), "msi.dll"
     {% end %}
   end
 
   def msiSourceListAddSourceA(szProduct : Win32cr::Foundation::PSTR, szUserName : Win32cr::Foundation::PSTR, dwReserved : UInt32, szSource : Win32cr::Foundation::PSTR) : UInt32
     {% if !flag?(:docs) %}
-    C.MsiSourceListAddSourceA(szProduct, szUserName, dwReserved, szSource)
+    Win32cr::LibCBridge.call C.MsiSourceListAddSourceA(szProduct, szUserName, dwReserved, szSource), "msi.dll"
     {% end %}
   end
 
   def msiSourceListAddSourceW(szProduct : Win32cr::Foundation::PWSTR, szUserName : Win32cr::Foundation::PWSTR, dwReserved : UInt32, szSource : Win32cr::Foundation::PWSTR) : UInt32
     {% if !flag?(:docs) %}
-    C.MsiSourceListAddSourceW(szProduct, szUserName, dwReserved, szSource)
+    Win32cr::LibCBridge.call C.MsiSourceListAddSourceW(szProduct, szUserName, dwReserved, szSource), "msi.dll"
     {% end %}
   end
 
   def msiSourceListForceResolutionA(szProduct : Win32cr::Foundation::PSTR, szUserName : Win32cr::Foundation::PSTR, dwReserved : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.MsiSourceListForceResolutionA(szProduct, szUserName, dwReserved)
+    Win32cr::LibCBridge.call C.MsiSourceListForceResolutionA(szProduct, szUserName, dwReserved), "msi.dll"
     {% end %}
   end
 
   def msiSourceListForceResolutionW(szProduct : Win32cr::Foundation::PWSTR, szUserName : Win32cr::Foundation::PWSTR, dwReserved : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.MsiSourceListForceResolutionW(szProduct, szUserName, dwReserved)
+    Win32cr::LibCBridge.call C.MsiSourceListForceResolutionW(szProduct, szUserName, dwReserved), "msi.dll"
     {% end %}
   end
 
   def msiSourceListAddSourceExA(szProductCodeOrPatchCode : Win32cr::Foundation::PSTR, szUserSid : Win32cr::Foundation::PSTR, dwContext : Win32cr::System::ApplicationInstallationAndServicing::MSIINSTALLCONTEXT, dwOptions : UInt32, szSource : Win32cr::Foundation::PSTR, dwIndex : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.MsiSourceListAddSourceExA(szProductCodeOrPatchCode, szUserSid, dwContext, dwOptions, szSource, dwIndex)
+    Win32cr::LibCBridge.call C.MsiSourceListAddSourceExA(szProductCodeOrPatchCode, szUserSid, dwContext, dwOptions, szSource, dwIndex), "msi.dll"
     {% end %}
   end
 
   def msiSourceListAddSourceExW(szProductCodeOrPatchCode : Win32cr::Foundation::PWSTR, szUserSid : Win32cr::Foundation::PWSTR, dwContext : Win32cr::System::ApplicationInstallationAndServicing::MSIINSTALLCONTEXT, dwOptions : UInt32, szSource : Win32cr::Foundation::PWSTR, dwIndex : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.MsiSourceListAddSourceExW(szProductCodeOrPatchCode, szUserSid, dwContext, dwOptions, szSource, dwIndex)
+    Win32cr::LibCBridge.call C.MsiSourceListAddSourceExW(szProductCodeOrPatchCode, szUserSid, dwContext, dwOptions, szSource, dwIndex), "msi.dll"
     {% end %}
   end
 
   def msiSourceListAddMediaDiskA(szProductCodeOrPatchCode : Win32cr::Foundation::PSTR, szUserSid : Win32cr::Foundation::PSTR, dwContext : Win32cr::System::ApplicationInstallationAndServicing::MSIINSTALLCONTEXT, dwOptions : UInt32, dwDiskId : UInt32, szVolumeLabel : Win32cr::Foundation::PSTR, szDiskPrompt : Win32cr::Foundation::PSTR) : UInt32
     {% if !flag?(:docs) %}
-    C.MsiSourceListAddMediaDiskA(szProductCodeOrPatchCode, szUserSid, dwContext, dwOptions, dwDiskId, szVolumeLabel, szDiskPrompt)
+    Win32cr::LibCBridge.call C.MsiSourceListAddMediaDiskA(szProductCodeOrPatchCode, szUserSid, dwContext, dwOptions, dwDiskId, szVolumeLabel, szDiskPrompt), "msi.dll"
     {% end %}
   end
 
   def msiSourceListAddMediaDiskW(szProductCodeOrPatchCode : Win32cr::Foundation::PWSTR, szUserSid : Win32cr::Foundation::PWSTR, dwContext : Win32cr::System::ApplicationInstallationAndServicing::MSIINSTALLCONTEXT, dwOptions : UInt32, dwDiskId : UInt32, szVolumeLabel : Win32cr::Foundation::PWSTR, szDiskPrompt : Win32cr::Foundation::PWSTR) : UInt32
     {% if !flag?(:docs) %}
-    C.MsiSourceListAddMediaDiskW(szProductCodeOrPatchCode, szUserSid, dwContext, dwOptions, dwDiskId, szVolumeLabel, szDiskPrompt)
+    Win32cr::LibCBridge.call C.MsiSourceListAddMediaDiskW(szProductCodeOrPatchCode, szUserSid, dwContext, dwOptions, dwDiskId, szVolumeLabel, szDiskPrompt), "msi.dll"
     {% end %}
   end
 
   def msiSourceListClearSourceA(szProductCodeOrPatchCode : Win32cr::Foundation::PSTR, szUserSid : Win32cr::Foundation::PSTR, dwContext : Win32cr::System::ApplicationInstallationAndServicing::MSIINSTALLCONTEXT, dwOptions : UInt32, szSource : Win32cr::Foundation::PSTR) : UInt32
     {% if !flag?(:docs) %}
-    C.MsiSourceListClearSourceA(szProductCodeOrPatchCode, szUserSid, dwContext, dwOptions, szSource)
+    Win32cr::LibCBridge.call C.MsiSourceListClearSourceA(szProductCodeOrPatchCode, szUserSid, dwContext, dwOptions, szSource), "msi.dll"
     {% end %}
   end
 
   def msiSourceListClearSourceW(szProductCodeOrPatchCode : Win32cr::Foundation::PWSTR, szUserSid : Win32cr::Foundation::PWSTR, dwContext : Win32cr::System::ApplicationInstallationAndServicing::MSIINSTALLCONTEXT, dwOptions : UInt32, szSource : Win32cr::Foundation::PWSTR) : UInt32
     {% if !flag?(:docs) %}
-    C.MsiSourceListClearSourceW(szProductCodeOrPatchCode, szUserSid, dwContext, dwOptions, szSource)
+    Win32cr::LibCBridge.call C.MsiSourceListClearSourceW(szProductCodeOrPatchCode, szUserSid, dwContext, dwOptions, szSource), "msi.dll"
     {% end %}
   end
 
   def msiSourceListClearMediaDiskA(szProductCodeOrPatchCode : Win32cr::Foundation::PSTR, szUserSid : Win32cr::Foundation::PSTR, dwContext : Win32cr::System::ApplicationInstallationAndServicing::MSIINSTALLCONTEXT, dwOptions : UInt32, dwDiskId : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.MsiSourceListClearMediaDiskA(szProductCodeOrPatchCode, szUserSid, dwContext, dwOptions, dwDiskId)
+    Win32cr::LibCBridge.call C.MsiSourceListClearMediaDiskA(szProductCodeOrPatchCode, szUserSid, dwContext, dwOptions, dwDiskId), "msi.dll"
     {% end %}
   end
 
   def msiSourceListClearMediaDiskW(szProductCodeOrPatchCode : Win32cr::Foundation::PWSTR, szUserSid : Win32cr::Foundation::PWSTR, dwContext : Win32cr::System::ApplicationInstallationAndServicing::MSIINSTALLCONTEXT, dwOptions : UInt32, dwDiskId : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.MsiSourceListClearMediaDiskW(szProductCodeOrPatchCode, szUserSid, dwContext, dwOptions, dwDiskId)
+    Win32cr::LibCBridge.call C.MsiSourceListClearMediaDiskW(szProductCodeOrPatchCode, szUserSid, dwContext, dwOptions, dwDiskId), "msi.dll"
     {% end %}
   end
 
   def msiSourceListClearAllExA(szProductCodeOrPatchCode : Win32cr::Foundation::PSTR, szUserSid : Win32cr::Foundation::PSTR, dwContext : Win32cr::System::ApplicationInstallationAndServicing::MSIINSTALLCONTEXT, dwOptions : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.MsiSourceListClearAllExA(szProductCodeOrPatchCode, szUserSid, dwContext, dwOptions)
+    Win32cr::LibCBridge.call C.MsiSourceListClearAllExA(szProductCodeOrPatchCode, szUserSid, dwContext, dwOptions), "msi.dll"
     {% end %}
   end
 
   def msiSourceListClearAllExW(szProductCodeOrPatchCode : Win32cr::Foundation::PWSTR, szUserSid : Win32cr::Foundation::PWSTR, dwContext : Win32cr::System::ApplicationInstallationAndServicing::MSIINSTALLCONTEXT, dwOptions : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.MsiSourceListClearAllExW(szProductCodeOrPatchCode, szUserSid, dwContext, dwOptions)
+    Win32cr::LibCBridge.call C.MsiSourceListClearAllExW(szProductCodeOrPatchCode, szUserSid, dwContext, dwOptions), "msi.dll"
     {% end %}
   end
 
   def msiSourceListForceResolutionExA(szProductCodeOrPatchCode : Win32cr::Foundation::PSTR, szUserSid : Win32cr::Foundation::PSTR, dwContext : Win32cr::System::ApplicationInstallationAndServicing::MSIINSTALLCONTEXT, dwOptions : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.MsiSourceListForceResolutionExA(szProductCodeOrPatchCode, szUserSid, dwContext, dwOptions)
+    Win32cr::LibCBridge.call C.MsiSourceListForceResolutionExA(szProductCodeOrPatchCode, szUserSid, dwContext, dwOptions), "msi.dll"
     {% end %}
   end
 
   def msiSourceListForceResolutionExW(szProductCodeOrPatchCode : Win32cr::Foundation::PWSTR, szUserSid : Win32cr::Foundation::PWSTR, dwContext : Win32cr::System::ApplicationInstallationAndServicing::MSIINSTALLCONTEXT, dwOptions : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.MsiSourceListForceResolutionExW(szProductCodeOrPatchCode, szUserSid, dwContext, dwOptions)
+    Win32cr::LibCBridge.call C.MsiSourceListForceResolutionExW(szProductCodeOrPatchCode, szUserSid, dwContext, dwOptions), "msi.dll"
     {% end %}
   end
 
   def msiSourceListSetInfoA(szProductCodeOrPatchCode : Win32cr::Foundation::PSTR, szUserSid : Win32cr::Foundation::PSTR, dwContext : Win32cr::System::ApplicationInstallationAndServicing::MSIINSTALLCONTEXT, dwOptions : UInt32, szProperty : Win32cr::Foundation::PSTR, szValue : Win32cr::Foundation::PSTR) : UInt32
     {% if !flag?(:docs) %}
-    C.MsiSourceListSetInfoA(szProductCodeOrPatchCode, szUserSid, dwContext, dwOptions, szProperty, szValue)
+    Win32cr::LibCBridge.call C.MsiSourceListSetInfoA(szProductCodeOrPatchCode, szUserSid, dwContext, dwOptions, szProperty, szValue), "msi.dll"
     {% end %}
   end
 
   def msiSourceListSetInfoW(szProductCodeOrPatchCode : Win32cr::Foundation::PWSTR, szUserSid : Win32cr::Foundation::PWSTR, dwContext : Win32cr::System::ApplicationInstallationAndServicing::MSIINSTALLCONTEXT, dwOptions : UInt32, szProperty : Win32cr::Foundation::PWSTR, szValue : Win32cr::Foundation::PWSTR) : UInt32
     {% if !flag?(:docs) %}
-    C.MsiSourceListSetInfoW(szProductCodeOrPatchCode, szUserSid, dwContext, dwOptions, szProperty, szValue)
+    Win32cr::LibCBridge.call C.MsiSourceListSetInfoW(szProductCodeOrPatchCode, szUserSid, dwContext, dwOptions, szProperty, szValue), "msi.dll"
     {% end %}
   end
 
   def msiSourceListGetInfoA(szProductCodeOrPatchCode : Win32cr::Foundation::PSTR, szUserSid : Win32cr::Foundation::PSTR, dwContext : Win32cr::System::ApplicationInstallationAndServicing::MSIINSTALLCONTEXT, dwOptions : UInt32, szProperty : Win32cr::Foundation::PSTR, szValue : Win32cr::Foundation::PSTR, pcchValue : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.MsiSourceListGetInfoA(szProductCodeOrPatchCode, szUserSid, dwContext, dwOptions, szProperty, szValue, pcchValue)
+    Win32cr::LibCBridge.call C.MsiSourceListGetInfoA(szProductCodeOrPatchCode, szUserSid, dwContext, dwOptions, szProperty, szValue, pcchValue), "msi.dll"
     {% end %}
   end
 
   def msiSourceListGetInfoW(szProductCodeOrPatchCode : Win32cr::Foundation::PWSTR, szUserSid : Win32cr::Foundation::PWSTR, dwContext : Win32cr::System::ApplicationInstallationAndServicing::MSIINSTALLCONTEXT, dwOptions : UInt32, szProperty : Win32cr::Foundation::PWSTR, szValue : Win32cr::Foundation::PWSTR, pcchValue : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.MsiSourceListGetInfoW(szProductCodeOrPatchCode, szUserSid, dwContext, dwOptions, szProperty, szValue, pcchValue)
+    Win32cr::LibCBridge.call C.MsiSourceListGetInfoW(szProductCodeOrPatchCode, szUserSid, dwContext, dwOptions, szProperty, szValue, pcchValue), "msi.dll"
     {% end %}
   end
 
   def msiSourceListEnumSourcesA(szProductCodeOrPatchCode : Win32cr::Foundation::PSTR, szUserSid : Win32cr::Foundation::PSTR, dwContext : Win32cr::System::ApplicationInstallationAndServicing::MSIINSTALLCONTEXT, dwOptions : UInt32, dwIndex : UInt32, szSource : Win32cr::Foundation::PSTR, pcchSource : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.MsiSourceListEnumSourcesA(szProductCodeOrPatchCode, szUserSid, dwContext, dwOptions, dwIndex, szSource, pcchSource)
+    Win32cr::LibCBridge.call C.MsiSourceListEnumSourcesA(szProductCodeOrPatchCode, szUserSid, dwContext, dwOptions, dwIndex, szSource, pcchSource), "msi.dll"
     {% end %}
   end
 
   def msiSourceListEnumSourcesW(szProductCodeOrPatchCode : Win32cr::Foundation::PWSTR, szUserSid : Win32cr::Foundation::PWSTR, dwContext : Win32cr::System::ApplicationInstallationAndServicing::MSIINSTALLCONTEXT, dwOptions : UInt32, dwIndex : UInt32, szSource : Win32cr::Foundation::PWSTR, pcchSource : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.MsiSourceListEnumSourcesW(szProductCodeOrPatchCode, szUserSid, dwContext, dwOptions, dwIndex, szSource, pcchSource)
+    Win32cr::LibCBridge.call C.MsiSourceListEnumSourcesW(szProductCodeOrPatchCode, szUserSid, dwContext, dwOptions, dwIndex, szSource, pcchSource), "msi.dll"
     {% end %}
   end
 
   def msiSourceListEnumMediaDisksA(szProductCodeOrPatchCode : Win32cr::Foundation::PSTR, szUserSid : Win32cr::Foundation::PSTR, dwContext : Win32cr::System::ApplicationInstallationAndServicing::MSIINSTALLCONTEXT, dwOptions : UInt32, dwIndex : UInt32, pdwDiskId : UInt32*, szVolumeLabel : Win32cr::Foundation::PSTR, pcchVolumeLabel : UInt32*, szDiskPrompt : Win32cr::Foundation::PSTR, pcchDiskPrompt : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.MsiSourceListEnumMediaDisksA(szProductCodeOrPatchCode, szUserSid, dwContext, dwOptions, dwIndex, pdwDiskId, szVolumeLabel, pcchVolumeLabel, szDiskPrompt, pcchDiskPrompt)
+    Win32cr::LibCBridge.call C.MsiSourceListEnumMediaDisksA(szProductCodeOrPatchCode, szUserSid, dwContext, dwOptions, dwIndex, pdwDiskId, szVolumeLabel, pcchVolumeLabel, szDiskPrompt, pcchDiskPrompt), "msi.dll"
     {% end %}
   end
 
   def msiSourceListEnumMediaDisksW(szProductCodeOrPatchCode : Win32cr::Foundation::PWSTR, szUserSid : Win32cr::Foundation::PWSTR, dwContext : Win32cr::System::ApplicationInstallationAndServicing::MSIINSTALLCONTEXT, dwOptions : UInt32, dwIndex : UInt32, pdwDiskId : UInt32*, szVolumeLabel : Win32cr::Foundation::PWSTR, pcchVolumeLabel : UInt32*, szDiskPrompt : Win32cr::Foundation::PWSTR, pcchDiskPrompt : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.MsiSourceListEnumMediaDisksW(szProductCodeOrPatchCode, szUserSid, dwContext, dwOptions, dwIndex, pdwDiskId, szVolumeLabel, pcchVolumeLabel, szDiskPrompt, pcchDiskPrompt)
+    Win32cr::LibCBridge.call C.MsiSourceListEnumMediaDisksW(szProductCodeOrPatchCode, szUserSid, dwContext, dwOptions, dwIndex, pdwDiskId, szVolumeLabel, pcchVolumeLabel, szDiskPrompt, pcchDiskPrompt), "msi.dll"
     {% end %}
   end
 
   def msiGetFileVersionA(szFilePath : Win32cr::Foundation::PSTR, lpVersionBuf : Win32cr::Foundation::PSTR, pcchVersionBuf : UInt32*, lpLangBuf : Win32cr::Foundation::PSTR, pcchLangBuf : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.MsiGetFileVersionA(szFilePath, lpVersionBuf, pcchVersionBuf, lpLangBuf, pcchLangBuf)
+    Win32cr::LibCBridge.call C.MsiGetFileVersionA(szFilePath, lpVersionBuf, pcchVersionBuf, lpLangBuf, pcchLangBuf), "msi.dll"
     {% end %}
   end
 
   def msiGetFileVersionW(szFilePath : Win32cr::Foundation::PWSTR, lpVersionBuf : Win32cr::Foundation::PWSTR, pcchVersionBuf : UInt32*, lpLangBuf : Win32cr::Foundation::PWSTR, pcchLangBuf : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.MsiGetFileVersionW(szFilePath, lpVersionBuf, pcchVersionBuf, lpLangBuf, pcchLangBuf)
+    Win32cr::LibCBridge.call C.MsiGetFileVersionW(szFilePath, lpVersionBuf, pcchVersionBuf, lpLangBuf, pcchLangBuf), "msi.dll"
     {% end %}
   end
 
   def msiGetFileHashA(szFilePath : Win32cr::Foundation::PSTR, dwOptions : UInt32, pHash : Win32cr::System::ApplicationInstallationAndServicing::MSIFILEHASHINFO*) : UInt32
     {% if !flag?(:docs) %}
-    C.MsiGetFileHashA(szFilePath, dwOptions, pHash)
+    Win32cr::LibCBridge.call C.MsiGetFileHashA(szFilePath, dwOptions, pHash), "msi.dll"
     {% end %}
   end
 
   def msiGetFileHashW(szFilePath : Win32cr::Foundation::PWSTR, dwOptions : UInt32, pHash : Win32cr::System::ApplicationInstallationAndServicing::MSIFILEHASHINFO*) : UInt32
     {% if !flag?(:docs) %}
-    C.MsiGetFileHashW(szFilePath, dwOptions, pHash)
+    Win32cr::LibCBridge.call C.MsiGetFileHashW(szFilePath, dwOptions, pHash), "msi.dll"
     {% end %}
   end
 
   def msiGetFileSignatureInformationA(szSignedObjectPath : Win32cr::Foundation::PSTR, dwFlags : UInt32, ppcCertContext : Win32cr::Security::Cryptography::CERT_CONTEXT**, pbHashData : UInt8*, pcbHashData : UInt32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.MsiGetFileSignatureInformationA(szSignedObjectPath, dwFlags, ppcCertContext, pbHashData, pcbHashData)
+    Win32cr::LibCBridge.call C.MsiGetFileSignatureInformationA(szSignedObjectPath, dwFlags, ppcCertContext, pbHashData, pcbHashData), "msi.dll"
     {% end %}
   end
 
   def msiGetFileSignatureInformationW(szSignedObjectPath : Win32cr::Foundation::PWSTR, dwFlags : UInt32, ppcCertContext : Win32cr::Security::Cryptography::CERT_CONTEXT**, pbHashData : UInt8*, pcbHashData : UInt32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.MsiGetFileSignatureInformationW(szSignedObjectPath, dwFlags, ppcCertContext, pbHashData, pcbHashData)
+    Win32cr::LibCBridge.call C.MsiGetFileSignatureInformationW(szSignedObjectPath, dwFlags, ppcCertContext, pbHashData, pcbHashData), "msi.dll"
     {% end %}
   end
 
   def msiGetShortcutTargetA(szShortcutPath : Win32cr::Foundation::PSTR, szProductCode : Win32cr::Foundation::PSTR, szFeatureId : Win32cr::Foundation::PSTR, szComponentCode : Win32cr::Foundation::PSTR) : UInt32
     {% if !flag?(:docs) %}
-    C.MsiGetShortcutTargetA(szShortcutPath, szProductCode, szFeatureId, szComponentCode)
+    Win32cr::LibCBridge.call C.MsiGetShortcutTargetA(szShortcutPath, szProductCode, szFeatureId, szComponentCode), "msi.dll"
     {% end %}
   end
 
   def msiGetShortcutTargetW(szShortcutPath : Win32cr::Foundation::PWSTR, szProductCode : Win32cr::Foundation::PWSTR, szFeatureId : Win32cr::Foundation::PWSTR, szComponentCode : Win32cr::Foundation::PWSTR) : UInt32
     {% if !flag?(:docs) %}
-    C.MsiGetShortcutTargetW(szShortcutPath, szProductCode, szFeatureId, szComponentCode)
+    Win32cr::LibCBridge.call C.MsiGetShortcutTargetW(szShortcutPath, szProductCode, szFeatureId, szComponentCode), "msi.dll"
     {% end %}
   end
 
   def msiIsProductElevatedA(szProduct : Win32cr::Foundation::PSTR, pfElevated : Win32cr::Foundation::BOOL*) : UInt32
     {% if !flag?(:docs) %}
-    C.MsiIsProductElevatedA(szProduct, pfElevated)
+    Win32cr::LibCBridge.call C.MsiIsProductElevatedA(szProduct, pfElevated), "msi.dll"
     {% end %}
   end
 
   def msiIsProductElevatedW(szProduct : Win32cr::Foundation::PWSTR, pfElevated : Win32cr::Foundation::BOOL*) : UInt32
     {% if !flag?(:docs) %}
-    C.MsiIsProductElevatedW(szProduct, pfElevated)
+    Win32cr::LibCBridge.call C.MsiIsProductElevatedW(szProduct, pfElevated), "msi.dll"
     {% end %}
   end
 
   def msiNotifySidChangeA(pOldSid : Win32cr::Foundation::PSTR, pNewSid : Win32cr::Foundation::PSTR) : UInt32
     {% if !flag?(:docs) %}
-    C.MsiNotifySidChangeA(pOldSid, pNewSid)
+    Win32cr::LibCBridge.call C.MsiNotifySidChangeA(pOldSid, pNewSid), "msi.dll"
     {% end %}
   end
 
   def msiNotifySidChangeW(pOldSid : Win32cr::Foundation::PWSTR, pNewSid : Win32cr::Foundation::PWSTR) : UInt32
     {% if !flag?(:docs) %}
-    C.MsiNotifySidChangeW(pOldSid, pNewSid)
+    Win32cr::LibCBridge.call C.MsiNotifySidChangeW(pOldSid, pNewSid), "msi.dll"
     {% end %}
   end
 
   def msiBeginTransactionA(szName : Win32cr::Foundation::PSTR, dwTransactionAttributes : UInt32, phTransactionHandle : Win32cr::System::ApplicationInstallationAndServicing::MSIHANDLE*, phChangeOfOwnerEvent : Win32cr::Foundation::HANDLE*) : UInt32
     {% if !flag?(:docs) %}
-    C.MsiBeginTransactionA(szName, dwTransactionAttributes, phTransactionHandle, phChangeOfOwnerEvent)
+    Win32cr::LibCBridge.call C.MsiBeginTransactionA(szName, dwTransactionAttributes, phTransactionHandle, phChangeOfOwnerEvent), "msi.dll"
     {% end %}
   end
 
   def msiBeginTransactionW(szName : Win32cr::Foundation::PWSTR, dwTransactionAttributes : UInt32, phTransactionHandle : Win32cr::System::ApplicationInstallationAndServicing::MSIHANDLE*, phChangeOfOwnerEvent : Win32cr::Foundation::HANDLE*) : UInt32
     {% if !flag?(:docs) %}
-    C.MsiBeginTransactionW(szName, dwTransactionAttributes, phTransactionHandle, phChangeOfOwnerEvent)
+    Win32cr::LibCBridge.call C.MsiBeginTransactionW(szName, dwTransactionAttributes, phTransactionHandle, phChangeOfOwnerEvent), "msi.dll"
     {% end %}
   end
 
   def msiEndTransaction(dwTransactionState : Win32cr::System::ApplicationInstallationAndServicing::MSITRANSACTIONSTATE) : UInt32
     {% if !flag?(:docs) %}
-    C.MsiEndTransaction(dwTransactionState)
+    Win32cr::LibCBridge.call C.MsiEndTransaction(dwTransactionState), "msi.dll"
     {% end %}
   end
 
   def msiJoinTransaction(hTransactionHandle : Win32cr::System::ApplicationInstallationAndServicing::MSIHANDLE, dwTransactionAttributes : UInt32, phChangeOfOwnerEvent : Win32cr::Foundation::HANDLE*) : UInt32
     {% if !flag?(:docs) %}
-    C.MsiJoinTransaction(hTransactionHandle, dwTransactionAttributes, phChangeOfOwnerEvent)
+    Win32cr::LibCBridge.call C.MsiJoinTransaction(hTransactionHandle, dwTransactionAttributes, phChangeOfOwnerEvent), "msi.dll"
     {% end %}
   end
 
   def msiDatabaseOpenViewA(hDatabase : Win32cr::System::ApplicationInstallationAndServicing::MSIHANDLE, szQuery : Win32cr::Foundation::PSTR, phView : Win32cr::System::ApplicationInstallationAndServicing::MSIHANDLE*) : UInt32
     {% if !flag?(:docs) %}
-    C.MsiDatabaseOpenViewA(hDatabase, szQuery, phView)
+    Win32cr::LibCBridge.call C.MsiDatabaseOpenViewA(hDatabase, szQuery, phView), "msi.dll"
     {% end %}
   end
 
   def msiDatabaseOpenViewW(hDatabase : Win32cr::System::ApplicationInstallationAndServicing::MSIHANDLE, szQuery : Win32cr::Foundation::PWSTR, phView : Win32cr::System::ApplicationInstallationAndServicing::MSIHANDLE*) : UInt32
     {% if !flag?(:docs) %}
-    C.MsiDatabaseOpenViewW(hDatabase, szQuery, phView)
+    Win32cr::LibCBridge.call C.MsiDatabaseOpenViewW(hDatabase, szQuery, phView), "msi.dll"
     {% end %}
   end
 
   def msiViewGetErrorA(hView : Win32cr::System::ApplicationInstallationAndServicing::MSIHANDLE, szColumnNameBuffer : Win32cr::Foundation::PSTR, pcchBuf : UInt32*) : Win32cr::System::ApplicationInstallationAndServicing::MSIDBERROR
     {% if !flag?(:docs) %}
-    C.MsiViewGetErrorA(hView, szColumnNameBuffer, pcchBuf)
+    Win32cr::LibCBridge.call C.MsiViewGetErrorA(hView, szColumnNameBuffer, pcchBuf), "msi.dll"
     {% end %}
   end
 
   def msiViewGetErrorW(hView : Win32cr::System::ApplicationInstallationAndServicing::MSIHANDLE, szColumnNameBuffer : Win32cr::Foundation::PWSTR, pcchBuf : UInt32*) : Win32cr::System::ApplicationInstallationAndServicing::MSIDBERROR
     {% if !flag?(:docs) %}
-    C.MsiViewGetErrorW(hView, szColumnNameBuffer, pcchBuf)
+    Win32cr::LibCBridge.call C.MsiViewGetErrorW(hView, szColumnNameBuffer, pcchBuf), "msi.dll"
     {% end %}
   end
 
   def msiViewExecute(hView : Win32cr::System::ApplicationInstallationAndServicing::MSIHANDLE, hRecord : Win32cr::System::ApplicationInstallationAndServicing::MSIHANDLE) : UInt32
     {% if !flag?(:docs) %}
-    C.MsiViewExecute(hView, hRecord)
+    Win32cr::LibCBridge.call C.MsiViewExecute(hView, hRecord), "msi.dll"
     {% end %}
   end
 
   def msiViewFetch(hView : Win32cr::System::ApplicationInstallationAndServicing::MSIHANDLE, phRecord : Win32cr::System::ApplicationInstallationAndServicing::MSIHANDLE*) : UInt32
     {% if !flag?(:docs) %}
-    C.MsiViewFetch(hView, phRecord)
+    Win32cr::LibCBridge.call C.MsiViewFetch(hView, phRecord), "msi.dll"
     {% end %}
   end
 
   def msiViewModify(hView : Win32cr::System::ApplicationInstallationAndServicing::MSIHANDLE, eModifyMode : Win32cr::System::ApplicationInstallationAndServicing::MSIMODIFY, hRecord : Win32cr::System::ApplicationInstallationAndServicing::MSIHANDLE) : UInt32
     {% if !flag?(:docs) %}
-    C.MsiViewModify(hView, eModifyMode, hRecord)
+    Win32cr::LibCBridge.call C.MsiViewModify(hView, eModifyMode, hRecord), "msi.dll"
     {% end %}
   end
 
   def msiViewGetColumnInfo(hView : Win32cr::System::ApplicationInstallationAndServicing::MSIHANDLE, eColumnInfo : Win32cr::System::ApplicationInstallationAndServicing::MSICOLINFO, phRecord : Win32cr::System::ApplicationInstallationAndServicing::MSIHANDLE*) : UInt32
     {% if !flag?(:docs) %}
-    C.MsiViewGetColumnInfo(hView, eColumnInfo, phRecord)
+    Win32cr::LibCBridge.call C.MsiViewGetColumnInfo(hView, eColumnInfo, phRecord), "msi.dll"
     {% end %}
   end
 
   def msiViewClose(hView : Win32cr::System::ApplicationInstallationAndServicing::MSIHANDLE) : UInt32
     {% if !flag?(:docs) %}
-    C.MsiViewClose(hView)
+    Win32cr::LibCBridge.call C.MsiViewClose(hView), "msi.dll"
     {% end %}
   end
 
   def msiDatabaseGetPrimaryKeysA(hDatabase : Win32cr::System::ApplicationInstallationAndServicing::MSIHANDLE, szTableName : Win32cr::Foundation::PSTR, phRecord : Win32cr::System::ApplicationInstallationAndServicing::MSIHANDLE*) : UInt32
     {% if !flag?(:docs) %}
-    C.MsiDatabaseGetPrimaryKeysA(hDatabase, szTableName, phRecord)
+    Win32cr::LibCBridge.call C.MsiDatabaseGetPrimaryKeysA(hDatabase, szTableName, phRecord), "msi.dll"
     {% end %}
   end
 
   def msiDatabaseGetPrimaryKeysW(hDatabase : Win32cr::System::ApplicationInstallationAndServicing::MSIHANDLE, szTableName : Win32cr::Foundation::PWSTR, phRecord : Win32cr::System::ApplicationInstallationAndServicing::MSIHANDLE*) : UInt32
     {% if !flag?(:docs) %}
-    C.MsiDatabaseGetPrimaryKeysW(hDatabase, szTableName, phRecord)
+    Win32cr::LibCBridge.call C.MsiDatabaseGetPrimaryKeysW(hDatabase, szTableName, phRecord), "msi.dll"
     {% end %}
   end
 
   def msiDatabaseIsTablePersistentA(hDatabase : Win32cr::System::ApplicationInstallationAndServicing::MSIHANDLE, szTableName : Win32cr::Foundation::PSTR) : Win32cr::System::ApplicationInstallationAndServicing::MSICONDITION
     {% if !flag?(:docs) %}
-    C.MsiDatabaseIsTablePersistentA(hDatabase, szTableName)
+    Win32cr::LibCBridge.call C.MsiDatabaseIsTablePersistentA(hDatabase, szTableName), "msi.dll"
     {% end %}
   end
 
   def msiDatabaseIsTablePersistentW(hDatabase : Win32cr::System::ApplicationInstallationAndServicing::MSIHANDLE, szTableName : Win32cr::Foundation::PWSTR) : Win32cr::System::ApplicationInstallationAndServicing::MSICONDITION
     {% if !flag?(:docs) %}
-    C.MsiDatabaseIsTablePersistentW(hDatabase, szTableName)
+    Win32cr::LibCBridge.call C.MsiDatabaseIsTablePersistentW(hDatabase, szTableName), "msi.dll"
     {% end %}
   end
 
   def msiGetSummaryInformationA(hDatabase : Win32cr::System::ApplicationInstallationAndServicing::MSIHANDLE, szDatabasePath : Win32cr::Foundation::PSTR, uiUpdateCount : UInt32, phSummaryInfo : Win32cr::System::ApplicationInstallationAndServicing::MSIHANDLE*) : UInt32
     {% if !flag?(:docs) %}
-    C.MsiGetSummaryInformationA(hDatabase, szDatabasePath, uiUpdateCount, phSummaryInfo)
+    Win32cr::LibCBridge.call C.MsiGetSummaryInformationA(hDatabase, szDatabasePath, uiUpdateCount, phSummaryInfo), "msi.dll"
     {% end %}
   end
 
   def msiGetSummaryInformationW(hDatabase : Win32cr::System::ApplicationInstallationAndServicing::MSIHANDLE, szDatabasePath : Win32cr::Foundation::PWSTR, uiUpdateCount : UInt32, phSummaryInfo : Win32cr::System::ApplicationInstallationAndServicing::MSIHANDLE*) : UInt32
     {% if !flag?(:docs) %}
-    C.MsiGetSummaryInformationW(hDatabase, szDatabasePath, uiUpdateCount, phSummaryInfo)
+    Win32cr::LibCBridge.call C.MsiGetSummaryInformationW(hDatabase, szDatabasePath, uiUpdateCount, phSummaryInfo), "msi.dll"
     {% end %}
   end
 
   def msiSummaryInfoGetPropertyCount(hSummaryInfo : Win32cr::System::ApplicationInstallationAndServicing::MSIHANDLE, puiPropertyCount : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.MsiSummaryInfoGetPropertyCount(hSummaryInfo, puiPropertyCount)
+    Win32cr::LibCBridge.call C.MsiSummaryInfoGetPropertyCount(hSummaryInfo, puiPropertyCount), "msi.dll"
     {% end %}
   end
 
   def msiSummaryInfoSetPropertyA(hSummaryInfo : Win32cr::System::ApplicationInstallationAndServicing::MSIHANDLE, uiProperty : UInt32, uiDataType : UInt32, iValue : Int32, pftValue : Win32cr::Foundation::FILETIME*, szValue : Win32cr::Foundation::PSTR) : UInt32
     {% if !flag?(:docs) %}
-    C.MsiSummaryInfoSetPropertyA(hSummaryInfo, uiProperty, uiDataType, iValue, pftValue, szValue)
+    Win32cr::LibCBridge.call C.MsiSummaryInfoSetPropertyA(hSummaryInfo, uiProperty, uiDataType, iValue, pftValue, szValue), "msi.dll"
     {% end %}
   end
 
   def msiSummaryInfoSetPropertyW(hSummaryInfo : Win32cr::System::ApplicationInstallationAndServicing::MSIHANDLE, uiProperty : UInt32, uiDataType : UInt32, iValue : Int32, pftValue : Win32cr::Foundation::FILETIME*, szValue : Win32cr::Foundation::PWSTR) : UInt32
     {% if !flag?(:docs) %}
-    C.MsiSummaryInfoSetPropertyW(hSummaryInfo, uiProperty, uiDataType, iValue, pftValue, szValue)
+    Win32cr::LibCBridge.call C.MsiSummaryInfoSetPropertyW(hSummaryInfo, uiProperty, uiDataType, iValue, pftValue, szValue), "msi.dll"
     {% end %}
   end
 
   def msiSummaryInfoGetPropertyA(hSummaryInfo : Win32cr::System::ApplicationInstallationAndServicing::MSIHANDLE, uiProperty : UInt32, puiDataType : UInt32*, piValue : Int32*, pftValue : Win32cr::Foundation::FILETIME*, szValueBuf : Win32cr::Foundation::PSTR, pcchValueBuf : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.MsiSummaryInfoGetPropertyA(hSummaryInfo, uiProperty, puiDataType, piValue, pftValue, szValueBuf, pcchValueBuf)
+    Win32cr::LibCBridge.call C.MsiSummaryInfoGetPropertyA(hSummaryInfo, uiProperty, puiDataType, piValue, pftValue, szValueBuf, pcchValueBuf), "msi.dll"
     {% end %}
   end
 
   def msiSummaryInfoGetPropertyW(hSummaryInfo : Win32cr::System::ApplicationInstallationAndServicing::MSIHANDLE, uiProperty : UInt32, puiDataType : UInt32*, piValue : Int32*, pftValue : Win32cr::Foundation::FILETIME*, szValueBuf : Win32cr::Foundation::PWSTR, pcchValueBuf : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.MsiSummaryInfoGetPropertyW(hSummaryInfo, uiProperty, puiDataType, piValue, pftValue, szValueBuf, pcchValueBuf)
+    Win32cr::LibCBridge.call C.MsiSummaryInfoGetPropertyW(hSummaryInfo, uiProperty, puiDataType, piValue, pftValue, szValueBuf, pcchValueBuf), "msi.dll"
     {% end %}
   end
 
   def msiSummaryInfoPersist(hSummaryInfo : Win32cr::System::ApplicationInstallationAndServicing::MSIHANDLE) : UInt32
     {% if !flag?(:docs) %}
-    C.MsiSummaryInfoPersist(hSummaryInfo)
+    Win32cr::LibCBridge.call C.MsiSummaryInfoPersist(hSummaryInfo), "msi.dll"
     {% end %}
   end
 
   def msiOpenDatabaseA(szDatabasePath : Win32cr::Foundation::PSTR, szPersist : Win32cr::Foundation::PSTR, phDatabase : Win32cr::System::ApplicationInstallationAndServicing::MSIHANDLE*) : UInt32
     {% if !flag?(:docs) %}
-    C.MsiOpenDatabaseA(szDatabasePath, szPersist, phDatabase)
+    Win32cr::LibCBridge.call C.MsiOpenDatabaseA(szDatabasePath, szPersist, phDatabase), "msi.dll"
     {% end %}
   end
 
   def msiOpenDatabaseW(szDatabasePath : Win32cr::Foundation::PWSTR, szPersist : Win32cr::Foundation::PWSTR, phDatabase : Win32cr::System::ApplicationInstallationAndServicing::MSIHANDLE*) : UInt32
     {% if !flag?(:docs) %}
-    C.MsiOpenDatabaseW(szDatabasePath, szPersist, phDatabase)
+    Win32cr::LibCBridge.call C.MsiOpenDatabaseW(szDatabasePath, szPersist, phDatabase), "msi.dll"
     {% end %}
   end
 
   def msiDatabaseImportA(hDatabase : Win32cr::System::ApplicationInstallationAndServicing::MSIHANDLE, szFolderPath : Win32cr::Foundation::PSTR, szFileName : Win32cr::Foundation::PSTR) : UInt32
     {% if !flag?(:docs) %}
-    C.MsiDatabaseImportA(hDatabase, szFolderPath, szFileName)
+    Win32cr::LibCBridge.call C.MsiDatabaseImportA(hDatabase, szFolderPath, szFileName), "msi.dll"
     {% end %}
   end
 
   def msiDatabaseImportW(hDatabase : Win32cr::System::ApplicationInstallationAndServicing::MSIHANDLE, szFolderPath : Win32cr::Foundation::PWSTR, szFileName : Win32cr::Foundation::PWSTR) : UInt32
     {% if !flag?(:docs) %}
-    C.MsiDatabaseImportW(hDatabase, szFolderPath, szFileName)
+    Win32cr::LibCBridge.call C.MsiDatabaseImportW(hDatabase, szFolderPath, szFileName), "msi.dll"
     {% end %}
   end
 
   def msiDatabaseExportA(hDatabase : Win32cr::System::ApplicationInstallationAndServicing::MSIHANDLE, szTableName : Win32cr::Foundation::PSTR, szFolderPath : Win32cr::Foundation::PSTR, szFileName : Win32cr::Foundation::PSTR) : UInt32
     {% if !flag?(:docs) %}
-    C.MsiDatabaseExportA(hDatabase, szTableName, szFolderPath, szFileName)
+    Win32cr::LibCBridge.call C.MsiDatabaseExportA(hDatabase, szTableName, szFolderPath, szFileName), "msi.dll"
     {% end %}
   end
 
   def msiDatabaseExportW(hDatabase : Win32cr::System::ApplicationInstallationAndServicing::MSIHANDLE, szTableName : Win32cr::Foundation::PWSTR, szFolderPath : Win32cr::Foundation::PWSTR, szFileName : Win32cr::Foundation::PWSTR) : UInt32
     {% if !flag?(:docs) %}
-    C.MsiDatabaseExportW(hDatabase, szTableName, szFolderPath, szFileName)
+    Win32cr::LibCBridge.call C.MsiDatabaseExportW(hDatabase, szTableName, szFolderPath, szFileName), "msi.dll"
     {% end %}
   end
 
   def msiDatabaseMergeA(hDatabase : Win32cr::System::ApplicationInstallationAndServicing::MSIHANDLE, hDatabaseMerge : Win32cr::System::ApplicationInstallationAndServicing::MSIHANDLE, szTableName : Win32cr::Foundation::PSTR) : UInt32
     {% if !flag?(:docs) %}
-    C.MsiDatabaseMergeA(hDatabase, hDatabaseMerge, szTableName)
+    Win32cr::LibCBridge.call C.MsiDatabaseMergeA(hDatabase, hDatabaseMerge, szTableName), "msi.dll"
     {% end %}
   end
 
   def msiDatabaseMergeW(hDatabase : Win32cr::System::ApplicationInstallationAndServicing::MSIHANDLE, hDatabaseMerge : Win32cr::System::ApplicationInstallationAndServicing::MSIHANDLE, szTableName : Win32cr::Foundation::PWSTR) : UInt32
     {% if !flag?(:docs) %}
-    C.MsiDatabaseMergeW(hDatabase, hDatabaseMerge, szTableName)
+    Win32cr::LibCBridge.call C.MsiDatabaseMergeW(hDatabase, hDatabaseMerge, szTableName), "msi.dll"
     {% end %}
   end
 
   def msiDatabaseGenerateTransformA(hDatabase : Win32cr::System::ApplicationInstallationAndServicing::MSIHANDLE, hDatabaseReference : Win32cr::System::ApplicationInstallationAndServicing::MSIHANDLE, szTransformFile : Win32cr::Foundation::PSTR, iReserved1 : Int32, iReserved2 : Int32) : UInt32
     {% if !flag?(:docs) %}
-    C.MsiDatabaseGenerateTransformA(hDatabase, hDatabaseReference, szTransformFile, iReserved1, iReserved2)
+    Win32cr::LibCBridge.call C.MsiDatabaseGenerateTransformA(hDatabase, hDatabaseReference, szTransformFile, iReserved1, iReserved2), "msi.dll"
     {% end %}
   end
 
   def msiDatabaseGenerateTransformW(hDatabase : Win32cr::System::ApplicationInstallationAndServicing::MSIHANDLE, hDatabaseReference : Win32cr::System::ApplicationInstallationAndServicing::MSIHANDLE, szTransformFile : Win32cr::Foundation::PWSTR, iReserved1 : Int32, iReserved2 : Int32) : UInt32
     {% if !flag?(:docs) %}
-    C.MsiDatabaseGenerateTransformW(hDatabase, hDatabaseReference, szTransformFile, iReserved1, iReserved2)
+    Win32cr::LibCBridge.call C.MsiDatabaseGenerateTransformW(hDatabase, hDatabaseReference, szTransformFile, iReserved1, iReserved2), "msi.dll"
     {% end %}
   end
 
   def msiDatabaseApplyTransformA(hDatabase : Win32cr::System::ApplicationInstallationAndServicing::MSIHANDLE, szTransformFile : Win32cr::Foundation::PSTR, iErrorConditions : Win32cr::System::ApplicationInstallationAndServicing::MSITRANSFORM_ERROR) : UInt32
     {% if !flag?(:docs) %}
-    C.MsiDatabaseApplyTransformA(hDatabase, szTransformFile, iErrorConditions)
+    Win32cr::LibCBridge.call C.MsiDatabaseApplyTransformA(hDatabase, szTransformFile, iErrorConditions), "msi.dll"
     {% end %}
   end
 
   def msiDatabaseApplyTransformW(hDatabase : Win32cr::System::ApplicationInstallationAndServicing::MSIHANDLE, szTransformFile : Win32cr::Foundation::PWSTR, iErrorConditions : Win32cr::System::ApplicationInstallationAndServicing::MSITRANSFORM_ERROR) : UInt32
     {% if !flag?(:docs) %}
-    C.MsiDatabaseApplyTransformW(hDatabase, szTransformFile, iErrorConditions)
+    Win32cr::LibCBridge.call C.MsiDatabaseApplyTransformW(hDatabase, szTransformFile, iErrorConditions), "msi.dll"
     {% end %}
   end
 
   def msiCreateTransformSummaryInfoA(hDatabase : Win32cr::System::ApplicationInstallationAndServicing::MSIHANDLE, hDatabaseReference : Win32cr::System::ApplicationInstallationAndServicing::MSIHANDLE, szTransformFile : Win32cr::Foundation::PSTR, iErrorConditions : Win32cr::System::ApplicationInstallationAndServicing::MSITRANSFORM_ERROR, iValidation : Win32cr::System::ApplicationInstallationAndServicing::MSITRANSFORM_VALIDATE) : UInt32
     {% if !flag?(:docs) %}
-    C.MsiCreateTransformSummaryInfoA(hDatabase, hDatabaseReference, szTransformFile, iErrorConditions, iValidation)
+    Win32cr::LibCBridge.call C.MsiCreateTransformSummaryInfoA(hDatabase, hDatabaseReference, szTransformFile, iErrorConditions, iValidation), "msi.dll"
     {% end %}
   end
 
   def msiCreateTransformSummaryInfoW(hDatabase : Win32cr::System::ApplicationInstallationAndServicing::MSIHANDLE, hDatabaseReference : Win32cr::System::ApplicationInstallationAndServicing::MSIHANDLE, szTransformFile : Win32cr::Foundation::PWSTR, iErrorConditions : Win32cr::System::ApplicationInstallationAndServicing::MSITRANSFORM_ERROR, iValidation : Win32cr::System::ApplicationInstallationAndServicing::MSITRANSFORM_VALIDATE) : UInt32
     {% if !flag?(:docs) %}
-    C.MsiCreateTransformSummaryInfoW(hDatabase, hDatabaseReference, szTransformFile, iErrorConditions, iValidation)
+    Win32cr::LibCBridge.call C.MsiCreateTransformSummaryInfoW(hDatabase, hDatabaseReference, szTransformFile, iErrorConditions, iValidation), "msi.dll"
     {% end %}
   end
 
   def msiDatabaseCommit(hDatabase : Win32cr::System::ApplicationInstallationAndServicing::MSIHANDLE) : UInt32
     {% if !flag?(:docs) %}
-    C.MsiDatabaseCommit(hDatabase)
+    Win32cr::LibCBridge.call C.MsiDatabaseCommit(hDatabase), "msi.dll"
     {% end %}
   end
 
   def msiGetDatabaseState(hDatabase : Win32cr::System::ApplicationInstallationAndServicing::MSIHANDLE) : Win32cr::System::ApplicationInstallationAndServicing::MSIDBSTATE
     {% if !flag?(:docs) %}
-    C.MsiGetDatabaseState(hDatabase)
+    Win32cr::LibCBridge.call C.MsiGetDatabaseState(hDatabase), "msi.dll"
     {% end %}
   end
 
   def msiCreateRecord(cParams : UInt32) : Win32cr::System::ApplicationInstallationAndServicing::MSIHANDLE
     {% if !flag?(:docs) %}
-    C.MsiCreateRecord(cParams)
+    Win32cr::LibCBridge.call C.MsiCreateRecord(cParams), "msi.dll"
     {% end %}
   end
 
   def msiRecordIsNull(hRecord : Win32cr::System::ApplicationInstallationAndServicing::MSIHANDLE, iField : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.MsiRecordIsNull(hRecord, iField)
+    Win32cr::LibCBridge.call C.MsiRecordIsNull(hRecord, iField), "msi.dll"
     {% end %}
   end
 
   def msiRecordDataSize(hRecord : Win32cr::System::ApplicationInstallationAndServicing::MSIHANDLE, iField : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.MsiRecordDataSize(hRecord, iField)
+    Win32cr::LibCBridge.call C.MsiRecordDataSize(hRecord, iField), "msi.dll"
     {% end %}
   end
 
   def msiRecordSetInteger(hRecord : Win32cr::System::ApplicationInstallationAndServicing::MSIHANDLE, iField : UInt32, iValue : Int32) : UInt32
     {% if !flag?(:docs) %}
-    C.MsiRecordSetInteger(hRecord, iField, iValue)
+    Win32cr::LibCBridge.call C.MsiRecordSetInteger(hRecord, iField, iValue), "msi.dll"
     {% end %}
   end
 
   def msiRecordSetStringA(hRecord : Win32cr::System::ApplicationInstallationAndServicing::MSIHANDLE, iField : UInt32, szValue : Win32cr::Foundation::PSTR) : UInt32
     {% if !flag?(:docs) %}
-    C.MsiRecordSetStringA(hRecord, iField, szValue)
+    Win32cr::LibCBridge.call C.MsiRecordSetStringA(hRecord, iField, szValue), "msi.dll"
     {% end %}
   end
 
   def msiRecordSetStringW(hRecord : Win32cr::System::ApplicationInstallationAndServicing::MSIHANDLE, iField : UInt32, szValue : Win32cr::Foundation::PWSTR) : UInt32
     {% if !flag?(:docs) %}
-    C.MsiRecordSetStringW(hRecord, iField, szValue)
+    Win32cr::LibCBridge.call C.MsiRecordSetStringW(hRecord, iField, szValue), "msi.dll"
     {% end %}
   end
 
   def msiRecordGetInteger(hRecord : Win32cr::System::ApplicationInstallationAndServicing::MSIHANDLE, iField : UInt32) : Int32
     {% if !flag?(:docs) %}
-    C.MsiRecordGetInteger(hRecord, iField)
+    Win32cr::LibCBridge.call C.MsiRecordGetInteger(hRecord, iField), "msi.dll"
     {% end %}
   end
 
   def msiRecordGetStringA(hRecord : Win32cr::System::ApplicationInstallationAndServicing::MSIHANDLE, iField : UInt32, szValueBuf : Win32cr::Foundation::PSTR, pcchValueBuf : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.MsiRecordGetStringA(hRecord, iField, szValueBuf, pcchValueBuf)
+    Win32cr::LibCBridge.call C.MsiRecordGetStringA(hRecord, iField, szValueBuf, pcchValueBuf), "msi.dll"
     {% end %}
   end
 
   def msiRecordGetStringW(hRecord : Win32cr::System::ApplicationInstallationAndServicing::MSIHANDLE, iField : UInt32, szValueBuf : Win32cr::Foundation::PWSTR, pcchValueBuf : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.MsiRecordGetStringW(hRecord, iField, szValueBuf, pcchValueBuf)
+    Win32cr::LibCBridge.call C.MsiRecordGetStringW(hRecord, iField, szValueBuf, pcchValueBuf), "msi.dll"
     {% end %}
   end
 
   def msiRecordGetFieldCount(hRecord : Win32cr::System::ApplicationInstallationAndServicing::MSIHANDLE) : UInt32
     {% if !flag?(:docs) %}
-    C.MsiRecordGetFieldCount(hRecord)
+    Win32cr::LibCBridge.call C.MsiRecordGetFieldCount(hRecord), "msi.dll"
     {% end %}
   end
 
   def msiRecordSetStreamA(hRecord : Win32cr::System::ApplicationInstallationAndServicing::MSIHANDLE, iField : UInt32, szFilePath : Win32cr::Foundation::PSTR) : UInt32
     {% if !flag?(:docs) %}
-    C.MsiRecordSetStreamA(hRecord, iField, szFilePath)
+    Win32cr::LibCBridge.call C.MsiRecordSetStreamA(hRecord, iField, szFilePath), "msi.dll"
     {% end %}
   end
 
   def msiRecordSetStreamW(hRecord : Win32cr::System::ApplicationInstallationAndServicing::MSIHANDLE, iField : UInt32, szFilePath : Win32cr::Foundation::PWSTR) : UInt32
     {% if !flag?(:docs) %}
-    C.MsiRecordSetStreamW(hRecord, iField, szFilePath)
+    Win32cr::LibCBridge.call C.MsiRecordSetStreamW(hRecord, iField, szFilePath), "msi.dll"
     {% end %}
   end
 
   def msiRecordReadStream(hRecord : Win32cr::System::ApplicationInstallationAndServicing::MSIHANDLE, iField : UInt32, szDataBuf : Win32cr::Foundation::PSTR, pcbDataBuf : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.MsiRecordReadStream(hRecord, iField, szDataBuf, pcbDataBuf)
+    Win32cr::LibCBridge.call C.MsiRecordReadStream(hRecord, iField, szDataBuf, pcbDataBuf), "msi.dll"
     {% end %}
   end
 
   def msiRecordClearData(hRecord : Win32cr::System::ApplicationInstallationAndServicing::MSIHANDLE) : UInt32
     {% if !flag?(:docs) %}
-    C.MsiRecordClearData(hRecord)
+    Win32cr::LibCBridge.call C.MsiRecordClearData(hRecord), "msi.dll"
     {% end %}
   end
 
   def msiGetActiveDatabase(hInstall : Win32cr::System::ApplicationInstallationAndServicing::MSIHANDLE) : Win32cr::System::ApplicationInstallationAndServicing::MSIHANDLE
     {% if !flag?(:docs) %}
-    C.MsiGetActiveDatabase(hInstall)
+    Win32cr::LibCBridge.call C.MsiGetActiveDatabase(hInstall), "msi.dll"
     {% end %}
   end
 
   def msiSetPropertyA(hInstall : Win32cr::System::ApplicationInstallationAndServicing::MSIHANDLE, szName : Win32cr::Foundation::PSTR, szValue : Win32cr::Foundation::PSTR) : UInt32
     {% if !flag?(:docs) %}
-    C.MsiSetPropertyA(hInstall, szName, szValue)
+    Win32cr::LibCBridge.call C.MsiSetPropertyA(hInstall, szName, szValue), "msi.dll"
     {% end %}
   end
 
   def msiSetPropertyW(hInstall : Win32cr::System::ApplicationInstallationAndServicing::MSIHANDLE, szName : Win32cr::Foundation::PWSTR, szValue : Win32cr::Foundation::PWSTR) : UInt32
     {% if !flag?(:docs) %}
-    C.MsiSetPropertyW(hInstall, szName, szValue)
+    Win32cr::LibCBridge.call C.MsiSetPropertyW(hInstall, szName, szValue), "msi.dll"
     {% end %}
   end
 
   def msiGetPropertyA(hInstall : Win32cr::System::ApplicationInstallationAndServicing::MSIHANDLE, szName : Win32cr::Foundation::PSTR, szValueBuf : Win32cr::Foundation::PSTR, pcchValueBuf : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.MsiGetPropertyA(hInstall, szName, szValueBuf, pcchValueBuf)
+    Win32cr::LibCBridge.call C.MsiGetPropertyA(hInstall, szName, szValueBuf, pcchValueBuf), "msi.dll"
     {% end %}
   end
 
   def msiGetPropertyW(hInstall : Win32cr::System::ApplicationInstallationAndServicing::MSIHANDLE, szName : Win32cr::Foundation::PWSTR, szValueBuf : Win32cr::Foundation::PWSTR, pcchValueBuf : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.MsiGetPropertyW(hInstall, szName, szValueBuf, pcchValueBuf)
+    Win32cr::LibCBridge.call C.MsiGetPropertyW(hInstall, szName, szValueBuf, pcchValueBuf), "msi.dll"
     {% end %}
   end
 
   def msiGetLanguage(hInstall : Win32cr::System::ApplicationInstallationAndServicing::MSIHANDLE) : UInt16
     {% if !flag?(:docs) %}
-    C.MsiGetLanguage(hInstall)
+    Win32cr::LibCBridge.call C.MsiGetLanguage(hInstall), "msi.dll"
     {% end %}
   end
 
   def msiGetMode(hInstall : Win32cr::System::ApplicationInstallationAndServicing::MSIHANDLE, eRunMode : Win32cr::System::ApplicationInstallationAndServicing::MSIRUNMODE) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.MsiGetMode(hInstall, eRunMode)
+    Win32cr::LibCBridge.call C.MsiGetMode(hInstall, eRunMode), "msi.dll"
     {% end %}
   end
 
   def msiSetMode(hInstall : Win32cr::System::ApplicationInstallationAndServicing::MSIHANDLE, eRunMode : Win32cr::System::ApplicationInstallationAndServicing::MSIRUNMODE, fState : Win32cr::Foundation::BOOL) : UInt32
     {% if !flag?(:docs) %}
-    C.MsiSetMode(hInstall, eRunMode, fState)
+    Win32cr::LibCBridge.call C.MsiSetMode(hInstall, eRunMode, fState), "msi.dll"
     {% end %}
   end
 
   def msiFormatRecordA(hInstall : Win32cr::System::ApplicationInstallationAndServicing::MSIHANDLE, hRecord : Win32cr::System::ApplicationInstallationAndServicing::MSIHANDLE, szResultBuf : Win32cr::Foundation::PSTR, pcchResultBuf : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.MsiFormatRecordA(hInstall, hRecord, szResultBuf, pcchResultBuf)
+    Win32cr::LibCBridge.call C.MsiFormatRecordA(hInstall, hRecord, szResultBuf, pcchResultBuf), "msi.dll"
     {% end %}
   end
 
   def msiFormatRecordW(hInstall : Win32cr::System::ApplicationInstallationAndServicing::MSIHANDLE, hRecord : Win32cr::System::ApplicationInstallationAndServicing::MSIHANDLE, szResultBuf : Win32cr::Foundation::PWSTR, pcchResultBuf : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.MsiFormatRecordW(hInstall, hRecord, szResultBuf, pcchResultBuf)
+    Win32cr::LibCBridge.call C.MsiFormatRecordW(hInstall, hRecord, szResultBuf, pcchResultBuf), "msi.dll"
     {% end %}
   end
 
   def msiDoActionA(hInstall : Win32cr::System::ApplicationInstallationAndServicing::MSIHANDLE, szAction : Win32cr::Foundation::PSTR) : UInt32
     {% if !flag?(:docs) %}
-    C.MsiDoActionA(hInstall, szAction)
+    Win32cr::LibCBridge.call C.MsiDoActionA(hInstall, szAction), "msi.dll"
     {% end %}
   end
 
   def msiDoActionW(hInstall : Win32cr::System::ApplicationInstallationAndServicing::MSIHANDLE, szAction : Win32cr::Foundation::PWSTR) : UInt32
     {% if !flag?(:docs) %}
-    C.MsiDoActionW(hInstall, szAction)
+    Win32cr::LibCBridge.call C.MsiDoActionW(hInstall, szAction), "msi.dll"
     {% end %}
   end
 
   def msiSequenceA(hInstall : Win32cr::System::ApplicationInstallationAndServicing::MSIHANDLE, szTable : Win32cr::Foundation::PSTR, iSequenceMode : Int32) : UInt32
     {% if !flag?(:docs) %}
-    C.MsiSequenceA(hInstall, szTable, iSequenceMode)
+    Win32cr::LibCBridge.call C.MsiSequenceA(hInstall, szTable, iSequenceMode), "msi.dll"
     {% end %}
   end
 
   def msiSequenceW(hInstall : Win32cr::System::ApplicationInstallationAndServicing::MSIHANDLE, szTable : Win32cr::Foundation::PWSTR, iSequenceMode : Int32) : UInt32
     {% if !flag?(:docs) %}
-    C.MsiSequenceW(hInstall, szTable, iSequenceMode)
+    Win32cr::LibCBridge.call C.MsiSequenceW(hInstall, szTable, iSequenceMode), "msi.dll"
     {% end %}
   end
 
   def msiProcessMessage(hInstall : Win32cr::System::ApplicationInstallationAndServicing::MSIHANDLE, eMessageType : Win32cr::System::ApplicationInstallationAndServicing::INSTALLMESSAGE, hRecord : Win32cr::System::ApplicationInstallationAndServicing::MSIHANDLE) : Int32
     {% if !flag?(:docs) %}
-    C.MsiProcessMessage(hInstall, eMessageType, hRecord)
+    Win32cr::LibCBridge.call C.MsiProcessMessage(hInstall, eMessageType, hRecord), "msi.dll"
     {% end %}
   end
 
   def msiEvaluateConditionA(hInstall : Win32cr::System::ApplicationInstallationAndServicing::MSIHANDLE, szCondition : Win32cr::Foundation::PSTR) : Win32cr::System::ApplicationInstallationAndServicing::MSICONDITION
     {% if !flag?(:docs) %}
-    C.MsiEvaluateConditionA(hInstall, szCondition)
+    Win32cr::LibCBridge.call C.MsiEvaluateConditionA(hInstall, szCondition), "msi.dll"
     {% end %}
   end
 
   def msiEvaluateConditionW(hInstall : Win32cr::System::ApplicationInstallationAndServicing::MSIHANDLE, szCondition : Win32cr::Foundation::PWSTR) : Win32cr::System::ApplicationInstallationAndServicing::MSICONDITION
     {% if !flag?(:docs) %}
-    C.MsiEvaluateConditionW(hInstall, szCondition)
+    Win32cr::LibCBridge.call C.MsiEvaluateConditionW(hInstall, szCondition), "msi.dll"
     {% end %}
   end
 
   def msiGetFeatureStateA(hInstall : Win32cr::System::ApplicationInstallationAndServicing::MSIHANDLE, szFeature : Win32cr::Foundation::PSTR, piInstalled : Win32cr::System::ApplicationInstallationAndServicing::INSTALLSTATE*, piAction : Win32cr::System::ApplicationInstallationAndServicing::INSTALLSTATE*) : UInt32
     {% if !flag?(:docs) %}
-    C.MsiGetFeatureStateA(hInstall, szFeature, piInstalled, piAction)
+    Win32cr::LibCBridge.call C.MsiGetFeatureStateA(hInstall, szFeature, piInstalled, piAction), "msi.dll"
     {% end %}
   end
 
   def msiGetFeatureStateW(hInstall : Win32cr::System::ApplicationInstallationAndServicing::MSIHANDLE, szFeature : Win32cr::Foundation::PWSTR, piInstalled : Win32cr::System::ApplicationInstallationAndServicing::INSTALLSTATE*, piAction : Win32cr::System::ApplicationInstallationAndServicing::INSTALLSTATE*) : UInt32
     {% if !flag?(:docs) %}
-    C.MsiGetFeatureStateW(hInstall, szFeature, piInstalled, piAction)
+    Win32cr::LibCBridge.call C.MsiGetFeatureStateW(hInstall, szFeature, piInstalled, piAction), "msi.dll"
     {% end %}
   end
 
   def msiSetFeatureStateA(hInstall : Win32cr::System::ApplicationInstallationAndServicing::MSIHANDLE, szFeature : Win32cr::Foundation::PSTR, iState : Win32cr::System::ApplicationInstallationAndServicing::INSTALLSTATE) : UInt32
     {% if !flag?(:docs) %}
-    C.MsiSetFeatureStateA(hInstall, szFeature, iState)
+    Win32cr::LibCBridge.call C.MsiSetFeatureStateA(hInstall, szFeature, iState), "msi.dll"
     {% end %}
   end
 
   def msiSetFeatureStateW(hInstall : Win32cr::System::ApplicationInstallationAndServicing::MSIHANDLE, szFeature : Win32cr::Foundation::PWSTR, iState : Win32cr::System::ApplicationInstallationAndServicing::INSTALLSTATE) : UInt32
     {% if !flag?(:docs) %}
-    C.MsiSetFeatureStateW(hInstall, szFeature, iState)
+    Win32cr::LibCBridge.call C.MsiSetFeatureStateW(hInstall, szFeature, iState), "msi.dll"
     {% end %}
   end
 
   def msiSetFeatureAttributesA(hInstall : Win32cr::System::ApplicationInstallationAndServicing::MSIHANDLE, szFeature : Win32cr::Foundation::PSTR, dwAttributes : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.MsiSetFeatureAttributesA(hInstall, szFeature, dwAttributes)
+    Win32cr::LibCBridge.call C.MsiSetFeatureAttributesA(hInstall, szFeature, dwAttributes), "msi.dll"
     {% end %}
   end
 
   def msiSetFeatureAttributesW(hInstall : Win32cr::System::ApplicationInstallationAndServicing::MSIHANDLE, szFeature : Win32cr::Foundation::PWSTR, dwAttributes : UInt32) : UInt32
     {% if !flag?(:docs) %}
-    C.MsiSetFeatureAttributesW(hInstall, szFeature, dwAttributes)
+    Win32cr::LibCBridge.call C.MsiSetFeatureAttributesW(hInstall, szFeature, dwAttributes), "msi.dll"
     {% end %}
   end
 
   def msiGetComponentStateA(hInstall : Win32cr::System::ApplicationInstallationAndServicing::MSIHANDLE, szComponent : Win32cr::Foundation::PSTR, piInstalled : Win32cr::System::ApplicationInstallationAndServicing::INSTALLSTATE*, piAction : Win32cr::System::ApplicationInstallationAndServicing::INSTALLSTATE*) : UInt32
     {% if !flag?(:docs) %}
-    C.MsiGetComponentStateA(hInstall, szComponent, piInstalled, piAction)
+    Win32cr::LibCBridge.call C.MsiGetComponentStateA(hInstall, szComponent, piInstalled, piAction), "msi.dll"
     {% end %}
   end
 
   def msiGetComponentStateW(hInstall : Win32cr::System::ApplicationInstallationAndServicing::MSIHANDLE, szComponent : Win32cr::Foundation::PWSTR, piInstalled : Win32cr::System::ApplicationInstallationAndServicing::INSTALLSTATE*, piAction : Win32cr::System::ApplicationInstallationAndServicing::INSTALLSTATE*) : UInt32
     {% if !flag?(:docs) %}
-    C.MsiGetComponentStateW(hInstall, szComponent, piInstalled, piAction)
+    Win32cr::LibCBridge.call C.MsiGetComponentStateW(hInstall, szComponent, piInstalled, piAction), "msi.dll"
     {% end %}
   end
 
   def msiSetComponentStateA(hInstall : Win32cr::System::ApplicationInstallationAndServicing::MSIHANDLE, szComponent : Win32cr::Foundation::PSTR, iState : Win32cr::System::ApplicationInstallationAndServicing::INSTALLSTATE) : UInt32
     {% if !flag?(:docs) %}
-    C.MsiSetComponentStateA(hInstall, szComponent, iState)
+    Win32cr::LibCBridge.call C.MsiSetComponentStateA(hInstall, szComponent, iState), "msi.dll"
     {% end %}
   end
 
   def msiSetComponentStateW(hInstall : Win32cr::System::ApplicationInstallationAndServicing::MSIHANDLE, szComponent : Win32cr::Foundation::PWSTR, iState : Win32cr::System::ApplicationInstallationAndServicing::INSTALLSTATE) : UInt32
     {% if !flag?(:docs) %}
-    C.MsiSetComponentStateW(hInstall, szComponent, iState)
+    Win32cr::LibCBridge.call C.MsiSetComponentStateW(hInstall, szComponent, iState), "msi.dll"
     {% end %}
   end
 
   def msiGetFeatureCostA(hInstall : Win32cr::System::ApplicationInstallationAndServicing::MSIHANDLE, szFeature : Win32cr::Foundation::PSTR, iCostTree : Win32cr::System::ApplicationInstallationAndServicing::MSICOSTTREE, iState : Win32cr::System::ApplicationInstallationAndServicing::INSTALLSTATE, piCost : Int32*) : UInt32
     {% if !flag?(:docs) %}
-    C.MsiGetFeatureCostA(hInstall, szFeature, iCostTree, iState, piCost)
+    Win32cr::LibCBridge.call C.MsiGetFeatureCostA(hInstall, szFeature, iCostTree, iState, piCost), "msi.dll"
     {% end %}
   end
 
   def msiGetFeatureCostW(hInstall : Win32cr::System::ApplicationInstallationAndServicing::MSIHANDLE, szFeature : Win32cr::Foundation::PWSTR, iCostTree : Win32cr::System::ApplicationInstallationAndServicing::MSICOSTTREE, iState : Win32cr::System::ApplicationInstallationAndServicing::INSTALLSTATE, piCost : Int32*) : UInt32
     {% if !flag?(:docs) %}
-    C.MsiGetFeatureCostW(hInstall, szFeature, iCostTree, iState, piCost)
+    Win32cr::LibCBridge.call C.MsiGetFeatureCostW(hInstall, szFeature, iCostTree, iState, piCost), "msi.dll"
     {% end %}
   end
 
   def msiEnumComponentCostsA(hInstall : Win32cr::System::ApplicationInstallationAndServicing::MSIHANDLE, szComponent : Win32cr::Foundation::PSTR, dwIndex : UInt32, iState : Win32cr::System::ApplicationInstallationAndServicing::INSTALLSTATE, szDriveBuf : Win32cr::Foundation::PSTR, pcchDriveBuf : UInt32*, piCost : Int32*, piTempCost : Int32*) : UInt32
     {% if !flag?(:docs) %}
-    C.MsiEnumComponentCostsA(hInstall, szComponent, dwIndex, iState, szDriveBuf, pcchDriveBuf, piCost, piTempCost)
+    Win32cr::LibCBridge.call C.MsiEnumComponentCostsA(hInstall, szComponent, dwIndex, iState, szDriveBuf, pcchDriveBuf, piCost, piTempCost), "msi.dll"
     {% end %}
   end
 
   def msiEnumComponentCostsW(hInstall : Win32cr::System::ApplicationInstallationAndServicing::MSIHANDLE, szComponent : Win32cr::Foundation::PWSTR, dwIndex : UInt32, iState : Win32cr::System::ApplicationInstallationAndServicing::INSTALLSTATE, szDriveBuf : Win32cr::Foundation::PWSTR, pcchDriveBuf : UInt32*, piCost : Int32*, piTempCost : Int32*) : UInt32
     {% if !flag?(:docs) %}
-    C.MsiEnumComponentCostsW(hInstall, szComponent, dwIndex, iState, szDriveBuf, pcchDriveBuf, piCost, piTempCost)
+    Win32cr::LibCBridge.call C.MsiEnumComponentCostsW(hInstall, szComponent, dwIndex, iState, szDriveBuf, pcchDriveBuf, piCost, piTempCost), "msi.dll"
     {% end %}
   end
 
   def msiSetInstallLevel(hInstall : Win32cr::System::ApplicationInstallationAndServicing::MSIHANDLE, iInstallLevel : Int32) : UInt32
     {% if !flag?(:docs) %}
-    C.MsiSetInstallLevel(hInstall, iInstallLevel)
+    Win32cr::LibCBridge.call C.MsiSetInstallLevel(hInstall, iInstallLevel), "msi.dll"
     {% end %}
   end
 
   def msiGetFeatureValidStatesA(hInstall : Win32cr::System::ApplicationInstallationAndServicing::MSIHANDLE, szFeature : Win32cr::Foundation::PSTR, lpInstallStates : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.MsiGetFeatureValidStatesA(hInstall, szFeature, lpInstallStates)
+    Win32cr::LibCBridge.call C.MsiGetFeatureValidStatesA(hInstall, szFeature, lpInstallStates), "msi.dll"
     {% end %}
   end
 
   def msiGetFeatureValidStatesW(hInstall : Win32cr::System::ApplicationInstallationAndServicing::MSIHANDLE, szFeature : Win32cr::Foundation::PWSTR, lpInstallStates : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.MsiGetFeatureValidStatesW(hInstall, szFeature, lpInstallStates)
+    Win32cr::LibCBridge.call C.MsiGetFeatureValidStatesW(hInstall, szFeature, lpInstallStates), "msi.dll"
     {% end %}
   end
 
   def msiGetSourcePathA(hInstall : Win32cr::System::ApplicationInstallationAndServicing::MSIHANDLE, szFolder : Win32cr::Foundation::PSTR, szPathBuf : Win32cr::Foundation::PSTR, pcchPathBuf : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.MsiGetSourcePathA(hInstall, szFolder, szPathBuf, pcchPathBuf)
+    Win32cr::LibCBridge.call C.MsiGetSourcePathA(hInstall, szFolder, szPathBuf, pcchPathBuf), "msi.dll"
     {% end %}
   end
 
   def msiGetSourcePathW(hInstall : Win32cr::System::ApplicationInstallationAndServicing::MSIHANDLE, szFolder : Win32cr::Foundation::PWSTR, szPathBuf : Win32cr::Foundation::PWSTR, pcchPathBuf : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.MsiGetSourcePathW(hInstall, szFolder, szPathBuf, pcchPathBuf)
+    Win32cr::LibCBridge.call C.MsiGetSourcePathW(hInstall, szFolder, szPathBuf, pcchPathBuf), "msi.dll"
     {% end %}
   end
 
   def msiGetTargetPathA(hInstall : Win32cr::System::ApplicationInstallationAndServicing::MSIHANDLE, szFolder : Win32cr::Foundation::PSTR, szPathBuf : Win32cr::Foundation::PSTR, pcchPathBuf : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.MsiGetTargetPathA(hInstall, szFolder, szPathBuf, pcchPathBuf)
+    Win32cr::LibCBridge.call C.MsiGetTargetPathA(hInstall, szFolder, szPathBuf, pcchPathBuf), "msi.dll"
     {% end %}
   end
 
   def msiGetTargetPathW(hInstall : Win32cr::System::ApplicationInstallationAndServicing::MSIHANDLE, szFolder : Win32cr::Foundation::PWSTR, szPathBuf : Win32cr::Foundation::PWSTR, pcchPathBuf : UInt32*) : UInt32
     {% if !flag?(:docs) %}
-    C.MsiGetTargetPathW(hInstall, szFolder, szPathBuf, pcchPathBuf)
+    Win32cr::LibCBridge.call C.MsiGetTargetPathW(hInstall, szFolder, szPathBuf, pcchPathBuf), "msi.dll"
     {% end %}
   end
 
   def msiSetTargetPathA(hInstall : Win32cr::System::ApplicationInstallationAndServicing::MSIHANDLE, szFolder : Win32cr::Foundation::PSTR, szFolderPath : Win32cr::Foundation::PSTR) : UInt32
     {% if !flag?(:docs) %}
-    C.MsiSetTargetPathA(hInstall, szFolder, szFolderPath)
+    Win32cr::LibCBridge.call C.MsiSetTargetPathA(hInstall, szFolder, szFolderPath), "msi.dll"
     {% end %}
   end
 
   def msiSetTargetPathW(hInstall : Win32cr::System::ApplicationInstallationAndServicing::MSIHANDLE, szFolder : Win32cr::Foundation::PWSTR, szFolderPath : Win32cr::Foundation::PWSTR) : UInt32
     {% if !flag?(:docs) %}
-    C.MsiSetTargetPathW(hInstall, szFolder, szFolderPath)
+    Win32cr::LibCBridge.call C.MsiSetTargetPathW(hInstall, szFolder, szFolderPath), "msi.dll"
     {% end %}
   end
 
   def msiVerifyDiskSpace(hInstall : Win32cr::System::ApplicationInstallationAndServicing::MSIHANDLE) : UInt32
     {% if !flag?(:docs) %}
-    C.MsiVerifyDiskSpace(hInstall)
+    Win32cr::LibCBridge.call C.MsiVerifyDiskSpace(hInstall), "msi.dll"
     {% end %}
   end
 
   def msiEnableUIPreview(hDatabase : Win32cr::System::ApplicationInstallationAndServicing::MSIHANDLE, phPreview : Win32cr::System::ApplicationInstallationAndServicing::MSIHANDLE*) : UInt32
     {% if !flag?(:docs) %}
-    C.MsiEnableUIPreview(hDatabase, phPreview)
+    Win32cr::LibCBridge.call C.MsiEnableUIPreview(hDatabase, phPreview), "msi.dll"
     {% end %}
   end
 
   def msiPreviewDialogA(hPreview : Win32cr::System::ApplicationInstallationAndServicing::MSIHANDLE, szDialogName : Win32cr::Foundation::PSTR) : UInt32
     {% if !flag?(:docs) %}
-    C.MsiPreviewDialogA(hPreview, szDialogName)
+    Win32cr::LibCBridge.call C.MsiPreviewDialogA(hPreview, szDialogName), "msi.dll"
     {% end %}
   end
 
   def msiPreviewDialogW(hPreview : Win32cr::System::ApplicationInstallationAndServicing::MSIHANDLE, szDialogName : Win32cr::Foundation::PWSTR) : UInt32
     {% if !flag?(:docs) %}
-    C.MsiPreviewDialogW(hPreview, szDialogName)
+    Win32cr::LibCBridge.call C.MsiPreviewDialogW(hPreview, szDialogName), "msi.dll"
     {% end %}
   end
 
   def msiPreviewBillboardA(hPreview : Win32cr::System::ApplicationInstallationAndServicing::MSIHANDLE, szControlName : Win32cr::Foundation::PSTR, szBillboard : Win32cr::Foundation::PSTR) : UInt32
     {% if !flag?(:docs) %}
-    C.MsiPreviewBillboardA(hPreview, szControlName, szBillboard)
+    Win32cr::LibCBridge.call C.MsiPreviewBillboardA(hPreview, szControlName, szBillboard), "msi.dll"
     {% end %}
   end
 
   def msiPreviewBillboardW(hPreview : Win32cr::System::ApplicationInstallationAndServicing::MSIHANDLE, szControlName : Win32cr::Foundation::PWSTR, szBillboard : Win32cr::Foundation::PWSTR) : UInt32
     {% if !flag?(:docs) %}
-    C.MsiPreviewBillboardW(hPreview, szControlName, szBillboard)
+    Win32cr::LibCBridge.call C.MsiPreviewBillboardW(hPreview, szControlName, szBillboard), "msi.dll"
     {% end %}
   end
 
   def msiGetLastErrorRecord : Win32cr::System::ApplicationInstallationAndServicing::MSIHANDLE
     {% if !flag?(:docs) %}
-    C.MsiGetLastErrorRecord
+    Win32cr::LibCBridge.call C.MsiGetLastErrorRecord, "msi.dll"
     {% end %}
   end
 
   def sfcGetNextProtectedFile(rpc_handle : Win32cr::Foundation::HANDLE, prot_file_data : Win32cr::System::ApplicationInstallationAndServicing::PROTECTED_FILE_DATA*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SfcGetNextProtectedFile(rpc_handle, prot_file_data)
+    Win32cr::LibCBridge.call C.SfcGetNextProtectedFile(rpc_handle, prot_file_data), "sfc.dll"
     {% end %}
   end
 
   def sfcIsFileProtected(rpc_handle : Win32cr::Foundation::HANDLE, prot_file_name : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SfcIsFileProtected(rpc_handle, prot_file_name)
+    Win32cr::LibCBridge.call C.SfcIsFileProtected(rpc_handle, prot_file_name), "sfc.dll"
     {% end %}
   end
 
   def sfcIsKeyProtected(key_handle : Win32cr::System::Registry::HKEY, sub_key_name : Win32cr::Foundation::PWSTR, key_sam : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SfcIsKeyProtected(key_handle, sub_key_name, key_sam)
+    Win32cr::LibCBridge.call C.SfcIsKeyProtected(key_handle, sub_key_name, key_sam), "sfc.dll"
     {% end %}
   end
 
   def sfpVerifyFile(pszFileName : Win32cr::Foundation::PSTR, pszError : Win32cr::Foundation::PSTR, dwErrSize : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SfpVerifyFile(pszFileName, pszError, dwErrSize)
+    Win32cr::LibCBridge.call C.SfpVerifyFile(pszFileName, pszError, dwErrSize), "sfc.dll"
     {% end %}
   end
 
   def createPatchFileA(old_file_name : Win32cr::Foundation::PSTR, new_file_name : Win32cr::Foundation::PSTR, patch_file_name : Win32cr::Foundation::PSTR, option_flags : UInt32, option_data : Win32cr::System::ApplicationInstallationAndServicing::PATCH_OPTION_DATA*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.CreatePatchFileA(old_file_name, new_file_name, patch_file_name, option_flags, option_data)
+    Win32cr::LibCBridge.call C.CreatePatchFileA(old_file_name, new_file_name, patch_file_name, option_flags, option_data), "mspatchc.dll"
     {% end %}
   end
 
   def createPatchFileW(old_file_name : Win32cr::Foundation::PWSTR, new_file_name : Win32cr::Foundation::PWSTR, patch_file_name : Win32cr::Foundation::PWSTR, option_flags : UInt32, option_data : Win32cr::System::ApplicationInstallationAndServicing::PATCH_OPTION_DATA*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.CreatePatchFileW(old_file_name, new_file_name, patch_file_name, option_flags, option_data)
+    Win32cr::LibCBridge.call C.CreatePatchFileW(old_file_name, new_file_name, patch_file_name, option_flags, option_data), "mspatchc.dll"
     {% end %}
   end
 
   def createPatchFileByHandles(old_file_handle : Win32cr::Foundation::HANDLE, new_file_handle : Win32cr::Foundation::HANDLE, patch_file_handle : Win32cr::Foundation::HANDLE, option_flags : UInt32, option_data : Win32cr::System::ApplicationInstallationAndServicing::PATCH_OPTION_DATA*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.CreatePatchFileByHandles(old_file_handle, new_file_handle, patch_file_handle, option_flags, option_data)
+    Win32cr::LibCBridge.call C.CreatePatchFileByHandles(old_file_handle, new_file_handle, patch_file_handle, option_flags, option_data), "mspatchc.dll"
     {% end %}
   end
 
   def createPatchFileExA(old_file_count : UInt32, old_file_info_array : Win32cr::System::ApplicationInstallationAndServicing::PATCH_OLD_FILE_INFO_A*, new_file_name : Win32cr::Foundation::PSTR, patch_file_name : Win32cr::Foundation::PSTR, option_flags : UInt32, option_data : Win32cr::System::ApplicationInstallationAndServicing::PATCH_OPTION_DATA*, progress_callback : Win32cr::System::ApplicationInstallationAndServicing::PPATCH_PROGRESS_CALLBACK, callback_context : Void*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.CreatePatchFileExA(old_file_count, old_file_info_array, new_file_name, patch_file_name, option_flags, option_data, progress_callback, callback_context)
+    Win32cr::LibCBridge.call C.CreatePatchFileExA(old_file_count, old_file_info_array, new_file_name, patch_file_name, option_flags, option_data, progress_callback, callback_context), "mspatchc.dll"
     {% end %}
   end
 
   def createPatchFileExW(old_file_count : UInt32, old_file_info_array : Win32cr::System::ApplicationInstallationAndServicing::PATCH_OLD_FILE_INFO_W*, new_file_name : Win32cr::Foundation::PWSTR, patch_file_name : Win32cr::Foundation::PWSTR, option_flags : UInt32, option_data : Win32cr::System::ApplicationInstallationAndServicing::PATCH_OPTION_DATA*, progress_callback : Win32cr::System::ApplicationInstallationAndServicing::PPATCH_PROGRESS_CALLBACK, callback_context : Void*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.CreatePatchFileExW(old_file_count, old_file_info_array, new_file_name, patch_file_name, option_flags, option_data, progress_callback, callback_context)
+    Win32cr::LibCBridge.call C.CreatePatchFileExW(old_file_count, old_file_info_array, new_file_name, patch_file_name, option_flags, option_data, progress_callback, callback_context), "mspatchc.dll"
     {% end %}
   end
 
   def createPatchFileByHandlesEx(old_file_count : UInt32, old_file_info_array : Win32cr::System::ApplicationInstallationAndServicing::PATCH_OLD_FILE_INFO_H*, new_file_handle : Win32cr::Foundation::HANDLE, patch_file_handle : Win32cr::Foundation::HANDLE, option_flags : UInt32, option_data : Win32cr::System::ApplicationInstallationAndServicing::PATCH_OPTION_DATA*, progress_callback : Win32cr::System::ApplicationInstallationAndServicing::PPATCH_PROGRESS_CALLBACK, callback_context : Void*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.CreatePatchFileByHandlesEx(old_file_count, old_file_info_array, new_file_handle, patch_file_handle, option_flags, option_data, progress_callback, callback_context)
+    Win32cr::LibCBridge.call C.CreatePatchFileByHandlesEx(old_file_count, old_file_info_array, new_file_handle, patch_file_handle, option_flags, option_data, progress_callback, callback_context), "mspatchc.dll"
     {% end %}
   end
 
   def extractPatchHeaderToFileA(patch_file_name : Win32cr::Foundation::PSTR, patch_header_file_name : Win32cr::Foundation::PSTR) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.ExtractPatchHeaderToFileA(patch_file_name, patch_header_file_name)
+    Win32cr::LibCBridge.call C.ExtractPatchHeaderToFileA(patch_file_name, patch_header_file_name), "mspatchc.dll"
     {% end %}
   end
 
   def extractPatchHeaderToFileW(patch_file_name : Win32cr::Foundation::PWSTR, patch_header_file_name : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.ExtractPatchHeaderToFileW(patch_file_name, patch_header_file_name)
+    Win32cr::LibCBridge.call C.ExtractPatchHeaderToFileW(patch_file_name, patch_header_file_name), "mspatchc.dll"
     {% end %}
   end
 
   def extractPatchHeaderToFileByHandles(patch_file_handle : Win32cr::Foundation::HANDLE, patch_header_file_handle : Win32cr::Foundation::HANDLE) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.ExtractPatchHeaderToFileByHandles(patch_file_handle, patch_header_file_handle)
+    Win32cr::LibCBridge.call C.ExtractPatchHeaderToFileByHandles(patch_file_handle, patch_header_file_handle), "mspatchc.dll"
     {% end %}
   end
 
   def testApplyPatchToFileA(patch_file_name : Win32cr::Foundation::PSTR, old_file_name : Win32cr::Foundation::PSTR, apply_option_flags : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.TestApplyPatchToFileA(patch_file_name, old_file_name, apply_option_flags)
+    Win32cr::LibCBridge.call C.TestApplyPatchToFileA(patch_file_name, old_file_name, apply_option_flags), "mspatcha.dll"
     {% end %}
   end
 
   def testApplyPatchToFileW(patch_file_name : Win32cr::Foundation::PWSTR, old_file_name : Win32cr::Foundation::PWSTR, apply_option_flags : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.TestApplyPatchToFileW(patch_file_name, old_file_name, apply_option_flags)
+    Win32cr::LibCBridge.call C.TestApplyPatchToFileW(patch_file_name, old_file_name, apply_option_flags), "mspatcha.dll"
     {% end %}
   end
 
   def testApplyPatchToFileByHandles(patch_file_handle : Win32cr::Foundation::HANDLE, old_file_handle : Win32cr::Foundation::HANDLE, apply_option_flags : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.TestApplyPatchToFileByHandles(patch_file_handle, old_file_handle, apply_option_flags)
+    Win32cr::LibCBridge.call C.TestApplyPatchToFileByHandles(patch_file_handle, old_file_handle, apply_option_flags), "mspatcha.dll"
     {% end %}
   end
 
   def testApplyPatchToFileByBuffers(patch_file_buffer : UInt8*, patch_file_size : UInt32, old_file_buffer : UInt8*, old_file_size : UInt32, new_file_size : UInt32*, apply_option_flags : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.TestApplyPatchToFileByBuffers(patch_file_buffer, patch_file_size, old_file_buffer, old_file_size, new_file_size, apply_option_flags)
+    Win32cr::LibCBridge.call C.TestApplyPatchToFileByBuffers(patch_file_buffer, patch_file_size, old_file_buffer, old_file_size, new_file_size, apply_option_flags), "mspatcha.dll"
     {% end %}
   end
 
   def applyPatchToFileA(patch_file_name : Win32cr::Foundation::PSTR, old_file_name : Win32cr::Foundation::PSTR, new_file_name : Win32cr::Foundation::PSTR, apply_option_flags : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.ApplyPatchToFileA(patch_file_name, old_file_name, new_file_name, apply_option_flags)
+    Win32cr::LibCBridge.call C.ApplyPatchToFileA(patch_file_name, old_file_name, new_file_name, apply_option_flags), "mspatcha.dll"
     {% end %}
   end
 
   def applyPatchToFileW(patch_file_name : Win32cr::Foundation::PWSTR, old_file_name : Win32cr::Foundation::PWSTR, new_file_name : Win32cr::Foundation::PWSTR, apply_option_flags : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.ApplyPatchToFileW(patch_file_name, old_file_name, new_file_name, apply_option_flags)
+    Win32cr::LibCBridge.call C.ApplyPatchToFileW(patch_file_name, old_file_name, new_file_name, apply_option_flags), "mspatcha.dll"
     {% end %}
   end
 
   def applyPatchToFileByHandles(patch_file_handle : Win32cr::Foundation::HANDLE, old_file_handle : Win32cr::Foundation::HANDLE, new_file_handle : Win32cr::Foundation::HANDLE, apply_option_flags : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.ApplyPatchToFileByHandles(patch_file_handle, old_file_handle, new_file_handle, apply_option_flags)
+    Win32cr::LibCBridge.call C.ApplyPatchToFileByHandles(patch_file_handle, old_file_handle, new_file_handle, apply_option_flags), "mspatcha.dll"
     {% end %}
   end
 
   def applyPatchToFileExA(patch_file_name : Win32cr::Foundation::PSTR, old_file_name : Win32cr::Foundation::PSTR, new_file_name : Win32cr::Foundation::PSTR, apply_option_flags : UInt32, progress_callback : Win32cr::System::ApplicationInstallationAndServicing::PPATCH_PROGRESS_CALLBACK, callback_context : Void*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.ApplyPatchToFileExA(patch_file_name, old_file_name, new_file_name, apply_option_flags, progress_callback, callback_context)
+    Win32cr::LibCBridge.call C.ApplyPatchToFileExA(patch_file_name, old_file_name, new_file_name, apply_option_flags, progress_callback, callback_context), "mspatcha.dll"
     {% end %}
   end
 
   def applyPatchToFileExW(patch_file_name : Win32cr::Foundation::PWSTR, old_file_name : Win32cr::Foundation::PWSTR, new_file_name : Win32cr::Foundation::PWSTR, apply_option_flags : UInt32, progress_callback : Win32cr::System::ApplicationInstallationAndServicing::PPATCH_PROGRESS_CALLBACK, callback_context : Void*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.ApplyPatchToFileExW(patch_file_name, old_file_name, new_file_name, apply_option_flags, progress_callback, callback_context)
+    Win32cr::LibCBridge.call C.ApplyPatchToFileExW(patch_file_name, old_file_name, new_file_name, apply_option_flags, progress_callback, callback_context), "mspatcha.dll"
     {% end %}
   end
 
   def applyPatchToFileByHandlesEx(patch_file_handle : Win32cr::Foundation::HANDLE, old_file_handle : Win32cr::Foundation::HANDLE, new_file_handle : Win32cr::Foundation::HANDLE, apply_option_flags : UInt32, progress_callback : Win32cr::System::ApplicationInstallationAndServicing::PPATCH_PROGRESS_CALLBACK, callback_context : Void*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.ApplyPatchToFileByHandlesEx(patch_file_handle, old_file_handle, new_file_handle, apply_option_flags, progress_callback, callback_context)
+    Win32cr::LibCBridge.call C.ApplyPatchToFileByHandlesEx(patch_file_handle, old_file_handle, new_file_handle, apply_option_flags, progress_callback, callback_context), "mspatcha.dll"
     {% end %}
   end
 
   def applyPatchToFileByBuffers(patch_file_mapped : UInt8*, patch_file_size : UInt32, old_file_mapped : UInt8*, old_file_size : UInt32, new_file_buffer : UInt8**, new_file_buffer_size : UInt32, new_file_actual_size : UInt32*, new_file_time : Win32cr::Foundation::FILETIME*, apply_option_flags : UInt32, progress_callback : Win32cr::System::ApplicationInstallationAndServicing::PPATCH_PROGRESS_CALLBACK, callback_context : Void*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.ApplyPatchToFileByBuffers(patch_file_mapped, patch_file_size, old_file_mapped, old_file_size, new_file_buffer, new_file_buffer_size, new_file_actual_size, new_file_time, apply_option_flags, progress_callback, callback_context)
+    Win32cr::LibCBridge.call C.ApplyPatchToFileByBuffers(patch_file_mapped, patch_file_size, old_file_mapped, old_file_size, new_file_buffer, new_file_buffer_size, new_file_actual_size, new_file_time, apply_option_flags, progress_callback, callback_context), "mspatcha.dll"
     {% end %}
   end
 
   def getFilePatchSignatureA(file_name : Win32cr::Foundation::PSTR, option_flags : UInt32, option_data : Void*, ignore_range_count : UInt32, ignore_range_array : Win32cr::System::ApplicationInstallationAndServicing::PATCH_IGNORE_RANGE*, retain_range_count : UInt32, retain_range_array : Win32cr::System::ApplicationInstallationAndServicing::PATCH_RETAIN_RANGE*, signature_buffer_size : UInt32, signature_buffer : Win32cr::Foundation::PSTR) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetFilePatchSignatureA(file_name, option_flags, option_data, ignore_range_count, ignore_range_array, retain_range_count, retain_range_array, signature_buffer_size, signature_buffer)
+    Win32cr::LibCBridge.call C.GetFilePatchSignatureA(file_name, option_flags, option_data, ignore_range_count, ignore_range_array, retain_range_count, retain_range_array, signature_buffer_size, signature_buffer), "mspatcha.dll"
     {% end %}
   end
 
   def getFilePatchSignatureW(file_name : Win32cr::Foundation::PWSTR, option_flags : UInt32, option_data : Void*, ignore_range_count : UInt32, ignore_range_array : Win32cr::System::ApplicationInstallationAndServicing::PATCH_IGNORE_RANGE*, retain_range_count : UInt32, retain_range_array : Win32cr::System::ApplicationInstallationAndServicing::PATCH_RETAIN_RANGE*, signature_buffer_size : UInt32, signature_buffer : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetFilePatchSignatureW(file_name, option_flags, option_data, ignore_range_count, ignore_range_array, retain_range_count, retain_range_array, signature_buffer_size, signature_buffer)
+    Win32cr::LibCBridge.call C.GetFilePatchSignatureW(file_name, option_flags, option_data, ignore_range_count, ignore_range_array, retain_range_count, retain_range_array, signature_buffer_size, signature_buffer), "mspatcha.dll"
     {% end %}
   end
 
   def getFilePatchSignatureByHandle(file_handle : Win32cr::Foundation::HANDLE, option_flags : UInt32, option_data : Void*, ignore_range_count : UInt32, ignore_range_array : Win32cr::System::ApplicationInstallationAndServicing::PATCH_IGNORE_RANGE*, retain_range_count : UInt32, retain_range_array : Win32cr::System::ApplicationInstallationAndServicing::PATCH_RETAIN_RANGE*, signature_buffer_size : UInt32, signature_buffer : Win32cr::Foundation::PSTR) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetFilePatchSignatureByHandle(file_handle, option_flags, option_data, ignore_range_count, ignore_range_array, retain_range_count, retain_range_array, signature_buffer_size, signature_buffer)
+    Win32cr::LibCBridge.call C.GetFilePatchSignatureByHandle(file_handle, option_flags, option_data, ignore_range_count, ignore_range_array, retain_range_count, retain_range_array, signature_buffer_size, signature_buffer), "mspatcha.dll"
     {% end %}
   end
 
   def getFilePatchSignatureByBuffer(file_buffer_writable : UInt8*, file_size : UInt32, option_flags : UInt32, option_data : Void*, ignore_range_count : UInt32, ignore_range_array : Win32cr::System::ApplicationInstallationAndServicing::PATCH_IGNORE_RANGE*, retain_range_count : UInt32, retain_range_array : Win32cr::System::ApplicationInstallationAndServicing::PATCH_RETAIN_RANGE*, signature_buffer_size : UInt32, signature_buffer : Win32cr::Foundation::PSTR) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetFilePatchSignatureByBuffer(file_buffer_writable, file_size, option_flags, option_data, ignore_range_count, ignore_range_array, retain_range_count, retain_range_array, signature_buffer_size, signature_buffer)
+    Win32cr::LibCBridge.call C.GetFilePatchSignatureByBuffer(file_buffer_writable, file_size, option_flags, option_data, ignore_range_count, ignore_range_array, retain_range_count, retain_range_array, signature_buffer_size, signature_buffer), "mspatcha.dll"
     {% end %}
   end
 
   def normalizeFileForPatchSignature(file_buffer : Void*, file_size : UInt32, option_flags : UInt32, option_data : Win32cr::System::ApplicationInstallationAndServicing::PATCH_OPTION_DATA*, new_file_coff_base : UInt32, new_file_coff_time : UInt32, ignore_range_count : UInt32, ignore_range_array : Win32cr::System::ApplicationInstallationAndServicing::PATCH_IGNORE_RANGE*, retain_range_count : UInt32, retain_range_array : Win32cr::System::ApplicationInstallationAndServicing::PATCH_RETAIN_RANGE*) : Int32
     {% if !flag?(:docs) %}
-    C.NormalizeFileForPatchSignature(file_buffer, file_size, option_flags, option_data, new_file_coff_base, new_file_coff_time, ignore_range_count, ignore_range_array, retain_range_count, retain_range_array)
+    Win32cr::LibCBridge.call C.NormalizeFileForPatchSignature(file_buffer, file_size, option_flags, option_data, new_file_coff_base, new_file_coff_time, ignore_range_count, ignore_range_array, retain_range_count, retain_range_array), "mspatcha.dll"
     {% end %}
   end
 
   def getDeltaInfoB(delta : Win32cr::System::ApplicationInstallationAndServicing::DELTA_INPUT, lpHeaderInfo : Win32cr::System::ApplicationInstallationAndServicing::DELTA_HEADER_INFO*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetDeltaInfoB(delta, lpHeaderInfo)
+    Win32cr::LibCBridge.call C.GetDeltaInfoB(delta, lpHeaderInfo), "msdelta.dll"
     {% end %}
   end
 
   def getDeltaInfoA(lpDeltaName : Win32cr::Foundation::PSTR, lpHeaderInfo : Win32cr::System::ApplicationInstallationAndServicing::DELTA_HEADER_INFO*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetDeltaInfoA(lpDeltaName, lpHeaderInfo)
+    Win32cr::LibCBridge.call C.GetDeltaInfoA(lpDeltaName, lpHeaderInfo), "msdelta.dll"
     {% end %}
   end
 
   def getDeltaInfoW(lpDeltaName : Win32cr::Foundation::PWSTR, lpHeaderInfo : Win32cr::System::ApplicationInstallationAndServicing::DELTA_HEADER_INFO*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetDeltaInfoW(lpDeltaName, lpHeaderInfo)
+    Win32cr::LibCBridge.call C.GetDeltaInfoW(lpDeltaName, lpHeaderInfo), "msdelta.dll"
     {% end %}
   end
 
   def applyDeltaGetReverseB(apply_flags : Int64, source : Win32cr::System::ApplicationInstallationAndServicing::DELTA_INPUT, delta : Win32cr::System::ApplicationInstallationAndServicing::DELTA_INPUT, lpReverseFileTime : Win32cr::Foundation::FILETIME*, lpTarget : Win32cr::System::ApplicationInstallationAndServicing::DELTA_OUTPUT*, lpTargetReverse : Win32cr::System::ApplicationInstallationAndServicing::DELTA_OUTPUT*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.ApplyDeltaGetReverseB(apply_flags, source, delta, lpReverseFileTime, lpTarget, lpTargetReverse)
+    Win32cr::LibCBridge.call C.ApplyDeltaGetReverseB(apply_flags, source, delta, lpReverseFileTime, lpTarget, lpTargetReverse), "msdelta.dll"
     {% end %}
   end
 
   def applyDeltaB(apply_flags : Int64, source : Win32cr::System::ApplicationInstallationAndServicing::DELTA_INPUT, delta : Win32cr::System::ApplicationInstallationAndServicing::DELTA_INPUT, lpTarget : Win32cr::System::ApplicationInstallationAndServicing::DELTA_OUTPUT*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.ApplyDeltaB(apply_flags, source, delta, lpTarget)
+    Win32cr::LibCBridge.call C.ApplyDeltaB(apply_flags, source, delta, lpTarget), "msdelta.dll"
     {% end %}
   end
 
   def applyDeltaProvidedB(apply_flags : Int64, source : Win32cr::System::ApplicationInstallationAndServicing::DELTA_INPUT, delta : Win32cr::System::ApplicationInstallationAndServicing::DELTA_INPUT, lpTarget : Void*, uTargetSize : LibC::UIntPtrT) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.ApplyDeltaProvidedB(apply_flags, source, delta, lpTarget, uTargetSize)
+    Win32cr::LibCBridge.call C.ApplyDeltaProvidedB(apply_flags, source, delta, lpTarget, uTargetSize), "msdelta.dll"
     {% end %}
   end
 
   def applyDeltaA(apply_flags : Int64, lpSourceName : Win32cr::Foundation::PSTR, lpDeltaName : Win32cr::Foundation::PSTR, lpTargetName : Win32cr::Foundation::PSTR) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.ApplyDeltaA(apply_flags, lpSourceName, lpDeltaName, lpTargetName)
+    Win32cr::LibCBridge.call C.ApplyDeltaA(apply_flags, lpSourceName, lpDeltaName, lpTargetName), "msdelta.dll"
     {% end %}
   end
 
   def applyDeltaW(apply_flags : Int64, lpSourceName : Win32cr::Foundation::PWSTR, lpDeltaName : Win32cr::Foundation::PWSTR, lpTargetName : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.ApplyDeltaW(apply_flags, lpSourceName, lpDeltaName, lpTargetName)
+    Win32cr::LibCBridge.call C.ApplyDeltaW(apply_flags, lpSourceName, lpDeltaName, lpTargetName), "msdelta.dll"
     {% end %}
   end
 
   def createDeltaB(file_type_set : Int64, set_flags : Int64, reset_flags : Int64, source : Win32cr::System::ApplicationInstallationAndServicing::DELTA_INPUT, target : Win32cr::System::ApplicationInstallationAndServicing::DELTA_INPUT, source_options : Win32cr::System::ApplicationInstallationAndServicing::DELTA_INPUT, target_options : Win32cr::System::ApplicationInstallationAndServicing::DELTA_INPUT, global_options : Win32cr::System::ApplicationInstallationAndServicing::DELTA_INPUT, lpTargetFileTime : Win32cr::Foundation::FILETIME*, hash_alg_id : Win32cr::Security::Cryptography::ALG_ID, lpDelta : Win32cr::System::ApplicationInstallationAndServicing::DELTA_OUTPUT*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.CreateDeltaB(file_type_set, set_flags, reset_flags, source, target, source_options, target_options, global_options, lpTargetFileTime, hash_alg_id, lpDelta)
+    Win32cr::LibCBridge.call C.CreateDeltaB(file_type_set, set_flags, reset_flags, source, target, source_options, target_options, global_options, lpTargetFileTime, hash_alg_id, lpDelta), "msdelta.dll"
     {% end %}
   end
 
   def createDeltaA(file_type_set : Int64, set_flags : Int64, reset_flags : Int64, lpSourceName : Win32cr::Foundation::PSTR, lpTargetName : Win32cr::Foundation::PSTR, lpSourceOptionsName : Win32cr::Foundation::PSTR, lpTargetOptionsName : Win32cr::Foundation::PSTR, global_options : Win32cr::System::ApplicationInstallationAndServicing::DELTA_INPUT, lpTargetFileTime : Win32cr::Foundation::FILETIME*, hash_alg_id : Win32cr::Security::Cryptography::ALG_ID, lpDeltaName : Win32cr::Foundation::PSTR) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.CreateDeltaA(file_type_set, set_flags, reset_flags, lpSourceName, lpTargetName, lpSourceOptionsName, lpTargetOptionsName, global_options, lpTargetFileTime, hash_alg_id, lpDeltaName)
+    Win32cr::LibCBridge.call C.CreateDeltaA(file_type_set, set_flags, reset_flags, lpSourceName, lpTargetName, lpSourceOptionsName, lpTargetOptionsName, global_options, lpTargetFileTime, hash_alg_id, lpDeltaName), "msdelta.dll"
     {% end %}
   end
 
   def createDeltaW(file_type_set : Int64, set_flags : Int64, reset_flags : Int64, lpSourceName : Win32cr::Foundation::PWSTR, lpTargetName : Win32cr::Foundation::PWSTR, lpSourceOptionsName : Win32cr::Foundation::PWSTR, lpTargetOptionsName : Win32cr::Foundation::PWSTR, global_options : Win32cr::System::ApplicationInstallationAndServicing::DELTA_INPUT, lpTargetFileTime : Win32cr::Foundation::FILETIME*, hash_alg_id : Win32cr::Security::Cryptography::ALG_ID, lpDeltaName : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.CreateDeltaW(file_type_set, set_flags, reset_flags, lpSourceName, lpTargetName, lpSourceOptionsName, lpTargetOptionsName, global_options, lpTargetFileTime, hash_alg_id, lpDeltaName)
+    Win32cr::LibCBridge.call C.CreateDeltaW(file_type_set, set_flags, reset_flags, lpSourceName, lpTargetName, lpSourceOptionsName, lpTargetOptionsName, global_options, lpTargetFileTime, hash_alg_id, lpDeltaName), "msdelta.dll"
     {% end %}
   end
 
   def getDeltaSignatureB(file_type_set : Int64, hash_alg_id : Win32cr::Security::Cryptography::ALG_ID, source : Win32cr::System::ApplicationInstallationAndServicing::DELTA_INPUT, lpHash : Win32cr::System::ApplicationInstallationAndServicing::DELTA_HASH*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetDeltaSignatureB(file_type_set, hash_alg_id, source, lpHash)
+    Win32cr::LibCBridge.call C.GetDeltaSignatureB(file_type_set, hash_alg_id, source, lpHash), "msdelta.dll"
     {% end %}
   end
 
   def getDeltaSignatureA(file_type_set : Int64, hash_alg_id : Win32cr::Security::Cryptography::ALG_ID, lpSourceName : Win32cr::Foundation::PSTR, lpHash : Win32cr::System::ApplicationInstallationAndServicing::DELTA_HASH*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetDeltaSignatureA(file_type_set, hash_alg_id, lpSourceName, lpHash)
+    Win32cr::LibCBridge.call C.GetDeltaSignatureA(file_type_set, hash_alg_id, lpSourceName, lpHash), "msdelta.dll"
     {% end %}
   end
 
   def getDeltaSignatureW(file_type_set : Int64, hash_alg_id : Win32cr::Security::Cryptography::ALG_ID, lpSourceName : Win32cr::Foundation::PWSTR, lpHash : Win32cr::System::ApplicationInstallationAndServicing::DELTA_HASH*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetDeltaSignatureW(file_type_set, hash_alg_id, lpSourceName, lpHash)
+    Win32cr::LibCBridge.call C.GetDeltaSignatureW(file_type_set, hash_alg_id, lpSourceName, lpHash), "msdelta.dll"
     {% end %}
   end
 
   def deltaNormalizeProvidedB(file_type_set : Int64, normalize_flags : Int64, normalize_options : Win32cr::System::ApplicationInstallationAndServicing::DELTA_INPUT, lpSource : Void*, uSourceSize : LibC::UIntPtrT) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.DeltaNormalizeProvidedB(file_type_set, normalize_flags, normalize_options, lpSource, uSourceSize)
+    Win32cr::LibCBridge.call C.DeltaNormalizeProvidedB(file_type_set, normalize_flags, normalize_options, lpSource, uSourceSize), "msdelta.dll"
     {% end %}
   end
 
   def deltaFree(lpMemory : Void*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.DeltaFree(lpMemory)
+    Win32cr::LibCBridge.call C.DeltaFree(lpMemory), "msdelta.dll"
     {% end %}
   end
 
   def createActCtxA(pActCtx : Win32cr::System::ApplicationInstallationAndServicing::ACTCTXA*) : Win32cr::Foundation::HANDLE
     {% if !flag?(:docs) %}
-    C.CreateActCtxA(pActCtx)
+    Win32cr::LibCBridge.call C.CreateActCtxA(pActCtx), "kernel32.dll"
     {% end %}
   end
 
   def createActCtxW(pActCtx : Win32cr::System::ApplicationInstallationAndServicing::ACTCTXW*) : Win32cr::Foundation::HANDLE
     {% if !flag?(:docs) %}
-    C.CreateActCtxW(pActCtx)
+    Win32cr::LibCBridge.call C.CreateActCtxW(pActCtx), "kernel32.dll"
     {% end %}
   end
 
   def addRefActCtx(hActCtx : Win32cr::Foundation::HANDLE) : Void
     {% if !flag?(:docs) %}
-    C.AddRefActCtx(hActCtx)
+    Win32cr::LibCBridge.call C.AddRefActCtx(hActCtx), "kernel32.dll"
     {% end %}
   end
 
   def releaseActCtx(hActCtx : Win32cr::Foundation::HANDLE) : Void
     {% if !flag?(:docs) %}
-    C.ReleaseActCtx(hActCtx)
+    Win32cr::LibCBridge.call C.ReleaseActCtx(hActCtx), "kernel32.dll"
     {% end %}
   end
 
   def zombifyActCtx(hActCtx : Win32cr::Foundation::HANDLE) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.ZombifyActCtx(hActCtx)
+    Win32cr::LibCBridge.call C.ZombifyActCtx(hActCtx), "kernel32.dll"
     {% end %}
   end
 
   def activateActCtx(hActCtx : Win32cr::Foundation::HANDLE, lpCookie : LibC::UIntPtrT*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.ActivateActCtx(hActCtx, lpCookie)
+    Win32cr::LibCBridge.call C.ActivateActCtx(hActCtx, lpCookie), "kernel32.dll"
     {% end %}
   end
 
   def deactivateActCtx(dwFlags : UInt32, ulCookie : LibC::UIntPtrT) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.DeactivateActCtx(dwFlags, ulCookie)
+    Win32cr::LibCBridge.call C.DeactivateActCtx(dwFlags, ulCookie), "kernel32.dll"
     {% end %}
   end
 
   def getCurrentActCtx(lphActCtx : Win32cr::Foundation::HANDLE*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.GetCurrentActCtx(lphActCtx)
+    Win32cr::LibCBridge.call C.GetCurrentActCtx(lphActCtx), "kernel32.dll"
     {% end %}
   end
 
   def findActCtxSectionStringA(dwFlags : UInt32, lpExtensionGuid : LibC::GUID*, ulSectionId : UInt32, lpStringToFind : Win32cr::Foundation::PSTR, returned_data : Win32cr::System::ApplicationInstallationAndServicing::ACTCTX_SECTION_KEYED_DATA*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.FindActCtxSectionStringA(dwFlags, lpExtensionGuid, ulSectionId, lpStringToFind, returned_data)
+    Win32cr::LibCBridge.call C.FindActCtxSectionStringA(dwFlags, lpExtensionGuid, ulSectionId, lpStringToFind, returned_data), "kernel32.dll"
     {% end %}
   end
 
   def findActCtxSectionStringW(dwFlags : UInt32, lpExtensionGuid : LibC::GUID*, ulSectionId : UInt32, lpStringToFind : Win32cr::Foundation::PWSTR, returned_data : Win32cr::System::ApplicationInstallationAndServicing::ACTCTX_SECTION_KEYED_DATA*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.FindActCtxSectionStringW(dwFlags, lpExtensionGuid, ulSectionId, lpStringToFind, returned_data)
+    Win32cr::LibCBridge.call C.FindActCtxSectionStringW(dwFlags, lpExtensionGuid, ulSectionId, lpStringToFind, returned_data), "kernel32.dll"
     {% end %}
   end
 
   def findActCtxSectionGuid(dwFlags : UInt32, lpExtensionGuid : LibC::GUID*, ulSectionId : UInt32, lpGuidToFind : LibC::GUID*, returned_data : Win32cr::System::ApplicationInstallationAndServicing::ACTCTX_SECTION_KEYED_DATA*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.FindActCtxSectionGuid(dwFlags, lpExtensionGuid, ulSectionId, lpGuidToFind, returned_data)
+    Win32cr::LibCBridge.call C.FindActCtxSectionGuid(dwFlags, lpExtensionGuid, ulSectionId, lpGuidToFind, returned_data), "kernel32.dll"
     {% end %}
   end
 
   def queryActCtxW(dwFlags : UInt32, hActCtx : Win32cr::Foundation::HANDLE, pvSubInstance : Void*, ulInfoClass : UInt32, pvBuffer : Void*, cbBuffer : LibC::UIntPtrT, pcbWrittenOrRequired : LibC::UIntPtrT*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.QueryActCtxW(dwFlags, hActCtx, pvSubInstance, ulInfoClass, pvBuffer, cbBuffer, pcbWrittenOrRequired)
+    Win32cr::LibCBridge.call C.QueryActCtxW(dwFlags, hActCtx, pvSubInstance, ulInfoClass, pvBuffer, cbBuffer, pcbWrittenOrRequired), "kernel32.dll"
     {% end %}
   end
 
   def queryActCtxSettingsW(dwFlags : UInt32, hActCtx : Win32cr::Foundation::HANDLE, settingsNameSpace : Win32cr::Foundation::PWSTR, settingName : Win32cr::Foundation::PWSTR, pvBuffer : Win32cr::Foundation::PWSTR, dwBuffer : LibC::UIntPtrT, pdwWrittenOrRequired : LibC::UIntPtrT*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.QueryActCtxSettingsW(dwFlags, hActCtx, settingsNameSpace, settingName, pvBuffer, dwBuffer, pdwWrittenOrRequired)
+    Win32cr::LibCBridge.call C.QueryActCtxSettingsW(dwFlags, hActCtx, settingsNameSpace, settingName, pvBuffer, dwBuffer, pdwWrittenOrRequired), "kernel32.dll"
     {% end %}
   end
 

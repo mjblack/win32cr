@@ -1,5 +1,6 @@
 require "./../foundation.cr"
 require "./../system/com.cr"
+require "./../libc_bridge.cr"
 
 module Win32cr::Storage::FileHistory
   extend self
@@ -307,43 +308,43 @@ module Win32cr::Storage::FileHistory
 
   def fhServiceOpenPipe(start_service_if_stopped : Win32cr::Foundation::BOOL, pipe : Win32cr::Storage::FileHistory::FH_SERVICE_PIPE_HANDLE*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.FhServiceOpenPipe(start_service_if_stopped, pipe)
+    Win32cr::LibCBridge.call C.FhServiceOpenPipe(start_service_if_stopped, pipe), "fhsvcctl.dll"
     {% end %}
   end
 
   def fhServiceClosePipe(pipe : Win32cr::Storage::FileHistory::FH_SERVICE_PIPE_HANDLE) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.FhServiceClosePipe(pipe)
+    Win32cr::LibCBridge.call C.FhServiceClosePipe(pipe), "fhsvcctl.dll"
     {% end %}
   end
 
   def fhServiceStartBackup(pipe : Win32cr::Storage::FileHistory::FH_SERVICE_PIPE_HANDLE, low_priority_io : Win32cr::Foundation::BOOL) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.FhServiceStartBackup(pipe, low_priority_io)
+    Win32cr::LibCBridge.call C.FhServiceStartBackup(pipe, low_priority_io), "fhsvcctl.dll"
     {% end %}
   end
 
   def fhServiceStopBackup(pipe : Win32cr::Storage::FileHistory::FH_SERVICE_PIPE_HANDLE, stop_tracking : Win32cr::Foundation::BOOL) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.FhServiceStopBackup(pipe, stop_tracking)
+    Win32cr::LibCBridge.call C.FhServiceStopBackup(pipe, stop_tracking), "fhsvcctl.dll"
     {% end %}
   end
 
   def fhServiceReloadConfiguration(pipe : Win32cr::Storage::FileHistory::FH_SERVICE_PIPE_HANDLE) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.FhServiceReloadConfiguration(pipe)
+    Win32cr::LibCBridge.call C.FhServiceReloadConfiguration(pipe), "fhsvcctl.dll"
     {% end %}
   end
 
   def fhServiceBlockBackup(pipe : Win32cr::Storage::FileHistory::FH_SERVICE_PIPE_HANDLE) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.FhServiceBlockBackup(pipe)
+    Win32cr::LibCBridge.call C.FhServiceBlockBackup(pipe), "fhsvcctl.dll"
     {% end %}
   end
 
   def fhServiceUnblockBackup(pipe : Win32cr::Storage::FileHistory::FH_SERVICE_PIPE_HANDLE) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.FhServiceUnblockBackup(pipe)
+    Win32cr::LibCBridge.call C.FhServiceUnblockBackup(pipe), "fhsvcctl.dll"
     {% end %}
   end
 

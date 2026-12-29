@@ -1,5 +1,6 @@
 require "./properties.cr"
 require "./../foundation.cr"
+require "./../libc_bridge.cr"
 
 module Win32cr::Devices::DeviceQuery
   extend self
@@ -133,133 +134,133 @@ module Win32cr::Devices::DeviceQuery
     end
   end
 
+  # Loaded from `api-ms-win-devices-query-l1-1-0.dll` at runtime: there is no import library for it.
   def devCreateObjectQuery(object_type : Win32cr::Devices::DeviceQuery::DEV_OBJECT_TYPE, query_flags : UInt32, cRequestedProperties : UInt32, pRequestedProperties : Win32cr::Devices::Properties::DEVPROPCOMPKEY*, cFilterExpressionCount : UInt32, pFilter : Win32cr::Devices::DeviceQuery::DEVPROP_FILTER_EXPRESSION*, pCallback : Win32cr::Devices::DeviceQuery::PDEV_QUERY_RESULT_CALLBACK, pContext : Void*, phDevQuery : Win32cr::Devices::DeviceQuery::HDEVQUERY*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.DevCreateObjectQuery(object_type, query_flags, cRequestedProperties, pRequestedProperties, cFilterExpressionCount, pFilter, pCallback, pContext, phDevQuery)
+    Win32cr::LibCBridge.call C.DevCreateObjectQuery(object_type, query_flags, cRequestedProperties, pRequestedProperties, cFilterExpressionCount, pFilter, pCallback, pContext, phDevQuery), "api-ms-win-devices-query-l1-1-0.dll", link: false
     {% end %}
   end
 
+  # Loaded from `api-ms-win-devices-query-l1-1-1.dll` at runtime: there is no import library for it.
   def devCreateObjectQueryEx(object_type : Win32cr::Devices::DeviceQuery::DEV_OBJECT_TYPE, query_flags : UInt32, cRequestedProperties : UInt32, pRequestedProperties : Win32cr::Devices::Properties::DEVPROPCOMPKEY*, cFilterExpressionCount : UInt32, pFilter : Win32cr::Devices::DeviceQuery::DEVPROP_FILTER_EXPRESSION*, cExtendedParameterCount : UInt32, pExtendedParameters : Win32cr::Devices::DeviceQuery::DEV_QUERY_PARAMETER*, pCallback : Win32cr::Devices::DeviceQuery::PDEV_QUERY_RESULT_CALLBACK, pContext : Void*, phDevQuery : Win32cr::Devices::DeviceQuery::HDEVQUERY*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.DevCreateObjectQueryEx(object_type, query_flags, cRequestedProperties, pRequestedProperties, cFilterExpressionCount, pFilter, cExtendedParameterCount, pExtendedParameters, pCallback, pContext, phDevQuery)
+    Win32cr::LibCBridge.call C.DevCreateObjectQueryEx(object_type, query_flags, cRequestedProperties, pRequestedProperties, cFilterExpressionCount, pFilter, cExtendedParameterCount, pExtendedParameters, pCallback, pContext, phDevQuery), "api-ms-win-devices-query-l1-1-1.dll", link: false
     {% end %}
   end
 
+  # Loaded from `api-ms-win-devices-query-l1-1-0.dll` at runtime: there is no import library for it.
   def devCreateObjectQueryFromId(object_type : Win32cr::Devices::DeviceQuery::DEV_OBJECT_TYPE, pszObjectId : Win32cr::Foundation::PWSTR, query_flags : UInt32, cRequestedProperties : UInt32, pRequestedProperties : Win32cr::Devices::Properties::DEVPROPCOMPKEY*, cFilterExpressionCount : UInt32, pFilter : Win32cr::Devices::DeviceQuery::DEVPROP_FILTER_EXPRESSION*, pCallback : Win32cr::Devices::DeviceQuery::PDEV_QUERY_RESULT_CALLBACK, pContext : Void*, phDevQuery : Win32cr::Devices::DeviceQuery::HDEVQUERY*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.DevCreateObjectQueryFromId(object_type, pszObjectId, query_flags, cRequestedProperties, pRequestedProperties, cFilterExpressionCount, pFilter, pCallback, pContext, phDevQuery)
+    Win32cr::LibCBridge.call C.DevCreateObjectQueryFromId(object_type, pszObjectId, query_flags, cRequestedProperties, pRequestedProperties, cFilterExpressionCount, pFilter, pCallback, pContext, phDevQuery), "api-ms-win-devices-query-l1-1-0.dll", link: false
     {% end %}
   end
 
+  # Loaded from `api-ms-win-devices-query-l1-1-1.dll` at runtime: there is no import library for it.
   def devCreateObjectQueryFromIdEx(object_type : Win32cr::Devices::DeviceQuery::DEV_OBJECT_TYPE, pszObjectId : Win32cr::Foundation::PWSTR, query_flags : UInt32, cRequestedProperties : UInt32, pRequestedProperties : Win32cr::Devices::Properties::DEVPROPCOMPKEY*, cFilterExpressionCount : UInt32, pFilter : Win32cr::Devices::DeviceQuery::DEVPROP_FILTER_EXPRESSION*, cExtendedParameterCount : UInt32, pExtendedParameters : Win32cr::Devices::DeviceQuery::DEV_QUERY_PARAMETER*, pCallback : Win32cr::Devices::DeviceQuery::PDEV_QUERY_RESULT_CALLBACK, pContext : Void*, phDevQuery : Win32cr::Devices::DeviceQuery::HDEVQUERY*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.DevCreateObjectQueryFromIdEx(object_type, pszObjectId, query_flags, cRequestedProperties, pRequestedProperties, cFilterExpressionCount, pFilter, cExtendedParameterCount, pExtendedParameters, pCallback, pContext, phDevQuery)
+    Win32cr::LibCBridge.call C.DevCreateObjectQueryFromIdEx(object_type, pszObjectId, query_flags, cRequestedProperties, pRequestedProperties, cFilterExpressionCount, pFilter, cExtendedParameterCount, pExtendedParameters, pCallback, pContext, phDevQuery), "api-ms-win-devices-query-l1-1-1.dll", link: false
     {% end %}
   end
 
+  # Loaded from `api-ms-win-devices-query-l1-1-0.dll` at runtime: there is no import library for it.
   def devCreateObjectQueryFromIds(object_type : Win32cr::Devices::DeviceQuery::DEV_OBJECT_TYPE, pszzObjectIds : Win32cr::Foundation::PWSTR, query_flags : UInt32, cRequestedProperties : UInt32, pRequestedProperties : Win32cr::Devices::Properties::DEVPROPCOMPKEY*, cFilterExpressionCount : UInt32, pFilter : Win32cr::Devices::DeviceQuery::DEVPROP_FILTER_EXPRESSION*, pCallback : Win32cr::Devices::DeviceQuery::PDEV_QUERY_RESULT_CALLBACK, pContext : Void*, phDevQuery : Win32cr::Devices::DeviceQuery::HDEVQUERY*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.DevCreateObjectQueryFromIds(object_type, pszzObjectIds, query_flags, cRequestedProperties, pRequestedProperties, cFilterExpressionCount, pFilter, pCallback, pContext, phDevQuery)
+    Win32cr::LibCBridge.call C.DevCreateObjectQueryFromIds(object_type, pszzObjectIds, query_flags, cRequestedProperties, pRequestedProperties, cFilterExpressionCount, pFilter, pCallback, pContext, phDevQuery), "api-ms-win-devices-query-l1-1-0.dll", link: false
     {% end %}
   end
 
+  # Loaded from `api-ms-win-devices-query-l1-1-1.dll` at runtime: there is no import library for it.
   def devCreateObjectQueryFromIdsEx(object_type : Win32cr::Devices::DeviceQuery::DEV_OBJECT_TYPE, pszzObjectIds : Win32cr::Foundation::PWSTR, query_flags : UInt32, cRequestedProperties : UInt32, pRequestedProperties : Win32cr::Devices::Properties::DEVPROPCOMPKEY*, cFilterExpressionCount : UInt32, pFilter : Win32cr::Devices::DeviceQuery::DEVPROP_FILTER_EXPRESSION*, cExtendedParameterCount : UInt32, pExtendedParameters : Win32cr::Devices::DeviceQuery::DEV_QUERY_PARAMETER*, pCallback : Win32cr::Devices::DeviceQuery::PDEV_QUERY_RESULT_CALLBACK, pContext : Void*, phDevQuery : Win32cr::Devices::DeviceQuery::HDEVQUERY*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.DevCreateObjectQueryFromIdsEx(object_type, pszzObjectIds, query_flags, cRequestedProperties, pRequestedProperties, cFilterExpressionCount, pFilter, cExtendedParameterCount, pExtendedParameters, pCallback, pContext, phDevQuery)
+    Win32cr::LibCBridge.call C.DevCreateObjectQueryFromIdsEx(object_type, pszzObjectIds, query_flags, cRequestedProperties, pRequestedProperties, cFilterExpressionCount, pFilter, cExtendedParameterCount, pExtendedParameters, pCallback, pContext, phDevQuery), "api-ms-win-devices-query-l1-1-1.dll", link: false
     {% end %}
   end
 
+  # Loaded from `api-ms-win-devices-query-l1-1-0.dll` at runtime: there is no import library for it.
   def devCloseObjectQuery(hDevQuery : Win32cr::Devices::DeviceQuery::HDEVQUERY) : Void
     {% if !flag?(:docs) %}
-    C.DevCloseObjectQuery(hDevQuery)
+    Win32cr::LibCBridge.call C.DevCloseObjectQuery(hDevQuery), "api-ms-win-devices-query-l1-1-0.dll", link: false
     {% end %}
   end
 
+  # Loaded from `api-ms-win-devices-query-l1-1-0.dll` at runtime: there is no import library for it.
   def devGetObjects(object_type : Win32cr::Devices::DeviceQuery::DEV_OBJECT_TYPE, query_flags : UInt32, cRequestedProperties : UInt32, pRequestedProperties : Win32cr::Devices::Properties::DEVPROPCOMPKEY*, cFilterExpressionCount : UInt32, pFilter : Win32cr::Devices::DeviceQuery::DEVPROP_FILTER_EXPRESSION*, pcObjectCount : UInt32*, ppObjects : Win32cr::Devices::DeviceQuery::DEV_OBJECT**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.DevGetObjects(object_type, query_flags, cRequestedProperties, pRequestedProperties, cFilterExpressionCount, pFilter, pcObjectCount, ppObjects)
+    Win32cr::LibCBridge.call C.DevGetObjects(object_type, query_flags, cRequestedProperties, pRequestedProperties, cFilterExpressionCount, pFilter, pcObjectCount, ppObjects), "api-ms-win-devices-query-l1-1-0.dll", link: false
     {% end %}
   end
 
+  # Loaded from `api-ms-win-devices-query-l1-1-1.dll` at runtime: there is no import library for it.
   def devGetObjectsEx(object_type : Win32cr::Devices::DeviceQuery::DEV_OBJECT_TYPE, query_flags : UInt32, cRequestedProperties : UInt32, pRequestedProperties : Win32cr::Devices::Properties::DEVPROPCOMPKEY*, cFilterExpressionCount : UInt32, pFilter : Win32cr::Devices::DeviceQuery::DEVPROP_FILTER_EXPRESSION*, cExtendedParameterCount : UInt32, pExtendedParameters : Win32cr::Devices::DeviceQuery::DEV_QUERY_PARAMETER*, pcObjectCount : UInt32*, ppObjects : Win32cr::Devices::DeviceQuery::DEV_OBJECT**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.DevGetObjectsEx(object_type, query_flags, cRequestedProperties, pRequestedProperties, cFilterExpressionCount, pFilter, cExtendedParameterCount, pExtendedParameters, pcObjectCount, ppObjects)
+    Win32cr::LibCBridge.call C.DevGetObjectsEx(object_type, query_flags, cRequestedProperties, pRequestedProperties, cFilterExpressionCount, pFilter, cExtendedParameterCount, pExtendedParameters, pcObjectCount, ppObjects), "api-ms-win-devices-query-l1-1-1.dll", link: false
     {% end %}
   end
 
+  # Loaded from `api-ms-win-devices-query-l1-1-0.dll` at runtime: there is no import library for it.
   def devFreeObjects(cObjectCount : UInt32, pObjects : Win32cr::Devices::DeviceQuery::DEV_OBJECT*) : Void
     {% if !flag?(:docs) %}
-    C.DevFreeObjects(cObjectCount, pObjects)
+    Win32cr::LibCBridge.call C.DevFreeObjects(cObjectCount, pObjects), "api-ms-win-devices-query-l1-1-0.dll", link: false
     {% end %}
   end
 
+  # Loaded from `api-ms-win-devices-query-l1-1-0.dll` at runtime: there is no import library for it.
   def devGetObjectProperties(object_type : Win32cr::Devices::DeviceQuery::DEV_OBJECT_TYPE, pszObjectId : Win32cr::Foundation::PWSTR, query_flags : UInt32, cRequestedProperties : UInt32, pRequestedProperties : Win32cr::Devices::Properties::DEVPROPCOMPKEY*, pcPropertyCount : UInt32*, ppProperties : Win32cr::Devices::Properties::DEVPROPERTY**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.DevGetObjectProperties(object_type, pszObjectId, query_flags, cRequestedProperties, pRequestedProperties, pcPropertyCount, ppProperties)
+    Win32cr::LibCBridge.call C.DevGetObjectProperties(object_type, pszObjectId, query_flags, cRequestedProperties, pRequestedProperties, pcPropertyCount, ppProperties), "api-ms-win-devices-query-l1-1-0.dll", link: false
     {% end %}
   end
 
+  # Loaded from `api-ms-win-devices-query-l1-1-1.dll` at runtime: there is no import library for it.
   def devGetObjectPropertiesEx(object_type : Win32cr::Devices::DeviceQuery::DEV_OBJECT_TYPE, pszObjectId : Win32cr::Foundation::PWSTR, query_flags : UInt32, cRequestedProperties : UInt32, pRequestedProperties : Win32cr::Devices::Properties::DEVPROPCOMPKEY*, cExtendedParameterCount : UInt32, pExtendedParameters : Win32cr::Devices::DeviceQuery::DEV_QUERY_PARAMETER*, pcPropertyCount : UInt32*, ppProperties : Win32cr::Devices::Properties::DEVPROPERTY**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.DevGetObjectPropertiesEx(object_type, pszObjectId, query_flags, cRequestedProperties, pRequestedProperties, cExtendedParameterCount, pExtendedParameters, pcPropertyCount, ppProperties)
+    Win32cr::LibCBridge.call C.DevGetObjectPropertiesEx(object_type, pszObjectId, query_flags, cRequestedProperties, pRequestedProperties, cExtendedParameterCount, pExtendedParameters, pcPropertyCount, ppProperties), "api-ms-win-devices-query-l1-1-1.dll", link: false
     {% end %}
   end
 
+  # Loaded from `api-ms-win-devices-query-l1-1-0.dll` at runtime: there is no import library for it.
   def devFreeObjectProperties(cPropertyCount : UInt32, pProperties : Win32cr::Devices::Properties::DEVPROPERTY*) : Void
     {% if !flag?(:docs) %}
-    C.DevFreeObjectProperties(cPropertyCount, pProperties)
+    Win32cr::LibCBridge.call C.DevFreeObjectProperties(cPropertyCount, pProperties), "api-ms-win-devices-query-l1-1-0.dll", link: false
     {% end %}
   end
 
+  # Loaded from `api-ms-win-devices-query-l1-1-0.dll` at runtime: there is no import library for it.
   def devFindProperty(pKey : Win32cr::Foundation::DEVPROPKEY*, store : Win32cr::Devices::Properties::DEVPROPSTORE, pszLocaleName : Win32cr::Foundation::PWSTR, cProperties : UInt32, pProperties : Win32cr::Devices::Properties::DEVPROPERTY*) : Win32cr::Devices::Properties::DEVPROPERTY*
     {% if !flag?(:docs) %}
-    C.DevFindProperty(pKey, store, pszLocaleName, cProperties, pProperties)
+    Win32cr::LibCBridge.call C.DevFindProperty(pKey, store, pszLocaleName, cProperties, pProperties), "api-ms-win-devices-query-l1-1-0.dll", link: false
     {% end %}
   end
 
   {% if !flag?(:docs) %}
   lib C
-    # :nodoc:
-    fun DevCreateObjectQuery(object_type : Win32cr::Devices::DeviceQuery::DEV_OBJECT_TYPE, query_flags : UInt32, cRequestedProperties : UInt32, pRequestedProperties : Win32cr::Devices::Properties::DEVPROPCOMPKEY*, cFilterExpressionCount : UInt32, pFilter : Win32cr::Devices::DeviceQuery::DEVPROP_FILTER_EXPRESSION*, pCallback : Win32cr::Devices::DeviceQuery::PDEV_QUERY_RESULT_CALLBACK, pContext : Void*, phDevQuery : Win32cr::Devices::DeviceQuery::HDEVQUERY*) : Win32cr::Foundation::HRESULT
+    # DevCreateObjectQuery is loaded from api-ms-win-devices-query-l1-1-0.dll at runtime; there is no import library for it.
 
-    # :nodoc:
-    fun DevCreateObjectQueryEx(object_type : Win32cr::Devices::DeviceQuery::DEV_OBJECT_TYPE, query_flags : UInt32, cRequestedProperties : UInt32, pRequestedProperties : Win32cr::Devices::Properties::DEVPROPCOMPKEY*, cFilterExpressionCount : UInt32, pFilter : Win32cr::Devices::DeviceQuery::DEVPROP_FILTER_EXPRESSION*, cExtendedParameterCount : UInt32, pExtendedParameters : Win32cr::Devices::DeviceQuery::DEV_QUERY_PARAMETER*, pCallback : Win32cr::Devices::DeviceQuery::PDEV_QUERY_RESULT_CALLBACK, pContext : Void*, phDevQuery : Win32cr::Devices::DeviceQuery::HDEVQUERY*) : Win32cr::Foundation::HRESULT
+    # DevCreateObjectQueryEx is loaded from api-ms-win-devices-query-l1-1-1.dll at runtime; there is no import library for it.
 
-    # :nodoc:
-    fun DevCreateObjectQueryFromId(object_type : Win32cr::Devices::DeviceQuery::DEV_OBJECT_TYPE, pszObjectId : Win32cr::Foundation::PWSTR, query_flags : UInt32, cRequestedProperties : UInt32, pRequestedProperties : Win32cr::Devices::Properties::DEVPROPCOMPKEY*, cFilterExpressionCount : UInt32, pFilter : Win32cr::Devices::DeviceQuery::DEVPROP_FILTER_EXPRESSION*, pCallback : Win32cr::Devices::DeviceQuery::PDEV_QUERY_RESULT_CALLBACK, pContext : Void*, phDevQuery : Win32cr::Devices::DeviceQuery::HDEVQUERY*) : Win32cr::Foundation::HRESULT
+    # DevCreateObjectQueryFromId is loaded from api-ms-win-devices-query-l1-1-0.dll at runtime; there is no import library for it.
 
-    # :nodoc:
-    fun DevCreateObjectQueryFromIdEx(object_type : Win32cr::Devices::DeviceQuery::DEV_OBJECT_TYPE, pszObjectId : Win32cr::Foundation::PWSTR, query_flags : UInt32, cRequestedProperties : UInt32, pRequestedProperties : Win32cr::Devices::Properties::DEVPROPCOMPKEY*, cFilterExpressionCount : UInt32, pFilter : Win32cr::Devices::DeviceQuery::DEVPROP_FILTER_EXPRESSION*, cExtendedParameterCount : UInt32, pExtendedParameters : Win32cr::Devices::DeviceQuery::DEV_QUERY_PARAMETER*, pCallback : Win32cr::Devices::DeviceQuery::PDEV_QUERY_RESULT_CALLBACK, pContext : Void*, phDevQuery : Win32cr::Devices::DeviceQuery::HDEVQUERY*) : Win32cr::Foundation::HRESULT
+    # DevCreateObjectQueryFromIdEx is loaded from api-ms-win-devices-query-l1-1-1.dll at runtime; there is no import library for it.
 
-    # :nodoc:
-    fun DevCreateObjectQueryFromIds(object_type : Win32cr::Devices::DeviceQuery::DEV_OBJECT_TYPE, pszzObjectIds : Win32cr::Foundation::PWSTR, query_flags : UInt32, cRequestedProperties : UInt32, pRequestedProperties : Win32cr::Devices::Properties::DEVPROPCOMPKEY*, cFilterExpressionCount : UInt32, pFilter : Win32cr::Devices::DeviceQuery::DEVPROP_FILTER_EXPRESSION*, pCallback : Win32cr::Devices::DeviceQuery::PDEV_QUERY_RESULT_CALLBACK, pContext : Void*, phDevQuery : Win32cr::Devices::DeviceQuery::HDEVQUERY*) : Win32cr::Foundation::HRESULT
+    # DevCreateObjectQueryFromIds is loaded from api-ms-win-devices-query-l1-1-0.dll at runtime; there is no import library for it.
 
-    # :nodoc:
-    fun DevCreateObjectQueryFromIdsEx(object_type : Win32cr::Devices::DeviceQuery::DEV_OBJECT_TYPE, pszzObjectIds : Win32cr::Foundation::PWSTR, query_flags : UInt32, cRequestedProperties : UInt32, pRequestedProperties : Win32cr::Devices::Properties::DEVPROPCOMPKEY*, cFilterExpressionCount : UInt32, pFilter : Win32cr::Devices::DeviceQuery::DEVPROP_FILTER_EXPRESSION*, cExtendedParameterCount : UInt32, pExtendedParameters : Win32cr::Devices::DeviceQuery::DEV_QUERY_PARAMETER*, pCallback : Win32cr::Devices::DeviceQuery::PDEV_QUERY_RESULT_CALLBACK, pContext : Void*, phDevQuery : Win32cr::Devices::DeviceQuery::HDEVQUERY*) : Win32cr::Foundation::HRESULT
+    # DevCreateObjectQueryFromIdsEx is loaded from api-ms-win-devices-query-l1-1-1.dll at runtime; there is no import library for it.
 
-    # :nodoc:
-    fun DevCloseObjectQuery(hDevQuery : Win32cr::Devices::DeviceQuery::HDEVQUERY) : Void
+    # DevCloseObjectQuery is loaded from api-ms-win-devices-query-l1-1-0.dll at runtime; there is no import library for it.
 
-    # :nodoc:
-    fun DevGetObjects(object_type : Win32cr::Devices::DeviceQuery::DEV_OBJECT_TYPE, query_flags : UInt32, cRequestedProperties : UInt32, pRequestedProperties : Win32cr::Devices::Properties::DEVPROPCOMPKEY*, cFilterExpressionCount : UInt32, pFilter : Win32cr::Devices::DeviceQuery::DEVPROP_FILTER_EXPRESSION*, pcObjectCount : UInt32*, ppObjects : Win32cr::Devices::DeviceQuery::DEV_OBJECT**) : Win32cr::Foundation::HRESULT
+    # DevGetObjects is loaded from api-ms-win-devices-query-l1-1-0.dll at runtime; there is no import library for it.
 
-    # :nodoc:
-    fun DevGetObjectsEx(object_type : Win32cr::Devices::DeviceQuery::DEV_OBJECT_TYPE, query_flags : UInt32, cRequestedProperties : UInt32, pRequestedProperties : Win32cr::Devices::Properties::DEVPROPCOMPKEY*, cFilterExpressionCount : UInt32, pFilter : Win32cr::Devices::DeviceQuery::DEVPROP_FILTER_EXPRESSION*, cExtendedParameterCount : UInt32, pExtendedParameters : Win32cr::Devices::DeviceQuery::DEV_QUERY_PARAMETER*, pcObjectCount : UInt32*, ppObjects : Win32cr::Devices::DeviceQuery::DEV_OBJECT**) : Win32cr::Foundation::HRESULT
+    # DevGetObjectsEx is loaded from api-ms-win-devices-query-l1-1-1.dll at runtime; there is no import library for it.
 
-    # :nodoc:
-    fun DevFreeObjects(cObjectCount : UInt32, pObjects : Win32cr::Devices::DeviceQuery::DEV_OBJECT*) : Void
+    # DevFreeObjects is loaded from api-ms-win-devices-query-l1-1-0.dll at runtime; there is no import library for it.
 
-    # :nodoc:
-    fun DevGetObjectProperties(object_type : Win32cr::Devices::DeviceQuery::DEV_OBJECT_TYPE, pszObjectId : Win32cr::Foundation::PWSTR, query_flags : UInt32, cRequestedProperties : UInt32, pRequestedProperties : Win32cr::Devices::Properties::DEVPROPCOMPKEY*, pcPropertyCount : UInt32*, ppProperties : Win32cr::Devices::Properties::DEVPROPERTY**) : Win32cr::Foundation::HRESULT
+    # DevGetObjectProperties is loaded from api-ms-win-devices-query-l1-1-0.dll at runtime; there is no import library for it.
 
-    # :nodoc:
-    fun DevGetObjectPropertiesEx(object_type : Win32cr::Devices::DeviceQuery::DEV_OBJECT_TYPE, pszObjectId : Win32cr::Foundation::PWSTR, query_flags : UInt32, cRequestedProperties : UInt32, pRequestedProperties : Win32cr::Devices::Properties::DEVPROPCOMPKEY*, cExtendedParameterCount : UInt32, pExtendedParameters : Win32cr::Devices::DeviceQuery::DEV_QUERY_PARAMETER*, pcPropertyCount : UInt32*, ppProperties : Win32cr::Devices::Properties::DEVPROPERTY**) : Win32cr::Foundation::HRESULT
+    # DevGetObjectPropertiesEx is loaded from api-ms-win-devices-query-l1-1-1.dll at runtime; there is no import library for it.
 
-    # :nodoc:
-    fun DevFreeObjectProperties(cPropertyCount : UInt32, pProperties : Win32cr::Devices::Properties::DEVPROPERTY*) : Void
+    # DevFreeObjectProperties is loaded from api-ms-win-devices-query-l1-1-0.dll at runtime; there is no import library for it.
 
-    # :nodoc:
-    fun DevFindProperty(pKey : Win32cr::Foundation::DEVPROPKEY*, store : Win32cr::Devices::Properties::DEVPROPSTORE, pszLocaleName : Win32cr::Foundation::PWSTR, cProperties : UInt32, pProperties : Win32cr::Devices::Properties::DEVPROPERTY*) : Win32cr::Devices::Properties::DEVPROPERTY*
+    # DevFindProperty is loaded from api-ms-win-devices-query-l1-1-0.dll at runtime; there is no import library for it.
 
   end
   {% end %}
