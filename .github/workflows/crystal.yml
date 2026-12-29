@@ -12,6 +12,12 @@ on:
       - 'development/**'
     types: [opened, synchronize, reopened, ready_for_review]
 
+# An update of a pull request cancels the run of the previous version. Other runs
+# are in a group of their own, so that every commit on master is tested.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: true
+
 jobs:
   build:
     name: build-${{ matrix.arch }}
