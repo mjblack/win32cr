@@ -3387,6 +3387,7 @@ module Win32cr::Security::Authentication::Identity
   end
 
   @[Extern]
+  @[Packed]
   struct MSV1_0_REMOTE_SUPPLEMENTAL_CREDENTIAL
     property version : UInt32
     property flags : UInt32
@@ -6259,6 +6260,7 @@ module Win32cr::Security::Authentication::Identity
   end
 
   @[Extern]
+  @[Packed]
   struct USER_ALL_INFORMATION
     property last_logon : Int64
     property last_logoff : Int64

@@ -1071,6 +1071,7 @@ module Win32cr::System::WinRT::Metadata
   end
 
   @[Extern]
+  @[Packed]
   struct COR_NATIVE_LINK
     property m_linkType : UInt8
     property m_flags : UInt8

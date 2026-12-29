@@ -1737,6 +1737,7 @@ module Win32cr::Devices::Display
   end
 
   @[Extern]
+  @[Packed]
   struct PHYSICAL_MONITOR
     property hPhysicalMonitor : Win32cr::Foundation::HANDLE
     property szPhysicalMonitorDescription : UInt16[128]
@@ -1745,6 +1746,7 @@ module Win32cr::Devices::Display
   end
 
   @[Extern]
+  @[Packed]
   struct MC_TIMING_REPORT
     property dwHorizontalFrequencyInHZ : UInt32
     property dwVerticalFrequencyInHZ : UInt32

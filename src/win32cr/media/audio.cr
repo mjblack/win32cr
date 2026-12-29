@@ -795,6 +795,7 @@ module Win32cr::Media::Audio
   end
 
   @[Extern]
+  @[Packed]
   struct WAVEFORMATEXTENSIBLE
     property format : Win32cr::Media::Audio::WAVEFORMATEX
     property samples : Samples_e__Union_
@@ -816,6 +817,7 @@ module Win32cr::Media::Audio
   end
 
   @[Extern]
+  @[Packed]
   struct WAVEFILTER
     property cbStruct : UInt32
     property dwFilterTag : UInt32
@@ -826,6 +828,7 @@ module Win32cr::Media::Audio
   end
 
   @[Extern]
+  @[Packed]
   struct VOLUMEWAVEFILTER
     property wfltr : Win32cr::Media::Audio::WAVEFILTER
     property dwVolume : UInt32
@@ -834,6 +837,7 @@ module Win32cr::Media::Audio
   end
 
   @[Extern]
+  @[Packed]
   struct ECHOWAVEFILTER
     property wfltr : Win32cr::Media::Audio::WAVEFILTER
     property dwVolume : UInt32
@@ -844,6 +848,7 @@ module Win32cr::Media::Audio
 
   {% if flag?(:x86_64) || flag?(:aarch64) %}
   @[Extern]
+  @[Packed]
   struct ACMSTREAMHEADER
     property cbStruct : UInt32
     property fdwStatus : UInt32
@@ -863,6 +868,7 @@ module Win32cr::Media::Audio
   {% end %}
 
   @[Extern]
+  @[Packed]
   struct WAVEHDR
     property lpData : Win32cr::Foundation::PSTR
     property dwBufferLength : UInt32
@@ -877,6 +883,7 @@ module Win32cr::Media::Audio
   end
 
   @[Extern]
+  @[Packed]
   struct WAVEOUTCAPSA
     property wMid : UInt16
     property wPid : UInt16
@@ -891,6 +898,7 @@ module Win32cr::Media::Audio
   end
 
   @[Extern]
+  @[Packed]
   struct WAVEOUTCAPSW
     property wMid : UInt16
     property wPid : UInt16
@@ -905,6 +913,7 @@ module Win32cr::Media::Audio
   end
 
   @[Extern]
+  @[Packed]
   struct WAVEOUTCAPS2A
     property wMid : UInt16
     property wPid : UInt16
@@ -922,6 +931,7 @@ module Win32cr::Media::Audio
   end
 
   @[Extern]
+  @[Packed]
   struct WAVEOUTCAPS2W
     property wMid : UInt16
     property wPid : UInt16
@@ -939,6 +949,7 @@ module Win32cr::Media::Audio
   end
 
   @[Extern]
+  @[Packed]
   struct WAVEINCAPSA
     property wMid : UInt16
     property wPid : UInt16
@@ -952,6 +963,7 @@ module Win32cr::Media::Audio
   end
 
   @[Extern]
+  @[Packed]
   struct WAVEINCAPSW
     property wMid : UInt16
     property wPid : UInt16
@@ -965,6 +977,7 @@ module Win32cr::Media::Audio
   end
 
   @[Extern]
+  @[Packed]
   struct WAVEINCAPS2A
     property wMid : UInt16
     property wPid : UInt16
@@ -981,6 +994,7 @@ module Win32cr::Media::Audio
   end
 
   @[Extern]
+  @[Packed]
   struct WAVEINCAPS2W
     property wMid : UInt16
     property wPid : UInt16
@@ -997,6 +1011,7 @@ module Win32cr::Media::Audio
   end
 
   @[Extern]
+  @[Packed]
   struct WAVEFORMAT
     property wFormatTag : UInt16
     property nChannels : UInt16
@@ -1008,6 +1023,7 @@ module Win32cr::Media::Audio
   end
 
   @[Extern]
+  @[Packed]
   struct PCMWAVEFORMAT
     property wf : Win32cr::Media::Audio::WAVEFORMAT
     property wBitsPerSample : UInt16
@@ -1016,6 +1032,7 @@ module Win32cr::Media::Audio
   end
 
   @[Extern]
+  @[Packed]
   struct WAVEFORMATEX
     property wFormatTag : UInt16
     property nChannels : UInt16
@@ -1029,6 +1046,7 @@ module Win32cr::Media::Audio
   end
 
   @[Extern]
+  @[Packed]
   struct MIDIOUTCAPSA
     property wMid : UInt16
     property wPid : UInt16
@@ -1044,6 +1062,7 @@ module Win32cr::Media::Audio
   end
 
   @[Extern]
+  @[Packed]
   struct MIDIOUTCAPSW
     property wMid : UInt16
     property wPid : UInt16
@@ -1059,6 +1078,7 @@ module Win32cr::Media::Audio
   end
 
   @[Extern]
+  @[Packed]
   struct MIDIOUTCAPS2A
     property wMid : UInt16
     property wPid : UInt16
@@ -1077,6 +1097,7 @@ module Win32cr::Media::Audio
   end
 
   @[Extern]
+  @[Packed]
   struct MIDIOUTCAPS2W
     property wMid : UInt16
     property wPid : UInt16
@@ -1095,6 +1116,7 @@ module Win32cr::Media::Audio
   end
 
   @[Extern]
+  @[Packed]
   struct MIDIINCAPSA
     property wMid : UInt16
     property wPid : UInt16
@@ -1106,6 +1128,7 @@ module Win32cr::Media::Audio
   end
 
   @[Extern]
+  @[Packed]
   struct MIDIINCAPSW
     property wMid : UInt16
     property wPid : UInt16
@@ -1117,6 +1140,7 @@ module Win32cr::Media::Audio
   end
 
   @[Extern]
+  @[Packed]
   struct MIDIINCAPS2A
     property wMid : UInt16
     property wPid : UInt16
@@ -1131,6 +1155,7 @@ module Win32cr::Media::Audio
   end
 
   @[Extern]
+  @[Packed]
   struct MIDIINCAPS2W
     property wMid : UInt16
     property wPid : UInt16
@@ -1145,6 +1170,7 @@ module Win32cr::Media::Audio
   end
 
   @[Extern]
+  @[Packed]
   struct MIDIHDR
     property lpData : Win32cr::Foundation::PSTR
     property dwBufferLength : UInt32
@@ -1160,6 +1186,7 @@ module Win32cr::Media::Audio
   end
 
   @[Extern]
+  @[Packed]
   struct MIDIEVENT
     property dwDeltaTime : UInt32
     property dwStreamID : UInt32
@@ -1170,6 +1197,7 @@ module Win32cr::Media::Audio
   end
 
   @[Extern]
+  @[Packed]
   struct MIDISTRMBUFFVER
     property dwVersion : UInt32
     property dwMid : UInt32
@@ -1179,6 +1207,7 @@ module Win32cr::Media::Audio
   end
 
   @[Extern]
+  @[Packed]
   struct MIDIPROPTIMEDIV
     property cbStruct : UInt32
     property dwTimeDiv : UInt32
@@ -1187,6 +1216,7 @@ module Win32cr::Media::Audio
   end
 
   @[Extern]
+  @[Packed]
   struct MIDIPROPTEMPO
     property cbStruct : UInt32
     property dwTempo : UInt32
@@ -1195,6 +1225,7 @@ module Win32cr::Media::Audio
   end
 
   @[Extern]
+  @[Packed]
   struct AUXCAPSA
     property wMid : UInt16
     property wPid : UInt16
@@ -1208,6 +1239,7 @@ module Win32cr::Media::Audio
   end
 
   @[Extern]
+  @[Packed]
   struct AUXCAPSW
     property wMid : UInt16
     property wPid : UInt16
@@ -1221,6 +1253,7 @@ module Win32cr::Media::Audio
   end
 
   @[Extern]
+  @[Packed]
   struct AUXCAPS2A
     property wMid : UInt16
     property wPid : UInt16
@@ -1237,6 +1270,7 @@ module Win32cr::Media::Audio
   end
 
   @[Extern]
+  @[Packed]
   struct AUXCAPS2W
     property wMid : UInt16
     property wPid : UInt16
@@ -1253,6 +1287,7 @@ module Win32cr::Media::Audio
   end
 
   @[Extern]
+  @[Packed]
   struct MIXERCAPSA
     property wMid : UInt16
     property wPid : UInt16
@@ -1265,6 +1300,7 @@ module Win32cr::Media::Audio
   end
 
   @[Extern]
+  @[Packed]
   struct MIXERCAPSW
     property wMid : UInt16
     property wPid : UInt16
@@ -1277,6 +1313,7 @@ module Win32cr::Media::Audio
   end
 
   @[Extern]
+  @[Packed]
   struct MIXERCAPS2A
     property wMid : UInt16
     property wPid : UInt16
@@ -1292,6 +1329,7 @@ module Win32cr::Media::Audio
   end
 
   @[Extern]
+  @[Packed]
   struct MIXERCAPS2W
     property wMid : UInt16
     property wPid : UInt16
@@ -1307,6 +1345,7 @@ module Win32cr::Media::Audio
   end
 
   @[Extern]
+  @[Packed]
   struct MIXERLINEA
     property cbStruct : UInt32
     property dwDestination : UInt32
@@ -1324,6 +1363,7 @@ module Win32cr::Media::Audio
 
     # Nested Type Target_e__Struct_
     @[Extern]
+    @[Packed]
     struct Target_e__Struct_
     property dwType : UInt32
     property dwDeviceID : UInt32
@@ -1340,6 +1380,7 @@ module Win32cr::Media::Audio
   end
 
   @[Extern]
+  @[Packed]
   struct MIXERLINEW
     property cbStruct : UInt32
     property dwDestination : UInt32
@@ -1357,6 +1398,7 @@ module Win32cr::Media::Audio
 
     # Nested Type Target_e__Struct_
     @[Extern]
+    @[Packed]
     struct Target_e__Struct_
     property dwType : UInt32
     property dwDeviceID : UInt32
@@ -1373,6 +1415,7 @@ module Win32cr::Media::Audio
   end
 
   @[Extern]
+  @[Packed]
   struct MIXERCONTROLA
     property cbStruct : UInt32
     property dwControlID : UInt32
@@ -1393,6 +1436,7 @@ module Win32cr::Media::Audio
 
       # Nested Type Anonymous1_e__Struct_
       @[Extern]
+      @[Packed]
       struct Anonymous1_e__Struct_
     property lMinimum : Int32
     property lMaximum : Int32
@@ -1403,6 +1447,7 @@ module Win32cr::Media::Audio
 
       # Nested Type Anonymous2_e__Struct_
       @[Extern]
+      @[Packed]
       struct Anonymous2_e__Struct_
     property dwMinimum : UInt32
     property dwMaximum : UInt32
@@ -1430,6 +1475,7 @@ module Win32cr::Media::Audio
   end
 
   @[Extern]
+  @[Packed]
   struct MIXERCONTROLW
     property cbStruct : UInt32
     property dwControlID : UInt32
@@ -1450,6 +1496,7 @@ module Win32cr::Media::Audio
 
       # Nested Type Anonymous1_e__Struct_
       @[Extern]
+      @[Packed]
       struct Anonymous1_e__Struct_
     property lMinimum : Int32
     property lMaximum : Int32
@@ -1460,6 +1507,7 @@ module Win32cr::Media::Audio
 
       # Nested Type Anonymous2_e__Struct_
       @[Extern]
+      @[Packed]
       struct Anonymous2_e__Struct_
     property dwMinimum : UInt32
     property dwMaximum : UInt32
@@ -1487,6 +1535,7 @@ module Win32cr::Media::Audio
   end
 
   @[Extern]
+  @[Packed]
   struct MIXERLINECONTROLSA
     property cbStruct : UInt32
     property dwLineID : UInt32
@@ -1509,6 +1558,7 @@ module Win32cr::Media::Audio
   end
 
   @[Extern]
+  @[Packed]
   struct MIXERLINECONTROLSW
     property cbStruct : UInt32
     property dwLineID : UInt32
@@ -1531,6 +1581,7 @@ module Win32cr::Media::Audio
   end
 
   @[Extern]
+  @[Packed]
   struct MIXERCONTROLDETAILS
     property cbStruct : UInt32
     property dwControlID : UInt32
@@ -1553,6 +1604,7 @@ module Win32cr::Media::Audio
   end
 
   @[Extern]
+  @[Packed]
   struct MIXERCONTROLDETAILS_LISTTEXTA
     property dwParam1 : UInt32
     property dwParam2 : UInt32
@@ -1562,6 +1614,7 @@ module Win32cr::Media::Audio
   end
 
   @[Extern]
+  @[Packed]
   struct MIXERCONTROLDETAILS_LISTTEXTW
     property dwParam1 : UInt32
     property dwParam2 : UInt32
@@ -1571,6 +1624,7 @@ module Win32cr::Media::Audio
   end
 
   @[Extern]
+  @[Packed]
   struct MIXERCONTROLDETAILS_BOOLEAN
     property fValue : Int32
     def initialize(@fValue : Int32)
@@ -1578,6 +1632,7 @@ module Win32cr::Media::Audio
   end
 
   @[Extern]
+  @[Packed]
   struct MIXERCONTROLDETAILS_SIGNED
     property lValue : Int32
     def initialize(@lValue : Int32)
@@ -1585,6 +1640,7 @@ module Win32cr::Media::Audio
   end
 
   @[Extern]
+  @[Packed]
   struct MIXERCONTROLDETAILS_UNSIGNED
     property dwValue : UInt32
     def initialize(@dwValue : UInt32)
@@ -1632,6 +1688,7 @@ module Win32cr::Media::Audio
   end
 
   @[Extern]
+  @[Packed]
   struct SpatialAudioObjectRenderStreamActivationParams
     property object_format : Win32cr::Media::Audio::WAVEFORMATEX*
     property static_object_type_mask : Win32cr::Media::Audio::AudioObjectType
@@ -1645,6 +1702,7 @@ module Win32cr::Media::Audio
   end
 
   @[Extern]
+  @[Packed]
   struct SpatialAudioObjectRenderStreamActivationParams2
     property object_format : Win32cr::Media::Audio::WAVEFORMATEX*
     property static_object_type_mask : Win32cr::Media::Audio::AudioObjectType
@@ -1671,6 +1729,7 @@ module Win32cr::Media::Audio
   end
 
   @[Extern]
+  @[Packed]
   struct SpatialAudioHrtfDirectivity
     property type__ : Win32cr::Media::Audio::SpatialAudioHrtfDirectivityType
     property scaling : Float32
@@ -1679,6 +1738,7 @@ module Win32cr::Media::Audio
   end
 
   @[Extern]
+  @[Packed]
   struct SpatialAudioHrtfDirectivityCardioid
     property directivity : Win32cr::Media::Audio::SpatialAudioHrtfDirectivity
     property order : Float32
@@ -1687,6 +1747,7 @@ module Win32cr::Media::Audio
   end
 
   @[Extern]
+  @[Packed]
   struct SpatialAudioHrtfDirectivityCone
     property directivity : Win32cr::Media::Audio::SpatialAudioHrtfDirectivity
     property inner_angle : Float32
@@ -1705,6 +1766,7 @@ module Win32cr::Media::Audio
   end
 
   @[Extern]
+  @[Packed]
   struct SpatialAudioHrtfDistanceDecay
     property type__ : Win32cr::Media::Audio::SpatialAudioHrtfDistanceDecayType
     property max_gain : Float32
@@ -1716,6 +1778,7 @@ module Win32cr::Media::Audio
   end
 
   @[Extern]
+  @[Packed]
   struct SpatialAudioHrtfActivationParams
     property object_format : Win32cr::Media::Audio::WAVEFORMATEX*
     property static_object_type_mask : Win32cr::Media::Audio::AudioObjectType
@@ -1733,6 +1796,7 @@ module Win32cr::Media::Audio
   end
 
   @[Extern]
+  @[Packed]
   struct SpatialAudioHrtfActivationParams2
     property object_format : Win32cr::Media::Audio::WAVEFORMATEX*
     property static_object_type_mask : Win32cr::Media::Audio::AudioObjectType
@@ -1770,6 +1834,7 @@ module Win32cr::Media::Audio
   end
 
   @[Extern]
+  @[Packed]
   struct SpatialAudioMetadataItemsInfo
     property frame_count : UInt16
     property item_count : UInt16
@@ -1780,6 +1845,7 @@ module Win32cr::Media::Audio
   end
 
   @[Extern]
+  @[Packed]
   struct SpatialAudioObjectRenderStreamForMetadataActivationParams
     property object_format : Win32cr::Media::Audio::WAVEFORMATEX*
     property static_object_type_mask : Win32cr::Media::Audio::AudioObjectType
@@ -1796,6 +1862,7 @@ module Win32cr::Media::Audio
   end
 
   @[Extern]
+  @[Packed]
   struct SpatialAudioObjectRenderStreamForMetadataActivationParams2
     property object_format : Win32cr::Media::Audio::WAVEFORMATEX*
     property static_object_type_mask : Win32cr::Media::Audio::AudioObjectType
@@ -1838,6 +1905,7 @@ module Win32cr::Media::Audio
   end
 
   @[Extern]
+  @[Packed]
   struct ACMDRIVERDETAILSA
     property cbStruct : UInt32
     property fccType : UInt32
@@ -1860,6 +1928,7 @@ module Win32cr::Media::Audio
   end
 
   @[Extern]
+  @[Packed]
   struct ACMDRIVERDETAILSW
     property cbStruct : UInt32
     property fccType : UInt32
@@ -1882,6 +1951,7 @@ module Win32cr::Media::Audio
   end
 
   @[Extern]
+  @[Packed]
   struct ACMFORMATTAGDETAILSA
     property cbStruct : UInt32
     property dwFormatTagIndex : UInt32
@@ -1895,6 +1965,7 @@ module Win32cr::Media::Audio
   end
 
   @[Extern]
+  @[Packed]
   struct ACMFORMATTAGDETAILSW
     property cbStruct : UInt32
     property dwFormatTagIndex : UInt32
@@ -1908,6 +1979,7 @@ module Win32cr::Media::Audio
   end
 
   @[Extern]
+  @[Packed]
   struct ACMFORMATDETAILSA
     property cbStruct : UInt32
     property dwFormatIndex : UInt32
@@ -1921,6 +1993,7 @@ module Win32cr::Media::Audio
   end
 
   @[Extern]
+  @[Packed]
   struct Tacmformatdetailsw
     property cbStruct : UInt32
     property dwFormatIndex : UInt32
@@ -1934,6 +2007,7 @@ module Win32cr::Media::Audio
   end
 
   @[Extern]
+  @[Packed]
   struct ACMFORMATCHOOSEA
     property cbStruct : UInt32
     property fdwStyle : UInt32
@@ -1956,6 +2030,7 @@ module Win32cr::Media::Audio
   end
 
   @[Extern]
+  @[Packed]
   struct ACMFORMATCHOOSEW
     property cbStruct : UInt32
     property fdwStyle : UInt32
@@ -1978,6 +2053,7 @@ module Win32cr::Media::Audio
   end
 
   @[Extern]
+  @[Packed]
   struct ACMFILTERTAGDETAILSA
     property cbStruct : UInt32
     property dwFilterTagIndex : UInt32
@@ -1991,6 +2067,7 @@ module Win32cr::Media::Audio
   end
 
   @[Extern]
+  @[Packed]
   struct ACMFILTERTAGDETAILSW
     property cbStruct : UInt32
     property dwFilterTagIndex : UInt32
@@ -2004,6 +2081,7 @@ module Win32cr::Media::Audio
   end
 
   @[Extern]
+  @[Packed]
   struct ACMFILTERDETAILSA
     property cbStruct : UInt32
     property dwFilterIndex : UInt32
@@ -2017,6 +2095,7 @@ module Win32cr::Media::Audio
   end
 
   @[Extern]
+  @[Packed]
   struct ACMFILTERDETAILSW
     property cbStruct : UInt32
     property dwFilterIndex : UInt32
@@ -2030,6 +2109,7 @@ module Win32cr::Media::Audio
   end
 
   @[Extern]
+  @[Packed]
   struct ACMFILTERCHOOSEA
     property cbStruct : UInt32
     property fdwStyle : UInt32
@@ -2052,6 +2132,7 @@ module Win32cr::Media::Audio
   end
 
   @[Extern]
+  @[Packed]
   struct ACMFILTERCHOOSEW
     property cbStruct : UInt32
     property fdwStyle : UInt32
@@ -2094,6 +2175,7 @@ module Win32cr::Media::Audio
   {% end %}
 
   @[Extern]
+  @[Packed]
   struct ACMDRVOPENDESCA
     property cbStruct : UInt32
     property fccType : UInt32
@@ -2109,6 +2191,7 @@ module Win32cr::Media::Audio
   end
 
   @[Extern]
+  @[Packed]
   struct ACMDRVOPENDESCW
     property cbStruct : UInt32
     property fccType : UInt32
@@ -2124,6 +2207,7 @@ module Win32cr::Media::Audio
   end
 
   @[Extern]
+  @[Packed]
   struct ACMDRVSTREAMINSTANCE
     property cbStruct : UInt32
     property pwfxSrc : Win32cr::Media::Audio::WAVEFORMATEX*
@@ -2140,6 +2224,7 @@ module Win32cr::Media::Audio
   end
 
   @[Extern]
+  @[Packed]
   struct ACMDRVSTREAMHEADER
     property cbStruct : UInt32
     property fdwStatus : UInt32
@@ -2167,6 +2252,7 @@ module Win32cr::Media::Audio
   end
 
   @[Extern]
+  @[Packed]
   struct ACMDRVSTREAMSIZE
     property cbStruct : UInt32
     property fdwSize : UInt32
@@ -2177,6 +2263,7 @@ module Win32cr::Media::Audio
   end
 
   @[Extern]
+  @[Packed]
   struct ACMDRVFORMATSUGGEST
     property cbStruct : UInt32
     property fdwSuggest : UInt32

@@ -3519,6 +3519,7 @@ module Win32cr::Media::DirectShow
   end
 
   @[Extern]
+  @[Packed]
   struct BDA_ISDBCAS_REQUESTHEADER
     property bInstruction : UInt8
     property bReserved : UInt8[3]
@@ -3529,6 +3530,7 @@ module Win32cr::Media::DirectShow
   end
 
   @[Extern]
+  @[Packed]
   struct BDA_ISDBCAS_RESPONSEDATA
     property lResult : Int32
     property ulRequestID : UInt32
@@ -3556,6 +3558,7 @@ module Win32cr::Media::DirectShow
   end
 
   @[Extern]
+  @[Packed]
   struct BDA_MUX_PIDLISTITEM
     property usPIDNumber : UInt16
     property usProgramNumber : UInt16
@@ -3565,6 +3568,7 @@ module Win32cr::Media::DirectShow
   end
 
   @[Extern]
+  @[Packed]
   struct BDA_TS_SELECTORINFO
     property bTSInfolength : UInt8
     property bReserved : UInt8[2]
@@ -3934,6 +3938,7 @@ module Win32cr::Media::DirectShow
   end
 
   @[Extern]
+  @[Packed]
   struct RIFFCHUNK
     property fcc : UInt32
     property cb : UInt32
@@ -3942,6 +3947,7 @@ module Win32cr::Media::DirectShow
   end
 
   @[Extern]
+  @[Packed]
   struct RIFFLIST
     property fcc : UInt32
     property cb : UInt32
@@ -3951,6 +3957,7 @@ module Win32cr::Media::DirectShow
   end
 
   @[Extern]
+  @[Packed]
   struct AVIMAINHEADER
     property fcc : UInt32
     property cb : UInt32
@@ -3970,6 +3977,7 @@ module Win32cr::Media::DirectShow
   end
 
   @[Extern]
+  @[Packed]
   struct AVIEXTHEADER
     property fcc : UInt32
     property cb : UInt32
@@ -3980,6 +3988,7 @@ module Win32cr::Media::DirectShow
   end
 
   @[Extern]
+  @[Packed]
   struct AVISTREAMHEADER
     property fcc : UInt32
     property cb : UInt32
@@ -4014,6 +4023,7 @@ module Win32cr::Media::DirectShow
   end
 
   @[Extern]
+  @[Packed]
   struct AVIOLDINDEX
     property fcc : UInt32
     property cb : UInt32
@@ -4021,6 +4031,7 @@ module Win32cr::Media::DirectShow
 
     # Nested Type Avioldindex_entry_
     @[Extern]
+    @[Packed]
     struct Avioldindex_entry_
     property dwChunkId : UInt32
     property dwFlags : UInt32
@@ -4035,6 +4046,7 @@ module Win32cr::Media::DirectShow
   end
 
   @[Extern]
+  @[Packed]
   struct TIMECODEDATA
     property time : Win32cr::Media::TIMECODE
     property dwSMPTEflags : UInt32
@@ -4044,6 +4056,7 @@ module Win32cr::Media::DirectShow
   end
 
   @[Extern]
+  @[Packed]
   struct AVIMETAINDEX
     property fcc : UInt32
     property cb : UInt32
@@ -4059,6 +4072,7 @@ module Win32cr::Media::DirectShow
   end
 
   @[Extern]
+  @[Packed]
   struct AVISUPERINDEX
     property fcc : UInt32
     property cb : UInt32
@@ -4072,6 +4086,7 @@ module Win32cr::Media::DirectShow
 
     # Nested Type Avisuperindex_entry_
     @[Extern]
+    @[Packed]
     struct Avisuperindex_entry_
     property qwOffset : UInt64
     property dwSize : UInt32
@@ -4085,6 +4100,7 @@ module Win32cr::Media::DirectShow
   end
 
   @[Extern]
+  @[Packed]
   struct AVISTDINDEX_ENTRY
     property dwOffset : UInt32
     property dwSize : UInt32
@@ -4093,6 +4109,7 @@ module Win32cr::Media::DirectShow
   end
 
   @[Extern]
+  @[Packed]
   struct AVISTDINDEX
     property fcc : UInt32
     property cb : UInt32
@@ -4109,6 +4126,7 @@ module Win32cr::Media::DirectShow
   end
 
   @[Extern]
+  @[Packed]
   struct AVITIMEDINDEX_ENTRY
     property dwOffset : UInt32
     property dwSize : UInt32
@@ -4118,6 +4136,7 @@ module Win32cr::Media::DirectShow
   end
 
   @[Extern]
+  @[Packed]
   struct AVITIMEDINDEX
     property fcc : UInt32
     property cb : UInt32
@@ -4135,6 +4154,7 @@ module Win32cr::Media::DirectShow
   end
 
   @[Extern]
+  @[Packed]
   struct AVITIMECODEINDEX
     property fcc : UInt32
     property cb : UInt32
@@ -4150,6 +4170,7 @@ module Win32cr::Media::DirectShow
   end
 
   @[Extern]
+  @[Packed]
   struct AVITCDLINDEX_ENTRY
     property dwTick : UInt32
     property time : Win32cr::Media::TIMECODE
@@ -4161,6 +4182,7 @@ module Win32cr::Media::DirectShow
   end
 
   @[Extern]
+  @[Packed]
   struct AVITCDLINDEX
     property fcc : UInt32
     property cb : UInt32
@@ -4177,6 +4199,7 @@ module Win32cr::Media::DirectShow
   end
 
   @[Extern]
+  @[Packed]
   struct AVIFIELDINDEX
     property fcc : UInt32
     property cb : UInt32
@@ -4191,6 +4214,7 @@ module Win32cr::Media::DirectShow
 
     # Nested Type Avifieldindex_entry_
     @[Extern]
+    @[Packed]
     struct Avifieldindex_entry_
     property dwOffset : UInt32
     property dwSize : UInt32
@@ -4602,6 +4626,7 @@ module Win32cr::Media::DirectShow
   end
 
   @[Extern]
+  @[Packed]
   struct MPEG1WAVEFORMAT
     property wfx : Win32cr::Media::Audio::WAVEFORMATEX
     property fwHeadLayer : UInt16
@@ -4617,6 +4642,7 @@ module Win32cr::Media::DirectShow
   end
 
   @[Extern]
+  @[Packed]
   struct MPEGLAYER3WAVEFORMAT
     property wfx : Win32cr::Media::Audio::WAVEFORMATEX
     property wID : UInt16
@@ -4629,6 +4655,7 @@ module Win32cr::Media::DirectShow
   end
 
   @[Extern]
+  @[Packed]
   struct HEAACWAVEINFO
     property wfx : Win32cr::Media::Audio::WAVEFORMATEX
     property wPayloadType : UInt16

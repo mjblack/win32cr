@@ -4126,6 +4126,7 @@ module Win32cr::System::Ioctl
   end
 
   @[Extern]
+  @[Packed]
   struct DEVICEDUMP_SUBSECTION_POINTER
     property dwSize : UInt32
     property dwFlags : UInt32
@@ -4135,6 +4136,7 @@ module Win32cr::System::Ioctl
   end
 
   @[Extern]
+  @[Packed]
   struct DEVICEDUMP_STRUCTURE_VERSION
     property dwSignature : UInt32
     property dwVersion : UInt32
@@ -4144,6 +4146,7 @@ module Win32cr::System::Ioctl
   end
 
   @[Extern]
+  @[Packed]
   struct DEVICEDUMP_SECTION_HEADER
     property guidDeviceDataId : LibC::GUID
     property sOrganizationID : UInt8[16]
@@ -4159,6 +4162,7 @@ module Win32cr::System::Ioctl
   end
 
   @[Extern]
+  @[Packed]
   struct GP_LOG_PAGE_DESCRIPTOR
     property log_address : UInt16
     property log_sectors : UInt16
@@ -4167,6 +4171,7 @@ module Win32cr::System::Ioctl
   end
 
   @[Extern]
+  @[Packed]
   struct DEVICEDUMP_PUBLIC_SUBSECTION
     property dwFlags : UInt32
     property gp_log_table : Win32cr::System::Ioctl::GP_LOG_PAGE_DESCRIPTOR[16]
@@ -4184,6 +4189,7 @@ module Win32cr::System::Ioctl
   end
 
   @[Extern]
+  @[Packed]
   struct DEVICEDUMP_PRIVATE_SUBSECTION
     property dwFlags : UInt32
     property gp_log_id : Win32cr::System::Ioctl::GP_LOG_PAGE_DESCRIPTOR
@@ -4193,6 +4199,7 @@ module Win32cr::System::Ioctl
   end
 
   @[Extern]
+  @[Packed]
   struct DEVICEDUMP_STORAGEDEVICE_DATA
     property descriptor : Win32cr::System::Ioctl::DEVICEDUMP_STRUCTURE_VERSION
     property section_header : Win32cr::System::Ioctl::DEVICEDUMP_SECTION_HEADER
@@ -4206,6 +4213,7 @@ module Win32cr::System::Ioctl
   end
 
   @[Extern]
+  @[Packed]
   struct DEVICEDUMP_STORAGESTACK_PUBLIC_STATE_RECORD
     property cdb : UInt8[16]
     property command : UInt8[16]
@@ -4224,6 +4232,7 @@ module Win32cr::System::Ioctl
 
       # Nested Type ExternalStack_e__Struct_
       @[Extern]
+      @[Packed]
       struct ExternalStack_e__Struct_
     property dwReserved : UInt32
     def initialize(@dwReserved : UInt32)
@@ -4233,6 +4242,7 @@ module Win32cr::System::Ioctl
 
       # Nested Type AtaPort_e__Struct_
       @[Extern]
+      @[Packed]
       struct AtaPort_e__Struct_
     property dwAtaPortSpecific : UInt32
     def initialize(@dwAtaPortSpecific : UInt32)
@@ -4242,6 +4252,7 @@ module Win32cr::System::Ioctl
 
       # Nested Type StorPort_e__Struct_
       @[Extern]
+      @[Packed]
       struct StorPort_e__Struct_
     property srb_tag : UInt32
     def initialize(@srb_tag : UInt32)
@@ -4257,6 +4268,7 @@ module Win32cr::System::Ioctl
   end
 
   @[Extern]
+  @[Packed]
   struct DEVICEDUMP_STORAGESTACK_PUBLIC_DUMP
     property descriptor : Win32cr::System::Ioctl::DEVICEDUMP_STRUCTURE_VERSION
     property dwReasonForCollection : UInt32
@@ -4268,6 +4280,7 @@ module Win32cr::System::Ioctl
   end
 
   @[Extern]
+  @[Packed]
   struct STOR_PAGING_DEVICE_DUMP_ENTRY
     property miniport_name : Win32cr::Foundation::CHAR[33]
     property model_name : Win32cr::Foundation::CHAR[65]
@@ -4298,6 +4311,7 @@ module Win32cr::System::Ioctl
   end
 
   @[Extern]
+  @[Packed]
   struct STOR_PAGING_DEVICE_DUMP_DATA
     property descriptor : Win32cr::System::Ioctl::DEVICEDUMP_STRUCTURE_VERSION
     property entry_count : UInt32
@@ -5063,6 +5077,7 @@ module Win32cr::System::Ioctl
   end
 
   @[Extern]
+  @[Packed]
   struct REASSIGN_BLOCKS_EX
     property reserved : UInt16
     property count : UInt16
@@ -5472,6 +5487,7 @@ module Win32cr::System::Ioctl
   end
 
   @[Extern]
+  @[Packed]
   struct GETVERSIONINPARAMS
     property bVersion : UInt8
     property bRevision : UInt8
@@ -5498,6 +5514,7 @@ module Win32cr::System::Ioctl
   end
 
   @[Extern]
+  @[Packed]
   struct SENDCMDINPARAMS
     property cBufferSize : UInt32
     property irDriveRegs : Win32cr::System::Ioctl::IDEREGS
@@ -5510,6 +5527,7 @@ module Win32cr::System::Ioctl
   end
 
   @[Extern]
+  @[Packed]
   struct DRIVERSTATUS
     property bDriverError : UInt8
     property bIDEError : UInt8
@@ -5520,6 +5538,7 @@ module Win32cr::System::Ioctl
   end
 
   @[Extern]
+  @[Packed]
   struct SENDCMDOUTPARAMS
     property cBufferSize : UInt32
     property driver_status : Win32cr::System::Ioctl::DRIVERSTATUS
@@ -8907,6 +8926,7 @@ module Win32cr::System::Ioctl
   end
 
   @[Extern]
+  @[Packed]
   struct CXL_MAILBOX_GET_POISON_LIST_INPUT
     property _bitfield : UInt64
     property physical_address_length : UInt64
@@ -8915,6 +8935,7 @@ module Win32cr::System::Ioctl
   end
 
   @[Extern]
+  @[Packed]
   struct CXL_MAILBOX_MEDIA_ERROR_RECORD
     property _bitfield : UInt64
     property media_error_length : UInt32
@@ -8924,6 +8945,7 @@ module Win32cr::System::Ioctl
   end
 
   @[Extern]
+  @[Packed]
   struct CXL_MAILBOX_GET_POISON_LIST_OUTPUT
     property poison_list_flags : PoisonListFlags_e__Struct_
     property reserved : UInt8
@@ -8945,6 +8967,7 @@ module Win32cr::System::Ioctl
   end
 
   @[Extern]
+  @[Packed]
   struct CXL_COMMON_EVENT_RECORD_HEADER
     property event_record_identifier : LibC::GUID
     property event_record_length : UInt8
@@ -8967,6 +8990,7 @@ module Win32cr::System::Ioctl
 
       # Nested Type Bits_e__struct_
       @[Extern]
+      @[Packed]
       struct Bits_e__struct_
     property _bitfield : UInt16
     def initialize(@_bitfield : UInt16)
@@ -9008,6 +9032,7 @@ module Win32cr::System::Ioctl
 
     # Nested Type PhysicalAddress_e__Struct_
     @[Extern]
+    @[Packed]
     struct PhysicalAddress_e__Struct_
     property _bitfield : UInt64
     def initialize(@_bitfield : UInt64)
@@ -9026,6 +9051,7 @@ module Win32cr::System::Ioctl
 
     # Nested Type ValidityFlags_e__Struct_
     @[Extern]
+    @[Packed]
     struct ValidityFlags_e__Struct_
     property _bitfield : UInt16
     def initialize(@_bitfield : UInt16)
@@ -9070,6 +9096,7 @@ module Win32cr::System::Ioctl
 
     # Nested Type PhysicalAddress_e__Struct_
     @[Extern]
+    @[Packed]
     struct PhysicalAddress_e__Struct_
     property _bitfield : UInt64
     def initialize(@_bitfield : UInt64)
@@ -9088,6 +9115,7 @@ module Win32cr::System::Ioctl
 
     # Nested Type ValidityFlags_e__Struct_
     @[Extern]
+    @[Packed]
     struct ValidityFlags_e__Struct_
     property _bitfield : UInt16
     def initialize(@_bitfield : UInt16)
@@ -9108,6 +9136,7 @@ module Win32cr::System::Ioctl
   end
 
   @[Extern]
+  @[Packed]
   struct CXL_DEVICE_HEALTH_INFO
     property health_status : HealthStatus_e__Union_
     property media_status : UInt8
@@ -9171,6 +9200,7 @@ module Win32cr::System::Ioctl
 
     # Nested Type ValidityFlags_e__Struct_
     @[Extern]
+    @[Packed]
     struct ValidityFlags_e__Struct_
     property _bitfield : UInt16
     def initialize(@_bitfield : UInt16)
@@ -9182,6 +9212,7 @@ module Win32cr::System::Ioctl
   end
 
   @[Extern]
+  @[Packed]
   struct CXL_MEMORY_SPARING_EVENT_RECORD
     property header : Win32cr::System::Ioctl::CXL_COMMON_EVENT_RECORD_HEADER
     property maintenance_operation_class : UInt8
@@ -9213,6 +9244,7 @@ module Win32cr::System::Ioctl
 
     # Nested Type ValidityFlags_e__Struct_
     @[Extern]
+    @[Packed]
     struct ValidityFlags_e__Struct_
     property _bitfield : UInt16
     def initialize(@_bitfield : UInt16)
@@ -9231,6 +9263,7 @@ module Win32cr::System::Ioctl
   end
 
   @[Extern]
+  @[Packed]
   struct CXL_MAILBOX_GET_EVENT_RECORDS_OUTPUT
     property flags : Flags_e__Struct_
     property reserved : UInt8
@@ -9254,6 +9287,7 @@ module Win32cr::System::Ioctl
   end
 
   @[Extern]
+  @[Packed]
   struct CXL_MAILBOX_CLEAR_EVENT_RECORDS_INPUT
     property event_log : UInt8
     property clear_event_flags : ClearEventFlags_e__Struct_
@@ -9274,6 +9308,7 @@ module Win32cr::System::Ioctl
   end
 
   @[Extern]
+  @[Packed]
   struct CXL_MAILBOX_GET_ALERT_CONFIG_OUTPUT
     property valid_alerts : ValidAlerts_e__Union_
     property programmable_alerts : ProgrammableAlerts_e__Union_
@@ -9328,6 +9363,7 @@ module Win32cr::System::Ioctl
   end
 
   @[Extern]
+  @[Packed]
   struct CXL_MAILBOX_SET_ALERT_CONFIG_INPUT
     property valid_alert_actions : ValidAlertActions_e__Union_
     property enable_alert_actions : EnableAlertActions_e__Union_

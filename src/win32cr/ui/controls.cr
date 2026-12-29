@@ -6701,6 +6701,7 @@ module Win32cr::UI::Controls
   end
 
   @[Extern]
+  @[Packed]
   struct NMLVKEYDOWN
     property hdr : Win32cr::UI::Controls::NMHDR
     property wVKey : UInt16
@@ -6967,6 +6968,7 @@ module Win32cr::UI::Controls
   end
 
   @[Extern]
+  @[Packed]
   struct NMTVKEYDOWN
     property hdr : Win32cr::UI::Controls::NMHDR
     property wVKey : UInt16
@@ -7177,6 +7179,7 @@ module Win32cr::UI::Controls
   end
 
   @[Extern]
+  @[Packed]
   struct NMTCKEYDOWN
     property hdr : Win32cr::UI::Controls::NMHDR
     property wVKey : UInt16
@@ -7358,6 +7361,7 @@ module Win32cr::UI::Controls
   end
 
   @[Extern]
+  @[Packed]
   struct NMPGSCROLL
     property hdr : Win32cr::UI::Controls::NMHDR
     property fwKeys : Win32cr::UI::Controls::NMPGSCROLL_KEYS
@@ -7446,6 +7450,7 @@ module Win32cr::UI::Controls
   end
 
   @[Extern]
+  @[Packed]
   struct TASKDIALOG_BUTTON
     property nButtonID : Int32
     property pszButtonText : Win32cr::Foundation::PWSTR
@@ -7454,6 +7459,7 @@ module Win32cr::UI::Controls
   end
 
   @[Extern]
+  @[Packed]
   struct TASKDIALOGCONFIG
     property cbSize : UInt32
     property hwndParent : Win32cr::Foundation::HWND

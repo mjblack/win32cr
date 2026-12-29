@@ -40,6 +40,7 @@ module Win32cr::System::Restore
   end
 
   @[Extern]
+  @[Packed]
   struct RESTOREPOINTINFOA
     property dwEventType : Win32cr::System::Restore::RESTOREPOINTINFO_EVENT_TYPE
     property dwRestorePtType : Win32cr::System::Restore::RESTOREPOINTINFO_TYPE
@@ -50,6 +51,7 @@ module Win32cr::System::Restore
   end
 
   @[Extern]
+  @[Packed]
   struct RESTOREPOINTINFOW
     property dwEventType : Win32cr::System::Restore::RESTOREPOINTINFO_EVENT_TYPE
     property dwRestorePtType : Win32cr::System::Restore::RESTOREPOINTINFO_TYPE
@@ -60,6 +62,7 @@ module Win32cr::System::Restore
   end
 
   @[Extern]
+  @[Packed]
   struct RESTOREPOINTINFOEX
     property ftCreation : Win32cr::Foundation::FILETIME
     property dwEventType : UInt32
@@ -71,6 +74,7 @@ module Win32cr::System::Restore
   end
 
   @[Extern]
+  @[Packed]
   struct STATEMGRSTATUS
     property nStatus : Win32cr::Foundation::WIN32_ERROR
     property llSequenceNumber : Int64

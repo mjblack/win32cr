@@ -1936,6 +1936,7 @@ module Win32cr::Media::DirectShow::Tv
   end
 
   @[Extern]
+  @[Packed]
   struct WMDRMProtectionInfo
     property wszKID : UInt16[25]
     property qwCounter : UInt64
@@ -1946,6 +1947,7 @@ module Win32cr::Media::DirectShow::Tv
   end
 
   @[Extern]
+  @[Packed]
   struct BadSampleInfo
     property hrReason : Win32cr::Foundation::HRESULT
     def initialize(@hrReason : Win32cr::Foundation::HRESULT)
@@ -1998,6 +2000,7 @@ module Win32cr::Media::DirectShow::Tv
   end
 
   @[Extern]
+  @[Packed]
   struct PID_BITS_MIDL
     property bits : UInt16
     def initialize(@bits : UInt16)
@@ -2005,6 +2008,7 @@ module Win32cr::Media::DirectShow::Tv
   end
 
   @[Extern]
+  @[Packed]
   struct MPEG_HEADER_BITS_MIDL
     property bits : UInt16
     def initialize(@bits : UInt16)
@@ -2019,6 +2023,7 @@ module Win32cr::Media::DirectShow::Tv
   end
 
   @[Extern]
+  @[Packed]
   struct TID_EXTENSION
     property wTidExt : UInt16
     property wCount : UInt16
@@ -2027,6 +2032,7 @@ module Win32cr::Media::DirectShow::Tv
   end
 
   @[Extern]
+  @[Packed]
   struct SECTION
     property table_id : UInt8
     property header : Header_e__Union_
@@ -2046,6 +2052,7 @@ module Win32cr::Media::DirectShow::Tv
   end
 
   @[Extern]
+  @[Packed]
   struct LONG_SECTION
     property table_id : UInt8
     property header : Header_e__Union_
@@ -2079,6 +2086,7 @@ module Win32cr::Media::DirectShow::Tv
   end
 
   @[Extern]
+  @[Packed]
   struct DSMCC_SECTION
     property table_id : UInt8
     property header : Header_e__Union_
@@ -2119,6 +2127,7 @@ module Win32cr::Media::DirectShow::Tv
   end
 
   @[Extern]
+  @[Packed]
   struct MPEG_RQST_PACKET
     property dwLength : UInt32
     property pSection : Win32cr::Media::DirectShow::Tv::SECTION*
@@ -2127,6 +2136,7 @@ module Win32cr::Media::DirectShow::Tv
   end
 
   @[Extern]
+  @[Packed]
   struct MPEG_PACKET_LIST
     property wPacketCount : UInt16
     property packet_list : Win32cr::Media::DirectShow::Tv::MPEG_RQST_PACKET*[1]
@@ -2135,6 +2145,7 @@ module Win32cr::Media::DirectShow::Tv
   end
 
   @[Extern]
+  @[Packed]
   struct DSMCC_FILTER_OPTIONS
     property fSpecifyProtocol : Win32cr::Foundation::BOOL
     property protocol : UInt8
@@ -2156,6 +2167,7 @@ module Win32cr::Media::DirectShow::Tv
   end
 
   @[Extern]
+  @[Packed]
   struct ATSC_FILTER_OPTIONS
     property fSpecifyEtmId : Win32cr::Foundation::BOOL
     property etm_id : UInt32
@@ -2164,6 +2176,7 @@ module Win32cr::Media::DirectShow::Tv
   end
 
   @[Extern]
+  @[Packed]
   struct DVB_EIT_FILTER_OPTIONS
     property fSpecifySegment : Win32cr::Foundation::BOOL
     property bSegment : UInt8
@@ -2172,6 +2185,7 @@ module Win32cr::Media::DirectShow::Tv
   end
 
   @[Extern]
+  @[Packed]
   struct MPEG2_FILTER
     property bVersionNumber : UInt8
     property wFilterSize : UInt16
@@ -2195,6 +2209,7 @@ module Win32cr::Media::DirectShow::Tv
   end
 
   @[Extern]
+  @[Packed]
   struct MPEG2_FILTER2
     property anonymous : Anonymous_e__Union_
     property fSpecifyDvbEitOptions : Win32cr::Foundation::BOOL
@@ -2208,6 +2223,7 @@ module Win32cr::Media::DirectShow::Tv
 
       # Nested Type Anonymous_e__Struct_
       @[Extern]
+      @[Packed]
       struct Anonymous_e__Struct_
     property bVersionNumber : UInt8
     property wFilterSize : UInt16
@@ -2239,6 +2255,7 @@ module Win32cr::Media::DirectShow::Tv
   end
 
   @[Extern]
+  @[Packed]
   struct MPEG_STREAM_BUFFER
     property hr : Win32cr::Foundation::HRESULT
     property dwDataBufferSize : UInt32
@@ -2258,6 +2275,7 @@ module Win32cr::Media::DirectShow::Tv
   end
 
   @[Extern]
+  @[Packed]
   struct MPEG_DATE
     property date : UInt8
     property month : UInt8
@@ -2275,6 +2293,7 @@ module Win32cr::Media::DirectShow::Tv
   end
 
   @[Extern]
+  @[Packed]
   struct MPEG_BCS_DEMUX
     property avm_graph_id : UInt32
     def initialize(@avm_graph_id : UInt32)
@@ -2282,6 +2301,7 @@ module Win32cr::Media::DirectShow::Tv
   end
 
   @[Extern]
+  @[Packed]
   struct MPEG_WINSOCK
     property avm_graph_id : UInt32
     def initialize(@avm_graph_id : UInt32)
@@ -2289,6 +2309,7 @@ module Win32cr::Media::DirectShow::Tv
   end
 
   @[Extern]
+  @[Packed]
   struct MPEG_CONTEXT
     property type__ : Win32cr::Media::DirectShow::Tv::MPEG_CONTEXT_TYPE
     property u : U_e__Union_
@@ -2307,6 +2328,7 @@ module Win32cr::Media::DirectShow::Tv
   end
 
   @[Extern]
+  @[Packed]
   struct MPEG_SERVICE_REQUEST
     property type__ : Win32cr::Media::DirectShow::Tv::MPEG_REQUEST_TYPE
     property context : Win32cr::Media::DirectShow::Tv::MPEG_CONTEXT
@@ -2319,6 +2341,7 @@ module Win32cr::Media::DirectShow::Tv
   end
 
   @[Extern]
+  @[Packed]
   struct MPEG_SERVICE_RESPONSE
     property ip_address : UInt32
     property port : UInt16
@@ -2327,6 +2350,7 @@ module Win32cr::Media::DirectShow::Tv
   end
 
   @[Extern]
+  @[Packed]
   struct DSMCC_ELEMENT
     property pid : UInt16
     property bComponentTag : UInt8
@@ -2338,6 +2362,7 @@ module Win32cr::Media::DirectShow::Tv
   end
 
   @[Extern]
+  @[Packed]
   struct MPE_ELEMENT
     property pid : UInt16
     property bComponentTag : UInt8
@@ -2347,6 +2372,7 @@ module Win32cr::Media::DirectShow::Tv
   end
 
   @[Extern]
+  @[Packed]
   struct MPEG_STREAM_FILTER
     property wPidValue : UInt16
     property dwFilterSize : UInt32
@@ -2358,6 +2384,7 @@ module Win32cr::Media::DirectShow::Tv
   end
 
   @[Extern]
+  @[Packed]
   struct Mpeg2TableSampleHdr
     property section_count : UInt8
     property reserved : UInt8[3]
@@ -2962,6 +2989,7 @@ module Win32cr::Media::DirectShow::Tv
   end
 
   @[Extern]
+  @[Packed]
   struct RATING_ATTRIBUTE
     property rating_attribute_id : UInt32
     property rating_attribute_value : UInt32
@@ -2970,6 +2998,7 @@ module Win32cr::Media::DirectShow::Tv
   end
 
   @[Extern]
+  @[Packed]
   struct RATING_SYSTEM
     property rating_system_id : LibC::GUID
     property _bitfield : UInt8
@@ -2981,6 +3010,7 @@ module Win32cr::Media::DirectShow::Tv
   end
 
   @[Extern]
+  @[Packed]
   struct RATING_INFO
     property rating_system_count : UInt32
     property lpratingsystem : Win32cr::Media::DirectShow::Tv::RATING_SYSTEM*
@@ -2989,6 +3019,7 @@ module Win32cr::Media::DirectShow::Tv
   end
 
   @[Extern]
+  @[Packed]
   struct PBDAParentalControl
     property rating_system_count : UInt32
     property rating_systems : Win32cr::Media::DirectShow::Tv::RATING_SYSTEM*
@@ -3067,6 +3098,7 @@ module Win32cr::Media::DirectShow::Tv
   end
 
   @[Extern]
+  @[Packed]
   struct PID_BITS
     property _bitfield : UInt16
     def initialize(@_bitfield : UInt16)
@@ -3074,6 +3106,7 @@ module Win32cr::Media::DirectShow::Tv
   end
 
   @[Extern]
+  @[Packed]
   struct MPEG_HEADER_BITS
     property _bitfield : UInt16
     def initialize(@_bitfield : UInt16)

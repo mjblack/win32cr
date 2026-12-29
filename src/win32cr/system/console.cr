@@ -407,6 +407,7 @@ module Win32cr::System::Console
   end
 
   @[Extern]
+  @[Packed]
   struct ExtKeyDefBuf
     property dwVersion : UInt32
     property dwCheckSum : UInt32

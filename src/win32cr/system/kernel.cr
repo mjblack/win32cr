@@ -68,6 +68,7 @@ module Win32cr::System::Kernel
   @[Extern]
   struct SLIST_ENTRY
     property next__ : Win32cr::System::Kernel::SLIST_ENTRY*
+    @__packing_gap1 : UInt8[8] = StaticArray(UInt8, 8).new(0_u8)
     def initialize(@next__ : Win32cr::System::Kernel::SLIST_ENTRY*)
     end
   end

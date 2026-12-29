@@ -3267,6 +3267,7 @@ module Win32cr::Graphics::Printing
   end
 
   @[Extern]
+  @[Packed]
   struct MXDC_ESCAPE_HEADER_T
     property cbInput : UInt32
     property cbOutput : UInt32
@@ -3276,6 +3277,7 @@ module Win32cr::Graphics::Printing
   end
 
   @[Extern]
+  @[Packed]
   struct MXDC_GET_FILENAME_DATA_T
     property cbOutput : UInt32
     property wszData : UInt16[1]
@@ -3284,6 +3286,7 @@ module Win32cr::Graphics::Printing
   end
 
   @[Extern]
+  @[Packed]
   struct MXDC_S0PAGE_DATA_T
     property dwSize : UInt32
     property bData : UInt8[1]
@@ -3292,6 +3295,7 @@ module Win32cr::Graphics::Printing
   end
 
   @[Extern]
+  @[Packed]
   struct MXDC_XPS_S0PAGE_RESOURCE_T
     property dwSize : UInt32
     property dwResourceType : UInt32
@@ -3303,6 +3307,7 @@ module Win32cr::Graphics::Printing
   end
 
   @[Extern]
+  @[Packed]
   struct MXDC_PRINTTICKET_DATA_T
     property dwDataSize : UInt32
     property bData : UInt8[1]

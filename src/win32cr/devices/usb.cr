@@ -805,6 +805,7 @@ module Win32cr::Devices::Usb
   end
 
   @[Extern]
+  @[Packed]
   struct USB_DEFAULT_PIPE_SETUP_PACKET
     property bmRequestType : Win32cr::Devices::Usb::BM_REQUEST_TYPE
     property bRequest : UInt8
@@ -862,6 +863,7 @@ module Win32cr::Devices::Usb
 
     # Nested Type Anonymous_e__Struct_
     @[Extern]
+    @[Packed]
     struct Anonymous_e__Struct_
     property _bitfield : UInt16
     def initialize(@_bitfield : UInt16)
@@ -879,6 +881,7 @@ module Win32cr::Devices::Usb
 
     # Nested Type Anonymous_e__Struct_
     @[Extern]
+    @[Packed]
     struct Anonymous_e__Struct_
     property _bitfield : UInt16
     def initialize(@_bitfield : UInt16)
@@ -896,6 +899,7 @@ module Win32cr::Devices::Usb
 
     # Nested Type Anonymous_e__Struct_
     @[Extern]
+    @[Packed]
     struct Anonymous_e__Struct_
     property _bitfield : UInt16
     def initialize(@_bitfield : UInt16)
@@ -915,6 +919,7 @@ module Win32cr::Devices::Usb
   end
 
   @[Extern]
+  @[Packed]
   struct USB_DEVICE_DESCRIPTOR
     property bLength : UInt8
     property bDescriptorType : UInt8
@@ -935,6 +940,7 @@ module Win32cr::Devices::Usb
   end
 
   @[Extern]
+  @[Packed]
   struct USB_DEVICE_QUALIFIER_DESCRIPTOR
     property bLength : UInt8
     property bDescriptorType : UInt8
@@ -950,6 +956,7 @@ module Win32cr::Devices::Usb
   end
 
   @[Extern]
+  @[Packed]
   struct USB_BOS_DESCRIPTOR
     property bLength : UInt8
     property bDescriptorType : UInt8
@@ -960,6 +967,7 @@ module Win32cr::Devices::Usb
   end
 
   @[Extern]
+  @[Packed]
   struct USB_DEVICE_CAPABILITY_USB20_EXTENSION_DESCRIPTOR
     property bLength : UInt8
     property bDescriptorType : UInt8
@@ -974,6 +982,7 @@ module Win32cr::Devices::Usb
 
       # Nested Type Anonymous_e__Struct_
       @[Extern]
+      @[Packed]
       struct Anonymous_e__Struct_
     property _bitfield : UInt32
     def initialize(@_bitfield : UInt32)
@@ -989,6 +998,7 @@ module Win32cr::Devices::Usb
   end
 
   @[Extern]
+  @[Packed]
   struct USB_DEVICE_CAPABILITY_POWER_DELIVERY_DESCRIPTOR
     property bLength : UInt8
     property bDescriptorType : UInt8
@@ -1009,6 +1019,7 @@ module Win32cr::Devices::Usb
 
       # Nested Type Anonymous_e__Struct_
       @[Extern]
+      @[Packed]
       struct Anonymous_e__Struct_
     property _bitfield : UInt32
     def initialize(@_bitfield : UInt32)
@@ -1024,6 +1035,7 @@ module Win32cr::Devices::Usb
   end
 
   @[Extern]
+  @[Packed]
   struct USB_DEVICE_CAPABILITY_PD_CONSUMER_PORT_DESCRIPTOR
     property bLength : UInt8
     property bDescriptorType : UInt8
@@ -1045,6 +1057,7 @@ module Win32cr::Devices::Usb
 
       # Nested Type Anonymous_e__Struct_
       @[Extern]
+      @[Packed]
       struct Anonymous_e__Struct_
     property _bitfield : UInt16
     def initialize(@_bitfield : UInt16)
@@ -1060,6 +1073,7 @@ module Win32cr::Devices::Usb
   end
 
   @[Extern]
+  @[Packed]
   struct USB_DEVICE_CAPABILITY_SUPERSPEED_USB_DESCRIPTOR
     property bLength : UInt8
     property bDescriptorType : UInt8
@@ -1080,6 +1094,7 @@ module Win32cr::Devices::Usb
 
     # Nested Type Anonymous_e__Struct_
     @[Extern]
+    @[Packed]
     struct Anonymous_e__Struct_
     property _bitfield : UInt32
     def initialize(@_bitfield : UInt32)
@@ -1091,6 +1106,7 @@ module Win32cr::Devices::Usb
   end
 
   @[Extern]
+  @[Packed]
   struct USB_DEVICE_CAPABILITY_SUPERSPEEDPLUS_USB_DESCRIPTOR
     property bLength : UInt8
     property bDescriptorType : UInt8
@@ -1109,6 +1125,7 @@ module Win32cr::Devices::Usb
 
       # Nested Type Anonymous_e__Struct_
       @[Extern]
+      @[Packed]
       struct Anonymous_e__Struct_
     property _bitfield : UInt32
     def initialize(@_bitfield : UInt32)
@@ -1128,6 +1145,7 @@ module Win32cr::Devices::Usb
 
       # Nested Type Anonymous_e__Struct_
       @[Extern]
+      @[Packed]
       struct Anonymous_e__Struct_
     property _bitfield : UInt16
     def initialize(@_bitfield : UInt16)
@@ -1154,6 +1172,7 @@ module Win32cr::Devices::Usb
   end
 
   @[Extern]
+  @[Packed]
   struct USB_DEVICE_CAPABILITY_PLATFORM_DESCRIPTOR
     property bLength : UInt8
     property bDescriptorType : UInt8
@@ -1166,6 +1185,7 @@ module Win32cr::Devices::Usb
   end
 
   @[Extern]
+  @[Packed]
   struct USB_DEVICE_CAPABILITY_BILLBOARD_DESCRIPTOR
     property bLength : UInt8
     property bDescriptorType : UInt8
@@ -1186,6 +1206,7 @@ module Win32cr::Devices::Usb
 
       # Nested Type Anonymous_e__Struct_
       @[Extern]
+      @[Packed]
       struct Anonymous_e__Struct_
     property _bitfield : UInt16
     def initialize(@_bitfield : UInt16)
@@ -1199,6 +1220,7 @@ module Win32cr::Devices::Usb
 
     # Nested Type Anonymous_e__Struct_
     @[Extern]
+    @[Packed]
     struct Anonymous_e__Struct_
     property wSVID : UInt16
     property bAlternateMode : UInt8
@@ -1212,6 +1234,7 @@ module Win32cr::Devices::Usb
   end
 
   @[Extern]
+  @[Packed]
   struct USB_DEVICE_CAPABILITY_FIRMWARE_STATUS_DESCRIPTOR
     property bLength : UInt8
     property bDescriptorType : UInt8
@@ -1227,6 +1250,7 @@ module Win32cr::Devices::Usb
 
       # Nested Type Anonymous_e__Struct_
       @[Extern]
+      @[Packed]
       struct Anonymous_e__Struct_
     property _bitfield : UInt32
     def initialize(@_bitfield : UInt32)
@@ -1251,6 +1275,7 @@ module Win32cr::Devices::Usb
   end
 
   @[Extern]
+  @[Packed]
   struct USB_CONFIGURATION_DESCRIPTOR
     property bLength : UInt8
     property bDescriptorType : UInt8
@@ -1294,6 +1319,7 @@ module Win32cr::Devices::Usb
   end
 
   @[Extern]
+  @[Packed]
   struct USB_ENDPOINT_DESCRIPTOR
     property bLength : UInt8
     property bDescriptorType : UInt8
@@ -1311,6 +1337,7 @@ module Win32cr::Devices::Usb
 
     # Nested Type MP_
     @[Extern]
+    @[Packed]
     struct MP_
     property _bitfield : UInt16
     def initialize(@_bitfield : UInt16)
@@ -1322,6 +1349,7 @@ module Win32cr::Devices::Usb
   end
 
   @[Extern]
+  @[Packed]
   struct USB_STRING_DESCRIPTOR
     property bLength : UInt8
     property bDescriptorType : UInt8
@@ -1331,6 +1359,7 @@ module Win32cr::Devices::Usb
   end
 
   @[Extern]
+  @[Packed]
   struct USB_SUPERSPEED_ENDPOINT_COMPANION_DESCRIPTOR
     property bLength : UInt8
     property bDescriptorType : UInt8
@@ -1371,6 +1400,7 @@ module Win32cr::Devices::Usb
   end
 
   @[Extern]
+  @[Packed]
   struct USB_SUPERSPEEDPLUS_ISOCH_ENDPOINT_COMPANION_DESCRIPTOR
     property bLength : UInt8
     property bDescriptorType : UInt8
@@ -1381,6 +1411,7 @@ module Win32cr::Devices::Usb
   end
 
   @[Extern]
+  @[Packed]
   struct EUSB2_ISOCH_ENDPOINT_COMPANION_DESCRIPTOR
     property bLength : UInt8
     property bDescriptorType : UInt8
@@ -1391,6 +1422,7 @@ module Win32cr::Devices::Usb
   end
 
   @[Extern]
+  @[Packed]
   struct USB_HUB_DESCRIPTOR
     property bDescriptorLength : UInt8
     property bDescriptorType : UInt8
@@ -1404,6 +1436,7 @@ module Win32cr::Devices::Usb
   end
 
   @[Extern]
+  @[Packed]
   struct USB_30_HUB_DESCRIPTOR
     property bLength : UInt8
     property bDescriptorType : UInt8
@@ -1425,6 +1458,7 @@ module Win32cr::Devices::Usb
 
     # Nested Type Anonymous_e__Struct_
     @[Extern]
+    @[Packed]
     struct Anonymous_e__Struct_
     property _bitfield : UInt16
     def initialize(@_bitfield : UInt16)
@@ -1442,6 +1476,7 @@ module Win32cr::Devices::Usb
 
     # Nested Type Anonymous_e__Struct_
     @[Extern]
+    @[Packed]
     struct Anonymous_e__Struct_
     property _bitfield : UInt16
     def initialize(@_bitfield : UInt16)
@@ -1459,6 +1494,7 @@ module Win32cr::Devices::Usb
 
     # Nested Type Anonymous_e__Struct_
     @[Extern]
+    @[Packed]
     struct Anonymous_e__Struct_
     property hub_status : Win32cr::Devices::Usb::USB_HUB_STATUS
     property hub_change : Win32cr::Devices::Usb::USB_HUB_CHANGE
@@ -1477,6 +1513,7 @@ module Win32cr::Devices::Usb
 
     # Nested Type Anonymous_e__Struct_
     @[Extern]
+    @[Packed]
     struct Anonymous_e__Struct_
     property _bitfield : UInt16
     def initialize(@_bitfield : UInt16)
@@ -1494,6 +1531,7 @@ module Win32cr::Devices::Usb
 
     # Nested Type Anonymous_e__Struct_
     @[Extern]
+    @[Packed]
     struct Anonymous_e__Struct_
     property _bitfield : UInt16
     def initialize(@_bitfield : UInt16)
@@ -1511,6 +1549,7 @@ module Win32cr::Devices::Usb
 
     # Nested Type Anonymous_e__Struct_
     @[Extern]
+    @[Packed]
     struct Anonymous_e__Struct_
     property _bitfield : UInt16
     def initialize(@_bitfield : UInt16)
@@ -1528,6 +1567,7 @@ module Win32cr::Devices::Usb
 
     # Nested Type Anonymous_e__Struct_
     @[Extern]
+    @[Packed]
     struct Anonymous_e__Struct_
     property _bitfield : UInt16
     def initialize(@_bitfield : UInt16)
@@ -1563,6 +1603,7 @@ module Win32cr::Devices::Usb
 
     # Nested Type Anonymous_e__Struct_
     @[Extern]
+    @[Packed]
     struct Anonymous_e__Struct_
     property _bitfield : UInt32
     def initialize(@_bitfield : UInt32)
@@ -1580,6 +1621,7 @@ module Win32cr::Devices::Usb
 
     # Nested Type Anonymous_e__Struct_
     @[Extern]
+    @[Packed]
     struct Anonymous_e__Struct_
     property port_status : Win32cr::Devices::Usb::USB_PORT_STATUS
     property port_change : Win32cr::Devices::Usb::USB_PORT_CHANGE
@@ -1598,6 +1640,7 @@ module Win32cr::Devices::Usb
 
     # Nested Type Anonymous_e__Struct_
     @[Extern]
+    @[Packed]
     struct Anonymous_e__Struct_
     property port_status_change : Win32cr::Devices::Usb::USB_PORT_STATUS_AND_CHANGE
     property port_ext_status : Win32cr::Devices::Usb::USB_PORT_EXT_STATUS
@@ -1644,6 +1687,7 @@ module Win32cr::Devices::Usb
   end
 
   @[Extern]
+  @[Packed]
   struct USB_CONFIGURATION_POWER_DESCRIPTOR
     property bLength : UInt8
     property bDescriptorType : UInt8
@@ -1663,6 +1707,7 @@ module Win32cr::Devices::Usb
   end
 
   @[Extern]
+  @[Packed]
   struct USB_INTERFACE_POWER_DESCRIPTOR
     property bLength : UInt8
     property bDescriptorType : UInt8
@@ -1711,6 +1756,7 @@ module Win32cr::Devices::Usb
   end
 
   @[Extern]
+  @[Packed]
   struct USBD_ENDPOINT_OFFLOAD_INFORMATION_V1
     property size : UInt32
     property endpoint_address : UInt16
@@ -1732,6 +1778,7 @@ module Win32cr::Devices::Usb
   end
 
   @[Extern]
+  @[Packed]
   struct USBD_ENDPOINT_OFFLOAD_INFORMATION
     property size : UInt32
     property endpoint_address : UInt16
@@ -2146,6 +2193,7 @@ module Win32cr::Devices::Usb
   end
 
   @[Extern]
+  @[Packed]
   struct USBUSER_REQUEST_HEADER
     property usb_user_request : UInt32
     property usb_user_status_code : Win32cr::Devices::Usb::USB_USER_ERROR_CODE
@@ -2156,6 +2204,7 @@ module Win32cr::Devices::Usb
   end
 
   @[Extern]
+  @[Packed]
   struct PACKET_PARAMETERS
     property device_address : UInt8
     property endpoint_address : UInt8
@@ -2182,6 +2231,7 @@ module Win32cr::Devices::Usb
   end
 
   @[Extern]
+  @[Packed]
   struct RAW_RESET_PORT_PARAMETERS
     property port_number : UInt16
     property port_status : UInt16
@@ -2198,6 +2248,7 @@ module Win32cr::Devices::Usb
   end
 
   @[Extern]
+  @[Packed]
   struct RAW_ROOTPORT_FEATURE
     property port_number : UInt16
     property port_feature : UInt16
@@ -2215,6 +2266,7 @@ module Win32cr::Devices::Usb
   end
 
   @[Extern]
+  @[Packed]
   struct RAW_ROOTPORT_PARAMETERS
     property port_number : UInt16
     property port_status : UInt16
@@ -2231,6 +2283,7 @@ module Win32cr::Devices::Usb
   end
 
   @[Extern]
+  @[Packed]
   struct USB_CONTROLLER_INFO_0
     property pci_vendor_id : UInt32
     property pci_device_id : UInt32
@@ -2251,6 +2304,7 @@ module Win32cr::Devices::Usb
   end
 
   @[Extern]
+  @[Packed]
   struct USB_UNICODE_NAME
     property length : UInt32
     property string : UInt16[1]
@@ -2267,6 +2321,7 @@ module Win32cr::Devices::Usb
   end
 
   @[Extern]
+  @[Packed]
   struct USB_PASS_THRU_PARAMETERS
     property function_guid : LibC::GUID
     property parameter_length : UInt32
@@ -2284,6 +2339,7 @@ module Win32cr::Devices::Usb
   end
 
   @[Extern]
+  @[Packed]
   struct USB_POWER_INFO
     property system_state : Win32cr::Devices::Usb::WDMUSB_POWER_STATE
     property hc_device_power_state : Win32cr::Devices::Usb::WDMUSB_POWER_STATE
@@ -2308,6 +2364,7 @@ module Win32cr::Devices::Usb
   end
 
   @[Extern]
+  @[Packed]
   struct USB_OPEN_RAW_DEVICE_PARAMETERS
     property port_status : UInt16
     property max_packet_ep0 : UInt16
@@ -2324,6 +2381,7 @@ module Win32cr::Devices::Usb
   end
 
   @[Extern]
+  @[Packed]
   struct USB_CLOSE_RAW_DEVICE_PARAMETERS
     property xxx : UInt32
     def initialize(@xxx : UInt32)
@@ -2339,6 +2397,7 @@ module Win32cr::Devices::Usb
   end
 
   @[Extern]
+  @[Packed]
   struct USB_SEND_RAW_COMMAND_PARAMETERS
     property usb_bm_request : UInt8
     property usb_b_request : UInt8
@@ -2364,6 +2423,7 @@ module Win32cr::Devices::Usb
   end
 
   @[Extern]
+  @[Packed]
   struct USB_BANDWIDTH_INFO
     property device_count : UInt32
     property total_bus_bandwidth : UInt32
@@ -2389,6 +2449,7 @@ module Win32cr::Devices::Usb
   end
 
   @[Extern]
+  @[Packed]
   struct USB_BUS_STATISTICS_0
     property device_count : UInt32
     property current_system_time : Int64
@@ -2419,6 +2480,7 @@ module Win32cr::Devices::Usb
   end
 
   @[Extern]
+  @[Packed]
   struct USB_DRIVER_VERSION_PARAMETERS
     property driver_tracking_code : UInt32
     property usbdi_version : UInt32
@@ -2454,6 +2516,7 @@ module Win32cr::Devices::Usb
   end
 
   @[Extern]
+  @[Packed]
   struct USBUSER_REFRESH_HCT_REG
     property header : Win32cr::Devices::Usb::USBUSER_REQUEST_HEADER
     property flags : UInt32
@@ -2590,6 +2653,7 @@ module Win32cr::Devices::Usb
   end
 
   @[Extern]
+  @[Packed]
   struct USB_MI_PARENT_INFORMATION
     property number_of_interfaces : UInt32
     def initialize(@number_of_interfaces : UInt32)
@@ -2597,6 +2661,7 @@ module Win32cr::Devices::Usb
   end
 
   @[Extern]
+  @[Packed]
   struct USB_NODE_INFORMATION
     property node_type : Win32cr::Devices::Usb::USB_HUB_NODE
     property u : U_e__union_
@@ -2615,6 +2680,7 @@ module Win32cr::Devices::Usb
   end
 
   @[Extern]
+  @[Packed]
   struct USB_PIPE_INFO
     property endpoint_descriptor : Win32cr::Devices::Usb::USB_ENDPOINT_DESCRIPTOR
     property schedule_offset : UInt32
@@ -2623,6 +2689,7 @@ module Win32cr::Devices::Usb
   end
 
   @[Extern]
+  @[Packed]
   struct USB_NODE_CONNECTION_INFORMATION
     property connection_index : UInt32
     property device_descriptor : Win32cr::Devices::Usb::USB_DEVICE_DESCRIPTOR
@@ -2638,6 +2705,7 @@ module Win32cr::Devices::Usb
   end
 
   @[Extern]
+  @[Packed]
   struct USB_NODE_CONNECTION_DRIVERKEY_NAME
     property connection_index : UInt32
     property actual_length : UInt32
@@ -2647,6 +2715,7 @@ module Win32cr::Devices::Usb
   end
 
   @[Extern]
+  @[Packed]
   struct USB_NODE_CONNECTION_NAME
     property connection_index : UInt32
     property actual_length : UInt32
@@ -2656,6 +2725,7 @@ module Win32cr::Devices::Usb
   end
 
   @[Extern]
+  @[Packed]
   struct USB_HUB_NAME
     property actual_length : UInt32
     property hub_name : UInt16[1]
@@ -2664,6 +2734,7 @@ module Win32cr::Devices::Usb
   end
 
   @[Extern]
+  @[Packed]
   struct USB_ROOT_HUB_NAME
     property actual_length : UInt32
     property root_hub_name : UInt16[1]
@@ -2672,6 +2743,7 @@ module Win32cr::Devices::Usb
   end
 
   @[Extern]
+  @[Packed]
   struct USB_HCD_DRIVERKEY_NAME
     property actual_length : UInt32
     property driver_key_name : UInt16[1]
@@ -2680,6 +2752,7 @@ module Win32cr::Devices::Usb
   end
 
   @[Extern]
+  @[Packed]
   struct USB_DESCRIPTOR_REQUEST
     property connection_index : UInt32
     property setup_packet : SetupPacket_e__Struct_
@@ -2687,6 +2760,7 @@ module Win32cr::Devices::Usb
 
     # Nested Type SetupPacket_e__Struct_
     @[Extern]
+    @[Packed]
     struct SetupPacket_e__Struct_
     property bmRequest : UInt8
     property bRequest : UInt8
@@ -2702,6 +2776,7 @@ module Win32cr::Devices::Usb
   end
 
   @[Extern]
+  @[Packed]
   struct USB_HUB_CAPABILITIES
     property _bitfield : UInt32
     def initialize(@_bitfield : UInt32)
@@ -2709,6 +2784,7 @@ module Win32cr::Devices::Usb
   end
 
   @[Extern]
+  @[Packed]
   struct USB_NODE_CONNECTION_ATTRIBUTES
     property connection_index : UInt32
     property connection_status : Win32cr::Devices::Usb::USB_CONNECTION_STATUS
@@ -2718,6 +2794,7 @@ module Win32cr::Devices::Usb
   end
 
   @[Extern]
+  @[Packed]
   struct USB_NODE_CONNECTION_INFORMATION_EX
     property connection_index : UInt32
     property device_descriptor : Win32cr::Devices::Usb::USB_DEVICE_DESCRIPTOR
@@ -2739,6 +2816,7 @@ module Win32cr::Devices::Usb
 
     # Nested Type Anonymous_e__Struct_
     @[Extern]
+    @[Packed]
     struct Anonymous_e__Struct_
     property _bitfield : UInt32
     def initialize(@_bitfield : UInt32)
@@ -2750,6 +2828,7 @@ module Win32cr::Devices::Usb
   end
 
   @[Extern]
+  @[Packed]
   struct USB_HUB_CAPABILITIES_EX
     property capability_flags : Win32cr::Devices::Usb::USB_HUB_CAP_FLAGS
     def initialize(@capability_flags : Win32cr::Devices::Usb::USB_HUB_CAP_FLAGS)
@@ -2757,6 +2836,7 @@ module Win32cr::Devices::Usb
   end
 
   @[Extern]
+  @[Packed]
   struct USB_CYCLE_PORT_PARAMS
     property connection_index : UInt32
     property status_returned : UInt32
@@ -2765,6 +2845,7 @@ module Win32cr::Devices::Usb
   end
 
   @[Extern]
+  @[Packed]
   struct USB_ID_STRING
     property language_id : UInt16
     property pad : UInt16
@@ -2775,6 +2856,7 @@ module Win32cr::Devices::Usb
   end
 
   @[Extern]
+  @[Packed]
   struct USB_HUB_DEVICE_UXD_SETTINGS
     property version : UInt32
     property pnp_guid : LibC::GUID
@@ -2788,6 +2870,7 @@ module Win32cr::Devices::Usb
   end
 
   @[Extern]
+  @[Packed]
   struct HUB_DEVICE_CONFIG_INFO
     property version : UInt32
     property length : UInt32
@@ -2802,6 +2885,7 @@ module Win32cr::Devices::Usb
   end
 
   @[Extern]
+  @[Packed]
   struct HCD_STAT_COUNTERS
     property bytes_transferred : UInt32
     property iso_missed_count : UInt16
@@ -2819,6 +2903,7 @@ module Win32cr::Devices::Usb
   end
 
   @[Extern]
+  @[Packed]
   struct HCD_ISO_STAT_COUNTERS
     property late_urbs : UInt16
     property double_buffered_packets : UInt16
@@ -2845,6 +2930,7 @@ module Win32cr::Devices::Usb
   end
 
   @[Extern]
+  @[Packed]
   struct HCD_STAT_INFORMATION_1
     property reserved1 : UInt32
     property reserved2 : UInt32
@@ -2856,6 +2942,7 @@ module Win32cr::Devices::Usb
   end
 
   @[Extern]
+  @[Packed]
   struct HCD_STAT_INFORMATION_2
     property reserved1 : UInt32
     property reserved2 : UInt32
@@ -2869,6 +2956,7 @@ module Win32cr::Devices::Usb
   end
 
   @[Extern]
+  @[Packed]
   struct USB_NOTIFICATION
     property notification_type : Win32cr::Devices::Usb::USB_NOTIFICATION_TYPE
     def initialize(@notification_type : Win32cr::Devices::Usb::USB_NOTIFICATION_TYPE)
@@ -2876,6 +2964,7 @@ module Win32cr::Devices::Usb
   end
 
   @[Extern]
+  @[Packed]
   struct USB_CONNECTION_NOTIFICATION
     property notification_type : Win32cr::Devices::Usb::USB_NOTIFICATION_TYPE
     property connection_number : UInt32
@@ -2888,6 +2977,7 @@ module Win32cr::Devices::Usb
   end
 
   @[Extern]
+  @[Packed]
   struct USB_BUS_NOTIFICATION
     property notification_type : Win32cr::Devices::Usb::USB_NOTIFICATION_TYPE
     property total_bandwidth : UInt32
@@ -2898,6 +2988,7 @@ module Win32cr::Devices::Usb
   end
 
   @[Extern]
+  @[Packed]
   struct USB_ACQUIRE_INFO
     property notification_type : Win32cr::Devices::Usb::USB_NOTIFICATION_TYPE
     property total_size : UInt32
@@ -2907,6 +2998,7 @@ module Win32cr::Devices::Usb
   end
 
   @[Extern]
+  @[Packed]
   struct USB_DEVICE_STATE
     property _bitfield : UInt32
     def initialize(@_bitfield : UInt32)
@@ -2914,6 +3006,7 @@ module Win32cr::Devices::Usb
   end
 
   @[Extern]
+  @[Packed]
   struct USB_HUB_PORT_INFORMATION
     property device_state : Win32cr::Devices::Usb::USB_DEVICE_STATE
     property port_number : UInt16
@@ -2925,6 +3018,7 @@ module Win32cr::Devices::Usb
   end
 
   @[Extern]
+  @[Packed]
   struct USB_HUB_DEVICE_INFO
     property hub_descriptor : Win32cr::Devices::Usb::USB_HUB_DESCRIPTOR
     property hub_number : UInt32
@@ -2960,6 +3054,7 @@ module Win32cr::Devices::Usb
   end
 
   @[Extern]
+  @[Packed]
   struct USB_CONTROLLER_DEVICE_INFO
     property pci_vendor_id : UInt32
     property pci_device_id : UInt32
@@ -2971,6 +3066,7 @@ module Win32cr::Devices::Usb
   end
 
   @[Extern]
+  @[Packed]
   struct USB_DEVICE_INFO
     property device_state : Win32cr::Devices::Usb::USB_DEVICE_STATE
     property port_number : UInt16
@@ -2991,6 +3087,7 @@ module Win32cr::Devices::Usb
   end
 
   @[Extern]
+  @[Packed]
   struct USB_DEVICE_NODE_INFO
     property sig : UInt32
     property length_in_bytes : UInt32
@@ -3016,6 +3113,7 @@ module Win32cr::Devices::Usb
   end
 
   @[Extern]
+  @[Packed]
   struct USB_DEVICE_PERFORMANCE_INFO
     property bulk_bytes : UInt32
     property control_data_bytes : UInt32
@@ -3045,6 +3143,7 @@ module Win32cr::Devices::Usb
   end
 
   @[Extern]
+  @[Packed]
   struct USB_HUB_INFORMATION_EX
     property hub_type : Win32cr::Devices::Usb::USB_HUB_TYPE
     property highest_port_number : UInt16
@@ -3070,6 +3169,7 @@ module Win32cr::Devices::Usb
 
     # Nested Type Anonymous_e__Struct_
     @[Extern]
+    @[Packed]
     struct Anonymous_e__Struct_
     property _bitfield : UInt32
     def initialize(@_bitfield : UInt32)
@@ -3081,6 +3181,7 @@ module Win32cr::Devices::Usb
   end
 
   @[Extern]
+  @[Packed]
   struct USB_PORT_CONNECTOR_PROPERTIES
     property connection_index : UInt32
     property actual_length : UInt32
@@ -3099,6 +3200,7 @@ module Win32cr::Devices::Usb
 
     # Nested Type Anonymous_e__Struct_
     @[Extern]
+    @[Packed]
     struct Anonymous_e__Struct_
     property _bitfield : UInt32
     def initialize(@_bitfield : UInt32)
@@ -3116,6 +3218,7 @@ module Win32cr::Devices::Usb
 
     # Nested Type Anonymous_e__Struct_
     @[Extern]
+    @[Packed]
     struct Anonymous_e__Struct_
     property _bitfield : UInt32
     def initialize(@_bitfield : UInt32)
@@ -3127,6 +3230,7 @@ module Win32cr::Devices::Usb
   end
 
   @[Extern]
+  @[Packed]
   struct USB_NODE_CONNECTION_INFORMATION_EX_V2
     property connection_index : UInt32
     property length : UInt32
@@ -3137,6 +3241,7 @@ module Win32cr::Devices::Usb
   end
 
   @[Extern]
+  @[Packed]
   struct USB_TRANSPORT_CHARACTERISTICS
     property version : UInt32
     property transport_characteristics_flags : UInt32
@@ -3147,6 +3252,7 @@ module Win32cr::Devices::Usb
   end
 
   @[Extern]
+  @[Packed]
   struct USB_TRANSPORT_CHARACTERISTICS_CHANGE_REGISTRATION
     property change_notification_input_flags : UInt32
     property handle : Win32cr::Devices::Usb::USB_CHANGE_REGISTRATION_HANDLE
@@ -3156,6 +3262,7 @@ module Win32cr::Devices::Usb
   end
 
   @[Extern]
+  @[Packed]
   struct USB_TRANSPORT_CHARACTERISTICS_CHANGE_NOTIFICATION
     property handle : Win32cr::Devices::Usb::USB_CHANGE_REGISTRATION_HANDLE
     property usb_transport_characteristics : Win32cr::Devices::Usb::USB_TRANSPORT_CHARACTERISTICS
@@ -3164,6 +3271,7 @@ module Win32cr::Devices::Usb
   end
 
   @[Extern]
+  @[Packed]
   struct USB_TRANSPORT_CHARACTERISTICS_CHANGE_UNREGISTRATION
     property handle : Win32cr::Devices::Usb::USB_CHANGE_REGISTRATION_HANDLE
     def initialize(@handle : Win32cr::Devices::Usb::USB_CHANGE_REGISTRATION_HANDLE)
@@ -3171,6 +3279,7 @@ module Win32cr::Devices::Usb
   end
 
   @[Extern]
+  @[Packed]
   struct USB_DEVICE_CHARACTERISTICS
     property version : UInt32
     property reserved : UInt32[2]
@@ -3182,6 +3291,7 @@ module Win32cr::Devices::Usb
   end
 
   @[Extern]
+  @[Packed]
   struct USB_START_TRACKING_FOR_TIME_SYNC_INFORMATION
     property time_tracking_handle : Win32cr::Foundation::HANDLE
     property is_startup_delay_tolerable : Win32cr::Foundation::BOOLEAN
@@ -3190,6 +3300,7 @@ module Win32cr::Devices::Usb
   end
 
   @[Extern]
+  @[Packed]
   struct USB_STOP_TRACKING_FOR_TIME_SYNC_INFORMATION
     property time_tracking_handle : Win32cr::Foundation::HANDLE
     def initialize(@time_tracking_handle : Win32cr::Foundation::HANDLE)
@@ -3197,6 +3308,7 @@ module Win32cr::Devices::Usb
   end
 
   @[Extern]
+  @[Packed]
   struct USB_FRAME_NUMBER_AND_QPC_FOR_TIME_SYNC_INFORMATION
     property time_tracking_handle : Win32cr::Foundation::HANDLE
     property input_frame_number : UInt32
@@ -3214,6 +3326,7 @@ module Win32cr::Devices::Usb
   end
 
   @[Extern]
+  @[Packed]
   struct USB_NODE_CONNECTION_SUPERSPEEDPLUS_INFORMATION
     property connection_index : UInt32
     property length : UInt32
@@ -3234,6 +3347,7 @@ module Win32cr::Devices::Usb
   end
 
   @[Extern]
+  @[Packed]
   struct USB4_HRD_DEBUG_READ_CONFIGURATION_SPACE_INPUT
     property route : Win32cr::Devices::Usb::USB4_HRD_DEBUG_ROUTE_STRING
     property adapter_number : UInt8
@@ -3245,6 +3359,7 @@ module Win32cr::Devices::Usb
   end
 
   @[Extern]
+  @[Packed]
   struct USB4_HRD_DEBUG_READ_CONFIGURATION_SPACE_OUTPUT
     property usb4_status : Win32cr::Devices::Usb::USB4_STATUS
     property data : UInt32[60]
@@ -3361,6 +3476,7 @@ module Win32cr::Devices::Usb
   end
 
   @[Extern]
+  @[Packed]
   struct WINUSB_SETUP_PACKET
     property request_type : UInt8
     property request : UInt8

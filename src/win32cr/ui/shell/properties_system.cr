@@ -260,6 +260,7 @@ module Win32cr::UI::Shell::PropertiesSystem
   end
 
   @[Extern]
+  @[Packed]
   struct PROPPRG
     property flPrg : UInt16
     property flPrgInit : UInt16

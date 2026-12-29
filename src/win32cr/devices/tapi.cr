@@ -1740,6 +1740,7 @@ module Win32cr::Devices::Tapi
   end
 
   @[Extern]
+  @[Packed]
   struct LINEADDRESSCAPS
     property dwTotalSize : UInt32
     property dwNeededSize : UInt32
@@ -1803,6 +1804,7 @@ module Win32cr::Devices::Tapi
   end
 
   @[Extern]
+  @[Packed]
   struct LINEADDRESSSTATUS
     property dwTotalSize : UInt32
     property dwNeededSize : UInt32
@@ -1825,6 +1827,7 @@ module Win32cr::Devices::Tapi
   end
 
   @[Extern]
+  @[Packed]
   struct LINEAGENTACTIVITYENTRY
     property dwID : UInt32
     property dwNameSize : UInt32
@@ -1834,6 +1837,7 @@ module Win32cr::Devices::Tapi
   end
 
   @[Extern]
+  @[Packed]
   struct LINEAGENTACTIVITYLIST
     property dwTotalSize : UInt32
     property dwNeededSize : UInt32
@@ -1846,6 +1850,7 @@ module Win32cr::Devices::Tapi
   end
 
   @[Extern]
+  @[Packed]
   struct LINEAGENTCAPS
     property dwTotalSize : UInt32
     property dwNeededSize : UInt32
@@ -1867,6 +1872,7 @@ module Win32cr::Devices::Tapi
   end
 
   @[Extern]
+  @[Packed]
   struct LINEAGENTGROUPENTRY
     property group_id : GroupID_e__Struct_
     property dwNameSize : UInt32
@@ -1874,6 +1880,7 @@ module Win32cr::Devices::Tapi
 
     # Nested Type GroupID_e__Struct_
     @[Extern]
+    @[Packed]
     struct GroupID_e__Struct_
     property dwGroupID1 : UInt32
     property dwGroupID2 : UInt32
@@ -1888,6 +1895,7 @@ module Win32cr::Devices::Tapi
   end
 
   @[Extern]
+  @[Packed]
   struct LINEAGENTGROUPLIST
     property dwTotalSize : UInt32
     property dwNeededSize : UInt32
@@ -1900,6 +1908,7 @@ module Win32cr::Devices::Tapi
   end
 
   @[Extern]
+  @[Packed]
   struct LINEAGENTSTATUS
     property dwTotalSize : UInt32
     property dwNeededSize : UInt32
@@ -1920,6 +1929,7 @@ module Win32cr::Devices::Tapi
   end
 
   @[Extern]
+  @[Packed]
   struct LINEAPPINFO
     property dwMachineNameSize : UInt32
     property dwMachineNameOffset : UInt32
@@ -1936,6 +1946,7 @@ module Win32cr::Devices::Tapi
   end
 
   @[Extern]
+  @[Packed]
   struct LINEAGENTENTRY
     property hAgent : UInt32
     property dwNameSize : UInt32
@@ -1949,6 +1960,7 @@ module Win32cr::Devices::Tapi
   end
 
   @[Extern]
+  @[Packed]
   struct LINEAGENTLIST
     property dwTotalSize : UInt32
     property dwNeededSize : UInt32
@@ -1961,6 +1973,7 @@ module Win32cr::Devices::Tapi
   end
 
   @[Extern]
+  @[Packed]
   struct LINEAGENTINFO
     property dwTotalSize : UInt32
     property dwNeededSize : UInt32
@@ -1980,6 +1993,7 @@ module Win32cr::Devices::Tapi
   end
 
   @[Extern]
+  @[Packed]
   struct LINEAGENTSESSIONENTRY
     property hAgentSession : UInt32
     property hAgent : UInt32
@@ -1990,6 +2004,7 @@ module Win32cr::Devices::Tapi
   end
 
   @[Extern]
+  @[Packed]
   struct LINEAGENTSESSIONLIST
     property dwTotalSize : UInt32
     property dwNeededSize : UInt32
@@ -2002,6 +2017,7 @@ module Win32cr::Devices::Tapi
   end
 
   @[Extern]
+  @[Packed]
   struct LINEAGENTSESSIONINFO
     property dwTotalSize : UInt32
     property dwNeededSize : UInt32
@@ -2025,6 +2041,7 @@ module Win32cr::Devices::Tapi
   end
 
   @[Extern]
+  @[Packed]
   struct LINEQUEUEENTRY
     property dwQueueID : UInt32
     property dwNameSize : UInt32
@@ -2034,6 +2051,7 @@ module Win32cr::Devices::Tapi
   end
 
   @[Extern]
+  @[Packed]
   struct LINEQUEUELIST
     property dwTotalSize : UInt32
     property dwNeededSize : UInt32
@@ -2046,6 +2064,7 @@ module Win32cr::Devices::Tapi
   end
 
   @[Extern]
+  @[Packed]
   struct LINEQUEUEINFO
     property dwTotalSize : UInt32
     property dwNeededSize : UInt32
@@ -2065,6 +2084,7 @@ module Win32cr::Devices::Tapi
   end
 
   @[Extern]
+  @[Packed]
   struct LINEPROXYREQUESTLIST
     property dwTotalSize : UInt32
     property dwNeededSize : UInt32
@@ -2077,6 +2097,7 @@ module Win32cr::Devices::Tapi
   end
 
   @[Extern]
+  @[Packed]
   struct LINEDIALPARAMS
     property dwDialPause : UInt32
     property dwDialSpeed : UInt32
@@ -2087,6 +2108,7 @@ module Win32cr::Devices::Tapi
   end
 
   @[Extern]
+  @[Packed]
   struct LINECALLINFO
     property dwTotalSize : UInt32
     property dwNeededSize : UInt32
@@ -2171,6 +2193,7 @@ module Win32cr::Devices::Tapi
   end
 
   @[Extern]
+  @[Packed]
   struct LINECALLLIST
     property dwTotalSize : UInt32
     property dwNeededSize : UInt32
@@ -2183,6 +2206,7 @@ module Win32cr::Devices::Tapi
   end
 
   @[Extern]
+  @[Packed]
   struct LINECALLPARAMS
     property dwTotalSize : UInt32
     property dwBearerMode : UInt32
@@ -2230,6 +2254,7 @@ module Win32cr::Devices::Tapi
   end
 
   @[Extern]
+  @[Packed]
   struct LINECALLSTATUS
     property dwTotalSize : UInt32
     property dwNeededSize : UInt32
@@ -2247,6 +2272,7 @@ module Win32cr::Devices::Tapi
   end
 
   @[Extern]
+  @[Packed]
   struct LINECALLTREATMENTENTRY
     property dwCallTreatmentID : UInt32
     property dwCallTreatmentNameSize : UInt32
@@ -2256,6 +2282,7 @@ module Win32cr::Devices::Tapi
   end
 
   @[Extern]
+  @[Packed]
   struct LINECARDENTRY
     property dwPermanentCardID : UInt32
     property dwCardNameSize : UInt32
@@ -2273,6 +2300,7 @@ module Win32cr::Devices::Tapi
   end
 
   @[Extern]
+  @[Packed]
   struct LINECOUNTRYENTRY
     property dwCountryID : UInt32
     property dwCountryCode : UInt32
@@ -2290,6 +2318,7 @@ module Win32cr::Devices::Tapi
   end
 
   @[Extern]
+  @[Packed]
   struct LINECOUNTRYLIST
     property dwTotalSize : UInt32
     property dwNeededSize : UInt32
@@ -2302,6 +2331,7 @@ module Win32cr::Devices::Tapi
   end
 
   @[Extern]
+  @[Packed]
   struct LINEDEVCAPS
     property dwTotalSize : UInt32
     property dwNeededSize : UInt32
@@ -2363,6 +2393,7 @@ module Win32cr::Devices::Tapi
   end
 
   @[Extern]
+  @[Packed]
   struct LINEDEVSTATUS
     property dwTotalSize : UInt32
     property dwNeededSize : UInt32
@@ -2391,6 +2422,7 @@ module Win32cr::Devices::Tapi
   end
 
   @[Extern]
+  @[Packed]
   struct LINEEXTENSIONID
     property dwExtensionID0 : UInt32
     property dwExtensionID1 : UInt32
@@ -2401,6 +2433,7 @@ module Win32cr::Devices::Tapi
   end
 
   @[Extern]
+  @[Packed]
   struct LINEFORWARD
     property dwForwardMode : UInt32
     property dwCallerAddressSize : UInt32
@@ -2413,6 +2446,7 @@ module Win32cr::Devices::Tapi
   end
 
   @[Extern]
+  @[Packed]
   struct LINEFORWARDLIST
     property dwTotalSize : UInt32
     property dwNumEntries : UInt32
@@ -2422,6 +2456,7 @@ module Win32cr::Devices::Tapi
   end
 
   @[Extern]
+  @[Packed]
   struct LINEGENERATETONE
     property dwFrequency : UInt32
     property dwCadenceOn : UInt32
@@ -2432,6 +2467,7 @@ module Win32cr::Devices::Tapi
   end
 
   @[Extern]
+  @[Packed]
   struct LINEINITIALIZEEXPARAMS
     property dwTotalSize : UInt32
     property dwNeededSize : UInt32
@@ -2454,6 +2490,7 @@ module Win32cr::Devices::Tapi
   end
 
   @[Extern]
+  @[Packed]
   struct LINELOCATIONENTRY
     property dwPermanentLocationID : UInt32
     property dwLocationNameSize : UInt32
@@ -2477,6 +2514,7 @@ module Win32cr::Devices::Tapi
   end
 
   @[Extern]
+  @[Packed]
   struct LINEMEDIACONTROLCALLSTATE
     property dwCallStates : UInt32
     property dwMediaControl : UInt32
@@ -2485,6 +2523,7 @@ module Win32cr::Devices::Tapi
   end
 
   @[Extern]
+  @[Packed]
   struct LINEMEDIACONTROLDIGIT
     property dwDigit : UInt32
     property dwDigitModes : UInt32
@@ -2494,6 +2533,7 @@ module Win32cr::Devices::Tapi
   end
 
   @[Extern]
+  @[Packed]
   struct LINEMEDIACONTROLMEDIA
     property dwMediaModes : UInt32
     property dwDuration : UInt32
@@ -2503,6 +2543,7 @@ module Win32cr::Devices::Tapi
   end
 
   @[Extern]
+  @[Packed]
   struct LINEMEDIACONTROLTONE
     property dwAppSpecific : UInt32
     property dwDuration : UInt32
@@ -2515,6 +2556,7 @@ module Win32cr::Devices::Tapi
   end
 
   @[Extern]
+  @[Packed]
   struct LINEMESSAGE
     property hDevice : UInt32
     property dwMessageID : UInt32
@@ -2527,6 +2569,7 @@ module Win32cr::Devices::Tapi
   end
 
   @[Extern]
+  @[Packed]
   struct LINEMONITORTONE
     property dwAppSpecific : UInt32
     property dwDuration : UInt32
@@ -2538,6 +2581,7 @@ module Win32cr::Devices::Tapi
   end
 
   @[Extern]
+  @[Packed]
   struct LINEPROVIDERENTRY
     property dwPermanentProviderID : UInt32
     property dwProviderFilenameSize : UInt32
@@ -2547,6 +2591,7 @@ module Win32cr::Devices::Tapi
   end
 
   @[Extern]
+  @[Packed]
   struct LINEPROVIDERLIST
     property dwTotalSize : UInt32
     property dwNeededSize : UInt32
@@ -2559,6 +2604,7 @@ module Win32cr::Devices::Tapi
   end
 
   @[Extern]
+  @[Packed]
   struct LINEPROXYREQUEST
     property dwSize : UInt32
     property dwClientMachineNameSize : UInt32
@@ -2595,6 +2641,7 @@ module Win32cr::Devices::Tapi
 
       # Nested Type SetAgentGroup_e__Struct_
       @[Extern]
+      @[Packed]
       struct SetAgentGroup_e__Struct_
     property dwAddressID : UInt32
     property group_list : Win32cr::Devices::Tapi::LINEAGENTGROUPLIST
@@ -2605,6 +2652,7 @@ module Win32cr::Devices::Tapi
 
       # Nested Type SetAgentState_e__Struct_
       @[Extern]
+      @[Packed]
       struct SetAgentState_e__Struct_
     property dwAddressID : UInt32
     property dwAgentState : UInt32
@@ -2616,6 +2664,7 @@ module Win32cr::Devices::Tapi
 
       # Nested Type SetAgentActivity_e__Struct_
       @[Extern]
+      @[Packed]
       struct SetAgentActivity_e__Struct_
     property dwAddressID : UInt32
     property dwActivityID : UInt32
@@ -2626,6 +2675,7 @@ module Win32cr::Devices::Tapi
 
       # Nested Type GetAgentCaps_e__Struct_
       @[Extern]
+      @[Packed]
       struct GetAgentCaps_e__Struct_
     property dwAddressID : UInt32
     property agent_caps : Win32cr::Devices::Tapi::LINEAGENTCAPS
@@ -2636,6 +2686,7 @@ module Win32cr::Devices::Tapi
 
       # Nested Type GetAgentStatus_e__Struct_
       @[Extern]
+      @[Packed]
       struct GetAgentStatus_e__Struct_
     property dwAddressID : UInt32
     property agent_status : Win32cr::Devices::Tapi::LINEAGENTSTATUS
@@ -2646,6 +2697,7 @@ module Win32cr::Devices::Tapi
 
       # Nested Type AgentSpecific_e__Struct_
       @[Extern]
+      @[Packed]
       struct AgentSpecific_e__Struct_
     property dwAddressID : UInt32
     property dwAgentExtensionIDIndex : UInt32
@@ -2658,6 +2710,7 @@ module Win32cr::Devices::Tapi
 
       # Nested Type GetAgentActivityList_e__Struct_
       @[Extern]
+      @[Packed]
       struct GetAgentActivityList_e__Struct_
     property dwAddressID : UInt32
     property activity_list : Win32cr::Devices::Tapi::LINEAGENTACTIVITYLIST
@@ -2668,6 +2721,7 @@ module Win32cr::Devices::Tapi
 
       # Nested Type GetAgentGroupList_e__Struct_
       @[Extern]
+      @[Packed]
       struct GetAgentGroupList_e__Struct_
     property dwAddressID : UInt32
     property group_list : Win32cr::Devices::Tapi::LINEAGENTGROUPLIST
@@ -2678,6 +2732,7 @@ module Win32cr::Devices::Tapi
 
       # Nested Type CreateAgent_e__Struct_
       @[Extern]
+      @[Packed]
       struct CreateAgent_e__Struct_
     property hAgent : UInt32
     property dwAgentIDSize : UInt32
@@ -2691,6 +2746,7 @@ module Win32cr::Devices::Tapi
 
       # Nested Type SetAgentStateEx_e__Struct_
       @[Extern]
+      @[Packed]
       struct SetAgentStateEx_e__Struct_
     property hAgent : UInt32
     property dwAgentState : UInt32
@@ -2702,6 +2758,7 @@ module Win32cr::Devices::Tapi
 
       # Nested Type SetAgentMeasurementPeriod_e__Struct_
       @[Extern]
+      @[Packed]
       struct SetAgentMeasurementPeriod_e__Struct_
     property hAgent : UInt32
     property dwMeasurementPeriod : UInt32
@@ -2712,6 +2769,7 @@ module Win32cr::Devices::Tapi
 
       # Nested Type GetAgentInfo_e__Struct_
       @[Extern]
+      @[Packed]
       struct GetAgentInfo_e__Struct_
     property hAgent : UInt32
     property agent_info : Win32cr::Devices::Tapi::LINEAGENTINFO
@@ -2722,6 +2780,7 @@ module Win32cr::Devices::Tapi
 
       # Nested Type CreateAgentSession_e__Struct_
       @[Extern]
+      @[Packed]
       struct CreateAgentSession_e__Struct_
     property hAgentSession : UInt32
     property dwAgentPINSize : UInt32
@@ -2736,6 +2795,7 @@ module Win32cr::Devices::Tapi
 
       # Nested Type GetAgentSessionList_e__Struct_
       @[Extern]
+      @[Packed]
       struct GetAgentSessionList_e__Struct_
     property hAgent : UInt32
     property session_list : Win32cr::Devices::Tapi::LINEAGENTSESSIONLIST
@@ -2746,6 +2806,7 @@ module Win32cr::Devices::Tapi
 
       # Nested Type GetAgentSessionInfo_e__Struct_
       @[Extern]
+      @[Packed]
       struct GetAgentSessionInfo_e__Struct_
     property hAgentSession : UInt32
     property session_info : Win32cr::Devices::Tapi::LINEAGENTSESSIONINFO
@@ -2756,6 +2817,7 @@ module Win32cr::Devices::Tapi
 
       # Nested Type SetAgentSessionState_e__Struct_
       @[Extern]
+      @[Packed]
       struct SetAgentSessionState_e__Struct_
     property hAgentSession : UInt32
     property dwAgentSessionState : UInt32
@@ -2767,6 +2829,7 @@ module Win32cr::Devices::Tapi
 
       # Nested Type GetQueueList_e__Struct_
       @[Extern]
+      @[Packed]
       struct GetQueueList_e__Struct_
     property group_id : LibC::GUID
     property queue_list : Win32cr::Devices::Tapi::LINEQUEUELIST
@@ -2777,6 +2840,7 @@ module Win32cr::Devices::Tapi
 
       # Nested Type SetQueueMeasurementPeriod_e__Struct_
       @[Extern]
+      @[Packed]
       struct SetQueueMeasurementPeriod_e__Struct_
     property dwQueueID : UInt32
     property dwMeasurementPeriod : UInt32
@@ -2787,6 +2851,7 @@ module Win32cr::Devices::Tapi
 
       # Nested Type GetQueueInfo_e__Struct_
       @[Extern]
+      @[Packed]
       struct GetQueueInfo_e__Struct_
     property dwQueueID : UInt32
     property queue_info : Win32cr::Devices::Tapi::LINEQUEUEINFO
@@ -2822,6 +2887,7 @@ module Win32cr::Devices::Tapi
   end
 
   @[Extern]
+  @[Packed]
   struct LINEREQMAKECALLW
     property szDestAddress : UInt16[80]
     property szAppName : UInt16[40]
@@ -2832,6 +2898,7 @@ module Win32cr::Devices::Tapi
   end
 
   @[Extern]
+  @[Packed]
   struct LINEREQMEDIACALL
     property hWnd : Win32cr::Foundation::HWND
     property wRequestID : Win32cr::Foundation::WPARAM
@@ -2848,6 +2915,7 @@ module Win32cr::Devices::Tapi
   end
 
   @[Extern]
+  @[Packed]
   struct LINEREQMEDIACALLW
     property hWnd : Win32cr::Foundation::HWND
     property wRequestID : Win32cr::Foundation::WPARAM
@@ -2864,6 +2932,7 @@ module Win32cr::Devices::Tapi
   end
 
   @[Extern]
+  @[Packed]
   struct LINETERMCAPS
     property dwTermDev : UInt32
     property dwTermModes : UInt32
@@ -2873,6 +2942,7 @@ module Win32cr::Devices::Tapi
   end
 
   @[Extern]
+  @[Packed]
   struct LINETRANSLATECAPS
     property dwTotalSize : UInt32
     property dwNeededSize : UInt32
@@ -2890,6 +2960,7 @@ module Win32cr::Devices::Tapi
   end
 
   @[Extern]
+  @[Packed]
   struct LINETRANSLATEOUTPUT
     property dwTotalSize : UInt32
     property dwNeededSize : UInt32
@@ -2906,6 +2977,7 @@ module Win32cr::Devices::Tapi
   end
 
   @[Extern]
+  @[Packed]
   struct PHONEBUTTONINFO
     property dwTotalSize : UInt32
     property dwNeededSize : UInt32
@@ -2922,6 +2994,7 @@ module Win32cr::Devices::Tapi
   end
 
   @[Extern]
+  @[Packed]
   struct PHONECAPS
     property dwTotalSize : UInt32
     property dwNeededSize : UInt32
@@ -2974,6 +3047,7 @@ module Win32cr::Devices::Tapi
   end
 
   @[Extern]
+  @[Packed]
   struct PHONEEXTENSIONID
     property dwExtensionID0 : UInt32
     property dwExtensionID1 : UInt32
@@ -2984,6 +3058,7 @@ module Win32cr::Devices::Tapi
   end
 
   @[Extern]
+  @[Packed]
   struct PHONEINITIALIZEEXPARAMS
     property dwTotalSize : UInt32
     property dwNeededSize : UInt32
@@ -3006,6 +3081,7 @@ module Win32cr::Devices::Tapi
   end
 
   @[Extern]
+  @[Packed]
   struct PHONEMESSAGE
     property hDevice : UInt32
     property dwMessageID : UInt32
@@ -3018,6 +3094,7 @@ module Win32cr::Devices::Tapi
   end
 
   @[Extern]
+  @[Packed]
   struct PHONESTATUS
     property dwTotalSize : UInt32
     property dwNeededSize : UInt32
@@ -3050,6 +3127,7 @@ module Win32cr::Devices::Tapi
   end
 
   @[Extern]
+  @[Packed]
   struct VARSTRING
     property dwTotalSize : UInt32
     property dwNeededSize : UInt32
@@ -3225,6 +3303,7 @@ module Win32cr::Devices::Tapi
   end
 
   @[Extern]
+  @[Packed]
   struct RENDDATA
     property atyp : UInt16
     property ulPosition : UInt32
@@ -3236,6 +3315,7 @@ module Win32cr::Devices::Tapi
   end
 
   @[Extern]
+  @[Packed]
   struct DTR
     property wYear : UInt16
     property wMonth : UInt16

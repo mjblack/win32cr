@@ -4700,6 +4700,7 @@ module Win32cr::Media::Multimedia
 
 
   @[Extern]
+  @[Packed]
   struct ADPCMCOEFSET
     property iCoef1 : Int16
     property iCoef2 : Int16
@@ -4708,6 +4709,7 @@ module Win32cr::Media::Multimedia
   end
 
   @[Extern]
+  @[Packed]
   struct ADPCMWAVEFORMAT
     property wfx : Win32cr::Media::Audio::WAVEFORMATEX
     property wSamplesPerBlock : UInt16
@@ -4718,6 +4720,7 @@ module Win32cr::Media::Multimedia
   end
 
   @[Extern]
+  @[Packed]
   struct DRMWAVEFORMAT
     property wfx : Win32cr::Media::Audio::WAVEFORMATEX
     property wReserved : UInt16
@@ -4728,6 +4731,7 @@ module Win32cr::Media::Multimedia
   end
 
   @[Extern]
+  @[Packed]
   struct DVIADPCMWAVEFORMAT
     property wfx : Win32cr::Media::Audio::WAVEFORMATEX
     property wSamplesPerBlock : UInt16
@@ -4736,6 +4740,7 @@ module Win32cr::Media::Multimedia
   end
 
   @[Extern]
+  @[Packed]
   struct IMAADPCMWAVEFORMAT
     property wfx : Win32cr::Media::Audio::WAVEFORMATEX
     property wSamplesPerBlock : UInt16
@@ -4744,6 +4749,7 @@ module Win32cr::Media::Multimedia
   end
 
   @[Extern]
+  @[Packed]
   struct MEDIASPACEADPCMWAVEFORMAT
     property wfx : Win32cr::Media::Audio::WAVEFORMATEX
     property wRevision : UInt16
@@ -4752,6 +4758,7 @@ module Win32cr::Media::Multimedia
   end
 
   @[Extern]
+  @[Packed]
   struct SIERRAADPCMWAVEFORMAT
     property wfx : Win32cr::Media::Audio::WAVEFORMATEX
     property wRevision : UInt16
@@ -4760,6 +4767,7 @@ module Win32cr::Media::Multimedia
   end
 
   @[Extern]
+  @[Packed]
   struct G723_ADPCMWAVEFORMAT
     property wfx : Win32cr::Media::Audio::WAVEFORMATEX
     property cbExtraSize : UInt16
@@ -4797,6 +4805,7 @@ module Win32cr::Media::Multimedia
   end
 
   @[Extern]
+  @[Packed]
   struct SONARCWAVEFORMAT
     property wfx : Win32cr::Media::Audio::WAVEFORMATEX
     property wCompType : UInt16
@@ -4805,6 +4814,7 @@ module Win32cr::Media::Multimedia
   end
 
   @[Extern]
+  @[Packed]
   struct TRUESPEECHWAVEFORMAT
     property wfx : Win32cr::Media::Audio::WAVEFORMATEX
     property wRevision : UInt16
@@ -4843,6 +4853,7 @@ module Win32cr::Media::Multimedia
   end
 
   @[Extern]
+  @[Packed]
   struct DOLBYAC2WAVEFORMAT
     property wfx : Win32cr::Media::Audio::WAVEFORMATEX
     property nAuxBitsCode : UInt16
@@ -4851,6 +4862,7 @@ module Win32cr::Media::Multimedia
   end
 
   @[Extern]
+  @[Packed]
   struct GSM610WAVEFORMAT
     property wfx : Win32cr::Media::Audio::WAVEFORMATEX
     property wSamplesPerBlock : UInt16
@@ -4859,6 +4871,7 @@ module Win32cr::Media::Multimedia
   end
 
   @[Extern]
+  @[Packed]
   struct ADPCMEWAVEFORMAT
     property wfx : Win32cr::Media::Audio::WAVEFORMATEX
     property wSamplesPerBlock : UInt16
@@ -4867,6 +4880,7 @@ module Win32cr::Media::Multimedia
   end
 
   @[Extern]
+  @[Packed]
   struct CONTRESVQLPCWAVEFORMAT
     property wfx : Win32cr::Media::Audio::WAVEFORMATEX
     property wSamplesPerBlock : UInt16
@@ -4875,6 +4889,7 @@ module Win32cr::Media::Multimedia
   end
 
   @[Extern]
+  @[Packed]
   struct DIGIREALWAVEFORMAT
     property wfx : Win32cr::Media::Audio::WAVEFORMATEX
     property wSamplesPerBlock : UInt16
@@ -4883,6 +4898,7 @@ module Win32cr::Media::Multimedia
   end
 
   @[Extern]
+  @[Packed]
   struct DIGIADPCMWAVEFORMAT
     property wfx : Win32cr::Media::Audio::WAVEFORMATEX
     property wSamplesPerBlock : UInt16
@@ -4891,6 +4907,7 @@ module Win32cr::Media::Multimedia
   end
 
   @[Extern]
+  @[Packed]
   struct CONTRESCR10WAVEFORMAT
     property wfx : Win32cr::Media::Audio::WAVEFORMATEX
     property wSamplesPerBlock : UInt16
@@ -4899,6 +4916,7 @@ module Win32cr::Media::Multimedia
   end
 
   @[Extern]
+  @[Packed]
   struct NMS_VBXADPCMWAVEFORMAT
     property wfx : Win32cr::Media::Audio::WAVEFORMATEX
     property wSamplesPerBlock : UInt16
@@ -4907,6 +4925,7 @@ module Win32cr::Media::Multimedia
   end
 
   @[Extern]
+  @[Packed]
   struct G721_ADPCMWAVEFORMAT
     property wfx : Win32cr::Media::Audio::WAVEFORMATEX
     property nAuxBlockSize : UInt16
@@ -4915,6 +4934,7 @@ module Win32cr::Media::Multimedia
   end
 
   @[Extern]
+  @[Packed]
   struct MSAUDIO1WAVEFORMAT
     property wfx : Win32cr::Media::Audio::WAVEFORMATEX
     property wSamplesPerBlock : UInt16
@@ -4924,6 +4944,7 @@ module Win32cr::Media::Multimedia
   end
 
   @[Extern]
+  @[Packed]
   struct WMAUDIO2WAVEFORMAT
     property wfx : Win32cr::Media::Audio::WAVEFORMATEX
     property dwSamplesPerBlock : UInt32
@@ -4934,6 +4955,7 @@ module Win32cr::Media::Multimedia
   end
 
   @[Extern]
+  @[Packed]
   struct WMAUDIO3WAVEFORMAT
     property wfx : Win32cr::Media::Audio::WAVEFORMATEX
     property wValidBitsPerSample : UInt16
@@ -4947,6 +4969,7 @@ module Win32cr::Media::Multimedia
   end
 
   @[Extern]
+  @[Packed]
   struct CREATIVEADPCMWAVEFORMAT
     property wfx : Win32cr::Media::Audio::WAVEFORMATEX
     property wRevision : UInt16
@@ -4955,6 +4978,7 @@ module Win32cr::Media::Multimedia
   end
 
   @[Extern]
+  @[Packed]
   struct CREATIVEFASTSPEECH8WAVEFORMAT
     property wfx : Win32cr::Media::Audio::WAVEFORMATEX
     property wRevision : UInt16
@@ -4963,6 +4987,7 @@ module Win32cr::Media::Multimedia
   end
 
   @[Extern]
+  @[Packed]
   struct CREATIVEFASTSPEECH10WAVEFORMAT
     property wfx : Win32cr::Media::Audio::WAVEFORMATEX
     property wRevision : UInt16
@@ -4971,6 +4996,7 @@ module Win32cr::Media::Multimedia
   end
 
   @[Extern]
+  @[Packed]
   struct FMTOWNS_SND_WAVEFORMAT
     property wfx : Win32cr::Media::Audio::WAVEFORMATEX
     property wRevision : UInt16
@@ -5034,6 +5060,7 @@ module Win32cr::Media::Multimedia
   end
 
   @[Extern]
+  @[Packed]
   struct EXBMINFOHEADER
     property bmi : Win32cr::Graphics::Gdi::BITMAPINFOHEADER
     property biExtDataOffset : UInt32
@@ -5042,6 +5069,7 @@ module Win32cr::Media::Multimedia
   end
 
   @[Extern]
+  @[Packed]
   struct JPEGINFOHEADER
     property jpeg_size : UInt32
     property jpeg_process : UInt32
@@ -5054,6 +5082,7 @@ module Win32cr::Media::Multimedia
   end
 
   @[Extern]
+  @[Packed]
   struct MCI_GENERIC_PARMS
     property dwCallback : LibC::UIntPtrT
     def initialize(@dwCallback : LibC::UIntPtrT)
@@ -5061,6 +5090,7 @@ module Win32cr::Media::Multimedia
   end
 
   @[Extern]
+  @[Packed]
   struct MCI_OPEN_PARMSA
     property dwCallback : LibC::UIntPtrT
     property wDeviceID : UInt32
@@ -5072,6 +5102,7 @@ module Win32cr::Media::Multimedia
   end
 
   @[Extern]
+  @[Packed]
   struct MCI_OPEN_PARMSW
     property dwCallback : LibC::UIntPtrT
     property wDeviceID : UInt32
@@ -5083,6 +5114,7 @@ module Win32cr::Media::Multimedia
   end
 
   @[Extern]
+  @[Packed]
   struct MCI_PLAY_PARMS
     property dwCallback : LibC::UIntPtrT
     property dwFrom : UInt32
@@ -5092,6 +5124,7 @@ module Win32cr::Media::Multimedia
   end
 
   @[Extern]
+  @[Packed]
   struct MCI_SEEK_PARMS
     property dwCallback : LibC::UIntPtrT
     property dwTo : UInt32
@@ -5100,6 +5133,7 @@ module Win32cr::Media::Multimedia
   end
 
   @[Extern]
+  @[Packed]
   struct MCI_STATUS_PARMS
     property dwCallback : LibC::UIntPtrT
     property dwReturn : LibC::UIntPtrT
@@ -5110,6 +5144,7 @@ module Win32cr::Media::Multimedia
   end
 
   @[Extern]
+  @[Packed]
   struct MCI_INFO_PARMSA
     property dwCallback : LibC::UIntPtrT
     property lpstrReturn : Win32cr::Foundation::PSTR
@@ -5119,6 +5154,7 @@ module Win32cr::Media::Multimedia
   end
 
   @[Extern]
+  @[Packed]
   struct MCI_INFO_PARMSW
     property dwCallback : LibC::UIntPtrT
     property lpstrReturn : Win32cr::Foundation::PWSTR
@@ -5128,6 +5164,7 @@ module Win32cr::Media::Multimedia
   end
 
   @[Extern]
+  @[Packed]
   struct MCI_GETDEVCAPS_PARMS
     property dwCallback : LibC::UIntPtrT
     property dwReturn : UInt32
@@ -5137,6 +5174,7 @@ module Win32cr::Media::Multimedia
   end
 
   @[Extern]
+  @[Packed]
   struct MCI_SYSINFO_PARMSA
     property dwCallback : LibC::UIntPtrT
     property lpstrReturn : Win32cr::Foundation::PSTR
@@ -5148,6 +5186,7 @@ module Win32cr::Media::Multimedia
   end
 
   @[Extern]
+  @[Packed]
   struct MCI_SYSINFO_PARMSW
     property dwCallback : LibC::UIntPtrT
     property lpstrReturn : Win32cr::Foundation::PWSTR
@@ -5159,6 +5198,7 @@ module Win32cr::Media::Multimedia
   end
 
   @[Extern]
+  @[Packed]
   struct MCI_SET_PARMS
     property dwCallback : LibC::UIntPtrT
     property dwTimeFormat : UInt32
@@ -5168,6 +5208,7 @@ module Win32cr::Media::Multimedia
   end
 
   @[Extern]
+  @[Packed]
   struct MCI_BREAK_PARMS
     property dwCallback : LibC::UIntPtrT
     property nVirtKey : Int32
@@ -5177,6 +5218,7 @@ module Win32cr::Media::Multimedia
   end
 
   @[Extern]
+  @[Packed]
   struct MCI_SAVE_PARMSA
     property dwCallback : LibC::UIntPtrT
     property lpfilename : Win32cr::Foundation::PSTR
@@ -5185,6 +5227,7 @@ module Win32cr::Media::Multimedia
   end
 
   @[Extern]
+  @[Packed]
   struct MCI_SAVE_PARMSW
     property dwCallback : LibC::UIntPtrT
     property lpfilename : Win32cr::Foundation::PWSTR
@@ -5193,6 +5236,7 @@ module Win32cr::Media::Multimedia
   end
 
   @[Extern]
+  @[Packed]
   struct MCI_LOAD_PARMSA
     property dwCallback : LibC::UIntPtrT
     property lpfilename : Win32cr::Foundation::PSTR
@@ -5201,6 +5245,7 @@ module Win32cr::Media::Multimedia
   end
 
   @[Extern]
+  @[Packed]
   struct MCI_LOAD_PARMSW
     property dwCallback : LibC::UIntPtrT
     property lpfilename : Win32cr::Foundation::PWSTR
@@ -5209,6 +5254,7 @@ module Win32cr::Media::Multimedia
   end
 
   @[Extern]
+  @[Packed]
   struct MCI_RECORD_PARMS
     property dwCallback : LibC::UIntPtrT
     property dwFrom : UInt32
@@ -5218,6 +5264,7 @@ module Win32cr::Media::Multimedia
   end
 
   @[Extern]
+  @[Packed]
   struct MCI_VD_PLAY_PARMS
     property dwCallback : LibC::UIntPtrT
     property dwFrom : UInt32
@@ -5228,6 +5275,7 @@ module Win32cr::Media::Multimedia
   end
 
   @[Extern]
+  @[Packed]
   struct MCI_VD_STEP_PARMS
     property dwCallback : LibC::UIntPtrT
     property dwFrames : UInt32
@@ -5236,6 +5284,7 @@ module Win32cr::Media::Multimedia
   end
 
   @[Extern]
+  @[Packed]
   struct MCI_VD_ESCAPE_PARMSA
     property dwCallback : LibC::UIntPtrT
     property lpstrCommand : Win32cr::Foundation::PSTR
@@ -5244,6 +5293,7 @@ module Win32cr::Media::Multimedia
   end
 
   @[Extern]
+  @[Packed]
   struct MCI_VD_ESCAPE_PARMSW
     property dwCallback : LibC::UIntPtrT
     property lpstrCommand : Win32cr::Foundation::PWSTR
@@ -5252,6 +5302,7 @@ module Win32cr::Media::Multimedia
   end
 
   @[Extern]
+  @[Packed]
   struct MCI_WAVE_OPEN_PARMSA
     property dwCallback : LibC::UIntPtrT
     property wDeviceID : UInt32
@@ -5264,6 +5315,7 @@ module Win32cr::Media::Multimedia
   end
 
   @[Extern]
+  @[Packed]
   struct MCI_WAVE_OPEN_PARMSW
     property dwCallback : LibC::UIntPtrT
     property wDeviceID : UInt32
@@ -5276,6 +5328,7 @@ module Win32cr::Media::Multimedia
   end
 
   @[Extern]
+  @[Packed]
   struct MCI_WAVE_DELETE_PARMS
     property dwCallback : LibC::UIntPtrT
     property dwFrom : UInt32
@@ -5285,6 +5338,7 @@ module Win32cr::Media::Multimedia
   end
 
   @[Extern]
+  @[Packed]
   struct MCI_WAVE_SET_PARMS
     property dwCallback : LibC::UIntPtrT
     property dwTimeFormat : UInt32
@@ -5306,6 +5360,7 @@ module Win32cr::Media::Multimedia
   end
 
   @[Extern]
+  @[Packed]
   struct MCI_SEQ_SET_PARMS
     property dwCallback : LibC::UIntPtrT
     property dwTimeFormat : UInt32
@@ -5320,6 +5375,7 @@ module Win32cr::Media::Multimedia
   end
 
   @[Extern]
+  @[Packed]
   struct MCI_ANIM_OPEN_PARMSA
     property dwCallback : LibC::UIntPtrT
     property wDeviceID : UInt32
@@ -5333,6 +5389,7 @@ module Win32cr::Media::Multimedia
   end
 
   @[Extern]
+  @[Packed]
   struct MCI_ANIM_OPEN_PARMSW
     property dwCallback : LibC::UIntPtrT
     property wDeviceID : UInt32
@@ -5346,6 +5403,7 @@ module Win32cr::Media::Multimedia
   end
 
   @[Extern]
+  @[Packed]
   struct MCI_ANIM_PLAY_PARMS
     property dwCallback : LibC::UIntPtrT
     property dwFrom : UInt32
@@ -5356,6 +5414,7 @@ module Win32cr::Media::Multimedia
   end
 
   @[Extern]
+  @[Packed]
   struct MCI_ANIM_STEP_PARMS
     property dwCallback : LibC::UIntPtrT
     property dwFrames : UInt32
@@ -5364,6 +5423,7 @@ module Win32cr::Media::Multimedia
   end
 
   @[Extern]
+  @[Packed]
   struct MCI_ANIM_WINDOW_PARMSA
     property dwCallback : LibC::UIntPtrT
     property hWnd : Win32cr::Foundation::HWND
@@ -5374,6 +5434,7 @@ module Win32cr::Media::Multimedia
   end
 
   @[Extern]
+  @[Packed]
   struct MCI_ANIM_WINDOW_PARMSW
     property dwCallback : LibC::UIntPtrT
     property hWnd : Win32cr::Foundation::HWND
@@ -5384,6 +5445,7 @@ module Win32cr::Media::Multimedia
   end
 
   @[Extern]
+  @[Packed]
   struct MCI_ANIM_RECT_PARMS
     property dwCallback : LibC::UIntPtrT
     property rc : Win32cr::Foundation::RECT
@@ -5392,6 +5454,7 @@ module Win32cr::Media::Multimedia
   end
 
   @[Extern]
+  @[Packed]
   struct MCI_ANIM_UPDATE_PARMS
     property dwCallback : LibC::UIntPtrT
     property rc : Win32cr::Foundation::RECT
@@ -5401,6 +5464,7 @@ module Win32cr::Media::Multimedia
   end
 
   @[Extern]
+  @[Packed]
   struct MCI_OVLY_OPEN_PARMSA
     property dwCallback : LibC::UIntPtrT
     property wDeviceID : UInt32
@@ -5414,6 +5478,7 @@ module Win32cr::Media::Multimedia
   end
 
   @[Extern]
+  @[Packed]
   struct MCI_OVLY_OPEN_PARMSW
     property dwCallback : LibC::UIntPtrT
     property wDeviceID : UInt32
@@ -5427,6 +5492,7 @@ module Win32cr::Media::Multimedia
   end
 
   @[Extern]
+  @[Packed]
   struct MCI_OVLY_WINDOW_PARMSA
     property dwCallback : LibC::UIntPtrT
     property hWnd : Win32cr::Foundation::HWND
@@ -5437,6 +5503,7 @@ module Win32cr::Media::Multimedia
   end
 
   @[Extern]
+  @[Packed]
   struct MCI_OVLY_WINDOW_PARMSW
     property dwCallback : LibC::UIntPtrT
     property hWnd : Win32cr::Foundation::HWND
@@ -5447,6 +5514,7 @@ module Win32cr::Media::Multimedia
   end
 
   @[Extern]
+  @[Packed]
   struct MCI_OVLY_RECT_PARMS
     property dwCallback : LibC::UIntPtrT
     property rc : Win32cr::Foundation::RECT
@@ -5455,6 +5523,7 @@ module Win32cr::Media::Multimedia
   end
 
   @[Extern]
+  @[Packed]
   struct MCI_OVLY_SAVE_PARMSA
     property dwCallback : LibC::UIntPtrT
     property lpfilename : Win32cr::Foundation::PSTR
@@ -5464,6 +5533,7 @@ module Win32cr::Media::Multimedia
   end
 
   @[Extern]
+  @[Packed]
   struct MCI_OVLY_SAVE_PARMSW
     property dwCallback : LibC::UIntPtrT
     property lpfilename : Win32cr::Foundation::PWSTR
@@ -5473,6 +5543,7 @@ module Win32cr::Media::Multimedia
   end
 
   @[Extern]
+  @[Packed]
   struct MCI_OVLY_LOAD_PARMSA
     property dwCallback : LibC::UIntPtrT
     property lpfilename : Win32cr::Foundation::PSTR
@@ -5482,6 +5553,7 @@ module Win32cr::Media::Multimedia
   end
 
   @[Extern]
+  @[Packed]
   struct MCI_OVLY_LOAD_PARMSW
     property dwCallback : LibC::UIntPtrT
     property lpfilename : Win32cr::Foundation::PWSTR
@@ -5491,6 +5563,7 @@ module Win32cr::Media::Multimedia
   end
 
   @[Extern]
+  @[Packed]
   struct DRVCONFIGINFOEX
     property dwDCISize : UInt32
     property lpszDCISectionName : Win32cr::Foundation::PWSTR
@@ -5501,6 +5574,7 @@ module Win32cr::Media::Multimedia
   end
 
   @[Extern]
+  @[Packed]
   struct DRVCONFIGINFO
     property dwDCISize : UInt32
     property lpszDCISectionName : Win32cr::Foundation::PWSTR
@@ -5510,6 +5584,7 @@ module Win32cr::Media::Multimedia
   end
 
   @[Extern]
+  @[Packed]
   struct MMIOINFO
     property dwFlags : UInt32
     property fccIOProc : UInt32
@@ -5532,6 +5607,7 @@ module Win32cr::Media::Multimedia
   end
 
   @[Extern]
+  @[Packed]
   struct MMCKINFO
     property ckid : UInt32
     property cksize : UInt32
@@ -5543,6 +5619,7 @@ module Win32cr::Media::Multimedia
   end
 
   @[Extern]
+  @[Packed]
   struct JOYCAPSA
     property wMid : UInt16
     property wPid : UInt16
@@ -5573,6 +5650,7 @@ module Win32cr::Media::Multimedia
   end
 
   @[Extern]
+  @[Packed]
   struct JOYCAPSW
     property wMid : UInt16
     property wPid : UInt16
@@ -5603,6 +5681,7 @@ module Win32cr::Media::Multimedia
   end
 
   @[Extern]
+  @[Packed]
   struct JOYCAPS2A
     property wMid : UInt16
     property wPid : UInt16
@@ -5636,6 +5715,7 @@ module Win32cr::Media::Multimedia
   end
 
   @[Extern]
+  @[Packed]
   struct JOYCAPS2W
     property wMid : UInt16
     property wPid : UInt16
@@ -5669,6 +5749,7 @@ module Win32cr::Media::Multimedia
   end
 
   @[Extern]
+  @[Packed]
   struct JOYINFO
     property wXpos : UInt32
     property wYpos : UInt32
@@ -5679,6 +5760,7 @@ module Win32cr::Media::Multimedia
   end
 
   @[Extern]
+  @[Packed]
   struct JOYINFOEX
     property dwSize : UInt32
     property dwFlags : UInt32
@@ -5698,6 +5780,7 @@ module Win32cr::Media::Multimedia
   end
 
   @[Extern]
+  @[Packed]
   struct MCI_DGV_RECT_PARMS
     property dwCallback : LibC::UIntPtrT
     property rc : Win32cr::Foundation::RECT
@@ -5706,6 +5789,7 @@ module Win32cr::Media::Multimedia
   end
 
   @[Extern]
+  @[Packed]
   struct MCI_DGV_CAPTURE_PARMSA
     property dwCallback : LibC::UIntPtrT
     property lpstrFileName : Win32cr::Foundation::PSTR
@@ -5715,6 +5799,7 @@ module Win32cr::Media::Multimedia
   end
 
   @[Extern]
+  @[Packed]
   struct MCI_DGV_CAPTURE_PARMSW
     property dwCallback : LibC::UIntPtrT
     property lpstrFileName : Win32cr::Foundation::PWSTR
@@ -5724,6 +5809,7 @@ module Win32cr::Media::Multimedia
   end
 
   @[Extern]
+  @[Packed]
   struct MCI_DGV_COPY_PARMS
     property dwCallback : LibC::UIntPtrT
     property dwFrom : UInt32
@@ -5736,6 +5822,7 @@ module Win32cr::Media::Multimedia
   end
 
   @[Extern]
+  @[Packed]
   struct MCI_DGV_CUE_PARMS
     property dwCallback : LibC::UIntPtrT
     property dwTo : UInt32
@@ -5744,6 +5831,7 @@ module Win32cr::Media::Multimedia
   end
 
   @[Extern]
+  @[Packed]
   struct MCI_DGV_CUT_PARMS
     property dwCallback : LibC::UIntPtrT
     property dwFrom : UInt32
@@ -5756,6 +5844,7 @@ module Win32cr::Media::Multimedia
   end
 
   @[Extern]
+  @[Packed]
   struct MCI_DGV_DELETE_PARMS
     property dwCallback : LibC::UIntPtrT
     property dwFrom : UInt32
@@ -5768,6 +5857,7 @@ module Win32cr::Media::Multimedia
   end
 
   @[Extern]
+  @[Packed]
   struct MCI_DGV_INFO_PARMSA
     property dwCallback : LibC::UIntPtrT
     property lpstrReturn : Win32cr::Foundation::PSTR
@@ -5778,6 +5868,7 @@ module Win32cr::Media::Multimedia
   end
 
   @[Extern]
+  @[Packed]
   struct MCI_DGV_INFO_PARMSW
     property dwCallback : LibC::UIntPtrT
     property lpstrReturn : Win32cr::Foundation::PWSTR
@@ -5788,6 +5879,7 @@ module Win32cr::Media::Multimedia
   end
 
   @[Extern]
+  @[Packed]
   struct MCI_DGV_LIST_PARMSA
     property dwCallback : LibC::UIntPtrT
     property lpstrReturn : Win32cr::Foundation::PSTR
@@ -5800,6 +5892,7 @@ module Win32cr::Media::Multimedia
   end
 
   @[Extern]
+  @[Packed]
   struct MCI_DGV_LIST_PARMSW
     property dwCallback : LibC::UIntPtrT
     property lpstrReturn : Win32cr::Foundation::PWSTR
@@ -5812,6 +5905,7 @@ module Win32cr::Media::Multimedia
   end
 
   @[Extern]
+  @[Packed]
   struct MCI_DGV_MONITOR_PARMS
     property dwCallback : LibC::UIntPtrT
     property dwSource : UInt32
@@ -5821,6 +5915,7 @@ module Win32cr::Media::Multimedia
   end
 
   @[Extern]
+  @[Packed]
   struct MCI_DGV_OPEN_PARMSA
     property dwCallback : LibC::UIntPtrT
     property wDeviceID : UInt32
@@ -5834,6 +5929,7 @@ module Win32cr::Media::Multimedia
   end
 
   @[Extern]
+  @[Packed]
   struct MCI_DGV_OPEN_PARMSW
     property dwCallback : LibC::UIntPtrT
     property wDeviceID : UInt32
@@ -5847,6 +5943,7 @@ module Win32cr::Media::Multimedia
   end
 
   @[Extern]
+  @[Packed]
   struct MCI_DGV_PASTE_PARMS
     property dwCallback : LibC::UIntPtrT
     property dwTo : UInt32
@@ -5858,6 +5955,7 @@ module Win32cr::Media::Multimedia
   end
 
   @[Extern]
+  @[Packed]
   struct MCI_DGV_QUALITY_PARMSA
     property dwCallback : LibC::UIntPtrT
     property dwItem : UInt32
@@ -5869,6 +5967,7 @@ module Win32cr::Media::Multimedia
   end
 
   @[Extern]
+  @[Packed]
   struct MCI_DGV_QUALITY_PARMSW
     property dwCallback : LibC::UIntPtrT
     property dwItem : UInt32
@@ -5880,6 +5979,7 @@ module Win32cr::Media::Multimedia
   end
 
   @[Extern]
+  @[Packed]
   struct MCI_DGV_RECORD_PARMS
     property dwCallback : LibC::UIntPtrT
     property dwFrom : UInt32
@@ -5892,6 +5992,7 @@ module Win32cr::Media::Multimedia
   end
 
   @[Extern]
+  @[Packed]
   struct MCI_DGV_RESERVE_PARMSA
     property dwCallback : LibC::UIntPtrT
     property lpstrPath : Win32cr::Foundation::PSTR
@@ -5901,6 +6002,7 @@ module Win32cr::Media::Multimedia
   end
 
   @[Extern]
+  @[Packed]
   struct MCI_DGV_RESERVE_PARMSW
     property dwCallback : LibC::UIntPtrT
     property lpstrPath : Win32cr::Foundation::PWSTR
@@ -5910,6 +6012,7 @@ module Win32cr::Media::Multimedia
   end
 
   @[Extern]
+  @[Packed]
   struct MCI_DGV_RESTORE_PARMSA
     property dwCallback : LibC::UIntPtrT
     property lpstrFileName : Win32cr::Foundation::PSTR
@@ -5919,6 +6022,7 @@ module Win32cr::Media::Multimedia
   end
 
   @[Extern]
+  @[Packed]
   struct MCI_DGV_RESTORE_PARMSW
     property dwCallback : LibC::UIntPtrT
     property lpstrFileName : Win32cr::Foundation::PWSTR
@@ -5928,6 +6032,7 @@ module Win32cr::Media::Multimedia
   end
 
   @[Extern]
+  @[Packed]
   struct MCI_DGV_SAVE_PARMSA
     property dwCallback : LibC::UIntPtrT
     property lpstrFileName : Win32cr::Foundation::PSTR
@@ -5937,6 +6042,7 @@ module Win32cr::Media::Multimedia
   end
 
   @[Extern]
+  @[Packed]
   struct MCI_DGV_SAVE_PARMSW
     property dwCallback : LibC::UIntPtrT
     property lpstrFileName : Win32cr::Foundation::PWSTR
@@ -5946,6 +6052,7 @@ module Win32cr::Media::Multimedia
   end
 
   @[Extern]
+  @[Packed]
   struct MCI_DGV_SET_PARMS
     property dwCallback : LibC::UIntPtrT
     property dwTimeFormat : UInt32
@@ -5957,6 +6064,7 @@ module Win32cr::Media::Multimedia
   end
 
   @[Extern]
+  @[Packed]
   struct MCI_DGV_SETAUDIO_PARMSA
     property dwCallback : LibC::UIntPtrT
     property dwItem : UInt32
@@ -5969,6 +6077,7 @@ module Win32cr::Media::Multimedia
   end
 
   @[Extern]
+  @[Packed]
   struct MCI_DGV_SETAUDIO_PARMSW
     property dwCallback : LibC::UIntPtrT
     property dwItem : UInt32
@@ -5981,6 +6090,7 @@ module Win32cr::Media::Multimedia
   end
 
   @[Extern]
+  @[Packed]
   struct MCI_DGV_SIGNAL_PARMS
     property dwCallback : LibC::UIntPtrT
     property dwPosition : UInt32
@@ -5991,6 +6101,7 @@ module Win32cr::Media::Multimedia
   end
 
   @[Extern]
+  @[Packed]
   struct MCI_DGV_SETVIDEO_PARMSA
     property dwCallback : LibC::UIntPtrT
     property dwItem : UInt32
@@ -6004,6 +6115,7 @@ module Win32cr::Media::Multimedia
   end
 
   @[Extern]
+  @[Packed]
   struct MCI_DGV_SETVIDEO_PARMSW
     property dwCallback : LibC::UIntPtrT
     property dwItem : UInt32
@@ -6017,6 +6129,7 @@ module Win32cr::Media::Multimedia
   end
 
   @[Extern]
+  @[Packed]
   struct MCI_DGV_STATUS_PARMSA
     property dwCallback : LibC::UIntPtrT
     property dwReturn : LibC::UIntPtrT
@@ -6029,6 +6142,7 @@ module Win32cr::Media::Multimedia
   end
 
   @[Extern]
+  @[Packed]
   struct MCI_DGV_STATUS_PARMSW
     property dwCallback : LibC::UIntPtrT
     property dwReturn : LibC::UIntPtrT
@@ -6041,6 +6155,7 @@ module Win32cr::Media::Multimedia
   end
 
   @[Extern]
+  @[Packed]
   struct MCI_DGV_STEP_PARMS
     property dwCallback : LibC::UIntPtrT
     property dwFrames : UInt32
@@ -6049,6 +6164,7 @@ module Win32cr::Media::Multimedia
   end
 
   @[Extern]
+  @[Packed]
   struct MCI_DGV_UPDATE_PARMS
     property dwCallback : LibC::UIntPtrT
     property rc : Win32cr::Foundation::RECT
@@ -6058,6 +6174,7 @@ module Win32cr::Media::Multimedia
   end
 
   @[Extern]
+  @[Packed]
   struct MCI_DGV_WINDOW_PARMSA
     property dwCallback : LibC::UIntPtrT
     property hWnd : Win32cr::Foundation::HWND
@@ -6068,6 +6185,7 @@ module Win32cr::Media::Multimedia
   end
 
   @[Extern]
+  @[Packed]
   struct MCI_DGV_WINDOW_PARMSW
     property dwCallback : LibC::UIntPtrT
     property hWnd : Win32cr::Foundation::HWND
@@ -6487,6 +6605,7 @@ module Win32cr::Media::Multimedia
   end
 
   @[Extern]
+  @[Packed]
   struct DRVM_IOCTL_DATA
     property dwSize : UInt32
     property dwCmd : UInt32
@@ -6495,6 +6614,7 @@ module Win32cr::Media::Multimedia
   end
 
   @[Extern]
+  @[Packed]
   struct WAVEOPENDESC
     property hWave : Win32cr::Media::Audio::HWAVE
     property lpFormat : Win32cr::Media::Audio::WAVEFORMAT*
@@ -6507,6 +6627,7 @@ module Win32cr::Media::Multimedia
   end
 
   @[Extern]
+  @[Packed]
   struct MIDIOPENSTRMID
     property dwStreamID : UInt32
     property uDeviceID : UInt32
@@ -6515,6 +6636,7 @@ module Win32cr::Media::Multimedia
   end
 
   @[Extern]
+  @[Packed]
   struct MIXEROPENDESC
     property hmx : Win32cr::Media::Audio::HMIXER
     property pReserved0 : Void*
@@ -6526,6 +6648,7 @@ module Win32cr::Media::Multimedia
   end
 
   @[Extern]
+  @[Packed]
   struct TIMEREVENT
     property wDelay : UInt16
     property wResolution : UInt16
@@ -6538,6 +6661,7 @@ module Win32cr::Media::Multimedia
   end
 
   @[Extern]
+  @[Packed]
   struct MCI_OPEN_DRIVER_PARMS
     property wDeviceID : UInt32
     property lpstrParams : Win32cr::Foundation::PWSTR

@@ -580,6 +580,7 @@ module Win32cr::Media::Audio::DirectMusic
   end
 
   @[Extern]
+  @[Packed]
   struct DMUS_EVENTHEADER
     property cbEvent : UInt32
     property dwChannelGroup : UInt32
@@ -810,6 +811,7 @@ module Win32cr::Media::Audio::DirectMusic
   end
 
   @[Extern]
+  @[Packed]
   struct MDEVICECAPSEX
     property cbSize : UInt32
     property pCaps : Void*
@@ -818,6 +820,7 @@ module Win32cr::Media::Audio::DirectMusic
   end
 
   @[Extern]
+  @[Packed]
   struct MIDIOPENDESC
     property hMidi : Win32cr::Media::Audio::HMIDI
     property dwCallback : LibC::UIntPtrT

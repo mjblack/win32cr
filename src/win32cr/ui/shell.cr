@@ -5240,6 +5240,7 @@ module Win32cr::UI::Shell
   end
 
   @[Extern]
+  @[Packed]
   struct DELEGATEITEMID
     property cbSize : UInt16
     property wOuter : UInt16
@@ -5337,6 +5338,7 @@ module Win32cr::UI::Shell
   end
 
   @[Extern]
+  @[Packed]
   struct DATABLOCK_HEADER
     property cbSize : UInt32
     property dwSignature : UInt32
@@ -5345,6 +5347,7 @@ module Win32cr::UI::Shell
   end
 
   @[Extern]
+  @[Packed]
   struct NT_CONSOLE_PROPS
     property dbh : Win32cr::UI::Shell::DATABLOCK_HEADER
     property wFillAttribute : UInt16
@@ -5372,6 +5375,7 @@ module Win32cr::UI::Shell
   end
 
   @[Extern]
+  @[Packed]
   struct NT_FE_CONSOLE_PROPS
     property dbh : Win32cr::UI::Shell::DATABLOCK_HEADER
     property uCodePage : UInt32
@@ -5380,6 +5384,7 @@ module Win32cr::UI::Shell
   end
 
   @[Extern]
+  @[Packed]
   struct EXP_DARWIN_LINK
     property dbh : Win32cr::UI::Shell::DATABLOCK_HEADER
     property szDarwinID : Win32cr::Foundation::CHAR[260]
@@ -5389,6 +5394,7 @@ module Win32cr::UI::Shell
   end
 
   @[Extern]
+  @[Packed]
   struct EXP_SPECIAL_FOLDER
     property cbSize : UInt32
     property dwSignature : UInt32
@@ -5399,6 +5405,7 @@ module Win32cr::UI::Shell
   end
 
   @[Extern]
+  @[Packed]
   struct EXP_SZ_LINK
     property cbSize : UInt32
     property dwSignature : UInt32
@@ -5409,6 +5416,7 @@ module Win32cr::UI::Shell
   end
 
   @[Extern]
+  @[Packed]
   struct EXP_PROPERTYSTORAGE
     property cbSize : UInt32
     property dwSignature : UInt32
@@ -5475,6 +5483,7 @@ module Win32cr::UI::Shell
   end
 
   @[Extern]
+  @[Packed]
   struct CIDA
     property cidl : UInt32
     property aoffset : UInt32[1]
@@ -5483,6 +5492,7 @@ module Win32cr::UI::Shell
   end
 
   @[Extern]
+  @[Packed]
   struct FILEDESCRIPTORA
     property dwFlags : UInt32
     property clsid : LibC::GUID
@@ -5500,6 +5510,7 @@ module Win32cr::UI::Shell
   end
 
   @[Extern]
+  @[Packed]
   struct FILEDESCRIPTORW
     property dwFlags : UInt32
     property clsid : LibC::GUID
@@ -5517,6 +5528,7 @@ module Win32cr::UI::Shell
   end
 
   @[Extern]
+  @[Packed]
   struct FILEGROUPDESCRIPTORA
     property cItems : UInt32
     property fgd : Win32cr::UI::Shell::FILEDESCRIPTORA[1]
@@ -5525,6 +5537,7 @@ module Win32cr::UI::Shell
   end
 
   @[Extern]
+  @[Packed]
   struct FILEGROUPDESCRIPTORW
     property cItems : UInt32
     property fgd : Win32cr::UI::Shell::FILEDESCRIPTORW[1]
@@ -5533,6 +5546,7 @@ module Win32cr::UI::Shell
   end
 
   @[Extern]
+  @[Packed]
   struct DROPFILES
     property pFiles : UInt32
     property pt : Win32cr::Foundation::POINT
@@ -5543,6 +5557,7 @@ module Win32cr::UI::Shell
   end
 
   @[Extern]
+  @[Packed]
   struct FILE_ATTRIBUTES_ARRAY
     property cItems : UInt32
     property dwSumFileAttributes : UInt32
@@ -5553,6 +5568,7 @@ module Win32cr::UI::Shell
   end
 
   @[Extern]
+  @[Packed]
   struct DROPDESCRIPTION
     property type__ : Win32cr::UI::Shell::DROPIMAGETYPE
     property szMessage : UInt16[260]
@@ -5562,6 +5578,7 @@ module Win32cr::UI::Shell
   end
 
   @[Extern]
+  @[Packed]
   struct SHChangeNotifyEntry
     property pidl : Win32cr::UI::Shell::Common::ITEMIDLIST*
     property fRecursive : Win32cr::Foundation::BOOL
@@ -5570,6 +5587,7 @@ module Win32cr::UI::Shell
   end
 
   @[Extern]
+  @[Packed]
   struct SHARDAPPIDINFO
     property psi : Void*
     property pszAppID : Win32cr::Foundation::PWSTR
@@ -5578,6 +5596,7 @@ module Win32cr::UI::Shell
   end
 
   @[Extern]
+  @[Packed]
   struct SHARDAPPIDINFOIDLIST
     property pidl : Win32cr::UI::Shell::Common::ITEMIDLIST*
     property pszAppID : Win32cr::Foundation::PWSTR
@@ -5586,6 +5605,7 @@ module Win32cr::UI::Shell
   end
 
   @[Extern]
+  @[Packed]
   struct SHARDAPPIDINFOLINK
     property psl : Void*
     property pszAppID : Win32cr::Foundation::PWSTR
@@ -5594,6 +5614,7 @@ module Win32cr::UI::Shell
   end
 
   @[Extern]
+  @[Packed]
   struct SHChangeDWORDAsIDList
     property cb : UInt16
     property dwItem1 : UInt32
@@ -5604,6 +5625,7 @@ module Win32cr::UI::Shell
   end
 
   @[Extern]
+  @[Packed]
   struct SHChangeUpdateImageIDList
     property cb : UInt16
     property iIconIndex : Int32
@@ -5625,6 +5647,7 @@ module Win32cr::UI::Shell
   end
 
   @[Extern]
+  @[Packed]
   struct AUTO_SCROLL_DATA
     property iNextSample : Int32
     property dwLastScroll : UInt32
@@ -5636,6 +5659,7 @@ module Win32cr::UI::Shell
   end
 
   @[Extern]
+  @[Packed]
   struct CABINETSTATE
     property cLength : UInt16
     property nVersion : UInt16
@@ -5771,6 +5795,7 @@ module Win32cr::UI::Shell
   end
 
   @[Extern]
+  @[Packed]
   struct SHELLSTATEA
     property _bitfield1 : Int32
     property dwWin95Unused : UInt32
@@ -5785,6 +5810,7 @@ module Win32cr::UI::Shell
   end
 
   @[Extern]
+  @[Packed]
   struct SHELLSTATEW
     property _bitfield1 : Int32
     property dwWin95Unused : UInt32
@@ -5799,6 +5825,7 @@ module Win32cr::UI::Shell
   end
 
   @[Extern]
+  @[Packed]
   struct SHELLFLAGSTATE
     property _bitfield : Int32
     def initialize(@_bitfield : Int32)
@@ -5822,6 +5849,7 @@ module Win32cr::UI::Shell
   end
 
   @[Extern]
+  @[Packed]
   struct SHCOLUMNINFO
     property scid : Win32cr::Foundation::PROPERTYKEY
     property vt : Win32cr::System::Variant::VARENUM
@@ -5855,6 +5883,7 @@ module Win32cr::UI::Shell
   end
 
   @[Extern]
+  @[Packed]
   struct SHChangeProductKeyAsIDList
     property cb : UInt16
     property wszProductKey : UInt16[39]
@@ -6583,6 +6612,7 @@ module Win32cr::UI::Shell
   end
 
   @[Extern]
+  @[Packed]
   struct CPLINFO
     property idIcon : Int32
     property idName : Int32
@@ -6593,6 +6623,7 @@ module Win32cr::UI::Shell
   end
 
   @[Extern]
+  @[Packed]
   struct NEWCPLINFOA
     property dwSize : UInt32
     property dwFlags : UInt32
@@ -6607,6 +6638,7 @@ module Win32cr::UI::Shell
   end
 
   @[Extern]
+  @[Packed]
   struct NEWCPLINFOW
     property dwSize : UInt32
     property dwFlags : UInt32

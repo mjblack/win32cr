@@ -5951,6 +5951,7 @@ module Win32cr::Devices::HumanInterfaceDevice
   end
 
   @[Extern]
+  @[Packed]
   struct HIDP_LINK_COLLECTION_NODE
     property link_usage : UInt16
     property link_usage_page : UInt16
@@ -6015,6 +6016,7 @@ module Win32cr::Devices::HumanInterfaceDevice
   end
 
   @[Extern]
+  @[Packed]
   struct HIDP_EXTENDED_ATTRIBUTES
     property num_global_unknowns : UInt8
     property reserved : UInt8[3]
@@ -6059,6 +6061,7 @@ module Win32cr::Devices::HumanInterfaceDevice
   end
 
   @[Extern]
+  @[Packed]
   struct HIDD_CONFIGURATION
     property cookie : Void*
     property size : UInt32

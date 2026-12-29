@@ -1098,6 +1098,7 @@ module Win32cr::NetworkManagement::QoS
   end
 
   @[Extern]
+  @[Packed]
   struct WBCL_Iterator
     property firstElementPtr : Void*
     property logSize : UInt32
@@ -1114,6 +1115,7 @@ module Win32cr::NetworkManagement::QoS
   end
 
   @[Extern]
+  @[Packed]
   struct PLUTON_UPGRADE_IMAGEDATA
     property hashAlgID : UInt16
     property digestSize : UInt16
@@ -1124,6 +1126,7 @@ module Win32cr::NetworkManagement::QoS
   end
 
   @[Extern]
+  @[Packed]
   struct TCG_PCClientPCREventStruct
     property pcrIndex : UInt32
     property eventType : UInt32
@@ -1135,6 +1138,7 @@ module Win32cr::NetworkManagement::QoS
   end
 
   @[Extern]
+  @[Packed]
   struct TCG_PCClientTaggedEventStruct
     property event_id : UInt32
     property event_data_size : UInt32
@@ -1144,6 +1148,7 @@ module Win32cr::NetworkManagement::QoS
   end
 
   @[Extern]
+  @[Packed]
   struct WBCL_LogHdr
     property signature : UInt32
     property version : UInt32
@@ -1154,6 +1159,7 @@ module Win32cr::NetworkManagement::QoS
   end
 
   @[Extern]
+  @[Packed]
   struct SIPAEVENT_VSM_IDK_RSA_INFO
     property key_bit_length : UInt32
     property public_exp_length_bytes : UInt32
@@ -1164,6 +1170,7 @@ module Win32cr::NetworkManagement::QoS
   end
 
   @[Extern]
+  @[Packed]
   struct SIPAEVENT_VSM_IDK_INFO_PAYLOAD
     property key_alg_id : UInt32
     property anonymous : Anonymous_e__Union_
@@ -1181,6 +1188,7 @@ module Win32cr::NetworkManagement::QoS
   end
 
   @[Extern]
+  @[Packed]
   struct SIPAEVENT_SI_POLICY_PAYLOAD
     property policy_version : UInt64
     property policy_name_length : UInt16
@@ -1192,6 +1200,7 @@ module Win32cr::NetworkManagement::QoS
   end
 
   @[Extern]
+  @[Packed]
   struct SIPAEVENT_SI_POLICY_CERTIFICATE_PAYLOAD
     property publisher_common_name_length : UInt16
     property issuer_common_name_length : UInt16
@@ -1203,6 +1212,7 @@ module Win32cr::NetworkManagement::QoS
   end
 
   @[Extern]
+  @[Packed]
   struct SIPAEVENT_SI_POLICY_SIGNER_PAYLOAD
     property root_id : UInt32
     property certificates_length : UInt32
@@ -1216,6 +1226,7 @@ module Win32cr::NetworkManagement::QoS
   end
 
   @[Extern]
+  @[Packed]
   struct SIPAEVENT_SI_POLICY_SUPPLEMENTAL_POLICY_INFO_V1
     property payload_version : UInt32
     property var_data_offset : UInt32
@@ -1226,6 +1237,7 @@ module Win32cr::NetworkManagement::QoS
   end
 
   @[Extern]
+  @[Packed]
   struct SIPAEVENT_REVOCATION_LIST_PAYLOAD
     property creation_time : Int64
     property digest_length : UInt32
@@ -1236,6 +1248,7 @@ module Win32cr::NetworkManagement::QoS
   end
 
   @[Extern]
+  @[Packed]
   struct SIPAEVENT_KSR_SIGNATURE_PAYLOAD
     property sign_alg_id : UInt32
     property signature_length : UInt32
@@ -1245,6 +1258,7 @@ module Win32cr::NetworkManagement::QoS
   end
 
   @[Extern]
+  @[Packed]
   struct SIPAEVENT_SBCP_INFO_PAYLOAD_V1
     property payload_version : UInt32
     property var_data_offset : UInt32

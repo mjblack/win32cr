@@ -764,6 +764,7 @@ module Win32cr::NetworkManagement::IpHelper
   end
 
   @[Extern]
+  @[Packed]
   struct IPV6_ADDRESS_EX
     property sin6_port : UInt16
     property sin6_flowinfo : UInt32

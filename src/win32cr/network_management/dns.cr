@@ -1322,6 +1322,7 @@ module Win32cr::NetworkManagement::Dns
   end
 
   @[Extern]
+  @[Packed]
   struct DNS_ADDR
     property max_sa : Win32cr::Foundation::CHAR[32]
     property data : Data_e__Union_
@@ -1339,6 +1340,7 @@ module Win32cr::NetworkManagement::Dns
   end
 
   @[Extern]
+  @[Packed]
   struct DNS_ADDR_ARRAY
     property max_count : UInt32
     property addr_count : UInt32
@@ -1355,6 +1357,7 @@ module Win32cr::NetworkManagement::Dns
   end
 
   @[Extern]
+  @[Packed]
   struct DNS_HEADER
     property xid : UInt16
     property _bitfield1 : UInt8
@@ -1413,6 +1416,7 @@ module Win32cr::NetworkManagement::Dns
   end
 
   @[Extern]
+  @[Packed]
   struct DNS_WIRE_QUESTION
     property question_type : UInt16
     property question_class : UInt16
@@ -1421,6 +1425,7 @@ module Win32cr::NetworkManagement::Dns
   end
 
   @[Extern]
+  @[Packed]
   struct DNS_WIRE_RECORD
     property record_type : UInt16
     property record_class : UInt16

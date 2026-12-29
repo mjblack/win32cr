@@ -1460,6 +1460,7 @@ module Win32cr::Devices::Bluetooth
   end
 
   @[Extern]
+  @[Packed]
   struct SOCKADDR_BTH
     property addressFamily : UInt16
     property btAddr : UInt64
@@ -1470,6 +1471,7 @@ module Win32cr::Devices::Bluetooth
   end
 
   @[Extern]
+  @[Packed]
   struct BTH_SET_SERVICE
     property pSdpVersion : UInt32*
     property pRecordHandle : Win32cr::Foundation::HANDLE*
@@ -1482,6 +1484,7 @@ module Win32cr::Devices::Bluetooth
   end
 
   @[Extern]
+  @[Packed]
   struct BTH_QUERY_DEVICE
     property lap : UInt32
     property length : UInt8
@@ -1490,6 +1493,7 @@ module Win32cr::Devices::Bluetooth
   end
 
   @[Extern]
+  @[Packed]
   struct BTH_QUERY_SERVICE
     property type__ : UInt32
     property serviceHandle : UInt32
@@ -1529,6 +1533,7 @@ module Win32cr::Devices::Bluetooth
   end
 
   @[Extern]
+  @[Packed]
   struct RFCOMM_COMMAND
     property cmd_type : UInt32
     property data : Data_e__Union_
@@ -1548,6 +1553,7 @@ module Win32cr::Devices::Bluetooth
   end
 
   @[Extern]
+  @[Packed]
   struct BTH_PING_REQ
     property btAddr : UInt64
     property dataLen : UInt8
@@ -1565,6 +1571,7 @@ module Win32cr::Devices::Bluetooth
   end
 
   @[Extern]
+  @[Packed]
   struct BTH_INFO_REQ
     property btAddr : UInt64
     property infoType : UInt16
@@ -1573,6 +1580,7 @@ module Win32cr::Devices::Bluetooth
   end
 
   @[Extern]
+  @[Packed]
   struct BTH_INFO_RSP
     property result : UInt16
     property dataLen : UInt8

@@ -2089,6 +2089,7 @@ module Win32cr::Storage::Nvme
   end
 
   @[Extern]
+  @[Packed]
   struct NVME_WCS_DEVICE_SMART_ATTRIBUTES_LOG
     property version_specific_data : UInt8[494]
     property log_page_version_number : UInt16
@@ -2098,6 +2099,7 @@ module Win32cr::Storage::Nvme
   end
 
   @[Extern]
+  @[Packed]
   struct NVME_WCS_DEVICE_SMART_ATTRIBUTES_LOG_V2
     property media_units_written : UInt8[16]
     property media_units_read : UInt8[16]
@@ -2150,6 +2152,7 @@ module Win32cr::Storage::Nvme
 
     # Nested Type EndToEndCorrectionCounts_e__Struct_
     @[Extern]
+    @[Packed]
     struct EndToEndCorrectionCounts_e__Struct_
     property detected_counts : UInt32
     property corrected_counts : UInt32
@@ -2160,6 +2163,7 @@ module Win32cr::Storage::Nvme
 
     # Nested Type UserDataEraseCounts_e__Struct_
     @[Extern]
+    @[Packed]
     struct UserDataEraseCounts_e__Struct_
     property maximum_count : UInt32
     property minimum_count : UInt32
@@ -2182,6 +2186,7 @@ module Win32cr::Storage::Nvme
   end
 
   @[Extern]
+  @[Packed]
   struct NVME_OCP_DEVICE_SMART_INFORMATION_LOG_V3
     property media_units_written : UInt8[16]
     property media_units_read : UInt8[16]
@@ -2237,6 +2242,7 @@ module Win32cr::Storage::Nvme
 
     # Nested Type EndToEndCorrectionCounts_e__Struct_
     @[Extern]
+    @[Packed]
     struct EndToEndCorrectionCounts_e__Struct_
     property detected_counts : UInt32
     property corrected_counts : UInt32
@@ -2247,6 +2253,7 @@ module Win32cr::Storage::Nvme
 
     # Nested Type UserDataEraseCounts_e__Struct_
     @[Extern]
+    @[Packed]
     struct UserDataEraseCounts_e__Struct_
     property maximum_count : UInt32
     property minimum_count : UInt32
@@ -2267,6 +2274,7 @@ module Win32cr::Storage::Nvme
 
     # Nested Type DSSDSpecVersion_e__Struct_
     @[Extern]
+    @[Packed]
     struct DSSDSpecVersion_e__Struct_
     property errata : UInt8
     property point_version : UInt16
@@ -2281,6 +2289,7 @@ module Win32cr::Storage::Nvme
   end
 
   @[Extern]
+  @[Packed]
   struct NVME_WCS_DEVICE_ERROR_RECOVERY_LOG
     property panic_reset_wait_time : UInt16
     property panic_reset_action : Win32cr::Storage::Nvme::NVME_WCS_DEVICE_RESET_ACTION
@@ -2299,6 +2308,7 @@ module Win32cr::Storage::Nvme
   end
 
   @[Extern]
+  @[Packed]
   struct NVME_OCP_DEVICE_ERROR_RECOVERY_LOG_V2
     property panic_reset_wait_time : UInt16
     property panic_reset_action : Win32cr::Storage::Nvme::NVME_WCS_DEVICE_RESET_ACTION
@@ -2320,6 +2330,7 @@ module Win32cr::Storage::Nvme
   end
 
   @[Extern]
+  @[Packed]
   struct FIRMWARE_ACTIVATION_HISTORY_ENTRY
     property version_number : UInt8
     property length : UInt8
@@ -2339,6 +2350,7 @@ module Win32cr::Storage::Nvme
   end
 
   @[Extern]
+  @[Packed]
   struct NVME_OCP_DEVICE_FIRMWARE_ACTIVATION_HISTORY_LOG
     property lid : UInt8
     property reserved0 : UInt8[3]
@@ -2378,6 +2390,7 @@ module Win32cr::Storage::Nvme
   end
 
   @[Extern]
+  @[Packed]
   struct ACTIVE_LATENCY_CONFIGURATION
     property anonymous : Anonymous_e__Union_
 
@@ -2389,6 +2402,7 @@ module Win32cr::Storage::Nvme
 
       # Nested Type Anonymous_e__Struct_
       @[Extern]
+      @[Packed]
       struct Anonymous_e__Struct_
     property _bitfield : UInt16
     def initialize(@_bitfield : UInt16)
@@ -2404,6 +2418,7 @@ module Win32cr::Storage::Nvme
   end
 
   @[Extern]
+  @[Packed]
   struct BUCKET_COUNTER
     property reserved : UInt32
     property trim : UInt32
@@ -2414,6 +2429,7 @@ module Win32cr::Storage::Nvme
   end
 
   @[Extern]
+  @[Packed]
   struct LATENCY_STAMP
     property trim3 : UInt64
     property write3 : UInt64
@@ -2432,6 +2448,7 @@ module Win32cr::Storage::Nvme
   end
 
   @[Extern]
+  @[Packed]
   struct MEASURED_LATENCY
     property trim3 : UInt16
     property write3 : UInt16
@@ -2450,6 +2467,7 @@ module Win32cr::Storage::Nvme
   end
 
   @[Extern]
+  @[Packed]
   struct LATENCY_STAMP_UNITS
     property _bitfield : UInt16
     def initialize(@_bitfield : UInt16)
@@ -2457,6 +2475,7 @@ module Win32cr::Storage::Nvme
   end
 
   @[Extern]
+  @[Packed]
   struct DEBUG_BIT_FIELD
     property _bitfield : UInt16
     def initialize(@_bitfield : UInt16)
@@ -2464,6 +2483,7 @@ module Win32cr::Storage::Nvme
   end
 
   @[Extern]
+  @[Packed]
   struct NVME_OCP_DEVICE_LATENCY_MONITOR_LOG
     property feature_status : Win32cr::Storage::Nvme::LATENCY_MONITOR_FEATURE_STATUS
     property reserved0 : UInt8
@@ -2532,6 +2552,7 @@ module Win32cr::Storage::Nvme
   end
 
   @[Extern]
+  @[Packed]
   struct NVME_OCP_DEVICE_CAPABILITIES_LOG
     property pcie_ports : UInt16
     property oob_mgmt_support : OobMgmtSupport_e__Union_
@@ -2555,6 +2576,7 @@ module Win32cr::Storage::Nvme
 
       # Nested Type Anonymous_e__Struct_
       @[Extern]
+      @[Packed]
       struct Anonymous_e__Struct_
     property _bitfield : UInt16
     def initialize(@_bitfield : UInt16)
@@ -2574,6 +2596,7 @@ module Win32cr::Storage::Nvme
 
       # Nested Type Anonymous_e__Struct_
       @[Extern]
+      @[Packed]
       struct Anonymous_e__Struct_
     property _bitfield : UInt16
     def initialize(@_bitfield : UInt16)
@@ -2593,6 +2616,7 @@ module Win32cr::Storage::Nvme
 
       # Nested Type Anonymous_e__Struct_
       @[Extern]
+      @[Packed]
       struct Anonymous_e__Struct_
     property _bitfield : UInt16
     def initialize(@_bitfield : UInt16)
@@ -2612,6 +2636,7 @@ module Win32cr::Storage::Nvme
 
       # Nested Type Anonymous_e__Struct_
       @[Extern]
+      @[Packed]
       struct Anonymous_e__Struct_
     property _bitfield : UInt16
     def initialize(@_bitfield : UInt16)
@@ -2631,6 +2656,7 @@ module Win32cr::Storage::Nvme
 
       # Nested Type Anonymous_e__Struct_
       @[Extern]
+      @[Packed]
       struct Anonymous_e__Struct_
     property _bitfield : UInt16
     def initialize(@_bitfield : UInt16)
@@ -2650,6 +2676,7 @@ module Win32cr::Storage::Nvme
 
       # Nested Type Anonymous_e__Struct_
       @[Extern]
+      @[Packed]
       struct Anonymous_e__Struct_
     property _bitfield : UInt16
     def initialize(@_bitfield : UInt16)
@@ -2672,6 +2699,7 @@ module Win32cr::Storage::Nvme
   end
 
   @[Extern]
+  @[Packed]
   struct NVME_OCP_DEVICE_UNSUPPORTED_REQUIREMENTS_LOG
     property unsupported_count : UInt16
     property reserved0 : UInt8[14]
@@ -2684,6 +2712,7 @@ module Win32cr::Storage::Nvme
   end
 
   @[Extern]
+  @[Packed]
   struct NVME_OCP_DEVICE_TCG_CONFIGURATION_LOG
     property state : State_e__Union_
     property reserved0 : UInt8[3]
@@ -2730,6 +2759,7 @@ module Win32cr::Storage::Nvme
   end
 
   @[Extern]
+  @[Packed]
   struct TCG_HISTORY_ENTRY
     property version_number : UInt8
     property entry_length : UInt8
@@ -2748,6 +2778,7 @@ module Win32cr::Storage::Nvme
   end
 
   @[Extern]
+  @[Packed]
   struct TCG_AUTH_METHOD_SPECIFIC
     property authority_id : UInt64
     property tries_count : UInt8
@@ -2770,6 +2801,7 @@ module Win32cr::Storage::Nvme
   end
 
   @[Extern]
+  @[Packed]
   struct TCG_ASSIGN_METHOD_SPECIFIC
     property namespace_id : UInt32
     def initialize(@namespace_id : UInt32)
@@ -2784,6 +2816,7 @@ module Win32cr::Storage::Nvme
   end
 
   @[Extern]
+  @[Packed]
   struct NVME_OCP_DEVICE_TCG_HISTORY_LOG
     property lid : UInt8
     property reserved0 : UInt8[3]
@@ -3482,6 +3515,7 @@ module Win32cr::Storage::Nvme
   end
 
   @[Extern]
+  @[Packed]
   struct NVME_LATENCY_MONITORING_ENTRY
     property active_bucket_timer_threshold : UInt16
     property active_threshold_a : UInt8
@@ -3949,6 +3983,7 @@ module Win32cr::Storage::Nvme
   end
 
   @[Extern]
+  @[Packed]
   struct NVME_DEVICE_SELF_TEST_RESULT_DATA
     property status : Status_e__Struct_
     property segment_number : UInt8
@@ -4020,6 +4055,7 @@ module Win32cr::Storage::Nvme
   end
 
   @[Extern]
+  @[Packed]
   struct NVME_ENDURANCE_GROUP_LOG
     property reserved0 : UInt32
     property available_spare_threshold : UInt8
@@ -4035,6 +4071,7 @@ module Win32cr::Storage::Nvme
   end
 
   @[Extern]
+  @[Packed]
   struct NVME_PERSISTENT_EVENT_LOG_HEADER
     property log_identifier : UInt8
     property reserved0 : UInt8[3]
@@ -4058,6 +4095,7 @@ module Win32cr::Storage::Nvme
   end
 
   @[Extern]
+  @[Packed]
   struct NVME_PERSISTENT_EVENT_LOG_EVENT_HEADER
     property event_type : UInt8
     property event_type_revision : UInt8
@@ -4334,6 +4372,7 @@ module Win32cr::Storage::Nvme
   end
 
   @[Extern]
+  @[Packed]
   struct NVME_RESERVATION_REPORT_STATUS_HEADER
     property gen : UInt32
     property rtype : UInt8
