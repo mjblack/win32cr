@@ -13,7 +13,7 @@ on:
     types: [opened, synchronize, reopened, ready_for_review]
 
 jobs:
-  build:
+  build-x64:
     runs-on: windows-latest
 
     steps:
@@ -66,7 +66,7 @@ jobs:
   # The bindings are the same files for every architecture and both ways of
   # calling functions, and the job above checks that they are up to date, so the
   # other jobs only compile and run them.
-  arm64:
+  build-arm64:
     runs-on: windows-11-arm
 
     steps:

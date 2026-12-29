@@ -6,7 +6,7 @@ on:
     - cron: "0 0 * * *"
 
 jobs:
-  build:
+  build-x64:
     runs-on: windows-latest
 
     steps:
@@ -38,7 +38,7 @@ jobs:
         run: crystal spec --error-trace
 
   # The other jobs use the committed bindings, as programs do.
-  arm64:
+  build-arm64:
     runs-on: windows-11-arm
 
     steps:
