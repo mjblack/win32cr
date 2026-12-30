@@ -998,6 +998,7 @@ module Win32cr::Media::MediaPlayer
   end
 
   @[Extern]
+  @[Packed]
   struct WMP_WMDM_METADATA_ROUND_TRIP_PC2DEVICE
     property dwChangesSinceTransactionID : UInt32
     property dwResultSetStartingIndex : UInt32
@@ -1006,6 +1007,7 @@ module Win32cr::Media::MediaPlayer
   end
 
   @[Extern]
+  @[Packed]
   struct WMP_WMDM_METADATA_ROUND_TRIP_DEVICE2PC
     property dwCurrentTransactionID : UInt32
     property dwReturnedObjectCount : UInt32

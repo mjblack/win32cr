@@ -13,10 +13,13 @@ module Win32cr
       @ptr
     end
 
+    # Releases the object, which must not be used after that. Without this call,
+    # the garbage collector does it at some point. Doing it twice is harmless.
     def release
-      if @ptr
-        @ptr.value.release(@ptr)
-      end
+      ptr = @ptr
+      return if ptr.null?
+      @ptr = Pointer(T).null
+      ptr.value.release(ptr)
     end
 
     def finalize

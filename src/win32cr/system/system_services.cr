@@ -4483,6 +4483,7 @@ module Win32cr::System::SystemServices
   end
 
   @[Extern]
+  @[Packed]
   struct IMAGE_DOS_HEADER
     property e_magic : UInt16
     property e_cblp : UInt16
@@ -4508,6 +4509,7 @@ module Win32cr::System::SystemServices
   end
 
   @[Extern]
+  @[Packed]
   struct IMAGE_OS2_HEADER
     property ne_magic : UInt16
     property ne_ver : Win32cr::Foundation::CHAR
@@ -4544,6 +4546,7 @@ module Win32cr::System::SystemServices
   end
 
   @[Extern]
+  @[Packed]
   struct IMAGE_VXD_HEADER
     property e32_magic : UInt16
     property e32_border : UInt8
@@ -4649,6 +4652,7 @@ module Win32cr::System::SystemServices
   end
 
   @[Extern]
+  @[Packed]
   struct IMAGE_SYMBOL
     property n : N_e__Union_
     property value : UInt32
@@ -4666,6 +4670,7 @@ module Win32cr::System::SystemServices
 
       # Nested Type Name_e__Struct_
       @[Extern]
+      @[Packed]
       struct Name_e__Struct_
     property short : UInt32
     property long : UInt32
@@ -4682,6 +4687,7 @@ module Win32cr::System::SystemServices
   end
 
   @[Extern]
+  @[Packed]
   struct IMAGE_SYMBOL_EX
     property n : N_e__Union_
     property value : UInt32
@@ -4699,6 +4705,7 @@ module Win32cr::System::SystemServices
 
       # Nested Type Name_e__Struct_
       @[Extern]
+      @[Packed]
       struct Name_e__Struct_
     property short : UInt32
     property long : UInt32
@@ -4715,6 +4722,7 @@ module Win32cr::System::SystemServices
   end
 
   @[Extern]
+  @[Packed]
   struct IMAGE_AUX_SYMBOL_TOKEN_DEF
     property bAuxType : UInt8
     property bReserved : UInt8
@@ -4734,6 +4742,7 @@ module Win32cr::System::SystemServices
 
     # Nested Type Sym_e__Struct_
     @[Extern]
+    @[Packed]
     struct Sym_e__Struct_
     property tag_index : UInt32
     property misc : Misc_e__Union_
@@ -4768,6 +4777,7 @@ module Win32cr::System::SystemServices
 
         # Nested Type Function_e__Struct_
         @[Extern]
+        @[Packed]
         struct Function_e__Struct_
     property pointer_to_linenumber : UInt32
     property pointer_to_next_function : UInt32
@@ -4804,6 +4814,7 @@ module Win32cr::System::SystemServices
 
     # Nested Type Section_e__Struct_
     @[Extern]
+    @[Packed]
     struct Section_e__Struct_
     property length : UInt32
     property number_of_relocations : UInt16
@@ -4820,6 +4831,7 @@ module Win32cr::System::SystemServices
 
     # Nested Type CRC_e__Struct_
     @[Extern]
+    @[Packed]
     struct CRC_e__Struct_
     property crc : UInt32
     property rgbReserved : UInt8[14]
@@ -4841,6 +4853,7 @@ module Win32cr::System::SystemServices
 
     # Nested Type Sym_e__Struct_
     @[Extern]
+    @[Packed]
     struct Sym_e__Struct_
     property weak_default_sym_index : UInt32
     property weak_search_type : UInt32
@@ -4861,6 +4874,7 @@ module Win32cr::System::SystemServices
 
     # Nested Type Section_e__Struct_
     @[Extern]
+    @[Packed]
     struct Section_e__Struct_
     property length : UInt32
     property number_of_relocations : UInt16
@@ -4888,6 +4902,7 @@ module Win32cr::System::SystemServices
 
     # Nested Type CRC_e__Struct_
     @[Extern]
+    @[Packed]
     struct CRC_e__Struct_
     property crc : UInt32
     property rgbReserved : UInt8[16]
@@ -4900,6 +4915,7 @@ module Win32cr::System::SystemServices
   end
 
   @[Extern]
+  @[Packed]
   struct IMAGE_RELOCATION
     property anonymous : Anonymous_e__Union_
     property symbol_table_index : UInt32
@@ -4919,6 +4935,7 @@ module Win32cr::System::SystemServices
   end
 
   @[Extern]
+  @[Packed]
   struct IMAGE_LINENUMBER
     property type__ : Type_e__Union_
     property linenumber : UInt16
@@ -4983,6 +5000,7 @@ module Win32cr::System::SystemServices
   end
 
   @[Extern]
+  @[Packed]
   struct IMAGE_TLS_DIRECTORY64
     property start_address_of_raw_data : UInt64
     property end_address_of_raw_data : UInt64
@@ -5177,6 +5195,7 @@ module Win32cr::System::SystemServices
   end
 
   @[Extern]
+  @[Packed]
   struct IMAGE_DYNAMIC_RELOCATION32
     property symbol : UInt32
     property base_reloc_size : UInt32
@@ -5185,6 +5204,7 @@ module Win32cr::System::SystemServices
   end
 
   @[Extern]
+  @[Packed]
   struct IMAGE_DYNAMIC_RELOCATION64
     property symbol : UInt64
     property base_reloc_size : UInt32
@@ -5193,6 +5213,7 @@ module Win32cr::System::SystemServices
   end
 
   @[Extern]
+  @[Packed]
   struct IMAGE_DYNAMIC_RELOCATION32_V2
     property header_size : UInt32
     property fixup_info_size : UInt32
@@ -5204,6 +5225,7 @@ module Win32cr::System::SystemServices
   end
 
   @[Extern]
+  @[Packed]
   struct IMAGE_DYNAMIC_RELOCATION64_V2
     property header_size : UInt32
     property fixup_info_size : UInt32
@@ -5222,6 +5244,7 @@ module Win32cr::System::SystemServices
   end
 
   @[Extern]
+  @[Packed]
   struct IMAGE_EPILOGUE_DYNAMIC_RELOCATION_HEADER
     property epilogue_count : UInt32
     property epilogue_byte_count : UInt8
@@ -5232,6 +5255,7 @@ module Win32cr::System::SystemServices
   end
 
   @[Extern]
+  @[Packed]
   struct IMAGE_IMPORT_CONTROL_TRANSFER_DYNAMIC_RELOCATION
     property _bitfield : UInt32
     def initialize(@_bitfield : UInt32)
@@ -5239,6 +5263,7 @@ module Win32cr::System::SystemServices
   end
 
   @[Extern]
+  @[Packed]
   struct IMAGE_IMPORT_CONTROL_TRANSFER_ARM64_RELOCATION
     property _bitfield : UInt32
     def initialize(@_bitfield : UInt32)
@@ -5246,6 +5271,7 @@ module Win32cr::System::SystemServices
   end
 
   @[Extern]
+  @[Packed]
   struct IMAGE_INDIR_CONTROL_TRANSFER_DYNAMIC_RELOCATION
     property _bitfield : UInt16
     def initialize(@_bitfield : UInt16)
@@ -5253,6 +5279,7 @@ module Win32cr::System::SystemServices
   end
 
   @[Extern]
+  @[Packed]
   struct IMAGE_SWITCHTABLE_BRANCH_DYNAMIC_RELOCATION
     property _bitfield : UInt16
     def initialize(@_bitfield : UInt16)
@@ -5260,6 +5287,7 @@ module Win32cr::System::SystemServices
   end
 
   @[Extern]
+  @[Packed]
   struct IMAGE_FUNCTION_OVERRIDE_HEADER
     property func_override_size : UInt32
     def initialize(@func_override_size : UInt32)
@@ -5267,6 +5295,7 @@ module Win32cr::System::SystemServices
   end
 
   @[Extern]
+  @[Packed]
   struct IMAGE_FUNCTION_OVERRIDE_DYNAMIC_RELOCATION
     property original_rva : UInt32
     property bdd_offset : UInt32
@@ -5277,6 +5306,7 @@ module Win32cr::System::SystemServices
   end
 
   @[Extern]
+  @[Packed]
   struct IMAGE_BDD_INFO
     property version : UInt32
     property bdd_size : UInt32
@@ -5285,6 +5315,7 @@ module Win32cr::System::SystemServices
   end
 
   @[Extern]
+  @[Packed]
   struct IMAGE_BDD_DYNAMIC_RELOCATION
     property left : UInt16
     property right : UInt16
@@ -5482,6 +5513,7 @@ module Win32cr::System::SystemServices
   end
 
   @[Extern]
+  @[Packed]
   struct IMAGE_ALPHA64_RUNTIME_FUNCTION_ENTRY
     property begin_address : UInt64
     property end_address : UInt64
@@ -5534,6 +5566,7 @@ module Win32cr::System::SystemServices
   end
 
   @[Extern]
+  @[Packed]
   struct NON_PAGED_DEBUG_INFO
     property signature : UInt16
     property flags : UInt16

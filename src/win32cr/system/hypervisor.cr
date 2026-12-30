@@ -3832,6 +3832,7 @@ module Win32cr::System::Hypervisor
 
   {% if flag?(:x86_64) || flag?(:aarch64) %}
   @[Extern]
+  @[Packed]
   struct WHV_SVM_VMCB_SELECTOR
     property selector : UInt16
     property attrib : UInt16

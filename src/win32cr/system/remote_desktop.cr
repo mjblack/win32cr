@@ -1279,6 +1279,7 @@ module Win32cr::System::RemoteDesktop
   end
 
   @[Extern]
+  @[Packed]
   struct CHANNEL_DEF
     property name : Win32cr::Foundation::CHAR[8]
     property options : UInt32
@@ -1411,6 +1412,7 @@ module Win32cr::System::RemoteDesktop
   end
 
   @[Extern]
+  @[Packed]
   struct RFX_GFX_RECT
     property left : Int32
     property top : Int32
@@ -1421,6 +1423,7 @@ module Win32cr::System::RemoteDesktop
   end
 
   @[Extern]
+  @[Packed]
   struct RFX_GFX_MSG_HEADER
     property uMSGType : UInt16
     property cbSize : UInt16
@@ -1429,6 +1432,7 @@ module Win32cr::System::RemoteDesktop
   end
 
   @[Extern]
+  @[Packed]
   struct RFX_GFX_MONITOR_INFO
     property left : Int32
     property top : Int32
@@ -1450,6 +1454,7 @@ module Win32cr::System::RemoteDesktop
   end
 
   @[Extern]
+  @[Packed]
   struct RFX_GFX_MSG_CLIENT_DESKTOP_INFO_RESPONSE
     property channelHdr : Win32cr::System::RemoteDesktop::RFX_GFX_MSG_HEADER
     property reserved : UInt32
@@ -1461,6 +1466,7 @@ module Win32cr::System::RemoteDesktop
   end
 
   @[Extern]
+  @[Packed]
   struct RFX_GFX_MSG_DESKTOP_CONFIG_CHANGE_NOTIFY
     property channelHdr : Win32cr::System::RemoteDesktop::RFX_GFX_MSG_HEADER
     property ulWidth : UInt32
@@ -1479,6 +1485,7 @@ module Win32cr::System::RemoteDesktop
   end
 
   @[Extern]
+  @[Packed]
   struct RFX_GFX_MSG_DESKTOP_INPUT_RESET
     property channelHdr : Win32cr::System::RemoteDesktop::RFX_GFX_MSG_HEADER
     property ulWidth : UInt32
@@ -1488,6 +1495,7 @@ module Win32cr::System::RemoteDesktop
   end
 
   @[Extern]
+  @[Packed]
   struct RFX_GFX_MSG_DISCONNECT_NOTIFY
     property channelHdr : Win32cr::System::RemoteDesktop::RFX_GFX_MSG_HEADER
     property disconnect_reason : UInt32

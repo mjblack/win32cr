@@ -82,6 +82,7 @@ module Win32cr::System::Environment
   end
 
   @[Extern]
+  @[Packed]
   struct ENCLAVE_IDENTITY
     property owner_id : UInt8[32]
     property unique_id : UInt8[32]
@@ -99,6 +100,7 @@ module Win32cr::System::Environment
   end
 
   @[Extern]
+  @[Packed]
   struct ENCLAVE_PACKAGE_IDENTITY
     property package_id : UInt8[32]
     property package_svn : UInt64
@@ -107,6 +109,7 @@ module Win32cr::System::Environment
   end
 
   @[Extern]
+  @[Packed]
   struct VBS_ENCLAVE_REPORT_PKG_HEADER
     property package_size : UInt32
     property version : UInt32
@@ -119,6 +122,7 @@ module Win32cr::System::Environment
   end
 
   @[Extern]
+  @[Packed]
   struct VBS_ENCLAVE_REPORT
     property report_size : UInt32
     property report_version : UInt32
@@ -129,6 +133,7 @@ module Win32cr::System::Environment
   end
 
   @[Extern]
+  @[Packed]
   struct VBS_ENCLAVE_REPORT_VARDATA_HEADER
     property data_type : UInt32
     property size : UInt32
@@ -137,6 +142,7 @@ module Win32cr::System::Environment
   end
 
   @[Extern]
+  @[Packed]
   struct VBS_ENCLAVE_REPORT_MODULE
     property header : Win32cr::System::Environment::VBS_ENCLAVE_REPORT_VARDATA_HEADER
     property unique_id : UInt8[32]
@@ -244,6 +250,7 @@ module Win32cr::System::Environment
   end
 
   @[Extern]
+  @[Packed]
   struct TRUSTLET_BINDING_DATA
     property trustlet_identity : UInt64
     property trustlet_session_id : Win32cr::System::Environment::PS_TRUSTLET_TKSESSION_ID

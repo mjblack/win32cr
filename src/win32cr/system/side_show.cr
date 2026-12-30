@@ -108,6 +108,7 @@ module Win32cr::System::SideShow
   end
 
   @[Extern]
+  @[Packed]
   struct CONTENT_MISSING_EVENT_DATA
     property cbContentMissingEventData : UInt32
     property application_id : LibC::GUID
@@ -118,6 +119,7 @@ module Win32cr::System::SideShow
   end
 
   @[Extern]
+  @[Packed]
   struct APPLICATION_EVENT_DATA
     property cbApplicationEventData : UInt32
     property application_id : LibC::GUID
@@ -130,6 +132,7 @@ module Win32cr::System::SideShow
   end
 
   @[Extern]
+  @[Packed]
   struct DEVICE_USER_CHANGE_EVENT_DATA
     property cbDeviceUserChangeEventData : UInt32
     property wszUser : UInt16
@@ -138,6 +141,7 @@ module Win32cr::System::SideShow
   end
 
   @[Extern]
+  @[Packed]
   struct NEW_EVENT_DATA_AVAILABLE
     property cbNewEventDataAvailable : UInt32
     property dwVersion : UInt32
@@ -146,6 +150,7 @@ module Win32cr::System::SideShow
   end
 
   @[Extern]
+  @[Packed]
   struct EVENT_DATA_HEADER
     property cbEventDataHeader : UInt32
     property guidEventType : LibC::GUID

@@ -1373,6 +1373,7 @@ module Win32cr::UI::Controls::RichEdit
 
   {% if flag?(:x86_64) || flag?(:aarch64) %}
   @[Extern]
+  @[Packed]
   struct RICHEDIT_IMAGE_PARAMETERS
     property xWidth : Int32
     property yHeight : Int32
@@ -1387,6 +1388,7 @@ module Win32cr::UI::Controls::RichEdit
 
   {% if flag?(:x86_64) || flag?(:aarch64) %}
   @[Extern]
+  @[Packed]
   struct ENDCOMPOSITIONNOTIFY
     property nmhdr : Win32cr::UI::Controls::NMHDR
     property dwCode : Win32cr::UI::Controls::RichEdit::ENDCOMPOSITIONNOTIFY_CODE
@@ -1397,6 +1399,7 @@ module Win32cr::UI::Controls::RichEdit
 
   {% if flag?(:x86_64) || flag?(:aarch64) %}
   @[Extern]
+  @[Packed]
   struct TEXTRANGEA
     property chrg : Win32cr::UI::Controls::RichEdit::CHARRANGE
     property lpstrText : Win32cr::Foundation::PSTR
@@ -1407,6 +1410,7 @@ module Win32cr::UI::Controls::RichEdit
 
   {% if flag?(:x86_64) || flag?(:aarch64) %}
   @[Extern]
+  @[Packed]
   struct TEXTRANGEW
     property chrg : Win32cr::UI::Controls::RichEdit::CHARRANGE
     property lpstrText : Win32cr::Foundation::PWSTR
@@ -1417,6 +1421,7 @@ module Win32cr::UI::Controls::RichEdit
 
   {% if flag?(:x86_64) || flag?(:aarch64) %}
   @[Extern]
+  @[Packed]
   struct EDITSTREAM
     property dwCookie : LibC::UIntPtrT
     property dwError : UInt32
@@ -1428,6 +1433,7 @@ module Win32cr::UI::Controls::RichEdit
 
   {% if flag?(:x86_64) || flag?(:aarch64) %}
   @[Extern]
+  @[Packed]
   struct FINDTEXTA
     property chrg : Win32cr::UI::Controls::RichEdit::CHARRANGE
     property lpstrText : Win32cr::Foundation::PSTR
@@ -1438,6 +1444,7 @@ module Win32cr::UI::Controls::RichEdit
 
   {% if flag?(:x86_64) || flag?(:aarch64) %}
   @[Extern]
+  @[Packed]
   struct FINDTEXTW
     property chrg : Win32cr::UI::Controls::RichEdit::CHARRANGE
     property lpstrText : Win32cr::Foundation::PWSTR
@@ -1448,6 +1455,7 @@ module Win32cr::UI::Controls::RichEdit
 
   {% if flag?(:x86_64) || flag?(:aarch64) %}
   @[Extern]
+  @[Packed]
   struct FINDTEXTEXA
     property chrg : Win32cr::UI::Controls::RichEdit::CHARRANGE
     property lpstrText : Win32cr::Foundation::PSTR
@@ -1459,6 +1467,7 @@ module Win32cr::UI::Controls::RichEdit
 
   {% if flag?(:x86_64) || flag?(:aarch64) %}
   @[Extern]
+  @[Packed]
   struct FINDTEXTEXW
     property chrg : Win32cr::UI::Controls::RichEdit::CHARRANGE
     property lpstrText : Win32cr::Foundation::PWSTR
@@ -1470,6 +1479,7 @@ module Win32cr::UI::Controls::RichEdit
 
   {% if flag?(:x86_64) || flag?(:aarch64) %}
   @[Extern]
+  @[Packed]
   struct FORMATRANGE
     property hdc : Win32cr::Graphics::Gdi::HDC
     property hdcTarget : Win32cr::Graphics::Gdi::HDC
@@ -1483,6 +1493,7 @@ module Win32cr::UI::Controls::RichEdit
 
   {% if flag?(:x86_64) || flag?(:aarch64) %}
   @[Extern]
+  @[Packed]
   struct MSGFILTER
     property nmhdr : Win32cr::UI::Controls::NMHDR
     property msg : UInt32
@@ -1495,6 +1506,7 @@ module Win32cr::UI::Controls::RichEdit
 
   {% if flag?(:x86_64) || flag?(:aarch64) %}
   @[Extern]
+  @[Packed]
   struct REQRESIZE
     property nmhdr : Win32cr::UI::Controls::NMHDR
     property rc : Win32cr::Foundation::RECT
@@ -1505,10 +1517,12 @@ module Win32cr::UI::Controls::RichEdit
 
   {% if flag?(:x86_64) || flag?(:aarch64) %}
   @[Extern]
+  @[Packed]
   struct SELCHANGE
     property nmhdr : Win32cr::UI::Controls::NMHDR
     property chrg : Win32cr::UI::Controls::RichEdit::CHARRANGE
     property seltyp : Win32cr::UI::Controls::RichEdit::RICH_EDIT_GET_CONTEXT_MENU_SEL_TYPE
+    @__packing_gap3 : UInt8[2] = StaticArray(UInt8, 2).new(0_u8)
     def initialize(@nmhdr : Win32cr::UI::Controls::NMHDR, @chrg : Win32cr::UI::Controls::RichEdit::CHARRANGE, @seltyp : Win32cr::UI::Controls::RichEdit::RICH_EDIT_GET_CONTEXT_MENU_SEL_TYPE)
     end
   end
@@ -1516,9 +1530,11 @@ module Win32cr::UI::Controls::RichEdit
 
   {% if flag?(:x86_64) || flag?(:aarch64) %}
   @[Extern]
+  @[Packed]
   struct CLIPBOARDFORMAT
     property nmhdr : Win32cr::UI::Controls::NMHDR
     property cf : UInt16
+    @__packing_gap2 : UInt8[2] = StaticArray(UInt8, 2).new(0_u8)
     def initialize(@nmhdr : Win32cr::UI::Controls::NMHDR, @cf : UInt16)
     end
   end
@@ -1526,6 +1542,7 @@ module Win32cr::UI::Controls::RichEdit
 
   {% if flag?(:x86_64) || flag?(:aarch64) %}
   @[Extern]
+  @[Packed]
   struct GETCONTEXTMENUEX
     property chrg : Win32cr::UI::Controls::RichEdit::CHARRANGE
     property dwFlags : UInt32
@@ -1538,6 +1555,7 @@ module Win32cr::UI::Controls::RichEdit
 
   {% if flag?(:x86_64) || flag?(:aarch64) %}
   @[Extern]
+  @[Packed]
   struct ENDROPFILES
     property nmhdr : Win32cr::UI::Controls::NMHDR
     property hDrop : Win32cr::Foundation::HANDLE
@@ -1550,6 +1568,7 @@ module Win32cr::UI::Controls::RichEdit
 
   {% if flag?(:x86_64) || flag?(:aarch64) %}
   @[Extern]
+  @[Packed]
   struct ENPROTECTED
     property nmhdr : Win32cr::UI::Controls::NMHDR
     property msg : UInt32
@@ -1563,6 +1582,7 @@ module Win32cr::UI::Controls::RichEdit
 
   {% if flag?(:x86_64) || flag?(:aarch64) %}
   @[Extern]
+  @[Packed]
   struct ENSAVECLIPBOARD
     property nmhdr : Win32cr::UI::Controls::NMHDR
     property cObjectCount : Int32
@@ -1574,6 +1594,7 @@ module Win32cr::UI::Controls::RichEdit
 
   {% if flag?(:x86_64) || flag?(:aarch64) %}
   @[Extern]
+  @[Packed]
   struct ENOLEOPFAILED
     property nmhdr : Win32cr::UI::Controls::NMHDR
     property iob : Int32
@@ -1586,6 +1607,7 @@ module Win32cr::UI::Controls::RichEdit
 
   {% if flag?(:x86_64) || flag?(:aarch64) %}
   @[Extern]
+  @[Packed]
   struct OBJECTPOSITIONS
     property nmhdr : Win32cr::UI::Controls::NMHDR
     property cObjectCount : Int32
@@ -1597,6 +1619,7 @@ module Win32cr::UI::Controls::RichEdit
 
   {% if flag?(:x86_64) || flag?(:aarch64) %}
   @[Extern]
+  @[Packed]
   struct ENLINK
     property nmhdr : Win32cr::UI::Controls::NMHDR
     property msg : UInt32
@@ -1610,6 +1633,7 @@ module Win32cr::UI::Controls::RichEdit
 
   {% if flag?(:x86_64) || flag?(:aarch64) %}
   @[Extern]
+  @[Packed]
   struct ENLOWFIRTF
     property nmhdr : Win32cr::UI::Controls::NMHDR
     property szControl : Win32cr::Foundation::PSTR
@@ -1620,10 +1644,12 @@ module Win32cr::UI::Controls::RichEdit
 
   {% if flag?(:x86_64) || flag?(:aarch64) %}
   @[Extern]
+  @[Packed]
   struct ENCORRECTTEXT
     property nmhdr : Win32cr::UI::Controls::NMHDR
     property chrg : Win32cr::UI::Controls::RichEdit::CHARRANGE
     property seltyp : Win32cr::UI::Controls::RichEdit::RICH_EDIT_GET_CONTEXT_MENU_SEL_TYPE
+    @__packing_gap3 : UInt8[2] = StaticArray(UInt8, 2).new(0_u8)
     def initialize(@nmhdr : Win32cr::UI::Controls::NMHDR, @chrg : Win32cr::UI::Controls::RichEdit::CHARRANGE, @seltyp : Win32cr::UI::Controls::RichEdit::RICH_EDIT_GET_CONTEXT_MENU_SEL_TYPE)
     end
   end
@@ -1631,6 +1657,7 @@ module Win32cr::UI::Controls::RichEdit
 
   {% if flag?(:x86_64) || flag?(:aarch64) %}
   @[Extern]
+  @[Packed]
   struct PUNCTUATION
     property iSize : UInt32
     property szPunctuation : Win32cr::Foundation::PSTR
@@ -1641,6 +1668,7 @@ module Win32cr::UI::Controls::RichEdit
 
   {% if flag?(:x86_64) || flag?(:aarch64) %}
   @[Extern]
+  @[Packed]
   struct REPASTESPECIAL
     property dwAspect : Win32cr::System::Com::DVASPECT
     property dwParam : LibC::UIntPtrT
@@ -1651,6 +1679,7 @@ module Win32cr::UI::Controls::RichEdit
 
   {% if flag?(:x86_64) || flag?(:aarch64) %}
   @[Extern]
+  @[Packed]
   struct GETTEXTEX
     property cb : UInt32
     property flags : Win32cr::UI::Controls::RichEdit::GETTEXTEX_FLAGS
@@ -1664,6 +1693,7 @@ module Win32cr::UI::Controls::RichEdit
 
   {% if flag?(:x86_64) || flag?(:aarch64) %}
   @[Extern]
+  @[Packed]
   struct HYPHENATEINFO
     property cbSize : Int16
     property dxHyphenateZone : Int16
@@ -2002,6 +2032,7 @@ module Win32cr::UI::Controls::RichEdit
   {% end %}
 
   @[Extern]
+  @[Packed]
   struct GROUPTYPINGCHANGE
     property nmhdr : Win32cr::UI::Controls::NMHDR
     property fGroupTyping : Win32cr::Foundation::BOOL

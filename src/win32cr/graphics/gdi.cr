@@ -2100,6 +2100,7 @@ module Win32cr::Graphics::Gdi
   end
 
   @[Extern]
+  @[Packed]
   struct BITMAPFILEHEADER
     property bfType : UInt16
     property bfSize : UInt32
@@ -2127,6 +2128,7 @@ module Win32cr::Graphics::Gdi
   end
 
   @[Extern]
+  @[Packed]
   struct METAHEADER
     property mtType : UInt16
     property mtHeaderSize : UInt16

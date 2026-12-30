@@ -3648,6 +3648,7 @@ module Win32cr::Media::KernelStreaming
   end
 
   @[Extern]
+  @[Packed]
   struct KSPROPERTY_SERIALHDR
     property property_set : LibC::GUID
     property count : UInt32
@@ -5048,6 +5049,7 @@ module Win32cr::Media::KernelStreaming
   end
 
   @[Extern]
+  @[Packed]
   struct NABTS_BUFFER
     property scanlines_requested : Win32cr::Media::KernelStreaming::VBICODECFILTERING_SCANLINES
     property picture_number : Int64

@@ -9138,6 +9138,7 @@ module Win32cr::Media::MediaFoundation
   end
 
   @[Extern]
+  @[Packed]
   struct DXVA_BufferDescription
     property dwTypeIndex : UInt32
     property dwBufferIndex : UInt32
@@ -9154,6 +9155,7 @@ module Win32cr::Media::MediaFoundation
   end
 
   @[Extern]
+  @[Packed]
   struct DXVA_ConfigPictureDecode
     property dwFunction : UInt32
     property dwReservedBits : UInt32[3]
@@ -9177,6 +9179,7 @@ module Win32cr::Media::MediaFoundation
   end
 
   @[Extern]
+  @[Packed]
   struct DXVA_PictureParameters
     property wDecodedPictureIndex : UInt16
     property wDeblockedPictureIndex : UInt16
@@ -10106,6 +10109,7 @@ module Win32cr::Media::MediaFoundation
   end
 
   @[Extern]
+  @[Packed]
   struct OPM_GET_INFO_PARAMETERS
     property omac : Win32cr::Media::MediaFoundation::OPM_OMAC
     property rnRandomNumber : Win32cr::Media::MediaFoundation::OPM_RANDOM_NUMBER
@@ -10118,6 +10122,7 @@ module Win32cr::Media::MediaFoundation
   end
 
   @[Extern]
+  @[Packed]
   struct OPM_COPP_COMPATIBLE_GET_INFO_PARAMETERS
     property rnRandomNumber : Win32cr::Media::MediaFoundation::OPM_RANDOM_NUMBER
     property guidInformation : LibC::GUID
@@ -10136,6 +10141,7 @@ module Win32cr::Media::MediaFoundation
   end
 
   @[Extern]
+  @[Packed]
   struct OPM_CONNECTED_HDCP_DEVICE_INFORMATION
     property rnRandomNumber : Win32cr::Media::MediaFoundation::OPM_RANDOM_NUMBER
     property ulStatusFlags : UInt32
@@ -10149,6 +10155,7 @@ module Win32cr::Media::MediaFoundation
   end
 
   @[Extern]
+  @[Packed]
   struct OPM_REQUESTED_INFORMATION
     property omac : Win32cr::Media::MediaFoundation::OPM_OMAC
     property cbRequestedInformationSize : UInt32
@@ -10158,6 +10165,7 @@ module Win32cr::Media::MediaFoundation
   end
 
   @[Extern]
+  @[Packed]
   struct OPM_STANDARD_INFORMATION
     property rnRandomNumber : Win32cr::Media::MediaFoundation::OPM_RANDOM_NUMBER
     property ulStatusFlags : UInt32
@@ -10169,6 +10177,7 @@ module Win32cr::Media::MediaFoundation
   end
 
   @[Extern]
+  @[Packed]
   struct OPM_ACTUAL_OUTPUT_FORMAT
     property rnRandomNumber : Win32cr::Media::MediaFoundation::OPM_RANDOM_NUMBER
     property ulStatusFlags : UInt32
@@ -10183,6 +10192,7 @@ module Win32cr::Media::MediaFoundation
   end
 
   @[Extern]
+  @[Packed]
   struct OPM_ACP_AND_CGMSA_SIGNALING
     property rnRandomNumber : Win32cr::Media::MediaFoundation::OPM_RANDOM_NUMBER
     property ulStatusFlags : UInt32
@@ -10202,6 +10212,7 @@ module Win32cr::Media::MediaFoundation
   end
 
   @[Extern]
+  @[Packed]
   struct OPM_OUTPUT_ID_DATA
     property rnRandomNumber : Win32cr::Media::MediaFoundation::OPM_RANDOM_NUMBER
     property ulStatusFlags : UInt32
@@ -10211,6 +10222,7 @@ module Win32cr::Media::MediaFoundation
   end
 
   @[Extern]
+  @[Packed]
   struct OPM_CONFIGURE_PARAMETERS
     property omac : Win32cr::Media::MediaFoundation::OPM_OMAC
     property guidSetting : LibC::GUID
@@ -10222,6 +10234,7 @@ module Win32cr::Media::MediaFoundation
   end
 
   @[Extern]
+  @[Packed]
   struct OPM_SET_PROTECTION_LEVEL_PARAMETERS
     property ulProtectionType : UInt32
     property ulProtectionLevel : UInt32
@@ -10232,6 +10245,7 @@ module Win32cr::Media::MediaFoundation
   end
 
   @[Extern]
+  @[Packed]
   struct OPM_SET_ACP_AND_CGMSA_SIGNALING_PARAMETERS
     property ulNewTVProtectionStandard : UInt32
     property ulAspectRatioChangeMask1 : UInt32
@@ -10248,6 +10262,7 @@ module Win32cr::Media::MediaFoundation
   end
 
   @[Extern]
+  @[Packed]
   struct OPM_SET_HDCP_SRM_PARAMETERS
     property ulSRMVersion : UInt32
     def initialize(@ulSRMVersion : UInt32)
@@ -10255,6 +10270,7 @@ module Win32cr::Media::MediaFoundation
   end
 
   @[Extern]
+  @[Packed]
   struct OPM_GET_CODEC_INFO_PARAMETERS
     property cbVerifier : UInt32
     property verifier : UInt8[4052]
@@ -10263,6 +10279,7 @@ module Win32cr::Media::MediaFoundation
   end
 
   @[Extern]
+  @[Packed]
   struct OPM_GET_CODEC_INFO_INFORMATION
     property rnRandomNumber : Win32cr::Media::MediaFoundation::OPM_RANDOM_NUMBER
     property merit : UInt32
@@ -10477,6 +10494,7 @@ module Win32cr::Media::MediaFoundation
   end
 
   @[Extern]
+  @[Packed]
   struct ASF_FLAT_PICTURE
     property bPictureType : UInt8
     property dwDataLen : UInt32
@@ -10485,6 +10503,7 @@ module Win32cr::Media::MediaFoundation
   end
 
   @[Extern]
+  @[Packed]
   struct ASF_FLAT_SYNCHRONISED_LYRICS
     property bTimeStampFormat : UInt8
     property bContentType : UInt8

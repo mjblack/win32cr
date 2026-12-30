@@ -2780,6 +2780,7 @@ module Win32cr::Storage::FileSystem
 
     # Nested Type Anonymous_e__Struct_
     @[Extern]
+    @[Packed]
     struct Anonymous_e__Struct_
     property low_part : Int64
     property high_part : Int64
@@ -2801,6 +2802,7 @@ module Win32cr::Storage::FileSystem
   end
 
   @[Extern]
+  @[Packed]
   struct TXF_LOG_RECORD_WRITE
     property version : UInt16
     property record_type : UInt16
@@ -2818,6 +2820,7 @@ module Win32cr::Storage::FileSystem
   end
 
   @[Extern]
+  @[Packed]
   struct TXF_LOG_RECORD_TRUNCATE
     property version : UInt16
     property record_type : UInt16

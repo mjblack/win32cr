@@ -1508,6 +1508,7 @@ module Win32cr::Graphics::GdiPlus
   end
 
   @[Extern]
+  @[Packed]
   struct WmfPlaceableFileHeader
     property key : UInt32
     property hmf : Int16

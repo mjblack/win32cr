@@ -64,6 +64,7 @@ module Win32cr::Devices::Dvd
   end
 
   @[Extern]
+  @[Packed]
   struct DVD_COPY_PROTECT_KEY
     property key_length : UInt32
     property session_id : UInt32
@@ -86,6 +87,7 @@ module Win32cr::Devices::Dvd
   end
 
   @[Extern]
+  @[Packed]
   struct STORAGE_SET_READ_AHEAD
     property trigger_address : Int64
     property target_address : Int64
@@ -94,6 +96,7 @@ module Win32cr::Devices::Dvd
   end
 
   @[Extern]
+  @[Packed]
   struct DVD_READ_STRUCTURE
     property block_byte_offset : Int64
     property format : Win32cr::Devices::Dvd::DVD_STRUCTURE_FORMAT
@@ -104,6 +107,7 @@ module Win32cr::Devices::Dvd
   end
 
   @[Extern]
+  @[Packed]
   struct DVD_DESCRIPTOR_HEADER
     property length : UInt16
     property reserved : UInt8[2]
@@ -113,6 +117,7 @@ module Win32cr::Devices::Dvd
   end
 
   @[Extern]
+  @[Packed]
   struct DVD_LAYER_DESCRIPTOR
     property _bitfield1 : UInt8
     property _bitfield2 : UInt8
@@ -135,6 +140,7 @@ module Win32cr::Devices::Dvd
   end
 
   @[Extern]
+  @[Packed]
   struct DVD_COPYRIGHT_DESCRIPTOR
     property copyright_protection_type : UInt8
     property region_management_information : UInt8

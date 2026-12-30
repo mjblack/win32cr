@@ -2185,6 +2185,7 @@ module Win32cr::System::Diagnostics::Debug
 
   {% if flag?(:aarch64) %}
   @[Extern]
+  @[Packed]
   struct MINIDUMP_THREAD_CALLBACK
     property thread_id : UInt32
     property thread_handle : Win32cr::Foundation::HANDLE
@@ -2193,6 +2194,7 @@ module Win32cr::System::Diagnostics::Debug
     property size_of_context : UInt32
     property stack_base : UInt64
     property stack_end : UInt64
+    @__packing_gap7 : UInt8[12] = StaticArray(UInt8, 12).new(0_u8)
     def initialize(@thread_id : UInt32, @thread_handle : Win32cr::Foundation::HANDLE, @pad : UInt32, @context : Win32cr::System::Diagnostics::Debug::CONTEXT, @size_of_context : UInt32, @stack_base : UInt64, @stack_end : UInt64)
     end
   end
@@ -2200,6 +2202,7 @@ module Win32cr::System::Diagnostics::Debug
 
   {% if flag?(:aarch64) %}
   @[Extern]
+  @[Packed]
   struct MINIDUMP_THREAD_EX_CALLBACK
     property thread_id : UInt32
     property thread_handle : Win32cr::Foundation::HANDLE
@@ -2210,6 +2213,7 @@ module Win32cr::System::Diagnostics::Debug
     property stack_end : UInt64
     property backing_store_base : UInt64
     property backing_store_end : UInt64
+    @__packing_gap9 : UInt8[12] = StaticArray(UInt8, 12).new(0_u8)
     def initialize(@thread_id : UInt32, @thread_handle : Win32cr::Foundation::HANDLE, @pad : UInt32, @context : Win32cr::System::Diagnostics::Debug::CONTEXT, @size_of_context : UInt32, @stack_base : UInt64, @stack_end : UInt64, @backing_store_base : UInt64, @backing_store_end : UInt64)
     end
   end
@@ -2588,6 +2592,7 @@ module Win32cr::System::Diagnostics::Debug
 
   {% if flag?(:x86_64) || flag?(:aarch64) %}
   @[Extern]
+  @[Packed]
   struct MINIDUMP_EXCEPTION_INFORMATION
     property thread_id : UInt32
     property exception_pointers : Win32cr::System::Diagnostics::Debug::EXCEPTION_POINTERS*
@@ -2599,6 +2604,7 @@ module Win32cr::System::Diagnostics::Debug
 
   {% if flag?(:x86_64) || flag?(:aarch64) %}
   @[Extern]
+  @[Packed]
   struct MINIDUMP_USER_STREAM
     property type__ : UInt32
     property buffer_size : UInt32
@@ -2610,6 +2616,7 @@ module Win32cr::System::Diagnostics::Debug
 
   {% if flag?(:x86_64) || flag?(:aarch64) %}
   @[Extern]
+  @[Packed]
   struct MINIDUMP_USER_STREAM_INFORMATION
     property user_stream_count : UInt32
     property user_stream_array : Win32cr::System::Diagnostics::Debug::MINIDUMP_USER_STREAM*
@@ -2620,6 +2627,7 @@ module Win32cr::System::Diagnostics::Debug
 
   {% if flag?(:x86_64) || flag?(:aarch64) %}
   @[Extern]
+  @[Packed]
   struct MINIDUMP_CALLBACK_INFORMATION
     property callback_routine : Win32cr::System::Diagnostics::Debug::MINIDUMP_CALLBACK_ROUTINE
     property callback_param : Void*
@@ -3203,6 +3211,7 @@ module Win32cr::System::Diagnostics::Debug
   end
 
   @[Extern]
+  @[Packed]
   struct IMAGE_OPTIONAL_HEADER64
     property magic : Win32cr::System::Diagnostics::Debug::IMAGE_OPTIONAL_HEADER_MAGIC
     property major_linker_version : UInt8
@@ -3357,6 +3366,7 @@ module Win32cr::System::Diagnostics::Debug
   end
 
   @[Extern]
+  @[Packed]
   struct IMAGE_LOAD_CONFIG_DIRECTORY64
     property size : UInt32
     property time_date_stamp : UInt32
@@ -3507,6 +3517,7 @@ module Win32cr::System::Diagnostics::Debug
   end
 
   @[Extern]
+  @[Packed]
   struct IMAGE_FUNCTION_ENTRY64
     property starting_address : UInt64
     property ending_address : UInt64
@@ -3604,6 +3615,7 @@ module Win32cr::System::Diagnostics::Debug
   end
 
   @[Extern]
+  @[Packed]
   struct MINIDUMP_LOCATION_DESCRIPTOR64
     property data_size : UInt64
     property rva : UInt64
@@ -3612,6 +3624,7 @@ module Win32cr::System::Diagnostics::Debug
   end
 
   @[Extern]
+  @[Packed]
   struct MINIDUMP_MEMORY_DESCRIPTOR
     property start_of_memory_range : UInt64
     property memory : Win32cr::System::Diagnostics::Debug::MINIDUMP_LOCATION_DESCRIPTOR
@@ -3620,6 +3633,7 @@ module Win32cr::System::Diagnostics::Debug
   end
 
   @[Extern]
+  @[Packed]
   struct MINIDUMP_MEMORY_DESCRIPTOR64
     property start_of_memory_range : UInt64
     property data_size : UInt64
@@ -3628,6 +3642,7 @@ module Win32cr::System::Diagnostics::Debug
   end
 
   @[Extern]
+  @[Packed]
   struct MINIDUMP_HEADER
     property signature : UInt32
     property version : UInt32
@@ -3685,6 +3700,7 @@ module Win32cr::System::Diagnostics::Debug
 
     # Nested Type OtherCpuInfo_e__Struct_
     @[Extern]
+    @[Packed]
     struct OtherCpuInfo_e__Struct_
     property processor_features : UInt64[2]
     def initialize(@processor_features : UInt64[2])
@@ -3753,6 +3769,7 @@ module Win32cr::System::Diagnostics::Debug
   end
 
   @[Extern]
+  @[Packed]
   struct MINIDUMP_THREAD
     property thread_id : UInt32
     property suspend_count : UInt32
@@ -3774,6 +3791,7 @@ module Win32cr::System::Diagnostics::Debug
   end
 
   @[Extern]
+  @[Packed]
   struct MINIDUMP_THREAD_EX
     property thread_id : UInt32
     property suspend_count : UInt32
@@ -3796,6 +3814,7 @@ module Win32cr::System::Diagnostics::Debug
   end
 
   @[Extern]
+  @[Packed]
   struct MINIDUMP_EXCEPTION
     property exception_code : UInt32
     property exception_flags : UInt32
@@ -3819,6 +3838,7 @@ module Win32cr::System::Diagnostics::Debug
   end
 
   @[Extern]
+  @[Packed]
   struct MINIDUMP_MODULE
     property base_of_image : UInt64
     property size_of_image : UInt32
@@ -3851,6 +3871,7 @@ module Win32cr::System::Diagnostics::Debug
   end
 
   @[Extern]
+  @[Packed]
   struct MINIDUMP_MEMORY64_LIST
     property number_of_memory_ranges : UInt64
     property base_rva : UInt64
@@ -3871,6 +3892,7 @@ module Win32cr::System::Diagnostics::Debug
   {% end %}
 
   @[Extern]
+  @[Packed]
   struct MINIDUMP_EXCEPTION_INFORMATION64
     property thread_id : UInt32
     property exception_record : UInt64
@@ -3890,6 +3912,7 @@ module Win32cr::System::Diagnostics::Debug
   end
 
   @[Extern]
+  @[Packed]
   struct MINIDUMP_HANDLE_DESCRIPTOR
     property handle : UInt64
     property type_name_rva : UInt32
@@ -3903,6 +3926,7 @@ module Win32cr::System::Diagnostics::Debug
   end
 
   @[Extern]
+  @[Packed]
   struct MINIDUMP_HANDLE_DESCRIPTOR_2
     property handle : UInt64
     property type_name_rva : UInt32
@@ -3938,6 +3962,7 @@ module Win32cr::System::Diagnostics::Debug
   end
 
   @[Extern]
+  @[Packed]
   struct MINIDUMP_FUNCTION_TABLE_DESCRIPTOR
     property minimum_address : UInt64
     property maximum_address : UInt64
@@ -3961,6 +3986,7 @@ module Win32cr::System::Diagnostics::Debug
   end
 
   @[Extern]
+  @[Packed]
   struct MINIDUMP_UNLOADED_MODULE
     property base_of_image : UInt64
     property size_of_image : UInt32
@@ -3981,6 +4007,7 @@ module Win32cr::System::Diagnostics::Debug
   end
 
   @[Extern]
+  @[Packed]
   struct XSTATE_CONFIG_FEATURE_MSC_INFO
     property size_of_info : UInt32
     property context_size : UInt32
@@ -4092,6 +4119,7 @@ module Win32cr::System::Diagnostics::Debug
   end
 
   @[Extern]
+  @[Packed]
   struct MINIDUMP_MEMORY_INFO
     property base_address : UInt64
     property allocation_base : UInt64
@@ -4107,6 +4135,7 @@ module Win32cr::System::Diagnostics::Debug
   end
 
   @[Extern]
+  @[Packed]
   struct MINIDUMP_MEMORY_INFO_LIST
     property size_of_header : UInt32
     property size_of_entry : UInt32
@@ -4116,6 +4145,7 @@ module Win32cr::System::Diagnostics::Debug
   end
 
   @[Extern]
+  @[Packed]
   struct MINIDUMP_THREAD_NAME
     property thread_id : UInt32
     property rva_of_thread_name : UInt64
@@ -4132,6 +4162,7 @@ module Win32cr::System::Diagnostics::Debug
   end
 
   @[Extern]
+  @[Packed]
   struct MINIDUMP_THREAD_INFO
     property thread_id : UInt32
     property dump_flags : Win32cr::System::Diagnostics::Debug::MINIDUMP_THREAD_INFO_DUMP_FLAGS
@@ -4157,6 +4188,7 @@ module Win32cr::System::Diagnostics::Debug
   end
 
   @[Extern]
+  @[Packed]
   struct MINIDUMP_TOKEN_INFO_HEADER
     property token_size : UInt32
     property token_id : UInt32
@@ -4176,6 +4208,7 @@ module Win32cr::System::Diagnostics::Debug
   end
 
   @[Extern]
+  @[Packed]
   struct MINIDUMP_SYSTEM_BASIC_INFORMATION
     property timer_resolution : UInt32
     property page_size : UInt32
@@ -4192,6 +4225,7 @@ module Win32cr::System::Diagnostics::Debug
   end
 
   @[Extern]
+  @[Packed]
   struct MINIDUMP_SYSTEM_FILECACHE_INFORMATION
     property current_size : UInt64
     property peak_size : UInt64
@@ -4207,6 +4241,7 @@ module Win32cr::System::Diagnostics::Debug
   end
 
   @[Extern]
+  @[Packed]
   struct MINIDUMP_SYSTEM_BASIC_PERFORMANCE_INFORMATION
     property available_pages : UInt64
     property committed_pages : UInt64
@@ -4217,6 +4252,7 @@ module Win32cr::System::Diagnostics::Debug
   end
 
   @[Extern]
+  @[Packed]
   struct MINIDUMP_SYSTEM_PERFORMANCE_INFORMATION
     property idle_process_time : UInt64
     property io_read_transfer_count : UInt64
@@ -4301,6 +4337,7 @@ module Win32cr::System::Diagnostics::Debug
   end
 
   @[Extern]
+  @[Packed]
   struct MINIDUMP_SYSTEM_PERFORMANCE_INFORMATION_2
     property idle_process_time : UInt64
     property io_read_transfer_count : UInt64
@@ -4413,8 +4450,10 @@ module Win32cr::System::Diagnostics::Debug
   end
 
   @[Extern]
+  @[Packed]
   struct MINIDUMP_PROCESS_VM_COUNTERS_1
     property revision : UInt16
+    @__packing_gap1 : UInt8[2] = StaticArray(UInt8, 2).new(0_u8)
     property page_fault_count : UInt32
     property peak_working_set_size : UInt64
     property working_set_size : UInt64
@@ -4430,6 +4469,7 @@ module Win32cr::System::Diagnostics::Debug
   end
 
   @[Extern]
+  @[Packed]
   struct MINIDUMP_PROCESS_VM_COUNTERS_2
     property revision : UInt16
     property flags : UInt16
@@ -4487,13 +4527,16 @@ module Win32cr::System::Diagnostics::Debug
 
   {% if flag?(:i386) || flag?(:x86_64) %}
   @[Extern]
+  @[Packed]
   struct MINIDUMP_THREAD_CALLBACK
     property thread_id : UInt32
     property thread_handle : Win32cr::Foundation::HANDLE
+    @__packing_gap2 : UInt8[4] = StaticArray(UInt8, 4).new(0_u8)
     property context : Win32cr::System::Diagnostics::Debug::CONTEXT
     property size_of_context : UInt32
     property stack_base : UInt64
     property stack_end : UInt64
+    @__packing_gap6 : UInt8[12] = StaticArray(UInt8, 12).new(0_u8)
     def initialize(@thread_id : UInt32, @thread_handle : Win32cr::Foundation::HANDLE, @context : Win32cr::System::Diagnostics::Debug::CONTEXT, @size_of_context : UInt32, @stack_base : UInt64, @stack_end : UInt64)
     end
   end
@@ -4501,15 +4544,18 @@ module Win32cr::System::Diagnostics::Debug
 
   {% if flag?(:i386) || flag?(:x86_64) %}
   @[Extern]
+  @[Packed]
   struct MINIDUMP_THREAD_EX_CALLBACK
     property thread_id : UInt32
     property thread_handle : Win32cr::Foundation::HANDLE
+    @__packing_gap2 : UInt8[4] = StaticArray(UInt8, 4).new(0_u8)
     property context : Win32cr::System::Diagnostics::Debug::CONTEXT
     property size_of_context : UInt32
     property stack_base : UInt64
     property stack_end : UInt64
     property backing_store_base : UInt64
     property backing_store_end : UInt64
+    @__packing_gap8 : UInt8[12] = StaticArray(UInt8, 12).new(0_u8)
     def initialize(@thread_id : UInt32, @thread_handle : Win32cr::Foundation::HANDLE, @context : Win32cr::System::Diagnostics::Debug::CONTEXT, @size_of_context : UInt32, @stack_base : UInt64, @stack_end : UInt64, @backing_store_base : UInt64, @backing_store_end : UInt64)
     end
   end
@@ -4523,6 +4569,7 @@ module Win32cr::System::Diagnostics::Debug
   end
 
   @[Extern]
+  @[Packed]
   struct MINIDUMP_MODULE_CALLBACK
     property full_path : Win32cr::Foundation::PWSTR
     property base_of_image : UInt64
@@ -4539,6 +4586,7 @@ module Win32cr::System::Diagnostics::Debug
   end
 
   @[Extern]
+  @[Packed]
   struct MINIDUMP_INCLUDE_MODULE_CALLBACK
     property base_of_image : UInt64
     def initialize(@base_of_image : UInt64)
@@ -4546,6 +4594,7 @@ module Win32cr::System::Diagnostics::Debug
   end
 
   @[Extern]
+  @[Packed]
   struct MINIDUMP_IO_CALLBACK
     property handle : Win32cr::Foundation::HANDLE
     property offset : UInt64
@@ -4556,6 +4605,7 @@ module Win32cr::System::Diagnostics::Debug
   end
 
   @[Extern]
+  @[Packed]
   struct MINIDUMP_READ_MEMORY_FAILURE_CALLBACK
     property offset : UInt64
     property bytes : UInt32
@@ -4565,6 +4615,7 @@ module Win32cr::System::Diagnostics::Debug
   end
 
   @[Extern]
+  @[Packed]
   struct MINIDUMP_VM_QUERY_CALLBACK
     property offset : UInt64
     def initialize(@offset : UInt64)
@@ -4572,6 +4623,7 @@ module Win32cr::System::Diagnostics::Debug
   end
 
   @[Extern]
+  @[Packed]
   struct MINIDUMP_VM_PRE_READ_CALLBACK
     property offset : UInt64
     property buffer : Void*
@@ -4581,6 +4633,7 @@ module Win32cr::System::Diagnostics::Debug
   end
 
   @[Extern]
+  @[Packed]
   struct MINIDUMP_VM_POST_READ_CALLBACK
     property offset : UInt64
     property buffer : Void*
@@ -4592,6 +4645,7 @@ module Win32cr::System::Diagnostics::Debug
   end
 
   @[Extern]
+  @[Packed]
   struct MINIDUMP_COMPRESSED_MEMORY_STREAM_START_CALLBACK
     property max_parallelism : UInt32
     property max_transfer_size : UInt32
@@ -4603,6 +4657,7 @@ module Win32cr::System::Diagnostics::Debug
   end
 
   @[Extern]
+  @[Packed]
   struct MINIDUMP_COMPRESSED_MEMORY_STREAM_FINISH_CALLBACK
     property compressed_stream_size : UInt64
     property stream_compression_rate : UInt32
@@ -4611,6 +4666,7 @@ module Win32cr::System::Diagnostics::Debug
   end
 
   @[Extern]
+  @[Packed]
   struct MINIDUMP_CALLBACK_INPUT
     property process_id : UInt32
     property process_handle : Win32cr::Foundation::HANDLE
@@ -4642,6 +4698,7 @@ module Win32cr::System::Diagnostics::Debug
   end
 
   @[Extern]
+  @[Packed]
   struct MINIDUMP_CALLBACK_OUTPUT
     property anonymous : Anonymous_e__Union_
 
@@ -4662,6 +4719,7 @@ module Win32cr::System::Diagnostics::Debug
 
       # Nested Type Anonymous1_e__Struct_
       @[Extern]
+      @[Packed]
       struct Anonymous1_e__Struct_
     property memory_base : UInt64
     property memory_size : UInt32
@@ -5700,6 +5758,7 @@ module Win32cr::System::Diagnostics::Debug
   end
 
   @[Extern]
+  @[Packed]
   struct WHEA_ERROR_SOURCE_CONFIGURATION_DD
     property initialize__ : Win32cr::System::Diagnostics::Debug::WHEA_ERROR_SOURCE_INITIALIZE_DEVICE_DRIVER
     property uninitialize : Win32cr::System::Diagnostics::Debug::WHEA_ERROR_SOURCE_UNINITIALIZE_DEVICE_DRIVER
@@ -5709,6 +5768,7 @@ module Win32cr::System::Diagnostics::Debug
   end
 
   @[Extern]
+  @[Packed]
   struct WHEA_ERROR_SOURCE_CONFIGURATION_DEVICE_DRIVER_V1
     property version : UInt32
     property source_guid : LibC::GUID
@@ -5721,6 +5781,7 @@ module Win32cr::System::Diagnostics::Debug
   end
 
   @[Extern]
+  @[Packed]
   struct WHEA_ERROR_SOURCE_CONFIGURATION_DEVICE_DRIVER
     property version : UInt32
     property source_guid : LibC::GUID
@@ -5737,6 +5798,7 @@ module Win32cr::System::Diagnostics::Debug
   end
 
   @[Extern]
+  @[Packed]
   struct WHEA_DRIVER_BUFFER_SET
     property version : UInt32
     property data : UInt8*
@@ -5755,6 +5817,7 @@ module Win32cr::System::Diagnostics::Debug
 
     # Nested Type Anonymous_e__Struct_
     @[Extern]
+    @[Packed]
     struct Anonymous_e__Struct_
     property _bitfield : UInt16
     def initialize(@_bitfield : UInt16)
@@ -5789,6 +5852,7 @@ module Win32cr::System::Diagnostics::Debug
 
     # Nested Type Anonymous_e__Struct_
     @[Extern]
+    @[Packed]
     struct Anonymous_e__Struct_
     property _bitfield : UInt32
     def initialize(@_bitfield : UInt32)
@@ -5806,6 +5870,7 @@ module Win32cr::System::Diagnostics::Debug
 
     # Nested Type Anonymous_e__Struct_
     @[Extern]
+    @[Packed]
     struct Anonymous_e__Struct_
     property _bitfield : UInt16
     def initialize(@_bitfield : UInt16)
@@ -5823,6 +5888,7 @@ module Win32cr::System::Diagnostics::Debug
 
     # Nested Type Anonymous_e__Struct_
     @[Extern]
+    @[Packed]
     struct Anonymous_e__Struct_
     property _bitfield : UInt16
     def initialize(@_bitfield : UInt16)
@@ -5840,6 +5906,7 @@ module Win32cr::System::Diagnostics::Debug
 
     # Nested Type Anonymous_e__Struct_
     @[Extern]
+    @[Packed]
     struct Anonymous_e__Struct_
     property _bitfield : UInt16
     def initialize(@_bitfield : UInt16)
@@ -5851,6 +5918,7 @@ module Win32cr::System::Diagnostics::Debug
   end
 
   @[Extern]
+  @[Packed]
   struct WHEA_NOTIFICATION_DESCRIPTOR
     property type__ : UInt8
     property length : UInt8
@@ -5871,6 +5939,7 @@ module Win32cr::System::Diagnostics::Debug
 
       # Nested Type Polled_e__Struct_
       @[Extern]
+      @[Packed]
       struct Polled_e__Struct_
     property poll_interval : UInt32
     def initialize(@poll_interval : UInt32)
@@ -5880,6 +5949,7 @@ module Win32cr::System::Diagnostics::Debug
 
       # Nested Type Interrupt_e__Struct_
       @[Extern]
+      @[Packed]
       struct Interrupt_e__Struct_
     property poll_interval : UInt32
     property vector : UInt32
@@ -5894,6 +5964,7 @@ module Win32cr::System::Diagnostics::Debug
 
       # Nested Type LocalInterrupt_e__Struct_
       @[Extern]
+      @[Packed]
       struct LocalInterrupt_e__Struct_
     property poll_interval : UInt32
     property vector : UInt32
@@ -5908,6 +5979,7 @@ module Win32cr::System::Diagnostics::Debug
 
       # Nested Type Sci_e__Struct_
       @[Extern]
+      @[Packed]
       struct Sci_e__Struct_
     property poll_interval : UInt32
     property vector : UInt32
@@ -5922,6 +5994,7 @@ module Win32cr::System::Diagnostics::Debug
 
       # Nested Type Nmi_e__Struct_
       @[Extern]
+      @[Packed]
       struct Nmi_e__Struct_
     property poll_interval : UInt32
     property vector : UInt32
@@ -5936,6 +6009,7 @@ module Win32cr::System::Diagnostics::Debug
 
       # Nested Type Sea_e__Struct_
       @[Extern]
+      @[Packed]
       struct Sea_e__Struct_
     property poll_interval : UInt32
     property vector : UInt32
@@ -5950,6 +6024,7 @@ module Win32cr::System::Diagnostics::Debug
 
       # Nested Type Sei_e__Struct_
       @[Extern]
+      @[Packed]
       struct Sei_e__Struct_
     property poll_interval : UInt32
     property vector : UInt32
@@ -5964,6 +6039,7 @@ module Win32cr::System::Diagnostics::Debug
 
       # Nested Type Gsiv_e__Struct_
       @[Extern]
+      @[Packed]
       struct Gsiv_e__Struct_
     property poll_interval : UInt32
     property vector : UInt32
@@ -5984,6 +6060,7 @@ module Win32cr::System::Diagnostics::Debug
   end
 
   @[Extern]
+  @[Packed]
   struct WHEA_XPF_MC_BANK_DESCRIPTOR
     property bank_number : UInt8
     property clear_on_initialization : Win32cr::Foundation::BOOLEAN
@@ -5999,6 +6076,7 @@ module Win32cr::System::Diagnostics::Debug
   end
 
   @[Extern]
+  @[Packed]
   struct WHEA_XPF_MCE_DESCRIPTOR
     property type__ : UInt16
     property enabled : UInt8
@@ -6012,6 +6090,7 @@ module Win32cr::System::Diagnostics::Debug
   end
 
   @[Extern]
+  @[Packed]
   struct WHEA_XPF_MCE_DESCRIPTOR_V2
     property type__ : UInt16
     property enabled : UInt8
@@ -6025,6 +6104,7 @@ module Win32cr::System::Diagnostics::Debug
   end
 
   @[Extern]
+  @[Packed]
   struct WHEA_XPF_CMC_DESCRIPTOR
     property type__ : UInt16
     property enabled : Win32cr::Foundation::BOOLEAN
@@ -6037,6 +6117,7 @@ module Win32cr::System::Diagnostics::Debug
   end
 
   @[Extern]
+  @[Packed]
   struct WHEA_XPF_CMC_DESCRIPTOR_V2
     property type__ : UInt16
     property enabled : Win32cr::Foundation::BOOLEAN
@@ -6049,6 +6130,7 @@ module Win32cr::System::Diagnostics::Debug
   end
 
   @[Extern]
+  @[Packed]
   struct WHEA_PCI_SLOT_NUMBER
     property u : U_e__union_
 
@@ -6060,6 +6142,7 @@ module Win32cr::System::Diagnostics::Debug
 
       # Nested Type Bits_e__struct_
       @[Extern]
+      @[Packed]
       struct Bits_e__struct_
     property _bitfield : UInt32
     def initialize(@_bitfield : UInt32)
@@ -6075,6 +6158,7 @@ module Win32cr::System::Diagnostics::Debug
   end
 
   @[Extern]
+  @[Packed]
   struct WHEA_XPF_NMI_DESCRIPTOR
     property type__ : UInt16
     property enabled : Win32cr::Foundation::BOOLEAN
@@ -6083,6 +6167,7 @@ module Win32cr::System::Diagnostics::Debug
   end
 
   @[Extern]
+  @[Packed]
   struct WHEA_AER_ROOTPORT_DESCRIPTOR
     property type__ : UInt16
     property enabled : Win32cr::Foundation::BOOLEAN
@@ -6101,6 +6186,7 @@ module Win32cr::System::Diagnostics::Debug
   end
 
   @[Extern]
+  @[Packed]
   struct WHEA_AER_ENDPOINT_DESCRIPTOR
     property type__ : UInt16
     property enabled : Win32cr::Foundation::BOOLEAN
@@ -6118,6 +6204,7 @@ module Win32cr::System::Diagnostics::Debug
   end
 
   @[Extern]
+  @[Packed]
   struct WHEA_AER_BRIDGE_DESCRIPTOR
     property type__ : UInt16
     property enabled : Win32cr::Foundation::BOOLEAN
@@ -6138,6 +6225,7 @@ module Win32cr::System::Diagnostics::Debug
   end
 
   @[Extern]
+  @[Packed]
   struct WHEA_GENERIC_ERROR_DESCRIPTOR
     property type__ : UInt16
     property reserved : UInt8
@@ -6155,6 +6243,7 @@ module Win32cr::System::Diagnostics::Debug
   end
 
   @[Extern]
+  @[Packed]
   struct WHEA_GENERIC_ERROR_DESCRIPTOR_V2
     property type__ : UInt16
     property reserved : UInt8
@@ -6179,6 +6268,7 @@ module Win32cr::System::Diagnostics::Debug
   end
 
   @[Extern]
+  @[Packed]
   struct WHEA_DEVICE_DRIVER_DESCRIPTOR
     property type__ : UInt16
     property enabled : Win32cr::Foundation::BOOLEAN
@@ -6201,6 +6291,7 @@ module Win32cr::System::Diagnostics::Debug
   end
 
   @[Extern]
+  @[Packed]
   struct WHEA_IPF_MCA_DESCRIPTOR
     property type__ : UInt16
     property enabled : UInt8
@@ -6210,6 +6301,7 @@ module Win32cr::System::Diagnostics::Debug
   end
 
   @[Extern]
+  @[Packed]
   struct WHEA_IPF_CMC_DESCRIPTOR
     property type__ : UInt16
     property enabled : UInt8
@@ -6219,6 +6311,7 @@ module Win32cr::System::Diagnostics::Debug
   end
 
   @[Extern]
+  @[Packed]
   struct WHEA_IPF_CPE_DESCRIPTOR
     property type__ : UInt16
     property enabled : UInt8
@@ -6228,6 +6321,7 @@ module Win32cr::System::Diagnostics::Debug
   end
 
   @[Extern]
+  @[Packed]
   struct WHEA_ERROR_SOURCE_DESCRIPTOR
     property length : UInt32
     property version : UInt32
@@ -6265,6 +6359,7 @@ module Win32cr::System::Diagnostics::Debug
   end
 
   @[Extern]
+  @[Packed]
   struct WHEA_ERROR_SOURCE_DESCRIPTOR_V2
     property length : UInt32
     property version : UInt32
@@ -6302,6 +6397,7 @@ module Win32cr::System::Diagnostics::Debug
   end
 
   @[Extern]
+  @[Packed]
   struct IPMI_OS_SEL_RECORD
     property signature : UInt32
     property version : UInt32
@@ -6320,6 +6416,7 @@ module Win32cr::System::Diagnostics::Debug
 
     # Nested Type Ddr4_e__Struct_
     @[Extern]
+    @[Packed]
     struct Ddr4_e__Struct_
     property _bitfield : UInt64
     property row : UInt32
@@ -6332,6 +6429,7 @@ module Win32cr::System::Diagnostics::Debug
 
     # Nested Type Ddr5_e__Struct_
     @[Extern]
+    @[Packed]
     struct Ddr5_e__Struct_
     property _bitfield : UInt64
     property row : UInt32
@@ -6363,6 +6461,7 @@ module Win32cr::System::Diagnostics::Debug
   end
 
   @[Extern]
+  @[Packed]
   struct DIMM_ADDR_VALID_BITS_DDR4
     property _bitfield : UInt32
     def initialize(@_bitfield : UInt32)
@@ -6370,6 +6469,7 @@ module Win32cr::System::Diagnostics::Debug
   end
 
   @[Extern]
+  @[Packed]
   struct DIMM_ADDR_VALID_BITS_DDR5
     property _bitfield : UInt32
     def initialize(@_bitfield : UInt32)
@@ -6386,6 +6486,7 @@ module Win32cr::System::Diagnostics::Debug
   end
 
   @[Extern]
+  @[Packed]
   struct DIMM_INFO
     property dimm_address : Win32cr::System::Diagnostics::Debug::DIMM_ADDRESS
     property valid_bits : Win32cr::System::Diagnostics::Debug::DIMM_ADDR_VALID_BITS
@@ -6400,6 +6501,7 @@ module Win32cr::System::Diagnostics::Debug
 
     # Nested Type Anonymous_e__Struct_
     @[Extern]
+    @[Packed]
     struct Anonymous_e__Struct_
     property _bitfield : UInt16
     def initialize(@_bitfield : UInt16)
@@ -6411,6 +6513,7 @@ module Win32cr::System::Diagnostics::Debug
   end
 
   @[Extern]
+  @[Packed]
   struct MEMORY_DEFECT
     property version : UInt16
     property flags : Win32cr::System::Diagnostics::Debug::MEMORY_DEFECT_FLAGS

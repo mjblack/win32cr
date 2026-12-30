@@ -72,6 +72,18 @@ module Win32cr::System
       end
     end
 
+    describe "ComPtr#release" do
+      it "should release the object only once" do
+        stream = UIShell.sHCreateMemStream(Bytes[7, 8, 9].to_unsafe, 3_u32).as(SysCom::IStream*)
+        stream.value.add_ref(stream).should eq(2)
+        com = ComPtr(SysCom::IStream).new(stream)
+        com.release
+        com.release
+        com.to_unsafe.null?.should be_true
+        stream.value.release(stream).should eq(0)
+      end
+    end
+
     describe "ComPtr creation" do
       it "should be a valid com pointer" do
         begin

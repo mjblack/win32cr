@@ -3906,6 +3906,7 @@ module Win32cr::Networking::WinSock
   end
 
   @[Extern]
+  @[Packed]
   struct ATM_PVC_PARAMS
     property pvc_connection_id : Win32cr::Networking::WinSock::ATM_CONNECTION_ID
     property pvc_qos : Win32cr::Networking::WinSock::QOS
@@ -5415,6 +5416,7 @@ module Win32cr::Networking::WinSock
   end
 
   @[Extern]
+  @[Packed]
   struct TCP_HDR
     property th_sport : UInt16
     property th_dport : UInt16
@@ -5430,6 +5432,7 @@ module Win32cr::Networking::WinSock
   end
 
   @[Extern]
+  @[Packed]
   struct TCP_OPT_MSS
     property kind : UInt8
     property length : UInt8
@@ -5463,6 +5466,7 @@ module Win32cr::Networking::WinSock
 
     # Nested Type Tcp_opt_sack_block
     @[Extern]
+    @[Packed]
     struct Tcp_opt_sack_block
     property left : UInt32
     property right : UInt32
@@ -5475,6 +5479,7 @@ module Win32cr::Networking::WinSock
   end
 
   @[Extern]
+  @[Packed]
   struct TCP_OPT_TS
     property kind : UInt8
     property length : UInt8
@@ -5511,6 +5516,7 @@ module Win32cr::Networking::WinSock
   end
 
   @[Extern]
+  @[Packed]
   struct DL_TEREDO_ADDRESS
     property reserved : UInt8[6]
     property anonymous : Anonymous_e__Union_
@@ -5523,6 +5529,7 @@ module Win32cr::Networking::WinSock
 
       # Nested Type Anonymous_e__Struct_
       @[Extern]
+      @[Packed]
       struct Anonymous_e__Struct_
     property flags : UInt16
     property mapped_port : UInt16
@@ -5540,6 +5547,7 @@ module Win32cr::Networking::WinSock
   end
 
   @[Extern]
+  @[Packed]
   struct DL_TEREDO_ADDRESS_PRV
     property reserved : UInt8[6]
     property anonymous : Anonymous_e__Union_
@@ -5552,6 +5560,7 @@ module Win32cr::Networking::WinSock
 
       # Nested Type Anonymous_e__Struct_
       @[Extern]
+      @[Packed]
       struct Anonymous_e__Struct_
     property flags : UInt16
     property mapped_port : UInt16
@@ -5573,6 +5582,7 @@ module Win32cr::Networking::WinSock
   end
 
   @[Extern]
+  @[Packed]
   struct IPTLS_METADATA
     property sequence_number : UInt64
     def initialize(@sequence_number : UInt64)

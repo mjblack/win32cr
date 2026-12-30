@@ -588,6 +588,7 @@ module Win32cr::Media::WindowsMediaFormat
   end
 
   @[Extern]
+  @[Packed]
   struct WM_STREAM_PRIORITY_RECORD
     property wStreamNumber : UInt16
     property fMandatory : Win32cr::Foundation::BOOL
@@ -735,6 +736,7 @@ module Win32cr::Media::WindowsMediaFormat
   end
 
   @[Extern]
+  @[Packed]
   struct WM_PICTURE
     property pwszMIMEType : Win32cr::Foundation::PWSTR
     property bPictureType : UInt8
@@ -746,6 +748,7 @@ module Win32cr::Media::WindowsMediaFormat
   end
 
   @[Extern]
+  @[Packed]
   struct WM_SYNCHRONISED_LYRICS
     property bTimeStampFormat : UInt8
     property bContentType : UInt8
@@ -757,6 +760,7 @@ module Win32cr::Media::WindowsMediaFormat
   end
 
   @[Extern]
+  @[Packed]
   struct WM_USER_WEB_URL
     property pwszDescription : Win32cr::Foundation::PWSTR
     property pwszURL : Win32cr::Foundation::PWSTR
@@ -765,6 +769,7 @@ module Win32cr::Media::WindowsMediaFormat
   end
 
   @[Extern]
+  @[Packed]
   struct WM_USER_TEXT
     property pwszDescription : Win32cr::Foundation::PWSTR
     property pwszText : Win32cr::Foundation::PWSTR
@@ -773,6 +778,7 @@ module Win32cr::Media::WindowsMediaFormat
   end
 
   @[Extern]
+  @[Packed]
   struct WM_LEAKY_BUCKET_PAIR
     property dwBitrate : UInt32
     property msBufferWindow : UInt32
@@ -781,6 +787,7 @@ module Win32cr::Media::WindowsMediaFormat
   end
 
   @[Extern]
+  @[Packed]
   struct WM_STREAM_TYPE_INFO
     property guidMajorType : LibC::GUID
     property cbFormat : UInt32
@@ -933,6 +940,7 @@ module Win32cr::Media::WindowsMediaFormat
   end
 
   @[Extern]
+  @[Packed]
   struct WMT_TIMECODE_EXTENSION_DATA
     property wRange : UInt16
     property dwTimecode : UInt32

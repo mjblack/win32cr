@@ -313,9 +313,11 @@ module Win32cr::System::VirtualDosMachines
   end
 
   @[Extern]
+  @[Packed]
   struct MODULEENTRY
     property dwSize : UInt32
     property szModule : Win32cr::Foundation::CHAR[10]
+    @__packing_gap2 : UInt8[2] = StaticArray(UInt8, 2).new(0_u8)
     property hModule : Win32cr::Foundation::HANDLE
     property wcUsage : UInt16
     property szExePath : Win32cr::Foundation::CHAR[256]
@@ -346,6 +348,7 @@ module Win32cr::System::VirtualDosMachines
   end
 
   @[Extern]
+  @[Packed]
   struct GLOBALENTRY
     property dwSize : UInt32
     property dwAddress : UInt32
@@ -354,6 +357,7 @@ module Win32cr::System::VirtualDosMachines
     property wcLock : UInt16
     property wcPageLock : UInt16
     property wFlags : UInt16
+    @__packing_gap7 : UInt8[2] = StaticArray(UInt8, 2).new(0_u8)
     property wHeapPresent : Win32cr::Foundation::BOOL
     property hOwner : Win32cr::Foundation::HANDLE
     property wType : UInt16

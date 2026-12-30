@@ -648,6 +648,7 @@ module Win32cr::Media::DeviceManager
   end
 
   @[Extern]
+  @[Packed]
   struct MTP_COMMAND_DATA_IN
     property op_code : UInt16
     property num_params : UInt32
@@ -660,6 +661,7 @@ module Win32cr::Media::DeviceManager
   end
 
   @[Extern]
+  @[Packed]
   struct MTP_COMMAND_DATA_OUT
     property response_code : UInt16
     property num_params : UInt32

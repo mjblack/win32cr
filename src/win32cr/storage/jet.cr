@@ -2093,6 +2093,7 @@ module Win32cr::Storage::Jet
   end
 
   @[Extern]
+  @[Packed]
   struct JET_LGPOS
     property ib : UInt16
     property isec : UInt16
@@ -2102,6 +2103,7 @@ module Win32cr::Storage::Jet
   end
 
   @[Extern]
+  @[Packed]
   struct JET_SIGNATURE
     property ulRandom : UInt32
     property logtimeCreate : Win32cr::Storage::Jet::JET_LOGTIME
@@ -2111,6 +2113,7 @@ module Win32cr::Storage::Jet
   end
 
   @[Extern]
+  @[Packed]
   struct JET_BKINFO
     property lgposMark : Win32cr::Storage::Jet::JET_LGPOS
     property anonymous : Anonymous_e__Union_

@@ -271,6 +271,7 @@ module Win32cr::Media::Audio::XAudio2
   end
 
   @[Extern]
+  @[Packed]
   struct XAPO_REGISTRATION_PROPERTIES
     property clsid : LibC::GUID
     property friendly_name : UInt16[256]
@@ -287,6 +288,7 @@ module Win32cr::Media::Audio::XAudio2
   end
 
   @[Extern]
+  @[Packed]
   struct XAPO_LOCKFORPROCESS_PARAMETERS
     property pFormat : Win32cr::Media::Audio::WAVEFORMATEX*
     property max_frame_count : UInt32
@@ -295,6 +297,7 @@ module Win32cr::Media::Audio::XAudio2
   end
 
   @[Extern]
+  @[Packed]
   struct XAPO_PROCESS_BUFFER_PARAMETERS
     property pBuffer : Void*
     property buffer_flags : Win32cr::Media::Audio::XAudio2::XAPO_BUFFER_FLAGS
@@ -304,6 +307,7 @@ module Win32cr::Media::Audio::XAudio2
   end
 
   @[Extern]
+  @[Packed]
   struct FXEQ_PARAMETERS
     property frequency_center0 : Float32
     property gain0 : Float32
@@ -322,6 +326,7 @@ module Win32cr::Media::Audio::XAudio2
   end
 
   @[Extern]
+  @[Packed]
   struct FXMASTERINGLIMITER_PARAMETERS
     property release : UInt32
     property loudness : UInt32
@@ -330,6 +335,7 @@ module Win32cr::Media::Audio::XAudio2
   end
 
   @[Extern]
+  @[Packed]
   struct FXREVERB_PARAMETERS
     property diffusion : Float32
     property room_size : Float32
@@ -338,6 +344,7 @@ module Win32cr::Media::Audio::XAudio2
   end
 
   @[Extern]
+  @[Packed]
   struct FXECHO_INITDATA
     property max_delay : Float32
     def initialize(@max_delay : Float32)
@@ -345,6 +352,7 @@ module Win32cr::Media::Audio::XAudio2
   end
 
   @[Extern]
+  @[Packed]
   struct FXECHO_PARAMETERS
     property wet_dry_mix : Float32
     property feedback : Float32
@@ -354,6 +362,7 @@ module Win32cr::Media::Audio::XAudio2
   end
 
   @[Extern]
+  @[Packed]
   struct XAUDIO2_VOICE_DETAILS
     property creation_flags : UInt32
     property active_flags : UInt32
@@ -364,6 +373,7 @@ module Win32cr::Media::Audio::XAudio2
   end
 
   @[Extern]
+  @[Packed]
   struct XAUDIO2_SEND_DESCRIPTOR
     property flags : UInt32
     property pOutputVoice : Void*
@@ -372,6 +382,7 @@ module Win32cr::Media::Audio::XAudio2
   end
 
   @[Extern]
+  @[Packed]
   struct XAUDIO2_VOICE_SENDS
     property send_count : UInt32
     property pSends : Win32cr::Media::Audio::XAudio2::XAUDIO2_SEND_DESCRIPTOR*
@@ -380,6 +391,7 @@ module Win32cr::Media::Audio::XAudio2
   end
 
   @[Extern]
+  @[Packed]
   struct XAUDIO2_EFFECT_DESCRIPTOR
     property pEffect : Void*
     property initial_state : Win32cr::Foundation::BOOL
@@ -389,6 +401,7 @@ module Win32cr::Media::Audio::XAudio2
   end
 
   @[Extern]
+  @[Packed]
   struct XAUDIO2_EFFECT_CHAIN
     property effect_count : UInt32
     property pEffectDescriptors : Win32cr::Media::Audio::XAudio2::XAUDIO2_EFFECT_DESCRIPTOR*
@@ -397,6 +410,7 @@ module Win32cr::Media::Audio::XAudio2
   end
 
   @[Extern]
+  @[Packed]
   struct XAUDIO2_FILTER_PARAMETERS
     property type__ : Win32cr::Media::Audio::XAudio2::XAUDIO2_FILTER_TYPE
     property frequency : Float32
@@ -406,6 +420,7 @@ module Win32cr::Media::Audio::XAudio2
   end
 
   @[Extern]
+  @[Packed]
   struct XAUDIO2_BUFFER
     property flags : UInt32
     property audio_bytes : UInt32
@@ -421,6 +436,7 @@ module Win32cr::Media::Audio::XAudio2
   end
 
   @[Extern]
+  @[Packed]
   struct XAUDIO2_BUFFER_WMA
     property pDecodedPacketCumulativeBytes : UInt32*
     property packet_count : UInt32
@@ -429,6 +445,7 @@ module Win32cr::Media::Audio::XAudio2
   end
 
   @[Extern]
+  @[Packed]
   struct XAUDIO2_VOICE_STATE
     property pCurrentBufferContext : Void*
     property buffers_queued : UInt32
@@ -438,6 +455,7 @@ module Win32cr::Media::Audio::XAudio2
   end
 
   @[Extern]
+  @[Packed]
   struct XAUDIO2_PERFORMANCE_DATA
     property audio_cycles_since_last_query : UInt64
     property total_cycles_since_last_query : UInt64
@@ -458,6 +476,7 @@ module Win32cr::Media::Audio::XAudio2
   end
 
   @[Extern]
+  @[Packed]
   struct XAUDIO2_DEBUG_CONFIGURATION
     property trace_mask : UInt32
     property break_mask : UInt32
@@ -470,6 +489,7 @@ module Win32cr::Media::Audio::XAudio2
   end
 
   @[Extern]
+  @[Packed]
   struct XAUDIO2FX_VOLUMEMETER_LEVELS
     property pPeakLevels : Float32*
     property pRMSLevels : Float32*
@@ -479,6 +499,7 @@ module Win32cr::Media::Audio::XAudio2
   end
 
   @[Extern]
+  @[Packed]
   struct XAUDIO2FX_REVERB_PARAMETERS
     property wet_dry_mix : Float32
     property reflections_delay : UInt32
@@ -509,6 +530,7 @@ module Win32cr::Media::Audio::XAudio2
   end
 
   @[Extern]
+  @[Packed]
   struct XAUDIO2FX_REVERB_I3DL2_PARAMETERS
     property wet_dry_mix : Float32
     property room : Int32

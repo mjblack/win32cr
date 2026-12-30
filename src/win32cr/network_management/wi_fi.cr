@@ -4677,6 +4677,7 @@ module Win32cr::NetworkManagement::WiFi
   end
 
   @[Extern]
+  @[Packed]
   struct DOT11_SECURITY_PACKET_HEADER
     property peer_mac : UInt8[6]
     property usEtherType : UInt16

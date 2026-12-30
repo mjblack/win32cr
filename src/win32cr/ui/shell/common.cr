@@ -77,6 +77,7 @@ module Win32cr::UI::Shell::Common
   end
 
   @[Extern]
+  @[Packed]
   struct SHITEMID
     property cb : UInt16
     property abID : UInt8[1]
@@ -111,6 +112,7 @@ module Win32cr::UI::Shell::Common
   end
 
   @[Extern]
+  @[Packed]
   struct SHELLDETAILS
     property fmt : Int32
     property cxChar : Int32

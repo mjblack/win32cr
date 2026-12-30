@@ -949,6 +949,7 @@ module Win32cr::UI::Input::Ime
   end
 
   @[Extern]
+  @[Packed]
   struct IMEDLG
     property cbIMEDLG : Int32
     property hwnd : Win32cr::Foundation::HWND
@@ -959,6 +960,7 @@ module Win32cr::UI::Input::Ime
   end
 
   @[Extern]
+  @[Packed]
   struct WDD
     property wDispPos : UInt16
     property anonymous1 : Anonymous1_e__Union_
@@ -993,6 +995,7 @@ module Win32cr::UI::Input::Ime
   end
 
   @[Extern]
+  @[Packed]
   struct MORRSLT
     property dwSize : UInt32
     property pwchOutput : Win32cr::Foundation::PWSTR
@@ -1042,6 +1045,7 @@ module Win32cr::UI::Input::Ime
   end
 
   @[Extern]
+  @[Packed]
   struct IMEWRD
     property pwchReading : Win32cr::Foundation::PWSTR
     property pwchDisplay : Win32cr::Foundation::PWSTR
@@ -1059,6 +1063,7 @@ module Win32cr::UI::Input::Ime
 
       # Nested Type Anonymous_e__Struct_
       @[Extern]
+      @[Packed]
       struct Anonymous_e__Struct_
     property nPos1 : UInt16
     property nPos2 : UInt16
@@ -1075,6 +1080,7 @@ module Win32cr::UI::Input::Ime
   end
 
   @[Extern]
+  @[Packed]
   struct IMESHF
     property cbShf : UInt16
     property verDic : UInt16
@@ -1086,6 +1092,7 @@ module Win32cr::UI::Input::Ime
   end
 
   @[Extern]
+  @[Packed]
   struct POSTBL
     property nPos : UInt16
     property szName : UInt8*
@@ -1094,6 +1101,7 @@ module Win32cr::UI::Input::Ime
   end
 
   @[Extern]
+  @[Packed]
   struct IMEDP
     property wrdModifier : Win32cr::UI::Input::Ime::IMEWRD
     property wrdModifiee : Win32cr::UI::Input::Ime::IMEWRD
@@ -1103,6 +1111,7 @@ module Win32cr::UI::Input::Ime
   end
 
   @[Extern]
+  @[Packed]
   struct IMEKMSINIT
     property cbSize : Int32
     property hWnd : Win32cr::Foundation::HWND
@@ -1111,6 +1120,7 @@ module Win32cr::UI::Input::Ime
   end
 
   @[Extern]
+  @[Packed]
   struct IMEKMSKEY
     property dwStatus : UInt32
     property dwCompStatus : UInt32
@@ -1142,6 +1152,7 @@ module Win32cr::UI::Input::Ime
   end
 
   @[Extern]
+  @[Packed]
   struct IMEKMS
     property cbSize : Int32
     property hIMC : Win32cr::UI::Input::Ime::HIMC
@@ -1152,6 +1163,7 @@ module Win32cr::UI::Input::Ime
   end
 
   @[Extern]
+  @[Packed]
   struct IMEKMSNTFY
     property cbSize : Int32
     property hIMC : Win32cr::UI::Input::Ime::HIMC
@@ -1161,6 +1173,7 @@ module Win32cr::UI::Input::Ime
   end
 
   @[Extern]
+  @[Packed]
   struct IMEKMSKMP
     property cbSize : Int32
     property hIMC : Win32cr::UI::Input::Ime::HIMC
@@ -1174,6 +1187,7 @@ module Win32cr::UI::Input::Ime
   end
 
   @[Extern]
+  @[Packed]
   struct IMEKMSINVK
     property cbSize : Int32
     property hIMC : Win32cr::UI::Input::Ime::HIMC
@@ -1183,6 +1197,7 @@ module Win32cr::UI::Input::Ime
   end
 
   @[Extern]
+  @[Packed]
   struct IMEKMSFUNCDESC
     property cbSize : Int32
     property idLang : UInt16

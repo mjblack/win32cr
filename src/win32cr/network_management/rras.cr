@@ -1034,6 +1034,7 @@ module Win32cr::NetworkManagement::Rras
 
   {% if flag?(:x86_64) || flag?(:aarch64) %}
   @[Extern]
+  @[Packed]
   struct RASCONNW
     property dwSize : UInt32
     property hrasconn : Win32cr::NetworkManagement::Rras::HRASCONN
@@ -1041,6 +1042,7 @@ module Win32cr::NetworkManagement::Rras
     property szDeviceType : UInt16[17]
     property szDeviceName : UInt16[129]
     property szPhonebook : UInt16[260]
+    @__packing_gap6 : UInt8[2] = StaticArray(UInt8, 2).new(0_u8)
     property dwSubEntry : UInt32
     property guidEntry : LibC::GUID
     property dwFlags : UInt32
@@ -1053,6 +1055,7 @@ module Win32cr::NetworkManagement::Rras
 
   {% if flag?(:x86_64) || flag?(:aarch64) %}
   @[Extern]
+  @[Packed]
   struct RASCONNA
     property dwSize : UInt32
     property hrasconn : Win32cr::NetworkManagement::Rras::HRASCONN
@@ -1060,6 +1063,7 @@ module Win32cr::NetworkManagement::Rras
     property szDeviceType : Win32cr::Foundation::CHAR[17]
     property szDeviceName : Win32cr::Foundation::CHAR[129]
     property szPhonebook : Win32cr::Foundation::CHAR[260]
+    @__packing_gap6 : UInt8[1] = StaticArray(UInt8, 1).new(0_u8)
     property dwSubEntry : UInt32
     property guidEntry : LibC::GUID
     property dwFlags : UInt32
@@ -1072,6 +1076,7 @@ module Win32cr::NetworkManagement::Rras
 
   {% if flag?(:x86_64) || flag?(:aarch64) %}
   @[Extern]
+  @[Packed]
   struct RASDIALPARAMSW
     property dwSize : UInt32
     property szEntryName : UInt16[257]
@@ -1080,6 +1085,7 @@ module Win32cr::NetworkManagement::Rras
     property szUserName : UInt16[257]
     property szPassword : UInt16[257]
     property szDomain : UInt16[16]
+    @__packing_gap7 : UInt8[2] = StaticArray(UInt8, 2).new(0_u8)
     property dwSubEntry : UInt32
     property dwCallbackId : LibC::UIntPtrT
     property dwIfIndex : UInt32
@@ -1091,6 +1097,7 @@ module Win32cr::NetworkManagement::Rras
 
   {% if flag?(:x86_64) || flag?(:aarch64) %}
   @[Extern]
+  @[Packed]
   struct RASDIALPARAMSA
     property dwSize : UInt32
     property szEntryName : Win32cr::Foundation::CHAR[257]
@@ -1099,6 +1106,7 @@ module Win32cr::NetworkManagement::Rras
     property szUserName : Win32cr::Foundation::CHAR[257]
     property szPassword : Win32cr::Foundation::CHAR[257]
     property szDomain : Win32cr::Foundation::CHAR[16]
+    @__packing_gap7 : UInt8[3] = StaticArray(UInt8, 3).new(0_u8)
     property dwSubEntry : UInt32
     property dwCallbackId : LibC::UIntPtrT
     property dwIfIndex : UInt32
@@ -1110,6 +1118,7 @@ module Win32cr::NetworkManagement::Rras
 
   {% if flag?(:x86_64) || flag?(:aarch64) %}
   @[Extern]
+  @[Packed]
   struct RASDEVSPECIFICINFO
     property dwSize : UInt32
     property pbDevSpecificInfo : UInt8*
@@ -1120,6 +1129,7 @@ module Win32cr::NetworkManagement::Rras
 
   {% if flag?(:x86_64) || flag?(:aarch64) %}
   @[Extern]
+  @[Packed]
   struct RASIKEV2_PROJECTION_INFO
     property dwIPv4NegotiationError : UInt32
     property ipv4Address : Win32cr::Networking::WinSock::IN_ADDR
@@ -1143,6 +1153,7 @@ module Win32cr::NetworkManagement::Rras
 
   {% if flag?(:x86_64) || flag?(:aarch64) %}
   @[Extern]
+  @[Packed]
   struct RASPBDLGW
     property dwSize : UInt32
     property hwndOwner : Win32cr::Foundation::HWND
@@ -1161,6 +1172,7 @@ module Win32cr::NetworkManagement::Rras
 
   {% if flag?(:x86_64) || flag?(:aarch64) %}
   @[Extern]
+  @[Packed]
   struct RASPBDLGA
     property dwSize : UInt32
     property hwndOwner : Win32cr::Foundation::HWND
@@ -1179,6 +1191,7 @@ module Win32cr::NetworkManagement::Rras
 
   {% if flag?(:x86_64) || flag?(:aarch64) %}
   @[Extern]
+  @[Packed]
   struct RASENTRYDLGW
     property dwSize : UInt32
     property hwndOwner : Win32cr::Foundation::HWND
@@ -1186,6 +1199,7 @@ module Win32cr::NetworkManagement::Rras
     property xDlg : Int32
     property yDlg : Int32
     property szEntry : UInt16[257]
+    @__packing_gap6 : UInt8[2] = StaticArray(UInt8, 2).new(0_u8)
     property dwError : UInt32
     property reserved : LibC::UIntPtrT
     property reserved2 : LibC::UIntPtrT
@@ -1196,6 +1210,7 @@ module Win32cr::NetworkManagement::Rras
 
   {% if flag?(:x86_64) || flag?(:aarch64) %}
   @[Extern]
+  @[Packed]
   struct RASENTRYDLGA
     property dwSize : UInt32
     property hwndOwner : Win32cr::Foundation::HWND
@@ -1203,6 +1218,7 @@ module Win32cr::NetworkManagement::Rras
     property xDlg : Int32
     property yDlg : Int32
     property szEntry : Win32cr::Foundation::CHAR[257]
+    @__packing_gap6 : UInt8[3] = StaticArray(UInt8, 3).new(0_u8)
     property dwError : UInt32
     property reserved : LibC::UIntPtrT
     property reserved2 : LibC::UIntPtrT
@@ -1346,6 +1362,7 @@ module Win32cr::NetworkManagement::Rras
   {% end %}
 
   @[Extern]
+  @[Packed]
   struct RASEAPINFO
     property dwSizeofEapInfo : UInt32
     property pbEapInfo : UInt8*
@@ -1364,6 +1381,7 @@ module Win32cr::NetworkManagement::Rras
   {% end %}
 
   @[Extern]
+  @[Packed]
   struct RASDIALEXTENSIONS
     property dwSize : UInt32
     property dwfOptions : UInt32
@@ -1784,6 +1802,7 @@ module Win32cr::NetworkManagement::Rras
   end
 
   @[Extern]
+  @[Packed]
   struct RASADPARAMS
     property dwSize : UInt32
     property hwndOwner : Win32cr::Foundation::HWND
@@ -1890,6 +1909,7 @@ module Win32cr::NetworkManagement::Rras
   end
 
   @[Extern]
+  @[Packed]
   struct RASCUSTOMSCRIPTEXTENSIONS
     property dwSize : UInt32
     property pfnRasSetCommSettings : Win32cr::NetworkManagement::Rras::PFNRASSETCOMMSETTINGS
@@ -2025,6 +2045,7 @@ module Win32cr::NetworkManagement::Rras
   {% end %}
 
   @[Extern]
+  @[Packed]
   struct RASDIALDLG
     property dwSize : UInt32
     property hwndOwner : Win32cr::Foundation::HWND
@@ -3326,8 +3347,9 @@ module Win32cr::NetworkManagement::Rras
   @[Extern]
   struct RTM_ENTITY_EXPORT_METHODS
     property num_methods : UInt32
-    property methods : Win32cr::NetworkManagement::Rras::RTM_ENTITY_EXPORT_METHOD[1]
-    def initialize(@num_methods : UInt32, @methods : Win32cr::NetworkManagement::Rras::RTM_ENTITY_EXPORT_METHOD[1])
+    # The elements are a `Win32cr::NetworkManagement::Rras::RTM_ENTITY_EXPORT_METHOD`, passed as its `pointer`.
+    property methods : Void*[1]
+    def initialize(@num_methods : UInt32, @methods : Void*[1])
     end
   end
 

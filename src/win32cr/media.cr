@@ -119,6 +119,7 @@ module Win32cr::Media
   end
 
   @[Extern]
+  @[Packed]
   struct MMTIME
     property wType : UInt32
     property u : U_e__union_
@@ -150,6 +151,7 @@ module Win32cr::Media
 
       # Nested Type Midi_e__struct_
       @[Extern]
+      @[Packed]
       struct Midi_e__struct_
     property songptrpos : UInt32
     def initialize(@songptrpos : UInt32)

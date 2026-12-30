@@ -208,6 +208,7 @@ module Win32cr::NetworkManagement::Snmp
 
   {% if flag?(:x86_64) || flag?(:aarch64) %}
   @[Extern]
+  @[Packed]
   struct AsnOctetString
     property stream : UInt8*
     property length : UInt32
@@ -219,6 +220,7 @@ module Win32cr::NetworkManagement::Snmp
 
   {% if flag?(:x86_64) || flag?(:aarch64) %}
   @[Extern]
+  @[Packed]
   struct AsnObjectIdentifier
     property idLength : UInt32
     property ids : UInt32*
@@ -229,6 +231,7 @@ module Win32cr::NetworkManagement::Snmp
 
   {% if flag?(:x86_64) || flag?(:aarch64) %}
   @[Extern]
+  @[Packed]
   struct SnmpVarBindList
     property list : Win32cr::NetworkManagement::Snmp::SnmpVarBind*
     property len : UInt32
@@ -259,8 +262,10 @@ module Win32cr::NetworkManagement::Snmp
   {% end %}
 
   @[Extern]
+  @[Packed]
   struct AsnAny
     property asnType : UInt8
+    @__packing_gap1 : UInt8[3] = StaticArray(UInt8, 3).new(0_u8)
     property asnValue : Asnvalue_e__union_
 
     # Nested Type Asnvalue_e__union_

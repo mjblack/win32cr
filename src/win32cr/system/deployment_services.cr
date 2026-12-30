@@ -397,6 +397,7 @@ module Win32cr::System::DeploymentServices
   end
 
   @[Extern]
+  @[Packed]
   struct PXE_DHCP_MESSAGE
     property operation : UInt8
     property hardware_address_type : UInt8
@@ -429,6 +430,7 @@ module Win32cr::System::DeploymentServices
   end
 
   @[Extern]
+  @[Packed]
   struct PXE_DHCPV6_OPTION
     property option_code : UInt16
     property data_length : UInt16

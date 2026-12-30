@@ -128,6 +128,7 @@ module Win32cr::Graphics::Dwm
   end
 
   @[Extern]
+  @[Packed]
   struct DWM_BLURBEHIND
     property dwFlags : UInt32
     property fEnable : Win32cr::Foundation::BOOL
@@ -138,6 +139,7 @@ module Win32cr::Graphics::Dwm
   end
 
   @[Extern]
+  @[Packed]
   struct DWM_THUMBNAIL_PROPERTIES
     property dwFlags : UInt32
     property rcDestination : Win32cr::Foundation::RECT
@@ -150,6 +152,7 @@ module Win32cr::Graphics::Dwm
   end
 
   @[Extern]
+  @[Packed]
   struct UNSIGNED_RATIO
     property uiNumerator : UInt32
     property uiDenominator : UInt32
@@ -158,6 +161,7 @@ module Win32cr::Graphics::Dwm
   end
 
   @[Extern]
+  @[Packed]
   struct DWM_TIMING_INFO
     property cbSize : UInt32
     property rateRefresh : Win32cr::Graphics::Dwm::UNSIGNED_RATIO
@@ -204,6 +208,7 @@ module Win32cr::Graphics::Dwm
   end
 
   @[Extern]
+  @[Packed]
   struct DWM_PRESENT_PARAMETERS
     property cbSize : UInt32
     property fQueue : Win32cr::Foundation::BOOL
@@ -218,6 +223,7 @@ module Win32cr::Graphics::Dwm
   end
 
   @[Extern]
+  @[Packed]
   struct MilMatrix3x2D
     property s_11 : Float64
     property s_12 : Float64

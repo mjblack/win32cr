@@ -267,6 +267,7 @@ module Win32cr::Storage::Packaging::Appx
 
   {% if flag?(:x86_64) || flag?(:aarch64) %}
   @[Extern]
+  @[Packed]
   struct PACKAGE_ID
     property reserved : UInt32
     property processorArchitecture : UInt32
@@ -282,6 +283,7 @@ module Win32cr::Storage::Packaging::Appx
 
   {% if flag?(:x86_64) || flag?(:aarch64) %}
   @[Extern]
+  @[Packed]
   struct PACKAGE_INFO
     property reserved : UInt32
     property flags : UInt32
@@ -351,6 +353,7 @@ module Win32cr::Storage::Packaging::Appx
   end
 
   @[Extern]
+  @[Packed]
   struct PACKAGE_VERSION
     property anonymous : Anonymous_e__Union_
 

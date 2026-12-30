@@ -333,6 +333,7 @@ module Win32cr::NetworkManagement::WindowsConnectNow
   end
 
   @[Extern]
+  @[Packed]
   struct WCN_VALUE_TYPE_PRIMARY_DEVICE_TYPE
     property category : UInt16
     property sub_category_oui : UInt32

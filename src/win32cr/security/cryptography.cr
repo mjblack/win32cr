@@ -9162,6 +9162,7 @@ module Win32cr::Security::Cryptography
   end
 
   @[Extern]
+  @[Packed]
   struct GENERIC_XML_TOKEN
     property createDate : Win32cr::Foundation::FILETIME
     property expiryDate : Win32cr::Foundation::FILETIME

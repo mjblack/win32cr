@@ -3477,6 +3477,7 @@ module Win32cr::Devices::DeviceAndDriverInstallation
   end
 
   @[Extern]
+  @[Packed]
   struct MEM_RANGE
     property mr_align : UInt64
     property mr_n_bytes : UInt32
@@ -3489,6 +3490,7 @@ module Win32cr::Devices::DeviceAndDriverInstallation
   end
 
   @[Extern]
+  @[Packed]
   struct MEM_DES
     property md_count : UInt32
     property md_type : UInt32
@@ -3509,6 +3511,7 @@ module Win32cr::Devices::DeviceAndDriverInstallation
   end
 
   @[Extern]
+  @[Packed]
   struct MEM_LARGE_RANGE
     property mlr_align : UInt64
     property mlr_n_bytes : UInt64
@@ -3521,6 +3524,7 @@ module Win32cr::Devices::DeviceAndDriverInstallation
   end
 
   @[Extern]
+  @[Packed]
   struct MEM_LARGE_DES
     property mld_count : UInt32
     property mld_type : UInt32
@@ -3541,6 +3545,7 @@ module Win32cr::Devices::DeviceAndDriverInstallation
   end
 
   @[Extern]
+  @[Packed]
   struct IO_RANGE
     property ior_align : UInt64
     property ior_n_ports : UInt32
@@ -3553,6 +3558,7 @@ module Win32cr::Devices::DeviceAndDriverInstallation
   end
 
   @[Extern]
+  @[Packed]
   struct IO_DES
     property iod_count : UInt32
     property iod_type : UInt32
@@ -3572,6 +3578,7 @@ module Win32cr::Devices::DeviceAndDriverInstallation
   end
 
   @[Extern]
+  @[Packed]
   struct DMA_RANGE
     property dr_min : UInt32
     property dr_max : UInt32
@@ -3581,6 +3588,7 @@ module Win32cr::Devices::DeviceAndDriverInstallation
   end
 
   @[Extern]
+  @[Packed]
   struct DMA_DES
     property dd_count : UInt32
     property dd_type : UInt32
@@ -3599,6 +3607,7 @@ module Win32cr::Devices::DeviceAndDriverInstallation
   end
 
   @[Extern]
+  @[Packed]
   struct IRQ_RANGE
     property irqr_min : UInt32
     property irqr_max : UInt32
@@ -3608,6 +3617,7 @@ module Win32cr::Devices::DeviceAndDriverInstallation
   end
 
   @[Extern]
+  @[Packed]
   struct IRQ_DES_32
     property irqd_count : UInt32
     property irqd_type : UInt32
@@ -3619,6 +3629,7 @@ module Win32cr::Devices::DeviceAndDriverInstallation
   end
 
   @[Extern]
+  @[Packed]
   struct IRQ_DES_64
     property irqd_count : UInt32
     property irqd_type : UInt32
@@ -3646,6 +3657,7 @@ module Win32cr::Devices::DeviceAndDriverInstallation
   end
 
   @[Extern]
+  @[Packed]
   struct DEVPRIVATE_RANGE
     property pr_data1 : UInt32
     property pr_data2 : UInt32
@@ -3655,6 +3667,7 @@ module Win32cr::Devices::DeviceAndDriverInstallation
   end
 
   @[Extern]
+  @[Packed]
   struct DEVPRIVATE_DES
     property pd_count : UInt32
     property pd_type : UInt32
@@ -3675,6 +3688,7 @@ module Win32cr::Devices::DeviceAndDriverInstallation
   end
 
   @[Extern]
+  @[Packed]
   struct CS_DES
     property csd_signature_length : UInt32
     property csd_legacy_data_offset : UInt32
@@ -3694,6 +3708,7 @@ module Win32cr::Devices::DeviceAndDriverInstallation
   end
 
   @[Extern]
+  @[Packed]
   struct PCCARD_DES
     property pcd_count : UInt32
     property pcd_type : UInt32
@@ -3717,6 +3732,7 @@ module Win32cr::Devices::DeviceAndDriverInstallation
   end
 
   @[Extern]
+  @[Packed]
   struct MFCARD_DES
     property pmf_count : UInt32
     property pmf_type : UInt32
@@ -3737,6 +3753,7 @@ module Win32cr::Devices::DeviceAndDriverInstallation
   end
 
   @[Extern]
+  @[Packed]
   struct BUSNUMBER_RANGE
     property busr_min : UInt32
     property busr_max : UInt32
@@ -3747,6 +3764,7 @@ module Win32cr::Devices::DeviceAndDriverInstallation
   end
 
   @[Extern]
+  @[Packed]
   struct BUSNUMBER_DES
     property busd_count : UInt32
     property busd_type : UInt32
@@ -3766,6 +3784,7 @@ module Win32cr::Devices::DeviceAndDriverInstallation
   end
 
   @[Extern]
+  @[Packed]
   struct CONNECTION_DES
     property cond_type : UInt32
     property cond_flags : UInt32
@@ -3786,6 +3805,7 @@ module Win32cr::Devices::DeviceAndDriverInstallation
   end
 
   @[Extern]
+  @[Packed]
   struct HWPROFILEINFO_A
     property hwpi_ul_hw_profile : UInt32
     property hwpi_sz_friendly_name : Win32cr::Foundation::CHAR[80]
@@ -3795,6 +3815,7 @@ module Win32cr::Devices::DeviceAndDriverInstallation
   end
 
   @[Extern]
+  @[Packed]
   struct HWPROFILEINFO_W
     property hwpi_ul_hw_profile : UInt32
     property hwpi_sz_friendly_name : UInt16[80]

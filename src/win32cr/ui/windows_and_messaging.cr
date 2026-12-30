@@ -2919,6 +2919,7 @@ module Win32cr::UI::WindowsAndMessaging
   end
 
   @[Extern]
+  @[Packed]
   struct DLGTEMPLATE
     property style : UInt32
     property dwExtendedStyle : UInt32
@@ -2932,6 +2933,7 @@ module Win32cr::UI::WindowsAndMessaging
   end
 
   @[Extern]
+  @[Packed]
   struct DLGITEMTEMPLATE
     property style : UInt32
     property dwExtendedStyle : UInt32
